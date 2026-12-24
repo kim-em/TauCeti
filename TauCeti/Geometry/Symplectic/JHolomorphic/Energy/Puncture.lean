@@ -11,42 +11,50 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.Analysis.Calculus.FDeriv.CircleMap
 import TauCeti.Analysis.RCLike.OperatorNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite-energy `J`-holomorphic curves near a puncture
+# Finite-energy $`J`-holomorphic curves near a puncture
 
-Let `u` be a `J`-holomorphic curve on a punctured disk `B_R(z₀) \ {z₀}`, that is, a solution of
-the Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu` there, with image in a compact set `K` on a
-neighbourhood of which the almost complex structure `J` is `C²`. If `u` has finite energy,
-`∫_{B_R(z₀)} ‖∂ₛu‖² < ∞`, then its derivative blows up strictly slower than `1 / |z - z₀|`:
+Let $`u` be a $`J`-holomorphic curve on a punctured disk $`B_R(z_0) \setminus \{z_0\}`, that is, a
+solution of the Cauchy--Riemann equation $`\partial_t u = J(u) \, \partial_s u` there, with image in
+a compact set $`K` on a neighbourhood of which the almost complex structure $`J` is $`C^2`. If $`u`
+has finite energy, $`\int_{B_R(z_0)} \|\partial_s u\|^2 < \infty`, then its derivative blows up
+strictly slower than $`1 / |z - z_0|`:
 
-`|z - z₀| ‖du(z)‖ → 0` as `z → z₀`.
+$`|z - z_0| \|du(z)\| \to 0` as $`z \to z_0`.
 
-Indeed, the disk of radius `|z - z₀| / 2` about `z` misses the puncture and lies in the disk of
-radius `2 |z - z₀|` about `z₀`, whose energy tends to zero with `|z - z₀|`. Once that energy is
-below the threshold of the mean-value inequality
-(`TauCeti.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`),
-it gives `π |z - z₀|² ‖∂ₛu(z)‖² ≤ 32 ∫_{B_{2|z - z₀|}(z₀)} ‖∂ₛu‖²`, and the Cauchy--Riemann
-equation bounds the full derivative by `∂ₛu`.
+Indeed, the disk of radius $`|z - z_0| / 2` about $`z` misses the puncture and lies in the disk of
+radius $`2 |z - z_0|` about $`z_0`, whose energy tends to zero with $`|z - z_0|`. Once that energy
+is below the threshold of the mean-value inequality
+({name}`TauCeti.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`),
+it gives
+$`\pi |z - z_0|^2 \|\partial_s u(z)\|^2 \le 32 \int_{B_{2|z - z_0|}(z_0)} \|\partial_s u\|^2`, and
+the Cauchy--Riemann equation bounds the full derivative by $`\partial_s u`.
 
-Consequently the loops `θ ↦ u(z₀ + ρ e^{iθ})` have derivative `o(1)`, so the images of the
-circles `|z - z₀| = ρ` shrink: their diameter tends to `0` as `ρ → 0`
-(`TauCeti.tendsto_diam_image_sphere_nhdsGT_zero_of_tendsto`). This is the first step of
-the removal of singularities for finite-energy `J`-holomorphic curves: combined with the
-isoperimetric inequality (`TauCeti.SymplecticForm.abs_integral_apply_le`) it yields the decay of
-the energy near the puncture, and then the extension of `u` across it.
+Consequently the loops $`\theta \mapsto u(z_0 + \rho e^{i\theta})` have derivative $`o(1)`, so the
+images of the circles $`|z - z_0| = \rho` shrink: their diameter tends to $`0` as $`\rho \to 0`
+({name}`TauCeti.tendsto_diam_image_sphere_nhdsGT_zero_of_tendsto`). This is the first step of the
+removal of singularities for finite-energy $`J`-holomorphic curves: combined with the isoperimetric
+inequality
+({name (scope := "TauCeti.Geometry.Symplectic.Isoperimetric")}`TauCeti.SymplecticForm.abs_integral_apply_le`)
+it yields the decay of the energy near the puncture, and then the extension of $`u` across it.
 
 ## Main results
 
-* `TauCeti.tendsto_norm_sub_mul_norm_fderiv_one_nhdsNE`: `|z - z₀| ‖∂ₛu(z)‖ → 0` as `z → z₀`.
-* `TauCeti.tendsto_norm_sub_mul_norm_fderiv_nhdsNE`: the same for the full derivative `du(z)`.
-* `TauCeti.tendsto_diam_image_sphere_nhdsGT_zero`: the diameter of the image of the circle of
-  radius `ρ` about the puncture tends to `0` as `ρ → 0`.
+* {forward}`TauCeti.tendsto_norm_sub_mul_norm_fderiv_one_nhdsNE`:
+  $`|z - z_0| \, \|\partial_s u(z)\| \to 0` as $`z \to z_0`.
+* {forward}`TauCeti.tendsto_norm_sub_mul_norm_fderiv_nhdsNE`: the same for the full derivative
+  $`\operatorname{du}(z)`.
+* {forward}`TauCeti.tendsto_diam_image_sphere_nhdsGT_zero`: the diameter of the image of the circle
+  of radius $`\rho` about the puncture tends to $`0` as $`\rho \to 0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.5 (removal of singularities).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.5 (removal of singularities).
 -/
 
 public section
@@ -102,10 +110,12 @@ theorem exists_pos_sq_norm_fderiv_one_le_energy
   rw [div_mul_eq_mul_div, le_div_iff₀ Real.pi_pos]
   nlinarith
 
-/-- **Derivative decay at a puncture.** Let `J` be `C²` on an open set `W` containing a compact
-set `K`, with `J(x)² = -1` on `K`. A solution `u` of `∂ₜu = J(u) ∂ₛu` that is `C³` on the punctured
-disk `B_R(z₀) \ {z₀}`, maps it into `K` and has finite energy `∫_{B_R(z₀)} ‖∂ₛu‖² < ∞` satisfies
-`|z - z₀| ‖∂ₛu(z)‖ → 0` as `z → z₀`. -/
+/-- *Derivative decay at a puncture.* Let {lean}`J` be $`C^2` on an open set {lean}`W` containing a
+compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`. A solution {lean}`u` of
+$`\partial_t u = J(u) \, \partial_s u` that is $`C^3` on the punctured disk
+$`B_R(z_0) \setminus \{z_0\}`, maps it into {lean}`K` and has finite energy
+$`\int_{B_R(z_0)} \|\partial_s u\|^2 < \infty` satisfies $`|z - z_0| \, \|\partial_s u(z)\| \to 0`
+as $`z \to z_0`. -/
 theorem tendsto_norm_sub_mul_norm_fderiv_one_nhdsNE
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hR : 0 < R)
@@ -146,10 +156,11 @@ theorem tendsto_norm_sub_mul_norm_fderiv_one_nhdsNE
   filter_upwards [hbound] with z hz
   exact (le_abs_self _).trans (Real.abs_le_sqrt hz)
 
-/-- **Derivative decay at a puncture, full derivative.** Under the hypotheses of
-`TauCeti.tendsto_norm_sub_mul_norm_fderiv_one_nhdsNE`, the full derivative of a finite-energy
-solution of `∂ₜu = J(u) ∂ₛu` on the punctured disk `B_R(z₀) \ {z₀}` with image in `K` satisfies
-`|z - z₀| ‖du(z)‖ → 0` as `z → z₀`. -/
+/-- *Derivative decay at a puncture, full derivative.* Under the hypotheses of
+{name}`TauCeti.tendsto_norm_sub_mul_norm_fderiv_one_nhdsNE`, the full derivative of a finite-energy
+solution of $`\partial_t u = J(u) \, \partial_s u` on the punctured disk
+$`B_R(z_0) \setminus \{z_0\}` with image in {lean}`K` satisfies $`|z - z_0| \|du(z)\| \to 0` as
+$`z \to z_0`. -/
 theorem tendsto_norm_sub_mul_norm_fderiv_nhdsNE
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hR : 0 < R)
@@ -173,10 +184,10 @@ theorem tendsto_norm_sub_mul_norm_fderiv_nhdsNE
         gcongr
     _ = (1 + max a 0) * (‖z - z₀‖ * ‖fderiv ℝ u z 1‖) := by ring
 
-/-- **Circles about a puncture have shrinking images.** Under the hypotheses of
-`TauCeti.tendsto_norm_sub_mul_norm_fderiv_one_nhdsNE`, the image under a finite-energy solution
-`u` of `∂ₜu = J(u) ∂ₛu` of the circle of radius `ρ` about the puncture has diameter tending to
-`0` as `ρ → 0`. -/
+/-- *Circles about a puncture have shrinking images.* Under the hypotheses of
+{name}`TauCeti.tendsto_norm_sub_mul_norm_fderiv_one_nhdsNE`, the image under a finite-energy
+solution {lean}`u` of $`\partial_t u = J(u) \, \partial_s u` of the circle of radius $`\rho` about
+the puncture has diameter tending to $`0` as $`\rho \to 0`. -/
 theorem tendsto_diam_image_sphere_nhdsGT_zero
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hR : 0 < R)

@@ -18,99 +18,106 @@ import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.LocalInjectivity
 import TauCeti.Topology.Perfect
 import TauCeti.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Somewhere injective closed pseudoholomorphic curves
 
-Let `S` be a compact connected Hausdorff Riemann surface, `N` a Hausdorff manifold with a smooth
-almost complex structure `J`, and `u : S → N` a nonconstant pseudoholomorphic map of class `C²`.
-Off the finite preimage `B = u⁻¹(u(Crit u))` of its critical values, the classes of the
-coincident-branch relation `Γ₀` all have the same number `d ≥ 1` of points
-(`TauCeti.exists_pos_forall_ncard_setOf_germFactorsThrough_eq`); here `z` and `ζ` are related when
-the branch of `u` at `z` factors holomorphically through the branch of `u` at `ζ`
-(`TauCeti.RiemannSurface.GermFactorsThrough u z u ζ`). This `d` is the degree of the branched cover
-through which `u` factors over its simple curve (McDuff–Salamon, Proposition 2.5.1). This file
-shows that `d = 1` exactly when `u` has an injective point, a point `z` with `du(z)` injective and
-`u⁻¹(u z) = {z}` (`TauCeti.IsInjectivePoint`), and that the injective points of such a curve are
-all points except a countable set of noninjective points, which accumulates at no point where `u`
-is immersed. It then shows that the factorization of a closed curve through a somewhere injective
-one is unique (McDuff–Salamon, Proposition 2.5.1).
+Let $`S` be a compact connected Hausdorff Riemann surface, $`N` a Hausdorff manifold with a smooth
+almost complex structure $`J`, and $`u : S \to N` a nonconstant pseudoholomorphic map of class
+$`C^2`. Off the finite preimage $`B = u^{-1}(u(\operatorname{Crit} u))` of its critical values, the
+classes of the coincident-branch relation $`\Gamma_0` all have the same number $`d \ge 1` of points
+({name}`TauCeti.exists_pos_forall_ncard_setOf_germFactorsThrough_eq`); here $`z` and $`\zeta` are
+related when the branch of $`u` at $`z` factors holomorphically through the branch of $`u` at
+$`\zeta` ({name}`TauCeti.RiemannSurface.GermFactorsThrough` applied to $`u, z, u, \zeta`). This
+$`d` is the degree of the branched cover through which $`u` factors over its simple curve
+(McDuff–Salamon, Proposition 2.5.1).
+This file shows that $`d = 1` exactly when $`u` has an injective point, a point $`z` with
+$`\operatorname{du}(z)` injective and $`u^{-1}(u(z)) = \{z\}` ({name}`TauCeti.IsInjectivePoint`),
+and that the injective points of such a curve are all points except a countable set of noninjective
+points, which accumulates at no point where $`u` is immersed. It then shows that the factorization
+of a closed curve through a somewhere injective one is unique (McDuff–Salamon, Proposition 2.5.1).
 
-* **Branch degree one everywhere.** If no point of a dense set, such as the complement of `B`, is
-  related to another point, then no point of `S` at all is related to another point
-  (`TauCeti.RiemannSurface.GermFactorsThrough.eq_of_dense`). A factorization `u = u ∘ φ` near `z`
-  with `φ z = ζ ≠ z` relates every point `w` near `z` to `φ w ≠ w`, and some of these `w` lie in
-  the dense set.
-* **Injective points accumulate.** If no point other than an immersed point `z₀` is related to
-  `z₀`, the points near `z₀` other than `z₀` are injective points
-  (`TauCeti.eventually_isInjectivePoint_of_forall_germFactorsThrough_imp_eq`). Otherwise there are
-  points `z → z₀`, `z ≠ z₀`, with partners `ζ z ≠ z` of the same value, and by compactness the
-  partners cluster at some `ζ₀`. If `ζ₀ = z₀` this contradicts the injectivity of `u` near the
-  immersed point `z₀`. If `ζ₀ ≠ z₀`, the image under `u` of every neighbourhood of `z₀` meets `u`
-  at points `ζ z ≠ ζ₀` accumulating at `ζ₀`, so the branch of `u` at `ζ₀` factors through the one
-  at `z₀` (`TauCeti.germFactorsThrough_of_frequently_mem_image`, McDuff–Salamon, Lemma 2.4.3),
-  relating the distinct points `ζ₀` and `z₀`.
-* **The equivalence.** An injective point `x` lies off `B`
-  (`TauCeti.IsInjectivePoint.notMem_criticalValuePreimage`) and is related only to itself, so its
-  class has one element and `d = 1`; conversely, if `d = 1` then the noncritical points, which
-  exist, are limits of injective points. Hence `u` is somewhere injective exactly when no two
-  distinct points of `S` are related
-  (`TauCeti.isSomewhereInjective_iff_forall_germFactorsThrough_imp_eq`), exactly when every class
-  off `B` has one element
-  (`TauCeti.isSomewhereInjective_iff_forall_ncard_setOf_germFactorsThrough_eq_one`).
-  For the Riemann sphere, `d = 1` makes `u` a simple sphere: it factors through no holomorphic map
-  of the sphere of degree greater than one
-  (`TauCeti.isSimpleSphere_of_forall_germFactorsThrough_imp_eq`).
-* **The noninjective locus.** For such a curve the injective points are codiscrete within the
-  immersed points (`TauCeti.setOf_isInjectivePoint_mem_codiscreteWithin`), so the noninjective
-  points, at which `du` vanishes or another point has the same value, accumulate only at the
+* *Branch degree one everywhere.* If no point of a dense set, such as the complement of $`B`, is
+  related to another point, then no point of $`S` at all is related to another point
+  ({name}`TauCeti.RiemannSurface.GermFactorsThrough.eq_of_dense`). A factorization
+  $`u = u \circ \varphi` near $`z` with $`\varphi z = \zeta \ne z` relates every point $`w` near
+  $`z` to $`\varphi w \ne w`, and some of these $`w` lie in the dense set.
+* *Injective points accumulate.* If no point other than an immersed point $`z_0` is related to
+  $`z_0`, the points near $`z_0` other than $`z_0` are injective points
+  ({forward}`TauCeti.eventually_isInjectivePoint_of_forall_germFactorsThrough_imp_eq`). Otherwise
+  there are points $`z \to z_0`, $`z \ne z_0`, with partners $`\zeta z \ne z` of the same value, and
+  by compactness the partners cluster at some $`\zeta_0`. If $`\zeta_0 = z_0` this contradicts the
+  injectivity of $`u` near the immersed point $`z_0`. If $`\zeta_0 \ne z_0`, the image under $`u` of
+  every neighbourhood of $`z_0` meets $`u` at points $`\zeta z \ne \zeta_0` accumulating at
+  $`\zeta_0`, so the branch of $`u` at $`\zeta_0` factors through the one at $`z_0`
+  ({name}`TauCeti.germFactorsThrough_of_frequently_mem_image`, McDuff–Salamon, Lemma 2.4.3),
+  relating the distinct points $`\zeta_0` and $`z_0`.
+* *The equivalence.* An injective point $`x` lies off $`B`
+  ({forward}`TauCeti.IsInjectivePoint.notMem_criticalValuePreimage`) and is related only to itself,
+  so its class has one element and $`d = 1`; conversely, if $`d = 1` then the noncritical points,
+  which exist, are limits of injective points. Hence $`u` is somewhere injective exactly when no two
+  distinct points of $`S` are related
+  ({forward}`TauCeti.isSomewhereInjective_iff_forall_germFactorsThrough_imp_eq`), exactly when every
+  class off $`B` has one element
+  ({forward}`TauCeti.isSomewhereInjective_iff_forall_ncard_setOf_germFactorsThrough_eq_one`). For
+  the Riemann sphere, $`d = 1` makes $`u` a simple sphere: it factors through no holomorphic map of
+  the sphere of degree greater than one
+  ({forward}`TauCeti.isSimpleSphere_of_forall_germFactorsThrough_imp_eq`).
+* *The noninjective locus.* For such a curve the injective points are codiscrete within the immersed
+  points ({forward}`TauCeti.setOf_isInjectivePoint_mem_codiscreteWithin`), so the noninjective
+  points, at which $`du` vanishes or another point has the same value, accumulate only at the
   finitely many critical points and form a countable set
-  (`TauCeti.countable_setOf_not_isInjectivePoint`). No nonempty open subset of a Riemann surface
-  is countable (`ChartedSpace.dense_compl_of_countable`), so the injective points are dense
-  (`TauCeti.dense_setOf_isInjectivePoint`), and a somewhere injective curve has an injective point
-  in every open subset of the target that it meets
-  (`TauCeti.IsSomewhereInjective.exists_isInjectivePoint_apply_mem`).
-* **Uniqueness of the underlying simple curve.** Let `u = v₁ ∘ π₁ = v₂ ∘ π₂` with finite
-  holomorphic maps `πᵢ : S → Sᵢ` onto compact connected Riemann surfaces and somewhere injective
-  `C²` pseudoholomorphic curves `vᵢ : Sᵢ → N`. At two points `z`, `z'` of `S` where `πᵢ` is
-  unramified, the branch of `u` at `z'` factors holomorphically through its branch at `z` exactly
-  when `πᵢ z' = πᵢ z` (`TauCeti.IsSomewhereInjective.germFactorsThrough_comp_iff`), by pushing
-  changes of coordinate down through local inverses of `πᵢ`
-  (`TauCeti.RiemannSurface.germFactorsThrough_comp_iff`). Off a finite subset of `S` the fibres of
-  `π₁` and of `π₂` are therefore both described by the germs of `u`, so they coincide; by the open
-  mapping theorem they coincide everywhere
-  (`TauCeti.RiemannSurface.FiniteHolomorphicMap.apply_eq_of_apply_eq_of_finite`), and two finite
-  holomorphic maps with the same fibres differ by a unique biholomorphism
-  (`TauCeti.RiemannSurface.FiniteHolomorphicMap.existsUnique_biholomorph_comp_eq`).
+  ({forward}`TauCeti.countable_setOf_not_isInjectivePoint`). No nonempty open subset of a Riemann
+  surface is countable ({name}`ChartedSpace.dense_compl_of_countable`), so the injective points are
+  dense ({forward}`TauCeti.dense_setOf_isInjectivePoint`), and a somewhere injective curve has an
+  injective point in every open subset of the target that it meets
+  ({forward}`TauCeti.IsSomewhereInjective.exists_isInjectivePoint_apply_mem`).
+* *Uniqueness of the underlying simple curve.* Let $`u = v_1 \circ \pi_1 = v_2 \circ \pi_2` with
+  finite holomorphic maps $`\pi_i : S \to S_i` onto compact connected Riemann surfaces and somewhere
+  injective $`C^2` pseudoholomorphic curves $`v_i : S_i \to N`. At two points $`z`, $`z'` of $`S`
+  where $`\pi_i` is unramified, the branch of $`u` at $`z'` factors holomorphically through its
+  branch at $`z` exactly when $`\pi_i z' = \pi_i z`
+  ({forward}`TauCeti.IsSomewhereInjective.germFactorsThrough_comp_iff`), by pushing changes of
+  coordinate down through local inverses of $`\pi_i`
+  ({name}`TauCeti.RiemannSurface.germFactorsThrough_comp_iff`). Off a finite subset of $`S` the
+  fibres of $`\pi_1` and of $`\pi_2` are therefore both described by the germs of $`u`, so they
+  coincide; by the open mapping theorem they coincide everywhere
+  ({name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.apply_eq_of_apply_eq_of_finite`), and two
+  finite holomorphic maps with the same fibres differ by a unique biholomorphism
+  ({name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.existsUnique_biholomorph_comp_eq`).
 
 ## Main results
 
-* `TauCeti.IsSomewhereInjective.germFactorsThrough_iff`: on a somewhere injective closed curve,
-  coincident branches occur only at the same point.
-* `TauCeti.IsSomewhereInjective.germFactorsThrough_comp_iff`: the coincident branches of
-  `v ∘ π` at unramified points lie over the same point of the somewhere injective curve `v`.
-* `TauCeti.eventually_isInjectivePoint_of_forall_germFactorsThrough_imp_eq`,
-  `TauCeti.setOf_isInjectivePoint_mem_codiscreteWithin`: near an immersed point, the other points
-  of a curve of branch degree one are injective points.
-* `TauCeti.isSomewhereInjective_iff_forall_germFactorsThrough_imp_eq`,
-  `TauCeti.isSomewhereInjective_iff_forall_ncard_setOf_germFactorsThrough_eq_one`: a closed curve
-  is somewhere injective exactly when its branch degree `d` is one.
-* `TauCeti.isSimpleSphere_of_forall_germFactorsThrough_imp_eq`: a sphere of branch degree one is
-  simple.
-* `TauCeti.countable_setOf_not_isInjectivePoint`: a closed curve of branch degree one has countably
-  many noninjective points.
-* `TauCeti.dense_setOf_isInjectivePoint`,
-  `TauCeti.IsSomewhereInjective.dense_setOf_isInjectivePoint`: so its injective points are dense.
-* `TauCeti.IsSomewhereInjective.exists_isInjectivePoint_apply_mem`: a somewhere injective closed
-  curve has an injective point in every open set that it meets.
-* `TauCeti.existsUnique_biholomorph_of_isSomewhereInjective`: uniqueness of the factorization of
-  a closed pseudoholomorphic curve through a somewhere injective one.
+* {forward}`TauCeti.IsSomewhereInjective.germFactorsThrough_iff`: on a somewhere injective closed
+  curve, coincident branches occur only at the same point.
+* {forward}`TauCeti.IsSomewhereInjective.germFactorsThrough_comp_iff`: the coincident branches of
+  $`v \circ \pi` at unramified points lie over the same point of the somewhere injective curve $`v`.
+* {forward}`TauCeti.eventually_isInjectivePoint_of_forall_germFactorsThrough_imp_eq`,
+  {forward}`TauCeti.setOf_isInjectivePoint_mem_codiscreteWithin`: near an immersed point, the other
+  points of a curve of branch degree one are injective points.
+* {forward}`TauCeti.isSomewhereInjective_iff_forall_germFactorsThrough_imp_eq`,
+  {forward}`TauCeti.isSomewhereInjective_iff_forall_ncard_setOf_germFactorsThrough_eq_one`: a closed
+  curve is somewhere injective exactly when its branch degree $`d` is one.
+* {forward}`TauCeti.isSimpleSphere_of_forall_germFactorsThrough_imp_eq`: a sphere of branch degree
+  one is simple.
+* {forward}`TauCeti.countable_setOf_not_isInjectivePoint`: a closed curve of branch degree one has
+  countably many noninjective points.
+* {forward}`TauCeti.dense_setOf_isInjectivePoint`,
+  {forward}`TauCeti.IsSomewhereInjective.dense_setOf_isInjectivePoint`: so its injective points are
+  dense.
+* {forward}`TauCeti.IsSomewhereInjective.exists_isInjectivePoint_apply_mem`: a somewhere injective
+  closed curve has an injective point in every open set that it meets.
+* {forward}`TauCeti.existsUnique_biholomorph_of_isSomewhereInjective`: uniqueness of the
+  factorization of a closed pseudoholomorphic curve through a somewhere injective one.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012, Lemma 2.4.3 and Proposition 2.5.1.
-* C. Wendl, *Lectures on holomorphic curves in symplectic and contact geometry*, arXiv:1011.1690,
+* C. Wendl, _Lectures on holomorphic curves in symplectic and contact geometry_, arXiv:1011.1690,
   Proposition 4.3 and Definitions 4.4 and 4.5.
 -/
 
@@ -130,17 +137,17 @@ variable {S : Type*} [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(
   {J : SmoothAlmostComplexStructure I N} {u : S → N}
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- An injective point `x` of a map `u : S → N` from a Riemann surface lies outside the preimage
-`B = u⁻¹(u(Crit u))` of its critical values: `x` is the only point of its fibre, and `u` is
-immersed at `x`. -/
+/-- An injective point {lean}`x` of a map $`u : S \to N` from a Riemann surface lies outside the
+preimage $`B = u^{-1}(u(\operatorname{Crit} u))` of its critical values: {lean}`x` is the only point
+of its fibre, and {lean}`u` is immersed at {lean}`x`. -/
 theorem IsInjectivePoint.notMem_criticalValuePreimage {x : S}
     (hx : IsInjectivePoint 𝓘(ℝ, ℂ) I u x) : x ∉ criticalValuePreimage I u := fun hB ↦ by
   obtain ⟨y, hy0, hyx⟩ := mem_criticalValuePreimage.1 hB
   exact mfderiv_ne_zero_of_injective hx.injective_mfderiv (hx.eq_of_apply_eq hyx ▸ hy0)
 
-/-- On a closed curve whose coincident-branch classes off `B = u⁻¹(u(Crit u))` all have one
-element, the branch of `u` at a point factors holomorphically through the branch of `u` at no
-other point. -/
+/-- On a closed curve whose coincident-branch classes off $`B = u^{-1}(u(\operatorname{Crit} u))`
+all have one element, the branch of {lean}`u` at a point factors holomorphically through the branch
+of {lean}`u` at no other point. -/
 private theorem eq_of_germFactorsThrough_of_forall_ncard_eq_one [CompactSpace S]
     [PreconnectedSpace S] [T2Space S] (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
@@ -156,11 +163,11 @@ private theorem eq_of_germFactorsThrough_of_forall_ncard_eq_one [CompactSpace S]
     have hya : y = a := mem_singleton_iff.1 (ha ▸ GermFactorsThrough.refl u y)
     exact setOf_germFactorsThrough_eq_singleton_iff.1 (hya ▸ ha) ζ' hζ'
 
-/-- **On a closed curve of branch degree one, the points near an immersed point are injective.**
-Let `u : S → N` be a `C²` pseudoholomorphic map from a compact Riemann surface into a Hausdorff
-almost complex manifold, immersed at `z₀`, such that the branch of `u` at no point other than `z₀`
-factors holomorphically through the branch of `u` at `z₀`. Then every point near `z₀` other than
-`z₀` is an injective point of `u`. -/
+/-- *On a closed curve of branch degree one, the points near an immersed point are injective.* Let
+$`u : S \to N` be a $`C^2` pseudoholomorphic map from a compact Riemann surface into a Hausdorff
+almost complex manifold, immersed at {lean}`z₀`, such that the branch of {lean}`u` at no point other
+than {lean}`z₀` factors holomorphically through the branch of {lean}`u` at {lean}`z₀`. Then every
+point near {lean}`z₀` other than {lean}`z₀` is an injective point of {lean}`u`. -/
 theorem eventually_isInjectivePoint_of_forall_germFactorsThrough_imp_eq [CompactSpace S]
     [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) {z₀ : S}
@@ -213,11 +220,11 @@ theorem eventually_isInjectivePoint_of_forall_germFactorsThrough_imp_eq [Compact
     exact hζz₀ (hd ζ₀ (germFactorsThrough_of_frequently_mem_image hu hJu
       (hu.of_le one_le_two) hJu hz₀ hacc))
 
-/-- **The noninjective points of a closed curve of branch degree one accumulate only at critical
-points.** Let `u : S → N` be a `C²` pseudoholomorphic map from a compact Riemann surface into a
-Hausdorff almost complex manifold such that the branch of `u` at a point factors holomorphically
-through the branch of `u` at no other point. Then the injective points of `u` are codiscrete within
-the points where `u` is immersed. -/
+/-- *The noninjective points of a closed curve of branch degree one accumulate only at critical
+points.* Let $`u : S \to N` be a $`C^2` pseudoholomorphic map from a compact Riemann surface into a
+Hausdorff almost complex manifold such that the branch of {lean}`u` at a point factors
+holomorphically through the branch of {lean}`u` at no other point. Then the injective points of
+{lean}`u` are codiscrete within the points where {lean}`u` is immersed. -/
 theorem setOf_isInjectivePoint_mem_codiscreteWithin [CompactSpace S] [T2Space N]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hd : ∀ z ζ, GermFactorsThrough u z u ζ → ζ = z) :
@@ -228,10 +235,10 @@ theorem setOf_isInjectivePoint_mem_codiscreteWithin [CompactSpace S] [T2Space N]
       (fun ζ h ↦ (hd ζ _ h).symm) hz)
     subset_union_left
 
-/-- **A closed curve of branch degree one is somewhere injective.** Let `u : S → N` be a `C²`
+/-- *A closed curve of branch degree one is somewhere injective.* Let $`u : S \to N` be a $`C^2`
 pseudoholomorphic map from a compact connected Riemann surface into a Hausdorff almost complex
-manifold such that the branch of `u` at a point factors holomorphically through the branch of `u`
-at no other point. Then `u` has an injective point. -/
+manifold such that the branch of {lean}`u` at a point factors holomorphically through the branch of
+{lean}`u` at no other point. Then {lean}`u` has an injective point. -/
 theorem isSomewhereInjective_of_forall_germFactorsThrough_imp_eq [CompactSpace S]
     [ConnectedSpace S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -248,10 +255,10 @@ theorem isSomewhereInjective_of_forall_germFactorsThrough_imp_eq [CompactSpace S
       (fun ζ h ↦ (hd ζ z₀ h).symm) hz₀).exists
   exact hz.isSomewhereInjective
 
-/-- **A somewhere injective curve has no coincident branches.** Let `u : S → N` be a `C²`
+/-- *A somewhere injective curve has no coincident branches.* Let $`u : S \to N` be a $`C^2`
 pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a Hausdorff almost
-complex manifold with an injective point. Then the branch of `u` at `w'` factors holomorphically
-through the branch of `u` at `w` only for `w = w'`. -/
+complex manifold with an injective point. Then the branch of {lean}`u` at {lean}`w'` factors
+holomorphically through the branch of {lean}`u` at {lean}`w` only for $`w = w'`. -/
 theorem IsSomewhereInjective.germFactorsThrough_iff [CompactSpace S] [ConnectedSpace S]
     [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (h : IsSomewhereInjective 𝓘(ℝ, ℂ) I u)
@@ -267,10 +274,10 @@ theorem IsSomewhereInjective.germFactorsThrough_iff [CompactSpace S] [ConnectedS
   exact (eq_of_germFactorsThrough_of_forall_ncard_eq_one (hu.of_le one_le_two) hJu hne
     (fun y hy ↦ (hd y hy).trans hd1) hww').symm
 
-/-- **A closed curve is somewhere injective exactly when it has branch degree one.** A `C²`
-pseudoholomorphic map `u : S → N` from a compact connected Hausdorff Riemann surface into a
-Hausdorff almost complex manifold has an injective point if and only if the branch of `u` at a
-point factors holomorphically through the branch of `u` at no other point. -/
+/-- *A closed curve is somewhere injective exactly when it has branch degree one.* A $`C^2`
+pseudoholomorphic map $`u : S \to N` from a compact connected Hausdorff Riemann surface into a
+Hausdorff almost complex manifold has an injective point if and only if the branch of {lean}`u` at a
+point factors holomorphically through the branch of {lean}`u` at no other point. -/
 theorem isSomewhereInjective_iff_forall_germFactorsThrough_imp_eq [CompactSpace S]
     [ConnectedSpace S] [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) :
@@ -278,11 +285,11 @@ theorem isSomewhereInjective_iff_forall_germFactorsThrough_imp_eq [CompactSpace 
   ⟨fun h _ _ hzζ ↦ ((h.germFactorsThrough_iff hu hJu).1 hzζ).symm,
     isSomewhereInjective_of_forall_germFactorsThrough_imp_eq hu hJu⟩
 
-/-- **A closed curve is somewhere injective exactly when its branch degree `d` is one.** A
-nonconstant `C²` pseudoholomorphic map `u : S → N` from a compact connected Hausdorff Riemann
+/-- *A closed curve is somewhere injective exactly when its branch degree $`d` is one.* A
+nonconstant $`C^2` pseudoholomorphic map $`u : S \to N` from a compact connected Hausdorff Riemann
 surface into a Hausdorff almost complex manifold has an injective point if and only if, for every
-point `z` outside the preimage `B = u⁻¹(u(Crit u))` of its critical values, `z` is the only point
-through whose branch the branch of `u` at `z` factors holomorphically. -/
+point $`z` outside the preimage $`B = u^{-1}(u(\operatorname{Crit} u))` of its critical values, $`z`
+is the only point through whose branch the branch of {lean}`u` at $`z` factors holomorphically. -/
 theorem isSomewhereInjective_iff_forall_ncard_setOf_germFactorsThrough_eq_one [CompactSpace S]
     [ConnectedSpace S] [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
@@ -293,11 +300,11 @@ theorem isSomewhereInjective_iff_forall_ncard_setOf_germFactorsThrough_eq_one [C
   · rw [setOf_germFactorsThrough_eq_singleton_iff.2 (h z), ncard_singleton]
   · exact eq_of_germFactorsThrough_of_forall_ncard_eq_one (hu.of_le one_le_two) hJu hne h hzζ
 
-/-- **A closed curve of branch degree one has countably many noninjective points.** Let
-`u : S → N` be a `C²` pseudoholomorphic map from a compact connected Riemann surface into a
-Hausdorff almost complex manifold such that the branch of `u` at a point factors holomorphically
-through the branch of `u` at no other point. Then the points at which `du` vanishes or which share
-their value with another point form a countable set. -/
+/-- *A closed curve of branch degree one has countably many noninjective points.* Let $`u : S \to N`
+be a $`C^2` pseudoholomorphic map from a compact connected Riemann surface into a Hausdorff almost
+complex manifold such that the branch of {lean}`u` at a point factors holomorphically through the
+branch of {lean}`u` at no other point. Then the points at which $`du` vanishes or which share their
+value with another point form a countable set. -/
 theorem countable_setOf_not_isInjectivePoint [CompactSpace S] [ConnectedSpace S] [T2Space N]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hd : ∀ z ζ, GermFactorsThrough u z u ζ → ζ = z) :
@@ -318,12 +325,13 @@ theorem countable_setOf_not_isInjectivePoint [CompactSpace S] [ConnectedSpace S]
   · exact Or.inr h0
   · exact Or.inl ⟨hz, h0⟩
 
-/-- **The injective points of a closed curve of branch degree one are dense.** Let `u : S → N` be a
-`C²` pseudoholomorphic map from a compact connected Riemann surface into a Hausdorff almost complex
-manifold such that the branch of `u` at a point factors holomorphically through the branch of `u`
-at no other point. Then the injective points of `u` are dense in `S`: the noninjective points are
-countably many (`TauCeti.countable_setOf_not_isInjectivePoint`), and no nonempty open subset of a
-Riemann surface is countable. -/
+/-- *The injective points of a closed curve of branch degree one are dense.* Let $`u : S \to N` be a
+$`C^2` pseudoholomorphic map from a compact connected Riemann surface into a Hausdorff almost
+complex manifold such that the branch of {lean}`u` at a point factors holomorphically through the
+branch of {lean}`u` at no other point. Then the injective points of {lean}`u` are dense in
+{lean}`S`: the noninjective points are countably many
+({name}`TauCeti.countable_setOf_not_isInjectivePoint`), and no nonempty open subset of a Riemann
+surface is countable. -/
 theorem dense_setOf_isInjectivePoint [CompactSpace S] [ConnectedSpace S] [T2Space N]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hd : ∀ z ζ, GermFactorsThrough u z u ζ → ζ = z) :
@@ -332,8 +340,8 @@ theorem dense_setOf_isInjectivePoint [CompactSpace S] [ConnectedSpace S] [T2Spac
     ChartedSpace.dense_compl_of_countable (H := ℂ) (fun t ht ↦ ht.dense_compl ℂ)
       (countable_setOf_not_isInjectivePoint hu hJu hd)
 
-/-- **The injective points of a somewhere injective closed curve are dense.** A somewhere
-injective `C²` pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a
+/-- *The injective points of a somewhere injective closed curve are dense.* A somewhere
+injective $`C^2` pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a
 Hausdorff almost complex manifold has a dense set of injective points. -/
 theorem IsSomewhereInjective.dense_setOf_isInjectivePoint [CompactSpace S] [ConnectedSpace S]
     [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
@@ -342,12 +350,13 @@ theorem IsSomewhereInjective.dense_setOf_isInjectivePoint [CompactSpace S] [Conn
   TauCeti.dense_setOf_isInjectivePoint hu hJu
     ((isSomewhereInjective_iff_forall_germFactorsThrough_imp_eq hu hJu).1 h)
 
-/-- **A somewhere injective closed curve has injective points in every open set it meets.** Let
-`u` be a somewhere injective `C²` pseudoholomorphic map from a compact connected Hausdorff Riemann
-surface into a Hausdorff almost complex manifold, and let `U` be an open subset of the target
-containing some point of the image of `u`. Then `u` has an injective point `z` with `u z ∈ U`.
+/-- *A somewhere injective closed curve has injective points in every open set it meets.* Let
+{lean}`u` be a somewhere injective $`C^2` pseudoholomorphic map from a compact connected Hausdorff
+Riemann surface into a Hausdorff almost complex manifold, and let {lean}`U` be an open subset of the
+target containing some point of the image of {lean}`u`. Then {lean}`u` has an injective point $`z`
+with $`u z \in U`.
 
-For `U` the complement of a closed region on which the almost complex structure is held fixed,
+For {lean}`U` the complement of a closed region on which the almost complex structure is held fixed,
 this is the allowed injective point of the spatially relative transversality theorem: a curve
 leaving the fixed region has an injective point outside it. -/
 theorem IsSomewhereInjective.exists_isInjectivePoint_apply_mem [CompactSpace S]
@@ -359,10 +368,10 @@ theorem IsSomewhereInjective.exists_isInjectivePoint_apply_mem [CompactSpace S]
     (hU.preimage hu.continuous) ⟨z₀, hz₀⟩
   exact ⟨z, hz, hzU⟩
 
-/-- **A sphere of branch degree one is simple.** A `C²` pseudoholomorphic map `u` of the Riemann
-sphere into a Hausdorff almost complex manifold, such that the branch of `u` at a point
-factors holomorphically through the branch of `u` at no other point, factors through no holomorphic
-map of the sphere to itself of degree greater than one. -/
+/-- *A sphere of branch degree one is simple.* A $`C^2` pseudoholomorphic map {lean}`u` of the
+Riemann sphere into a Hausdorff almost complex manifold, such that the branch of {lean}`u` at a
+point factors holomorphically through the branch of {lean}`u` at no other point, factors through no
+holomorphic map of the sphere to itself of degree greater than one. -/
 theorem isSimpleSphere_of_forall_germFactorsThrough_imp_eq [T2Space N] {u : OnePoint ℂ → N}
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ (OnePoint ℂ)) J u)
@@ -370,10 +379,11 @@ theorem isSimpleSphere_of_forall_germFactorsThrough_imp_eq [T2Space N] {u : OneP
   (isSomewhereInjective_of_forall_germFactorsThrough_imp_eq hu hJu hd).isSimpleSphere
     (hu.of_le one_le_two)
 
-/-- **Coincident branches of a multiple cover lie over one point.** Let `u` be a `C²`
+/-- *Coincident branches of a multiple cover lie over one point.* Let {lean}`u` be a $`C^2`
 pseudoholomorphic, somewhere injective curve on a compact connected Hausdorff Riemann surface and
-`π` a map to it, holomorphic near `z` and `z'` and unramified there. Then the branch of `u ∘ π` at
-`z'` factors holomorphically through its branch at `z` exactly when `π z' = π z`. -/
+{lean}`π` a map to it, holomorphic near {lean}`z` and {lean}`z'` and unramified there. Then the
+branch of $`u \circ \pi` at {lean}`z'` factors holomorphically through its branch at {lean}`z`
+exactly when {lean}`π z' = π z`. -/
 theorem IsSomewhereInjective.germFactorsThrough_comp_iff [CompactSpace S] [ConnectedSpace S]
     [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -387,11 +397,11 @@ theorem IsSomewhereInjective.germFactorsThrough_comp_iff [CompactSpace S] [Conne
     (hi.germFactorsThrough_iff hu hJu)
 
 omit [IsManifold 𝓘(ℂ) ∞ S] in
-/-- **Uniqueness of the simple curve underlying a closed pseudoholomorphic curve.** Let `S` be a
-compact Riemann surface, `π₁ : S → S₁` and `π₂ : S → S₂` finite holomorphic maps onto compact
-connected Riemann surfaces, and `v₁ : S₁ → N`, `v₂ : S₂ → N` somewhere injective `C²`
-pseudoholomorphic curves with `v₁ ∘ π₁ = v₂ ∘ π₂`. Then there is exactly one biholomorphism
-`a : S₁ → S₂` with `a ∘ π₁ = π₂` and `v₂ ∘ a = v₁`. -/
+/-- *Uniqueness of the simple curve underlying a closed pseudoholomorphic curve.* Let {lean}`S` be a
+compact Riemann surface, $`\pi_1 : S \to S_1` and $`\pi_2 : S \to S_2` finite holomorphic maps onto
+compact connected Riemann surfaces, and $`v_1 : S_1 \to N`, $`v_2 : S_2 \to N` somewhere injective
+$`C^2` pseudoholomorphic curves with $`v_1 \circ \pi_1 = v_2 \circ \pi_2`. Then there is exactly one
+biholomorphism $`a : S_1 \to S_2` with $`a \circ \pi_1 = \pi_2` and $`v_2 \circ a = v_1`. -/
 theorem existsUnique_biholomorph_of_isSomewhereInjective [CompactSpace S] [T2Space N]
     {S₁ S₂ : Type*} [TopologicalSpace S₁]
     [ChartedSpace ℂ S₁] [IsManifold 𝓘(ℂ) ∞ S₁] [ConnectedSpace S₁] [T2Space S₁]

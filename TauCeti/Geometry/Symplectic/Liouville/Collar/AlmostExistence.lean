@@ -11,62 +11,70 @@ public import TauCeti.Geometry.Symplectic.Liouville.ClosedCharacteristic
 import TauCeti.Geometry.Contact.Pullback
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reeb.ClosedCharacteristic
 import TauCeti.Geometry.Symplectic.Liouville.ContactType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From almost existence to a closed Reeb orbit on a hypersurface of contact type
 
-Let `σ` be a nondegenerate two-form on `M` and `ι : S → M` a hypersurface, with a vector field `Z`
-which near the hypersurface is the Liouville field of a primitive `α` of `σ`: `dα = σ` and
-`ι_Z σ = α` on an open set `U`, so that `L_Z σ = σ` there
-(`TauCeti.mlieDerivForm_apply_eq_self_of_isOpen`). Nothing is assumed of `Z` away
-from `U`, and its maximal flow `φ` need not be complete. Suppose that for some `ε > 0` the flow
-sweeps out the levels of a function `F` near `0`: `φₜ(ι s)` is defined and lies in `U` with
-`F(φₜ(ι s)) = t` for `|t| < ε`, and every point with `|F| < ε` is of this form. In other words,
-the levels `F⁻¹(t)`, `|t| < ε`, are the hypersurfaces `φₜ(Σ)` swept out of `Σ = ι(S)` by the
-Liouville flow, and near `Σ` the function `F` is the time coordinate of the Liouville collar
-`(t, s) ↦ φₜ(ι s)` of `Σ`.
+Let $`\sigma` be a nondegenerate two-form on $`M` and $`\iota : S \to M` a hypersurface, with a
+vector field $`Z` which near the hypersurface is the Liouville field of a primitive $`\alpha` of
+$`\sigma`: $`d\alpha = \sigma` and $`\iota_Z \sigma = \alpha` on an open set $`U`, so that
+$`L_Z \sigma = \sigma` there ({name}`TauCeti.mlieDerivForm_apply_eq_self_of_isOpen`). Nothing is
+assumed of $`Z` away from $`U`, and its maximal flow $`\varphi` need not be complete. Suppose that
+for some $`\varepsilon > 0` the flow sweeps out the levels of a function $`F` near $`0`:
+$`\varphi_t(\iota s)` is defined and lies in $`U` with $`F(\varphi_t(\iota s)) = t` for
+$`|t| < \varepsilon`, and every point with $`|F| < \varepsilon` is of this form. In other words, the
+levels $`F^{-1}(t)`, $`|t| < \varepsilon`, are the hypersurfaces $`\varphi_t(\Sigma)` swept out of
+$`\Sigma = \iota(S)` by the Liouville flow, and near $`\Sigma` the function $`F` is the time
+coordinate of the Liouville collar $`(t, s) \mapsto \varphi_t(\iota s)` of $`\Sigma`.
 
-**The contact-type step** of Hofer and Zehnder turns almost existence into existence on `Σ`: if
-the level `F⁻¹(0) = Σ` has the contractible almost existence property in `M`, then it carries a
-closed characteristic contractible in `M`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_apply_flowOf_eq`).
-Indeed the flow translates `F` across the band `|F| < ε`, and on this band `φₜ^* σ = eᵗ σ`, so
-`φₜ` carries the characteristic foliation of `F⁻¹(t')` onto that of `F⁻¹(t' + t)`; a closed
-characteristic on a nearby level, contractible in `M`, is flowed back to `Σ` along a homotopy
-(`TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_mlieDerivForm_eq`).
+*The contact-type step* of Hofer and Zehnder turns almost existence into existence on $`\Sigma`: if
+the level $`F^{-1}(0) = \Sigma` has the contractible almost existence property in $`M`, then it
+carries a closed characteristic contractible in $`M`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_apply_flowOf_eq`).
+Indeed the flow translates $`F` across the band $`|F| < \varepsilon`, and on this band
+$`\varphi_t^* \sigma = e^t \sigma`, so $`\varphi_t` carries the characteristic foliation of
+$`F^{-1}(t')` onto that of $`F^{-1}(t' + t)`; a closed characteristic on a nearby level,
+contractible in $`M`, is flowed back to $`\Sigma` along a homotopy
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_mlieDerivForm_eq`).
 Only the Liouville identity on the band enters, not a global or complete Liouville field.
 
-When `ι` is an injective immersion of a compact manifold of one dimension less, the field `Z` is
-transverse to `Σ`, since `dF(Z) = 1` along it while `F` vanishes on `Σ`. So `ι^* α` is a contact
-form and its Reeb vector field spans the characteristic line field of `Σ`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_isMIntegralCurve_reebVectorField_comp_eq`). The
-closed characteristic is therefore a closed Reeb orbit of `ι^* α` whose loop `ι ∘ γ`, run at
-another speed, is contractible in `M`
-(`exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic` and
-`exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence`, both in
-`TauCeti.SmoothTwoForm.IsNondegenerate`). The transversality of `Z` and the regularity of the level
-come from the flow alone (`TauCeti.range_mfderiv_eq_ker_and_mvfderiv_apply_eq_one`).
+When $`\iota` is an injective immersion of a compact manifold of one dimension less, the field $`Z`
+is transverse to $`\Sigma`, since $`\operatorname{dF}(Z) = 1` along it while $`F` vanishes on
+$`\Sigma`. So $`\iota^* \alpha` is a contact form and its Reeb vector field spans the characteristic
+line field of $`\Sigma`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_isMIntegralCurve_reebVectorField_comp_eq`). The
+closed characteristic is therefore a closed Reeb orbit of $`\iota^* \alpha` whose loop
+$`\iota \circ \gamma`, run at another speed, is contractible in $`M`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic)}`exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence)}`exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence`,
+both in {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The transversality of $`Z` and the
+regularity of the level come from the flow alone
+({name}`TauCeti.range_mfderiv_eq_ker_and_mvfderiv_apply_eq_one`).
 
 This is how almost existence for the hypersurfaces near a hypersurface of contact type in a
-cotangent bundle gives a contractible closed Reeb orbit on the hypersurface itself, in the
-remark of Barraud, Damian, Humilière and Oancea before their Corollary E. It reaches only the
-contact form `ι^* α` of the given Liouville field; other contact forms with the same kernel are
-reached through Liouville graphs
-(`TauCeti.IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_kerDistribution_eq`).
+cotangent bundle gives a contractible closed Reeb orbit on the hypersurface itself, in the remark of
+Barraud, Damian, Humilière and Oancea before their Corollary E. It reaches only the contact form
+$`\iota^* \alpha` of the given Liouville field; other contact forms with the same kernel are reached
+through Liouville graphs
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Graph.ContactForm")}`TauCeti.IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_kerDistribution_eq`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_apply_flowOf_eq`:
-  almost existence gives a contractible closed characteristic on a hypersurface whose
-  neighbouring levels are swept out of it by a field that is Liouville there.
-* `exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence` in
-  `TauCeti.SmoothTwoForm.IsNondegenerate`: on a compact hypersurface with a Liouville field
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_apply_flowOf_eq`:
+  almost existence gives a contractible closed characteristic on a hypersurface whose neighbouring
+  levels are swept out of it by a field that is Liouville there.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence)}`exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence`
+  in {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: on a compact hypersurface with a Liouville field
   defined near it, almost existence gives a closed Reeb orbit of the restricted primitive,
   contractible in the ambient manifold.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Section 4.2 (existence of closed characteristics on hypersurfaces of contact type from the
   almost existence theorem).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
@@ -90,12 +98,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 namespace IsNondegenerate
 
-/-- **The contact-type step.** Let `σ` be a nondegenerate two-form and `Z` a `C¹` vector field, not
-necessarily complete, with maximal flow `φ`. Suppose that for some `ε > 0` the flow sweeps out the
-levels of `F` near `0` from `ι`: for `|t| < ε`, `φₜ(ι s)` is defined, `F(φₜ(ι s)) = t` and
-`L_Z σ = σ` there, and every point with `|F| < ε` is of this form. Let `F` be differentiable on
-this band. If the level `F⁻¹(0)`, the image of `ι`, has the contractible almost existence property
-in `M`, then it carries a closed characteristic contractible in `M`. -/
+/-- *The contact-type step.* Let {lean}`σ` be a nondegenerate two-form and {lean}`Z` a $`C^1` vector
+field, not necessarily complete, with maximal flow $`\varphi`. Suppose that for some
+$`\varepsilon > 0` the flow sweeps out the levels of {lean}`F` near $`0` from {lean}`ι`: for
+$`|t| < \varepsilon`, $`\varphi_t(\iota s)` is defined, $`F(\varphi_t(\iota s)) = t` and
+$`L_Z \sigma = \sigma` there, and every point with $`|F| < \varepsilon` is of this form. Let
+{lean}`F` be differentiable on this band. If the level $`F^{-1}(0)`, the image of {lean}`ι`, has the
+contractible almost existence property in {lean}`M`, then it carries a closed characteristic
+contractible in {lean}`M`. -/
 theorem hasContractibleClosedCharacteristic_of_apply_flowOf_eq (hσ : σ.IsNondegenerate)
     (hZ : ContMDiff I I.tangent 1 (T% Z)) (hε : 0 < ε)
     (hZσ : ∀ s, ∀ t ∈ Ioo (-ε) ε,
@@ -119,16 +129,18 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace S] [ChartedSpace H' S] [IsManifold J ∞ S]
   [BoundarylessManifold J S] [CompactSpace S]
 
-/-- **The contact-type step, with a closed Reeb orbit.** Let `σ` be a nondegenerate two-form, and
-`ι : S → M` a smooth injective immersion of a compact manifold of one dimension less. Let `Z` be a
-`C¹` vector field which on an open set `U` is the Liouville field of a primitive `α` of `σ`:
-`dα = σ` and `ι_Z σ = α` on `U`. Suppose that for some `ε > 0` the maximal flow `φ` of `Z` sweeps
-out the levels of a `C²` function `F` near `0` from `ι` inside `U`: for `|t| < ε`, `φₜ(ι s)` is
-defined, lies in `U` and has `F(φₜ(ι s)) = t`, and every point with `|F| < ε` is of this form.
+/-- *The contact-type step, with a closed Reeb orbit.* Let {lean}`σ` be a nondegenerate two-form,
+and $`\iota : S \to M` a smooth injective immersion of a compact manifold of one dimension less. Let
+{lean}`Z` be a $`C^1` vector field which on an open set {lean}`U` is the Liouville field of a
+primitive {lean}`α` of {lean}`σ`: $`d\alpha = \sigma` and $`\iota_Z \sigma = \alpha` on {lean}`U`.
+Suppose that for some $`\varepsilon > 0` the maximal flow $`\varphi` of {lean}`Z` sweeps out the
+levels of a $`C^2` function {lean}`F` near $`0` from {lean}`ι` inside {lean}`U`: for
+$`|t| < \varepsilon`, $`\varphi_t(\iota s)` is defined, lies in {lean}`U` and has
+$`F(\varphi_t(\iota s)) = t`, and every point with $`|F| < \varepsilon` is of this form.
 
-If the level `F⁻¹(0)`, the image of `ι`, has the contractible almost existence property in `M`,
-then the contact form `ι^* α` has a closed Reeb orbit `γ` whose loop `ι ∘ γ` on the hypersurface,
-run at another speed, is contractible in `M`. -/
+If the level $`F^{-1}(0)`, the image of {lean}`ι`, has the contractible almost existence property in
+{lean}`M`, then the contact form $`\iota^* \alpha` has a closed Reeb orbit $`\gamma` whose loop
+$`\iota \circ \gamma` on the hypersurface, run at another speed, is contractible in {lean}`M`. -/
 theorem exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence
     (hσ : σ.IsNondegenerate) {α : SmoothForm I M ℝ 1} (hZ : ContMDiff I I.tangent 1 (T% Z))
     (hι : ContMDiff J I ∞ ι) (hιi : Injective ι) (hιs : ∀ s, Injective (mfderiv J I ι s))

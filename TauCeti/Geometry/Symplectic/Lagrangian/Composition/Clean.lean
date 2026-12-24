@@ -8,39 +8,43 @@ module
 public import TauCeti.Geometry.Manifold.FiberProduct.Clean
 public import TauCeti.Geometry.Symplectic.Lagrangian.Composition.Basic
 public import TauCeti.Geometry.Symplectic.Lagrangian.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clean composition through a smooth excess quotient
 
-Let `f : L₁ → M₁ × M₂` and `g : L₂ → M₂ × M₃` be smooth Lagrangian correspondences.
-A parametrization `C` of a clean matching manifold, with projections `a : C → L₁` and
-`b : C → L₂`, maps onto all tangent pairs whose middle differentials match. The endpoint map is
-`c ↦ ((f (a c)).1, (g (b c)).2)`. Its excess tangent vectors are exactly those whose two
-outer differentials vanish.
+Let $`f : L_1 \to M_1 \times M_2` and $`g : L_2 \to M_2 \times M_3` be smooth Lagrangian
+correspondences. A parametrization $`C` of a clean matching manifold, with projections
+$`a : C \to L_1` and $`b : C \to L_2`, maps onto all tangent pairs whose middle differentials match.
+The endpoint map is $`c \mapsto ((f(a(c)))_1, (g(b(c)))_2)`. Its excess tangent vectors are exactly
+those whose two outer differentials vanish.
 
-Suppose this endpoint map factors through a surjective smooth submersion `q : C → Q` onto a
-boundaryless manifold, with `ker dq` equal to those excess directions. These are the data of a
-clean composite `TauCeti.IsCleanComposite`, for which the descended endpoint map `j` is smooth and
-immersive. It is a Lagrangian map (`TauCeti.IsCleanComposite.isLagrangianMap`), also when it is
-not embedded, and if it is a topological embedding, it is a Lagrangian embedding
-(`TauCeti.IsCleanComposite.isLagrangianEmbedding`). The result does not assume transversality,
-zero excess, or smoothness of the descended map. It does require a smooth quotient with the stated
-tangent property; a clean intersection alone does not make the global leaf space a manifold or its
-image embedded.
+Suppose this endpoint map factors through a surjective smooth submersion $`q : C \to Q` onto a
+boundaryless manifold, with $`\ker dq` equal to those excess directions. These are the data of a
+clean composite {name}`TauCeti.IsCleanComposite`, for which the descended endpoint map $`j` is
+smooth and immersive. It is a Lagrangian map ({forward}`TauCeti.IsCleanComposite.isLagrangianMap`),
+also when it is not embedded, and if it is a topological embedding, it is a Lagrangian embedding
+({forward}`TauCeti.IsCleanComposite.isLagrangianEmbedding`). The result does not assume
+transversality, zero excess, or smoothness of the descended map. It does require a smooth quotient
+with the stated tangent property; a clean intersection alone does not make the global leaf space a
+manifold or its image embedded.
 
-The matching tangent-space condition is the one in `IsLagrangianMap.relComp`. Descent uses
-local sections of the quotient submersion, rather than a choice of global section.
+The matching tangent-space condition is the one in
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.relComp)}`IsLagrangianMap.relComp`.
+Descent uses local sections of the quotient submersion, rather than a choice of global section.
 
-For three Lagrangian correspondences `f`, `g` and `k`, the intermediate clean composites of the
+For three Lagrangian correspondences $`f`, $`g` and $`k`, the intermediate clean composites of the
 two groupings are therefore Lagrangian maps, so when both final composites are topological
-embeddings they are Lagrangian correspondences `M₁ ⇝ M₄`, and the associativity theorem
-`TauCeti.IsCleanComposite.exists_diffeomorph_assoc` identifies them up to a diffeomorphism of
-their sources.
+embeddings they are Lagrangian correspondences $`M_1 \rightsquigarrow M_4`, and the associativity
+theorem {name}`TauCeti.IsCleanComposite.exists_diffeomorph_assoc` identifies them up to a
+diffeomorphism of their sources.
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public section
@@ -78,9 +82,9 @@ variable {EL₁ HL₁ L₁ EL₂ HL₂ L₂ EC HC C EQ HQ Q : Type*}
   {q : C → Q} {j : Q → M₁ × M₃}
 
 omit [I₁.Boundaryless] [I₃.Boundaryless] [KQ.Boundaryless] [IsManifold KQ ∞ Q] in
-/-- **Clean composites of Lagrangian correspondences are Lagrangian.** The clean composite of two
-smooth Lagrangian correspondences is a Lagrangian map for `pr₁*σ₁ - pr₂*σ₃`, also when it is not
-a topological embedding. -/
+/-- *Clean composites of Lagrangian correspondences are Lagrangian.* The clean composite of two
+smooth Lagrangian correspondences is a Lagrangian map for $`pr_1\cdot\sigma_1 - pr_2\cdot\sigma_3`,
+also when it is not a topological embedding. -/
 theorem _root_.TauCeti.IsCleanComposite.isLagrangianMap
     (h : IsCleanComposite I₁ I₂ I₃ K₁ K₂ KC KQ f g a b q j)
     (hfL : (hσ₁.twistedProd hσ₂).IsLagrangianMap K₁ f)
@@ -94,10 +98,10 @@ theorem _root_.TauCeti.IsCleanComposite.isLagrangianMap
     (hg.mdifferentiable (by simp)) (h.contMDiff_left.mdifferentiable (by simp))
     (h.contMDiff_right.mdifferentiable (by simp)) h.snd_eq_fst h.exists_mfderiv_eq
 
-/-- **Clean composition with a smooth excess quotient.** A clean composite of two smooth
-Lagrangian correspondences which is a topological embedding is a Lagrangian embedding, a
-Lagrangian correspondence `M₁ ⇝ M₃`. In particular, smoothness and the immersion property of the
-descended endpoint map are conclusions.
+/-- *Clean composition with a smooth excess quotient.* A clean composite of two smooth Lagrangian
+correspondences which is a topological embedding is a Lagrangian embedding, a Lagrangian
+correspondence $`M_1 \rightsquigarrow M_3`. In particular, smoothness and the immersion property of
+the descended endpoint map are conclusions.
 
 The excess condition is stated in the original correspondence coordinates. It allows nonzero
 excess and does not assert existence of a smooth global quotient from cleanliness alone. -/

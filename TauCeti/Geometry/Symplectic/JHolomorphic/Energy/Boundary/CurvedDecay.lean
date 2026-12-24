@@ -16,50 +16,58 @@ import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Radial
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.Topology.MetricSpace.Annulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power decay of energy at a boundary puncture with curved boundary
 
-Let `x₀` be a point of the real axis and let `u` solve `∂ₜu = J(u) ∂ₛu` on the punctured closed
-half-disc `{0 ≤ im z} ∩ B_R(x₀) \ {x₀}`, with derivatives taken within the closed upper
-half-plane, mapping the real axis into a set `L ⊆ V`. In the flat model of
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Boundary.Decay`, `L` is a subspace on which a
-constant symplectic form vanishes. Here `L` is arbitrary, for instance a curved totally real
-submanifold, and the symplectic form is replaced by the exterior derivative of a primitive `β`
-adapted to `L`: a one-form, `C¹` on an open set `U` containing the image of `u`, such that
+Let $`x_0` be a point of the real axis and let $`u` solve $`\partial_t u = J(u)\, \partial_s u` on
+the punctured closed half-disc $`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}`,
+with derivatives taken within the closed upper half-plane, mapping the real axis into a set
+$`L \subseteq V`. In the flat model of
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Boundary.Decay`, $`L` is a
+subspace on which a constant symplectic form vanishes. Here $`L` is arbitrary, for instance a curved
+totally real submanifold, and the symplectic form is replaced by the exterior derivative of a
+primitive $`\beta` adapted to $`L`: a one-form, $`C^1` on an open set $`U` containing the image of
+$`u`, such that
 
-* `β` is small near `L`: `‖β_q‖ ≤ C dist(q, L)` on `U`, so in particular `β` vanishes on `L ∩ U`;
-* `dβ` uniformly tames `J` along `u`: `c ‖v‖² ≤ dβ_{u z}(v, J(u z) v)`.
+* $`\beta` is small near $`L`: $`\|\beta_q\| \le C \operatorname{dist}(q, L)` on $`U`, so in
+  particular $`\beta` vanishes on $`L \cap U`;
+* $`d\beta` uniformly tames $`J` along $`u`: $`c \|v\|^2 \le d\beta_{u(z)}(v, J(u(z)) v)`.
 
-For a compact totally real submanifold `L` orthogonal to its image under `J`, the tube primitive
-of `L` has these properties on a thickening of `L`
-(`TauCeti.exists_tubePrimitive_comp_nearestPoint`). Write
-`E(r) = ∫_{{0 ≤ im z} ∩ B_r(x₀)} ‖∂ₛu‖²` for the energy of the half-disc of radius `r`, measured in
-any norm on `V`, and suppose that it is finite.
+For a compact totally real submanifold $`L` orthogonal to its image under $`J`, the tube primitive
+of $`L` has these properties on a thickening of $`L`
+({name}`TauCeti.exists_tubePrimitive_comp_nearestPoint`). Write
+$`E(r) = \int_{\{0 \le \operatorname{im} z\} \cap B_r(x_0)} \|\partial_s u\|^2` for the energy of
+the half-disc of radius $`r`, measured in any norm on $`V`, and suppose that it is finite.
 
-* **The action of an arc starting on `L`.** An arc `γ` on `[a, b]` starting in `L` stays within its
-  length `ℓ` of `L`, so its action `∫ β_γ(γ')` is at most `C ℓ² ≤ C (b - a) ∫ ‖γ'‖²`
-  (`TauCeti.abs_integral_apply_le_mul_integral_norm_sq_of_infDist`). This replaces the
+* *The action of an arc starting on $`L`.* An arc $`\gamma` on $`[a, b]` starting in $`L` stays
+  within its length $`\mathcal{l}` of $`L`, so its action $`\int \beta_\gamma(\gamma')` is at most
+  $`C \ell^2 \le C (b - a) \int \|\gamma'\|^2`
+  ({forward}`TauCeti.abs_integral_apply_le_mul_integral_norm_sq_of_infDist`). This replaces the
   isoperimetric inequality of the flat model.
-* **Boundary control.** By Green's formula for `u^*β`
-  (`TauCeti.integral_extDeriv_pullback_upperHalfAnnulus`), the taming bound and the vanishing of
-  `β` on `L`, which kills the diameter terms, the energy of a half-annulus is controlled by the
-  densities of its two boundary half-circles
-  (`TauCeti.mul_integral_norm_fderivWithin_one_sq_upperHalfAnnulus_le_of_infDist`), and the
+* *Boundary control.* By Green's formula for $`u^*\beta`
+  ({name}`TauCeti.integral_extDeriv_pullback_upperHalfAnnulus`), the taming bound and the vanishing
+  of $`\beta` on $`L`, which kills the diameter terms, the energy of a half-annulus is controlled by
+  the densities of its two boundary half-circles
+  ({forward}`TauCeti.mul_integral_norm_fderivWithin_one_sq_upperHalfAnnulus_le_of_infDist`), and the
   energy of a punctured half-disc by that of its outer half-circle alone:
-  `c E(r) ≤ π C (1 + M)² r (r ∫₀^π ‖∂ₛu(x₀ + r e^{iθ})‖² dθ)`
-  (`TauCeti.mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_infDist`), with `M` a bound
-  for `‖J(u)‖`. The inner boundary term disappears in the limit because `E` is finite.
-* **The Euler inequality.** Hence `c E(r) ≤ π C (1 + M)² r E'(r)`
-  (`TauCeti.mul_integral_norm_fderivWithin_one_sq_inter_ball_le_mul_deriv_of_infDist`).
-* **Power decay.** So `E(r) ≤ E(b) (r / b)^μ` for `0 < r ≤ b < R`, with
-  `μ = c / (π C (1 + M)²)`
-  (`TauCeti.integral_norm_fderivWithin_one_sq_inter_ball_le_rpow_of_infDist`).
-* **Totally real boundary.** For a compact `C³` embedded submanifold `L` of a finite-dimensional
-  inner product space, totally real for `J` and orthogonal to its image, there are a thickening of
-  `L` and a constant `κ > 0` such that every finite-energy solution with boundary on `L` whose
-  punctured half-disc maps into the thickening satisfies `E(r) ≤ E(b) (r / b)^(κ / (1 + M)²)`
-  (`TauCeti.exists_forall_integral_norm_fderivWithin_one_sq_inter_ball_le_rpow`).
+  $`c E(r) \le \pi C (1 + M)^2 r \left(r \int_0^\pi \|\partial_s u(x_0 + r e^{i\theta})\|^2 \, d\theta\right)`
+  ({forward}`TauCeti.mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_infDist`), with $`M` a
+  bound for $`\|J(u)\|`. The inner boundary term disappears in the limit because $`E` is finite.
+* *The Euler inequality.* Hence $`c E(r) \le \pi C (1 + M)^2 r E'(r)`
+  ({forward}`TauCeti.mul_integral_norm_fderivWithin_one_sq_inter_ball_le_mul_deriv_of_infDist`).
+* *Power decay.* So $`E(r) \le E(b) (r / b)^{\mu}` for $`0 < r \le b < R`, with
+  $`\mu = c / (\pi C (1 + M)^2)`
+  ({forward}`TauCeti.integral_norm_fderivWithin_one_sq_inter_ball_le_rpow_of_infDist`).
+* *Totally real boundary.* For a compact $`C^3` embedded submanifold $`L` of a finite-dimensional
+  inner product space, totally real for $`J` and orthogonal to its image, there are a thickening of
+  $`L` and a constant $`\kappa > 0` such that every finite-energy solution with boundary on $`L`
+  whose punctured half-disc maps into the thickening satisfies
+  $`E(r) \le E(b) (r / b)^{\kappa / (1 + M)^2}`
+  ({forward}`TauCeti.exists_forall_integral_norm_fderivWithin_one_sq_inter_ball_le_rpow`).
 
 These are the energy-decay steps of the removal of boundary punctures of finite-energy holomorphic
 curves with boundary on a curved totally real submanifold. That the half-disc maps into the
@@ -68,8 +76,8 @@ by the shrinking of the boundary half-circles about the puncture.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.5 (removal of singularities at boundary
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.5 (removal of singularities at boundary
   punctures with totally real boundary conditions, and the primitive on a tube around the
   boundary).
 -/
@@ -83,10 +91,10 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The action of an arc starting on `L`.** Let `β` be a one-form bounded by `C ≥ 0` times the
-distance to a set `L` along an arc `γ` on `[a, b]` with continuous derivative `γ'`, starting in
-`L`. Then the action `∫ β_γ(γ')` of the arc is at most `C (b - a)` times its energy
-`∫ ‖γ'‖²`. -/
+/-- *The action of an arc starting on {lean}`L`.* Let {lean}`β` be a one-form bounded by $`C \ge 0`
+times the distance to a set {lean}`L` along an arc {lean}`γ` on $`[a, b]` with continuous derivative
+{lean}`γ'`, starting in {lean}`L`. Then the action $`\int \beta_\gamma(\gamma')` of the arc is at
+most $`C(b - a)` times its energy $`\int \|\gamma'\|^2`. -/
 theorem abs_integral_apply_le_mul_integral_norm_sq_of_infDist
     {β : V → V [⋀^Fin 1]→L[ℝ] ℝ} {L : Set V} {C : ℝ} (hC : 0 ≤ C) {γ γ' : ℝ → V} {a b : ℝ}
     (hab : a ≤ b) (hγc : ContinuousOn γ (Icc a b)) (hγ : ∀ t ∈ Ioo a b, HasDerivAt γ (γ' t) t)
@@ -130,10 +138,11 @@ theorem abs_integral_apply_le_mul_integral_norm_sq_of_infDist
     _ ≤ C * ((b - a) * ∫ t in a..b, ‖γ' t‖ ^ 2) := mul_le_mul_of_nonneg_left hCS hC
     _ = _ := by ring
 
-/-- The action of a boundary half-circle `θ ↦ u (x₀ + r e^{iθ})`, `0 ≤ θ ≤ π`, of a map that is
-`C¹` up to the real axis, with derivatives within the closed upper half-plane, and sends the real
-axis into `L`, is at most `π C` times the energy of the half-circle, for a one-form `β` bounded by
-`C` times the distance to `L` along it. -/
+/-- The action of a boundary half-circle $`\theta \mapsto u(x_0 + r e^{i\theta})`,
+$`0 \le \theta \le \pi`, of a map that is $`C^1` up to the real axis, with derivatives within the
+closed upper half-plane, and sends the real axis into {lean}`L`, is at most $`\pi C` times the
+energy of the half-circle, for a one-form {lean}`β` bounded by {lean}`C` times the distance to
+{lean}`L` along it. -/
 private theorem abs_integral_apply_fderivWithin_circleMap_le {β : V → V [⋀^Fin 1]→L[ℝ] ℝ}
     {L : Set V} {C : ℝ} (hC : 0 ≤ C) {u : ℂ → V} {x₀ : ℂ} {O : Set ℂ} (hO : IsOpen O) {r : ℝ}
     (hr : 0 ≤ r) (hx₀ : x₀.im = 0) (hrO : ∀ θ ∈ Icc 0 π, circleMap x₀ r θ ∈ O)
@@ -168,10 +177,10 @@ private theorem abs_integral_apply_fderivWithin_circleMap_le {β : V → V [⋀^
     (huL _ (hrO 0 ⟨le_rfl, Real.pi_pos.le⟩) (by simp [circleMap, hx₀])) hβ
   rwa [sub_zero] at h
 
-/-- Green's formula for `u^*β` on the closed upper half `S` of the annulus of radii `0 ≤ a ≤ b`
-about a point `x₀` of the real axis, when `u` maps the diameter into a set `L` at whose points `β`
-vanishes: the diameter terms drop out, and the integral of `u^*dβ` over `S` is the outer minus the
-inner half-circle action. -/
+/-- Green's formula for $`u^*\beta` on the closed upper half $`S` of the annulus of radii
+$`0 \le a \le b` about a point {lean}`x₀` of the real axis, when {lean}`u` maps the diameter into a
+set {lean}`L` at whose points {lean}`β` vanishes: the diameter terms drop out, and the integral of
+$`u^* d\beta` over $`S` is the outer minus the inner half-circle action. -/
 private theorem integral_extDeriv_pullback_upperHalfAnnulus_eq_sub {u : ℂ → V}
     {β : V → V [⋀^Fin 1]→L[ℝ] ℝ} {U L : Set V} {x₀ : ℂ} {O : Set ℂ} {a b : ℝ} (hU : IsOpen U)
     (hβ : ContDiffOn ℝ 1 β U) (hβ₀ : ∀ q ∈ U, q ∈ L → β q = 0) (ha : 0 ≤ a) (hab : a ≤ b)
@@ -206,15 +215,17 @@ private theorem integral_extDeriv_pullback_upperHalfAnnulus_eq_sub {u : ℂ → 
       simpa only [ofReal_neg, ofReal_one, neg_one_mul, ← sub_eq_add_neg] using
         hdiam (-1) (by simp), add_zero, add_zero] at hgreen
 
-/-- **Boundary control of the energy of an upper half-annulus.** Let `u` solve
-`∂ₜu = J(u) ∂ₛu` on the closed upper half `S` of the annulus of radii `0 ≤ a ≤ b` about a point
-`x₀` of the real axis, with derivatives taken within the closed upper half-plane. Suppose that
-`u` is `C²` on `{z | 0 ≤ z.im} ∩ O` for an open set `O` containing `S`, maps the points of `O` on
-the real axis into a set `L` and maps `S` into an open set `U`. Let `β` be a one-form, `C¹` on `U`,
-bounded by `C ≥ 0` times the distance to `L` there, whose exterior derivative tames `J` along `u`
-with constant `c`, and suppose `‖J(u)‖ ≤ M` on `S`. Then `c` times the energy `∫_S ‖∂ₛu‖²` is at
-most `π C (1 + M)²` times the sum of the boundary densities
-`r (r ∫₀^π ‖∂ₛu(x₀ + r e^{iθ})‖² dθ)` of the two boundary half-circles. -/
+/-- *Boundary control of the energy of an upper half-annulus.* Let {lean}`u` solve
+$`\partial_t u = J(u)\, \partial_s u` on the closed upper half $`S` of the annulus of radii
+$`0 \le a \le b` about a point {lean}`x₀` of the real axis, with derivatives taken within the closed
+upper half-plane. Suppose that {lean}`u` is $`C^2` on {lean}`{z | 0 ≤ z.im} ∩ O` for an open set
+{lean}`O` containing $`S`, maps the points of {lean}`O` on the real axis into a set {lean}`L` and
+maps $`S` into an open set {lean}`U`. Let {lean}`β` be a one-form, $`C^1` on {lean}`U`, bounded by
+$`C \ge 0` times the distance to {lean}`L` there, whose exterior derivative tames {lean}`J` along
+{lean}`u` with constant {lean}`c`, and suppose $`\|J(u)\| \le M` on $`S`. Then {lean}`c` times the
+energy $`\int_S \|\partial_s u\|^2` is at most $`\pi C (1 + M)^2` times the sum of the boundary
+densities $`r \left(r \int_0^\pi \|\partial_s u(x_0 + r e^{i\theta})\|^2 \, d\theta\right)` of the
+two boundary half-circles. -/
 theorem mul_integral_norm_fderivWithin_one_sq_upperHalfAnnulus_le_of_infDist {u : ℂ → V}
     {J : V → V →L[ℝ] V} {β : V → V [⋀^Fin 1]→L[ℝ] ℝ} {U L : Set V} {x₀ : ℂ} {O : Set ℂ}
     {a b c C M : ℝ} (hU : IsOpen U) (hβ : ContDiffOn ℝ 1 β U) (hC : 0 ≤ C)
@@ -280,15 +291,17 @@ theorem mul_integral_norm_fderivWithin_one_sq_upperHalfAnnulus_le_of_infDist {u 
   have h₂ := neg_le_abs _ |>.trans ha'
   nlinarith [mul_le_mul_of_nonneg_left hbd hCπ, mul_le_mul_of_nonneg_left had hCπ]
 
-/-- **Boundary control of the energy of a punctured half-disc with curved boundary.** Let `u`
-solve `∂ₜu = J(u) ∂ₛu` on the punctured closed half-disc `{0 ≤ im z} ∩ B_R(x₀) \ {x₀}` about a
-point `x₀` of the real axis, with derivatives taken within the closed upper half-plane, map the
-real axis into a set `L` and the punctured half-disc into an open set `U`, and have finite energy.
-Let `β` be a one-form, `C¹` on `U`, bounded by `C ≥ 0` times the distance to `L` there, whose
-exterior derivative tames `J` along `u` with constant `c`, and suppose `‖J(u)‖ ≤ M`. Then for
-`0 < r < R`, `c` times the energy of the half-disc of radius `r` is at most `π C (1 + M)²` times
-the boundary density `r (r ∫₀^π ‖∂ₛu(x₀ + r e^{iθ})‖² dθ)` of its half-circle. The value of `u` at
-the puncture is unrestricted. -/
+/-- *Boundary control of the energy of a punctured half-disc with curved boundary.* Let {lean}`u`
+solve $`\partial_t u = J(u)\, \partial_s u` on the punctured closed half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}` about a point {lean}`x₀` of the
+real axis, with derivatives taken within the closed upper half-plane, map the real axis into a set
+{lean}`L` and the punctured half-disc into an open set {lean}`U`, and have finite energy. Let
+{lean}`β` be a one-form, $`C^1` on {lean}`U`, bounded by $`C \ge 0` times the distance to {lean}`L`
+there, whose exterior derivative tames {lean}`J` along {lean}`u` with constant {lean}`c`, and
+suppose $`\|J(u)\| \le M`. Then for $`0 < r < R`, {lean}`c` times the energy of the half-disc of
+radius {lean}`r` is at most $`\pi C (1 + M)^2` times the boundary density
+$`r \left(r \int_0^\pi \|\partial_s u(x_0 + r e^{i\theta})\|^2 \, d\theta\right)` of its
+half-circle. The value of {lean}`u` at the puncture is unrestricted. -/
 theorem mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_infDist {u : ℂ → V}
     {J : V → V →L[ℝ] V} {β : V → V [⋀^Fin 1]→L[ℝ] ℝ} {U L : Set V} {x₀ : ℂ} {R c C M : ℝ}
     (hU : IsOpen U)
@@ -318,10 +331,10 @@ theorem mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_infDist {u : ℂ 
     (huU.mono_left hSsub) (fun z hz ↦ hCR z (hSsub hz)) (fun z hz ↦ htame z (hSsub hz))
     (fun z hz ↦ hJ z (hSsub hz)) huL
 
-/-- **The Euler inequality for the energy at a boundary puncture with curved boundary.** Under the
-hypotheses of `TauCeti.mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_infDist`, the energy
-`E(r)` of the half-disc of radius `r` about the puncture satisfies
-`c E(r) ≤ π C (1 + M)² r E'(r)` for `0 < r < R`. -/
+/-- *The Euler inequality for the energy at a boundary puncture with curved boundary.* Under the
+hypotheses of {name}`TauCeti.mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_infDist`, the
+energy $`E(r)` of the half-disc of radius {lean}`r` about the puncture satisfies
+$`c E(r) \le \pi C (1 + M)^2 r E'(r)` for $`0 < r < R`. -/
 theorem mul_integral_norm_fderivWithin_one_sq_inter_ball_le_mul_deriv_of_infDist {u : ℂ → V}
     {J : V → V →L[ℝ] V} {β : V → V [⋀^Fin 1]→L[ℝ] ℝ} {U L : Set V} {x₀ : ℂ} {R c C M : ℝ}
     (hU : IsOpen U) (hβ : ContDiffOn ℝ 1 β U) (hC : 0 ≤ C)
@@ -345,10 +358,10 @@ theorem mul_integral_norm_fderivWithin_one_sq_inter_ball_le_mul_deriv_of_infDist
   exact (mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_infDist hU hβ hC hβL hx₀ hu huU hCR
     htame hJ huL henergy hr).trans_eq (mul_assoc _ _ _).symm
 
-/-- **Power decay of the energy at a boundary puncture with curved boundary.** Under the hypotheses
-of `TauCeti.mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_infDist`, the energy `E(r)` of
-the half-disc of radius `r` about the puncture satisfies
-`E(r) ≤ E(b) (r / b)^(c / (π C (1 + M)²))` for `0 < r ≤ b < R`. -/
+/-- *Power decay of the energy at a boundary puncture with curved boundary.* Under the hypotheses of
+{name}`TauCeti.mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_infDist`, the energy $`E(r)`
+of the half-disc of radius {lean}`r` about the puncture satisfies
+$`E(r) \le E(b) (r / b)^{c / (\pi C (1 + M)^2)}` for $`0 < r \le b < R`. -/
 theorem integral_norm_fderivWithin_one_sq_inter_ball_le_rpow_of_infDist {u : ℂ → V}
     {J : V → V →L[ℝ] V} {β : V → V [⋀^Fin 1]→L[ℝ] ℝ} {U L : Set V} {x₀ : ℂ} {R c C M : ℝ}
     (hU : IsOpen U)
@@ -379,17 +392,18 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {H : Type*} [TopologicalSpace H] {IX : ModelWithCorners ℝ E H} [IX.Boundaryless]
   {X : Type*} [TopologicalSpace X] [ChartedSpace H X] {f : X → V} {J : V → V →L[ℝ] V}
 
-/-- **Power decay of the energy at a boundary puncture on a compact totally real submanifold.**
-Let `f : X → V` be a compact `C³` embedded submanifold of a finite-dimensional inner product space,
-and let `J` be a `C¹` field of endomorphisms near it which at each point `f x` is a complex
-structure exchanging the tangent space and the normal space of the submanifold: the submanifold is
-totally real for `J` and orthogonal to its image. Then there are a thickening of the image and a
-constant `κ > 0` with the following property. Let `u` solve `∂ₜu = J(u) ∂ₛu` on the punctured
-closed half-disc `{0 ≤ im z} ∩ B_R(x₀) \ {x₀}` about a point `x₀` of the real axis, with derivatives
-taken within the closed upper half-plane, map the real axis into the submanifold and the punctured
-half-disc into the thickening, satisfy `‖J(u)‖ ≤ M` and have finite energy. Then the energy `E(r)`
-of the half-disc of radius `r` satisfies `E(r) ≤ E(b) (r / b)^(κ / (1 + M)²)` for
-`0 < r ≤ b < R`. -/
+/-- *Power decay of the energy at a boundary puncture on a compact totally real submanifold.* Let
+$`f : X \to V` be a compact $`C^3` embedded submanifold of a finite-dimensional inner product space,
+and let {lean}`J` be a $`C^1` field of endomorphisms near it which at each point $`f(x)` is a
+complex structure exchanging the tangent space and the normal space of the submanifold: the
+submanifold is totally real for {lean}`J` and orthogonal to its image. Then there are a thickening
+of the image and a constant $`\kappa > 0` with the following property. Let $`u` solve
+$`\partial_t u = J(u)\, \partial_s u` on the punctured closed half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}` about a point $`x_0` of the real
+axis, with derivatives taken within the closed upper half-plane, map the real axis into the
+submanifold and the punctured half-disc into the thickening, satisfy $`\|J(u)\| \le M` and have
+finite energy. Then the energy $`E(r)` of the half-disc of radius $`r` satisfies
+$`E(r) \le E(b) (r / b)^{\kappa / (1 + M)^2}` for $`0 < r \le b < R`. -/
 theorem exists_forall_integral_norm_fderivWithin_one_sq_inter_ball_le_rpow [Nonempty X]
     [CompactSpace X] [IsManifold IX 3 X] (hf : ContMDiff IX 𝓘(ℝ, V) 3 f)
     (himm : ∀ x, Function.Injective (mfderiv IX 𝓘(ℝ, V) f x)) (hinj : Function.Injective f)

@@ -14,65 +14,72 @@ import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.Complex.ReImTopology
 import TauCeti.Geometry.Symplectic.CompatibleMetric
 import TauCeti.Geometry.Symplectic.Standard.L2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removal of a boundary puncture at a curved totally real boundary, in one chart
 
-Let `L = γ (U)` be the image of a `C^(ℓ+2)` map `γ`, from an open subset `U` of a
-finite-dimensional real inner product space `V` into a real Banach space `W`, which induces the
-topology of `U`, and let `J` be a `C^(ℓ+1)` field of endomorphisms of `W` with `J² = -1` on an
-open set `Ω` containing `L`, with `2 ≤ ℓ`. Suppose that at `x₁ ∈ U` the tangent map `Dγ x₁` is
-injective with image maximal totally real for `J (γ x₁)`, so that `L` is a totally real
-submanifold near `γ x₁`. Then there is a neighbourhood `N` of `γ x₁` such that
-every finite-energy `C³` solution `u` of `∂ₜu = J(u) ∂ₛu` on a punctured closed half-disc
-`{0 ≤ im z} ∩ B_R(x₀) \ {x₀}`, with `x₀` real, mapping the real axis into `L` and the whole
-punctured half-disc into `N`, has a limit `q ∈ L` at the puncture, and its filling
-`Function.update u x₀ q` is a `C^ℓ` solution of the Cauchy–Riemann equation on the whole
-half-disc, up to the real axis and at the puncture
-(`TauCeti.exists_mem_nhds_forall_exists_contDiffOn_update_inter_of_finite_energy`). In particular,
-a finite-energy solution with boundary on `L` that converges at the puncture to a point of `L`
-extends as a `C^ℓ` solution across it
-(`TauCeti.exists_pos_contDiffOn_update_inter_of_tendsto_of_finite_energy`).
+Let $`L = \gamma (U)` be the image of a $`C^{\mathcal{l}+2}` map $`\gamma`, from an open subset $`U`
+of a finite-dimensional real inner product space $`V` into a real Banach space $`W`, which induces
+the topology of $`U`, and let $`J` be a $`C^{\mathcal{l}+1}` field of endomorphisms of $`W` with
+$`J^2 = -1` on an open set $`\Omega` containing $`L`, with $`2 \le \mathcal{l}`. Suppose that at
+$`x_1 \in U` the tangent map $`D\gamma(x_1)` is injective with image maximal totally real for
+$`J(\gamma(x_1))`, so that $`L` is a totally real submanifold near $`\gamma x_1`. Then there is a
+neighbourhood $`N` of $`\gamma x_1` such that every finite-energy $`C^3` solution $`u` of
+$`\partial_t u = J(u)\, \partial_s u` on a punctured closed half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}`, with $`x_0` real, mapping the real
+axis into $`L` and the whole punctured half-disc into $`N`, has a limit $`q \in L` at the puncture,
+and its filling $`u` updated at $`x_0` to the value $`q` ({name}`Function.update`) is a
+$`C^{\mathcal{l}}` solution of the Cauchy–Riemann equation on the whole half-disc, up to the real
+axis and at the puncture
+({forward}`TauCeti.exists_mem_nhds_forall_exists_contDiffOn_update_inter_of_finite_energy`). In
+particular, a finite-energy solution with boundary on $`L` that converges at the puncture to a point
+of $`L` extends as a $`C^{\mathcal{l}}` solution across it
+({forward}`TauCeti.exists_pos_contDiffOn_update_inter_of_tendsto_of_finite_energy`).
 
 Unlike the flat removal theorem
-`TauCeti.SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy`, neither a symplectic
-form nor any compatibility between `J` and a metric is assumed: near a
-totally real submanifold, `J` is tamed in a suitable chart by a constant symplectic form for which
+{name}`TauCeti.SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy`, neither a symplectic
+form nor any compatibility between $`J` and a metric is assumed: near a
+totally real submanifold, $`J` is tamed in a suitable chart by a constant symplectic form for which
 the submanifold is flat and Lagrangian.
 
-The proof reads `u` in an adapted chart. The adapted extension
-`(x, y) ↦ γ x + J (γ x) (Dγ x y)` inverts, near `(x₁, 0)`, to a chart of `W` onto an open subset
-of `V × V`, read here on the Euclidean product `WithLp 2 (V × V)`, which sends `L` onto the zero
-section `{y = 0}` and in which the pulled-back structure `J'` is the standard structure
-`J₀ (x, y) = (-y, x)` along the zero section (`TauCeti.exists_adaptedChart_of_isInducing`,
-`OpenPartialHomeomorph.pullbackEnd_of_coe_eq_adaptedNormalExtension`). The standard symplectic
-form `ω₀` vanishes on the zero section and `ω₀(·, J₀ ·)` is the inner product, so `ω₀` tames
-`J'` with constant `1 / 2` on a closed ball `K` about `(x₁, 0)` on which `J'` stays within `1 / 2`
-of `J₀` (`TauCeti.SymplecticForm.exists_pos_closedBall_subset_forall_half_mul_norm_sq_le_apply`).
-The neighbourhood `N` is the part of the chart's target that the chart sends into `K`.
-In the chart `u` becomes a finite-energy solution for `J'` with boundary on the zero section and
-image in `K`, so the flat theorem applies, and the filling is carried back by the chart. The
-chart costs one derivative: it is `C^(ℓ+1)` and `J'` is `C^ℓ`.
+The proof reads $`u` in an adapted chart. The adapted extension
+$`(x, y) \mapsto \gamma(x) + J(\gamma(x))(D\gamma(x)(y))` inverts, near $`(x_1, 0)`, to a chart of
+$`W` onto an open subset of $`V \times V`, read here on the Euclidean product
+{forward_lean}`WithLp 2 (V × V)`, which sends $`L` onto the zero section $`\{y = 0\}` and in which
+the pulled-back structure $`J'` is the standard structure $`J_0 (x, y) = (-y, x)` along the zero
+section ({name}`TauCeti.exists_adaptedChart_of_isInducing`,
+{name}`OpenPartialHomeomorph.pullbackEnd_of_coe_eq_adaptedNormalExtension`). The standard symplectic
+form $`\omega_0` vanishes on the zero section and $`\omega_0(\cdot, J_0 \cdot)` is the inner
+product, so $`\omega_0` tames $`J'` with constant $`1 / 2` on a closed ball $`K` about $`(x_1, 0)`
+on which $`J'` stays within $`1 / 2` of $`J_0`
+({name}`TauCeti.SymplecticForm.exists_pos_closedBall_subset_forall_half_mul_norm_sq_le_apply`). The
+neighbourhood $`N` is the part of the chart's target that the chart sends into $`K`. In the chart
+$`u` becomes a finite-energy solution for $`J'` with boundary on the zero section and image in $`K`,
+so the flat theorem applies, and the filling is carried back by the chart. The chart costs one
+derivative: it is $`C^{\mathcal{l}+1}` and $`J'` is $`C^{\mathcal{l}}`.
 
-That the punctured half-disc maps into `N`, or that `u` converges at the puncture, is a hypothesis
-here. For a compact `C³` embedded submanifold of a finite-dimensional inner product space,
-totally real for `J` and orthogonal to its `J`-image, the energy of a finite-energy solution
-decays at the puncture like a power of the radius
-(`TauCeti.exists_forall_integral_norm_fderivWithin_one_sq_inter_ball_le_rpow`), which is the input
-for showing that the half-circles about the puncture shrink to a point.
+That the punctured half-disc maps into $`N`, or that $`u` converges at the puncture, is a hypothesis
+here. For a compact $`C^3` embedded submanifold of a finite-dimensional inner product space, totally
+real for $`J` and orthogonal to its $`J`-image, the energy of a finite-energy solution decays at the
+puncture like a power of the radius
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Boundary.CurvedDecay")}`TauCeti.exists_forall_integral_norm_fderivWithin_one_sq_inter_ball_le_rpow`),
+which is the input for showing that the half-circles about the puncture shrink to a point.
 
 ## Main results
 
-* `TauCeti.exists_mem_nhds_forall_exists_contDiffOn_update_inter_of_finite_energy`: removal of a
-  finite-energy boundary puncture whose punctured half-disc maps into a fixed neighbourhood of a
-  point of the boundary submanifold.
-* `TauCeti.exists_pos_contDiffOn_update_inter_of_tendsto_of_finite_energy`: a finite-energy
-  solution converging at the puncture to a point of the boundary submanifold extends as a `C^ℓ`
-  solution on a smaller half-disc.
+* {forward}`TauCeti.exists_mem_nhds_forall_exists_contDiffOn_update_inter_of_finite_energy`: removal
+  of a finite-energy boundary puncture whose punctured half-disc maps into a fixed neighbourhood of
+  a point of the boundary submanifold.
+* {forward}`TauCeti.exists_pos_contDiffOn_update_inter_of_tendsto_of_finite_energy`: a finite-energy
+  solution converging at the puncture to a point of the boundary submanifold extends as a
+  $`C^{\mathcal{l}}` solution on a smaller half-disc.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5 (removal of singularities at boundary punctures with totally real boundary
   conditions) and Exercise B.4.10 (charts adapted to a totally real submanifold).
 -/
@@ -88,10 +95,11 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]
   {γ : V → W} {J : W → W →L[ℝ] W} {U : Set V} {Ω : Set W} {x₁ : V} {ℓ : ℕ∞}
 
-/-- **An adapted chart on the Euclidean product.** The inverse of the adapted extension of `γ`
-near `(x₁, 0)`, read on `WithLp 2 (V × V)`: a `C^(ℓ+1)` chart with `C^(ℓ+1)` inverse, with target
-in `Ω`, sending `γ (U)` onto the zero section, in which the pulled-back structure is the standard
-structure `(x, y) ↦ (-y, x)` along the zero section. -/
+/-- *An adapted chart on the Euclidean product.* The inverse of the adapted extension of {lean}`γ`
+near $`(x_1, 0)`, read on {lean}`WithLp 2 (V × V)`: a $`C^{\mathcal{l}+1}` chart with
+$`C^{\mathcal{l}+1}` inverse, with target in {lean}`Ω`, sending $`\gamma (U)` onto the zero section,
+in which the pulled-back structure is the standard structure $`(x, y) \mapsto (-y, x)` along the
+zero section. -/
 private theorem exists_flatChart (hU : IsOpen U) (hΩ : IsOpen Ω) (hx₁ : x₁ ∈ U)
     (hγ : ContDiffOn ℝ (ℓ + 2) γ U) (hJ : ContDiffOn ℝ (ℓ + 1) J Ω) (hγΩ : MapsTo γ U Ω)
     (hsq : ∀ y ∈ Ω, ∀ w, J y (J y w) = -w) (hinj : Function.Injective (fderiv ℝ γ x₁))
@@ -144,11 +152,12 @@ private theorem exists_flatChart (hU : IsOpen U) (hΩ : IsOpen Ω) (hx₁ : x₁
     simp [T]
 
 omit [FiniteDimensional ℝ V] [CompleteSpace W] in
-/-- **Carrying a filling back by a chart.** Let `u` map the punctured half-disc into the target of
-`e`, and let the filling of `e⁻¹ ∘ u` at `x₀` by a point `q` of the zero section in the source of
-`e` map the half-disc into the source of `e`, tend to `q` at the puncture, be `C^ℓ`, and solve the
-Cauchy–Riemann equation for the pulled-back structure. Then the filling of `u` by `e q ∈ γ (U)`
-has the same properties for `J`. -/
+/-- *Carrying a filling back by a chart.* Let {lean}`u` map the punctured half-disc into the target
+of {lean}`e`, and let the filling of $`e^{-1} \circ u` at {lean}`x₀` by a point {lean}`q` of the
+zero section in the source of {lean}`e` map the half-disc into the source of {lean}`e`, tend to
+{lean}`q` at the puncture, be $`C^{\mathcal{l}}`, and solve the Cauchy–Riemann equation for the
+pulled-back structure. Then the filling of {lean}`u` by $`e q \in \gamma (U)` has the same
+properties for {lean}`J`. -/
 private theorem exists_contDiffOn_update_inter_of_symm_comp
     {e : OpenPartialHomeomorph (WithLp 2 (V × V)) W} (hℓ : 2 ≤ ℓ)
     (hecd : ContDiffOn ℝ (ℓ + 1) e e.source) (hescd : ContDiffOn ℝ (ℓ + 1) e.symm e.target)
@@ -194,13 +203,13 @@ private theorem exists_contDiffOn_update_inter_of_symm_comp
       (uniqueDiffOn_setOfPred_le_im 0 z hz.1) hd.1 hd.2 (hCR z hz)
 
 omit [CompleteSpace W] in
-/-- **Removal through a flat chart.** Let `e` be a `C^(ℓ+1)` chart from the Euclidean product
-`WithLp 2 (V × V)` into `W`, with `C^(ℓ+1)` inverse, sending `γ (U)` onto the zero section, in
-which the pulled-back structure is standard along the zero section. Let `K` be a compact subset of
-its source on which the standard symplectic form tames the pulled-back structure with constant
-`1 / 2`, and `C` a bound for the derivative of the inverse chart on `e (K)`. Then every
-finite-energy solution on a punctured half-disc with boundary on `γ (U)`, which the inverse chart
-sends into `K`, extends across the puncture. -/
+/-- *Removal through a flat chart.* Let {lean}`e` be a $`C^{\mathcal{l}+1}` chart from the Euclidean
+product {lean}`WithLp 2 (V × V)` into {lean}`W`, with $`C^{\mathcal{l}+1}` inverse, sending
+$`\gamma (U)` onto the zero section, in which the pulled-back structure is standard along the zero
+section. Let {lean}`K` be a compact subset of its source on which the standard symplectic form tames
+the pulled-back structure with constant $`1 / 2`, and {lean}`C` a bound for the derivative of the
+inverse chart on $`e(K)`. Then every finite-energy solution on a punctured half-disc with boundary
+on $`\gamma (U)`, which the inverse chart sends into {lean}`K`, extends across the puncture. -/
 private theorem exists_contDiffOn_update_inter_of_flatChart
     {e : OpenPartialHomeomorph (WithLp 2 (V × V)) W} {K : Set (WithLp 2 (V × V))} {C : ℝ}
     (hℓ : 2 ≤ ℓ) (hecd : ContDiffOn ℝ (ℓ + 1) e e.source)
@@ -276,18 +285,20 @@ private theorem exists_contDiffOn_update_inter_of_flatChart
   exact exists_contDiffOn_update_inter_of_symm_comp hℓ hecd hescd hflat hR (fun z hz ↦ (huK hz).1)
     (hKs hq.1) (mem_zeroSectionL2.1 hq.2) hlim (fun z hz ↦ hKs (hmaps hz)) hcd hCR'
 
-/-- **Removal of a finite-energy boundary puncture at a curved totally real boundary.** Let `γ`
-be a `C^(ℓ+2)` map from an open subset `U` of a finite-dimensional real inner product space into a
-real Banach space `W`, inducing the topology of `U`, and `J` a `C^(ℓ+1)` field
-of endomorphisms of `W` with `J² = -1` on an open set `Ω ⊇ γ (U)`, with `2 ≤ ℓ`. If at `x₁ ∈ U`
-the tangent map `Dγ x₁` is injective with image maximal totally real for `J (γ x₁)`, there is a
-neighbourhood `N` of `γ x₁` with the following property. Let `x₀` be real and `u` a `C³`
-solution of `∂ₜu = J(u) ∂ₛu` on the punctured closed half-disc `{0 ≤ im z} ∩ B_R(x₀) \ {x₀}`,
-with derivatives within the closed upper half-plane, mapping the real axis into `γ (U)` and the
-punctured half-disc into `N`, with finite energy `∫ ‖∂ₛu‖²`. Then `u` has a limit `q ∈ γ (U)` at
-the puncture, and the filling `Function.update u x₀ q` is `C^ℓ` on the half-disc
-`{0 ≤ im z} ∩ B_R(x₀)`, up to the real axis and at the puncture, and solves the Cauchy–Riemann
-equation at each of its points. -/
+/-- *Removal of a finite-energy boundary puncture at a curved totally real boundary.* Let {lean}`γ`
+be a $`C^{\mathcal{l}+2}` map from an open subset {lean}`U` of a finite-dimensional real inner
+product space into a real Banach space {lean}`W`, inducing the topology of {lean}`U`, and {lean}`J`
+a $`C^{\mathcal{l}+1}` field of endomorphisms of {lean}`W` with $`J^2 = -1` on an open set
+$`\Omega \supseteq \gamma (U)`, with $`2 \le \mathcal{l}`. If at $`x_1 \in U` the tangent map
+$`D\gamma(x_1)` is injective with image maximal totally real for {lean}`J (γ x₁)`, there is a
+neighbourhood $`N` of {lean}`γ x₁` with the following property. Let $`x_0` be real and $`u` a $`C^3`
+solution of $`\partial_t u = J(u)\, \partial_s u` on the punctured closed half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}`, with derivatives within the closed
+upper half-plane, mapping the real axis into $`\gamma (U)` and the punctured half-disc into $`N`,
+with finite energy $`\int \|\partial_s u\|^2`. Then $`u` has a limit $`q \in \gamma (U)` at the
+puncture, and the filling $`u` updated at $`x_0` to the value $`q` ({name}`Function.update`) is
+$`C^{\mathcal{l}}` on the half-disc $`\{0 \le \operatorname{im} z\} \cap B_R(x_0)`, up to the real
+axis and at the puncture, and solves the Cauchy–Riemann equation at each of its points. -/
 theorem exists_mem_nhds_forall_exists_contDiffOn_update_inter_of_finite_energy (hℓ : 2 ≤ ℓ)
     (hU : IsOpen U) (hΩ : IsOpen Ω) (hx₁ : x₁ ∈ U) (hγ : ContDiffOn ℝ (ℓ + 2) γ U)
     (hJ : ContDiffOn ℝ (ℓ + 1) J Ω) (hγΩ : MapsTo γ U Ω) (hsq : ∀ y ∈ Ω, ∀ w, J y (J y w) = -w)
@@ -331,13 +342,15 @@ theorem exists_mem_nhds_forall_exists_contDiffOn_update_inter_of_finite_energy (
   rw [← hex₁, e.left_inv hx₁e]
   exact closedBall_mem_nhds p₁ hr
 
-/-- **A finite-energy solution converging to a point of a totally real boundary extends.** Under
-the hypotheses of `TauCeti.exists_mem_nhds_forall_exists_contDiffOn_update_inter_of_finite_energy`
-on `γ` and `J`, let `u` be a finite-energy `C³` solution of `∂ₜu = J(u) ∂ₛu` on the punctured
-closed half-disc `{0 ≤ im z} ∩ B_R(x₀) \ {x₀}`, `x₀` real, mapping the real axis into `γ (U)`.
-If `u` tends to `γ x₁` at the puncture, then on some smaller half-disc `{0 ≤ im z} ∩ B_r(x₀)` the
-filling `Function.update u x₀ (γ x₁)` is `C^ℓ`, up to the real axis and at the puncture, and
-solves the Cauchy–Riemann equation at each of its points. -/
+/-- *A finite-energy solution converging to a point of a totally real boundary extends.* Under the
+hypotheses of {name}`TauCeti.exists_mem_nhds_forall_exists_contDiffOn_update_inter_of_finite_energy`
+on {lean}`γ` and {lean}`J`, let {lean}`u` be a finite-energy $`C^3` solution of
+$`\partial_t u = J(u)\, \partial_s u` on the punctured closed half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}`, {lean}`x₀` real, mapping the real
+axis into $`\gamma (U)`. If {lean}`u` tends to {lean}`γ x₁` at the puncture, then on some smaller
+half-disc $`\{0 \le \operatorname{im} z\} \cap B_r(x_0)` the filling
+{lean}`Function.update u x₀ (γ x₁)` is $`C^{\mathcal{l}}`, up to the real axis and at the puncture,
+and solves the Cauchy–Riemann equation at each of its points. -/
 theorem exists_pos_contDiffOn_update_inter_of_tendsto_of_finite_energy (hℓ : 2 ≤ ℓ)
     (hU : IsOpen U) (hΩ : IsOpen Ω) (hx₁ : x₁ ∈ U) (hγ : ContDiffOn ℝ (ℓ + 2) γ U)
     (hJ : ContDiffOn ℝ (ℓ + 1) J Ω) (hγΩ : MapsTo γ U Ω) (hsq : ∀ y ∈ Ω, ∀ w, J y (J y w) = -w)

@@ -8,30 +8,35 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Varying
 public import TauCeti.Geometry.Symplectic.Prod.Skew
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic graphs in skew products
 
-Let `J₁` be a family of almost complex structures on `V`, and let `J₂(p)` and `A(p) : V →ₗ[ℝ] W`
-depend on a point `p` of `V × W`. Put on `V × W` the pointwise skew product
-`J(p) = J₁(p.1).skewProd (J₂ p) (A p)` of `TauCeti.Geometry.Symplectic.Prod.Skew`. This is Gromov's
-graph construction: the graph `z ↦ (z, u z)` of a map `u : V → W` is `J`-holomorphic at `z`
-exactly when `u` is differentiable there and `du(z) - A(z, u z)` is complex linear from `J₁(z)` to
-`J₂(z, u z)` (`TauCeti.AlmostComplexStructure.isJHolomorphicAt_graph_skewProd_iff`). Choosing
-`A` turns an inhomogeneous Cauchy–Riemann equation for `u` into the holomorphicity of its graph.
+Let $`J_1` be a family of almost complex structures on $`V`, and let $`J_2(p)` and $`A(p)`, an
+$`\mathbb{R}`-linear map from $`V` to $`W`, depend on a point $`p` of $`V \times W`. Put on
+$`V \times W` the pointwise skew product $`J(p) = \operatorname{skewProd}(J_1(p_1), J_2(p), A(p))`
+of {module}`TauCeti.Geometry.Symplectic.Prod.Skew`. This is Gromov's graph construction: the graph
+$`z \mapsto (z, u z)` of a map $`u : V \to W` is $`J`-holomorphic at $`z` exactly when $`u` is
+differentiable there and $`\operatorname{du}(z) - A(z, u(z))` is complex linear from $`J_1(z)` to
+$`J_2(z, u z)` ({forward}`TauCeti.AlmostComplexStructure.isJHolomorphicAt_graph_skewProd_iff`).
+Choosing $`A` turns an inhomogeneous Cauchy–Riemann equation for $`u` into the holomorphicity of its
+graph.
 
-The projection to `V` is holomorphic for `J₁`
-(`TauCeti.AlmostComplexStructure.isJHolomorphicAt_fst_skewProd`,
-`TauCeti.AlmostComplexStructure.isJHolomorphic_fst_skewProd`), so the first component of a
-`J`-holomorphic map is `J₁`-holomorphic (`TauCeti.IsJHolomorphicAt.fst_of_skewProd`). A map into a
-single fibre `{z} × W` is `J`-holomorphic exactly when it is holomorphic for the structures
-`J₂(z, ·)` of that fibre, even when the horizontal structure varies along the fibre
-(`TauCeti.AlmostComplexStructure.isJHolomorphicAt_prodMk_right_skewProd_iff`,
-`TauCeti.AlmostComplexStructure.isJHolomorphic_prodMk_right_skewProd_iff`).
+The projection to $`V` is holomorphic for $`J_1`
+({forward}`TauCeti.AlmostComplexStructure.isJHolomorphicAt_fst_skewProd`,
+{forward}`TauCeti.AlmostComplexStructure.isJHolomorphic_fst_skewProd`), so the first component of a
+$`J`-holomorphic map is $`J_1`-holomorphic ({forward}`TauCeti.IsJHolomorphicAt.fst_of_skewProd`). A
+map into a single fibre $`\{z\} \times W` is $`J`-holomorphic exactly when it is holomorphic for the
+structures $`J_2(z, \cdot)` of that fibre, even when the horizontal structure varies along the fibre
+({forward}`TauCeti.AlmostComplexStructure.isJHolomorphicAt_prodMk_right_skewProd_iff`,
+{forward}`TauCeti.AlmostComplexStructure.isJHolomorphic_prodMk_right_skewProd_iff`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1.
 -/
 
 public section
@@ -43,9 +48,10 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {J₁ : V → AlmostComplexStructure V} {J₂ : V × W → AlmostComplexStructure W}
   {A : V × W → V →ₗ[ℝ] W} {u : V → W}
 
-/-- **Gromov's graph construction.** The graph of `u` is holomorphic at `z` into the pointwise
-skew product of `J₁` and `J₂` along `A` exactly when `u` is differentiable at `z` and
-`du(z) - A(z, u z)` is complex linear from `J₁(z)` to `J₂(z, u z)`. -/
+/-- *Gromov's graph construction.* The graph of {lean}`u` is holomorphic at {lean}`z` into the
+pointwise skew product of {lean}`J₁` and {lean}`J₂` along {lean}`A` exactly when {lean}`u` is
+differentiable at {lean}`z` and $`\operatorname{du}(z) - A(z, u(z))` is complex linear from
+$`J_1(z)` to $`J_2(z, u z)`. -/
 theorem isJHolomorphicAt_graph_skewProd_iff {z : V} :
     IsJHolomorphicAt J₁ (fun p ↦ (J₁ p.1).skewProd (J₂ p) (A p)) (fun w ↦ (w, u w)) z ↔
       DifferentiableAt ℝ u z ∧
@@ -67,9 +73,10 @@ theorem isJHolomorphicAt_graph_skewProd_iff {z : V} :
   · rintro ⟨hu, hulin⟩
     exact ⟨_, hgraph hu, hlin.mpr hulin⟩
 
-/-- **Gromov's graph construction, globally.** The graph of `u` is holomorphic into the pointwise
-skew product of `J₁` and `J₂` along `A` exactly when `u` is differentiable and
-`du(z) - A(z, u z)` is complex linear from `J₁(z)` to `J₂(z, u z)` at every `z`. -/
+/-- *Gromov's graph construction, globally.* The graph of {lean}`u` is holomorphic into the
+pointwise skew product of {lean}`J₁` and {lean}`J₂` along {lean}`A` exactly when {lean}`u` is
+differentiable and $`\operatorname{du}(z) - A(z, u(z))` is complex linear from $`J_1(z)` to
+$`J_2(z, u z)` at every $`z`. -/
 theorem isJHolomorphic_graph_skewProd_iff :
     IsJHolomorphic J₁ (fun p ↦ (J₁ p.1).skewProd (J₂ p) (A p)) (fun w ↦ (w, u w)) ↔
       Differentiable ℝ u ∧
@@ -77,21 +84,21 @@ theorem isJHolomorphic_graph_skewProd_iff :
   simp only [isJHolomorphic_iff, isJHolomorphicAt_graph_skewProd_iff]
   exact forall_and
 
-/-- **The projection to the base is holomorphic** at every point, from the pointwise skew product
-to `J₁`. -/
+/-- *The projection to the base is holomorphic* at every point, from the pointwise skew product
+to {lean}`J₁`. -/
 theorem isJHolomorphicAt_fst_skewProd (p : V × W) :
     IsJHolomorphicAt (fun p ↦ (J₁ p.1).skewProd (J₂ p) (A p)) J₁ Prod.fst p :=
   isJHolomorphicAt_of_hasFDerivAt hasFDerivAt_fst (isComplexLinearMap_skewProd_fst _ _ _)
 
-/-- **The projection to the base is holomorphic** from the pointwise skew product to `J₁`. -/
+/-- *The projection to the base is holomorphic* from the pointwise skew product to {lean}`J₁`. -/
 theorem isJHolomorphic_fst_skewProd :
     IsJHolomorphic (fun p ↦ (J₁ p.1).skewProd (J₂ p) (A p)) J₁ Prod.fst :=
   (isJHolomorphic_iff _ _ _).2 isJHolomorphicAt_fst_skewProd
 
 variable {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U] {J : U → AlmostComplexStructure U}
 
-/-- The first component of a map holomorphic at `y` into the pointwise skew product of `J₁` and
-`J₂` is holomorphic at `y` for `J₁`. -/
+/-- The first component of a map holomorphic at {lean}`y` into the pointwise skew product of
+{lean}`J₁` and {lean}`J₂` is holomorphic at {lean}`y` for {lean}`J₁`. -/
 theorem _root_.TauCeti.IsJHolomorphicAt.fst_of_skewProd {f : U → V × W} {y : U}
     (hf : IsJHolomorphicAt J (fun p ↦ (J₁ p.1).skewProd (J₂ p) (A p)) f y) :
     IsJHolomorphicAt J J₁ (fun y ↦ (f y).1) y := by
@@ -101,10 +108,10 @@ theorem _root_.TauCeti.IsJHolomorphicAt.fst_of_skewProd {f : U → V × W} {y : 
   rw [ContinuousLinearMap.toLinearMap_comp, ContinuousLinearMap.coe_fst]
   exact hlin.1
 
-/-- **Vertical maps.** A map `y ↦ (z, g y)` into the fibre over a fixed point `z` is holomorphic
-at `y` into the pointwise skew product exactly when `g` is holomorphic at `y` for the structures
-`J₂(z, ·)` of that fibre. The horizontal structures `J₁` may vary along the fibre, since a vertical
-map has no horizontal derivative. -/
+/-- *Vertical maps.* A map $`y \mapsto (z, g y)` into the fibre over a fixed point {lean}`z` is
+holomorphic at {lean}`y` into the pointwise skew product exactly when {lean}`g` is holomorphic at
+{lean}`y` for the structures $`J_2(z, \cdot)` of that fibre. The horizontal structures {lean}`J₁`
+may vary along the fibre, since a vertical map has no horizontal derivative. -/
 theorem isJHolomorphicAt_prodMk_right_skewProd_iff {J₁ : V × W → AlmostComplexStructure V}
     {g : U → W} {z : V} {y : U} :
     IsJHolomorphicAt J (fun p ↦ (J₁ p).skewProd (J₂ p) (A p)) (fun y ↦ (z, g y)) y ↔
@@ -128,9 +135,9 @@ theorem isJHolomorphicAt_prodMk_right_skewProd_iff {J₁ : V × W → AlmostComp
   · rintro ⟨g', hg', hglin⟩
     exact ⟨_, hvert hg', (hlin g').mpr hglin⟩
 
-/-- **Vertical maps, globally.** A map `y ↦ (z, g y)` into the fibre over a fixed point `z` is
-holomorphic into the pointwise skew product exactly when `g` is holomorphic for the structures
-`J₂(z, ·)` of that fibre. -/
+/-- *Vertical maps, globally.* A map $`y \mapsto (z, g y)` into the fibre over a fixed point
+{lean}`z` is holomorphic into the pointwise skew product exactly when {lean}`g` is holomorphic for
+the structures $`J_2(z, \cdot)` of that fibre. -/
 theorem isJHolomorphic_prodMk_right_skewProd_iff {J₁ : V × W → AlmostComplexStructure V}
     {g : U → W} {z : V} :
     IsJHolomorphic J (fun p ↦ (J₁ p).skewProd (J₂ p) (A p)) (fun y ↦ (z, g y)) ↔

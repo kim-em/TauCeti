@@ -10,93 +10,102 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Bifurcation.Basic
 public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight
 
 import TauCeti.Topology.Algebra.Module.Determinant.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resonant bifurcations of orbit tori
 
-Let `φ` be an area-preserving map of a surface. A periodic orbit `γ` of `φ` with linearized return
-map `P` gives an orbit torus `S¹ × γ` in `S¹ × Y_φ`, with the four-twist signs
-`TauCeti.orbitTorusTwistSign P`: `+` on the two sign characters nontrivial on the circle `S¹`,
-`sgn det (1 - P)` on the trivial character and `sgn det (1 + P)` on the character nontrivial on
-`γ` only. These signs are all nonzero unless `P` has the eigenvalue `1` or `-1`
-(`TauCeti.forall_orbitTorusTwistSign_ne_zero_iff`), so the torus of a fixed point stays
-nondegenerate when its return map passes through another root of unity `e^(2π i k / n)`, `n ≥ 3`.
-It is the `n`-fold cover of the torus that degenerates there. In the one-sided case, generic for
-`n ≥ 5` and for one of the two generic cases with `n = 4`, an elliptic fixed point sheds a pair of
-orbits of period `n`, the island chain of the resonance, whose tori lie in `n` times the class of
-the torus of the fixed point. Taubes's count of embedded tori is invariant under this bifurcation
-of covered tori. This file derives it from the fixed-point index of the plane return maps,
-assuming, as for period doubling (`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.`
-`PeriodDoubling`), the finite-dimensional reduction that identifies the tori near the bifurcation
-with these fixed points (not formalized here): the weights of the tori are hypotheses, required to
-be the labels that the return maps prescribe.
+Let $`\varphi` be an area-preserving map of a surface. A periodic orbit $`\gamma` of $`\varphi` with
+linearized return map $`P` gives an orbit torus $`S^1 \times \gamma` in $`S^1 \times Y_{\varphi}`,
+with the four-twist signs {name}`TauCeti.orbitTorusTwistSign` of $`P`: $`+` on the two sign
+characters nontrivial on the circle $`S^1`, $`\operatorname{sgn} \det (1 - P)` on the trivial
+character and $`\operatorname{sgn} \det (1 + P)` on the character nontrivial on $`\gamma` only.
+These signs are all nonzero unless $`P` has the eigenvalue $`1` or $`-1`
+({name}`TauCeti.forall_orbitTorusTwistSign_ne_zero_iff`), so the torus of a fixed point stays
+nondegenerate when its return map passes through another root of unity $`e^{2\pi i k / n}`,
+$`n \ge 3`. It is the $`n`-fold cover of the torus that degenerates there. In the one-sided case,
+generic for $`n \ge 5` and for one of the two generic cases with $`n = 4`, an elliptic fixed point
+sheds a pair of orbits of period $`n`, the island chain of the resonance, whose tori lie in $`n`
+times the class of the torus of the fixed point. Taubes's count of embedded tori is invariant under
+this bifurcation of covered tori. This file derives it from the fixed-point index of the plane
+return maps, assuming, as for period doubling
+({module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.PeriodDoubling`), the
+finite-dimensional reduction that identifies the tori near the bifurcation with these fixed points
+(not formalized here): the weights of the tori are hypotheses, required to be the labels that the
+return maps prescribe.
 
-Along a homotopy `φ_τ` of plane maps undergoing a resonant bifurcation of order `n ≥ 2`
-(`ContinuousMap.Homotopy.IsResonantBifurcation`), a fixed point `p₀` of `φ₀` with return map `P₀`
-becomes a fixed point `p₁` of `φ₁` with return map `P₁`, and two orbits of period `n` appear,
-through `q` and `q'`, with return maps `Q` and `Q'`, the derivatives of `φ₁^[n]` at `q` and `q'`.
-The fixed-point index of `φ_τ^[n]` gives `sgn det (1 - P₁) = sgn det (1 - P₀)` and
-`sgn det (1 - Q') = -sgn det (1 - Q)` (`TauCeti.Dynamics.PeriodicPts.Resonance`). The signs of
-`det (1 + P)` and `det (1 + Q)` come from the iterates that count the double covers of the tori:
-if the fixed points of `φ_τ^[2 n]` form a compact set along the homotopy and, at both ends, every
-point of `U` fixed by `φ_τ^[2 n]` is fixed by `φ_τ^[n]`, the index of `φ_τ^[2 n]` gives
-`sgn det (1 + Q') = sgn det (1 + Q)`, and `sgn det (1 + P₁) = sgn det (1 + P₀)`: for `n ≥ 3` from
-the index of `φ_τ^[2]`, and for `n = 2` from the index of `φ_τ^[n]`, since
-`det (1 - P ^ 2) = det (1 - P) det (1 + P)`. Therefore
+Along a homotopy $`\varphi_{\tau}` of plane maps undergoing a resonant bifurcation of order
+$`n \ge 2` ({name}`ContinuousMap.Homotopy.IsResonantBifurcation`), a fixed point $`p_0` of
+$`\varphi_0` with return map $`P_0` becomes a fixed point $`p_1` of $`\varphi_1` with return map
+$`P_1`, and two orbits of period $`n` appear, through $`q` and $`q'`, with return maps $`Q` and
+$`Q'`, the derivatives of $`\varphi_1^n` at $`q` and $`q'`. The fixed-point index of
+$`\varphi_{\tau}^n` gives $`\operatorname{sgn} \det (1 - P_1) = \operatorname{sgn} \det (1 - P_0)`
+and $`\operatorname{sgn} \det (1 - Q') = -\operatorname{sgn} \det (1 - Q)`
+({module}`TauCeti.Dynamics.PeriodicPts.Resonance`). The signs of $`\det (1 + P)` and $`\det (1 + Q)`
+come from the iterates that count the double covers of the tori: if the fixed points of
+$`\varphi_{\tau}^{2n}` form a compact set along the homotopy and, at both ends, every point of $`U`
+fixed by $`\varphi_{\tau}^{2n}` is fixed by $`\varphi_{\tau}^n`, the index of $`\varphi_{\tau}^{2n}`
+gives $`\operatorname{sgn} \det (1 + Q') = \operatorname{sgn} \det (1 + Q)`, and
+$`\operatorname{sgn} \det (1 + P_1) = \operatorname{sgn} \det (1 + P_0)`: for $`n \ge 3` from the
+index of $`\varphi_{\tau}^2`, and for $`n = 2` from the index of $`\varphi_{\tau}^n`, since
+$`\det (1 - P^2) = \det (1 - P) \det (1 + P)`. Therefore
 
-* the torus of `p₁` has the label of the torus of `p₀`;
+* the torus of $`p_1` has the label of the torus of $`p_0`;
 * the tori of the two orbits have the same twist index and opposite untwisted signs, so their local
-  series are mutually inverse (`TauCeti.torusWeightSeries_mul_not`).
+  series are mutually inverse ({name}`TauCeti.torusWeightSeries_mul_not`).
 
-Together, the weighted count is unchanged when the torus of `p₀` is replaced by the tori of `p₁`,
-`q` and `q'`, all with the labels that their return maps prescribe
-(`TauCeti.configurationCount_insert_eq_insert_insert_insert_of_isResonantBifurcation`). The
+Together, the weighted count is unchanged when the torus of $`p_0` is replaced by the tori of
+$`p_1`, $`q` and $`q'`, all with the labels that their return maps prescribe
+({forward}`TauCeti.configurationCount_insert_eq_insert_insert_insert_of_isResonantBifurcation`). The
 counting step only uses these four sign relations
-(`TauCeti.configurationCount_insert_eq_insert_insert_insert_of_sign_det`).
+({forward}`TauCeti.configurationCount_insert_eq_insert_insert_insert_of_sign_det`).
 
-**Near the resonance.** The twisted signs need no information on the `2 n`-th iterates close to
-the bifurcation. There `P₀` and `P₁` are close to a return map `P` of determinant one whose power
-`P ^ n` has the eigenvalue `1`, and `Q` and `Q'` are close to `P ^ n`. Such a `P` has
-`|trace P| ≤ 2`, since a hyperbolic map has no power with eigenvalue `1`
-(`Matrix.abs_trace_le_two_of_det_one_sub_pow_eq_zero`), so `det (1 + P) = 2 + trace P ≥ 0`, and
-`det (1 + P) > 0` unless `P` has the eigenvalue `-1`; then `det (1 + ·) > 0` near `P`
-(`ContinuousLinearMap.eventually_det_one_add_pos_of_det_one_sub_pow_eq_zero`). Moreover `P ^ n`
-has determinant one and the eigenvalue `1`, so `det (1 + P ^ n) = 2 + trace (P ^ n) = 4`
-(`Matrix.det_one_add_eq_four_of_det_one_sub_eq_zero`), and `det (1 + ·) > 0` near `P ^ n` by the
-case `n = 1` of the previous lemma applied to `P ^ n`; both orbit tori have twist index `0`. When
-the four return maps have `det (1 + ·) > 0`, the count is unchanged with no hypothesis on the
-`2 n`-th iterates
-(`TauCeti.configurationCount_insert_eq_insert_insert_insert_of_det_one_add_pos`).
-For instance an elliptic fixed point, of local series `1 / (1 - t)`, stays elliptic and sheds an
-elliptic orbit of period `n`, of series `1 / (1 - tⁿ)` in the class of the torus of the fixed
-point, and a positive hyperbolic one, of series `1 - tⁿ` in that class: their product is `1`.
-Read backwards, the same statement covers a pair of orbits of period `n` dying into a fixed point.
-The generic resonance with `n = 3` and the transcritical case with `n = 4`, in which orbits of
-period `n` pass through the fixed point from one side to the other, are not of this form
-(`ContinuousMap.Homotopy.IsResonantBifurcation` requires `p₀` to be the only fixed point of
-`φ₀^[n]` in `U`) and are not treated here.
+*Near the resonance.* The twisted signs need no information on the $`2n`-th iterates close to the
+bifurcation. There $`P_0` and $`P_1` are close to a return map $`P` of determinant one whose power
+$`P^n` has the eigenvalue $`1`, and $`Q` and $`Q'` are close to $`P^n`. Such a $`P` has
+$`|\operatorname{trace}(P)| \le 2`, since a hyperbolic map has no power with eigenvalue $`1`
+({name}`Matrix.abs_trace_le_two_of_det_one_sub_pow_eq_zero`), so
+$`\det(1 + P) = 2 + \operatorname{trace}(P) \ge 0`, and $`\det (1 + P) > 0` unless $`P` has the
+eigenvalue $`-1`; then $`\det (1 + \cdot) > 0` near $`P`
+({name}`ContinuousLinearMap.eventually_det_one_add_pos_of_det_one_sub_pow_eq_zero`). Moreover $`P^n`
+has determinant one and the eigenvalue $`1`, so $`\det(1 + P^n) = 2 + \operatorname{trace}(P^n) = 4`
+({name}`Matrix.det_one_add_eq_four_of_det_one_sub_eq_zero`), and $`\det (1 + \cdot) > 0` near $`P^n`
+by the case $`n = 1` of the previous lemma applied to $`P^n`; both orbit tori have twist index $`0`.
+When the four return maps have $`\det (1 + \cdot) > 0`, the count is unchanged with no hypothesis on
+the $`2n`-th iterates
+({forward}`TauCeti.configurationCount_insert_eq_insert_insert_insert_of_det_one_add_pos`). For
+instance an elliptic fixed point, of local series $`1 / (1 - t)`, stays elliptic and sheds an
+elliptic orbit of period $`n`, of series $`1 / (1 - t^n)` in the class of the torus of the fixed
+point, and a positive hyperbolic one, of series $`1 - t^n` in that class: their product is $`1`.
+Read backwards, the same statement covers a pair of orbits of period $`n` dying into a fixed point.
+The generic resonance with $`n = 3` and the transcritical case with $`n = 4`, in which orbits of
+period $`n` pass through the fixed point from one side to the other, are not of this form
+({name}`ContinuousMap.Homotopy.IsResonantBifurcation` requires $`p_0` to be the only fixed point of
+$`\varphi_0^n` in $`U`) and are not treated here.
 
-As in `TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight`, the labels here are those that
-the signs of `det (1 ∓ P)` prescribe; that these are the determinant signs of the twisted normal
-operators of the orbit tori is a separate comparison.
+As in {module}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight`, the labels here are
+those that the signs of $`\det (1 \mp P)` prescribe; that these are the determinant signs of the
+twisted normal operators of the orbit tori is a separate comparison.
 
 ## Main results
 
-* `TauCeti.configurationCount_insert_eq_insert_insert_insert_of_sign_det`: invariance of the count
-  when the return maps have the sign relations of a resonant bifurcation.
-* `TauCeti.configurationCount_insert_eq_insert_insert_insert_of_isResonantBifurcation`: invariance
-  of the count under the resonant bifurcation of an orbit torus.
-* `TauCeti.configurationCount_insert_eq_insert_insert_insert_of_det_one_add_pos`: invariance of
-  the count under a resonant bifurcation whose return maps have `det (1 + ·) > 0`, with no
-  hypothesis on the `2 n`-th iterates.
+* {forward}`TauCeti.configurationCount_insert_eq_insert_insert_insert_of_sign_det`: invariance of
+  the count when the return maps have the sign relations of a resonant bifurcation.
+* {forward}`TauCeti.configurationCount_insert_eq_insert_insert_insert_of_isResonantBifurcation`:
+  invariance of the count under the resonant bifurcation of an orbit torus.
+* {forward}`TauCeti.configurationCount_insert_eq_insert_insert_insert_of_det_one_add_pos`:
+  invariance of the count under a resonant bifurcation whose return maps have
+  $`\det (1 + \cdot) > 0`, with no hypothesis on the $`2n`-th iterates.
 
 ## References
 
-* K. R. Meyer, *Generic bifurcation of periodic points*, Trans. Amer. Math. Soc. 149 (1970),
+* K. R. Meyer, _Generic bifurcation of periodic points_, Trans. Amer. Math. Soc. 149 (1970),
   95–107.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127--158.
 -/
 
@@ -109,17 +118,21 @@ namespace TauCeti
 variable {ι G : Type*} [AddCommGroup G] {r : ι → ι → Prop} {cls : ι → G} {w : ι → ℕ → ℤ}
   {s : Set ι} {A : G} {ω : G →+ ℝ}
 
-/-- **A resonant bifurcation of an orbit torus, in terms of the return maps.** Let `P₀`, `P₁`, `Q`
-and `Q'` be `2 × 2` return maps with `det (1 - Q) ≠ 0`, such that the fixed point keeps both signs,
-`sgn det (1 ∓ P₁) = sgn det (1 ∓ P₀)`, while the two orbits have opposite untwisted signs,
-`sgn det (1 - Q') = -sgn det (1 - Q)`, and the same twisted sign,
-`sgn det (1 + Q') = sgn det (1 + Q)`. Let `c`, `c'`, `d` and `d'` be tori outside `s` weighted by
-the labels that `P₀`, `P₁`, `Q` and `Q'` prescribe: `c'` of the class of `c`, and `d` and `d'` of
-`n ≠ 1` times that class, compatible with each other and with `c'`, and with the same
-compatibility with the candidates of `s` as `c`. If the candidates have positive area `ω`, with
-finitely many of area at most `ω A`, then replacing `c` by `c'`, `d` and `d'` does not change the
-count in class `A`: the torus of the fixed point keeps its label, and the local series of the two
-orbit tori are mutually inverse (`TauCeti.torusWeightSeries_mul_not`). -/
+/-- *A resonant bifurcation of an orbit torus, in terms of the return maps.* Let {lean}`P₀`,
+{lean}`P₁`, {lean}`Q` and {lean}`Q'` be $`2 \times 2` return maps with {lean}`det (1 - Q) ≠ 0`, such
+that the fixed point keeps both signs,
+$`\operatorname{sgn} \det (1 \mp P_1) = \operatorname{sgn} \det (1 \mp P_0)`, while the two orbits
+have opposite untwisted signs,
+$`\operatorname{sgn} \det (1 - Q') = -\operatorname{sgn} \det (1 - Q)`, and the same twisted sign,
+$`\operatorname{sgn} \det (1 + Q') = \operatorname{sgn} \det (1 + Q)`. Let {lean}`c`, {lean}`c'`,
+{lean}`d` and {lean}`d'` be tori outside {lean}`s` weighted by the labels that {lean}`P₀`,
+{lean}`P₁`, {lean}`Q` and {lean}`Q'` prescribe: {lean}`c'` of the class of {lean}`c`, and {lean}`d`
+and {lean}`d'` of $`n \ne 1` times that class, compatible with each other and with {lean}`c'`, and
+with the same compatibility with the candidates of {lean}`s` as {lean}`c`. If the candidates have
+positive area {lean}`ω`, with finitely many of area at most {lean}`ω A`, then replacing {lean}`c` by
+{lean}`c'`, {lean}`d` and {lean}`d'` does not change the count in class {lean}`A`: the torus of the
+fixed point keeps its label, and the local series of the two orbit tori are mutually inverse
+({name}`TauCeti.torusWeightSeries_mul_not`). -/
 theorem configurationCount_insert_eq_insert_insert_insert_of_sign_det {R : Type*} [CommRing R]
     [LinearOrder R] {P₀ P₁ Q Q' : Matrix (Fin 2) (Fin 2) R} {n : ℕ}
     (hn : n ≠ 1) (hQ : (1 - Q).det ≠ 0)
@@ -184,8 +197,8 @@ theorem configurationCount_insert_eq_insert_insert_insert_of_sign_det {R : Type*
     simp only [Set.mem_insert_iff] at this ⊢
     tauto
 
-/-- `TauCeti.configurationCount_insert_eq_insert_insert_insert_of_sign_det` for return maps of the
-plane given as continuous linear maps, with weights read through their matrices. -/
+/-- {name}`TauCeti.configurationCount_insert_eq_insert_insert_insert_of_sign_det` for return maps of
+the plane given as continuous linear maps, with weights read through their matrices. -/
 private theorem configurationCount_insert_eq_insert_insert_insert_of_sign_det_clm
     {P₀ P₁ Q Q' : (Fin 2 → ℝ) →L[ℝ] Fin 2 → ℝ} {n : ℕ} (hn : n ≠ 1) (hQ : (1 - Q).det ≠ 0)
     (hP₁ : SignType.sign (1 - P₁).det = SignType.sign (1 - P₀).det)
@@ -225,22 +238,24 @@ private theorem configurationCount_insert_eq_insert_insert_insert_of_sign_det_cl
     hc hc' hd hd' hr hr' hrd hcls' hclsd hclsd' hcomp' hcompd hcompd' hwc hwc' hwd hwd' hpos hfin
 
 open ContinuousLinearMap in
-/-- **A resonant bifurcation of an orbit torus leaves the count unchanged.** Let `φ_τ` be a
-homotopy of maps of the plane undergoing a resonant bifurcation of order `n` on `U`
-(`ContinuousMap.Homotopy.IsResonantBifurcation`), from the fixed point `p₀` of `φ₀`, with derivative
-`P₀`, to the fixed point `p₁` of `φ₁`, with derivative `P₁`, and the orbits through `q` and `q'` of
-period `n` of `φ₁`, along which `φ₁` is differentiable, with return maps `Q` and `Q'` the
-derivatives of `φ₁^[n]` at `q` and `q'`.
-Suppose that the points `(τ, z)` of `[0, 1] × U` with `φ_τ^[2 n] z = z` form a
-compact set, and that at both ends every point of `U` fixed by `φ_τ^[2 n]` is fixed by `φ_τ^[n]`
-(no point of `U` has a least period dividing `2 n` but not `n`), with all these points
-nondegenerate as fixed points of the `2 n`-th iterates, the double covers of the tori. Let `c`,
-`c'`, `d` and `d'` be tori outside `s` weighted by the labels that the return
-maps `P₀`, `P₁`, `Q` and `Q'` prescribe: `c'` of the class of `c`, and `d` and `d'` of `n` times
-that class, compatible with each other and with `c'`, and with the same compatibility with the
-candidates of `s` as `c`. If the candidates have positive
-area `ω`, with finitely many of area at most `ω A`, then replacing `c` by `c'`, `d` and `d'` does
-not change the count in class `A`. -/
+/-- *A resonant bifurcation of an orbit torus leaves the count unchanged.* Let $`\varphi_{\tau}` be
+a homotopy of maps of the plane undergoing a resonant bifurcation of order {lean}`n` on {lean}`U`
+({name}`ContinuousMap.Homotopy.IsResonantBifurcation`), from the fixed point {lean}`p₀` of
+{lean}`φ₀`, with derivative {lean}`P₀`, to the fixed point {lean}`p₁` of {lean}`φ₁`, with derivative
+{lean}`P₁`, and the orbits through {lean}`q` and {lean}`q'` of period {lean}`n` of {lean}`φ₁`, along
+which {lean}`φ₁` is differentiable, with return maps {lean}`Q` and {lean}`Q'` the derivatives of
+$`\varphi_1^n` at {lean}`q` and {lean}`q'`. Suppose that the points $`(\tau, z)` of
+$`[0, 1] \times U` with $`\varphi_{\tau}^{2n}(z) = z` form a compact set, and that at both ends
+every point of {lean}`U` fixed by $`\varphi_{\tau}^{2n}` is fixed by $`\varphi_{\tau}^n` (no point
+of {lean}`U` has a least period dividing $`2n` but not {lean}`n`), with all these points
+nondegenerate as fixed points of the $`2n`-th iterates, the double covers of the tori. Let
+{lean}`c`, {lean}`c'`, {lean}`d` and {lean}`d'` be tori outside {lean}`s` weighted by the labels
+that the return maps {lean}`P₀`, {lean}`P₁`, {lean}`Q` and {lean}`Q'` prescribe: {lean}`c'` of the
+class of {lean}`c`, and {lean}`d` and {lean}`d'` of {lean}`n` times that class, compatible with each
+other and with {lean}`c'`, and with the same compatibility with the candidates of {lean}`s` as
+{lean}`c`. If the candidates have positive area {lean}`ω`, with finitely many of area at most
+{lean}`ω A`, then replacing {lean}`c` by {lean}`c'`, {lean}`d` and {lean}`d'` does not change the
+count in class {lean}`A`. -/
 theorem configurationCount_insert_eq_insert_insert_insert_of_isResonantBifurcation
     {φ₀ φ₁ : C(Fin 2 → ℝ, Fin 2 → ℝ)} {Φ : φ₀.Homotopy φ₁} {U : Opens (Fin 2 → ℝ)} {n : ℕ}
     {p₀ p₁ q q' : Fin 2 → ℝ} (hΦ : Φ.IsResonantBifurcation U n p₀ p₁ q q')
@@ -298,32 +313,35 @@ theorem configurationCount_insert_eq_insert_insert_insert_of_isResonantBifurcati
 
 /-! ### Near the resonance
 
-The return maps at a resonant bifurcation of an area-preserving map are close to the return map
-`P` of determinant one at the bifurcation, whose `n`-th power has the eigenvalue `1`. Unless `P`
-has the eigenvalue `-1`, the maps close to `P` and to `Pⁿ` have `det (1 + ·) > 0`, so that the
-twisted signs of the tori involved are all positive and the index of the `2 n`-th iterates is not
+The return maps at a resonant bifurcation of an area-preserving map are close to the return map $`P`
+of determinant one at the bifurcation, whose $`n`-th power has the eigenvalue $`1`. Unless $`P` has
+the eigenvalue $`-1`, the maps close to $`P` and to $`P^n` have $`\det (1 + \cdot) > 0`, so that the
+twisted signs of the tori involved are all positive and the index of the $`2n`-th iterates is not
 needed. -/
 
-/-- **A resonant bifurcation of an orbit torus near the resonance leaves the count unchanged.** Let
-`φ_τ` be a homotopy of maps of the plane undergoing a resonant bifurcation of order `n` on `U`
-(`ContinuousMap.Homotopy.IsResonantBifurcation`), from the fixed point `p₀` of `φ₀`, with derivative
-`P₀`, to the fixed point `p₁` of `φ₁`, with derivative `P₁`, and the orbits through `q` and `q'` of
-period `n` of `φ₁`, along which `φ₁` is differentiable, with return maps `Q` and `Q'` the
-derivatives of `φ₁^[n]` at `q` and `q'`, nondegenerate as fixed points of the `n`-th iterates.
-Suppose that `det (1 + ·)` is positive at `P₀`, `P₁`, `Q` and `Q'`, as holds when `P₀` and `P₁`
-are close to a map `P` of determinant one with `det (1 - Pⁿ) = 0` and without the eigenvalue `-1`
-(`ContinuousLinearMap.eventually_det_one_add_pos_of_det_one_sub_pow_eq_zero`), and `Q` and `Q'`
-are close to `Pⁿ`, which has determinant one and the eigenvalue `1`, so that
-`det (1 + Pⁿ) = 4` (`Matrix.det_one_add_eq_four_of_det_one_sub_eq_zero`) and the case `n = 1` of
-that lemma applies to `Pⁿ`. Let `c`, `c'`, `d` and `d'` be tori outside `s` weighted by the labels
-that the return maps `P₀`, `P₁`, `Q` and `Q'` prescribe: `c'` of the class of `c`, and `d` and
-`d'` of `n` times that class, compatible with each other and with `c'`, and with the same
-compatibility with the candidates of `s` as `c`. If
-the candidates have positive area `ω`, with finitely many of area at most `ω A`, then replacing
-`c` by `c'`, `d` and `d'` does not change the count in class `A`. Unlike
-`TauCeti.configurationCount_insert_eq_insert_insert_insert_of_isResonantBifurcation`, this needs no
-hypothesis on the fixed points of the `2 n`-th iterates: the twisted signs are all positive, so the
-tori of the two orbits both have twist index `0`. -/
+/-- *A resonant bifurcation of an orbit torus near the resonance leaves the count unchanged.* Let
+$`\varphi_{\tau}` be a homotopy of maps of the plane undergoing a resonant bifurcation of order
+{lean}`n` on {lean}`U` ({name}`ContinuousMap.Homotopy.IsResonantBifurcation`), from the fixed point
+{lean}`p₀` of {lean}`φ₀`, with derivative {lean}`P₀`, to the fixed point {lean}`p₁` of {lean}`φ₁`,
+with derivative {lean}`P₁`, and the orbits through {lean}`q` and {lean}`q'` of period {lean}`n` of
+{lean}`φ₁`, along which {lean}`φ₁` is differentiable, with return maps {lean}`Q` and {lean}`Q'` the
+derivatives of $`\varphi_1^n` at {lean}`q` and {lean}`q'`, nondegenerate as fixed points of the
+{lean}`n`-th iterates. Suppose that $`\det (1 + \cdot)` is positive at {lean}`P₀`, {lean}`P₁`,
+{lean}`Q` and {lean}`Q'`, as holds when {lean}`P₀` and {lean}`P₁` are close to a map $`P` of
+determinant one with $`\det (1 - P^n) = 0` and without the eigenvalue $`-1`
+({name}`ContinuousLinearMap.eventually_det_one_add_pos_of_det_one_sub_pow_eq_zero`), and {lean}`Q`
+and {lean}`Q'` are close to $`P^n`, which has determinant one and the eigenvalue $`1`, so that
+$`\det (1 + P^n) = 4` ({name}`Matrix.det_one_add_eq_four_of_det_one_sub_eq_zero`) and the case
+$`n = 1` of that lemma applies to $`P^n`. Let {lean}`c`, {lean}`c'`, {lean}`d` and {lean}`d'` be
+tori outside {lean}`s` weighted by the labels that the return maps {lean}`P₀`, {lean}`P₁`, {lean}`Q`
+and {lean}`Q'` prescribe: {lean}`c'` of the class of {lean}`c`, and {lean}`d` and {lean}`d'` of
+{lean}`n` times that class, compatible with each other and with {lean}`c'`, and with the same
+compatibility with the candidates of {lean}`s` as {lean}`c`. If the candidates have positive area
+{lean}`ω`, with finitely many of area at most {lean}`ω A`, then replacing {lean}`c` by {lean}`c'`,
+{lean}`d` and {lean}`d'` does not change the count in class {lean}`A`. Unlike
+{name}`TauCeti.configurationCount_insert_eq_insert_insert_insert_of_isResonantBifurcation`, this
+needs no hypothesis on the fixed points of the $`2n`-th iterates: the twisted signs are all
+positive, so the tori of the two orbits both have twist index $`0`. -/
 theorem configurationCount_insert_eq_insert_insert_insert_of_det_one_add_pos
     {φ₀ φ₁ : C(Fin 2 → ℝ, Fin 2 → ℝ)} {Φ : φ₀.Homotopy φ₁} {U : Opens (Fin 2 → ℝ)} {n : ℕ}
     {p₀ p₁ q q' : Fin 2 → ℝ} (hΦ : Φ.IsResonantBifurcation U n p₀ p₁ q q')

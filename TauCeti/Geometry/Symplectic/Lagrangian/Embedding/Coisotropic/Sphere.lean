@@ -9,33 +9,38 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Isotropic
 import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The round sphere is coisotropic
 
-For the unit sphere `S` of a finite-dimensional real inner product space `E` with a linear
-symplectic form `ω`, the inclusion `S → E` is a coisotropic embedding for the constant form `ω`
-(`TauCeti.SymplecticForm.isCoisotropicEmbedding_coe_sphere`): it is a hypersurface, and maps of
-codimension at most one with injective differentials are coisotropic
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isCoisotropicMap_of_finrank_le_finrank_add_one`). The
-kernel of the form it induces is then a line field, the characteristic line field of `S`. It is
-spanned by the Reeb vector field of the contact form `λ|S`
-(`TauCeti.SymplecticForm.ker_bilinFormAt_mpullback_coe_sphere`, in
-`TauCeti.Geometry.Contact.Sphere`); read in `E`, it is the line `ℝ (K x)` for any `K` with
-`ω(u, K v) = ⟪u, v⟫` (`TauCeti.SymplecticForm.map_ker_bilinFormAt_mpullback_coe_sphere`). For `ℂⁿ`
-with `ω = Σⱼ dxⱼ ∧ dyⱼ`, `K` is multiplication by `i`, so the characteristic line of `S²ⁿ⁻¹` at
-`z` is `ℝ (i z)`, the tangent line of the Hopf circle through `z`.
+For the unit sphere $`S` of a finite-dimensional real inner product space $`E` with a linear
+symplectic form $`\omega`, the inclusion $`S \to E` is a coisotropic embedding for the constant form
+$`\omega` ({forward}`TauCeti.SymplecticForm.isCoisotropicEmbedding_coe_sphere`): it is a
+hypersurface, and maps of codimension at most one with injective differentials are coisotropic
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.isCoisotropicMap_of_finrank_le_finrank_add_one`). The
+kernel of the form it induces is then a line field, the characteristic line field of $`S`. It is
+spanned by the Reeb vector field of the contact form $`\lambda|_S`
+({name (scope := "TauCeti.Geometry.Contact.Sphere")}`TauCeti.SymplecticForm.ker_bilinFormAt_mpullback_coe_sphere`,
+in {module -checked}`TauCeti.Geometry.Contact.Sphere`); read in $`E`, it is the line
+$`\mathbb{R}\, K(x)` for any $`K` with $`\omega(u, K(v)) = \langle u, v \rangle`
+({name (scope := "TauCeti.Geometry.Contact.Sphere")}`TauCeti.SymplecticForm.map_ker_bilinFormAt_mpullback_coe_sphere`).
+For $`\mathbb{C}^n` with $`\omega = \Sigma_j dx_j \land dy_j`, $`K` is multiplication by $`i`, so
+the characteristic line of $`S^{2n-1}` at $`z` is $`\mathbb{R}\, i z`, the tangent line of the Hopf
+circle through $`z`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.isCoisotropicEmbedding_coe_sphere`: the unit sphere of a symplectic
-  inner product space is a coisotropic submanifold.
+* {forward}`TauCeti.SymplecticForm.isCoisotropicEmbedding_coe_sphere`: the unit sphere of a
+  symplectic inner product space is a coisotropic submanifold.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 8 (coisotropic submanifolds and the coisotropic embedding theorem).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (hypersurfaces of contact type and their characteristic line bundles).
 -/
 
@@ -55,9 +60,9 @@ namespace SymplecticForm
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {n : ℕ} [Fact (finrank ℝ E = n + 1)] (ω : SymplecticForm E)
 
-/-- **The unit sphere is coisotropic.** The inclusion of the unit sphere of a finite-dimensional
-real inner product space with a linear symplectic form `ω` is a coisotropic embedding for the
-constant form `ω`. -/
+/-- *The unit sphere is coisotropic.* The inclusion of the unit sphere of a finite-dimensional
+real inner product space with a linear symplectic form {lean}`ω` is a coisotropic embedding for the
+constant form {lean}`ω`. -/
 theorem isCoisotropicEmbedding_coe_sphere :
     ω.isNondegenerate_constSmooth.IsCoisotropicEmbedding (𝓡 n)
       ((↑) : sphere (0 : E) 1 → E) := by

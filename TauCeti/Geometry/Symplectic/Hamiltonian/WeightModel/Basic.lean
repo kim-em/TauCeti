@@ -27,52 +27,59 @@ set_option doc.verso true
 /-!
 # The weight model of a torus action at a fixed point
 
-Let $`\iota` be a finite index set and let `α : ι → StrongDual ℝ 𝔱` be a family of weights on a real
-normed space $`\mathfrak{t}` (the Lie algebra of a torus). On $`\mathbb{C}^{\iota}`, written in real
-coordinates $`z_i = q_i + i p_i` as {forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` with the
-standard symplectic form $`\omega = \Sigma dq_i \land dp_i`, the weights determine the linear action
-of $`\mathfrak{t}`
+Let $`\iota` be a finite index set and let
+$`\alpha : \iota \to \operatorname{StrongDual}(\mathbb{R}, \mathfrak{t})` be a family of weights on
+a real normed space $`\mathfrak{t}` (the Lie algebra of a torus). On $`\mathbb{C}^{\iota}`, written
+in real coordinates $`z_i = q_i + i p_i` as {forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`
+with the standard symplectic form $`\omega = \Sigma dq_i \land dp_i`, the weights determine the
+linear action of $`\mathfrak{t}`
 
 $`\xi \cdot z = (\exp(i \alpha_i(\xi)) z_i)_i`,
 
 and its moment map
 
-`μ(q, p) = -½ Σ_i (q_i² + p_i²) α_i`.
+$`\mu(q, p) = -\tfrac{1}{2} \sum_i (q_i^2 + p_i^2) \alpha_i`.
 
 This is the local model of a Hamiltonian torus action near a fixed point: by the equivariant Darboux
 theorem, such an action is isomorphic near the fixed point to this model, with $`\alpha_i` the
 weights of the isotropy representation, and the moment map is the model one up to the constant value
 at the fixed point.
 
-This file develops the model. The rotation `TauCeti.weightRotation θ` by angles
+This file develops the model. The rotation {forward_lean}`TauCeti.weightRotation θ` by angles
 $`\theta : \iota \to \mathbb{R}` is a linear symplectomorphism, additive in $`\theta`, preserving
 $`\mu`; the action of $`\xi` is the rotation by the angles $`\alpha_i(\xi)`. Its generator
-`TauCeti.weightGenerator θ` is the velocity of the rotation, and the Hamiltonian vector field of the
-component $`\mu^{\xi} = \langle\mu, \xi\rangle` is the generator for the angles $`\alpha_i(\xi)`, so
-$`\mu` is a moment map for the action and $`t \mapsto (t \xi) \cdot z` is the integral curve of the
-Hamiltonian vector field of $`\mu^{\xi}` through $`z`. With the sign convention `ι_{X_H} ω = dH`,
-the field of `-½ a (q² + p²)` is `a (-p ∂_q + q ∂_p)`, the generator of $`z \mapsto \exp(i a t) z`;
-this fixes the minus sign in $`\mu`.
+{forward_lean}`TauCeti.weightGenerator θ` is the velocity of the rotation, and the Hamiltonian
+vector field of the component $`\mu^{\xi} = \langle\mu, \xi\rangle` is the generator for the
+angles $`\alpha_i(\xi)`, so $`\mu` is a moment map for the action and
+$`t \mapsto (t \xi) \cdot z` is the integral curve of the Hamiltonian vector field of
+$`\mu^{\xi}` through $`z`. With the sign convention $`\iota_{X_H} \omega = dH`, the field of
+$`-\tfrac{1}{2} a (q^2 + p^2)` is
+$`a (-p \partial_q + q \partial_p)`, the generator of $`z \mapsto \exp(i a t) z`; this fixes the
+minus sign in $`\mu`.
 
 The local invariants of the model are explicit:
 
 * $`\mu` is homogeneous of degree two ({forward}`TauCeti.weightMomentMap_smul`), and its image is
-  the cone `-cone{α_i}` spanned by the negated weights;
-* the rotation by $`\theta` fixes $`z` exactly when `θ_i ∈ 2πℤ` for every $`i` with $`z_i \ne 0`,
-  and the generator of $`\theta` vanishes at $`z` exactly when $`\theta_i = 0` for those $`i`.
+  the cone $`-\operatorname{cone}\{\alpha_i\}` spanned by the negated weights;
+* the rotation by $`\theta` fixes $`z` exactly when $`\theta_i \in 2\pi\mathbb{Z}` for every $`i`
+  with $`z_i \ne 0`, and the generator of $`\theta` vanishes at $`z` exactly when $`\theta_i = 0`
+  for those $`i`.
 
 The orbits and fixed points of the model, its infinitesimal action, and the action of the torus
-`(ℝ / 2πℤ)^ι` are in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Orbit`.
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` are in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Orbit`.
 
 ## Main definitions
 
-* `TauCeti.weightRotation θ`: the rotation $`z_i \mapsto \exp(i \theta_i) z_i`.
-* `TauCeti.weightGenerator θ`: its infinitesimal generator $`z_i \mapsto i \theta_i z_i`.
-* `TauCeti.weightMomentMap α`: the moment map `μ(q, p) = -½ Σ_i (q_i² + p_i²) α_i`.
+* {forward_lean}`TauCeti.weightRotation θ`: the rotation $`z_i \mapsto \exp(i \theta_i) z_i`.
+* {forward_lean}`TauCeti.weightGenerator θ`: its infinitesimal generator
+  $`z_i \mapsto i \theta_i z_i`.
+* {forward_lean}`TauCeti.weightMomentMap α`: the moment map
+  $`\mu(q, p) = -\tfrac{1}{2} \sum_i (q_i^2 + p_i^2) \alpha_i`.
 * {forward}`TauCeti.halfSqRadii`: the half squared radii $`((q_i^2 + p_i^2) / 2)_i`, through which
   $`\mu` factors ({forward}`TauCeti.weightMomentMap_eq_linearCombination_comp_halfSqRadii`).
-* `TauCeti.weightOrbitSetoid α c`: the orbit relation of the action of $`\mathfrak{t}` on the level
-  $`\mu^{-1}(c)`.
+* {forward_lean}`TauCeti.weightOrbitSetoid α c`: the orbit relation of the action of
+  $`\mathfrak{t}` on the level $`\mu^{-1}(c)`.
 * {forward}`TauCeti.weightModelCoords`: the real coordinates $`(q_i)_i \sqcup (p_i)_i` of
   $`\mathbb{C}^{\iota}`, indexed by $`\iota \oplus \iota`.
 
@@ -80,9 +87,10 @@ The orbits and fixed points of the model, its infinitesimal action, and the acti
 
 * {forward}`TauCeti.stdSymplecticForm_weightRotation`: rotations are symplectic.
 * {forward}`TauCeti.weightRotation_add`, {forward}`TauCeti.weightRotation_zero`: rotations form an
-  action of the additive group $`\iota \to \mathbb{R}`; in particular `weightRotation θ ^ n` is the
-  rotation by $`n \cdot \theta` ({forward}`TauCeti.weightRotation_nsmul`). For weights $`\alpha`,
-  `ξ ↦ weightRotation (α · ξ)` is an action of $`\mathfrak{t}`
+  action of the additive group $`\iota \to \mathbb{R}`; in particular
+  $`\operatorname{weightRotation}(\theta)^n` is the rotation by $`n \cdot \theta`
+  ({forward}`TauCeti.weightRotation_nsmul`). For weights $`\alpha`,
+  $`\xi \mapsto \operatorname{weightRotation}(\alpha \cdot \xi)` is an action of $`\mathfrak{t}`
   ({forward}`TauCeti.weightRotation_map_add_apply`,
   {forward}`TauCeti.weightRotation_map_zero_apply`).
 * {forward}`TauCeti.weightRotation_product_apply`: rotations commute with the complex structure
@@ -98,7 +106,8 @@ The orbits and fixed points of the model, its infinitesimal action, and the acti
   rotated point by the generator of $`a`.
 * {forward}`TauCeti.halfSqRadii_weightRotation`, {forward}`TauCeti.contDiff_halfSqRadii`,
   {forward}`TauCeti.fderiv_halfSqRadii_apply`: the half squared radii are invariant under every
-  rotation and smooth, with derivative `(δq, δp) ↦ (q_i δq_i + p_i δp_i)_i`.
+  rotation and smooth, with derivative
+  $`(\delta q, \delta p) \mapsto (q_i \delta q_i + p_i \delta p_i)_i`.
 * {forward}`TauCeti.continuous_weightMomentMap`, {forward}`TauCeti.weightMomentMap_weightRotation`:
   $`\mu` is continuous and invariant under every rotation.
 * {forward}`TauCeti.exists_isOpen_preimage_weightMomentMap_subset`: when
@@ -124,14 +133,14 @@ The orbits and fixed points of the model, its infinitesimal action, and the acti
   weight of either family is a nonnegative combination of the weights of the other.
 * {forward}`TauCeti.exists_equiv_forall_apply_eq_of_add_range_weightMomentMap_eq`: two families of
   weights with the same image modulo the annihilator of a subspace $`S`, the same points of $`S`
-  with values in `2πℤ`, and at most $`\dim S` members not vanishing on $`S`, agree on $`S` after
-  reindexing.
+  with values in $`2\pi\mathbb{Z}`, and at most $`\dim S` members not vanishing on $`S`, agree on
+  $`S` after reindexing.
 * {forward}`TauCeti.weightRotation_apply_eq_self_iff`,
   {forward}`TauCeti.weightGenerator_apply_eq_zero_iff`: the stabilizer and the infinitesimal
   stabilizer of a point; coordinatewise, {forward}`TauCeti.weightRotation_apply_eq_self_iff_apply`.
 * {forward}`TauCeti.weightRotation_neg_apply_eq_self_iff`,
   {forward}`TauCeti.weightRotation_neg_apply_eq_iff`: the stabilizer of a point, and when two
-  rotations agree at a point, with angles in `ℝ / 2πℤ`.
+  rotations agree at a point, with angles in $`\mathbb{R} / 2\pi\mathbb{Z}`.
 * {forward}`TauCeti.mem_ker_weightGenerator_iff`: the kernel of the generator of $`\theta` is the
   subspace of $`z` with $`z_i = 0` whenever $`\theta_i \ne 0`.
 * {forward}`TauCeti.finrank_ker_weightGenerator`: the kernel of the generator of $`\theta` has
@@ -156,7 +165,7 @@ open Real
 variable {ι : Type*}
 
 /-- The half squared radii $`\Phi(q, p) = ((q_i^2 + p_i^2) / 2)_i` of a point $`(q, p)` of
-$`\mathbb{C}^{\iota}`, that is, the halved squared moduli `|z_i|² / 2` of its coordinates
+$`\mathbb{C}^{\iota}`, that is, the halved squared moduli $`|z_i|^2 / 2` of its coordinates
 $`z_i = q_i + i p_i`. -/
 def halfSqRadii (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) : ι → ℝ :=
   fun i ↦ (x.1 i ^ 2 + x.2 i ^ 2) / 2
@@ -204,7 +213,8 @@ theorem range_halfSqRadii : Set.range (halfSqRadii (ι := ι)) = Set.Ici 0 := by
 
 section Smooth
 
-/-- The derivative of the half squared radii at $`(q, p)`: `(δq, δp) ↦ (q_i δq_i + p_i δp_i)_i`. -/
+/-- The derivative of the half squared radii at $`(q, p)`:
+$`(\delta q, \delta p) \mapsto (q_i \delta q_i + p_i \delta p_i)_i`. -/
 theorem hasFDerivAt_halfSqRadii [Finite ι] (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     HasFDerivAt halfSqRadii
       (ContinuousLinearMap.pi fun i ↦
@@ -226,8 +236,8 @@ theorem hasFDerivAt_halfSqRadii [Finite ι] (x : EuclideanSpace ℝ ι × Euclid
     simp
     ring
 
-/-- The derivative of the half squared radii at $`(q, p)` sends `(δq, δp)` to
-`(q_i δq_i + p_i δp_i)_i`. -/
+/-- The derivative of the half squared radii at $`(q, p)` sends $`(\delta q, \delta p)` to
+$`(q_i \delta q_i + p_i \delta p_i)_i`. -/
 @[simp]
 theorem fderiv_halfSqRadii_apply [Finite ι] (x v : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)
     (i : ι) :
@@ -305,8 +315,8 @@ theorem complexEuclideanEquivRealProd_symm_weightRotation_apply (θ : ι → ℝ
     ring
 
 /-- The infinitesimal rotation $`z_i \mapsto i \theta_i z_i` of $`\mathbb{C}^{\iota}`, that is
-$`(q, p) \mapsto (-\theta p, \theta q)` coordinatewise: the velocity of `t ↦ weightRotation (t • θ)`
-at $`t = 0`. -/
+$`(q, p) \mapsto (-\theta p, \theta q)` coordinatewise: the velocity of
+{lean}`fun t : ℝ ↦ weightRotation (t • θ)` at $`t = 0`. -/
 def weightGenerator (θ : ι → ℝ) :
     (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) →L[ℝ] EuclideanSpace ℝ ι × EuclideanSpace ℝ ι :=
   LinearMap.toContinuousLinearMap
@@ -398,7 +408,8 @@ theorem hasDerivAt_weightRotation_smul (θ : ι → ℝ)
     ext i <;> simp
   · ext i <;> simp <;> ring
 
-/-- The rotation `weightRotation θ y` is jointly smooth in the angles $`\theta` and the point $`y`.
+/-- The rotation $`\operatorname{weightRotation}(\theta, y)` is jointly smooth in the angles
+$`\theta` and the point $`y`.
 -/
 theorem contDiff_weightRotation {n : WithTop ℕ∞} :
     ContDiff ℝ n fun p : (ι → ℝ) × (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) ↦
@@ -439,8 +450,9 @@ theorem fderiv_weightRotation_apply (θ a : ι → ℝ)
 
 variable {𝔱 : Type*} [NormedAddCommGroup 𝔱] [NormedSpace ℝ 𝔱]
 
-/-- The moment map `μ(q, p) = -½ Σ_i (q_i² + p_i²) α_i` of the action of {lean}`𝔱` on
-$`\mathbb{C}^{\iota}` with weights {lean}`α`, in the real coordinates $`z_i = q_i + i p_i`. -/
+/-- The moment map $`\mu(q, p) = -\tfrac{1}{2} \sum_i (q_i^2 + p_i^2) \alpha_i` of the action of
+{lean}`𝔱` on $`\mathbb{C}^{\iota}` with weights {lean}`α`, in the real coordinates
+$`z_i = q_i + i p_i`. -/
 def weightMomentMap (α : ι → StrongDual ℝ 𝔱) (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     StrongDual ℝ 𝔱 :=
   ∑ i, (-(1 / 2) * (x.1 i ^ 2 + x.2 i ^ 2)) • α i
@@ -579,7 +591,7 @@ theorem weightOrbitSetoid_apply {α : ι → StrongDual ℝ 𝔱} {c : StrongDua
   Iff.rfl
 
 /-- The derivative of the moment map at $`(q, p)`:
-`(δq, δp) ↦ -Σ_i (q_i δq_i + p_i δp_i) α_i`. -/
+$`(\delta q, \delta p) \mapsto -\sum_i (q_i \delta q_i + p_i \delta p_i) \alpha_i`. -/
 theorem hasFDerivAt_weightMomentMap (α : ι → StrongDual ℝ 𝔱)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     HasFDerivAt (weightMomentMap α)
@@ -676,8 +688,8 @@ theorem range_weightMomentMap (α : ι → StrongDual ℝ 𝔱) :
     ring
 
 /-- *The image of the weight model with a basis of negated weights.* If {lean}`b` is a basis of
-$`\mathfrak{t}^*`, the moment map `μ = ½ Σ_i (q_i² + p_i²) b_i` has image the cone of covectors
-whose coordinates in {lean}`b` are nonnegative. -/
+$`\mathfrak{t}^*`, the moment map $`\mu = \tfrac{1}{2} \sum_i (q_i^2 + p_i^2) b_i` has image the
+cone of covectors whose coordinates in {lean}`b` are nonnegative. -/
 theorem _root_.Module.Basis.range_weightMomentMap_neg (b : Module.Basis ι ℝ (StrongDual ℝ 𝔱)) :
     Set.range (weightMomentMap (-⇑b)) = {ν | ∀ i, 0 ≤ b.repr ν i} := by
   rw [range_weightMomentMap, neg_neg]
@@ -714,9 +726,9 @@ open scoped Pointwise in
 of weights on a finite-dimensional {lean}`𝔱`, indexed by finite types of the same cardinality, which
 separate the points of a subspace {lean}`S` and each have at most $`\dim S` members not vanishing on
 {lean}`S`. If the annihilator of {lean}`S` plus the image of the weight model is the same for
-{lean}`α` and {lean}`α'`, and a point of {lean}`S` has all values $`\alpha i \xi` in `2πℤ` exactly
-when it has all values $`\alpha' j \xi` in `2πℤ`, then {lean}`α` and {lean}`α'` agree on {lean}`S`
-after reindexing. -/
+{lean}`α` and {lean}`α'`, and a point of {lean}`S` has all values $`\alpha i \xi` in
+$`2\pi\mathbb{Z}` exactly when it has all values $`\alpha' j \xi` in $`2\pi\mathbb{Z}`, then
+{lean}`α` and {lean}`α'` agree on {lean}`S` after reindexing. -/
 theorem exists_equiv_forall_apply_eq_of_add_range_weightMomentMap_eq [FiniteDimensional ℝ 𝔱]
     {κ : Type*} [Fintype κ] {S : Submodule ℝ 𝔱} {α : ι → StrongDual ℝ 𝔱}
     {α' : κ → StrongDual ℝ 𝔱} (hcard : Fintype.card ι = Fintype.card κ)
@@ -759,7 +771,7 @@ theorem exists_equiv_forall_apply_eq_of_add_range_weightMomentMap_eq [FiniteDime
   exact ⟨e, fun i ξ hξ ↦ mul_left_cancel₀ h2π (LinearMap.congr_fun (he i) ⟨ξ, hξ⟩)⟩
 
 /-- *Stabilizers in the weight model, coordinatewise.* The rotation by {lean}`θ` fixes the
-coordinate $`z_i = q_i + i p_i` exactly when $`z_i = 0` or `θ_i ∈ 2πℤ`. -/
+coordinate $`z_i = q_i + i p_i` exactly when $`z_i = 0` or $`\theta_i \in 2\pi\mathbb{Z}`. -/
 theorem weightRotation_apply_eq_self_iff_apply (θ : ι → ℝ)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) (i : ι) :
     (weightRotation θ x).1 i = x.1 i ∧ (weightRotation θ x).2 i = x.2 i ↔
@@ -782,8 +794,8 @@ theorem weightRotation_apply_eq_self_iff_apply (θ : ι → ℝ)
     · obtain ⟨h1, h2⟩ := not_or.1 hx
       simp [not_not.1 h1, not_not.1 h2]
 
-/-- *Stabilizers in the weight model.* The rotation by {lean}`θ` fixes $`z` exactly when `θ_i ∈ 2πℤ`
-for every coordinate $`z_i = q_i + i p_i` that is nonzero. -/
+/-- *Stabilizers in the weight model.* The rotation by {lean}`θ` fixes $`z` exactly when
+$`\theta_i \in 2\pi\mathbb{Z}` for every coordinate $`z_i = q_i + i p_i` that is nonzero. -/
 theorem weightRotation_apply_eq_self_iff (θ : ι → ℝ)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     weightRotation θ x = x ↔ ∀ i, (x.1 i ≠ 0 ∨ x.2 i ≠ 0) → ∃ k : ℤ, k * (2 * π) = θ i := by
@@ -791,8 +803,8 @@ theorem weightRotation_apply_eq_self_iff (θ : ι → ℝ)
   exact forall_congr' (weightRotation_apply_eq_self_iff_apply θ x)
 
 /-- *Stabilizers in the weight model, on the circle.* The rotation by $`-\theta` fixes $`z` exactly
-when the class of $`\theta_i` in `ℝ / 2πℤ` vanishes for every coordinate $`z_i = q_i + i p_i` that
-is nonzero. -/
+when the class of $`\theta_i` in $`\mathbb{R} / 2\pi\mathbb{Z}` vanishes for every coordinate
+$`z_i = q_i + i p_i` that is nonzero. -/
 theorem weightRotation_neg_apply_eq_self_iff (θ : ι → ℝ)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     weightRotation (-θ) x = x ↔
@@ -803,8 +815,9 @@ theorem weightRotation_neg_apply_eq_self_iff (θ : ι → ℝ)
   simp only [zsmul_eq_mul]
   exact ⟨fun ⟨k, hk⟩ ↦ ⟨-k, by push_cast; linarith⟩, fun ⟨k, hk⟩ ↦ ⟨-k, by push_cast; linarith⟩⟩
 
-/-- The rotations of $`z` by $`-\theta` and by $`-t` agree exactly when `θ_i - t_i ∈ 2πℤ` at every
-coordinate $`z_i = q_i + i p_i` of $`z` that is nonzero. -/
+/-- The rotations of $`z` by $`-\theta` and by $`-t` agree exactly when
+$`\theta_i - t_i \in 2\pi\mathbb{Z}` at every coordinate $`z_i = q_i + i p_i` of $`z` that is
+nonzero. -/
 theorem weightRotation_neg_apply_eq_iff (θ t : ι → ℝ)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     weightRotation (-θ) x = weightRotation (-t) x ↔

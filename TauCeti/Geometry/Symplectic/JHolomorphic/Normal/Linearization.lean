@@ -7,37 +7,40 @@ module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Linearization
 public import TauCeti.Geometry.Symplectic.AlmostComplex.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of the Cauchy–Riemann linearization to normal directions
 
-For a parametrized curve `u`, the normal fiber at `x` is the actual quotient
-`V ⧸ range (du x)`. If `u` is C² at `x` and J-holomorphic on a neighbourhood of `x`,
-and `J` is differentiable at `u x`, projecting the ambient Cauchy–Riemann linearization to
+For a parametrized curve $`u`, the normal fiber at $`x` is the actual quotient
+$`V / \operatorname{range}(du(x))`. If $`u` is C² at $`x` and J-holomorphic on a neighbourhood of
+$`x`, and $`J` is differentiable at $`u(x)`, projecting the ambient Cauchy–Riemann linearization to
 this quotient removes infinitesimal reparametrizations. We prove this by differentiating the
-holomorphicity identity and using symmetry of the second derivative, not by assuming a
-splitting of the ambient tangent space. In particular the almost complex structure need not
-be integrable.
+holomorphicity identity and using symmetry of the second derivative, not by assuming a splitting of
+the ambient tangent space. In particular the almost complex structure need not be integrable.
 
-`normalCauchyRiemannLinearization` is the resulting local-coordinate expression on ambient
-lifts of normal sections. Under these hypotheses, its value on a lift differentiable at `x`
-is unchanged on adding `du · a` for any source vector field `a` differentiable at `x`.
-Its values are complex-antilinear maps into the normal quotient, and its Leibniz rule
-identifies the real Cauchy–Riemann symbol for the induced quotient structure. Over a source
-of real dimension two, this symbol is bijective at every nonzero real covector by
-`cauchyRiemannSymbolAntilinear_bijective`.
-These statements do not require `u` to be immersive; for an embedding the quotient is its
-normal fiber. Global bundle gluing, Sobolev realizations and Fredholm theory are not asserted
-here. The linearization freezes the source endomorphism at `x`, as in a holomorphic coordinate on
-a Riemann surface; for the reparametrization statements the curve may be J-holomorphic for a
-source structure varying with the point and differentiable at `x`, as in an arbitrary chart.
+{forward (full := TauCeti.normalCauchyRiemannLinearization)}`normalCauchyRiemannLinearization` is
+the resulting local-coordinate expression on ambient lifts of normal sections. Under these
+hypotheses, its value on a lift differentiable at $`x` is unchanged on adding $`du \cdot a` for any
+source vector field $`a` differentiable at $`x`. Its values are complex-antilinear maps into the
+normal quotient, and its Leibniz rule identifies the real Cauchy–Riemann symbol for the induced
+quotient structure. Over a source of real dimension two, this symbol is bijective at every nonzero
+real covector by
+{name (full := TauCeti.cauchyRiemannSymbolAntilinear_bijective)}`cauchyRiemannSymbolAntilinear_bijective`.
+These statements do not require $`u` to be immersive; for an embedding the quotient is its normal
+fiber. Global bundle gluing, Sobolev realizations and Fredholm theory are not asserted here. The
+linearization freezes the source endomorphism at $`x`, as in a holomorphic coordinate on a Riemann
+surface; for the reparametrization statements the curve may be J-holomorphic for a source structure
+varying with the point and differentiable at $`x`, as in an arbitrary chart.
 
-We use the unnormalized defect `du ∘ j - J(u) ∘ du` of
-`cauchyRiemannOperator`, rather than the normalized anti-complex-linear differential.
+We use the unnormalized defect $`du \circ j - J(u) \circ du` of
+{name}`TauCeti.cauchyRiemannOperator`, rather than the normalized anti-complex-linear differential.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 (linearization of the Cauchy–Riemann operator).
 -/
 
@@ -54,7 +57,7 @@ variable {U V : Type*}
 variable [NormedAddCommGroup U] [NormedSpace ℝ U]
 variable [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The local normal linearization, evaluated on an ambient lift `ξ` of a normal section.
+/-- The local normal linearization, evaluated on an ambient lift {lean}`ξ` of a normal section.
 The target is the quotient by the actual tangent image, without choosing a complement. -/
 def normalCauchyRiemannLinearization (j : U →L[ℝ] U) (J : V → V →L[ℝ] V)
     (u ξ : U → V) (x : U) : U →ₗ[ℝ] V ⧸ (fderiv ℝ u x).toLinearMap.range :=
@@ -89,9 +92,10 @@ theorem normalCauchyRiemannLinearization_smul
   ext v
   simp [cauchyRiemannLinearization_smul]
 
-/-- For `u` C² at `x` and J-holomorphic near `x` for a source structure `j` differentiable at `x`,
-with `J` differentiable at `u x`, infinitesimal reparametrizations differentiable at `x` vanish in
-the normal quotient of the linearization with the source structure frozen at `j x`. -/
+/-- For {lean}`u` C² at {lean}`x` and J-holomorphic near {lean}`x` for a source structure {lean}`j`
+differentiable at {lean}`x`, with {lean}`J` differentiable at {lean}`u x`, infinitesimal
+reparametrizations differentiable at {lean}`x` vanish in the normal quotient of the linearization
+with the source structure frozen at {lean}`j x`. -/
 theorem normalCauchyRiemannLinearization_fderiv_apply
     (j : U → U →L[ℝ] U) (J : V → V →L[ℝ] V) (u : U → V) (a : U → U) (x : U)
     (hu : ContDiffAt ℝ 2 u x) (ha : DifferentiableAt ℝ a x) (hj : DifferentiableAt ℝ j x)
@@ -104,10 +108,11 @@ theorem normalCauchyRiemannLinearization_fderiv_apply
   rw [LinearMap.zero_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   exact LinearMap.mem_range_self _ _
 
-/-- For `u` C² at `x` and J-holomorphic near `x` for a source structure `j` differentiable at `x`,
-with `J` differentiable at `u x`, adding `du · a` to a differentiable ambient lift does not change
-the normal linearization with the source structure frozen at `j x`, provided `a` is differentiable
-at `x`. This is lift invariance modulo differentiable infinitesimal reparametrizations. -/
+/-- For {lean}`u` C² at {lean}`x` and J-holomorphic near {lean}`x` for a source structure {lean}`j`
+differentiable at {lean}`x`, with {lean}`J` differentiable at {lean}`u x`, adding $`du \cdot a` to a
+differentiable ambient lift does not change the normal linearization with the source structure
+frozen at {lean}`j x`, provided {lean}`a` is differentiable at {lean}`x`. This is lift invariance
+modulo differentiable infinitesimal reparametrizations. -/
 theorem normalCauchyRiemannLinearization_add_fderiv_apply
     (j : U → U →L[ℝ] U) (J : V → V →L[ℝ] V) (u ξ : U → V) (a : U → U) (x : U)
     (hu : ContDiffAt ℝ 2 u x) (hξ : DifferentiableAt ℝ ξ x)
@@ -133,7 +138,7 @@ theorem normalCauchyRiemannLinearization_fun_smul
 
 /-- The normal linearization is complex-antilinear on the source tangent space, with values
 in the normal quotient. This is distinct from complex linearity in the normal section, which
-need not hold when `J` is not integrable. -/
+need not hold when {lean}`J` is not integrable. -/
 theorem isComplexAntilinear_normalCauchyRiemannLinearization
     {j : U →L[ℝ] U} {J : V → V →L[ℝ] V}
     (j₀ : AlmostComplexStructure U) (J₀ : AlmostComplexStructure V)
@@ -158,7 +163,7 @@ theorem isComplexAntilinear_normalCauchyRiemannLinearization
 
 /-- The Leibniz remainder of the actual normal linearization is the intrinsic real
 Cauchy–Riemann symbol on the normal quotient. Together with
-`cauchyRiemannSymbolAntilinear_bijective`, this identifies its elliptic symbol over a source
+{name}`cauchyRiemannSymbolAntilinear_bijective`, this identifies its elliptic symbol over a source
 curve. -/
 theorem normalCauchyRiemannLinearization_fun_smul_eq_smul_add_cauchyRiemannSymbol
     {j : U →L[ℝ] U} {J : V → V →L[ℝ] V}

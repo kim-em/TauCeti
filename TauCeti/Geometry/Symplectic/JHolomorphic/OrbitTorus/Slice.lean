@@ -7,79 +7,89 @@ module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Slice
 public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Nondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal operator of an orbit torus in the suspension cover
 
-Let `M` be a boundaryless manifold with model space `E`, and let `K` be a smooth family of almost
-complex structures `K_((s, t), y)` on the tangent spaces of `M`. The block structure `j₀ ⊕ K` on
-`(ℝ × ℝ) × M`, with `j₀ (a, b) = (-b, a)` on the plane (`TauCeti.AlmostComplexStructure.product`),
-is the almost complex structure of a symplectic suspension `(ℝ / ℤ)_s × Y_φ` read in its covering
-`(ℝ × ℝ) × M` (`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`). A periodic point
-`x` of the surface map `φ` gives the orbit torus `S¹ × γ_x`, which lifts to the horizontal slice
-`z ↦ (z, x)` (`TauCeti.SmoothEmbedding.prodMkLeft`), a pseudoholomorphic embedding of the plane
-(`TauCeti.SmoothEmbedding.isPseudoholomorphicAt_prodMkLeft`).
+Let $`M` be a boundaryless manifold with model space $`E`, and let $`K` be a smooth family of almost
+complex structures $`K_{(s, t), y}` on the tangent spaces of $`M`. The block structure
+$`j_0 \oplus K` on $`(\mathbb{R} \times \mathbb{R}) \times M`, with $`j_0 (a, b) = (-b, a)` on the
+plane ({name}`TauCeti.AlmostComplexStructure.product`), is the almost complex structure of a
+symplectic suspension $`(\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` read in its covering
+$`(\mathbb{R} \times \mathbb{R}) \times M`
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.AlmostComplex")}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`).
+A periodic point $`x` of the surface map $`\varphi` gives the orbit torus $`S^1 \times \gamma_x`,
+which lifts to the horizontal slice $`z \mapsto (z, x)`
+({name}`TauCeti.SmoothEmbedding.prodMkLeft`), a pseudoholomorphic embedding of the plane
+({name}`TauCeti.SmoothEmbedding.isPseudoholomorphicAt_prodMkLeft`).
 
 The kernels of the twisted normal operators of orbit tori are computed for the vertical operator
-`D v = ∂s v + K(t) ∂t v` of `TauCeti.orbitTorusVerticalOperator`, acting on maps
-`v : ℝ × ℝ → T_x M` (`TauCeti.exists_ne_zero_orbitTorusVerticalOperator_eq_zero_iff`,
-`TauCeti.forall_eq_zero_of_orbitTorusVerticalOperator_eq_zero_of_isNondegenerateUpToPeriod`).
-This file identifies it with the normal Cauchy–Riemann operator `D_N` of the slice
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`), the operator of the embedded curve
-itself, and transfers to `D_N` the vanishing statements of those kernel computations.
+$`D v = \partial s v + K(t) \partial t v` of {name}`TauCeti.orbitTorusVerticalOperator`, acting on
+maps $`v : \mathbb{R} \times \mathbb{R} \to T_x M`
+({name}`TauCeti.exists_ne_zero_orbitTorusVerticalOperator_eq_zero_iff`,
+{name}`TauCeti.forall_eq_zero_of_orbitTorusVerticalOperator_eq_zero_of_isNondegenerateUpToPeriod`).
+This file identifies it with the normal Cauchy–Riemann operator $`D_N` of the slice
+({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`), the operator of the embedded curve
+itself, and transfers to $`D_N` the vanishing statements of those kernel computations.
 
-**The identification.** The normal bundle of the slice is the trivial bundle with fibre `T_x M`:
-a normal section is `ν z = [(0, v z)]` for a vertical function `v`. At `z = (s, t)`, `D_N` sends
-`∂s` to half the vertical operator of the loop `t' ↦ K_((s, t'), x)` (`TauCeti.verticalFamilyAt`):
+*The identification.* The normal bundle of the slice is the trivial bundle with fibre $`T_x M`: a
+normal section is $`\nu z = [(0, v z)]` for a vertical function $`v`. At $`z = (s, t)`, $`D_N` sends
+$`\partial s` to half the vertical operator of the loop $`t' \mapsto K_{(s, t'), x}`
+({name}`TauCeti.verticalFamilyAt`):
 
-`D_N ν z ∂s = ½ [(0, D v z)]`
+$`D_N \nu(z, \partial s) = \tfrac{1}{2} [(0, D v(z))]`
 
-(`fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply_stdComplexLineReal`), and `D_N ν`
-vanishes at `z` exactly when `D v` does
-(`normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff_orbitTorusVerticalOperator_eq_zero`). This is
-the slice formula `TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply`
-read on the plane, where `j₀ ∂s = ∂t`: a `(0, 1)`-form on the plane is determined by its value on
-`∂s`, so the vanishing of `D v` at `z` is the vanishing of `D_N ν` at `z` on every tangent vector.
-Both statements hold for every family `K`.
+({forward (full := TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply_stdComplexLineReal)}`fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply_stdComplexLineReal`),
+and $`D_N \nu` vanishes at $`z` exactly when $`D v` does
+({forward (full := TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff_orbitTorusVerticalOperator_eq_zero)}`normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff_orbitTorusVerticalOperator_eq_zero`).
+This is the slice formula
+{name}`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply` read on the
+plane, where $`j_0 \partial s = \partial t`: a $`(0, 1)`-form on the plane is determined by its
+value on $`\partial s`, so the vanishing of $`D v` at $`z` is the vanishing of $`D_N \nu` at $`z` on
+every tangent vector. Both statements hold for every family $`K`.
 
-**Twisted kernels.** When `K_((s, t), x)` does not depend on `s`, as for the seam families of
-`TauCeti.SmoothMappingTorus.seamFamily`, these loops are all one loop `K(t) = K_((s₀, t), x)`.
-The normal sections of the twisted normal bundles of the finite covers of the orbit torus are
-those whose vertical part satisfies `v (s + k, t) = ε₁ v (s, t)` and
-`R ^ n v (s + a, t + n d) = ε₂ v (s, t)`, for signs `ε₁`, `ε₂`, where `R = dφ^d_x` is the
-linearized return map of the orbit of period `d`. Then:
+*Twisted kernels.* When $`K_{(s, t), x}` does not depend on $`s`, as for the seam families of
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.Seam.Family")}`TauCeti.SmoothMappingTorus.seamFamily`,
+these loops are all one loop $`K(t) = K_{(s_0, t), x}`. The normal sections of the twisted normal
+bundles of the finite covers of the orbit torus are those whose vertical part satisfies
+$`v (s + k, t) = \varepsilon_1 v (s, t)` and $`R^n v(s + a, t + n d) = \varepsilon_2 v(s, t)`, for
+signs $`\varepsilon_1`, $`\varepsilon_2`, where $`R = d\varphi^d_x` is the linearized return map of
+the orbit of period $`d`. Then:
 
-* a nonzero `C²` twisted kernel element of `D_N` exists only if `ε₁ = 1` and
-  `det (ε₂ - R ^ n) = 0`
-  (`eq_one_and_det_eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero`); in particular the
-  two twists nontrivial along the circle never have kernel;
-* if `φ` preserves a two-form taming `K` at `x` and is nondegenerate up to period `2 N`, then on
-  every cover of period at most `N` along the orbit, `D_N` has no nonzero `C²` twisted kernel
-  element, for all four sign characters
-  (`eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero_of_isNondegenerateUpToPeriod`).
+* a nonzero $`C^2` twisted kernel element of $`D_N` exists only if $`\varepsilon_1 = 1` and
+  $`\det (\varepsilon_2 - R^n) = 0`
+  ({forward (full := TauCeti.SmoothEmbedding.eq_one_and_det_eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero)}`eq_one_and_det_eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero`);
+  in particular the two twists nontrivial along the circle never have kernel;
+* if $`\varphi` preserves a two-form taming $`K` at $`x` and is nondegenerate up to period $`2 N`,
+  then on every cover of period at most $`N` along the orbit, $`D_N` has no nonzero $`C^2` twisted
+  kernel element, for all four sign characters
+  ({forward (full := TauCeti.SmoothEmbedding.eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero_of_isNondegenerateUpToPeriod)}`eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero_of_isNondegenerateUpToPeriod`).
 
-These are statements about the operator `D_N` on differentiable sections, not about a Fredholm
+These are statements about the operator $`D_N` on differentiable sections, not about a Fredholm
 realization of it.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothEmbedding`:
+All in the namespace {name}`TauCeti.SmoothEmbedding`:
 
-* `fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply_stdComplexLineReal`: the normal
-  operator of the slice on `∂s` is half the vertical operator.
-* `normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff_orbitTorusVerticalOperator_eq_zero`: the two
-  operators vanish at the same points.
-* `eq_one_and_det_eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero`: a twisted kernel
-  element forces `ε₁ = 1` and `det (ε₂ - R ^ n) = 0`.
-* `eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero_of_isNondegenerateUpToPeriod`: the
-  twisted normal operators of the orbit tori of a map nondegenerate up to period `2 N` have no
-  kernel on the covers of period at most `N`.
+* {forward (full := TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply_stdComplexLineReal)}`fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply_stdComplexLineReal`:
+  the normal operator of the slice on $`\partial s` is half the vertical operator.
+* {forward (full := TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff_orbitTorusVerticalOperator_eq_zero)}`normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff_orbitTorusVerticalOperator_eq_zero`:
+  the two operators vanish at the same points.
+* {forward (full := TauCeti.SmoothEmbedding.eq_one_and_det_eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero)}`eq_one_and_det_eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero`:
+  a twisted kernel element forces $`\varepsilon_1 = 1` and $`\det (\varepsilon_2 - R^n) = 0`.
+* {forward (full := TauCeti.SmoothEmbedding.eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero_of_isNondegenerateUpToPeriod)}`eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero_of_isNondegenerateUpToPeriod`:
+  the twisted normal operators of the orbit tori of a map nondegenerate up to period $`2 N` have no
+  kernel on the covers of period at most $`N`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127–158, Section 3.
 -/
 
@@ -123,12 +133,13 @@ local notation "DN" c => SmoothEmbedding.normalCauchyRiemannOperator
   (SmoothAlmostComplexStructure.prodFamily j₀ K hK) hdim
   (mapsTo_tangentRange_prodMkLeft hn j₀ K hK c)
 
-/-- **The normal operator of an orbit torus is half its vertical operator.** For the block
-structure `j₀ ⊕ K` on `(ℝ × ℝ) × M`, let `ν` be a normal section of the slice `z ↦ (z, c)` that is
-differentiable at `z`, and `v : ℝ × ℝ → T_c M` a vertical function with `ν y = [(0, v y)]` near
-`z`. Then the normal Cauchy–Riemann operator of the slice sends `∂s` to half the class of
-`(0, ∂s v + K_(z, c) ∂t v)`, the vertical operator of the loop `t ↦ K_((z.1, t), c)` applied to
-`v` at `z`. -/
+/-- *The normal operator of an orbit torus is half its vertical operator.* For the block structure
+$`j_0 \oplus K` on $`(\mathbb{R} \times \mathbb{R}) \times M`, let {lean}`ν` be a normal section of
+the slice $`z \mapsto (z, c)` that is differentiable at {lean}`z`, and
+$`v : \mathbb{R} \times \mathbb{R} \to T_c M` a vertical function with $`\nu y = [(0, v y)]` near
+{lean}`z`. Then the normal Cauchy–Riemann operator of the slice sends $`\partial s` to half the
+class of $`(0, \partial s v + K_{z, c} \partial t v)`, the vertical operator of the loop
+$`t \mapsto K_{(z_1, t), c}` applied to {lean}`v` at {lean}`z`. -/
 theorem fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply_stdComplexLineReal {c : M}
     {ν : letI := (prodMkLeft 𝓘(ℝ, ℝ × ℝ) I (B := ℝ × ℝ) c).normalSpaceFiberBundle hn hdim
       letI := (prodMkLeft 𝓘(ℝ, ℝ × ℝ) I (B := ℝ × ℝ) c).normalSpaceVectorBundle hn hdim
@@ -163,11 +174,11 @@ theorem fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply_stdComplexLineRe
   exact congrArg₂ (· + ·) (mvfderiv_eq_fderiv_apply v z _)
     (congrArg (K (z, c)) (mvfderiv_eq_fderiv_apply v z _))
 
-/-- **The kernel of the normal operator of an orbit torus.** In the setting of
-`fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply_stdComplexLineReal`, in
-`TauCeti.SmoothEmbedding`, the normal Cauchy–Riemann operator of the slice `z ↦ (z, c)` vanishes at
-`z`, on every tangent vector, exactly when the vertical operator of the loop `t ↦ K_((z.1, t), c)`
-vanishes on `v` at `z`. -/
+/-- *The kernel of the normal operator of an orbit torus.* In the setting of
+{name}`fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply_stdComplexLineReal`, in
+{name}`TauCeti.SmoothEmbedding`, the normal Cauchy–Riemann operator of the slice $`z \mapsto (z, c)`
+vanishes at {lean}`z`, on every tangent vector, exactly when the vertical operator of the loop
+$`t \mapsto K_{(z_1, t), c}` vanishes on {lean}`v` at {lean}`z`. -/
 theorem normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff_orbitTorusVerticalOperator_eq_zero
     {c : M}
     {ν : letI := (prodMkLeft 𝓘(ℝ, ℝ × ℝ) I (B := ℝ × ℝ) c).normalSpaceFiberBundle hn hdim
@@ -217,7 +228,7 @@ theorem normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff_orbitTorusVerticalOpe
 omit [RiemannianBundle (fun y : (ℝ × ℝ) × M ↦ TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I) y)]
   [IsContMDiffRiemannianBundle (𝓘(ℝ, ℝ × ℝ).prod I) 1 ((ℝ × ℝ) × E)
     (fun y : (ℝ × ℝ) × M ↦ TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I) y)] in
-/-- A normal section of the slice through `c` whose vertical part vanishes is zero. -/
+/-- A normal section of the slice through {lean}`c` whose vertical part vanishes is zero. -/
 private theorem eq_zero_of_normalClass_eq {c : M}
     {ν : letI := (prodMkLeft 𝓘(ℝ, ℝ × ℝ) I (B := ℝ × ℝ) c).normalSpaceFiberBundle hn hdim
       letI := (prodMkLeft 𝓘(ℝ, ℝ × ℝ) I (B := ℝ × ℝ) c).normalSpaceVectorBundle hn hdim
@@ -234,15 +245,16 @@ private theorem eq_zero_of_normalClass_eq {c : M}
   rw [← hv z, Pi.zero_apply, Pi.zero_apply, map_zero, Prod.mk_zero_zero]
   exact map_zero _
 
-/-- **The orbit tori of a surface map have nondegenerate normal operators through half the period
-cutoff.** Let `φ` be a diffeomorphism of a surface preserving a two-form `σ`, let the vertical
-family `K` satisfy the seam identity, and let `x` be a periodic point of period `d > 0` with
-return map `R = dφ^d_x`, along whose orbit `K_((s, t), x)` does not depend on `s` and `σ_x` tames
-`K_((s₀, 0), x)`. If `φ` is nondegenerate up to period `2 N`, then for `n > 0` with `d n ≤ N`,
-`k > 0` and `a ∈ ℤ`, the normal Cauchy–Riemann operator of the lifted orbit torus `z ↦ (z, x)`
-has no nonzero kernel element among the differentiable normal sections `ν z = [(0, v z)]` with
-`C²` vertical part `v` twisted by signs `ε₁` along `(k, 0)` and `ε₂` along `(a, n d)` through `R`:
-those are the sections of the twisted normal bundles of the finite covers of the orbit torus. -/
+/-- *The orbit tori of a surface map have nondegenerate normal operators through half the period
+cutoff.* Let {lean}`φ` be a diffeomorphism of a surface preserving a two-form {lean}`σ`, let the
+vertical family {lean}`K` satisfy the seam identity, and let {lean}`x` be a periodic point of period
+$`d > 0` with return map $`R = d\varphi^d_x`, along whose orbit $`K_{(s, t), x}` does not depend on
+$`s` and $`\sigma_x` tames $`K_{(s_0, 0), x}`. If {lean}`φ` is nondegenerate up to period $`2 N`,
+then for $`n > 0` with $`d n \le N`, $`k > 0` and $`a \in \mathbb{Z}`, the normal Cauchy–Riemann
+operator of the lifted orbit torus $`z \mapsto (z, x)` has no nonzero kernel element among the
+differentiable normal sections $`\nu z = [(0, v z)]` with $`C^2` vertical part {lean}`v` twisted by
+signs {lean}`ε₁` along $`(k, 0)` and {lean}`ε₂` along $`(a, n d)` through {lean}`R`: those are the
+sections of the twisted normal bundles of the finite covers of the orbit torus. -/
 theorem eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero_of_isNondegenerateUpToPeriod
     (hE : finrank ℝ E = 2) {φ : M ≃ₘ⟮I, I⟯ M} {σ : SmoothTwoForm I M}
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ)
@@ -283,14 +295,15 @@ theorem eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero_of_isNondegene
     exact (normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff_orbitTorusVerticalOperator_eq_zero
       hn K hK hdim (hν z) (Eventually.of_forall hv)).1 (hDν z)
 
-/-- **Twisted kernels of the normal operator of an orbit torus.** Let the loop
-`K(t) = K_((s₀, t), x)` along the orbit of `x` preserve an antisymmetric form `σ` on `T_x M`
-which tames `K(0)`, and let `R` preserve `σ` and satisfy the seam identity
-`R K(t + d) = K(t) R`, with `d > 0`; suppose that `K_((s, t), x)` does not depend on `s`. If a
-differentiable normal section `ν z = [(0, v z)]` of the lifted orbit torus `z ↦ (z, x)`, with
-`C²` vertical part `v` twisted by `ε₁` along `(k ℓ, 0)` and by `ε₂` along `(a ℓ, n d)` through
-`R`, is a nonzero kernel element of the normal Cauchy–Riemann operator, then `ε₁ = 1` and
-`det (ε₂ - R ^ n) = 0`. In particular the twists nontrivial along the circle have no kernel. -/
+/-- *Twisted kernels of the normal operator of an orbit torus.* Let the loop
+$`K(t) = K_{(s_0, t), x}` along the orbit of {lean}`x` preserve an antisymmetric form {lean}`σ` on
+$`T_x M` which tames $`K(0)`, and let {lean}`R` preserve {lean}`σ` and satisfy the seam identity
+$`R K(t + d) = K(t) R`, with $`d > 0`; suppose that $`K_{(s, t), x}` does not depend on $`s`. If a
+differentiable normal section $`\nu z = [(0, v z)]` of the lifted orbit torus $`z \mapsto (z, x)`,
+with $`C^2` vertical part {lean}`v` twisted by {lean}`ε₁` along $`(k \mathcal{l}, 0)` and by
+{lean}`ε₂` along $`(a \mathcal{l}, n d)` through {lean}`R`, is a nonzero kernel element of the
+normal Cauchy–Riemann operator, then $`\varepsilon_1 = 1` and $`\det (\varepsilon_2 - R^n) = 0`. In
+particular the twists nontrivial along the circle have no kernel. -/
 theorem eq_one_and_det_eq_zero_of_normalCauchyRiemannOperator_prodMkLeft_eq_zero {x : M}
     (s₀ : ℝ) (hKs : ∀ s, verticalFamilyAt K s x = verticalFamilyAt K s₀ x)
     {σ : E →L[ℝ] E →L[ℝ] ℝ} (hσ : ∀ u w, σ u w = -σ w u)

@@ -9,21 +9,23 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Basic
 public import TauCeti.Geometry.Symplectic.Lagrangian.Constructions
 public import TauCeti.LinearAlgebra.BilinearForm.QuotientDual
 
+set_option doc.verso true
+
 /-!
 # The normal quotient of a Lagrangian subspace
 
-For a Lagrangian subspace `L` of a finite-dimensional symplectic vector space,
-the symplectic form identifies `V ⧸ L` with `L*` by `[n] ↦ ω(·, n)|L`.
+For a Lagrangian subspace $`L` of a finite-dimensional symplectic vector space,
+the symplectic form identifies $`V / L` with $`L^*` by $`[n] \mapsto \omega(\cdot, n)|L`.
 This identification is independent of any choice of complement and commutes with
 symplectic linear equivalences. It is the fibrewise normal identification used
 in the Lagrangian neighborhood theorem.
 
-For the zero section of `V × V*`, the normal class of `(v, α)` corresponds to
-`α`, with a positive sign for the convention `ω = -dλ`.
+For the zero section of $`V \times V^*`, the normal class of $`(v, \alpha)` corresponds to
+$`\alpha`, with a positive sign for the convention $`\omega = -d\lambda`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Section 8.1.
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Section 8.1.
 -/
 
 public noncomputable section
@@ -34,7 +36,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {L : Submodule ℝ V}
 
 /-- The canonical identification of the normal quotient of a Lagrangian subspace
-with its dual, sending `[n]` to `ω(·, n)|L`. -/
+with its dual, sending $`[n]` to $`\omega(\cdot, n)|L`. -/
 def IsLagrangian.normalEquivDual (hL : ω.IsLagrangian L) :
     (V ⧸ L) ≃ₗ[ℝ] Module.Dual ℝ L :=
   (Submodule.quotEquivOfEq _ _ ((le_antisymm (isIsotropic_iff_le.mp hL.isIsotropic)

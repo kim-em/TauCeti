@@ -10,85 +10,95 @@ public import TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.Zeta
 public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Zeta
 public import TauCeti.Geometry.Symplectic.Manifold.FixedPoint
 import TauCeti.Dynamics.PeriodicPts.PeriodicPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit-torus series of the closed orbits of a mapping torus
 
-Let `φ` be a diffeomorphism of a compact manifold `M`, modelled on a finite-dimensional real space,
-and let `Y_φ` be its mapping torus. A point `x` of period `d > 0` gives the closed orbit
-`[t] ↦ [t, x]` of the suspension flow, traversed once when `d` is the least period of `x`, with
-class `[γ_x] ∈ H₁(Y_φ; ℤ)` (`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass`) and time
-period `N [γ_x] = d` (`TauCeti.SmoothMappingTorus.timePeriodHom_closedOrbitHomologyClass`). The
-positivity of this period is what allows the local multiplicity series `f(t)` of the orbit torus
-`S¹ × γ_x` to be substituted at `t = e^[γ_x]` in the Novikov completion `Nov(ℤ, H₁(Y_φ; ℤ), N)`
-(`TauCeti.NovikovSeries.ofPowerSeries`).
+Let $`\varphi` be a diffeomorphism of a compact manifold $`M`, modelled on a finite-dimensional real
+space, and let $`Y_{\varphi}` be its mapping torus. A point $`x` of period $`d > 0` gives the closed
+orbit $`[t] \mapsto [t, x]` of the suspension flow, traversed once when $`d` is the least period of
+$`x`, with class $`[\gamma_x] \in H_1(Y_{\varphi}; \mathbb{Z})`
+({name}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass`) and time period $`N [\gamma_x] = d`
+({name}`TauCeti.SmoothMappingTorus.timePeriodHom_closedOrbitHomologyClass`). The positivity of this
+period is what allows the local multiplicity series $`f(t)` of the orbit torus
+$`S^1 \times \gamma_x` to be substituted at $`t = e^{[\gamma_x]}` in the Novikov completion
+$`\operatorname{Nov}(\mathbb{Z}, H_1(Y_{\varphi}; \mathbb{Z}), N)`
+({name}`TauCeti.NovikovSeries.ofPowerSeries`).
 
-If `φ` is nondegenerate up to every period, it has only finitely many points with a positive
-period at most any bound. Hence for any family of distinct points `x i` of positive periods `d i`
-the time periods `N [γ_(x i)] = d i` tend to infinity along the cofinite filter
-(`TauCeti.SmoothMappingTorus.tendsto_timePeriodHom_closedOrbitHomologyClass`, in
-`TauCeti.Geometry.Manifold.DeRham.MappingTorus`), which is the
-finiteness hypothesis of the product formulas for orbit-torus series
-(`TauCeti.hasProd_ofPowerSeries_torusWeightSeries`). For such a family, for instance one point of
-least period on each periodic orbit, the product of the substituted orbit-torus series therefore
-converges in `Nov(ℤ, H₁(Y_φ; ℤ), N)` to the integral Euler product, and over a `ℚ`-algebra it is
-the orbit zeta function
-(`TauCeti.SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod`).
+If $`\varphi` is nondegenerate up to every period, it has only finitely many points with a positive
+period at most any bound. Hence for any family of distinct points $`x(i)` of positive periods
+$`d(i)` the time periods $`N [\gamma_{x i}] = d i` tend to infinity along the cofinite filter
+({name}`TauCeti.SmoothMappingTorus.tendsto_timePeriodHom_closedOrbitHomologyClass`, in
+{module}`TauCeti.Geometry.Manifold.DeRham.MappingTorus`), which is the finiteness hypothesis of the
+product formulas for orbit-torus series ({name}`TauCeti.hasProd_ofPowerSeries_torusWeightSeries`).
+For such a family, for instance one point of least period on each periodic orbit, the product of the
+substituted orbit-torus series therefore converges in
+$`\operatorname{Nov}(\mathbb{Z}, H_1(Y_{\varphi}; \mathbb{Z}), N)` to the integral Euler product,
+and over a $`\mathbb{Q}`-algebra it is the orbit zeta function
+({forward}`TauCeti.SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod`).
 
 The labels of the orbit tori are read off, as in
-`TauCeti.ofPowerSeries_torusWeightSeries_eq_zpow_unitsOneSubSingle`, from `2 × 2` matrices `P i`
-of determinant one. In the first two statements below these are arbitrary inputs. When `M` is a
-surface and `φ` preserves a nondegenerate two-form `σ`, as an area-preserving map does, they can
-be taken to be the linearized return maps of the orbits: the fixed-point derivative
-`D i = d(φ^[d i])_(x i)` (`TauCeti.fixedPointDerivative`) is an endomorphism of the
-two-dimensional tangent space `T_(x i) M` of determinant one
-(`TauCeti.SmoothTwoForm.det_fixedPointDerivative_iterate_eq_one`), and the return map of the
-`n`-fold cover is `D i ^ n = d(φ^[d i * n])_(x i)`
-(`TauCeti.fixedPointDerivative_iterate_mul`). With these labels the product of the orbit-torus
+{name}`TauCeti.ofPowerSeries_torusWeightSeries_eq_zpow_unitsOneSubSingle`, from $`2 \times 2`
+matrices $`P(i)` of determinant one. In the first two statements below these are arbitrary inputs.
+When $`M` is a surface and $`\varphi` preserves a nondegenerate two-form $`\sigma`, as an
+area-preserving map does, they can be taken to be the linearized return maps of the orbits: the
+fixed-point derivative $`D(i) = d(\varphi^{[d(i)]})_{x(i)}` ({name}`TauCeti.fixedPointDerivative`)
+is an endomorphism of the two-dimensional tangent space $`T_{x i} M` of determinant one
+({name}`TauCeti.SmoothTwoForm.det_fixedPointDerivative_iterate_eq_one`), and the return map of the
+$`n`-fold cover is $`D(i)^n = d(\varphi^{[d(i) \cdot n]})_{x(i)}`
+({name}`TauCeti.fixedPointDerivative_iterate_mul`). With these labels the product of the orbit-torus
 series is the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) e^(n [γ_(x i)]) / n)`, whose signs are the
-local Lefschetz indices of the periodic points `x i` of `φ^[d i * n]`
-(`SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative`).
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d(i) \cdot n]})_{x(i)}) e^{n [\gamma_{x(i)}]} / n\right)`,
+whose signs are the local Lefschetz indices of the periodic points $`x(i)` of
+$`\varphi^{[d(i) \cdot n]}`
+({forward (full := TauCeti.SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative)}`SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative`).
 Identifying these labels with the determinant signs of the twisted normal operators of the orbit
 tori is not done here.
 
 The time period takes integer values, so pushing forward along it
-(`TauCeti.SmoothMappingTorus.intTimePeriodHom`) specializes these series to one variable `t`, in
-`Nov(K, ℤ, ℤ ↪ ℝ) = K⸨t⸩`. The orbit zeta function of the closed orbits specializes to the orbit
-zeta function `exp (∑ᵢ ∑ₖ ε i (k + 1) / (k + 1) · t^((k + 1) d i))` of their periods
-(`SmoothMappingTorus.mapRingHom_intTimePeriodHom_orbitZeta_closedOrbitHomologyClass`), and for an
-area-preserving surface map the product of the orbit-torus series, each substituted at `t ^ d i`,
-is this univariate orbit zeta function
-(`TauCeti.SmoothMappingTorus.orbitZeta_natCast_eq_mapRingHom_tprod_fixedPointDerivative`). Its
-logarithm has the coefficients `[t^m] = (1 / m) ∑_{d i ∣ m} d i ε i (m / d i)`
-(`TauCeti.NovikovSeries.natCast_mul_coeff_orbitLog_natCast`).
+({name}`TauCeti.SmoothMappingTorus.intTimePeriodHom`) specializes these series to one variable $`t`,
+in $`\operatorname{Nov}(K, \mathbb{Z}, \mathbb{Z} \hookrightarrow \mathbb{R}) = K(\!(t)\!)`. The
+orbit zeta function of the closed orbits specializes to the orbit zeta function
+$`\exp\left(\sum_i \sum_k \varepsilon(i, k + 1) / (k + 1) \cdot t^{(k + 1) d(i)}\right)` of their
+periods
+({forward (full := TauCeti.SmoothMappingTorus.mapRingHom_intTimePeriodHom_orbitZeta_closedOrbitHomologyClass)}`SmoothMappingTorus.mapRingHom_intTimePeriodHom_orbitZeta_closedOrbitHomologyClass`),
+and for an area-preserving surface map the product of the orbit-torus series, each substituted at
+$`t^d i`, is this univariate orbit zeta function
+({forward}`TauCeti.SmoothMappingTorus.orbitZeta_natCast_eq_mapRingHom_tprod_fixedPointDerivative`).
+Its logarithm has the coefficients
+$`[t^m] = \frac{1}{m} \sum_{d(i) \mid m} d(i) \, \varepsilon(i, m / d(i))`
+({name (scope := "TauCeti.RingTheory.NovikovSeries.OrbitZeta.Univariate")}`TauCeti.NovikovSeries.natCast_mul_coeff_orbitLog_natCast`).
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_closedOrbitHomologyClass`:
-  the product of the orbit-torus series of the closed orbits, labelled by matrices `P i`,
-  converges to the integral Euler product in `Nov(ℤ, H₁(Y_φ; ℤ), N)`.
-* `TauCeti.SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod`: that
+* {forward}`TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_closedOrbitHomologyClass`:
+  the product of the orbit-torus series of the closed orbits, labelled by matrices $`P(i)`,
+  converges to the integral Euler product in
+  $`\operatorname{Nov}(\mathbb{Z}, H_1(Y_{\varphi}; \mathbb{Z}), N)`.
+* {forward}`TauCeti.SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod`: that
   product is the orbit zeta function.
-* `TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_fixedPointDerivative`,
-  `SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative`:
+* {forward}`TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_fixedPointDerivative`,
+  {forward (full := TauCeti.SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative)}`SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative`:
   the same statements for an area-preserving map of a surface, with the orbit tori labelled by the
   linearized return maps of the orbits.
-* `SmoothMappingTorus.mapRingHom_tprod_fixedPointDerivative_eq_exp_tsum_single_sign_det_div`: when
-  the `x i` are one point on each periodic orbit, the product of the orbit-torus series is
-  `exp (∑_{n > 0} ∑_{φ^[n] y = y} sgn det (1 - d(φ^[n])_y) / n · e^[γ_(y, n)])`, a sum over the
-  fixed points of the iterates of `φ`.
-* For a map nondegenerate only up to period `T` and finitely many periodic points, the product of
+* {forward (full := TauCeti.SmoothMappingTorus.mapRingHom_tprod_fixedPointDerivative_eq_exp_tsum_single_sign_det_div)}`SmoothMappingTorus.mapRingHom_tprod_fixedPointDerivative_eq_exp_tsum_single_sign_det_div`:
+  when the $`x(i)` are one point on each periodic orbit, the product of the orbit-torus series is
+  $`\exp\left(\sum_{n > 0} \sum_{\varphi^{[n]}(y) = y} \operatorname{sgn} \det(1 - d(\varphi^{[n]})_y) / n \cdot e^{[\gamma_{(y, n)}]}\right)`,
+  a sum over the fixed points of the iterates of $`\varphi`.
+* For a map nondegenerate only up to period $`T` and finitely many periodic points, the product of
   their orbit-torus series agrees with the orbit zeta function at every class of period at most
-  `T`:
-`orbitZeta_closedOrbitHomologyClass_sub_mapRingHom_tprod_fixedPointDerivative_mem_periodFiltration`.
-* `SmoothMappingTorus.mapRingHom_intTimePeriodHom_orbitZeta_closedOrbitHomologyClass`,
-  `TauCeti.SmoothMappingTorus.orbitZeta_natCast_eq_mapRingHom_tprod_fixedPointDerivative`: the
-  specializations to one variable along the time period.
+  $`T`:
+  {forward (full := TauCeti.SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_sub_mapRingHom_tprod_fixedPointDerivative_mem_periodFiltration)}`orbitZeta_closedOrbitHomologyClass_sub_mapRingHom_tprod_fixedPointDerivative_mem_periodFiltration`.
+* {forward (full := TauCeti.SmoothMappingTorus.mapRingHom_intTimePeriodHom_orbitZeta_closedOrbitHomologyClass)}`SmoothMappingTorus.mapRingHom_intTimePeriodHom_orbitZeta_closedOrbitHomologyClass`,
+  {forward}`TauCeti.SmoothMappingTorus.orbitZeta_natCast_eq_mapRingHom_tprod_fixedPointDerivative`:
+  the specializations to one variable along the time period.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
 * M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory, Reidemeister torsion, and
   Seiberg–Witten invariants of 3-manifolds*, Topology 38 (1999), 861--888.
@@ -113,14 +123,16 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
   {P : ι → Matrix (Fin 2) (Fin 2) R} (hdet : ∀ i, (P i).det = 1)
 
 include hφ hx hd hdet in
-/-- **The orbit-torus series of the closed orbits converge to an integral Euler product.** Let `φ`
-be a diffeomorphism of a compact manifold, nondegenerate up to every period, and let `x i` be
-distinct points of positive periods `d i`. Let `P i` be arbitrary nondegenerate `2 × 2` matrices
-of determinant one, used as labels; their relation to the return maps of the orbits is not part of
-this statement. The product over `i` of the labelled local series of the orbit tori, substituted
-at `t = e^[γ_(x i)]`, converges in `Nov(ℤ, H₁(Y_φ; ℤ), N)` to the Euler product
-`∏ᵢ (1 - σ' i e^[γ_(x i)]) ^ (-(ε i σ' i))`, with `ε i = sgn det (1 - P i)` and `σ' i = -1` if
-`det (1 + P i) < 0`, `σ' i = 1` otherwise. -/
+/-- *The orbit-torus series of the closed orbits converge to an integral Euler product.* Let
+{lean}`φ` be a diffeomorphism of a compact manifold, nondegenerate up to every period, and let
+$`x(i)` be distinct points of positive periods $`d(i)`. Let $`P(i)` be arbitrary nondegenerate
+$`2 \times 2` matrices of determinant one, used as labels; their relation to the return maps of the
+orbits is not part of this statement. The product over $`i` of the labelled local series of the
+orbit tori, substituted at $`t = e^{[\gamma_{x(i)}]}`, converges in
+$`\operatorname{Nov}(\mathbb{Z}, H_1(Y_{\varphi}; \mathbb{Z}), N)` to the Euler product
+$`\prod_i (1 - \sigma'(i) e^{[\gamma_{x(i)}]})^{-(\varepsilon(i) \sigma'(i))}`, with
+$`\varepsilon(i) = \operatorname{sgn} \det(1 - P(i))` and $`\sigma' i = -1` if
+$`\det(1 + P(i)) < 0`, $`\sigma' i = 1` otherwise. -/
 theorem hasProd_ofPowerSeries_torusWeightSeries_closedOrbitHomologyClass
     (hP : ∀ i, (1 - P i).det ≠ 0) :
     HasProd (fun i ↦ ofPowerSeries (closedOrbitHomologyClass (hxd i))
@@ -135,12 +147,15 @@ theorem hasProd_ofPowerSeries_torusWeightSeries_closedOrbitHomologyClass
       (finite_ptsOfPeriod_of_forall_isNondegenerateUpToPeriod hφ φ.continuous) hx hxd hd) hdet hP
 
 include hφ hx hd hdet in
-/-- **The orbit-torus series of the closed orbits give the orbit zeta function.** Under the
-hypotheses of
-`TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_closedOrbitHomologyClass`,
-with every nonzero power of each of the arbitrary label matrices `P i` nondegenerate, the product
-of the substituted orbit-torus series is, over any `ℚ`-algebra `K`, the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - P i ^ n) e^(n [γ_(x i)]) / n)` in `Nov(K, H₁(Y_φ; ℤ), N)`. -/
+/-- *The orbit-torus series of the closed orbits give the orbit zeta function.* Under the hypotheses
+of
+{name}`TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_closedOrbitHomologyClass`,
+with every nonzero power of each of the arbitrary label matrices $`P(i)` nondegenerate, the product
+of the substituted orbit-torus series is, over any $`\mathbb{Q}`-algebra {lean}`K`, the orbit zeta
+function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - P(i)^n) e^{n [\gamma_{x(i)}]} / n\right)`
+in $`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N)`.
+-/
 theorem orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod
     (hP : ∀ i, ∀ k ≠ 0, (1 - P i ^ k).det ≠ 0) (K : Type*) [CommRing K] [Algebra ℚ K] :
     orbitZeta K (timePeriodHom φ)
@@ -157,22 +172,24 @@ theorem orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod
 
 /-! ### Labels from the linearized return maps
 
-For a diffeomorphism `φ` of a surface preserving a nondegenerate two-form `σ`, the labels can be
-read off from the linearized return maps of the orbits themselves: the return map of the orbit
-through `x i` is the fixed-point derivative `D i = d(φ^[d i])_(x i)`, an endomorphism of the
-two-dimensional tangent space `T_(x i) M` of determinant one, and that of the `n`-fold cover is
-`D i ^ n = d(φ^[d i * n])_(x i)`. -/
+For a diffeomorphism $`\varphi` of a surface preserving a nondegenerate two-form $`\sigma`, the
+labels can be read off from the linearized return maps of the orbits themselves: the return map of
+the orbit through $`x(i)` is the fixed-point derivative $`D(i) = d(\varphi^{[d(i)]})_{x(i)}`, an
+endomorphism of the two-dimensional tangent space $`T_{x i} M` of determinant one, and that of the
+$`n`-fold cover is $`D(i)^n = d(\varphi^{[d(i) \cdot n]})_{x(i)}`. -/
 
 variable {σ : SmoothTwoForm I M}
 
 include hφ hx hd in
-/-- **The orbit-torus series labelled by the return maps converge to an integral Euler product.**
-Let `φ` be a diffeomorphism of a compact surface preserving a nondegenerate two-form `σ`,
-nondegenerate up to every period, and let `x i` be distinct points of positive periods `d i`, with
-linearized return maps `D i = d(φ^[d i])_(x i)`. The product over `i` of the local series of the
-orbit tori labelled by `D i`, substituted at `t = e^[γ_(x i)]`, converges in
-`Nov(ℤ, H₁(Y_φ; ℤ), N)` to the Euler product `∏ᵢ (1 - σ' i e^[γ_(x i)]) ^ (-(ε i σ' i))`, with
-`ε i = sgn det (1 - D i)` and `σ' i = -1` if `det (1 + D i) < 0`, `σ' i = 1` otherwise. -/
+/-- *The orbit-torus series labelled by the return maps converge to an integral Euler product.* Let
+{lean}`φ` be a diffeomorphism of a compact surface preserving a nondegenerate two-form {lean}`σ`,
+nondegenerate up to every period, and let $`x(i)` be distinct points of positive periods $`d(i)`,
+with linearized return maps $`D(i) = d(\varphi^{[d(i)]})_{x(i)}`. The product over $`i` of the local
+series of the orbit tori labelled by $`D(i)`, substituted at $`t = e^{[\gamma_{x(i)}]}`, converges
+in $`\operatorname{Nov}(\mathbb{Z}, H_1(Y_{\varphi}; \mathbb{Z}), N)` to the Euler product
+$`\prod_i (1 - \sigma'(i) e^{[\gamma_{x(i)}]})^{-(\varepsilon(i) \sigma'(i))}`, with
+$`\varepsilon(i) = \operatorname{sgn} \det(1 - D(i))` and $`\sigma' i = -1` if
+$`\det(1 + D(i)) < 0`, $`\sigma' i = 1` otherwise. -/
 theorem hasProd_ofPowerSeries_torusWeightSeries_fixedPointDerivative
     (hE : Module.finrank ℝ E = 2) (hσ : σ.IsNondegenerate)
     (hφσ : SmoothForm.mpullback φ φ.contMDiff σ = σ) :
@@ -205,14 +222,16 @@ theorem hasProd_ofPowerSeries_torusWeightSeries_fixedPointDerivative
   exact key
 
 include hφ hx hd in
-/-- **The orbit-torus series labelled by the return maps give the orbit zeta function.** Under the
+/-- *The orbit-torus series labelled by the return maps give the orbit zeta function.* Under the
 hypotheses of
-`TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_fixedPointDerivative`, the
-product of the orbit-torus series labelled by the linearized return maps `D i = d(φ^[d i])_(x i)`
-is, over any `ℚ`-algebra `K`, the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) e^(n [γ_(x i)]) / n)` in
-`Nov(K, H₁(Y_φ; ℤ), N)`. The sign `sgn det (1 - d(φ^[d i * n])_(x i))` is the local Lefschetz
-index of `x i` as a fixed point of `φ^[d i * n]`. -/
+{name}`TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_fixedPointDerivative`, the
+product of the orbit-torus series labelled by the linearized return maps
+$`D(i) = d(\varphi^{[d(i)]})_{x(i)}` is, over any $`\mathbb{Q}`-algebra {lean}`K`, the orbit zeta
+function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d(i) \cdot n]})_{x(i)}) e^{n [\gamma_{x(i)}]} / n\right)`
+in $`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N)`. The sign
+$`\operatorname{sgn} \det(1 - d(\varphi^{[d(i) \cdot n]})_{x(i)})` is the local Lefschetz index of
+$`x(i)` as a fixed point of $`\varphi^{[d(i) \cdot n]}`. -/
 theorem orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative
     (hE : Module.finrank ℝ E = 2) (hσ : σ.IsNondegenerate)
     (hφσ : SmoothForm.mpullback φ φ.contMDiff σ = σ) (K : Type*) [CommRing K] [Algebra ℚ K] :
@@ -239,15 +258,15 @@ theorem orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivat
   exact key
 
 include hφ hd in
-/-- **The orbit-torus series labelled by the return maps as a sum over fixed points.** Let `φ` be
-a diffeomorphism of a compact surface preserving a nondegenerate two-form `σ`, nondegenerate up to
-every period, and let `x i` be points of least periods `d i > 0` such that every periodic point of
-`φ` lies on the orbit of exactly one `x i`. Then over any `ℚ`-algebra `K` the product of the
-orbit-torus series labelled by the return maps `D i = d(φ^[d i])_(x i)`, substituted at
-`t = e^[γ_(x i)]`, is
-`exp (∑_{n > 0} ∑_{φ^[n] y = y} sgn det (1 - d(φ^[n])_y) / n · e^[γ_(y, n)])` in
-`Nov(K, H₁(Y_φ; ℤ), N)`: the exponential of the signed fixed points of the iterates of `φ`,
-weighted by one over the period. -/
+/-- *The orbit-torus series labelled by the return maps as a sum over fixed points.* Let {lean}`φ`
+be a diffeomorphism of a compact surface preserving a nondegenerate two-form {lean}`σ`,
+nondegenerate up to every period, and let $`x(i)` be points of least periods $`d(i) > 0` such that
+every periodic point of {lean}`φ` lies on the orbit of exactly one $`x(i)`. Then over any
+$`\mathbb{Q}`-algebra {lean}`K` the product of the orbit-torus series labelled by the return maps
+$`D(i) = d(\varphi^{[d(i)]})_{x(i)}`, substituted at $`t = e^{[\gamma_{x(i)}]}`, is
+$`\exp\left(\sum_{n > 0} \sum_{\varphi^{[n]}(y) = y} \operatorname{sgn} \det(1 - d(\varphi^{[n]})_y) / n \cdot e^{[\gamma_{(y, n)}]}\right)`
+in $`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N)`: the exponential of the signed fixed
+points of the iterates of {lean}`φ`, weighted by one over the period. -/
 theorem mapRingHom_tprod_fixedPointDerivative_eq_exp_tsum_single_sign_det_div
     (hmin : ∀ i, minimalPeriod φ (x i) = d i)
     (hrep : ∀ y ∈ periodicPts φ, ∃! i, ∃ j, (⇑φ)^[j] (x i) = y) (hE : Module.finrank ℝ E = 2)
@@ -274,15 +293,17 @@ theorem mapRingHom_tprod_fixedPointDerivative_eq_exp_tsum_single_sign_det_div
     (finite_ptsOfPeriod_of_forall_isNondegenerateUpToPeriod hφ φ.continuous) hxd hd hmin hrep K]
 
 include hd in
-/-- **Below a period cutoff, the orbit-torus series labelled by the return maps give the orbit
-zeta function.** Let `φ` be a diffeomorphism of a compact surface preserving a nondegenerate
-two-form `σ`, nondegenerate only up to period `T`, and let `x i`, for `i` in a finite type, be
-points of positive periods `d i`, with linearized return maps `D i = d(φ^[d i])_(x i)`. Then over
-any `ℚ`-algebra `K` the product of the orbit-torus series labelled by `D i` agrees, below the period
-`T + 1`, with the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) e^(n [γ_(x i)]) / n)` in
-`Nov(K, H₁(Y_φ; ℤ), N)`: their coefficients at every class of period at most `T` coincide.
-Periodic points of period greater than `T` may be degenerate. -/
+/-- *Below a period cutoff, the orbit-torus series labelled by the return maps give the orbit zeta
+function.* Let {lean}`φ` be a diffeomorphism of a compact surface preserving a nondegenerate
+two-form {lean}`σ`, nondegenerate only up to period {lean}`T`, and let $`x(i)`, for $`i` in a finite
+type, be points of positive periods $`d(i)`, with linearized return maps
+$`D(i) = d(\varphi^{[d(i)]})_{x(i)}`. Then over any $`\mathbb{Q}`-algebra {lean}`K` the product of
+the orbit-torus series labelled by $`D(i)` agrees, below the period $`T + 1`, with the orbit zeta
+function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d(i) \cdot n]})_{x(i)}) e^{n [\gamma_{x(i)}]} / n\right)`
+in $`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N)`: their coefficients at every class of
+period at most {lean}`T` coincide. Periodic points of period greater than {lean}`T` may be
+degenerate. -/
 theorem
   orbitZeta_closedOrbitHomologyClass_sub_mapRingHom_tprod_fixedPointDerivative_mem_periodFiltration
     [Finite ι] {T : ℕ} (hφT : IsNondegenerateUpToPeriod I φ T) (hE : Module.finrank ℝ E = 2)
@@ -325,16 +346,19 @@ theorem
 /-! ### Specialization to one variable along the time period
 
 The time period takes integer values, so the pushforward along the integral time period
-`TauCeti.SmoothMappingTorus.intTimePeriodHom` specializes series indexed by `H₁(Y_φ; ℤ)` to series
-in one variable `t`, in `Nov(K, ℤ, ℤ ↪ ℝ) = K⸨t⸩`. It sends the class `[γ_(x i)]` of a closed orbit
-to its period `d i`, and keeps the signs. -/
+{name}`TauCeti.SmoothMappingTorus.intTimePeriodHom` specializes series indexed by
+$`H_1(Y_{\varphi}; \mathbb{Z})` to series in one variable $`t`, in
+$`\operatorname{Nov}(K, \mathbb{Z}, \mathbb{Z} \hookrightarrow \mathbb{R}) = K(\!(t)\!)`. It sends
+the class $`[\gamma_{x i}]` of a closed orbit to its period $`d(i)`, and keeps the signs. -/
 
 include hφ hx hd in
-/-- **The univariate orbit zeta function of a mapping torus.** Let `φ` be a diffeomorphism of a
-compact manifold, nondegenerate up to every period, and let `x i` be distinct points of positive
-periods `d i`. The specialization along the time period of the orbit zeta function
-`exp (∑ᵢ ∑ₖ ε i (k + 1) / (k + 1) · e^((k + 1) [γ_(x i)]))` of their closed orbits is the orbit
-zeta function `exp (∑ᵢ ∑ₖ ε i (k + 1) / (k + 1) · t^((k + 1) d i))` of their periods. -/
+/-- *The univariate orbit zeta function of a mapping torus.* Let {lean}`φ` be a diffeomorphism of a
+compact manifold, nondegenerate up to every period, and let $`x(i)` be distinct points of positive
+periods $`d(i)`. The specialization along the time period of the orbit zeta function
+$`\exp\left(\sum_i \sum_k \varepsilon(i, k + 1) / (k + 1) \cdot e^{(k + 1) [\gamma_{x(i)}]}\right)`
+of their closed orbits is the orbit zeta function
+$`\exp\left(\sum_i \sum_k \varepsilon(i, k + 1) / (k + 1) \cdot t^{(k + 1) d(i)}\right)` of their
+periods. -/
 theorem mapRingHom_intTimePeriodHom_orbitZeta_closedOrbitHomologyClass (ε : ι → ℕ → ℤ)
     (K : Type*) [CommRing K] [Algebra ℚ K] :
     mapRingHom (RingHom.id K) (intTimePeriodHom φ) (exists_period_rescale_intTimePeriodHom φ)
@@ -349,14 +373,16 @@ theorem mapRingHom_intTimePeriodHom_orbitZeta_closedOrbitHomologyClass (ε : ι 
   simp
 
 include hφ hx hd in
-/-- **The univariate orbit-torus product of an area-preserving surface map.** Under the hypotheses
-of `TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_fixedPointDerivative`, the
-product over `i` of the local series `f_i` of the orbit tori labelled by the linearized return
-maps `D i = d(φ^[d i])_(x i)`, each substituted at `t ^ d i`, is, over any `ℚ`-algebra `K`, the
-univariate orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) t^(n d i) / n)` in `Nov(K, ℤ, ℤ ↪ ℝ)`. This
-is the specialization along the time period of
-`SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative`. -/
+/-- *The univariate orbit-torus product of an area-preserving surface map.* Under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_fixedPointDerivative`, the
+product over $`i` of the local series $`f_i` of the orbit tori labelled by the linearized return
+maps $`D(i) = d(\varphi^{[d(i)]})_{x(i)}`, each substituted at $`t^d i`, is, over any
+$`\mathbb{Q}`-algebra {lean}`K`, the univariate orbit zeta function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d(i) \cdot n]})_{x(i)}) t^{n d(i)} / n\right)`
+in $`\operatorname{Nov}(K, \mathbb{Z}, \mathbb{Z} \hookrightarrow \mathbb{R})`. This is the
+specialization along the time period of
+{name}`SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative`.
+-/
 theorem orbitZeta_natCast_eq_mapRingHom_tprod_fixedPointDerivative
     (hE : Module.finrank ℝ E = 2) (hσ : σ.IsNondegenerate)
     (hφσ : SmoothForm.mpullback φ φ.contMDiff σ = σ) (K : Type*) [CommRing K] [Algebra ℚ K] :

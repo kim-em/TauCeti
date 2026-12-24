@@ -8,65 +8,68 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Incidence
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Quotient
 import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Nijenhuis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The incidence sign of an embedded pseudoholomorphic curve
 
-Let `f : S → X` be a smooth pseudoholomorphic embedding of a closed Riemann surface into a
-manifold with a smooth almost complex structure `J` and a smooth metric, and let `x : ι → S` be
-finitely many points. Asking a pseudoholomorphic curve near `f` to pass through the points
-`f (x i)` is linearized by the normal Cauchy–Riemann operator `D_N` of `f`
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`), a smooth real Cauchy–Riemann operator on
-the complex normal bundle `N` of `f`, together with the evaluation of normal sections at the
-points. The **incidence sign** of `f` through the points
-(`TauCeti.SmoothEmbedding.normalIncidenceSign`) is the incidence sign of `D_N`
-(`TauCeti.IsRealCauchyRiemannOperator.incidenceSign`): it compares the canonical orientation of
-the determinant line of `D_N` with the complex orientation of the sum of the fibres `N_(x i)`
-through the evaluation at the points, and it is `0` when the incidence operator is not bijective.
+Let $`f : S \to X` be a smooth pseudoholomorphic embedding of a closed Riemann surface into a
+manifold with a smooth almost complex structure $`J` and a smooth metric, and let $`x : \iota \to S`
+be finitely many points. Asking a pseudoholomorphic curve near $`f` to pass through the points
+$`f(x(i))` is linearized by the normal Cauchy–Riemann operator $`D_N` of $`f`
+({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`), a smooth real Cauchy–Riemann operator
+on the complex normal bundle $`N` of $`f`, together with the evaluation of normal sections at the
+points. The *incidence sign* of $`f` through the points
+({forward}`TauCeti.SmoothEmbedding.normalIncidenceSign`) is the incidence sign of $`D_N`
+({name}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign`): it compares the canonical orientation
+of the determinant line of $`D_N` with the complex orientation of the sum of the fibres $`N_{x i}`
+through the evaluation at the points, and it is $`0` when the incidence operator is not bijective.
 It is the sign with which an embedded curve through the points is counted.
 
-The definition realizes `D_N` as `W^{1,4} → L⁴` on a chosen finite bundle atlas of `N`, and `D_N`
-lifts normal sections with the metric on `X`. None of these choices matters:
+The definition realizes $`D_N` as $`W^{1,4} \to L^4` on a chosen finite bundle atlas of $`N`, and
+$`D_N` lifts normal sections with the metric on $`X`. None of these choices matters:
 
-* the sign is the incidence sign of the realization of `D_N` at any exponent `1 < p < ∞` at which
-  Sobolev sections have continuous representatives, on any finite bundle atlas of `N`
-  (`TauCeti.SmoothEmbedding.normalIncidenceSign_eq`);
-* two smooth metrics on `X` give the same sign
-  (`TauCeti.SmoothEmbedding.normalIncidenceSign_congr_riemannianBundle`). The normal operators
-  they define agree on sections differentiable at a point
-  (`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_congr_riemannianBundle`), and the
-  incidence sign of an operator only depends on its values on `C¹` sections
-  (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_congr`);
+* the sign is the incidence sign of the realization of $`D_N` at any exponent $`1 < p < \infty` at
+  which Sobolev sections have continuous representatives, on any finite bundle atlas of $`N`
+  ({forward}`TauCeti.SmoothEmbedding.normalIncidenceSign_eq`);
+* two smooth metrics on $`X` give the same sign
+  ({forward}`TauCeti.SmoothEmbedding.normalIncidenceSign_congr_riemannianBundle`). The normal
+  operators they define agree on sections differentiable at a point
+  ({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_congr_riemannianBundle`), and the
+  incidence sign of an operator only depends on its values on $`C^1` sections
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_congr`);
 * relabelling the points does not change the sign
-  (`TauCeti.SmoothEmbedding.normalIncidenceSign_comp_equiv`).
+  ({forward}`TauCeti.SmoothEmbedding.normalIncidenceSign_comp_equiv`).
 
-So the incidence sign is an invariant of the embedding, the almost complex structure and the
-points. When the Nijenhuis tensor of `J` vanishes along the curve, for instance on a complex
-surface, the normal operator is complex linear, and a nonzero incidence sign is `1`
-(`TauCeti.SmoothEmbedding.normalIncidenceSign_eq_one_of_ne_zero`): such curves are never counted
-negatively.
+So the incidence sign is an invariant of the embedding, the almost complex structure and the points.
+When the Nijenhuis tensor of $`J` vanishes along the curve, for instance on a complex surface, the
+normal operator is complex linear, and a nonzero incidence sign is $`1`
+({forward}`TauCeti.SmoothEmbedding.normalIncidenceSign_eq_one_of_ne_zero`): such curves are never
+counted negatively.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.normalIncidenceSign`: the incidence sign of a pseudoholomorphic
+* {forward}`TauCeti.SmoothEmbedding.normalIncidenceSign`: the incidence sign of a pseudoholomorphic
   embedding of a closed Riemann surface through finitely many points.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.normalIncidenceSign_eq`: the sign is the incidence sign of the normal
-  operator for every exponent and finite bundle atlas.
-* `TauCeti.SmoothEmbedding.normalIncidenceSign_congr_riemannianBundle`: the sign does not depend
-  on the metric.
-* `TauCeti.SmoothEmbedding.normalIncidenceSign_eq_one_of_ne_zero`: where `N_J` vanishes along the
-  curve, a nonzero sign is `1`.
-* `TauCeti.SmoothEmbedding.normalIncidenceSign_comp_equiv`: the sign does not depend on the
+* {forward}`TauCeti.SmoothEmbedding.normalIncidenceSign_eq`: the sign is the incidence sign of the
+  normal operator for every exponent and finite bundle atlas.
+* {forward}`TauCeti.SmoothEmbedding.normalIncidenceSign_congr_riemannianBundle`: the sign does not
+  depend on the metric.
+* {forward}`TauCeti.SmoothEmbedding.normalIncidenceSign_eq_one_of_ne_zero`: where $`N_J` vanishes
+  along the curve, a nonzero sign is $`1`.
+* {forward}`TauCeti.SmoothEmbedding.normalIncidenceSign_comp_equiv`: the sign does not depend on the
   labelling of the points.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (curves through fixed points and their signs).
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Section 3.1 (the normal bundle of an embedded curve),
   Section 3.4 (evaluation maps) and Appendix A.2 (determinant lines).
 -/
@@ -103,14 +106,14 @@ variable [RiemannianBundle (fun y : X ↦ TangentSpace I' y)]
   [IsContMDiffRiemannianBundle I' ∞ V (fun y : X ↦ TangentSpace I' y)]
 
 variable (P G) in
-/-- **The incidence sign of an embedded pseudoholomorphic curve** through finitely many points
-`x : ι → S`: the incidence sign (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign`) of the normal
-Cauchy–Riemann operator of `f` on its complex normal bundle. It is `1` or `-1` according to
-whether the evaluation at the points carries the canonical orientation of the determinant line of
-the normal operator to the complex orientation of the normal fibres at the points, and `0` when
-the normal operator augmented by the evaluation is not bijective. The realization is taken at the
-exponent `4` on a chosen finite bundle atlas; any other exponent and atlas give the same sign
-(`TauCeti.SmoothEmbedding.normalIncidenceSign_eq`). -/
+/-- *The incidence sign of an embedded pseudoholomorphic curve* through finitely many points
+$`x : \iota \to S`: the incidence sign ({name}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign`)
+of the normal Cauchy–Riemann operator of {lean}`f` on its complex normal bundle. It is $`1` or $`-1`
+according to whether the evaluation at the points carries the canonical orientation of the
+determinant line of the normal operator to the complex orientation of the normal fibres at the
+points, and $`0` when the normal operator augmented by the evaluation is not bijective. The
+realization is taken at the exponent $`4` on a chosen finite bundle atlas; any other exponent and
+atlas give the same sign ({forward}`TauCeti.SmoothEmbedding.normalIncidenceSign_eq`). -/
 def normalIncidenceSign (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f) {ι : Type*}
     [Finite ι] (x : ι → S) : SignType :=
   letI := f.normalSpaceFiberBundle hn hdim
@@ -127,10 +130,10 @@ def normalIncidenceSign (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f)
     (p := 4) (by norm_num) (by norm_num)
     (SobolevSection.HasContinuousRepresentatives.of_two_lt_mul (by norm_num)) x
 
-/-- **The incidence sign of a curve through any realization.** For every finite bundle atlas of
-the complex normal bundle and every exponent `1 < p < ∞` at which its `W^{1,p}` sections have
-continuous representatives, the incidence sign of `f` through the points is the incidence sign of
-the realization `W^{1,p} → Lᵖ` of the normal operator on that atlas. -/
+/-- *The incidence sign of a curve through any realization.* For every finite bundle atlas of the
+complex normal bundle and every exponent $`1 < p < \infty` at which its $`W^{1,p}` sections have
+continuous representatives, the incidence sign of {lean}`f` through the points is the incidence sign
+of the realization $`W^{1,p} \to L^p` of the normal operator on that atlas. -/
 theorem normalIncidenceSign_eq (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f)
     {ι : Type*} [Finite ι] (x : ι → S)
     (A : letI := f.normalSpaceFiberBundle hn hdim
@@ -165,11 +168,11 @@ theorem normalIncidenceSign_eq (hf : IsPseudoholomorphic (ofComplexManifold ℂ 
 
 omit [RiemannianBundle (fun y : X ↦ TangentSpace I' y)]
   [IsContMDiffRiemannianBundle I' ∞ V (fun y : X ↦ TangentSpace I' y)] in
-/-- **The incidence sign of a curve does not depend on the metric.** The incidence signs of `f`
-through the points built from any two smooth metrics `g` and `g'` on `X` agree. The two normal
-operators agree on sections differentiable at a point
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_congr_riemannianBundle`), so their incidence
-signs agree (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_congr`). -/
+/-- *The incidence sign of a curve does not depend on the metric.* The incidence signs of {lean}`f`
+through the points built from any two smooth metrics {lean}`g` and {lean}`g'` on {lean}`X` agree.
+The two normal operators agree on sections differentiable at a point
+({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_congr_riemannianBundle`), so their
+incidence signs agree ({name}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_congr`). -/
 theorem normalIncidenceSign_congr_riemannianBundle
     (g g' : RiemannianBundle (fun y : X ↦ TangentSpace I' y))
     (hg : letI := g; IsContMDiffRiemannianBundle I' ∞ V (fun y : X ↦ TangentSpace I' y))
@@ -193,7 +196,7 @@ theorem normalIncidenceSign_congr_riemannianBundle
     (Filter.Eventually.of_forall hf.isPseudoholomorphicAt) hJ g g' hg₁ hg'₁
     ((s.contMDiff y).mdifferentiableAt one_ne_zero)
 
-/-- **The incidence sign of a curve does not depend on the labelling of the points.** -/
+/-- *The incidence sign of a curve does not depend on the labelling of the points.* -/
 @[simp]
 theorem normalIncidenceSign_comp_equiv (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f)
     {ι ι' : Type*} [Finite ι] [Finite ι'] (x : ι → S) (σ : ι' ≃ ι) :
@@ -206,10 +209,11 @@ theorem normalIncidenceSign_comp_equiv (hf : IsPseudoholomorphic (ofComplexManif
   have : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
   exact IsRealCauchyRiemannOperator.incidenceSign_comp_equiv _ _ _ _ _ _ x σ
 
-/-- **A curve in an integrable target counts positively.** If the Nijenhuis tensor of `J`
-vanishes along `f`, for instance on a complex manifold, then the normal operator of `f` is complex
-linear (`TauCeti.SmoothEmbedding.isComplexLinearOperator_normalCauchyRiemannOperator`), and its
-incidence sign through the points is `1` as soon as it is nonzero: it is never `-1`. -/
+/-- *A curve in an integrable target counts positively.* If the Nijenhuis tensor of {lean}`J`
+vanishes along {lean}`f`, for instance on a complex manifold, then the normal operator of {lean}`f`
+is complex linear
+({name}`TauCeti.SmoothEmbedding.isComplexLinearOperator_normalCauchyRiemannOperator`), and its
+incidence sign through the points is $`1` as soon as it is nonzero: it is never $`-1`. -/
 theorem normalIncidenceSign_eq_one_of_ne_zero
     (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f) (hN : ∀ y, J.nijenhuis (f y) = 0)
     {ι : Type*} [Finite ι] {x : ι → S} (h : f.normalIncidenceSign P G J hn hdim hJ hf x ≠ 0) :

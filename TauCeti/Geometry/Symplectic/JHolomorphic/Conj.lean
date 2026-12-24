@@ -6,15 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Line
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of the standard complex line
 
-This file records the flat reflection map on the standard complex line `ℝ × ℝ`,
-`(s, t) ↦ (s, -t)`, and its interaction with the constant-structure Cauchy--Riemann
-predicate. Conjugation anticommutes with the standard almost complex structure
-`AlmostComplexStructure.product ℝ`, hence it is complex-linear from the standard structure to
-the negated one, and conversely from the negated structure back to the standard one.
+This file records the flat reflection map on the standard complex line
+$`\mathbb{R} \times \mathbb{R}`, $`(s, t) \mapsto (s, -t)`, and its interaction with the
+constant-structure Cauchy--Riemann predicate. Conjugation anticommutes with the standard almost
+complex structure
+{forward_lean (ns := TauCeti.IsConstStructureJHolomorphicWithinAt)}`AlmostComplexStructure.product ℝ`,
+hence it is complex-linear from the standard structure to the negated one, and conversely from the
+negated structure back to the standard one.
 
 This is local-model bookkeeping for reflection arguments such as Schwarz reflection: reflecting the
 source changes the sign of the domain complex structure while preserving the Cauchy--Riemann
@@ -22,33 +27,33 @@ equation.
 
 ## Main declarations
 
-* `TauCeti.stdComplexLineConj`: the real-linear reflection `(s, t) ↦ (s, -t)`.
-* `TauCeti.stdComplexLineConjCLM`: the same map as a continuous linear map.
-* `TauCeti.isComplexLinearMap_stdComplexLineConj` and
-  `TauCeti.isComplexLinearMap_neg_stdComplexLineConj`: conjugation is complex-linear after
+* {forward}`TauCeti.stdComplexLineConj`: the real-linear reflection $`(s, t) \mapsto (s, -t)`.
+* {forward}`TauCeti.stdComplexLineConjCLM`: the same map as a continuous linear map.
+* {forward}`TauCeti.isComplexLinearMap_stdComplexLineConj` and
+  {forward}`TauCeti.isComplexLinearMap_neg_stdComplexLineConj`: conjugation is complex-linear after
   negating exactly one of the source or target standard structures.
-* `TauCeti.isConstStructureJHolomorphic_stdComplexLineConj` and
-  `TauCeti.isConstStructureJHolomorphic_neg_stdComplexLineConj`: the corresponding
-  constant-structure `J`-holomorphic statements.
-* `TauCeti.IsConstStructureJHolomorphicAt.comp_stdComplexLineConj` and
-  `TauCeti.IsConstStructureJHolomorphicAt.comp_neg_stdComplexLineConj`: precomposition by
+* {forward}`TauCeti.isConstStructureJHolomorphic_stdComplexLineConj` and
+  {forward}`TauCeti.isConstStructureJHolomorphic_neg_stdComplexLineConj`: the corresponding
+  constant-structure $`J`-holomorphic statements.
+* {forward}`TauCeti.IsConstStructureJHolomorphicAt.comp_stdComplexLineConj` and
+  {forward}`TauCeti.IsConstStructureJHolomorphicAt.comp_neg_stdComplexLineConj`: precomposition by
   reflection changes the source complex structure by a sign.
-* `TauCeti.IsConstStructureJHolomorphicWithinAt.comp_stdComplexLineConj`,
-  `TauCeti.IsConstStructureJHolomorphicOn.comp_stdComplexLineConj`, and their negated variants:
-  the within-set and setwise forms of the same precomposition, taking the reflection's
-  `Set.MapsTo` hypothesis needed for boundary/domain-restricted reflection arguments.
+* {forward}`TauCeti.IsConstStructureJHolomorphicWithinAt.comp_stdComplexLineConj`,
+  {forward}`TauCeti.IsConstStructureJHolomorphicOn.comp_stdComplexLineConj`, and their negated
+  variants: the within-set and setwise forms of the same precomposition, taking the reflection's
+  {name}`Set.MapsTo` hypothesis needed for boundary/domain-restricted reflection arguments.
 
-The sign convention follows McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
-Section 2.1: `du ∘ j = J ∘ du`. Since conjugation satisfies `dc ∘ j = (-j) ∘ dc`, reflected
-source coordinates carry the negated domain structure.
+The sign convention follows McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_, Section
+2.1: $`du \circ j = J \circ du`. Since conjugation satisfies $`dc \circ j = (-j) \circ dc`,
+reflected source coordinates carry the negated domain structure.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Complex conjugation on the standard complex line `ℝ × ℝ`, written in real coordinates as
-`(s, t) ↦ (s, -t)`. -/
+/-- Complex conjugation on the standard complex line $`\mathbb{R} \times \mathbb{R}`, written in
+real coordinates as $`(s, t) \mapsto (s, -t)`. -/
 @[expose]
 def stdComplexLineConj : (ℝ × ℝ) →ₗ[ℝ] ℝ × ℝ where
   toFun z := (z.1, -z.2)
@@ -57,7 +62,7 @@ def stdComplexLineConj : (ℝ × ℝ) →ₗ[ℝ] ℝ × ℝ where
   map_smul' c z := by
     ext <;> simp
 
-/-- Complex conjugation on `ℝ × ℝ` as a continuous linear map. -/
+/-- Complex conjugation on $`\mathbb{R} \times \mathbb{R}` as a continuous linear map. -/
 @[expose]
 def stdComplexLineConjCLM : (ℝ × ℝ) →L[ℝ] ℝ × ℝ :=
   (ContinuousLinearMap.fst ℝ ℝ ℝ).prod (-(ContinuousLinearMap.snd ℝ ℝ ℝ))
@@ -97,12 +102,13 @@ lemma stdComplexLineConj_comp_self :
   intro z
   simp [stdComplexLineConj]
 
-/-- Pointwise form of `stdComplexLineConj_comp_self`. -/
+/-- Pointwise form of {name}`stdComplexLineConj_comp_self`. -/
 lemma stdComplexLineConj_apply_apply (z : ℝ × ℝ) :
     stdComplexLineConj (stdComplexLineConj z) = z := by
   simp
 
-/-- Conjugation anticommutes with the standard complex structure on `ℝ × ℝ`. -/
+/-- Conjugation anticommutes with the standard complex structure on $`\mathbb{R} \times \mathbb{R}`.
+-/
 lemma stdComplexLineConj_apply_product (z : ℝ × ℝ) :
     stdComplexLineConj (AlmostComplexStructure.product ℝ z) =
       -(AlmostComplexStructure.product ℝ) (stdComplexLineConj z) := by
@@ -135,7 +141,7 @@ lemma isComplexLinearMap_neg_stdComplexLineConj :
   simp
 
 /-- Standard-line conjugation, as a continuous linear map, is constant-structure
-`J`-holomorphic from the standard structure to the negated standard structure. -/
+$`J`-holomorphic from the standard structure to the negated standard structure. -/
 lemma isConstStructureJHolomorphic_stdComplexLineConj :
     IsConstStructureJHolomorphic (AlmostComplexStructure.product ℝ)
       (-(AlmostComplexStructure.product ℝ)) stdComplexLineConjCLM :=
@@ -143,7 +149,7 @@ lemma isConstStructureJHolomorphic_stdComplexLineConj :
     (by simpa using isComplexLinearMap_stdComplexLineConj)
 
 /-- Standard-line conjugation, as a continuous linear map, is constant-structure
-`J`-holomorphic from the negated standard structure back to the standard structure. -/
+$`J`-holomorphic from the negated standard structure back to the standard structure. -/
 lemma isConstStructureJHolomorphic_neg_stdComplexLineConj :
     IsConstStructureJHolomorphic (-(AlmostComplexStructure.product ℝ))
       (AlmostComplexStructure.product ℝ) stdComplexLineConjCLM :=
@@ -155,8 +161,8 @@ namespace IsConstStructureJHolomorphicAt
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 variable {J : AlmostComplexStructure W} {f : ℝ × ℝ → W} {x : ℝ × ℝ}
 
-/-- Precomposing a pointwise constant-structure `J`-holomorphic map by standard-line conjugation
-changes the source structure from the standard one to its negation. -/
+/-- Precomposing a pointwise constant-structure {lean}`J`-holomorphic map by standard-line
+conjugation changes the source structure from the standard one to its negation. -/
 lemma comp_stdComplexLineConj
     (hf : IsConstStructureJHolomorphicAt (AlmostComplexStructure.product ℝ) J f
       (stdComplexLineConjCLM x)) :
@@ -164,8 +170,8 @@ lemma comp_stdComplexLineConj
       (fun z => f (stdComplexLineConjCLM z)) x :=
   hf.comp (isConstStructureJHolomorphic_neg_stdComplexLineConj.isConstStructureJHolomorphicAt x)
 
-/-- Precomposing a pointwise constant-structure `J`-holomorphic map whose source has the negated
-standard structure by standard-line conjugation restores the standard source structure. -/
+/-- Precomposing a pointwise constant-structure {lean}`J`-holomorphic map whose source has the
+negated standard structure by standard-line conjugation restores the standard source structure. -/
 lemma comp_neg_stdComplexLineConj
     (hf : IsConstStructureJHolomorphicAt (-(AlmostComplexStructure.product ℝ)) J f
       (stdComplexLineConjCLM x)) :
@@ -180,7 +186,7 @@ namespace IsConstStructureJHolomorphic
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 variable {J : AlmostComplexStructure W} {f : ℝ × ℝ → W}
 
-/-- Precomposing a global constant-structure `J`-holomorphic map by standard-line conjugation
+/-- Precomposing a global constant-structure {lean}`J`-holomorphic map by standard-line conjugation
 changes the source structure from the standard one to its negation. -/
 lemma comp_stdComplexLineConj
     (hf : IsConstStructureJHolomorphic (AlmostComplexStructure.product ℝ) J f) :
@@ -189,7 +195,7 @@ lemma comp_stdComplexLineConj
   isConstStructureJHolomorphic_of_forall fun x =>
     (hf.isConstStructureJHolomorphicAt (stdComplexLineConjCLM x)).comp_stdComplexLineConj
 
-/-- Precomposing a global constant-structure `J`-holomorphic map whose source has the negated
+/-- Precomposing a global constant-structure {lean}`J`-holomorphic map whose source has the negated
 standard structure by standard-line conjugation restores the standard source structure. -/
 lemma comp_neg_stdComplexLineConj
     (hf : IsConstStructureJHolomorphic (-(AlmostComplexStructure.product ℝ)) J f) :
@@ -205,9 +211,9 @@ namespace IsConstStructureJHolomorphicWithinAt
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 variable {J : AlmostComplexStructure W} {f : ℝ × ℝ → W} {s t : Set (ℝ × ℝ)} {x : ℝ × ℝ}
 
-/-- Precomposing a within-set constant-structure `J`-holomorphic map by standard-line conjugation
-changes the source structure from the standard one to its negation, provided reflection maps the
-reflected source set into the original one. -/
+/-- Precomposing a within-set constant-structure {lean}`J`-holomorphic map by standard-line
+conjugation changes the source structure from the standard one to its negation, provided reflection
+maps the reflected source set into the original one. -/
 lemma comp_stdComplexLineConj
     (hf : IsConstStructureJHolomorphicWithinAt (AlmostComplexStructure.product ℝ) J f t
       (stdComplexLineConjCLM x)) (hst : Set.MapsTo stdComplexLineConjCLM s t) :
@@ -217,9 +223,9 @@ lemma comp_stdComplexLineConj
     (isConstStructureJHolomorphic_neg_stdComplexLineConj.isConstStructureJHolomorphicAt
       x).isConstStructureJHolomorphicWithinAt hst
 
-/-- Precomposing a within-set constant-structure `J`-holomorphic map whose source has the negated
-standard structure by standard-line conjugation restores the standard source structure, provided
-reflection maps the reflected source set into the original one. -/
+/-- Precomposing a within-set constant-structure {lean}`J`-holomorphic map whose source has the
+negated standard structure by standard-line conjugation restores the standard source structure,
+provided reflection maps the reflected source set into the original one. -/
 lemma comp_neg_stdComplexLineConj
     (hf : IsConstStructureJHolomorphicWithinAt (-(AlmostComplexStructure.product ℝ)) J f t
       (stdComplexLineConjCLM x)) (hst : Set.MapsTo stdComplexLineConjCLM s t) :
@@ -236,7 +242,7 @@ namespace IsConstStructureJHolomorphicOn
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 variable {J : AlmostComplexStructure W} {f : ℝ × ℝ → W} {s t : Set (ℝ × ℝ)}
 
-/-- Precomposing a setwise constant-structure `J`-holomorphic map by standard-line conjugation
+/-- Precomposing a setwise constant-structure {lean}`J`-holomorphic map by standard-line conjugation
 changes the source structure from the standard one to its negation, provided reflection maps the
 reflected source set into the original one. -/
 lemma comp_stdComplexLineConj
@@ -246,7 +252,7 @@ lemma comp_stdComplexLineConj
       (fun z => f (stdComplexLineConjCLM z)) s :=
   hf.comp (isConstStructureJHolomorphic_neg_stdComplexLineConj.isConstStructureJHolomorphicOn s) hst
 
-/-- Precomposing a setwise constant-structure `J`-holomorphic map whose source has the negated
+/-- Precomposing a setwise constant-structure {lean}`J`-holomorphic map whose source has the negated
 standard structure by standard-line conjugation restores the standard source structure, provided
 reflection maps the reflected source set into the original one. -/
 lemma comp_neg_stdComplexLineConj

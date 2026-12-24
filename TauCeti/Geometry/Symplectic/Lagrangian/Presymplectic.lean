@@ -8,43 +8,48 @@ module
 public import TauCeti.Geometry.Manifold.TwoForm.Kernel
 public import TauCeti.Geometry.Symplectic.Lagrangian.CoisotropicModel
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Isotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presymplectic form of a coisotropic submanifold
 
-Let `σ` be a fiberwise nondegenerate smooth two-form on `M` and `f : N → M` a smooth map. At each
-point `x` of `N`, the kernel of the pulled-back form `f^* σ` consists of the tangent vectors whose
-image under `df_x` is `σ`-orthogonal to the whole tangent image `df_x(T_x N)`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.ker_bilinFormAt_mpullback_eq_comap_orthogonal`).
+Let $`\sigma` be a fiberwise nondegenerate smooth two-form on $`M` and $`f : N \to M` a smooth map.
+At each point $`x` of $`N`, the kernel of the pulled-back form $`f^* \sigma` consists of the tangent
+vectors whose image under $`df_x` is $`\sigma`-orthogonal to the whole tangent image $`df_x(T_x N)`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.ker_bilinFormAt_mpullback_eq_comap_orthogonal`).
 
-For a coisotropic map this kernel is carried onto the symplectic orthogonal `(df_x(T_x N))^σ`, and
-when `df_x` is injective it therefore has the codimension of `N`:
+For a coisotropic map this kernel is carried onto the symplectic orthogonal
+$`(df_x(T_x N))^{\sigma}`, and when $`df_x` is injective it therefore has the codimension of $`N`:
 
-`dim ker (f^* σ)_x + dim N = dim M`
+$`\dim \ker (f^* \sigma)_x + \dim N = \dim M`
 
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicMap.finrank_ker_bilinFormAt_mpullback_add`).
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicMap.finrank_ker_bilinFormAt_mpullback_add`).
 So the kernel rank of the form induced on an immersed, in particular an embedded, coisotropic
 submanifold is automatically constant, equal to its codimension, with no rank hypothesis
-(`IsCoisotropicMap.finrank_ker_bilinFormAt_mpullback`,
-`IsCoisotropicEmbedding.finrank_ker_bilinFormAt_mpullback`). When `σ` is closed, `f^* σ` is then
-presymplectic, and its kernels are the tangent distribution of the *characteristic foliation* of
-the coisotropic immersion (`IsCoisotropicMap.characteristicFoliation`), whose leaves are tangent
-to the symplectic orthogonals of the tangent spaces of `N`
-(`IsCoisotropicMap.map_characteristicFoliation_distribution`). Unqualified names here and below
-are in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicMap.finrank_ker_bilinFormAt_mpullback)}`IsCoisotropicMap.finrank_ker_bilinFormAt_mpullback`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicEmbedding.finrank_ker_bilinFormAt_mpullback)}`IsCoisotropicEmbedding.finrank_ker_bilinFormAt_mpullback`).
+When $`\sigma` is closed, $`f^* \sigma` is then presymplectic, and its kernels are the tangent
+distribution of the _characteristic foliation_ of the coisotropic immersion
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicMap.characteristicFoliation)}`IsCoisotropicMap.characteristicFoliation`),
+whose leaves are tangent to the symplectic orthogonals of the tangent spaces of $`N`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicMap.map_characteristicFoliation_distribution)}`IsCoisotropicMap.map_characteristicFoliation_distribution`).
+Unqualified names here and below are in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
 Pointwise, the ambient tangent space along a coisotropic immersion is determined by the induced
-presymplectic form alone: for any projection `P` of `T_x N` onto `K = ker (f^* σ)_x`, the
-differential `df_x` extends to a linear symplectomorphism from the linear coisotropic model
-`T_x N × K*` (`LinearMap.BilinForm.IsAlt.coisotropicModel`) onto `(T_(f x) M, σ_(f x))`
-(`IsCoisotropicMap.exists_isSymplectomorphism_coisotropicModel`).
+presymplectic form alone: for any projection $`P` of $`T_x N` onto $`K = \ker (f^* \sigma)_x`, the
+differential $`df_x` extends to a linear symplectomorphism from the linear coisotropic model
+$`T_x N \times K^*` ({name}`LinearMap.BilinForm.IsAlt.coisotropicModel`) onto
+$`(T_{f x} M, \sigma_{f x})`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicMap.exists_isSymplectomorphism_coisotropicModel)}`IsCoisotropicMap.exists_isSymplectomorphism_coisotropicModel`).
 This is the first-order form of Gotay's coisotropic embedding theorem.
 
 ## References
 
-* M. J. Gotay, *On coisotropic imbeddings of presymplectic manifolds*, Proceedings of the
+* M. J. Gotay, _On coisotropic imbeddings of presymplectic manifolds_, Proceedings of the
   American Mathematical Society 84 (1982), 111–114.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 7.
 -/
 
@@ -62,7 +67,7 @@ variable {E H M F H' N : Type*}
   {J : ModelWithCorners ℝ F H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   {σ : SmoothTwoForm I M} {hσ : σ.IsNondegenerate} {f : N → M}
 
-/-- The pullback `f^* σ` evaluates through the differential of `f`. -/
+/-- The pullback $`f^* \sigma` evaluates through the differential of {lean}`f`. -/
 private theorem symplecticFormAt_mfderiv_mfderiv (hf : ContMDiff J I ∞ f) (x : N)
     (v w : TangentSpace J x) :
     hσ.symplecticFormAt (f x) ((mfderiv J I f x).toLinearMap v)
@@ -72,8 +77,8 @@ private theorem symplecticFormAt_mfderiv_mfderiv (hf : ContMDiff J I ∞ f) (x :
     SmoothForm.eval₂_mpullback]
 
 variable (hσ) in
-/-- The kernel of the pullback `f^* σ` at `x` consists of the tangent vectors `v` such that
-`df_x v` is `σ`-orthogonal to the tangent image `df_x(T_x N)`. -/
+/-- The kernel of the pullback $`f^* \sigma` at {lean}`x` consists of the tangent vectors $`v` such
+that $`df_x v` is {lean}`σ`-orthogonal to the tangent image $`df_x(T_x N)`. -/
 theorem ker_bilinFormAt_mpullback_eq_comap_orthogonal (hf : ContMDiff J I ∞ f) (x : N) :
     LinearMap.ker ((SmoothForm.mpullback f hf σ).bilinFormAt x) =
       ((hσ.symplecticFormAt (f x)).orthogonal
@@ -81,8 +86,8 @@ theorem ker_bilinFormAt_mpullback_eq_comap_orthogonal (hf : ContMDiff J I ∞ f)
   (hσ.symplecticFormAt (f x)).ker_eq_comap_orthogonal_range
     (symplecticFormAt_mfderiv_mfderiv hf x)
 
-/-- For a coisotropic map, the differential carries the kernel of the pullback `f^* σ` at `x`
-onto the symplectic orthogonal of the tangent image `df_x(T_x N)`. -/
+/-- For a coisotropic map, the differential carries the kernel of the pullback $`f^* \sigma` at
+{lean}`x` onto the symplectic orthogonal of the tangent image $`df_x(T_x N)`. -/
 theorem IsCoisotropicMap.map_ker_bilinFormAt_mpullback (h : hσ.IsCoisotropicMap J f)
     (hf : ContMDiff J I ∞ f) (x : N) :
     (LinearMap.ker ((SmoothForm.mpullback f hf σ).bilinFormAt x)).map
@@ -91,9 +96,9 @@ theorem IsCoisotropicMap.map_ker_bilinFormAt_mpullback (h : hσ.IsCoisotropicMap
   (hσ.symplecticFormAt (f x)).map_ker_eq_orthogonal_range
     (symplecticFormAt_mfderiv_mfderiv hf x) (isCoisotropicMap_iff.1 h x)
 
-/-- **The kernel rank of a coisotropic submanifold is its codimension.** At a point where the
-differential of a coisotropic map `f` is injective, the kernel of `f^* σ` satisfies
-`dim ker (f^* σ)_x + dim N = dim M`. -/
+/-- *The kernel rank of a coisotropic submanifold is its codimension.* At a point where the
+differential of a coisotropic map {lean}`f` is injective, the kernel of $`f^* \sigma` satisfies
+$`\dim \ker (f^* \sigma)_x + \dim N = \dim M`. -/
 theorem IsCoisotropicMap.finrank_ker_bilinFormAt_mpullback_add [FiniteDimensional ℝ E]
     (h : hσ.IsCoisotropicMap J f) (hf : ContMDiff J I ∞ f) {x : N}
     (hx : Function.Injective (mfderiv J I f x)) :
@@ -102,10 +107,12 @@ theorem IsCoisotropicMap.finrank_ker_bilinFormAt_mpullback_add [FiniteDimensiona
   (hσ.symplecticFormAt (f x)).finrank_ker_add_finrank_of_isCoisotropic hx
     (symplecticFormAt_mfderiv_mfderiv hf x) (isCoisotropicMap_iff.1 h x)
 
-/-- **Pointwise coisotropic normal form.** At a point where the differential of a coisotropic map
-`f` is injective, let `K` be the kernel of `f^* σ` at `x` and `P` a projection of `T_x N` onto
-`K`. Then `df_x` extends to a linear symplectomorphism from the linear coisotropic model
-`T_x N × K*` of the presymplectic form `(f^* σ)_x` onto `(T_(f x) M, σ_(f x))`. -/
+/-- *Pointwise coisotropic normal form.* At a point where the differential of a coisotropic map
+{lean}`f` is injective, let $`K` be the kernel of $`f^* \sigma` at {lean}`x` and {lean}`P` a
+projection of $`T_x N` onto $`K`. Then $`df_x` extends to a linear symplectomorphism from the linear
+coisotropic model $`T_x N \times K^*` of the presymplectic form $`(f^* \sigma)_x` onto
+$`(T_{f x} M, \sigma_{f x})`.
+-/
 theorem IsCoisotropicMap.exists_isSymplectomorphism_coisotropicModel [FiniteDimensional ℝ E]
     (h : hσ.IsCoisotropicMap J f) (hf : ContMDiff J I ∞ f) {x : N}
     (hx : Function.Injective (mfderiv J I f x))
@@ -124,7 +131,7 @@ theorem IsCoisotropicMap.exists_isSymplectomorphism_coisotropicModel [FiniteDime
 /-! ### Coisotropic immersions -/
 
 /-- The form induced on an immersed coisotropic submanifold has constant kernel rank, equal to the
-codimension: `dim ker (f^* σ)_x = dim M - dim N` at every point. -/
+codimension: $`\dim \ker (f^* \sigma)_x = \dim M - \dim N` at every point. -/
 theorem IsCoisotropicMap.finrank_ker_bilinFormAt_mpullback [FiniteDimensional ℝ E]
     (h : hσ.IsCoisotropicMap J f) (hi : IsImmersion J I ∞ f) (hf : ContMDiff J I ∞ f) (x : N) :
     finrank ℝ (LinearMap.ker ((SmoothForm.mpullback f hf σ).bilinFormAt x)) =
@@ -132,9 +139,9 @@ theorem IsCoisotropicMap.finrank_ker_bilinFormAt_mpullback [FiniteDimensional �
   have := h.finrank_ker_bilinFormAt_mpullback_add hf (hi.mfderiv_injective (by simp) x)
   omega
 
-/-- The **characteristic foliation** of a coisotropic immersion `f : N → M` for a closed
-nondegenerate two-form `σ`: the foliation of `N`, of rank `dim M - dim N`, whose tangent
-distribution is the field of kernels of the presymplectic form `f^* σ`. -/
+/-- The *characteristic foliation* of a coisotropic immersion $`f : N \to M` for a closed
+nondegenerate two-form {lean}`σ`: the foliation of {lean}`N`, of rank $`\dim M - \dim N`, whose
+tangent distribution is the field of kernels of the presymplectic form $`f^* \sigma`. -/
 def IsCoisotropicMap.characteristicFoliation [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (h : hσ.IsCoisotropicMap J f) (hi : IsImmersion J I ∞ f) (hf : ContMDiff J I ∞ f)
     (hσc : σ.IsClosed) {n : ℕ∞ω} [ENat.LEInfty n] [IsManifold J (n + 1) N] (hn : 1 ≤ n) :
@@ -155,7 +162,7 @@ theorem IsCoisotropicMap.characteristicFoliation_distribution [FiniteDimensional
 
 /-- The leaves of the characteristic foliation of a coisotropic immersion are tangent to the
 symplectic orthogonals of the submanifold: the differential carries the tangent space of the
-foliation at `x` onto `(df_x(T_x N))^σ`. -/
+foliation at {lean}`x` onto $`(df_x(T_x N))^{\sigma}`. -/
 theorem IsCoisotropicMap.map_characteristicFoliation_distribution [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] (h : hσ.IsCoisotropicMap J f) (hi : IsImmersion J I ∞ f)
     (hf : ContMDiff J I ∞ f) (hσc : σ.IsClosed) {n : ℕ∞ω} [ENat.LEInfty n]

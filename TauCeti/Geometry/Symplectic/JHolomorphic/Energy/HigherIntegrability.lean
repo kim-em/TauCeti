@@ -11,29 +11,33 @@ import TauCeti.Analysis.Calculus.FDeriv.Puncture
 import TauCeti.MeasureTheory.Integral.NormRpow
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Higher integrability across a finite-energy puncture
 
-A finite-energy pseudoholomorphic curve with compact image has full differential in `Lᵖ`
-near a puncture for some `p > 2`. More precisely, if the taming constant is `c > 0` and
-`‖J‖ ≤ M`, set `β = c / (1 + M)²`. The pointwise estimate
-`‖du(z)‖ ≤ C * ‖z - z₀‖^(β - 1)` gives integrability for every positive finite exponent
-satisfying `p * (1 - β) < 2`. One radius works for all these exponents.
+A finite-energy pseudoholomorphic curve with compact image has full differential in $`L^p` near a
+puncture for some $`p > 2`. More precisely, if the taming constant is $`c > 0` and $`\|J\| \le M`,
+set $`\beta = c / (1 + M)^2`. The pointwise estimate
+$`\|du(z)\| \le C \cdot \|z - z_0\|^{\beta - 1}` gives integrability for every positive finite
+exponent satisfying $`p \cdot (1 - \beta) < 2`. One radius works for all these exponents.
 
-The continuously extended curve enjoys the same higher integrability: changing its value at
-the puncture changes its classical differential only at that point. This is an integrability
-statement about the classical differential off the puncture. That this differential is also the
-weak differential of the extension, which therefore solves the Cauchy--Riemann equation weakly
-across the puncture, is proved in `TauCeti.Geometry.Symplectic.JHolomorphic.WeakDerivative`.
+The continuously extended curve enjoys the same higher integrability: changing its value at the
+puncture changes its classical differential only at that point. This is an integrability statement
+about the classical differential off the puncture. That this differential is also the weak
+differential of the extension, which therefore solves the Cauchy--Riemann equation weakly across the
+puncture, is proved in {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.WeakDerivative`.
 Elliptic bootstrapping then gives smooth removal of singularities, in
-`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth`.
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth`.
 
-The proof combines `SymplecticForm.exists_pos_norm_fderiv_le_rpow` with integrability of
-norm powers in real dimension two. No regularity at the missing point is assumed.
+The proof combines
+{name (full := TauCeti.SymplecticForm.exists_pos_norm_fderiv_le_rpow)}`SymplecticForm.exists_pos_norm_fderiv_le_rpow`
+with integrability of norm powers in real dimension two. No regularity at the missing point is
+assumed.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5 (removal of singularities).
 -/
 
@@ -47,9 +51,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V}
   {u : ℂ → V} {J : V → V →L[ℝ] V} {z₀ : ℂ} {R c M : ℝ} {W K : Set V}
 
-/-- The differential of a finite-energy pseudoholomorphic curve belongs to `Lᵖ` near a
-puncture whenever `p > 0` and `p * (1 - c / (1 + M)²) < 2`. The radius is independent of
-`p`; the derivative is integrated over the entire ball, including the puncture. -/
+/-- The differential of a finite-energy pseudoholomorphic curve belongs to $`L^p` near a
+puncture whenever $`p > 0` and $`p \cdot (1 - c / (1 + M)^2) < 2`. The radius is independent of
+$`p`; the derivative is integrated over the entire ball, including the puncture. -/
 theorem exists_pos_forall_memLp_fderiv_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c) (hR : 0 < R)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -94,7 +98,7 @@ theorem exists_pos_forall_memLp_fderiv_of_finite_energy
         ← Real.rpow_mul (norm_nonneg _), norm_sub_rev z z₀]
 
 /-- The differential of a finite-energy pseudoholomorphic curve with compact image belongs to
-some `Lᵖ` with `p > 2` on a smaller disc around the puncture. The derivative is integrated over
+some $`L^p` with $`p > 2` on a smaller disc around the puncture. The derivative is integrated over
 the entire ball, including the puncture. -/
 theorem exists_pos_two_lt_memLp_fderiv_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c) (hR : 0 < R)
@@ -120,8 +124,8 @@ theorem exists_pos_two_lt_memLp_fderiv_of_finite_energy
 
 open Classical in
 /-- A finite-energy pseudoholomorphic curve with compact image extends continuously across
-its puncture, and the full classical differential of the extension belongs to some `Lᵖ`
-with `p > 2` on a smaller disc. The extension remains in the same compact target set.
+its puncture, and the full classical differential of the extension belongs to some $`L^p`
+with $`p > 2` on a smaller disc. The extension remains in the same compact target set.
 This does not assert differentiability at the puncture or identify a weak derivative. -/
 theorem exists_continuousOn_update_memLp_fderiv_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c) (hR : 0 < R)

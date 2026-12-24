@@ -6,57 +6,68 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Model
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of chart of the normal model
 
-Let `C` be an embedded pseudoholomorphic curve in an almost complex four-manifold with complex
-normal line `N_C`. Over a holomorphic chart `z` of `C` and in a frame of `N_C` with fibre
-coordinate `w`, the real normal Cauchy–Riemann operator reads `D s = ∂bar s + ν s + μ conj s`, and
-the normal model `J_N` on `ℂ × ℂ` is `TauCeti.normalModelStructure ν μ`. A second chart `z'` and
-frame `w'` of `N_C` are related to the first by
+Let $`C` be an embedded pseudoholomorphic curve in an almost complex four-manifold with complex
+normal line $`N_C`. Over a holomorphic chart $`z` of $`C` and in a frame of $`N_C` with fibre
+coordinate $`w`, the real normal Cauchy–Riemann operator reads
+$`D s = \bar{\partial} s + \nu s + \mu \operatorname{conj}(s)`, and the normal model $`J_N` on
+$`\mathbb{C} \times \mathbb{C}` is {forward_lean}`TauCeti.normalModelStructure ν μ`. A second chart
+$`z'` and frame $`w'` of $`N_C` are related to the first by
 
-`T(z', w') = (φ z', g z' * w')`,
+$`T(z', w') = (\varphi(z'), g(z') \cdot w')`,
 
-with `φ` a holomorphic change of base coordinate and `g` a nowhere-vanishing change of frame. This
-file computes how `J_N` transforms under `T`: the local structures `J_N` of two charts of `N_C`
-agree on their overlap exactly when `T` is holomorphic between them, and this is the transformation
-law of the coefficients of `D`. With `φ'` the complex derivative of `φ` and
-`∂bar g = TauCeti.conjWirtingerDeriv g z' 1`, the map `T` is holomorphic from `J_N(ν', μ')` to
-`J_N(ν, μ)` at `(z', w')` exactly when
+with $`\varphi` a holomorphic change of base coordinate and $`g` a nowhere-vanishing change of
+frame. This file computes how $`J_N` transforms under $`T`: the local structures $`J_N` of two
+charts of $`N_C` agree on their overlap exactly when $`T` is holomorphic between them, and this is
+the transformation law of the coefficients of $`D`. With $`\varphi'` the complex derivative of
+$`\varphi` and $`\bar{\partial} g = \operatorname{conjWirtingerDeriv}(g, z', 1)` (see
+{name}`TauCeti.conjWirtingerDeriv`), the map $`T` is holomorphic from $`J_N(\nu', \mu')` to
+$`J_N(\nu, \mu)` at $`(z', w')` exactly when
 
-`g (ν' w' + μ' conj w') - ∂bar g w' = conj φ' (ν(φ z') g w' + μ(φ z') conj (g w'))`
+$`g (\nu' w' + \mu' \operatorname{conj}(w')) - \bar{\partial} g \, w' = \operatorname{conj}(\varphi') (\nu(\varphi(z')) g w' + \mu(\varphi(z')) \operatorname{conj}(g w'))`
 
-(`TauCeti.isJHolomorphicAt_prodMk_mul_normalModelStructure_iff`), and it is holomorphic on
-`s × ℂ`, for an open chart overlap `s` on which `φ` and `g` are differentiable, exactly when
+({forward}`TauCeti.isJHolomorphicAt_prodMk_mul_normalModelStructure_iff`), and it is holomorphic on
+$`s \times \mathbb{C}`, for an open chart overlap $`s` on which $`\varphi` and $`g` are
+differentiable, exactly when
 
-`g ν' - ∂bar g = conj φ' (ν ∘ φ) g`  and  `g μ' = conj φ' (μ ∘ φ) conj g`
+$`g(\nu') - \partial\operatorname{bar}(g) = \operatorname{conj}(\varphi', \nu \circ \varphi, g)` and
+$`g \mu' = \operatorname{conj}(\varphi') (\mu \circ \varphi) \operatorname{conj}(g)`
 
-at every point of `s`
-(`TauCeti.isJHolomorphicOn_prodMk_mul_normalModelStructure_iff`). These are the
-laws by which the coefficients of `D` change when a section `s` of the first chart is written as
-`s ∘ φ = g s'` in the second. Two special cases:
+at every point of $`s`
+({forward}`TauCeti.isJHolomorphicOn_prodMk_mul_normalModelStructure_iff`). These are the
+laws by which the coefficients of $`D` change when a section $`s` of the first chart is written as
+$`s \circ \varphi = g s'` in the second. Two special cases:
 
-* a **change of normal frame** `w ↦ g(z) w` carries `J_N(ν, μ)` to `J_N(ν', μ')` with
-  `ν' = ν - g⁻¹ ∂bar g` and `μ' = (g / conj g) μ`
-  (`TauCeti.isJHolomorphicOn_prodMk_fst_mul_normalModelStructure`);
-* a **holomorphic change of base coordinate** `z = φ(z')` carries `J_N(ν', μ')` to `J_N(ν, μ)`
-  with `ν' = conj φ' (ν ∘ φ)` and `μ' = conj φ' (μ ∘ φ)`, the law of the `(0,1)`-form
-  coefficients of `D` (`TauCeti.isJHolomorphicOn_prodMap_normalModelStructure`).
+* a *change of normal frame* $`w \mapsto g(z) w` carries $`J_N(\nu, \mu)` to $`J_N(\nu', \mu')` with
+  $`\nu' = \nu - g^{-1} \partial\operatorname{bar}(g)` and
+  $`\mu' = (g / \operatorname{conj}(g))(\mu)`
+  ({forward}`TauCeti.isJHolomorphicOn_prodMk_fst_mul_normalModelStructure`);
+* a *holomorphic change of base coordinate* $`z = \varphi(z')` carries $`J_N(\nu', \mu')` to
+  $`J_N(\nu, \mu)` with $`\nu' = \operatorname{conj}(\varphi', \nu \circ \varphi)` and
+  $`\mu' = \operatorname{conj}(\varphi', \mu \circ \varphi)`, the law of the $`(0,1)`-form
+  coefficients of $`D` ({forward}`TauCeti.isJHolomorphicOn_prodMap_normalModelStructure`).
 
-The primitive `λ_A(z, w)(ξ, η) = (ω(w, η) + |w|² A(z) ξ) / 2` of the taming form of the normal
-model (`TauCeti.normalModelPrimitive`) transforms as a connection form. If `g` has unit modulus at
-`z'`, the pullback of `λ_A` by `T` at `(z', w')` is `λ_{A'}` with
-`A'(z') ξ = A(φ z')(φ' ξ) + Im (conj (g z') dg(ξ))`
-(`TauCeti.normalModelPrimitive_compContinuousLinearMap_fderiv_prodMk_mul`). For `g = e^{iθ}` the
-last term is `dθ`: the connection forms of a unitary connection in two unitary frames are related
-in exactly this way, so the primitives `(ρ² / 2) (dθ + A)` written in the two charts agree.
+The primitive $`\lambda_A(z, w)(\xi, \eta) = (\omega(w, \eta) + |w|^2 A(z) \xi) / 2` of the taming
+form of the normal model ({name}`TauCeti.normalModelPrimitive`) transforms as a connection form. If
+$`g` has unit modulus at $`z'`, the pullback of $`\lambda_A` by $`T` at $`(z', w')` is
+$`\lambda_{A'}` with
+$`A'(z') \xi = A(\varphi(z'))(\varphi' \xi) + \operatorname{Im}(\operatorname{conj}(g(z')) \, dg(\xi))`
+({forward}`TauCeti.normalModelPrimitive_compContinuousLinearMap_fderiv_prodMk_mul`). For
+$`g = e^{i\theta}` the last term is $`d\theta`: the connection forms of a unitary connection in two
+unitary frames are related in exactly this way, so the primitives $`(\rho^2 / 2) (d\theta + A)`
+written in the two charts agree.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 (the linearized operator in local coordinates and frames).
 -/
 
@@ -68,8 +79,8 @@ open Complex ComplexConjugate
 
 variable {ν μ ν' μ' φ g : ℂ → ℂ} {φ' z : ℂ} {s : Set ℂ}
 
-/-- The chart change `(z, w) ↦ (φ z, g z * w)` has the real derivative
-`(ξ, η) ↦ (φ' ξ, dg(ξ) w + g z η)` at `(z, w)`. -/
+/-- The chart change $`(z, w) \mapsto (\varphi(z), g(z) \cdot w)` has the real derivative
+$`(\xi, \eta) \mapsto (\varphi' \xi, dg(\xi) w + g z \eta)` at $`(z, w)`. -/
 private theorem exists_hasFDerivAt_chartChange (hφ : HasDerivAt φ φ' z)
     (hg : DifferentiableAt ℝ g z) (w : ℂ) :
     ∃ L : ℂ × ℂ →L[ℝ] ℂ × ℂ, HasFDerivAt (fun p : ℂ × ℂ ↦ (φ p.1, g p.1 * p.2)) L (z, w) ∧
@@ -85,8 +96,8 @@ private theorem exists_hasFDerivAt_chartChange (hφ : HasDerivAt φ φ' z)
   refine Prod.ext (mul_comm _ _) ?_
   ring
 
-/-- The complex linearity of the derivative of the chart change on a tangent vector `ξ` is the
-coefficient law, multiplied by `2 I conj ξ.1`. -/
+/-- The complex linearity of the derivative of the chart change on a tangent vector {lean}`ξ` is the
+coefficient law, multiplied by {lean}`2 * I * conj ξ.1`. -/
 private theorem chartChange_apply_eq_iff (φ' : ℂ) (w : ℂ) (ξ : ℂ × ℂ) :
     (φ' * (I * ξ.1), fderiv ℝ g z (I * ξ.1) * w +
         g z * (I * ξ.2 + 2 * I * (ν' z * w + μ' z * conj w) * conj ξ.1)) =
@@ -103,13 +114,15 @@ private theorem chartChange_apply_eq_iff (φ' : ℂ) (w : ℂ) (ξ : ℂ × ℂ)
   · intro h
     exact ⟨by ring, by linear_combination h⟩
 
-/-- **The chart-change criterion at a point.** Let `φ` have complex derivative `φ'` at `z` and let
-`g` be real differentiable at `z`. The chart change `(z, w) ↦ (φ z, g z * w)` is holomorphic at
-`(z, w)` from the normal model `J_N(ν', μ')` to `J_N(ν, μ)` exactly when
+/-- *The chart-change criterion at a point.* Let {lean}`φ` have complex derivative {lean}`φ'` at
+{lean}`z` and let {lean}`g` be real differentiable at {lean}`z`. The chart change
+$`(z, w) \mapsto (\varphi(z), g(z) \cdot w)` is holomorphic at $`(z, w)` from the normal model
+$`J_N(\nu', \mu')` to $`J_N(\nu, \mu)` exactly when
 
-`g (ν' w + μ' conj w) - ∂bar g w = conj φ' (ν(φ z) g w + μ(φ z) conj (g w))`
+$`g (\nu' w + \mu' \operatorname{conj}(w)) - \bar{\partial} g \, w = \operatorname{conj}(\varphi') (\nu(\varphi(z)) g w + \mu(\varphi(z)) \operatorname{conj}(g w))`
 
-at `z`, where `∂bar g = conjWirtingerDeriv g z 1`. -/
+at {lean}`z`, where $`\partial\operatorname{bar}(g) = \operatorname{conjWirtingerDeriv}(g, z, 1)`.
+-/
 theorem isJHolomorphicAt_prodMk_mul_normalModelStructure_iff (hφ : HasDerivAt φ φ' z)
     (hg : DifferentiableAt ℝ g z) (w : ℂ) :
     IsJHolomorphicAt (normalModelStructure ν' μ') (normalModelStructure ν μ)
@@ -138,15 +151,18 @@ theorem isJHolomorphicAt_prodMk_mul_normalModelStructure_iff (hφ : HasDerivAt �
     refine isJHolomorphicAt_of_hasFDerivAt hL (hlin.2 fun ξ ↦ ?_)
     rw [h, sub_self, mul_zero]
 
-/-- **The chart-change criterion.** Let `s` be open, `φ` holomorphic on `s` and `g` real
-differentiable on `s`. The chart change `(z, w) ↦ (φ z, g z * w)` is holomorphic on `s × ℂ` from
-the normal model `J_N(ν', μ')` to `J_N(ν, μ)` exactly when, at every point `z ∈ s`, with
-`∂bar g = conjWirtingerDeriv g z 1`,
+/-- *The chart-change criterion.* Let {lean}`s` be open, {lean}`φ` holomorphic on {lean}`s` and
+{lean}`g` real differentiable on {lean}`s`. The chart change
+$`(z, w) \mapsto (\varphi(z), g(z) \cdot w)` is holomorphic on $`s \times \mathbb{C}` from the
+normal model $`J_N(\nu', \mu')` to $`J_N(\nu, \mu)` exactly when, at every point $`z \in s`, with
+$`\partial\operatorname{bar}(g) = \operatorname{conjWirtingerDeriv}(g, z, 1)`,
 
-`g ν' - ∂bar g = conj φ' (ν ∘ φ) g`  and  `g μ' = conj φ' (μ ∘ φ) conj g`.
+$`g(\nu') - \partial\operatorname{bar}(g) = \operatorname{conj}(\varphi', \nu \circ \varphi, g)` and
+$`g \mu' = \operatorname{conj}(\varphi') (\mu \circ \varphi) \operatorname{conj}(g)`.
 
-These are the laws by which the coefficients of `∂bar s + ν s + μ conj s` change when the section
-`s` is written in the frame and coordinate of the other chart. -/
+These are the laws by which the coefficients of
+$`\bar{\partial} s + \nu s + \mu \operatorname{conj}(s)` change when the section {lean}`s` is
+written in the frame and coordinate of the other chart. -/
 theorem isJHolomorphicOn_prodMk_mul_normalModelStructure_iff (hs : IsOpen s)
     (hφ : DifferentiableOn ℂ φ s) (hg : DifferentiableOn ℝ g s) :
     IsJHolomorphicOn (normalModelStructure ν' μ') (normalModelStructure ν μ)
@@ -170,11 +186,12 @@ theorem isJHolomorphicOn_prodMk_mul_normalModelStructure_iff (hs : IsOpen s)
   · simp only [map_mul]
     linear_combination w * h.1 + conj w * h.2
 
-/-- **A change of normal frame.** On an open set `s`, for `g` real differentiable and nonvanishing
-on `s`, the frame change `(z, w) ↦ (z, g z * w)` is holomorphic on `s × ℂ` from the normal model
-`J_N(ν, μ)` to the normal model of the coefficients `ν - g⁻¹ ∂bar g` and `(g / conj g) μ`. These
-are the coefficients of the normal operator `∂bar s + ν s + μ conj s` written for the section
-`g s`. -/
+/-- *A change of normal frame.* On an open set {lean}`s`, for {lean}`g` real differentiable and
+nonvanishing on {lean}`s`, the frame change $`(z, w) \mapsto (z, g(z) \cdot w)` is holomorphic on
+$`s \times \mathbb{C}` from the normal model $`J_N(\nu, \mu)` to the normal model of the
+coefficients $`\nu - g^{-1} \partial\operatorname{bar}(g)` and $`(g / \operatorname{conj}(g))(\mu)`.
+These are the coefficients of the normal operator
+$`\bar{\partial} s + \nu s + \mu \operatorname{conj}(s)` written for the section $`g s`. -/
 theorem isJHolomorphicOn_prodMk_fst_mul_normalModelStructure (hs : IsOpen s)
     (hg : DifferentiableOn ℝ g s) (hg₀ : ∀ z ∈ s, g z ≠ 0) :
     IsJHolomorphicOn (normalModelStructure ν μ)
@@ -190,10 +207,11 @@ theorem isJHolomorphicOn_prodMk_fst_mul_normalModelStructure (hs : IsOpen s)
   simp only [deriv_id, map_one, one_mul, id_eq]
   constructor <;> field_simp [hg₀ z hz, hc]
 
-/-- **A holomorphic change of base coordinate.** On an open set `s`, for `φ` holomorphic on `s`,
-the map `(z, w) ↦ (φ z, w)` is holomorphic on `s × ℂ` from the normal model of the coefficients
-`conj φ' (ν ∘ φ)` and `conj φ' (μ ∘ φ)` to the normal model `J_N(ν, μ)`: the coefficients of the
-normal operator transform as `(0,1)`-forms. -/
+/-- *A holomorphic change of base coordinate.* On an open set {lean}`s`, for {lean}`φ` holomorphic
+on {lean}`s`, the map $`(z, w) \mapsto (\varphi z, w)` is holomorphic on $`s \times \mathbb{C}` from
+the normal model of the coefficients $`\operatorname{conj}(\varphi', \nu \circ \varphi)` and
+$`\operatorname{conj}(\varphi', \mu \circ \varphi)` to the normal model $`J_N(\nu, \mu)`: the
+coefficients of the normal operator transform as $`(0,1)`-forms. -/
 theorem isJHolomorphicOn_prodMap_normalModelStructure (hs : IsOpen s)
     (hφ : DifferentiableOn ℂ φ s) :
     IsJHolomorphicOn
@@ -210,15 +228,15 @@ theorem isJHolomorphicOn_prodMap_normalModelStructure (hs : IsOpen s)
   simp only [h₀, map_one]
   constructor <;> ring
 
-/-- **The taming primitive under a unitary change of chart.** Let `φ` have complex derivative
-`φ'` at `z`, and let `g` be real differentiable at `z` with `|g z| = 1`. If the connection forms
-`A` and `A'` on the base satisfy
+/-- *The taming primitive under a unitary change of chart.* Let {lean}`φ` have complex derivative
+{lean}`φ'` at {lean}`z`, and let {lean}`g` be real differentiable at {lean}`z` with $`|g(z)| = 1`.
+If the connection forms {lean}`A` and {lean}`A'` on the base satisfy
 
-`A'(z) ξ = A(φ z)(φ' ξ) + Im (conj (g z) dg(ξ))`,
+$`A'(z) \xi = A(\varphi(z))(\varphi' \xi) + \operatorname{Im}(\operatorname{conj}(g(z)) \, dg(\xi))`,
 
-then the chart change `T(z, w) = (φ z, g z * w)` pulls the primitive `λ_A` of the taming form of the
-normal model back to `λ_{A'}` at `(z, w)`. For `g = e^{iθ}` the last term is `dθ`, the gauge
-transformation of a unitary connection. -/
+then the chart change $`T(z, w) = (\varphi(z), g(z) \cdot w)` pulls the primitive $`\lambda_A` of
+the taming form of the normal model back to $`\lambda_{A'}` at $`(z, w)`. For $`g = e^{i\theta}` the
+last term is $`d\theta`, the gauge transformation of a unitary connection. -/
 theorem normalModelPrimitive_compContinuousLinearMap_fderiv_prodMk_mul (hφ : HasDerivAt φ φ' z)
     (hg : DifferentiableAt ℝ g z) (hg₁ : ‖g z‖ = 1) {A A' : ℂ → ℂ [⋀^Fin 1]→L[ℝ] ℝ}
     (hA : ∀ ξ : ℂ,

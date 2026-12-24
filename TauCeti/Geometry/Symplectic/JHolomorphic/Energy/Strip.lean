@@ -13,6 +13,8 @@ import TauCeti.Geometry.Symplectic.CompatibleMetric
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.DivergenceTheorem
 
+set_option doc.verso true
+
 /-!
 # The Cauchy--Riemann energy identity with linear isotropic boundary
 
@@ -27,13 +29,13 @@ When the boundary subspaces are disjoint, a transverse-boundary Poincaré estima
 the map values. The resulting estimate bounds the full value and directional derivative energy
 by the defect with a constant independent of the map. This is an estimate on the smooth compactly
 supported core; it passes to the Sobolev completion in
-`TauCeti.Geometry.Symplectic.JHolomorphic.StripSobolev`.
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.StripSobolev`.
 
 The boundary calculation uses
-`ContinuousLinearMap.integral_bilinear_fderiv_sub_prod_Icc`.
+{name}`ContinuousLinearMap.integral_bilinear_fderiv_sub_prod_Icc`.
 
 The argument is the energy identity and linear Lagrangian boundary integration by parts of
-D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix B.
+D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix B.
 -/
 
 public section
@@ -152,7 +154,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 variable {ω : SymplecticForm V} {J : AlmostComplexStructure V}
 variable {u : ℝ × ℝ → V} {L₀ L₁ : Submodule ℝ V}
 
-/-- The homogeneous `L²` Cauchy--Riemann energy identity on the strip with linear isotropic
+/-- The homogeneous $`L^2` Cauchy--Riemann energy identity on the strip with linear isotropic
 boundary, in the caller's compatible inner product. It controls both directional derivatives
 with constant one, without a transversality assumption on the boundary subspaces. -/
 theorem integral_norm_partialDeriv_sq_strip_eq_integral_norm_cauchyRiemann_sq
@@ -172,7 +174,7 @@ theorem integral_norm_partialDeriv_sq_strip_eq_integral_norm_cauchyRiemann_sq
 
 /-- With disjoint linear isotropic boundary subspaces, the Cauchy--Riemann defect controls the
 full value and directional derivative energy on the strip. The constant is uniform over all
-compactly supported `C²` maps satisfying the boundary conditions. -/
+compactly supported $`C^2` maps satisfying the boundary conditions. -/
 theorem exists_integral_norm_sq_add_partialDeriv_sq_strip_le_mul
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     (hL₀ : ω.IsIsotropic L₀) (hL₁ : ω.IsIsotropic L₁) (hL : Disjoint L₀ L₁) :

@@ -10,12 +10,14 @@ public import Mathlib.Algebra.BigOperators.Finprod
 import TauCeti.Geometry.Manifold.Complex.Chart
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
+set_option doc.verso true
+
 /-!
 # Local products over coincident branches
 
 The product of a holomorphic coordinate over the points of a quotient fibre in a small
 neighbourhood is the local holomorphic function used to construct charts on the coincident
-branch quotient (McDuff–Salamon, *J-holomorphic Curves and Symplectic Topology*,
+branch quotient (McDuff–Salamon, _J-holomorphic Curves and Symplectic Topology_,
 Proposition 2.5.1). The product is defined on the topological quotient, before any complex
 structure has been put on that quotient.
 -/
@@ -32,7 +34,7 @@ variable {S : Type*} [TopologicalSpace S] [ChartedSpace ℂ S]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace N] [ChartedSpace H N] {u : S → N}
 
-/-- The product of `φ` over the points of the fibre of `q` lying in `V`. -/
+/-- The product of {lean}`φ` over the points of the fibre of {lean}`q` lying in {lean}`V`. -/
 noncomputable def branchProduct (V : Set S) (φ : S → ℂ)
     (q : CoincidentBranchQuotient I u) : ℂ :=
   ∏ᶠ y ∈ V ∩ mk I u ⁻¹' {q}, φ y
@@ -77,7 +79,7 @@ variable [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless]
 
 open SmoothAlmostComplexStructure RiemannSurface
 
-/-- Away from the critical values and fibres meeting the frontier of `V`, the pullback of the
+/-- Away from the critical values and fibres meeting the frontier of {lean}`V`, the pullback of the
 local product is holomorphic. -/
 theorem mdifferentiableAt_branchProduct_comp_mk_of_notMem
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
@@ -132,8 +134,8 @@ private theorem continuousAt_branchProduct_comp_mk
     exact norm_branchProduct_le (hfin _) hb hw rfl
   · simpa only [hφz, norm_zero] using hφ.norm.tendsto
 
-/-- For a function continuous at `z` that vanishes there and has norm at most one on `V`,
-the branch product is continuous at the class `mk I u z` of the centre. -/
+/-- For a function continuous at {lean}`z` that vanishes there and has norm at most one on
+{lean}`V`, the branch product is continuous at the class {lean}`mk I u z` of the centre. -/
 theorem continuousAt_branchProduct
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -146,8 +148,8 @@ theorem continuousAt_branchProduct
     ← (isOpenMap_mk hu hJu hne).map_nhds_eq continuous_mk.continuousAt]
   exact tendsto_map'_iff.2 hc
 
-/-- The pullback of the local branch product is holomorphic at a centre `z ∈ V` whose quotient
-fibre avoids the frontier of `V`. -/
+/-- The pullback of the local branch product is holomorphic at a centre $`z \in V` whose quotient
+fibre avoids the frontier of {lean}`V`. -/
 theorem mdifferentiableAt_branchProduct_comp_mk
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -164,9 +166,9 @@ theorem mdifferentiableAt_branchProduct_comp_mk
   filter_upwards [hfr'.filter_mono nhdsWithin_le_nhds, hB] with w hfw hwB
   exact mdifferentiableAt_branchProduct_comp_mk_of_notMem hu hJu hV hφ hwB hfw
 
-/-- A function holomorphic near `z` with an isolated zero at `z` yields, in every prescribed
-neighbourhood, a branch product whose pullback is holomorphic near `z`. Its only zero on the
-quotient is the class of `z`. -/
+/-- A function holomorphic near {lean}`z` with an isolated zero at {lean}`z` yields, in every
+prescribed neighbourhood, a branch product whose pullback is holomorphic near {lean}`z`. Its only
+zero on the quotient is the class of {lean}`z`. -/
 theorem exists_isOpen_branchProduct
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)

@@ -9,71 +9,77 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Toral
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Williamson's classification of nondegenerate families: the elliptic case
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space. A family `Q` of quadratic forms
-on `V` is nondegenerate (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`) when the
-Hamiltonian endomorphisms `A_{Q i}` generate a Cartan subalgebra `𝔥` of `sp(V, ω)`. Williamson's
-classification puts such a family, up to its span, into a normal form made of elliptic,
-hyperbolic and focus-focus blocks in a suitable Darboux basis. This file proves the classification
-for the Cartan subalgebras of **compact type**, those containing the Hamiltonian endomorphism of a
-positive definite form:
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space. A family $`Q` of quadratic
+forms on $`V` is nondegenerate ({name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`) when
+the Hamiltonian endomorphisms $`A_{Q i}` generate a Cartan subalgebra $`\mathfrak{h}` of
+$`sp(V, \omega)`. Williamson's classification puts such a family, up to its span, into a normal form
+made of elliptic, hyperbolic and focus-focus blocks in a suitable Darboux basis. This file proves
+the classification for the Cartan subalgebras of *compact type*, those containing the Hamiltonian
+endomorphism of a positive definite form:
 
-`∃ P ∈ span Q, P positive definite  ↔  span Q = span (I₁, …, Iₙ)`
+$`\exists P \in \operatorname{span} Q,\ P \text{ positive definite} \iff \operatorname{span} Q = \operatorname{span}(I_1, \ldots, I_n)`
 
-for the elliptic blocks `Iₖ = (xₖ² + yₖ²) / 2` (`TauCeti.SymplecticForm.elliptic`) of some
-Darboux basis `(q₁, p₁, …, qₙ, pₙ)`
-(`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_posDef_mem_span_iff`). In
-particular every form in the span of such a family is a combination `∑ₖ cₖ Iₖ` of harmonic
+for the elliptic blocks $`I_k = (x_k^2 + y_k^2) / 2` ({name}`TauCeti.SymplecticForm.elliptic`) of
+some Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)`
+({forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_posDef_mem_span_iff`). In
+particular every form in the span of such a family is a combination $`\sum_k c_k I_k` of harmonic
 oscillators in these common coordinates. For a single positive definite form this is Williamson's
-theorem `TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_sum_smul_elliptic_of_posDef`; the point
-here is that one Darboux basis serves the whole family.
+theorem {name}`TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_sum_smul_elliptic_of_posDef`; the
+point here is that one Darboux basis serves the whole family.
 
 The proof has three steps.
 
-* **The complex structure of `P` is a polynomial in `A_P`.** For a positive definite `P`,
-  Williamson's theorem gives a compatible complex structure `J` and a Darboux basis with
-  `pₖ = J qₖ` on which `A_P = -νₖ J` with `νₖ > 0`. Since `A_P² = -νₖ²` on the `k`-th plane, a
-  Lagrange interpolating polynomial `s` with `s(-νₖ²) = 1 / νₖ` gives `J = -A_P s(A_P²)`
-  (`TauCeti.SymplecticForm.exists_compatible_mem_adjoin_hamiltonianEnd_of_posDef`). Hence every
-  endomorphism commuting with `A_P` is `J`-complex-linear
-  (`TauCeti.SymplecticForm.exists_compatible_forall_isComplexLinearMap_of_commute_hamiltonianEnd`).
-* **Simultaneous diagonalization.** The `A_{Q i}` commute with each other and with `A_P`, since
-  `𝔥` is abelian, so they are commuting `J`-complex-linear elements of `sp(V, ω)`. They act on
-  every line `span(qₖ, J qₖ)` of a common Darboux basis by complex numbers
-  (`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint`), which are
-  purely imaginary because `polar (Q i)` is symmetric
-  (`TauCeti.SymplecticForm.IsDarbouxBasis.eq_zero_of_hamiltonianEnd_apply_eq`). So every `Q i`
-  is a combination of the elliptic blocks of that basis.
-* **Equality of spans.** The elliptic blocks Poisson-commute with every `Q i`, and a Cartan
+* *The complex structure of $`P` is a polynomial in $`A_P`.* For a positive definite $`P`,
+  Williamson's theorem gives a compatible complex structure $`J` and a Darboux basis with
+  $`p_k = J q_k` on which $`A_P = -\nu_k J` with $`\nu_k > 0`. Since $`A_P^2 = -\nu_k^2` on the
+  $`k`-th plane, a Lagrange interpolating polynomial $`s` with $`s(-\nu_k^2) = 1 / \nu_k` gives
+  $`J = -A_P s(A_P^2)`
+  ({forward}`TauCeti.SymplecticForm.exists_compatible_mem_adjoin_hamiltonianEnd_of_posDef`). Hence
+  every endomorphism commuting with $`A_P` is $`J`-complex-linear
+  ({forward}`TauCeti.SymplecticForm.exists_compatible_forall_isComplexLinearMap_of_commute_hamiltonianEnd`).
+* *Simultaneous diagonalization.* The $`A_{Q i}` commute with each other and with $`A_P`, since
+  $`\mathfrak{h}` is abelian, so they are commuting $`J`-complex-linear elements of
+  $`sp(V, \omega)`. They act on every line $`\operatorname{span}(q_k, J(q_k))` of a common Darboux
+  basis by complex numbers
+  ({name}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint`), which are
+  purely imaginary because $`\operatorname{polar}(Q(i))` is symmetric
+  ({name}`TauCeti.SymplecticForm.IsDarbouxBasis.eq_zero_of_hamiltonianEnd_apply_eq`). So every
+  $`Q(i)` is a combination of the elliptic blocks of that basis.
+* *Equality of spans.* The elliptic blocks Poisson-commute with every $`Q(i)`, and a Cartan
   subalgebra is its own centralizer
-  (`IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero` in the
-  namespace `TauCeti.SymplecticForm`), so the blocks lie in the span of `Q`.
+  ({name (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero)}`IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero`
+  in the namespace {name}`TauCeti.SymplecticForm`), so the blocks lie in the span of $`Q`.
 
-Conversely the total oscillator `∑ₖ Iₖ` is positive definite
-(`TauCeti.SymplecticForm.posDef_sum_elliptic`). The hyperbolic and focus-focus cases of
+Conversely the total oscillator $`\sum_k I_k` is positive definite
+({name}`TauCeti.SymplecticForm.posDef_sum_elliptic`). The hyperbolic and focus-focus cases of
 Williamson's classification are not treated here.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SymplecticForm`.
+All declarations are in the namespace {name}`TauCeti.SymplecticForm`.
 
-* `exists_compatible_mem_adjoin_hamiltonianEnd_of_posDef`: a compatible complex structure adapted
-  to a positive definite `P` is a polynomial in `A_P`.
-* `exists_compatible_forall_isComplexLinearMap_of_commute_hamiltonianEnd`: every endomorphism
-  commuting with `A_P` is complex linear for it.
-* `IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_elliptic`: a nondegenerate
-  family whose span contains a positive definite form spans the elliptic blocks of a Darboux basis.
-* `IsNondegenerateQuadraticFamily.exists_posDef_mem_span_iff`: this characterizes the
-  nondegenerate families of purely elliptic type.
+* {forward (full := TauCeti.SymplecticForm.exists_compatible_mem_adjoin_hamiltonianEnd_of_posDef)}`exists_compatible_mem_adjoin_hamiltonianEnd_of_posDef`:
+  a compatible complex structure adapted to a positive definite $`P` is a polynomial in $`A_P`.
+* {forward (full := TauCeti.SymplecticForm.exists_compatible_forall_isComplexLinearMap_of_commute_hamiltonianEnd)}`exists_compatible_forall_isComplexLinearMap_of_commute_hamiltonianEnd`:
+  every endomorphism commuting with $`A_P` is complex linear for it.
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_elliptic)}`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_elliptic`:
+  a nondegenerate family whose span contains a positive definite form spans the elliptic blocks of a
+  Darboux basis.
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_posDef_mem_span_iff)}`IsNondegenerateQuadraticFamily.exists_posDef_mem_span_iff`:
+  this characterizes the nondegenerate families of purely elliptic type.
 
 ## References
 
 * J. Williamson, *On the algebraic problem concerning the normal forms of linear dynamical
   systems*, American Journal of Mathematics 58 (1936), 141–163.
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Appendix 6.
 * A. V. Bolsinov and A. T. Fomenko, *Integrable Hamiltonian Systems: Geometry, Topology,
   Classification*, Chapman & Hall/CRC, 2004, Section 1.8.
@@ -89,9 +95,9 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] {
   {P : QuadraticForm ℝ V}
 
 variable (ω) in
-/-- **The complex structure of a positive definite Hamiltonian is a polynomial in it.** For a
-positive definite quadratic form `P` there is a complex structure `J` compatible with `ω` lying in
-the subalgebra of `End(V)` generated by the Hamiltonian endomorphism `A_P`. -/
+/-- *The complex structure of a positive definite Hamiltonian is a polynomial in it.* For a positive
+definite quadratic form {lean}`P` there is a complex structure $`J` compatible with {lean}`ω` lying
+in the subalgebra of $`\operatorname{End}(V)` generated by the Hamiltonian endomorphism $`A_P`. -/
 theorem exists_compatible_mem_adjoin_hamiltonianEnd_of_posDef (hP : P.PosDef) :
     ∃ J : AlmostComplexStructure V, ω.Compatible J ∧
       J.toLinearMap ∈ Algebra.adjoin ℝ {ω.hamiltonianEnd P} := by
@@ -131,8 +137,9 @@ theorem exists_compatible_mem_adjoin_hamiltonianEnd_of_posDef (hP : P.PosDef) :
   exact aeval_mem_adjoin_singleton ℝ _
 
 variable (ω) in
-/-- For a positive definite quadratic form `P` there is a complex structure `J` compatible with `ω`
-for which every endomorphism commuting with the Hamiltonian endomorphism `A_P` is complex linear.
+/-- For a positive definite quadratic form {lean}`P` there is a complex structure $`J` compatible
+with {lean}`ω` for which every endomorphism commuting with the Hamiltonian endomorphism $`A_P` is
+complex linear.
 -/
 theorem exists_compatible_forall_isComplexLinearMap_of_commute_hamiltonianEnd (hP : P.PosDef) :
     ∃ J : AlmostComplexStructure V, ω.Compatible J ∧
@@ -144,9 +151,9 @@ namespace IsNondegenerateQuadraticFamily
 
 variable {ι : Type*} {Q : ι → QuadraticForm ℝ V}
 
-/-- **Williamson's classification, elliptic case.** If the span of a nondegenerate family `Q` of
+/-- *Williamson's classification, elliptic case.* If the span of a nondegenerate family {lean}`Q` of
 quadratic forms contains a positive definite form, then there is a Darboux basis whose elliptic
-blocks `Iₖ = (xₖ² + yₖ²) / 2` span the same space as `Q`. -/
+blocks $`I_k = (x_k^2 + y_k^2) / 2` span the same space as {lean}`Q`. -/
 theorem exists_isDarbouxBasis_span_eq_span_elliptic (h : ω.IsNondegenerateQuadraticFamily Q)
     (hP : P ∈ Submodule.span ℝ (Set.range Q)) (hPpos : P.PosDef) :
     ∃ (n : ℕ) (b : Basis (Fin n × Fin 2) ℝ V), ω.IsDarbouxBasis b ∧
@@ -180,9 +187,9 @@ theorem exists_isDarbouxBasis_span_eq_span_elliptic (h : ω.IsNondegenerateQuadr
     exact ((quadraticPoissonBracket_eq_zero_iff ω).1
       (hb.quadraticPoissonBracket_elliptic k l)).smul_right _
 
-/-- **Nondegenerate families of elliptic type.** The span of a nondegenerate family `Q` of
+/-- *Nondegenerate families of elliptic type.* The span of a nondegenerate family {lean}`Q` of
 quadratic forms contains a positive definite form exactly when it is the span of the elliptic
-blocks `Iₖ = (xₖ² + yₖ²) / 2` of some Darboux basis. -/
+blocks $`I_k = (x_k^2 + y_k^2) / 2` of some Darboux basis. -/
 theorem exists_posDef_mem_span_iff (h : ω.IsNondegenerateQuadraticFamily Q) :
     (∃ P ∈ Submodule.span ℝ (Set.range Q), P.PosDef) ↔
       ∃ (n : ℕ) (b : Basis (Fin n × Fin 2) ℝ V), ω.IsDarbouxBasis b ∧

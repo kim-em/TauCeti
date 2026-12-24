@@ -14,127 +14,146 @@ import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.Pullback
 import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Index
 import TauCeti.GroupTheory.Index.DomRestrict
 import TauCeti.LinearAlgebra.FreeModule.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The realizations of the normal operator of a torus on its double covers
 
-Let `C = ℂ ⧸ Λ` be a torus and `D = ∂bar + ν + μ conj` the normal Cauchy–Riemann operator of an
-embedded pseudoholomorphic torus in a `Λ`-periodic unitary frame of its normal line. In Taubes's
-count of pseudoholomorphic curves a square-zero torus may occur with multiplicity, and the
-multiply covered tori are governed by the normal operators on the unbranched covers of `C`. A
-nonzero sign character `ι : Λ → ℤ/2` defines the double cover `C' = ℂ ⧸ Λ'` with
-`Λ' = ker ι ⊆ Λ`, and the normal operator of `C'` is `D` with the same coefficients, pulled back.
-This file compares the Fredholm realizations `W^{1,p} → Lᵖ` of these operators
-(`TauCeti.torusCauchyRiemannSobolevL`), extending to them the splitting of twisted solutions of
-`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.TwistedKernel`.
+Let $`C = \mathbb{C} / \Lambda` be a torus and $`D = \bar{\partial} + \nu + \mu \operatorname{conj}`
+the normal Cauchy–Riemann operator of an embedded pseudoholomorphic torus in a $`\Lambda`-periodic
+unitary frame of its normal line. In Taubes's count of pseudoholomorphic curves a square-zero torus
+may occur with multiplicity, and the multiply covered tori are governed by the normal operators on
+the unbranched covers of $`C`. A nonzero sign character $`\iota : \Lambda \to \mathbb{Z}/2` defines
+the double cover $`C' = \mathbb{C} / \Lambda'` with $`\Lambda' = \ker \iota \subseteq \Lambda`, and
+the normal operator of $`C'` is $`D` with the same coefficients, pulled back. This file compares the
+Fredholm realizations $`W^{1,p} \to L^p` of these operators
+({name}`TauCeti.torusCauchyRiemannSobolevL`), extending to them the splitting of twisted solutions
+of {module}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.TwistedKernel`.
 
-**`C¹` solutions.** The kernel of a realization on `ℂ ⧸ Λ` is identified with the periodic
-elements of `TauCeti.contDiffCauchyRiemannKernel ν μ`, the `C¹` solutions of
-`∂bar v + ν v + μ conj v = 0` (`TauCeti.kerTorusCauchyRiemannSobolevLEquiv`), and the kernel of
-the realization of the periodic operator in the phase frame of a sign character `χ` with the `C¹`
-solutions of `D` twisted by `χ` (`TauCeti.kerTorusCauchyRiemannSobolevLEquivSignTwisted`).
+*$`C^1` solutions.* The kernel of a realization on $`\mathbb{C} / \Lambda` is identified with the
+periodic elements of {forward_lean}`TauCeti.contDiffCauchyRiemannKernel ν μ`, the $`C^1` solutions
+of $`\bar{\partial} v + \nu v + \mu \operatorname{conj}(v) = 0`
+({name}`TauCeti.kerTorusCauchyRiemannSobolevLEquiv`), and the kernel of the realization of the
+periodic operator in the phase frame of a sign character $`\chi` with the $`C^1` solutions of $`D`
+twisted by $`\chi` ({name}`TauCeti.kerTorusCauchyRiemannSobolevLEquivSignTwisted`).
 
-**The double cover.** For `Λ' = ker ι`, the sections of the trivial line over `C'` are the maps
-periodic along `ker ι`, and these split into maps periodic along `Λ` and maps twisted by `ι`.
-Hence, with `D_ι` the realization on `C` of the operator twisted by `ι` in the phase frame of `ι`:
+*The double cover.* For $`\Lambda' = \ker \iota`, the sections of the trivial line over $`C'` are
+the maps periodic along $`\ker \iota`, and these split into maps periodic along $`\Lambda` and maps
+twisted by $`\iota`. Hence, with $`D_{\iota}` the realization on $`C` of the operator twisted by
+$`\iota` in the phase frame of $`\iota`:
 
-* the realization on `C'` is injective exactly when the realizations of `D` and of `D_ι` on `C`
-  are (`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker`): the normal operator of
-  the double cover is nondegenerate exactly when `D` and its twist by `ι` are;
-* for `ι ≠ 0` and `p > 1` the dimension of its kernel is the sum of theirs
-  (`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker`).
+* the realization on $`C'` is injective exactly when the realizations of $`D` and of $`D_{\iota}` on
+  $`C` are ({forward}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker`): the normal
+  operator of the double cover is nondegenerate exactly when $`D` and its twist by $`\iota` are;
+* for $`\iota \ne 0` and $`p > 1` the dimension of its kernel is the sum of theirs
+  ({forward}`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker`).
 
-**Twisted operators.** The same holds for the operator of `C'` twisted by the restriction of any
-sign character `χ` of `Λ`, in a phase frame: the maps twisted along `ker ι` by the restriction of
-`χ` split into maps twisted by `χ` and by `χ + ι` along `Λ`
-(`TauCeti.signTwisted_domRestrict_ker_inf_eq_sup`). So that operator is nondegenerate exactly when
-the operators of `C` twisted by `χ` and by `χ + ι` are
-(`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker_of_domRestrict`), and for `ι ≠ 0`
-its kernel has the sum of their dimensions
-(`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker_of_domRestrict`). This is the
-kernel-level counterpart of the sign `s χ * s (χ + ι)` of the restriction of `χ`
-(`TauCeti.coverTwistSign_ker_domRestrict`); the two statements above are the case `χ = 0`. The
-sign characters of `ker ι` that are not restrictions give operators with kernels of even dimension,
-on every finite cover (`TauCeti.even_finrank_ker_torusCauchyRiemannSobolevL_of_eq_map`).
+*Twisted operators.* The same holds for the operator of $`C'` twisted by the restriction of any sign
+character $`\chi` of $`\Lambda`, in a phase frame: the maps twisted along $`\ker \iota` by the
+restriction of $`\chi` split into maps twisted by $`\chi` and by $`\chi + \iota` along $`\Lambda`
+({name}`TauCeti.signTwisted_domRestrict_ker_inf_eq_sup`). So that operator is nondegenerate exactly
+when the operators of $`C` twisted by $`\chi` and by $`\chi + \iota` are
+({forward}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker_of_domRestrict`), and for
+$`\iota \ne 0` its kernel has the sum of their dimensions
+({forward}`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker_of_domRestrict`). This is
+the kernel-level counterpart of the sign $`s(\chi) \cdot s(\chi + \iota)` of the restriction of
+$`\chi`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign_ker_domRestrict`);
+the two statements above are the case $`\chi = 0`. The sign characters of $`\ker \iota` that are not
+restrictions give operators with kernels of even dimension, on every finite cover
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.FiniteCover")}`TauCeti.even_finrank_ker_torusCauchyRiemannSobolevL_of_eq_map`).
 
-**Determinant signs.** The sign itself splits in the same way: for `ι ≠ 0`, a full lattice `Λ`
-and `1 < p < ∞`, the determinant sign of the canonical orientation of the operator of `C'` twisted
-by the restriction of `χ` is `s χ * s (χ + ι)`, where `s` are the twisted determinant signs of `C`
-(`TauCeti.torusTwistSign`); this is
-`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker_of_domRestrict`, with the
-untwisted case `s' 0 = s 0 * s ι` as
-`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker`. So the signs that
-`TauCeti.coverTwistSign` prescribes to the restricted characters of the double cover are its
-determinant signs; in terms of the twisted signs of the double cover with pulled-back coefficients,
-`s'(χ|ker ι) = s χ * s (χ + ι)` (`TauCeti.torusTwistSign_comp_inclusion_of_eq_map_ker`). The proof
-splits the sign of the operator of `C'` into the signs of the deck-invariant parts of the operator
-and of the operator in the phase frame of a lift of `ι`, which changes sign under the deck
-translation (`TauCeti.torusDeckDetLineSign`,
-`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_mul`). The invariant sections and
-`(0,1)`-forms are the pullbacks from `C`
-(`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.Pullback`), on which the operator of
-`C'` is that of `C` and the operator in the phase frame is that of `C` twisted by `ι`
-(`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_one_eq`).
-The twisted case is the untwisted one applied to the operator of `C` twisted by `χ`, whose own
-twist by `ι` is its twist by `χ + ι`.
+*Determinant signs.* The sign itself splits in the same way: for $`\iota \ne 0`, a full lattice
+$`\Lambda` and $`1 < p < \infty`, the determinant sign of the canonical orientation of the operator
+of $`C'` twisted by the restriction of $`\chi` is $`s(\chi) \cdot s(\chi + \iota)`, where $`s` are
+the twisted determinant signs of $`C` ({name}`TauCeti.torusTwistSign`); this is
+{forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker_of_domRestrict`, with
+the untwisted case $`s'(0) = s(0) \cdot s(\iota)` as
+{forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker`. So the signs that
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign`
+prescribes to the restricted characters of the double cover are its determinant signs; in terms of
+the twisted signs of the double cover with pulled-back coefficients,
+$`s'(\chi|_{\ker \iota}) = s(\chi) \cdot s(\chi + \iota)`
+({forward}`TauCeti.torusTwistSign_comp_inclusion_of_eq_map_ker`). The proof splits the sign of the
+operator of $`C'` into the signs of the deck-invariant parts of the operator and of the operator in
+the phase frame of a lift of $`\iota`, which changes sign under the deck translation
+({name}`TauCeti.torusDeckDetLineSign`,
+{name}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_mul`). The invariant sections and
+$`(0,1)`-forms are the pullbacks from $`C`
+({module}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.Pullback`), on which the
+operator of $`C'` is that of $`C` and the operator in the phase frame is that of $`C` twisted by
+$`\iota`
+({name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_one_eq`).
+The twisted case is the untwisted one applied to the operator of $`C` twisted by $`\chi`, whose own
+twist by $`\iota` is its twist by $`\chi + \iota`.
 
-**Characters that are not restrictions.** For a sign character `φ` of `ker ι` that is not the
-restriction of a sign character of `Λ`, the determinant sign of the operator of `C'` twisted by `φ`
-is not `-1`, so it is `1` when the operator is nondegenerate
-(`TauCeti.detLineSign_torusCanonicalDetLineOrientation_ne_neg_one_of_eq_map_ker`): this is the sign
-`+` that `TauCeti.coverTwistSign` prescribes to `φ`; in terms of the twisted signs of the double
-cover, `TauCeti.torusTwistSign_ne_neg_one_of_eq_map_ker`. For `ι ω₀ = 1` the character `φ` is `1`
-at `ω₀ + ω₀`, so in the phase frame of a lift of `φ` the coefficient of `conj` changes sign under
-the deck translation `τ`, while that of the complex-linear part `∂bar + ν'` does not. The operator
-is therefore complex linear for the almost complex structure `-i τ`, which commutes with `i`; its
-canonical orientation is its complex orientation for `-i τ`, up to the sign `(-1)` to the complex
-index of the deck-invariant part of `∂bar + ν'`
-(`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_ne_neg_one_of_comp_eq`). That
-part is conjugate, through the pullbacks, to the operator `∂bar + ν` of `C` with the same lift to
-the plane, which has index `0`.
+*Characters that are not restrictions.* For a sign character $`\varphi` of $`\ker \iota` that is not
+the restriction of a sign character of $`\Lambda`, the determinant sign of the operator of $`C'`
+twisted by $`\varphi` is not $`-1`, so it is $`1` when the operator is nondegenerate
+({forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_ne_neg_one_of_eq_map_ker`): this is
+the sign $`+` that
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign`
+prescribes to $`\varphi`; in terms of the twisted signs of the double cover,
+{forward}`TauCeti.torusTwistSign_ne_neg_one_of_eq_map_ker`. For $`\iota \omega_0 = 1` the character
+$`\varphi` is $`1` at $`\omega_0 + \omega_0`, so in the phase frame of a lift of $`\varphi` the
+coefficient of $`\operatorname{conj}` changes sign under the deck translation $`\tau`, while that of
+the complex-linear part $`\bar{\partial} + \nu'` does not. The operator is therefore complex linear
+for the almost complex structure $`-i \tau`, which commutes with $`i`; its canonical orientation is
+its complex orientation for $`-i \tau`, up to the sign $`(-1)` to the complex index of the
+deck-invariant part of $`\bar{\partial} + \nu'`
+({name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_ne_neg_one_of_comp_eq`).
+That part is conjugate, through the pullbacks, to the operator $`\bar{\partial} + \nu` of $`C` with
+the same lift to the plane, which has index $`0`.
 
-**The cover by twice the lattice.** The cover `ℂ ⧸ 2Λ` of degree four, on which every sign
-character of `Λ` becomes trivial, is a double cover of a double cover: for a nonzero sign
-character `ι` and a `χ` other than `0` and `ι`, `2Λ` is the kernel in `ker ι` of the restriction of
-`χ`, since the sign characters of a free abelian group detect its multiples of two
-(`TauCeti.exists_two_smul_eq_iff_of_finrank_eq_two`). Applying the two statements above in turn,
-the determinant sign of the pulled-back operator on `ℂ ⧸ 2Λ` is the product
-`s 0 * s ι * s χ * s (χ + ι)` of all four twisted signs of `C`
-(`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_two_smul`), the sign that
-`TauCeti.coverTwistSign` prescribes to this cover. More generally, a cover of degree a power of two
-is a tower of double covers, and its twisted signs are compared with the cover signs in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.TwoPowerCover`, and those of every finite
-cover in `TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.TwistSign`.
+*The cover by twice the lattice.* The cover $`\mathbb{C} / 2\Lambda` of degree four, on which every
+sign character of $`\Lambda` becomes trivial, is a double cover of a double cover: for a nonzero
+sign character $`\iota` and a $`\chi` other than $`0` and $`\iota`, $`2\Lambda` is the kernel in
+$`\ker \iota` of the restriction of $`\chi`, since the sign characters of a free abelian group
+detect its multiples of two ({name}`TauCeti.exists_two_smul_eq_iff_of_finrank_eq_two`). Applying the
+two statements above in turn, the determinant sign of the pulled-back operator on
+$`\mathbb{C} / 2\Lambda` is the product $`s(0) \cdot s(\iota) \cdot s(\chi) \cdot s(\chi + \iota)`
+of all four twisted signs of $`C`
+({forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_two_smul`), the sign that
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign`
+prescribes to this cover. More generally, a cover of degree a power of two is a tower of double
+covers, and its twisted signs are compared with the cover signs in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.TwoPowerCover`, and those of
+every finite cover in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.TwistSign`.
 
 The coefficients are given on each torus, with the relations between their lifts to the plane as
 hypotheses, so the statements apply to any choice of realization of the coefficients.
 
 ## Main results
 
-* `TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker_of_domRestrict`: nondegeneracy
-  of the twisted operators of the double cover.
-* `TauCeti.finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker_of_domRestrict`: the kernel of a
-  twisted operator of the double cover is the sum of two twisted kernels on the torus.
-* `TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker`,
-  `TauCeti.finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker`: the untwisted operator of the
-  double cover, from the periodic and the `ι`-twisted kernels.
-* `TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker_of_domRestrict`: the
+* {forward}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker_of_domRestrict`:
+  nondegeneracy of the twisted operators of the double cover.
+* {forward}`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker_of_domRestrict`: the kernel
+  of a twisted operator of the double cover is the sum of two twisted kernels on the torus.
+* {forward}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker`,
+  {forward}`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker`: the untwisted operator of
+  the double cover, from the periodic and the $`\iota`-twisted kernels.
+* {forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker_of_domRestrict`: the
   determinant sign of a twisted operator of the double cover is the product of two twisted
   determinant signs of the torus.
-* `TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker`: the untwisted case,
-  `s' 0 = s 0 * s ι`.
-* `TauCeti.detLineSign_torusCanonicalDetLineOrientation_ne_neg_one_of_eq_map_ker`: a twist of the
-  double cover by a sign character that is not a restriction has determinant sign `1` or `0`.
-* `TauCeti.torusTwistSign_comp_inclusion_of_eq_map_ker`,
-  `TauCeti.torusTwistSign_ne_neg_one_of_eq_map_ker`: the same two statements for the twisted
-  determinant signs of the double cover with pulled-back coefficients.
-* `TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_two_smul`: the determinant sign of
-  the cover `ℂ ⧸ 2Λ` is the product of the four twisted determinant signs of the torus.
+* {forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker`: the untwisted case,
+  $`s'(0) = s(0) \cdot s(\iota)`.
+* {forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_ne_neg_one_of_eq_map_ker`: a twist
+  of the double cover by a sign character that is not a restriction has determinant sign $`1` or
+  $`0`.
+* {forward}`TauCeti.torusTwistSign_comp_inclusion_of_eq_map_ker`,
+  {forward}`TauCeti.torusTwistSign_ne_neg_one_of_eq_map_ker`: the same two statements for the
+  twisted determinant signs of the double cover with pulled-back coefficients.
+* {forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_two_smul`: the determinant
+  sign of the cover $`\mathbb{C} / 2\Lambda` is the product of the four twisted determinant signs of
+  the torus.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
 -/
 
 public section
@@ -162,16 +181,20 @@ variable {ν μ ν' μ' νc μc : ℂ ⧸ Λ → ℂ} {ν'' μ'' : ℂ ⧸ Λ' �
   (hν'' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν'') (hμ'' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ'')
   (c : ℂ →L[ℝ] ℝ)
 
-/-- **Nondegeneracy of twisted operators on a double cover.** Let `ι` be a sign character of `Λ`
-and `Λ' = ker ι`, so that `ℂ ⧸ Λ'` is a double cover of the torus `ℂ ⧸ Λ` when `ι ≠ 0`, and let `χ`
-be a sign character of `Λ`. Let the coefficients `ν''`, `μ''` on `ℂ ⧸ Λ'` be those of the
-pulled-back operator `∂bar + ν + μ conj` in the phase frame `e_c'` of a lift `c'` of the
-restriction of `χ` to `ker ι`, and let `ν'`, `μ'` and `νc`, `μc` be the coefficients of the
-operator on `ℂ ⧸ Λ` in the phase frames `e_d` and `e_c` of lifts `d` of `χ` and `c` of `χ + ι`. For
-`p > 1`, the realization on `ℂ ⧸ Λ'` of the operator twisted by the restriction of `χ` is injective
-exactly when the realizations on `ℂ ⧸ Λ` of the operators twisted by `χ` and by `χ + ι` are. This
-is the kernel-level counterpart of the sign `s χ * s (χ + ι)` of the restriction of `χ`
-(`TauCeti.coverTwistSign_ker_domRestrict`). -/
+/-- *Nondegeneracy of twisted operators on a double cover.* Let {lean}`ι` be a sign character of
+{lean}`Λ` and $`\Lambda' = \ker \iota`, so that $`\mathbb{C} / \Lambda'` is a double cover of the
+torus $`\mathbb{C} / \Lambda` when $`\iota \ne 0`, and let {lean}`χ` be a sign character of
+{lean}`Λ`. Let the coefficients {lean}`ν''`, {lean}`μ''` on $`\mathbb{C} / \Lambda'` be those of the
+pulled-back operator $`\bar{\partial} + \nu + \mu \operatorname{conj}` in the phase frame $`e_c'` of
+a lift {lean}`c'` of the restriction of {lean}`χ` to $`\ker \iota`, and let {lean}`ν'`, {lean}`μ'`
+and {lean}`νc`, {lean}`μc` be the coefficients of the operator on $`\mathbb{C} / \Lambda` in the
+phase frames $`e_d` and $`e_c` of lifts {lean}`d` of {lean}`χ` and {lean}`c` of $`\chi + \iota`. For
+$`p > 1`, the realization on $`\mathbb{C} / \Lambda'` of the operator twisted by the restriction of
+{lean}`χ` is injective exactly when the realizations on $`\mathbb{C} / \Lambda` of the operators
+twisted by {lean}`χ` and by $`\chi + \iota` are. This is the kernel-level counterpart of the sign
+$`s(\chi) \cdot s(\chi + \iota)` of the restriction of {lean}`χ`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign_ker_domRestrict`).
+-/
 theorem ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker_of_domRestrict
     (hΛ' : Λ' = ι.ker.map Λ.subtype) {χ : Λ →+ ZMod 2} (c' : ℂ →L[ℝ] ℝ)
     (hc' : ∀ g, cexp (2 * π * I * c' (Λ.subtype.domRestrict ι.ker g)) =
@@ -200,13 +223,16 @@ theorem ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker_of_domRestrict
     Submodule.subsingleton_iff_eq_bot, signTwisted_domRestrict_ker_inf_eq_sup
       (fun g _ ↦ translate_mem_contDiffCauchyRiemannKernel_quotientMk ν μ g), sup_eq_bot_iff]
 
-/-- **Nondegeneracy on a double cover.** Let `ι` be a sign character of `Λ` and `Λ' = ker ι`, so
-that `ℂ ⧸ Λ'` is a double cover of the torus `ℂ ⧸ Λ` when `ι ≠ 0`. Let the coefficients `ν''`, `μ''`
-on `ℂ ⧸ Λ'` be pulled back from `ν`, `μ` on `ℂ ⧸ Λ`, and let `νc`, `μc` be the coefficients of
-`∂bar + ν + μ conj` in the phase frame `e_c` of a lift `c` of `ι`. For `p > 1`, the realization of
-the pulled-back operator on `ℂ ⧸ Λ'` is injective exactly when the realizations on `ℂ ⧸ Λ` of the
-operator and of its twist by `ι`, in the phase frame, are. This is the untwisted case `χ = 0` of
-`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker_of_domRestrict`. -/
+/-- *Nondegeneracy on a double cover.* Let {lean}`ι` be a sign character of {lean}`Λ` and
+$`\Lambda' = \ker \iota`, so that $`\mathbb{C} / \Lambda'` is a double cover of the torus
+$`\mathbb{C} / \Lambda` when $`\iota \ne 0`. Let the coefficients {lean}`ν''`, {lean}`μ''` on
+$`\mathbb{C} / \Lambda'` be pulled back from {lean}`ν`, {lean}`μ` on $`\mathbb{C} / \Lambda`, and
+let {lean}`νc`, {lean}`μc` be the coefficients of $`\bar{\partial} + \nu + \mu \operatorname{conj}`
+in the phase frame $`e_c` of a lift {lean}`c` of {lean}`ι`. For $`p > 1`, the realization of the
+pulled-back operator on $`\mathbb{C} / \Lambda'` is injective exactly when the realizations on
+$`\mathbb{C} / \Lambda` of the operator and of its twist by {lean}`ι`, in the phase frame, are. This
+is the untwisted case $`\chi = 0` of
+{name}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker_of_domRestrict`. -/
 theorem ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker (hΛ' : Λ' = ι.ker.map Λ.subtype)
     (hν''_eq : ∀ z : ℂ, ν'' z = ν z) (hμ''_eq : ∀ z : ℂ, μ'' z = μ z)
     (hc : ∀ g, cexp (2 * π * I * c (Λ.subtype g)) = (((-1 : ℤˣ) ^ ι g : ℤˣ) : ℂ))
@@ -221,11 +247,12 @@ theorem ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker (hΛ' : Λ' = ι
     (by simp [hμ''_eq, linearPhase_apply]) 0 (by simp) (by simp) (by simp [linearPhase_apply])
     (by simpa using hc) hνc_eq hμc_eq hp
 
-/-- **The kernel of a twisted operator on a double cover.** In the setting of
-`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker_of_domRestrict`, with `ι ≠ 0`, the
-kernel of the realization on the double cover `ℂ ⧸ ker ι` of the operator twisted by the
-restriction of `χ` has dimension the sum of the dimensions of the kernels of the realizations on
-`ℂ ⧸ Λ` of the operators twisted by `χ` and by `χ + ι`, in their phase frames. -/
+/-- *The kernel of a twisted operator on a double cover.* In the setting of
+{name}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker_of_domRestrict`, with
+$`\iota \ne 0`, the kernel of the realization on the double cover $`\mathbb{C} / \ker \iota` of the
+operator twisted by the restriction of {lean}`χ` has dimension the sum of the dimensions of the
+kernels of the realizations on $`\mathbb{C} / \Lambda` of the operators twisted by {lean}`χ` and by
+$`\chi + \iota`, in their phase frames. -/
 theorem finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker_of_domRestrict
     (hΛ' : Λ' = ι.ker.map Λ.subtype) (hι : ι ≠ 0) {χ : Λ →+ ZMod 2} (c' : ℂ →L[ℝ] ℝ)
     (hc' : ∀ g, cexp (2 * π * I * c' (Λ.subtype.domRestrict ι.ker g)) =
@@ -260,12 +287,13 @@ theorem finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker_of_domRestrict
       (fun g _ ↦ translate_mem_contDiffCauchyRiemannKernel_quotientMk ν μ g),
     ← Submodule.finrank_sup_add_finrank_inf_eq, hdisj, finrank_bot, add_zero]
 
-/-- **The kernel on a double cover.** In the setting of
-`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker`, with `ι ≠ 0`, the kernel of the
-realization of the pulled-back operator on the double cover `ℂ ⧸ ker ι` has dimension the sum of
-the dimensions of the kernels of the realizations on `ℂ ⧸ Λ` of the operator and of its twist by
-`ι`, in the phase frame. This is the untwisted case `χ = 0` of
-`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker_of_domRestrict`. -/
+/-- *The kernel on a double cover.* In the setting of
+{name}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_iff_of_eq_map_ker`, with $`\iota \ne 0`, the
+kernel of the realization of the pulled-back operator on the double cover $`\mathbb{C} / \ker \iota`
+has dimension the sum of the dimensions of the kernels of the realizations on
+$`\mathbb{C} / \Lambda` of the operator and of its twist by {lean}`ι`, in the phase frame. This is
+the untwisted case $`\chi = 0` of
+{name}`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker_of_domRestrict`. -/
 theorem finrank_ker_torusCauchyRiemannSobolevL_of_eq_map_ker (hΛ' : Λ' = ι.ker.map Λ.subtype)
     (hι : ι ≠ 0) (hν''_eq : ∀ z : ℂ, ν'' z = ν z) (hμ''_eq : ∀ z : ℂ, μ'' z = μ z)
     (hc : ∀ g, cexp (2 * π * I * c (Λ.subtype g)) = (((-1 : ℤˣ) ^ ι g : ℤˣ) : ℂ))
@@ -296,8 +324,8 @@ variable {Λ Λ' : AddSubgroup ℂ} [DiscreteTopology Λ] [DiscreteTopology Λ']
   (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν') (hμ' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ')
 
 omit [DiscreteTopology Λ'] in
-/-- The phase of the chosen lift of `ι` is periodic along `Λ' = ker ι`, so it is a function on the
-double cover. -/
+/-- The phase of the chosen lift of {lean}`ι` is periodic along $`\Lambda' = \ker \iota`, so it is a
+function on the double cover. -/
 private theorem cexp_signCharacterLift_eq_one [IsZLattice ℝ Λ.toIntSubmodule] {ι : Λ →+ ZMod 2}
     (hΛ' : Λ' = ι.ker.map Λ.subtype) (g : Λ') : cexp (2 * π * I * signCharacterLift ι g) = 1 := by
   obtain ⟨h, hh, hhg⟩ :=
@@ -307,7 +335,8 @@ private theorem cexp_signCharacterLift_eq_one [IsZLattice ℝ Λ.toIntSubmodule]
   simpa [← hhg] using h'
 
 omit [DiscreteTopology Λ'] in
-/-- The phase of the chosen lift of `ι` changes sign along a vector `ω₀` with `ι ω₀ = 1`. -/
+/-- The phase of the chosen lift of {lean}`ι` changes sign along a vector {lean}`ω₀` with
+{lean}`ι ω₀ = 1`. -/
 private theorem cexp_signCharacterLift_eq_neg_one [IsZLattice ℝ Λ.toIntSubmodule]
     {ι : Λ →+ ZMod 2} {ω₀ : Λ} (hω₀ : ι ω₀ = 1) :
     cexp (2 * π * I * signCharacterLift ι (ω₀ : ℂ)) = -1 := by
@@ -315,9 +344,9 @@ private theorem cexp_signCharacterLift_eq_neg_one [IsZLattice ℝ Λ.toIntSubmod
   rw [hω₀, uzpow_one] at h'
   simpa using h'
 
-/-- On a cover `ℂ ⧸ Λ' → ℂ ⧸ Λ` whose fibres are the orbits of the translation by `a`, the pullbacks
-of Sobolev sections and of `(0,1)`-forms are onto the sections and forms invariant under the
-translation. -/
+/-- On a cover $`\mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` whose fibres are the orbits of the
+translation by {lean}`a`, the pullbacks of Sobolev sections and of $`(0,1)`-forms are onto the
+sections and forms invariant under the translation. -/
 private theorem range_pullback_eq_eigenspace (hΛ : Λ' ≤ Λ) {a : ℂ ⧸ Λ'}
     (hqa : ∀ x, AddSubgroup.quotientMapOfLE hΛ (a + x) = AddSubgroup.quotientMapOfLE hΛ x)
     (hfib : ∀ x x', AddSubgroup.quotientMapOfLE hΛ x = AddSubgroup.quotientMapOfLE hΛ x' →
@@ -342,12 +371,14 @@ private theorem range_pullback_eq_eigenspace (hΛ : Λ' ≤ Λ) {a : ℂ ⧸ Λ'
     fun x hx ↦ by simpa using hfib 0 x (hq0.trans hx.symm)
 
 include hν hμ in
-/-- **The invariant part on a double cover.** Let `ℂ ⧸ Λ' → ℂ ⧸ Λ` be a cover whose fibres are the
-orbits of the translation by `a`, with `a + a = 0`, and let the coefficients `ν'`, `μ'` on
-`ℂ ⧸ Λ'` lift to the same functions on `ℂ` as `ν`, `μ` on `ℂ ⧸ Λ`. The determinant sign of the
-deck-invariant part of the realization of `∂bar + ν' + μ' conj` (`TauCeti.torusDeckDetLineSign`)
-is that of the realization of `∂bar + ν + μ conj` on `ℂ ⧸ Λ`: the pullbacks are isomorphisms onto
-the invariant sections and forms that intertwine the operators. -/
+/-- *The invariant part on a double cover.* Let $`\mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` be
+a cover whose fibres are the orbits of the translation by {lean}`a`, with $`a + a = 0`, and let the
+coefficients {lean}`ν'`, {lean}`μ'` on $`\mathbb{C} / \Lambda'` lift to the same functions on
+$`\mathbb{C}` as {lean}`ν`, {lean}`μ` on $`\mathbb{C} / \Lambda`. The determinant sign of the
+deck-invariant part of the realization of $`\bar{\partial} + \nu' + \mu' \operatorname{conj}`
+({name}`TauCeti.torusDeckDetLineSign`) is that of the realization of
+$`\bar{\partial} + \nu + \mu \operatorname{conj}` on $`\mathbb{C} / \Lambda`: the pullbacks are
+isomorphisms onto the invariant sections and forms that intertwine the operators. -/
 private theorem torusDeckDetLineSign_eq_of_quotientMapOfLE (hΛ : Λ' ≤ Λ) {a : ℂ ⧸ Λ'}
     (ha : a + a = 0) (hν'a : ∀ x, ν' (a + x) = ν' x) (hμ'a : ∀ x, μ' (a + x) = μ' x)
     (hqa : ∀ x, AddSubgroup.quotientMapOfLE hΛ (a + x) = AddSubgroup.quotientMapOfLE hΛ x)
@@ -402,18 +433,23 @@ private theorem torusDeckDetLineSign_eq_of_quotientMapOfLE (hΛ : Λ' ≤ Λ) {a
       hp_top)
 
 include hν hμ in
-/-- **The determinant sign of the double cover of a torus.** Let `ι` be a nonzero sign character of
-a full lattice `Λ`, and `Λ' = ker ι`, so that `ℂ ⧸ Λ'` is the double cover of the torus `ℂ ⧸ Λ`
-cut out by `ι`. Let the coefficients `ν'`, `μ'` on `ℂ ⧸ Λ'` be pulled back from `ν`, `μ` on
-`ℂ ⧸ Λ`, as for the normal operator of the doubly covered torus. For `1 < p < ∞`, the determinant
-sign of the canonical orientation of the realization of `∂bar + ν' + μ' conj` on the double cover
-is the product of the twisted determinant signs (`TauCeti.torusTwistSign`) of `∂bar + ν + μ conj`
-at the trivial character and at `ι`:
+/-- *The determinant sign of the double cover of a torus.* Let {lean}`ι` be a nonzero sign character
+of a full lattice {lean}`Λ`, and $`\Lambda' = \ker \iota`, so that $`\mathbb{C} / \Lambda'` is the
+double cover of the torus $`\mathbb{C} / \Lambda` cut out by {lean}`ι`. Let the coefficients
+{lean}`ν'`, {lean}`μ'` on $`\mathbb{C} / \Lambda'` be pulled back from {lean}`ν`, {lean}`μ` on
+$`\mathbb{C} / \Lambda`, as for the normal operator of the doubly covered torus. For
+$`1 < p < \infty`, the determinant sign of the canonical orientation of the realization of
+$`\bar{\partial} + \nu' + \mu' \operatorname{conj}` on the double cover is the product of the
+twisted determinant signs ({name}`TauCeti.torusTwistSign`) of
+$`\bar{\partial} + \nu + \mu \operatorname{conj}` at the trivial character and at {lean}`ι`:
 
-`s'(0) = s(0) s(ι)`.
+$`s'(0) = s(0) s(\iota)`.
 
-This is the sign `TauCeti.coverTwistSign` prescribes to the trivial character of the double
-cover (`TauCeti.coverTwistSign_ker_zero`). -/
+This is the sign
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign`
+prescribes to the trivial character of the double cover
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign_ker_zero`).
+-/
 theorem detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker
     [IsZLattice ℝ Λ.toIntSubmodule] {ι : Λ →+ ZMod 2} (hΛ' : Λ' = ι.ker.map Λ.subtype)
     (hι : ι ≠ 0) (hν'_eq : ∀ z : ℂ, ν' z = ν z) (hμ'_eq : ∀ z : ℂ, μ' z = μ z) (hp : 1 < p)
@@ -476,20 +512,25 @@ theorem detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker
     (fun z ↦ by rw [hμ'_eq, torusLinearPhase_mk, torusLinearPhase_mk]) hp hp_top
 
 include hν hμ in
-/-- **The twisted determinant signs of the double cover of a torus.** Let `ι` be a nonzero sign
-character of a full lattice `Λ` and `Λ' = ker ι`, so that `ℂ ⧸ Λ'` is the double cover of the
-torus `ℂ ⧸ Λ` cut out by `ι`, and let `χ` be a sign character of `Λ`, with a lift `c`. Let the
-coefficients `ν'`, `μ'` on `ℂ ⧸ Λ'` be those of the pulled-back operator `∂bar + ν + μ conj` in
-the phase frame `e_c`, that is of the operator of the double cover twisted by the restriction of
-`χ` to `ker ι`. For `1 < p < ∞`, the determinant sign of the canonical orientation of its
-realization is the product of the twisted determinant signs of `∂bar + ν + μ conj` at the two
-sign characters `χ` and `χ + ι` restricting to it:
+/-- *The twisted determinant signs of the double cover of a torus.* Let {lean}`ι` be a nonzero sign
+character of a full lattice {lean}`Λ` and $`\Lambda' = \ker \iota`, so that $`\mathbb{C} / \Lambda'`
+is the double cover of the torus $`\mathbb{C} / \Lambda` cut out by {lean}`ι`, and let {lean}`χ` be
+a sign character of {lean}`Λ`, with a lift {lean}`c`. Let the coefficients {lean}`ν'`, {lean}`μ'` on
+$`\mathbb{C} / \Lambda'` be those of the pulled-back operator
+$`\bar{\partial} + \nu + \mu \operatorname{conj}` in the phase frame $`e_c`, that is of the operator
+of the double cover twisted by the restriction of {lean}`χ` to $`\ker \iota`. For $`1 < p < \infty`,
+the determinant sign of the canonical orientation of its realization is the product of the twisted
+determinant signs of $`\bar{\partial} + \nu + \mu \operatorname{conj}` at the two sign characters
+{lean}`χ` and $`\chi + \iota` restricting to it:
 
-`s'(χ|ker ι) = s(χ) s(χ + ι)`.
+$`s'(\chi|\ker \iota) = s(\chi) s(\chi + \iota)`.
 
-This is the sign that `TauCeti.coverTwistSign` prescribes to the restriction of `χ`
-(`TauCeti.coverTwistSign_ker_domRestrict`). For `χ = 0` this is
-`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker`. -/
+This is the sign that
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign`
+prescribes to the restriction of {lean}`χ`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign_ker_domRestrict`).
+For $`\chi = 0` this is {name}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker`.
+-/
 theorem detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker_of_domRestrict
     [IsZLattice ℝ Λ.toIntSubmodule] {ι χ : Λ →+ ZMod 2} (hΛ' : Λ' = ι.ker.map Λ.subtype)
     (hι : ι ≠ 0) (c : ℂ →L[ℝ] ℝ)
@@ -521,15 +562,20 @@ theorem detLineSign_torusCanonicalDetLineOrientation_of_eq_map_ker_of_domRestric
     · rw [torusLinearPhase_mk, torusLinearPhase_mk, mul_assoc, smul_add, linearPhase_add_left]
 
 include hν hμ in
-/-- **The twisted signs of a double cover at restricted characters.** Let `ι` be a nonzero sign
-character of a full lattice `Λ` and `Λ' = ker ι`, so that `ℂ ⧸ Λ'` is the double cover of the
-torus `ℂ ⧸ Λ` cut out by `ι`, and let the coefficients `ν'`, `μ'` on `ℂ ⧸ Λ'` be pulled back from
-`ν`, `μ` on `ℂ ⧸ Λ`. The twisted determinant sign (`TauCeti.torusTwistSign`) of the double cover at
-the restriction of a sign character `χ` of `Λ` is
+/-- *The twisted signs of a double cover at restricted characters.* Let {lean}`ι` be a nonzero sign
+character of a full lattice {lean}`Λ` and $`\Lambda' = \ker \iota`, so that $`\mathbb{C} / \Lambda'`
+is the double cover of the torus $`\mathbb{C} / \Lambda` cut out by {lean}`ι`, and let the
+coefficients {lean}`ν'`, {lean}`μ'` on $`\mathbb{C} / \Lambda'` be pulled back from {lean}`ν`,
+{lean}`μ` on $`\mathbb{C} / \Lambda`. The twisted determinant sign ({name}`TauCeti.torusTwistSign`)
+of the double cover at the restriction of a sign character {lean}`χ` of {lean}`Λ` is
 
-`s'(χ|Λ') = s(χ) s(χ + ι)`,
+$`s'(\chi|\Lambda') = s(\chi) s(\chi + \iota)`,
 
-the sign `TauCeti.coverTwistSign` prescribes (`TauCeti.coverTwistSign_ker_domRestrict`). -/
+the sign
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign`
+prescribes
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign_ker_domRestrict`).
+-/
 theorem torusTwistSign_comp_inclusion_of_eq_map_ker [IsZLattice ℝ Λ.toIntSubmodule]
     [IsZLattice ℝ Λ'.toIntSubmodule] {ι : Λ →+ ZMod 2} (hΛ' : Λ' = ι.ker.map Λ.subtype)
     (hΛ : Λ' ≤ Λ) (hι : ι ≠ 0) (hν'_eq : ∀ z : ℂ, ν' z = ν z) (hμ'_eq : ∀ z : ℂ, μ' z = μ z)
@@ -569,11 +615,11 @@ variable {Λ Λ' : AddSubgroup ℂ} [DiscreteTopology Λ] [DiscreteTopology Λ']
   (hμ' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ')
 
 omit [DiscreteTopology Λ] in
-/-- **A sign character of `ker ι` that is not a restriction is `1` at twice a vector off `ker ι`.**
-If `φ` is not the restriction of a sign character of `Λ`, there is `ω₀ ∈ Λ` with `ι ω₀ = 1` at
-which `φ (ω₀ + ω₀) = 1`
-(`AddMonoidHom.exists_eq_one_and_apply_add_self_eq_one_of_forall_domRestrict_ne`). So a lift `c`
-of `φ` has phase `e_(-2 c) (ω₀) = -1`. -/
+/-- *A sign character of $`\ker \iota` that is not a restriction is $`1` at twice a vector off
+$`\ker \iota`.* If {lean}`φ` is not the restriction of a sign character of {lean}`Λ`, there is
+$`\omega_0 \in \Lambda` with $`\iota \omega_0 = 1` at which $`\varphi (\omega_0 + \omega_0) = 1`
+({name}`AddMonoidHom.exists_eq_one_and_apply_add_self_eq_one_of_forall_domRestrict_ne`). So a lift
+{lean}`c` of {lean}`φ` has phase $`e_{-2 c} (\omega_0) = -1`. -/
 private theorem exists_linearPhase_neg_two_smul_eq_neg_one {ι : Λ →+ ZMod 2}
     {φ : ι.ker →+ ZMod 2} (hφ : ∀ χ : Λ →+ ZMod 2, χ.domRestrict ι.ker ≠ φ) (c : ℂ →L[ℝ] ℝ)
     (hc : ∀ g, cexp (2 * π * I * c (Λ.subtype.domRestrict ι.ker g)) =
@@ -593,13 +639,16 @@ private theorem exists_linearPhase_neg_two_smul_eq_neg_one {ι : Λ →+ ZMod 2}
   ring
 
 include hν in
-/-- **Operators on a double cover with anti-invariant antilinear term have no negative sign.** Let
-`ℂ ⧸ Λ' → ℂ ⧸ Λ` be a cover whose fibres are the orbits of the translation `τ` by `a`, with
-`a + a = 0`, let `ν'` on `ℂ ⧸ Λ'` lift to the same function on `ℂ` as `ν` on `ℂ ⧸ Λ`, and let
-`μ' (a + x) = -μ' x`. Then the determinant sign of the canonical orientation of the realization of
-`∂bar + ν' + μ' conj` is not `-1`: the realization satisfies `B (i τ w) = i τ (B w)`, and the
-realization of `∂bar + ν'` commutes with `τ`, with deck-invariant part of index `0`
-(`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_ne_neg_one_of_comp_eq`). -/
+/-- *Operators on a double cover with anti-invariant antilinear term have no negative sign.* Let
+$`\mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` be a cover whose fibres are the orbits of the
+translation $`\tau` by {lean}`a`, with $`a + a = 0`, let {lean}`ν'` on $`\mathbb{C} / \Lambda'` lift
+to the same function on $`\mathbb{C}` as {lean}`ν` on $`\mathbb{C} / \Lambda`, and let
+$`\mu' (a + x) = -\mu' x`. Then the determinant sign of the canonical orientation of the realization
+of $`\bar{\partial} + \nu' + \mu' \operatorname{conj}` is not $`-1`: the realization satisfies
+$`B(i \tau(w)) = i \tau(B(w))`, and the realization of $`\bar{\partial} + \nu'` commutes with
+$`\tau`, with deck-invariant part of index $`0`
+({name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_ne_neg_one_of_comp_eq`).
+-/
 private theorem detLineSign_torusCanonicalDetLineOrientation_ne_neg_one_of_anti
     [IsZLattice ℝ Λ.toIntSubmodule] (hΛ : Λ' ≤ Λ) {a : ℂ ⧸ Λ'} (ha : a + a = 0)
     (hqa : ∀ x, AddSubgroup.quotientMapOfLE hΛ (a + x) = AddSubgroup.quotientMapOfLE hΛ x)
@@ -663,23 +712,28 @@ private theorem detLineSign_torusCanonicalDetLineOrientation_ne_neg_one_of_anti
       omega)
 
 include hν in
-/-- **The twists of a double cover by characters that are not restrictions have no negative
-sign.** Let `ι` be a sign character of a full lattice `Λ` and `Λ' = ker ι`, so that `ℂ ⧸ Λ'` is
-the double cover of the torus `ℂ ⧸ Λ` cut out by `ι`, and let `φ` be a sign character of `ker ι`
-that is not the restriction of any sign character of `Λ`, with a lift `c`. Let the coefficients
-`ν'`, `μ'` on `ℂ ⧸ Λ'` be those of the pulled-back operator `∂bar + ν + μ conj` in the phase frame
-`e_c`, that is of the operator of the double cover twisted by `φ`. For `1 < p < ∞`, the
-determinant sign of the canonical orientation of its realization is not `-1`: it is `1` when the
-realization is bijective, and `0` otherwise.
+/-- *The twists of a double cover by characters that are not restrictions have no negative sign.*
+Let {lean}`ι` be a sign character of a full lattice {lean}`Λ` and $`\Lambda' = \ker \iota`, so that
+$`\mathbb{C} / \Lambda'` is the double cover of the torus $`\mathbb{C} / \Lambda` cut out by
+{lean}`ι`, and let {lean}`φ` be a sign character of $`\ker \iota` that is not the restriction of any
+sign character of {lean}`Λ`, with a lift {lean}`c`. Let the coefficients {lean}`ν'`, {lean}`μ'` on
+$`\mathbb{C} / \Lambda'` be those of the pulled-back operator
+$`\bar{\partial} + \nu + \mu \operatorname{conj}` in the phase frame $`e_c`, that is of the operator
+of the double cover twisted by {lean}`φ`. For $`1 < p < \infty`, the determinant sign of the
+canonical orientation of its realization is not $`-1`: it is $`1` when the realization is bijective,
+and $`0` otherwise.
 
-This is the sign `+` that `TauCeti.coverTwistSign` prescribes to such a twist
-(`TauCeti.coverTwistSign_eq_one_of_forall_domRestrict_ne`), at regular data, and the determinant
-counterpart of the evenness of its kernel
-(`TauCeti.even_finrank_ker_torusCauchyRiemannSobolevL_of_eq_map`). For `ι g₀ = 1`, such a `φ` takes
-the value `1` at `g₀ + g₀`, so the deck translation `τ` by the class of `g₀` anticommutes with the
-term `μ' conj` and commutes with `∂bar + ν'`: the operator is complex linear for the complex
-structure `-i τ`, and the complex orientations for `i` and for `-i τ` agree on the realization of
-`∂bar + ν'`, whose deck-invariant part has index `0`. -/
+This is the sign $`+` that
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign`
+prescribes to such a twist
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign_eq_one_of_forall_domRestrict_ne`),
+at regular data, and the determinant counterpart of the evenness of its kernel
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.FiniteCover")}`TauCeti.even_finrank_ker_torusCauchyRiemannSobolevL_of_eq_map`).
+For $`\iota g_0 = 1`, such a {lean}`φ` takes the value $`1` at $`g_0 + g_0`, so the deck translation
+$`\tau` by the class of $`g_0` anticommutes with the term $`\mu' \operatorname{conj}` and commutes
+with $`\bar{\partial} + \nu'`: the operator is complex linear for the complex structure $`-i \tau`,
+and the complex orientations for $`i` and for $`-i \tau` agree on the realization of
+$`\bar{\partial} + \nu'`, whose deck-invariant part has index $`0`. -/
 theorem detLineSign_torusCanonicalDetLineOrientation_ne_neg_one_of_eq_map_ker
     [IsZLattice ℝ Λ.toIntSubmodule] {ι : Λ →+ ZMod 2} (hΛ' : Λ' = ι.ker.map Λ.subtype)
     {φ : ι.ker →+ ZMod 2} (hφ : ∀ χ : Λ →+ ZMod 2, χ.domRestrict ι.ker ≠ φ) {μ : ℂ ⧸ Λ → ℂ}
@@ -712,13 +766,17 @@ theorem detLineSign_torusCanonicalDetLineOrientation_ne_neg_one_of_eq_map_ker
     ring
 
 include hν in
-/-- **Twists of a double cover by characters that are not restrictions have no negative sign.**
-Let `ι` be a sign character of a full lattice `Λ` and `Λ' = ker ι`, and let the coefficients
-`ν'`, `μ'` on `ℂ ⧸ Λ'` be pulled back from `ν`, `μ` on `ℂ ⧸ Λ`. If a sign character `φ` of `Λ'` is
-not the restriction of any sign character of `Λ`, the twisted determinant sign
-(`TauCeti.torusTwistSign`) of the double cover at `φ` is not `-1`: it is `1` when the twisted
-operator is bijective, the sign `TauCeti.coverTwistSign` prescribes to `φ`
-(`TauCeti.coverTwistSign_eq_one_of_forall_domRestrict_ne`), and `0` otherwise. -/
+/-- *Twists of a double cover by characters that are not restrictions have no negative sign.* Let
+{lean}`ι` be a sign character of a full lattice {lean}`Λ` and $`\Lambda' = \ker \iota`, and let the
+coefficients {lean}`ν'`, {lean}`μ'` on $`\mathbb{C} / \Lambda'` be pulled back from {lean}`ν`,
+{lean}`μ` on $`\mathbb{C} / \Lambda`. If a sign character {lean}`φ` of {lean}`Λ'` is not the
+restriction of any sign character of {lean}`Λ`, the twisted determinant sign
+({name}`TauCeti.torusTwistSign`) of the double cover at {lean}`φ` is not $`-1`: it is $`1` when the
+twisted operator is bijective, the sign
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign`
+prescribes to {lean}`φ`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign_eq_one_of_forall_domRestrict_ne`),
+and $`0` otherwise. -/
 theorem torusTwistSign_ne_neg_one_of_eq_map_ker [IsZLattice ℝ Λ.toIntSubmodule]
     [IsZLattice ℝ Λ'.toIntSubmodule] {ι : Λ →+ ZMod 2} (hΛ' : Λ' = ι.ker.map Λ.subtype)
     (hΛ : Λ' ≤ Λ) {μ : ℂ ⧸ Λ → ℂ} (hν'_eq : ∀ z : ℂ, ν' z = ν z) (hμ'_eq : ∀ z : ℂ, μ' z = μ z)
@@ -754,9 +812,10 @@ variable {Λ Λ'' : AddSubgroup ℂ} [DiscreteTopology Λ] [DiscreteTopology Λ'
   (hν'' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν'') (hμ'' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ'')
 
 omit [DiscreteTopology Λ] in
-/-- **The cover by twice the lattice is the double cover of a double cover.** If `ι` and `χ`
-are sign characters of `Λ` such that `2Λ` is the common kernel of `ι` and `χ`, then `2Λ ⊆ ℂ` is the
-kernel of the restriction of `χ` to `Λ₁ = ker ι`. -/
+/-- *The cover by twice the lattice is the double cover of a double cover.* If {lean}`ι` and
+{lean}`χ` are sign characters of {lean}`Λ` such that $`2\Lambda` is the common kernel of {lean}`ι`
+and {lean}`χ`, then $`2\Lambda \subseteq \mathbb{C}` is the kernel of the restriction of {lean}`χ`
+to $`\Lambda_1 = \ker \iota`. -/
 private theorem two_smul_eq_map_ker {ι χ : Λ →+ ZMod 2}
     (h2 : ∀ v : Λ, (∃ y : Λ, 2 • y = v) ↔ ι v = 0 ∧ χ v = 0) :
     2 • Λ = (χ.comp (AddSubgroup.inclusion (AddSubgroup.map_subtype_le ι.ker))).ker.map
@@ -775,19 +834,24 @@ private theorem two_smul_eq_map_ker {ι χ : Λ →+ ZMod 2}
     exact ⟨y, y.property, congrArg Subtype.val hy⟩
 
 include hν hμ in
-/-- **The determinant sign of the four-fold cover of a torus by twice its lattice.** Let `Λ` be
-a full lattice, so that `ℂ ⧸ 2Λ` is the cover of the torus `ℂ ⧸ Λ` of degree four on which every
-sign character of `Λ` becomes trivial, and let the coefficients `ν''`, `μ''` on `ℂ ⧸ 2Λ` be pulled
-back from `ν`, `μ` on `ℂ ⧸ Λ`, as for the normal operator of a torus covered four times by
-`ℂ ⧸ 2Λ`. For `1 < p < ∞`, the determinant sign of the canonical orientation of the realization
-of `∂bar + ν'' + μ'' conj` on `ℂ ⧸ 2Λ` is the product of the twisted determinant signs
-(`TauCeti.torusTwistSign`) of `∂bar + ν + μ conj` at the four sign characters of `Λ`:
+/-- *The determinant sign of the four-fold cover of a torus by twice its lattice.* Let {lean}`Λ` be
+a full lattice, so that $`\mathbb{C} / 2\Lambda` is the cover of the torus $`\mathbb{C} / \Lambda`
+of degree four on which every sign character of {lean}`Λ` becomes trivial, and let the coefficients
+{lean}`ν''`, {lean}`μ''` on $`\mathbb{C} / 2\Lambda` be pulled back from {lean}`ν`, {lean}`μ` on
+$`\mathbb{C} / \Lambda`, as for the normal operator of a torus covered four times by
+$`\mathbb{C} / 2\Lambda`. For $`1 < p < \infty`, the determinant sign of the canonical orientation
+of the realization of $`\bar{\partial} + \nu'' + \mu'' \operatorname{conj}` on
+$`\mathbb{C} / 2\Lambda` is the product of the twisted determinant signs
+({name}`TauCeti.torusTwistSign`) of $`\bar{\partial} + \nu + \mu \operatorname{conj}` at the four
+sign characters of {lean}`Λ`:
 
-`s''(0) = s(0) s(ι) s(χ) s(χ + ι)`,
+$`s''(0) = s(0) s(\iota) s(\chi) s(\chi + \iota)`,
 
-for any nonzero `ι` and any `χ` other than `0` and `ι`. This is the sign that
-`TauCeti.coverTwistSign` prescribes to the trivial character of this cover
-(`TauCeti.coverTwistSign_zero_of_forall_domRestrict_eq_zero`). -/
+for any nonzero $`\iota` and any $`\chi` other than $`0` and $`\iota`. This is the sign that
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign`
+prescribes to the trivial character of this cover
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign_zero_of_forall_domRestrict_eq_zero`).
+-/
 theorem detLineSign_torusCanonicalDetLineOrientation_of_eq_two_smul
     [IsZLattice ℝ Λ.toIntSubmodule] (hΛ'' : Λ'' = 2 • Λ) (hν''_eq : ∀ z : ℂ, ν'' z = ν z)
     (hμ''_eq : ∀ z : ℂ, μ'' z = μ z) (hp : 1 < p) (hp_top : p ≠ ⊤) :

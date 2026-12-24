@@ -7,76 +7,87 @@ module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.OrbitTwistSobolev
 public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.PeriodicOrientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit-torus operators on covers along the orbit
 
-Let `γ` be a closed orbit of the suspension flow of a surface diffeomorphism and `C = S¹ × γ` its
-orbit torus in `S¹ × Y_φ`. In a unitary trivialization of the normal bundle, the normal operator of
-`C` is `D = ∂s + J₀ (∂t - S)` for a loop `S` of period `T` along `γ`, infinitesimally symplectic for
-`Im ⟪·, ·⟫`, with return map `P = Ψ(T)` of `ζ' = S ζ`. The operators twisted by the real sign
-characters of `C` that are trivial on the circle factor have determinant signs `sgn det (1 - P)`
-and `sgn det (1 + P)`
-(`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_eq_sign_det` and its twisted
+Let $`\gamma` be a closed orbit of the suspension flow of a surface diffeomorphism and
+$`C = S^1 \times \gamma` its orbit torus in $`S^1 \times Y_{\varphi}`. In a unitary trivialization
+of the normal bundle, the normal operator of $`C` is $`D = \partial s + J_0 (\partial t - S)` for a
+loop $`S` of period $`T` along $`\gamma`, infinitesimally symplectic for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, with return map $`P = \Psi(T)` of
+$`\zeta' = S \zeta`. The operators twisted by the real sign characters of $`C` that are trivial on
+the circle factor have determinant signs $`\operatorname{sgn} \det (1 - P)` and
+$`\operatorname{sgn} \det (1 + P)`
+({name}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_eq_sign_det` and its twisted
 version).
 
-Taubes's weighted count also needs the twisted normal operators on the finite covers of `C`, which
-carry the multiply covered tori. The `n`-fold cover of `C` along `γ` is the orbit torus of `γ`
-traversed `n` times: its normal operator is the same operator for the loop `S` read with period
-`n T`, that is, for the pullback `AddCircle.coverPullback n S` of `S` along the `n`-sheeted
-covering `ℝ / n T ℤ → ℝ / T ℤ`. Its return map is `P ^ n`
-(`TauCeti.dysonSeriesLeft_coverPullback`). This file transfers the Fredholm alternative and the
-determinant signs to these covers:
+Taubes's weighted count also needs the twisted normal operators on the finite covers of $`C`, which
+carry the multiply covered tori. The $`n`-fold cover of $`C` along $`\gamma` is the orbit torus of
+$`\gamma` traversed $`n` times: its normal operator is the same operator for the loop $`S` read with
+period $`n T`, that is, for the pullback {name}`AddCircle.coverPullback` of $`S` along the
+$`n`-sheeted covering $`\mathbb{R} / n T \mathbb{Z} \to \mathbb{R} / T \mathbb{Z}`. Its return map
+is $`P^n` ({name}`TauCeti.dysonSeriesLeft_coverPullback`). This file transfers the Fredholm
+alternative and the determinant signs to these covers:
 
 * the pulled-back loop is again infinitesimally symplectic
-  (`TauCeti.im_inner_coverPullback_add_eq_zero`), and complex linear when `S` is
-  (`TauCeti.coverPullback_apply_I_smul`);
-* on the `n`-fold cover, the untwisted operator is invertible exactly when `det (1 - P ^ n) ≠ 0`
-  (`TauCeti.isInvertible_periodicTorusOperator_coverPullback_iff_det_ne_zero`), and the operator
-  twisted along the orbit of the cover exactly when `det (1 + P ^ n) ≠ 0`, see
-  `isInvertible_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_iff_det_one_add_ne_zero`;
+  ({forward}`TauCeti.im_inner_coverPullback_add_eq_zero`), and complex linear when $`S` is
+  ({forward}`TauCeti.coverPullback_apply_I_smul`);
+* on the $`n`-fold cover, the untwisted operator is invertible exactly when $`\det (1 - P^n) \ne 0`
+  ({forward}`TauCeti.isInvertible_periodicTorusOperator_coverPullback_iff_det_ne_zero`), and the
+  operator twisted along the orbit of the cover exactly when $`\det (1 + P^n) \ne 0`, see
+  {forward (full := TauCeti.isInvertible_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_iff_det_one_add_ne_zero)}`isInvertible_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_iff_det_one_add_ne_zero`;
 * the complex orientation, transported along a path of loops to these operators, has sign
-  `sgn det (1 - P ^ n)` on the untwisted operator of the cover
-  (`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_eq_sign_det`) and
-  `sgn det (1 + P ^ n)` on the operator twisted along its orbit, see
-`sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_eq_sign_det`
+  $`\operatorname{sgn} \det (1 - P^n)` on the untwisted operator of the cover
+  ({forward}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_eq_sign_det`)
+  and $`\operatorname{sgn} \det (1 + P^n)` on the operator twisted along its orbit, see
+  {forward (full := TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_eq_sign_det)}`sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_eq_sign_det`
 
-The sign character of `C` that is nontrivial on `γ` only pulls back to the `n`-fold cover as the
-character with sign `(-1) ^ n` along the orbit of the cover. Its operator, the pullback of the
-operator of `C` twisted along `γ`, has return map `(-P) ^ n` and determinant sign
-`sgn det (1 - (-P) ^ n)`; the theorem
-`sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_antiperiodicGaugeLoop_eq_sign_det`
-states this. For the double cover the untwisted sign is the product of the two signs of `C`
-trivial on the circle factor, `sgn det (1 - P ^ 2) = sgn det (1 - P) · sgn det (1 + P)`
-(`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_two_eq_sign_mul_sign`),
-the analytic counterpart of `TauCeti.orbitTorusTwistSign_sq_zero`.
+The sign character of $`C` that is nontrivial on $`\gamma` only pulls back to the $`n`-fold cover as
+the character with sign $`(-1)^n` along the orbit of the cover. Its operator, the pullback of the
+operator of $`C` twisted along $`\gamma`, has return map $`(-P)^n` and determinant sign
+$`\operatorname{sgn} \det (1 - (-P)^n)`; the theorem
+{forward (full := TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_antiperiodicGaugeLoop_eq_sign_det)}`sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_antiperiodicGaugeLoop_eq_sign_det`
+states this. For the double cover the untwisted sign is the product of the two signs of $`C` trivial
+on the circle factor,
+$`\operatorname{sgn} \det (1 - P^2) = \operatorname{sgn} \det (1 - P) \cdot \operatorname{sgn} \det (1 + P)`
+({forward}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_two_eq_sign_mul_sign`),
+the analytic counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight")}`TauCeti.orbitTorusTwistSign_sq_zero`.
 
 The covers along the circle factor need nothing new: the results for the operators periodic of
-period `ℓ` in `s` hold for every `ℓ ≠ 0`, in particular for `k ℓ`, so the statements here cover
-every cover whose deck group is spanned by `(k ℓ, 0)` and `(0, n T)`. The covers whose deck group is
-not spanned by translations along the two factors are treated in
-`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.SkewCover` (`TauCeti.skewTorusOperator`).
+period $`\mathcal{l}` in $`s` hold for every $`\mathcal{l} \ne 0`, in particular for
+$`k \mathcal{l}`, so the statements here cover every cover whose deck group is spanned by
+$`(k \mathcal{l}, 0)` and $`(0, n T)`. The covers whose deck group is not spanned by translations
+along the two factors are treated in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.SkewCover`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.SkewCover")}`TauCeti.skewTorusOperator`).
 
 ## Main results
 
-* The Fredholm alternative on the `n`-fold cover along the orbit:
-  `TauCeti.isInvertible_periodicTorusOperator_coverPullback_iff_det_ne_zero` and
-  `isInvertible_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_iff_det_one_add_ne_zero`
-* The determinant signs `sgn det (1 ∓ P ^ n)` on the `n`-fold cover:
-  `TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_eq_sign_det` and
-`sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_eq_sign_det`
-* The sign `sgn det (1 - (-P) ^ n)` of the pullback of the operator twisted along the orbit:
-`sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_antiperiodicGaugeLoop_eq_sign_det`
+* The Fredholm alternative on the $`n`-fold cover along the orbit:
+  {forward}`TauCeti.isInvertible_periodicTorusOperator_coverPullback_iff_det_ne_zero` and
+  {forward (full := TauCeti.isInvertible_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_iff_det_one_add_ne_zero)}`isInvertible_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_iff_det_one_add_ne_zero`
+* The determinant signs $`\operatorname{sgn} \det (1 \mp P^n)` on the $`n`-fold cover:
+  {forward}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_eq_sign_det`
+  and
+  {forward (full := TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_eq_sign_det)}`sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_eq_sign_det`
+* The sign $`\operatorname{sgn} \det (1 - (-P)^n)` of the pullback of the operator twisted along the
+  orbit:
+  {forward (full := TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_antiperiodicGaugeLoop_eq_sign_det)}`sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_antiperiodicGaugeLoop_eq_sign_det`
 * The double cover law:
-  `TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_two_eq_sign_mul_sign`.
+  {forward}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_two_eq_sign_mul_sign`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893 (the twisted normal operators of tori and of their
   multiple covers).
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
-  127--158, Section 3 (the return maps `P ^ n` of the iterated orbits and their signs).
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
+  127--158, Section 3 (the return maps $`P^n` of the iterated orbits and their signs).
 -/
 
 public section
@@ -102,8 +113,8 @@ section Loop
 
 variable {T : ℝ} (n : ℕ)
 
-/-- The pullback of an infinitesimally symplectic loop to the `n`-fold cover is infinitesimally
-symplectic. -/
+/-- The pullback of an infinitesimally symplectic loop to the {lean}`n`-fold cover is
+infinitesimally symplectic. -/
 theorem im_inner_coverPullback_add_eq_zero {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0)
     (t : AddCircle ((n : ℝ) * T)) (v w : F) :
@@ -112,7 +123,7 @@ theorem im_inner_coverPullback_add_eq_zero {S : C(AddCircle T, F →L[ℝ] F)}
   rw [AddCircle.coverPullback_apply]
   exact hS _ v w
 
-/-- The pullback of a loop of complex-linear maps to the `n`-fold cover is a loop of
+/-- The pullback of a loop of complex-linear maps to the {lean}`n`-fold cover is a loop of
 complex-linear maps. -/
 theorem coverPullback_apply_I_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {S : C(AddCircle T, E →L[ℝ] E)} (hS : ∀ t v, S t (I • v) = I • S t v)
@@ -127,10 +138,10 @@ variable (T : ℝ) [hT : Fact (0 < T)] [FiniteDimensional ℂ F] (n : ℕ) [NeZe
 
 /-! ### The Fredholm alternative on the covers -/
 
-/-- **The Fredholm alternative on the `n`-fold cover along the orbit.** For `ℓ ≠ 0` and an
-infinitesimally symplectic loop `S` with return map `P = Ψ(T)`, the operator `∂s + J₀ (∂t - S)` of
-the loop traversed `n` times, on maps periodic of period `ℓ` in `s` and `n T` in `t`, is invertible
-exactly when `det (1 - P ^ n) ≠ 0`. -/
+/-- *The Fredholm alternative on the {lean}`n`-fold cover along the orbit.* For $`\mathcal{l} \ne 0`
+and an infinitesimally symplectic loop {lean}`S` with return map $`P = \Psi(T)`, the operator
+$`\partial s + J_0 (\partial t - S)` of the loop traversed {lean}`n` times, on maps periodic of
+period {lean}`ℓ` in $`s` and $`n T` in $`t`, is invertible exactly when $`\det (1 - P^n) \ne 0`. -/
 theorem isInvertible_periodicTorusOperator_coverPullback_iff_det_ne_zero (hℓ : ℓ ≠ 0)
     (S : C(AddCircle T, F →L[ℝ] F))
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) :
@@ -140,10 +151,10 @@ theorem isInvertible_periodicTorusOperator_coverPullback_iff_det_ne_zero (hℓ :
     (im_inner_coverPullback_add_eq_zero n hS), dysonSeriesLeft_coverPullback,
     ContinuousLinearMap.toLinearMap_pow]
 
-/-- **The Fredholm alternative on the `n`-fold cover, twisted along its orbit.** For `ℓ ≠ 0` and an
-infinitesimally symplectic loop `S` with return map `P = Ψ(T)`, the operator of the loop traversed
-`n` times, on maps periodic in `s` and antiperiodic of period `n T` in `t`, is invertible exactly
-when `det (1 + P ^ n) ≠ 0`. -/
+/-- *The Fredholm alternative on the {lean}`n`-fold cover, twisted along its orbit.* For
+$`\mathcal{l} \ne 0` and an infinitesimally symplectic loop {lean}`S` with return map
+$`P = \Psi(T)`, the operator of the loop traversed {lean}`n` times, on maps periodic in $`s` and
+antiperiodic of period $`n T` in $`t`, is invertible exactly when $`\det (1 + P^n) \ne 0`. -/
 theorem
     isInvertible_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_iff_det_one_add_ne_zero
     (hℓ : ℓ ≠ 0)
@@ -160,14 +171,15 @@ theorem
 
 variable {M : ℝ → C(AddCircle T, F →L[ℝ] F)} {a b : ℝ}
 
-/-- **The untwisted operator on the `n`-fold cover has determinant sign `sgn det (1 - P ^ n)`.**
-Let `M` be a path of infinitesimally symplectic loops of period `T`, continuous on `[a, b]`, whose
-loop `M a` consists of complex-linear maps, and read the loops with period `n T`. The operator
-`∂s + J₀ (∂t - M a)` of the cover is the real map underlying a complex-linear map `f`. If the
-operator `∂s + J₀ (∂t - M b)` of the cover is bijective, every element `x` of its determinant line
-in the orientation transported from the complex orientation at `a` reads, in the trivialization
-given by bijectivity, with the sign of `det (1 - P ^ n)`, where `P = Ψ_b(T)` is the return map of
-`ζ' = M b ζ` over one period. -/
+/-- *The untwisted operator on the {lean}`n`-fold cover has determinant sign
+$`\operatorname{sgn} \det (1 - P^n)`.* Let {lean}`M` be a path of infinitesimally symplectic loops
+of period {lean}`T`, continuous on $`[a, b]`, whose loop {lean}`M a` consists of complex-linear
+maps, and read the loops with period $`n T`. The operator $`\partial s + J_0 (\partial t - M(a))` of
+the cover is the real map underlying a complex-linear map {lean}`f`. If the operator
+$`\partial s + J_0 (\partial t - M(b))` of the cover is bijective, every element {lean}`x` of its
+determinant line in the orientation transported from the complex orientation at {lean}`a` reads, in
+the trivialization given by bijectivity, with the sign of $`\det (1 - P^n)`, where $`P = \Psi_b(T)`
+is the return map of $`\zeta' = M b \zeta` over one period. -/
 theorem sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_eq_sign_det
     (hℓ : ℓ ≠ 0) (hM : ContinuousOn M (uIcc a b))
     (hMs : ∀ τ ∈ uIcc a b, ∀ t v w, (inner ℂ (M τ t v) w).im + (inner ℂ v (M τ t w)).im = 0)
@@ -205,14 +217,15 @@ theorem sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_eq_sign
     (fun τ hτ ↦ im_inner_coverPullback_add_eq_zero n (hMs τ hτ))
     (coverPullback_apply_I_smul n hMa) hf hz hb hx hxz
 
-/-- **The operator on the `n`-fold cover twisted along its orbit has determinant sign
-`sgn det (1 + P ^ n)`.** In the situation of
-`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_eq_sign_det`, consider
-the operators of the cover on maps antiperiodic of period `n T` along the orbit, realized in the
-periodic gauge by the loops `TauCeti.CircleSobolev.antiperiodicGaugeLoop (n T)` of the pulled-back
-loops. If the one at `b` is bijective, every element `x` of its determinant line in the orientation
-transported from the complex orientation at `a` reads, in the trivialization given by bijectivity,
-with the sign of `det (1 + P ^ n)`, where `P = Ψ_b(T)`. -/
+/-- *The operator on the {lean}`n`-fold cover twisted along its orbit has determinant sign
+$`\operatorname{sgn} \det (1 + P^n)`.* In the situation of
+{name}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_eq_sign_det`,
+consider the operators of the cover on maps antiperiodic of period $`n T` along the orbit, realized
+in the periodic gauge by the loops {name}`TauCeti.CircleSobolev.antiperiodicGaugeLoop` (of period
+$`n T`) of the pulled-back loops. If the one at {lean}`b` is bijective, every element {lean}`x` of
+its determinant line in the orientation transported from the complex orientation at {lean}`a`
+reads, in the trivialization given by bijectivity, with the sign of $`\det (1 + P^n)`,
+where $`P = \Psi_b(T)`. -/
 theorem
 sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_coverPullback_eq_sign_det
     (hℓ : ℓ ≠ 0) (hM : ContinuousOn M (uIcc a b))
@@ -257,15 +270,17 @@ sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_coverPu
     (fun τ hτ ↦ im_inner_coverPullback_add_eq_zero n (hMs τ hτ))
     (coverPullback_apply_I_smul n hMa) hf hz hb hx hxz
 
-/-- **The pullback of the operator twisted along the orbit has determinant sign
-`sgn det (1 - (-P) ^ n)`.** The sign character of the orbit torus that is nontrivial on the orbit
-only pulls back to the `n`-fold cover as the character with sign `(-1) ^ n` along the orbit of the
-cover. Its operator on the cover is that of the pullback of the periodic gauge
-`TauCeti.CircleSobolev.antiperiodicGaugeLoop T S`, whose return map over one period is `-P`. In the
-situation of `TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_eq_sign_det`
-for these loops, if the operator at `b` is bijective, every element `x` of its determinant line in
-the orientation transported from the complex orientation at `a` reads, in the trivialization given
-by bijectivity, with the sign of `det (1 - (-P) ^ n)`, where `P = Ψ_b(T)`. -/
+/-- *The pullback of the operator twisted along the orbit has determinant sign
+$`\operatorname{sgn} \det (1 - (-P)^n)`.* The sign character of the orbit torus that is nontrivial
+on the orbit only pulls back to the {lean}`n`-fold cover as the character with sign $`(-1)^n` along
+the orbit of the cover. Its operator on the cover is that of the pullback of the periodic gauge
+{name}`TauCeti.CircleSobolev.antiperiodicGaugeLoop` applied to $`T` and $`S`, whose return map over
+one period is $`-P`. In the situation of
+{name}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_eq_sign_det` for
+these loops, if the operator at {lean}`b` is bijective, every element {lean}`x` of its determinant
+line in the orientation transported from the complex orientation at {lean}`a` reads, in the
+trivialization given by bijectivity, with the sign of $`\det (1 - (-P)^n)`, where $`P = \Psi_b(T)`.
+-/
 theorem
 sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_antiperiodicGaugeLoop_eq_sign_det
     (hℓ : ℓ ≠ 0) (hM : ContinuousOn M (uIcc a b))
@@ -310,13 +325,15 @@ sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_antiperiodicGau
     (fun τ hτ ↦ im_inner_antiperiodicGaugeLoop_add_eq_zero T (hMs τ hτ))
     (antiperiodicGaugeLoop_apply_I_smul T hMa) hf hz hb hx hxz
 
-/-- **The double cover law.** On the double cover along the orbit, the untwisted operator has
-determinant sign `sgn det (1 - P) · sgn det (1 + P)`: the product of the signs of the two operators
-of the orbit torus twisted by the sign characters trivial on the circle factor, the characters
-whose pullbacks to the double cover are trivial. In the situation of
-`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_eq_sign_det` for `n = 2`,
-every element `x` of the determinant line at `b` in the transported complex orientation reads, in
-the trivialization given by bijectivity, with this sign, where `P = Ψ_b(T)`. -/
+/-- *The double cover law.* On the double cover along the orbit, the untwisted operator has
+determinant sign $`\operatorname{sgn} \det (1 - P) \cdot \operatorname{sgn} \det (1 + P)`: the
+product of the signs of the two operators of the orbit torus twisted by the sign characters trivial
+on the circle factor, the characters whose pullbacks to the double cover are trivial. In the
+situation of
+{name}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_eq_sign_det` for
+$`n = 2`, every element {lean}`x` of the determinant line at {lean}`b` in the transported complex
+orientation reads, in the trivialization given by bijectivity, with this sign, where
+$`P = \Psi_b(T)`. -/
 theorem sign_detLineEquivOfBijective_periodicTorusOperator_coverPullback_two_eq_sign_mul_sign
     (hℓ : ℓ ≠ 0) (hM : ContinuousOn M (uIcc a b))
     (hMs : ∀ τ ∈ uIcc a b, ∀ t v w, (inner ℂ (M τ t v) w).im + (inner ℂ v (M τ t w)).im = 0)

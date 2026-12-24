@@ -12,38 +12,41 @@ import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.Calculus.PowerGrowth
 import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.Analysis.Complex.ReImTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial derivative of energy on a punctured disc
 
 The real-direction energy used in the mean-value and boundary-energy estimates has
-radial derivative equal to the circle integral of its density. Only `C¹` regularity
+radial derivative equal to the circle integral of its density. Only $`C^1` regularity
 away from the puncture and square integrability of the full differential are required.
 In particular, neither a holomorphic equation nor an extension at the puncture is
 assumed. The formula supplies the boundary density in radial energy-decay arguments.
 
-At a boundary puncture `x₀` on the real axis, the energy `∫ ‖∂ₛu‖²` of the closed half-disc
-`{0 ≤ im z} ∩ B_t(x₀)`, with derivatives taken within the closed upper half-plane, has radial
-derivative equal to the integral of its density over the upper half-circle
-(`TauCeti.hasDerivAt_integral_norm_fderivWithin_one_sq_inter_ball`). For finite energy, the energies
-of small half-discs tend to zero and the radial derivative is finite, so some radius below any
-given one has both small energy and small boundary density
-(`TauCeti.exists_mem_Ioo_integral_norm_fderivWithin_one_sq_lt_and_mul_lt`): this is how the inner
-boundary terms of a Stokes argument on punctured half-discs are removed. The energy of a half-disc
-splits over a smaller half-disc and the half-annulus between them
-(`TauCeti.integral_norm_fderivWithin_one_sq_inter_ball_le_add_upperHalfAnnulus`).
+At a boundary puncture $`x_0` on the real axis, the energy $`\int \|\partial_s u\|^2` of the closed
+half-disc $`\{0 \le \operatorname{im} z\} \cap B_t(x_0)`, with derivatives taken within the closed
+upper half-plane, has radial derivative equal to the integral of its density over the upper
+half-circle ({forward}`TauCeti.hasDerivAt_integral_norm_fderivWithin_one_sq_inter_ball`). For finite
+energy, the energies of small half-discs tend to zero and the radial derivative is finite, so some
+radius below any given one has both small energy and small boundary density
+({forward}`TauCeti.exists_mem_Ioo_integral_norm_fderivWithin_one_sq_lt_and_mul_lt`): this is how the
+inner boundary terms of a Stokes argument on punctured half-discs are removed. The energy of a
+half-disc splits over a smaller half-disc and the half-annulus between them
+({forward}`TauCeti.integral_norm_fderivWithin_one_sq_inter_ball_le_add_upperHalfAnnulus`).
 
 Together these turn a bound on half-annuli by both boundary densities into a bound on punctured
 half-discs by the outer one
-(`TauCeti.mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_upperHalfAnnulus`), and an Euler
-inequality `c E(t) ≤ K t E'(t)` for the half-disc energy into power decay
-`E(r) ≤ E(b) (r / b)^(c / K)`
-(`TauCeti.integral_norm_fderivWithin_one_sq_inter_ball_le_rpow_of_mul_le_mul_deriv`). Both
+({forward}`TauCeti.mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_upperHalfAnnulus`), and an
+Euler inequality $`c E(t) \le K t E'(t)` for the half-disc energy into power decay
+$`E(r) \le E(b) (r / b)^{c / K}`
+({forward}`TauCeti.integral_norm_fderivWithin_one_sq_inter_ball_le_rpow_of_mul_le_mul_deriv`). Both
 boundary decay estimates, for a linear Lagrangian and for a curved totally real boundary, use them.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5.
 -/
 
@@ -56,8 +59,8 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The real-direction energy of a `C¹` map on a punctured disc has radial derivative
-equal to the boundary integral of `‖∂ₛu‖²`. Square integrability of the operator norm
+/-- The real-direction energy of a $`C^1` map on a punctured disc has radial derivative
+equal to the boundary integral of $`\|\partial_s u\|^2`. Square integrability of the operator norm
 ensures that this is a genuine finite energy, including at the puncture. -/
 theorem hasDerivAt_integral_norm_fderiv_one_sq_ball {u : ℂ → V} {z₀ : ℂ} {R r : ℝ}
     (hu : ContDiffOn ℝ 1 u (ball z₀ R \ {z₀}))
@@ -80,10 +83,11 @@ theorem hasDerivAt_integral_norm_fderiv_one_sq_ball {u : ℂ → V} {z₀ : ℂ}
       gcongr
   exact hint.hasDerivAt_integral_ball hcont hr
 
-/-- The energy `∫_{{0 ≤ im z} ∩ B_t(x₀)} ‖∂ₛu‖²` of the half-disc of radius `t` about a point `x₀`
-of the real axis, with derivatives taken within the closed upper half-plane, has radial derivative
-`t ∫₀^π ‖∂ₛu(x₀ + t e^{iθ})‖² dθ`. Only `C¹` regularity on the punctured half-disc and finite
-energy are required; nothing is assumed at the puncture. -/
+/-- The energy $`\int_{\{0 \le \operatorname{im} z\} \cap B_t(x_0)} \|\partial_s u\|^2` of the
+half-disc of radius $`t` about a point {lean}`x₀` of the real axis, with derivatives taken within
+the closed upper half-plane, has radial derivative
+$`t \int_0^\pi \|\partial_s u(x_0 + t e^{i\theta})\|^2 \, d\theta`. Only $`C^1` regularity on the
+punctured half-disc and finite energy are required; nothing is assumed at the puncture. -/
 theorem hasDerivAt_integral_norm_fderivWithin_one_sq_inter_ball {u : ℂ → V} {x₀ : ℂ} {R r : ℝ}
     (hx₀ : x₀.im = 0) (hu : ContDiffOn ℝ 1 u ({z | 0 ≤ z.im} ∩ (ball x₀ R \ {x₀})))
     (henergy : IntegrableOn (fun z ↦ ‖fderivWithin ℝ u {z | 0 ≤ z.im} z 1‖ ^ 2)
@@ -100,10 +104,12 @@ theorem hasDerivAt_integral_norm_fderivWithin_one_sq_inter_ball {u : ℂ → V} 
   rw [hH] at hcont henergy ⊢
   simpa only [smul_eq_mul] using henergy.hasDerivAt_integral_inter_ball hcont hr
 
-/-- Let `u` be `C¹` with finite energy on the punctured half-disc `{0 ≤ im z} ∩ B_R(x₀) \ {x₀}`
-about a point `x₀` of the real axis, with derivatives taken within the closed upper half-plane.
-Below every radius `r ∈ (0, R)` there is a radius `a` at which both the half-disc energy and its
-boundary density `a (a ∫₀^π ‖∂ₛu(x₀ + a e^{iθ})‖² dθ)` are below any given `δ > 0`. -/
+/-- Let {lean}`u` be $`C^1` with finite energy on the punctured half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}` about a point {lean}`x₀` of the
+real axis, with derivatives taken within the closed upper half-plane. Below every radius
+$`r \in (0, R)` there is a radius $`a` at which both the half-disc energy and its boundary density
+$`a \left(a \int_0^\pi \|\partial_s u(x_0 + a e^{i\theta})\|^2 \, d\theta\right)` are below any
+given $`\delta > 0`. -/
 theorem exists_mem_Ioo_integral_norm_fderivWithin_one_sq_lt_and_mul_lt {u : ℂ → V} {x₀ : ℂ}
     {R : ℝ} (hx₀ : x₀.im = 0)
     (hu : ContDiffOn ℝ 1 u ({z | 0 ≤ z.im} ∩ (ball x₀ R \ {x₀})))
@@ -133,9 +139,9 @@ theorem exists_mem_Ioo_integral_norm_fderivWithin_one_sq_lt_and_mul_lt {u : ℂ 
   rw [Real.dist_eq, sub_zero, Measure.restrict_restrict measurableSet_ball, hset] at h
   exact (le_abs_self _).trans_lt h
 
-/-- For a map of finite energy on the half-disc of radius `R` about a point `x₀` of the real axis,
-and `a ≤ r < R`, the energy of the half-disc of radius `r` is at most that of the half-disc of
-radius `a` plus that of the closed half-annulus between them. -/
+/-- For a map of finite energy on the half-disc of radius {lean}`R` about a point {lean}`x₀` of the
+real axis, and $`a \le r < R`, the energy of the half-disc of radius {lean}`r` is at most that of
+the half-disc of radius {lean}`a` plus that of the closed half-annulus between them. -/
 theorem integral_norm_fderivWithin_one_sq_inter_ball_le_add_upperHalfAnnulus {u : ℂ → V}
     {x₀ : ℂ} {R : ℝ} (henergy : IntegrableOn (fun z ↦ ‖fderivWithin ℝ u {z | 0 ≤ z.im} z 1‖ ^ 2)
       ({z | 0 ≤ z.im} ∩ ball x₀ R))
@@ -160,13 +166,15 @@ theorem integral_norm_fderivWithin_one_sq_inter_ball_le_add_upperHalfAnnulus {u 
       (mem_ball_iff_norm.1 hz.1.2).le⟩)
   linarith
 
-/-- **Boundary control from half-annuli.** Let `u` be `C¹` with finite energy on the punctured
-half-disc `{0 ≤ im z} ∩ B_R(x₀) \ {x₀}` about a point `x₀` of the real axis, with derivatives
-taken within the closed upper half-plane, and let `0 < r < R` and `K ≥ 0`. Suppose that for every
-`a ∈ (0, r)`, `c` times the energy of the closed half-annulus between `a` and `r` is at most `K`
-times the sum of the boundary densities `t (t ∫₀^π ‖∂ₛu(x₀ + t e^{iθ})‖² dθ)` of its two
-half-circles. Then `c` times the energy of the half-disc of radius `r` is at most `K` times the
-boundary density of its outer half-circle alone: the inner terms vanish as `a → 0`. -/
+/-- *Boundary control from half-annuli.* Let {lean}`u` be $`C^1` with finite energy on the punctured
+half-disc $`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}` about a point {lean}`x₀`
+of the real axis, with derivatives taken within the closed upper half-plane, and let $`0 < r < R`
+and $`K \ge 0`. Suppose that for every $`a \in (0, r)`, {lean}`c` times the energy of the closed
+half-annulus between $`a` and {lean}`r` is at most {lean}`K` times the sum of the boundary densities
+$`t \left(t \int_0^\pi \|\partial_s u(x_0 + t e^{i\theta})\|^2 \, d\theta\right)` of its two
+half-circles. Then {lean}`c` times the energy of the half-disc of radius {lean}`r` is at most
+{lean}`K` times the boundary density of its outer half-circle alone: the inner terms vanish as
+$`a \to 0`. -/
 theorem mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_upperHalfAnnulus {u : ℂ → V}
     {x₀ : ℂ} {R : ℝ} (hx₀ : x₀.im = 0)
     (hu : ContDiffOn ℝ 1 u ({z | 0 ≤ z.im} ∩ (ball x₀ R \ {x₀})))
@@ -203,12 +211,12 @@ theorem mul_integral_norm_fderivWithin_one_sq_inter_ball_le_of_upperHalfAnnulus 
   have hδε : (c + K) * (ε / (c + K)) = ε := mul_div_cancel₀ _ hden.ne'
   nlinarith [mul_le_mul_of_nonneg_left hah.le hK]
 
-/-- **Power decay from the Euler inequality.** Let `u` be `C¹` with finite energy on the punctured
-half-disc `{0 ≤ im z} ∩ B_R(x₀) \ {x₀}` about a point `x₀` of the real axis, with derivatives
-taken within the closed upper half-plane. If the energy `E(t)` of the half-disc of radius `t`
-satisfies the Euler inequality `c E(t) ≤ K t E'(t)` for `0 < t < R`, with `K ≥ 0`, then
-`E(r) ≤ E(b) (r / b)^(c / K)` for `0 < r ≤ b < R`. For `K = 0` the exponent is `0` and this is
-the monotonicity of `E`. -/
+/-- *Power decay from the Euler inequality.* Let {lean}`u` be $`C^1` with finite energy on the
+punctured half-disc $`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}` about a point
+{lean}`x₀` of the real axis, with derivatives taken within the closed upper half-plane. If the
+energy $`E(t)` of the half-disc of radius $`t` satisfies the Euler inequality
+$`c E(t) \le K t E'(t)` for $`0 < t < R`, with $`K \ge 0`, then $`E(r) \le E(b) (r / b)^{c / K}` for
+$`0 < r \le b < R`. For $`K = 0` the exponent is $`0` and this is the monotonicity of $`E`. -/
 theorem integral_norm_fderivWithin_one_sq_inter_ball_le_rpow_of_mul_le_mul_deriv {u : ℂ → V}
     {x₀ : ℂ} {R : ℝ} (hx₀ : x₀.im = 0)
     (hu : ContDiffOn ℝ 1 u ({z | 0 ≤ z.im} ∩ (ball x₀ R \ {x₀})))

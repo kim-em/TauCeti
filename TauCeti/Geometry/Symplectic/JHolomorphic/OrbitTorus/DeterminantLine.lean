@@ -10,78 +10,90 @@ public import TauCeti.Analysis.Calculus.ContDiff.Twisted
 public import TauCeti.Analysis.InnerProductSpace.SymplecticCokernel
 public import TauCeti.LinearAlgebra.Determinant.Line
 import TauCeti.Analysis.ODE.HamiltonianCokernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel, adjoint kernel and determinant line of the orbit-torus operator
 
-Let `D u = ∂s u + (J₀ ∂t u + S(t) u)` be the model normal operator of an orbit torus
-(`TauCeti.orbitTorusOperator`), with `J₀` an orthogonal complex structure on the fibre `V` and
-`S` a `d`-periodic path of symmetric operators, and let
+Let $`D u = \partial s u + (J_0 \partial t u + S(t) u)` be the model normal operator of an orbit
+torus ({name}`TauCeti.orbitTorusOperator`), with $`J_0` an orthogonal complex structure on the fibre
+$`V` and $`S` a $`d`-periodic path of symmetric operators, and let
 
-`D† u = -∂s u + (J₀ ∂t u + S(t) u)`
+$`D^\dagger u = -\partial_s u + (J_0 \partial_t u + S(t) u)`
 
-be its formal adjoint (`TauCeti.orbitTorusAdjoint`), both defined in
-`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.NormalOperator`. There, for `C¹` maps
-twisted by the same signs `ε₁`, `ε₂` along the two periods, `∫ ⟪D u, v⟫ = ∫ ⟪u, D† v⟫` over the
-fundamental rectangle
-(`TauCeti.setIntegral_inner_orbitTorusOperator_eq_setIntegral_inner_orbitTorusAdjoint`), and the
-reflection `(s, t) ↦ (-s, t)` intertwines `D` and `D†`
-(`TauCeti.orbitTorusOperator_comp_neg_fst`, `TauCeti.orbitTorusAdjoint_comp_neg_fst`), so the
-analysis of the kernel of `D` in that file applies to `D†` as well.
+be its formal adjoint ({name}`TauCeti.orbitTorusAdjoint`), both defined in
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.NormalOperator`. There, for $`C^1` maps
+twisted by the same signs $`\varepsilon_1`, $`\varepsilon_2` along the two periods,
+$`\int \langle D u, v \rangle = \int \langle u, D^\dagger v \rangle` over the fundamental rectangle
+({name}`TauCeti.setIntegral_inner_orbitTorusOperator_eq_setIntegral_inner_orbitTorusAdjoint`), and
+the reflection $`(s, t) \mapsto (-s, t)` intertwines $`D` and $`D^\dagger`
+({name}`TauCeti.orbitTorusOperator_comp_neg_fst`, {name}`TauCeti.orbitTorusAdjoint_comp_neg_fst`),
+so the analysis of the kernel of $`D` in that file applies to $`D^\dagger` as well.
 
 This file turns that analysis into linear algebra. On a finite cover of the torus with deck group
-spanned by `(k ℓ, 0)` and `(a ℓ, n d)`, consider the `C²` maps twisted by the signs `ε₁` and `ε₂`
-along these generators (`TauCeti.doublyTwistedContDiff`), on which `D` and `D†` act as linear maps
-(`TauCeti.orbitTorusOperatorₗ`, `TauCeti.orbitTorusAdjointₗ`). Write `Ψ` for the propagator of the
-loop equation `w' = J₀ S(t) w` and `Q = Ψ(d) ^ n` for the return map of the `n`-th iterate.
+spanned by $`(k \mathcal{l}, 0)` and $`(a \mathcal{l}, n d)`, consider the $`C^2` maps twisted by
+the signs $`\varepsilon_1` and $`\varepsilon_2` along these generators
+({name}`TauCeti.doublyTwistedContDiff`), on which $`D` and $`D^\dagger` act as linear maps
+({forward}`TauCeti.orbitTorusOperatorₗ`, {forward}`TauCeti.orbitTorusAdjointₗ`). Write $`\Psi` for
+the propagator of the loop equation $`w' = J_0 S(t) w` and $`Q = \Psi(d)^n` for the return map of
+the $`n`-th iterate.
 
-* If `ε₁ = -1`, both kernels vanish (`TauCeti.ker_orbitTorusOperatorₗ_eq_bot`,
-  `TauCeti.ker_orbitTorusAdjointₗ_eq_bot`). This uses only that `J₀` is skew-adjoint and `S`
-  symmetric, not that `J₀ ^ 2 = -1` or that `S` is periodic.
-* If `ε₁ = 1`, evaluation at the origin is a linear equivalence from each kernel onto the
-  `ε₂`-eigenspace `ker (ε₂ - Q)` of the return map, with inverse `v ↦ ((s, t) ↦ Ψ(t) v)`
-  (`TauCeti.kerOrbitTorusOperatorEquiv`, `TauCeti.kerOrbitTorusAdjointEquiv`).
-* In finite dimension, `v ↦ -ε₂ J₀ v` induces a linear equivalence from `ker (ε₂ - Q)` onto the
-  cokernel `V ⧸ range (ε₂ - Q)` (`TauCeti.kerEquivQuotientRangeOfInnerApplyEq`). The return
-  map preserves the symplectic form `⟪J₀ ·, ·⟫`, for which `J₀ S(t)` is skew
-  (`TauCeti.inner_apply_dysonSeriesLeft_apply_dysonSeriesLeft_apply_of_skew`), so `J₀` carries
-  the `ε₂`-eigenspace into the orthogonal complement of the range; it meets the range only in
-  `0`, and dimensions agree.
-  Hence the kernel of `D†` is identified with the cokernel of `ε₂ - Q`
-  (`TauCeti.kerOrbitTorusAdjointEquivQuotientRange`). The factor `-ε₂` is the normalization of
-  variation of constants: for `v` in the eigenspace, the solution of `A w = Ψ(t) v` with
-  `w(0) = 0`, where `A = J₀ ∂t + S(t)`, solves `w' = J₀ S(t) w - J₀ Ψ(t) v`, so its value at
-  `n d` is the endpoint `E (-J₀ Ψ(·) v)` of variation of constants, and `v ↦ [E (-J₀ Ψ(·) v)]`
-  differs from `v ↦ [-ε₂ J₀ v]` by an automorphism of the eigenspace of positive determinant
-  (`TauCeti.det_pos_symm_comp_kerTwistedLinearOperatorToQuotientRange`, for the path `J₀ S(t)` of
-  period `n d`, after multiplying both maps by `-ε₂`).
-* Consequently the determinant line `det (ker D) ⊗ (det (ker D†))^*` of the twisted operator is
-  isomorphic to the determinant line `det (ker (ε₂ - Q)) ⊗ (det (coker (ε₂ - Q)))^*` of the finite
-  map `ε₂ - Q` (`TauCeti.orbitTorusDetLineEquiv`), and the two kernels have the same dimension as
-  `ker (ε₂ - Q)` (`TauCeti.finrank_ker_orbitTorusOperatorₗ`,
-  `TauCeti.finrank_ker_orbitTorusAdjointₗ`).
+* If $`\varepsilon_1 = -1`, both kernels vanish ({forward}`TauCeti.ker_orbitTorusOperatorₗ_eq_bot`,
+  {forward}`TauCeti.ker_orbitTorusAdjointₗ_eq_bot`). This uses only that $`J_0` is skew-adjoint and
+  $`S` symmetric, not that $`J_0^2 = -1` or that $`S` is periodic.
+* If $`\varepsilon_1 = 1`, evaluation at the origin is a linear equivalence from each kernel onto
+  the $`\varepsilon_2`-eigenspace $`\ker (\varepsilon_2 - Q)` of the return map, with inverse
+  $`v \mapsto ((s, t) \mapsto \Psi(t) v)` ({forward}`TauCeti.kerOrbitTorusOperatorEquiv`,
+  {forward}`TauCeti.kerOrbitTorusAdjointEquiv`).
+* In finite dimension, $`v \mapsto -\varepsilon_2 J_0 v` induces a linear equivalence from
+  $`\ker (\varepsilon_2 - Q)` onto the cokernel $`V / \operatorname{range}(\varepsilon_2 - Q)`
+  ({name}`TauCeti.kerEquivQuotientRangeOfInnerApplyEq`). The return map preserves the symplectic
+  form $`\langle J_0 \cdot, \cdot \rangle`, for which $`J_0 S(t)` is skew
+  ({name}`TauCeti.inner_apply_dysonSeriesLeft_apply_dysonSeriesLeft_apply_of_skew`), so $`J_0`
+  carries the $`\varepsilon_2`-eigenspace into the orthogonal complement of the range; it meets the
+  range only in $`0`, and dimensions agree. Hence the kernel of $`D^\dagger` is identified with the
+  cokernel of $`\varepsilon_2 - Q` ({forward}`TauCeti.kerOrbitTorusAdjointEquivQuotientRange`). The
+  factor $`-\varepsilon_2` is the normalization of variation of constants: for $`v` in the
+  eigenspace, the solution of $`A w = \Psi(t) v` with $`w(0) = 0`, where
+  $`A = J_0 \partial t + S(t)`, solves $`w' = J_0 S(t) w - J_0 \Psi(t) v`, so its value at $`n d` is
+  the endpoint $`E (-J_0 \Psi(\cdot) v)` of variation of constants, and
+  $`v \mapsto [E (-J_0 \Psi(\cdot) v)]` differs from $`v \mapsto [-\varepsilon_2 J_0 v]` by an
+  automorphism of the eigenspace of positive determinant
+  ({name}`TauCeti.det_pos_symm_comp_kerTwistedLinearOperatorToQuotientRange`, for the path
+  $`J_0 S(t)` of period $`n d`, after multiplying both maps by $`-\varepsilon_2`).
+* Consequently the determinant line $`\det(\ker D) \otimes (\det(\ker D^\dagger))^*` of the twisted
+  operator is isomorphic to the determinant line
+  $`\det(\ker(\varepsilon_2 - Q)) \otimes (\det(\operatorname{coker}(\varepsilon_2 - Q)))^*` of the
+  finite map $`\varepsilon_2 - Q` ({forward}`TauCeti.orbitTorusDetLineEquiv`), and the two kernels
+  have the same dimension as $`\ker (\varepsilon_2 - Q)`
+  ({forward}`TauCeti.finrank_ker_orbitTorusOperatorₗ`,
+  {forward}`TauCeti.finrank_ker_orbitTorusAdjointₗ`).
 
 For the four real sign characters of an orbit torus, the twists untwisted along the circle factor
-are thus compared with `det (1 - Ψ(d))` and `det (-1 - Ψ(d))`, at the level of kernels, adjoint
-kernels and determinant lines. Here the kernel of the formal adjoint on `C²` twisted maps plays the
-role of the cokernel. Its identification with the cokernel of a Sobolev realization of `D`, and the
-determinant signs obtained by transport to a complex-linear reference operator, are separate.
+are thus compared with $`\det (1 - \Psi(d))` and $`\det (-1 - \Psi(d))`, at the level of kernels,
+adjoint kernels and determinant lines. Here the kernel of the formal adjoint on $`C^2` twisted maps
+plays the role of the cokernel. Its identification with the cokernel of a Sobolev realization of
+$`D`, and the determinant signs obtained by transport to a complex-linear reference operator, are
+separate.
 
 ## Main definitions
 
-* `TauCeti.orbitTorusOperatorₗ`, `TauCeti.orbitTorusAdjointₗ`: `D` and `D†` on these maps.
-* `TauCeti.kerOrbitTorusOperatorEquiv`, `TauCeti.kerOrbitTorusAdjointEquiv`: the kernels of `D`
-  and `D†` are `ker (ε₂ - Ψ(d) ^ n)`.
-* `TauCeti.kerOrbitTorusAdjointEquivQuotientRange`: the kernel of `D†` is
-  `V ⧸ range (ε₂ - Ψ(d) ^ n)`.
-* `TauCeti.orbitTorusDetLineEquiv`: the comparison of determinant lines.
+* {forward}`TauCeti.orbitTorusOperatorₗ`, {forward}`TauCeti.orbitTorusAdjointₗ`: $`D` and
+  $`D^\dagger` on these maps.
+* {forward}`TauCeti.kerOrbitTorusOperatorEquiv`, {forward}`TauCeti.kerOrbitTorusAdjointEquiv`: the
+  kernels of $`D` and $`D^\dagger` are $`\ker (\varepsilon_2 - \Psi(d)^n)`.
+* {forward}`TauCeti.kerOrbitTorusAdjointEquivQuotientRange`: the kernel of $`D^\dagger` is
+  $`V / \operatorname{range}(\varepsilon_2 - \Psi(d)^n)`.
+* {forward}`TauCeti.orbitTorusDetLineEquiv`: the comparison of determinant lines.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines).
 -/
 
 public section
@@ -99,7 +111,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 section Kernel
 
 variable (J₀ S) in
-/-- The orbit-torus operator `D` as a linear map on doubly twisted `C²` maps. -/
+/-- The orbit-torus operator $`D` as a linear map on doubly twisted $`C^2` maps. -/
 def orbitTorusOperatorₗ (p q : ℝ × ℝ) (ε₁ ε₂ : ℝ) :
     doublyTwistedContDiff ℝ V 2 p q ε₁ ε₂ →ₗ[ℝ] ℝ × ℝ → V where
   toFun u := orbitTorusOperator J₀ S u
@@ -109,7 +121,7 @@ def orbitTorusOperatorₗ (p q : ℝ × ℝ) (ε₁ ε₂ : ℝ) :
   map_smul' c _ := orbitTorusOperator_smul c
 
 variable (J₀ S) in
-/-- The formal adjoint `D†` as a linear map on doubly twisted `C²` maps. -/
+/-- The formal adjoint $`D^\dagger` as a linear map on doubly twisted $`C^2` maps. -/
 def orbitTorusAdjointₗ (p q : ℝ × ℝ) (ε₁ ε₂ : ℝ) :
     doublyTwistedContDiff ℝ V 2 p q ε₁ ε₂ →ₗ[ℝ] ℝ × ℝ → V where
   toFun u := orbitTorusAdjoint J₀ S u
@@ -140,8 +152,9 @@ theorem mem_ker_orbitTorusAdjointₗ {p q : ℝ × ℝ} {u : doublyTwistedContDi
   rw [LinearMap.mem_ker, orbitTorusAdjointₗ_apply, funext_iff]
   rfl
 
-/-- The twists along the generators `(k ℓ, 0)` and `(a ℓ, n d)` of the deck group of a finite
-cover, in the coordinate form of the kernel theorems for `TauCeti.orbitTorusOperator`. -/
+/-- The twists along the generators $`(k \mathcal{l}, 0)` and $`(a \mathcal{l}, n d)` of the deck
+group of a finite cover, in the coordinate form of the kernel theorems for
+{name}`TauCeti.orbitTorusOperator`. -/
 private theorem twists_of_mem {k n : ℕ} {a : ℤ}
     (hu : u ∈ doublyTwistedContDiff ℝ V 2 ((k : ℝ) * ℓ, 0) ((a : ℝ) * ℓ, (n : ℝ) * d) ε₁ ε₂) :
     (∀ s t, u (s + k * ℓ, t) = ε₁ • u (s, t)) ∧
@@ -149,8 +162,9 @@ private theorem twists_of_mem {k n : ℕ} {a : ℤ}
   rw [mem_doublyTwistedContDiff] at hu
   exact ⟨fun s t => by simpa using hu.2.1 (s, t), fun s t => by simpa using hu.2.2 (s, t)⟩
 
-/-- The reflection `(s, t) ↦ u (-s, t)` of a map twisted by `ε₁` along `(k ℓ, 0)` and by `ε₂`
-along `(a ℓ, n d)` is twisted by `ε₁` along `(k ℓ, 0)` and by `ε₂` along `(-a ℓ, n d)`. -/
+/-- The reflection $`(s, t) \mapsto u (-s, t)` of a map twisted by {lean}`ε₁` along
+$`(k \mathcal{l}, 0)` and by {lean}`ε₂` along $`(a \mathcal{l}, n d)` is twisted by {lean}`ε₁` along
+$`(k \mathcal{l}, 0)` and by {lean}`ε₂` along $`(-a \mathcal{l}, n d)`. -/
 private theorem reflect_mem {k n : ℕ} {a : ℤ} (hε₁ : ε₁ ^ 2 = 1)
     (hu : u ∈ doublyTwistedContDiff ℝ V 2 ((k : ℝ) * ℓ, 0) ((a : ℝ) * ℓ, (n : ℝ) * d) ε₁ ε₂) :
     (fun w : ℝ × ℝ => u (-w.1, w.2)) ∈
@@ -167,8 +181,9 @@ private theorem reflect_mem {k n : ℕ} {a : ℤ} (hε₁ : ε₁ ^ 2 = 1)
     simp only [Prod.mk_add_mk, Int.cast_neg]
     rw [show -(s + -(a : ℝ) * ℓ) = -s + a * ℓ by ring, h]
 
-/-- **Twisting along the circle factor kills the kernel of `D`.** On maps antiperiodic along
-`(k ℓ, 0)` and twisted by `ε₂` along `(a ℓ, n d)`, the operator `D` is injective. -/
+/-- *Twisting along the circle factor kills the kernel of $`D`.* On maps antiperiodic along
+$`(k \mathcal{l}, 0)` and twisted by {lean}`ε₂` along $`(a \mathcal{l}, n d)`, the operator $`D` is
+injective. -/
 theorem ker_orbitTorusOperatorₗ_eq_bot (hℓ : 0 < ℓ) (hd : 0 < d)
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
     (hScont : Continuous S) (hε₂ : ε₂ ^ 2 = 1) {k n : ℕ} (hk : 0 < k) (hn : 0 < n) (a : ℤ) :
@@ -182,9 +197,9 @@ theorem ker_orbitTorusOperatorₗ_eq_bot (hℓ : 0 < ℓ) (hd : 0 < d)
   rw [Submodule.mem_bot]
   exact Subtype.ext (h.resolve_left (by norm_num))
 
-/-- The reflection `(s, t) ↦ (-s, t)` is a linear equivalence from the kernel of `D†` on maps
-twisted along `(k ℓ, 0)` and `(a ℓ, n d)` onto the kernel of `D` on maps twisted along `(k ℓ, 0)`
-and `(-a ℓ, n d)`. -/
+/-- The reflection $`(s, t) \mapsto (-s, t)` is a linear equivalence from the kernel of $`D^\dagger`
+on maps twisted along $`(k \mathcal{l}, 0)` and $`(a \mathcal{l}, n d)` onto the kernel of $`D` on
+maps twisted along $`(k \mathcal{l}, 0)` and $`(-a \mathcal{l}, n d)`. -/
 private def kerOrbitTorusAdjointEquivReflect (hε₁ : ε₁ ^ 2 = 1) (k n : ℕ) (a : ℤ) :
     LinearMap.ker
         (orbitTorusAdjointₗ J₀ S ((k : ℝ) * ℓ, 0) ((a : ℝ) * ℓ, (n : ℝ) * d) ε₁ ε₂) ≃ₗ[ℝ]
@@ -204,10 +219,10 @@ private def kerOrbitTorusAdjointEquivReflect (hε₁ : ε₁ ^ 2 = 1) (k n : ℕ
   left_inv u := by ext; simp
   right_inv u := by ext; simp
 
-/-- **Twisting along the circle factor kills the kernel of `D†`.** On maps antiperiodic along
-`(k ℓ, 0)` and twisted by `ε₂` along `(a ℓ, n d)`, the formal adjoint `D†` is injective. The
-reflection `(s, t) ↦ (-s, t)` carries its kernel into the kernel of `D` on maps twisted along
-`(k ℓ, 0)` and `(-a ℓ, n d)`. -/
+/-- *Twisting along the circle factor kills the kernel of $`D^\dagger`.* On maps antiperiodic along
+$`(k \mathcal{l}, 0)` and twisted by {lean}`ε₂` along $`(a \mathcal{l}, n d)`, the formal adjoint
+$`D^\dagger` is injective. The reflection $`(s, t) \mapsto (-s, t)` carries its kernel into the
+kernel of $`D` on maps twisted along $`(k \mathcal{l}, 0)` and $`(-a \mathcal{l}, n d)`. -/
 theorem ker_orbitTorusAdjointₗ_eq_bot (hℓ : 0 < ℓ) (hd : 0 < d)
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
     (hScont : Continuous S) (hε₂ : ε₂ ^ 2 = 1) {k n : ℕ} (hk : 0 < k) (hn : 0 < n) (a : ℤ) :
@@ -224,13 +239,14 @@ section Complete
 
 variable [CompleteSpace V]
 
-/-- The propagator `Ψ` of the loop equation `w' = J₀ S(t) w` applied to `v`, extended constantly
-in `s`. -/
+/-- The propagator $`\Psi` of the loop equation $`w' = J_0 S(t) w` applied to {lean}`v`, extended
+constantly in $`s`. -/
 private def propagatorField (J₀ : V →L[ℝ] V) (S : ℝ → V →L[ℝ] V) (v : V) (z : ℝ × ℝ) : V :=
   dysonSeriesLeft (fun t => J₀ ∘L S t) z.2 v
 
-/-- For `v` in the `ε₂`-eigenspace of `Ψ(d) ^ n`, the propagator field of `v` is a `C²` map
-periodic along `(k ℓ, 0)` and twisted by `ε₂` along `(a ℓ, n d)`. -/
+/-- For {lean}`v` in the {lean}`ε₂`-eigenspace of $`\Psi(d)^n`, the propagator field of {lean}`v` is
+a $`C^2` map periodic along $`(k \mathcal{l}, 0)` and twisted by {lean}`ε₂` along
+$`(a \mathcal{l}, n d)`. -/
 private theorem propagatorField_mem (hS1 : ContDiff ℝ 1 S) (hper : Function.Periodic S d)
     (k : ℕ) {n : ℕ} (a : ℤ) {v : V}
     (hv : v ∈ LinearMap.ker
@@ -245,9 +261,9 @@ private theorem propagatorField_mem (hS1 : ContDiff ℝ 1 S) (hper : Function.Pe
   · exact dysonSeriesLeft_add_natCast_mul_apply_of_eq_smul
       ((continuous_const (y := J₀)).clm_comp hS1.continuous) (hper.comp (J₀ ∘L ·)) hv.symm t
 
-/-- A kernel element of `D` on maps twisted by `ε₁` along `(k ℓ, 0)` and by `ε₂` along `(a ℓ, n d)`
-is the propagator field of its value at the origin, and that value lies in the `ε₂`-eigenspace
-`ker (ε₂ - Ψ(d) ^ n)`. -/
+/-- A kernel element of $`D` on maps twisted by {lean}`ε₁` along $`(k \mathcal{l}, 0)` and by
+{lean}`ε₂` along $`(a \mathcal{l}, n d)` is the propagator field of its value at the origin, and
+that value lies in the {lean}`ε₂`-eigenspace $`\ker (\varepsilon_2 - \Psi(d)^n)`. -/
 private theorem of_mem_ker (hℓ : 0 < ℓ) (hd : 0 < d) (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫)
     (hJ₀sq : ∀ x, J₀ (J₀ x) = -x) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫) (hScont : Continuous S)
     (hper : Function.Periodic S d) (hε₁ : ε₁ ^ 2 = 1) (hε₂ : ε₂ ^ 2 = 1) {k n : ℕ} (hk : 0 < k)
@@ -265,11 +281,12 @@ private theorem of_mem_ker (hℓ : 0 < ℓ) (hd : 0 < d) (hJ₀ : ∀ x y, ⟪J�
     ContinuousLinearMap.coe_coe, dysonSeriesLeft_pow_apply_eq_smul_of_orbitTorusOperator_eq_zero hℓ
       hd hJ₀ hJ₀sq hS hScont hper hu hε₁ hε₂ hk hn hs ht hD, sub_self]
 
-/-- **The kernel of `D` is the eigenspace of the return map.** On maps periodic along `(k ℓ, 0)`
-and twisted by `ε₂` along `(a ℓ, n d)`, evaluation at the origin is a linear equivalence from the
-kernel of `D` onto the `ε₂`-eigenspace `ker (ε₂ - Ψ(d) ^ n)` of the return map of the `n`-th
-iterate of the loop. Its inverse sends `v` to `(s, t) ↦ Ψ(t) v`
-(`TauCeti.kerOrbitTorusOperatorEquiv_symm_apply`). -/
+/-- *The kernel of $`D` is the eigenspace of the return map.* On maps periodic along
+$`(k \mathcal{l}, 0)` and twisted by {lean}`ε₂` along $`(a \mathcal{l}, n d)`, evaluation at the
+origin is a linear equivalence from the kernel of $`D` onto the {lean}`ε₂`-eigenspace
+$`\ker (\varepsilon_2 - \Psi(d)^n)` of the return map of the {lean}`n`-th iterate of the loop. Its
+inverse sends $`v` to $`(s, t) \mapsto \Psi(t) v`
+({forward}`TauCeti.kerOrbitTorusOperatorEquiv_symm_apply`). -/
 def kerOrbitTorusOperatorEquiv (hℓ : 0 < ℓ) (hd : 0 < d) (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫)
     (hJ₀sq : ∀ x, J₀ (J₀ x) = -x) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
     (hS1 : ContDiff ℝ 1 S) (hper : Function.Periodic S d) (hε₂ : ε₂ ^ 2 = 1) {k n : ℕ}
@@ -292,12 +309,13 @@ def kerOrbitTorusOperatorEquiv (hℓ : 0 < ℓ) (hd : 0 < d) (hJ₀ : ∀ x y, �
       (mem_ker_orbitTorusOperatorₗ.1 u.property)).1.symm
   right_inv v := by ext; simp [propagatorField, dysonSeriesLeft_zero]
 
-/-- **The kernel of `D†` is the eigenspace of the return map.** On maps periodic along `(k ℓ, 0)`
-and twisted by `ε₂` along `(a ℓ, n d)`, evaluation at the origin is a linear equivalence from the
-kernel of the formal adjoint `D†` onto `ker (ε₂ - Ψ(d) ^ n)`, with inverse `v ↦ ((s, t) ↦ Ψ(t) v)`
-(`TauCeti.kerOrbitTorusAdjointEquiv_symm_apply`). It is the reflection `(s, t) ↦ (-s, t)` onto the
-kernel of `D` on maps twisted along `(-a ℓ, n d)`, followed by
-`TauCeti.kerOrbitTorusOperatorEquiv`. -/
+/-- *The kernel of $`D^\dagger` is the eigenspace of the return map.* On maps periodic along
+$`(k \mathcal{l}, 0)` and twisted by {lean}`ε₂` along $`(a \mathcal{l}, n d)`, evaluation at the
+origin is a linear equivalence from the kernel of the formal adjoint $`D^\dagger` onto
+$`\ker (\varepsilon_2 - \Psi(d)^n)`, with inverse $`v \mapsto ((s, t) \mapsto \Psi(t) v)`
+({forward}`TauCeti.kerOrbitTorusAdjointEquiv_symm_apply`). It is the reflection
+$`(s, t) \mapsto (-s, t)` onto the kernel of $`D` on maps twisted along $`(-a \mathcal{l}, n d)`,
+followed by {name}`TauCeti.kerOrbitTorusOperatorEquiv`. -/
 def kerOrbitTorusAdjointEquiv (hℓ : 0 < ℓ) (hd : 0 < d) (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫)
     (hJ₀sq : ∀ x, J₀ (J₀ x) = -x) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
     (hS1 : ContDiff ℝ 1 S) (hper : Function.Periodic S d) (hε₂ : ε₂ ^ 2 = 1) {k n : ℕ}
@@ -350,8 +368,8 @@ theorem kerOrbitTorusAdjointEquiv_symm_apply
       ℝ × ℝ → V) z = dysonSeriesLeft (fun t => J₀ ∘L S t) z.2 v :=
   (rfl)
 
-/-- The kernel of `D`, on maps periodic along `(k ℓ, 0)` and twisted by `ε₂` along `(a ℓ, n d)`,
-has the dimension of the `ε₂`-eigenspace of `Ψ(d) ^ n`. -/
+/-- The kernel of $`D`, on maps periodic along $`(k \mathcal{l}, 0)` and twisted by {lean}`ε₂` along
+$`(a \mathcal{l}, n d)`, has the dimension of the {lean}`ε₂`-eigenspace of $`\Psi(d)^n`. -/
 theorem finrank_ker_orbitTorusOperatorₗ (hℓ : 0 < ℓ) (hd : 0 < d)
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫)
     (hJ₀sq : ∀ x, J₀ (J₀ x) = -x) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
@@ -363,8 +381,9 @@ theorem finrank_ker_orbitTorusOperatorₗ (hℓ : 0 < ℓ) (hd : 0 < d)
         (ε₂ • 1 - ((dysonSeriesLeft (fun t => J₀ ∘L S t) d ^ n : V →L[ℝ] V) : V →ₗ[ℝ] V))) :=
   (kerOrbitTorusOperatorEquiv hℓ hd hJ₀ hJ₀sq hS hS1 hper hε₂ hk hn a).finrank_eq
 
-/-- The kernel of `D†`, on maps periodic along `(k ℓ, 0)` and twisted by `ε₂` along `(a ℓ, n d)`,
-has the dimension of the `ε₂`-eigenspace of `Ψ(d) ^ n`. -/
+/-- The kernel of $`D^\dagger`, on maps periodic along $`(k \mathcal{l}, 0)` and twisted by
+{lean}`ε₂` along $`(a \mathcal{l}, n d)`, has the dimension of the {lean}`ε₂`-eigenspace of
+$`\Psi(d)^n`. -/
 theorem finrank_ker_orbitTorusAdjointₗ (hℓ : 0 < ℓ) (hd : 0 < d)
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫)
     (hJ₀sq : ∀ x, J₀ (J₀ x) = -x) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
@@ -382,12 +401,14 @@ end Complete
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The kernel of `D†` is the cokernel of `ε₂ - Ψ(d) ^ n`.** On maps periodic along `(k ℓ, 0)`
-and twisted by `ε₂` along `(a ℓ, n d)`, the map `u ↦ [-ε₂ J₀ (u 0)]` is a linear equivalence from
-the kernel of the formal adjoint `D†` onto `V ⧸ range (ε₂ - Ψ(d) ^ n)`. It is the composite of
-`TauCeti.kerOrbitTorusAdjointEquiv` with `TauCeti.kerEquivQuotientRangeOfInnerApplyEq` for
-`J = -ε₂ J₀` and the return map `Ψ(d) ^ n`, which preserves the symplectic form `⟪J₀ ·, ·⟫`. The
-factor `-ε₂` matches the variation-of-constants identification of the cokernel, as explained in
+/-- *The kernel of $`D^\dagger` is the cokernel of $`\varepsilon_2 - \Psi(d)^n`.* On maps periodic
+along $`(k \mathcal{l}, 0)` and twisted by {lean}`ε₂` along $`(a \mathcal{l}, n d)`, the map
+$`u \mapsto [-\varepsilon_2 J_0 (u 0)]` is a linear equivalence from the kernel of the formal
+adjoint $`D^\dagger` onto $`V / \operatorname{range}(\varepsilon_2 - \Psi(d)^n)`. It is the
+composite of {name}`TauCeti.kerOrbitTorusAdjointEquiv` with
+{name}`TauCeti.kerEquivQuotientRangeOfInnerApplyEq` for $`J = -\varepsilon_2 J_0` and the return map
+$`\Psi(d)^n`, which preserves the symplectic form $`\langle J_0 \cdot, \cdot \rangle`. The factor
+$`-\varepsilon_2` matches the variation-of-constants identification of the cokernel, as explained in
 the module docstring. -/
 def kerOrbitTorusAdjointEquivQuotientRange (hℓ : 0 < ℓ) (hd : 0 < d)
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hJ₀sq : ∀ x, J₀ (J₀ x) = -x)
@@ -430,13 +451,14 @@ theorem kerOrbitTorusAdjointEquivQuotientRange_apply (hℓ : 0 < ℓ) (hd : 0 < 
     kerEquivQuotientRangeOfInnerApplyEq_apply, kerOrbitTorusAdjointEquiv_apply,
     LinearMap.neg_apply, LinearMap.smul_apply, ContinuousLinearMap.coe_coe]
 
-/-- **The determinant line of the twisted orbit-torus operator.** On maps periodic along
-`(k ℓ, 0)` and twisted by `ε₂` along `(a ℓ, n d)`, the line `det (ker D) ⊗ (det (ker D†))^*`,
-with the kernel of the formal adjoint in the place of the cokernel, is isomorphic to the
-determinant line `det (ker (ε₂ - Q)) ⊗ (det (coker (ε₂ - Q)))^*` of the finite map `ε₂ - Q`, where
-`Q = Ψ(d) ^ n` is the return map of the `n`-th iterate of the loop. The isomorphism is induced by
-`TauCeti.kerOrbitTorusOperatorEquiv` on the kernel and by
-`TauCeti.kerOrbitTorusAdjointEquivQuotientRange` on the cokernel. -/
+/-- *The determinant line of the twisted orbit-torus operator.* On maps periodic along
+$`(k \mathcal{l}, 0)` and twisted by {lean}`ε₂` along $`(a \mathcal{l}, n d)`, the line
+$`\det(\ker D) \otimes (\det(\ker D^\dagger))^*`, with the kernel of the formal adjoint in the place
+of the cokernel, is isomorphic to the determinant line
+$`\det(\ker(\varepsilon_2 - Q)) \otimes (\det(\operatorname{coker}(\varepsilon_2 - Q)))^*` of the
+finite map $`\varepsilon_2 - Q`, where $`Q = \Psi(d)^n` is the return map of the {lean}`n`-th
+iterate of the loop. The isomorphism is induced by {name}`TauCeti.kerOrbitTorusOperatorEquiv` on the
+kernel and by {name}`TauCeti.kerOrbitTorusAdjointEquivQuotientRange` on the cokernel. -/
 def orbitTorusDetLineEquiv (hℓ : 0 < ℓ) (hd : 0 < d) (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫)
     (hJ₀sq : ∀ x, J₀ (J₀ x) = -x) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
     (hS1 : ContDiff ℝ 1 S) (hper : Function.Periodic S d) (hε₂ : ε₂ ^ 2 = 1) {k n : ℕ}
@@ -452,10 +474,10 @@ def orbitTorusDetLineEquiv (hℓ : 0 < ℓ) (hd : 0 < d) (hJ₀ : ∀ x y, ⟪J�
     (LinearEquiv.detLineCongr
       (kerOrbitTorusAdjointEquivQuotientRange hℓ hd hJ₀ hJ₀sq hS hS1 hper hε₂ hk hn a)).symm.dualMap
 
-/-- `TauCeti.orbitTorusDetLineEquiv` on a pure tensor `x ⊗ φ`: the kernel factor `x` is transported
-along `TauCeti.kerOrbitTorusOperatorEquiv`, and the dual factor `φ` is transported contravariantly,
-by precomposition with the determinant-line transport along the inverse of
-`TauCeti.kerOrbitTorusAdjointEquivQuotientRange`. -/
+/-- {name}`TauCeti.orbitTorusDetLineEquiv` on a pure tensor $`x \otimes \varphi`: the kernel factor
+{lean}`x` is transported along {name}`TauCeti.kerOrbitTorusOperatorEquiv`, and the dual factor
+{lean}`φ` is transported contravariantly, by precomposition with the determinant-line transport
+along the inverse of {name}`TauCeti.kerOrbitTorusAdjointEquivQuotientRange`. -/
 @[simp]
 theorem orbitTorusDetLineEquiv_tmul (hℓ : 0 < ℓ) (hd : 0 < d)
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hJ₀sq : ∀ x, J₀ (J₀ x) = -x)

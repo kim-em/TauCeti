@@ -8,46 +8,50 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.InjectivePoint
 public import TauCeti.Geometry.Symplectic.JHolomorphic.SomewhereInjective
 import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantitative injective points of closed curves away from a fixed region
 
-In the transversality theory of pseudoholomorphic spheres relative to a region `s` on which the
-almost complex structure is held fixed, a somewhere injective curve `u` is perturbed near one of its
-injective points, and this point must map outside `s`. The residual theorem is proved over a
+In the transversality theory of pseudoholomorphic spheres relative to a region $`s` on which the
+almost complex structure is held fixed, a somewhere injective curve $`u` is perturbed near one of
+its injective points, and this point must map outside $`s`. The residual theorem is proved over a
 countable exhaustion of the somewhere injective curves by pieces on which this point is
-quantitatively injective: for a constant `n`, the curve is antilipschitz from the point with
-constant `n` (`TauCeti.AntilipschitzWithFrom`), and the image of the point lies at distance at
-least `1 / n` from `s`. This file proves that these pieces cover every relevant curve.
+quantitatively injective: for a constant $`n`, the curve is antilipschitz from the point with
+constant $`n` ({name}`TauCeti.AntilipschitzWithFrom`), and the image of the point lies at distance
+at least $`1 / n` from $`s`. This file proves that these pieces cover every relevant curve.
 
-Let `u : S → N` be a somewhere injective `C²` pseudoholomorphic map from a compact connected
+Let $`u : S \to N` be a somewhere injective $`C^2` pseudoholomorphic map from a compact connected
 Hausdorff Riemann surface into a Hausdorff almost complex manifold, both carrying Riemannian
-metrics, and let `s` be a closed subset of `N` not containing the whole image of `u`.
+metrics, and let $`s` be a closed subset of $`N` not containing the whole image of $`u`.
 
-* The injective points of `u` are dense
-  (`TauCeti.IsSomewhereInjective.dense_setOf_isInjectivePoint`), so `u` has one in the open set
-  `u⁻¹(N \ s)` (`TauCeti.IsSomewhereInjective.exists_isInjectivePoint_apply_mem`).
-* An injective point `z` with `u z ∉ s` is quantitatively such for some constant
-  (`Continuous.isInjectivePoint_and_notMem_iff_exists_nat_antilipschitzWithFrom_inv_le_infEDist`).
+* The injective points of $`u` are dense
+  ({name}`TauCeti.IsSomewhereInjective.dense_setOf_isInjectivePoint`), so $`u` has one in the open
+  set $`u^{-1}(N \setminus s)`
+  ({name}`TauCeti.IsSomewhereInjective.exists_isInjectivePoint_apply_mem`).
+* An injective point $`z` with $`u z \notin s` is quantitatively such for some constant
+  ({name}`Continuous.isInjectivePoint_and_notMem_iff_exists_nat_antilipschitzWithFrom_inv_le_infEDist`).
 
-Hence `u` lies in the piece of some constant `n`
-(`TauCeti.IsSomewhereInjective.exists_nat_antilipschitzWithFrom_inv_le_infEDist`). Since `u` is
-`C¹` on a compact connected surface, it is moreover Lipschitz for the Riemannian distances
-(`ContMDiff.exists_lipschitzWith`), and so, for one constant `n`, it lies in the piece of
-`n`-Lipschitz curves antilipschitz with constant `n` from a point at distance at least `1 / n`
-from `s`
-(`TauCeti.IsSomewhereInjective.exists_nat_lipschitzWith_antilipschitzWithFrom_inv_le_infEDist`).
-The hypothesis that `u` leaves `s` is where Stokes' theorem enters: a closed pseudoholomorphic
+Hence $`u` lies in the piece of some constant $`n`
+({forward}`TauCeti.IsSomewhereInjective.exists_nat_antilipschitzWithFrom_inv_le_infEDist`). Since
+$`u` is $`C^1` on a compact connected surface, it is moreover Lipschitz for the Riemannian distances
+({name}`ContMDiff.exists_lipschitzWith`), and so, for one constant $`n`, it lies in the piece of
+$`n`-Lipschitz curves antilipschitz with constant $`n` from a point at distance at least $`1 / n`
+from $`s`
+({forward}`TauCeti.IsSomewhereInjective.exists_nat_lipschitzWith_antilipschitzWithFrom_inv_le_infEDist`).
+The hypothesis that $`u` leaves $`s` is where Stokes' theorem enters: a closed pseudoholomorphic
 curve lying in an open set on which a taming form is exact is constant
-(`TauCeti.apply_eq_of_isPseudoholomorphicAt_of_range_subset`), so a nonconstant one leaves every
-closed region inside such a set. For fixed
-constants the pieces are closed (`TauCeti.isClosed_setOfPred_antilipschitzWithFrom_and_le_infEDist`)
-and, with a Lipschitz bound and when `N` is compact, compact
-(`TauCeti.isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom_le_infEDist`).
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Energy.Exact")}`TauCeti.apply_eq_of_isPseudoholomorphicAt_of_range_subset`),
+so a nonconstant one leaves every closed region inside such a set. For fixed constants the pieces
+are closed ({name}`TauCeti.isClosed_setOfPred_antilipschitzWithFrom_and_le_infEDist`) and, with a
+Lipschitz bound and when $`N` is compact, compact
+({name (scope := "TauCeti.Topology.ContinuousMap.Ascoli")}`TauCeti.isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom_le_infEDist`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012, §2.5 (injective points) and §3.2 (the
   exhaustion of the simple curves in the proof of transversality, and its relative version).
 -/
@@ -71,12 +75,12 @@ variable {S : Type*} [MetricSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(ℂ) 
   [IsContinuousRiemannianBundle E (fun y : N ↦ TangentSpace I y)]
   {J : SmoothAlmostComplexStructure I N} {u : S → N}
 
-/-- **Somewhere injective closed curves leaving a closed region lie in a piece of the
-exhaustion.** Let `u : S → N` be a somewhere injective `C²` pseudoholomorphic map from a compact
-connected Riemann surface into an almost complex manifold, both with Riemannian metrics, and let
-`s` be a closed subset of `N` that does not contain the whole image of `u`. Then, for some natural
-number `n`, `u` is antilipschitz with constant `n` from some point `z` whose image lies at extended
-distance at least `1 / n` from `s`. -/
+/-- *Somewhere injective closed curves leaving a closed region lie in a piece of the exhaustion.*
+Let $`u : S \to N` be a somewhere injective $`C^2` pseudoholomorphic map from a compact connected
+Riemann surface into an almost complex manifold, both with Riemannian metrics, and let {lean}`s` be
+a closed subset of {lean}`N` that does not contain the whole image of {lean}`u`. Then, for some
+natural number $`n`, {lean}`u` is antilipschitz with constant $`n` from some point $`z` whose image
+lies at extended distance at least $`1 / n` from {lean}`s`. -/
 theorem IsSomewhereInjective.exists_nat_antilipschitzWithFrom_inv_le_infEDist [CompactSpace S]
     [ConnectedSpace S] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -89,14 +93,16 @@ theorem IsSomewhereInjective.exists_nat_antilipschitzWithFrom_inv_le_infEDist [C
       hz.mdifferentiableAt hs).1 ⟨hz, hzs⟩
   exact ⟨n, z, hn⟩
 
-/-- **Somewhere injective closed curves leaving a closed region lie in a Lipschitz piece of the
-exhaustion.** Let `u : S → N` be a somewhere injective `C²` pseudoholomorphic map from a compact
+/-- *Somewhere injective closed curves leaving a closed region lie in a Lipschitz piece of the
+exhaustion.* Let $`u : S \to N` be a somewhere injective $`C^2` pseudoholomorphic map from a compact
 connected Riemann surface into an almost complex manifold, both with Riemannian metrics, and let
-`s` be a closed subset of `N` that does not contain the whole image of `u`. Then, for some natural
-number `n`, `u` is `n`-Lipschitz and antilipschitz with constant `n` from some point `z` whose
-image lies at extended distance at least `1 / n` from `s`. When `N` is compact, for fixed `n`
-these curves, with the point `z`, form a compact subset of `C(S, N) × S`
-(`TauCeti.isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom_le_infEDist`). -/
+{lean}`s` be a closed subset of {lean}`N` that does not contain the whole image of {lean}`u`. Then,
+for some natural number $`n`, {lean}`u` is $`n`-Lipschitz and antilipschitz with constant $`n` from
+some point $`z` whose image lies at extended distance at least $`1 / n` from {lean}`s`. When
+{lean}`N` is compact, for fixed $`n` these curves, with the point $`z`, form a compact subset of
+$`C(S, N) \times S`
+({name (scope := "TauCeti.Topology.ContinuousMap.Ascoli")}`TauCeti.isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom_le_infEDist`).
+-/
 theorem IsSomewhereInjective.exists_nat_lipschitzWith_antilipschitzWithFrom_inv_le_infEDist
     [CompactSpace S] [ConnectedSpace S] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)

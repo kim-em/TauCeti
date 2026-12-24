@@ -17,98 +17,109 @@ import TauCeti.Analysis.Holder.Evaluation
 import TauCeti.Analysis.Normed.Algebra.CayleyChart
 import TauCeti.Analysis.Normed.Operator.ComplexLinearPart
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pseudoholomorphic discs for structures of class `C²`
+# Pseudoholomorphic discs for structures of class $`C^2`
 
-Let `F` be a finite-dimensional complex normed space and `J : F → (F →L[ℝ] F)` a field of real
-endomorphisms of class `C²` near `0` with `J(0) v = i v`, such as an almost complex structure
-written in coordinates centred at a point where it is standard. The discs of
-`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Existence` solve `∂ₛu + J(u) ∂ₜu = 0` when the
-derivative of `J` and its Lipschitz constant are small on the ball of radius `4`. Rescaling the
-argument, `x ↦ J(t x)` with small `t > 0`, makes them so, and rescaling the disc back,
-`z ↦ t v(z / (t μ))`, gives solutions near `0` of the original equation.
+Let $`F` be a finite-dimensional complex normed space and $`J`, a map from $`F` to the continuous
+$`\mathbb{R}`-linear maps from $`F` to $`F`, a field of real endomorphisms of class $`C^2` near $`0`
+with $`J(0) v = i v`, such as an almost complex structure written in coordinates centred at a point
+where it is standard. The discs of {module}`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Existence`
+solve $`\partial_s u + J(u) \partial_t u = 0` when the derivative of $`J` and its Lipschitz constant
+are small on the ball of radius $`4`. Rescaling the argument, $`x \mapsto J(t x)` with small
+$`t > 0`, makes them so, and rescaling the disc back, $`z \mapsto t v(z / (t \mu))`, gives solutions
+near $`0` of the original equation.
 
-* Through the centre `0` there is a solution in every complex direction: for every `ξ ∈ F` there
-  is a `C¹` solution near `0` with `u(0) = 0` and `∂ₛu(0) = ξ`
-  (`TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_of_contDiffAt`).
-* If moreover `J(x)² = -1` near `0`, the Beltrami coefficient `Q = -cayleyCoord i J` of `J` is of
-  class `C²` near `0`, vanishes at `0` and takes conjugate-linear values, and the Beltrami equation
-  `\bar∂u = Q(u) ∂u` is equivalent to `∂ₛu + J(u) ∂ₜu = 0`. The rotation-equivariant discs of the
-  Beltrami equation then give a family of discs `u_ξ` through `0` in every direction `‖ξ‖ ≤ 1`, on
-  a common disc, with `u_{c ξ}(w) = u_ξ(c w)` for `|c| = 1`
-  (`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq`).
-  This equivariance is the `U(1)` normal-frame equivariance of the normal disc families used to
+* Through the centre $`0` there is a solution in every complex direction: for every $`\xi \in F`
+  there is a $`C^1` solution near $`0` with $`u(0) = 0` and $`\partial_s u(0) = \xi`
+  ({forward}`TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_of_contDiffAt`).
+* If moreover $`J(x)^2 = -1` near $`0`, the Beltrami coefficient
+  {forward_lean (ns := TauCeti)}`Q = -cayleyCoord i J` of $`J` is of class $`C^2` near $`0`,
+  vanishes at $`0` and takes conjugate-linear values, and the Beltrami equation
+  $`\bar\partial u = Q(u) \partial u` is equivalent to $`\partial_s u + J(u) \partial_t u = 0`. The
+  rotation-equivariant discs of the Beltrami equation then give a family of discs $`u_{\xi}` through
+  $`0` in every direction $`\|\xi\| \le 1`, on a common disc, with $`u_{c \xi}(w) = u_{\xi}(c w)`
+  for $`|c| = 1`
+  ({forward (full := TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq)}`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq`).
+  This equivariance is the $`U(1)` normal-frame equivariance of the normal disc families used to
   foliate a neighbourhood of a pseudoholomorphic curve in the large-parameter analysis of the
   Seiberg–Witten equations.
-* The discs are close to complex lines. In the rescaled coordinates the Beltrami coefficient is
-  of size `O(t)` in the `C¹` norm, and the disc of a small coefficient is close in `C¹` to the
-  disc `w ↦ w ξ` of the zero coefficient. So, for any `κ > 0`, the family can be chosen on a disc
-  small enough that `‖du_ξ - (w ↦ w ξ)‖ ≤ κ` there. With `κ = 1/2` and `‖ξ‖ = 1`, `u_ξ` is
-  `2`-antilipschitz on that disc and so is its derivative at every point: each disc is an
-  embedding, injective with injective derivative.
-* The family depends continuously on the structure. Let `J p` depend on a parameter `p` in a real
-  normed space, jointly of class `C²` near `(p, 0)` for every `p` in a compact set `S`. The
+* The discs are close to complex lines. In the rescaled coordinates the Beltrami coefficient is of
+  size $`O(t)` in the $`C^1` norm, and the disc of a small coefficient is close in $`C^1` to the
+  disc $`w \mapsto w \xi` of the zero coefficient. So, for any $`\kappa > 0`, the family can be
+  chosen on a disc small enough that $`\|du_{\xi} - (w \mapsto w \xi)\| \le \kappa` there. With
+  $`\kappa = 1/2` and $`\|\xi\| = 1`, $`u_{\xi}` is $`2`-antilipschitz on that disc and so is its
+  derivative at every point: each disc is an embedding, injective with injective derivative.
+* The family depends continuously on the structure. Let $`J(p)` depend on a parameter $`p` in a real
+  normed space, jointly of class $`C^2` near $`(p, 0)` for every $`p` in a compact set $`S`. The
   Beltrami coefficients and their derivatives are then bounded, and the derivatives uniformly
-  Lipschitz, on one ball about `0` for all `p ∈ S`, so a single rescaling factor serves every
-  `p ∈ S`, and the discs `u_{p, ξ}` live on a common disc. On that disc the Beltrami coefficients
-  of nearby parameters are close in `C¹`, by uniform continuity on a compact set, and the discs
-  depend Lipschitz continuously on the coefficient and the first jet. So `u_{p, ξ}(z)` and its
-  derivative are jointly continuous in `(p, ξ, z)`
-  (`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_continuousOn`).
-  For the structures `J p` read in coordinates centred at the points `p` of a pseudoholomorphic
+  Lipschitz, on one ball about $`0` for all $`p \in S`, so a single rescaling factor serves every
+  $`p \in S`, and the discs $`u_{p, \xi}` live on a common disc. On that disc the Beltrami
+  coefficients of nearby parameters are close in $`C^1`, by uniform continuity on a compact set, and
+  the discs depend Lipschitz continuously on the coefficient and the first jet. So $`u_{p, \xi}(z)`
+  and its derivative are jointly continuous in $`(p, \xi, z)`
+  ({forward (full := TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_continuousOn)}`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_continuousOn`).
+  For the structures $`J(p)` read in coordinates centred at the points $`p` of a pseudoholomorphic
   curve, this is the continuity in the base point of the family of normal discs. The family for a
   single structure is the case of a one-point parameter set.
-* The discs depend Lipschitz continuously on the structure. For a family of structures `J p`,
-  jointly of class `C²` in the base point `p` and in `x`, with `J p 0 = i`, as for an almost complex
-  structure written at each point of a curve in coordinates centred there, one rescaling `t` serves
-  every base point near a given one, so the discs `u_{p, ξ}` are defined on a common disc. The
-  Beltrami coefficients of `J p` and `J p'`, rescaled by `t`, differ by `O(‖p - p'‖)` in `C¹`, and
-  the discs of two such coefficients differ by `O(‖ξ - ξ'‖ + ‖p - p'‖)` in `C¹`
-  (`TauCeti.exists_pos_exists_conjWirtingerDeriv_eq_and_apply_smul_eq_and_norm_sub_le`). So the
-  discs `u_{p, ξ}` and their derivatives are Lipschitz in the base point and the first jet
-  (`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add`). The family
-  at a single structure is the constant family.
-* The discs depend smoothly on the base point. If the family `J p` is of class `C^(n+2)`, `n ≥ 1`,
-  over a finite-dimensional space of base points, the rescaled Beltrami coefficients are a
-  `C^(n+2)` family, once the rescaling is small enough that they only read `J` where it is of class
-  `C^(n+2)`. Their discs and derivatives on the unit disc are then `C^n` in `(p, ξ)` as `1/2`-Hölder
-  fields, for `‖ξ‖ < 1`
-  (`TauCeti.exists_pos_exists_conjWirtingerDeriv_eq_and_apply_smul_eq_and_norm_sub_le`).
-  Evaluating at `z / t` gives `u_{p, ξ}(z)` and `Du_{p, ξ}(z)` as `C^n` functions of `(p, ξ)`
-  (`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add`). Since the
-  evaluations of `1/2`-Hölder fields depend Hölder continuously on the point, evaluating at the
-  moving point `z / t` makes `u_{p, ξ}(z)` a jointly `C¹` function of `(p, ξ, z)`
-  (`TauCeti.HolderSpace.contDiffAt_one_uncurry_of_apply_eq`). Higher joint regularity would need
-  higher regularity of the discs in `z`, which the Hölder fields do not record.
+* The discs depend Lipschitz continuously on the structure. For a family of structures $`J(p)`,
+  jointly of class $`C^2` in the base point $`p` and in $`x`, with $`J(p, 0) = i`, as for an almost
+  complex structure written at each point of a curve in coordinates centred there, one rescaling
+  $`t` serves every base point near a given one, so the discs $`u_{p, \xi}` are defined on a common
+  disc. The Beltrami coefficients of $`J(p)` and $`J(p')`, rescaled by $`t`, differ by
+  $`O(\|p - p'\|)` in $`C^1`, and the discs of two such coefficients differ by
+  $`O(\|\xi - \xi'\| + \|p - p'\|)` in $`C^1`
+  ({name}`TauCeti.exists_pos_exists_conjWirtingerDeriv_eq_and_apply_smul_eq_and_norm_sub_le`). So
+  the discs $`u_{p, \xi}` and their derivatives are Lipschitz in the base point and the first jet
+  ({forward (full := TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add)}`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add`).
+  The family at a single structure is the constant family.
+* The discs depend smoothly on the base point. If the family $`J(p)` is of class $`C^{n+2}`,
+  $`n \ge 1`, over a finite-dimensional space of base points, the rescaled Beltrami coefficients are
+  a $`C^{n+2}` family, once the rescaling is small enough that they only read $`J` where it is of
+  class $`C^{n+2}`. Their discs and derivatives on the unit disc are then $`C^n` in $`(p, \xi)` as
+  $`1/2`-Hölder fields, for $`\|\xi\| < 1`
+  ({name}`TauCeti.exists_pos_exists_conjWirtingerDeriv_eq_and_apply_smul_eq_and_norm_sub_le`).
+  Evaluating at $`z / t` gives $`u_{p, \xi}(z)` and $`Du_{p, \xi}(z)` as $`C^n` functions of
+  $`(p, \xi)`
+  ({forward (full := TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add)}`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add`).
+  Since the evaluations of $`1/2`-Hölder fields depend Hölder continuously on the point, evaluating
+  at the moving point $`z / t` makes $`u_{p, \xi}(z)` a jointly $`C^1` function of $`(p, \xi, z)`
+  ({name}`TauCeti.HolderSpace.contDiffAt_one_uncurry_of_apply_eq`). Higher joint regularity would
+  need higher regularity of the discs in $`z`, which the Hölder fields do not record.
 
 ## Main results
 
-* `TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_of_contDiffAt`: for a structure of class
-  `C²` near `0`, a solution near `0` with `u(0) = 0` and `∂ₛu(0) = ξ`, for every `ξ`.
-* `exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq`: for
-  an almost complex structure of class `C²` near `0` and any `κ > 0`, a family of such discs
-  `u_ξ`, `‖ξ‖ ≤ 1`, on a common disc, with `u_{c ξ}(w) = u_ξ(c w)` for `|c| = 1`, derivatives
-  within `κ` of the derivative of `w ↦ w ξ`, and `Du_ξ - Du_{ξ'}` within `‖ξ - ξ'‖ / 8` of the
-  derivative of `w ↦ w (ξ - ξ')`.
-* `TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_antilipschitzWith`:
+* {forward}`TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_of_contDiffAt`: for a structure of
+  class $`C^2` near $`0`, a solution near $`0` with $`u(0) = 0` and $`\partial_s u(0) = \xi`, for
+  every $`\xi`.
+* {forward (full := TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq)}`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq`:
+  for an almost complex structure of class $`C^2` near $`0` and any $`\kappa > 0`, a family of such
+  discs $`u_{\xi}`, $`\|\xi\| \le 1`, on a common disc, with $`u_{c \xi}(w) = u_{\xi}(c w)` for
+  $`|c| = 1`, derivatives within $`\kappa` of the derivative of $`w \mapsto w \xi`, and
+  $`Du_{\xi} - Du_{\xi'}` within $`\|\xi - \xi'\| / 8` of the derivative of
+  $`w \mapsto w (\xi - \xi')`.
+* {forward}`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_antilipschitzWith`:
   such a family in which every disc with a unit first jet, and its derivative at every point, is
-  `2`-antilipschitz, so that the discs are embedded.
-* `exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_continuousOn`: for structures
-  `J p` depending on a parameter, jointly of class `C²` near `(p, 0)` for `p` in a compact set
-  `S`, such families `u_{p, ξ}` on one common disc for all `p ∈ S`, with `u_{p, ξ}(z)`
-  and its derivative jointly continuous in `(p, ξ, z)`.
-* `TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add`: for
-  a family of such structures `J p`, jointly of class `C^(n+2)` near `(p₀, 0)`, rotation-equivariant
-  discs `u_{p, ξ}` on a common disc for all `p` near `p₀`, close to complex lines, with `u_{p, ξ}`
-  and `Du_{p, ξ}` Lipschitz in `(p, ξ)`, and, for `n ≥ 1` and finitely many base-point
-  dimensions, pointwise `C^n` in `(p, ξ)` for `‖ξ‖ < 1` and jointly `C¹` in `(p, ξ, z)`.
+  $`2`-antilipschitz, so that the discs are embedded.
+* {forward (full := TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_continuousOn)}`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_continuousOn`:
+  for structures $`J(p)` depending on a parameter, jointly of class $`C^2` near $`(p, 0)` for $`p`
+  in a compact set $`S`, such families $`u_{p, \xi}` on one common disc for all $`p \in S`, with
+  $`u_{p, \xi}(z)` and its derivative jointly continuous in $`(p, \xi, z)`.
+* {forward}`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add`:
+  for a family of such structures $`J(p)`, jointly of class $`C^{n+2}` near $`(p_0, 0)`,
+  rotation-equivariant discs $`u_{p, \xi}` on a common disc for all $`p` near $`p_0`, close to
+  complex lines, with $`u_{p, \xi}` and $`Du_{p, \xi}` Lipschitz in $`(p, \xi)`, and, for $`n \ge 1`
+  and finitely many base-point dimensions, pointwise $`C^n` in $`(p, \xi)` for $`\|\xi\| < 1` and
+  jointly $`C^1` in $`(p, \xi, z)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Appendix E.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -125,15 +136,16 @@ section Rescaling
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- Rescaling by `t ≥ 0` maps the ball of radius `4` into the ball of radius `r ≥ 4 t`. -/
+/-- Rescaling by $`t \ge 0` maps the ball of radius $`4` into the ball of radius $`r \ge 4 t`. -/
 private theorem smul_mem_closedBall_of_four_mul_le {r t : ℝ} (ht : 0 ≤ t) (htr : 4 * t ≤ r)
     {x : F} (hx : ‖x‖ ≤ 4) : t • x ∈ closedBall (0 : F) r := by
   rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_of_nonneg ht]
   nlinarith [norm_nonneg x]
 
-/-- Rescaling the argument of a structure by `t` multiplies its derivative by `t` and the
-Lipschitz constant of the derivative by `t²`: bounds `A` and `L` on the ball of radius `r ≥ 4 t`
-with `t A ≤ η` and `t² L ≤ η` give the bounds `η` for `x ↦ J (t x)` on the ball of radius `4`. -/
+/-- Rescaling the argument of a structure by {lean}`t` multiplies its derivative by {lean}`t` and
+the Lipschitz constant of the derivative by $`t^2`: bounds {lean}`A` and {lean}`L` on the ball of
+radius $`r \ge 4 t` with $`t A \le \eta` and $`t^2 L \le \eta` give the bounds {lean}`η` for
+{lean}`fun x ↦ J (t • x)` on the ball of radius $`4`. -/
 private theorem rescale_bounds (J : F → F →L[ℝ] F) {r A L t η : ℝ} (ht : 0 < t) (htr : 4 * t ≤ r)
     (htA : t * A ≤ η) (htL : t ^ 2 * L ≤ η)
     (hd : ∀ x ∈ closedBall (0 : F) r, DifferentiableAt ℝ J x)
@@ -159,7 +171,7 @@ private theorem rescale_bounds (J : F → F →L[ℝ] F) {r A L t η : ℝ} (ht 
       _ = t ^ 2 * L * ‖x - y‖ := by ring
       _ ≤ η * ‖x - y‖ := mul_le_mul_of_nonneg_right htL (norm_nonneg _)
 
-/-- The derivative of the rescaled disc `z ↦ t v(z / κ)`. -/
+/-- The derivative of the rescaled disc $`z \mapsto t v(z / \kappa)`. -/
 private theorem fderiv_rescale_apply {v : ℂ → F} {z : ℂ} (t κ : ℝ)
     (hv : DifferentiableAt ℝ v (κ⁻¹ • z)) (w : ℂ) :
     fderiv ℝ (fun z : ℂ ↦ t • v (κ⁻¹ • z)) z w = (t * κ⁻¹) • fderiv ℝ v (κ⁻¹ • z) w := by
@@ -168,9 +180,10 @@ private theorem fderiv_rescale_apply {v : ℂ → F} {z : ℂ} (t κ : ℝ)
   rw [h.fderiv]
   simp [smul_smul]
 
-/-- A disc `v`, `C¹` on the disc of radius `2` with `v(0) = 0` and `∂ₛv(0) = μ ξ`, rescales to
-the disc `u(z) = t v(z / (t μ))`, `C¹` on the disc of radius `t μ / 2` with `u(0) = 0` and
-`∂ₛu(0) = ξ`; there `Du(z) = μ⁻¹ Dv(z / (t μ))`. -/
+/-- A disc {lean}`v`, $`C^1` on the disc of radius $`2` with $`v(0) = 0` and
+$`\partial_s v(0) = \mu \xi`, rescales to the disc $`u(z) = t v(z / (t \mu))`, $`C^1` on the disc of
+radius $`t \mu / 2` with $`u(0) = 0` and $`\partial_s u(0) = \xi`; there
+$`Du(z) = \mu^{-1} Dv(z / (t \mu))`. -/
 private theorem rescale_props {ξ : F} {t μ : ℝ} (ht : 0 < t) (hμ : 0 < μ) {v : ℂ → F}
     (hvC : ContDiffOn ℝ 1 v (ball 0 2)) (hv0 : v 0 = 0) (hv1 : fderiv ℝ v 0 1 = μ • ξ) :
     ContDiffOn ℝ 1 (fun z ↦ t • v ((t * μ)⁻¹ • z)) (ball 0 (t * μ / 2)) ∧
@@ -194,10 +207,10 @@ private theorem rescale_props {ξ : F} {t μ : ℝ} (ht : 0 < t) (hμ : 0 < μ) 
   · rw [fderiv_rescale_apply t κ (by simpa using hvd 0 (by simpa using hκ)), smul_zero, hv1,
       smul_smul, mul_right_comm, mul_inv_cancel₀ hκ.ne', one_smul]
 
-/-- A rescaling factor `t ≤ 1` with `4 t ≤ r`, `t A ≤ η` and `t² L ≤ η`, for which bounds `A`
-and `L` on the derivative of a structure on the ball of radius `r` and on its Lipschitz constant
-give the bounds `η` for the rescaled structure (`rescale_bounds`). It depends only on `η`, `r`, `A`
-and `L`. -/
+/-- A rescaling factor $`t \le 1` with $`4 t \le r`, $`t A \le \eta` and $`t^2 L \le \eta`, for
+which bounds {lean}`A` and {lean}`L` on the derivative of a structure on the ball of radius
+{lean}`r` and on its Lipschitz constant give the bounds {lean}`η` for the rescaled structure
+({name}`rescale_bounds`). It depends only on {lean}`η`, {lean}`r`, {lean}`A` and {lean}`L`. -/
 private theorem exists_rescale {η r A L : ℝ} (hη : 0 < η) (hr : 0 < r) (hA : 0 ≤ A) (hL : 0 ≤ L) :
     ∃ t > 0, t ≤ 1 ∧ 4 * t ≤ r ∧ t * A ≤ η ∧ t ^ 2 * L ≤ η := by
   set t := min (min (r / 4) 1) (η / (A + L + 1))
@@ -211,10 +224,10 @@ private theorem exists_rescale {η r A L : ℝ} (hη : 0 < η) (hr : 0 < r) (hA 
   exact ⟨t, ht, ht1, by linarith, by nlinarith [mul_nonneg ht.le hL],
     by nlinarith [mul_nonneg ht.le hA]⟩
 
-/-- **Discs solving `∂ₛu + J(u) ∂ₜu = 0` with a prescribed first jet.** Let
-`J : F → (F →L[ℝ] F)` be of class `C²` near `0` with `J(0) v = i v`. For every `ξ ∈ F` there is a
-`C¹` map `u` from a disc about `0` in `ℂ` to `F` with `u(0) = 0` and `∂ₛu(0) = ξ` which solves
-`∂ₛu + J(u) ∂ₜu = 0`. -/
+/-- *Discs solving $`\partial_s u + J(u) \partial_t u = 0` with a prescribed first jet.* Let
+{lean}`J : F → (F →L[ℝ] F)` be of class $`C^2` near $`0` with $`J(0) v = i v`. For every
+$`\xi \in F` there is a $`C^1` map $`u` from a disc about $`0` in $`\mathbb{C}` to {lean}`F` with
+$`u(0) = 0` and $`\partial_s u(0) = \xi` which solves $`\partial_s u + J(u) \partial_t u = 0`. -/
 theorem exists_fderiv_one_add_apply_fderiv_I_eq_zero_of_contDiffAt [FiniteDimensional ℂ F]
     {J : F → F →L[ℝ] F} (hJ : ContDiffAt ℝ 2 J 0) (hJ0 : ∀ v, J 0 v = I • v) (ξ : F) :
     ∃ ε > 0, ∃ u : ℂ → F, ContDiffOn ℝ 1 u (ball 0 ε) ∧ u 0 = 0 ∧ fderiv ℝ u 0 1 = ξ ∧
@@ -246,14 +259,16 @@ theorem exists_fderiv_one_add_apply_fderiv_I_eq_zero_of_contDiffAt [FiniteDimens
 
 end Rescaling
 
-/-! ### Rotation-equivariant families of `J`-holomorphic discs -/
+/-! ### Rotation-equivariant families of $`J`-holomorphic discs -/
 
-/-! #### The Beltrami coefficient of a structure near `i`
+/-! #### The Beltrami coefficient of a structure near $`i`
 
-The Beltrami coefficient of a real endomorphism `A` of `F` is `-cayleyCoord i A`, minus its
-Cayley coordinate (`TauCeti.cayleyCoord`) relative to the standard structure `i`, in the normed
-ring `F →L[ℝ] F`, where it depends smoothly on `A`. For `A² = -1` it is `(A + i)⁻¹ (i - A)`
-(`TauCeti.add_mul_cayleyCoord`) and conjugate linear (`TauCeti.cayleyCoord_mul_eq_neg_mul`). -/
+The Beltrami coefficient of a real endomorphism $`A` of $`F` is {forward_lean}`-cayleyCoord i A`,
+minus its Cayley coordinate ({name}`TauCeti.cayleyCoord`) relative to the standard structure $`i`,
+in the normed ring of continuous $`\mathbb{R}`-linear maps from $`F` to $`F`, where it depends
+smoothly on $`A`. For $`A^2 = -1` it is $`(A + i)^{-1} (i - A)`
+({name}`TauCeti.add_mul_cayleyCoord`) and conjugate linear
+({name}`TauCeti.cayleyCoord_mul_eq_neg_mul`). -/
 
 section EquivariantFamily
 
@@ -266,14 +281,14 @@ private theorem mul_self_eq_neg_one {A : F →L[ℝ] F} (hAA : ∀ v, A (A v) = 
   ext v
   simp [hAA]
 
-/-- An endomorphism acting as multiplication by `i` is `lsmul i`. -/
+/-- An endomorphism acting as multiplication by $`i` is $`\operatorname{lsmul}(i)`. -/
 private theorem eq_lsmul_I {A : F →L[ℝ] F} (hA : ∀ v, A v = I • v) :
     A = ContinuousLinearMap.lsmul ℝ ℂ I := by
   ext v
   simp [hA]
 
-/-- The Beltrami coefficient `Q` of `A` takes conjugate-linear values, `Q (i v) = -i Q v`, when
-`A² = -1`. -/
+/-- The Beltrami coefficient $`Q` of {lean}`A` takes conjugate-linear values, $`Q(i v) = -i Q(v)`,
+when $`A^2 = -1`. -/
 private theorem neg_cayleyCoord_apply_I_smul {A : F →L[ℝ] F} (hAA : ∀ v, A (A v) = -v) (v : F) :
     (-cayleyCoord (ContinuousLinearMap.lsmul ℝ ℂ I) A) (I • v) =
       -(I • (-cayleyCoord (ContinuousLinearMap.lsmul ℝ ℂ I) A) v) := by
@@ -282,8 +297,8 @@ private theorem neg_cayleyCoord_apply_I_smul {A : F →L[ℝ] F} (hAA : ∀ v, A
   simp only [mul_apply_eq_comp, neg_apply, ContinuousLinearMap.lsmul_apply] at h
   simp only [neg_apply, h, smul_neg]
 
-/-- `(A + i) Q v = (i - A) v` for the Beltrami coefficient `Q` of `A`, when `A² = -1` and `i + A`
-is invertible. -/
+/-- $`(A + i) Q(v) = (i - A) v` for the Beltrami coefficient $`Q` of {lean}`A`, when $`A^2 = -1` and
+$`i + A` is invertible. -/
 private theorem add_apply_neg_cayleyCoord {A : F →L[ℝ] F} (hAA : ∀ v, A (A v) = -v)
     (hA : IsUnit (ContinuousLinearMap.lsmul ℝ ℂ I + A)) (v : F) :
     A ((-cayleyCoord (ContinuousLinearMap.lsmul ℝ ℂ I) A) v) +
@@ -295,9 +310,9 @@ private theorem add_apply_neg_cayleyCoord {A : F →L[ℝ] F} (hAA : ∀ v, A (A
   simp only [neg_apply, map_neg, smul_neg]
   rw [← neg_add, h, neg_sub]
 
-/-- **The Beltrami form of the Cauchy–Riemann equation.** If `A² = -1`, `i + A` is invertible and
-the real-linear map `L : ℂ → F` satisfies `\bar∂L = Q ∂L` for the Beltrami coefficient `Q` of
-`A`, then `L 1 + A (L i) = 0`. -/
+/-- *The Beltrami form of the Cauchy–Riemann equation.* If $`A^2 = -1`, $`i + A` is invertible and
+the real-linear map $`L : \mathbb{C} \to F` satisfies $`\bar\partial L = Q \partial L` for the
+Beltrami coefficient $`Q` of {lean}`A`, then $`L(1) + A(L(i)) = 0`. -/
 private theorem apply_one_add_apply_apply_I_eq_zero {A : F →L[ℝ] F} (hAA : ∀ v, A (A v) = -v)
     (hA : IsUnit (ContinuousLinearMap.lsmul ℝ ℂ I + A)) {L : ℂ →L[ℝ] F}
     (hL : L.complexAntilinearPart 1 =
@@ -316,8 +331,8 @@ private theorem apply_one_add_apply_apply_I_eq_zero {A : F →L[ℝ] F} (hAA : �
     linear_combination (norm := module) (2⁻¹ : ℝ) • h
   rw [← hq, hAA, add_neg_cancel]
 
-/-- Near a point `(p, 0)` where the structures `J` are `C²` with `J p 0 = i` and square to `-1`
-nearby, they are `C²`, square to `-1` and `i + J` is invertible. -/
+/-- Near a point $`(p, 0)` where the structures {lean}`J` are $`C^2` with $`J(p, 0) = i` and square
+to $`-1` nearby, they are $`C^2`, square to $`-1` and $`i + J` is invertible. -/
 private theorem eventually_contDiffAt_and_isUnit [CompleteSpace F] {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] {J : P → F → F →L[ℝ] F} {p : P}
     (hJ : ContDiffAt ℝ 2 (fun q : P × F ↦ J q.1 q.2) (p, 0)) (hJ0 : ∀ v, J p 0 v = I • v)
@@ -334,13 +349,14 @@ private theorem eventually_contDiffAt_and_isUnit [CompleteSpace F] {P : Type*}
   exact (hJ.eventually (by simp)).and (hJJ.and
     ((continuousAt_const.add hJ.continuousAt).eventually (Units.isOpen.mem_nhds hU)))
 
-/-- **Uniform bounds for the Beltrami coefficients of a compact family of structures.** Let the
-structures `J p` depend on a parameter, jointly of class `C²` near `(p, 0)` with `J p 0 = i` and
-`J² = -1` near `(p, 0)`, for every `p` in a compact set `S`, and let `G (p, x)` be the Beltrami
-coefficient `-cayleyCoord i (J p x)`. Then on one closed ball of radius `r` about `0` and for every
-`p ∈ S`, `J p x² = -1`, `i + J p x` is invertible, and `x ↦ G (p, x)` is differentiable with
-derivative bounded by `A` and `A`-Lipschitz; and `G` and its derivative in `x` are jointly
-continuous on `S ×ˢ closedBall 0 r`. -/
+/-- *Uniform bounds for the Beltrami coefficients of a compact family of structures.* Let the
+structures $`J(p)` depend on a parameter, jointly of class $`C^2` near $`(p, 0)` with $`J(p, 0) = i`
+and $`J^2 = -1` near $`(p, 0)`, for every $`p` in a compact set {lean}`S`, and let $`G(p, x)` be the
+Beltrami coefficient $`-\operatorname{cayleyCoord}(i, J(p, x))`. Then on one closed ball of radius
+$`r` about $`0` and for every $`p \in S`, $`J p x^2 = -1`, $`i + J(p, x)` is invertible, and
+$`x \mapsto G (p, x)` is differentiable with derivative bounded by $`A` and $`A`-Lipschitz; and
+{lean}`G` and its derivative in $`x` are jointly continuous on {forward_lean}`S ×ˢ closedBall 0 r`.
+-/
 private theorem exists_uniform_bounds_neg_cayleyCoord [FiniteDimensional ℂ F] {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] {S : Set P} (hS : IsCompact S)
     {J : P → F → F →L[ℝ] F} (hJ : ∀ p ∈ S, ContDiffAt ℝ 2 (fun q : P × F ↦ J q.1 q.2) (p, 0))
@@ -406,11 +422,12 @@ private theorem exists_uniform_bounds_neg_cayleyCoord [FiniteDimensional ℂ F] 
   exact (((hGW.contDiffAt (isOpen_interior.mem_nhds (hTW hq))).differentiableAt
     two_ne_zero).hasFDerivAt.comp q.2 (hasFDerivAt_prodMk_right q.1 q.2)).fderiv
 
-/-- For a family of structures `J p`, jointly of class `C²` near `(p₀, 0)`, with `J p 0 = i` for `p`
-near `p₀` and `(J p x)² = -1` near `(p₀, 0)`, the Beltrami coefficient
-`Q(p, x) = -cayleyCoord i (J p x)` vanishes at `(p, 0)` for `p` near `p₀`, and on a small ball about
-`(p₀, 0)`, inside any prescribed neighbourhood `s` of `(p₀, 0)`, it is differentiable with Lipschitz
-derivative, `(J p x)² = -1` and `i + J p x` is invertible. -/
+/-- For a family of structures $`J(p)`, jointly of class $`C^2` near $`(p_0, 0)`, with
+$`J(p, 0) = i` for $`p` near {lean}`p₀` and $`(J p x)^2 = -1` near $`(p_0, 0)`, the Beltrami
+coefficient $`Q(p, x) = -\operatorname{cayleyCoord}(i, J(p, x))` vanishes at $`(p, 0)` for $`p` near
+{lean}`p₀`, and on a small ball about $`(p_0, 0)`, inside any prescribed neighbourhood {lean}`s` of
+$`(p_0, 0)`, it is differentiable with Lipschitz derivative, $`(J p x)^2 = -1` and $`i + J(p, x)` is
+invertible. -/
 private theorem exists_neg_cayleyCoord_local [CompleteSpace F] {J : E → F → F →L[ℝ] F} {p₀ : E}
     (hJ : ContDiffAt ℝ 2 (uncurry J) (p₀, 0)) (hJ0 : ∀ᶠ p in 𝓝 p₀, ∀ v, J p 0 v = I • v)
     (hJJ : ∀ᶠ q in 𝓝 (p₀, (0 : F)), ∀ v, J q.1 q.2 (J q.1 q.2 v) = -v) {s : Set (E × F)}
@@ -458,8 +475,8 @@ private theorem exists_neg_cayleyCoord_local [CompleteSpace F] {J : E → F → 
     fun p hp ↦ by rw [eq_lsmul_I (hr₃J (h₃ hp)), cayleyCoord_self, neg_zero],
     fun q hq ↦ hd q (h₁ hq), fun q hq q' hq' ↦ hL q (h₁ hq) q' (h₁ hq'), fun q hq ↦ hr₂J (h₂ hq)⟩
 
-/-- A coefficient vanishing at `0` with derivative bounded by `a` on the ball of radius `4` is
-within `4 a` of the zero coefficient in the `C¹` norm there. -/
+/-- A coefficient vanishing at $`0` with derivative bounded by {lean}`a` on the ball of radius $`4`
+is within {lean}`4 * a` of the zero coefficient in the $`C^1` norm there. -/
 private theorem norm_sub_zero_le_of_norm_fderiv_le {P : F → F →L[ℝ] F} {a : ℝ} (ha : 0 ≤ a)
     (hP0 : P 0 = 0) (hd : ∀ x ∈ closedBall (0 : F) 4, DifferentiableAt ℝ P x)
     (hA : ∀ x ∈ closedBall (0 : F) 4, ‖fderiv ℝ P x‖ ≤ a) :
@@ -474,8 +491,8 @@ private theorem norm_sub_zero_le_of_norm_fderiv_le {P : F → F →L[ℝ] F} {a 
   · rw [show fderiv ℝ (0 : F → F →L[ℝ] F) x = 0 from fderiv_const_apply 0, sub_zero]
     exact (hA x hx).trans (by linarith)
 
-/-- Bounds `a` on the derivative of a coefficient and on its Lipschitz constant on the ball of
-radius `4` give the bounds `b` for every `b ≥ a`. -/
+/-- Bounds {lean}`a` on the derivative of a coefficient and on its Lipschitz constant on the ball of
+radius $`4` give the bounds {lean}`b` for every $`b \ge a`. -/
 private theorem fderiv_bounds_mono {P : F → F →L[ℝ] F} {a b : ℝ} (hab : a ≤ b)
     (hA : ∀ x ∈ closedBall (0 : F) 4, ‖fderiv ℝ P x‖ ≤ a)
     (hL : ∀ x ∈ closedBall (0 : F) 4, ∀ y ∈ closedBall (0 : F) 4,
@@ -486,7 +503,7 @@ private theorem fderiv_bounds_mono {P : F → F →L[ℝ] F} {a b : ℝ} (hab : 
   ⟨fun x hx ↦ (hA x hx).trans hab, fun x hx y hy ↦
     (hL x hx y hy).trans (mul_le_mul_of_nonneg_right hab (norm_nonneg _))⟩
 
-/-- The derivative of a parametrization `w ↦ w ξ` of a complex line. -/
+/-- The derivative of a parametrization $`w \mapsto w \xi` of a complex line. -/
 private theorem fderiv_eq_smulRight_of_eq_smul {v : ℂ → F} {ξ : F} (hv : ∀ w, v w = w • ξ)
     (z : ℂ) : fderiv ℝ v z = (ContinuousLinearMap.id ℝ ℂ).smulRight ξ := by
   rw [show v = fun w ↦ w • ξ from funext hv]
@@ -494,9 +511,10 @@ private theorem fderiv_eq_smulRight_of_eq_smul {v : ℂ → F} {ξ : F} (hv : �
 
 /-! #### Families of structures over a parameter space -/
 
-/-- The slices `x ↦ Q(p, x)` of a map `Q` on `E × F` inherit, on the ball of radius `r` about `0`,
-the bounds of `Q` on the ball of radius `r` about `(p₀, 0)`: their derivative is `DQ(p, x) ∘ inr`,
-so it is bounded by the bound `A` of `DQ` and `K`-Lipschitz when `DQ` is. -/
+/-- The slices $`x \mapsto Q(p, x)` of a map {lean}`Q` on $`E \times F` inherit, on the ball of
+radius {lean}`r` about $`0`, the bounds of {lean}`Q` on the ball of radius {lean}`r` about
+$`(p_0, 0)`: their derivative is $`DQ(p, x) \circ \operatorname{inr}`, so it is bounded by the bound
+{lean}`A` of $`DQ` and {lean}`K`-Lipschitz when $`DQ` is. -/
 private theorem slice_bounds {Q : E × F → F →L[ℝ] F} {p₀ : E} {r A : ℝ} {K : ℝ≥0}
     (hd : ∀ q ∈ closedBall (p₀, (0 : F)) r, DifferentiableAt ℝ Q q)
     (hA : ∀ q ∈ closedBall (p₀, (0 : F)) r, ‖fderiv ℝ Q q‖ ≤ A)
@@ -523,18 +541,19 @@ private theorem slice_bounds {Q : E × F → F →L[ℝ] F} {p₀ : E} {r A : �
     simpa [Prod.norm_def] using h
 
 omit [NormedSpace ℝ E] in
-/-- For `‖p - p₀‖ ≤ r`, `‖x‖ ≤ 4`, `t ≥ 0` and `4 t ≤ r`, the point `(p, t x)` lies in the ball of
-radius `r` about `(p₀, 0)`. -/
+/-- For $`\|p - p_0\| \le r`, $`\|x\| \le 4`, $`t \ge 0` and $`4 t \le r`, the point $`(p, t x)`
+lies in the ball of radius {lean}`r` about $`(p_0, 0)`. -/
 private theorem mk_smul_mem_closedBall {p₀ p : E} {x : F} {r t : ℝ} (ht : 0 ≤ t)
     (htr : 4 * t ≤ r) (hp : p ∈ closedBall p₀ r) (hx : x ∈ closedBall (0 : F) 4) :
     (p, t • x) ∈ closedBall (p₀, (0 : F)) r := by
   rw [← closedBall_prod_same]
   exact ⟨hp, smul_mem_closedBall_of_four_mul_le ht htr (mem_closedBall_zero_iff.1 hx)⟩
 
-/-- Rescaled slices at two parameters differ by `O(‖p - p'‖)` in `C¹`: if `DQ` is bounded by `A`
-and `K`-Lipschitz on the ball of radius `r` about `(p₀, 0)`, and `0 < t ≤ 1` with `4 t ≤ r`, then on
-the ball of radius `4` the maps `x ↦ Q(p, t x)` and `x ↦ Q(p', t x)`, and their derivatives, differ
-by at most `(A + K) ‖p - p'‖`, for `p` and `p'` in the ball of radius `r` about `p₀`. -/
+/-- Rescaled slices at two parameters differ by $`O(\|p - p'\|)` in $`C^1`: if $`DQ` is bounded by
+{lean}`A` and {lean}`K`-Lipschitz on the ball of radius {lean}`r` about $`(p_0, 0)`, and
+$`0 < t \le 1` with $`4 t \le r`, then on the ball of radius $`4` the maps $`x \mapsto Q(p, t x)`
+and $`x \mapsto Q(p', t x)`, and their derivatives, differ by at most $`(A + K) \|p - p'\|`, for
+{lean}`p` and {lean}`p'` in the ball of radius {lean}`r` about {lean}`p₀`. -/
 private theorem rescaled_slice_sub_le {Q : E × F → F →L[ℝ] F} {p₀ : E} {r A t : ℝ} {K : ℝ≥0}
     (hd : ∀ q ∈ closedBall (p₀, (0 : F)) r, DifferentiableAt ℝ Q q)
     (hA : ∀ q ∈ closedBall (p₀, (0 : F)) r, ‖fderiv ℝ Q q‖ ≤ A)
@@ -580,10 +599,11 @@ private theorem rescaled_slice_sub_le {Q : E × F → F →L[ℝ] F} {p₀ : E} 
     rw [hpp]
     exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hA0) (norm_nonneg _)
 
-/-- A disc `v` of the Beltrami equation for the rescaled coefficient `x ↦ Q(t x)` of a structure
-`J`, with `Q = -cayleyCoord i J`, rescales to the disc `u(z) = t v(z / t)` of the equation
-`∂ₛu + J(u) ∂ₜu = 0` on the disc of radius `t / 2`, with the same centre and first jet, as long as
-`J(t x)² = -1` and `i + J(t x)` is invertible for `‖x‖ ≤ 2`. There `Du(z) = Dv(z / t)`. -/
+/-- A disc {lean}`v` of the Beltrami equation for the rescaled coefficient $`x \mapsto Q(t x)` of a
+structure {lean}`J`, with {forward_lean}`Q = -cayleyCoord i J`, rescales to the disc
+$`u(z) = t v(z / t)` of the equation $`\partial_s u + J(u) \partial_t u = 0` on the disc of radius
+$`t / 2`, with the same centre and first jet, as long as $`J(t x)^2 = -1` and $`i + J(t x)` is
+invertible for $`\|x\| \le 2`. There $`Du(z) = Dv(z / t)`. -/
 private theorem rescaled_disc {J : F → F →L[ℝ] F} {t : ℝ} (ht : 0 < t) {v : ℂ → F} {ξ : F}
     (hvC : ContDiffOn ℝ 1 v (ball 0 2)) (hv0 : v 0 = 0) (hv1 : fderiv ℝ v 0 1 = ξ)
     (hvb : ∀ z ∈ closedBall (0 : ℂ) 1, ‖v z‖ ≤ 2)
@@ -610,15 +630,16 @@ private theorem rescaled_disc {J : F → F →L[ℝ] F} {t : ℝ} (ht : 0 < t) {
   rw [hfd, ← conjWirtingerDeriv_eq_complexAntilinearPart, ← wirtingerDeriv_eq_complexLinearPart]
   exact hvbel _ (hu z hz).1
 
-/-- One rescaling serves all base points near `p₀`. For a family of structures `J p`, jointly of
-class `C²` near `(p₀, 0)`, with `J p 0 = i` for `p` near `p₀` and `(J p x)² = -1` near `(p₀, 0)`,
-and for `η > 0`, there are `r > 0`, `0 < t ≤ 1` and `L ≥ 0` such that,
-for `‖p - p₀‖ ≤ r`, the rescaled Beltrami coefficient `x ↦ -cayleyCoord i (J p (t x))` vanishes at
-`0`, its derivative and the Lipschitz constant of its derivative are at most `η` on the ball of
-radius `4`, and for `‖x‖ ≤ 4` the point `(p, t x)` lies in a prescribed neighbourhood `s` of
-`(p₀, 0)`, with `J p (t x)² = -1` and `i + J p (t x)` invertible; and the rescaled coefficients at
-two such base points `p`, `p'` and their derivatives differ by at most `L ‖p - p'‖` on the ball of
-radius `4`. -/
+/-- One rescaling serves all base points near {lean}`p₀`. For a family of structures $`J(p)`,
+jointly of class $`C^2` near $`(p_0, 0)`, with $`J(p, 0) = i` for $`p` near {lean}`p₀` and
+$`(J p x)^2 = -1` near $`(p_0, 0)`, and for $`\eta > 0`, there are $`r > 0`, $`0 < t \le 1` and
+$`L \ge 0` such that, for $`\|p - p_0\| \le r`, the rescaled Beltrami coefficient
+$`x \mapsto -\operatorname{cayleyCoord}(i, J(p, t x))` vanishes at $`0`, its derivative and the
+Lipschitz constant of its derivative are at most {lean}`η` on the ball of radius $`4`, and for
+$`\|x\| \le 4` the point $`(p, t x)` lies in a prescribed neighbourhood {lean}`s` of $`(p_0, 0)`,
+with $`J p (t x)^2 = -1` and $`i + J(p, t x)` invertible; and the rescaled coefficients at two such
+base points $`p`, $`p'` and their derivatives differ by at most $`L \|p - p'\|` on the ball of
+radius $`4`. -/
 private theorem exists_rescaled_beltrami_family [CompleteSpace F] {J : E → F → F →L[ℝ] F}
     {p₀ : E} (hJ : ContDiffAt ℝ 2 (uncurry J) (p₀, 0))
     (hJ0 : ∀ᶠ p in 𝓝 p₀, ∀ v, J p 0 v = I • v)
@@ -664,14 +685,14 @@ private theorem exists_rescaled_beltrami_family [CompleteSpace F] {J : E → F �
   exact ⟨by simpa using hQ0 p hp, hdt, hAt, hLt, fun x hx ↦
     ⟨hrs (mk_smul_mem_closedBall ht.le htr hp hx), hrJ _ (mk_smul_mem_closedBall ht.le htr hp hx)⟩⟩
 
-/-- **Smooth dependence of rescaled discs on the base point.** Let `Q p`, for `p` in an open set
-`U`, be coefficients that are `C^(n+2)` jointly in `(p, x)` for `‖x‖ ≤ 4`, vanish at `0` and have
-derivative bounded by `η` and `η`-Lipschitz on the ball of radius `4`. Let `V Q ξ` be discs which,
-for such families over the parameter space `P`, depend `C^n` on the parameter and on `‖ξ‖ < 1` as
-`1/2`-Hölder fields on the unit disc, as the Beltrami discs do. Reading the base points through
-`e : E ≃ P`, the value `t V (Q p) ξ (z / t)` of the rescaled disc at a point `|z| < t / 2`, and its
-derivative there where that is the derivative of `V (Q p) ξ` at `z / t`, are `C^n` functions of
-`(p, ξ)` on `U × ball 0 1`. -/
+/-- *Smooth dependence of rescaled discs on the base point.* Let $`Q(p)`, for $`p` in an open set
+{lean}`U`, be coefficients that are $`C^{n+2}` jointly in $`(p, x)` for $`\|x\| \le 4`, vanish at
+$`0` and have derivative bounded by {lean}`η` and {lean}`η`-Lipschitz on the ball of radius $`4`.
+Let $`V Q \xi` be discs which, for such families over the parameter space {lean}`P`, depend $`C^n`
+on the parameter and on $`\|\xi\| < 1` as $`1/2`-Hölder fields on the unit disc, as the Beltrami
+discs do. Reading the base points through $`e : E \simeq P`, the value $`t V(Q(p), \xi)(z / t)` of
+the rescaled disc at a point $`|z| < t / 2`, and its derivative there where that is the derivative
+of $`V(Q(p), \xi)` at $`z / t`, are $`C^n` functions of $`(p, \xi)` on {lean}`U × ball 0 1`. -/
 private theorem contDiffOn_rescaled_disc {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {V : (F → F →L[ℝ] F) → F → ℂ → F} {Q : E → F → F →L[ℝ] F} {U : Set E} {n : ℕ} {t η : ℝ}
     (e : E ≃L[ℝ] P) (hU : IsOpen U) (ht : 0 < t)
@@ -726,12 +747,13 @@ private theorem contDiffOn_rescaled_disc {P : Type*} [NormedAddCommGroup P] [Nor
       ContinuousLinearEquiv.symm_apply_apply]
     exact hder q.1 hq.1 q.2 (mem_ball_zero_iff.1 hq.2) z hz
 
-/-- **Joint `C¹` dependence of rescaled discs on the base point, the first jet and the point.**
-Under the hypotheses of `contDiffOn_rescaled_disc`, with `n ≥ 1`, if each disc `V (Q p) ξ` is `C¹`
-on the disc of radius `2`, then the rescaled discs `((p, ξ), z) ↦ t V (Q p) ξ (z / t)` form a `C¹`
-map on `(U × ball 0 1) × ball 0 (t / 2)`. The `C^n` dependence of the discs and their derivatives
-on `(p, ξ)` as `1/2`-Hölder fields makes the evaluation at the moving point `z / t` jointly `C¹`
-(`TauCeti.HolderSpace.contDiffAt_one_uncurry_of_apply_eq`). -/
+/-- *Joint $`C^1` dependence of rescaled discs on the base point, the first jet and the point.*
+Under the hypotheses of {name}`contDiffOn_rescaled_disc`, with $`n \ge 1`, if each disc
+$`V(Q(p), \xi)` is $`C^1` on the disc of radius $`2`, then the rescaled discs
+$`((p, \xi), z) \mapsto t V(Q(p), \xi)(z / t)` form a $`C^1` map on
+{lean}`(U × ball 0 1) × ball 0 (t / 2)`. The $`C^n` dependence of the discs and their derivatives on
+$`(p, \xi)` as $`1/2`-Hölder fields makes the evaluation at the moving point $`z / t` jointly $`C^1`
+({name}`TauCeti.HolderSpace.contDiffAt_one_uncurry_of_apply_eq`). -/
 private theorem contDiffOn_one_uncurry_rescaled_disc {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {V : (F → F →L[ℝ] F) → F → ℂ → F} {Q : E → F → F →L[ℝ] F} {U : Set E}
     {n : ℕ} {t η : ℝ} (e : E ≃L[ℝ] P) (hU : IsOpen U) (ht : 0 < t) (hn : n ≠ 0)
@@ -799,32 +821,35 @@ private theorem contDiffOn_one_uncurry_rescaled_disc {P : Type*} [NormedAddCommG
     (.of_forall fun x ↦ ?_) |>.contDiffWithinAt
   simp
 
-/-- **Families of `J`-holomorphic discs depending Lipschitz continuously, and smoothly, on the base
-point.** Let `J p : F → (F →L[ℝ] F)` be a family of structures depending on a parameter `p` in a
-real normed space `E`, jointly of class `C^(n+2)` near `(p₀, 0)` for some `n : ℕ`, with
-`J p 0 v = i v` for `p` near `p₀` and `(J p x)² = -1` near `(p₀, 0)`, as for an almost complex
-structure written, at each point `p` of a curve, in coordinates centred at `p` in which it is
-standard there. Let `κ > 0`. Then there are `δ, ε > 0`, `C ≥ 0` and maps `u_{p, ξ} : ℂ → F`, for
-`‖p - p₀‖ ≤ δ` and `‖ξ‖ ≤ 1`, such that
+/-- *Families of {lean}`J`-holomorphic discs depending Lipschitz continuously, and smoothly, on the
+base point.* Let $`J(p)`, a map from $`F` to the continuous $`\mathbb{R}`-linear maps from $`F` to
+$`F`, be a family of structures depending on a parameter $`p` in a real normed space {lean}`E`,
+jointly of class $`C^{n+2}` near $`(p_0, 0)` for some $`n : \mathbb{N}`, with $`J(p, 0) v = i v` for
+$`p` near {lean}`p₀` and $`(J p x)^2 = -1` near $`(p_0, 0)`, as for an almost complex structure
+written, at each point $`p` of a curve, in coordinates centred at $`p` in which it is standard
+there. Let $`\kappa > 0`. Then there are $`\delta, \varepsilon > 0`, $`C \ge 0` and maps
+$`u_{p, \xi} : \mathbb{C} \to F`, for $`\|p - p_0\| \le \delta` and $`\|\xi\| \le 1`, such that
 
-* each `u_{p, ξ}` is `C¹` on the disc of radius `ε`, with `u_{p, ξ}(0) = 0` and
-  `∂ₛu_{p, ξ}(0) = ξ`, solves `∂ₛu_{p, ξ} + J p (u_{p, ξ}) ∂ₜu_{p, ξ} = 0` there, and its derivative
-  is within `κ` in operator norm of `v ↦ v ξ` there;
-* rotating the first jet rotates the parameter: `u_{p, c ξ}(w) = u_{p, ξ}(c w)` for `|c| = 1`;
+* each $`u_{p, \xi}` is $`C^1` on the disc of radius $`\varepsilon`, with $`u_{p, \xi}(0) = 0` and
+  $`\partial_s u_{p, \xi}(0) = \xi`, solves
+  $`\partial_s u_{p, \xi} + J(p, u_{p, \xi}) \partial_t u_{p, \xi} = 0` there, and its derivative is
+  within {lean}`κ` in operator norm of $`v \mapsto v \xi` there;
+* rotating the first jet rotates the parameter: $`u_{p, c \xi}(w) = u_{p, \xi}(c w)` for $`|c| = 1`;
 * the discs and their derivatives depend Lipschitz continuously on the base point and the first
-  jet: on the disc of radius `ε`,
-  `‖u_{p, ξ} - u_{p', ξ'}‖ ≤ C (‖p - p'‖ + ‖ξ - ξ'‖)` and
-  `‖Du_{p, ξ} - Du_{p', ξ'}‖ ≤ C (‖p - p'‖ + ‖ξ - ξ'‖)`;
-* at a fixed base point the first-jet dependence is close to that of the complex lines: on the
-  disc of radius `ε`, `Du_{p, ξ} - Du_{p, ξ'}` is within `‖ξ - ξ'‖ / 8` of the derivative
-  `w ↦ w (ξ - ξ')` of `w ↦ w ξ - w ξ'`;
-* when `n ≥ 1` and `E` is finite dimensional, the discs depend smoothly on the base point and the
-  first jet: for `|z| < ε`, the value `u_{p, ξ}(z)` and the derivative `Du_{p, ξ}(z)` are `C^n`
-  functions of `(p, ξ)` on `‖p - p₀‖ < δ`, `‖ξ‖ < 1`, and `u_{p, ξ}(z)` is a `C¹` function of
-  `(p, ξ, z)` on `‖p - p₀‖ < δ`, `‖ξ‖ < 1`, `|z| < ε`.
+  jet: on the disc of radius $`\varepsilon`,
+  $`\|u_{p, \xi} - u_{p', \xi'}\| \le C (\|p - p'\| + \|\xi - \xi'\|)` and
+  $`\|Du_{p, \xi} - Du_{p', \xi'}\| \le C (\|p - p'\| + \|\xi - \xi'\|)`;
+* at a fixed base point the first-jet dependence is close to that of the complex lines: on the disc
+  of radius $`\varepsilon`, $`Du_{p, \xi} - Du_{p, \xi'}` is within $`\|\xi - \xi'\| / 8` of the
+  derivative $`w \mapsto w (\xi - \xi')` of $`w \mapsto w \xi - w \xi'`;
+* when $`n \ge 1` and {lean}`E` is finite dimensional, the discs depend smoothly on the base point
+  and the first jet: for $`|z| < \varepsilon`, the value $`u_{p, \xi}(z)` and the derivative
+  $`Du_{p, \xi}(z)` are $`C^n` functions of $`(p, \xi)` on $`\|p - p_0\| < \delta`, $`\|\xi\| < 1`,
+  and $`u_{p, \xi}(z)` is a $`C^1` function of $`(p, \xi, z)` on $`\|p - p_0\| < \delta`,
+  $`\|\xi\| < 1`, $`|z| < \varepsilon`.
 
-The radius `ε` of the discs is the same for every base point near `p₀`. For `n = 0` the
-structures need only be `C²`. -/
+The radius $`\varepsilon` of the discs is the same for every base point near {lean}`p₀`. For
+$`n = 0` the structures need only be $`C^2`. -/
 theorem exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add
     [FiniteDimensional ℂ F] {J : E → F → F →L[ℝ] F} {p₀ : E} {n : ℕ}
     (hJ : ContDiffAt ℝ (n + 2) (uncurry J) (p₀, 0)) (hJ0 : ∀ᶠ p in 𝓝 p₀, ∀ v, J p 0 v = I • v)
@@ -928,11 +953,12 @@ theorem exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_
         (fun Q' p' ξ' hξ' ↦ hsmooth Q' p' ξ' n hn hξ')
         fun p hp ξ hξ ↦ ((hV p (ball_subset_closedBall hp)).1.1 ξ hξ.le).1⟩
 
-/-- The discs `v_ξ` of the Beltrami equation `\bar∂v = Q(v) ∂v` for the rescaled Beltrami
-coefficient `Q(x) = -cayleyCoord i (J (t x))` of a structure `J`, rescaled back to
-`u_ξ(z) = t v_ξ(z / t)`, solve `∂ₛu + J(u) ∂ₜu = 0` on the disc of radius `t / 2`, with
-`u_ξ(0) = 0`, `∂ₛu_ξ(0) = ξ` and `Du_ξ(z) = Dv_ξ(z / t)`, so that `Du_ξ` is as close to the
-derivative of the complex line `w ↦ w ξ` as `Dv_ξ` is on the unit disc. -/
+/-- The discs $`v_{\xi}` of the Beltrami equation $`\bar\partial v = Q(v) \partial v` for the
+rescaled Beltrami coefficient $`Q(x) = -\operatorname{cayleyCoord}(i, J(t(x)))` of a structure
+{lean}`J`, rescaled back to $`u_{\xi}(z) = t v_{\xi}(z / t)`, solve
+$`\partial_s u + J(u) \partial_t u = 0` on the disc of radius $`t / 2`, with $`u_{\xi}(0) = 0`,
+$`\partial_s u_{\xi}(0) = \xi` and $`Du_{\xi}(z) = Dv_{\xi}(z / t)`, so that $`Du_{\xi}` is as close
+to the derivative of the complex line $`w \mapsto w \xi` as $`Dv_{\xi}` is on the unit disc. -/
 private theorem rescaled_disc_props {J : F → F →L[ℝ] F} {v : F → ℂ → F} {t κ : ℝ} (ht : 0 < t)
     (hJ : ∀ x : F, ‖x‖ ≤ 2 → (∀ w, J (t • x) (J (t • x) w) = -w) ∧
       IsUnit (ContinuousLinearMap.lsmul ℝ ℂ I + J (t • x)))
@@ -959,12 +985,14 @@ private theorem rescaled_disc_props {J : F → F →L[ℝ] F} {v : F → ℂ →
   rw [(hu z hz).2.1]
   exact hclose ξ hξ _ (hu z hz).1
 
-/-- **One rescaling for a compact family of structures.** Under the hypotheses of
-`exists_uniform_bounds_neg_cayleyCoord` and for `η > 0`, there is one factor `t > 0` such that for
-every `p ∈ S` the rescaled Beltrami coefficient `x ↦ -cayleyCoord i (J p (t x))` vanishes at `0`
-and, on the ball of radius `4`, is differentiable with derivative bounded by `η` and `η`-Lipschitz,
-while `J p (t x)² = -1` and `i + J p (t x)` is invertible there; and the rescaled coefficients of
-parameters `p'` near `p` in `S` are uniformly close to that of `p` in `C¹` on that ball. -/
+/-- *One rescaling for a compact family of structures.* Under the hypotheses of
+{name}`exists_uniform_bounds_neg_cayleyCoord` and for $`\eta > 0`, there is one factor $`t > 0` such
+that for every $`p \in S` the rescaled Beltrami coefficient
+$`x \mapsto -\operatorname{cayleyCoord}(i, J(p, t x))` vanishes at $`0` and, on the ball of radius
+$`4`, is differentiable with derivative bounded by {lean}`η` and {lean}`η`-Lipschitz, while
+$`J p (t x)^2 = -1` and $`i + J(p, t x)` is invertible there; and the rescaled coefficients of
+parameters $`p'` near $`p` in {lean}`S` are uniformly close to that of $`p` in $`C^1` on that ball.
+-/
 private theorem exists_rescale_neg_cayleyCoord [FiniteDimensional ℂ F] {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] {S : Set P} (hS : IsCompact S)
     {J : P → F → F →L[ℝ] F} (hJ : ∀ p ∈ S, ContDiffAt ℝ 2 (fun q : P × F ↦ J q.1 q.2) (p, 0))
@@ -1024,13 +1052,14 @@ private theorem exists_rescale_neg_cayleyCoord [FiniteDimensional ℂ F] {P : Ty
     (fun x ↦ -cayleyCoord (ContinuousLinearMap.lsmul ℝ ℂ I) (J p x)), abs_of_pos ht]
   exact (mul_le_mul ht1 h₂'.le (norm_nonneg _) zero_le_one).trans_eq (one_mul e)
 
-/-- **Beltrami discs for a compact family of rescaled structures.** Under the hypotheses of
-`exists_rescale_neg_cayleyCoord` and for `κ > 0`, there are a factor `t > 0`, a constant `C ≥ 0`
-and discs `v_{p, ξ}`, for `p ∈ S` and `‖ξ‖ ≤ 1`, solving the Beltrami equation of the rescaled
-coefficient `x ↦ -cayleyCoord i (J p (t x))` near `0` with `v_{p, ξ}(0) = 0` and first jet `ξ`,
-with derivatives within `κ` of `v ↦ v ξ` on the unit disc and rotation equivariant in `ξ`, and such
-that for every `e > 0` and `p` near `p₀` in `S`, the discs and their derivatives move by at most
-`C (‖ξ - ξ₀‖ + e)` on the unit disc. -/
+/-- *Beltrami discs for a compact family of rescaled structures.* Under the hypotheses of
+{name}`exists_rescale_neg_cayleyCoord` and for $`\kappa > 0`, there are a factor $`t > 0`, a
+constant $`C \ge 0` and discs $`v_{p, \xi}`, for $`p \in S` and $`\|\xi\| \le 1`, solving the
+Beltrami equation of the rescaled coefficient $`x \mapsto -\operatorname{cayleyCoord}(i, J(p, t x))`
+near $`0` with $`v_{p, \xi}(0) = 0` and first jet $`\xi`, with derivatives within {lean}`κ` of
+$`v \mapsto v \xi` on the unit disc and rotation equivariant in $`\xi`, and such that for every
+$`e > 0` and $`p` near $`p_0` in {lean}`S`, the discs and their derivatives move by at most
+$`C (\|\xi - \xi_0\| + e)` on the unit disc. -/
 private theorem exists_rescaled_beltrami_discs [FiniteDimensional ℂ F] {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] {S : Set P} (hS : IsCompact S)
     {J : P → F → F →L[ℝ] F} (hJ : ∀ p ∈ S, ContDiffAt ℝ 2 (fun q : P × F ↦ J q.1 q.2) (p, 0))
@@ -1091,21 +1120,23 @@ private theorem exists_rescaled_beltrami_discs [FiniteDimensional ℂ F] {P : Ty
       (hadm p₀ hp₀).1 (hadm p hp).2 (hadm p₀ hp₀).2 ξ ξ₀ e hξ hξ₀ (fun x hx ↦ (hpG x hx).1)
       (fun x hx ↦ (hpG x hx).2) z hz
 
-/-- **A family of `J`-holomorphic discs depending continuously on the structure.** Let
-`J : P → F → (F →L[ℝ] F)` be structures depending on a parameter `p` in a real normed space, such
-as an almost complex structure read in coordinates centred at a varying point `p` where it is
-standard. Suppose that for every `p` in a compact set `S`, `(p, x) ↦ J p x` is of class `C²` near
-`(p, 0)`, `J p 0 v = i v` and `J² = -1` near `(p, 0)`, and let `κ > 0`. Then there are `ε > 0`
-and maps `u_{p, ξ} : ℂ → F`, for `p ∈ S` and `‖ξ‖ ≤ 1`, with the properties of
-`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq` for
-every `p ∈ S` on the common disc of radius `ε`:
+/-- *A family of {lean}`J`-holomorphic discs depending continuously on the structure.* Let
+{lean}`J : P → F → (F →L[ℝ] F)` be structures depending on a parameter $`p` in a real normed space,
+such as an almost complex structure read in coordinates centred at a varying point $`p` where it is
+standard. Suppose that for every $`p` in a compact set {lean}`S`, $`(p, x) \mapsto J p x` is of
+class $`C^2` near $`(p, 0)`, $`J(p, 0) v = i v` and $`J^2 = -1` near $`(p, 0)`, and let
+$`\kappa > 0`. Then there are $`\varepsilon > 0` and maps $`u_{p, \xi} : \mathbb{C} \to F`, for
+$`p \in S` and $`\|\xi\| \le 1`, with the properties of
+{forward}`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq`
+for every $`p \in S` on the common disc of radius $`\varepsilon`:
 
-* each `u_{p, ξ}` is `C¹` on that disc with `u_{p, ξ}(0) = 0` and `∂ₛu_{p, ξ}(0) = ξ`, solves
-  `∂ₛu + J p (u) ∂ₜu = 0` there, and its derivative is within `κ` of that of `w ↦ w ξ`;
-* `u_{p, c ξ}(w) = u_{p, ξ}(c w)` for `|c| = 1`;
+* each $`u_{p, \xi}` is $`C^1` on that disc with $`u_{p, \xi}(0) = 0` and
+  $`\partial_s u_{p, \xi}(0) = \xi`, solves $`\partial_s u + J(p, u) \partial_t u = 0` there, and
+  its derivative is within {lean}`κ` of that of $`w \mapsto w \xi`;
+* $`u_{p, c \xi}(w) = u_{p, \xi}(c w)` for $`|c| = 1`;
 
-and such that `u_{p, ξ}(z)` and its derivative `Du_{p, ξ}(z)` are jointly continuous in
-`(p, ξ, z)` on `S × closedBall 0 1 × ball 0 ε`. -/
+and such that $`u_{p, \xi}(z)` and its derivative $`Du_{p, \xi}(z)` are jointly continuous in
+$`(p, \xi, z)` on {forward_lean}`S × closedBall 0 1 × ball 0 ε`. -/
 theorem exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_continuousOn
     [FiniteDimensional ℂ F] {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {S : Set P}
     (hS : IsCompact S) {J : P → F → F →L[ℝ] F}
@@ -1149,21 +1180,23 @@ theorem exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_continuousOn
     rw [hfp, ((hfam p₀ hp₀ ξ₀ (hB _ hξ₀)).2 z hz).2]
     exact (hpv ξ ξ₀ (hB _ hξ) (hB _ hξ₀) _ hz1).2
 
-/-- **A rotation-equivariant family of `J`-holomorphic discs with prescribed first jets, close to
-complex lines.** Let `J : F → (F →L[ℝ] F)` be of class `C²` near `0`, with `J(0) v = i v` and
-`J(x)² = -1` near `0`, as for an almost complex structure in coordinates centred at a point where
-it is standard, and let `κ > 0`. Then there are `ε > 0` and maps `u_ξ : ℂ → F`, for `‖ξ‖ ≤ 1`,
-each `C¹` on the disc of radius `ε` with `u_ξ(0) = 0` and `∂ₛu_ξ(0) = ξ`, solving
-`∂ₛu_ξ + J(u_ξ) ∂ₜu_ξ = 0` there, such that
+/-- *A rotation-equivariant family of {lean}`J`-holomorphic discs with prescribed first jets, close
+to complex lines.* Let {lean}`J : F → (F →L[ℝ] F)` be of class $`C^2` near $`0`, with
+$`J(0) v = i v` and $`J(x)^2 = -1` near $`0`, as for an almost complex structure in coordinates
+centred at a point where it is standard, and let $`\kappa > 0`. Then there are $`\varepsilon > 0`
+and maps $`u_{\xi} : \mathbb{C} \to F`, for $`\|\xi\| \le 1`, each $`C^1` on the disc of radius
+$`\varepsilon` with $`u_{\xi}(0) = 0` and $`\partial_s u_{\xi}(0) = \xi`, solving
+$`\partial_s u_{\xi} + J(u_{\xi}) \partial_t u_{\xi} = 0` there, such that
 
-* on the disc of radius `ε`, the derivative of `u_ξ` is within `κ` in operator norm of `v ↦ v ξ`,
-  the derivative of the complex line `w ↦ w ξ` with the same first jet;
-* rotating the first jet rotates the parameter: `u_{c ξ}(w) = u_ξ(c w)` for `|c| = 1`. So the
-  discs through `0` with first jets `ξ` and `c ξ` have the same image, parametrized differently by
-  the rotation `w ↦ c w`;
-* the first-jet dependence is close to that of the complex lines: on the disc of radius `ε`,
-  `Du_ξ - Du_{ξ'}` is within `‖ξ - ξ'‖ / 8` of the derivative `w ↦ w (ξ - ξ')` of
-  `w ↦ w ξ - w ξ'`. -/
+* on the disc of radius $`\varepsilon`, the derivative of $`u_{\xi}` is within {lean}`κ` in operator
+  norm of $`v \mapsto v \xi`, the derivative of the complex line $`w \mapsto w \xi` with the same
+  first jet;
+* rotating the first jet rotates the parameter: $`u_{c \xi}(w) = u_{\xi}(c w)` for $`|c| = 1`. So
+  the discs through $`0` with first jets $`\xi` and $`c \xi` have the same image, parametrized
+  differently by the rotation $`w \mapsto c w`;
+* the first-jet dependence is close to that of the complex lines: on the disc of radius
+  $`\varepsilon`, $`Du_{\xi} - Du_{\xi'}` is within $`\|\xi - \xi'\| / 8` of the derivative
+  $`w \mapsto w (\xi - \xi')` of $`w \mapsto w \xi - w \xi'`. -/
 theorem exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq
     [FiniteDimensional ℂ F] {J : F → F →L[ℝ] F} (hJ : ContDiffAt ℝ 2 J 0)
     (hJ0 : ∀ v, J 0 v = I • v) (hJJ : ∀ᶠ x in 𝓝 0, ∀ v, J x (J x v) = -v) {κ : ℝ} (hκ : 0 < κ) :
@@ -1185,13 +1218,13 @@ theorem exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_
   exact ⟨ε, hε, u 0, fun ξ hξ ↦ hu 0 (mem_closedBall_self hδ.le) ξ hξ,
     fun ξ hξ ↦ hrot 0 (mem_closedBall_self hδ.le) ξ hξ, hjet 0 (mem_closedBall_self hδ.le)⟩
 
-/-- **The `J`-holomorphic discs with unit first jets are embedded.** Under the hypotheses of
-`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq`, the
-rotation-equivariant family of discs `u_ξ` can be chosen so that, for every unit vector `ξ`,
-`u_ξ` is injective on the disc of radius `ε`, with `|w - w'| ≤ 2 ‖u_ξ(w) - u_ξ(w')‖` there, and
-its derivative is injective at every point of that disc, with `|v| ≤ 2 ‖du_ξ(w) v‖`. So each
-`u_ξ` is an embedding of the disc, and the discs through `0` in the directions `ξ` are embedded
-`J`-holomorphic discs. -/
+/-- *The {lean}`J`-holomorphic discs with unit first jets are embedded.* Under the hypotheses of
+{name}`exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq`,
+the rotation-equivariant family of discs $`u_{\xi}` can be chosen so that, for every unit vector
+$`\xi`, $`u_{\xi}` is injective on the disc of radius $`\varepsilon`, with
+$`|w - w'| \le 2 \|u_{\xi}(w) - u_{\xi}(w')\|` there, and its derivative is injective at every point
+of that disc, with $`|v| \le 2 \|du_{\xi}(w) v\|`. So each $`u_{\xi}` is an embedding of the disc,
+and the discs through $`0` in the directions $`\xi` are embedded {lean}`J`-holomorphic discs. -/
 theorem exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_antilipschitzWith
     [FiniteDimensional ℂ F] {J : F → F →L[ℝ] F} (hJ : ContDiffAt ℝ 2 J 0)
     (hJ0 : ∀ v, J 0 v = I • v) (hJJ : ∀ᶠ x in 𝓝 0, ∀ v, J x (J x v) = -v) :

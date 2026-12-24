@@ -9,65 +9,71 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Symplec
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Symplectic.Normal.Subbundle
 import TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure.Polar
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible complex structures and symplectic connections on the symplectic normal bundle
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional manifold `N`, and let `f : M → N` be a
-smooth embedding with symplectic tangent images, so that `f` parametrizes a symplectic
-submanifold. Its symplectic normal bundle `TM^σ`, whose fibre at `x` is the symplectic complement
-`df_x(T_x M)^σ` of the tangent space, is a smooth subbundle of `f *ᵖ TN`
-(`TauCeti.SmoothEmbedding.symplecticNormalContMDiffVectorBundle`), complementary to the tangent
-spaces of the submanifold, and the restrictions of `σ` to its fibres form a smooth nondegenerate
-section `Ω` of its bundle of bilinear forms
-(`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalSpaceFlat`,
-`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat_injective`). So `(TM^σ, Ω)` is a smooth
-symplectic vector bundle. This file equips it, over a σ-compact Hausdorff submanifold, with the
-two further structures of a symplectic vector bundle used to build a closed two-form near its zero
-section:
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional manifold $`N`, and let
+$`f : M \to N` be a smooth embedding with symplectic tangent images, so that $`f` parametrizes a
+symplectic submanifold. Its symplectic normal bundle $`TM^{\sigma}`, whose fibre at $`x` is the
+symplectic complement $`df_x(T_x M)^{\sigma}` of the tangent space, is a smooth subbundle of
+$`f^{*} TN` ({name}`TauCeti.SmoothEmbedding.symplecticNormalContMDiffVectorBundle`), complementary
+to the tangent spaces of the submanifold, and the restrictions of $`\sigma` to its fibres form a
+smooth nondegenerate section $`\Omega` of its bundle of bilinear forms
+({name}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalSpaceFlat`,
+{name}`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat_injective`). So $`(TM^{\sigma}, \Omega)` is
+a smooth symplectic vector bundle. This file equips it, over a σ-compact Hausdorff submanifold, with
+the two further structures of a symplectic vector bundle used to build a closed two-form near its
+zero section:
 
-* a smooth complex structure `J` compatible on every fibre with `Ω`, read as the linear
-  symplectic form `TauCeti.SmoothEmbedding.symplecticNormalSpaceForm`
-  (`TauCeti.SmoothEmbedding.exists_compatible_symplecticNormalSpaceForm_contMDiff`), the polar
-  normalization of `Ω` for a smooth bundle metric (`TauCeti.Bundle.exists_compatible_contMDiff`);
-* a smooth **symplectic connection**, a smooth covariant derivative `∇` on `TM^σ` for which `Ω` is
-  parallel, `∇Ω = 0`
-  (`exists_contMDiffCovariantDerivative_derivBilinearTensor_symplecticNormalSpaceFlat_eq_zero`,
-  in the namespace `TauCeti.SmoothEmbedding`): the symplectic part of any smooth connection
-  (`CovariantDerivative.exists_contMDiffCovariantDerivative_derivBilinearTensor_eq_zero`). By
-  `CovariantDerivative.derivBilinearTensor_eq_zero_iff`, `Ω` then satisfies the product rule
-  `v (Ω(s, s')) = Ω(∇_v s, s') + Ω(s, ∇_v s')` for sections differentiable at the base point of
-  `v`.
+* a smooth complex structure $`J` compatible on every fibre with $`\Omega`, read as the linear
+  symplectic form {name}`TauCeti.SmoothEmbedding.symplecticNormalSpaceForm`
+  ({forward}`TauCeti.SmoothEmbedding.exists_compatible_symplecticNormalSpaceForm_contMDiff`), the
+  polar normalization of $`\Omega` for a smooth bundle metric
+  ({name}`TauCeti.Bundle.exists_compatible_contMDiff`);
+* a smooth *symplectic connection*, a smooth covariant derivative $`\nabla` on $`TM^{\sigma}` for
+  which $`\Omega` is parallel, $`\nabla\Omega = 0`
+  ({forward (full := TauCeti.SmoothEmbedding.exists_contMDiffCovariantDerivative_derivBilinearTensor_symplecticNormalSpaceFlat_eq_zero)}`exists_contMDiffCovariantDerivative_derivBilinearTensor_symplecticNormalSpaceFlat_eq_zero`,
+  in the namespace {name}`TauCeti.SmoothEmbedding`): the symplectic part of any smooth connection
+  ({name}`CovariantDerivative.exists_contMDiffCovariantDerivative_derivBilinearTensor_eq_zero`). By
+  {name}`CovariantDerivative.derivBilinearTensor_eq_zero_iff`, $`\Omega` then satisfies the product
+  rule $`v(\Omega(s, s')) = \Omega(\nabla_v s, s') + \Omega(s, \nabla_v s')` for sections
+  differentiable at the base point of $`v`.
 
-These are the data of Sternberg's minimal coupling construction on `TM^σ`: in a local frame of
-`TM^σ` in which `Ω` has constant coefficients, the product rule says that the connection one-forms
-of `∇` take values in the symplectic Lie algebra of `Ω`, which is the hypothesis under which the
-minimal coupling form `TauCeti.minimalCouplingForm` of a connection is computed. Such frames exist
-near every point
-(`TauCeti.SmoothEmbedding.exists_contMDiffOn_symplecticNormalSpaceFlat_symm_apply_eq`): the
-preferred trivialization of `TM^σ`, corrected by a smooth family of operators on `ℝʳ`, an instance
-of `Bundle.Trivialization.exists_contMDiffOn_bilinear_symm_apply_eq`.
+These are the data of Sternberg's minimal coupling construction on $`TM^{\sigma}`: in a local frame
+of $`TM^{\sigma}` in which $`\Omega` has constant coefficients, the product rule says that the
+connection one-forms of $`\nabla` take values in the symplectic Lie algebra of $`\Omega`, which is
+the hypothesis under which the minimal coupling form
+{name (scope := "TauCeti.Geometry.Symplectic.MinimalCoupling")}`TauCeti.minimalCouplingForm` of a
+connection is computed. Such frames exist near every point
+({name}`TauCeti.SmoothEmbedding.exists_contMDiffOn_symplecticNormalSpaceFlat_symm_apply_eq`): the
+preferred trivialization of $`TM^{\sigma}`, corrected by a smooth family of operators on
+$`\mathbb{R}^r`, an instance of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Frame")}`Bundle.Trivialization.exists_contMDiffOn_bilinear_symm_apply_eq`.
 
-Both structures are constructed on `TM^σ` itself, inside the ambient tangent bundle. The complex
-structure is the counterpart, on this complement of the tangent spaces, of the compatible complex
-structure of the intrinsic normal bundle
-(`TauCeti.SmoothEmbedding.exists_compatible_symplecticNormalForm_contMDiff`). No compactness of
-`M` and no closedness of `σ` is used.
+Both structures are constructed on $`TM^{\sigma}` itself, inside the ambient tangent bundle. The
+complex structure is the counterpart, on this complement of the tangent spaces, of the compatible
+complex structure of the intrinsic normal bundle
+({name}`TauCeti.SmoothEmbedding.exists_compatible_symplecticNormalForm_contMDiff`). No compactness
+of $`M` and no closedness of $`\sigma` is used.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_compatible_symplecticNormalSpaceForm_contMDiff`: `TM^σ` carries
-  a smooth complex structure compatible with its fibre form.
-* `exists_contMDiffCovariantDerivative_derivBilinearTensor_symplecticNormalSpaceFlat_eq_zero`
-  (in the namespace `TauCeti.SmoothEmbedding`): `TM^σ` carries a smooth connection for which its
-  fibre form is parallel.
+* {forward}`TauCeti.SmoothEmbedding.exists_compatible_symplecticNormalSpaceForm_contMDiff`:
+  $`TM^{\sigma}` carries a smooth complex structure compatible with its fibre form.
+* {forward (full := TauCeti.SmoothEmbedding.exists_contMDiffCovariantDerivative_derivBilinearTensor_symplecticNormalSpaceFlat_eq_zero)}`exists_contMDiffCovariantDerivative_derivBilinearTensor_symplecticNormalSpaceFlat_eq_zero`
+  (in the namespace {name}`TauCeti.SmoothEmbedding`): $`TM^{\sigma}` carries a smooth connection for
+  which its fibre form is parallel.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Sections 3.4 and 6.1 (symplectic connections on the symplectic normal
   bundle and the minimal coupling form).
-* I. Vaisman, *Symplectic curvature tensors*, Monatsh. Math. 100 (1985), 299–327, Section 1
+* I. Vaisman, _Symplectic curvature tensors_, Monatsh. Math. 100 (1985), 299–327, Section 1
   (existence of symplectic connections on symplectic vector bundles).
 -/
 
@@ -96,10 +102,11 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompac
   (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hn' : ∞ ≤ n)
   (hr : finrank ℝ V = finrank ℝ E + r)
 
-/-- **The symplectic normal bundle carries a smooth compatible complex structure.** For a smooth
-embedding of a σ-compact Hausdorff symplectic submanifold with `dim N = dim M + r`, the symplectic
-normal bundle `TM^σ` carries a continuous complex structure `Jν`, compatible on every fibre with
-the restriction of `σ`, which is a smooth section of the endomorphism bundle of `TM^σ`. -/
+/-- *The symplectic normal bundle carries a smooth compatible complex structure.* For a smooth
+embedding of a σ-compact Hausdorff symplectic submanifold with $`\dim N = \dim M + r`, the
+symplectic normal bundle $`TM^{\sigma}` carries a continuous complex structure $`J_\nu`, compatible
+on every fibre with the restriction of {lean}`σ`, which is a smooth section of the endomorphism
+bundle of $`TM^{\sigma}`. -/
 theorem exists_compatible_symplecticNormalSpaceForm_contMDiff :
     letI := f.symplecticNormalFiberBundle h hn (m := ∞) (by simpa using hn') (by simp) hr
     letI := f.symplecticNormalVectorBundle h hn (m := ∞) (by simpa using hn') (by simp) hr
@@ -119,10 +126,10 @@ theorem exists_compatible_symplecticNormalSpaceForm_contMDiff :
     (f.symplecticNormalSpaceForm h · hn)
     fun x u v ↦ by simp
 
-/-- **The symplectic normal bundle carries a smooth symplectic connection.** For a smooth
-embedding of a σ-compact Hausdorff symplectic submanifold with `dim N = dim M + r`, the symplectic
-normal bundle `TM^σ` carries a smooth covariant derivative `∇` for which the restriction `Ω` of
-`σ` to its fibres is parallel, `∇Ω = 0`. -/
+/-- *The symplectic normal bundle carries a smooth symplectic connection.* For a smooth embedding of
+a σ-compact Hausdorff symplectic submanifold with $`\dim N = \dim M + r`, the symplectic normal
+bundle $`TM^{\sigma}` carries a smooth covariant derivative $`\nabla` for which the restriction
+$`\Omega` of {lean}`σ` to its fibres is parallel, $`\nabla\Omega = 0`. -/
 theorem exists_contMDiffCovariantDerivative_derivBilinearTensor_symplecticNormalSpaceFlat_eq_zero :
     letI := f.symplecticNormalFiberBundle h hn (m := ∞) (by simpa using hn') (by simp) hr
     letI := f.symplecticNormalVectorBundle h hn (m := ∞) (by simpa using hn') (by simp) hr

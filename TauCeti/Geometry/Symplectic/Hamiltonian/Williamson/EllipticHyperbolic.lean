@@ -17,75 +17,82 @@ import TauCeti.Geometry.Symplectic.Restrict
 import TauCeti.Geometry.Symplectic.Spectrum
 import TauCeti.LinearAlgebra.Eigenspace.Aeval
 import TauCeti.LinearAlgebra.Eigenspace.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Williamson's classification of nondegenerate families: the elliptic–hyperbolic case
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space of dimension `2n`. A family `Q`
-of quadratic forms on `V` is nondegenerate
-(`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`) when the Hamiltonian endomorphisms
-`A_{Q i}` generate a Cartan subalgebra `𝔥` of `sp(V, ω)`. Williamson's classification puts such a
-family, up to its span, into a normal form made of
-elliptic, hyperbolic and focus-focus blocks in a suitable Darboux basis. This file proves the
-classification for the Cartan subalgebras **without focus-focus blocks**, those containing an
-element `A_P` whose square has `n` distinct nonzero real eigenvalues:
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space of dimension $`2n`. A family
+$`Q` of quadratic forms on $`V` is nondegenerate
+({name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`) when the Hamiltonian endomorphisms
+$`A_{Q i}` generate a Cartan subalgebra $`\mathfrak{h}` of $`sp(V, \omega)`. Williamson's
+classification puts such a family, up to its span, into a normal form made of elliptic, hyperbolic
+and focus-focus blocks in a suitable Darboux basis. This file proves the classification for the
+Cartan subalgebras *without focus-focus blocks*, those containing an element $`A_P` whose square has
+$`n` distinct nonzero real eigenvalues:
 
-`∃ P ∈ span Q, A_P² has n distinct nonzero real eigenvalues  ↔  span Q = span (B₁, …, Bₙ)`
+$`\exists P \in \operatorname{span} Q,\ A_P^2 \text{ has } n \text{ distinct nonzero real eigenvalues} \iff \operatorname{span} Q = \operatorname{span}(B_1, \ldots, B_n)`
 
-where, for some Darboux basis `(q₁, p₁, …, qₙ, pₙ)` and some set `t` of planes, `Bₖ` is the
-elliptic block `Iₖ = (xₖ² + yₖ²) / 2` for `k ∈ t` and the hyperbolic block `Hₖ = xₖ yₖ` for
-`k ∉ t` (`TauCeti.SymplecticForm.ellipticHyperbolic`); this is
-`IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_two_eq_finrank_iff` in the namespace
-`TauCeti.SymplecticForm`.
-This contains the purely hyperbolic case, a form whose Hamiltonian endomorphism has `2n` distinct
-real eigenvalues `±aₖ`, and mixes it with elliptic planes, on which `A_P` has the eigenvalues
-`±i cₖ`. The negative eigenvalues `-cₖ²` of `A_P²` give the elliptic planes and its positive
-eigenvalues `aₖ²` the hyperbolic ones.
+where, for some Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)` and some set $`t` of planes, $`B_k` is
+the elliptic block $`I_k = (x_k^2 + y_k^2) / 2` for $`k \in t` and the hyperbolic block
+$`H_k = x_k y_k` for $`k \notin t` ({name}`TauCeti.SymplecticForm.ellipticHyperbolic`); this is
+{forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_two_eq_finrank_iff)}`IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_two_eq_finrank_iff`
+in the namespace {name}`TauCeti.SymplecticForm`. This contains the purely hyperbolic case, a form
+whose Hamiltonian endomorphism has $`2n` distinct real eigenvalues $`\pm a_k`, and mixes it with
+elliptic planes, on which $`A_P` has the eigenvalues $`\pm i c_k`. The negative eigenvalues
+$`-c_k^2` of $`A_P^2` give the elliptic planes and its positive eigenvalues $`a_k^2` the hyperbolic
+ones.
 
-The proof has three steps. Let `A = A_P` and let `s` be the set of the `n` eigenvalues of `A²`.
+The proof has three steps. Let $`A = A_P` and let $`s` be the set of the $`n` eigenvalues of $`A^2`.
 
-* **The generalized eigenspaces of `A²` are planes.** For `μ ∈ s`, the vectors `G_μ` killed by a
-  power of `A² - μ` form a symplectic subspace, since `X² - μ` is an even polynomial
-  (`TauCeti.SymplecticForm.isSymplectic_maxGenEigenspace_aeval`), and `G_μ` and `G_ν` are
-  `ω`-orthogonal for `μ ≠ ν`. Each `G_μ` contains an eigenvector of `A²`, so a pair `(x_μ, y_μ)`
-  with `ω(x_μ, y_μ) = 1`. These `2n` vectors satisfy the Darboux relations, so they form a Darboux
-  basis of `V`, and expanding a vector of `G_μ` in it shows that `G_μ = span(x_μ, y_μ)` is a plane.
-* **Normal pairs.** On the plane `G_μ`, preserved by `A`, the square of `A` is a homothety
-  (`TauCeti.SymplecticForm.exists_mul_self_eq_smul_one`), so `A² = μ` there. For `μ = a² > 0`
-  this gives a hyperbolic pair `(q, p)` in `G_μ`, with `A q = a q` and `A p = -a p`; for
-  `μ = -c² < 0` an elliptic pair, with `A q = -c p` and `A p = c q`. Assembling the pairs gives a
-  Darboux basis in which `P = ∑ₖ cₖ Bₖ`, the squares `-cₖ²` (elliptic) and `cₖ²` (hyperbolic)
-  being the elements of `s`
-  (`TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_sum_smul_ellipticHyperbolic`).
-* **Equality of spans.** The forms `Q i` Poisson-commute with `P`, since `𝔥` is abelian, and the
-  coefficients `cₖ` are nonzero with squares distinct between blocks of the same type, so every
-  `Q i` is a combination of the blocks
-  (`IsDarbouxBasis.mem_span_ellipticHyperbolic_of_quadraticPoissonBracket_eq_zero` in the
-  namespace `TauCeti.SymplecticForm`). The blocks form a nondegenerate family, which is maximal
-  among Poisson-commuting families
-  (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.span_eq_of_span_le`), so the two spans
-  are equal.
+* *The generalized eigenspaces of $`A^2` are planes.* For $`\mu \in s`, the vectors $`G_{\mu}`
+  killed by a power of $`A^2 - \mu` form a symplectic subspace, since $`X^2 - \mu` is an even
+  polynomial ({name}`TauCeti.SymplecticForm.isSymplectic_maxGenEigenspace_aeval`), and $`G_{\mu}`
+  and $`G_{\nu}` are $`\omega`-orthogonal for $`\mu \ne \nu`. Each $`G_{\mu}` contains an
+  eigenvector of $`A^2`, so a pair $`(x_{\mu}, y_{\mu})` with $`\omega(x_{\mu}, y_{\mu}) = 1`. These
+  $`2n` vectors satisfy the Darboux relations, so they form a Darboux basis of $`V`, and expanding a
+  vector of $`G_{\mu}` in it shows that $`G_{\mu} = \operatorname{span}(x_{\mu}, y_{\mu})` is a
+  plane.
+* *Normal pairs.* On the plane $`G_{\mu}`, preserved by $`A`, the square of $`A` is a homothety
+  ({name}`TauCeti.SymplecticForm.exists_mul_self_eq_smul_one`), so $`A^2 = \mu` there. For
+  $`\mu = a^2 > 0` this gives a hyperbolic pair $`(q, p)` in $`G_{\mu}`, with $`A(q) = a q` and
+  $`A(p) = -a p`; for $`\mu = -c^2 < 0` an elliptic pair, with $`A(q) = -c p` and $`A(p) = c q`.
+  Assembling the pairs gives a Darboux basis in which $`P = \sum_k c_k B_k`, the squares $`-c_k^2`
+  (elliptic) and $`c_k^2` (hyperbolic) being the elements of $`s`
+  ({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_sum_smul_ellipticHyperbolic`).
+* *Equality of spans.* The forms $`Q(i)` Poisson-commute with $`P`, since $`\mathfrak{h}` is
+  abelian, and the coefficients $`c_k` are nonzero with squares distinct between blocks of the same
+  type, so every $`Q(i)` is a combination of the blocks
+  ({name (full := TauCeti.SymplecticForm.IsDarbouxBasis.mem_span_ellipticHyperbolic_of_quadraticPoissonBracket_eq_zero)}`IsDarbouxBasis.mem_span_ellipticHyperbolic_of_quadraticPoissonBracket_eq_zero`
+  in the namespace {name}`TauCeti.SymplecticForm`). The blocks form a nondegenerate family, which is
+  maximal among Poisson-commuting families
+  ({name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.span_eq_of_span_le`), so the two
+  spans are equal.
 
-Conversely, for the form `∑ₖ (k + 1) Bₖ` the square of the Hamiltonian endomorphism has the `n`
-distinct eigenvalues `∓(k + 1)²`, with eigenvectors `qₖ`.
+Conversely, for the form $`\sum_k (k + 1) B_k` the square of the Hamiltonian endomorphism has the
+$`n` distinct eigenvalues $`\mp(k + 1)^2`, with eigenvectors $`q_k`.
 
-The focus-focus blocks, on which `A_P` has four eigenvalues `±a ± i b`, are not treated here.
+The focus-focus blocks, on which $`A_P` has four eigenvalues $`\pm a \pm i b`, are not treated here.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SymplecticForm`.
+All declarations are in the namespace {name}`TauCeti.SymplecticForm`.
 
-* `isSymplectic_maxGenEigenspace_aeval_X_sq_sub_C` and
-  `apply_eq_zero_of_mem_maxGenEigenspace_aeval_X_sq_sub_C`: for `A ∈ sp(V, ω)`, the vectors killed
-  by a power of `A² - μ` form a symplectic subspace, and these subspaces are pairwise
-  `ω`-orthogonal for distinct `μ`.
-* `exists_isDarbouxBasis_eq_sum_smul_ellipticHyperbolic`: a quadratic form `P` such that `A_P²`
-  has `dim V / 2` distinct nonzero real eigenvalues is `∑ₖ cₖ Bₖ` in some Darboux basis.
-* `IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_ellipticHyperbolic`: a
-  nondegenerate family whose span contains such a form spans the elliptic–hyperbolic blocks of a
+* {forward (full := TauCeti.SymplecticForm.isSymplectic_maxGenEigenspace_aeval_X_sq_sub_C)}`isSymplectic_maxGenEigenspace_aeval_X_sq_sub_C`
+  and
+  {forward (full := TauCeti.SymplecticForm.apply_eq_zero_of_mem_maxGenEigenspace_aeval_X_sq_sub_C)}`apply_eq_zero_of_mem_maxGenEigenspace_aeval_X_sq_sub_C`:
+  for $`A \in sp(V, \omega)`, the vectors killed by a power of $`A^2 - \mu` form a symplectic
+  subspace, and these subspaces are pairwise $`\omega`-orthogonal for distinct $`\mu`.
+* {forward (full := TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_sum_smul_ellipticHyperbolic)}`exists_isDarbouxBasis_eq_sum_smul_ellipticHyperbolic`:
+  a quadratic form $`P` such that $`A_P^2` has $`\dim V / 2` distinct nonzero real eigenvalues is
+  $`\sum_k c_k B_k` in some Darboux basis.
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_ellipticHyperbolic)}`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_ellipticHyperbolic`:
+  a nondegenerate family whose span contains such a form spans the elliptic–hyperbolic blocks of a
   Darboux basis.
-* `IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_two_eq_finrank_iff`: this
-  characterizes the nondegenerate families of elliptic–hyperbolic type.
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_two_eq_finrank_iff)}`IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_two_eq_finrank_iff`:
+  this characterizes the nondegenerate families of elliptic–hyperbolic type.
 
 ## References
 
@@ -105,14 +112,15 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] {ω : SymplecticForm V}
 
 variable {A : Module.End ℝ V}
 
-/-- For `A ∈ sp(V, ω)`, the vectors killed by a power of `A² - μ` form a symplectic subspace. -/
+/-- For $`A \in sp(V, \omega)`, the vectors killed by a power of $`A^2 - \mu` form a symplectic
+subspace. -/
 theorem isSymplectic_maxGenEigenspace_aeval_X_sq_sub_C [FiniteDimensional ℝ V]
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) (μ : ℝ) :
     ω.IsSymplectic ((aeval A (X ^ 2 - C μ)).maxGenEigenspace 0) :=
   ω.isSymplectic_maxGenEigenspace_aeval hA (X_sq_sub_C_comp_neg_X μ)
 
-/-- For `A ∈ sp(V, ω)` and `μ ≠ ν`, `ω` pairs the vectors killed by a power of `A² - μ` trivially
-with those killed by a power of `A² - ν`. -/
+/-- For $`A \in sp(V, \omega)` and $`\mu \ne \nu`, {lean}`ω` pairs the vectors killed by a power of
+$`A^2 - \mu` trivially with those killed by a power of $`A^2 - \nu`. -/
 theorem apply_eq_zero_of_mem_maxGenEigenspace_aeval_X_sq_sub_C
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) {μ ν : ℝ} (hμν : μ ≠ ν) {v w : V}
     (hv : v ∈ (aeval A (X ^ 2 - C μ)).maxGenEigenspace 0)
@@ -122,8 +130,8 @@ theorem apply_eq_zero_of_mem_maxGenEigenspace_aeval_X_sq_sub_C
   rw [X_sq_sub_C_comp_neg_X]
   exact isCoprime_sub_C_of_isUnit_sub (X ^ 2) (sub_ne_zero.2 hμν).isUnit
 
-/-- For `A ∈ sp(V, ω)`, the vectors killed by powers of `A² - μ` for the distinct `μ ∈ s`, indexed
-by `Fin s.card`, are pairwise `ω`-orthogonal. -/
+/-- For $`A \in sp(V, \omega)`, the vectors killed by powers of $`A^2 - \mu` for the distinct
+$`\mu \in s`, indexed by {lean}`Fin s.card`, are pairwise {lean}`ω`-orthogonal. -/
 private theorem pairwise_apply_eq_zero_of_mem_maxGenEigenspace_sq_sub
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) (s : Finset ℝ) :
     Pairwise fun k l : Fin s.card ↦
@@ -134,9 +142,9 @@ private theorem pairwise_apply_eq_zero_of_mem_maxGenEigenspace_sq_sub
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The generalized eigenspaces of `A²` are planes.** If `A ∈ sp(V, ω)` and `A²` has
-`dim V / 2` distinct eigenvalues `μ ∈ s`, then for each of them the vectors killed by a power of
-`A² - μ` form a plane. -/
+/-- *The generalized eigenspaces of $`A^2` are planes.* If $`A \in sp(V, \omega)` and $`A^2` has
+$`\dim V / 2` distinct eigenvalues $`\mu \in s`, then for each of them the vectors killed by a power
+of $`A^2 - \mu` form a plane. -/
 private theorem finrank_maxGenEigenspace_sq_sub
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) {s : Finset ℝ}
     (hs : s.card * 2 = finrank ℝ V) (hAs : ∀ μ ∈ s, (A ^ 2).HasEigenvalue μ) {μ : ℝ}
@@ -180,7 +188,8 @@ private theorem finrank_maxGenEigenspace_sq_sub
     (by simp))) ((isSymplectic_maxGenEigenspace_aeval_X_sq_sub_C hA μ).two_le_finrank_of_mem
       (hxG ⟨μ, hμ⟩) (hx0 _))
 
-/-- On the plane of vectors killed by a power of `A² - μ`, the square of `A` is `μ`. -/
+/-- On the plane of vectors killed by a power of $`A^2 - \mu`, the square of {lean}`A` is {lean}`μ`.
+-/
 private theorem apply_apply_eq_of_mem_maxGenEigenspace_sq_sub
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) {s : Finset ℝ}
     (hs : s.card * 2 = finrank ℝ V) (hAs : ∀ μ ∈ s, (A ^ 2).HasEigenvalue μ) {μ : ℝ}
@@ -204,11 +213,11 @@ private theorem apply_apply_eq_of_mem_maxGenEigenspace_sq_sub
   obtain rfl : κ = μ := (smul_left_injective ℝ hx.2 h).symm
   exact hκ
 
-/-- **Normal pairs on the planes of `A²`.** If `A ∈ sp(V, ω)` and `A²` has `dim V / 2` distinct
-eigenvalues `ν ∈ s`, then for each nonzero `ν` the plane of vectors killed by a power of `A² - ν`
-contains a pair `(q, p)` with `ω(q, p) = 1` on which `A` is elliptic, `A q = -c p` and
-`A p = c q` with `ν = -c²`, when `ν < 0`, and hyperbolic, `A q = c q` and `A p = -c p` with
-`ν = c²`, when `ν > 0`. -/
+/-- *Normal pairs on the planes of $`A^2`.* If $`A \in sp(V, \omega)` and $`A^2` has $`\dim V / 2`
+distinct eigenvalues $`\nu \in s`, then for each nonzero {lean}`ν` the plane of vectors killed by a
+power of $`A^2 - \nu` contains a pair $`(q, p)` with $`\omega(q, p) = 1` on which {lean}`A` is
+elliptic, $`A(q) = -c p` and $`A(p) = c q` with $`\nu = -c^2`, when $`\nu < 0`, and hyperbolic,
+$`A(q) = c q` and $`A(p) = -c p` with $`\nu = c^2`, when $`\nu > 0`. -/
 private theorem exists_pair_mem_maxGenEigenspace_sq_sub
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) {s : Finset ℝ}
     (hs : s.card * 2 = finrank ℝ V) (hAs : ∀ μ ∈ s, (A ^ 2).HasEigenvalue μ) {ν : ℝ}
@@ -248,13 +257,14 @@ private theorem exists_pair_mem_maxGenEigenspace_sq_sub
       fun _ ↦ ⟨hsq, congrArg Subtype.val hAq, congrArg Subtype.val hAp⟩⟩
 
 variable (ω) in
-/-- **Williamson's normal form of a regular elliptic–hyperbolic quadratic Hamiltonian.** If the
-square of the Hamiltonian endomorphism `A_P` of a quadratic form `P` has `dim V / 2` distinct
-nonzero real eigenvalues, listed in a finite set `s`, then there are a Darboux basis
-`(q₁, p₁, …, qₙ, pₙ)`, a set `t` of planes and nonzero reals `cₖ` with `P = ∑ₖ cₖ Bₖ`, where `Bₖ`
-is the elliptic block `(xₖ² + yₖ²) / 2` for `k ∈ t` and the hyperbolic block `xₖ yₖ` for `k ∉ t`.
-On the `k`-th plane `A_P²` is `-cₖ²` for `k ∈ t` and `cₖ²` for `k ∉ t`, and these values are the
-elements of `s`, each taken once. -/
+/-- *Williamson's normal form of a regular elliptic–hyperbolic quadratic Hamiltonian.* If the square
+of the Hamiltonian endomorphism $`A_P` of a quadratic form {lean}`P` has $`\dim V / 2` distinct
+nonzero real eigenvalues, listed in a finite set {lean}`s`, then there are a Darboux basis
+$`(q_1, p_1, \ldots, q_n, p_n)`, a set $`t` of planes and nonzero reals $`c_k` with
+$`P = \sum_k c_k B_k`, where $`B_k` is the elliptic block $`(x_k^2 + y_k^2) / 2` for $`k \in t` and
+the hyperbolic block $`x_k y_k` for $`k \notin t`. On the $`k`-th plane $`A_P^2` is $`-c_k^2` for
+$`k \in t` and $`c_k^2` for $`k \notin t`, and these values are the elements of {lean}`s`, each
+taken once. -/
 theorem exists_isDarbouxBasis_eq_sum_smul_ellipticHyperbolic {P : QuadraticForm ℝ V}
     {s : Finset ℝ} (hs : s.card * 2 = finrank ℝ V) (hs0 : (0 : ℝ) ∉ s)
     (hP : ∀ μ ∈ s, (ω.hamiltonianEnd P ^ 2).HasEigenvalue μ) :
@@ -298,11 +308,11 @@ namespace IsNondegenerateQuadraticFamily
 
 variable {ι : Type*} {Q : ι → QuadraticForm ℝ V}
 
-/-- **Williamson's classification, elliptic–hyperbolic case.** If the span of a nondegenerate
-family `Q` of quadratic forms contains a form `P` such that the square of its Hamiltonian
-endomorphism has `dim V / 2` distinct nonzero real eigenvalues, then there are a Darboux basis and
-a set `t` of planes whose elliptic–hyperbolic blocks, elliptic on the planes of `t` and hyperbolic
-on the others, span the same space as `Q`. -/
+/-- *Williamson's classification, elliptic–hyperbolic case.* If the span of a nondegenerate family
+{lean}`Q` of quadratic forms contains a form {lean}`P` such that the square of its Hamiltonian
+endomorphism has $`\dim V / 2` distinct nonzero real eigenvalues, then there are a Darboux basis and
+a set $`t` of planes whose elliptic–hyperbolic blocks, elliptic on the planes of $`t` and hyperbolic
+on the others, span the same space as {lean}`Q`. -/
 theorem exists_isDarbouxBasis_span_eq_span_ellipticHyperbolic
     (h : ω.IsNondegenerateQuadraticFamily Q) {P : QuadraticForm ℝ V}
     (hP : P ∈ Submodule.span ℝ (Set.range Q)) {s : Finset ℝ} (hs : s.card * 2 = finrank ℝ V)
@@ -324,9 +334,9 @@ theorem exists_isDarbouxBasis_span_eq_span_ellipticHyperbolic
   · simp [hk, hkt.1 hk, hsq]
   · simp [hk, mt hkt.2 hk, hsq]
 
-/-- **Nondegenerate families of elliptic–hyperbolic type.** The span of a nondegenerate family `Q`
-of quadratic forms contains a form `P` such that the square of its Hamiltonian endomorphism has
-`dim V / 2` distinct nonzero real eigenvalues exactly when it is the span of the
+/-- *Nondegenerate families of elliptic–hyperbolic type.* The span of a nondegenerate family
+{lean}`Q` of quadratic forms contains a form $`P` such that the square of its Hamiltonian
+endomorphism has $`\dim V / 2` distinct nonzero real eigenvalues exactly when it is the span of the
 elliptic–hyperbolic blocks of some Darboux basis, for some set of elliptic planes. -/
 theorem exists_mem_span_card_mul_two_eq_finrank_iff (h : ω.IsNondegenerateQuadraticFamily Q) :
     (∃ P ∈ Submodule.span ℝ (Set.range Q), ∃ s : Finset ℝ, s.card * 2 = finrank ℝ V ∧

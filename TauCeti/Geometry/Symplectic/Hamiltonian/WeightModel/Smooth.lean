@@ -10,23 +10,30 @@ public import TauCeti.Geometry.Manifold.Instances.AddCircle.Torus
 public import TauCeti.Geometry.Manifold.IsManifold.Pi
 public import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Orbit
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the rotation torus action
 
-The rotation `z_j ↦ exp(-i θ_j) z_j` of `ℂ^ι` by angles `θ ∈ (ℝ / 2πℤ)^ι`
-(`TauCeti.torusRotation`) is jointly smooth in the angles and the point, for the smooth structure
-of the torus `(ℝ / 2πℤ)^ι` as a finite product of circles
-(`TauCeti.contMDiff_torusRotation`). In the real coordinates `z_j = q_j + i p_j` its entries are
-products of the coordinates of the point with `cos θ_j` and `sin θ_j`, and the cosine and sine
-descend to smooth functions on the circle (`Function.Periodic.contMDiff_lift_iff`).
+The rotation $`z_j \mapsto \exp(-i \theta_j) z_j` of $`\mathbb{C}^{\iota}` by angles
+$`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` ({name}`TauCeti.torusRotation`) is jointly
+smooth in the angles and the point, for the smooth structure of the torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` as a finite product of circles
+({forward}`TauCeti.contMDiff_torusRotation`). In the real coordinates $`z_j = q_j + i p_j` its
+entries are products of the coordinates of the point with $`\cos \theta_j` and $`\sin \theta_j`, and
+the cosine and sine descend to smooth functions on the circle
+({name}`Function.Periodic.contMDiff_lift_iff`).
 
-This makes the rotation torus, and its closed subgroups, act smoothly on `ℂ^ι` and on the
-invariant submanifolds of `ℂ^ι`, such as the levels used in Delzant's construction.
+This makes the rotation torus, and its closed subgroups, act smoothly on $`\mathbb{C}^{\iota}` and
+on the invariant submanifolds of $`\mathbb{C}^{\iota}`, such as the levels used in Delzant's
+construction.
 
-The differential at `0` of the orbit map `θ ↦ θ • z`, read in the angle coordinates `ℝ^ι` of the
-torus, sends `τ` to the infinitesimal rotation `weightGenerator (-τ) z`
-(`TauCeti.mfderiv_torusRotation_zero`): these are the fundamental vector fields of the action.
+The differential at $`0` of the orbit map $`\theta \mapsto \theta \cdot z`, read in the angle
+coordinates $`\mathbb{R}^{\iota}` of the torus, sends $`\tau` to the infinitesimal rotation
+$`\operatorname{weightGenerator}(-\tau, z)` ({forward}`TauCeti.mfderiv_torusRotation_zero`): these
+are the fundamental vector fields of the action.
 -/
 
 public section
@@ -40,8 +47,9 @@ variable {ι : Type*} [Fintype ι]
 
 local instance weightModelSmoothTwoPiPos : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- **The rotation torus acts smoothly.** The rotation `z_j ↦ exp(-i θ_j) z_j` of `ℂ^ι` is jointly
-smooth in the angles `θ ∈ (ℝ / 2πℤ)^ι` and the point. -/
+/-- *The rotation torus acts smoothly.* The rotation $`z_j \mapsto \exp(-i \theta_j) z_j` of
+$`\mathbb{C}^{\iota}` is jointly smooth in the angles
+$`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` and the point. -/
 theorem contMDiff_torusRotation :
     ContMDiff ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod
         𝓘(ℝ, EuclideanSpace ℝ ι × EuclideanSpace ℝ ι))
@@ -83,9 +91,10 @@ theorem contMDiff_torusRotation :
   · exact ((hcos.comp (hθ j)).mul (hq j)).add ((hsin.comp (hθ j)).mul (hp j))
   · exact ((hsin.comp (hθ j)).mul (hq j)).neg.add ((hcos.comp (hθ j)).mul (hp j))
 
-/-- **The fundamental vector fields of the rotation torus.** The differential at `0` of the orbit
-map `θ ↦ θ • z` of the rotation torus, read in the angle coordinates `ℝ^ι` of the torus
-`(ℝ / 2πℤ)^ι`, sends `τ` to the infinitesimal rotation `z_j ↦ -i τ_j z_j`. -/
+/-- *The fundamental vector fields of the rotation torus.* The differential at $`0` of the orbit map
+$`\theta \mapsto \theta \cdot z` of the rotation torus, read in the angle coordinates
+$`\mathbb{R}^{\iota}` of the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`, sends {lean}`τ` to the
+infinitesimal rotation $`z_j \mapsto -i \tau_j z_j`. -/
 theorem mfderiv_torusRotation_zero (z : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) (τ : ι → ℝ) :
     mfderiv (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) 𝓘(ℝ, EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)
       (fun θ : ι → AddCircle (2 * π) ↦ torusRotation θ z) 0 τ = weightGenerator (-τ) z := by

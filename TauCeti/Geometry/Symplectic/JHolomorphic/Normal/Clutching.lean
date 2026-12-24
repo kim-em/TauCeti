@@ -10,71 +10,89 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.FlatLine
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback
 import TauCeti.Algebra.Module.ZLattice.AddChar
 import TauCeti.Analysis.Calculus.DifferentialForm.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clutching flat lines over a torus: gauge transformations and the trivial line
 
-Let `L ⊆ ℂ` be a lattice and `ψ : L → S¹` a unitary character. The flat line of holonomy `ψ`
-over the torus `ℂ / L` (`TauCeti.FlatLine ψ`) is the orbit space of `ℂ × ℂ` under
-`γ +ᵥ (z, v) = (z + γ, ψ γ v)`, with the complex structure and the Kähler coupling form
-(`TauCeti.FlatLine.couplingForm`) induced from the cover, on which the connection is trivial. This
-file compares it, as a line with connection, with the topologically trivial line
-`(ℂ / L) × ℂ` carrying a constant flat connection `d + i ℓ`.
+Let $`L \subseteq \mathbb{C}` be a lattice and $`\psi : L \to S^1` a unitary character. The flat
+line of holonomy $`\psi` over the torus $`\mathbb{C} / L` ({forward_lean}`TauCeti.FlatLine ψ`) is
+the orbit space of $`\mathbb{C} \times \mathbb{C}` under
+$`\gamma +_{v} (z, v) = (z + \gamma, \psi(\gamma) v)`, with the complex structure and the Kähler
+coupling form ({name}`TauCeti.FlatLine.couplingForm`) induced from the cover, on which the
+connection is trivial. This file compares it, as a line with connection, with the topologically
+trivial line $`(\mathbb{C} / L) \times \mathbb{C}` carrying a constant flat connection
+$`d + i \mathcal{l}`.
 
-**Gauge transformations.** Let `ℓ : ℂ → ℝ` be real linear and suppose that the holonomies differ
-by `exp (i ℓ)`: `ψ' γ = ψ γ exp (i ℓ(γ))` for every `γ ∈ L`. The gauge transformation
-`(z, v) ↦ (z, exp (i ℓ(z)) v)` of the trivial line over `ℂ` (`TauCeti.normalModelGauge`) carries
-the action of `γ` for `ψ` to its action for `ψ'`, since `ℓ(z + γ) = ℓ(z) + ℓ(γ)`. So it descends
-to a diffeomorphism `TauCeti.FlatLine.gauge ℓ h : FlatLine ψ ≃ FlatLine ψ'` over the torus
-(`TauCeti.FlatLine.proj_gauge`), multiplying each fibre by a unit complex number; these compose
-by adding the linear forms (`TauCeti.FlatLine.gauge_trans_gauge`). In general it is not
-holomorphic for the complex structures of the two flat lines: on the cover it carries the
-connection `d + i ℓ` to the trivial connection, so it identifies the structures of `FlatLine ψ'`
-with the normal model structures of `d + i ℓ` on `FlatLine ψ`. Read on the cover of
-`FlatLine ψ`, for a one-form `A` with `A(v) = ℓ(v)`,
+*Gauge transformations.* Let $`\mathcal{l} : \mathbb{C} \to \mathbb{R}` be real linear and suppose
+that the holonomies differ by $`\exp(i(\mathcal{l}))`:
+$`\psi' \gamma = \psi \gamma \exp (i \mathcal{l}(\gamma))` for every $`\gamma \in L`. The gauge
+transformation $`(z, v) \mapsto (z, \exp (i \mathcal{l}(z)) v)` of the trivial line over
+$`\mathbb{C}` ({name}`TauCeti.normalModelGauge`) carries the action of $`\gamma` for $`\psi` to its
+action for $`\psi'`, since $`\mathcal{l}(z + \gamma) = \mathcal{l}(z) + \mathcal{l}(\gamma)`. So it
+descends to a diffeomorphism {forward}`TauCeti.FlatLine.gauge` applied to ℓ and h, a map
+{forward_lean (ns := TauCeti.FlatLine)}`FlatLine ψ ≃ FlatLine ψ'` over the torus
+({forward}`TauCeti.FlatLine.proj_gauge`), multiplying each fibre by a unit complex number; these
+compose by adding the linear forms ({forward}`TauCeti.FlatLine.gauge_trans_gauge`). In general it is
+not holomorphic for the complex structures of the two flat lines: on the cover it carries the
+connection $`d + i \mathcal{l}` to the trivial connection, so it identifies the structures of
+{forward_lean (ns := TauCeti.FlatLine)}`FlatLine ψ'` with the normal model structures of
+$`d + i \mathcal{l}` on {forward_lean (ns := TauCeti.FlatLine)}`FlatLine ψ`. Read on the cover of
+{forward_lean (ns := TauCeti.FlatLine)}`FlatLine ψ`, for a one-form $`A` with
+$`A(v) = \mathcal{l}(v)`,
 
-* the gauge transformation pulls the complex structure of `FlatLine ψ'` back to the normal model
-  structure `J_N` of the connection `d + i A`
-  (`TauCeti.FlatLine.pullback_gauge_mfderiv_mk_eq_normalModelStructure`);
-* it pulls the coupling form of `FlatLine ψ'` back to the coupling form
-  `π^* ω_ℂ + d((|v|² / 2) (dθ + A))` of `d + i A`
-  (`TauCeti.FlatLine.eval₂_mpullback_gauge_couplingForm_mfderiv_mk_eq_normalCouplingForm`).
+* the gauge transformation pulls the complex structure of
+  {forward_lean (ns := TauCeti.FlatLine)}`FlatLine ψ'` back to the normal model structure $`J_N` of
+  the connection $`d + i A`
+  ({forward}`TauCeti.FlatLine.pullback_gauge_mfderiv_mk_eq_normalModelStructure`);
+* it pulls the coupling form of {forward_lean (ns := TauCeti.FlatLine)}`FlatLine ψ'` back to the
+  coupling form $`\pi^* \omega_{\mathbb{C}} + d\left(\frac{|v|^2}{2} (d\theta + A)\right)` of
+  $`d + i A`
+  ({forward}`TauCeti.FlatLine.eval₂_mpullback_gauge_couplingForm_mfderiv_mk_eq_normalCouplingForm`).
 
-**The trivial line.** For the trivial character the flat line is the product line
-`(ℂ / L) × ℂ` (`TauCeti.FlatLine.prodDiffeomorph`). If `ψ γ = exp (i ℓ(γ))` for a real-linear
-`ℓ`, the gauge transformation of `-ℓ` followed by this identification is a trivialization
-`TauCeti.FlatLine.trivialization ℓ h : FlatLine ψ ≃ (ℂ / L) × ℂ` of the flat line, sending
-`[(z, v)]` to `([z], exp (-i ℓ(z)) v)`. For a full lattice every unitary character has this
-form (`AddChar.exists_continuousLinearMap_forall_apply_eq_circleExp`), so every flat line over a
-torus is smoothly trivial (`TauCeti.FlatLine.exists_diffeomorph_forall_fst_eq_proj`).
+*The trivial line.* For the trivial character the flat line is the product line
+$`(\mathbb{C} / L) \times \mathbb{C}` ({name}`TauCeti.FlatLine.prodDiffeomorph`). If
+$`\psi \gamma = \exp (i \mathcal{l}(\gamma))` for a real-linear $`\mathcal{l}`, the gauge
+transformation of $`-\mathcal{l}` followed by this identification is a trivialization
+({forward}`TauCeti.FlatLine.trivialization`), a diffeomorphism from the flat line to
+$`(\mathbb{C} / L) \times \mathbb{C}`, sending
+$`[(z, v)]` to $`([z], \exp (-i \mathcal{l}(z)) v)`. For a full lattice every unitary character has
+this form ({name}`AddChar.exists_continuousLinearMap_forall_apply_eq_circleExp`), so every flat line
+over a torus is smoothly trivial
+({forward}`TauCeti.FlatLine.exists_diffeomorph_forall_fst_eq_proj`).
 
-Together, these say that the Kähler model `(FlatLine ψ, J, ω_N)` of a flat line with holonomy
-`exp (i ℓ)` is the trivial line over the torus with the normal model structure and the coupling
-form of the constant connection `d + i ℓ`, transported by an explicit clutching. This is the
-form in which Taubes normalizes a neighbourhood of an embedded square-zero torus: its normal line
-is topologically trivial, with a flat unitary connection of irrational holonomy.
+Together, these say that the Kähler model ({forward_lean (ns := TauCeti.FlatLine)}`FlatLine ψ`,
+$`J`, $`\omega_N`) of a flat line with holonomy $`\exp(i(\mathcal{l}))` is the trivial line over the
+torus with the normal model structure and the coupling form of the constant connection
+$`d + i \mathcal{l}`, transported by an explicit clutching. This is the form in which Taubes
+normalizes a neighbourhood of an embedded square-zero torus: its normal line is topologically
+trivial, with a flat unitary connection of irrational holonomy.
 
 ## Main definitions
 
-* `TauCeti.FlatLine.gauge`: the gauge transformation `FlatLine ψ ≃ FlatLine ψ'` of a linear form
-  `ℓ` with `ψ' = ψ exp (i ℓ)`.
-* `TauCeti.FlatLine.trivialization`: the trivialization of the flat line of `exp (i ℓ)`.
+* {forward}`TauCeti.FlatLine.gauge`: the gauge transformation
+  {forward_lean (ns := TauCeti.FlatLine)}`FlatLine ψ ≃ FlatLine ψ'` of a linear form $`\mathcal{l}`
+  with $`\psi' = \psi \exp(i \ell)`.
+* {forward}`TauCeti.FlatLine.trivialization`: the trivialization of the flat line of
+  $`\exp(i(\mathcal{l}))`.
 
 ## Main results
 
-* `TauCeti.FlatLine.pullback_gauge_mfderiv_mk_eq_normalModelStructure`: the gauge transformation
-  pulls the complex structure back to the normal model structure of the connection.
-* `TauCeti.FlatLine.eval₂_mpullback_gauge_couplingForm_mfderiv_mk_eq_normalCouplingForm`: it pulls
-  the coupling form back to the coupling form of the connection.
-* `TauCeti.FlatLine.exists_diffeomorph_forall_fst_eq_proj`: every flat line over a complex torus
-  is smoothly trivial.
+* {forward}`TauCeti.FlatLine.pullback_gauge_mfderiv_mk_eq_normalModelStructure`: the gauge
+  transformation pulls the complex structure back to the normal model structure of the connection.
+* {forward}`TauCeti.FlatLine.eval₂_mpullback_gauge_couplingForm_mfderiv_mk_eq_normalCouplingForm`:
+  it pulls the coupling form back to the coupling form of the connection.
+* {forward}`TauCeti.FlatLine.exists_diffeomorph_forall_fst_eq_proj`: every flat line over a complex
+  torus is smoothly trivial.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Appendix B and Section 2.1
   (factors of automorphy, and their change by a coboundary under a change of trivialization).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (square-zero tori and the flat model of their normal bundles).
 -/
 
@@ -89,8 +107,8 @@ namespace FlatLine
 
 variable {L : Submodule ℤ ℂ} {ψ ψ' ψ'' : AddChar L Circle} {ℓ ℓ' : ℂ →L[ℝ] ℝ}
 
-/-- The gauge transformation of `ℓ` carries the action of `γ` for `ψ` to its action for `ψ'`,
-read on the orbit projection. -/
+/-- The gauge transformation of {lean}`ℓ` carries the action of {lean}`γ` for {lean}`ψ` to its
+action for {lean}`ψ'`, read on the orbit projection. -/
 private theorem mk_normalModelGauge_add_mul (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ)) (z v : ℂ)
     (γ : L) :
     (Quotient.mk _ (normalModelGauge ℓ (z + γ, (ψ γ : ℂ) * v)) : FlatLine ψ') =
@@ -102,7 +120,7 @@ private theorem mk_normalModelGauge_add_mul (h : ∀ γ, ψ' γ = ψ γ * Circle
   exact mk_add_mul _ _ γ
 
 variable (ℓ) in
-/-- The map of flat lines induced by the gauge transformation of `ℓ`. -/
+/-- The map of flat lines induced by the gauge transformation of {lean}`ℓ`. -/
 private def gaugeFun (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ)) : FlatLine ψ → FlatLine ψ' :=
   Quotient.lift (fun p ↦ Quotient.mk _ (normalModelGauge ℓ p)) fun p q hpq ↦ by
     obtain ⟨γ, h₁, h₂⟩ := mk_eq_mk_iff.1 (Quotient.sound hpq : (Quotient.mk _ p : FlatLine ψ) =
@@ -116,7 +134,8 @@ private theorem gaugeFun_mk (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ)) (
     gaugeFun ℓ h (Quotient.mk _ p) = Quotient.mk _ (normalModelGauge ℓ p) :=
   rfl
 
-/-- The holonomies of `ψ'` and `ψ` differ by `exp (i (-ℓ))` in the other direction. -/
+/-- The holonomies of {lean}`ψ'` and {lean}`ψ` differ by $`\exp (i (-\mathcal{l}))` in the other
+direction. -/
 private theorem neg_holonomy (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ)) (γ : L) :
     ψ γ = ψ' γ * Circle.exp ((-ℓ) γ) := by
   rw [h, neg_apply, Circle.exp_neg, mul_inv_cancel_right]
@@ -131,7 +150,8 @@ private theorem gaugeFun_gaugeFun_neg (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (
   obtain ⟨p, rfl⟩ := Quotient.mk_surjective x
   rw [gaugeFun_mk, gaugeFun_mk, FunLike.coe_neg, normalModelGauge_normalModelGauge_neg]
 
-/-- The holonomy of the trivial character differs from `exp (i ℓ)` by `exp (-i ℓ)`. -/
+/-- The holonomy of the trivial character differs from $`\exp(i(\mathcal{l}))` by
+$`\exp(-i(\mathcal{l}))`. -/
 private theorem one_holonomy (h : ∀ γ, ψ γ = Circle.exp (ℓ γ)) (γ : L) :
     (1 : AddChar L Circle) γ = ψ γ * Circle.exp ((-ℓ) γ) := by
   rw [h, neg_apply, Circle.exp_neg, mul_inv_cancel, one_apply]
@@ -146,12 +166,13 @@ private theorem contMDiff_gaugeFun (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ
     (contDiff_normalModelGauge ℓ.contDiff).contMDiff
 
 variable (ℓ) in
-/-- **The gauge transformation of flat lines.** Let `ℓ` be a real-linear form on `ℂ` and let the
-holonomies of `ψ` and `ψ'` differ by `exp (i ℓ)`, `ψ' γ = ψ γ exp (i ℓ(γ))`. The gauge
-transformation `(z, v) ↦ (z, exp (i ℓ(z)) v)` of `ℂ × ℂ` descends to this diffeomorphism
-`[(z, v)] ↦ [(z, exp (i ℓ(z)) v)]` from the flat line of `ψ` to that of `ψ'`, over the identity of
-the torus (`TauCeti.FlatLine.proj_gauge`). Its inverse is the gauge transformation of `-ℓ`
-(`TauCeti.FlatLine.gauge_symm`). -/
+/-- *The gauge transformation of flat lines.* Let {lean}`ℓ` be a real-linear form on $`\mathbb{C}`
+and let the holonomies of {lean}`ψ` and {lean}`ψ'` differ by $`\exp(i(\mathcal{l}))`,
+$`\psi' \gamma = \psi \gamma \exp (i \mathcal{l}(\gamma))`. The gauge transformation
+$`(z, v) \mapsto (z, \exp (i \mathcal{l}(z)) v)` of $`\mathbb{C} \times \mathbb{C}` descends to this
+diffeomorphism $`[(z, v)] \mapsto [(z, \exp (i \mathcal{l}(z)) v)]` from the flat line of {lean}`ψ`
+to that of {lean}`ψ'`, over the identity of the torus ({forward}`TauCeti.FlatLine.proj_gauge`). Its
+inverse is the gauge transformation of $`-\mathcal{l}` ({forward}`TauCeti.FlatLine.gauge_symm`). -/
 def gauge (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ)) :
     FlatLine ψ ≃ₘ^n⟮𝓘(ℝ, ℂ × ℂ), 𝓘(ℝ, ℂ × ℂ)⟯ FlatLine ψ' where
   toFun := gaugeFun ℓ h
@@ -161,7 +182,7 @@ def gauge (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ)) :
   contMDiff_toFun := contMDiff_gaugeFun h
   contMDiff_invFun := contMDiff_gaugeFun (neg_holonomy h)
 
-/-- The gauge transformation sends `[(z, v)]` to `[(z, exp (i ℓ(z)) v)]`. -/
+/-- The gauge transformation sends $`[(z, v)]` to $`[(z, \exp (i \mathcal{l}(z)) v)]`. -/
 @[simp]
 theorem gauge_mk (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ)) (p : ℂ × ℂ) :
     gauge (n := n) ℓ h (Quotient.mk _ p) = Quotient.mk _ (normalModelGauge ℓ p) :=
@@ -174,14 +195,16 @@ theorem proj_gauge (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ)) (x : FlatL
   obtain ⟨p, rfl⟩ := Quotient.mk_surjective x
   simp
 
-/-- The inverse of the gauge transformation of `ℓ` is the gauge transformation of `-ℓ`. -/
+/-- The inverse of the gauge transformation of {lean}`ℓ` is the gauge transformation of
+$`-\mathcal{l}`. -/
 theorem gauge_symm (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ))
     (h' : ∀ γ, ψ γ = ψ' γ * Circle.exp ((-ℓ) γ)) :
     (gauge (n := n) ℓ h).symm = gauge (-ℓ) h' := by
   ext x
   exact (gauge ℓ h).symm_apply_eq.2 (gaugeFun_gaugeFun_neg h x).symm
 
-/-- The inverse of the gauge transformation of `ℓ` sends `[(z, v)]` to `[(z, exp (-i ℓ(z)) v)]`. -/
+/-- The inverse of the gauge transformation of {lean}`ℓ` sends $`[(z, v)]` to
+$`[(z, \exp (-i \mathcal{l}(z)) v)]`. -/
 @[simp]
 theorem gauge_symm_mk (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ)) (p : ℂ × ℂ) :
     (gauge (n := n) ℓ h).symm (Quotient.mk _ p) = Quotient.mk _ (normalModelGauge (-ℓ) p) :=
@@ -199,22 +222,24 @@ theorem gauge_trans_gauge (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ))
 /-! ### The trivial line -/
 
 variable (ℓ) in
-/-- **The trivialization of a flat line.** If `ψ γ = exp (i ℓ(γ))` for a real-linear form `ℓ` on
-`ℂ`, the flat line of `ψ` is diffeomorphic to the product line `(ℂ / L) × ℂ` over the torus, by
-`[(z, v)] ↦ ([z], exp (-i ℓ(z)) v)`: the gauge transformation of `-ℓ` onto the flat line of the
-trivial character, followed by `TauCeti.FlatLine.prodDiffeomorph`. -/
+/-- *The trivialization of a flat line.* If $`\psi \gamma = \exp (i \mathcal{l}(\gamma))` for a
+real-linear form {lean}`ℓ` on $`\mathbb{C}`, the flat line of {lean}`ψ` is diffeomorphic to the
+product line $`(\mathbb{C} / L) \times \mathbb{C}` over the torus, by
+$`[(z, v)] \mapsto ([z], \exp (-i \mathcal{l}(z)) v)`: the gauge transformation of $`-\mathcal{l}`
+onto the flat line of the trivial character, followed by {name}`TauCeti.FlatLine.prodDiffeomorph`.
+-/
 def trivialization (h : ∀ γ, ψ γ = Circle.exp (ℓ γ)) :
     FlatLine ψ ≃ₘ^n⟮𝓘(ℝ, ℂ × ℂ), 𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)⟯ AddAction.orbitRel.Quotient L ℂ × ℂ :=
   (gauge (-ℓ) (one_holonomy h)).trans prodDiffeomorph
 
-/-- The trivialization sends `[(z, v)]` to `([z], exp (-i ℓ(z)) v)`. -/
+/-- The trivialization sends $`[(z, v)]` to $`([z], \exp (-i \mathcal{l}(z)) v)`. -/
 @[simp]
 theorem trivialization_mk (h : ∀ γ, ψ γ = Circle.exp (ℓ γ)) (p : ℂ × ℂ) :
     trivialization (n := n) ℓ h (Quotient.mk _ p) =
       (Quotient.mk _ p.1, exp (-ℓ p.1 * I) * p.2) := by
   simp [trivialization]
 
-/-- The inverse of the trivialization sends `([z], w)` to `[(z, exp (i ℓ(z)) w)]`. -/
+/-- The inverse of the trivialization sends $`([z], w)` to $`[(z, \exp (i \mathcal{l}(z)) w)]`. -/
 @[simp]
 theorem trivialization_symm_mk (h : ∀ γ, ψ γ = Circle.exp (ℓ γ)) (z w : ℂ) :
     (trivialization (n := n) ℓ h).symm (Quotient.mk _ z, w) =
@@ -228,9 +253,9 @@ theorem fst_trivialization (h : ∀ γ, ψ γ = Circle.exp (ℓ γ)) (x : FlatLi
   obtain ⟨p, rfl⟩ := Quotient.mk_surjective x
   simp
 
-/-- **Every flat line over a complex torus is smoothly trivial**: the flat line of any unitary
-character of a full lattice `L` is diffeomorphic, over the torus `ℂ / L`, to the product line
-`(ℂ / L) × ℂ`. -/
+/-- *Every flat line over a complex torus is smoothly trivial*: the flat line of any unitary
+character of a full lattice {lean}`L` is diffeomorphic, over the torus $`\mathbb{C} / L`, to the
+product line $`(\mathbb{C} / L) \times \mathbb{C}`. -/
 theorem exists_diffeomorph_forall_fst_eq_proj [IsZLattice ℝ L] (ψ : AddChar L Circle) :
     ∃ e : FlatLine ψ ≃ₘ^n⟮𝓘(ℝ, ℂ × ℂ), 𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)⟯
       AddAction.orbitRel.Quotient L ℂ × ℂ, ∀ x, (e x).1 = proj x := by
@@ -241,7 +266,8 @@ theorem exists_diffeomorph_forall_fst_eq_proj [IsZLattice ℝ L] (ψ : AddChar L
 
 variable {ω₀ : ℂ → ℂ [⋀^Fin 2]→L[ℝ] ℝ} {A : ℂ → ℂ [⋀^Fin 1]→L[ℝ] ℝ}
 
-/-- A one-form on `ℂ` whose values on constant vectors are those of `ℓ` is constant. -/
+/-- A one-form on $`\mathbb{C}` whose values on constant vectors are those of {lean}`ℓ` is constant.
+-/
 private theorem eq_const_of_apply (hA : ∀ z v, A z (fun _ ↦ v) = ℓ v) (z : ℂ) :
     A z = A 0 := by
   ext m
@@ -249,7 +275,7 @@ private theorem eq_const_of_apply (hA : ∀ z v, A z (fun _ ↦ v) = ℓ v) (z :
   rw [hm, hA, hA]
 
 /-- The differential of the gauge transformation, read through the orbit projections, is the
-derivative of `normalModelGauge ℓ` on `ℂ × ℂ`. -/
+derivative of {lean}`normalModelGauge ℓ` on $`\mathbb{C} \times \mathbb{C}`. -/
 private theorem mfderiv_gauge_mfderiv_mk (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ))
     (p v : ℂ × ℂ) :
     mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) (gauge (n := ∞) ℓ h)
@@ -278,11 +304,12 @@ private theorem mfderiv_gauge_mfderiv_mk (h : ∀ γ, ψ' γ = ψ γ * Circle.ex
         -- `ℂ × ℂ` with `ℂ × ℂ` itself, which are the identity.
         (by rw [mfderiv_eq_fderiv]; rfl)
 
-/-- **The gauge transformation pulls the complex structure back to the normal model structure of
-the connection.** Let the holonomies of `ψ` and `ψ'` differ by `exp (i ℓ)`, and let `A` be the
-one-form `ℓ` on `ℂ`. Read on the cover `ℂ × ℂ` of the flat line of `ψ`, the pullback along the
-gauge transformation of the complex structure of the flat line of `ψ'` is the normal model
-structure `J_N` of the connection `d + i A`. -/
+/-- *The gauge transformation pulls the complex structure back to the normal model structure of the
+connection.* Let the holonomies of {lean}`ψ` and {lean}`ψ'` differ by $`\exp(i(\mathcal{l}))`, and
+let {lean}`A` be the one-form {lean}`ℓ` on $`\mathbb{C}`. Read on the cover
+$`\mathbb{C} \times \mathbb{C}` of the flat line of {lean}`ψ`, the pullback along the gauge
+transformation of the complex structure of the flat line of {lean}`ψ'` is the normal model structure
+$`J_N` of the connection $`d + i A`. -/
 theorem pullback_gauge_mfderiv_mk_eq_normalModelStructure
     (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ))
     (hA : ∀ z v, A z (fun _ ↦ v) = ℓ v) (p v : ℂ × ℂ) :
@@ -331,11 +358,12 @@ theorem pullback_gauge_mfderiv_mk_eq_normalModelStructure
             (normalModelStructure (normalModelConnectionCoeff A) 0 p v)) := by
         rw [SmoothAlmostComplexStructure.ofComplexManifold_apply, hlin]
 
-/-- **The gauge transformation pulls the coupling form back to the coupling form of the
-connection.** Let the holonomies of `ψ` and `ψ'` differ by `exp (i ℓ)`, let `A` be the one-form
-`ℓ` on `ℂ`, and let `ω₀` be the area form of `ℂ`. Read on the cover `ℂ × ℂ` of the flat line of
-`ψ`, the pullback along the gauge transformation of the coupling form of the flat line of `ψ'` is
-the coupling form `π^* ω₀ + d((|v|² / 2) (dθ + A))` of the connection `d + i A`. -/
+/-- *The gauge transformation pulls the coupling form back to the coupling form of the connection.*
+Let the holonomies of {lean}`ψ` and {lean}`ψ'` differ by $`\exp(i(\mathcal{l}))`, let {lean}`A` be
+the one-form {lean}`ℓ` on $`\mathbb{C}`, and let {lean}`ω₀` be the area form of $`\mathbb{C}`. Read
+on the cover $`\mathbb{C} \times \mathbb{C}` of the flat line of {lean}`ψ`, the pullback along the
+gauge transformation of the coupling form of the flat line of {lean}`ψ'` is the coupling form
+$`\pi^* \omega_0 + d\left(\frac{|v|^2}{2} (d\theta + A)\right)` of the connection $`d + i A`. -/
 theorem eval₂_mpullback_gauge_couplingForm_mfderiv_mk_eq_normalCouplingForm
     (h : ∀ γ, ψ' γ = ψ γ * Circle.exp (ℓ γ))
     (hω₀ : ∀ z v v', ω₀ z ![v, v'] = stdComplexSymplecticForm v v')

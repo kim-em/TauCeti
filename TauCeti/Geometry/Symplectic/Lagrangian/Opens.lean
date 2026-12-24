@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Opens
 public import TauCeti.Geometry.Symplectic.Lagrangian.SymplecticTangent
 public import TauCeti.Geometry.Symplectic.Manifold.Opens
 
+set_option doc.verso true
+
 /-!
 # Isotropic, coisotropic, Lagrangian and symplectic tangent images on open submanifolds
 
@@ -22,7 +24,7 @@ Together these statements permit local calculations without changing the geometr
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Section 3.
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Section 3.
 -/
 
 public section

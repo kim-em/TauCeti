@@ -9,23 +9,25 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.InteriorEstimate
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
+set_option doc.verso true
+
 /-!
 # Interior Hessian estimates for the Cauchy–Riemann equation
 
-Differentiating `∂s u + A ∂t u = 0` gives an inhomogeneous equation for each directional
-derivative of `u`. The first derivative of `A` supplies its entire right hand side; no second
-derivative of `u` occurs there. Applying the cutoff estimate to this equation controls the
-directional Hessian in `L²` by first derivatives. The estimate applies when `A` is uniformly
+Differentiating $`\partial s u + A \partial t u = 0` gives an inhomogeneous equation for each
+directional derivative of $`u`. The first derivative of $`A` supplies its entire right hand side; no
+second derivative of $`u` occurs there. Applying the cutoff estimate to this equation controls the
+directional Hessian in $`L^2` by first derivatives. The estimate applies when $`A` is uniformly
 close to a constant compatible complex structure on the cutoff support.
 
-For `A = J ∘ u`, the error is quadratic in `du`. The final theorem makes this substitution
-explicit, so bounded first derivatives and bounded `dJ` give local `L²` control of second
+For $`A = J \circ u`, the error is quadratic in $`du`. The final theorem makes this substitution
+explicit, so bounded first derivatives and bounded $`dJ` give local $`L^2` control of second
 derivatives. Choosing the direction to be either coordinate vector controls every Hessian
 component. These are estimates for classical solutions, not a weak regularity theorem.
 
 The argument is the differentiation and coefficient freezing step of D. McDuff and D. Salamon,
-*J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix B. The cutoff estimate is
-`TauCeti.integral_cutoff_sq_mul_norm_partialDeriv_sq_le`.
+_J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix B. The cutoff estimate is
+{name}`TauCeti.integral_cutoff_sq_mul_norm_partialDeriv_sq_le`.
 -/
 
 public section
@@ -73,9 +75,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V}
   {χ : ℝ × ℝ → ℝ} {U : Set (ℝ × ℝ)}
 
-/-- An interior `L²` estimate for the directional Hessian of a classical solution with varying
+/-- An interior $`L^2` estimate for the directional Hessian of a classical solution with varying
 coefficients. It requires only first derivatives of the coefficients, and only on the open
-set containing the cutoff support. No almost complex identity for `A` is required. -/
+set containing the cutoff support. No almost complex identity for {lean}`A` is required. -/
 theorem integral_cutoff_sq_mul_norm_hessian_apply_sq_le
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫)
     (hU : IsOpen U) (hA : DifferentiableOn ℝ A U)
@@ -110,7 +112,7 @@ theorem integral_cutoff_sq_mul_norm_hessian_apply_sq_le
         zero_mul]
   simpa only [heq] using hestimate
 
-/-- For a target-dependent structure, the Hessian error contains only `dJ` and first
+/-- For a target-dependent structure, the Hessian error contains only $`dJ` and first
 derivatives of the curve. The hypotheses are local to an open set containing the cutoff
 support, except for the classical smoothness needed by the cutoff estimate. -/
 theorem integral_cutoff_sq_mul_norm_hessian_apply_sq_le_comp

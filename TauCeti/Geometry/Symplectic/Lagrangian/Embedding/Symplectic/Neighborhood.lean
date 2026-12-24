@@ -14,80 +14,87 @@ import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Geometry.Symplectic.Manifold.PrescribedDerivative
 import TauCeti.Geometry.Symplectic.Manifold.PrescribedDerivative.Equivariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic neighbourhood theorem
 
-Let `i : Q → M` and `j : Q' → N` be embeddings of symplectic submanifolds, for nondegenerate
-two-forms `θ` on `M` and `σ` on `N`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.HasSymplecticTangentImages`).
+Let $`i : Q \to M` and $`j : Q' \to N` be embeddings of symplectic submanifolds, for nondegenerate
+two-forms $`\theta` on $`M` and $`\sigma` on $`N`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.HasSymplecticTangentImages`).
 Along each of them the ambient tangent space splits as the tangent space of the submanifold plus
 its symplectic complement, and the normal space carries the normal symplectic form
-(`TauCeti.SmoothEmbedding.symplecticNormalForm`) under which normal classes pair as their
-symplectic representatives (`TauCeti.SmoothEmbedding.symplecticNormalRepresentative`).
+({name}`TauCeti.SmoothEmbedding.symplecticNormalForm`) under which normal classes pair as their
+symplectic representatives ({name}`TauCeti.SmoothEmbedding.symplecticNormalRepresentative`).
 
-Given a map `f : Q → Q'` and linear maps `C q : ν_i(q) → ν_j(f q)` of normal spaces, the **ambient
-extension** `TauCeti.SmoothEmbedding.symplecticNormalExtension` is the linear map
-`T_(i q) M → T_(j (f q)) N` sending `di_q u` to `dj (df_q u)` and the symplectic representative of
-`ν` to the symplectic representative of `C q ν`; these two conditions determine it
-(`TauCeti.SmoothEmbedding.eq_symplecticNormalExtension`). It induces `C q` on normal spaces
-(`TauCeti.SmoothEmbedding.normalClass_symplecticNormalExtension`). If `f` carries the form induced
-by `σ` to the form induced by `θ` and `C q` is symplectic for the normal symplectic forms, then
-the ambient extension carries `σ` to `θ` on the full ambient tangent space
-(`TauCeti.SmoothEmbedding.eval₂_symplecticNormalExtension`), because the two summands are
-`σ`-orthogonal. It is invertible when `df_q` and `C q` are
-(`TauCeti.SmoothEmbedding.isInvertible_symplecticNormalExtension`), and smooth for smooth `f`
-when the symplectic representatives `v ↦ r_j (C q [v])` depend smoothly on ambient tangent
-vectors along `i` (`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalExtension`): its tangential
-part is `df_q` applied to the tangential part `(i^* θ)⁻¹ (θ(v, di_q ·))` of `v`
-(`TauCeti.SmoothEmbedding.symplecticTangentialPart`), built from the inverse of the flat map of
-the induced form and smooth along `i`
-(`TauCeti.SmoothEmbedding.contMDiff_symplecticTangentialPart`). This holds for a smooth
-normal-bundle map `C`
-(`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalRepresentative_comp_normalClass`).
+Given a map $`f : Q \to Q'` and linear maps $`C q : \nu_i(q) \to \nu_j(f q)` of normal spaces, the
+*ambient extension* {forward}`TauCeti.SmoothEmbedding.symplecticNormalExtension` is the linear map
+$`T_{i(q)} M \to T_{j(f(q))} N` sending $`di_q u` to $`dj(df_q u)` and the symplectic representative
+of $`\nu` to the symplectic representative of $`C q \nu`; these two conditions determine it
+({forward}`TauCeti.SmoothEmbedding.eq_symplecticNormalExtension`). It induces $`C q` on normal
+spaces ({forward}`TauCeti.SmoothEmbedding.normalClass_symplecticNormalExtension`). If $`f` carries
+the form induced by $`\sigma` to the form induced by $`\theta` and $`C q` is symplectic for the
+normal symplectic forms, then the ambient extension carries $`\sigma` to $`\theta` on the full
+ambient tangent space ({forward}`TauCeti.SmoothEmbedding.eval₂_symplecticNormalExtension`), because
+the two summands are $`\sigma`-orthogonal. It is invertible when $`df_q` and $`C q` are
+({forward}`TauCeti.SmoothEmbedding.isInvertible_symplecticNormalExtension`), and smooth for smooth
+$`f` when the symplectic representatives $`v \mapsto r_j(C q [v])` depend smoothly on ambient
+tangent vectors along $`i` ({forward}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalExtension`):
+its tangential part is $`df_q` applied to the tangential part
+$`(i^* \theta)^{-1}(\theta(v, di_q \cdot))` of $`v`
+({name}`TauCeti.SmoothEmbedding.symplecticTangentialPart`), built from the inverse of the flat map
+of the induced form and smooth along $`i`
+({name}`TauCeti.SmoothEmbedding.contMDiff_symplecticTangentialPart`). This holds for a smooth
+normal-bundle map $`C`
+({forward}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalRepresentative_comp_normalClass`).
 
 These are exactly the data of the neighbourhood theorem with a prescribed ambient derivative. The
-tubular construction `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq` realizes the
-ambient extension as the differential along `i(Q)` of a partial diffeomorphism, which therefore
-pulls `σ` back to a form agreeing with `θ` on every ambient tangent space along `i(Q)`, and relative
-Moser (`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`) corrects it to a
-symplectomorphism of neighbourhoods with the same differential. This proves the **symplectic
-neighbourhood theorem**
-(`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_mfderiv_eq_symplecticNormalExtension`): for
-closed nondegenerate `θ` and `σ` on Hausdorff, second-countable manifolds without boundary, and
-nonempty `Q`, compact or not, a symplectomorphism of the submanifolds together with a smooth
-symplectic isomorphism of their normal bundles over it extends to a symplectomorphism `φ` of open
-neighbourhoods, with `φ ∘ i = j ∘ f` and differential the ambient extension along `i(Q)`. In other
-words, two nonempty symplectic submanifolds that are symplectomorphic by `f`, and whose symplectic
-normal bundles are isomorphic over `f`, have symplectomorphic neighbourhoods.
+tubular construction {name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq` realizes
+the ambient extension as the differential along $`i(Q)` of a partial diffeomorphism, which therefore
+pulls $`\sigma` back to a form agreeing with $`\theta` on every ambient tangent space along $`i(Q)`,
+and relative Moser ({name}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`)
+corrects it to a symplectomorphism of neighbourhoods with the same differential. This proves the
+*symplectic neighbourhood theorem*
+({forward}`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_mfderiv_eq_symplecticNormalExtension`):
+for closed nondegenerate $`\theta` and $`\sigma` on Hausdorff, second-countable manifolds without
+boundary, and nonempty $`Q`, compact or not, a symplectomorphism of the submanifolds together with a
+smooth symplectic isomorphism of their normal bundles over it extends to a symplectomorphism
+$`\varphi` of open neighbourhoods, with $`\varphi \circ i = j \circ f` and differential the ambient
+extension along $`i(Q)`. In other words, two nonempty symplectic submanifolds that are
+symplectomorphic by $`f`, and whose symplectic normal bundles are isomorphic over $`f`, have
+symplectomorphic neighbourhoods.
 
-The theorem has an equivariant form along submanifolds of fixed points. Let a group `Γ` act on
-`M` and `N` by smooth maps preserving `θ` and `σ` and fixing `i(Q)` and `j(Q')` pointwise, so that
-it acts linearly on the normal spaces by the isotropy representations
-(`TauCeti.SmoothEmbedding.fixedNormalRepresentation`). If each `C q` intertwines them, then the
-ambient extension intertwines the differentials of the action
-(`TauCeti.SmoothEmbedding.symplecticNormalExtension_mfderiv_smul`), because the differentials fix
-the tangent spaces of the submanifolds and act on symplectic representatives through the isotropy
-representations. For a compact Lie group `Γ`, the equivariant tubular construction
-`TauCeti.SmoothEmbedding.exists_equivariant_partialDiffeomorph_mfderiv_eq_of_smul_eq_self` and the
-equivariant relative Moser theorem
-(`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`) then give
-the **equivariant symplectic neighbourhood theorem**
-(`exists_equivariant_diffeomorph_opens_mfderiv_eq_symplecticNormalExtension`, in the namespace
-`TauCeti.SmoothEmbedding`): the symplectomorphism `φ` can be chosen `Γ`-equivariant, between
-`Γ`-invariant neighbourhoods. So near a compact symplectic submanifold of fixed points, such as a
-compact component of the fixed set of a compact group of symplectomorphisms, the action and the
-form are determined up to equivariant symplectomorphism by the submanifold with its induced form
-and the isotropy representation on its symplectic normal bundle.
+The theorem has an equivariant form along submanifolds of fixed points. Let a group $`\Gamma` act on
+$`M` and $`N` by smooth maps preserving $`\theta` and $`\sigma` and fixing $`i(Q)` and $`j(Q')`
+pointwise, so that it acts linearly on the normal spaces by the isotropy representations
+({name}`TauCeti.SmoothEmbedding.fixedNormalRepresentation`). If each $`C q` intertwines them, then
+the ambient extension intertwines the differentials of the action
+({forward}`TauCeti.SmoothEmbedding.symplecticNormalExtension_mfderiv_smul`), because the
+differentials fix the tangent spaces of the submanifolds and act on symplectic representatives
+through the isotropy representations. For a compact Lie group $`\Gamma`, the equivariant tubular
+construction
+{name}`TauCeti.SmoothEmbedding.exists_equivariant_partialDiffeomorph_mfderiv_eq_of_smul_eq_self` and
+the equivariant relative Moser theorem
+({name}`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`) then
+give the *equivariant symplectic neighbourhood theorem*
+({forward (full := TauCeti.SmoothEmbedding.exists_equivariant_diffeomorph_opens_mfderiv_eq_symplecticNormalExtension)}`exists_equivariant_diffeomorph_opens_mfderiv_eq_symplecticNormalExtension`,
+in the namespace {name}`TauCeti.SmoothEmbedding`): the symplectomorphism $`\varphi` can be chosen
+$`\Gamma`-equivariant, between $`\Gamma`-invariant neighbourhoods. So near a compact symplectic
+submanifold of fixed points, such as a compact component of the fixed set of a compact group of
+symplectomorphisms, the action and the form are determined up to equivariant symplectomorphism by
+the submanifold with its induced form and the isotropy representation on its symplectic normal
+bundle.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Theorem 3.4.10.
-* V. Guillemin and S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin and S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 22 (equivariant Moser and Darboux theorems and local normal forms along fixed
   points).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorems 7.4 and 8.4.
 -/
 
@@ -119,11 +126,11 @@ variable {E E' V F H H' G G' Q Q' M N : Type*}
   {n n' : ℕ∞ω} {θ : SmoothTwoForm J M} {hθ : θ.IsNondegenerate}
   {σ : SmoothTwoForm K N} {hσ : σ.IsNondegenerate}
 
-/-- **The ambient extension of tangent and symplectic normal data.** Along symplectic submanifold
-embeddings `i : Q → M` and `j : Q' → N`, a map `f : Q → Q'` and linear maps
-`C q : ν_i(q) → ν_j(f q)` of normal spaces determine the linear map
-`T_(i q) M → T_(j (f q)) N` which sends `di_q u` to `dj (df_q u)` and the symplectic
-representative of a normal class `ν` to the symplectic representative of `C q ν`. The ambient
+/-- *The ambient extension of tangent and symplectic normal data.* Along symplectic submanifold
+embeddings $`i : Q \to M` and $`j : Q' \to N`, a map $`f : Q \to Q'` and linear maps
+$`C q : \nu_i(q) \to \nu_j(f q)` of normal spaces determine the linear map
+$`T_{i(q)} M \to T_{j(f(q))} N` which sends $`di_q u` to $`dj(df_q u)` and the symplectic
+representative of a normal class $`\nu` to the symplectic representative of $`C q \nu`. The ambient
 tangent space is the direct sum of the tangent space of the submanifold and its symplectic
 complement, so these two requirements determine it. -/
 def symplecticNormalExtension (θ : SmoothTwoForm J M) (i : SmoothEmbedding I J n Q M)
@@ -158,7 +165,7 @@ private theorem symplecticNormalExtension_apply (q : Q) (v : TangentSpace J (i q
   simp [symplecticNormalExtension, Manifold.IsImmersion.normalClassL_apply]
 
 include hi in
-/-- The ambient extension sends the tangent vector `di_q u` of the submanifold to `dj (df_q u)`. -/
+/-- The ambient extension sends the tangent vector $`di_q u` of the submanifold to $`dj(df_q u)`. -/
 @[simp]
 theorem symplecticNormalExtension_mfderiv (q : Q) (u : TangentSpace I q) :
     symplecticNormalExtension θ i j hj f hn hn' C q (mfderiv I J i q u) =
@@ -168,8 +175,8 @@ theorem symplecticNormalExtension_mfderiv (q : Q) (u : TangentSpace I q) :
           Manifold.IsImmersion.normalClass_mfderiv,
     map_zero, map_zero, add_zero]
 
-/-- The ambient extension sends the symplectic representative of a normal class `ν` to the
-symplectic representative of `C q ν`. -/
+/-- The ambient extension sends the symplectic representative of a normal class {lean}`ν` to the
+symplectic representative of {lean}`C q ν`. -/
 @[simp]
 theorem symplecticNormalExtension_symplecticNormalRepresentative (q : Q)
     (ν : i.isImmersion.NormalSpace q hn) :
@@ -179,7 +186,7 @@ theorem symplecticNormalExtension_symplecticNormalRepresentative (q : Q)
     normalClass_symplecticNormalRepresentative, map_zero, map_zero, zero_add]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
-/-- The ambient extension induces `C q` on normal spaces. -/
+/-- The ambient extension induces {lean}`C q` on normal spaces. -/
 @[simp]
 theorem normalClass_symplecticNormalExtension (q : Q) (v : TangentSpace J (i q)) :
     j.isImmersion.normalClass (f q) hn' (symplecticNormalExtension θ i j hj f hn hn' C q v) =
@@ -187,8 +194,8 @@ theorem normalClass_symplecticNormalExtension (q : Q) (v : TangentSpace J (i q))
   rw [symplecticNormalExtension_apply, map_add, Manifold.IsImmersion.normalClass_mfderiv, zero_add,
     normalClass_symplecticNormalRepresentative]
 
-/-- **Uniqueness of the ambient extension.** A linear map which sends `di_q u` to `dj (df_q u)`
-and symplectic representatives of normal classes `ν` to symplectic representatives of `C q ν` is
+/-- *Uniqueness of the ambient extension.* A linear map which sends $`di_q u` to $`dj(df_q u)` and
+symplectic representatives of normal classes $`\nu` to symplectic representatives of $`C q \nu` is
 the ambient extension. -/
 theorem eq_symplecticNormalExtension (q : Q)
     (L : TangentSpace J (i q) →L[ℝ] TangentSpace K (j (f q)))
@@ -203,9 +210,10 @@ theorem eq_symplecticNormalExtension (q : Q)
 
 
 include hi in
-/-- **The ambient extension is symplectic.** If `f` carries the form induced by `σ` on `Q'` to
-the form induced by `θ` on `Q` at `q`, and `C q` carries the normal symplectic form of `j` to that
-of `i`, then the ambient extension carries `σ` to `θ` on the full ambient tangent space. -/
+/-- *The ambient extension is symplectic.* If {lean}`f` carries the form induced by {lean}`σ` on
+{lean}`Q'` to the form induced by {lean}`θ` on {lean}`Q` at {lean}`q`, and {lean}`C q` carries the
+normal symplectic form of {lean}`j` to that of {lean}`i`, then the ambient extension carries
+{lean}`σ` to {lean}`θ` on the full ambient tangent space. -/
 theorem eval₂_symplecticNormalExtension (q : Q)
     (hf : ∀ u w, SmoothBundleForm.eval₂ σ (j (f q)) (mfderiv I' K j (f q) (mfderiv I I' f q u))
         (mfderiv I' K j (f q) (mfderiv I I' f q w)) =
@@ -224,7 +232,8 @@ theorem eval₂_symplecticNormalExtension (q : Q)
     add_zero, zero_add, hf, ← symplecticNormalForm_apply, hC]
 
 include hi in
-/-- The ambient extension is invertible when the differential of `f` at `q` and `C q` are. -/
+/-- The ambient extension is invertible when the differential of {lean}`f` at {lean}`q` and
+{lean}`C q` are. -/
 theorem isInvertible_symplecticNormalExtension (q : Q) (hf : (mfderiv I I' f q).IsInvertible)
     (hC : (C q).IsInvertible) :
     (symplecticNormalExtension θ i j hj f hn hn' C q).IsInvertible := by
@@ -274,9 +283,10 @@ section Smooth
 variable [IsManifold I ∞ Q] [IsManifold I' ∞ Q']
 
 omit [FiniteDimensional ℝ V] in
-/-- **Smoothness of the ambient extension.** For smooth `f` and normal maps `C q` whose
-symplectic representatives `v ↦ r_j (C q [v])` depend smoothly on the ambient tangent vector `v`
-of `M` along `i`, the ambient extension is smooth on the pulled-back ambient tangent bundle. -/
+/-- *Smoothness of the ambient extension.* For smooth {lean}`f` and normal maps $`C q` whose
+symplectic representatives $`v \mapsto r_j(C q [v])` depend smoothly on the ambient tangent vector
+$`v` of {lean}`M` along {lean}`i`, the ambient extension is smooth on the pulled-back ambient
+tangent bundle. -/
 theorem contMDiff_symplecticNormalExtension (i : SmoothEmbedding I J ∞ Q M)
     (hi : hθ.HasSymplecticTangentImages I i) (j : SmoothEmbedding I' K ∞ Q' N)
     (hj : hσ.HasSymplecticTangentImages I' j) {f : Q → Q'} (hf : ContMDiff I I' ∞ f)
@@ -308,8 +318,9 @@ theorem contMDiff_symplecticNormalExtension (i : SmoothEmbedding I J ∞ Q M)
 variable [FiniteDimensional ℝ E'] {P P' : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [FiniteDimensional ℝ P] [NormedAddCommGroup P'] [NormedSpace ℝ P'] [FiniteDimensional ℝ P']
 
-/-- A smooth map `C` of normal bundles over `f` has symplectic representatives
-`v ↦ r_j (C q [v])` depending smoothly on the ambient tangent vector `v` of `M` along `i`. -/
+/-- A smooth map {lean}`C` of normal bundles over {lean}`f` has symplectic representatives
+$`v \mapsto r_j(C q [v])` depending smoothly on the ambient tangent vector $`v` of {lean}`M` along
+{lean}`i`. -/
 theorem contMDiff_symplecticNormalRepresentative_comp_normalClass (i : SmoothEmbedding I J ∞ Q M)
     (j : SmoothEmbedding I' K ∞ Q' N) (hj : hσ.HasSymplecticTangentImages I' j) {f : Q → Q'}
     (hn : (∞ : ℕ∞ω) ≠ 0)
@@ -346,7 +357,7 @@ variable [FiniteDimensional ℝ E'] [IsManifold I ∞ Q] [IsManifold I' ∞ Q']
 /-- The ambient extension of a symplectomorphism of the submanifolds and a smooth symplectic
 isomorphism of their normal bundles satisfies the hypotheses of the neighbourhood theorems with a
 prescribed ambient derivative: it is smooth in tangent coordinates, invertible, extends the
-differential of `j ∘ f` along `i`, and carries `σ` to `θ`. -/
+differential of $`j \circ f` along {lean}`i`, and carries {lean}`σ` to {lean}`θ`. -/
 private theorem symplecticNormalExtension_prescribed
     (i : SmoothEmbedding I J ∞ Q M) (hi : hθ.HasSymplecticTangentImages I i)
     (j : SmoothEmbedding I' K ∞ Q' N) (hj : hσ.HasSymplecticTangentImages I' j)
@@ -395,14 +406,15 @@ private theorem symplecticNormalExtension_prescribed
     simp only [SmoothForm.eval₂_mpullback, hdg, ContinuousLinearMap.comp_apply] at h
     exact h
 
-/-- **The symplectic neighbourhood theorem.** Let `i : Q → M` and `j : Q' → N` be embeddings of
-symplectic submanifolds of manifolds with symplectic forms `θ` and `σ`, with `Q` compact or not,
-let `f : Q → Q'` be a diffeomorphism carrying the form induced by `σ` to the form induced by `θ`,
-and let `C q : ν_i(q) → ν_j(f q)` be a smooth isomorphism of normal bundles over `f` carrying the
-normal symplectic form of `j` to that of `i`. Then there are open neighbourhoods `U₀` of `i(Q)`
-and `U₁` of `j(Q')` and a diffeomorphism `φ : U₀ → U₁` pulling `σ` back to `θ`, with
-`φ (i q) = j (f q)`, whose differential at `i q` is the ambient extension of `df_q` and `C q`:
-it sends `di_q u` to `dj (df_q u)` and induces `C q` on normal spaces. -/
+/-- *The symplectic neighbourhood theorem.* Let $`i : Q \to M` and $`j : Q' \to N` be embeddings of
+symplectic submanifolds of manifolds with symplectic forms {lean}`θ` and {lean}`σ`, with {lean}`Q`
+compact or not, let $`f : Q \to Q'` be a diffeomorphism carrying the form induced by {lean}`σ` to
+the form induced by {lean}`θ`, and let $`C q : \nu_i(q) \to \nu_j(f q)` be a smooth isomorphism of
+normal bundles over {lean}`f` carrying the normal symplectic form of {lean}`j` to that of {lean}`i`.
+Then there are open neighbourhoods $`U_0` of $`i(Q)` and $`U_1` of $`j(Q')` and a diffeomorphism
+$`\varphi : U_0 \to U_1` pulling {lean}`σ` back to {lean}`θ`, with $`\varphi(i(q)) = j(f(q))`, whose
+differential at $`i(q)` is the ambient extension of $`df_q` and $`C q`: it sends $`di_q u` to
+$`dj(df_q u)` and induces $`C q` on normal spaces. -/
 theorem exists_diffeomorph_opens_mfderiv_eq_symplecticNormalExtension [I.Boundaryless]
     [J.Boundaryless] [K.Boundaryless] [Nonempty Q] [T2Space M]
     [SecondCountableTopology M] [T2Space N] [SecondCountableTopology N]
@@ -454,11 +466,11 @@ variable {Γ : Type*} [Group Γ] [MulAction Γ M] [MulAction Γ N]
   [ContMDiffConstSMul J ∞ Γ M] [ContMDiffConstSMul K ∞ Γ N]
 
 omit [FiniteDimensional ℝ E'] [IsManifold I ∞ Q] [IsManifold I' ∞ Q'] in
-/-- **The ambient extension is equivariant along submanifolds of fixed points.** Let a group `Γ`
-act on `M` and `N` by smooth maps preserving `θ` and `σ`, and fixing the symplectic submanifolds
-`i(Q)` and `j(Q')` pointwise. If the normal-bundle maps `C q` intertwine the isotropy
-representations of `Γ` on the normal spaces, then the ambient extension intertwines the
-differentials of the action: `A (d(a •) v) = d(a •) (A v)`. -/
+/-- *The ambient extension is equivariant along submanifolds of fixed points.* Let a group {lean}`Γ`
+act on {lean}`M` and {lean}`N` by smooth maps preserving {lean}`θ` and {lean}`σ`, and fixing the
+symplectic submanifolds $`i(Q)` and $`j(Q')` pointwise. If the normal-bundle maps {lean}`C q`
+intertwine the isotropy representations of {lean}`Γ` on the normal spaces, then the ambient
+extension intertwines the differentials of the action: $`A (d(a \cdot) v) = d(a \cdot) (A v)`. -/
 theorem symplecticNormalExtension_mfderiv_smul
     (hθΓ : ∀ a : Γ, SmoothForm.mpullback (fun x : M ↦ a • x) (contMDiff_const_smul a) θ = θ)
     (hσΓ : ∀ a : Γ, SmoothForm.mpullback (fun y : N ↦ a • y) (contMDiff_const_smul a) σ = σ)
@@ -511,19 +523,20 @@ theorem symplecticNormalExtension_mfderiv_smul
 
 end Equivariant
 
-/-- **The equivariant symplectic neighbourhood theorem along submanifolds of fixed points.** Let a
-compact Lie group `Γ` act smoothly on `M` and `N`, preserving the symplectic forms `θ` and `σ`, let
-`i : Q → M` and `j : Q' → N` be embeddings of symplectic submanifolds whose images are fixed
-pointwise by `Γ`, with `Q` compact and nonempty, let `f : Q → Q'` be a diffeomorphism carrying the
-form induced by `σ` to the form induced by `θ`, and let `C q : ν_i(q) → ν_j(f q)` be a smooth
-isomorphism of normal bundles over `f` carrying the normal symplectic form of `j` to that of `i`
-and intertwining the isotropy representations of `Γ` on the normal spaces. Then there are
-`Γ`-invariant open neighbourhoods `U₀` of `i(Q)` and `U₁` of `j(Q')` and a `Γ`-equivariant
-diffeomorphism `φ : U₀ → U₁` pulling `σ` back to `θ`, with `φ (i q) = j (f q)`, whose differential
-at `i q` is the ambient extension of `df_q` and `C q`. So near a compact symplectic submanifold of
-fixed points, a symplectic action of a compact Lie group is determined, up to equivariant
-symplectomorphism, by the submanifold and the isotropy representation on its symplectic normal
-bundle. -/
+/-- *The equivariant symplectic neighbourhood theorem along submanifolds of fixed points.* Let a
+compact Lie group {lean}`Γ` act smoothly on {lean}`M` and {lean}`N`, preserving the symplectic forms
+{lean}`θ` and {lean}`σ`, let $`i : Q \to M` and $`j : Q' \to N` be embeddings of symplectic
+submanifolds whose images are fixed pointwise by {lean}`Γ`, with {lean}`Q` compact and nonempty, let
+$`f : Q \to Q'` be a diffeomorphism carrying the form induced by {lean}`σ` to the form induced by
+{lean}`θ`, and let $`C q : \nu_i(q) \to \nu_j(f q)` be a smooth isomorphism of normal bundles over
+{lean}`f` carrying the normal symplectic form of {lean}`j` to that of {lean}`i` and intertwining the
+isotropy representations of {lean}`Γ` on the normal spaces. Then there are {lean}`Γ`-invariant open
+neighbourhoods $`U_0` of $`i(Q)` and $`U_1` of $`j(Q')` and a {lean}`Γ`-equivariant diffeomorphism
+$`\varphi : U_0 \to U_1` pulling {lean}`σ` back to {lean}`θ`, with $`\varphi(i(q)) = j(f(q))`, whose
+differential at $`i(q)` is the ambient extension of $`df_q` and $`C q`. So near a compact symplectic
+submanifold of fixed points, a symplectic action of a compact Lie group is determined, up to
+equivariant symplectomorphism, by the submanifold and the isotropy representation on its symplectic
+normal bundle. -/
 theorem exists_equivariant_diffeomorph_opens_mfderiv_eq_symplecticNormalExtension
     [I.Boundaryless] [J.Boundaryless] [K.Boundaryless] [CompactSpace Q] [Nonempty Q] [T2Space M]
     [SecondCountableTopology M] [T2Space N] [SecondCountableTopology N]

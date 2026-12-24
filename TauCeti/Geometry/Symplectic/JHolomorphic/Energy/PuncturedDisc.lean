@@ -9,14 +9,16 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Isoperimetric
 public import TauCeti.MeasureTheory.Integral.Circle.LIntegral
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+
 /-!
 # Boundary control of finite energy on a punctured disc
 
-A finite-energy solution of `∂ₜu = J(u) ∂ₛu` on a punctured disc has its real-direction
-energy bounded by the energy of the outer boundary loop, when a constant symplectic form
-uniformly tames `J` along its image. The norm comes from a fixed compatible inner product.
-Finite energy means square integrability of the operator norm of the full differential;
-no extension, bounded image, or boundary decay at the puncture is assumed.
+A finite-energy solution of $`\partial_t u = J(u)\, \partial_s u` on a punctured disc has its
+real-direction energy bounded by the energy of the outer boundary loop, when a constant symplectic
+form uniformly tames $`J` along its image. The norm comes from a fixed compatible inner product.
+Finite energy means square integrability of the operator norm of the full differential; no
+extension, bounded image, or boundary decay at the puncture is assumed.
 
 The inner boundary term in the annular estimate disappears along suitable shrinking circles.
 Polar integration produces these circles from finite energy. The resulting estimate is the
@@ -25,7 +27,7 @@ It does not itself assert extension over the puncture.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5.
 -/
 
@@ -41,7 +43,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- The real-direction energy of a finite-energy, uniformly tamed solution on a punctured
 closed disc is bounded by its outer boundary-loop energy divided by twice the taming constant.
-The map is `C²` near every point of the punctured closed disc, including its outer boundary,
+The map is $`C^2` near every point of the punctured closed disc, including its outer boundary,
 and its value at the puncture is unrestricted. -/
 theorem integral_norm_fderiv_one_sq_punctured_disc_le {u : ℂ → V}
     {J : V → V →L[ℝ] V} (z₀ : ℂ) {b c : ℝ}

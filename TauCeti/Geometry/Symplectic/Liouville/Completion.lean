@@ -9,76 +9,83 @@ public import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
 public import TauCeti.Geometry.Symplectic.Liouville.Domain
 import TauCeti.Geometry.Symplectic.Liouville.Scaling
 import TauCeti.Geometry.Symplectic.Manifold.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completions of Liouville domains
 
-The **completion** of a Liouville domain `(W, α)` attaches to `W` the positive half of the
-symplectization of its boundary: it is `W ∪ (∂W × [1, ∞))`, glued along `∂W = ∂W × {1}`, with
-the primitive `r α|∂W` on the cylindrical end. Symplectic homology, Hamiltonians linear at infinity
-and the Viterbo transfer maps are defined on completions.
+The *completion* of a Liouville domain $`(W, \alpha)` attaches to $`W` the positive half of the
+symplectization of its boundary: it is $`W \cup (\partial W \times [1, \infty))`, glued along
+$`\partial W = \partial W \times \{1\}`, with the primitive $`r \alpha|\partial W` on the
+cylindrical end. Symplectic homology, Hamiltonians linear at infinity and the Viterbo transfer maps
+are defined on completions.
 
-A Liouville domain here is a compact sublevel set `W = {f ≤ c}` inside an ambient manifold `M`
-(`TauCeti.IsLiouvilleDomain`), and the completion is likewise realized inside `M`
-(`TauCeti.IsLiouvilleCompletion`): `M` is a completion of `W` when the Liouville field `Z` of `α`,
-the vector field with `ι_Z ω = α`, is complete, and its flow carries every point of `M` into `W`.
-For instance, the cotangent bundle `T*M` of a compact Riemannian manifold without boundary is the
-completion of its unit codisc bundle
-(`TauCeti.CotangentBundle.isLiouvilleCompletion_codiscBundle`).
+A Liouville domain here is a compact sublevel set $`W = \{f \le c\}` inside an ambient manifold $`M`
+({name}`TauCeti.IsLiouvilleDomain`), and the completion is likewise realized inside $`M`
+({forward}`TauCeti.IsLiouvilleCompletion`): $`M` is a completion of $`W` when the Liouville field
+$`Z` of $`\alpha`, the vector field with $`\iota_Z \omega = \alpha`, is complete, and its flow
+carries every point of $`M` into $`W`. For instance, the cotangent bundle $`T\cdot M` of a compact
+Riemannian manifold without boundary is the completion of its unit codisc bundle
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Domain")}`TauCeti.CotangentBundle.isLiouvilleCompletion_codiscBundle`).
 
-The Liouville field is unique, because the form is nondegenerate, and it points strictly out of
-`W` along the boundary. So a trajectory of `Z` crosses `∂W` only outwards: a point that is not in
-the interior of `W` never returns to `W` under the forward flow
-(`TauCeti.IsLiouvilleDomain.flowOf_notMem`), and when `Z` is complete the trajectories through
-distinct boundary points are disjoint, each meeting the boundary only once
-(`TauCeti.IsLiouvilleDomain.injOn_flowOf`). For a completion this
-gives the cylindrical end in coordinates: every point `x` outside `W` is `ψ_t(y)` for exactly one
-point `y` of the boundary `∂W` and one time `t > 0`, where `ψ` is the Liouville flow
-(`TauCeti.IsLiouvilleCompletion.existsUnique_flowOf_eq`). So `M` is the disjoint union of `W` and
-the flow-out `(y, t) ↦ ψ_t(y)` of `∂W × (0, ∞)`, which is the end `∂W × (1, ∞)` of the completion
-in the coordinate `r = e^t`: the map `(t, y) ↦ ψ_t(y)` is a bijection from `(0, ∞) × ∂W` onto
-`M \ W` (`TauCeti.IsLiouvilleCompletion.bijOn_flowOf_Ioi_prod_frontier`). This file proves this
-point-set description of the end; the identification of the primitive on it with `r α|∂W` is in
-`TauCeti.Geometry.Symplectic.Liouville.Symplectization`.
+The Liouville field is unique, because the form is nondegenerate, and it points strictly out of $`W`
+along the boundary. So a trajectory of $`Z` crosses $`\partial W` only outwards: a point that is not
+in the interior of $`W` never returns to $`W` under the forward flow
+({forward}`TauCeti.IsLiouvilleDomain.flowOf_notMem`), and when $`Z` is complete the trajectories
+through distinct boundary points are disjoint, each meeting the boundary only once
+({forward}`TauCeti.IsLiouvilleDomain.injOn_flowOf`). For a completion this gives the cylindrical end
+in coordinates: every point $`x` outside $`W` is $`\psi_t(y)` for exactly one point $`y` of the
+boundary $`\partial W` and one time $`t > 0`, where $`\psi` is the Liouville flow
+({forward}`TauCeti.IsLiouvilleCompletion.existsUnique_flowOf_eq`). So $`M` is the disjoint union of
+$`W` and the flow-out $`(y, t) \mapsto \psi_t(y)` of $`\partial W \times (0, \infty)`, which is the
+end $`\partial W \times (1, \infty)` of the completion in the coordinate $`r = e^t`: the map
+$`(t, y) \mapsto \psi_t(y)` is a bijection from $`(0, \infty) \times \partial W` onto
+$`M \setminus W` ({forward}`TauCeti.IsLiouvilleCompletion.bijOn_flowOf_Ioi_prod_frontier`). This
+file proves this point-set description of the end; the identification of the primitive on it with
+$`r \alpha|\partial W` is in
+{module -checked}`TauCeti.Geometry.Symplectic.Liouville.Symplectization`.
 
 ## Main definitions
 
-* `TauCeti.IsLiouvilleCompletion`: `M` is a completion of the Liouville domain `W`.
+* {forward}`TauCeti.IsLiouvilleCompletion`: $`M` is a completion of the Liouville domain $`W`.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleDomain.flowOf_notMem`: the forward Liouville flow of a point outside the
-  interior of a Liouville domain stays outside the domain.
-* `TauCeti.IsLiouvilleDomain.injOn_flowOf`: for a complete Liouville field, the trajectories
-  through the boundary are disjoint.
-* `TauCeti.IsLiouvilleDomain.flowOf_mem_interior_of_mem_flowDomain`,
-  `TauCeti.IsLiouvilleDomain.flowOf_neg_mem_interior`: the backward Liouville flow carries the
-  Liouville domain into its interior, wherever it is defined.
-* `TauCeti.IsLiouvilleDomain.flowOf_mem_iff_of_mem_frontier_of_mem_flowDomain`,
-  `TauCeti.IsLiouvilleDomain.flowOf_mem_interior_iff_of_mem_frontier_of_mem_flowDomain`,
-  `TauCeti.IsLiouvilleDomain.flowOf_mem_iff_of_mem_frontier`: the trajectory of a boundary point
-  lies in the domain exactly at nonpositive times, and in its interior exactly at negative times,
-  wherever it is defined.
-* `TauCeti.IsLiouvilleDomain.preimage_flowOf`: for a complete Liouville field, the images of a
-  Liouville domain under the Liouville flow are Liouville domains.
-* `TauCeti.IsLiouvilleCompletion.existsUnique_flowOf_eq`: the cylindrical end of a completion,
-  each point outside `W` lies on exactly one outgoing Liouville trajectory from `∂W`.
-* `TauCeti.IsLiouvilleCompletion.bijOn_flowOf_Ioi_prod_frontier`,
-  `TauCeti.IsLiouvilleCompletion.bijOn_flowOf_Ici_prod_frontier`: the Liouville flow map of a
-  completion is a bijection from `(0, ∞) × ∂W` onto `M \ W`, and from `[0, ∞) × ∂W` onto
-  `M \ int W`.
-* `TauCeti.IsLiouvilleCompletion.flowOf_flowOf`: the Liouville flow of a completion is a global
-  flow, satisfying the group law.
-* `TauCeti.IsLiouvilleCompletion.flowOf_eq_globalFlowDiffeomorph`: its time-`t` map is a
+* {forward}`TauCeti.IsLiouvilleDomain.flowOf_notMem`: the forward Liouville flow of a point outside
+  the interior of a Liouville domain stays outside the domain.
+* {forward}`TauCeti.IsLiouvilleDomain.injOn_flowOf`: for a complete Liouville field, the
+  trajectories through the boundary are disjoint.
+* {forward}`TauCeti.IsLiouvilleDomain.flowOf_mem_interior_of_mem_flowDomain`,
+  {forward}`TauCeti.IsLiouvilleDomain.flowOf_neg_mem_interior`: the backward Liouville flow carries
+  the Liouville domain into its interior, wherever it is defined.
+* {forward}`TauCeti.IsLiouvilleDomain.flowOf_mem_iff_of_mem_frontier_of_mem_flowDomain`,
+  {forward}`TauCeti.IsLiouvilleDomain.flowOf_mem_interior_iff_of_mem_frontier_of_mem_flowDomain`,
+  {forward}`TauCeti.IsLiouvilleDomain.flowOf_mem_iff_of_mem_frontier`: the trajectory of a boundary
+  point lies in the domain exactly at nonpositive times, and in its interior exactly at negative
+  times, wherever it is defined.
+* {forward}`TauCeti.IsLiouvilleDomain.preimage_flowOf`: for a complete Liouville field, the images
+  of a Liouville domain under the Liouville flow are Liouville domains.
+* {forward}`TauCeti.IsLiouvilleCompletion.existsUnique_flowOf_eq`: the cylindrical end of a
+  completion, each point outside $`W` lies on exactly one outgoing Liouville trajectory from
+  $`\partial W`.
+* {forward}`TauCeti.IsLiouvilleCompletion.bijOn_flowOf_Ioi_prod_frontier`,
+  {forward}`TauCeti.IsLiouvilleCompletion.bijOn_flowOf_Ici_prod_frontier`: the Liouville flow map of
+  a completion is a bijection from $`(0, \infty) \times \partial W` onto $`M \setminus W`, and from
+  $`[0, \infty) \times \partial W` onto $`M \setminus \operatorname{int} W`.
+* {forward}`TauCeti.IsLiouvilleCompletion.flowOf_flowOf`: the Liouville flow of a completion is a
+  global flow, satisfying the group law.
+* {forward}`TauCeti.IsLiouvilleCompletion.flowOf_eq_globalFlowDiffeomorph`: its time-$`t` map is a
   diffeomorphism.
-* `TauCeti.IsLiouvilleCompletion.mpullback_globalFlowDiffeomorph_eq_exp_smul`: this
-  diffeomorphism `ψₜ` is conformally symplectic, `ψₜ^* ω = e^t ω`.
+* {forward}`TauCeti.IsLiouvilleCompletion.mpullback_globalFlowDiffeomorph_eq_exp_smul`: this
+  diffeomorphism $`\psi_t` is conformally symplectic, $`\psi_t^* \omega = e^t \omega`.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (Liouville domains and their completions).
-* K. Cieliebak, Y. Eliashberg, *From Stein to Weinstein and Back*, AMS Colloquium Publications 59,
+* K. Cieliebak, Y. Eliashberg, _From Stein to Weinstein and Back_, AMS Colloquium Publications 59,
   2012, Section 11.1.
 -/
 
@@ -98,9 +105,10 @@ namespace IsLiouvilleDomain
 
 variable [T2Space M] [BoundarylessManifold I M]
 
-/-- **The Liouville flow never enters a Liouville domain.** Let `Z` be the Liouville field,
-`ι_Z ω = α`. If `x` is not an interior point of the Liouville domain `W`, then its trajectory under
-the flow of `Z` lies outside `W` at every positive time `t` at which it is defined. -/
+/-- *The Liouville flow never enters a Liouville domain.* Let {lean}`Z` be the Liouville field,
+$`\iota_Z \omega = \alpha`. If {lean}`x` is not an interior point of the Liouville domain {lean}`W`,
+then its trajectory under the flow of {lean}`Z` lies outside {lean}`W` at every positive time
+{lean}`t` at which it is defined. -/
 theorem flowOf_notMem (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     {x : M}
     (hx : x ∉ interior W) {t : ℝ} (ht : 0 < t) (htx : (t, x) ∈ flowDomain Z) :
@@ -114,9 +122,9 @@ theorem flowOf_notMem (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior Z
   exact not_le.2 <| lt_apply_flowOf_of_le_apply hZs hf
     (fun y hy ↦ ⟨(hfc y hy).1.mdifferentiableAt (by simp), (hfc y hy).2⟩) hcx ht htx
 
-/-- **The Liouville trajectories through the boundary are disjoint.** If the Liouville field `Z`
-of a Liouville domain `W` is complete, then `(y, t) ↦ ψ_t(y)` is injective on `∂W × ℝ`, where `ψ`
-is the flow of `Z`. -/
+/-- *The Liouville trajectories through the boundary are disjoint.* If the Liouville field {lean}`Z`
+of a Liouville domain {lean}`W` is complete, then $`(y, t) \mapsto \psi_t(y)` is injective on
+$`\partial W \times \mathbb{R}`, where $`\psi` is the flow of {lean}`Z`. -/
 theorem injOn_flowOf (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hc : IsCompleteVectorField Z) :
     InjOn (fun p : M × ℝ ↦ flowOf Z p.2 p.1) (frontier W ×ˢ univ) := by
@@ -141,10 +149,11 @@ theorem injOn_flowOf (h : IsLiouvilleDomain ω α W)
   refine Prod.ext ?_ h₂
   rw [← flowOf_zero Z p.1, ← flowOf_zero Z q.1, ← neg_add_cancel p.2, hgrp, hgrp, hpq', h₂]
 
-/-- **The backward Liouville flow carries a Liouville domain into its interior, wherever it is
-defined.** If `x ∈ W` and the trajectory of `x` under the Liouville field `Z` of the Liouville
-domain `W` is defined at the negative time `t`, then `ψ_t(x)` lies in the interior of `W`, where `ψ`
-is the flow of `Z`. No completeness of `Z` is needed. -/
+/-- *The backward Liouville flow carries a Liouville domain into its interior, wherever it is
+defined.* If $`x \in W` and the trajectory of {lean}`x` under the Liouville field {lean}`Z` of the
+Liouville domain {lean}`W` is defined at the negative time {lean}`t`, then $`\psi_t(x)` lies in the
+interior of {lean}`W`, where $`\psi` is the flow of {lean}`Z`. No completeness of {lean}`Z` is
+needed. -/
 theorem flowOf_mem_interior_of_mem_flowDomain (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {x : M} (hx : x ∈ W) {t : ℝ} (ht : t < 0)
     (htx : (t, x) ∈ flowDomain Z) : flowOf Z t x ∈ interior W := by
@@ -154,17 +163,17 @@ theorem flowOf_mem_interior_of_mem_flowDomain (h : IsLiouvilleDomain ω α W)
   refine h.flowOf_notMem hZ hn (neg_pos.2 ht) (neg_mem_flowDomain_flowOf hZs htx) ?_
   rwa [flowOf_neg_flowOf hZs htx]
 
-/-- **The backward Liouville flow carries a Liouville domain into its interior.** If the Liouville
-field `Z` of a Liouville domain `W` is complete, with flow `ψ`, then `ψ_{-t}(x)` lies in the
-interior of `W` for every `x ∈ W` and every time `t > 0`. -/
+/-- *The backward Liouville flow carries a Liouville domain into its interior.* If the Liouville
+field {lean}`Z` of a Liouville domain {lean}`W` is complete, with flow $`\psi`, then $`\psi_{-t}(x)`
+lies in the interior of {lean}`W` for every $`x \in W` and every time $`t > 0`. -/
 theorem flowOf_neg_mem_interior (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hc : IsCompleteVectorField Z) {x : M} (hx : x ∈ W)
     {t : ℝ} (ht : 0 < t) : flowOf Z (-t) x ∈ interior W :=
   h.flowOf_mem_interior_of_mem_flowDomain hZ hx (neg_lt_zero.2 ht) (hc.mem_flowDomain _ _)
 
-/-- **The backward Liouville flow preserves a Liouville domain.** If the Liouville field `Z` of a
-Liouville domain `W` is complete, with flow `ψ`, then `ψ_{-t}(x) ∈ W` for every `x ∈ W` and every
-time `t ≥ 0`. -/
+/-- *The backward Liouville flow preserves a Liouville domain.* If the Liouville field {lean}`Z` of
+a Liouville domain {lean}`W` is complete, with flow $`\psi`, then $`\psi_{-t}(x) \in W` for every
+$`x \in W` and every time $`t \ge 0`. -/
 theorem flowOf_neg_mem (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hc : IsCompleteVectorField Z) {x : M} (hx : x ∈ W) {t : ℝ} (ht : 0 ≤ t) :
     flowOf Z (-t) x ∈ W := by
@@ -172,10 +181,11 @@ theorem flowOf_neg_mem (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior 
   · exact interior_subset (h.flowOf_neg_mem_interior hZ hc hx ht)
   · rwa [neg_zero, flowOf_zero Z]
 
-/-- **The Liouville trajectory of a boundary point lies in the domain exactly at nonpositive
-times, wherever it is defined.** If `y` is a boundary point of the Liouville domain `W` and the
-trajectory of `y` under the Liouville field `Z` is defined at the time `t`, then `ψ_t(y) ∈ W`
-exactly when `t ≤ 0`, where `ψ` is the flow of `Z`. No completeness of `Z` is needed. -/
+/-- *The Liouville trajectory of a boundary point lies in the domain exactly at nonpositive times,
+wherever it is defined.* If {lean}`y` is a boundary point of the Liouville domain {lean}`W` and the
+trajectory of {lean}`y` under the Liouville field {lean}`Z` is defined at the time {lean}`t`, then
+$`\psi_t(y) \in W` exactly when $`t \le 0`, where $`\psi` is the flow of {lean}`Z`. No completeness
+of {lean}`Z` is needed. -/
 theorem flowOf_mem_iff_of_mem_frontier_of_mem_flowDomain (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {y : M} (hy : y ∈ frontier W) {t : ℝ}
     (hty : (t, y) ∈ flowDomain Z) : flowOf Z t y ∈ W ↔ t ≤ 0 := by
@@ -186,10 +196,11 @@ theorem flowOf_mem_iff_of_mem_frontier_of_mem_flowDomain (h : IsLiouvilleDomain 
   · rw [flowOf_zero Z]
     exact h.isClosed.frontier_subset hy
 
-/-- **The Liouville trajectory of a boundary point lies in the interior of the domain exactly at
-negative times, wherever it is defined.** If `y` is a boundary point of the Liouville domain `W`
-and the trajectory of `y` under the Liouville field `Z` is defined at the time `t`, then `ψ_t(y)`
-lies in the interior of `W` exactly when `t < 0`, where `ψ` is the flow of `Z`. -/
+/-- *The Liouville trajectory of a boundary point lies in the interior of the domain exactly at
+negative times, wherever it is defined.* If {lean}`y` is a boundary point of the Liouville domain
+{lean}`W` and the trajectory of {lean}`y` under the Liouville field {lean}`Z` is defined at the time
+{lean}`t`, then $`\psi_t(y)` lies in the interior of {lean}`W` exactly when $`t < 0`, where $`\psi`
+is the flow of {lean}`Z`. -/
 theorem flowOf_mem_interior_iff_of_mem_frontier_of_mem_flowDomain (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {y : M} (hy : y ∈ frontier W) {t : ℝ}
     (hty : (t, y) ∈ flowDomain Z) : flowOf Z t y ∈ interior W ↔ t < 0 := by
@@ -201,19 +212,20 @@ theorem flowOf_mem_interior_iff_of_mem_frontier_of_mem_flowDomain (h : IsLiouvil
   rw [flowOf_zero Z] at ht
   exact hy.2 ht
 
-/-- **The Liouville trajectory of a boundary point lies in the domain exactly at nonpositive
-times.** If the Liouville field `Z` of a Liouville domain `W` is complete, with flow `ψ`, and `y`
-is a boundary point of `W`, then `ψ_t(y) ∈ W` exactly when `t ≤ 0`. -/
+/-- *The Liouville trajectory of a boundary point lies in the domain exactly at nonpositive times.*
+If the Liouville field {lean}`Z` of a Liouville domain {lean}`W` is complete, with flow $`\psi`, and
+{lean}`y` is a boundary point of {lean}`W`, then $`\psi_t(y) \in W` exactly when $`t \le 0`. -/
 theorem flowOf_mem_iff_of_mem_frontier (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hc : IsCompleteVectorField Z) {y : M}
     (hy : y ∈ frontier W) {t : ℝ} : flowOf Z t y ∈ W ↔ t ≤ 0 :=
   h.flowOf_mem_iff_of_mem_frontier_of_mem_flowDomain hZ hy (hc.mem_flowDomain _ _)
 
-/-- **The Liouville flow carries Liouville domains to Liouville domains.** If the Liouville field
-`Z` of a Liouville domain `W` is complete, then for every time `t` the preimage of `W` under the
-time-`t` Liouville flow `ψ_t`, which is the image `ψ_{-t}(W)`, is again a Liouville domain for the
-same form and primitive: `ψ_{-t}(W) = {f ∘ ψ_t ≤ c}` when `W = {f ≤ c}`, and since `ψ_t` preserves
-`Z`, the field `Z` crosses the level of `f ∘ ψ_t` outwards. -/
+/-- *The Liouville flow carries Liouville domains to Liouville domains.* If the Liouville field
+{lean}`Z` of a Liouville domain {lean}`W` is complete, then for every time {lean}`t` the preimage of
+{lean}`W` under the time-{lean}`t` Liouville flow $`\psi_t`, which is the image $`\psi_{-t}(W)`, is
+again a Liouville domain for the same form and primitive: $`\psi_{-t}(W) = \{f \circ \psi_t \le c\}`
+when $`W = \{f \le c\}`, and since $`\psi_t` preserves {lean}`Z`, the field {lean}`Z` crosses the
+level of $`f \circ \psi_t` outwards. -/
 theorem preimage_flowOf [FiniteDimensional ℝ E] (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hc : IsCompleteVectorField Z) (t : ℝ) :
     IsLiouvilleDomain ω α (flowOf Z t ⁻¹' W) := by
@@ -238,11 +250,11 @@ theorem preimage_flowOf [FiniteDimensional ℝ E] (h : IsLiouvilleDomain ω α W
 
 end IsLiouvilleDomain
 
-/-- A manifold `M` is a **completion** of the Liouville domain `W ⊆ M`, for the form `ω` with
-primitive `α`, when the Liouville field `Z` of `α`, the vector field with `ι_Z ω = α`, is complete
-and its flow carries every point of `M` into `W` in some time. Then `M` is the union of `W` and of
-the forward flow-out of its boundary, a cylindrical end
-(`TauCeti.IsLiouvilleCompletion.existsUnique_flowOf_eq`). -/
+/-- A manifold {lean}`M` is a *completion* of the Liouville domain $`W \subseteq M`, for the form
+{lean}`ω` with primitive {lean}`α`, when the Liouville field $`Z` of {lean}`α`, the vector field
+with $`\iota_Z \omega = \alpha`, is complete and its flow carries every point of {lean}`M` into
+{lean}`W` in some time. Then {lean}`M` is the union of {lean}`W` and of the forward flow-out of its
+boundary, a cylindrical end ({forward}`TauCeti.IsLiouvilleCompletion.existsUnique_flowOf_eq`). -/
 structure IsLiouvilleCompletion (ω : SmoothTwoForm I M) (α : SmoothForm I M ℝ 1) (W : Set M) :
     Prop extends IsLiouvilleDomain ω α W where
   /-- The Liouville field of a completion is complete, and its flow carries every point into the
@@ -303,9 +315,9 @@ private theorem exists_flowOf_eq (h : IsLiouvilleCompletion ω α W)
     exact hfτ
   · rw [hψ, ← Flow.map_add, neg_add_cancel, Flow.map_zero_apply]
 
-/-- **The cylindrical end of a completion.** Let `M` be a completion of the Liouville domain `W`,
-with Liouville flow `ψ`. Every point `x` outside `W` is `ψ_t(y)` for exactly one point `y` of the
-boundary of `W` and one time `t > 0`. -/
+/-- *The cylindrical end of a completion.* Let {lean}`M` be a completion of the Liouville domain
+{lean}`W`, with Liouville flow $`\psi`. Every point {lean}`x` outside {lean}`W` is $`\psi_t(y)` for
+exactly one point $`y` of the boundary of {lean}`W` and one time $`t > 0`. -/
 theorem existsUnique_flowOf_eq (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val)
     {x : M} (hx : x ∉ W) : ∃! p : M × ℝ, p.1 ∈ frontier W ∧ 0 < p.2 ∧ flowOf Z p.2 p.1 = x := by
@@ -321,8 +333,8 @@ theorem exists_flow_eq (h : IsLiouvilleCompletion ω α W)
   exact ⟨globalFlow Z hZs (h.isCompleteVectorField hZ), fun t x ↦
     congrFun₂ (flowOf_eq_globalFlow hZs (h.isCompleteVectorField hZ)) t x⟩
 
-/-- On a completion, the time-`t` map of the Liouville flow is the diffeomorphism
-`TauCeti.globalFlowDiffeomorph` of the complete smooth Liouville field. -/
+/-- On a completion, the time-{lean}`t` map of the Liouville flow is the diffeomorphism
+{name}`TauCeti.globalFlowDiffeomorph` of the complete smooth Liouville field. -/
 theorem flowOf_eq_globalFlowDiffeomorph (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (t : ℝ) :
     flowOf Z t =
@@ -331,8 +343,8 @@ theorem flowOf_eq_globalFlowDiffeomorph (h : IsLiouvilleCompletion ω α W)
     rw [globalFlowDiffeomorph_apply, flowOf_eq_globalFlow
       ((h.contMDiff_of_interior_eq hZ).of_le (by simp)) (h.isCompleteVectorField hZ)]
 
-/-- **The Liouville flow of a completion is conformally symplectic**: its time-`t` map `ψₜ`, a
-diffeomorphism, satisfies `ψₜ^* ω = e^t ω`. -/
+/-- *The Liouville flow of a completion is conformally symplectic*: its time-{lean}`t` map
+$`\psi_t`, a diffeomorphism, satisfies $`\psi_t^* \omega = e^t \omega`. -/
 theorem mpullback_globalFlowDiffeomorph_eq_exp_smul (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (t : ℝ) :
     SmoothForm.mpullback
@@ -348,7 +360,8 @@ theorem mpullback_globalFlowDiffeomorph_eq_exp_smul (h : IsLiouvilleCompletion �
     (h.isCompleteVectorField hZ) (hZs.of_le (by simp)) ω.mdifferentiable t
 
 omit [FiniteDimensional ℝ E] in
-/-- **The group law for the Liouville flow of a completion**: `ψ_s (ψ_t x) = ψ_{s + t} x`. -/
+/-- *The group law for the Liouville flow of a completion*: $`\psi_s(\psi_t(x)) = \psi_{s + t}(x)`.
+-/
 theorem flowOf_flowOf (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (s t : ℝ) (x : M) : flowOf Z s (flowOf Z t x) = flowOf Z (s + t) x := by
   have hc := h.isCompleteVectorField hZ
@@ -376,7 +389,7 @@ theorem exists_mem_frontier_flowOf_eq (h : IsLiouvilleCompletion ω α W)
     exact ⟨y, hy, s, hs.le, hyx⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- The Liouville flow map of a completion is injective on `ℝ × ∂W`. -/
+/-- The Liouville flow map of a completion is injective on $`\mathbb{R} \times \partial W`. -/
 private theorem injOn_flowOf_prod_frontier (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {s : Set ℝ} :
     InjOn (fun p : ℝ × M ↦ flowOf Z p.1 p.2) (s ×ˢ frontier W) := by
@@ -385,9 +398,9 @@ private theorem injOn_flowOf_prod_frontier (h : IsLiouvilleCompletion ω α W)
     ⟨hp.2, mem_univ _⟩ ⟨hq.2, mem_univ _⟩ hpq
   exact Prod.swap_injective this
 
-/-- **The cylindrical end of a completion.** Let `M` be a completion of the Liouville domain `W`,
-with Liouville flow `ψ`. The map `(t, y) ↦ ψₜ(y)` is a bijection from `(0, ∞) × ∂W` onto the
-complement of `W`. -/
+/-- *The cylindrical end of a completion.* Let {lean}`M` be a completion of the Liouville domain
+{lean}`W`, with Liouville flow $`\psi`. The map $`(t, y) \mapsto \psi_t(y)` is a bijection from
+$`(0, \infty) \times \partial W` onto the complement of {lean}`W`. -/
 theorem bijOn_flowOf_Ioi_prod_frontier (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) :
     BijOn (fun p : ℝ × M ↦ flowOf Z p.1 p.2) (Ioi 0 ×ˢ frontier W) Wᶜ := by
@@ -396,9 +409,9 @@ theorem bijOn_flowOf_Ioi_prod_frontier (h : IsLiouvilleCompletion ω α W)
   · obtain ⟨⟨y, t⟩, ⟨hy, ht, hyx⟩, -⟩ := h.existsUnique_flowOf_eq hZ hx
     exact ⟨(t, y), ⟨ht, hy⟩, hyx⟩
 
-/-- **The closed cylindrical end of a completion.** Let `M` be a completion of the Liouville
-domain `W`, with Liouville flow `ψ`. The map `(t, y) ↦ ψₜ(y)` is a bijection from `[0, ∞) × ∂W`
-onto the complement of the interior of `W`. -/
+/-- *The closed cylindrical end of a completion.* Let {lean}`M` be a completion of the Liouville
+domain {lean}`W`, with Liouville flow $`\psi`. The map $`(t, y) \mapsto \psi_t(y)` is a bijection
+from $`[0, \infty) \times \partial W` onto the complement of the interior of {lean}`W`. -/
 theorem bijOn_flowOf_Ici_prod_frontier (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) :
     BijOn (fun p : ℝ × M ↦ flowOf Z p.1 p.2) (Ici 0 ×ˢ frontier W) (interior W)ᶜ := by

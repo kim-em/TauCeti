@@ -11,46 +11,53 @@ import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
 import TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann.Nijenhuis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal operator of an embedded curve and the Nijenhuis tensor
 
-Let `f : M → X` be a `C²` pseudoholomorphic embedding of a manifold with an almost complex
-structure `j`, for instance a Riemann surface, into a manifold with a smooth almost complex
-structure `J`. Its normal Cauchy–Riemann operator `D_N`
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) is a real Cauchy–Riemann operator on the
-complex normal bundle, with the complex structure `J_N [w] = [J w]`. In general it does not commute
-with `J_N`: its failure to do so is the Nijenhuis tensor `N_J` of `J`. For a section `ν`
-differentiable at `x`, with orthogonal representative `w` of `ν x`,
+Let $`f : M \to X` be a $`C^2` pseudoholomorphic embedding of a manifold with an almost complex
+structure $`j`, for instance a Riemann surface, into a manifold with a smooth almost complex
+structure $`J`. Its normal Cauchy–Riemann operator $`D_N`
+({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) is a real Cauchy–Riemann operator on
+the complex normal bundle, with the complex structure $`J_N [w] = [J w]`. In general it does not
+commute with $`J_N`: its failure to do so is the Nijenhuis tensor $`N_J` of $`J`. For a section
+$`\nu` differentiable at $`x`, with orthogonal representative $`w` of $`\nu x`,
 
-`D_N (i • ν) v = i • D_N ν v + (1 / 2) J_N [N_J (df v, w)]`
+$`D_N(i \cdot \nu)(v) = i \cdot D_N \nu(v) + \frac{1}{2} J_N [N_J(df(v), w)]`
 
-(`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_I_smul_apply`). Consequently,
-where `N_J` vanishes along `f`, for instance when `J` is integrable, `D_N` commutes with `J_N`
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_I_smul_of_nijenhuis_eq_zero`) and is a
-complex linear Cauchy–Riemann operator
-(`TauCeti.SmoothEmbedding.isComplexLinearOperator_normalCauchyRiemannOperator`). This holds
+({forward}`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_I_smul_apply`).
+Consequently, where $`N_J` vanishes along $`f`, for instance when $`J` is integrable, $`D_N`
+commutes with $`J_N`
+({forward}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_I_smul_of_nijenhuis_eq_zero`) and is
+a complex linear Cauchy–Riemann operator
+({forward}`TauCeti.SmoothEmbedding.isComplexLinearOperator_normalCauchyRiemannOperator`). This holds
 for every pseudoholomorphic embedding into a complex manifold
-(`TauCeti.SmoothEmbedding.isComplexLinearOperator_normalCauchyRiemannOperator_ofComplexManifold`).
+({forward}`TauCeti.SmoothEmbedding.isComplexLinearOperator_normalCauchyRiemannOperator_ofComplexManifold`).
 
-The proof is in the charts at `x` and at `f x`. The structure `J'` of `J` read in the chart at
-`f x` carries the chart lift `ξ` of `ν` to a lift `z ↦ J' (u z) (ξ z)` of `J_N ν`
-(`TauCeti.SmoothEmbedding.eventually_normalClass_trivializationAt_symm_inChart_normalChartLift`),
-and the linearization in this direction is `J (L ξ) + N_J (du v, ξ c)`
-(`TauCeti.IsPseudoholomorphicAt.cauchyRiemannLinearization_writtenInExtChartAt_clm_apply`): the
-coordinate identity `TauCeti.cauchyRiemannLinearization_clm_apply` with the Nijenhuis tensor read
-in the chart (`TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_eq_fderivWithin_inChart`). The
-normal operator does not depend on the lift
-(`TauCeti.SmoothEmbedding.normalClass_cauchyRiemannLinearization_eq_of_lift`), which gives the
+The proof is in the charts at $`x` and at $`f(x)`. The structure $`J'` of $`J` read in the chart at
+$`f(x)` carries the chart lift $`\xi` of $`\nu` to a lift $`z \mapsto J'(u(z))(\xi(z))` of
+$`J_N \nu`
+({forward}`TauCeti.SmoothEmbedding.eventually_normalClass_trivializationAt_symm_inChart_normalChartLift`),
+and the linearization in this direction is $`J(L \xi) + N_J(du(v), \xi(c))`
+({name}`TauCeti.IsPseudoholomorphicAt.cauchyRiemannLinearization_writtenInExtChartAt_clm_apply`):
+the coordinate identity {name}`TauCeti.cauchyRiemannLinearization_clm_apply` with the Nijenhuis
+tensor read in the chart
+({name}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_eq_fderivWithin_inChart`). The normal
+operator does not depend on the lift
+({name}`TauCeti.SmoothEmbedding.normalClass_cauchyRiemannLinearization_eq_of_lift`), which gives the
 formula. The pointwise version on the model space, with a quotient by the tangent image instead of
-the normal bundle, is `TauCeti.normalCauchyRiemannLinearization_clm_apply_eq_add_nijenhuis`.
+the normal bundle, is
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.ComplexStructure")}`TauCeti.normalCauchyRiemannLinearization_clm_apply_eq_add_nijenhuis`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 (the linearized operator, its complex antilinear part and the Nijenhuis tensor) and
   Appendix C.1 (real linear Cauchy–Riemann operators).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893 (the normal operator of an embedded curve).
 -/
 
@@ -83,10 +90,10 @@ variable [RiemannianBundle (fun y : X ↦ TangentSpace I' y)]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ P] [I.Boundaryless] [I'.Boundaryless]
   [IsManifold I ∞ M] [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)] in
-/-- **`J` carries the chart lift of `ν` to a lift of `J_N ν`.** Let `ξ` be the chart lift of a
-normal section `ν` at `x` and `J'` the structure `J` read in the chart at `f x`. Near the chart
-centre, the vector field `z ↦ J' (u z) (ξ z)` along the coordinate expression `u` of `f` lifts the
-normal section `y ↦ J_N (ν y)`. -/
+/-- *{lean}`J` carries the chart lift of {lean}`ν` to a lift of $`J_N \nu`.* Let $`\xi` be the chart
+lift of a normal section {lean}`ν` at {lean}`x` and $`J'` the structure {lean}`J` read in the chart
+at {lean}`f x`. Near the chart centre, the vector field $`z \mapsto J'(u(z))(\xi(z))` along the
+coordinate expression $`u` of {lean}`f` lifts the normal section $`y \mapsto J_N(\nu(y))`. -/
 theorem eventually_normalClass_trivializationAt_symm_inChart_normalChartLift
     (hJ : ∀ x, MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)
       (f.isImmersion.tangentRange x hn))
@@ -112,10 +119,12 @@ theorem eventually_normalClass_trivializationAt_symm_inChart_normalChartLift
     normalClass_trivializationAt_symm_normalChartLift ν hzf]
 
 include hn in
-/-- **The normal operator on `i • ν` and the Nijenhuis tensor.** Let `f` be a `C²` embedding,
-pseudoholomorphic near `x`, and `ν` a section of its complex normal bundle differentiable at `x`.
-Then `D_N (i • ν) = i • D_N ν + (1 / 2) J_N [N_J (df v, w)]` at `x`, where `w` is the orthogonal
-representative of `ν x` and `N_J` the Nijenhuis tensor of `J` at `f x`. -/
+/-- *The normal operator on $`i \cdot \nu` and the Nijenhuis tensor.* Let {lean}`f` be a $`C^2`
+embedding, pseudoholomorphic near {lean}`x`, and {lean}`ν` a section of its complex normal bundle
+differentiable at {lean}`x`. Then
+$`D_N(i \cdot \nu) = i \cdot D_N \nu + \frac{1}{2} J_N [N_J(df(v), w)]` at {lean}`x`, where $`w` is
+the orthogonal representative of {lean}`ν x` and $`N_J` the Nijenhuis tensor of {lean}`J` at
+{lean}`f x`. -/
 theorem fiberEquiv_normalCauchyRiemannOperator_I_smul_apply (h2 : 2 ≤ n)
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E)
     (hJ : ∀ x, MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)
@@ -182,9 +191,10 @@ theorem fiberEquiv_normalCauchyRiemannOperator_I_smul_apply (h2 : 2 ≤ n)
   rfl
 
 include hn in
-/-- **Complex linearity where `N_J = 0`.** If the Nijenhuis tensor of `J` vanishes at `f x`, for
-instance if `J` is integrable, then the normal operator commutes with multiplication by `i` at `x`
-on sections differentiable there: `D_N (i • ν) = i • D_N ν`. -/
+/-- *Complex linearity where $`N_J = 0`.* If the Nijenhuis tensor of {lean}`J` vanishes at
+{lean}`f x`, for instance if {lean}`J` is integrable, then the normal operator commutes with
+multiplication by $`i` at {lean}`x` on sections differentiable there:
+$`D_N (i \cdot \nu) = i \cdot D_N \nu`. -/
 theorem normalCauchyRiemannOperator_I_smul_of_nijenhuis_eq_zero (h2 : 2 ≤ n)
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E)
     (hJ : ∀ x, MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)
@@ -209,10 +219,10 @@ theorem normalCauchyRiemannOperator_I_smul_of_nijenhuis_eq_zero (h2 : 2 ≤ n)
 
 variable (P G) in
 include hn in
-/-- **The normal operator of a curve in an integrable target is complex linear.** For a `C²`
-pseudoholomorphic embedding `f` into a manifold whose almost complex structure has vanishing
-Nijenhuis tensor along `f`, the normal Cauchy–Riemann operator commutes with multiplication by `i`:
-it is a complex linear Cauchy–Riemann operator. -/
+/-- *The normal operator of a curve in an integrable target is complex linear.* For a $`C^2`
+pseudoholomorphic embedding {lean}`f` into a manifold whose almost complex structure has vanishing
+Nijenhuis tensor along {lean}`f`, the normal Cauchy–Riemann operator commutes with multiplication by
+$`i`: it is a complex linear Cauchy–Riemann operator. -/
 theorem isComplexLinearOperator_normalCauchyRiemannOperator (h2 : 2 ≤ n)
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E)
     (hJ : ∀ x, MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)
@@ -247,10 +257,10 @@ variable {E V P H M X : Type*}
 
 variable (P G) in
 include hn in
-/-- **The normal operator of a curve in a complex manifold is complex linear.** For a `C²`
-pseudoholomorphic embedding `f` into a complex manifold `X`, with its integrable almost complex
-structure `SmoothAlmostComplexStructure.ofComplexManifold`, the normal Cauchy–Riemann operator
-commutes with multiplication by `i`. -/
+/-- *The normal operator of a curve in a complex manifold is complex linear.* For a $`C^2`
+pseudoholomorphic embedding {lean}`f` into a complex manifold {lean}`X`, with its integrable almost
+complex structure {name}`SmoothAlmostComplexStructure.ofComplexManifold`, the normal Cauchy–Riemann
+operator commutes with multiplication by $`i`. -/
 theorem isComplexLinearOperator_normalCauchyRiemannOperator_ofComplexManifold (h2 : 2 ≤ n)
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E)
     (hJ : ∀ x, MapsTo (SmoothAlmostComplexStructure.ofComplexManifold V X (f x))

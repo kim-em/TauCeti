@@ -12,54 +12,63 @@ import TauCeti.AlgebraicTopology.UniversalCover.Torus.Cover
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.Complex.Chart
 import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curves covering a nondegenerate torus lie on its zero section
 
-Let `C = ℂ / L` be an embedded square-zero pseudoholomorphic torus, with normal line the flat line
-`N = TauCeti.FlatLine ψ` of a unitary character `ψ : L → S¹`, normal Cauchy–Riemann operator
-`D v = ∂bar v + ν v + μ conj v` on the cover `ℂ`, and the almost complex structure `J_N` of the
-normal model on `N` (`TauCeti.FlatLine.smoothNormalModelStructure`). In Taubes's analysis of a torus
-that a limit of Seiberg–Witten solutions covers with multiplicity, a component of the limiting
-`J_N`-cycle that is not vertical is the image of a compact connected Riemann surface `X`, whose
-projection to `C` is an unbranched holomorphic covering
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.`
-`isCoveringMap_and_genus_eq_one_and_singularity_eq_zero`). This file shows that such a component
-lies on the zero section `C` when the normal operator is nondegenerate on the finite covers of `C`
-(`TauCeti.FlatLine.exists_eq_mk_zero_of_isCoveringMap`).
+Let $`C = \mathbb{C} / L` be an embedded square-zero pseudoholomorphic torus, with normal line the
+flat line {forward_lean}`N = TauCeti.FlatLine ψ` of a unitary character $`\psi : L \to S^1`, normal
+Cauchy–Riemann operator $`D v = \bar\partial v + \nu v + \mu \overline{v}` on the cover
+$`\mathbb{C}`, and the almost complex structure $`J_N` of the normal model on $`N`
+({name}`TauCeti.FlatLine.smoothNormalModelStructure`). In Taubes's analysis of a torus that a limit
+of Seiberg–Witten solutions covers with multiplicity, a component of the limiting $`J_N`-cycle that
+is not vertical is the image of a compact connected Riemann surface $`X`, whose projection to $`C`
+is an unbranched holomorphic covering
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.Basic")}`TauCeti.RiemannSurface.FiniteHolomorphicMap`
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.Basic") (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero)}`isCoveringMap_and_genus_eq_one_and_singularity_eq_zero`).
+This file shows that such a component lies on the zero section $`C` when the normal operator is
+nondegenerate on the finite covers of $`C`
+({forward}`TauCeti.FlatLine.exists_eq_mk_zero_of_isCoveringMap`).
 
-Let `f : X → N` be a `C¹` `J_N`-curve, from a connected Riemann surface, whose projection
-`p = proj ∘ f` to the torus is a covering map with a finite fibre.
+Let $`f : X \to N` be a $`C^1` $`J_N`-curve, from a connected Riemann surface, whose projection
+{forward_lean (ns := TauCeti.FlatLine)}`p = proj ∘ f` to the torus is a covering map with a finite
+fibre.
 
-* **The lift to the plane.** The projection `q : ℂ → ℂ / L` lifts through `p` to a map
-  `ℓ : ℂ → X` onto `X`, with `ℓ z = ℓ w` exactly when `w - z` lies in a sublattice `Λ ≤ L`
-  (`IsCoveringMap.exists_continuousMap_comp_eq_and_apply_eq_apply_iff`), of finite index since a
-  fibre of `p` is finite (`IsAddQuotientCoveringMap.relIndex_ne_zero_of_finite`). So `X` is the
-  torus `ℂ / Λ` covering `C` (`IsCoveringMap.exists_homeomorph_apply_mk_eq`).
-* **The lift is holomorphic.** The projection `p` is holomorphic, since `proj` is
-  pseudoholomorphic from `J_N`
-  (`TauCeti.FlatLine.isPseudoholomorphic_proj_smoothNormalModelStructure`), and injective near
-  every point, being a covering map. As `p ∘ ℓ = q` is holomorphic, the
-  continuous lift `ℓ` is holomorphic (`TauCeti.mdifferentiableAt_of_comp_of_injOn`), hence smooth.
-* **The torus branch.** So `u = f ∘ ℓ : ℂ → N` is a `C¹` `J_N`-curve lying over `q` and periodic
-  along `Λ`. It is the graph of a section of the normal line pulled back to `ℂ / Λ` in the kernel
-  of the normal operator of that cover, which vanishes by nondegeneracy
-  (`TauCeti.FlatLine.apply_eq_mk_zero_of_isPseudoholomorphicAt`). Since `ℓ` is onto, `f` lies on
-  the zero section.
+* *The lift to the plane.* The projection $`q : \mathbb{C} \to \mathbb{C} / L` lifts through $`p` to
+  a map $`\mathcal{l} : \mathbb{C} \to X` onto $`X`, with $`\mathcal{l} z = \mathcal{l} w` exactly
+  when $`w - z` lies in a sublattice $`\Lambda \le L`
+  ({name}`IsCoveringMap.exists_continuousMap_comp_eq_and_apply_eq_apply_iff`), of finite index since
+  a fibre of $`p` is finite ({name}`IsAddQuotientCoveringMap.relIndex_ne_zero_of_finite`). So $`X`
+  is the torus $`\mathbb{C} / \Lambda` covering $`C`
+  ({name}`IsCoveringMap.exists_homeomorph_apply_mk_eq`).
+* *The lift is holomorphic.* The projection $`p` is holomorphic, since
+  {forward_lean (ns := TauCeti.FlatLine)}`proj` is pseudoholomorphic from $`J_N`
+  ({name}`TauCeti.FlatLine.isPseudoholomorphic_proj_smoothNormalModelStructure`), and injective near
+  every point, being a covering map. As $`p \circ \mathcal{l} = q` is holomorphic, the continuous
+  lift $`\mathcal{l}` is holomorphic ({name}`TauCeti.mdifferentiableAt_of_comp_of_injOn`), hence
+  smooth.
+* *The torus branch.* So $`u = f \circ \mathcal{l} : \mathbb{C} \to N` is a $`C^1` $`J_N`-curve
+  lying over $`q` and periodic along $`\Lambda`. It is the graph of a section of the normal line
+  pulled back to $`\mathbb{C} / \Lambda` in the kernel of the normal operator of that cover, which
+  vanishes by nondegeneracy ({name}`TauCeti.FlatLine.apply_eq_mk_zero_of_isPseudoholomorphicAt`).
+  Since $`\mathcal{l}` is onto, $`f` lies on the zero section.
 
 ## Main results
 
-* `TauCeti.FlatLine.exists_eq_mk_zero_of_isCoveringMap`: a `C¹` `J_N`-curve from a connected
-  Riemann surface covering the torus, with a finite fibre, lies on the zero section when every
-  finite cover of the torus has nondegenerate normal operator.
+* {forward}`TauCeti.FlatLine.exists_eq_mk_zero_of_isCoveringMap`: a $`C^1` $`J_N`-curve from a
+  connected Riemann surface covering the torus, with a finite fibre, lies on the zero section when
+  every finite cover of the torus has nondegenerate normal operator.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (the nondegeneracy of the normal operators of the covers of a torus).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 1.33 (the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 1.33 (the
   lifting criterion).
 -/
 
@@ -80,13 +89,15 @@ variable {L : Submodule ℤ ℂ} {ψ : AddChar L Circle} {ν μ : ℂ → ℂ} [
   (hν : ContDiff ℝ ∞ ν) (hμ : ContDiff ℝ ∞ μ) (hνL : ∀ (γ : L) z, ν (z + γ) = ν z)
   (hμL : ∀ (γ : L) z, μ (z + γ) = (ψ γ : ℂ) ^ 2 * μ z)
 
-/-- **`J_N`-curves covering a nondegenerate torus lie on the zero section.** Let `X` be a connected
-Riemann surface and `f : X → N` a `C¹` map, pseudoholomorphic from the complex structure of `X` to
-the normal model structure of the flat line, whose projection `proj ∘ f` to the torus `ℂ / L` is a
-covering map with one finite fibre. Suppose that the normal operator is nondegenerate on every
-finite cover `ℂ / Λ` of the torus: for every subgroup `Λ ≤ L` of finite index, every `C¹` solution
-`v` of `∂bar v + ν v + μ conj v = 0` with `v (z + γ) = ψ γ v z` for `γ ∈ Λ` vanishes. Then every
-point of `f` lies on the zero section `{[(z, 0)]}`. -/
+/-- *$`J_N`-curves covering a nondegenerate torus lie on the zero section.* Let {lean}`X` be a
+connected Riemann surface and $`f : X \to N` a $`C^1` map, pseudoholomorphic from the complex
+structure of {lean}`X` to the normal model structure of the flat line, whose projection
+{lean}`proj ∘ f` to the torus $`\mathbb{C} / L` is a covering map with one finite fibre. Suppose
+that the normal operator is nondegenerate on every finite cover $`\mathbb{C} / \Lambda` of the
+torus: for every subgroup $`\Lambda \le L` of finite index, every $`C^1` solution $`v` of
+$`\bar\partial v + \nu v + \mu \overline{v} = 0` with $`v (z + \gamma) = \psi \gamma v z` for
+$`\gamma \in \Lambda` vanishes. Then every point of {lean}`f` lies on the zero section
+$`\{[(z, 0)]\}`. -/
 theorem exists_eq_mk_zero_of_isCoveringMap {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
     [IsManifold 𝓘(ℂ) ∞ X] [PreconnectedSpace X] {f : X → FlatLine ψ}
     (hf : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) 1 f)

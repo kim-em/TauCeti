@@ -9,71 +9,86 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Translation
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.TwistSign
 import TauCeti.Analysis.Complex.Coordinates
 import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The labels of a torus do not depend on its uniformization
 
-An embedded square-zero torus `C` in Taubes's count is written as `ℂ ⧸ Λ` by a uniformization,
-which is unique up to the affine biholomorphisms `z ↦ a z + b` of `ℂ`: a translation of `ℂ ⧸ Λ`,
-and a dilation `ℂ ⧸ Λ' → ℂ ⧸ Λ` induced by `z ↦ a z`, `a ≠ 0`, when `Λ = a Λ'`. The normal
-operator of `C` read in two uniformizations is `D = ∂bar + ν + μ conj` on `ℂ ⧸ Λ` and its pullback
-`D'` on `ℂ ⧸ Λ'`. This file proves that the determinant sign of `D`
-(`TauCeti.torusCanonicalDetLineOrientation`) and its twisted signs (`TauCeti.torusTwistSign`) are
-the same in both, so that the label `(σ, i)` of the torus, and its local series, are invariants of
-`C` and not of the uniformization.
+An embedded square-zero torus $`C` in Taubes's count is written as $`\mathbb{C} / \Lambda` by a
+uniformization, which is unique up to the affine biholomorphisms $`z \mapsto a z + b` of
+$`\mathbb{C}`: a translation of $`\mathbb{C} / \Lambda`, and a dilation
+$`\mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` induced by $`z \mapsto a z`, $`a \ne 0`, when
+$`\Lambda = a \Lambda'`. The normal operator of $`C` read in two uniformizations is
+$`D = \partial\operatorname{bar} + \nu + \mu \operatorname{conj}` on $`\mathbb{C} / \Lambda` and its
+pullback $`D'` on $`\mathbb{C} / \Lambda'`. This file proves that the determinant sign of $`D`
+({name}`TauCeti.torusCanonicalDetLineOrientation`) and its twisted signs
+({name}`TauCeti.torusTwistSign`) are the same in both, so that the label $`(\sigma, i)` of the
+torus, and its local series, are invariants of $`C` and not of the uniformization.
 
-**Dilations.** For `a ≠ 0` with `a Λ' = Λ`, multiplication by `a` induces a diffeomorphism
-`TauCeti.torusDilation : ℂ ⧸ Λ' → ℂ ⧸ Λ`, and an isomorphism of lattices
-`TauCeti.torusDilationLatticeEquiv : Λ' ≃+ Λ`, the map on `H₁`. Since
-`∂bar (σ (a ·)) = conj a • (∂bar σ)(a ·)` (`TauCeti.conjWirtingerDeriv_comp_mul_left`,
-`TauCeti.dbarFunction_ofComplexManifold_comp_torusDilation`), the pullback of `D` along the
-dilation is the operator `D'` on `ℂ ⧸ Λ'` with coefficients `conj a • ν (a ·)` and
-`conj a • μ (a ·)`, that is, `D' (σ (a ·)) = conj a • (D σ)(a ·)`.
+*Dilations.* For $`a \ne 0` with $`a \Lambda' = \Lambda`, multiplication by $`a` induces a
+diffeomorphism $`\mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` ({name}`TauCeti.torusDilation`),
+and an additive isomorphism of lattices $`\Lambda' \simeq_{+} \Lambda`
+({name}`TauCeti.torusDilationLatticeEquiv`), the map on $`H_1`. Since
+$`\partial\operatorname{bar}(\sigma(a \cdot)) = \operatorname{conj}(a) \cdot (\partial\operatorname{bar}(\sigma))(a \cdot)`
+({name}`TauCeti.conjWirtingerDeriv_comp_mul_left`,
+{forward}`TauCeti.dbarFunction_ofComplexManifold_comp_torusDilation`), the pullback of $`D` along
+the dilation is the operator $`D'` on $`\mathbb{C} / \Lambda'` with coefficients
+$`\operatorname{conj}(a) \cdot \nu(a \cdot)` and $`\operatorname{conj}(a) \cdot \mu(a \cdot)`, that
+is, $`D'(\sigma(a \cdot)) = \operatorname{conj}(a) \cdot (D(\sigma))(a \cdot)`.
 
-**The determinant sign.** Let `f : ℂ ⧸ Λ' → ℂ ⧸ Λ` be a diffeomorphism and `c ≠ 0` a constant with
-`∂bar (σ ∘ f) = c • (∂bar σ) ∘ f` for every function `σ`, and let `D'` have the coefficients
-`c ν ∘ f` and `c μ ∘ f`, so that `D' (σ ∘ f) = c • (D σ) ∘ f`
-(`TauCeti.torusCauchyRiemannOperator_comp_of_dbarFunction_comp`). Pulling sections back along `f`
-and multiplying the precomposition of `(0,1)`-forms with `f` by `c`, a change of trivialization by
-a constant frame (`TauCeti.torusFrameZeroOneEquiv`), are isomorphisms commuting with multiplication
-by `i`, which conjugate the realizations of `D` and of its complex-linear reference `∂bar + ν` to
-those of `D'` and of `∂bar + c ν ∘ f`
-(`TauCeti.torusCauchyRiemannSobolevL_comp_compLocalDiffeomorphL_of_eq_smul`). By naturality of the
-canonical orientation (`TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`)
-the two determinant signs agree
-(`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_diffeomorph`). This applies to
-translations, with `c = 1`
-(`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_translation`), and to dilations, with
-`c = conj a` (`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_torusDilation`).
+*The determinant sign.* Let $`f : \mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` be a
+diffeomorphism and $`c \ne 0` a constant with
+$`\partial\operatorname{bar}(\sigma \circ f) = c \cdot (\partial\operatorname{bar}(\sigma)) \circ f`
+for every function $`\sigma`, and let $`D'` have the coefficients $`c \nu \circ f` and
+$`c \mu \circ f`, so that $`D' (\sigma \circ f) = c \cdot (D \sigma) \circ f`
+({forward}`TauCeti.torusCauchyRiemannOperator_comp_of_dbarFunction_comp`). Pulling sections back
+along $`f` and multiplying the precomposition of $`(0,1)`-forms with $`f` by $`c`, a change of
+trivialization by a constant frame ({name}`TauCeti.torusFrameZeroOneEquiv`), are isomorphisms
+commuting with multiplication by $`i`, which conjugate the realizations of $`D` and of its
+complex-linear reference $`\partial\operatorname{bar} + \nu` to those of $`D'` and of
+$`\partial\operatorname{bar} + c \nu \circ f`
+({name}`TauCeti.torusCauchyRiemannSobolevL_comp_compLocalDiffeomorphL_of_eq_smul`). By naturality of
+the canonical orientation
+({name}`TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`) the two
+determinant signs agree
+({forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_diffeomorph`). This applies to
+translations, with $`c = 1`
+({forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_translation`), and to
+dilations, with $`c = \operatorname{conj}(a)`
+({forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_torusDilation`).
 
-**The twisted signs.** A lift `c` of a sign character `χ` of `Λ` gives the lift `c (a ·)` of the
-sign character `χ (a ·)` of `Λ'`, and the operator twisted by `χ (a ·)` in this phase frame is the
-pullback of the operator twisted by `χ`. So the twisted sign of `D'` at `χ (a ·)` is the twisted
-sign of `D` at `χ` (`TauCeti.torusTwistSign_comp_torusDilationLatticeEquiv`). Under a translation
-by the class of `z₀` the phase frame `e_c` of a lift changes by the constant factor `e_c (z₀)`, a
-change of trivialization, so the twisted signs do not change
-(`TauCeti.torusTwistSign_eq_of_translation`). Hence the twist index, the label and the local series
-read off the twisted signs are the same in both uniformizations
-(`TauCeti.twistLabel_torusTwistSign_eq_of_torusDilation`,
-`TauCeti.torusWeightSeries_torusTwistSign_eq_of_torusDilation`).
+*The twisted signs.* A lift $`c` of a sign character $`\chi` of $`\Lambda` gives the lift
+$`c (a \cdot)` of the sign character $`\chi (a \cdot)` of $`\Lambda'`, and the operator twisted by
+$`\chi (a \cdot)` in this phase frame is the pullback of the operator twisted by $`\chi`. So the
+twisted sign of $`D'` at $`\chi (a \cdot)` is the twisted sign of $`D` at $`\chi`
+({forward}`TauCeti.torusTwistSign_comp_torusDilationLatticeEquiv`). Under a translation by the class
+of $`z_0` the phase frame $`e_c` of a lift changes by the constant factor $`e_c (z_0)`, a change of
+trivialization, so the twisted signs do not change
+({forward}`TauCeti.torusTwistSign_eq_of_translation`). Hence the twist index, the label and the
+local series read off the twisted signs are the same in both uniformizations
+({forward}`TauCeti.twistLabel_torusTwistSign_eq_of_torusDilation`,
+{forward}`TauCeti.torusWeightSeries_torusTwistSign_eq_of_torusDilation`).
 
 ## Main results
 
-* `TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_diffeomorph`: a diffeomorphism
-  intertwining two normal operators up to a constant factor preserves the determinant sign.
-* `TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_translation`,
-  `TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_torusDilation`: the determinant sign
-  is invariant under translations and dilations.
-* `TauCeti.torusTwistSign_eq_of_translation`,
-  `TauCeti.torusTwistSign_comp_torusDilationLatticeEquiv`: so are the twisted signs.
-* `TauCeti.twistLabel_torusTwistSign_eq_of_torusDilation`,
-  `TauCeti.torusWeightSeries_torusTwistSign_eq_of_torusDilation`: the label and the local series
-  of a torus do not depend on the uniformization.
+* {forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_diffeomorph`: a
+  diffeomorphism intertwining two normal operators up to a constant factor preserves the determinant
+  sign.
+* {forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_translation`,
+  {forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_torusDilation`: the
+  determinant sign is invariant under translations and dilations.
+* {forward}`TauCeti.torusTwistSign_eq_of_translation`,
+  {forward}`TauCeti.torusTwistSign_comp_torusDilationLatticeEquiv`: so are the twisted signs.
+* {forward}`TauCeti.twistLabel_torusTwistSign_eq_of_torusDilation`,
+  {forward}`TauCeti.torusWeightSeries_torusTwistSign_eq_of_torusDilation`: the label and the local
+  series of a torus do not depend on the uniformization.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
 -/
 
 public section
@@ -89,14 +104,15 @@ open SmoothAlmostComplexStructure
 
 variable {Λ Λ' : AddSubgroup ℂ} [DiscreteTopology Λ] [DiscreteTopology Λ']
 
-/-! ### `∂bar` under dilations of tori -/
+/-! ### $`\partial\operatorname{bar}` under dilations of tori -/
 
 section Dilation
 
 variable {a : ℂ} {ha : a ≠ 0} {h : ∀ z, a * z ∈ Λ ↔ z ∈ Λ'}
 
-/-- **`∂bar` under a dilation.** `∂bar (σ (a ·)) = conj a • (∂bar σ)(a ·)`, the one-forms at `x`
-and at `a x` both read on the tangent space `ℂ`. -/
+/-- *$`\partial\operatorname{bar}` under a dilation.*
+$`\partial\operatorname{bar}(\sigma(a \cdot)) = \operatorname{conj}(a) \cdot (\partial\operatorname{bar}(\sigma))(a \cdot)`,
+the one-forms at {lean}`x` and at $`a x` both read on the tangent space $`\mathbb{C}`. -/
 theorem dbarFunction_ofComplexManifold_comp_torusDilation (σ : ℂ ⧸ Λ → ℂ) (x : ℂ ⧸ Λ') :
     (ofComplexManifold ℂ (ℂ ⧸ Λ')).dbarFunction (fun y ↦ σ (torusDilation Λ Λ' ha h y)) x =
       conj a • (ofComplexManifold ℂ (ℂ ⧸ Λ)).dbarFunction σ (torusDilation Λ Λ' ha h x) := by
@@ -113,10 +129,12 @@ end Dilation
 
 /-! ### The normal operator under a diffeomorphism -/
 
-/-- **The normal operator under a map multiplying `∂bar` by a constant.** If
-`∂bar (σ ∘ f) = c • (∂bar σ) ∘ f` for every function `σ`, then the operator `D'` on `ℂ ⧸ Λ'` with
-coefficients `c ν ∘ f` and `c μ ∘ f` satisfies `D' (σ ∘ f) = c • (D σ) ∘ f`, where
-`D = ∂bar + ν + μ conj` on `ℂ ⧸ Λ`. -/
+/-- *The normal operator under a map multiplying $`\partial\operatorname{bar}` by a constant.* If
+$`\partial\operatorname{bar}(\sigma \circ f) = c \cdot (\partial\operatorname{bar}(\sigma)) \circ f`
+for every function {lean}`σ`, then the operator $`D'` on $`\mathbb{C} / \Lambda'` with coefficients
+$`c \nu \circ f` and $`c \mu \circ f` satisfies $`D' (\sigma \circ f) = c \cdot (D \sigma) \circ f`,
+where $`D = \partial\operatorname{bar} + \nu + \mu \operatorname{conj}` on $`\mathbb{C} / \Lambda`.
+-/
 theorem torusCauchyRiemannOperator_comp_of_dbarFunction_comp {ν μ : ℂ ⧸ Λ → ℂ}
     {ν' μ' : ℂ ⧸ Λ' → ℂ} {f : ℂ ⧸ Λ' → ℂ ⧸ Λ} {c : ℂ}
     (hf : ∀ (σ : ℂ ⧸ Λ → ℂ) (x : ℂ ⧸ Λ'),
@@ -152,8 +170,8 @@ variable {A : FiniteBundleAtlas ℂ (ℂ ⧸ Λ) ℂ (Trivial (ℂ ⧸ Λ) ℂ)}
   (hμ' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ')
 
 variable (A A' p) in
-/-- The pullback of sections along a diffeomorphism `f` of tori, and `c` times the precomposition of
-`(0,1)`-forms with `f`, as the isomorphism of `(0,1)`-forms. -/
+/-- The pullback of sections along a diffeomorphism {lean}`f` of tori, and {lean}`c` times the
+precomposition of $`(0,1)`-forms with {lean}`f`, as the isomorphism of $`(0,1)`-forms. -/
 private def torusZeroOneCompSMulEquiv (f : (ℂ ⧸ Λ') ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ (ℂ ⧸ Λ)) {c : ℂ}
     (hc : c ≠ 0) :
     zeroOneSobolevSections A volume p 0 ≃L[ℝ] zeroOneSobolevSections A' volume p 0 :=
@@ -167,7 +185,8 @@ private theorem torusZeroOneCompSMulEquiv_apply (f : (ℂ ⧸ Λ') ≃ₘ⟮𝓘
         (torusZeroOneCompL A A' p 0 f f.isLocalDiffeomorph f.surjective w) := by
   rw [torusZeroOneCompSMulEquiv, ContinuousLinearEquiv.trans_apply, coe_torusZeroOneCompEquiv]
 
-/-- The isomorphism `TauCeti.torusZeroOneCompSMulEquiv` commutes with multiplication by `i`. -/
+/-- The isomorphism {name}`TauCeti.torusZeroOneCompSMulEquiv` commutes with multiplication by $`i`.
+-/
 private theorem torusZeroOneCompSMulEquiv_almostComplexStructure
     (f : (ℂ ⧸ Λ') ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ (ℂ ⧸ Λ)) {c : ℂ} (hc : c ≠ 0)
     (w : zeroOneSobolevSections A volume p 0) :
@@ -179,9 +198,13 @@ private theorem torusZeroOneCompSMulEquiv_almostComplexStructure
     torusZeroOneCompL_almostComplexStructure, torusFrameZeroOneEquiv_almostComplexStructure]
 
 include hν hμ hν' hμ' in
-/-- If `∂bar (σ ∘ f) = c • (∂bar σ) ∘ f`, `ν' = c ν ∘ f` and `μ' = c μ ∘ f`, the realizations of
-`∂bar + ν + μ conj` on `ℂ ⧸ Λ` and of `∂bar + ν' + μ' conj` on `ℂ ⧸ Λ'` are conjugate by the
-pullback of sections along `f` and `c` times the precomposition of `(0,1)`-forms with `f`. -/
+/-- If
+$`\partial\operatorname{bar}(\sigma \circ f) = c \cdot (\partial\operatorname{bar}(\sigma)) \circ f`,
+$`\nu' = c \nu \circ f` and $`\mu' = c \mu \circ f`, the realizations of
+$`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` on $`\mathbb{C} / \Lambda` and of
+$`\partial\operatorname{bar} + \nu' + \mu' \operatorname{conj}` on $`\mathbb{C} / \Lambda'` are
+conjugate by the pullback of sections along {lean}`f` and {lean}`c` times the precomposition of
+$`(0,1)`-forms with {lean}`f`. -/
 private theorem torusCauchyRiemannSobolevL_comp_compDiffeomorphEquiv
     (f : (ℂ ⧸ Λ') ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ (ℂ ⧸ Λ)) {c : ℂ} (hc : c ≠ 0)
     (hf : ∀ (σ : ℂ ⧸ Λ → ℂ) (x : ℂ ⧸ Λ'),
@@ -205,11 +228,15 @@ private theorem torusCauchyRiemannSobolevL_comp_compDiffeomorphEquiv
   exact hw
 
 include hν hμ hν' hμ' in
-/-- **The determinant sign is invariant under a diffeomorphism.** Let `f : ℂ ⧸ Λ' → ℂ ⧸ Λ` be a
-diffeomorphism and `c ≠ 0` a constant with `∂bar (σ ∘ f) = c • (∂bar σ) ∘ f` for every function
-`σ`, such as a translation (`c = 1`) or a dilation `z ↦ a z` (`c = conj a`). If `ν' = c ν ∘ f`
-and `μ' = c μ ∘ f`, then for `1 < p < ∞` the normal operators `∂bar + ν + μ conj` on `ℂ ⧸ Λ` and
-`∂bar + ν' + μ' conj` on `ℂ ⧸ Λ'` have the same determinant sign. -/
+/-- *The determinant sign is invariant under a diffeomorphism.* Let
+$`f : \mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` be a diffeomorphism and $`c \ne 0` a constant
+with
+$`\partial\operatorname{bar}(\sigma \circ f) = c \cdot (\partial\operatorname{bar}(\sigma)) \circ f`
+for every function $`\sigma`, such as a translation ($`c = 1`) or a dilation $`z \mapsto a z`
+($`c = \operatorname{conj}(a)`). If $`\nu' = c \nu \circ f` and $`\mu' = c \mu \circ f`, then for
+$`1 < p < \infty` the normal operators $`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}`
+on $`\mathbb{C} / \Lambda` and $`\partial\operatorname{bar} + \nu' + \mu' \operatorname{conj}` on
+$`\mathbb{C} / \Lambda'` have the same determinant sign. -/
 theorem detLineSign_torusCanonicalDetLineOrientation_eq_of_diffeomorph
     (f : (ℂ ⧸ Λ') ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ (ℂ ⧸ Λ)) {c : ℂ} (hc : c ≠ 0)
     (hf : ∀ (σ : ℂ ⧸ Λ → ℂ) (x : ℂ ⧸ Λ'),
@@ -242,9 +269,11 @@ theorem detLineSign_torusCanonicalDetLineOrientation_eq_of_diffeomorph
     Module.Ray.detLineSign_map_detLineCongr]
 
 include hν hμ in
-/-- **The determinant sign is invariant under translations.** For `a ∈ ℂ ⧸ Λ`, the normal
-operators `∂bar + ν + μ conj` and `∂bar + ν (a + ·) + μ (a + ·) conj` of `ℂ ⧸ Λ`, the second the
-pullback of the first along the translation by `a`, have the same determinant sign. -/
+/-- *The determinant sign is invariant under translations.* For $`a \in \mathbb{C} / \Lambda`, the
+normal operators $`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` and
+$`\partial\operatorname{bar} + \nu(a + \cdot) + \mu(a + \cdot) \operatorname{conj}` of
+$`\mathbb{C} / \Lambda`, the second the pullback of the first along the translation by {lean}`a`,
+have the same determinant sign. -/
 theorem detLineSign_torusCanonicalDetLineOrientation_eq_of_translation {ν' μ' : ℂ ⧸ Λ → ℂ}
     (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν') (hμ' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ') (a : ℂ ⧸ Λ)
     (hν'a : ∀ x, ν' x = ν (a + x)) (hμ'a : ∀ x, μ' x = μ (a + x)) (hp : 1 < p) (hp_top : p ≠ ⊤) :
@@ -260,10 +289,12 @@ theorem detLineSign_torusCanonicalDetLineOrientation_eq_of_translation {ν' μ' 
     (fun x ↦ by simp [hν'a]) (fun x ↦ by simp [hμ'a]) hp hp_top
 
 include hν hμ in
-/-- **The determinant sign is invariant under dilations.** For `a ≠ 0` with `a Λ' = Λ`, the normal
-operators `∂bar + ν + μ conj` on `ℂ ⧸ Λ` and `∂bar + conj a ν (a ·) + conj a μ (a ·) conj` on
-`ℂ ⧸ Λ'`, the second the pullback of the first along the dilation `TauCeti.torusDilation`, have the
-same determinant sign. -/
+/-- *The determinant sign is invariant under dilations.* For $`a \ne 0` with
+$`a \Lambda' = \Lambda`, the normal operators
+$`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` on $`\mathbb{C} / \Lambda` and
+$`\partial\operatorname{bar} + \operatorname{conj}(a) \nu(a \cdot) + \operatorname{conj}(a) \mu(a \cdot) \operatorname{conj}`
+on $`\mathbb{C} / \Lambda'`, the second the pullback of the first along the dilation
+{name}`TauCeti.torusDilation`, have the same determinant sign. -/
 theorem detLineSign_torusCanonicalDetLineOrientation_eq_of_torusDilation {a : ℂ} (ha : a ≠ 0)
     (h : ∀ z, a * z ∈ Λ ↔ z ∈ Λ') (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν')
     (hμ' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ')
@@ -288,9 +319,10 @@ variable {A : FiniteBundleAtlas ℂ (ℂ ⧸ Λ) ℂ (Trivial (ℂ ⧸ Λ) ℂ)}
   [IsZLattice ℝ Λ.toIntSubmodule]
 
 include hν hμ in
-/-- **The twisted signs are invariant under translations.** For `a ∈ ℂ ⧸ Λ`, the normal operators
-`∂bar + ν + μ conj` and `∂bar + ν (a + ·) + μ (a + ·) conj` of `ℂ ⧸ Λ` have the same determinant
-sign twisted by every sign character. -/
+/-- *The twisted signs are invariant under translations.* For $`a \in \mathbb{C} / \Lambda`, the
+normal operators $`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` and
+$`\partial\operatorname{bar} + \nu(a + \cdot) + \mu(a + \cdot) \operatorname{conj}` of
+$`\mathbb{C} / \Lambda` have the same determinant sign twisted by every sign character. -/
 theorem torusTwistSign_eq_of_translation {ν' μ' : ℂ ⧸ Λ → ℂ}
     (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν') (hμ' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ') (a : ℂ ⧸ Λ)
     (hν'a : ∀ x, ν' x = ν (a + x)) (hμ'a : ∀ x, μ' x = μ (a + x)) (hp : 1 < p) (hp_top : p ≠ ⊤) :
@@ -324,10 +356,12 @@ theorem torusTwistSign_eq_of_translation {ν' μ' : ℂ ⧸ Λ → ℂ}
 variable [IsZLattice ℝ Λ'.toIntSubmodule]
 
 include hν hμ in
-/-- **The twisted signs are invariant under dilations.** For `a ≠ 0` with `a Λ' = Λ`, the
-determinant sign of `∂bar + conj a ν (a ·) + conj a μ (a ·) conj` on `ℂ ⧸ Λ'` twisted by the sign
-character `χ (a ·)` of `Λ'` is the determinant sign of `∂bar + ν + μ conj` on `ℂ ⧸ Λ` twisted by
-`χ`. -/
+/-- *The twisted signs are invariant under dilations.* For $`a \ne 0` with $`a \Lambda' = \Lambda`,
+the determinant sign of
+$`\partial\operatorname{bar} + \operatorname{conj}(a) \nu(a \cdot) + \operatorname{conj}(a) \mu(a \cdot) \operatorname{conj}`
+on $`\mathbb{C} / \Lambda'` twisted by the sign character $`\chi (a \cdot)` of {lean}`Λ'` is the
+determinant sign of $`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` on
+$`\mathbb{C} / \Lambda` twisted by {lean}`χ`. -/
 theorem torusTwistSign_comp_torusDilationLatticeEquiv {a : ℂ} (ha : a ≠ 0)
     (h : ∀ z, a * z ∈ Λ ↔ z ∈ Λ') (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν')
     (hμ' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ')
@@ -370,10 +404,12 @@ theorem torusTwistSign_comp_torusDilationLatticeEquiv {a : ℂ} (ha : a ≠ 0)
     ring
 
 include hν hμ in
-/-- **The twist label does not depend on the uniformization.** For `a ≠ 0` with `a Λ' = Λ`, the
-label `i ∈ Fin 4` read off the twisted signs of `∂bar + conj a ν (a ·) + conj a μ (a ·) conj` on
-`ℂ ⧸ Λ'` is the label of `∂bar + ν + μ conj` on `ℂ ⧸ Λ`: the dilation of lattices matches their
-sign characters and their twisted signs. -/
+/-- *The twist label does not depend on the uniformization.* For $`a \ne 0` with
+$`a \Lambda' = \Lambda`, the label $`i \in \operatorname{Fin} 4` read off the twisted signs of
+$`\partial\operatorname{bar} + \operatorname{conj}(a) \nu(a \cdot) + \operatorname{conj}(a) \mu(a \cdot) \operatorname{conj}`
+on $`\mathbb{C} / \Lambda'` is the label of
+$`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` on $`\mathbb{C} / \Lambda`: the
+dilation of lattices matches their sign characters and their twisted signs. -/
 theorem twistLabel_torusTwistSign_eq_of_torusDilation [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
     [Module.Free ℤ Λ'] [Module.Finite ℤ Λ'] (hrank : Module.finrank ℤ Λ = 2)
     (hrank' : Module.finrank ℤ Λ' = 2) {a : ℂ} (ha : a ≠ 0) (h : ∀ z, a * z ∈ Λ ↔ z ∈ Λ')
@@ -389,10 +425,11 @@ theorem twistLabel_torusTwistSign_eq_of_torusDilation [Module.Free ℤ Λ] [Modu
   exact Fin.ext (by rw [val_twistLabel, val_twistLabel, hs, twistIndex_comp_addMonoidHomCongrLeft])
 
 include hν hμ in
-/-- **The local series of a torus does not depend on the uniformization.** For `a ≠ 0` with
-`a Λ' = Λ`, the local series `f_(σ, i)` read off the twisted signs of
-`∂bar + conj a ν (a ·) + conj a μ (a ·) conj` on `ℂ ⧸ Λ'` is that of `∂bar + ν + μ conj` on
-`ℂ ⧸ Λ`. -/
+/-- *The local series of a torus does not depend on the uniformization.* For $`a \ne 0` with
+$`a \Lambda' = \Lambda`, the local series $`f_{\sigma, i}` read off the twisted signs of
+$`\partial\operatorname{bar} + \operatorname{conj}(a) \nu(a \cdot) + \operatorname{conj}(a) \mu(a \cdot) \operatorname{conj}`
+on $`\mathbb{C} / \Lambda'` is that of $`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}`
+on $`\mathbb{C} / \Lambda`. -/
 theorem torusWeightSeries_torusTwistSign_eq_of_torusDilation [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
     [Module.Free ℤ Λ'] [Module.Finite ℤ Λ'] (hrank : Module.finrank ℤ Λ = 2)
     (hrank' : Module.finrank ℤ Λ' = 2) {a : ℂ} (ha : a ≠ 0) (h : ∀ z, a * z ∈ Λ ↔ z ∈ Λ')

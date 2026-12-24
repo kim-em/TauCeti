@@ -7,64 +7,74 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Elliptic
 public import TauCeti.Geometry.Symplectic.WeightDecomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Williamson's normal form of a positive definite quadratic Hamiltonian
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space and `Q` a positive definite
-quadratic form on `V`. **Williamson's theorem** for `Q` says that there are a Darboux basis
-`b = (q₁, p₁, …, qₙ, pₙ)` of `(V, ω)` and positive numbers `ν₁, …, νₙ`, the *symplectic
-eigenvalues* or *frequencies* of `Q`, such that
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space and $`Q` a positive definite
+quadratic form on $`V`. *Williamson's theorem* for $`Q` says that there are a Darboux basis
+$`b = (q_1, p_1, \ldots, q_n, p_n)` of $`(V, \omega)` and positive numbers $`\nu_1, \ldots, \nu_n`,
+the *symplectic eigenvalues* or _frequencies_ of $`Q`, such that
 
-`Q = ∑ₖ νₖ (xₖ² + yₖ²) / 2`
+$`Q = \sum_k \nu_k (x_k^2 + y_k^2) / 2`
 
-in the dual coordinates `(x₁, y₁, …, xₙ, yₙ)`, that is `Q = ∑ₖ νₖ Iₖ` for the elliptic blocks
-`Iₖ` of `b` (`TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_sum_smul_elliptic_of_posDef`).
-Equivalently, the Hamiltonian endomorphism `A_Q` of `Q` (`TauCeti.SymplecticForm.hamiltonianEnd`),
-with the convention `ω (A_Q v) w = polar Q v w`, acts on each plane `span(qₖ, pₖ)` as
+in the dual coordinates $`(x_1, y_1, \ldots, x_n, y_n)`, that is $`Q = \sum_k \nu_k I_k` for the
+elliptic blocks $`I_k` of $`b`
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_sum_smul_elliptic_of_posDef`).
+Equivalently, the Hamiltonian endomorphism $`A_Q` of $`Q`
+({name}`TauCeti.SymplecticForm.hamiltonianEnd`), with the convention
+$`\omega(A_Q(v), w) = \operatorname{polar}(Q, v, w)`, acts on each plane
+$`\operatorname{span}(q_k, p_k)` as
 
-`A_Q qₖ = -νₖ pₖ`,  `A_Q pₖ = νₖ qₖ`
+$`A_Q q_k = -\nu_k p_k`,  $`A_Q p_k = \nu_k q_k`
 
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_hamiltonianEnd_apply_eq_of_posDef`), so that the
-eigenvalues of `A_Q` are `±i νₖ` and its flow rotates each plane with angular frequency `νₖ`.
-This is the elliptic case of Williamson's normal forms: a positive definite quadratic Hamiltonian
-lies in the span of the elliptic blocks of a Darboux basis, which form a nondegenerate family
-(`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_elliptic`).
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_hamiltonianEnd_apply_eq_of_posDef`), so that
+the eigenvalues of $`A_Q` are $`\pm i \nu_k` and its flow rotates each plane with angular frequency
+$`\nu_k`. This is the elliptic case of Williamson's normal forms: a positive definite quadratic
+Hamiltonian lies in the span of the elliptic blocks of a Darboux basis, which form a nondegenerate
+family
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Nondegenerate")}`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_elliptic`).
 
-Williamson's theorem is an instance of a normal form for every element `A ∈ sp(V, ω)` which is
-complex linear for a complex structure `J` compatible with `ω`, without any positivity: in a
-Darboux basis with `pₖ = J qₖ`, `A` rotates each plane `span(qₖ, pₖ)` with a real angular
-frequency `νₖ`, and its quadratic Hamiltonian `½ ω(A v, v)` is `∑ₖ νₖ Iₖ`
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic`).
+Williamson's theorem is an instance of a normal form for every element $`A \in sp(V, \omega)` which
+is complex linear for a complex structure $`J` compatible with $`\omega`, without any positivity: in
+a Darboux basis with $`p_k = J q_k`, $`A` rotates each plane $`\operatorname{span}(q_k, p_k)` with a
+real angular frequency $`\nu_k`, and its quadratic Hamiltonian $`\frac{1}{2} \omega(A v, v)` is
+$`\sum_k \nu_k I_k`
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic`).
 A pairwise commuting family of such elements has a common normal form, in one Darboux basis
-(`exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic` in the namespace
-`TauCeti.SymplecticForm`). For a linear such family `A : 𝔥 → sp(V, ω)`, the frequencies are linear
-forms on `𝔥`, the weights of the family
-(`exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_apply_smul_elliptic`), and the
-Hamiltonian of an element whose frequencies are all nonnegative is positive semidefinite
-(`TauCeti.SymplecticForm.apply_apply_nonneg_of_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic`).
+({forward (full := TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic)}`exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic`
+in the namespace {name}`TauCeti.SymplecticForm`). For a linear such family
+$`A : \mathfrak{h} \to sp(V, \omega)`, the frequencies are linear forms on $`\mathfrak{h}`, the
+weights of the family
+({forward (full := TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_apply_smul_elliptic)}`exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_apply_smul_elliptic`),
+and the Hamiltonian of an element whose frequencies are all nonnegative is positive semidefinite
+({forward}`TauCeti.SymplecticForm.apply_apply_nonneg_of_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic`).
 Every frequency contributes two squares of the same sign, so the indices of inertia of this
-Hamiltonian are even (`TauCeti.SymplecticForm.even_sigNeg_hamiltonianEndEquiv_symm`,
-`TauCeti.SymplecticForm.even_sigPos_hamiltonianEndEquiv_symm`).
+Hamiltonian are even ({forward}`TauCeti.SymplecticForm.even_sigNeg_hamiltonianEndEquiv_symm`,
+{forward}`TauCeti.SymplecticForm.even_sigPos_hamiltonianEndEquiv_symm`).
 
-The proof constructs a complex structure `J` compatible with `ω` that commutes with `A_Q`
-(`TauCeti.SymplecticForm.exists_compatible_isComplexLinearMap_hamiltonianEnd_of_posDef`). It is the
-polar normalization `TauCeti.SymplecticForm.polarComplexStructure` of `ω` for the inner product
-`polar Q`: in that inner product `ω` is represented by an operator `K`, with `K A_Q = 1`, and the
-polar factor `J` of `K` commutes with `K`. Then `A_Q` is a `J`-complex-linear element of
-`sp(V, ω)`, so it acts on each complex line of a suitable Darboux basis `(qₖ, J qₖ)` by a complex
-number (`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint`). The
-symmetry of `polar Q` makes this number purely imaginary
-(`TauCeti.SymplecticForm.IsDarbouxBasis.eq_zero_of_hamiltonianEnd_apply_eq`), and positivity of
-`Q` fixes its sign. The basis can thus be chosen with `pₖ = J qₖ` for a compatible `J`, on which
-`A_Q = -νₖ J`
-(`TauCeti.SymplecticForm.exists_compatible_isDarbouxBasis_hamiltonianEnd_apply_eq_of_posDef`).
+The proof constructs a complex structure $`J` compatible with $`\omega` that commutes with $`A_Q`
+({forward}`TauCeti.SymplecticForm.exists_compatible_isComplexLinearMap_hamiltonianEnd_of_posDef`).
+It is the polar normalization {name}`TauCeti.SymplecticForm.polarComplexStructure` of $`\omega` for
+the inner product $`\operatorname{polar}(Q)`: in that inner product $`\omega` is represented by an
+operator $`K`, with $`K A_Q = 1`, and the polar factor $`J` of $`K` commutes with $`K`. Then $`A_Q`
+is a $`J`-complex-linear element of $`sp(V, \omega)`, so it acts on each complex line of a suitable
+Darboux basis $`(q_k, J q_k)` by a complex number
+({name}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint`). The symmetry
+of $`\operatorname{polar}(Q)` makes this number purely imaginary
+({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.eq_zero_of_hamiltonianEnd_apply_eq`), and
+positivity of $`Q` fixes its sign. The basis can thus be chosen with $`p_k = J q_k` for a compatible
+$`J`, on which $`A_Q = -\nu_k J`
+({forward}`TauCeti.SymplecticForm.exists_compatible_isDarbouxBasis_hamiltonianEnd_apply_eq_of_posDef`).
 
 ## References
 
 * J. Williamson, *On the algebraic problem concerning the normal forms of linear dynamical
   systems*, American Journal of Mathematics 58 (1936), 141–163.
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Appendix 6.
 -/
 
@@ -77,9 +87,10 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V) {Q : QuadraticForm ℝ V}
 
-/-- A positive definite quadratic form `Q` on a symplectic vector space `(V, ω)` admits a complex
-structure `J` compatible with `ω` that commutes with the Hamiltonian endomorphism `A_Q`. It is the
-polar normalization of `ω` for the inner product `polar Q`. -/
+/-- A positive definite quadratic form {lean}`Q` on a symplectic vector space $`(V, \omega)` admits
+a complex structure $`J` compatible with {lean}`ω` that commutes with the Hamiltonian endomorphism
+$`A_Q`. It is the polar normalization of {lean}`ω` for the inner product $`\operatorname{polar}(Q)`.
+-/
 theorem exists_compatible_isComplexLinearMap_hamiltonianEnd_of_posDef (hQ : Q.PosDef) :
     ∃ J : AlmostComplexStructure V, ω.Compatible J ∧
       IsComplexLinearMap J J (ω.hamiltonianEnd Q) := by
@@ -106,12 +117,14 @@ section ComplexLinear
 
 variable {ω} {J : AlmostComplexStructure V}
 
-/-- **Simultaneous normal form of commuting compact elements of `sp(V, ω)`.** Let `A` be a family
-of pairwise commuting elements of `sp(V, ω)` which are complex linear for a complex structure `J`
-compatible with `ω`. Then there are a Darboux basis `(q₁, p₁, …, qₙ, pₙ)` with `pₖ = J qₖ` and real
-numbers `νᵢₖ` such that every `A i` rotates every plane `span(qₖ, pₖ)` with angular frequency
-`νᵢₖ`, `A i qₖ = -νᵢₖ pₖ` and `A i pₖ = νᵢₖ qₖ`, and its quadratic Hamiltonian `v ↦ ½ ω(A i v, v)`
-is `∑ₖ νᵢₖ Iₖ`, for the elliptic blocks `Iₖ = (xₖ² + yₖ²) / 2` of the basis. -/
+/-- *Simultaneous normal form of commuting compact elements of $`sp(V, \omega)`.* Let {lean}`A` be a
+family of pairwise commuting elements of $`sp(V, \omega)` which are complex linear for a complex
+structure {lean}`J` compatible with {lean}`ω`. Then there are a Darboux basis
+$`(q_1, p_1, \ldots, q_n, p_n)` with $`p_k = J q_k` and real numbers $`\nu_{ik}` such that every
+$`A(i)` rotates every plane $`\operatorname{span}(q_k, p_k)` with angular frequency $`\nu_{ik}`,
+$`A i q_k = -\nu_{ik} p_k` and $`A i p_k = \nu_{ik} q_k`, and its quadratic Hamiltonian
+$`v \mapsto \frac{1}{2} \omega(A(i) v, v)` is $`\sum_k \nu_{ik} I_k`, for the elliptic blocks
+$`I_k = (x_k^2 + y_k^2) / 2` of the basis. -/
 theorem exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic
     (hJ : ω.Compatible J) {ι : Type*} (A : ι → skewAdjointLieSubalgebra ω.toBilinForm)
     (hcomm : Pairwise fun i j ↦ Commute (A i : Module.End ℝ V) (A j))
@@ -145,11 +158,13 @@ theorem exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_smul_ellipt
   · rw [hfst, hb.hamiltonianEnd_sum_smul_elliptic_apply_fst]
   · rw [hsnd, hb.hamiltonianEnd_sum_smul_elliptic_apply_snd]
 
-/-- **Normal form of a compact element of `sp(V, ω)`.** Let `A ∈ sp(V, ω)` be complex linear for a
-complex structure `J` compatible with `ω`. Then there are a Darboux basis `(q₁, p₁, …, qₙ, pₙ)`
-with `pₖ = J qₖ` and real numbers `ν₁, …, νₙ` such that `A` rotates every plane `span(qₖ, pₖ)`
-with angular frequency `νₖ`, `A qₖ = -νₖ pₖ` and `A pₖ = νₖ qₖ`, and its quadratic Hamiltonian
-`v ↦ ½ ω(A v, v)` is `∑ₖ νₖ Iₖ`, for the elliptic blocks `Iₖ = (xₖ² + yₖ²) / 2` of the basis. -/
+/-- *Normal form of a compact element of $`sp(V, \omega)`.* Let $`A \in sp(V, \omega)` be complex
+linear for a complex structure {lean}`J` compatible with {lean}`ω`. Then there are a Darboux basis
+$`(q_1, p_1, \ldots, q_n, p_n)` with $`p_k = J q_k` and real numbers $`\nu_1, \ldots, \nu_n` such
+that {lean}`A` rotates every plane $`\operatorname{span}(q_k, p_k)` with angular frequency $`\nu_k`,
+$`A q_k = -\nu_k p_k` and $`A p_k = \nu_k q_k`, and its quadratic Hamiltonian
+$`v \mapsto \frac{1}{2} \omega(A v, v)` is $`\sum_k \nu_k I_k`, for the elliptic blocks
+$`I_k = (x_k^2 + y_k^2) / 2` of the basis. -/
 theorem exists_isDarbouxBasis_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic
     (hJ : ω.Compatible J) (A : skewAdjointLieSubalgebra ω.toBilinForm)
     (hA : IsComplexLinearMap J J (A : Module.End ℝ V)) :
@@ -163,12 +178,14 @@ theorem exists_isDarbouxBasis_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic
       (fun _ : Unit ↦ A) (fun _ _ h ↦ absurd rfl h) fun _ ↦ hA
   exact ⟨n, b, ν (), hb, hbJ, hν (), hQ ()⟩
 
-/-- **Linear weights of a commuting family of compact elements of `sp(V, ω)`.** Let
-`A : 𝔥 → sp(V, ω)` be a linear map whose values pairwise commute and are complex linear for a
-complex structure `J` compatible with `ω`, such as the infinitesimal action of a torus. Then there
-are a Darboux basis `(q₁, p₁, …, qₙ, pₙ)` with `pₖ = J qₖ` and linear forms `αₖ ∈ 𝔥*`, the weights,
-such that every `A ξ` rotates every plane `span(qₖ, pₖ)` with angular frequency `αₖ(ξ)`,
-`A ξ qₖ = -αₖ(ξ) pₖ` and `A ξ pₖ = αₖ(ξ) qₖ`, and its quadratic Hamiltonian is `∑ₖ αₖ(ξ) Iₖ`. -/
+/-- *Linear weights of a commuting family of compact elements of $`sp(V, \omega)`.* Let
+$`A : \mathfrak{h} \to sp(V, \omega)` be a linear map whose values pairwise commute and are complex
+linear for a complex structure {lean}`J` compatible with {lean}`ω`, such as the infinitesimal action
+of a torus. Then there are a Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)` with $`p_k = J q_k` and
+linear forms $`\alpha_k \in \mathfrak{h}^*`, the weights, such that every $`A \xi` rotates every
+plane $`\operatorname{span}(q_k, p_k)` with angular frequency $`\alpha_k(\xi)`,
+$`A \xi q_k = -\alpha_k(\xi) p_k` and $`A \xi p_k = \alpha_k(\xi) q_k`, and its quadratic
+Hamiltonian is $`\sum_k \alpha_k(\xi) I_k`. -/
 theorem exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_apply_smul_elliptic
     (hJ : ω.Compatible J) {𝔥 : Type*} [AddCommGroup 𝔥] [Module ℝ 𝔥]
     (A : 𝔥 →ₗ[ℝ] Module.End ℝ V) (hcomm : ∀ ξ η, Commute (A ξ) (A η))
@@ -194,9 +211,10 @@ theorem exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_apply_smul_
   exact ⟨n, b, α, hb, hbJ, fun ξ k ↦ by rw [hα]; exact hν ξ k,
     fun ξ ↦ (hQ ξ).trans (Finset.sum_congr rfl fun k _ ↦ by rw [hα])⟩
 
-/-- **Nonnegative frequencies give a positive semidefinite Hamiltonian.** If the quadratic
-Hamiltonian `v ↦ ½ ω(A v, v)` of `A ∈ sp(V, ω)` is `∑ₖ νₖ Iₖ`, for the elliptic blocks `Iₖ` of a
-basis and nonnegative `νₖ`, then `0 ≤ ω(A v, v)` for every `v`. -/
+/-- *Nonnegative frequencies give a positive semidefinite Hamiltonian.* If the quadratic Hamiltonian
+$`v \mapsto \frac{1}{2} \omega(A v, v)` of $`A \in sp(V, \omega)` is $`\sum_k \nu_k I_k`, for the
+elliptic blocks $`I_k` of a basis and nonnegative $`\nu_k`, then $`0 \le \omega(A v, v)` for every
+{lean}`v`. -/
 theorem apply_apply_nonneg_of_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic
     {A : skewAdjointLieSubalgebra ω.toBilinForm} {n : ℕ} {b : Basis (Fin n × Fin 2) ℝ V}
     {ν : Fin n → ℝ} (hA : ω.hamiltonianEndEquiv.symm A = ∑ k, ν k • elliptic b k)
@@ -208,9 +226,9 @@ theorem apply_apply_nonneg_of_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic
     mul_nonneg (hν k) (by rw [elliptic_apply]; positivity)
   linarith
 
-/-- **The negative index of a compact element of `sp(V, ω)` is even.** If `A ∈ sp(V, ω)` is complex
-linear for a complex structure compatible with `ω`, the quadratic Hamiltonian `½ ω(A v, v)` has
-even negative index of inertia. -/
+/-- *The negative index of a compact element of $`sp(V, \omega)` is even.* If $`A \in sp(V, \omega)`
+is complex linear for a complex structure compatible with {lean}`ω`, the quadratic Hamiltonian
+$`\frac{1}{2} \omega(A v, v)` has even negative index of inertia. -/
 theorem even_sigNeg_hamiltonianEndEquiv_symm (hJ : ω.Compatible J)
     (A : skewAdjointLieSubalgebra ω.toBilinForm)
     (hA : IsComplexLinearMap J J (A : Module.End ℝ V)) :
@@ -220,9 +238,9 @@ theorem even_sigNeg_hamiltonianEndEquiv_symm (hJ : ω.Compatible J)
   rw [h, sigNeg_sum_smul_elliptic]
   exact even_two_mul _
 
-/-- **The positive index of a compact element of `sp(V, ω)` is even.** If `A ∈ sp(V, ω)` is complex
-linear for a complex structure compatible with `ω`, the quadratic Hamiltonian `½ ω(A v, v)` has
-even positive index of inertia. -/
+/-- *The positive index of a compact element of $`sp(V, \omega)` is even.* If $`A \in sp(V, \omega)`
+is complex linear for a complex structure compatible with {lean}`ω`, the quadratic Hamiltonian
+$`\frac{1}{2} \omega(A v, v)` has even positive index of inertia. -/
 theorem even_sigPos_hamiltonianEndEquiv_symm (hJ : ω.Compatible J)
     (A : skewAdjointLieSubalgebra ω.toBilinForm)
     (hA : IsComplexLinearMap J J (A : Module.End ℝ V)) :
@@ -235,9 +253,10 @@ theorem even_sigPos_hamiltonianEndEquiv_symm (hJ : ω.Compatible J)
 end ComplexLinear
 
 variable {ω} in
-/-- If the Hamiltonian endomorphism of a quadratic form `R` acts on the plane `span(qₖ, pₖ)` of a
-Darboux basis by the complex number `a + c i`, that is `A_R qₖ = a qₖ + c pₖ` and
-`A_R pₖ = -c qₖ + a pₖ`, then `a = 0`: the symmetry of `polar R` forces a rotation. -/
+/-- If the Hamiltonian endomorphism of a quadratic form {lean}`R` acts on the plane
+$`\operatorname{span}(q_k, p_k)` of a Darboux basis by the complex number $`a + c\,i`, that is
+$`A_R q_k = a q_k + c p_k` and $`A_R p_k = -c q_k + a p_k`, then $`a = 0`: the symmetry of
+$`\operatorname{polar}(R)` forces a rotation. -/
 theorem IsDarbouxBasis.eq_zero_of_hamiltonianEnd_apply_eq {R : QuadraticForm ℝ V} {n : ℕ}
     {b : Basis (Fin n × Fin 2) ℝ V} (hb : ω.IsDarbouxBasis b)
     {k : Fin n} {a c : ℝ} (h₁ : ω.hamiltonianEnd R (b (k, 0)) = a • b (k, 0) + c • b (k, 1))
@@ -253,8 +272,8 @@ theorem IsDarbouxBasis.eq_zero_of_hamiltonianEnd_apply_eq {R : QuadraticForm ℝ
   linarith
 
 variable {ω} in
-/-- If the Hamiltonian endomorphism of a quadratic form `R` sends the vector `qₖ` of a Darboux
-basis to `a qₖ + c pₖ`, then `c = -2 R(qₖ)`. -/
+/-- If the Hamiltonian endomorphism of a quadratic form {lean}`R` sends the vector $`q_k` of a
+Darboux basis to $`a q_k + c p_k`, then $`c = -2 R(q_k)`. -/
 theorem IsDarbouxBasis.eq_neg_two_mul_of_hamiltonianEnd_apply_eq {R : QuadraticForm ℝ V} {n : ℕ}
     {b : Basis (Fin n × Fin 2) ℝ V} (hb : ω.IsDarbouxBasis b)
     {k : Fin n} {a c : ℝ} (h : ω.hamiltonianEnd R (b (k, 0)) = a • b (k, 0) + c • b (k, 1)) :
@@ -266,11 +285,12 @@ theorem IsDarbouxBasis.eq_neg_two_mul_of_hamiltonianEnd_apply_eq {R : QuadraticF
   simp at e
   linarith
 
-/-- **Williamson's theorem, with its complex structure.** For a positive definite quadratic form
-`Q` on a finite-dimensional symplectic vector space `(V, ω)` there are a complex structure `J`
-compatible with `ω`, a Darboux basis `(q₁, p₁, …, qₙ, pₙ)` with `pₖ = J qₖ`, and positive
-frequencies `ν₁, …, νₙ` such that the Hamiltonian endomorphism of `Q` rotates every plane
-`span(qₖ, pₖ)`: `A_Q qₖ = -νₖ pₖ` and `A_Q pₖ = νₖ qₖ`. Thus `A_Q = -νₖ J` on that plane. -/
+/-- *Williamson's theorem, with its complex structure.* For a positive definite quadratic form
+{lean}`Q` on a finite-dimensional symplectic vector space $`(V, \omega)` there are a complex
+structure $`J` compatible with {lean}`ω`, a Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)` with
+$`p_k = J q_k`, and positive frequencies $`\nu_1, \ldots, \nu_n` such that the Hamiltonian
+endomorphism of {lean}`Q` rotates every plane $`\operatorname{span}(q_k, p_k)`:
+$`A_Q q_k = -\nu_k p_k` and $`A_Q p_k = \nu_k q_k`. Thus $`A_Q = -\nu_k J` on that plane. -/
 theorem exists_compatible_isDarbouxBasis_hamiltonianEnd_apply_eq_of_posDef (hQ : Q.PosDef) :
     ∃ (J : AlmostComplexStructure V) (n : ℕ) (b : Basis (Fin n × Fin 2) ℝ V) (ν : Fin n → ℝ),
       ω.Compatible J ∧ ω.IsDarbouxBasis b ∧ (∀ k, b (k, 1) = J (b (k, 0))) ∧ (∀ k, 0 < ν k) ∧
@@ -294,10 +314,11 @@ theorem exists_compatible_isDarbouxBasis_hamiltonianEnd_apply_eq_of_posDef (hQ :
   · rw [(hc () k).1, hre, zero_smul, zero_add, neg_neg]
   · rw [(hc () k).2, hre, zero_smul, add_zero]
 
-/-- **Williamson's theorem, Hamiltonian form.** For a positive definite quadratic form `Q` on a
-finite-dimensional symplectic vector space `(V, ω)` there are a Darboux basis
-`(q₁, p₁, …, qₙ, pₙ)` and positive frequencies `ν₁, …, νₙ` such that the Hamiltonian endomorphism
-of `Q` rotates every plane `span(qₖ, pₖ)`: `A_Q qₖ = -νₖ pₖ` and `A_Q pₖ = νₖ qₖ`. -/
+/-- *Williamson's theorem, Hamiltonian form.* For a positive definite quadratic form {lean}`Q` on a
+finite-dimensional symplectic vector space $`(V, \omega)` there are a Darboux basis
+$`(q_1, p_1, \ldots, q_n, p_n)` and positive frequencies $`\nu_1, \ldots, \nu_n` such that the
+Hamiltonian endomorphism of {lean}`Q` rotates every plane $`\operatorname{span}(q_k, p_k)`:
+$`A_Q q_k = -\nu_k p_k` and $`A_Q p_k = \nu_k q_k`. -/
 theorem exists_isDarbouxBasis_hamiltonianEnd_apply_eq_of_posDef (hQ : Q.PosDef) :
     ∃ (n : ℕ) (b : Basis (Fin n × Fin 2) ℝ V) (ν : Fin n → ℝ), ω.IsDarbouxBasis b ∧
       (∀ k, 0 < ν k) ∧ ∀ k,
@@ -307,14 +328,16 @@ theorem exists_isDarbouxBasis_hamiltonianEnd_apply_eq_of_posDef (hQ : Q.PosDef) 
     ω.exists_compatible_isDarbouxBasis_hamiltonianEnd_apply_eq_of_posDef hQ
   exact ⟨n, b, ν, hb, hν, hA⟩
 
-/-- **Williamson's theorem.** A positive definite quadratic form `Q` on a finite-dimensional
-symplectic vector space `(V, ω)` is a sum of harmonic oscillators in suitable Darboux
-coordinates: there are a Darboux basis `b = (q₁, p₁, …, qₙ, pₙ)` and positive frequencies
-`ν₁, …, νₙ` with `Q = ∑ₖ νₖ Iₖ`, where `Iₖ = (xₖ² + yₖ²) / 2` are the elliptic blocks of `b`
-(`TauCeti.SymplecticForm.elliptic`). Thus `Q v = ∑ₖ νₖ / 2 (xₖ² + yₖ²)` in the coordinates
-`(x₁, y₁, …, xₙ, yₙ)` of `v` (`TauCeti.SymplecticForm.elliptic_apply`), and `Q` lies in the
-span of the nondegenerate family `(Iₖ)`
-(`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_elliptic`). -/
+/-- *Williamson's theorem.* A positive definite quadratic form {lean}`Q` on a finite-dimensional
+symplectic vector space $`(V, \omega)` is a sum of harmonic oscillators in suitable Darboux
+coordinates: there are a Darboux basis $`b = (q_1, p_1, \ldots, q_n, p_n)` and positive frequencies
+$`\nu_1, \ldots, \nu_n` with $`Q = \sum_k \nu_k I_k`, where $`I_k = (x_k^2 + y_k^2) / 2` are the
+elliptic blocks of $`b` ({name}`TauCeti.SymplecticForm.elliptic`). Thus
+$`Q(v) = \sum_k \nu_k / 2 \, (x_k^2 + y_k^2)` in the coordinates $`(x_1, y_1, \ldots, x_n, y_n)` of
+$`v` ({name}`TauCeti.SymplecticForm.elliptic_apply`), and {lean}`Q` lies in the span of the
+nondegenerate family $`(I_k)`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Nondegenerate")}`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_elliptic`).
+-/
 theorem exists_isDarbouxBasis_eq_sum_smul_elliptic_of_posDef (hQ : Q.PosDef) :
     ∃ (n : ℕ) (b : Basis (Fin n × Fin 2) ℝ V) (ν : Fin n → ℝ), ω.IsDarbouxBasis b ∧
       (∀ k, 0 < ν k) ∧ Q = ∑ k, ν k • elliptic b k := by

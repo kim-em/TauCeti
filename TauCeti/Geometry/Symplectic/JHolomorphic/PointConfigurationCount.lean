@@ -8,60 +8,64 @@ module
 public import TauCeti.Geometry.Symplectic.JHolomorphic.ConfigurationCount
 public import TauCeti.Geometry.Symplectic.JHolomorphic.GoodCycle
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted counts of curve configurations through generic points
 
-Taubes's invariant of a class `A` of virtual dimension `d(A) = 2k` counts configurations of
-embedded pseudoholomorphic curves through `k` fixed generic points. A configuration is a finite
-set of distinct, mutually disjoint embedded images `C_a` with positive multiplicities `l_a` and
-`∑ l_a [C_a] = A`, and it contributes only if every one of the points lies on one of its images.
-No ordering of the components is chosen and nothing is divided by `k!`: the images themselves
+Taubes's invariant of a class $`A` of virtual dimension $`d(A) = 2k` counts configurations of
+embedded pseudoholomorphic curves through $`k` fixed generic points. A configuration is a finite
+set of distinct, mutually disjoint embedded images $`C_a` with positive multiplicities $`l_a` and
+$`\sum l_a [C_a] = A`, and it contributes only if every one of the points lies on one of its images.
+No ordering of the components is chosen and nothing is divided by $`k!`: the images themselves
 decide which component carries which point.
 
 This file adds the point constraints to the abstract count of
-`TauCeti.Geometry.Symplectic.JHolomorphic.ConfigurationCount`. The candidate images form a type
-`ι`, the points a type `P`, and `pts c` is the finite set of points on the image `c`. A point
-configuration is a compatible configuration whose images cover every point
-(`TauCeti.pointConfigurations`), and `TauCeti.pointConfigurationCount` is the sum of the weights
-of the point configurations. Without points this is the count of index-zero classes
-(`TauCeti.pointConfigurationCount_of_isEmpty`). The finiteness, area-cutoff and conditional
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.ConfigurationCount`. The candidate images form a
+type $`\iota`, the points a type $`P`, and $`\operatorname{pts}(c)` is the finite set of points on
+the image $`c`. A point configuration is a compatible configuration whose images cover every point
+({forward}`TauCeti.pointConfigurations`), and {forward}`TauCeti.pointConfigurationCount` is the sum
+of the weights of the point configurations. Without points this is the count of index-zero classes
+({forward}`TauCeti.pointConfigurationCount_of_isEmpty`). The finiteness, area-cutoff and conditional
 comparison statements carry over, and the count does not depend on how the points are labelled
-(`TauCeti.pointConfigurationCount_map_equiv`). With at least one point, the count in class zero
-vanishes (`TauCeti.pointConfigurationCount_zero`), and with infinitely many points the count
-vanishes in every class (`TauCeti.pointConfigurationCount_eq_zero_of_infinite`). With finitely
-many points and finitely many configurations, inclusion–exclusion over the sets of points writes
-the count through the points as an alternating sum of counts without points, over the candidates
-avoiding each set of points (`TauCeti.pointConfigurationCount_eq_sum_neg_one_pow`). As for the
-count without points, the count vanishes in a class `A` that is not good, `A · S < -1` for an
-exceptional sphere `S` counted only with multiplicity one
-(`TauCeti.pointConfigurationCount_eq_zero_of_apply_lt_neg_one`).
+({forward}`TauCeti.pointConfigurationCount_map_equiv`). With at least one point, the count in class
+zero vanishes ({forward}`TauCeti.pointConfigurationCount_zero`), and with infinitely many points the
+count vanishes in every class ({forward}`TauCeti.pointConfigurationCount_eq_zero_of_infinite`). With
+finitely many points and finitely many configurations, inclusion–exclusion over the sets of points
+writes the count through the points as an alternating sum of counts without points, over the
+candidates avoiding each set of points
+({forward}`TauCeti.pointConfigurationCount_eq_sum_neg_one_pow`). As for the count without points,
+the count vanishes in a class $`A` that is not good, $`A \cdot S < -1` for an exceptional sphere
+$`S` counted only with multiplicity one
+({forward}`TauCeti.pointConfigurationCount_eq_zero_of_apply_lt_neg_one`).
 
-The geometry of curves through generic points supplies three numerical facts about the classes
-of the candidates in the intersection form `B` on integral homology, with canonical class `κ` and
-virtual dimension `d(x) = x · x - κ · x`: compatible (disjoint) images meet nonnegatively, the
-points on an embedded image `c` cut its index down to a nonnegative dimension,
-`2 |pts c| ≤ d(c)`, and `A · S ≥ -1` for the exceptional spheres `S` when `A` is good. Under these
-hypotheses:
+The geometry of curves through generic points supplies three numerical facts about the classes of
+the candidates in the intersection form $`B` on integral homology, with canonical class $`\kappa`
+and virtual dimension $`d(x) = x \cdot x - \kappa \cdot x`: compatible (disjoint) images meet
+nonnegatively, the points on an embedded image $`c` cut its index down to a nonnegative dimension,
+$`2 \lvert \operatorname{pts}(c) \rvert \le d(c)`, and $`A \cdot S \ge -1` for the exceptional
+spheres $`S` when $`A` is good. Under these hypotheses:
 
-* every point configuration satisfies `2 k ≤ d(A)`
-  (`TauCeti.two_mul_card_le_of_mem_pointConfigurations`), so the count vanishes when `2 k > d(A)`
-  (`TauCeti.pointConfigurationCount_eq_zero_of_lt`);
-* when `d(A) = 2 k`, the components of a point configuration form a good cycle
-  (`TauCeti.isGoodCycle_of_mem_pointConfigurations`). The structure theorem for good cycles then
-  shows that each component `c` carries exactly `d(c) / 2` of the points, each point lies on
-  exactly one component, distinct components are homologically disjoint, exceptional spheres
-  occur once, and repeated components are square-zero tori orthogonal to `κ` that carry no
-  points (see `TauCeti.IsGoodCycle`).
+* every point configuration satisfies $`2 k \le d(A)`
+  ({forward}`TauCeti.two_mul_card_le_of_mem_pointConfigurations`), so the count vanishes when
+  $`2 k > d(A)` ({forward}`TauCeti.pointConfigurationCount_eq_zero_of_lt`);
+* when $`d(A) = 2 k`, the components of a point configuration form a good cycle
+  ({forward}`TauCeti.isGoodCycle_of_mem_pointConfigurations`). The structure theorem for good cycles
+  then shows that each component $`c` carries exactly $`d(c) / 2` of the points, each point lies on
+  exactly one component, distinct components are homologically disjoint, exceptional spheres occur
+  once, and repeated components are square-zero tori orthogonal to $`\kappa` that carry no points
+  (see {name}`TauCeti.IsGoodCycle`).
 
 The candidate images, their classes, point incidences and weights, and the three numerical
 facts are inputs here; the geometric theorems supplying them are separate.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* D. McDuff, *Lectures on Gromov invariants for symplectic 4-manifolds*, arXiv:dg-ga/9606005.
+* D. McDuff, _Lectures on Gromov invariants for symplectic 4-manifolds_, arXiv:dg-ga/9606005.
 -/
 
 public section
@@ -77,9 +81,9 @@ section Configuration
 variable [AddCommMonoid H] {r : ι → ι → Prop} {cls : ι → H} {pts : ι → Finset P}
   {s t : Set ι} {A : H} {l : ι →₀ ℕ}
 
-/-- The **point configurations** in class `A` of candidates from `s`: the compatible
-configurations (`TauCeti.compatibleConfigurations`) whose images cover all the points, where
-`pts c` is the set of points on the image of the candidate `c`. -/
+/-- The *point configurations* in class {lean}`A` of candidates from {lean}`s`: the compatible
+configurations ({name}`TauCeti.compatibleConfigurations`) whose images cover all the points, where
+$`\operatorname{pts}(c)` is the set of points on the image of the candidate $`c`. -/
 def pointConfigurations (r : ι → ι → Prop) (cls : ι → H) (pts : ι → Finset P) (s : Set ι)
     (A : H) : Set (ι →₀ ℕ) :=
   compatibleConfigurations r cls s A ∩ {l | ∀ p, ∃ c ∈ l.support, p ∈ pts c}
@@ -144,8 +148,9 @@ private theorem rel_of_mem_pointConfigurations (hl : l ∈ pointConfigurations r
     {c d : l.support} (hcd : c ≠ d) : r c d :=
   (mem_compatibleConfigurations.1 hl.1).2.1 c.property d.property (Subtype.coe_ne_coe.2 hcd)
 
-/-- Restricting the candidates to a subset `t` of `s` does not change the point configurations
-in class `A` if every point configuration in class `A` from `s` is supported in `t`. -/
+/-- Restricting the candidates to a subset {lean}`t` of {lean}`s` does not change the point
+configurations in class {lean}`A` if every point configuration in class {lean}`A` from {lean}`s` is
+supported in {lean}`t`. -/
 theorem pointConfigurations_eq_of_forall_support_subset (hts : t ⊆ s)
     (h : ∀ l ∈ pointConfigurations r cls pts s A, ↑l.support ⊆ t) :
     pointConfigurations r cls pts t A = pointConfigurations r cls pts s A :=
@@ -167,8 +172,8 @@ theorem pointConfigurations_eq_empty_of_area_neg (hA : ω A < 0) :
   rw [pointConfigurations_eq_inter, compatibleConfigurations_eq_empty_of_area_neg hnonneg hA,
     Set.empty_inter]
 
-/-- **Finite cutoff**: candidates of area larger than that of `A` lie in no point configuration
-in class `A`. -/
+/-- *Finite cutoff*: candidates of area larger than that of {lean}`A` lie in no point configuration
+in class {lean}`A`. -/
 theorem pointConfigurations_eq_of_area_lt (hts : t ⊆ s)
     (h : ∀ c ∈ s, c ∉ t → ω A < ω (cls c)) :
     pointConfigurations r cls pts t A = pointConfigurations r cls pts s A := by
@@ -180,9 +185,9 @@ end Nonneg
 variable (hpos : ∀ c ∈ s, 0 < ω (cls c))
 include hpos
 
-/-- **Finiteness of point configurations.** If the candidates have positive area and only
-finitely many of them have area at most `ω A`, then there are only finitely many point
-configurations in class `A`. -/
+/-- *Finiteness of point configurations.* If the candidates have positive area and only
+finitely many of them have area at most {lean}`ω A`, then there are only finitely many point
+configurations in class {lean}`A`. -/
 theorem finite_pointConfigurations (hfin : {c ∈ s | ω (cls c) ≤ ω A}.Finite) :
     (pointConfigurations r cls pts s A).Finite :=
   (finite_compatibleConfigurations hpos hfin).subset pointConfigurations_subset
@@ -202,11 +207,11 @@ end Area
 variable [CommSemiring R]
 
 variable (r cls pts) in
-/-- The **weighted count through the points** in class `A`: the sum, over the point
-configurations `l` in class `A` of candidates from `s`, of the products
-`l.prod w = ∏ c ∈ l.support, w c (l c)` of the weights of their components. As for
-`TauCeti.configurationCount`, `finsum` sums the finitely many nonzero weights if only finitely
-many point configurations have nonzero weight, and is `0` by convention otherwise. -/
+/-- The *weighted count through the points* in class {lean}`A`: the sum, over the point
+configurations $`l` in class {lean}`A` of candidates from {lean}`s`, of the products
+{lean}`∀ l : ι →₀ ℕ, l.prod w = ∏ c ∈ l.support, w c (l c)` of the weights of their components. As
+for {name}`TauCeti.configurationCount`, {name}`finsum` sums the finitely many nonzero weights if
+only finitely many point configurations have nonzero weight, and is $`0` by convention otherwise. -/
 noncomputable def pointConfigurationCount (w : ι → ℕ → R) (s : Set ι) (A : H) : R :=
   ∑ᶠ l ∈ pointConfigurations r cls pts s A, l.prod w
 
@@ -240,8 +245,9 @@ theorem pointConfigurationCount_map_equiv (e : P ≃ Q) :
       pointConfigurationCount r cls pts w s A := by
   rw [pointConfigurationCount_def, pointConfigurationCount_def, pointConfigurations_map_equiv]
 
-/-- **Conditional comparison**: if every point configuration in class `A` of candidates from
-`s` is supported in `t ⊆ s`, then the counts over `t` and over `s` agree. -/
+/-- *Conditional comparison*: if every point configuration in class {lean}`A` of candidates from
+{lean}`s` is supported in $`t \subseteq s`, then the counts over {lean}`t` and over {lean}`s` agree.
+-/
 theorem pointConfigurationCount_eq_of_forall_support_subset (hts : t ⊆ s)
     (h : ∀ l ∈ pointConfigurations r cls pts s A, ↑l.support ⊆ t) :
     pointConfigurationCount r cls pts w t A = pointConfigurationCount r cls pts w s A := by
@@ -266,8 +272,8 @@ theorem pointConfigurationCount_eq_zero_of_area_neg (hA : ω A < 0) :
   rw [pointConfigurationCount_def, pointConfigurations_eq_empty_of_area_neg hnonneg hA,
     finsum_mem_empty]
 
-/-- **Finite cutoff**: discarding candidates of area larger than that of `A` does not change
-the count through the points in class `A`. -/
+/-- *Finite cutoff*: discarding candidates of area larger than that of {lean}`A` does not change
+the count through the points in class {lean}`A`. -/
 theorem pointConfigurationCount_eq_of_area_lt (hts : t ⊆ s)
     (h : ∀ c ∈ s, c ∉ t → ω A < ω (cls c)) :
     pointConfigurationCount r cls pts w t A = pointConfigurationCount r cls pts w s A := by
@@ -285,9 +291,9 @@ section InclusionExclusion
 variable [AddCommMonoid H] [CommRing R] {r : ι → ι → Prop} {cls : ι → H} {pts : ι → Finset P}
   {w : ι → ℕ → R} {s : Set ι} {A : H}
 
-/-- **Inclusion–exclusion over the points.** If the configurations of `s` in class `A` are finite
-in number, the count through the points is the alternating sum, over the sets `T` of points, of
-the counts without points of the candidates avoiding `T`. -/
+/-- *Inclusion–exclusion over the points.* If the configurations of {lean}`s` in class {lean}`A` are
+finite in number, the count through the points is the alternating sum, over the sets $`T` of points,
+of the counts without points of the candidates avoiding $`T`. -/
 theorem pointConfigurationCount_eq_sum_neg_one_pow [Fintype P]
     (hfin : (compatibleConfigurations r cls s A).Finite) :
     pointConfigurationCount r cls pts w s A =
@@ -334,10 +340,10 @@ section BadClass
 variable [AddCommGroup H] [CommSemiring R] {r : ι → ι → Prop} {cls : ι → H} {pts : ι → Finset P}
   {w : ι → ℕ → R} {s : Set ι} {A : H} {B : BilinForm ℤ H}
 
-/-- **Vanishing in a bad class.** Let `S` be a candidate of self-intersection at least `-1`, such
-as an exceptional sphere, which every other candidate meets nonnegatively, and which is counted
-only with multiplicity one: `w S k = 0` for `k ≥ 2`. If `A · S < -1`, that is, if `A` is not
-good, then the count through the points in class `A` vanishes. -/
+/-- *Vanishing in a bad class.* Let {lean}`S` be a candidate of self-intersection at least $`-1`,
+such as an exceptional sphere, which every other candidate meets nonnegatively, and which is counted
+only with multiplicity one: $`w(S, k) = 0` for $`k \ge 2`. If $`A \cdot S < -1`, that is, if
+{lean}`A` is not good, then the count through the points in class {lean}`A` vanishes. -/
 theorem pointConfigurationCount_eq_zero_of_apply_lt_neg_one {S : ι}
     (hpos : ∀ c ∈ s, c ≠ S → 0 ≤ B (cls c) (cls S)) (hS : -1 ≤ B (cls S) (cls S))
     (hw : ∀ k, 2 ≤ k → w S k = 0) (hA : B A (cls S) < -1) :
@@ -369,11 +375,11 @@ variable (hint : ∀ c ∈ s, ∀ d ∈ s, r c d → 0 ≤ B (cls c) (cls d))
   (hgood : ∀ c ∈ s, B (cls c) (cls c) < 0 → -1 ≤ B A (cls c))
 include hint hind hgood
 
-/-- **Index bound for point configurations.** Suppose compatible candidates meet nonnegatively,
-the points on each candidate `c` cut its virtual dimension `d(c) = c · c - κ · c` down to a
-nonnegative dimension, `2 |pts c| ≤ d(c)`, and `A` is at least `-1` on every candidate of
-negative square. Then a point configuration in class `A` passes through at most `d(A) / 2`
-points. -/
+/-- *Index bound for point configurations.* Suppose compatible candidates meet nonnegatively, the
+points on each candidate $`c` cut its virtual dimension $`d(c) = c \cdot c - \kappa \cdot c` down to
+a nonnegative dimension, $`2 \lvert \operatorname{pts}(c) \rvert \le d(c)`, and {lean}`A` is at
+least $`-1` on every candidate of negative square. Then a point configuration in class {lean}`A`
+passes through at most $`d(A) / 2` points. -/
 theorem two_mul_card_le_of_mem_pointConfigurations
     (hl : l ∈ pointConfigurations r cls pts s A) :
     2 * (Fintype.card P : ℤ) ≤ B A A - B κ A := by
@@ -399,25 +405,26 @@ theorem two_mul_card_le_of_mem_pointConfigurations
   rw [← Finset.mul_sum] at hcomp
   linarith
 
-/-- With more than `d(A) / 2` points, there is no point configuration in class `A`. -/
+/-- With more than $`d(A) / 2` points, there is no point configuration in class {lean}`A`. -/
 theorem pointConfigurations_eq_empty_of_lt (hA : B A A - B κ A < 2 * Fintype.card P) :
     pointConfigurations r cls pts s A = ∅ :=
   Set.eq_empty_of_forall_notMem fun _ hl ↦
     hA.not_ge (two_mul_card_le_of_mem_pointConfigurations hint hind hgood hl)
 
-/-- **Vanishing for too many points**: the count through more than `d(A) / 2` points vanishes. -/
+/-- *Vanishing for too many points*: the count through more than $`d(A) / 2` points vanishes. -/
 theorem pointConfigurationCount_eq_zero_of_lt [CommSemiring R] {w : ι → ℕ → R}
     (hA : B A A - B κ A < 2 * Fintype.card P) :
     pointConfigurationCount r cls pts w s A = 0 := by
   rw [pointConfigurationCount_def, pointConfigurations_eq_empty_of_lt hint hind hgood hA,
     finsum_mem_empty]
 
-/-- **A point configuration through `d(A) / 2` points is a good cycle.** Under the hypotheses of
-`TauCeti.two_mul_card_le_of_mem_pointConfigurations`, if the number of points is half the virtual
-dimension of `A`, then the components of a point configuration in class `A`, with their
-multiplicities and point sets and with singularity number zero, satisfy `TauCeti.IsGoodCycle`.
-Its structure theorem then gives the assignment of the points to the components: each component
-`c` carries exactly `d(c) / 2` points and each point lies on exactly one component. -/
+/-- *A point configuration through $`d(A) / 2` points is a good cycle.* Under the hypotheses of
+{name}`TauCeti.two_mul_card_le_of_mem_pointConfigurations`, if the number of points is half the
+virtual dimension of {lean}`A`, then the components of a point configuration in class {lean}`A`,
+with their multiplicities and point sets and with singularity number zero, satisfy
+{name}`TauCeti.IsGoodCycle`. Its structure theorem then gives the assignment of the points to the
+components: each component $`c` carries exactly $`d(c) / 2` points and each point lies on exactly
+one component. -/
 theorem isGoodCycle_of_mem_pointConfigurations (hl : l ∈ pointConfigurations r cls pts s A)
     (hA : B A A - B κ A = 2 * Fintype.card P) :
     IsGoodCycle B κ A (fun c : l.support ↦ cls c) (fun c ↦ l c) 0 (fun c ↦ pts c) where

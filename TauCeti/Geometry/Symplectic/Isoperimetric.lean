@@ -14,54 +14,60 @@ import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.Complex.ReImTopology
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isoperimetric inequality in a symplectic vector space
 
-Let `V` be a finite-dimensional real inner product space carrying a symplectic form `ω` and an
-almost complex structure `J` whose metric `ω(·, J ·)` is the inner product of `V`, as for the
-standard triple `(ω₀, J₀, ⟪·, ·⟫)` on `ℝ²ⁿ`. The symplectic area enclosed by a loop
-`γ : [a, b] → V` is `a(γ) = ½ ∫ ω(γ, γ')`: it is `∫ γ^*λ` for the primitive
-`λ_x(v) = ½ ω(x, v)` of `ω`, hence the symplectic area of any disc bounding `γ`. The
-**isoperimetric inequality** bounds it by the energy of the loop,
+Let $`V` be a finite-dimensional real inner product space carrying a symplectic form $`\omega` and
+an almost complex structure $`J` whose metric $`\omega(\cdot, J \cdot)` is the inner product of
+$`V`, as for the standard triple $`(\omega_0, J_0, \langle \cdot, \cdot \rangle)` on
+$`\mathbb{R}^{2n}`. The symplectic area enclosed by a loop $`\gamma : [a, b] \to V` is
+$`a(\gamma) = \frac{1}{2} \int \omega(\gamma, \gamma')`: it is $`\int \gamma^*\lambda` for the
+primitive $`\lambda_x(v) = \frac{1}{2} \omega(x, v)` of $`\omega`, hence the symplectic area of any
+disc bounding $`\gamma`. The *isoperimetric inequality* bounds it by the energy of the loop,
 
-`|∫ x in a..b, ω (γ x) (γ' x)| ≤ (b - a) / (2π) * ∫ x in a..b, ‖γ' x‖ ^ 2`
-(`TauCeti.SymplecticForm.abs_integral_apply_le`),
+$`\left|\int_a^b \omega(\gamma(x), \gamma'(x))\,dx\right| \le \frac{b - a}{2\pi} \int_a^b \|\gamma'(x)\|^2\,dx`
+({forward}`TauCeti.SymplecticForm.abs_integral_apply_le`),
 
-that is `|a(γ)| ≤ (b - a) / (4π) * ∫ ‖γ'‖²`. For a loop on `[0, 1]` traversed at constant speed
-the right side is `ℓ(γ)² / (4π)`, where `ℓ(γ)` is the length; the constant is attained by round
-circles in a complex line. This is the estimate behind removal of singularities for holomorphic
-curves: the energy of a holomorphic curve `u` on a disc is the symplectic area enclosed by the
-boundary loop `θ ↦ u(r e^{iθ})`, so it is bounded by the energy of that loop.
+that is $`|a(\gamma)| \le \frac{b - a}{4\pi} \int \|\gamma'\|^2`. For a loop on $`[0, 1]` traversed
+at constant speed the right side is $`\mathcal{l}(\gamma)^2 / (4\pi)`, where $`\mathcal{l}(\gamma)`
+is the length; the constant is attained by round circles in a complex line. This is the estimate
+behind removal of singularities for holomorphic curves: the energy of a holomorphic curve $`u` on a
+disc is the symplectic area enclosed by the boundary loop $`\theta \mapsto u(r e^{i\theta})`, so it
+is bounded by the energy of that loop.
 
 The inequality comes from Wirtinger's inequality
-(`ContinuousLinearMap.norm_integral_apply_apply_le`) and the Cauchy--Schwarz bound
-`|ω(v, w)| ≤ ‖v‖ ‖w‖` of a compatible triple (`TauCeti.SymplecticForm.abs_apply_le_norm_mul_norm`,
-in `CompatibleMetric.lean`).
+({name}`ContinuousLinearMap.norm_integral_apply_apply_le`) and the Cauchy--Schwarz bound
+$`|\omega(v, w)| \le \|v\| \|w\|` of a compatible triple
+({name}`TauCeti.SymplecticForm.abs_apply_le_norm_mul_norm`, in
+{module}`TauCeti.Geometry.Symplectic.CompatibleMetric`).
 
-An arc whose endpoints lie in a subspace `L` on which `ω` vanishes satisfies the same inequality
-with `(b - a) / π` in place of `(b - a) / (2π)`
-(`TauCeti.SymplecticForm.abs_integral_apply_le_of_mem`): the action `∫ γ^*λ` of the arc is the
-symplectic area of a surface bounded by the arc and a path in `L`. Applied to the boundary
-half-circles of a half-annulus whose diameter is mapped into `L`, it bounds the symplectic area of
-the half-annulus by the energies of the half-circles; this is the estimate behind removal of
+An arc whose endpoints lie in a subspace $`L` on which $`\omega` vanishes satisfies the same
+inequality with $`(b - a) / \pi` in place of $`(b - a) / (2\pi)`
+({forward}`TauCeti.SymplecticForm.abs_integral_apply_le_of_mem`): the action $`\int \gamma^*\lambda`
+of the arc is the symplectic area of a surface bounded by the arc and a path in $`L`. Applied to the
+boundary half-circles of a half-annulus whose diameter is mapped into $`L`, it bounds the symplectic
+area of the half-annulus by the energies of the half-circles; this is the estimate behind removal of
 boundary punctures of holomorphic curves with Lagrangian boundary conditions.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.abs_integral_apply_le`: the isoperimetric inequality.
-* `TauCeti.SymplecticForm.abs_integral_fderiv_apply_annulus_le`: the area of an annulus is
+* {forward}`TauCeti.SymplecticForm.abs_integral_apply_le`: the isoperimetric inequality.
+* {forward}`TauCeti.SymplecticForm.abs_integral_fderiv_apply_annulus_le`: the area of an annulus is
   bounded by half the sum of the energies of its two boundary loops.
-* `TauCeti.SymplecticForm.abs_integral_apply_le_of_mem`: the isoperimetric inequality for arcs
-  with endpoints in an isotropic subspace.
-* `TauCeti.SymplecticForm.abs_integral_fderivWithin_apply_upperHalfAnnulus_le`: the area of an
-  upper half-annulus with isotropic diameter is bounded by half the sum of the energies of its two
-  boundary half-circles.
+* {forward}`TauCeti.SymplecticForm.abs_integral_apply_le_of_mem`: the isoperimetric inequality for
+  arcs with endpoints in an isotropic subspace.
+* {forward}`TauCeti.SymplecticForm.abs_integral_fderivWithin_apply_upperHalfAnnulus_le`: the area of
+  an upper half-annulus with isotropic diameter is bounded by half the sum of the energies of its
+  two boundary half-circles.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Sections 4.4 and 4.5.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Sections 4.4 and 4.5.
 -/
 
 public section
@@ -76,9 +82,10 @@ namespace SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {a b : ℝ}
 
-/-- When the inner product of `V` is the metric `ω(·, J ·)`, the continuous bilinear map of `ω`
-has operator norm at most one, so a bound `‖∫ B (f x) (f' x)‖ ≤ ‖B‖ * C` for it gives
-`|∫ ω (f x) (f' x)| ≤ C`. -/
+/-- When the inner product of {lean}`V` is the metric $`\omega(\cdot, J \cdot)`, the continuous
+bilinear map of {lean}`ω` has operator norm at most one, so a bound
+$`\left\|\int B(f(x), f'(x))\right\| \le \|B\| C` for it gives
+{lean}`|∫ x in a..b, ω (f x) (f' x)| ≤ C`. -/
 private theorem abs_integral_apply_le_of_norm_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     {f f' : ℝ → V} {C : ℝ} (hC : 0 ≤ C)
     (h : ‖∫ x in a..b, ω.toBilinForm.toContinuousBilinearMap (f x) (f' x)‖ ≤
@@ -87,9 +94,10 @@ private theorem abs_integral_apply_le_of_norm_le (hg : ∀ v w, ω v (J w) = ⟪
   simp only [LinearMap.toContinuousBilinearMap_apply, Real.norm_eq_abs] at h
   exact h.trans (mul_le_of_le_one_left hC (norm_toContinuousBilinearMap_le_one hg))
 
-/-- **The isoperimetric inequality.** If the inner product of `V` is the metric `ω(·, J ·)`, then
-for a loop `γ` on `[a, b]` with square-integrable derivative, twice the symplectic area
-`∫ ω(γ, γ')` it encloses is bounded by `(b - a) / (2π)` times its energy `∫ ‖γ'‖²`. -/
+/-- *The isoperimetric inequality.* If the inner product of {lean}`V` is the metric
+$`\omega(\cdot, J \cdot)`, then for a loop {lean}`γ` on $`[a, b]` with square-integrable derivative,
+twice the symplectic area $`\int \omega(\gamma, \gamma')` it encloses is bounded by
+$`(b - a) / (2\pi)` times its energy $`\int \|\gamma'\|^2`. -/
 theorem abs_integral_apply_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hab : a < b) {γ γ' : ℝ → V}
     (hγ : ∀ x ∈ [[a, b]], HasDerivAt γ (γ' x) x) (hγab : γ a = γ b)
     (hγ' : MemLp γ' 2 (volume.restrict (Ioc a b))) :
@@ -101,8 +109,8 @@ theorem abs_integral_apply_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hab : a <
   simpa only [mul_assoc] using
     ω.toBilinForm.toContinuousBilinearMap.norm_integral_apply_apply_le hab hγ hγab hγ'
 
-/-- The absolute symplectic area of a `C²` map on an annulus is at most half the sum of the
-energies of its boundary loops parametrized on `[-π, π]`. The map need not extend over the
+/-- The absolute symplectic area of a $`C^2` map on an annulus is at most half the sum of the
+energies of its boundary loops parametrized on $`[-\pi, \pi]`. The map need not extend over the
 inner disc, and no holomorphicity assumption is imposed. -/
 theorem abs_integral_fderiv_apply_annulus_le {u : ℂ → V} (z₀ : ℂ)
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (ha : 0 ≤ a) (hab : a ≤ b)
@@ -129,10 +137,11 @@ theorem abs_integral_fderiv_apply_annulus_le {u : ℂ → V} (z₀ : ℂ)
   exact (abs_sub _ _).trans (add_le_add (hloop b ⟨hab, le_rfl⟩)
     (hloop a ⟨le_rfl, hab⟩))
 
-/-- **The isoperimetric inequality for arcs with isotropic boundary.** If the inner product of `V`
-is the metric `ω(·, J ·)`, then for an arc `γ` on `[a, b]` with square-integrable derivative and
-both endpoints in a subspace `L` on which `ω` vanishes, `|∫ ω(γ, γ')|` is bounded by
-`(b - a) / π` times the energy `∫ ‖γ'‖²` of the arc. -/
+/-- *The isoperimetric inequality for arcs with isotropic boundary.* If the inner product of
+{lean}`V` is the metric $`\omega(\cdot, J \cdot)`, then for an arc {lean}`γ` on $`[a, b]` with
+square-integrable derivative and both endpoints in a subspace {lean}`L` on which {lean}`ω` vanishes,
+$`\left|\int \omega(\gamma, \gamma')\right|` is bounded by $`(b - a) / \pi` times the energy
+$`\int \|\gamma'\|^2` of the arc. -/
 theorem abs_integral_apply_le_of_mem (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hab : a < b)
     {L : Submodule ℝ V} (hL : ∀ v ∈ L, ∀ w ∈ L, ω v w = 0) {γ γ' : ℝ → V}
     (hγc : ContinuousOn γ (Icc a b)) (hγ : ∀ x ∈ Ioo a b, HasDerivAt γ (γ' x) x)
@@ -146,9 +155,11 @@ theorem abs_integral_apply_le_of_mem (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (ha
     ω.toBilinForm.toContinuousBilinearMap.norm_integral_apply_apply_le_of_mem
       (fun v hv w hw ↦ by simpa using hL v hv w hw) hab hγc hγ hγ' ha hb
 
-/-- The action of a boundary half-circle `θ ↦ u (z₀ + r e^{iθ})`, `0 ≤ θ ≤ π`, of a map that is
-`C²` up to the line `z.im = z₀.im` and sends it into a subspace `L` on which `ω` vanishes,
-is bounded by the energy of the half-circle: the half-circle is an arc with endpoints in `L`. -/
+/-- The action of a boundary half-circle $`\theta \mapsto u(z_0 + r e^{i\theta})`,
+$`0 \le \theta \le \pi`, of a map that is $`C^2` up to the line
+$`\operatorname{Im} z = \operatorname{Im} z_0` and sends it into a subspace {lean}`L` on which
+{lean}`ω` vanishes, is bounded by the energy of the half-circle: the half-circle is an arc with
+endpoints in {lean}`L`. -/
 private theorem abs_integral_apply_fderivWithin_circleMap_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     {u : ℂ → V} {z₀ : ℂ} {O : Set ℂ} (hO : IsOpen O) {r : ℝ} (hr : 0 ≤ r)
     (hrO : ∀ θ ∈ Icc 0 π, circleMap z₀ r θ ∈ O)
@@ -193,12 +204,12 @@ private theorem abs_integral_apply_fderivWithin_circleMap_le (hg : ∀ v w, ω v
     (hend π ⟨Real.pi_pos.le, le_rfl⟩ Real.sin_pi)
   rwa [sub_zero, div_self Real.pi_ne_zero, one_mul] at h
 
-/-- The absolute symplectic area of a map `u` on the closed upper half `S` of the annulus of radii
-`0 ≤ a ≤ b` about `z₀` is at most half the sum of the energies of its two boundary half-circles
-parametrized on `[0, π]`, if `u` is `C²` on `{z | z₀.im ≤ z.im} ∩ O` for an open set `O`
-containing `S`, with derivatives taken within the closed half-plane, and maps the points of `O` on
-the line `z.im = z₀.im` into a subspace `L` on which `ω` vanishes. No holomorphicity
-assumption is imposed. -/
+/-- The absolute symplectic area of a map {lean}`u` on the closed upper half $`S` of the annulus of
+radii $`0 \le a \le b` about {lean}`z₀` is at most half the sum of the energies of its two boundary
+half-circles parametrized on $`[0, \pi]`, if {lean}`u` is $`C^2` on {lean}`{z | z₀.im ≤ z.im} ∩ O`
+for an open set {lean}`O` containing $`S`, with derivatives taken within the closed half-plane, and
+maps the points of {lean}`O` on the line $`\operatorname{Im} z = \operatorname{Im} z_0` into a
+subspace {lean}`L` on which {lean}`ω` vanishes. No holomorphicity assumption is imposed. -/
 theorem abs_integral_fderivWithin_apply_upperHalfAnnulus_le (hg : ∀ v w, ω v (J w) = ⟪v, w⟫)
     {u : ℂ → V} (z₀ : ℂ) {O : Set ℂ} (hO : IsOpen O) (ha : 0 ≤ a) (hab : a ≤ b)
     (hSO : {z : ℂ | z₀.im ≤ z.im ∧ a ≤ ‖z - z₀‖ ∧ ‖z - z₀‖ ≤ b} ⊆ O)

@@ -7,74 +7,82 @@ module
 
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Complex
 public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.SkewCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant sign of the orbit-torus operators twisted along the circle factor
 
-Let `γ` be a closed orbit of the suspension flow of a surface diffeomorphism and `C = S¹ × γ` its
-orbit torus in `S¹ × Y_φ`. In a unitary trivialization of the normal bundle, the normal operator of
-`C` is `D = ∂s + A`, `A ζ = J₀ (ζ' - S ζ)`, for a loop `S` which is infinitesimally symplectic for
-`Im ⟪·, ·⟫`. In Taubes's weighted count, each of the four real sign characters of the torus
-twists `D`, and the twisted operator contributes the sign of its determinant line: the
-orientation obtained by transporting the complex orientation of a complex-linear reference
-operator, such as `∂s + J₀ ∂t`, along a path of Fredholm operators to `D`, compared with a
-reference orientation of the determinant line of `D`. For the characters twisted along the circle
-factor, `D` acts on maps antiperiodic in `s` and is invertible along the whole path
-`τ ↦ ∂s + J₀ (∂t - τ S)` (`TauCeti.isInvertible_torusModeOperator_antiperiodic`), so its
-determinant line is canonically trivialized by invertibility and the sign is read against that
-trivialization.
+Let $`\gamma` be a closed orbit of the suspension flow of a surface diffeomorphism and
+$`C = S^1 \times \gamma` its orbit torus in $`S^1 \times Y_{\varphi}`. In a unitary trivialization
+of the normal bundle, the normal operator of $`C` is $`D = \partial s + A`,
+$`A \zeta = J_0 (\zeta' - S \zeta)`, for a loop $`S` which is infinitesimally symplectic for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`. In Taubes's weighted count, each of the four real
+sign characters of the torus twists $`D`, and the twisted operator contributes the sign of its
+determinant line: the orientation obtained by transporting the complex orientation of a
+complex-linear reference operator, such as $`\partial s + J_0 \partial t`, along a path of Fredholm
+operators to $`D`, compared with a reference orientation of the determinant line of $`D`. For the
+characters twisted along the circle factor, $`D` acts on maps antiperiodic in $`s` and is invertible
+along the whole path $`\tau \mapsto \partial s + J_0 (\partial t - \tau S)`
+({name}`TauCeti.isInvertible_torusModeOperator_antiperiodic`), so its determinant line is
+canonically trivialized by invertibility and the sign is read against that trivialization.
 
 This file proves that the sign is positive for the character twisted along the circle factor and
-untwisted along `γ`, the operator `TauCeti.torusModeOperator` with the antiperiodic frequencies
-`ωₖ = (2k + 1)π/ℓ`. More generally, let the frequencies satisfy `ω₀ ≤ |ωₖ|` for some `ω₀ > 0`.
-Along any path `M` of infinitesimally symplectic loops starting at a loop whose operator is
-complex linear, every operator `∂s + J₀ (∂t - M τ)` is invertible, so transporting a complex
-positive element of the determinant line of the reference operator gives the orientation of the
-endpoint given by invertibility
-(`TauCeti.detLineOrientationTransport_rayOfNeZero_torusModeOperator`). This is the general
-statement
-`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine`
-for these operators. For the zero loop the reference operator is `∂s + J₀ ∂t`, which is complex
-linear (`TauCeti.torusModeOperator_zero_apply_smul`), and for every infinitesimally symplectic
-loop `S` the straight path `τ ↦ τ • S` is such a path.
+untwisted along $`\gamma`, the operator {name}`TauCeti.torusModeOperator` with the antiperiodic
+frequencies $`\omega_k = (2k + 1)\pi/\mathcal{l}`. More generally, let the frequencies satisfy
+$`\omega_0 \le |\omega_k|` for some $`\omega_0 > 0`. Along any path $`M` of infinitesimally
+symplectic loops starting at a loop whose operator is complex linear, every operator
+$`\partial s + J_0 (\partial t - M(\tau))` is invertible, so transporting a complex positive element
+of the determinant line of the reference operator gives the orientation of the endpoint given by
+invertibility ({forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_torusModeOperator`). This
+is the general statement
+{name}`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine`
+for these operators. For the zero loop the reference operator is $`\partial s + J_0 \partial t`,
+which is complex linear ({name}`TauCeti.torusModeOperator_zero_apply_smul`), and for every
+infinitesimally symplectic loop $`S` the straight path $`\tau \mapsto \tau \cdot S` is such a path.
 
-**Skew covers.** The same holds on every finite cover of the orbit torus, the skew covers
-included. A cover has a lattice spanned by `(ℓ, 0)` and `(σ, T)`, and a map on it twisted by a sign
-character that is `-1` on `(ℓ, 0)` is antiperiodic of antiperiod `ℓ` in `s`, with the frequencies
-`ωₖ = (2k + 1)π/ℓ`, and invariant, up to the sign of the character on `(σ, T)`, under the
-translation by `(σ, T)`. On the maps invariant under a translation (`TauCeti.skewTorusModeSobolev`),
-the orbit-torus operator is invertible wherever it is on all the maps with the same frequencies
-(`TauCeti.isInvertible_skewTorusModeOperator`), so along a path of such operators the complex
+*Skew covers.* The same holds on every finite cover of the orbit torus, the skew covers included. A
+cover has a lattice spanned by $`(\mathcal{l}, 0)` and $`(\sigma, T)`, and a map on it twisted by a
+sign character that is $`-1` on $`(\mathcal{l}, 0)` is antiperiodic of antiperiod $`\mathcal{l}` in
+$`s`, with the frequencies $`\omega_k = (2k + 1)\pi/\mathcal{l}`, and invariant, up to the sign of
+the character on $`(\sigma, T)`, under the translation by $`(\sigma, T)`. On the maps invariant
+under a translation ({name}`TauCeti.skewTorusModeSobolev`), the orbit-torus operator is invertible
+wherever it is on all the maps with the same frequencies
+({name}`TauCeti.isInvertible_skewTorusModeOperator`), so along a path of such operators the complex
 orientation is again transported to the orientation of invertibility
-(`TauCeti.detLineOrientationTransport_rayOfNeZero_skewTorusModeOperator`). For the antiperiodic
-frequencies and the loops read with period `q T` this is the statement on the skew covers,
-`TauCeti.detLineOrientationTransport_rayOfNeZero_skewTorusModeOperator_antiperiodic_coverPullback`;
-the sign `-1` on `(σ, T)` is absorbed by passing to the loops
-`TauCeti.CircleSobolev.antiperiodicGaugeLoop T (M τ)`, as in
-`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.SkewCover`. The character twisted along both
-factors of the orbit torus itself is the case `q = 2`, `σ = ℓ`: then `cos (ωₖ ℓ) = -1` and
-`sin (ωₖ ℓ) = 0`, so the invariant maps are those whose modes are antiperiodic of antiperiod `T`
-in `t` on the double cover of `γ` (`TauCeti.mem_skewTorusModeSobolev_iff`). Thus both characters
-nontrivial along the circle factor contribute a positive sign.
+({forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_skewTorusModeOperator`). For the
+antiperiodic frequencies and the loops read with period $`q T` this is the statement on the skew
+covers,
+{forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_skewTorusModeOperator_antiperiodic_coverPullback`;
+the sign $`-1` on $`(\sigma, T)` is absorbed by passing to the loops
+$`\operatorname{antiperiodicGaugeLoop}(T, M(\tau))`, as in
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.SkewCover`. The character twisted along
+both factors of the orbit torus itself is the case $`q = 2`, $`\sigma = \mathcal{l}`: then
+$`\cos(\omega_k(\mathcal{l})) = -1` and $`\sin(\omega_k(\mathcal{l})) = 0`, so the invariant maps
+are those whose modes are antiperiodic of antiperiod $`T` in $`t` on the double cover of $`\gamma`
+({name}`TauCeti.mem_skewTorusModeSobolev_iff`). Thus both characters nontrivial along the circle
+factor contribute a positive sign.
 
 ## Main results
 
-* `TauCeti.detLineOrientationTransport_rayOfNeZero_torusModeOperator`: transport of the complex
-  orientation along a path of orbit-torus operators with gapped frequencies gives the orientation
-  of invertibility.
-* `TauCeti.detLineOrientationTransport_rayOfNeZero_torusModeOperator_antiperiodic`: the case of
-  maps antiperiodic in `s`, the character twisted along the circle factor and untwisted along `γ`.
-* `TauCeti.detLineOrientationTransport_rayOfNeZero_skewTorusModeOperator`: the same transport on
-  maps invariant under a translation.
-* `detLineOrientationTransport_rayOfNeZero_skewTorusModeOperator_antiperiodic_coverPullback`: the
-  characters nontrivial on `(ℓ, 0)` on a skew cover.
+* {forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_torusModeOperator`: transport of the
+  complex orientation along a path of orbit-torus operators with gapped frequencies gives the
+  orientation of invertibility.
+* {forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_torusModeOperator_antiperiodic`: the
+  case of maps antiperiodic in $`s`, the character twisted along the circle factor and untwisted
+  along $`\gamma`.
+* {forward}`TauCeti.detLineOrientationTransport_rayOfNeZero_skewTorusModeOperator`: the same
+  transport on maps invariant under a translation.
+* {forward (full := TauCeti.detLineOrientationTransport_rayOfNeZero_skewTorusModeOperator_antiperiodic_coverPullback)}`detLineOrientationTransport_rayOfNeZero_skewTorusModeOperator_antiperiodic_coverPullback`:
+  the characters nontrivial on $`(\mathcal{l}, 0)` on a skew cover.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (orientations of determinant lines by
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (orientations of determinant lines by
   transport from complex-linear operators).
 -/
 
@@ -99,14 +107,15 @@ variable (T : ℝ) [hT : Fact (0 < T)] {F : Type*} [NormedAddCommGroup F] [Inner
 local instance instCompleteSpaceAntiperiodicOrientation : CompleteSpace F :=
   FiniteDimensional.completeSpace ℂ F
 
-/-- **Transport of the complex orientation along orbit-torus operators.** Let the frequencies
-satisfy `ω₀ ≤ |ωₖ|` for some `ω₀ > 0`, and let `M` be a path of infinitesimally symplectic loops,
-continuous between `a` and `b` in the uniform norm, such that the orbit-torus operator
-`∂s + J₀ (∂t - M a)` on maps with the frequencies `ω` along `s` is complex linear, the real map
-underlying `f`, as for the zero loop. Transporting the complex orientation of
-`∂s + J₀ (∂t - M a)`, that of any complex positive element `z` of its determinant line, along the
-operators `∂s + J₀ (∂t - M τ)` gives the orientation of the determinant line of
-`∂s + J₀ (∂t - M b)` given by its invertibility. -/
+/-- *Transport of the complex orientation along orbit-torus operators.* Let the frequencies satisfy
+$`\omega_0 \le |\omega_k|` for some $`\omega_0 > 0`, and let {lean}`M` be a path of infinitesimally
+symplectic loops, continuous between {lean}`a` and {lean}`b` in the uniform norm, such that the
+orbit-torus operator $`\partial s + J_0 (\partial t - M(a))` on maps with the frequencies {lean}`ω`
+along $`s` is complex linear, the real map underlying {lean}`f`, as for the zero loop. Transporting
+the complex orientation of $`\partial s + J_0 (\partial t - M(a))`, that of any complex positive
+element {lean}`z` of its determinant line, along the operators
+$`\partial s + J_0 (\partial t - M(\tau))` gives the orientation of the determinant line of
+$`\partial s + J_0 (\partial t - M(b))` given by its invertibility. -/
 theorem detLineOrientationTransport_rayOfNeZero_torusModeOperator {ω : ℕ → ℝ} {ω₀ : ℝ}
     (hω₀ : 0 < ω₀) (hω : ∀ k, ω₀ ≤ |ω k|) {M : ℝ → C(AddCircle T, F →L[ℝ] F)} {a b : ℝ}
     (hM : ContinuousOn M (uIcc a b))
@@ -124,10 +133,10 @@ theorem detLineOrientationTransport_rayOfNeZero_torusModeOperator {ω : ℕ → 
   detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine _
     (fun τ hτ ↦ isInvertible_torusModeOperator T hω₀ hω (M τ) (hMs τ hτ)) hf hz
 
-/-- **The orbit-torus operator twisted along the circle factor has positive determinant sign.**
-This is `TauCeti.detLineOrientationTransport_rayOfNeZero_torusModeOperator` for the maps
-antiperiodic of antiperiod `ℓ` in `s`, whose frequencies `ωₖ = (2k + 1)π/ℓ` satisfy
-`π/|ℓ| ≤ |ωₖ|`. -/
+/-- *The orbit-torus operator twisted along the circle factor has positive determinant sign.* This
+is {name}`TauCeti.detLineOrientationTransport_rayOfNeZero_torusModeOperator` for the maps
+antiperiodic of antiperiod {lean}`ℓ` in $`s`, whose frequencies
+$`\omega_k = (2k + 1)\pi/\mathcal{l}` satisfy $`\pi/|\mathcal{l}| \le |\omega_k|`. -/
 theorem detLineOrientationTransport_rayOfNeZero_torusModeOperator_antiperiodic {ℓ : ℝ}
     (hℓ : ℓ ≠ 0) {M : ℝ → C(AddCircle T, F →L[ℝ] F)} {a b : ℝ} (hM : ContinuousOn M (uIcc a b))
     (hMs : ∀ τ ∈ uIcc a b, ∀ t v w, (inner ℂ (M τ t v) w).im + (inner ℂ v (M τ t w)).im = 0)
@@ -154,17 +163,19 @@ theorem detLineOrientationTransport_rayOfNeZero_torusModeOperator_antiperiodic {
 
 /-! ### The operators twisted along the circle factor on the skew covers -/
 
-/-- **Transport of the complex orientation on maps invariant under a translation.** Let `M` be a
-path of loops invariant under the rotation by `θ`, continuous between `a` and `b` in the uniform
-norm, such that every orbit-torus operator `∂s + J₀ (∂t - M τ)` on the maps with the frequencies
-`ω` along `s` is invertible, as for infinitesimally symplectic loops and frequencies bounded away
-from zero (`TauCeti.isInvertible_torusModeOperator`), and such that the operator
-`∂s + J₀ (∂t - M a)` on those maps invariant under the translation by `(σ, θ)`
-(`TauCeti.skewTorusModeOperator`) is complex linear, the real map underlying `f`. The operators on
-the invariant maps are then invertible too (`TauCeti.isInvertible_skewTorusModeOperator`), so
-transporting the complex orientation of `∂s + J₀ (∂t - M a)`, that of any complex positive element
-`z` of its determinant line, along them gives the orientation of the determinant line of
-`∂s + J₀ (∂t - M b)` given by its invertibility. -/
+/-- *Transport of the complex orientation on maps invariant under a translation.* Let {lean}`M` be a
+path of loops invariant under the rotation by {lean}`θ`, continuous between {lean}`a` and {lean}`b`
+in the uniform norm, such that every orbit-torus operator $`\partial s + J_0 (\partial t - M(\tau))`
+on the maps with the frequencies {lean}`ω` along $`s` is invertible, as for infinitesimally
+symplectic loops and frequencies bounded away from zero
+({name}`TauCeti.isInvertible_torusModeOperator`), and such that the operator
+$`\partial s + J_0 (\partial t - M(a))` on those maps invariant under the translation by
+$`(\sigma, \theta)` ({name}`TauCeti.skewTorusModeOperator`) is complex linear, the real map
+underlying {lean}`f`. The operators on the invariant maps are then invertible too
+({name}`TauCeti.isInvertible_skewTorusModeOperator`), so transporting the complex orientation of
+$`\partial s + J_0 (\partial t - M(a))`, that of any complex positive element {lean}`z` of its
+determinant line, along them gives the orientation of the determinant line of
+$`\partial s + J_0 (\partial t - M(b))` given by its invertibility. -/
 theorem detLineOrientationTransport_rayOfNeZero_skewTorusModeOperator {ω : ℕ → ℝ} (σ : ℝ)
     {θ : AddCircle T} {M : ℝ → C(AddCircle T, F →L[ℝ] F)} {a b : ℝ}
     (hM : ContinuousOn M (uIcc a b)) (hM' : ∀ τ t, M τ (t + θ) = M τ t)
@@ -183,25 +194,28 @@ theorem detLineOrientationTransport_rayOfNeZero_skewTorusModeOperator {ω : ℕ 
   detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine _
     (fun τ hτ ↦ isInvertible_skewTorusModeOperator T σ (hM' τ) (hinv τ hτ)) hf hz
 
-/-- **On the skew covers, the orbit-torus operators twisted along the circle factor have positive
-determinant sign.** Let `M` be a path of infinitesimally symplectic loops of period `T`, continuous
-between `a` and `b` in the uniform norm, and read the loops with period `q T`
-(`AddCircle.coverPullback`). Consider the operators `∂s + J₀ (∂t - M τ)` on the maps antiperiodic of
-antiperiod `ℓ` in `s`, whose frequencies are `ωₖ = (2k + 1)π/ℓ`, invariant under the translation by
-`(σ, T)` (`TauCeti.skewTorusModeOperator`), and let the one at `a` be complex linear, the real map
-underlying `f`. Transporting the complex orientation of the operator at `a` along them gives the
-orientation of the determinant line of the operator at `b` given by its invertibility, whatever
-the shear `σ` and the integer `q`.
+/-- *On the skew covers, the orbit-torus operators twisted along the circle factor have positive
+determinant sign.* Let {lean}`M` be a path of infinitesimally symplectic loops of period {lean}`T`,
+continuous between {lean}`a` and {lean}`b` in the uniform norm, and read the loops with period
+$`q T` ({name}`AddCircle.coverPullback`). Consider the operators
+$`\partial s + J_0 (\partial t - M(\tau))` on the maps antiperiodic of antiperiod {lean}`ℓ` in $`s`,
+whose frequencies are $`\omega_k = (2k + 1)\pi/\mathcal{l}`, invariant under the translation by
+$`(\sigma, T)` ({name}`TauCeti.skewTorusModeOperator`), and let the one at {lean}`a` be complex
+linear, the real map underlying {lean}`f`. Transporting the complex orientation of the operator at
+{lean}`a` along them gives the orientation of the determinant line of the operator at {lean}`b`
+given by its invertibility, whatever the shear {lean}`σ` and the integer {lean}`q`.
 
-When `q σ ∈ 2 ℓ ℤ` these are all the maps `u` with `u (s + ℓ, t) = -u (s, t)` and
-`u (s + σ, t + T) = u (s, t)`, the maps on the cover with lattice spanned by `(ℓ, 0)` and `(σ, T)`
-twisted by its sign character that is `-1` on `(ℓ, 0)` and `1` on `(σ, T)`; every finite cover of
-an orbit torus with circle factor of length `ℓ₀` has such a lattice, with `q = 2 k` for
-`ℓ = k ℓ₀`. For the loops `TauCeti.CircleSobolev.antiperiodicGaugeLoop T (M τ)`, which are again
-infinitesimally symplectic (`TauCeti.CircleSobolev.im_inner_antiperiodicGaugeLoop_add_eq_zero`),
-these operators are, in the periodic gauge, those twisted by the sign character that is `-1` on
-both generators. So on every finite cover of an orbit torus both sign characters nontrivial on
-`(ℓ, 0)` contribute a positive sign. -/
+When $`q \sigma \in 2 \mathcal{l} \mathbb{Z}` these are all the maps $`u` with
+$`u (s + \mathcal{l}, t) = -u (s, t)` and $`u (s + \sigma, t + T) = u (s, t)`, the maps on the cover
+with lattice spanned by $`(\mathcal{l}, 0)` and $`(\sigma, T)` twisted by its sign character that is
+$`-1` on $`(\mathcal{l}, 0)` and $`1` on $`(\sigma, T)`; every finite cover of an orbit torus with
+circle factor of length $`\mathcal{l}_0` has such a lattice, with $`q = 2 k` for
+$`\mathcal{l} = k \mathcal{l}_0`. For the loops {name}`TauCeti.CircleSobolev.antiperiodicGaugeLoop`
+of $`T` and $`M(\tau)` (with T, M τ as in the text), which are again infinitesimally symplectic
+({name}`TauCeti.CircleSobolev.im_inner_antiperiodicGaugeLoop_add_eq_zero`), these operators are, in
+the periodic gauge, those twisted by the sign character that is $`-1` on both generators. So on
+every finite cover of an orbit torus both sign characters nontrivial on $`(\mathcal{l}, 0)`
+contribute a positive sign. -/
 theorem detLineOrientationTransport_rayOfNeZero_skewTorusModeOperator_antiperiodic_coverPullback
     (q : ℕ) [NeZero q] {ℓ : ℝ} (hℓ : ℓ ≠ 0) (σ : ℝ) {M : ℝ → C(AddCircle T, F →L[ℝ] F)}
     {a b : ℝ} (hM : ContinuousOn M (uIcc a b))

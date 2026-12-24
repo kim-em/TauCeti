@@ -14,46 +14,52 @@ import TauCeti.Analysis.Complex.ReImTopology
 import TauCeti.Analysis.RCLike.OperatorNorm
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Liouville
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-energy pseudoholomorphic half-planes with isotropic boundary, and no bubbling
 
-Let `(V, ω)` be a symplectic vector space whose inner product is a compatible metric
-`⟪v, w⟫ = ω(v, J₀ w)`, let `L ⊆ V` be a subspace on which `ω` vanishes, and let
-`J : V → (V →L[ℝ] V)` be uniformly tamed by `ω`, with taming constant `c > 0`, and uniformly
-bounded, `‖J(u)‖ ≤ M`, along the image of a curve `u` on the closed upper half-plane
-`{0 ≤ im z}` solving the Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu` and mapping the real axis into
-`L`. Derivatives are taken within the closed upper half-plane, and the energy is the
-real-direction energy `∫ ‖∂ₛu‖²`. About a point `x₀` of the real axis, the energy `E(r)` of the
-half-disc of radius `r` obeys the power law `E(r) ≤ E(b) (r / b)^α`, with exponent
-`α = 2c / (1 + M)²`, for `r ≤ b`
-(`TauCeti.SymplecticForm.integral_norm_fderivWithin_one_sq_inter_ball_le_rpow`), with no extension
-of `u` across `x₀` needed. This file draws the two consequences of this power law for Gromov
-compactness up to the boundary; they are the boundary counterparts of
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Liouville`.
+Let $`(V, \omega)` be a symplectic vector space whose inner product is a compatible metric
+$`\langle v, w \rangle = \omega(v, J_0 w)`, let $`L \subseteq V` be a subspace on which $`\omega`
+vanishes, and let $`J`, a map assigning to each point of $`V` a continuous $`\mathbb{R}`-linear map
+from $`V` to $`V`, be uniformly tamed by $`\omega`, with taming constant $`c > 0`, and uniformly
+bounded, $`\|J(u)\| \le M`, along the image of a curve $`u` on the closed upper half-plane
+$`\{0 \le \operatorname{im} z\}` solving the Cauchy--Riemann equation
+$`\partial_t u = J(u) \partial_s u` and mapping the real axis into $`L`. Derivatives are taken
+within the closed upper half-plane, and the energy is the real-direction energy
+$`\int \|\partial_s u\|^2`. About a point $`x_0` of the real axis, the energy $`E(r)` of the
+half-disc of radius $`r` obeys the power law $`E(r) \le E(b) (r / b)^{\alpha}`, with exponent
+$`\alpha = 2c / (1 + M)^2`, for $`r \le b`
+({name}`TauCeti.SymplecticForm.integral_norm_fderivWithin_one_sq_inter_ball_le_rpow`), with no
+extension of $`u` across $`x_0` needed. This file draws the two consequences of this power law for
+Gromov compactness up to the boundary; they are the boundary counterparts of
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Liouville`.
 
-* **Liouville theorem.** If `u` has finite energy on the closed upper half-plane punctured at a
-  point `x₀` of the real axis, then letting `b → ∞` in the power law gives `E(r) = 0` for every
-  `r`, so `du = 0` off `x₀` and `u` is constant there
-  (`TauCeti.SymplecticForm.apply_eq_apply_of_integrableOn`). Since the hypotheses are only
-  asked off `x₀`, this covers half-planes regular at every boundary point as well. The closed
-  half-plane punctured at the origin is the strip `ℝ × [0, π]` through `z ↦ e^z`, and a conformal
-  change of variables `φ` changes the energy by at most the factor `(1 + M)²`, since
-  `‖du(φ')‖ ≤ (1 + M) |φ'| ‖∂ₛu‖`, so finite energy is preserved. After this change of variables,
-  which is not carried out here, the theorem says that a finite-energy pseudoholomorphic strip
-  with both boundary lines in the same isotropic subspace is constant.
-* **No bubbling up to the boundary.** If `ω` tames `J` uniformly on a set `K` on which
-  `‖J‖ ≤ M`, the power law makes the energy of small half-discs about points of the real axis
-  uniformly small among curves with image in `K`, boundary in `L` and bounded energy, as the
+* *Liouville theorem.* If $`u` has finite energy on the closed upper half-plane punctured at a point
+  $`x_0` of the real axis, then letting $`b \to \infty` in the power law gives $`E(r) = 0` for every
+  $`r`, so $`du = 0` off $`x_0` and $`u` is constant there
+  ({forward}`TauCeti.SymplecticForm.apply_eq_apply_of_integrableOn`). Since the hypotheses are only
+  asked off $`x_0`, this covers half-planes regular at every boundary point as well. The closed
+  half-plane punctured at the origin is the strip $`\mathbb{R} \times [0, \pi]` through
+  $`z \mapsto e^z`, and a conformal change of variables $`\varphi` changes the energy by at most the
+  factor $`(1 + M)^2`, since $`\|du(\varphi')\| \le (1 + M) |\varphi'| \|\partial_s u\|`, so finite
+  energy is preserved. After this change of variables, which is not carried out here, the theorem
+  says that a finite-energy pseudoholomorphic strip with both boundary lines in the same isotropic
+  subspace is constant.
+* *No bubbling up to the boundary.* If $`\omega` tames $`J` uniformly on a set $`K` on which
+  $`\|J\| \le M`, the power law makes the energy of small half-discs about points of the real axis
+  uniformly small among curves with image in $`K`, boundary in $`L` and bounded energy, as the
   interior power law does for small discs:
-  `TauCeti.SymplecticForm.exists_pos_lt_forall_setIntegral_norm_fderivWithin_one_sq_inter_ball_lt`.
-  For a sequence of such curves on `{0 ≤ im z} ∩ U`, `U` open, no energy therefore concentrates
-  at any point, on the real axis or off it, and the compactness theorem
-  `TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq_off_finset`
+  {forward}`TauCeti.SymplecticForm.exists_pos_lt_forall_setIntegral_norm_fderivWithin_one_sq_inter_ball_lt`.
+  For a sequence of such curves on $`\{0 \le \operatorname{im} z\} \cap U`, $`U` open, no energy
+  therefore concentrates at any point, on the real axis or off it, and the compactness theorem
+  {name}`TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq_off_finset`
   holds with no bubbling points: a subsequence converges locally uniformly on all of
-  `{0 ≤ im z} ∩ U`, with derivatives bounded on its compact subsets and boundary values of the
-  limit in `L`
-  (`TauCeti.SymplecticForm.exists_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq`).
+  $`\{0 \le \operatorname{im} z\} \cap U`, with derivatives bounded on its compact subsets and
+  boundary values of the limit in $`L`
+  ({forward}`TauCeti.SymplecticForm.exists_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq`).
 
 A boundary bubble of a sequence of discs or strips with Lagrangian boundary conditions is a
 finite-energy pseudoholomorphic half-plane, with boundary on the Lagrangian, obtained by rescaling
@@ -64,19 +70,20 @@ point arises at all.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.fderivWithin_eq_zero_of_integrableOn`: a finite-energy pseudoholomorphic
-  half-plane with isotropic boundary, punctured at a boundary point, has vanishing derivative.
-* `TauCeti.SymplecticForm.apply_eq_apply_of_integrableOn`: such maps are constant off the
+* {forward}`TauCeti.SymplecticForm.fderivWithin_eq_zero_of_integrableOn`: a finite-energy
+  pseudoholomorphic half-plane with isotropic boundary, punctured at a boundary point, has vanishing
+  derivative.
+* {forward}`TauCeti.SymplecticForm.apply_eq_apply_of_integrableOn`: such maps are constant off the
   puncture.
-* `TauCeti.SymplecticForm.exists_pos_lt_forall_setIntegral_norm_fderivWithin_one_sq_inter_ball_lt`:
+* {forward}`TauCeti.SymplecticForm.exists_pos_lt_forall_setIntegral_norm_fderivWithin_one_sq_inter_ball_lt`:
   energy does not concentrate at points of the boundary.
-* `TauCeti.SymplecticForm.exists_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq`: Gromov
-  compactness up to an isotropic boundary without bubbling points.
+* {forward}`TauCeti.SymplecticForm.exists_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq`:
+  Gromov compactness up to an isotropic boundary without bubbling points.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.5 (energy decay at a boundary puncture) and
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.5 (energy decay at a boundary puncture) and
   Section 4.6 (the bubbling points of a sequence of curves, including those on the boundary).
 -/
 
@@ -93,11 +100,12 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 section Liouville
 
-/-- **Finite-energy half-planes have no energy on half-discs about the puncture.** If a
-finite-energy solution of `∂ₜu = J(u) ∂ₛu` on the closed upper half-plane punctured at a point
-`x₀` of the real axis, with boundary in an isotropic subspace, is uniformly tamed by `ω`, then its
-energy vanishes on every half-disc about `x₀`: letting the outer radius `b` tend to infinity in the
-power law `E(r) ≤ E(b) (r / b)^α` bounds `E(r)` by a multiple of `b^(-α) → 0`. -/
+/-- *Finite-energy half-planes have no energy on half-discs about the puncture.* If a finite-energy
+solution of $`\partial_t u = J(u) \partial_s u` on the closed upper half-plane punctured at a point
+{lean}`x₀` of the real axis, with boundary in an isotropic subspace, is uniformly tamed by
+{lean}`ω`, then its energy vanishes on every half-disc about {lean}`x₀`: letting the outer radius
+$`b` tend to infinity in the power law $`E(r) \le E(b) (r / b)^{\alpha}` bounds $`E(r)` by a
+multiple of $`b^{-\alpha} \to 0`. -/
 private theorem setIntegral_norm_fderivWithin_one_sq_inter_ball_eq_zero
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hx₀ : x₀.im = 0) (hc : 0 < c)
     (hu : ContDiffOn ℝ 2 u ({z | 0 ≤ z.im} \ {x₀}))
@@ -133,11 +141,12 @@ private theorem setIntegral_norm_fderivWithin_one_sq_inter_ball_eq_zero
   exact le_antisymm (Real.nonpos_of_forall_le_mul_div_rpow hr.le hα hbound)
     (setIntegral_nonneg (hHm.inter measurableSet_ball) fun _ _ ↦ sq_nonneg _)
 
-/-- **A finite-energy pseudoholomorphic half-plane with isotropic boundary has vanishing
-derivative.** Let `u` be a solution of `∂ₜu = J(u) ∂ₛu` on the closed upper half-plane punctured
-at a point `x₀` of the real axis, `C²` up to the real axis, mapping the real axis into a subspace
-`L` on which `ω` vanishes, uniformly tamed by `ω` with `‖J(u)‖ ≤ M`, and of finite energy. Then
-`du = 0` away from `x₀`. Derivatives are taken within the closed upper half-plane. -/
+/-- *A finite-energy pseudoholomorphic half-plane with isotropic boundary has vanishing derivative.*
+Let {lean}`u` be a solution of $`\partial_t u = J(u) \partial_s u` on the closed upper half-plane
+punctured at a point {lean}`x₀` of the real axis, $`C^2` up to the real axis, mapping the real axis
+into a subspace {lean}`L` on which {lean}`ω` vanishes, uniformly tamed by {lean}`ω` with
+$`\|J(u)\| \le M`, and of finite energy. Then $`du = 0` away from {lean}`x₀`. Derivatives are taken
+within the closed upper half-plane. -/
 theorem fderivWithin_eq_zero_of_integrableOn
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hx₀ : x₀.im = 0) (hc : 0 < c)
     (hu : ContDiffOn ℝ 2 u ({z | 0 ≤ z.im} \ {x₀}))
@@ -169,15 +178,16 @@ theorem fderivWithin_eq_zero_of_integrableOn
       continuousOn_const (subset_closure_interior_inter_setOf_im_nonneg hΩ) hzΩ
   exact (ContinuousLinearMap.eq_zero_iff_apply_one_eq_zero_of_apply_I_eq (hCR z hz)).2 h1
 
-/-- **Liouville theorem for finite-energy pseudoholomorphic half-planes with isotropic
-boundary.** A solution of `∂ₜu = J(u) ∂ₛu` on the closed upper half-plane punctured at a point
-`x₀` of the real axis, `C²` up to the real axis, mapping the real axis into a subspace `L` on which
-`ω` vanishes, uniformly tamed by `ω` with `‖J(u)‖ ≤ M`, and of finite energy, is constant off
-`x₀`. Derivatives are taken within the closed upper half-plane. The half-plane punctured at the
-origin is the strip `ℝ × [0, π]` through `z ↦ e^z`, and a conformal change of variables preserves
-finite energy, changing it by at most the factor `(1 + M)²`, so after that change of variables,
-which is not carried out here, this is the corresponding statement for finite-energy
-pseudoholomorphic strips with both boundary lines in `L`. -/
+/-- *Liouville theorem for finite-energy pseudoholomorphic half-planes with isotropic boundary.* A
+solution of $`\partial_t u = J(u) \partial_s u` on the closed upper half-plane punctured at a point
+{lean}`x₀` of the real axis, $`C^2` up to the real axis, mapping the real axis into a subspace
+{lean}`L` on which {lean}`ω` vanishes, uniformly tamed by {lean}`ω` with $`\|J(u)\| \le M`, and of
+finite energy, is constant off {lean}`x₀`. Derivatives are taken within the closed upper half-plane.
+The half-plane punctured at the origin is the strip $`\mathbb{R} \times [0, \pi]` through
+$`z \mapsto e^z`, and a conformal change of variables preserves finite energy, changing it by at
+most the factor $`(1 + M)^2`, so after that change of variables, which is not carried out here, this
+is the corresponding statement for finite-energy pseudoholomorphic strips with both boundary lines
+in {lean}`L`. -/
 theorem apply_eq_apply_of_integrableOn
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hx₀ : x₀.im = 0) (hc : 0 < c)
     (hu : ContDiffOn ℝ 2 u ({z | 0 ≤ z.im} \ {x₀}))
@@ -219,13 +229,14 @@ section NoBubbling
 
 variable {W K : Set V}
 
-/-- **No energy concentration at the boundary.** Let `ω` tame `J` with constant `c > 0` on a set
-`K` on which `‖J‖ ≤ M`, and let `L` be a subspace on which `ω` vanishes. For every radius `ρ > 0`,
-energy bound `E` and threshold `δ > 0` there is a radius `0 < r < ρ` such that every `C²` solution
-of `∂ₜu = J(u) ∂ₛu` on a half-disc `{0 ≤ im z} ∩ B_ρ(x₀)` about a point `x₀` of the real axis,
-mapping the real axis into `L` and the half-disc into `K`, with energy at most `E` on it, has energy
-less than `δ` on `{0 ≤ im z} ∩ B_r(x₀)`. Derivatives are taken within the closed upper
-half-plane. -/
+/-- *No energy concentration at the boundary.* Let {lean}`ω` tame {lean}`J` with constant $`c > 0`
+on a set {lean}`K` on which $`\|J\| \le M`, and let {lean}`L` be a subspace on which {lean}`ω`
+vanishes. For every radius $`\rho > 0`, energy bound {lean}`E` and threshold $`\delta > 0` there is
+a radius $`0 < r < \rho` such that every $`C^2` solution of $`\partial_t u = J(u) \partial_s u` on a
+half-disc $`\{0 \le \operatorname{im} z\} \cap B_\rho(x_0)` about a point $`x_0` of the real axis,
+mapping the real axis into {lean}`L` and the half-disc into {lean}`K`, with energy at most {lean}`E`
+on it, has energy less than {lean}`δ` on $`\{0 \le \operatorname{im} z\} \cap B_r(x_0)`. Derivatives
+are taken within the closed upper half-plane. -/
 theorem exists_pos_lt_forall_setIntegral_norm_fderivWithin_one_sq_inter_ball_lt
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hM : ∀ x ∈ K, ‖J x‖ ≤ M) (hc : 0 < c)
     (htame : ∀ x ∈ K, ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J x v)) (hLω : ∀ v ∈ L, ∀ w ∈ L, ω v w = 0)
@@ -258,9 +269,9 @@ theorem exists_pos_lt_forall_setIntegral_norm_fderivWithin_one_sq_inter_ball_lt
     (half_lt_self hρ)).trans (mul_le_mul_of_nonneg_right hball
       (Real.rpow_nonneg (by positivity) _))).trans_lt hrδ
 
-/-- The energy of curves on `{0 ≤ im z} ∩ U` does not concentrate at a point `z₀ ∈ U` of the real
-axis: the boundary power law on a half-disc about `z₀` inside `U` makes the energy of small discs
-about `z₀` uniformly small. -/
+/-- The energy of curves on $`\{0 \le \operatorname{im} z\} \cap U` does not concentrate at a point
+$`z_0 \in U` of the real axis: the boundary power law on a half-disc about {lean}`z₀` inside
+{lean}`U` makes the energy of small discs about {lean}`z₀` uniformly small. -/
 private theorem exists_pos_forall_setIntegral_ball_inter_lt_of_im_eq_zero
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hM : ∀ x ∈ K, ‖J x‖ ≤ M) (hc : 0 < c)
     (htame : ∀ x ∈ K, ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J x v)) (hLω : ∀ v ∈ L, ∀ w ∈ L, ω v w = 0)
@@ -291,10 +302,10 @@ private theorem exists_pos_forall_setIntegral_ball_inter_lt_of_im_eq_zero
     ((setIntegral_mono_set hint (Eventually.of_forall fun _ ↦ sq_nonneg _)
       (Eventually.of_forall hsub)).trans hE)
 
-/-- The energy of curves on `{0 ≤ im z} ∩ U` does not concentrate at a point `z₀ ∈ U` off the real
-axis: on a disc about `z₀` inside the open upper half-plane and `U`, derivatives within the closed
-upper half-plane are ordinary derivatives, and the interior power law makes the energy of small
-discs about `z₀` uniformly small. -/
+/-- The energy of curves on $`\{0 \le \operatorname{im} z\} \cap U` does not concentrate at a point
+$`z_0 \in U` off the real axis: on a disc about {lean}`z₀` inside the open upper half-plane and
+{lean}`U`, derivatives within the closed upper half-plane are ordinary derivatives, and the interior
+power law makes the energy of small discs about {lean}`z₀` uniformly small. -/
 private theorem exists_pos_forall_setIntegral_ball_inter_lt_of_pos_im
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hM : ∀ x ∈ K, ‖J x‖ ≤ M) (hc : 0 < c)
     (htame : ∀ x ∈ K, ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J x v))
@@ -338,17 +349,19 @@ private theorem exists_pos_forall_setIntegral_ball_inter_lt_of_pos_im
     exact (setIntegral_mono_set hint (Eventually.of_forall fun _ ↦ sq_nonneg _)
       (Eventually.of_forall hB)).trans hE
 
-/-- **Gromov compactness up to an isotropic boundary without bubbling.** Let `J` be `C²` on an
-open set `W` containing a compact set `K`, with `J(x)² = -1` on `K`, and let `ω` tame `J` on `K`
-with constant `c > 0`. Let `L` be a subspace on which `ω` vanishes and such that `J(p)` maps
-`L` into `Lᗮ` for every `p ∈ L ∩ W`. Every sequence of solutions of `∂ₜu = J(u) ∂ₛu` on
-`{0 ≤ im z} ∩ U`, `U ⊆ ℂ` open, `C³` up to the real axis, mapping the axis into `L` and
-`{0 ≤ im z} ∩ U` into `K`, with integrable energy density and energy `∫ ‖∂ₛu‖² ≤ E` there, has a
-subsequence converging locally uniformly on all of `{0 ≤ im z} ∩ U`, with derivatives bounded on
-every compact subset of `{0 ≤ im z} ∩ U`. The limit is continuous, takes values in `K`, and has
-its values on the real axis in `L`. Derivatives are taken within the closed upper half-plane. The
-set of bubbling points of
-`TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq_off_finset`
+/-- *Gromov compactness up to an isotropic boundary without bubbling.* Let {lean}`J` be $`C^2` on an
+open set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and let
+{lean}`ω` tame {lean}`J` on {lean}`K` with constant $`c > 0`. Let {lean}`L` be a subspace on which
+{lean}`ω` vanishes and such that $`J(p)` maps {lean}`L` into {lean}`Lᗮ` for every $`p \in L \cap W`.
+Every sequence of solutions of $`\partial_t u = J(u) \partial_s u` on
+$`\{0 \le \operatorname{im} z\} \cap U`, $`U \subseteq \mathbb{C}` open, $`C^3` up to the real axis,
+mapping the axis into {lean}`L` and $`\{0 \le \operatorname{im} z\} \cap U` into {lean}`K`, with
+integrable energy density and energy $`\int \|\partial_s u\|^2 \le E` there, has a subsequence
+converging locally uniformly on all of $`\{0 \le \operatorname{im} z\} \cap U`, with derivatives
+bounded on every compact subset of $`\{0 \le \operatorname{im} z\} \cap U`. The limit is continuous,
+takes values in {lean}`K`, and has its values on the real axis in {lean}`L`. Derivatives are taken
+within the closed upper half-plane. The set of bubbling points of
+{name}`TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq_off_finset`
 is empty. -/
 theorem exists_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W)

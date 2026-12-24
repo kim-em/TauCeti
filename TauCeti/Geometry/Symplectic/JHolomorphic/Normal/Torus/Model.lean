@@ -8,71 +8,79 @@ module
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.ClosedCurve
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.FlatLine
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal model structure on the normal line of a torus
 
-Let `C = ℂ / L` be an embedded square-zero pseudoholomorphic torus in an almost complex
-four-manifold, `L` a lattice. Its normal line has degree zero, hence is flat, and we write it as the
-flat line of a unitary character `ψ : L → S¹`: the orbit space `N` of `ℂ × ℂ` under
-`γ +ᵥ (z, w) = (z + γ, ψ γ w)` (`TauCeti.FlatLine ψ`). Over the cover
-`ℂ` of `C`, in the frame of the normal line given by the second coordinate, the real normal
-Cauchy–Riemann operator of `C` reads `D s = ∂bar s + ν s + μ conj s`, and the almost complex
-structure `J_N` of its linear normal model on `ℂ × ℂ` is (`TauCeti.normalModelStructure`,
-`TauCeti.smoothNormalModelStructure`)
+Let $`C = \mathbb{C} / L` be an embedded square-zero pseudoholomorphic torus in an almost complex
+four-manifold, $`L` a lattice. Its normal line has degree zero, hence is flat, and we write it as
+the flat line of a unitary character $`\psi : L \to S^1`: the orbit space $`N` of
+$`\mathbb{C} \times \mathbb{C}` under $`\gamma +_v (z, w) = (z + \gamma, \psi(\gamma) w)`
+({forward_lean}`TauCeti.FlatLine ψ`). Over the cover $`\mathbb{C}` of $`C`, in the frame of the
+normal line given by the second coordinate, the real normal Cauchy–Riemann operator of $`C` reads
+$`D s = \bar\partial s + \nu s + \mu \bar{s}`, and the almost complex structure $`J_N` of its linear
+normal model on $`\mathbb{C} \times \mathbb{C}` is ({name}`TauCeti.normalModelStructure`,
+{name}`TauCeti.smoothNormalModelStructure`)
 
-`J_N(z, w)(ξ, η) = (I ξ, I η + 2 I c conj ξ)`,  `c = ν(z) w + μ(z) conj w`.
+$`J_N(z, w)(\xi, \eta) = (i \xi, i \eta + 2 i c \bar{\xi})`,  $`c = \nu(z) w + \mu(z) \bar{w}`.
 
-The coefficients of an operator on sections of `N` are equivariant for the deck transformations:
-`ν (z + γ) = ν z` and `μ (z + γ) = ψ(γ)² μ z` for every `γ ∈ L`, since a section `s` of `N` reads
-`s (z + γ) = ψ γ s z` on the cover and `conj (ψ γ) = (ψ γ)⁻¹`. Under these conditions the
-differential `(ξ, η) ↦ (ξ, ψ γ η)` of each deck transformation commutes with `J_N`, so `J_N`
-descends to a smooth almost complex structure on the total space `N`
-(`TauCeti.FlatLine.smoothNormalModelStructure`), the unique one for which the orbit projection
-`ℂ × ℂ → N` is pseudoholomorphic (`TauCeti.FlatLine.eq_smoothNormalModelStructure_iff`). For
-`ν = μ = 0` it is the complex structure of the flat line
-(`TauCeti.FlatLine.smoothNormalModelStructure_zero`). In general it is not integrable, and `N`
-with `J_N` is the almost complex four-manifold in which Taubes's limits of Seiberg–Witten
-solutions concentrating along `C` live.
+The coefficients of an operator on sections of $`N` are equivariant for the deck transformations:
+$`\nu (z + \gamma) = \nu z` and $`\mu (z + \gamma) = \psi(\gamma)^2 \mu z` for every
+$`\gamma \in L`, since a section $`s` of $`N` reads $`s (z + \gamma) = \psi \gamma s z` on the cover
+and $`\overline{\psi(\gamma)} = \psi(\gamma)^{-1}`. Under these conditions the differential
+$`(\xi, \eta) \mapsto (\xi, \psi \gamma \eta)` of each deck transformation commutes with $`J_N`, so
+$`J_N` descends to a smooth almost complex structure on the total space $`N`
+({forward}`TauCeti.FlatLine.smoothNormalModelStructure`), the unique one for which the orbit
+projection $`\mathbb{C} \times \mathbb{C} \to N` is pseudoholomorphic
+({forward}`TauCeti.FlatLine.eq_smoothNormalModelStructure_iff`). For $`\nu = \mu = 0` it is the
+complex structure of the flat line ({forward}`TauCeti.FlatLine.smoothNormalModelStructure_zero`). In
+general it is not integrable, and $`N` with $`J_N` is the almost complex four-manifold in which
+Taubes's limits of Seiberg–Witten solutions concentrating along $`C` live.
 
-* **The projection to the torus is pseudoholomorphic**
-  (`TauCeti.FlatLine.isPseudoholomorphic_proj_smoothNormalModelStructure`), for the complex
-  structure of `ℂ / L`: on the cover it is the projection `(z, w) ↦ z`, which is
-  pseudoholomorphic for `J_N`, followed by the holomorphic quotient map `ℂ → ℂ / L`.
-* **No compact nonconstant vertical curves.** A closed connected `J_N`-curve in `N` lying over a
+* *The projection to the torus is pseudoholomorphic*
+  ({forward}`TauCeti.FlatLine.isPseudoholomorphic_proj_smoothNormalModelStructure`), for the complex
+  structure of $`\mathbb{C} / L`: on the cover it is the projection $`(z, w) \mapsto z`, which is
+  pseudoholomorphic for $`J_N`, followed by the holomorphic quotient map
+  $`\mathbb{C} \to \mathbb{C} / L`.
+* *No compact nonconstant vertical curves.* A closed connected $`J_N`-curve in $`N` lying over a
   single point of the torus is constant
-  (`TauCeti.FlatLine.apply_eq_of_isPseudoholomorphicAt_smoothNormalModelStructure_of_proj_eq`).
-  Such a curve lies in one fibre `[{z₀} × ℂ]`, so it lifts, through the fibre coordinate over the
-  lift `z₀` (`TauCeti.FlatLine.fiberCoord`), to a smooth `J_N`-curve in `ℂ × ℂ`; there a closed
-  `J_N`-curve is constant (`TauCeti.apply_eq_of_isPseudoholomorphicAt_smoothNormalModelStructure`).
+  ({forward}`TauCeti.FlatLine.apply_eq_of_isPseudoholomorphicAt_smoothNormalModelStructure_of_proj_eq`).
+  Such a curve lies in one fibre $`[\{z_0\} \times \mathbb{C}]`, so it lifts, through the fibre
+  coordinate over the lift $`z_0` ({name}`TauCeti.FlatLine.fiberCoord`), to a smooth $`J_N`-curve in
+  $`\mathbb{C} \times \mathbb{C}`; there a closed $`J_N`-curve is constant
+  ({name}`TauCeti.apply_eq_of_isPseudoholomorphicAt_smoothNormalModelStructure`).
 
-So every nonconstant compact connected `J_N`-curve in the normal line of the torus has
-nonconstant projection to `C`.
+So every nonconstant compact connected $`J_N`-curve in the normal line of the torus has
+nonconstant projection to $`C`.
 
 ## Main definitions
 
-* `TauCeti.FlatLine.smoothNormalModelStructure`: the structure `J_N` on the flat line.
+* {forward}`TauCeti.FlatLine.smoothNormalModelStructure`: the structure $`J_N` on the flat line.
 
 ## Main results
 
-* `TauCeti.FlatLine.smoothNormalModelStructure_apply_mfderiv_mk`,
-  `TauCeti.FlatLine.isPseudoholomorphic_mk_smoothNormalModelStructure`,
-  `TauCeti.FlatLine.eq_smoothNormalModelStructure_iff`: the orbit projection is pseudoholomorphic,
-  and this characterizes the structure.
-* `TauCeti.FlatLine.isPseudoholomorphicAt_mk_comp_iff`: a differentiable map into `ℂ × ℂ` is a
-  `J_N`-curve exactly when its composite with the orbit projection is one.
-* `TauCeti.FlatLine.smoothNormalModelStructure_zero`: for vanishing coefficients it is the complex
-  structure of the flat line.
-* `TauCeti.FlatLine.isPseudoholomorphic_proj_smoothNormalModelStructure`: the projection to the
-  torus is pseudoholomorphic.
-* `TauCeti.FlatLine.apply_eq_of_isPseudoholomorphicAt_smoothNormalModelStructure_of_proj_eq`:
+* {forward}`TauCeti.FlatLine.smoothNormalModelStructure_apply_mfderiv_mk`,
+  {forward}`TauCeti.FlatLine.isPseudoholomorphic_mk_smoothNormalModelStructure`,
+  {forward}`TauCeti.FlatLine.eq_smoothNormalModelStructure_iff`: the orbit projection is
+  pseudoholomorphic, and this characterizes the structure.
+* {forward}`TauCeti.FlatLine.isPseudoholomorphicAt_mk_comp_iff`: a differentiable map into
+  $`\mathbb{C} \times \mathbb{C}` is a $`J_N`-curve exactly when its composite with the orbit
+  projection is one.
+* {forward}`TauCeti.FlatLine.smoothNormalModelStructure_zero`: for vanishing coefficients it is the
+  complex structure of the flat line.
+* {forward}`TauCeti.FlatLine.isPseudoholomorphic_proj_smoothNormalModelStructure`: the projection to
+  the torus is pseudoholomorphic.
+* {forward}`TauCeti.FlatLine.apply_eq_of_isPseudoholomorphicAt_smoothNormalModelStructure_of_proj_eq`:
   closed curves over a point of the torus are constant.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (square-zero tori and the normal bundles of their covers).
 -/
 
@@ -91,8 +99,9 @@ open SmoothAlmostComplexStructure
 
 variable {L : Submodule ℤ ℂ} {ψ : AddChar L Circle} {ν μ : ℂ → ℂ}
 
-/-- The differential `(ξ, η) ↦ (ξ, ψ γ η)` of a deck transformation commutes with `J_N` when the
-coefficients are equivariant: `ν (z + γ) = ν z` and `μ (z + γ) = ψ(γ)² μ z`. -/
+/-- The differential $`(\xi, \eta) \mapsto (\xi, \psi \gamma \eta)` of a deck transformation
+commutes with $`J_N` when the coefficients are equivariant: $`\nu (z + \gamma) = \nu z` and
+$`\mu (z + \gamma) = \psi(\gamma)^2 \mu z`. -/
 private theorem holonomyCLM_normalModelStructure (hνL : ∀ (γ : L) z, ν (z + γ) = ν z)
     (hμL : ∀ (γ : L) z, μ (z + γ) = (ψ γ : ℂ) ^ 2 * μ z) (γ : FlatLineLattice ψ) (p v : ℂ × ℂ) :
     holonomyCLM γ (normalModelStructure ν μ p v) =
@@ -107,13 +116,14 @@ private theorem holonomyCLM_normalModelStructure (hνL : ∀ (γ : L) z, ν (z +
 
 variable [DiscreteTopology L]
 
-/-- The orbit projection `ℂ × ℂ → N` is a smooth local diffeomorphism of the real manifolds. -/
+/-- The orbit projection $`\mathbb{C} \times \mathbb{C} \to N` is a smooth local diffeomorphism of
+the real manifolds. -/
 private theorem isLocalDiffeomorph_mk :
     IsLocalDiffeomorph 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) ∞
       (Quotient.mk (AddAction.orbitRel (FlatLineLattice ψ) (ℂ × ℂ))) :=
   isLocalDiffeomorph_addQuotientMk
 
-/-- `J_N` respects the identifications of the orbit projection, since the deck transformations
+/-- $`J_N` respects the identifications of the orbit projection, since the deck transformations
 commute with it. -/
 private theorem mfderiv_mk_smoothNormalModelStructure_eq (hν : ContDiff ℝ ∞ ν)
     (hμ : ContDiff ℝ ∞ μ) (hνL : ∀ (γ : L) z, ν (z + γ) = ν z)
@@ -141,12 +151,14 @@ private theorem mfderiv_mk_smoothNormalModelStructure_eq (hν : ContDiff ℝ ∞
   · obtain ⟨γ, hγ⟩ := Quotient.eq.1 hxx'
     exact (Relation.EqvGen.rel _ _ ⟨γ, hγ⟩).symm
 
-/-- **The normal model structure on the flat line.** For smooth coefficients `ν` and `μ` with
-`ν (z + γ) = ν z` and `μ (z + γ) = ψ(γ)² μ z` for every lattice vector `γ`, the almost complex
-structure `J_N(z, w)(ξ, η) = (I ξ, I η + 2 I c conj ξ)`, `c = ν z w + μ z conj w`, of the normal
-model on `ℂ × ℂ` (`TauCeti.smoothNormalModelStructure`) descended to the flat line of holonomy
-`ψ`. It is the structure for which the orbit projection `ℂ × ℂ → N` is pseudoholomorphic
-(`TauCeti.FlatLine.eq_smoothNormalModelStructure_iff`). -/
+/-- *The normal model structure on the flat line.* For smooth coefficients {lean}`ν` and {lean}`μ`
+with $`\nu (z + \gamma) = \nu z` and $`\mu (z + \gamma) = \psi(\gamma)^2 \mu z` for every lattice
+vector $`\gamma`, the almost complex structure
+$`J_N(z, w)(\xi, \eta) = (i \xi, i \eta + 2 i c \bar{\xi})`, $`c = \nu(z) w + \mu(z) \bar{w}`, of
+the normal model on $`\mathbb{C} \times \mathbb{C}` ({name}`TauCeti.smoothNormalModelStructure`)
+descended to the flat line of holonomy {lean}`ψ`. It is the structure for which the orbit projection
+$`\mathbb{C} \times \mathbb{C} \to N` is pseudoholomorphic
+({forward}`TauCeti.FlatLine.eq_smoothNormalModelStructure_iff`). -/
 def smoothNormalModelStructure (hν : ContDiff ℝ ∞ ν) (hμ : ContDiff ℝ ∞ μ)
     (hνL : ∀ (γ : L) z, ν (z + γ) = ν z) (hμL : ∀ (γ : L) z, μ (z + γ) = (ψ γ : ℂ) ^ 2 * μ z) :
     SmoothAlmostComplexStructure 𝓘(ℝ, ℂ × ℂ) (FlatLine ψ) :=
@@ -156,8 +168,8 @@ def smoothNormalModelStructure (hν : ContDiff ℝ ∞ ν) (hμ : ContDiff ℝ �
 variable (hν : ContDiff ℝ ∞ ν) (hμ : ContDiff ℝ ∞ μ) (hνL : ∀ (γ : L) z, ν (z + γ) = ν z)
   (hμL : ∀ (γ : L) z, μ (z + γ) = (ψ γ : ℂ) ^ 2 * μ z)
 
-/-- The differential of the orbit projection carries `J_N` on `ℂ × ℂ` to the normal model structure
-of the flat line. -/
+/-- The differential of the orbit projection carries $`J_N` on $`\mathbb{C} \times \mathbb{C}` to
+the normal model structure of the flat line. -/
 @[simp]
 theorem smoothNormalModelStructure_apply_mfderiv_mk (p v : ℂ × ℂ) :
     smoothNormalModelStructure hν hμ hνL hμL (Quotient.mk _ p)
@@ -169,18 +181,19 @@ theorem smoothNormalModelStructure_apply_mfderiv_mk (p v : ℂ × ℂ) :
   refine (descend_apply_mfderiv isLocalDiffeomorph_mk Quotient.mk_surjective _ _ p v).trans ?_
   rw [smoothNormalModelStructure_apply]
 
-/-- **The orbit projection is pseudoholomorphic** from `J_N` on `ℂ × ℂ` to the normal model
-structure of the flat line. -/
+/-- *The orbit projection is pseudoholomorphic* from $`J_N` on $`\mathbb{C} \times \mathbb{C}` to
+the normal model structure of the flat line. -/
 theorem isPseudoholomorphic_mk_smoothNormalModelStructure :
     IsPseudoholomorphic (TauCeti.smoothNormalModelStructure hν hμ)
       (smoothNormalModelStructure hν hμ hνL hμL)
       (Quotient.mk (AddAction.orbitRel (FlatLineLattice ψ) (ℂ × ℂ))) :=
   isPseudoholomorphic_descend _ _ _ _
 
-/-- **Curves in `ℂ × ℂ` through the orbit projection.** A map `v` into `ℂ × ℂ`, differentiable at
-`x`, is pseudoholomorphic at `x` for `J_N` on `ℂ × ℂ` exactly when its composite with the orbit
-projection is pseudoholomorphic at `x` for the normal model structure of the flat line: the orbit
-projection is a pseudoholomorphic local diffeomorphism. -/
+/-- *Curves in $`\mathbb{C} \times \mathbb{C}` through the orbit projection.* A map {lean}`v` into
+$`\mathbb{C} \times \mathbb{C}`, differentiable at {lean}`x`, is pseudoholomorphic at {lean}`x` for
+$`J_N` on $`\mathbb{C} \times \mathbb{C}` exactly when its composite with the orbit projection is
+pseudoholomorphic at {lean}`x` for the normal model structure of the flat line: the orbit projection
+is a pseudoholomorphic local diffeomorphism. -/
 theorem isPseudoholomorphicAt_mk_comp_iff {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] {j : SmoothAlmostComplexStructure I M}
@@ -194,7 +207,7 @@ theorem isPseudoholomorphicAt_mk_comp_iff {E H M : Type*} [NormedAddCommGroup E]
     hmk.comp⟩
 
 /-- The normal model structure is the only almost complex structure on the flat line for which the
-orbit projection is pseudoholomorphic from `J_N` on `ℂ × ℂ`. -/
+orbit projection is pseudoholomorphic from $`J_N` on $`\mathbb{C} \times \mathbb{C}`. -/
 theorem eq_smoothNormalModelStructure_iff
     (K : SmoothAlmostComplexStructure 𝓘(ℝ, ℂ × ℂ) (FlatLine ψ)) :
     K = smoothNormalModelStructure hν hμ hνL hμL ↔
@@ -202,8 +215,8 @@ theorem eq_smoothNormalModelStructure_iff
         (Quotient.mk (AddAction.orbitRel (FlatLineLattice ψ) (ℂ × ℂ))) :=
   eq_descend_iff_isPseudoholomorphic _ _ _ _ K
 
-/-- **Vanishing coefficients give the complex structure of the flat line**: for `ν = μ = 0` the
-normal model structure is multiplication by `i` in the holomorphic charts of the flat line. -/
+/-- *Vanishing coefficients give the complex structure of the flat line*: for $`\nu = \mu = 0` the
+normal model structure is multiplication by $`i` in the holomorphic charts of the flat line. -/
 theorem smoothNormalModelStructure_zero :
     smoothNormalModelStructure (ν := 0) (μ := 0) (ψ := ψ) contDiff_const contDiff_const
         (fun _ _ ↦ rfl) (fun _ _ ↦ by simp) =
@@ -222,8 +235,8 @@ theorem smoothNormalModelStructure_zero :
   exact (isLocalDiffeomorph_addQuotientMk (G := FlatLineLattice ψ) (I := 𝓘(ℂ, ℂ × ℂ))
     (n := ⊤)).contMDiff.mdifferentiable (by simp)
 
-/-- **The projection to the torus is pseudoholomorphic**, from the normal model structure of the
-flat line to the complex structure of `ℂ / L`. -/
+/-- *The projection to the torus is pseudoholomorphic*, from the normal model structure of the
+flat line to the complex structure of $`\mathbb{C} / L`. -/
 theorem isPseudoholomorphic_proj_smoothNormalModelStructure :
     IsPseudoholomorphic (smoothNormalModelStructure hν hμ hνL hμL)
       (ofComplexManifold ℂ (AddAction.orbitRel.Quotient L ℂ)) proj := by
@@ -263,11 +276,11 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
   [T2Space C] [CompactSpace C] [PreconnectedSpace C]
   {j : SmoothAlmostComplexStructure I' C} {o : Manifold.Orientation I' C (Fin 2)}
 
-/-- **No compact nonconstant vertical curves in the normal line of a torus.** Let `u` be a smooth
-map from a closed connected surface, oriented so that the frames `(e, j e)` are positive, to the
-flat line, pseudoholomorphic for the normal model structure. If its projection to the torus is
-constant, then `u` is constant: `u` lies in one normal fibre, and lifts there to a closed
-`J_N`-curve in `ℂ × ℂ`, which is constant. -/
+/-- *No compact nonconstant vertical curves in the normal line of a torus.* Let {lean}`u` be a
+smooth map from a closed connected surface, oriented so that the frames $`(e, j e)` are positive, to
+the flat line, pseudoholomorphic for the normal model structure. If its projection to the torus is
+constant, then {lean}`u` is constant: {lean}`u` lies in one normal fibre, and lifts there to a
+closed $`J_N`-curve in $`\mathbb{C} \times \mathbb{C}`, which is constant. -/
 theorem apply_eq_of_isPseudoholomorphicAt_smoothNormalModelStructure_of_proj_eq
     {u : C → FlatLine ψ} (hu : ContMDiff I' 𝓘(ℝ, ℂ × ℂ) ∞ u)
     (ho : ∀ c (e : Module.Basis (Fin 2) ℝ (TangentSpace I' c)), e 1 = j c (e 0) →

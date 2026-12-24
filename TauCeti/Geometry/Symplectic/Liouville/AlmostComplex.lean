@@ -12,59 +12,68 @@ import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost complex structures of contact type on a Liouville completion
 
-Let `M` be a completion of the Liouville domain `W ⊆ M` (`TauCeti.IsLiouvilleCompletion`) for the
-form `ω` with primitive `α`, let `Z` be its Liouville field (`ι_Z ω = α`), and let
-`r = TauCeti.liouvilleRadialCoordinate Z W` be the radial coordinate of its cylindrical end
-`M \ W`. An almost complex structure `J` is of **contact type** on a region of the end when
-`dr ∘ J = -α` there. For such `J` the function `r ∘ u` is subharmonic along `J`-holomorphic curves
-`u`, so holomorphic strips and their continuation families cannot escape into the end
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_strip_boundary_of_le_ends`):
-Floer theory of exact Lagrangians in a Liouville completion is set up with compatible almost
-complex structures of contact type at infinity.
+Let $`M` be a completion of the Liouville domain $`W \subseteq M`
+({name}`TauCeti.IsLiouvilleCompletion`) for the form $`\omega` with primitive $`\alpha`, let $`Z` be
+its Liouville field ($`\iota_Z \omega = \alpha`), and let
+$`r = \operatorname{liouvilleRadialCoordinate}(Z, W)` ({name}`TauCeti.liouvilleRadialCoordinate`) be
+the radial coordinate of its cylindrical end $`M \setminus W`. An almost complex structure $`J` is
+of *contact type* on a region of the end when $`dr \circ J = -\alpha` there. For such $`J` the
+function $`r \circ u` is subharmonic along $`J`-holomorphic curves $`u`, so holomorphic strips and
+their continuation families cannot escape into the end
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.NoEscape")}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_strip_boundary_of_le_ends`):
+Floer theory of exact Lagrangians in a Liouville completion is set up with compatible almost complex
+structures of contact type at infinity.
 
 This file shows that they exist, relative to a prescribed structure on a compact region. Given a
-smooth almost complex structure `J₀` compatible with `ω` and `1 < R < R'`, there is a smooth
-compatible `J` which equals `J₀` on `{r ≤ R}` and is of contact type on `{r ≥ R'}`, where moreover
-`J Z = -X_r` for the Hamiltonian vector field `X_r` of `r`
-(`TauCeti.IsLiouvilleCompletion.exists_compatible_eq_and_mvfderiv_apply_eq_neg`). In particular,
-on a σ-compact completion there is, for every `R > 1`, a compatible `J` of contact type on
-`{r > R}` (`TauCeti.IsLiouvilleCompletion.exists_compatible_mvfderiv_apply_eq_neg`). The structure
-`J` is not claimed to be invariant under the Liouville flow.
+smooth almost complex structure $`J_0` compatible with $`\omega` and $`1 < R < R'`, there is a
+smooth compatible $`J` which equals $`J_0` on $`\{r \le R\}` and is of contact type on
+$`\{r \ge R'\}`, where moreover $`J Z = -X_r` for the Hamiltonian vector field $`X_r` of $`r`
+({forward}`TauCeti.IsLiouvilleCompletion.exists_compatible_eq_and_mvfderiv_apply_eq_neg`). In
+particular, on a σ-compact completion there is, for every $`R > 1`, a compatible $`J` of contact
+type on $`\{r > R\}`
+({forward}`TauCeti.IsLiouvilleCompletion.exists_compatible_mvfderiv_apply_eq_neg`). The structure
+$`J` is not claimed to be invariant under the Liouville flow.
 
-On the end, `dr(Z) = r`, `α(Z) = 0`, `dr(X_r) = 0` and `α(X_r) = -r`, so `Z` and `X_r` span a plane
-whose `ω`-orthogonal complement is `ker α ∩ ker dr`. Let `g₀ = ω(·, J₀ ·)`, let `ψ` be a smooth
-transition from `0` on `r ≤ R` to `1` on `r ≥ R'`, and put `w = ψ(r) / r` and
-`P = id - w dr ⊗ Z + w α ⊗ X_r`. The bilinear forms
+On the end, $`\operatorname{dr}(Z) = r`, $`\alpha(Z) = 0`, $`dr(X_r) = 0` and $`\alpha(X_r) = -r`,
+so $`Z` and $`X_r` span a plane whose $`\omega`-orthogonal complement is
+$`\ker \alpha \cap \ker dr`. Let $`g_0 = \omega(\cdot, J_0 \cdot)`, let $`\psi` be a smooth
+transition from $`0` on $`r \le R` to $`1` on $`r \ge R'`, and put $`w = \psi(r) / r` and
+$`P = id - w dr \otimes Z + w \alpha \otimes X_r`. The bilinear forms
 
-  `g(u, v) = g₀(P u, P v) + w² (dr(u) dr(v) + α(u) α(v))`
+  $`g(u, v) = g_0(P u, P v) + w^2 (dr(u) dr(v) + \alpha(u) \alpha(v))`
 
-form a smooth Riemannian metric, equal to `g₀` on `{r ≤ R}`. On `{r ≥ R'}`, `P` projects onto
-`ker α ∩ ker dr` along `Z` and `X_r`, and `g(Z, v) = dr(v) / r`, `g(X_r, v) = -α(v) / r`. The
-structure `J` is the polar normalization of `ω` for `g`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.polarComplexStructure`). On `{r ≤ R}` it is `J₀`, the
-polar normalization for the metric of `J₀`. On `{r ≥ R'}` the operator of `ω` for `g` sends `Z` to
-`-r X_r` and `X_r` to `r Z`, so `J Z = -X_r`
-(`TauCeti.SymplecticForm.polarComplexStructure_apply_eq_neg`), and since `J` is orthogonal,
-`dr(J v) = r g(Z, J v) = r g(X_r, v) = -α(v)`.
+form a smooth Riemannian metric, equal to $`g_0` on $`\{r \le R\}`. On $`\{r \ge R'\}`, $`P`
+projects onto $`\ker \alpha \cap \ker dr` along $`Z` and $`X_r`, and
+$`g(Z, v) = \operatorname{dr}(v) / r`, $`g(X_r, v) = -\alpha(v) / r`. The structure $`J` is the
+polar normalization of $`\omega` for $`g`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.polarComplexStructure`). On $`\{r \le R\}` it is
+$`J_0`, the polar normalization for the metric of $`J_0`. On $`\{r \ge R'\}` the operator of
+$`\omega` for $`g` sends $`Z` to $`-r X_r` and $`X_r` to $`r Z`, so $`J Z = -X_r`
+({name}`TauCeti.SymplecticForm.polarComplexStructure_apply_eq_neg`), and since $`J` is orthogonal,
+$`dr(J v) = r g(Z, J v) = r g(X_r, v) = -\alpha(v)`.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleCompletion.exists_compatible_eq_and_mvfderiv_apply_eq_neg`: a compatible
-  almost complex structure equal to a given one on `{r ≤ R}` and of contact type on `{r ≥ R'}`.
-* `TauCeti.IsLiouvilleCompletion.exists_compatible_mvfderiv_apply_eq_neg`: a compatible almost
-  complex structure of contact type on `{r > R}`.
+* {forward}`TauCeti.IsLiouvilleCompletion.exists_compatible_eq_and_mvfderiv_apply_eq_neg`: a
+  compatible almost complex structure equal to a given one on $`\{r \le R\}` and of contact type on
+  $`\{r \ge R'\}`.
+* {forward}`TauCeti.IsLiouvilleCompletion.exists_compatible_mvfderiv_apply_eq_neg`: a compatible
+  almost complex structure of contact type on $`\{r > R\}`.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (almost complex structures of contact type on Liouville completions).
-* M. Abouzaid and P. Seidel, *An open string analogue of Viterbo functoriality*, Geom. Topol.
-  **14** (2010), 627--718; arXiv:0712.3177v2, Section 7.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* M. Abouzaid and P. Seidel, _An open string analogue of Viterbo functoriality_, Geom. Topol.
+  *14* (2010), 627--718; arXiv:0712.3177v2, Section 7.
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.5 (polar normalization of a symplectic form against an inner
   product).
 -/
@@ -82,13 +91,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {W : Set M} {Z : (x : M) → TangentSpace I x}
   {R R' : ℝ}
 
-/-- Mathlib's derived `IsNormableSpace` instance on `TangentSpace I x` is stated with the model
-space's `Module` instance, so instance search does not find it; restate it. -/
+/-- Mathlib's derived {name}`IsNormableSpace` instance on {lean}`TangentSpace I x` is stated with
+the model space's {name}`Module` instance, so instance search does not find it; restate it. -/
 local instance (x : M) : IsNormableSpace ℝ (TangentSpace I x) :=
   instIsNormableSpaceTangentSpace I x
 
-/-- The weight `ψ(r) / r` of the contact-type metric, where `ψ` is a smooth transition from `0`
-on `r ≤ R` to `1` on `r ≥ R'`. -/
+/-- The weight $`\psi(r) / r` of the contact-type metric, where $`\psi` is a smooth transition from
+$`0` on $`r \le R` to $`1` on $`r \ge R'`. -/
 private noncomputable def contactWeight (Z : (x : M) → TangentSpace I x) (W : Set M)
     (R R' : ℝ) (x : M) : ℝ :=
   Real.smoothTransition ((liouvilleRadialCoordinate Z W x - R) / (R' - R)) /
@@ -120,9 +129,9 @@ private theorem contMDiff_contactWeight (h : IsLiouvilleCompletion ω α W)
   exact hr.comp_contMDiffAt (h.contMDiffAt_liouvilleRadialCoordinate hZ hx)
 
 variable (ω α Z W R R') in
-/-- The endomorphism `u ↦ u - w dr(u) Z + w α(u) X_r` of the tangent spaces, for the weight `w` of
-`contactWeight`. Where `w = 1 / r`, it projects onto `ker α ∩ ker dr` along `Z` and `X_r`; where
-`w = 0`, it is the identity. -/
+/-- The endomorphism $`u \mapsto u - w dr(u) Z + w \alpha(u) X_r` of the tangent spaces, for the
+weight $`w` of {name}`contactWeight`. Where $`w = 1 / r`, it projects onto
+$`\ker \alpha \cap \ker dr` along {lean}`Z` and $`X_r`; where $`w = 0`, it is the identity. -/
 private noncomputable def contactProjection (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x :=
   ContinuousLinearMap.id ℝ (TangentSpace I x) -
@@ -142,15 +151,15 @@ private theorem contactProjection_apply (x : M) (u : TangentSpace I x) :
   rw [smul_eq_mul, mul_comm (α.val x ![u])]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- Where the weight `w` vanishes, `contactProjection` is the identity. -/
+/-- Where the weight $`w` vanishes, {name}`contactProjection` is the identity. -/
 private theorem contactProjection_apply_of_contactWeight_eq_zero {x : M}
     (hw : contactWeight Z W R R' x = 0) (u : TangentSpace I x) :
     contactProjection ω α W Z R R' x u = u := by
   simp [contactProjection, hw]
 
 variable (ω α Z W R R') in
-/-- The bilinear forms `g₀(P u, P v) + w² (dr(u) dr(v) + α(u) α(v))`, for the projection `P` of
-`contactProjection` and the weight `w` of `contactWeight`. -/
+/-- The bilinear forms $`g_0(P u, P v) + w^2 (dr(u) dr(v) + \alpha(u) \alpha(v))`, for the
+projection $`P` of {name}`contactProjection` and the weight $`w` of {name}`contactWeight`. -/
 private noncomputable def contactBilin
     (g₀ : ContMDiffRiemannianMetric I (⊤ : ℕ∞) E (fun x : M ↦ TangentSpace I x)) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
@@ -236,7 +245,8 @@ private theorem contMDiff_contactBilin (h : IsLiouvilleCompletion ω α W)
   exact fun x ↦ (((g₀.contMDiff x).bilinearComp_bundle (hP x)).add_section
     ((ha x).clm_bundle_smulRight (ha x))).add_section ((hb x).clm_bundle_smulRight (hb x))
 
-/-- The smooth metric `g₀(P u, P v) + w² (dr(u) dr(v) + α(u) α(v))` of `contactBilin`. -/
+/-- The smooth metric $`g_0(P u, P v) + w^2 (dr(u) dr(v) + \alpha(u) \alpha(v))` of
+{name}`contactBilin`. -/
 private noncomputable def contactMetric (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 < R) (hRR' : R < R')
     (g₀ : ContMDiffRiemannianMetric I (⊤ : ℕ∞) E (fun x : M ↦ TangentSpace I x)) :
@@ -250,8 +260,8 @@ private noncomputable def contactMetric (h : IsLiouvilleCompletion ω α W)
     fun _ hu ↦ contactBilin_self_pos g₀ hu
   contMDiff := h.contMDiff_contactBilin hZ hR hRR' g₀
 
-/-- Where `r ≥ R'`, the bilinear form `contactBilin` pairs `Z` with `v` to `dr(v) / r` and `X_r`
-with `v` to `-α(v) / r`. -/
+/-- Where $`r \ge R'`, the bilinear form {name}`contactBilin` pairs {lean}`Z` with {lean}`v` to
+$`\operatorname{dr}(v) / r` and $`X_r` with {lean}`v` to $`-\alpha(v) / r`. -/
 private theorem contactBilin_apply_of_ge (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 < R) (hRR' : R < R')
     (g₀ : ContMDiffRiemannianMetric I (⊤ : ℕ∞) E (fun x : M ↦ TangentSpace I x)) {x : M}
@@ -293,8 +303,10 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I (⊤ : ℕ∞) E (fun x : M ↦ TangentSpace I x)]
 
 omit [I.Boundaryless] [T2Space M] in
-/-- If the metric of `M` is `contactBilin` for the metric `g₀ = ω(·, J₀ ·)`, the polar
-normalization of `ω` is `J₀` on `{r ≤ R}`. -/
+/-- If the metric of {lean}`M` is {name}`contactBilin` for the metric
+$`g_0 = \omega(\cdot, J_0 \cdot)`, the polar normalization of {lean}`ω` is {lean}`J₀` on
+$`\{r \le R\}`.
+-/
 private theorem polarComplexStructure_apply_of_le (hRR' : R < R')
     {J₀ : SmoothAlmostComplexStructure I M} (hJ₀ : ω.Compatible J₀)
     (hinner : ∀ x (u v : TangentSpace I x), ⟪u, v⟫ = contactBilin ω α W Z R R' hJ₀.metric x u v)
@@ -314,8 +326,8 @@ private theorem polarComplexStructure_apply_of_le (hRR' : R < R')
       ← SmoothAlmostComplexStructure.almostComplexStructureAt_apply]
     exact hω.symplecticFormAt_apply x u _
 
-/-- If the metric of `M` is `contactBilin`, the polar normalization `J` of `ω` is of contact type
-on `{r ≥ R'}`: there `J Z = -X_r` and `dr ∘ J = -α`. -/
+/-- If the metric of {lean}`M` is {name}`contactBilin`, the polar normalization $`J` of {lean}`ω` is
+of contact type on $`\{r \ge R'\}`: there $`J Z = -X_r` and $`dr \circ J = -\alpha`. -/
 private theorem polarComplexStructure_apply_of_ge (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 < R) (hRR' : R < R')
     (g₀ : ContMDiffRiemannianMetric I (⊤ : ℕ∞) E (fun x : M ↦ TangentSpace I x))
@@ -355,12 +367,12 @@ private theorem polarComplexStructure_apply_of_ge (h : IsLiouvilleCompletion ω 
 
 end Polar
 
-/-- **Compatible almost complex structures of contact type on a Liouville completion.** Let `r`
-be the radial coordinate of a completion of the Liouville domain `W`, and let `J₀` be a smooth
-almost complex structure compatible with `ω`. For `1 < R < R'` there is a smooth almost complex
-structure `J` compatible with `ω` which equals `J₀` on `{r ≤ R}` and is of contact type on
-`{r ≥ R'}`: there `dr ∘ J = -α`, and `J` sends the Liouville field `Z` to `-X_r`, minus the
-Hamiltonian vector field of `r`. -/
+/-- *Compatible almost complex structures of contact type on a Liouville completion.* Let $`r` be
+the radial coordinate of a completion of the Liouville domain {lean}`W`, and let {lean}`J₀` be a
+smooth almost complex structure compatible with {lean}`ω`. For $`1 < R < R'` there is a smooth
+almost complex structure $`J` compatible with {lean}`ω` which equals {lean}`J₀` on $`\{r \le R\}`
+and is of contact type on $`\{r \ge R'\}`: there $`dr \circ J = -\alpha`, and $`J` sends the
+Liouville field {lean}`Z` to $`-X_r`, minus the Hamiltonian vector field of $`r`. -/
 theorem exists_compatible_eq_and_mvfderiv_apply_eq_neg (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {J₀ : SmoothAlmostComplexStructure I M}
     (hJ₀ : ω.Compatible J₀) (hR : 1 < R) (hRR' : R < R') :
@@ -384,11 +396,13 @@ theorem exists_compatible_eq_and_mvfderiv_apply_eq_neg (h : IsLiouvilleCompletio
     fun x hx ↦ (h.polarComplexStructure_apply_of_ge hZ hR hRR' _ hinner hx).1,
     fun x hx ↦ (h.polarComplexStructure_apply_of_ge hZ hR hRR' _ hinner hx).2⟩
 
-/-- **Existence of compatible almost complex structures of contact type at infinity.** On a
-σ-compact completion of the Liouville domain `W`, with radial coordinate `r`, for every `R > 1`
-there is a smooth almost complex structure `J` compatible with `ω` which is of contact type on
-`{r > R}`, `dr ∘ J = -α`. Such structures satisfy the hypotheses of the no-escape theorem
-`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_strip_boundary_of_le_ends`. -/
+/-- *Existence of compatible almost complex structures of contact type at infinity.* On a σ-compact
+completion of the Liouville domain {lean}`W`, with radial coordinate $`r`, for every $`R > 1` there
+is a smooth almost complex structure $`J` compatible with {lean}`ω` which is of contact type on
+$`\{r > R\}`, $`dr \circ J = -\alpha`. Such structures satisfy the hypotheses of the no-escape
+theorem
+{name (scope := "TauCeti.Geometry.Symplectic.Liouville.NoEscape")}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_strip_boundary_of_le_ends`.
+-/
 theorem exists_compatible_mvfderiv_apply_eq_neg [SigmaCompactSpace M]
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 < R) :
     ∃ J : SmoothAlmostComplexStructure I M, ω.Compatible J ∧

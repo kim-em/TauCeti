@@ -9,31 +9,38 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Graph
 public import TauCeti.Geometry.Symplectic.Lagrangian.SymplecticTangent
 public import TauCeti.Geometry.Symplectic.Lagrangian.TwistedProd
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrangian graphs of diffeomorphisms and symplectic graphs
 
-The graph `x ↦ (x, φ x)` of a diffeomorphism between manifolds carrying nondegenerate
-smooth two-forms is Lagrangian for `pr₁*σ - pr₂*τ` exactly when `φ*τ = σ`.
-In particular the diagonal is Lagrangian. These are the canonical transformations and
-identity correspondences of symplectic geometry.
+The graph $`x \mapsto (x, \varphi x)` of a diffeomorphism between manifolds carrying nondegenerate
+smooth two-forms is Lagrangian for $`pr_1\cdot\sigma - pr_2\cdot\tau` exactly when
+$`\varphi\cdot\tau = \sigma`. In particular the diagonal is Lagrangian. These are the canonical
+transformations and identity correspondences of symplectic geometry.
 
-For the product form `pr₁*σ + pr₂*τ` instead, the graph of a map `f` has symplectic
-tangent images exactly when `σ + f*τ` is nondegenerate at every point
-(`TauCeti.SmoothTwoForm.IsNondegenerate.hasSymplecticTangentImages_graph_iff`), by
-`SymplecticForm.isSymplectic_graph_iff` on the tangent fibres. For a constant map this says that
-each slice `x ↦ (x, c)` of `M × N` has symplectic tangent images.
+For the product form $`pr_1\cdot\sigma + pr_2\cdot\tau` instead, the graph of a map $`f` has
+symplectic tangent images exactly when $`\sigma + f\cdot\tau` is nondegenerate at every point
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasSymplecticTangentImages_graph_iff`), by
+{name (full := TauCeti.SymplecticForm.isSymplectic_graph_iff)}`SymplecticForm.isSymplectic_graph_iff`
+on the tangent fibres. For a constant map this says that each slice $`x \mapsto (x, c)` of
+$`M \times N` has symplectic tangent images.
 
-The proof uses `SymplecticForm.isLagrangian_graph_iff` on the tangent fibres through the
-canonical product tangent identification. Neither finite dimensionality nor closedness is
-needed for this tangent-image criterion. For symplectic factors the ambient twisted product
-is symplectic by `SmoothTwoForm.IsSymplectic.twistedProd`. Graphs of smooth maps are embedded
-by Mathlib's `Topology.isEmbedding_graph`.
+The proof uses
+{name (full := TauCeti.SymplecticForm.isLagrangian_graph_iff)}`SymplecticForm.isLagrangian_graph_iff`
+on the tangent fibres through the canonical product tangent identification. Neither finite
+dimensionality nor closedness is needed for this tangent-image criterion. For symplectic factors the
+ambient twisted product is symplectic by
+{name (full := TauCeti.SmoothTwoForm.IsSymplectic.twistedProd)}`SmoothTwoForm.IsSymplectic.twistedProd`.
+Graphs of smooth maps are embedded by Mathlib's
+{name (scope := "Mathlib.Topology.Constructions.SumProd")}`Topology.isEmbedding_graph`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Sections 3 and 5.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Sections 3 and 5.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public noncomputable section
@@ -49,7 +56,8 @@ variable {E H M F H' N : Type*}
   {J : ModelWithCorners ℝ F H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   {σ : SmoothTwoForm I M} {τ : SmoothTwoForm J N}
 
-/-- A diffeomorphism has Lagrangian graph for `σ ⊖ τ` exactly when it pulls `τ` back to `σ`. -/
+/-- A diffeomorphism has Lagrangian graph for $`\sigma \ominus \tau` exactly when it pulls {lean}`τ`
+back to {lean}`σ`. -/
 @[simp]
 theorem IsNondegenerate.isLagrangianMap_graph_iff
     (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate) (φ : M ≃ₘ⟮I, J⟯ N) :
@@ -87,10 +95,11 @@ theorem IsNondegenerate.isLagrangianMap_graph_iff
     intro v w
     rw [← SmoothForm.eval₂_mpullback φ φ.contMDiff τ, h]
 
-/-- The graph of a map `f : M → N` has symplectic tangent images for the product
-form `pr₁*σ + pr₂*τ` exactly when the form `σ + f*τ` is nondegenerate at every point: a tangent
-vector `v` with `σ(v, w) + τ(df v, df w) = 0` for every `w` is zero. At a point where `f` is not
-differentiable both sides hold trivially, so no differentiability of `f` is assumed. -/
+/-- The graph of a map $`f : M \to N` has symplectic tangent images for the product form
+$`pr_1\cdot\sigma + pr_2\cdot\tau` exactly when the form $`\sigma + f\cdot\tau` is nondegenerate at
+every point: a tangent vector $`v` with $`\sigma(v, w) + \tau(df v, df w) = 0` for every $`w` is
+zero. At a point where {lean}`f` is not differentiable both sides hold trivially, so no
+differentiability of {lean}`f` is assumed. -/
 theorem IsNondegenerate.hasSymplecticTangentImages_graph_iff
     (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate) {f : M → N} :
     (hσ.prod hτ).HasSymplecticTangentImages I (fun x ↦ (x, f x)) ↔
@@ -112,7 +121,8 @@ theorem IsNondegenerate.hasSymplecticTangentImages_graph_iff
     refine iff_of_true (by simp) fun v hv ↦
       isNondegenerate_iff_separatingLeft.1 hσ x v fun w ↦ by simpa using hv w
 
-/-- Every slice `x ↦ (x, c)` of a product has symplectic tangent images for the product form. -/
+/-- Every slice $`x \mapsto (x, c)` of a product has symplectic tangent images for the product form.
+-/
 theorem IsNondegenerate.hasSymplecticTangentImages_prodMkLeft
     (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate) (c : N) :
     (hσ.prod hτ).HasSymplecticTangentImages I (fun x : M ↦ (x, c)) := by

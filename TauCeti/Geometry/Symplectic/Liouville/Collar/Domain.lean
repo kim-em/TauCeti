@@ -7,68 +7,75 @@ module
 
 public import TauCeti.Geometry.Symplectic.Liouville.Collar.Basic
 public import TauCeti.Geometry.Symplectic.Liouville.Flow.Out
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary collar of a Liouville domain
 
-Let `W ⊆ M` be a Liouville domain (`TauCeti.IsLiouvilleDomain`) in a finite-dimensional manifold
-without boundary, for the symplectic form `ω` with primitive `α`, `dα = ω`, whose Liouville field
-`Z`, `ι_Z ω = α`, crosses the boundary `∂W` outwards. Let `ι : S → M` parametrize part of the
-boundary: a smooth injective immersion into `∂W` of a nonempty compact boundaryless manifold of
-one dimension less, such as the inclusion of the regular level `{f = c}` of a defining function
-`W = {f ≤ c}` (`TauCeti.IsLiouvilleDomain.exists_isRestrictedContactType`). Then `ι^* α` is a
-contact form (`TauCeti.IsLiouvilleDomain.isContactForm_mpullback`), and this file proves that a
-neighbourhood of `ι(S)` is a collar in the symplectization of `(S, ι^* α)` that lies on the
-correct side of the boundary. For some `ε > 0` the local Liouville flow map `Φ(t, s) = φₜ(ι s)`
-is a diffeomorphism from `(-ε, ε) × S` onto an open neighbourhood of `ι(S)` with
+Let $`W \subseteq M` be a Liouville domain ({name}`TauCeti.IsLiouvilleDomain`) in a
+finite-dimensional manifold without boundary, for the symplectic form $`\omega` with primitive
+$`\alpha`, $`d\alpha = \omega`, whose Liouville field $`Z`, $`\iota_Z \omega = \alpha`, crosses the boundary
+$`\partial W` outwards. Let $`\iota : S \to M` parametrize part of the boundary: a smooth injective
+immersion into $`\partial W` of a nonempty compact boundaryless manifold of one dimension less, such
+as the inclusion of the regular level $`\{f = c\}` of a defining function $`W = \{f \le c\}`
+({name}`TauCeti.IsLiouvilleDomain.exists_isRestrictedContactType`). Then $`\iota^* \alpha` is a contact form
+({name}`TauCeti.IsLiouvilleDomain.isContactForm_mpullback`), and this file proves that a
+neighbourhood of $`\iota(S)` is a collar in the symplectization of $`(S, \iota^* \alpha)` that lies on the
+correct side of the boundary. For some $`\varepsilon > 0` the local Liouville flow map
+$`\Phi(t, s) = \varphi_t(\iota s)` is a diffeomorphism from $`(-\varepsilon, \varepsilon) \times S`
+onto an open neighbourhood of $`\iota(S)` with
 
-* `Φ(0, s) = ι s`, `Φ^* α = eᵗ ι^* α` and `Φ^* ω = d(eᵗ ι^* α)`;
-* the trajectory of each `ι s` is defined on `(-ε, ε)`;
-* `Φ(t, s) ∈ W` exactly when `t ≤ 0`, and `Φ(t, s)` lies in the interior of `W` exactly when
-  `t < 0`
+* $`\Phi(0, s) = \iota s`, $`\Phi^* \alpha = e^t \iota^* \alpha` and $`\Phi^* \omega = d(e^t \iota^* \alpha)`;
+* the trajectory of each $`\iota s` is defined on $`(-\varepsilon, \varepsilon)`;
+* $`\Phi(t, s) \in W` exactly when $`t \le 0`, and $`\Phi(t, s)` lies in the interior of $`W`
+  exactly when $`t < 0`
 
-(`TauCeti.IsLiouvilleDomain.exists_pos_partialDiffeomorph_mpullback_eq_symplectization`). So `Φ`
-identifies `(-ε, 0] × S` with the part of `W` near `ι(S)`, and `(0, ε) × S` with the part of the
-complement of `W` near `ι(S)`. The Liouville field need not be complete. The sides of the collar
-come from the outward crossing alone: a trajectory through a boundary point is in the interior
-of `W` at every negative time and outside `W` at every positive time at which it is defined
-(`TauCeti.IsLiouvilleDomain.flowOf_mem_iff_of_mem_frontier_of_mem_flowDomain`,
-`TauCeti.IsLiouvilleDomain.flowOf_mem_interior_iff_of_mem_frontier_of_mem_flowDomain`).
+({forward}`TauCeti.IsLiouvilleDomain.exists_pos_partialDiffeomorph_mpullback_eq_symplectization`).
+So $`\Phi` identifies $`(-\varepsilon, 0] \times S` with the part of $`W` near $`\iota(S)`, and
+$`(0, \varepsilon) \times S` with the part of the complement of $`W` near $`\iota(S)`. The Liouville
+field need not be complete. The sides of the collar come from the outward crossing alone: a
+trajectory through a boundary point is in the interior of $`W` at every negative time and outside
+$`W` at every positive time at which it is defined
+({name}`TauCeti.IsLiouvilleDomain.flowOf_mem_iff_of_mem_frontier_of_mem_flowDomain`,
+{name}`TauCeti.IsLiouvilleDomain.flowOf_mem_interior_iff_of_mem_frontier_of_mem_flowDomain`).
 
 ## Sign conventions
 
-These are the conventions `ω = dα` and `ι_Z ω = α` of Liouville domains in Floer theory, as in
-Barraud, Damian, Humilière and Oancea. In the convention `ω = -dλ` of an exact symplectic
-manifold, used for the canonical form of a cotangent bundle, the Liouville field satisfies
-`ι_Z ω = -λ`. The primitive of the Liouville domain is then `α = -λ`, its boundary contact form is
-`-λ|∂W`, with the same Reeb field, since it is the same form, and the collar identity reads
-`Φ^* (-λ) = eᵗ (-λ)|∂W`. For the unit codisc bundle `D*Q` of a compact Riemannian manifold `Q`,
-which is a Liouville domain for the primitive `-λ`
-(`TauCeti.CotangentBundle.isLiouvilleDomain_codiscBundle`), the boundary form is
-`α_b = -λ|S*Q`. Its collar is the radial diffeomorphism `(t, z) ↦ eᵗ z`, defined for all `t`,
-which pulls `-λ` back to `eᵗ α_b`
-(`TauCeti.CotangentBundle.mpullback_cosphereSymplectizationDiffeomorph_neg_liouvilleForm`) and lands
-in `D*Q` exactly at the times `t ≤ 0`
-(`TauCeti.CotangentBundle.coe_cosphereSymplectizationDiffeomorph_mem_codiscBundle_iff`). The
-opposite form `λ|S*Q` is also a contact form, but with the opposite Reeb field
-(`TauCeti.CotangentBundle.mfderiv_coe_reebVectorField_neg_cosphereBundle`), and no set is a
-Liouville domain for the primitive `λ`
-(`TauCeti.CotangentBundle.not_isLiouvilleDomain_liouvilleForm`).
+These are the conventions $`\omega = d\alpha` and $`\iota_Z \omega = \alpha` of Liouville domains in Floer
+theory, as in Barraud, Damian, Humilière and Oancea. In the convention $`\omega = -d\lambda` of an exact
+symplectic manifold, used for the canonical form of a cotangent bundle, the Liouville field
+satisfies $`\iota_Z \omega = -\lambda`. The primitive of the Liouville domain is then $`\alpha = -\lambda`, its boundary contact
+form is $`-\lambda|_{\partial W}`, with the same Reeb field, since it is the same form, and the collar identity reads
+$`\Phi^* (-\lambda) = e^t (-\lambda)|_{\partial W}`. For the unit codisc bundle $`D\cdot Q` of a compact Riemannian manifold
+$`Q`, which is a Liouville domain for the primitive $`-\lambda`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Domain")}`TauCeti.CotangentBundle.isLiouvilleDomain_codiscBundle`), the boundary form is $`\alpha_b = -\lambda|_{S^*Q}`. Its
+collar is the radial diffeomorphism $`(t, z) \mapsto e^t z`, defined for all $`t`, which pulls $`-\lambda`
+back to $`e^t \alpha_b`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Cosphere.Symplectization")}`TauCeti.CotangentBundle.mpullback_cosphereSymplectizationDiffeomorph_neg_liouvilleForm`) and lands
+in $`D\cdot Q` exactly at the times $`t \le 0`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Cosphere.Symplectization")}`TauCeti.CotangentBundle.coe_cosphereSymplectizationDiffeomorph_mem_codiscBundle_iff`). The
+opposite form $`\lambda|_{S^*Q}` is also a contact form, but with the opposite Reeb field
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Cogeodesic")}`TauCeti.CotangentBundle.mfderiv_coe_reebVectorField_neg_cosphereBundle`), and no set is a
+Liouville domain for the primitive $`\lambda`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Domain")}`TauCeti.CotangentBundle.not_isLiouvilleDomain_liouvilleForm`).
 
 ## Main results
 
-* `TauCeti.IsLiouvilleDomain.exists_pos_partialDiffeomorph_mpullback_eq_symplectization`: the
-  boundary collar of a Liouville domain, a diffeomorphism from `(-ε, ε) × S` onto a neighbourhood
-  of the boundary pulling the primitive back to the symplectization form, with `(-ε, 0] × S`
-  mapped into the domain and `(0, ε) × S` out of it.
+* {forward}`TauCeti.IsLiouvilleDomain.exists_pos_partialDiffeomorph_mpullback_eq_symplectization`:
+  the boundary collar of a Liouville domain, a diffeomorphism from
+  $`(-\varepsilon, \varepsilon) \times S` onto a neighbourhood of the boundary pulling the primitive
+  back to the symplectization form, with $`(-\varepsilon, 0] \times S` mapped into the domain and
+  $`(0, \varepsilon) \times S` out of it.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.2.
-* K. Cieliebak, Y. Eliashberg, *From Stein to Weinstein and Back*, AMS Colloquium Publications 59,
+* K. Cieliebak, Y. Eliashberg, _From Stein to Weinstein and Back_, AMS Colloquium Publications 59,
   2012, Section 11.1 (Liouville domains and their collars).
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (Liouville domains).
 -/
 
@@ -89,17 +96,19 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless] [TopologicalSpace S]
   [ChartedSpace H' S] [IsManifold J (⊤ : ℕ∞) S] {ι : S → M}
 
-/-- **The boundary collar of a Liouville domain.** Let `W` be a Liouville domain for the form `ω`
-with primitive `α`, `dα = ω` and Liouville field `Z`, `ι_Z ω = α`, and let `ι : S → M` be a
-smooth injective immersion into the boundary of `W` of a nonempty compact boundaryless manifold of
-one dimension less. Then for some `ε > 0` the local flow map `Φ(t, s) = φₜ(ι s)` of `Z`, so with
-`Φ(0, s) = ι s`, is a diffeomorphism from `(-ε, ε) × S` onto an open subset of `M`, which pulls
-`α` back to the symplectization form `eᵗ ι^* α` of the contact form `ι^* α` and `ω` back to
-`d(eᵗ ι^* α)`. The trajectory of each `ι s` is defined on `(-ε, ε)`. The point `Φ(t, s)` lies in
-`W` exactly when `t ≤ 0`, and in the interior of `W` exactly when `t < 0`.
+/-- *The boundary collar of a Liouville domain.* Let {lean}`W` be a Liouville domain for the form
+{lean}`ω` with primitive {lean}`α`, $`d\alpha = \omega` and Liouville field {lean}`Z`,
+$`\iota_Z \omega = \alpha`, and let $`\iota : S \to M` be a smooth injective immersion into the
+boundary of {lean}`W` of a nonempty compact boundaryless manifold of one dimension less. Then for
+some $`\varepsilon > 0` the local flow map $`\Phi(t, s) = \varphi_t(\iota s)` of {lean}`Z`, so with
+$`\Phi(0, s) = \iota s`, is a diffeomorphism from $`(-\varepsilon, \varepsilon) \times S` onto an
+open subset of {lean}`M`, which pulls {lean}`α` back to the symplectization form $`e^t \iota^* \alpha` of the
+contact form $`\iota^* \alpha` and {lean}`ω` back to $`d(e^t \iota^* \alpha)`. The trajectory of each $`\iota s` is
+defined on $`(-\varepsilon, \varepsilon)`. The point $`\Phi(t, s)` lies in {lean}`W` exactly when
+$`t \le 0`, and in the interior of {lean}`W` exactly when $`t < 0`.
 
-In the convention `ω = -dλ`, where the Liouville field satisfies `ι_Z ω = -λ`, the primitive is
-`α = -λ`, and `Φ` pulls `-λ` back to `eᵗ (-λ)|_S`. -/
+In the convention $`\omega = -d\lambda`, where the Liouville field satisfies $`\iota_Z \omega = -\lambda`, the primitive is
+$`\alpha = -\lambda`, and $`\Phi` pulls $`-\lambda` back to $`e^t (-\lambda)|_S`. -/
 theorem exists_pos_partialDiffeomorph_mpullback_eq_symplectization [Nonempty S] [CompactSpace S]
     (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hι : ContMDiff J I (⊤ : ℕ∞) ι)

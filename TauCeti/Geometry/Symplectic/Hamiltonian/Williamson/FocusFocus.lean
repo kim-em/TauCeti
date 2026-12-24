@@ -18,82 +18,90 @@ import TauCeti.Geometry.Symplectic.Plane
 import TauCeti.Geometry.Symplectic.Spectrum
 import TauCeti.LinearAlgebra.Eigenspace.Commute
 import TauCeti.LinearAlgebra.Eigenspace.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Williamson's classification: the focus-focus type
 
-Let `(V, ω)` be a four-dimensional real symplectic vector space. The **focus-focus block** of a
-Darboux basis `(q₁, p₁, q₂, p₂)` is the pair of quadratic Hamiltonians
+Let $`(V, \omega)` be a four-dimensional real symplectic vector space. The *focus-focus block* of a
+Darboux basis $`(q_1, p_1, q_2, p_2)` is the pair of quadratic Hamiltonians
 
-`Q₁ = q₁ p₁ + q₂ p₂`,  `Q₂ = q₁ p₂ - q₂ p₁`
+$`Q_1 = q_1 p_1 + q_2 p_2`,  $`Q_2 = q_1 p_2 - q_2 p_1`
 
-(`TauCeti.SymplecticForm.focusFocus`). Their Hamiltonian endomorphisms commute and satisfy
-`A_{Q₁}² = 1` and `A_{Q₂}² = -1`. This file proves that these relations characterize the block, and
-deduces the focus-focus case of Williamson's classification of Cartan subalgebras of `sp(V, ω)`,
-first in dimension four and then in every dimension `4n`.
+({name}`TauCeti.SymplecticForm.focusFocus`). Their Hamiltonian endomorphisms commute and satisfy
+$`A_{Q_1}^2 = 1` and $`A_{Q_2}^2 = -1`. This file proves that these relations characterize the
+block, and deduces the focus-focus case of Williamson's classification of Cartan subalgebras of
+$`sp(V, \omega)`, first in dimension four and then in every dimension $`4n`.
 
-* `TauCeti.SymplecticForm.exists_isDarbouxBasis_apply_eq_of_commute`: if `A₁, A₂ ∈ sp(V, ω)`
-  commute with `A₁² = 1` and `A₂² = -1`, some Darboux basis `(q₁, p₁, q₂, p₂)` has `A₁ qᵢ = qᵢ`,
-  `A₁ pᵢ = -pᵢ`, `A₂ : q₁ ↦ q₂ ↦ -q₁` and `A₂ : p₁ ↦ p₂ ↦ -p₁`.
-* `TauCeti.SymplecticForm.exists_isDarbouxBasis_focusFocus_eq_iff`: **normal form of a
-  focus-focus pair.** Two quadratic forms `Q₁`, `Q₂` are the focus-focus block of a Darboux basis
-  exactly when they Poisson-commute with `A_{Q₁}² = 1` and `A_{Q₂}² = -1`.
-* `TauCeti.SymplecticForm.exists_isDarbouxBasis_span_eq_span_focusFocus_iff`: **Williamson's
-  classification, focus-focus type.** A Poisson-commuting family of quadratic forms spans the same
+* {forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_apply_eq_of_commute`: if
+  $`A_1, A_2 \in sp(V, \omega)` commute with $`A_1^2 = 1` and $`A_2^2 = -1`, some Darboux basis
+  $`(q_1, p_1, q_2, p_2)` has $`A_1 q_i = q_i`, $`A_1 p_i = -p_i`,
+  $`A_2 : q_1 \mapsto q_2 \mapsto -q_1` and $`A_2 : p_1 \mapsto p_2 \mapsto -p_1`.
+* {forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_focusFocus_eq_iff`: *normal form of a
+  focus-focus pair.* Two quadratic forms $`Q_1`, $`Q_2` are the focus-focus block of a Darboux basis
+  exactly when they Poisson-commute with $`A_{Q_1}^2 = 1` and $`A_{Q_2}^2 = -1`.
+* {forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_span_eq_span_focusFocus_iff`: *Williamson's
+  classification, focus-focus type.* A Poisson-commuting family of quadratic forms spans the same
   space as the focus-focus block of a Darboux basis exactly when its span contains a pair with
-  `A_{P₁}² = 1` and `A_{P₂}² = -1`. The family is then nondegenerate
-  (`isNondegenerateQuadraticFamily_of_mem_span_of_mul_self_eq_one_of_mul_self_eq_neg_one`).
+  $`A_{P_1}^2 = 1` and $`A_{P_2}^2 = -1`. The family is then nondegenerate
+  ({forward (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_of_mem_span_of_mul_self_eq_one_of_mul_self_eq_neg_one)}`isNondegenerateQuadraticFamily_of_mem_span_of_mul_self_eq_one_of_mul_self_eq_neg_one`).
 
-The Darboux basis is built from the eigenspaces `V₊` and `V₋` of the involution `A₁`. Both are
-isotropic, since `ω(A₁ u, w) = -ω(u, A₁ w)`, and `A₂` preserves them, acting on each as a complex
-structure. Take `q₁ ∈ V₊` nonzero and `q₂ = A₂ q₁`. For a vector `v` with `ω(q₁, v) ≠ 0`, the
-projection `m = v - A₁ v` to `V₋` still pairs nontrivially with `q₁`, and a combination `p₁` of
-`m` and `A₂ m` has `ω(q₁, p₁) = 1` and `ω(q₂, p₁) = 0`. Then `(q₁, p₁, q₂, A₂ p₁)` is a Darboux
-basis (`TauCeti.SymplecticForm.exists_isDarbouxBasis_coe_eq`). For a family whose span contains the
+The Darboux basis is built from the eigenspaces $`V_+` and $`V_-` of the involution $`A_1`. Both are
+isotropic, since $`\omega(A_1 u, w) = -\omega(u, A_1 w)`, and $`A_2` preserves them, acting on each
+as a complex structure. Take $`q_1 \in V_+` nonzero and $`q_2 = A_2 q_1`. For a vector $`v` with
+$`\omega(q_1, v) \ne 0`, the projection $`m = v - A_1 v` to $`V_-` still pairs nontrivially with
+$`q_1`, and a combination $`p_1` of $`m` and $`A_2 m` has $`\omega(q_1, p_1) = 1` and
+$`\omega(q_2, p_1) = 0`. Then $`(q_1, p_1, q_2, A_2 p_1)` is a Darboux basis
+({name}`TauCeti.SymplecticForm.exists_isDarbouxBasis_coe_eq`). For a family whose span contains the
 pair, every member Poisson-commutes with both forms, so its Hamiltonian endomorphism is a
-combination of `A₁` and `A₂` (`TauCeti.SymplecticForm.exists_eq_smul_add_smul_of_commute`).
+combination of $`A_1` and $`A_2`
+({name}`TauCeti.SymplecticForm.exists_eq_smul_add_smul_of_commute`).
 
 ## The focus-focus type in every dimension
 
-In a Darboux basis `(q₀, p₀, …, q₂ₙ₋₁, p₂ₙ₋₁)` of a space of dimension `4n`, the
-**focus-focus blocks** (`TauCeti.SymplecticForm.focusFocusBlocks`) are the focus-focus pairs of
-the planes `2j` and `2j + 1`, for `j < n`:
+In a Darboux basis $`(q_0, p_0, \ldots, q_{2n-1}, p_{2n-1})` of a space of dimension $`4n`, the
+*focus-focus blocks* ({name}`TauCeti.SymplecticForm.focusFocusBlocks`) are the focus-focus pairs of
+the planes $`2j` and $`2j + 1`, for $`j < n`:
 
-`Q₁ⱼ = q₂ⱼ p₂ⱼ + q₂ⱼ₊₁ p₂ⱼ₊₁`,  `Q₂ⱼ = q₂ⱼ p₂ⱼ₊₁ - q₂ⱼ₊₁ p₂ⱼ`.
+$`Q_{1j} = q_{2j} p_{2j} + q_{2j+1} p_{2j+1}`,  $`Q_{2j} = q_{2j} p_{2j+1} - q_{2j+1} p_{2j}`.
 
 They Poisson-commute
-(`TauCeti.SymplecticForm.IsDarbouxBasis.quadraticPoissonBracket_focusFocusBlocks`), and the
-Hamiltonian endomorphism of `∑ⱼ (aⱼ Q₁ⱼ + bⱼ Q₂ⱼ)` has the eigenvalues `±aⱼ ± bⱼ i` on the
-`j`-th block. Over `ℝ`, a complex eigenvalue `a + bi` of `A ∈ sp(V, ω)` with eigenvector `v + iw`
-is recorded as a vector `v ≠ 0` with `A v = a v - b w` and `A w = b v + a w`.
+({name}`TauCeti.SymplecticForm.IsDarbouxBasis.quadraticPoissonBracket_focusFocusBlocks`), and the
+Hamiltonian endomorphism of $`\sum_j (a_j Q_{1j} + b_j Q_{2j})` has the eigenvalues
+$`\pm a_j \pm b_j i` on the $`j`-th block. Over $`\mathbb{R}`, a complex eigenvalue $`a + bi` of
+$`A \in sp(V, \omega)` with eigenvector $`v + iw` is recorded as a vector $`v \ne 0` with
+$`A v = a v - b w` and $`A w = b v + a w`.
 
-* `IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_focusFocusBlocks`:
-  **Williamson's classification, focus-focus type, in every dimension.** If the span of a
-  nondegenerate family `Q` contains a form `P` whose Hamiltonian endomorphism has `dim V / 4`
-  distinct eigenvalues in the open first quadrant, then `Q` spans the same space as the
-  focus-focus blocks of some Darboux basis.
-* `IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_four_eq_finrank_iff`: this
-  characterizes the nondegenerate families of focus-focus type.
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_focusFocusBlocks)}`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_focusFocusBlocks`:
+  *Williamson's classification, focus-focus type, in every dimension.* If the span of a
+  nondegenerate family $`Q` contains a form $`P` whose Hamiltonian endomorphism has $`\dim V / 4`
+  distinct eigenvalues in the open first quadrant, then $`Q` spans the same space as the focus-focus
+  blocks of some Darboux basis.
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_four_eq_finrank_iff)}`IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_four_eq_finrank_iff`:
+  this characterizes the nondegenerate families of focus-focus type.
 
-For an eigenvalue `a + bi`, `a, b > 0`, of `A = A_P`, the vectors killed by a power of
-`f(A) = (A² - 2aA + a² + b²)(A² + 2aA + a² + b²)`
-(`TauCeti.SymplecticForm.focusFocusPoly`) form a symplectic subspace `G`, since `f` is even, and
-the family restricts to a nondegenerate family on `G`
-(`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict_maxGenEigenspace_aeval`).
-Distinct eigenvalues in the first quadrant give coprime polynomials `f`
-(`TauCeti.SymplecticForm.isCoprime_focusFocusPoly_focusFocusPoly_comp_neg_X`), so the subspaces
-`G` are pairwise `ω`-orthogonal
-(`TauCeti.SymplecticForm.apply_eq_zero_of_mem_maxGenEigenspace_aeval_focusFocusPoly`). Each has
-dimension at least four, because on a plane `A²` is a homothety and `f(A)` would be invertible
-(`TauCeti.SymplecticForm.four_le_finrank_maxGenEigenspace_aeval_focusFocusPoly`); as there are
-`dim V / 4` of them, each has dimension exactly four.
-Since `A` is semisimple, `f(A)` vanishes on `G`, and there the odd polynomials
+For an eigenvalue $`a + bi`, $`a, b > 0`, of $`A = A_P`, the vectors killed by a power of
+$`f(A) = (A^2 - 2aA + a^2 + b^2)(A^2 + 2aA + a^2 + b^2)`
+({forward}`TauCeti.SymplecticForm.focusFocusPoly`) form a symplectic subspace $`G`, since $`f` is
+even, and the family restricts to a nondegenerate family on $`G`
+({name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict_maxGenEigenspace_aeval`).
+Distinct eigenvalues in the first quadrant give coprime polynomials $`f`
+({forward}`TauCeti.SymplecticForm.isCoprime_focusFocusPoly_focusFocusPoly_comp_neg_X`), so the
+subspaces $`G` are pairwise $`\omega`-orthogonal
+({forward}`TauCeti.SymplecticForm.apply_eq_zero_of_mem_maxGenEigenspace_aeval_focusFocusPoly`). Each
+has dimension at least four, because on a plane $`A^2` is a homothety and $`f(A)` would be
+invertible
+({forward}`TauCeti.SymplecticForm.four_le_finrank_maxGenEigenspace_aeval_focusFocusPoly`); as there
+are $`\dim V / 4` of them, each has dimension exactly four. Since $`A` is semisimple, $`f(A)`
+vanishes on $`G`, and there the odd polynomials
 
-`A₁ = ((3a² - b²) A - A³) / (2a(a² + b²))`,  `A₂ = ((3b² - a²) A + A³) / (2b(a² + b²))`
+$`A_1 = ((3a^2 - b^2) A - A^3) / (2a(a^2 + b^2))`, $`A_2 = ((3b^2 - a^2) A + A^3) / (2b(a^2 + b^2))`
 
-in `A` satisfy `A₁² = 1`, `A₂² = -1` and `A = a A₁ + b A₂`. Their quadratic forms on `G` commute
-with the restricted family, so they lie in its span, and the four-dimensional classification
-applies on each `G`. The resulting Darboux bases of the subspaces `G` assemble to one of `V`.
+in $`A` satisfy $`A_1^2 = 1`, $`A_2^2 = -1` and $`A = a A_1 + b A_2`. Their quadratic forms on $`G`
+commute with the restricted family, so they lie in its span, and the four-dimensional classification
+applies on each $`G`. The resulting Darboux bases of the subspaces $`G` assemble to one of $`V`.
 
 ## References
 
@@ -119,8 +127,9 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] {ω : SymplecticForm V}
 
 /-! ### Darboux bases adapted to a focus-focus pair -/
 
-/-- Let `A₁, A₂ ∈ sp(V, ω)` commute, with `A₁² = 1` and `A₂² = -1`, and let `q ≠ 0` be fixed by
-`A₁`. Then some vector `p` negated by `A₁` has `ω(q, p) = 1` and `ω(A₂ q, p) = 0`. -/
+/-- Let $`A_1, A_2 \in sp(V, \omega)` commute, with $`A_1^2 = 1` and $`A_2^2 = -1`, and let
+$`q \ne 0` be fixed by {lean}`A₁`. Then some vector $`p` negated by {lean}`A₁` has
+$`\omega(q, p) = 1` and $`\omega(A_2 q, p) = 0`. -/
 private theorem exists_apply_eq_neg_apply_eq_one_apply_eq_zero
     {A₁ A₂ : skewAdjointLieSubalgebra ω.toBilinForm} (h₁ : (A₁ : Module.End ℝ V) * A₁ = 1)
     (h₂ : (A₂ : Module.End ℝ V) * A₂ = -1) (h₁₂ : Commute (A₁ : Module.End ℝ V) A₂) {q : V}
@@ -166,10 +175,10 @@ private theorem exists_apply_eq_neg_apply_eq_one_apply_eq_zero
       smul_eq_mul]
     ring
 
-/-- **Darboux bases adapted to a focus-focus pair.** In a four-dimensional symplectic vector
-space, let `A₁, A₂ ∈ sp(V, ω)` commute, with `A₁² = 1` and `A₂² = -1`. Then some Darboux basis
-`(q₁, p₁, q₂, p₂)` has `A₁ qᵢ = qᵢ` and `A₁ pᵢ = -pᵢ`, while `A₂` sends `q₁ ↦ q₂ ↦ -q₁` and
-`p₁ ↦ p₂ ↦ -p₁`. -/
+/-- *Darboux bases adapted to a focus-focus pair.* In a four-dimensional symplectic vector space,
+let $`A_1, A_2 \in sp(V, \omega)` commute, with $`A_1^2 = 1` and $`A_2^2 = -1`. Then some Darboux
+basis $`(q_1, p_1, q_2, p_2)` has $`A_1 q_i = q_i` and $`A_1 p_i = -p_i`, while {lean}`A₂` sends
+$`q_1 \mapsto q_2 \mapsto -q_1` and $`p_1 \mapsto p_2 \mapsto -p_1`. -/
 theorem exists_isDarbouxBasis_apply_eq_of_commute (hV : finrank ℝ V = 4)
     {A₁ A₂ : skewAdjointLieSubalgebra ω.toBilinForm} (h₁ : (A₁ : Module.End ℝ V) * A₁ = 1)
     (h₂ : (A₂ : Module.End ℝ V) * A₂ = -1) (h₁₂ : Commute (A₁ : Module.End ℝ V) A₂) :
@@ -217,10 +226,10 @@ theorem exists_isDarbouxBasis_apply_eq_of_commute (hV : finrank ℝ V = 4)
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Normal form of a focus-focus pair.** On a four-dimensional symplectic vector space, two
-quadratic forms `Q₁`, `Q₂` are the focus-focus block `q₁ p₁ + q₂ p₂`, `q₁ p₂ - q₂ p₁` of some
-Darboux basis `(q₁, p₁, q₂, p₂)` exactly when their Hamiltonian endomorphisms satisfy
-`A_{Q₁}² = 1` and `A_{Q₂}² = -1` and the forms Poisson-commute. -/
+/-- *Normal form of a focus-focus pair.* On a four-dimensional symplectic vector space, two
+quadratic forms {lean}`Q₁`, {lean}`Q₂` are the focus-focus block $`q_1 p_1 + q_2 p_2`,
+$`q_1 p_2 - q_2 p_1` of some Darboux basis $`(q_1, p_1, q_2, p_2)` exactly when their Hamiltonian
+endomorphisms satisfy $`A_{Q_1}^2 = 1` and $`A_{Q_2}^2 = -1` and the forms Poisson-commute. -/
 theorem exists_isDarbouxBasis_focusFocus_eq_iff (hV : finrank ℝ V = 4)
     {Q₁ Q₂ : QuadraticForm ℝ V} :
     (∃ b : Basis (Fin 2 × Fin 2) ℝ V, ω.IsDarbouxBasis b ∧ focusFocus b = ![Q₁, Q₂]) ↔
@@ -241,10 +250,10 @@ theorem exists_isDarbouxBasis_focusFocus_eq_iff (hV : finrank ℝ V = 4)
     · simpa [hb.hamiltonianEnd_focusFocus_zero_apply] using (hA₁ c).symm
     · simpa [hb.hamiltonianEnd_focusFocus_one_apply] using (hA₂ c).symm
 
-/-- **Williamson's classification, focus-focus type.** On a four-dimensional symplectic vector
-space, a Poisson-commuting family `Q` of quadratic forms spans the same space as the focus-focus
-block of some Darboux basis exactly when its span contains forms `P₁`, `P₂` with
-`A_{P₁}² = 1` and `A_{P₂}² = -1`. -/
+/-- *Williamson's classification, focus-focus type.* On a four-dimensional symplectic vector space,
+a Poisson-commuting family {lean}`Q` of quadratic forms spans the same space as the focus-focus
+block of some Darboux basis exactly when its span contains forms $`P_1`, $`P_2` with
+$`A_{P_1}^2 = 1` and $`A_{P_2}^2 = -1`. -/
 theorem exists_isDarbouxBasis_span_eq_span_focusFocus_iff (hV : finrank ℝ V = 4) {ι : Type*}
     {Q : ι → QuadraticForm ℝ V} (hQ : ∀ i j, ω.quadraticPoissonBracket (Q i) (Q j) = 0) :
     (∃ b : Basis (Fin 2 × Fin 2) ℝ V, ω.IsDarbouxBasis b ∧
@@ -284,10 +293,10 @@ theorem exists_isDarbouxBasis_span_eq_span_focusFocus_iff (hV : finrank ℝ V = 
       · simpa [hbP] using hP₁
       · simpa [hbP] using hP₂
 
-/-- **A Poisson-commuting family containing a focus-focus pair is nondegenerate.** On a
-four-dimensional symplectic vector space, if the span of a Poisson-commuting family `Q` of
-quadratic forms contains forms `P₁`, `P₂` with `A_{P₁}² = 1` and `A_{P₂}² = -1`, then the
-Hamiltonian endomorphisms of `Q` span a Cartan subalgebra of `sp(V, ω)`. -/
+/-- *A Poisson-commuting family containing a focus-focus pair is nondegenerate.* On a
+four-dimensional symplectic vector space, if the span of a Poisson-commuting family {lean}`Q` of
+quadratic forms contains forms {lean}`P₁`, {lean}`P₂` with $`A_{P_1}^2 = 1` and $`A_{P_2}^2 = -1`,
+then the Hamiltonian endomorphisms of {lean}`Q` span a Cartan subalgebra of $`sp(V, \omega)`. -/
 theorem isNondegenerateQuadraticFamily_of_mem_span_of_mul_self_eq_one_of_mul_self_eq_neg_one
     (hV : finrank ℝ V = 4) {ι : Type*} {Q : ι → QuadraticForm ℝ V}
     (hQ : ∀ i j, ω.quadraticPoissonBracket (Q i) (Q j) = 0) {P₁ P₂ : QuadraticForm ℝ V}
@@ -304,21 +313,21 @@ theorem isNondegenerateQuadraticFamily_of_mem_span_of_mul_self_eq_one_of_mul_sel
 
 open Polynomial
 
-/-- The real polynomial `(X² - 2aX + a² + b²)(X² + 2aX + a² + b²)`, whose complex roots are
-`±a ± bi`. Its generalized kernel at a Hamiltonian endomorphism with eigenvalue `a + bi`,
-`a, b ≠ 0`, is a symplectic subspace of dimension at least four
-(`four_le_finrank_maxGenEigenspace_aeval_focusFocusPoly`). -/
+/-- The real polynomial $`(X^2 - 2aX + a^2 + b^2)(X^2 + 2aX + a^2 + b^2)`, whose complex roots are
+$`\pm a \pm bi`. Its generalized kernel at a Hamiltonian endomorphism with eigenvalue $`a + bi`,
+$`a, b \ne 0`, is a symplectic subspace of dimension at least four
+({forward}`four_le_finrank_maxGenEigenspace_aeval_focusFocusPoly`). -/
 noncomputable def focusFocusPoly (a b : ℝ) : ℝ[X] :=
   (X ^ 2 - C (2 * a) * X + C (a ^ 2 + b ^ 2)) * (X ^ 2 + C (2 * a) * X + C (a ^ 2 + b ^ 2))
 
-/-- The defining formula of `focusFocusPoly a b`. -/
+/-- The defining formula of {lean}`focusFocusPoly a b`. -/
 theorem focusFocusPoly_def (a b : ℝ) :
     focusFocusPoly a b =
       (X ^ 2 - C (2 * a) * X + C (a ^ 2 + b ^ 2)) * (X ^ 2 + C (2 * a) * X + C (a ^ 2 + b ^ 2)) :=
   (rfl)
 
-/-- The value of `(X² - 2aX + a² + b²)(X² + 2aX + a² + b²)` at `x` is
-`((x - a)² + b²)((x + a)² + b²)`. -/
+/-- The value of $`(X^2 - 2aX + a^2 + b^2)(X^2 + 2aX + a^2 + b^2)` at {lean}`x` is
+$`((x - a)^2 + b^2)((x + a)^2 + b^2)`. -/
 theorem aeval_focusFocusPoly {R : Type*} [CommRing R] [Algebra ℝ R] (x : R) (a b : ℝ) :
     aeval x (focusFocusPoly a b) =
       ((x - algebraMap ℝ R a) ^ 2 + algebraMap ℝ R b ^ 2) *
@@ -326,14 +335,15 @@ theorem aeval_focusFocusPoly {R : Type*} [CommRing R] [Algebra ℝ R] (x : R) (a
   simp only [focusFocusPoly, map_mul, map_add, map_sub, map_pow, aeval_X, aeval_C, map_ofNat]
   ring
 
-/-- The polynomial `focusFocusPoly a b` is even. -/
+/-- The polynomial {lean}`focusFocusPoly a b` is even. -/
 theorem focusFocusPoly_comp_neg_X (a b : ℝ) :
     (focusFocusPoly a b).comp (-X) = focusFocusPoly a b := by
   simp only [focusFocusPoly, mul_comp, add_comp, sub_comp, pow_comp, X_comp, C_comp]
   ring
 
-/-- The complex roots of `(X² - 2aX + a² + b²)(X² + 2aX + a² + b²)`, `b ≠ 0`, are the numbers
-`±a ± bi`, so their real and imaginary parts have absolute values `|a|` and `|b|`. -/
+/-- The complex roots of $`(X^2 - 2aX + a^2 + b^2)(X^2 + 2aX + a^2 + b^2)`, $`b \ne 0`, are the
+numbers $`\pm a \pm bi`, so their real and imaginary parts have absolute values $`|a|` and $`|b|`.
+-/
 theorem abs_re_eq_and_abs_im_eq_of_aeval_focusFocusPoly_eq_zero {a b : ℝ} (hb : b ≠ 0) {w : ℂ}
     (hw : aeval w (focusFocusPoly a b) = 0) : |w.re| = |a| ∧ |w.im| = |b| := by
   rw [aeval_focusFocusPoly] at hw
@@ -362,9 +372,9 @@ theorem abs_re_eq_and_abs_im_eq_of_aeval_focusFocusPoly_eq_zero {a b : ℝ} (hb 
   · obtain ⟨h1, h2⟩ := key (c := -a) (by simpa using h)
     exact ⟨by rw [h1, abs_neg], h2⟩
 
-/-- For distinct points `a + bi` and `a' + b'i` of the open first quadrant, the polynomial
-`(X² - 2aX + a² + b²)(X² + 2aX + a² + b²)` and the reflection of its analogue for `(a', b')` are
-coprime. -/
+/-- For distinct points $`a + bi` and $`a' + b'i` of the open first quadrant, the polynomial
+$`(X^2 - 2aX + a^2 + b^2)(X^2 + 2aX + a^2 + b^2)` and the reflection of its analogue for $`(a', b')`
+are coprime. -/
 theorem isCoprime_focusFocusPoly_focusFocusPoly_comp_neg_X {a b a' b' : ℝ} (ha : 0 < a)
     (hb : 0 < b) (ha' : 0 < a') (hb' : 0 < b') (hne : a ≠ a' ∨ b ≠ b') :
     IsCoprime (focusFocusPoly a b) ((focusFocusPoly a' b').comp (-X)) := by
@@ -381,8 +391,8 @@ theorem isCoprime_focusFocusPoly_focusFocusPoly_comp_neg_X {a b a' b' : ℝ} (ha
   · exact h (h₁.symm.trans h₁')
   · exact h (h₂.symm.trans h₂')
 
-/-- For `a, b ≠ 0` the polynomial `(X² - 2aX + a² + b²)(X² + 2aX + a² + b²)` is coprime to
-`X² - μ` for every real `μ`: the squares of its roots `±a ± bi` are not real. -/
+/-- For $`a, b \ne 0` the polynomial $`(X^2 - 2aX + a^2 + b^2)(X^2 + 2aX + a^2 + b^2)` is coprime to
+$`X^2 - \mu` for every real {lean}`μ`: the squares of its roots $`\pm a \pm bi` are not real. -/
 theorem isCoprime_focusFocusPoly_X_sq_sub_C {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (μ : ℝ) :
     IsCoprime (focusFocusPoly a b) (X ^ 2 - C μ) := by
   refine (isCoprime_iff_aeval_ne_zero_of_isAlgClosed ℝ ℂ _ _).2 fun w ↦ ?_
@@ -397,9 +407,10 @@ theorem isCoprime_focusFocusPoly_X_sq_sub_C {a b : ℝ} (ha : a ≠ 0) (hb : b �
   exact mul_ne_zero hre him (by linear_combination h / 2)
 
 omit [FiniteDimensional ℝ V] in
-/-- For `A ∈ sp(V, ω)` and distinct points `z` and `z'` of the open first quadrant, `ω` pairs the
-vectors killed by a power of `focusFocusPoly z.re z.im` evaluated at `A` trivially with those
-killed by a power of `focusFocusPoly z'.re z'.im` evaluated at `A`. -/
+/-- For $`A \in sp(V, \omega)` and distinct points {lean}`z` and {lean}`z'` of the open first
+quadrant, {lean}`ω` pairs the vectors killed by a power of {lean}`focusFocusPoly z.re z.im`
+evaluated at {lean}`A` trivially with those killed by a power of {lean}`focusFocusPoly z'.re z'.im`
+evaluated at {lean}`A`. -/
 theorem apply_eq_zero_of_mem_maxGenEigenspace_aeval_focusFocusPoly {A : Module.End ℝ V}
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) {z z' : ℂ} (hz : 0 < z.re ∧ 0 < z.im)
     (hz' : 0 < z'.re ∧ 0 < z'.im) (hzz' : z ≠ z') {v w : V}
@@ -410,10 +421,12 @@ theorem apply_eq_zero_of_mem_maxGenEigenspace_aeval_focusFocusPoly {A : Module.E
   by_contra! h
   exact hzz' (Complex.ext h.1 h.2)
 
-/-- **The focus-focus pair as odd polynomials.** For `a, b > 0` there are odd polynomials `p₁`,
-`p₂` with `p₁² ≡ 1` and `p₂² ≡ -1` modulo `f = (X² - 2aX + a² + b²)(X² + 2aX + a² + b²)`, namely
-`p₁ = ((3a² - b²) X - X³) / (2a(a² + b²))` and `p₂ = ((3b² - a²) X + X³) / (2b(a² + b²))`: on the
-roots `±a ± bi` of `f`, they take the values `±1` and `±i`. -/
+/-- *The focus-focus pair as odd polynomials.* For $`a, b > 0` there are odd polynomials $`p_1`,
+$`p_2` with $`p_1^2 \equiv 1` and $`p_2^2 \equiv -1` modulo
+$`f = (X^2 - 2aX + a^2 + b^2)(X^2 + 2aX + a^2 + b^2)`, namely
+$`p_1 = ((3a^2 - b^2) X - X^3) / (2a(a^2 + b^2))` and
+$`p_2 = ((3b^2 - a^2) X + X^3) / (2b(a^2 + b^2))`: on the roots $`\pm a \pm bi` of $`f`, they take
+the values $`\pm1` and $`\pm i`. -/
 private theorem exists_odd_mul_self_eq {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     ∃ p₁ p₂ s₁ s₂ : ℝ[X], p₁.comp (-X) = -p₁ ∧ p₂.comp (-X) = -p₂ ∧
       p₁ * p₁ = 1 + s₁ * focusFocusPoly a b ∧ p₂ * p₂ = -1 + s₂ * focusFocusPoly a b := by
@@ -437,9 +450,9 @@ private theorem exists_odd_mul_self_eq {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     linear_combination (-(C c₂ * (2 * C b * (C a ^ 2 + C b ^ 2)) + 1)) * hc₂
 
 omit [FiniteDimensional ℝ V] in
-/-- If `A v = a v - b w` and `A w = b v + a w`, so that `v + iw` is an eigenvector of `A` for the
-eigenvalue `a + bi`, then `focusFocusPoly a b` evaluated at `A` kills `v`: already its factor
-`A² - 2aA + a² + b²` does. -/
+/-- If $`A v = a v - b w` and $`A w = b v + a w`, so that $`v + iw` is an eigenvector of {lean}`A`
+for the eigenvalue $`a + bi`, then {lean}`focusFocusPoly a b` evaluated at {lean}`A` kills
+{lean}`v`: already its factor $`A^2 - 2aA + a^2 + b^2` does. -/
 theorem aeval_focusFocusPoly_apply_eq_zero {A : Module.End ℝ V} {a b : ℝ} {v w : V}
     (hAv : A v = a • v - b • w) (hAw : A w = b • v + a • w) :
     aeval A (focusFocusPoly a b) v = 0 := by
@@ -450,9 +463,9 @@ theorem aeval_focusFocusPoly_apply_eq_zero {A : Module.End ℝ V} {a b : ℝ} {v
     module
   rw [focusFocusPoly, mul_comm, map_mul, mul_apply_eq_comp, hq, map_zero]
 
-/-- If `A ∈ sp(V, ω)` has the eigenvalue `a + bi`, `a, b ≠ 0`, with eigenvector `v + iw`, then the
-vectors killed by a power of `(A² - 2aA + a² + b²)(A² + 2aA + a² + b²)` form a subspace of
-dimension at least four. -/
+/-- If $`A \in sp(V, \omega)` has the eigenvalue $`a + bi`, $`a, b \ne 0`, with eigenvector
+$`v + iw`, then the vectors killed by a power of $`(A^2 - 2aA + a^2 + b^2)(A^2 + 2aA + a^2 + b^2)`
+form a subspace of dimension at least four. -/
 theorem four_le_finrank_maxGenEigenspace_aeval_focusFocusPoly {A : Module.End ℝ V}
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0)
     {v w : V} (hv : v ≠ 0) (hAv : A v = a • v - b • w) (hAw : A w = b • v + a • w) :
@@ -487,8 +500,8 @@ theorem four_le_finrank_maxGenEigenspace_aeval_focusFocusPoly {A : Module.End �
     exact hv ((smul_eq_zero.1 hfv).resolve_left hpos.ne')
   omega
 
-/-- If `dim V = 4k` and `k` pairwise `ω`-orthogonal symplectic subspaces have dimension at least
-four, they all have dimension four. -/
+/-- If $`\dim V = 4k` and {lean}`k` pairwise {lean}`ω`-orthogonal symplectic subspaces have
+dimension at least four, they all have dimension four. -/
 private theorem finrank_eq_four_of_four_le {k : ℕ} (hk : k * 4 = finrank ℝ V)
     {G : Fin k → Submodule ℝ V} (hGs : ∀ j, ω.IsSymplectic (G j))
     (horth : Pairwise fun j j' ↦ ∀ v ∈ G j, ∀ w ∈ G j', ω v w = 0)
@@ -502,10 +515,10 @@ private theorem finrank_eq_four_of_four_le {k : ℕ} (hk : k * 4 = finrank ℝ V
 
 variable {ι : Type*} {Q : ι → QuadraticForm ℝ V}
 
-/-- **The focus-focus pair on one block.** Let `P` lie in the span of a nondegenerate family `Q`,
-let `a, b > 0`, and suppose that the vectors killed by a power of
-`(A_P² - 2aA_P + a² + b²)(A_P² + 2aA_P + a² + b²)` form a four-dimensional subspace `G`. Then the
-restriction of `Q` to `G` spans the focus-focus block of a Darboux basis of `G`. -/
+/-- *The focus-focus pair on one block.* Let {lean}`P` lie in the span of a nondegenerate family
+{lean}`Q`, let $`a, b > 0`, and suppose that the vectors killed by a power of
+$`(A_P^2 - 2aA_P + a^2 + b^2)(A_P^2 + 2aA_P + a^2 + b^2)` form a four-dimensional subspace $`G`.
+Then the restriction of {lean}`Q` to $`G` spans the focus-focus block of a Darboux basis of $`G`. -/
 private theorem exists_isDarbouxBasis_block (h : ω.IsNondegenerateQuadraticFamily Q)
     {P : QuadraticForm ℝ V} (hP : P ∈ Submodule.span ℝ (Set.range Q)) {a b : ℝ} (ha : 0 < a)
     (hb : 0 < b)
@@ -567,9 +580,9 @@ private theorem exists_isDarbouxBasis_block (h : ω.IsNondegenerateQuadraticFami
     exact LinearMap.ext fun v ↦ Subtype.ext <| (hsq hp₂sq v.property).trans (by simp)
 
 /-- On the blocks of a Darboux basis assembled from Darboux bases of orthogonal four-dimensional
-subspaces `G j`, a quadratic form `R` whose Hamiltonian endomorphism preserves every `G j`, and
-whose restriction to each `G j` lies in the span of the focus-focus block of `b' j`, lies in the
-span of the focus-focus blocks of the assembled basis. -/
+subspaces $`G(j)`, a quadratic form {lean}`R` whose Hamiltonian endomorphism preserves every
+$`G(j)`, and whose restriction to each $`G(j)` lies in the span of the focus-focus block of
+$`b'(j)`, lies in the span of the focus-focus blocks of the assembled basis. -/
 private theorem mem_span_focusFocusBlocks_of_blocks {k : ℕ} {G : Fin k → Submodule ℝ V}
     (hGs : ∀ j, ω.IsSymplectic (G j)) {b' : ∀ j, Basis (Fin 2 × Fin 2) ℝ (G j)}
     (hb' : ∀ j, (ω.restrict (G j) (hGs j).nondegenerate_restrict).IsDarbouxBasis (b' j))
@@ -604,12 +617,12 @@ private theorem mem_span_focusFocusBlocks_of_blocks {k : ℕ} {G : Fin k → Sub
 
 namespace IsNondegenerateQuadraticFamily
 
-/-- **Williamson's classification, focus-focus type, in every dimension.** Let `Q` be a
-nondegenerate family of quadratic forms on `V`, and suppose that its span contains a form `P`
-whose Hamiltonian endomorphism has `dim V / 4` distinct eigenvalues `z = a + bi` with `a, b > 0`,
-listed in `s`: for each of them there are `v ≠ 0` and `w` with `A_P v = a v - b w` and
-`A_P w = b v + a w`, so that `A_P (v + iw) = z (v + iw)`. Then the span of `Q` is the span of the
-focus-focus blocks of some Darboux basis. -/
+/-- *Williamson's classification, focus-focus type, in every dimension.* Let {lean}`Q` be a
+nondegenerate family of quadratic forms on {lean}`V`, and suppose that its span contains a form
+{lean}`P` whose Hamiltonian endomorphism has $`\dim V / 4` distinct eigenvalues $`z = a + bi` with
+$`a, b > 0`, listed in {lean}`s`: for each of them there are $`v \ne 0` and $`w` with
+$`A_P v = a v - b w` and $`A_P w = b v + a w`, so that $`A_P (v + iw) = z (v + iw)`. Then the span
+of {lean}`Q` is the span of the focus-focus blocks of some Darboux basis. -/
 theorem exists_isDarbouxBasis_span_eq_span_focusFocusBlocks
     (h : ω.IsNondegenerateQuadraticFamily Q) {P : QuadraticForm ℝ V}
     (hP : P ∈ Submodule.span ℝ (Set.range Q)) {s : Finset ℂ} (hs : s.card * 4 = finrank ℝ V)
@@ -658,9 +671,9 @@ theorem exists_isDarbouxBasis_span_eq_span_focusFocusBlocks
   · rw [← hspan' j]
     exact Submodule.subset_span ⟨i, rfl⟩
 
-/-- **Nondegenerate families of focus-focus type.** The span of a nondegenerate family `Q`
-contains a form `P` whose Hamiltonian endomorphism has `dim V / 4` distinct eigenvalues `a + bi`
-with `a, b > 0`, each with an eigenvector `v + iw`, `v ≠ 0`, exactly when it is the span of the
+/-- *Nondegenerate families of focus-focus type.* The span of a nondegenerate family {lean}`Q`
+contains a form $`P` whose Hamiltonian endomorphism has $`\dim V / 4` distinct eigenvalues $`a + bi`
+with $`a, b > 0`, each with an eigenvector $`v + iw`, $`v \ne 0`, exactly when it is the span of the
 focus-focus blocks of some Darboux basis. -/
 theorem exists_mem_span_card_mul_four_eq_finrank_iff (h : ω.IsNondegenerateQuadraticFamily Q) :
     (∃ P ∈ Submodule.span ℝ (Set.range Q), ∃ s : Finset ℂ, s.card * 4 = finrank ℝ V ∧

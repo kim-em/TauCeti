@@ -8,55 +8,64 @@ module
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.LineFrame
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Coefficient
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LineTrivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal operators of tori in a frame of the normal line
 
-Let `C = ℂ ⧸ Λ` be a torus and `D` a real Cauchy–Riemann operator on a complex line bundle `V` over
-`C`, for instance the normal Cauchy–Riemann operator `D_N` of an embedded pseudoholomorphic torus
-in an almost complex four-manifold (`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`), on its
-complex normal line. A nowhere vanishing section `e` of `V` reads `D` as the operator
-`D_e σ = e⁻¹ D (σ e)` on functions on `C` (`TauCeti.lineFrameOperator`), a real Cauchy–Riemann
-operator on the trivial line. So `D_e = ∂bar + ν_e + μ_e conj` with the coefficients
-`ν_e = torusLinearCoeff D_e` and `μ_e = torusConjCoeff D_e`
-(`TauCeti.IsRealCauchyRiemannOperator.apply_eq_torusCauchyRiemannOperator`), and in the frame `e`
+Let $`C = \mathbb{C} / \Lambda` be a torus and $`D` a real Cauchy–Riemann operator on a complex line
+bundle $`V` over $`C`, for instance the normal Cauchy–Riemann operator $`D_N` of an embedded
+pseudoholomorphic torus in an almost complex four-manifold
+({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`), on its complex normal line. A nowhere
+vanishing section $`e` of $`V` reads $`D` as the operator $`D_e \sigma = e^{-1} D(\sigma e)` on
+functions on $`C` ({name}`TauCeti.lineFrameOperator`), a real Cauchy–Riemann operator on the trivial
+line. So $`D_e = \partial\operatorname{bar} + \nu_e + \mu_e \operatorname{conj}` with the
+coefficients $`\nu_e = \operatorname{torusLinearCoeff}(D_e)` and
+$`\mu_e = \operatorname{torusConjCoeff}(D_e)`
+({name}`TauCeti.IsRealCauchyRiemannOperator.apply_eq_torusCauchyRiemannOperator`), and in the frame
+$`e`
 
-`D (σ e) = (∂bar σ + ν_e σ + μ_e conj σ) e`
+$`D(\sigma e) = (\partial\operatorname{bar}(\sigma) + \nu_e \sigma + \mu_e \operatorname{conj}(\sigma)) e`
 
-(`TauCeti.IsRealCauchyRiemannOperator.apply_smul_eq_torusCauchyRiemannOperator_smul`).
+({forward}`TauCeti.IsRealCauchyRiemannOperator.apply_smul_eq_torusCauchyRiemannOperator_smul`).
 
-**Change of frame.** If `e' = g e` for a nowhere vanishing function `g`, the coefficients in the
+*Change of frame.* If $`e' = g e` for a nowhere vanishing function $`g`, the coefficients in the
 two frames are related by
 
-`ν_(e') = ν_e + ∂bar g / g`,  `μ_(e') = μ_e conj g / g`
+$`\nu_{e'} = \nu_e + \partial\operatorname{bar}(g) / g`,
+$`\mu_{e'} = \mu_e \operatorname{conj}(g) / g`
 
-(`TauCeti.IsRealCauchyRiemannOperator.torusLinearCoeff_lineFrameOperator_of_eq_smul`,
-`TauCeti.IsRealCauchyRiemannOperator.torusConjCoeff_lineFrameOperator_of_eq_smul`). This is the law
-under which the twisted determinant signs of the model operator `∂bar + ν + μ conj` are invariant
-(`TauCeti.torusTwistSign_eq_of_frame`). Hence for smooth `D` the twisted signs
-`TauCeti.torusTwistSign` of `D_e`, the determinant signs of `D` twisted by the four real sign
-lines of the torus, do not depend on the smooth frame `e`
-(`TauCeti.IsRealCauchyRiemannOperator.torusTwistSign_lineFrameOperator_eq`).
+({forward}`TauCeti.IsRealCauchyRiemannOperator.torusLinearCoeff_lineFrameOperator_of_eq_smul`,
+{forward}`TauCeti.IsRealCauchyRiemannOperator.torusConjCoeff_lineFrameOperator_of_eq_smul`). This is
+the law under which the twisted determinant signs of the model operator
+$`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` are invariant
+({name}`TauCeti.torusTwistSign_eq_of_frame`). Hence for smooth $`D` the twisted signs
+{name}`TauCeti.torusTwistSign` of $`D_e`, the determinant signs of $`D` twisted by the four real
+sign lines of the torus, do not depend on the smooth frame $`e`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.torusTwistSign_lineFrameOperator_eq`).
 
-**The normal operator of an embedded torus.** For a smooth pseudoholomorphic embedding of `C`
-whose complex normal line has a smooth nowhere vanishing section `e`, the normal operator read in
-`e` is a smooth real Cauchy–Riemann operator on the trivial line
-(in the namespace `TauCeti.SmoothEmbedding`,
-`isRealCauchyRiemannOperator_lineFrameOperator_normalCauchyRiemannOperator` and
-`contMDiffCovariantDerivativeOn_lineFrameOperator_normalCauchyRiemannOperator`),
+*The normal operator of an embedded torus.* For a smooth pseudoholomorphic embedding of $`C` whose
+complex normal line has a smooth nowhere vanishing section $`e`, the normal operator read in $`e` is
+a smooth real Cauchy–Riemann operator on the trivial line (in the namespace
+{name}`TauCeti.SmoothEmbedding`,
+{name (full := TauCeti.SmoothEmbedding.isRealCauchyRiemannOperator_lineFrameOperator_normalCauchyRiemannOperator)}`isRealCauchyRiemannOperator_lineFrameOperator_normalCauchyRiemannOperator`
+and
+{name (full := TauCeti.SmoothEmbedding.contMDiffCovariantDerivativeOn_lineFrameOperator_normalCauchyRiemannOperator)}`contMDiffCovariantDerivativeOn_lineFrameOperator_normalCauchyRiemannOperator`),
 so its twisted signs are defined, and they are the same in every smooth normal frame
-(`TauCeti.SmoothEmbedding.torusTwistSign_lineFrameOperator_normalCauchyRiemannOperator_eq`). These
-are the four twisted determinant signs that label the torus in Taubes's count of
-pseudoholomorphic curves; the untwisted one is the sign of the canonical orientation of `D_e` as a
+({forward}`TauCeti.SmoothEmbedding.torusTwistSign_lineFrameOperator_normalCauchyRiemannOperator_eq`).
+These are the four twisted determinant signs that label the torus in Taubes's count of
+pseudoholomorphic curves; the untwisted one is the sign of the canonical orientation of $`D_e` as a
 real Cauchy–Riemann operator on the trivial line (in the namespace
-`TauCeti.IsRealCauchyRiemannOperator`,
-`detLineSign_canonicalDetLineOrientation_eq_torusTwistSign_zero`).
+{name}`TauCeti.IsRealCauchyRiemannOperator`,
+{name (full := TauCeti.IsRealCauchyRiemannOperator.detLineSign_canonicalDetLineOrientation_eq_torusTwistSign_zero)}`detLineSign_canonicalDetLineOrientation_eq_torusTwistSign_zero`).
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1 (real Cauchy–Riemann operators in a trivialization).
 -/
 
@@ -88,9 +97,11 @@ variable (hD : IsRealCauchyRiemannOperator ℂ (ofComplexManifold ℂ (ℂ ⧸ �
 
 include hD hes
 
-/-- **A real Cauchy–Riemann operator on a line bundle over a torus in a frame.** In a
-differentiable frame `e`, `D (σ e) = (∂bar σ + ν σ + μ conj σ) e` at every point where `σ` is
-differentiable, with the coefficients `ν` and `μ` of the operator `D_e` read in the frame. -/
+/-- *A real Cauchy–Riemann operator on a line bundle over a torus in a frame.* In a differentiable
+frame {lean}`e`,
+$`D(\sigma e) = (\partial\operatorname{bar}(\sigma) + \nu \sigma + \mu \operatorname{conj}(\sigma)) e`
+at every point where {lean}`σ` is differentiable, with the coefficients $`\nu` and $`\mu` of the
+operator $`D_e` read in the frame. -/
 theorem apply_smul_eq_torusCauchyRiemannOperator_smul {σ : ℂ ⧸ Λ → ℂ} {x : ℂ ⧸ Λ}
     (hσ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) σ x) (v : TangentSpace 𝓘(ℝ, ℂ) x) :
     D (fun y ↦ σ y • e y) x v =
@@ -99,8 +110,8 @@ theorem apply_smul_eq_torusCauchyRiemannOperator_smul {σ : ℂ ⧸ Λ → ℂ} 
   rw [apply_smul_eq_lineFrameOperator_smul e he,
     (hD.lineFrameOperator he hes).apply_eq_torusCauchyRiemannOperator hσ]
 
-/-- In the frame `g e`, the operator `D_(g e)` agrees on constants with the model operator whose
-coefficients are those of `D_e` changed by `g`. -/
+/-- In the frame $`g e`, the operator $`D_{g e}` agrees on constants with the model operator whose
+coefficients are those of $`D_e` changed by {lean}`g`. -/
 private theorem lineFrameOperator_const_of_eq_smul {e' : Π x, V x} {he' : ∀ x, e' x ≠ 0}
     {g : ℂ ⧸ Λ → ℂ} (hg : MDifferentiable 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) g) (hg₀ : ∀ x, g x ≠ 0)
     (hge : ∀ x, e' x = g x • e x) (c : ℂ) (x : ℂ ⧸ Λ) :
@@ -119,9 +130,9 @@ private theorem lineFrameOperator_const_of_eq_smul {e' : Π x, V x} {he' : ∀ x
       (w := fun _ ↦ c) mdifferentiable_const x,
     smul_smul, inv_mul_cancel₀ (hg₀ x), one_smul]
 
-/-- **The linear coefficient under a change of frame.** If `e' = g e` for a differentiable nowhere
-vanishing function `g`, the linear coefficients of `D` in the frames `e'` and `e` are related by
-`ν_(e') = ν_e + ∂bar g / g`. -/
+/-- *The linear coefficient under a change of frame.* If $`e' = g e` for a differentiable nowhere
+vanishing function {lean}`g`, the linear coefficients of {lean}`D` in the frames {lean}`e'` and
+{lean}`e` are related by $`\nu_{e'} = \nu_e + \partial\operatorname{bar}(g) / g`. -/
 theorem torusLinearCoeff_lineFrameOperator_of_eq_smul {e' : Π x, V x} {he' : ∀ x, e' x ≠ 0}
     {g : ℂ ⧸ Λ → ℂ} (hg : MDifferentiable 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) g) (hg₀ : ∀ x, g x ≠ 0)
     (hge : ∀ x, e' x = g x • e x) (x : ℂ ⧸ Λ) :
@@ -131,9 +142,9 @@ theorem torusLinearCoeff_lineFrameOperator_of_eq_smul {e' : Π x, V x} {he' : �
   congrFun (torusLinearCoeff_eq_of_apply_const
     (lineFrameOperator_const_of_eq_smul hD hes hg hg₀ hge)) x
 
-/-- **The antilinear coefficient under a change of frame.** If `e' = g e` for a differentiable
-nowhere vanishing function `g`, the antilinear coefficients of `D` in the frames `e'` and `e` are
-related by `μ_(e') = μ_e conj g / g`. -/
+/-- *The antilinear coefficient under a change of frame.* If $`e' = g e` for a differentiable
+nowhere vanishing function {lean}`g`, the antilinear coefficients of {lean}`D` in the frames
+{lean}`e'` and {lean}`e` are related by $`\mu_{e'} = \mu_e \operatorname{conj}(g) / g`. -/
 theorem torusConjCoeff_lineFrameOperator_of_eq_smul {e' : Π x, V x} {he' : ∀ x, e' x ≠ 0}
     {g : ℂ ⧸ Λ → ℂ} (hg : MDifferentiable 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) g) (hg₀ : ∀ x, g x ≠ 0)
     (hge : ∀ x, e' x = g x • e x) (x : ℂ ⧸ Λ) :
@@ -149,10 +160,10 @@ section Sobolev
 variable [IsZLattice ℝ Λ.toIntSubmodule] (A : FiniteBundleAtlas ℂ (ℂ ⧸ Λ) ℂ (Trivial (ℂ ⧸ Λ) ℂ))
   {p : ℝ≥0∞} [Fact (1 ≤ p)] [VectorBundle ℝ ℂ V] [ContMDiffVectorBundle ∞ ℂ V 𝓘(ℝ, ℂ)]
 
-/-- **The twisted signs do not depend on the frame.** For a smooth real Cauchy–Riemann operator
-`D` on a complex line bundle over a torus and two smooth nowhere vanishing sections `e` and `e'`,
-the operators `D_e` and `D_(e')` read in the two frames have the same twisted determinant signs
-`TauCeti.torusTwistSign`. -/
+/-- *The twisted signs do not depend on the frame.* For a smooth real Cauchy–Riemann operator
+{lean}`D` on a complex line bundle over a torus and two smooth nowhere vanishing sections {lean}`e`
+and {lean}`e'`, the operators $`D_e` and $`D_{e'}` read in the two frames have the same twisted
+determinant signs {name}`TauCeti.torusTwistSign`. -/
 theorem torusTwistSign_lineFrameOperator_eq
     (hD : IsRealCauchyRiemannOperator ℂ (ofComplexManifold ℂ (ℂ ⧸ Λ)) D)
     (hDs : ContMDiffCovariantDerivativeOn ℂ ∞ D univ)
@@ -201,10 +212,11 @@ variable {W P H' X : Type*}
 /-- The complex structure `J_N` on the normal bundle of `f`. -/
 local notation "JN" => (f.normalComplexStructure hn J hdim hJ)
 
-/-- **The twisted signs of an embedded torus do not depend on the normal frame.** Let `f` be a
-smooth pseudoholomorphic embedding of the torus `ℂ ⧸ Λ` whose complex normal line has smooth
-nowhere vanishing sections `e` and `e'`. Then the normal Cauchy–Riemann operator of `f` read in the
-frames `e` and `e'` has the same twisted determinant signs `TauCeti.torusTwistSign`. -/
+/-- *The twisted signs of an embedded torus do not depend on the normal frame.* Let {lean}`f` be a
+smooth pseudoholomorphic embedding of the torus $`\mathbb{C} / \Lambda` whose complex normal line
+has smooth nowhere vanishing sections {lean}`e` and {lean}`e'`. Then the normal Cauchy–Riemann
+operator of {lean}`f` read in the frames {lean}`e` and {lean}`e'` has the same twisted determinant
+signs {name}`TauCeti.torusTwistSign`. -/
 theorem torusTwistSign_lineFrameOperator_normalCauchyRiemannOperator_eq
     (hf : IsPseudoholomorphic (ofComplexManifold ℂ (ℂ ⧸ Λ)) J f) :
     letI := f.normalSpaceFiberBundle hn hdim

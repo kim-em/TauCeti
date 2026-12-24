@@ -9,50 +9,59 @@ public import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.CompactSupport
 import TauCeti.Geometry.Symplectic.Area.Basic
 import TauCeti.Geometry.Symplectic.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` estimate of Cauchy--Riemann operators with domain-dependent structures
+# The $`L^2` estimate of Cauchy--Riemann operators with domain-dependent structures
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and let `J(z)` be an `ω`-compatible
-complex structure on `V` depending continuously on the domain point `z = (s, t)` of a compact set
-`K ⊆ ℝ × ℝ`, with associated inner products `g_z = ω(·, J(z) ·)`. The Wirtinger identity
-`e_z(dξ) - 2 ω(∂s ξ, ∂t ξ) = g_z(∂s ξ + J(z) ∂t ξ, ∂s ξ + J(z) ∂t ξ)` holds pointwise for every
-`z`, and the area density `ω(∂s ξ, ∂t ξ)` does not involve `J` at all. So whenever the symplectic
-area of `ξ` over `K` vanishes, the energy identity
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and let $`J(z)` be an
+$`\omega`-compatible complex structure on $`V` depending continuously on the domain point
+$`z = (s, t)` of a compact set $`K \subseteq \mathbb{R} \times \mathbb{R}`, with associated inner
+products $`g_z = \omega(\cdot, J(z) \cdot)`. The Wirtinger identity
+$`e_z(d\xi) - 2 \omega(\partial s \xi, \partial t \xi) = g_z(\partial s \xi + J(z) \partial t \xi, \partial s \xi + J(z) \partial t \xi)`
+holds pointwise for every $`z`, and the area density $`\omega(\partial s \xi, \partial t \xi)` does
+not involve $`J` at all. So whenever the symplectic area of $`\xi` over $`K` vanishes, the energy
+identity
 
-`∫_K e_z(dξ) = ∫_K g_z(∂s ξ + J(z) ∂t ξ, ∂s ξ + J(z) ∂t ξ)`
+$`\int_K e_z(d\xi) = \int_K g_z(\partial s \xi + J(z) \partial t \xi, \partial s \xi + J(z) \partial t \xi)`
 
-holds although `J` varies with `z`
-(`SymplecticForm.setIntegral_stdComplexLineEnergyDensity_eq_of_setIntegral_symplecticForm_eq_zero`).
-Because `ω` is constant, no smallness of the variation of `J` is needed. The area vanishes for
-`C²` maps with compact support in `K` (`SymplecticForm.setIntegral_symplecticForm_fderiv_eq_zero`
-in `TauCeti.Geometry.Symplectic.JHolomorphic.Energy.CompactSupport`), and for `C²` maps that close
-up in `t`, `ξ(s, 1) = ξ(s, 0)` for `s ∈ [a, b]`, and vanish on the two slices `s = a` and `s = b`
-of the rectangle `[a, b] × [0, 1]`
-(`SymplecticForm.integral_symplecticForm_fderiv_prod_Icc_eq_zero_of_periodic` in
-`TauCeti.Geometry.Symplectic.Area.Basic`).
+holds although $`J` varies with $`z`
+({forward (full := TauCeti.SymplecticForm.setIntegral_stdComplexLineEnergyDensity_eq_of_setIntegral_symplecticForm_eq_zero)}`SymplecticForm.setIntegral_stdComplexLineEnergyDensity_eq_of_setIntegral_symplecticForm_eq_zero`).
+Because $`\omega` is constant, no smallness of the variation of $`J` is needed. The area vanishes
+for $`C^2` maps with compact support in $`K`
+({name (full := TauCeti.SymplecticForm.setIntegral_symplecticForm_fderiv_eq_zero)}`SymplecticForm.setIntegral_symplecticForm_fderiv_eq_zero`
+in {module}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.CompactSupport`), and for $`C^2` maps
+that close up in $`t`, $`\xi(s, 1) = \xi(s, 0)` for $`s \in [a, b]`, and vanish on the two slices
+$`s = a` and $`s = b` of the rectangle $`[a, b] \times [0, 1]`
+({name (full := TauCeti.SymplecticForm.integral_symplecticForm_fderiv_prod_Icc_eq_zero_of_periodic)}`SymplecticForm.integral_symplecticForm_fderiv_prod_Icc_eq_zero_of_periodic`
+in {module}`TauCeti.Geometry.Symplectic.Area.Basic`).
 
-Together with the uniform equivalence of the `g_z` with the norm of `V` over `K`, this gives the
-`L²` estimate of the operator `D ξ = ∂s ξ + J(z) ∂t ξ + T(z) ξ` with a continuous zeroth-order
-term `T`: there is a constant `C`, depending only on `J`, `T` and `K`, such that
+Together with the uniform equivalence of the $`g_z` with the norm of $`V` over $`K`, this gives the
+$`L^2` estimate of the operator $`D \xi = \partial s \xi + J(z) \partial t \xi + T(z) \xi` with a
+continuous zeroth-order term $`T`: there is a constant $`C`, depending only on $`J`, $`T` and $`K`,
+such that
 
-`∫_K (‖∂s ξ‖² + ‖∂t ξ‖²) ≤ C ∫_K (‖D ξ‖² + ‖ξ‖²)`
+$`\int_K (\|\partial s \xi\|^2 + \|\partial t \xi\|^2) \le C \int_K (\|D \xi\|^2 + \|\xi\|^2)`
 
-for every such `ξ`. This is the plane version
-`SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_of_tsupport_subset` and the cylinder
-version `SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_of_periodic`, both derived from
-`SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_of_setIntegral_symplecticForm_eq_zero`.
+for every such $`\xi`. This is the plane version
+{forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_of_tsupport_subset)}`SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_of_tsupport_subset`
+and the cylinder version
+{forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_of_periodic)}`SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_of_periodic`,
+both derived from
+{forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_of_setIntegral_symplecticForm_eq_zero)}`SymplecticForm.exists_forall_setIntegral_norm_fderiv_sq_le_of_setIntegral_symplecticForm_eq_zero`.
 Linearized operators of Floer theory have this form
-(`TauCeti.Geometry.Symplectic.Floer.InteriorEstimate`), and this is their estimate on a compact
-part of the domain, which needs no nondegeneracy hypothesis. In contrast with
-`TauCeti.Geometry.Symplectic.JHolomorphic.InteriorEstimate`, the structure need not be close to a
-constant one, but it must be compatible with `ω` at every point of `K`.
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.InteriorEstimate`), and this is their estimate
+on a compact part of the domain, which needs no nondegeneracy hypothesis. In contrast with
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.InteriorEstimate`, the structure need not
+be close to a constant one, but it must be compatible with $`\omega` at every point of $`K`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 2.2
-  (the energy identity) and Appendix B (`L²` estimates for the Cauchy--Riemann operator).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 2.2
+  (the energy identity) and Appendix B ($`L^2` estimates for the Cauchy--Riemann operator).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
 -/
 
@@ -68,13 +77,15 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 variable {ω : SymplecticForm V} {J : ℝ × ℝ → AlmostComplexStructure V} {K : Set (ℝ × ℝ)}
 variable {μ : Measure (ℝ × ℝ)}
 
-/-- **The energy identity for a domain-dependent structure.** Let `J(z)` leave `ω` invariant at
-every point of a compact set `K` and depend continuously on `z ∈ K`, and let `ξ` be a `C¹` map
-whose symplectic area over `K` vanishes. Then the integrated energy density of `ξ` over `K`
-equals the integrated square `g_z(D ξ, D ξ)` of its Cauchy--Riemann defect
-`D ξ = ∂s ξ + J(z) ∂t ξ`, for `g_z = ω(·, J(z) ·)`, against any measure that is finite on compact
-sets. For a constant structure and a compactly supported `ξ` with `K` containing its support, this
-is `SymplecticForm.integral_stdComplexLineEnergyDensity_eq_of_integral_symplecticForm_eq_zero`. -/
+/-- *The energy identity for a domain-dependent structure.* Let $`J(z)` leave {lean}`ω` invariant at
+every point of a compact set {lean}`K` and depend continuously on $`z \in K`, and let {lean}`ξ` be a
+$`C^1` map whose symplectic area over {lean}`K` vanishes. Then the integrated energy density of
+{lean}`ξ` over {lean}`K` equals the integrated square $`g_z(D \xi, D \xi)` of its Cauchy--Riemann
+defect $`D \xi = \partial s \xi + J(z) \partial t \xi`, for $`g_z = \omega(\cdot, J(z) \cdot)`,
+against any measure that is finite on compact sets. For a constant structure and a compactly
+supported {lean}`ξ` with {lean}`K` containing its support, this is
+{name}`SymplecticForm.integral_stdComplexLineEnergyDensity_eq_of_integral_symplecticForm_eq_zero`.
+-/
 theorem setIntegral_stdComplexLineEnergyDensity_eq_of_setIntegral_symplecticForm_eq_zero
     [IsFiniteMeasureOnCompacts μ] (hK : IsCompact K) (hJ : ∀ z ∈ K, ω.Invariant (J z))
     (hJc : ContinuousOn (fun z ↦ (J z).toLinearMap.toContinuousLinearMap) K) {ξ : ℝ × ℝ → V}
@@ -104,15 +115,16 @@ theorem setIntegral_stdComplexLineEnergyDensity_eq_of_setIntegral_symplecticForm
   simpa using stdComplexLineEnergyDensity_sub_two_mul_symplecticForm (hJ z hz)
     (fderiv ℝ ξ z).toLinearMap
 
-/-- **The `L²` estimate of a Cauchy--Riemann operator with a domain-dependent compatible
-structure.** Let `J(z)` be `ω`-compatible at every point of a compact set `K` and depend
-continuously on `z ∈ K`, and let `T(z)` be a continuous family of operators on `K`. Then there is
-a constant `C ≥ 0` such that every `C¹` map `ξ` whose symplectic area over `K` vanishes satisfies
+/-- *The $`L^2` estimate of a Cauchy--Riemann operator with a domain-dependent compatible
+structure.* Let $`J(z)` be {lean}`ω`-compatible at every point of a compact set {lean}`K` and depend
+continuously on $`z \in K`, and let $`T(z)` be a continuous family of operators on {lean}`K`. Then
+there is a constant $`C \ge 0` such that every $`C^1` map $`\xi` whose symplectic area over
+{lean}`K` vanishes satisfies
 
-`∫_K (‖∂s ξ‖² + ‖∂t ξ‖²) ≤ C ∫_K (‖∂s ξ + J(z) ∂t ξ + T(z) ξ‖² + ‖ξ‖²)`
+$`\int_K (\|\partial s \xi\|^2 + \|\partial t \xi\|^2) \le C \int_K (\|\partial s \xi + J(z) \partial t \xi + T(z) \xi\|^2 + \|\xi\|^2)`
 
-with respect to a measure `μ` that is finite on compact sets. The constant depends only on `J`,
-`T` and `K`, not on `μ`. -/
+with respect to a measure {lean}`μ` that is finite on compact sets. The constant depends only on
+{lean}`J`, {lean}`T` and {lean}`K`, not on {lean}`μ`. -/
 theorem exists_forall_setIntegral_norm_fderiv_sq_le_of_setIntegral_symplecticForm_eq_zero
     [IsFiniteMeasureOnCompacts μ] {T : ℝ × ℝ → V →L[ℝ] V} (hK : IsCompact K)
     (hJ : ∀ z ∈ K, ω.Compatible (J z))
@@ -175,11 +187,12 @@ theorem exists_forall_setIntegral_norm_fderiv_sq_le_of_setIntegral_symplecticFor
   rw [div_mul_eq_mul_div, le_div_iff₀' ha]
   linarith
 
-/-- **The `L²` estimate for compactly supported maps.** Let `J(z)` be `ω`-compatible at every
-point of a compact set `K ⊆ ℝ × ℝ` and depend continuously on `z ∈ K`, and let `T` be continuous
-on `K`. Then there is a constant `C ≥ 0` such that every `C²` map `ξ` with support in `K`
-satisfies `∫_K (‖∂s ξ‖² + ‖∂t ξ‖²) ≤ C ∫_K (‖∂s ξ + J(z) ∂t ξ + T(z) ξ‖² + ‖ξ‖²)` with respect to
-an additive Haar measure. -/
+/-- *The $`L^2` estimate for compactly supported maps.* Let $`J(z)` be {lean}`ω`-compatible at every
+point of a compact set $`K \subseteq \mathbb{R} \times \mathbb{R}` and depend continuously on
+$`z \in K`, and let {lean}`T` be continuous on {lean}`K`. Then there is a constant $`C \ge 0` such
+that every $`C^2` map $`\xi` with support in {lean}`K` satisfies
+$`\int_K (\|\partial s \xi\|^2 + \|\partial t \xi\|^2) \le C \int_K (\|\partial s \xi + J(z) \partial t \xi + T(z) \xi\|^2 + \|\xi\|^2)`
+with respect to an additive Haar measure. -/
 theorem exists_forall_setIntegral_norm_fderiv_sq_le_of_tsupport_subset
     [μ.IsAddHaarMeasure] {T : ℝ × ℝ → V →L[ℝ] V} (hK : IsCompact K)
     (hJ : ∀ z ∈ K, ω.Compatible (J z))
@@ -196,14 +209,15 @@ theorem exists_forall_setIntegral_norm_fderiv_sq_le_of_tsupport_subset
   exact ⟨C, hC, fun ξ hξ hξK ↦
     h (hξ.of_le one_le_two) (setIntegral_symplecticForm_fderiv_eq_zero ω hK hξ hξK)⟩
 
-/-- **The `L²` estimate on a finite cylinder.** Let `J(z)` be `ω`-compatible at every point of
-the rectangle `[a, b] × [0, 1]` and depend continuously on `z` there, and let `T` be continuous
-on the rectangle. Then there is a constant `C ≥ 0` such that every `C²` map `ξ` with
-`ξ(s, 1) = ξ(s, 0)` for `s ∈ [a, b]` that vanishes on the slices `s = a` and `s = b` satisfies
+/-- *The $`L^2` estimate on a finite cylinder.* Let $`J(z)` be {lean}`ω`-compatible at every point
+of the rectangle $`[a, b] \times [0, 1]` and depend continuously on $`z` there, and let {lean}`T` be
+continuous on the rectangle. Then there is a constant $`C \ge 0` such that every $`C^2` map $`\xi`
+with $`\xi(s, 1) = \xi(s, 0)` for $`s \in [a, b]` that vanishes on the slices $`s = a` and $`s = b`
+satisfies
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖²) ≤ C ∫ (‖∂s ξ + J(z) ∂t ξ + T(z) ξ‖² + ‖ξ‖²)`
+$`\int (\|\partial s \xi\|^2 + \|\partial t \xi\|^2) \le C \int (\|\partial s \xi + J(z) \partial t \xi + T(z) \xi\|^2 + \|\xi\|^2)`
 
-over `[a, b] × [0, 1]`. -/
+over $`[a, b] \times [0, 1]`. -/
 theorem exists_forall_setIntegral_norm_fderiv_sq_le_of_periodic
     {T : ℝ × ℝ → V →L[ℝ] V} {a b : ℝ} (hab : a ≤ b)
     (hJ : ∀ z ∈ Icc a b ×ˢ Icc 0 1, ω.Compatible (J z))

@@ -7,46 +7,51 @@ module
 
 public import TauCeti.Analysis.Calculus.DifferentialForm.Newton.Limit
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.RootMultigraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Limits of slices of closed two-forms lie on a `J_N`-holomorphic curve
+# Limits of slices of closed two-forms lie on a $`J_N`-holomorphic curve
 
-Let `T n` be smooth closed two-forms on `ℂ × ℂ`, with base coordinate `z` and normal coordinate
-`w`, vanishing outside the product of `ℂ` with a closed disc of the normal fibre. Over a base point
-`z` the normal slice `μ_z = T n (z, w)(∂_x, ∂_y) dw` has moments `M_k = ∫ wᵏ dμ_z` and Newton
-coefficients `b_j`, the coefficients of the monic polynomial `P_z` of degree `m` whose roots have
-power sums `M_1, …, M_m`. In Taubes's passage from Seiberg–Witten solutions to pseudoholomorphic
-curves, `T n` is the dilated cutoff curvature form of a sequence of solutions in a tube about a
-curve, and the limiting curve is reconstructed from the limits of the `b_j`.
+Let $`T(n)` be smooth closed two-forms on $`\mathbb{C} \times \mathbb{C}`, with base coordinate $`z`
+and normal coordinate $`w`, vanishing outside the product of $`\mathbb{C}` with a closed disc of the
+normal fibre. Over a base point $`z` the normal slice
+$`\mu_z = T(n)(z, w)(\partial_x, \partial_y)\, dw` has moments $`M_k = \int w^k \, d\mu_z` and
+Newton coefficients $`b_j`, the coefficients of the monic polynomial $`P_z` of degree $`m` whose
+roots have power sums $`M_1, \ldots, M_m`. In Taubes's passage from Seiberg–Witten solutions to
+pseudoholomorphic curves, $`T(n)` is the dilated cutoff curvature form of a sequence of solutions in
+a tube about a curve, and the limiting curve is reconstructed from the limits of the $`b_j`.
 
 Under the inputs that the coupled equations supply (the hypotheses of
-`TauCeti.exists_strictMono_contDiffOn_newtonCoeff_sliceMoment`: flux `m`, negative parts and
-Newton variances tending to zero, the part of `T n` anti-invariant under the complex structures of
-`\bar∂ + ν_n W + μ_n \bar W` tending to zero in `Lᵖ`, `p > 2`, and `ν_n`, `μ_n` converging to
-Hölder forms `ν₀`, `μ₀`), this file shows that along a subsequence the slices converge to the
-counting measures of multisets `R₀(z)` of `m` points whose graph
-`{(z, w) : z ∈ U, w ∈ R₀(z)}`, the root multigraph of the limits of the `b_j`, is a curve for the
-almost complex structure `J_N = TauCeti.normalModelStructure` of the limiting operator
-`\bar∂ + ν₀ W + μ₀ \bar W`
-(`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_sliceMoment_isJHolomorphicOn`):
+{name}`TauCeti.exists_strictMono_contDiffOn_newtonCoeff_sliceMoment`: flux $`m`, negative parts and
+Newton variances tending to zero, the part of $`T(n)` anti-invariant under the complex structures of
+$`\bar\partial + \nu_n W + \mu_n \bar W` tending to zero in $`L^p`, $`p > 2`, and $`\nu_n`, $`\mu_n`
+converging to Hölder forms $`\nu_0`, $`\mu_0`), this file shows that along a subsequence the slices
+converge to the counting measures of multisets $`R_0(z)` of $`m` points whose graph
+$`\{(z, w) : z \in U, w \in R_0(z)\}`, the root multigraph of the limits of the $`b_j`, is a curve
+for the almost complex structure $`J_N` = {name}`TauCeti.normalModelStructure` of the limiting
+operator $`\bar\partial + \nu_0 W + \mu_0 \bar W`
+({forward}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_sliceMoment_isJHolomorphicOn`):
 
-* for every continuous weight `g`, `∫ g dμ_z` converges locally uniformly to `∑_{w ∈ R₀(z)} g(w)`;
-* at every point of a connected open set `U` of the base, the root multigraph is normalized by
-  finitely many injective `C¹` `J_N`-holomorphic discs `t ↦ (x + t^(kₐ), vₐ(t))`, with sheet
-  numbers `kₐ` and multiplicities `Nₐ`, `∑ Nₐ kₐ = m`, collisions and multiply covered
-  components included;
-* its part over every compact subset of `U` has finite two-dimensional Hausdorff measure.
+* for every continuous weight $`g`, $`\int g \, d\mu_z` converges locally uniformly to
+  $`\sum_{w \in R_0(z)} g(w)`;
+* at every point of a connected open set $`U` of the base, the root multigraph is normalized by
+  finitely many injective $`C^1` $`J_N`-holomorphic discs $`t \mapsto (x + t^{k_a}, v_a(t))`, with
+  sheet numbers $`k_a` and multiplicities $`N_a`, $`\sum N_a k_a = m`, collisions and multiply
+  covered components included;
+* its part over every compact subset of $`U` has finite two-dimensional Hausdorff measure.
 
-The limits of the Newton coefficients are `C¹` classical solutions of the equation of the
-elementary symmetric functions of `m` solutions of the limiting operator
-(`TauCeti.exists_strictMono_contDiffOn_newtonCoeff_sliceMoment`), which is the input of the
+The limits of the Newton coefficients are $`C^1` classical solutions of the equation of the
+elementary symmetric functions of $`m` solutions of the limiting operator
+({name}`TauCeti.exists_strictMono_contDiffOn_newtonCoeff_sliceMoment`), which is the input of the
 normalization of the root multigraph
-(`TauCeti.exists_eq_sum_map_nthRoots_isJHolomorphicOn_of_isPreconnected`,
-`TauCeti.hausdorffMeasure_setOf_mem_lt_top_of_isPreconnected`).
+({name}`TauCeti.exists_eq_sum_map_nthRoots_isJHolomorphicOn_of_isPreconnected`,
+{name}`TauCeti.hausdorffMeasure_setOf_mem_lt_top_of_isPreconnected`).
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §6.
 -/
 
@@ -57,18 +62,20 @@ open scoped ComplexConjugate NNReal ENNReal ContDiff
 
 namespace TauCeti
 
-/-- **The limits of the slices lie on a `J_N`-holomorphic curve.** Under the hypotheses of
-`TauCeti.exists_strictMono_contDiffOn_newtonCoeff_sliceMoment`, with `U` connected,
-there are a subsequence and multisets `R₀(z)` of `m` points such that:
+/-- *The limits of the slices lie on a $`J_N`-holomorphic curve.* Under the hypotheses of
+{name}`TauCeti.exists_strictMono_contDiffOn_newtonCoeff_sliceMoment`, with {lean}`U` connected,
+there are a subsequence and multisets $`R_0(z)` of {lean}`m` points such that:
 
-* the slices `μ_z` of the subsequence converge to the counting measures of the `R₀(z)`: for every
-  continuous weight `g`, `∫ g dμ_z` converges locally uniformly on `U` to `∑_{w ∈ R₀(z)} g(w)`;
-* at every point `x ∈ U` the root multigraph `{(y, w) : y ∈ U, w ∈ R₀(y)}` is normalized by
-  finitely many injective `C¹` discs `t ↦ (x + t^(kₐ), vₐ(t))` lying over `U`, holomorphic for the
-  almost complex structure `J_N` of the limiting operator `\bar∂ + ν₀ W + μ₀ \bar W`, meeting one
-  another only over `x`, with sheet numbers `kₐ ≥ 1` and multiplicities `Nₐ ≥ 1`, `∑ Nₐ kₐ = m`,
-  all equal to one where the points of `R₀(x)` are distinct;
-* the part of the root multigraph over every compact subset of `U` has finite two-dimensional
+* the slices $`\mu_z` of the subsequence converge to the counting measures of the $`R_0(z)`: for
+  every continuous weight $`g`, $`\int g \, d\mu_z` converges locally uniformly on {lean}`U` to
+  $`\sum_{w \in R_0(z)} g(w)`;
+* at every point $`x \in U` the root multigraph $`\{(y, w) : y \in U, w \in R_0(y)\}` is normalized
+  by finitely many injective $`C^1` discs $`t \mapsto (x + t^{k_a}, v_a(t))` lying over {lean}`U`,
+  holomorphic for the almost complex structure $`J_N` of the limiting operator
+  $`\bar\partial + \nu_0 W + \mu_0 \bar W`, meeting one another only over $`x`, with sheet numbers
+  $`k_a \ge 1` and multiplicities $`N_a \ge 1`, $`\sum N_a k_a = m`, all equal to one where the
+  points of $`R_0(x)` are distinct;
+* the part of the root multigraph over every compact subset of {lean}`U` has finite two-dimensional
   Hausdorff measure. -/
 theorem exists_strictMono_tendstoLocallyUniformlyOn_sliceMoment_isJHolomorphicOn {R : ℝ}
     {m : ℕ} {p : ℝ≥0} (hp : 2 < p) {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)

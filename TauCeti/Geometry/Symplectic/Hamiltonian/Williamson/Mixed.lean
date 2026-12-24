@@ -19,66 +19,73 @@ import TauCeti.LinearAlgebra.Eigenspace.Commute
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Williamson's classification of nondegenerate families of mixed type
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space. A family `Q` of quadratic forms
-on `V` is nondegenerate (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`) when the
-Hamiltonian endomorphisms `A_{Q i}` generate a Cartan subalgebra of `sp(V, ω)`. Williamson's
-classification puts such a family, up to its span, into a normal form made of elliptic, hyperbolic
-and focus-focus blocks on disjoint symplectic coordinate planes of a Darboux basis.
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space. A family $`Q` of quadratic
+forms on $`V` is nondegenerate ({name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`) when
+the Hamiltonian endomorphisms $`A_{Q i}` generate a Cartan subalgebra of $`sp(V, \omega)`.
+Williamson's classification puts such a family, up to its span, into a normal form made of elliptic,
+hyperbolic and focus-focus blocks on disjoint symplectic coordinate planes of a Darboux basis.
 
-For a basis `b` indexed as a Darboux basis with `m + 2f` planes and a set `t` of planes among the
-first `m`, the **Williamson blocks** `TauCeti.SymplecticForm.williamsonBlocks b t` are, in the dual
-coordinates `(xₖ, yₖ)`:
+For a basis $`b` indexed as a Darboux basis with $`m + 2f` planes and a set $`t` of planes among the
+first $`m`, the *Williamson blocks* {forward}`TauCeti.SymplecticForm.williamsonBlocks` of $`b` and
+$`t` are, in the dual coordinates $`(x_k, y_k)`:
 
-* on each of the first `m` planes, the elliptic block `(xₖ² + yₖ²) / 2` for `k ∈ t` and the
-  hyperbolic block `xₖ yₖ` for `k ∉ t`;
-* on the planes `m + 2j` and `m + 2j + 1`, for `j < f`, with coordinates `(x, y)` and `(x', y')`,
-  the focus-focus pair `x y + x' y'` and `x y' - x' y`.
+* on each of the first $`m` planes, the elliptic block $`(x_k^2 + y_k^2) / 2` for $`k \in t` and the
+  hyperbolic block $`x_k y_k` for $`k \notin t`;
+* on the planes $`m + 2j` and $`m + 2j + 1`, for $`j < f`, with coordinates $`(x, y)` and
+  $`(x', y')`, the focus-focus pair $`x y + x' y'` and $`x y' - x' y`.
 
-So `|t|` elliptic, `m - |t|` hyperbolic and `f` focus-focus blocks, with `|t| + (m - |t|) + 2f`
+So $`|t|` elliptic, $`m - |t|` hyperbolic and $`f` focus-focus blocks, with $`|t| + (m - |t|) + 2f`
 equal to half the dimension. These blocks restrict on the coordinate summands to the
-elliptic–hyperbolic blocks (`TauCeti.SymplecticForm.ellipticHyperbolic`) and to the focus-focus
-blocks (`TauCeti.SymplecticForm.focusFocusBlocks`)
-(`TauCeti.SymplecticForm.williamsonBlocks_prod`). In a Darboux basis they pairwise Poisson-commute
-(`TauCeti.SymplecticForm.IsDarbouxBasis.quadraticPoissonBracket_williamsonBlocks`).
+elliptic–hyperbolic blocks ({name}`TauCeti.SymplecticForm.ellipticHyperbolic`) and to the
+focus-focus blocks ({name}`TauCeti.SymplecticForm.focusFocusBlocks`)
+({forward}`TauCeti.SymplecticForm.williamsonBlocks_prod`). In a Darboux basis they pairwise
+Poisson-commute
+({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.quadraticPoissonBracket_williamsonBlocks`).
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SymplecticForm`.
+All declarations are in the namespace {name}`TauCeti.SymplecticForm`.
 
-* `exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_isSymplectic`, in the namespace
-  `IsNondegenerateQuadraticFamily`: **assembling normal forms along an invariant splitting.** If
-  a symplectic subspace `L` preserved by a nondegenerate family carries a Darboux basis in whose
-  elliptic–hyperbolic blocks the restricted family is in normal form, and `L^ω` one in whose
-  focus-focus blocks it is, then
-  the two bases concatenate to a Darboux basis of `V` in whose Williamson blocks the family is in
-  normal form.
-* `IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span`:
-  **Williamson's classification of mixed type.** If the span of a nondegenerate family contains a
-  form `P` such that `A_P²` has nonzero real eigenvalues `μ ∈ s` and `A_P` has eigenvalues
-  `z = a + bi` with `a, b > 0`, `z ∈ t`, and `2 |s| + 4 |t| = dim V`, then the family spans the same
-  space as the Williamson blocks of some Darboux basis with `|s|` elliptic or hyperbolic and `|t|`
-  focus-focus blocks.
-* `IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_two_add_card_mul_four_eq_finrank_iff`:
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_isSymplectic)}`exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_isSymplectic`,
+  in the namespace
+  {name (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily)}`IsNondegenerateQuadraticFamily`:
+  *assembling normal forms along an invariant splitting.* If a symplectic subspace $`L` preserved by
+  a nondegenerate family carries a Darboux basis in whose elliptic–hyperbolic blocks the restricted
+  family is in normal form, and $`L^{\omega}` one in whose focus-focus blocks it is, then the two
+  bases concatenate to a Darboux basis of $`V` in whose Williamson blocks the family is in normal
+  form.
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span)}`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span`:
+  *Williamson's classification of mixed type.* If the span of a nondegenerate family contains a form
+  $`P` such that $`A_P^2` has nonzero real eigenvalues $`\mu \in s` and $`A_P` has eigenvalues
+  $`z = a + bi` with $`a, b > 0`, $`z \in t`, and $`2 |s| + 4 |t| = \dim V`, then the family spans
+  the same space as the Williamson blocks of some Darboux basis with $`|s|` elliptic or hyperbolic
+  and $`|t|` focus-focus blocks.
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_two_add_card_mul_four_eq_finrank_iff)}`IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_two_add_card_mul_four_eq_finrank_iff`:
   this characterizes the nondegenerate families spanning the Williamson blocks of a Darboux basis.
-  Conversely, the form `∑ₖ (k + 1) Bₖ + ∑ⱼ ((j + 1) Q₁ⱼ + Q₂ⱼ)`, `Bₖ` the elliptic or hyperbolic
-  block of the plane `k` and `(Q₁ⱼ, Q₂ⱼ)` the `j`-th focus-focus pair, has such eigenvalues
-  (`IsDarbouxBasis.exists_mem_span_williamsonBlocks_card_mul_two_add_card_mul_four_eq_finrank`).
+  Conversely, the form $`\sum_k (k + 1) B_k + \sum_j ((j + 1) Q_{1j} + Q_{2j})`, $`B_k` the elliptic
+  or hyperbolic block of the plane $`k` and $`(Q_{1j}, Q_{2j})` the $`j`-th focus-focus pair, has
+  such eigenvalues
+  ({forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.exists_mem_span_williamsonBlocks_card_mul_two_add_card_mul_four_eq_finrank)}`IsDarbouxBasis.exists_mem_span_williamsonBlocks_card_mul_two_add_card_mul_four_eq_finrank`).
 
-The proof of the classification splits `V` along `P`. The vectors `L` killed by a power of
-`∏_{μ ∈ s} (A_P² - μ)` form a symplectic subspace preserved by the family, since this polynomial is
-even. Each eigenvector of `A_P²` for `μ ∈ s` lies in `L`; each pair `(v, w)` with
-`A_P (v + iw) = z (v + iw)`, `z ∈ t`, lies in `L^ω`, because the polynomial
-`(X² - 2aX + a² + b²)(X² + 2aX + a² + b²)` (`TauCeti.SymplecticForm.focusFocusPoly`), with roots
-`±a ± bi`, has no common complex root with `X² - μ`. Counting dimensions as in the two pure cases,
-`L` has dimension `2 |s|` and `L^ω` dimension `4 |t|`, so the elliptic–hyperbolic classification
-applies on `L` and the focus-focus classification on `L^ω`. Along `L × L^ω ≃ V`, the span of the
-family is the sum of the spans of its restrictions
-(`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.mem_span_range_iff_exists_prod`), and the
-two normal forms assemble.
+The proof of the classification splits $`V` along $`P`. The vectors $`L` killed by a power of
+$`\prod_{\mu \in s} (A_P^2 - \mu)` form a symplectic subspace preserved by the family, since this
+polynomial is even. Each eigenvector of $`A_P^2` for $`\mu \in s` lies in $`L`; each pair $`(v, w)`
+with $`A_P (v + iw) = z (v + iw)`, $`z \in t`, lies in $`L^{\omega}`, because the polynomial
+$`(X^2 - 2aX + a^2 + b^2)(X^2 + 2aX + a^2 + b^2)` ({name}`TauCeti.SymplecticForm.focusFocusPoly`),
+with roots $`\pm a \pm bi`, has no common complex root with $`X^2 - \mu`. Counting dimensions as in
+the two pure cases, $`L` has dimension $`2 |s|` and $`L^{\omega}` dimension $`4 |t|`, so the
+elliptic–hyperbolic classification applies on $`L` and the focus-focus classification on
+$`L^{\omega}`. Along $`L \times L^{\omega} \simeq V`, the span of the family is the sum of the spans
+of its restrictions
+({name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.mem_span_range_iff_exists_prod`), and
+the two normal forms assemble.
 
 ## References
 
@@ -105,20 +112,20 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] {m f : ℕ}
 
 variable (b : Basis (Fin (m + f * 2) × Fin 2) ℝ V) (t : Finset (Fin m))
 
-/-- The **Williamson blocks** of a basis `b` of `V` indexed as a Darboux basis with `m + 2f`
-planes, `qₖ = b (k, 0)` and `pₖ = b (k, 1)`, for a set `t` of planes among the first `m`: on the
-plane `k < m`, indexed by `inl k`, the elliptic block `(xₖ² + yₖ²) / 2` if `k ∈ t` and the
-hyperbolic block `xₖ yₖ` otherwise; on the planes `m + 2j` and `m + 2j + 1`, for `j < f`, the
-focus-focus pair `x y + x' y'` and `x y' - x' y`, indexed by `inr (j, 0)` and `inr (j, 1)`: these
-are the focus-focus blocks `TauCeti.SymplecticForm.focusFocusBlocksAt` on the planes
-`m + 2j + i`. -/
+/-- The *Williamson blocks* of a basis {lean}`b` of {lean}`V` indexed as a Darboux basis with
+$`m + 2f` planes, $`q_k = b (k, 0)` and $`p_k = b (k, 1)`, for a set {lean}`t` of planes among the
+first {lean}`m`: on the plane $`k < m`, indexed by $`\operatorname{inl}(k)`, the elliptic block
+$`(x_k^2 + y_k^2) / 2` if $`k \in t` and the hyperbolic block $`x_k y_k` otherwise; on the planes
+$`m + 2j` and $`m + 2j + 1`, for $`j < f`, the focus-focus pair $`x y + x' y'` and $`x y' - x' y`,
+indexed by $`\operatorname{inr}(j, 0)` and $`\operatorname{inr}(j, 1)`: these are the focus-focus
+blocks {name}`TauCeti.SymplecticForm.focusFocusBlocksAt` on the planes $`m + 2j + i`. -/
 def williamsonBlocks : Fin m ⊕ Fin f × Fin 2 → QuadraticForm ℝ V :=
   Sum.elim
     (fun k ↦ ellipticHyperbolic b (t.map (Fin.castAddEmb (f * 2))) (Fin.castAdd (f * 2) k))
     (focusFocusBlocksAt b fun l ↦ Fin.natAdd m (finProdFinEquiv l))
 
-/-- The Williamson block on one of the first `m` planes is the elliptic–hyperbolic block of that
-plane. -/
+/-- The Williamson block on one of the first {lean}`m` planes is the elliptic–hyperbolic block of
+that plane. -/
 theorem williamsonBlocks_inl (k : Fin m) :
     williamsonBlocks b t (.inl k) =
       ellipticHyperbolic b (t.map (Fin.castAddEmb (f * 2))) (Fin.castAdd (f * 2) k) := by
@@ -132,8 +139,8 @@ theorem williamsonBlocks_inl_apply (k : Fin m) (x : V) :
       else b.repr x (Fin.castAdd (f * 2) k, 0) * b.repr x (Fin.castAdd (f * 2) k, 1) := by
   by_cases hk : k ∈ t <;> simp [williamsonBlocks_inl, hk]
 
-/-- The Williamson blocks on the last `2f` planes are the focus-focus blocks on the planes
-`m + 2j + i`. -/
+/-- The Williamson blocks on the last $`2f` planes are the focus-focus blocks on the planes
+$`m + 2j + i`. -/
 theorem williamsonBlocks_inr (l : Fin f × Fin 2) :
     williamsonBlocks b t (.inr l) =
       focusFocusBlocksAt b (fun l ↦ Fin.natAdd m (finProdFinEquiv l)) l := by
@@ -158,7 +165,7 @@ theorem williamsonBlocks_inr_one_apply (j : Fin f) (x : V) :
   simp [williamsonBlocks]
 
 /-- The Williamson blocks are natural in the basis: transporting the basis along a linear
-equivalence `e` transports the blocks along `e`. -/
+equivalence {lean}`e` transports the blocks along {lean}`e`. -/
 theorem williamsonBlocks_map {W : Type*} [AddCommGroup W] [Module ℝ W] (e : V ≃ₗ[ℝ] W)
     (k : Fin m ⊕ Fin f × Fin 2) :
     (williamsonBlocks (b.map e) t k).comp (e : V →ₗ[ℝ] W) = williamsonBlocks b t k := by
@@ -167,10 +174,10 @@ theorem williamsonBlocks_map {W : Type*} [AddCommGroup W] [Module ℝ W] (e : V 
   · simp
   · fin_cases i <;> simp
 
-/-- **The Williamson blocks of a direct sum.** For the concatenation of a basis `b₁` of `V₁` with
-`m` planes and a basis `b₂` of `V₂` with `2f` planes, a basis of `V₁ × V₂`, the Williamson blocks
-are the elliptic–hyperbolic blocks of `b₁` on the first summand and the focus-focus blocks of `b₂`
-on the second. -/
+/-- *The Williamson blocks of a direct sum.* For the concatenation of a basis {lean}`b₁` of
+{lean}`V₁` with {lean}`m` planes and a basis {lean}`b₂` of {lean}`V₂` with $`2f` planes, a basis of
+$`V_1 \times V_2`, the Williamson blocks are the elliptic–hyperbolic blocks of {lean}`b₁` on the
+first summand and the focus-focus blocks of {lean}`b₂` on the second. -/
 theorem williamsonBlocks_prod {V₁ V₂ : Type*} [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂]
     [Module ℝ V₂] (b₁ : Basis (Fin m × Fin 2) ℝ V₁) (b₂ : Basis (Fin (f * 2) × Fin 2) ℝ V₂) :
     williamsonBlocks ((b₁.prod b₂).reindex
@@ -190,8 +197,8 @@ section Darboux
 variable {b t} [FiniteDimensional ℝ V] {ω : SymplecticForm V}
 
 /-- In a Darboux basis, the Hamiltonian endomorphism of the elliptic or hyperbolic block on the
-plane `k < m` sends `qₖ` to `-pₖ` if the block is elliptic and to `qₖ` if it is hyperbolic, and
-the other `qⱼ` to `0`. -/
+plane $`k < m` sends $`q_k` to $`-p_k` if the block is elliptic and to $`q_k` if it is hyperbolic,
+and the other $`q_j` to $`0`. -/
 theorem IsDarbouxBasis.hamiltonianEnd_williamsonBlocks_inl_apply_fst (hb : ω.IsDarbouxBasis b)
     (k : Fin m) (j : Fin (m + f * 2)) :
     ω.hamiltonianEnd (williamsonBlocks b t (.inl k)) (b (j, 0)) =
@@ -200,8 +207,8 @@ theorem IsDarbouxBasis.hamiltonianEnd_williamsonBlocks_inl_apply_fst (hb : ω.Is
   simp [williamsonBlocks_inl, hb.hamiltonianEnd_ellipticHyperbolic_apply_fst]
 
 /-- In a Darboux basis, the Hamiltonian endomorphism of the elliptic or hyperbolic block on the
-plane `k < m` sends `pₖ` to `qₖ` if the block is elliptic and to `-pₖ` if it is hyperbolic, and
-the other `pⱼ` to `0`. -/
+plane $`k < m` sends $`p_k` to $`q_k` if the block is elliptic and to $`-p_k` if it is hyperbolic,
+and the other $`p_j` to $`0`. -/
 theorem IsDarbouxBasis.hamiltonianEnd_williamsonBlocks_inl_apply_snd (hb : ω.IsDarbouxBasis b)
     (k : Fin m) (j : Fin (m + f * 2)) :
     ω.hamiltonianEnd (williamsonBlocks b t (.inl k)) (b (j, 1)) =
@@ -210,8 +217,9 @@ theorem IsDarbouxBasis.hamiltonianEnd_williamsonBlocks_inl_apply_snd (hb : ω.Is
   simp [williamsonBlocks_inl, hb.hamiltonianEnd_ellipticHyperbolic_apply_snd]
 
 /-- In a Darboux basis, the Hamiltonian endomorphism of a focus-focus Williamson block followed by
-that of an elliptic or hyperbolic one is zero: the focus-focus block kills the first `m` planes and
-maps the last `2f` planes into themselves, which the elliptic or hyperbolic block kills. -/
+that of an elliptic or hyperbolic one is zero: the focus-focus block kills the first {lean}`m`
+planes and maps the last $`2f` planes into themselves, which the elliptic or hyperbolic block kills.
+-/
 private theorem IsDarbouxBasis.hamiltonianEnd_williamsonBlocks_inl_mul_inr
     (hb : ω.IsDarbouxBasis b) (k : Fin m) (l : Fin f × Fin 2) :
     ω.hamiltonianEnd (williamsonBlocks b t (.inl k)) *
@@ -232,8 +240,8 @@ private theorem IsDarbouxBasis.hamiltonianEnd_williamsonBlocks_inl_mul_inr
         hb.hamiltonianEnd_williamsonBlocks_inl_apply_snd]
 
 /-- In a Darboux basis, the Hamiltonian endomorphism of an elliptic or hyperbolic Williamson block
-followed by that of a focus-focus one is zero: the elliptic or hyperbolic block kills the last `2f`
-planes and maps the first `m` planes into themselves, which the focus-focus block kills. -/
+followed by that of a focus-focus one is zero: the elliptic or hyperbolic block kills the last $`2f`
+planes and maps the first {lean}`m` planes into themselves, which the focus-focus block kills. -/
 private theorem IsDarbouxBasis.hamiltonianEnd_williamsonBlocks_inr_mul_inl
     (hb : ω.IsDarbouxBasis b) (k : Fin m) (l : Fin f × Fin 2) :
     ω.hamiltonianEnd (williamsonBlocks b t (.inr l)) *
@@ -268,9 +276,9 @@ theorem IsDarbouxBasis.quadraticPoissonBracket_williamsonBlocks (hb : ω.IsDarbo
   · exact hb.quadraticPoissonBracket_focusFocusBlocksAt
       Fin.natAdd_comp_finProdFinEquiv_injective _ _
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of a combination `∑ cᵢ Bᵢ` of the Williamson
-blocks sends `qₖ`, for a plane `k < m`, to `-cₖ pₖ` if the plane is elliptic and to `cₖ qₖ` if it is
-hyperbolic. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of a combination $`\sum_i c_i B_i` of the
+Williamson blocks sends $`q_k`, for a plane $`k < m`, to $`-c_k p_k` if the plane is elliptic and to
+$`c_k q_k` if it is hyperbolic. -/
 theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_williamsonBlocks_apply_castAdd_fst
     (hb : ω.IsDarbouxBasis b) (c : Fin m ⊕ Fin f × Fin 2 → ℝ) (k : Fin m) :
     ω.hamiltonianEnd (∑ i, c i • williamsonBlocks b t i) (b (Fin.castAdd _ k, 0)) =
@@ -280,9 +288,9 @@ theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_williamsonBlocks_apply_castAdd_fs
     hb.hamiltonianEnd_focusFocusBlocksAt_apply_of_forall_ne, smul_ite,
     (Fin.castAdd_injective _ _).eq_iff]
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of a combination `∑ cᵢ Bᵢ` of the Williamson
-blocks sends `pₖ`, for a plane `k < m`, to `cₖ qₖ` if the plane is elliptic and to `-cₖ pₖ` if it is
-hyperbolic. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of a combination $`\sum_i c_i B_i` of the
+Williamson blocks sends $`p_k`, for a plane $`k < m`, to $`c_k q_k` if the plane is elliptic and to
+$`-c_k p_k` if it is hyperbolic. -/
 theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_williamsonBlocks_apply_castAdd_snd
     (hb : ω.IsDarbouxBasis b) (c : Fin m ⊕ Fin f × Fin 2 → ℝ) (k : Fin m) :
     ω.hamiltonianEnd (∑ i, c i • williamsonBlocks b t i) (b (Fin.castAdd _ k, 1)) =
@@ -292,10 +300,11 @@ theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_williamsonBlocks_apply_castAdd_sn
     hb.hamiltonianEnd_focusFocusBlocksAt_apply_of_forall_ne, smul_ite,
     (Fin.castAdd_injective _ _).eq_iff]
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of a combination `∑ cᵢ Bᵢ` of the Williamson
-blocks acts on the planes `(q, p)` and `(q', p')` of the `j`-th focus-focus pair, with coefficients
-`d = c (inr (j, 0))` and `e = c (inr (j, 1))`, by `q ↦ d q + e q'`, `q' ↦ d q' - e q`,
-`p ↦ -d p + e p'` and `p' ↦ -d p' - e p`. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of a combination $`\sum_i c_i B_i` of the
+Williamson blocks acts on the planes $`(q, p)` and $`(q', p')` of the {lean}`j`-th focus-focus pair,
+with coefficients $`d = c(\operatorname{inr}(j, 0))` and $`e = c(\operatorname{inr}(j, 1))`, by
+$`q \mapsto d q + e q'`, $`q' \mapsto d q' - e q`, $`p \mapsto -d p + e p'` and
+$`p' \mapsto -d p' - e p`. -/
 theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_williamsonBlocks_apply_natAdd
     (hb : ω.IsDarbouxBasis b) (c : Fin m ⊕ Fin f × Fin 2 → ℝ) (j : Fin f) (i c' : Fin 2) :
     ω.hamiltonianEnd (∑ i, c i • williamsonBlocks b t i)
@@ -321,12 +330,12 @@ namespace IsNondegenerateQuadraticFamily
 variable [FiniteDimensional ℝ V] {ω : SymplecticForm V} {ι : Type*} {Q : ι → QuadraticForm ℝ V}
 
 variable {t} in
-/-- **Assembling Williamson normal forms along an invariant symplectic splitting.** Let `L` be a
-symplectic subspace preserved by every Hamiltonian endomorphism of a nondegenerate family `Q`.
-Suppose the restrictions of `Q` to `L` span the elliptic–hyperbolic blocks of a Darboux basis `b₁`
-of `L`, and its restrictions to `L^ω` the focus-focus blocks of a Darboux basis `b₂` of `L^ω`.
-Then `b₁` followed by `b₂` is a Darboux basis of `V` whose Williamson blocks span the same space as
-`Q`. -/
+/-- *Assembling Williamson normal forms along an invariant symplectic splitting.* Let {lean}`L` be a
+symplectic subspace preserved by every Hamiltonian endomorphism of a nondegenerate family {lean}`Q`.
+Suppose the restrictions of {lean}`Q` to {lean}`L` span the elliptic–hyperbolic blocks of a Darboux
+basis {lean}`b₁` of {lean}`L`, and its restrictions to $`L^{\omega}` the focus-focus blocks of a
+Darboux basis {lean}`b₂` of $`L^{\omega}`. Then {lean}`b₁` followed by {lean}`b₂` is a Darboux basis
+of {lean}`V` whose Williamson blocks span the same space as {lean}`Q`. -/
 theorem exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_isSymplectic
     (h : ω.IsNondegenerateQuadraticFamily Q) {L : Submodule ℝ V} (hL : ω.IsSymplectic L)
     (hQL : ∀ i, L ∈ Module.End.invtSubmodule (ω.hamiltonianEnd (Q i)))
@@ -361,9 +370,10 @@ end IsNondegenerateQuadraticFamily
 
 variable [FiniteDimensional ℝ V] {ω : SymplecticForm V} {A : Module.End ℝ V}
 
-/-- If `A ∈ sp(V, ω)` and `A²` has the distinct eigenvalues `μ ∈ s`, the vectors killed by a power
-of `∏_{μ ∈ s} (A² - μ)` form a subspace of dimension at least `2 |s|`: it contains the pairwise
-`ω`-orthogonal symplectic subspaces of vectors killed by a power of `A² - μ`, each nonzero. -/
+/-- If $`A \in sp(V, \omega)` and $`A^2` has the distinct eigenvalues $`\mu \in s`, the vectors
+killed by a power of $`\prod_{\mu \in s} (A^2 - \mu)` form a subspace of dimension at least
+$`2 |s|`: it contains the pairwise {lean}`ω`-orthogonal symplectic subspaces of vectors killed by a
+power of $`A^2 - \mu`, each nonzero. -/
 private theorem card_mul_two_le_finrank_maxGenEigenspace
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) {s : Finset ℝ}
     (hAs : ∀ μ ∈ s, (A ^ 2).HasEigenvalue μ) :
@@ -385,9 +395,9 @@ private theorem card_mul_two_le_finrank_maxGenEigenspace
   rwa [Fintype.card_coe] at h
 
 omit [FiniteDimensional ℝ V] in
-/-- For `A ∈ sp(V, ω)` and `a, b > 0`, the vectors killed by a power of
-`(A² - 2aA + a² + b²)(A² + 2aA + a² + b²)` are `ω`-orthogonal to those killed by a power of
-`∏_{μ ∈ s} (A² - μ)`. -/
+/-- For $`A \in sp(V, \omega)` and $`a, b > 0`, the vectors killed by a power of
+$`(A^2 - 2aA + a^2 + b^2)(A^2 + 2aA + a^2 + b^2)` are {lean}`ω`-orthogonal to those killed by a
+power of $`\prod_{\mu \in s} (A^2 - \mu)`. -/
 private theorem mem_orthogonal_maxGenEigenspace_of_mem_maxGenEigenspace_focusFocusPoly
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) (s : Finset ℝ) {a b : ℝ} (ha : 0 < a)
     (hb : 0 < b) {x : V} (hx : x ∈ (aeval A (focusFocusPoly a b)).maxGenEigenspace 0) :
@@ -398,10 +408,11 @@ private theorem mem_orthogonal_maxGenEigenspace_of_mem_maxGenEigenspace_focusFoc
           exact IsCoprime.prod_left fun μ _ ↦
             (isCoprime_focusFocusPoly_X_sq_sub_C ha.ne' hb.ne' μ).symm) hy hx
 
-/-- If `A ∈ sp(V, ω)` has the distinct eigenvalues `z ∈ t` in the open first quadrant, each with an
-eigenvector `v + iw`, the symplectic complement of the vectors killed by a power of
-`∏_{μ ∈ s} (A² - μ)` has dimension at least `4 |t|`: it contains the pairwise `ω`-orthogonal
-symplectic subspaces of vectors killed by a power of `focusFocusPoly z.re z.im` evaluated at `A`,
+/-- If $`A \in sp(V, \omega)` has the distinct eigenvalues $`z \in t` in the open first quadrant,
+each with an eigenvector $`v + iw`, the symplectic complement of the vectors killed by a power of
+$`\prod_{\mu \in s} (A^2 - \mu)` has dimension at least $`4 |t|`: it contains the pairwise
+{lean}`ω`-orthogonal symplectic subspaces of vectors killed by a power of
+$`\operatorname{focusFocusPoly}(\operatorname{Re} z, \operatorname{Im} z)` evaluated at {lean}`A`,
 each of dimension at least four. -/
 private theorem card_mul_four_le_finrank_orthogonal
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) (s : Finset ℝ) {t : Finset ℂ}
@@ -423,8 +434,8 @@ private theorem card_mul_four_le_finrank_orthogonal
   rwa [Fintype.card_coe] at h
 
 omit [FiniteDimensional ℝ V] in
-/-- An eigenvalue `μ ∈ s` of `A²` is an eigenvalue of the square of the restriction of `A` to the
-vectors killed by a power of `∏_{μ ∈ s} (A² - μ)`. -/
+/-- An eigenvalue $`\mu \in s` of $`A^2` is an eigenvalue of the square of the restriction of
+{lean}`A` to the vectors killed by a power of $`\prod_{\mu \in s} (A^2 - \mu)`. -/
 private theorem hasEigenvalue_restrict_sq {s : Finset ℝ}
     (hAL : ∀ x ∈ (aeval A (∏ μ ∈ s, (X ^ 2 - C μ))).maxGenEigenspace 0,
       A x ∈ (aeval A (∏ μ ∈ s, (X ^ 2 - C μ))).maxGenEigenspace 0) {μ : ℝ} (hμ : μ ∈ s)
@@ -440,9 +451,9 @@ private theorem hasEigenvalue_restrict_sq {s : Finset ℝ}
     Submodule.coe_smul]
 
 omit [FiniteDimensional ℝ V] in
-/-- An eigenvalue `z = a + bi`, `a, b > 0`, of `A ∈ sp(V, ω)`, with eigenvector `v + iw`, is one of
-the restriction of `A` to the symplectic complement of the vectors killed by a power of
-`∏_{μ ∈ s} (A² - μ)`: both `v` and `w` lie there. -/
+/-- An eigenvalue $`z = a + bi`, $`a, b > 0`, of $`A \in sp(V, \omega)`, with eigenvector $`v + iw`,
+is one of the restriction of {lean}`A` to the symplectic complement of the vectors killed by a power
+of $`\prod_{\mu \in s} (A^2 - \mu)`: both {lean}`v` and {lean}`w` lie there. -/
 private theorem exists_restrict_orthogonal_apply_eq
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) {s : Finset ℝ}
     (hAL : ∀ x ∈ ω.orthogonal ((aeval A (∏ μ ∈ s, (X ^ 2 - C μ))).maxGenEigenspace 0),
@@ -468,14 +479,15 @@ namespace IsNondegenerateQuadraticFamily
 
 variable {ι : Type*} {Q : ι → QuadraticForm ℝ V}
 
-/-- **Williamson's classification of mixed type.** Let `Q` be a nondegenerate family of quadratic
-forms, and suppose that its span contains a form `P` such that the square of its Hamiltonian
-endomorphism has distinct nonzero real eigenvalues `μ ∈ s`, and the Hamiltonian endomorphism itself
-has distinct eigenvalues `z = a + bi`, `a, b > 0`, `z ∈ t`, each with an eigenvector `v + iw`
-(recorded as `v ≠ 0` and `w` with `A_P v = a v - b w`, `A_P w = b v + a w`), with
-`2 |s| + 4 |t| = dim V`. Then there are a Darboux basis with `|s| + 2 |t|` planes and a set of
-elliptic planes among the first `|s|` whose Williamson blocks span the same space as `Q`: `|s|`
-elliptic or hyperbolic blocks and `|t|` focus-focus blocks. -/
+/-- *Williamson's classification of mixed type.* Let {lean}`Q` be a nondegenerate family of
+quadratic forms, and suppose that its span contains a form {lean}`P` such that the square of its
+Hamiltonian endomorphism has distinct nonzero real eigenvalues $`\mu \in s`, and the Hamiltonian
+endomorphism itself has distinct eigenvalues $`z = a + bi`, $`a, b > 0`, $`z \in t`, each with an
+eigenvector $`v + iw` (recorded as $`v \ne 0` and $`w` with $`A_P v = a v - b w`,
+$`A_P w = b v + a w`), with $`2 |s| + 4 |t| = \dim V`. Then there are a Darboux basis with
+$`|s| + 2 |t|` planes and a set of elliptic planes among the first $`|s|` whose Williamson blocks
+span the same space as {lean}`Q`: $`|s|` elliptic or hyperbolic blocks and $`|t|` focus-focus
+blocks. -/
 theorem exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span
     (h : ω.IsNondegenerateQuadraticFamily Q) {P : QuadraticForm ℝ V}
     (hP : P ∈ Submodule.span ℝ (Set.range Q)) {s : Finset ℝ} {t : Finset ℂ}
@@ -544,8 +556,8 @@ section Converse
 variable {b t}
 
 variable (b t) in
-/-- The form `∑ₖ (k + 1) Bₖ + ∑ⱼ ((j + 1) Q₁ⱼ + Q₂ⱼ)` in the span of the Williamson blocks,
-`Bₖ` the elliptic or hyperbolic block of the plane `k < m`. -/
+/-- The form $`\sum_k (k + 1) B_k + \sum_j ((j + 1) Q_{1j} + Q_{2j})` in the span of the Williamson
+blocks, $`B_k` the elliptic or hyperbolic block of the plane $`k < m`. -/
 private def williamsonRegular : QuadraticForm ℝ V :=
   ∑ i, Sum.elim (fun k : Fin m ↦ ((k : ℕ) : ℝ) + 1)
     (fun l : Fin f × Fin 2 ↦ if l.2 = 0 then ((l.1 : ℕ) : ℝ) + 1 else 1) i •
@@ -582,7 +594,7 @@ private theorem IsDarbouxBasis.hamiltonianEnd_williamsonRegular_natAdd
   simp
 
 /-- In a Darboux basis, the square of the Hamiltonian endomorphism of the regular element has the
-eigenvalue `-(k + 1)²` if the plane `k < m` is elliptic and `(k + 1)²` if it is hyperbolic. -/
+eigenvalue $`-(k + 1)^2` if the plane $`k < m` is elliptic and $`(k + 1)^2` if it is hyperbolic. -/
 private theorem IsDarbouxBasis.hasEigenvalue_hamiltonianEnd_williamsonRegular_sq
     (hb : ω.IsDarbouxBasis b) (k : Fin m) :
     (ω.hamiltonianEnd (williamsonRegular b t) ^ 2).HasEigenvalue
@@ -594,13 +606,15 @@ private theorem IsDarbouxBasis.hasEigenvalue_hamiltonianEnd_williamsonRegular_sq
     simp [hkt, hb.hamiltonianEnd_williamsonRegular_castAdd_fst,
       hb.hamiltonianEnd_williamsonRegular_castAdd_snd, smul_smul, sq]
 
-/-- **The regular element of a Williamson normal form.** For a Darboux basis with `m + 2f` planes
-and any set `u` of elliptic planes among the first `m`, the span of the Williamson blocks contains
-a form `P` such that the square of its Hamiltonian endomorphism has distinct nonzero real
-eigenvalues `μ ∈ s` and the Hamiltonian endomorphism itself has distinct eigenvalues
-`z = a + bi ∈ t` with `a, b > 0`, each with an eigenvector `v + iw`, `v ≠ 0`, where
-`2 |s| + 4 |t| = dim V`. One such form is `∑ₖ (k + 1) Bₖ + ∑ⱼ ((j + 1) Q₁ⱼ + Q₂ⱼ)`, `Bₖ` the
-elliptic or hyperbolic block of the plane `k` and `(Q₁ⱼ, Q₂ⱼ)` the `j`-th focus-focus pair. -/
+/-- *The regular element of a Williamson normal form.* For a Darboux basis with $`m + 2f` planes and
+any set {lean}`u` of elliptic planes among the first {lean}`m`, the span of the Williamson blocks
+contains a form $`P` such that the square of its Hamiltonian endomorphism has distinct nonzero real
+eigenvalues $`\mu \in s` and the Hamiltonian endomorphism itself has distinct eigenvalues
+$`z = a + bi \in t` with $`a, b > 0`, each with an eigenvector $`v + iw`, $`v \ne 0`, where
+$`2 |s| + 4 |t| = \dim V`. One such form is
+$`\sum_k (k + 1) B_k + \sum_j ((j + 1) Q_{1j} + Q_{2j})`, $`B_k` the elliptic or hyperbolic block of
+the plane $`k` and $`(Q_{1j}, Q_{2j})` the $`j`-th focus-focus pair.
+-/
 theorem IsDarbouxBasis.exists_mem_span_williamsonBlocks_card_mul_two_add_card_mul_four_eq_finrank
     (hb : ω.IsDarbouxBasis b) (u : Finset (Fin m)) :
     ∃ P ∈ Submodule.span ℝ (Set.range (williamsonBlocks b u)), ∃ (s : Finset ℝ) (t : Finset ℂ),
@@ -652,11 +666,11 @@ namespace IsNondegenerateQuadraticFamily
 
 variable {ι : Type*} {Q : ι → QuadraticForm ℝ V}
 
-/-- **Nondegenerate families of mixed type.** The span of a nondegenerate family `Q` contains a
-form `P` such that the square of its Hamiltonian endomorphism has distinct nonzero real
-eigenvalues `μ ∈ s` and the Hamiltonian endomorphism itself has distinct eigenvalues
-`z = a + bi ∈ t` with `a, b > 0`, each with an eigenvector `v + iw`, `v ≠ 0`, where
-`2 |s| + 4 |t| = dim V`, exactly when it is the span of the Williamson blocks of some Darboux
+/-- *Nondegenerate families of mixed type.* The span of a nondegenerate family {lean}`Q` contains a
+form $`P` such that the square of its Hamiltonian endomorphism has distinct nonzero real
+eigenvalues $`\mu \in s` and the Hamiltonian endomorphism itself has distinct eigenvalues
+$`z = a + bi \in t` with $`a, b > 0`, each with an eigenvector $`v + iw`, $`v \ne 0`, where
+$`2 |s| + 4 |t| = \dim V`, exactly when it is the span of the Williamson blocks of some Darboux
 basis. -/
 theorem exists_mem_span_card_mul_two_add_card_mul_four_eq_finrank_iff
     (h : ω.IsNondegenerateQuadraticFamily Q) :

@@ -13,43 +13,49 @@ import TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.Regular
 import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Data.Set.Card.Arithmetic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Branch charts on the quotient by coincident branches
 
-Let `S` be a compact connected Hausdorff Riemann surface, `N` a Hausdorff manifold with a smooth
-almost complex structure `J`, and `u : S → N` a nonconstant pseudoholomorphic map of class `C²`,
-with the finite preimage `B = u⁻¹(u(Crit u))` of its critical values. In McDuff–Salamon's
-construction of the simple curve underlying `u` (Proposition 2.5.1), `u` factors as `u = v ∘ π`
-through the quotient map `π : S → S / Γ` by the closure `Γ` of the coincident-branch relation
-(`TauCeti.CoincidentBranchQuotient`). This file constructs the **branch charts** of `S / Γ`.
+Let $`S` be a compact connected Hausdorff Riemann surface, $`N` a Hausdorff manifold with a smooth
+almost complex structure $`J`, and $`u : S \to N` a nonconstant pseudoholomorphic map of class
+$`C^2`, with the finite preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))` of its critical values. In
+McDuff–Salamon's construction of the simple curve underlying $`u` (Proposition 2.5.1), $`u` factors
+as $`u = v \circ \pi` through the quotient map $`\pi : S \to S / \Gamma` by the closure $`\Gamma` of
+the coincident-branch relation ({name}`TauCeti.CoincidentBranchQuotient`). This file constructs the
+*branch charts* of $`S / \Gamma`.
 
-Take a holomorphic coordinate `φ` of `S` centred at `z`, and the product `g(q) = ∏ φ(y)` over the
-points `y` of the fibre `π⁻¹(q)` in a small neighbourhood `V` of `z`
-(`TauCeti.CoincidentBranchQuotient.branchProduct`). In a suitable coordinate `χ` centred at `z`
-the pullback is `g ∘ π = χ ^ e_z`
-(`TauCeti.CoincidentBranchQuotient.exists_isOpen_branchProduct_eq_pow`), where `e_z` is the local
-multiplicity `TauCeti.coincidentBranchMultiplicity`. Near `z`, a point of `S / Γ` off `π(B)` has
-exactly `e_z` preimages in the domain of `χ`, and their coordinates are `e_z`-th roots of one
-number, so they are all of its `e_z`-th roots. Hence two points of the domain of `χ` with the same
-`e_z`-th power of their coordinates have the same image under `π`, and `g` is a homeomorphism from
-`π(dom χ)` onto an open subset of `ℂ`
-(`TauCeti.CoincidentBranchQuotient.exists_openPartialHomeomorph_apply_mk_eq_pow`).
+Take a holomorphic coordinate $`\varphi` of $`S` centred at $`z`, and the product
+$`g(q) = \prod \varphi(y)` over the points $`y` of the fibre $`\pi^{-1}(q)` in a small neighbourhood
+$`V` of $`z` ({name}`TauCeti.CoincidentBranchQuotient.branchProduct`). In a suitable coordinate
+$`\chi` centred at $`z` the pullback is $`g \circ \pi = \chi^e_z`
+({name}`TauCeti.CoincidentBranchQuotient.exists_isOpen_branchProduct_eq_pow`), where $`e_z` is the
+local multiplicity {name}`TauCeti.coincidentBranchMultiplicity`. Near $`z`, a point of $`S / \Gamma`
+off $`\pi(B)` has exactly $`e_z` preimages in the domain of $`\chi`, and their coordinates are
+$`e_z`-th roots of one number, so they are all of its $`e_z`-th roots. Hence two points of the
+domain of $`\chi` with the same $`e_z`-th power of their coordinates have the same image under
+$`\pi`, and $`g` is a homeomorphism from $`\pi(\operatorname{dom}(\chi))` onto an open subset of
+$`\mathbb{C}`
+({forward}`TauCeti.CoincidentBranchQuotient.exists_openPartialHomeomorph_apply_mk_eq_pow`).
 
-The Riemann surface structure of `S / Γ`, whose atlas consists of all charts `e` with `e ∘ π`
-holomorphic (and so contains the branch charts), is constructed in
-`TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.RiemannSurface`.
+The Riemann surface structure of $`S / \Gamma`, whose atlas consists of all charts $`e` with
+$`e \circ \pi` holomorphic (and so contains the branch charts), is constructed in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.RiemannSurface`.
 
 ## Main results
 
-* `TauCeti.CoincidentBranchQuotient.exists_openPartialHomeomorph_apply_mk_eq_pow`: the branch
-  chart at `π z`, with domain `π(dom χ)`, in which `π` is `x ↦ x ^ e_z`.
+* {forward}`TauCeti.CoincidentBranchQuotient.exists_openPartialHomeomorph_apply_mk_eq_pow`: the
+  branch chart at $`\pi z`, with domain $`\pi(\operatorname{dom}(\chi))`, in which $`\pi` is
+  $`x \mapsto x^e_z`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Proposition 2.5.1 and its proof.
-* C. Wendl, *Lectures on holomorphic curves in symplectic and contact geometry*, arXiv:1011.1690,
+* C. Wendl, _Lectures on holomorphic curves in symplectic and contact geometry_, arXiv:1011.1690,
   Proposition 4.3.
 -/
 
@@ -71,8 +77,8 @@ variable {S : Type*} [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(
 /-! ### Branch charts -/
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- A function on `S / Γ` whose pullback is `χ ^ m` on the domain of a chart `χ` of `S` maps the
-open subsets of `π(dom χ)` to open sets. -/
+/-- A function on $`S / \Gamma` whose pullback is $`\chi^m` on the domain of a chart {lean}`χ` of
+{lean}`S` maps the open subsets of $`\pi(\operatorname{dom}(\chi))` to open sets. -/
 private theorem isOpen_image_of_apply_mk_eq_pow {g : CoincidentBranchQuotient I u → ℂ}
     {χ : OpenPartialHomeomorph S ℂ} {m : ℕ} (hm : 0 < m)
     (hg : ∀ w ∈ χ.source, g (mk I u w) = χ w ^ m) {U : Set (CoincidentBranchQuotient I u)}
@@ -95,8 +101,8 @@ private theorem isOpen_image_of_apply_mk_eq_pow {g : CoincidentBranchQuotient I 
 
 variable [CompactSpace S] [PreconnectedSpace S] [T2Space S] [T2Space N]
 
-/-- A function on `S / Γ` whose pullback is `χ ^ m` on the domain of a chart `χ` of `S` is
-continuous on `π(dom χ)`. -/
+/-- A function on $`S / \Gamma` whose pullback is $`\chi^m` on the domain of a chart {lean}`χ` of
+{lean}`S` is continuous on $`\pi(\operatorname{dom}(\chi))`. -/
 private theorem continuousOn_image_of_apply_mk_eq_pow (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     {g : CoincidentBranchQuotient I u → ℂ} {χ : OpenPartialHomeomorph S ℂ} {m : ℕ}
@@ -112,10 +118,11 @@ private theorem continuousOn_image_of_apply_mk_eq_pow (hu : ContMDiff 𝓘(ℝ, 
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N]
   [CompactSpace S] [PreconnectedSpace S] [T2Space S] [T2Space N] in
-/-- A function on `S / Γ` whose pullback is `χ ^ m` on the domain of a chart `χ` of `S` centred at
-`z` is injective on `π(dom χ)`, provided every point of `π(dom χ)` other than `π z` lies off `π(B)`
-and has `m` preimages in the domain of `χ`: these preimages have as coordinates all the `m`-th
-roots of one number. -/
+/-- A function on $`S / \Gamma` whose pullback is $`\chi^m` on the domain of a chart {lean}`χ` of
+{lean}`S` centred at {lean}`z` is injective on $`\pi(\operatorname{dom}(\chi))`, provided every
+point of $`\pi(\operatorname{dom}(\chi))` other than $`\pi z` lies off $`\pi(B)` and has {lean}`m`
+preimages in the domain of {lean}`χ`: these preimages have as coordinates all the {lean}`m`-th roots
+of one number. -/
 private theorem injOn_image_of_apply_mk_eq_pow {g : CoincidentBranchQuotient I u → ℂ}
     {χ : OpenPartialHomeomorph S ℂ} {m : ℕ} (hm : 0 < m)
     (hg : ∀ w ∈ χ.source, g (mk I u w) = χ w ^ m) {z : S} (hzχ : z ∈ χ.source) (hχz : χ z = 0)
@@ -150,12 +157,12 @@ private theorem injOn_image_of_apply_mk_eq_pow {g : CoincidentBranchQuotient I u
   rw [χ.injOn hy hw' hyw'] at hyw
   exact hyw.symm
 
-/-- **The branch chart at `π z`.** For a nonconstant `C²` pseudoholomorphic map `u` from a compact
-connected Hausdorff Riemann surface into a Hausdorff almost complex manifold and a point `z`, there
-is a chart `e` of the quotient `S / Γ` by the coincident branches of `u`, and a chart `χ` of `S`
-centred at `z`, such that the domain of `e` is the image under `π` of the domain of `χ` and
-`e ∘ π = χ ^ e_z` there, where `e_z` is the local multiplicity
-`TauCeti.coincidentBranchMultiplicity` of `u` at `z`. -/
+/-- *The branch chart at $`\pi z`.* For a nonconstant $`C^2` pseudoholomorphic map {lean}`u` from a
+compact connected Hausdorff Riemann surface into a Hausdorff almost complex manifold and a point
+{lean}`z`, there is a chart $`e` of the quotient $`S / \Gamma` by the coincident branches of
+{lean}`u`, and a chart $`\chi` of {lean}`S` centred at {lean}`z`, such that the domain of $`e` is
+the image under $`\pi` of the domain of $`\chi` and $`e \circ \pi = \chi^e_z` there, where $`e_z` is
+the local multiplicity {name}`TauCeti.coincidentBranchMultiplicity` of {lean}`u` at {lean}`z`. -/
 theorem exists_openPartialHomeomorph_apply_mk_eq_pow (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) (z : S) :
     ∃ (e : OpenPartialHomeomorph (CoincidentBranchQuotient I u) ℂ)

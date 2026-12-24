@@ -10,106 +10,127 @@ public import TauCeti.Analysis.Normed.Lp.ProdLp
 public import TauCeti.Analysis.Normed.Operator.MethodOfContinuity
 public import TauCeti.Analysis.Sobolev.Circle.LinearODE.Eigenbasis
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit-torus operator on the nonconstant modes along the circle factor
 
-Let `γ` be a closed orbit of the suspension flow of a surface diffeomorphism and `C = S¹ × γ` its
-orbit torus in `S¹ × Y_φ`. In a unitary trivialization of the normal bundle, the normal operator of
-`C` is independent of the circle coordinate `s`,
+Let $`\gamma` be a closed orbit of the suspension flow of a surface diffeomorphism and
+$`C = S^1 \times \gamma` its orbit torus in $`S^1 \times Y_{\varphi}`. In a unitary trivialization
+of the normal bundle, the normal operator of $`C` is independent of the circle coordinate $`s`,
 
-`D u = ∂s u + A u`,  `A ζ = J₀ (ζ' - S ζ)`,
+$`D u = \partial s u + A u`,  $`A \zeta = J_0 (\zeta' - S \zeta)`,
 
-where the asymptotic operator `A` acts on loops in the coordinate `t` of period `T`, `J₀` is the
-complex structure of the fibre `F` (multiplication by `I`) and `S` is a loop of real-linear maps.
-In the convention `J₀ ∂t + S₀(t)` of `TauCeti.orbitTorusOperator`, `A` is the operator of the loop
-`S = J₀ S₀`, and `S` is infinitesimally symplectic for `Im ⟪·, ·⟫` exactly when `S₀` is symmetric;
-then `A` is symmetric (`TauCeti.CircleSobolev.real_inner_I_smul_loopOperator_comm`). The four real
-sign characters of the torus twist `D`. For the two twisted along the circle factor, `D` acts on
-maps antiperiodic of antiperiod `ℓ` in `s`; for the two untwisted along it, on maps periodic of
-period `ℓ` in `s`. This file realizes `D`, on maps periodic in `t`, on the modes of nonzero
-frequency along `s`, on Sobolev spaces, and proves that it is invertible there, along the whole
-path to the complex-linear operator `∂s + J₀ ∂t`. This covers the maps antiperiodic in `s`, and the
-part of the maps periodic in `s` orthogonal to the `s`-independent mode, which is treated in
-`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.PeriodicSobolev`.
+where the asymptotic operator $`A` acts on loops in the coordinate $`t` of period $`T`, $`J_0` is
+the complex structure of the fibre $`F` (multiplication by $`I`) and $`S` is a loop of real-linear
+maps. In the convention $`J_0 \partial t + S_0(t)` of
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.NormalOperator")}`TauCeti.orbitTorusOperator`,
+$`A` is the operator of the loop $`S = J_0 S_0`, and $`S` is infinitesimally symplectic for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` exactly when $`S_0` is symmetric; then $`A` is
+symmetric ({name}`TauCeti.CircleSobolev.real_inner_I_smul_loopOperator_comm`). The four real sign
+characters of the torus twist $`D`. For the two twisted along the circle factor, $`D` acts on maps
+antiperiodic of antiperiod $`\mathcal{l}` in $`s`; for the two untwisted along it, on maps periodic
+of period $`\mathcal{l}` in $`s`. This file realizes $`D`, on maps periodic in $`t`, on the modes of
+nonzero frequency along $`s`, on Sobolev spaces, and proves that it is invertible there, along the
+whole path to the complex-linear operator $`\partial s + J_0 \partial t`. This covers the maps
+antiperiodic in $`s`, and the part of the maps periodic in $`s` orthogonal to the $`s`-independent
+mode, which is treated in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.PeriodicSobolev`.
 
-**The spaces.** Such a map expands in the modes `cos (ωₖ s)` and `sin (ωₖ s)`, `k ∈ ℕ`:
-`u = ∑ₖ cos (ωₖ s) aₖ + sin (ωₖ s) bₖ`, with `aₖ, bₖ` loops in `t`. The frequencies are
-`ωₖ = (2k + 1)π/ℓ` for maps antiperiodic in `s` and `ωₖ = 2(k + 1)π/ℓ` for the nonconstant modes
-of maps periodic in `s`; all that is used is a positive lower bound `ω₀ ≤ |ωₖ|`. The Sobolev space
-`H¹` is `TauCeti.torusModeSobolev F ω`: pairs `(x₁, x₂)` of square-summable sequences with
-`x₁ k = (aₖ, bₖ)` in `H¹(F)²` and `x₂ k = ωₖ (aₖ, bₖ)` in `H⁰(F)²`, so that the norm is equivalent
-to `(∑ₖ ‖aₖ‖²_{H¹} + ‖bₖ‖²_{H¹} + ωₖ² (‖aₖ‖²_{H⁰} + ‖bₖ‖²_{H⁰}))^(1/2)`. The loop spaces `H^s(F)`
-are the Fourier-coefficient Sobolev spaces `TauCeti.CircleSobolev`. The target is the `L²` space of
-mode sequences in `H⁰(F)²`. Both carry the complex structure of `F`.
+*The spaces.* Such a map expands in the modes $`\cos(\omega_k(s))` and $`\sin(\omega_k(s))`,
+$`k \in \mathbb{N}`: $`u = \sum_k \cos(\omega_k s) a_k + \sin(\omega_k s) b_k`, with $`a_k, b_k`
+loops in $`t`. The frequencies are $`\omega_k = (2k + 1)\pi/\mathcal{l}` for maps antiperiodic in
+$`s` and $`\omega_k = 2(k + 1)\pi/\mathcal{l}` for the nonconstant modes of maps periodic in $`s`;
+all that is used is a positive lower bound $`\omega_0 \le |\omega_k|`. The Sobolev space $`H^1` is
+{forward}`TauCeti.torusModeSobolev` (of $`F` and $`\omega`): pairs $`(x_1, x_2)` of
+square-summable sequences with $`x_1 k = (a_k, b_k)` in $`H^1(F)^2` and
+$`x_2 k = \omega_k (a_k, b_k)` in $`H^0(F)^2`, so that the norm is equivalent to
+$`\left(\sum_k \|a_k\|_{H^1}^2 + \|b_k\|_{H^1}^2 + \omega_k^2 (\|a_k\|_{H^0}^2 + \|b_k\|_{H^0}^2)\right)^{1/2}`.
+The loop spaces $`H^s(F)` are the Fourier-coefficient Sobolev spaces {name}`TauCeti.CircleSobolev`.
+The target is the $`L^2` space of mode sequences in $`H^0(F)^2`. Both carry the complex structure of
+$`F`.
 
-**The operator.** Since `∂s cos (ωs) = -ω sin (ωs)` and `∂s sin (ωs) = ω cos (ωs)`, the operator
-acts on the mode `k` by `(aₖ, bₖ) ↦ (A aₖ + ωₖ bₖ, A bₖ - ωₖ aₖ)`
-(`TauCeti.torusModeOperator`, `TauCeti.torusModeOperator_apply_apply_eq`). It depends
-continuously on `S` (`TauCeti.continuous_torusModeOperator`), and for `S = 0` it is complex linear
-(`TauCeti.torusModeOperator_zero_apply_smul`,
-`TauCeti.exists_restrictScalars_eq_torusModeOperator_zero`), as it is for every loop whose loop
-operator is complex linear (`TauCeti.torusModeOperator_apply_smul`).
+*The operator.* Since $`\partial s \cos(\omega s) = -\omega \sin(\omega s)` and
+$`\partial s \sin(\omega s) = \omega \cos(\omega s)`, the operator acts on the mode $`k` by
+$`(a_k, b_k) \mapsto (A a_k + \omega_k b_k, A b_k - \omega_k a_k)`
+({forward}`TauCeti.torusModeOperator`, {forward}`TauCeti.torusModeOperator_apply_apply_eq`). It
+depends continuously on $`S` ({forward}`TauCeti.continuous_torusModeOperator`), and for $`S = 0` it
+is complex linear ({forward}`TauCeti.torusModeOperator_zero_apply_smul`,
+{forward}`TauCeti.exists_restrictScalars_eq_torusModeOperator_zero`), as it is for every loop whose
+loop operator is complex linear ({forward}`TauCeti.torusModeOperator_apply_smul`).
 
-**The estimate.** By the symmetry of `A` the cross terms cancel and each mode satisfies
-`‖A a + ω b‖² + ‖A b - ω a‖² = ‖A a‖² + ‖A b‖² + ω² (‖a‖² + ‖b‖²)`, the operator counterpart of
-`D* D = -∂s² + A²`. Since `|ωₖ| ≥ ω₀`, this controls the `H⁰` norms, then the `H¹` norms through
-the estimate `‖a‖_{H¹} ≲ ‖A a‖ + ‖a‖_{H⁰}` for `A`. So `‖x‖ ≤ C ‖D x‖` with a constant depending
-only on `T`, `ω₀` and a bound for `S` (`TauCeti.exists_forall_norm_le_mul_norm_torusModeOperator`).
+*The estimate.* By the symmetry of $`A` the cross terms cancel and each mode satisfies
+$`\|A a + \omega b\|^2 + \|A b - \omega a\|^2 = \|A a\|^2 + \|A b\|^2 + \omega^2 (\|a\|^2 + \|b\|^2)`,
+the operator counterpart of $`D^* D = -\partial s^2 + A^2`. Since $`|\omega_k| \ge \omega_0`, this
+controls the $`H^0` norms, then the $`H^1` norms through the estimate
+$`\|a\|_{H^1} \lesssim \|A a\| + \|a\|_{H^0}` for $`A`. So $`\|x\| \le C \|D x\|` with a constant
+depending only on $`T`, $`\omega_0` and a bound for $`S`
+({forward}`TauCeti.exists_forall_norm_le_mul_norm_torusModeOperator`).
 
-**Invertibility.** For `S = 0` each mode decouples, in the variables `a ± J₀ b`, into the
-operators `J₀ (ζ' ∓ ω ζ)`, which are bijections `H¹ → H⁰`; so `∂s + J₀ ∂t` is onto
-(`TauCeti.surjective_torusModeOperator_zero`). Along `τ ↦ ∂s + J₀ (∂t - τ S)`, `τ ∈ [0, 1]`, every
-loop `τ S` is infinitesimally symplectic and bounded by `S`, so the estimate is uniform and the
-method of continuity makes every operator of the path invertible
-(`TauCeti.isInvertible_torusModeOperator`). For maps antiperiodic in `s` this is the invertible
-homotopy to a complex-linear reference operator along which the determinant line of an anti-`s`
-twisted orbit-torus operator is oriented (`TauCeti.isInvertible_torusModeOperator_antiperiodic`);
-for maps periodic in `s` it splits off the nonconstant modes as an invertible summand
-(`TauCeti.isInvertible_torusModeOperator_periodic`).
+*Invertibility.* For $`S = 0` each mode decouples, in the variables $`a \pm J_0 b`, into the
+operators $`J_0 (\zeta' \mp \omega \zeta)`, which are bijections $`H^1 \to H^0`; so
+$`\partial s + J_0 \partial t` is onto ({forward}`TauCeti.surjective_torusModeOperator_zero`). Along
+$`\tau \mapsto \partial s + J_0 (\partial t - \tau S)`, $`\tau \in [0, 1]`, every loop $`\tau S` is
+infinitesimally symplectic and bounded by $`S`, so the estimate is uniform and the method of
+continuity makes every operator of the path invertible
+({forward}`TauCeti.isInvertible_torusModeOperator`). For maps antiperiodic in $`s` this is the
+invertible homotopy to a complex-linear reference operator along which the determinant line of an
+anti-$`s` twisted orbit-torus operator is oriented
+({forward}`TauCeti.isInvertible_torusModeOperator_antiperiodic`); for maps periodic in $`s` it
+splits off the nonconstant modes as an invertible summand
+({forward}`TauCeti.isInvertible_torusModeOperator_periodic`).
 
-The twist along `γ` by the sign `-1` needs no separate operator on the torus of period `T`: a map
-antiperiodic in `t` of period `T` is `exp (J₀ π t / T)` times a periodic one, and the
-corresponding loop operator is that of the loop `TauCeti.CircleSobolev.antiperiodicGaugeLoop T S`,
-which is infinitesimally symplectic with `S`, so the results here apply to it (for maps periodic
-in `s`, see `TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.OrbitTwistSobolev`). Finite
-covers of the torus are treated in `TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Cover` and
-`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.SkewCover`, the latter using the rotation
-`TauCeti.rotateMode` of this file.
+The twist along $`\gamma` by the sign $`-1` needs no separate operator on the torus of period $`T`:
+a map antiperiodic in $`t` of period $`T` is $`\exp(J_0(\pi, t) / T)` times a periodic one, and the
+corresponding loop operator is that of the loop
+{name (scope := "TauCeti.Analysis.Sobolev.Circle.LinearODE.Antiperiodic")}`TauCeti.CircleSobolev.antiperiodicGaugeLoop`
+of $`T` and $`S`, which is infinitesimally symplectic with $`S`, so the results here apply to it
+(for maps periodic in $`s`, see
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.OrbitTwistSobolev`).
+Finite covers of the torus are treated in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Cover` and
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.SkewCover`, the latter using
+the rotation {forward}`TauCeti.rotateMode` of this file.
 
 ## Main definitions
 
-* `TauCeti.torusModeSobolev F ω`: the Sobolev space `H¹` of maps with the frequencies `ω` along
-  `s`, in modes.
-* `TauCeti.torusModeOperator T ω S`: the operator `∂s + J₀ (∂t - S)` on it.
-* `TauCeti.antiperiodicModeFrequency ℓ`, `TauCeti.periodicModeFrequency ℓ`: the frequencies
-  `(2k + 1)π/ℓ` of the maps antiperiodic of antiperiod `ℓ` in `s` and `2(k + 1)π/ℓ` of the maps
-  periodic of period `ℓ` in `s` with no `s`-independent part.
-* `TauCeti.rotateMode θ`: the rotation by `θ` of every mode, with which the operator commutes for
-  a loop invariant under that rotation (`TauCeti.torusModeOperator_rotateMode`).
-* `TauCeti.restrictTorusModeOperator T hV W S hS`: the restriction of the operator to a subspace
-  `V` it maps into a subspace `W`, continuous in the loop
-  (`TauCeti.continuous_restrictTorusModeOperator`) and invertible when the operator is and its
-  inverse maps `W` into `V` (`TauCeti.isInvertible_restrictTorusModeOperator`).
+* {forward}`TauCeti.torusModeSobolev`: the Sobolev space $`H^1` of maps to $`F` with the
+  frequencies $`\omega` along $`s`, in modes.
+* {forward}`TauCeti.torusModeOperator`: the operator $`\partial s + J_0 (\partial t - S)` on it,
+  for the period $`T` in $`t` and the loop $`S`.
+* {forward_lean}`TauCeti.antiperiodicModeFrequency ℓ`,
+  {forward_lean}`TauCeti.periodicModeFrequency ℓ`: the frequencies $`(2k + 1)\pi/\mathcal{l}` of the
+  maps antiperiodic of antiperiod $`\mathcal{l}` in $`s` and $`2(k + 1)\pi/\mathcal{l}` of the maps
+  periodic of period $`\mathcal{l}` in $`s` with no $`s`-independent part.
+* {forward}`TauCeti.rotateMode`: the rotation by $`\theta` of every mode, with which the
+  operator commutes for a loop invariant under that rotation
+  ({forward}`TauCeti.torusModeOperator_rotateMode`).
+* {forward}`TauCeti.restrictTorusModeOperator`: the restriction of the operator to a subspace
+  $`V` it maps into a subspace $`W`, continuous in the loop
+  ({forward}`TauCeti.continuous_restrictTorusModeOperator`) and invertible when the operator is and
+  its inverse maps $`W` into $`V` ({forward}`TauCeti.isInvertible_restrictTorusModeOperator`).
 
 ## Main results
 
-* `TauCeti.exists_forall_norm_le_mul_norm_torusModeOperator`: the a priori estimate.
-* `TauCeti.surjective_torusModeOperator_zero`, `TauCeti.torusModeOperator_zero_apply_smul`,
-  `TauCeti.exists_restrictScalars_eq_torusModeOperator_zero`: the reference operator `∂s + J₀ ∂t`
-  is onto and complex linear.
-* `TauCeti.continuous_torusModeOperator`: continuity in the loop.
-* `TauCeti.isInvertible_torusModeOperator`: invertibility for every infinitesimally symplectic
-  loop, with its cases `TauCeti.isInvertible_torusModeOperator_antiperiodic` and
-  `TauCeti.isInvertible_torusModeOperator_periodic`.
+* {forward}`TauCeti.exists_forall_norm_le_mul_norm_torusModeOperator`: the a priori estimate.
+* {forward}`TauCeti.surjective_torusModeOperator_zero`,
+  {forward}`TauCeti.torusModeOperator_zero_apply_smul`,
+  {forward}`TauCeti.exists_restrictScalars_eq_torusModeOperator_zero`: the reference operator
+  $`\partial s + J_0 \partial t` is onto and complex linear.
+* {forward}`TauCeti.continuous_torusModeOperator`: continuity in the loop.
+* {forward}`TauCeti.isInvertible_torusModeOperator`: invertibility for every infinitesimally
+  symplectic loop, with its cases {forward}`TauCeti.isInvertible_torusModeOperator_antiperiodic` and
+  {forward}`TauCeti.isInvertible_torusModeOperator_periodic`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* D. Salamon, *Lectures on Floer homology*, in Symplectic Geometry and Topology,
-  IAS/Park City Math. Ser. 7 (1999), Section 2, for the operator `∂s + A` with `A` self-adjoint.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Salamon, _Lectures on Floer homology_, in Symplectic Geometry and Topology, IAS/Park City Math.
+  Ser. 7 (1999), Section 2, for the operator $`\partial s + A` with $`A` self-adjoint.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.2, for the method of continuity.
 -/
 
@@ -136,14 +157,15 @@ section Space
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
 variable (F) in
-/-- The Sobolev space `H¹` of maps `u(s, t)` periodic in `t` with the frequencies `ω` along `s`,
-written in the modes `u = ∑ₖ cos (ωₖ s) aₖ(t) + sin (ωₖ s) bₖ(t)`. An element is a pair `(x₁, x₂)`
-of square-summable sequences, `x₁ k = (aₖ, bₖ)` in `H¹(F)²` and `x₂ k = ωₖ (aₖ, bₖ)` in `H⁰(F)²`,
-so that its norm is equivalent to
-`(∑ₖ ‖aₖ‖²_{H¹} + ‖bₖ‖²_{H¹} + ωₖ² (‖aₖ‖²_{H⁰} + ‖bₖ‖²_{H⁰}))^(1/2)`, the Fourier-series form of
-the `H¹` norm of `u` on the torus. For `ωₖ = (2k + 1)π/ℓ` these are the maps antiperiodic of
-antiperiod `ℓ` in `s`; for `ωₖ = 2(k + 1)π/ℓ`, the maps periodic of period `ℓ` in `s` with no
-`s`-independent part. -/
+/-- The Sobolev space $`H^1` of maps $`u(s, t)` periodic in $`t` with the frequencies {lean}`ω`
+along $`s`, written in the modes $`u = \sum_k \cos(\omega_k s) a_k(t) + \sin(\omega_k s) b_k(t)`. An
+element is a pair $`(x_1, x_2)` of square-summable sequences, $`x_1 k = (a_k, b_k)` in $`H^1(F)^2`
+and $`x_2 k = \omega_k (a_k, b_k)` in $`H^0(F)^2`, so that its norm is equivalent to
+$`\left(\sum_k \|a_k\|_{H^1}^2 + \|b_k\|_{H^1}^2 + \omega_k^2 (\|a_k\|_{H^0}^2 + \|b_k\|_{H^0}^2)\right)^{1/2}`,
+the Fourier-series form of the $`H^1` norm of $`u` on the torus. For
+$`\omega_k = (2k + 1)\pi/\mathcal{l}` these are the maps antiperiodic of antiperiod $`\mathcal{l}`
+in $`s`; for $`\omega_k = 2(k + 1)\pi/\mathcal{l}`, the maps periodic of period $`\mathcal{l}` in
+$`s` with no $`s`-independent part. -/
 def torusModeSobolev (ω : ℕ → ℝ) : Submodule ℂ 𝕏[F] where
   carrier := {x | ∀ k : ℕ, x.2 k = ω k •
     (inclusion zero_le_one).withLpProdMap 2 (inclusion zero_le_one) (x.1 k)}
@@ -156,28 +178,29 @@ def torusModeSobolev (ω : ℕ → ℝ) : Submodule ℂ 𝕏[F] where
     simp only [Prod.smul_fst, Prod.smul_snd, FunLike.coe_smul, Pi.smul_apply, map_smul, hx k]
     exact smul_comm _ _ _
 
-/-- Membership in `TauCeti.torusModeSobolev`: the second component is `ωₖ` times the first, read
-in `H⁰(F)²`. -/
+/-- Membership in {name}`TauCeti.torusModeSobolev`: the second component is $`\omega_k` times the
+first, read in $`H^0(F)^2`. -/
 theorem mem_torusModeSobolev_iff {ω : ℕ → ℝ} {x : 𝕏[F]} :
     x ∈ torusModeSobolev F ω ↔ ∀ k : ℕ, x.2 k = ω k •
       (inclusion zero_le_one).withLpProdMap 2 (inclusion zero_le_one) (x.1 k) :=
   Iff.rfl
 
-/-- The first component of the mode `k` of the second sequence of an element of
-`TauCeti.torusModeSobolev` is `ωₖ aₖ`, read in `H⁰(F)`. -/
+/-- The first component of the mode {lean}`k` of the second sequence of an element of
+{name}`TauCeti.torusModeSobolev` is $`\omega_k a_k`, read in $`H^0(F)`. -/
 theorem fst_snd_apply_of_mem_torusModeSobolev {ω : ℕ → ℝ} {x : 𝕏[F]}
     (hx : x ∈ torusModeSobolev F ω) (k : ℕ) :
     (x.2 k).fst = ω k • inclusion zero_le_one (x.1 k).fst := by
   simpa using congrArg WithLp.fst (hx k)
 
-/-- The second component of the mode `k` of the second sequence of an element of
-`TauCeti.torusModeSobolev` is `ωₖ bₖ`, read in `H⁰(F)`. -/
+/-- The second component of the mode {lean}`k` of the second sequence of an element of
+{name}`TauCeti.torusModeSobolev` is $`\omega_k b_k`, read in $`H^0(F)`. -/
 theorem snd_snd_apply_of_mem_torusModeSobolev {ω : ℕ → ℝ} {x : 𝕏[F]}
     (hx : x ∈ torusModeSobolev F ω) (k : ℕ) :
     (x.2 k).snd = ω k • inclusion zero_le_one (x.1 k).snd := by
   simpa using congrArg WithLp.snd (hx k)
 
-/-- `TauCeti.torusModeSobolev` is closed, as an intersection of equalizers of continuous maps. -/
+/-- {name}`TauCeti.torusModeSobolev` is closed, as an intersection of equalizers of continuous maps.
+-/
 theorem isClosed_torusModeSobolev (ω : ℕ → ℝ) :
     IsClosed (torusModeSobolev F ω : Set 𝕏[F]) := by
   have : (torusModeSobolev F ω : Set 𝕏[F]) = ⋂ k : ℕ, {x | x.2 k = ω k •
@@ -191,7 +214,7 @@ theorem isClosed_torusModeSobolev (ω : ℕ → ℝ) :
       (((inclusion zero_le_one).withLpProdMap 2 (inclusion zero_le_one)).continuous.comp
         ((lp.evalCLM ℂ _ 2 k).continuous.comp continuous_fst)))
 
-/-- The Sobolev space `H¹` of maps with the frequencies `ω` along `s` is complete. -/
+/-- The Sobolev space $`H^1` of maps with the frequencies {lean}`ω` along $`s` is complete. -/
 instance [CompleteSpace F] (ω : ℕ → ℝ) : CompleteSpace (torusModeSobolev F ω) :=
   (isClosed_torusModeSobolev ω).completeSpace_coe
 
@@ -203,7 +226,7 @@ section Rotation
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {T : ℝ}
 
-/-- The rotation `TauCeti.CircleSobolev.rotate θ` of both loops of a mode. -/
+/-- The rotation {name}`TauCeti.CircleSobolev.rotate` by {lean}`θ` of both loops of a mode. -/
 def rotatePair (s : ℝ) (θ : AddCircle T) :
     WithLp 2 (CircleSobolev s F × CircleSobolev s F) →L[ℂ]
       WithLp 2 (CircleSobolev s F × CircleSobolev s F) :=
@@ -217,16 +240,16 @@ theorem rotatePair_apply (s : ℝ) (θ : AddCircle T)
     rotatePair s θ y = WithLp.toLp 2 (rotate θ y.fst, rotate θ y.snd) := by
   simp [rotatePair]
 
-/-- The rotation of a mode commutes with the inclusions `H¹(F)² → H⁰(F)²` relating the two
-sequences of `TauCeti.torusModeSobolev`, scaled by a real frequency. -/
+/-- The rotation of a mode commutes with the inclusions $`H^1(F)^2 \to H^0(F)^2` relating the two
+sequences of {name}`TauCeti.torusModeSobolev`, scaled by a real frequency. -/
 theorem rotatePair_smul_withLpProdMap_inclusion (θ : AddCircle T) (c : ℝ)
     (y : WithLp 2 (CircleSobolev 1 F × CircleSobolev 1 F)) :
     rotatePair 0 θ (c • (inclusion zero_le_one).withLpProdMap 2 (inclusion zero_le_one) y) =
       c • (inclusion zero_le_one).withLpProdMap 2 (inclusion zero_le_one) (rotatePair 1 θ y) := by
   refine WithLp.ofLp_injective 2 (Prod.ext ?_ ?_) <;> simp [← Complex.coe_smul]
 
-/-- The rotation by `θ` of every mode of an element of `TauCeti.torusModeSobolev F ω`: the
-translation `u(s, t) ↦ u(s, t + θ)` in the second factor. -/
+/-- The rotation by {lean}`θ` of every mode of an element of {lean}`TauCeti.torusModeSobolev F ω`:
+the translation $`u(s, t) \mapsto u(s, t + \theta)` in the second factor. -/
 def rotateMode {ω : ℕ → ℝ} (θ : AddCircle T) (x : torusModeSobolev F ω) : torusModeSobolev F ω :=
   ⟨(lp.ampliation ℕ 2 (rotatePair 1 θ) (x : 𝕏[F]).1,
       lp.ampliation ℕ 2 (rotatePair 0 θ) (x : 𝕏[F]).2), mem_torusModeSobolev_iff.2 fun k ↦ by
@@ -250,11 +273,13 @@ section Operator
 variable (T : ℝ) [hT : Fact (0 < T)] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   [FiniteDimensional ℂ F]
 
-/-- The orbit-torus operator `∂s + A` on maps with the frequencies `ω` along `s`, for the
-asymptotic operator `A ζ = J₀ (ζ' - S ζ)` of a loop `S`, as a bounded real-linear map from the
-Sobolev space `H¹` of these maps (`TauCeti.torusModeSobolev`) to the corresponding `L²` space of
-mode sequences in `H⁰(F)²`. On the mode `cos (ωₖ s) aₖ + sin (ωₖ s) bₖ` it acts by
-`(aₖ, bₖ) ↦ (A aₖ + ωₖ bₖ, A bₖ - ωₖ aₖ)` (`TauCeti.torusModeOperator_apply_apply_eq`). -/
+/-- The orbit-torus operator $`\partial s + A` on maps with the frequencies {lean}`ω` along $`s`,
+for the asymptotic operator $`A \zeta = J_0 (\zeta' - S \zeta)` of a loop {lean}`S`, as a bounded
+real-linear map from the Sobolev space $`H^1` of these maps ({name}`TauCeti.torusModeSobolev`) to
+the corresponding $`L^2` space of mode sequences in $`H^0(F)^2`. On the mode
+$`\cos(\omega_k(s), a_k) + \sin(\omega_k(s), b_k)` it acts by
+$`(a_k, b_k) \mapsto (A a_k + \omega_k b_k, A b_k - \omega_k a_k)`
+({forward}`TauCeti.torusModeOperator_apply_apply_eq`). -/
 def torusModeOperator (ω : ℕ → ℝ) (S : C(AddCircle T, F →L[ℝ] F)) :
     torusModeSobolev F ω →L[ℝ] 𝕐[F] :=
   (lp.ampliation ℕ 2 ((I • loopOperator T S).withLpProdMap 2 (I • loopOperator T S)) ∘L
@@ -265,8 +290,9 @@ def torusModeOperator (ω : ℕ → ℝ) (S : C(AddCircle T, F →L[ℝ] F)) :
       ContinuousLinearMap.snd ℝ _ _) ∘L
     (torusModeSobolev F ω).subtypeL.restrictScalars ℝ
 
-/-- The operator acts on the mode `k` by `((a, b), (y₁, y₂)) ↦ (A a + y₂, A b - y₁)`, where
-`(y₁, y₂) = ωₖ (a, b)` in `TauCeti.torusModeSobolev`. -/
+/-- The operator acts on the mode {lean}`k` by
+$`((a, b), (y_1, y_2)) \mapsto (A a + y_2, A b - y_1)`, where $`(y_1, y_2) = \omega_k (a, b)` in
+{name}`TauCeti.torusModeSobolev`. -/
 @[simp]
 theorem torusModeOperator_apply_apply (ω : ℕ → ℝ) (S : C(AddCircle T, F →L[ℝ] F))
     (x : torusModeSobolev F ω) (k : ℕ) :
@@ -275,8 +301,9 @@ theorem torusModeOperator_apply_apply (ω : ℕ → ℝ) (S : C(AddCircle T, F �
         I • loopOperator T S ((x : 𝕏[F]).1 k).snd - ((x : 𝕏[F]).2 k).fst) := by
   simp [torusModeOperator, sub_eq_add_neg, ← WithLp.toLp_add]
 
-/-- The operator acts on the mode `k` by `(aₖ, bₖ) ↦ (A aₖ + ωₖ bₖ, A bₖ - ωₖ aₖ)`, where
-`(aₖ, bₖ)` is the mode `k` of the first sequence of `TauCeti.torusModeSobolev`. -/
+/-- The operator acts on the mode {lean}`k` by
+$`(a_k, b_k) \mapsto (A a_k + \omega_k b_k, A b_k - \omega_k a_k)`, where $`(a_k, b_k)` is the mode
+{lean}`k` of the first sequence of {name}`TauCeti.torusModeSobolev`. -/
 theorem torusModeOperator_apply_apply_eq (ω : ℕ → ℝ) (S : C(AddCircle T, F →L[ℝ] F))
     (x : torusModeSobolev F ω) (k : ℕ) :
     torusModeOperator T ω S x k = WithLp.toLp 2
@@ -286,9 +313,9 @@ theorem torusModeOperator_apply_apply_eq (ω : ℕ → ℝ) (S : C(AddCircle T, 
   rw [torusModeOperator_apply_apply, fst_snd_apply_of_mem_torusModeSobolev x.property,
     snd_snd_apply_of_mem_torusModeSobolev x.property]
 
-/-- **Complex linearity.** If the loop operator `L_S` commutes with multiplication by complex
-scalars, as for a constant complex scalar loop, so does the operator `∂s + A` on the modes, the
-complex structure of `H¹` and `L²` acting by `J₀`. -/
+/-- *Complex linearity.* If the loop operator $`L_S` commutes with multiplication by complex
+scalars, as for a constant complex scalar loop, so does the operator $`\partial s + A` on the modes,
+the complex structure of $`H^1` and $`L^2` acting by $`J_0`. -/
 theorem torusModeOperator_apply_smul (ω : ℕ → ℝ) {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ (c : ℂ) (a : CircleSobolev 1 F), loopOperator T S (c • a) = c • loopOperator T S a)
     (c : ℂ) (x : torusModeSobolev F ω) :
@@ -299,15 +326,16 @@ theorem torusModeOperator_apply_smul (ω : ℕ → ℝ) {S : C(AddCircle T, F �
   refine WithLp.ofLp_injective 2 (Prod.ext ?_ ?_) <;>
     simp [hS, smul_comm c I, smul_add, smul_sub]
 
-/-- **The reference operator is complex linear.** For `S = 0` the operator `∂s + J₀ ∂t` commutes
-with multiplication by complex scalars, the complex structure of `H¹` and `L²` acting by `J₀`. -/
+/-- *The reference operator is complex linear.* For $`S = 0` the operator
+$`\partial s + J_0 \partial t` commutes with multiplication by complex scalars, the complex
+structure of $`H^1` and $`L^2` acting by $`J_0`. -/
 theorem torusModeOperator_zero_apply_smul (ω : ℕ → ℝ) (c : ℂ) (x : torusModeSobolev F ω) :
     torusModeOperator T ω 0 (c • x) = c • torusModeOperator T ω 0 x :=
   torusModeOperator_apply_smul T ω (fun c a ↦ by simp) c x
 
-/-- **The reference operator as a complex-linear map.** For `S = 0` the operator `∂s + J₀ ∂t` is
-the restriction of scalars of a bounded complex-linear map, for the complex structures of `H¹` and
-`L²` given by `J₀`. -/
+/-- *The reference operator as a complex-linear map.* For $`S = 0` the operator
+$`\partial s + J_0 \partial t` is the restriction of scalars of a bounded complex-linear map, for
+the complex structures of $`H^1` and $`L^2` given by $`J_0`. -/
 theorem exists_restrictScalars_eq_torusModeOperator_zero (ω : ℕ → ℝ) :
     ∃ L : torusModeSobolev F ω →L[ℂ] 𝕐[F], L.restrictScalars ℝ = torusModeOperator T ω 0 :=
   ⟨{ toFun := torusModeOperator T ω 0
@@ -315,8 +343,9 @@ theorem exists_restrictScalars_eq_torusModeOperator_zero (ω : ℕ → ℝ) :
      map_smul' := torusModeOperator_zero_apply_smul T ω
      cont := (torusModeOperator T ω 0).continuous }, rfl⟩
 
-/-- **Continuous dependence on the loop.** The operator `∂s + A` on maps with the frequencies `ω`
-along `s` depends continuously, in operator norm, on the loop `S` with its uniform norm. -/
+/-- *Continuous dependence on the loop.* The operator $`\partial s + A` on maps with the frequencies
+{lean}`ω` along $`s` depends continuously, in operator norm, on the loop $`S` with its uniform norm.
+-/
 theorem continuous_torusModeOperator (ω : ℕ → ℝ) :
     Continuous (torusModeOperator (F := F) T ω) := by
   have hpair : Continuous fun S : C(AddCircle T, F →L[ℝ] F) ↦
@@ -329,8 +358,9 @@ theorem continuous_torusModeOperator (ω : ℕ → ℝ) :
   exact ((((lp.ampliation ℕ 2).continuous.comp hpair).clm_comp continuous_const).add
     continuous_const).clm_comp continuous_const
 
-/-- **Rotation equivariance.** For a loop `S` invariant under the rotation by `θ`, the orbit-torus
-operator commutes with the rotation by `θ` of every mode (`TauCeti.rotateMode`). -/
+/-- *Rotation equivariance.* For a loop {lean}`S` invariant under the rotation by {lean}`θ`, the
+orbit-torus operator commutes with the rotation by {lean}`θ` of every mode
+({name}`TauCeti.rotateMode`). -/
 theorem torusModeOperator_rotateMode {ω : ℕ → ℝ} {θ : AddCircle T}
     {S : C(AddCircle T, F →L[ℝ] F)} (hS : ∀ t, S (t + θ) = S t) (x : torusModeSobolev F ω)
     (k : ℕ) :
@@ -339,8 +369,8 @@ theorem torusModeOperator_rotateMode {ω : ℕ → ℝ} {θ : AddCircle T}
   refine WithLp.ofLp_injective 2 (Prod.ext ?_ ?_) <;>
     simp [← Complex.coe_smul, loopOperator_rotate_of_invariant T hS]
 
-/-- The inclusion of a subspace `V ≤ TauCeti.torusModeSobolev F ω` of the ambient space of pairs
-of mode sequences into `TauCeti.torusModeSobolev F ω`. -/
+/-- The inclusion of a subspace {lean}`V ≤ TauCeti.torusModeSobolev F ω` of the ambient space of
+pairs of mode sequences into {lean}`TauCeti.torusModeSobolev F ω`. -/
 private def inclusionTorusModeSobolev {ω : ℕ → ℝ} {V : Submodule ℂ 𝕏[F]}
     (hV : V ≤ torusModeSobolev F ω) : V →L[ℂ] torusModeSobolev F ω :=
   V.subtypeL.codRestrict _ fun x ↦ hV x.property
@@ -352,10 +382,11 @@ private theorem inclusionTorusModeSobolev_apply {ω : ℕ → ℝ} {V : Submodul
     inclusionTorusModeSobolev hV x = Submodule.inclusion hV x :=
   (rfl)
 
-/-- **The orbit-torus operator on an invariant subspace.** The restriction of
-`TauCeti.torusModeOperator T ω S` to a subspace `V ≤ TauCeti.torusModeSobolev F ω` of the ambient
-space of pairs of mode sequences, with values in a subspace `W` of the `L²` mode sequences, given
-that the operator maps `V` into `W`. The skew-cover operators (`TauCeti.skewTorusModeOperator`)
+/-- *The orbit-torus operator on an invariant subspace.* The restriction of
+{lean}`TauCeti.torusModeOperator T ω S` to a subspace {lean}`V ≤ TauCeti.torusModeSobolev F ω` of
+the ambient space of pairs of mode sequences, with values in a subspace {lean}`W` of the $`L^2` mode
+sequences, given that the operator maps {lean}`V` into {lean}`W`. The skew-cover operators
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.SkewCover")}`TauCeti.skewTorusModeOperator`)
 are such restrictions. -/
 def restrictTorusModeOperator {ω : ℕ → ℝ} {V : Submodule ℂ 𝕏[F]}
     (hV : V ≤ torusModeSobolev F ω) (W : Submodule ℂ 𝕐[F]) (S : C(AddCircle T, F →L[ℝ] F))
@@ -371,9 +402,9 @@ theorem coe_restrictTorusModeOperator_apply {ω : ℕ → ℝ} {V : Submodule �
       torusModeOperator T ω S (Submodule.inclusion hV x) :=
   ContinuousLinearMap.coe_codRestrictOfTower_apply _ _ x
 
-/-- **Continuous dependence on the loop.** Among the loops `S` satisfying a condition `P S` under
-which the operator maps `V` into `W`, the restriction of the orbit-torus operator depends
-continuously, in operator norm, on the loop with its uniform norm. -/
+/-- *Continuous dependence on the loop.* Among the loops $`S` satisfying a condition {lean}`P` on
+$`S` under which the operator maps {lean}`V` into {lean}`W`, the restriction of the orbit-torus
+operator depends continuously, in operator norm, on the loop with its uniform norm. -/
 theorem continuous_restrictTorusModeOperator {ω : ℕ → ℝ} {V : Submodule ℂ 𝕏[F]}
     (hV : V ≤ torusModeSobolev F ω) (W : Submodule ℂ 𝕐[F])
     {P : C(AddCircle T, F →L[ℝ] F) → Prop}
@@ -393,9 +424,9 @@ theorem continuous_restrictTorusModeOperator {ω : ℕ → ℝ} {V : Submodule �
     ((inclusionTorusModeSobolev hV).restrictScalars ℝ)).continuous.comp
       ((continuous_torusModeOperator T ω).comp continuous_subtypeVal)
 
-/-- **Invertibility of the restriction.** If the orbit-torus operator is invertible and every `x`
-it maps into `W` lies in `V`, its restriction to `V` with values in `W` is invertible: its inverse
-maps `W` into `V`. -/
+/-- *Invertibility of the restriction.* If the orbit-torus operator is invertible and every $`x` it
+maps into {lean}`W` lies in {lean}`V`, its restriction to {lean}`V` with values in {lean}`W` is
+invertible: its inverse maps {lean}`W` into {lean}`V`. -/
 theorem isInvertible_restrictTorusModeOperator {ω : ℕ → ℝ} {V : Submodule ℂ 𝕏[F]}
     (hV : V ≤ torusModeSobolev F ω) (W : Submodule ℂ 𝕐[F]) {S : C(AddCircle T, F →L[ℝ] F)}
     (hS : ∀ x : V, torusModeOperator T ω S (Submodule.inclusion hV x) ∈ W)
@@ -413,10 +444,10 @@ variable (T : ℝ) [hT : Fact (0 < T)] {F : Type*} [NormedAddCommGroup F] [Inner
 
 /-! ### One mode -/
 
-/-- **The energy identity of one mode.** For an infinitesimally symplectic loop `S`, the
-asymptotic operator `A = J₀ (d/dt - S)` is symmetric, so the cross terms cancel in
-`‖A a + ω b‖² + ‖A b - ω a‖² = ‖A a‖² + ‖A b‖² + ω² (‖a‖² + ‖b‖²)`, the norms of `a, b` being taken
-in `H⁰`. -/
+/-- *The energy identity of one mode.* For an infinitesimally symplectic loop {lean}`S`, the
+asymptotic operator $`A = J_0 (d/dt - S)` is symmetric, so the cross terms cancel in
+$`\|A a + \omega b\|^2 + \|A b - \omega a\|^2 = \|A a\|^2 + \|A b\|^2 + \omega^2 (\|a\|^2 + \|b\|^2)`,
+the norms of $`a, b` being taken in $`H^0`. -/
 private theorem norm_sq_add_norm_sq_mode (S : C(AddCircle T, F →L[ℝ] F))
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) (ω : ℝ)
     (a b : CircleSobolev 1 F) :
@@ -431,9 +462,10 @@ private theorem norm_sq_add_norm_sq_mode (S : C(AddCircle T, F →L[ℝ] F))
   simp only [mul_pow, Real.norm_eq_abs, sq_abs]
   ring
 
-/-- **The estimate of one mode.** If `‖S t‖ ≤ M` for every `t` and `ω₀ ≤ |ω|` with `ω₀ > 0`, the
-`H¹` norms of `a, b` are bounded by the mode `(A a + ω b, A b - ω a)` of the operator, with a
-constant depending only on `T`, `M` and `ω₀`. -/
+/-- *The estimate of one mode.* If $`\|S t\| \le M` for every $`t` and $`\omega_0 \le |\omega|` with
+$`\omega_0 > 0`, the $`H^1` norms of $`a, b` are bounded by the mode
+$`(A a + \omega b, A b - \omega a)` of the operator, with a constant depending only on {lean}`T`,
+{lean}`M` and {lean}`ω₀`. -/
 private theorem norm_sq_add_norm_sq_le_mode (S : C(AddCircle T, F →L[ℝ] F))
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) {M ω₀ ω : ℝ}
     (hM : ∀ t, ‖S t‖ ≤ M) (hω₀ : 0 < ω₀) (hω : ω₀ ≤ |ω|) (a b : CircleSobolev 1 F) :
@@ -468,14 +500,14 @@ private theorem norm_sq_add_norm_sq_le_mode (S : C(AddCircle T, F →L[ℝ] F))
 
 /-! ### The a priori estimate -/
 
-/-- The constant of the a priori estimate of `TauCeti.torusModeOperator` on a mode, for frequencies
-of absolute value at least `ω₀` and loops of uniform norm at most `M`. -/
+/-- The constant of the a priori estimate of {name}`TauCeti.torusModeOperator` on a mode, for
+frequencies of absolute value at least {lean}`ω₀` and loops of uniform norm at most {lean}`M`. -/
 private def modeConstant (ω₀ M : ℝ) : ℝ :=
   (2 + 4 * (T / (2 * π)) ^ 2 * M ^ 2) / ω₀ ^ 2 + 4 * (T / (2 * π)) ^ 2
 
-/-- The a priori estimate of one mode `y = (a, b)` of frequency `ω`, `ω₀ ≤ |ω|`: both `y` in
-`H¹(F)²` and `ω y` in `H⁰(F)²` are bounded by the mode `z = (A a + ω b, A b - ω a)` of the
-operator. -/
+/-- The a priori estimate of one mode $`y = (a, b)` of frequency {lean}`ω`,
+$`\omega_0 \le |\omega|`: both {lean}`y` in $`H^1(F)^2` and $`\omega y` in $`H^0(F)^2` are bounded
+by the mode $`z = (A a + \omega b, A b - \omega a)` of the operator. -/
 private theorem norm_le_mode {ω₀ : ℝ} (hω₀ : 0 < ω₀) (S : C(AddCircle T, F →L[ℝ] F))
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) {M ω : ℝ}
     (hM : ∀ t, ‖S t‖ ≤ M) (hω : ω₀ ≤ |ω|)
@@ -500,7 +532,7 @@ private theorem norm_le_mode {ω₀ : ℝ} (hω₀ : 0 < ω₀) (S : C(AddCircle
     simp only [ContinuousLinearMap.withLpProdMap_apply, WithLp.toLp_fst, WithLp.toLp_snd]
     nlinarith [sq_nonneg ‖loopOperator T S y.fst‖, sq_nonneg ‖loopOperator T S y.snd‖]
 
-/-- The a priori estimate of `TauCeti.torusModeOperator`, mode by mode. -/
+/-- The a priori estimate of {name}`TauCeti.torusModeOperator`, mode by mode. -/
 private theorem norm_apply_le_mode {ω : ℕ → ℝ} {ω₀ : ℝ} (hω₀ : 0 < ω₀) (hω : ∀ k, ω₀ ≤ |ω k|)
     (S : C(AddCircle T, F →L[ℝ] F))
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) {M : ℝ}
@@ -512,10 +544,11 @@ private theorem norm_apply_le_mode {ω : ℕ → ℝ} {ω₀ : ℝ} (hω₀ : 0 
   exact norm_le_mode T hω₀ S hS hM (hω k) (congrArg WithLp.fst hD).symm
     (congrArg WithLp.snd hD).symm
 
-/-- **The a priori estimate.** Let the frequencies satisfy `ω₀ ≤ |ωₖ|` for some `ω₀ > 0`. For a
-bound `M`, there is a constant `C` such that `‖x‖ ≤ C ‖(∂s + A) x‖` for every `x` in the Sobolev
-space `H¹` of maps with the frequencies `ω` along `s`, for the asymptotic operator `A` of every
-infinitesimally symplectic loop `S` with `‖S t‖ ≤ M` for all `t`. In particular `∂s + A` is
+/-- *The a priori estimate.* Let the frequencies satisfy $`\omega_0 \le |\omega_k|` for some
+$`\omega_0 > 0`. For a bound {lean}`M`, there is a constant $`C` such that
+$`\|x\| \le C \|(\partial s + A) x\|` for every $`x` in the Sobolev space $`H^1` of maps with the
+frequencies {lean}`ω` along $`s`, for the asymptotic operator $`A` of every infinitesimally
+symplectic loop $`S` with $`\|S t\| \le M` for all $`t`. In particular $`\partial s + A` is
 injective with closed range. -/
 theorem exists_forall_norm_le_mul_norm_torusModeOperator {ω : ℕ → ℝ} {ω₀ : ℝ} (hω₀ : 0 < ω₀)
     (hω : ∀ k, ω₀ ≤ |ω k|) (M : ℝ) :
@@ -537,10 +570,11 @@ theorem exists_forall_norm_le_mul_norm_torusModeOperator {ω : ℕ → ℝ} {ω�
 
 /-! ### The complex-linear reference operator -/
 
-/-- **The modes of the reference operator are onto.** For `S = 0` and `ω ≠ 0` every pair
-`(z₁, z₂)` in `H⁰(F)²` is `(J₀ a' + ω b, J₀ b' - ω a)` for some `a, b ∈ H¹(F)`: in the variables
-`u = a + J₀ b` and `v = a - J₀ b` the equations decouple into `J₀ (u' - ω u) = z₁ + J₀ z₂` and
-`J₀ (v' + ω v) = z₁ - J₀ z₂`, and `ζ ↦ ζ' ± ω ζ` is a bijection `H¹ → H⁰`. -/
+/-- *The modes of the reference operator are onto.* For $`S = 0` and $`\omega \ne 0` every pair
+$`(z_1, z_2)` in $`H^0(F)^2` is $`(J_0 a' + \omega b, J_0 b' - \omega a)` for some
+$`a, b \in H^1(F)`: in the variables $`u = a + J_0 b` and $`v = a - J_0 b` the equations decouple
+into $`J_0 (u' - \omega u) = z_1 + J_0 z_2` and $`J_0 (v' + \omega v) = z_1 - J_0 z_2`, and
+$`\zeta \mapsto \zeta' \pm \omega \zeta` is a bijection $`H^1 \to H^0`. -/
 private theorem exists_mode_eq_of_zero {ω : ℝ} (hω : ω ≠ 0) (z₁ z₂ : CircleSobolev 0 F) :
     ∃ a b : CircleSobolev 1 F, I • loopOperator T 0 a + ω • inclusion zero_le_one b = z₁ ∧
       I • loopOperator T 0 b - ω • inclusion zero_le_one a = z₂ := by
@@ -558,9 +592,10 @@ private theorem exists_mode_eq_of_zero {ω : ℝ} (hω : ω ≠ 0) (z₁ z₂ : 
     -- Compare the coefficients of `z₁`, `z₂`, `u` and `v`, which agree since `I ^ 2 = -1`.
     match_scalars <;> grind [I_sq]
 
-/-- **The reference operator is onto.** Let the frequencies satisfy `ω₀ ≤ |ωₖ|` for some `ω₀ > 0`.
-For `S = 0` the operator `∂s + J₀ ∂t` maps the Sobolev space `H¹` of maps with the frequencies `ω`
-along `s` onto the corresponding `L²` space. -/
+/-- *The reference operator is onto.* Let the frequencies satisfy $`\omega_0 \le |\omega_k|` for
+some $`\omega_0 > 0`. For $`S = 0` the operator $`\partial s + J_0 \partial t` maps the Sobolev
+space $`H^1` of maps with the frequencies {lean}`ω` along $`s` onto the corresponding $`L^2` space.
+-/
 theorem surjective_torusModeOperator_zero {ω : ℕ → ℝ} {ω₀ : ℝ} (hω₀ : 0 < ω₀)
     (hω : ∀ k, ω₀ ≤ |ω k|) :
     Function.Surjective (torusModeOperator (F := F) T ω 0) := by
@@ -591,13 +626,15 @@ theorem surjective_torusModeOperator_zero {ω : ℕ → ℝ} {ω₀ : ℝ} (hω�
 
 /-! ### Invertibility -/
 
-/-- **Invertibility along the homotopy to the complex-linear reference.** Let the frequencies
-satisfy `ω₀ ≤ |ωₖ|` for some `ω₀ > 0`. For every infinitesimally symplectic loop `S`, the
-orbit-torus operator `∂s + A`, `A ζ = J₀ (ζ' - S ζ)`, is invertible from the Sobolev space `H¹` of
-maps with the frequencies `ω` along `s` onto the corresponding `L²` space. Since `τ • S` is again
-infinitesimally symplectic, every operator of the path `τ ↦ ∂s + J₀ (∂t - τ S)`, `τ ∈ [0, 1]`, is
-invertible; the path is continuous (`TauCeti.continuous_torusModeOperator`) and starts at the
-complex-linear operator `∂s + J₀ ∂t` (`TauCeti.torusModeOperator_zero_apply_smul`). -/
+/-- *Invertibility along the homotopy to the complex-linear reference.* Let the frequencies satisfy
+$`\omega_0 \le |\omega_k|` for some $`\omega_0 > 0`. For every infinitesimally symplectic loop
+{lean}`S`, the orbit-torus operator $`\partial s + A`, $`A \zeta = J_0 (\zeta' - S \zeta)`, is
+invertible from the Sobolev space $`H^1` of maps with the frequencies {lean}`ω` along $`s` onto the
+corresponding $`L^2` space. Since $`\tau \cdot S` is again infinitesimally symplectic, every
+operator of the path $`\tau \mapsto \partial s + J_0 (\partial t - \tau S)`, $`\tau \in [0, 1]`, is
+invertible; the path is continuous ({name}`TauCeti.continuous_torusModeOperator`) and starts at the
+complex-linear operator $`\partial s + J_0 \partial t`
+({name}`TauCeti.torusModeOperator_zero_apply_smul`). -/
 theorem isInvertible_torusModeOperator {ω : ℕ → ℝ} {ω₀ : ℝ} (hω₀ : 0 < ω₀)
     (hω : ∀ k, ω₀ ≤ |ω k|) (S : C(AddCircle T, F →L[ℝ] F))
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) :
@@ -622,8 +659,8 @@ theorem isInvertible_torusModeOperator {ω : ℕ → ℝ} {ω₀ : ℝ} (hω₀ 
 
 /-! ### Maps antiperiodic or periodic along the circle factor -/
 
-/-- The frequencies `ωₖ = (2k + 1)π/ℓ` along `s` of the modes of maps antiperiodic of antiperiod `ℓ`
-in `s`. -/
+/-- The frequencies $`\omega_k = (2k + 1)\pi/\mathcal{l}` along $`s` of the modes of maps
+antiperiodic of antiperiod {lean}`ℓ` in $`s`. -/
 def antiperiodicModeFrequency (ℓ : ℝ) (k : ℕ) : ℝ :=
   (2 * k + 1) * π / ℓ
 
@@ -636,8 +673,8 @@ theorem antiperiodicModeFrequency_def (ℓ : ℝ) :
     antiperiodicModeFrequency ℓ = fun k : ℕ ↦ (2 * k + 1) * π / ℓ :=
   (rfl)
 
-/-- The frequencies `ωₖ = 2(k + 1)π/ℓ` along `s` of the modes of maps periodic of period `ℓ` in `s`
-with no `s`-independent part. -/
+/-- The frequencies $`\omega_k = 2(k + 1)\pi/\mathcal{l}` along $`s` of the modes of maps periodic
+of period {lean}`ℓ` in $`s` with no $`s`-independent part. -/
 -- Named sequences: with an anonymous function such as `fun k ↦ 2 * (k + 1) * π / ℓ` in the types
 -- of the determinant lines of the operators on invariant subspaces, as for
 -- `TauCeti.skewTorusOperator`, elaboration unfolds the invariant subspaces and times out.
@@ -653,8 +690,9 @@ theorem periodicModeFrequency_def (ℓ : ℝ) :
     periodicModeFrequency ℓ = fun k : ℕ ↦ 2 * (k + 1) * π / ℓ :=
   (rfl)
 
-/-- The frequency `π / |ℓ|` bounds every frequency `c π / ℓ` with `1 ≤ c`, in particular the
-antiperiodic frequencies `(2k + 1)π/ℓ` and the nonzero periodic frequencies `2(k + 1)π/ℓ`. -/
+/-- The frequency $`\pi / |\mathcal{l}|` bounds every frequency $`c \pi / \mathcal{l}` with
+$`1 \le c`, in particular the antiperiodic frequencies $`(2k + 1)\pi/\mathcal{l}` and the nonzero
+periodic frequencies $`2(k + 1)\pi/\mathcal{l}`. -/
 private theorem div_le_abs_mul_div {ℓ : ℝ} (hℓ : ℓ ≠ 0) {c : ℝ} (hc : 1 ≤ c) :
     π / |ℓ| ≤ |c * π / ℓ| := by
   rw [abs_div, abs_of_nonneg (by positivity : (0 : ℝ) ≤ c * π)]
@@ -662,12 +700,13 @@ private theorem div_le_abs_mul_div {ℓ : ℝ} (hℓ : ℓ ≠ 0) {c : ℝ} (hc 
   gcongr
   nlinarith [Real.pi_pos]
 
-/-- **The orbit-torus operator on maps antiperiodic in `s`.** For `ℓ ≠ 0` and every
-infinitesimally symplectic loop `S`, the operator `∂s + A` on the maps antiperiodic of antiperiod
-`ℓ` in `s`, whose frequencies are `ωₖ = (2k + 1)π/ℓ` (`TauCeti.antiperiodicModeFrequency ℓ`),
-is invertible. This holds along the whole path `τ ↦ ∂s + J₀ (∂t - τ S)` to the complex-linear
-operator `∂s + J₀ ∂t`, which is the reference for the orientation of the determinant lines of the
-two orbit-torus operators twisted along the circle factor. -/
+/-- *The orbit-torus operator on maps antiperiodic in $`s`.* For $`\mathcal{l} \ne 0` and every
+infinitesimally symplectic loop {lean}`S`, the operator $`\partial s + A` on the maps antiperiodic
+of antiperiod {lean}`ℓ` in $`s`, whose frequencies are $`\omega_k = (2k + 1)\pi/\mathcal{l}`
+({lean}`TauCeti.antiperiodicModeFrequency ℓ`), is invertible. This holds along the whole path
+$`\tau \mapsto \partial s + J_0 (\partial t - \tau S)` to the complex-linear operator
+$`\partial s + J_0 \partial t`, which is the reference for the orientation of the determinant lines
+of the two orbit-torus operators twisted along the circle factor. -/
 theorem isInvertible_torusModeOperator_antiperiodic {ℓ : ℝ} (hℓ : ℓ ≠ 0)
     (S : C(AddCircle T, F →L[ℝ] F))
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) :
@@ -677,12 +716,13 @@ theorem isInvertible_torusModeOperator_antiperiodic {ℓ : ℝ} (hℓ : ℓ ≠ 
       rw [antiperiodicModeFrequency_apply]
       exact div_le_abs_mul_div hℓ (by linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)])) S hS
 
-/-- **The orbit-torus operator on the nonconstant modes of maps periodic in `s`.** For `ℓ ≠ 0` and
-every infinitesimally symplectic loop `S`, the operator `∂s + A` on the maps periodic of period
-`ℓ` in `s` with no `s`-independent part, whose frequencies are `ωₖ = 2(k + 1)π/ℓ`
-(`TauCeti.periodicModeFrequency ℓ`), is invertible. So on maps periodic in `s` the operator is
-determined, up to an invertible summand, by the asymptotic operator `A` acting on the
-`s`-independent mode. -/
+/-- *The orbit-torus operator on the nonconstant modes of maps periodic in $`s`.* For
+$`\mathcal{l} \ne 0` and every infinitesimally symplectic loop {lean}`S`, the operator
+$`\partial s + A` on the maps periodic of period {lean}`ℓ` in $`s` with no $`s`-independent part,
+whose frequencies are $`\omega_k = 2(k + 1)\pi/\mathcal{l}`
+({lean}`TauCeti.periodicModeFrequency ℓ`), is invertible. So on maps periodic in $`s` the operator
+is determined, up to an invertible summand, by the asymptotic operator $`A` acting on the
+$`s`-independent mode. -/
 theorem isInvertible_torusModeOperator_periodic {ℓ : ℝ} (hℓ : ℓ ≠ 0)
     (S : C(AddCircle T, F →L[ℝ] F))
     (hS : ∀ t v w, (inner ℂ (S t v) w).im + (inner ℂ v (S t w)).im = 0) :

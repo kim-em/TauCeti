@@ -9,85 +9,91 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Adjunction
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intersection algebra of a pseudoholomorphic cycle in a good class through generic points
 
-Let `X` be a closed symplectic four-manifold with canonical class `κ` and a generic compatible
-almost complex structure `J`. The virtual dimension of a class `x ∈ H₂(X; ℤ)` is
-`d(x) = x · x - κ · x`, and a class `e` is *good* if `e · S ≥ -1` for every embedded
-`J`-holomorphic sphere `S` of square `-1`. Suppose that `D = ∑ m_i C_i` is a positive cycle of
-distinct simple `J`-holomorphic images `C_i`, with positive multiplicities `m_i`, representing a
-good class `e` with `d(e) = 2k ≥ 0`, and passing through `k` generic points. The geometry of
-`J`-curves supplies the following numerical facts about the classes `[C_i]` in the intersection
-lattice:
+Let $`X` be a closed symplectic four-manifold with canonical class $`\kappa` and a generic
+compatible almost complex structure $`J`. The virtual dimension of a class
+$`x \in H_2(X; \mathbb{Z})` is $`d(x) = x \cdot x - \kappa \cdot x`, and a class $`e` is _good_ if
+$`e \cdot S \ge -1` for every embedded $`J`-holomorphic sphere $`S` of square $`-1`. Suppose that
+$`D = \sum m_i C_i` is a positive cycle of distinct simple $`J`-holomorphic images $`C_i`, with
+positive multiplicities $`m_i`, representing a good class $`e` with $`d(e) = 2k \ge 0`, and passing
+through $`k` generic points. The geometry of $`J`-curves supplies the following numerical facts
+about the classes $`[C_i]` in the intersection lattice:
 
-* distinct images meet nonnegatively, `C_i · C_j ≥ 0` for `i ≠ j`;
-* if `C_i` has singularity number `δ_i` and contains `k_i` of the generic points, then
-  `2 k_i ≤ d(C_i) - 2 δ_i`, the index of the simple curves in the class of `C_i`;
-* an image of negative square is an exceptional sphere, and as `e` is good it satisfies
-  `e · C_i ≥ -1`;
-* the classes sum to `e`, and every generic point lies on some image.
+* distinct images meet nonnegatively, $`C_i \cdot C_j \ge 0` for $`i \ne j`;
+* if $`C_i` has singularity number $`\delta_i` and contains $`k_i` of the generic points, then
+  $`2 k_i \le d(C_i) - 2 \delta_i`, the index of the simple curves in the class of $`C_i`;
+* an image of negative square is an exceptional sphere, and as $`e` is good it satisfies
+  $`e \cdot C_i \ge -1`;
+* the classes sum to $`e`, and every generic point lies on some image.
 
-This file records these facts as `TauCeti.IsGoodCycle` on an arbitrary integral bilinear form and
-derives their purely algebraic consequences, following Taubes's analysis of the curves arising
-from Seiberg–Witten solutions in a good class:
+This file records these facts as {forward}`TauCeti.IsGoodCycle` on an arbitrary integral bilinear
+form and derives their purely algebraic consequences, following Taubes's analysis of the curves
+arising from Seiberg–Witten solutions in a good class:
 
-* the good-curve component inequality `∑ m_i d(C_i) ≤ d(e)`, which holds for every
-  combination `e = ∑ m_i C_i` with natural coefficients of classes meeting pairwise
-  nonnegatively, provided `e · C_i ≥ -1` whenever `C_i · C_i < 0`;
-* every image is embedded, `δ_i = 0`, and contains exactly `d(C_i) / 2` of the points;
-* every point lies on exactly one image, and `d(e) = ∑ d(C_i)`;
-* an image of negative square has square `-1`;
+* the good-curve component inequality $`\sum m_i d(C_i) \le d(e)`, which holds for every
+  combination $`e = \sum m_i C_i` with natural coefficients of classes meeting pairwise
+  nonnegatively, provided $`e \cdot C_i \ge -1` whenever $`C_i \cdot C_i < 0`;
+* every image is embedded, $`\delta_i = 0`, and contains exactly $`d(C_i) / 2` of the points;
+* every point lies on exactly one image, and $`d(e) = \sum d(C_i)`;
+* an image of negative square has square $`-1`;
 * distinct images are homologically disjoint, and exceptional spheres occur with multiplicity one;
-* an image occurring with multiplicity at least two satisfies `C_i · C_i = κ · C_i = 0` and
-  contains none of the points, so by adjunction it is a square-zero torus orthogonal to `κ`.
+* an image occurring with multiplicity at least two satisfies
+  $`C_i \cdot C_i = \kappa \cdot C_i = 0` and contains none of the points, so by adjunction it is a
+  square-zero torus orthogonal to $`\kappa`.
 
-The argument expands `d(e) = ∑ m_i (d(C_i) + (e · C_i - C_i · C_i))`: each excess
-`m_i (e · C_i - C_i · C_i)` is nonnegative, and comparing the result with the point count
-`d(e) = 2 k ≤ ∑ 2 k_i ≤ ∑ d(C_i)` forces equality in every step. The same equalities give the
-virtual dimension of every subcycle: `d(∑ a_i C_i) = 2 ∑ a_i k_i` for `a_i ≤ m_i`, so a subcycle
-passes through exactly half its virtual dimension of the points.
+The argument expands $`d(e) = \sum m_i (d(C_i) + (e \cdot C_i - C_i \cdot C_i))`: each excess
+$`m_i (e \cdot C_i - C_i \cdot C_i)` is nonnegative, and comparing the result with the point count
+$`d(e) = 2 k \le \sum 2 k_i \le \sum d(C_i)` forces equality in every step. The same equalities give
+the virtual dimension of every subcycle: $`d(\sum a_i C_i) = 2 \sum a_i k_i` for $`a_i \le m_i`, so
+a subcycle passes through exactly half its virtual dimension of the points.
 
-For a `J` that is regular for simple curves, the index bound comes from the singular adjunction
-formula `C · C + κ · C = 2 g - 2 + 2 δ` of a simple curve of genus `g` and singularity number
-`δ` (`TauCeti.IsRegularSimpleCurve`): the moduli space of simple curves of genus `g` in the class
-of `C` has dimension `2 g - 2 - 2 κ · C = d(C) - 2 δ`, and generic points on a curve cut it by two
-real dimensions each, `2 k_i ≤ 2 g_i - 2 - 2 κ · C_i`. A positive cycle of such curves in a good
-class through `d(e) / 2` generic points is then a good cycle, and the points cut the moduli space
-of each of its curves down to dimension zero; a curve occurring more than once is a torus.
+For a $`J` that is regular for simple curves, the index bound comes from the singular adjunction
+formula $`C \cdot C + \kappa \cdot C = 2 g - 2 + 2 \delta` of a simple curve of genus $`g` and
+singularity number $`\delta` ({name}`TauCeti.IsRegularSimpleCurve`): the moduli space of simple
+curves of genus $`g` in the class of $`C` has dimension
+$`2 g - 2 - 2 \kappa \cdot C = d(C) - 2 \delta`, and generic points on a curve cut it by two real
+dimensions each, $`2 k_i \le 2 g_i - 2 - 2 \kappa \cdot C_i`. A positive cycle of such curves in a
+good class through $`d(e) / 2` generic points is then a good cycle, and the points cut the moduli
+space of each of its curves down to dimension zero; a curve occurring more than once is a torus.
 
 ## Main declarations
 
-* `TauCeti.sum_mul_apply_self_sub_apply_canonical_le`: the good-curve component inequality.
-* `TauCeti.IsGoodCycle`: the numerical properties of a positive cycle of simple pseudoholomorphic
-  images in a good class through generic points.
-* `TauCeti.IsGoodCycle.singularity_eq_zero`: every image is embedded.
-* `TauCeti.IsGoodCycle.apply_self_sub_apply_canonical_eq`: every image contains half its virtual
-  dimension of the points.
-* `TauCeti.IsGoodCycle.existsUnique_mem`: every point lies on exactly one image.
-* `TauCeti.IsGoodCycle.apply_eq_apply_self`: `e · C_i = C_i · C_i` for every image.
-* `TauCeti.IsGoodCycle.apply_self_eq_neg_one`: images of negative square have square `-1`.
-* `TauCeti.IsGoodCycle.apply_eq_zero`: distinct images are homologically disjoint.
-* `TauCeti.IsGoodCycle.mult_eq_one_of_apply_self_neg`: exceptional spheres occur once.
-* `TauCeti.IsGoodCycle.apply_self_sub_apply_canonical_eq_zero_of_one_lt_mult`,
-  `TauCeti.IsGoodCycle.apply_self_eq_zero_of_one_lt_mult`,
-  `TauCeti.IsGoodCycle.apply_canonical_eq_zero_of_one_lt_mult`,
-  `TauCeti.IsGoodCycle.eq_empty_of_one_lt_mult`: repeated images have virtual dimension zero, are
-  square-zero and orthogonal to `κ`, and avoid the points.
-* `TauCeti.IsGoodCycle.apply_sum_self_sub_apply_canonical_sum_eq`: every subcycle has virtual
-  dimension twice the number of points on it.
-* `TauCeti.isGoodCycle_of_isRegularSimpleCurve`: a positive cycle of regular simple curves in a
-  good class through `d(e) / 2` points on which the points cut the index is a good cycle.
-* `TauCeti.IsGoodCycle.index_eq_two_mul_card`, `TauCeti.IsGoodCycle.genus_eq_one_of_one_lt_mult`:
-  the points cut the moduli space of each of its curves to dimension zero, and repeated curves
-  are tori.
+* {forward}`TauCeti.sum_mul_apply_self_sub_apply_canonical_le`: the good-curve component inequality.
+* {forward}`TauCeti.IsGoodCycle`: the numerical properties of a positive cycle of simple
+  pseudoholomorphic images in a good class through generic points.
+* {forward}`TauCeti.IsGoodCycle.singularity_eq_zero`: every image is embedded.
+* {forward}`TauCeti.IsGoodCycle.apply_self_sub_apply_canonical_eq`: every image contains half its
+  virtual dimension of the points.
+* {forward}`TauCeti.IsGoodCycle.existsUnique_mem`: every point lies on exactly one image.
+* {forward}`TauCeti.IsGoodCycle.apply_eq_apply_self`: $`e \cdot C_i = C_i \cdot C_i` for every
+  image.
+* {forward}`TauCeti.IsGoodCycle.apply_self_eq_neg_one`: images of negative square have square $`-1`.
+* {forward}`TauCeti.IsGoodCycle.apply_eq_zero`: distinct images are homologically disjoint.
+* {forward}`TauCeti.IsGoodCycle.mult_eq_one_of_apply_self_neg`: exceptional spheres occur once.
+* {forward}`TauCeti.IsGoodCycle.apply_self_sub_apply_canonical_eq_zero_of_one_lt_mult`,
+  {forward}`TauCeti.IsGoodCycle.apply_self_eq_zero_of_one_lt_mult`,
+  {forward}`TauCeti.IsGoodCycle.apply_canonical_eq_zero_of_one_lt_mult`,
+  {forward}`TauCeti.IsGoodCycle.eq_empty_of_one_lt_mult`: repeated images have virtual dimension
+  zero, are square-zero and orthogonal to $`\kappa`, and avoid the points.
+* {forward}`TauCeti.IsGoodCycle.apply_sum_self_sub_apply_canonical_sum_eq`: every subcycle has
+  virtual dimension twice the number of points on it.
+* {forward}`TauCeti.isGoodCycle_of_isRegularSimpleCurve`: a positive cycle of regular simple curves
+  in a good class through $`d(e) / 2` points on which the points cut the index is a good cycle.
+* {forward}`TauCeti.IsGoodCycle.index_eq_two_mul_card`,
+  {forward}`TauCeti.IsGoodCycle.genus_eq_one_of_one_lt_mult`: the points cut the moduli space of
+  each of its curves to dimension zero, and repeated curves are tori.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845--918.
-* C. H. Taubes, *Seiberg–Witten and Gromov invariants for symplectic 4-manifolds*,
+* C. H. Taubes, _Seiberg–Witten and Gromov invariants for symplectic 4-manifolds_,
   First International Press Lecture Series 2 (2000).
 -/
 
@@ -100,20 +106,20 @@ namespace TauCeti
 variable {H ι P : Type*} [AddCommGroup H] [Fintype ι]
   {B : BilinForm ℤ H} {κ e : H} {C : ι → H} {m : ι → ℕ}
 
-/-- The pairing of `e = ∑ m j • C j` with any class, expanded over the images. -/
+/-- The pairing of {lean}`e = ∑ j, m j • C j` with any class, expanded over the images. -/
 private theorem apply_eq_sum (he : ∑ j, m j • C j = e) (x : H) :
     B e x = ∑ j, (m j : ℤ) * B (C j) x := by
   simp [← he, map_sum, LinearMap.sum_apply, map_nsmul]
 
-/-- The pairing of `e = ∑ m j • C j` with an image `C i`, split into the contribution of `C i`
-itself and those of the other images. -/
+/-- The pairing of {lean}`e = ∑ j, m j • C j` with an image {lean}`C i`, split into the contribution
+of {lean}`C i` itself and those of the other images. -/
 theorem cycle_apply_eq_add_sum [DecidableEq ι] (he : ∑ j, m j • C j = e) (i : ι) :
     B e (C i) = m i * B (C i) (C i) + ∑ j ∈ Finset.univ.erase i, (m j : ℤ) * B (C j) (C i) := by
   rw [apply_eq_sum he]
   exact (Finset.add_sum_erase _ _ (Finset.mem_univ i)).symm
 
-/-- The virtual dimension of `e = ∑ m i • C i` splits into the virtual dimensions of the images
-and their excess intersections `e · C i - C i · C i` with the cycle. -/
+/-- The virtual dimension of {lean}`e = ∑ i, m i • C i` splits into the virtual dimensions of the
+images and their excess intersections $`e \cdot C i - C i \cdot C i` with the cycle. -/
 theorem cycle_apply_self_sub_apply_canonical_eq_sum_add_sum (he : ∑ i, m i • C i = e) :
     B e e - B κ e = ∑ i, (m i : ℤ) * (B (C i) (C i) - B κ (C i)) +
       ∑ i, (m i : ℤ) * (B e (C i) - B (C i) (C i)) := by
@@ -122,21 +128,23 @@ theorem cycle_apply_self_sub_apply_canonical_eq_sum_add_sum (he : ∑ i, m i •
   rw [hx e, hx κ, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- An image other than `C i`, counted with its multiplicity, meets `C i` nonnegatively. -/
+/-- An image other than {lean}`C i`, counted with its multiplicity, meets {lean}`C i` nonnegatively.
+-/
 private theorem mul_apply_nonneg_of_mem_erase [DecidableEq ι]
     (hpos : ∀ {i j}, i ≠ j → 0 ≤ B (C i) (C j)) {i j : ι} (hj : j ∈ Finset.univ.erase i) :
     0 ≤ (m j : ℤ) * B (C j) (C i) :=
   mul_nonneg (Int.natCast_nonneg _) (hpos (Finset.ne_of_mem_erase hj))
 
-/-- The images other than `C i`, counted with multiplicity, meet `C i` nonnegatively. -/
+/-- The images other than {lean}`C i`, counted with multiplicity, meet {lean}`C i` nonnegatively. -/
 private theorem sum_erase_mul_apply_nonneg [DecidableEq ι]
     (hpos : ∀ {i j}, i ≠ j → 0 ≤ B (C i) (C j)) (i : ι) :
     0 ≤ ∑ j ∈ Finset.univ.erase i, (m j : ℤ) * B (C j) (C i) :=
   Finset.sum_nonneg fun _ hj ↦ mul_apply_nonneg_of_mem_erase hpos hj
 
-/-- Each image contributes a nonnegative excess intersection `m i (e · C i - C i · C i)` to the
-virtual dimension of `e = ∑ m j • C j`, provided distinct images meet nonnegatively and `e` is
-at least `-1` on every image of negative square. -/
+/-- Each image contributes a nonnegative excess intersection
+$`m(i) (e \cdot C(i) - C(i) \cdot C(i))` to the virtual dimension of {lean}`e = ∑ j, m j • C j`,
+provided distinct images meet nonnegatively and {lean}`e` is at least $`-1` on every image of
+negative square. -/
 private theorem mul_apply_sub_apply_self_nonneg (he : ∑ j, m j • C j = e)
     (hpos : ∀ {i j}, i ≠ j → 0 ≤ B (C i) (C j))
     (hgood : ∀ i, B (C i) (C i) < 0 → -1 ≤ B e (C i)) (i : ι) :
@@ -151,10 +159,10 @@ private theorem mul_apply_sub_apply_self_nonneg (he : ∑ j, m j • C j = e)
   rw [cycle_apply_eq_add_sum he]
   nlinarith
 
-/-- **The good-curve component inequality.** If `e = ∑ m i • C i` is a combination with natural
-coefficients of classes which meet pairwise nonnegatively, and `e` is at least `-1` on every
-class `C i` of negative square (as for a good class and exceptional spheres), then the virtual
-dimensions `d(x) = x · x - κ · x` satisfy `∑ m i d(C i) ≤ d(e)`. -/
+/-- *The good-curve component inequality.* If {lean}`e = ∑ i, m i • C i` is a combination with
+natural coefficients of classes which meet pairwise nonnegatively, and {lean}`e` is at least $`-1`
+on every class $`C(i)` of negative square (as for a good class and exceptional spheres), then the
+virtual dimensions $`d(x) = x \cdot x - \kappa \cdot x` satisfy $`\sum_i m(i) d(C(i)) \le d(e)`. -/
 theorem sum_mul_apply_self_sub_apply_canonical_le (he : ∑ i, m i • C i = e)
     (hpos : ∀ {i j}, i ≠ j → 0 ≤ B (C i) (C j))
     (hgood : ∀ i, B (C i) (C i) < 0 → -1 ≤ B e (C i)) :
@@ -163,39 +171,42 @@ theorem sum_mul_apply_self_sub_apply_canonical_le (he : ∑ i, m i • C i = e)
   exact le_add_of_nonneg_right <| Finset.sum_nonneg fun i _ ↦
     mul_apply_sub_apply_self_nonneg he hpos hgood i
 
-/-- The numerical properties of a positive cycle `∑ m i • C i` of distinct simple
-pseudoholomorphic images in a good class `e` of a symplectic four-manifold with canonical class
-`κ`, passing through generic points indexed by `P`, read in the intersection form `B` on
-integral homology. The image `C i` has singularity number `δ i` and contains the points `pts i`.
-The fields say: the multiplicities are positive; distinct images meet nonnegatively; the number
-of points on an image is at most half the index `d(C i) - 2 δ i` of simple curves in its class,
-where `d(x) = x · x - κ · x`; the good class `e` is at least `-1` on every image of negative
-square; the cycle represents `e`; every point lies on some image; and the number of points is
-half the virtual dimension of `e`. The square `-1` of an image of negative square, which
-adjunction forces for an exceptional sphere, then follows (`IsGoodCycle.apply_self_eq_neg_one`). -/
+/-- The numerical properties of a positive cycle {lean}`∑ i, m i • C i` of distinct simple
+pseudoholomorphic images in a good class {lean}`e` of a symplectic four-manifold with canonical
+class {lean}`κ`, passing through generic points indexed by {lean}`P`, read in the intersection form
+{lean}`B` on integral homology. The image $`C(i)` has singularity number $`\delta i` and contains
+the points $`\operatorname{pts}(i)`. The fields say: the multiplicities are positive; distinct
+images meet nonnegatively; the number of points on an image is at most half the index
+$`d(C i) - 2 \delta i` of simple curves in its class, where $`d(x) = x \cdot x - \kappa \cdot x`;
+the good class {lean}`e` is at least $`-1` on every image of negative square; the cycle represents
+{lean}`e`; every point lies on some image; and the number of points is half the virtual dimension of
+{lean}`e`. The square $`-1` of an image of negative square, which adjunction forces for an
+exceptional sphere, then follows ({forward}`IsGoodCycle.apply_self_eq_neg_one`). -/
 structure IsGoodCycle [Fintype P] (B : BilinForm ℤ H) (κ e : H) (C : ι → H) (m δ : ι → ℕ)
     (pts : ι → Finset P) : Prop where
   /-- Every image occurs with positive multiplicity. -/
   mult_pos : ∀ i, 0 < m i
   /-- Distinct images meet nonnegatively. -/
   apply_nonneg : ∀ {i j}, i ≠ j → 0 ≤ B (C i) (C j)
-  /-- The generic points on an image cut its index `d(C) - 2 δ(C)` down to a nonnegative
+  /-- The generic points on an image cut its index $`d(C) - 2 \delta(C)` down to a nonnegative
   dimension. -/
   two_mul_card_add_le : ∀ i, 2 * ((pts i).card + δ i : ℤ) ≤ B (C i) (C i) - B κ (C i)
-  /-- The class `e` is good: it is at least `-1` on every exceptional sphere among the images. -/
+  /-- The class {lean}`e` is good: it is at least $`-1` on every exceptional sphere among the
+  images. -/
   neg_one_le_apply : ∀ i, B (C i) (C i) < 0 → -1 ≤ B e (C i)
-  /-- The cycle represents `e`. -/
+  /-- The cycle represents {lean}`e`. -/
   sum_eq : ∑ i, m i • C i = e
   /-- Every point lies on some image. -/
   exists_mem : ∀ p, ∃ i, p ∈ pts i
-  /-- The number of points is half the virtual dimension of `e`. -/
+  /-- The number of points is half the virtual dimension of {lean}`e`. -/
   apply_self_sub_apply_canonical : B e e - B κ e = 2 * Fintype.card P
 
 namespace IsGoodCycle
 
 variable [Fintype P] {δ : ι → ℕ} {pts : ι → Finset P}
 
-/-- The equality case of the chain of inequalities `d(e) = 2 k ≤ ∑ 2 k_i ≤ ∑ d(C i) ≤ d(e)`. -/
+/-- The equality case of the chain of inequalities
+$`d(e) = 2 k \le \sum 2 k_i \le \sum d(C(i)) \le d(e)`. -/
 private structure Rigid (B : BilinForm ℤ H) (κ e : H) (C : ι → H) (m δ : ι → ℕ)
     (pts : ι → Finset P) : Prop where
   /-- Every excess intersection vanishes. -/
@@ -209,7 +220,8 @@ private structure Rigid (B : BilinForm ℤ H) (κ e : H) (C : ι → H) (m δ : 
   /-- The image point counts add up to the number of points. -/
   sum_card_eq : ∑ i, (pts i).card = Fintype.card P
 
-/-- A good cycle realises the equality case of `d(e) = 2 k ≤ ∑ 2 k_i ≤ ∑ d(C i) ≤ d(e)`. -/
+/-- A good cycle realises the equality case of
+$`d(e) = 2 k \le \sum 2 k_i \le \sum d(C(i)) \le d(e)`. -/
 private theorem rigid (h : IsGoodCycle B κ e C m δ pts) : Rigid B κ e C m δ pts := by
   have hex := mul_apply_sub_apply_self_nonneg h.sum_eq h.apply_nonneg h.neg_one_le_apply
   have hmul : ∀ i, 0 ≤ ((m i : ℤ) - 1) * (B (C i) (C i) - B κ (C i)) := fun i ↦
@@ -254,7 +266,7 @@ theorem apply_self_sub_apply_canonical_eq (h : IsGoodCycle B κ e C m δ pts) (i
     B (C i) (C i) - B κ (C i) = 2 * (pts i).card :=
   h.rigid.apply_self_sub_apply_canonical_eq i
 
-/-- The virtual dimension of `e` is the sum of the virtual dimensions of the images. -/
+/-- The virtual dimension of {lean}`e` is the sum of the virtual dimensions of the images. -/
 theorem apply_self_sub_apply_canonical_eq_sum (h : IsGoodCycle B κ e C m δ pts) :
     B e e - B κ e = ∑ i, (B (C i) (C i) - B κ (C i)) := by
   simp only [h.apply_self_sub_apply_canonical, h.apply_self_sub_apply_canonical_eq,
@@ -277,15 +289,15 @@ theorem existsUnique_mem (h : IsGoodCycle B κ e C m δ pts) (p : P) : ∃! i, p
   refine ⟨i, by simpa using hi.ge (Finset.mem_singleton_self i), fun j hj ↦ ?_⟩
   simpa using hi.le (Finset.mem_filter.2 ⟨Finset.mem_univ j, hj⟩)
 
-/-- The class `e` pairs with every image as the image pairs with itself: `e · C i = C i · C i`.
-Equivalently, the images other than `C i`, counted with multiplicity, together with
-`m i - 1` copies of `C i`, pair to zero with `C i`. -/
+/-- The class {lean}`e` pairs with every image as the image pairs with itself:
+$`e \cdot C i = C i \cdot C i`. Equivalently, the images other than {lean}`C i`, counted with
+multiplicity, together with {lean}`m i - 1` copies of {lean}`C i`, pair to zero with {lean}`C i`. -/
 theorem apply_eq_apply_self (h : IsGoodCycle B κ e C m δ pts) (i : ι) :
     B e (C i) = B (C i) (C i) := by
   have hm : (0 : ℤ) < m i := by exact_mod_cast h.mult_pos i
   linarith [(mul_eq_zero.1 (h.rigid.mul_apply_sub_apply_self_eq_zero i)).resolve_left hm.ne']
 
-/-- An image of negative square has square `-1`, as an exceptional sphere does. -/
+/-- An image of negative square has square $`-1`, as an exceptional sphere does. -/
 theorem apply_self_eq_neg_one (h : IsGoodCycle B κ e C m δ pts) {i : ι}
     (hi : B (C i) (C i) < 0) : B (C i) (C i) = -1 := by
   linarith [h.apply_eq_apply_self i, h.neg_one_le_apply i hi]
@@ -308,8 +320,8 @@ private theorem rigid_of_apply_self_nonneg (h : IsGoodCycle B κ e C m δ pts) {
   have hmj : (0 : ℤ) < m j := by exact_mod_cast h.mult_pos j
   exact (mul_eq_zero.1 hterm).resolve_left hmj.ne'
 
-/-- At an exceptional sphere `C a` the other images meet `C a` with total multiplicity
-`m a - 1`; in particular each of them meets it at most `m a - 1` times. -/
+/-- At an exceptional sphere {lean}`C a` the other images meet {lean}`C a` with total multiplicity
+{lean}`m a - 1`; in particular each of them meets it at most {lean}`m a - 1` times. -/
 private theorem mul_apply_le_of_apply_self_neg (h : IsGoodCycle B κ e C m δ pts) {a b : ι}
     (hab : a ≠ b) (ha : B (C a) (C a) < 0) : (m b : ℤ) * B (C b) (C a) ≤ m a - 1 := by
   classical
@@ -376,12 +388,12 @@ theorem eq_empty_of_one_lt_mult (h : IsGoodCycle B κ e C m δ pts) {i : ι} (hi
   rw [h.apply_self_sub_apply_canonical_eq_zero_of_one_lt_mult hi] at this
   exact Finset.card_eq_zero.1 (by omega)
 
-/-- **Subcycles of a good cycle.** Every subcycle `∑ a i • C i`, `a i ≤ m i`, of a good cycle
-has virtual dimension twice the number of points on its images, counted with the multiplicities
-`a i`: `d(∑ a i • C i) = 2 ∑ a i |pts i|`. Distinct images are homologically disjoint, an image of
-multiplicity one contains half its virtual dimension of the points, and a repeated image is
-square-zero, orthogonal to `κ` and avoids the points. For `a = m` this is
-`d(e) = 2 ∑ |pts i|`. -/
+/-- *Subcycles of a good cycle.* Every subcycle {lean}`∑ i, a i • C i`, $`a i \le m i`, of a good
+cycle has virtual dimension twice the number of points on its images, counted with the
+multiplicities $`a(i)`: $`d(\sum_i a(i) C(i)) = 2 \sum_i a(i) |\operatorname{pts}(i)|`. Distinct
+images are homologically disjoint, an image of multiplicity one contains half its virtual dimension
+of the points, and a repeated image is square-zero, orthogonal to {lean}`κ` and avoids the points.
+For $`a = m` this is $`d(e) = 2 \sum_i |\operatorname{pts}(i)|`. -/
 theorem apply_sum_self_sub_apply_canonical_sum_eq (hB : B.IsSymm)
     (h : IsGoodCycle B κ e C m δ pts) {a : ι → ℕ} (ha : ∀ i, a i ≤ m i) :
     B (∑ i, a i • C i) (∑ i, a i • C i) - B κ (∑ i, a i • C i) =
@@ -417,14 +429,15 @@ section Regular
 
 variable [Fintype P] {g δ : ι → ℕ} {pts : ι → Finset P}
 
-/-- **A positive cycle of regular simple curves through generic points in a good class is a good
-cycle.** Let `∑ m i • C i = e` be a positive cycle of distinct simple curves which meet pairwise
-nonnegatively, where `C i` has genus `g i` and singularity number `δ i` and satisfies the
-adjunction formula and the index bound of a regular `J` (`TauCeti.IsRegularSimpleCurve`). Suppose
-the points on each curve cut the index `2 g i - 2 - 2 κ · C i` of its moduli space down to a
-nonnegative dimension, `e` is at least `-1` on every curve of negative square (which is an
-exceptional sphere by adjunction), every point lies on a curve, and the number of points is
-`d(e) / 2`. Then the cycle is a good cycle. -/
+/-- *A positive cycle of regular simple curves through generic points in a good class is a good
+cycle.* Let {lean}`∑ i, m i • C i = e` be a positive cycle of distinct simple curves which meet
+pairwise nonnegatively, where $`C(i)` has genus $`g(i)` and singularity number $`\delta i` and
+satisfies the adjunction formula and the index bound of a regular $`J`
+({name}`TauCeti.IsRegularSimpleCurve`). Suppose the points on each curve cut the index
+$`2 g i - 2 - 2 \kappa \cdot C i` of its moduli space down to a nonnegative dimension, {lean}`e` is
+at least $`-1` on every curve of negative square (which is an exceptional sphere by adjunction),
+every point lies on a curve, and the number of points is $`d(e) / 2`. Then the cycle is a good
+cycle. -/
 theorem isGoodCycle_of_isRegularSimpleCurve (hm : ∀ i, 0 < m i)
     (hpos : ∀ {i j}, i ≠ j → 0 ≤ B (C i) (C j))
     (hreg : ∀ i, IsRegularSimpleCurve B κ (C i) (g i) (δ i))
@@ -442,21 +455,21 @@ theorem isGoodCycle_of_isRegularSimpleCurve (hm : ∀ i, 0 < m i)
 
 namespace IsGoodCycle
 
-/-- **The points cut the moduli space of each curve to dimension zero.** If a curve `C i` of a
-good cycle is a regular simple curve of genus `g`, the index `2 g - 2 - 2 κ · C i` of the moduli
-space of simple curves of genus `g` in the class of `C i` is twice the number of points on `C i`.
-In particular a curve through none of the points has index zero. -/
+/-- *The points cut the moduli space of each curve to dimension zero.* If a curve {lean}`C i` of a
+good cycle is a regular simple curve of genus {lean}`g`, the index $`2 g - 2 - 2 \kappa \cdot C i`
+of the moduli space of simple curves of genus {lean}`g` in the class of {lean}`C i` is twice the
+number of points on {lean}`C i`. In particular a curve through none of the points has index zero. -/
 theorem index_eq_two_mul_card (h : IsGoodCycle B κ e C m δ pts) {i : ι} {g : ℕ}
     (hreg : IsRegularSimpleCurve B κ (C i) g (δ i)) :
     2 * (g : ℤ) - 2 - 2 * B κ (C i) = 2 * (pts i).card := by
   rw [hreg.index_eq, h.singularity_eq_zero i, h.apply_self_sub_apply_canonical_eq i]
   simp
 
-/-- A regular simple curve occurring with multiplicity at least two in a good cycle is a
-torus. With `IsGoodCycle.singularity_eq_zero`, `IsGoodCycle.apply_self_eq_zero_of_one_lt_mult`,
-`IsGoodCycle.apply_canonical_eq_zero_of_one_lt_mult` and `IsGoodCycle.eq_empty_of_one_lt_mult`,
-it is an embedded square-zero torus orthogonal to the canonical class, through none of the
-points. -/
+/-- A regular simple curve occurring with multiplicity at least two in a good cycle is a torus. With
+{name}`IsGoodCycle.singularity_eq_zero`, {name}`IsGoodCycle.apply_self_eq_zero_of_one_lt_mult`,
+{name}`IsGoodCycle.apply_canonical_eq_zero_of_one_lt_mult` and
+{name}`IsGoodCycle.eq_empty_of_one_lt_mult`, it is an embedded square-zero torus orthogonal to the
+canonical class, through none of the points. -/
 theorem genus_eq_one_of_one_lt_mult (hB : B.IsSymm) (h : IsGoodCycle B κ e C m δ pts)
     {i : ι} {g : ℕ} (hreg : IsRegularSimpleCurve B κ (C i) g (δ i)) (hi : 1 < m i) : g = 1 :=
   hreg.genus_eq_one_of_apply_self_eq_zero (h.apply_self_eq_zero_of_one_lt_mult hB hi)

@@ -14,48 +14,56 @@ import TauCeti.Analysis.Complex.CauchyRiemann.Weak.HalfPlane
 import TauCeti.Analysis.InnerProductSpace.Reflection
 import TauCeti.Analysis.Sobolev.Local.HalfPlane
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth convergence up to the boundary away from bubbling points
 
-Let `J` be a smooth almost complex structure, written as a matrix-valued function
-`J : V → (V →L[ℝ] V)` on an open set `W` of a finite-dimensional real inner product space, let
-`K ⊆ W` be compact, and let `L ⊆ V` be a subspace of half the dimension of `V` such that `J(p)`
-maps `L` into `Lᗮ` for `p ∈ L ∩ W`. A sequence of solutions of `∂ₜu = J(u) ∂ₛu` on
-`{0 ≤ im z} ∩ U`, `U ⊆ ℂ` open, regular up to the real axis, with boundary values in `L`, image in
-`K` and uniformly bounded energy, has a subsequence converging **with all its derivatives**,
-locally uniformly on `({0 ≤ im z} ∩ U) \ Z` for a finite set `Z` of bubbling points, which may lie
-on the real axis. The limit is smooth there up to the real axis, solves the same equation, takes
-values in `K` and maps the real axis into `L`. The same subsequence keeps energy at least `δ`
-concentrating at each point of `Z`. This upgrades the locally uniform convergence of
-`TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq_off_finset`
-to the `C^∞` convergence that Gromov compactness for discs and strips with totally real boundary
-conditions asserts away from the bubbling points, before the bubbles are rescaled.
+Let $`J` be a smooth almost complex structure, written as a matrix-valued function $`J` from $`V` to
+the continuous $`\mathbb{R}`-linear maps from $`V` to $`V` on an open set $`W` of a
+finite-dimensional real inner product space, let $`K \subseteq W` be compact, and let
+$`L \subseteq V` be a subspace of half the dimension of $`V` such that $`J(p)` maps $`L` into
+$`L^{\perp}` for $`p \in L \cap W`. A sequence of solutions of $`\partial_t u = J(u)\, \partial_s u`
+on $`\{0 \le \operatorname{im} z\} \cap U`, $`U \subseteq \mathbb{C}` open, regular up to the real
+axis, with boundary values in $`L`, image in $`K` and uniformly bounded energy, has a subsequence
+converging *with all its derivatives*, locally uniformly on
+$`(\{0 \le \operatorname{im} z\} \cap U) \setminus Z` for a finite set $`Z` of bubbling points,
+which may lie on the real axis. The limit is smooth there up to the real axis, solves the same
+equation, takes values in $`K` and maps the real axis into $`L`. The same subsequence keeps energy
+at least $`\delta` concentrating at each point of $`Z`. This upgrades the locally uniform
+convergence of
+{name}`TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq_off_finset`
+to the $`C^{\infty}` convergence that Gromov compactness for discs and strips with totally real
+boundary conditions asserts away from the bubbling points, before the bubbles are rescaled.
 
 The derivatives up to the real axis are the derivatives within the closed upper half-plane.
 
 ## The argument
 
 The core statement assumes derivative bounds instead of an energy bound: solutions on
-`Ω ∩ {0 ≤ im z}`, `Ω` open, whose derivatives are bounded on the compact subsets of
-`Ω ∩ {0 ≤ im z}` uniformly in `n`, have a subsequence converging with all its derivatives. They
-are weak solutions of the Cauchy–Riemann equation `∂ₛu + J(u) ∂ₜu = 0` on `Ω ∩ {0 ≤ im z}`
-(`TauCeti.isWeakCauchyRiemannOn_inter_setOf_im_nonneg_of_contDiffOn`) whose weak derivatives are
-bounded in `Lᵖ` on the upper halves of the relatively compact open subsets of `Ω`
-(`TauCeti.exists_forall_hasWeakFDerivOn_upperHalf_eLpNorm_le_of_norm_fderivWithin_le`). The
-structure `J` is replaced by a smooth map on all of `V` agreeing with `J` near `K`
-(`ContDiffOn.exists_contDiff_eventuallyEq_on_isCompact`), hence along the solutions. The boundary
-condition is carried by the reflection in `L`, which fixes the boundary values and, as `L` has
-half the dimension of `V`, anticommutes with `J(p)` for `p ∈ K ∩ L`
-(`Submodule.reflection_apply_eq_neg_apply_reflection`). Smooth compactness up to a totally real
-boundary (McDuff–Salamon, Theorem B.4.2 and Remark B.4.3, in the form
-`TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_halfPlane`)
+$`\Omega \cap \{0 \le \operatorname{im} z\}`, $`\Omega` open, whose derivatives are bounded on the
+compact subsets of $`\Omega \cap \{0 \le \operatorname{im} z\}` uniformly in $`n`, have a
+subsequence converging with all its derivatives. They are weak solutions of the Cauchy–Riemann
+equation $`\partial_s u + J(u)\, \partial_t u = 0` on $`\Omega \cap \{0 \le \operatorname{im} z\}`
+({name}`TauCeti.isWeakCauchyRiemannOn_inter_setOf_im_nonneg_of_contDiffOn`) whose weak derivatives
+are bounded in $`L^p` on the upper halves of the relatively compact open subsets of $`\Omega`
+({name}`TauCeti.exists_forall_hasWeakFDerivOn_upperHalf_eLpNorm_le_of_norm_fderivWithin_le`). The
+structure $`J` is replaced by a smooth map on all of $`V` agreeing with $`J` near $`K`
+({name}`ContDiffOn.exists_contDiff_eventuallyEq_on_isCompact`), hence along the solutions. The
+boundary condition is carried by the reflection in $`L`, which fixes the boundary values and, as
+$`L` has half the dimension of $`V`, anticommutes with $`J(p)` for $`p \in K \cap L`
+({name}`Submodule.reflection_apply_eq_neg_apply_reflection`). Smooth compactness up to a totally
+real boundary (McDuff–Salamon, Theorem B.4.2 and Remark B.4.3, in the form
+{name}`TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_halfPlane`)
 then gives the subsequence. The equation passes to the limit pointwise.
 
 Under an energy bound, the subsequence of
-`TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq_off_finset` has
-derivatives bounded on the compact subsets of `({0 ≤ im z} ∩ U) \ Z`, so the core statement
-applies on `Ω = U \ Z`.
+{name}`TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq_off_finset`
+has derivatives bounded on the compact subsets of
+$`(\{0 \le \operatorname{im} z\} \cap U) \setminus Z`, so the core statement applies on
+$`\Omega = U \setminus Z`.
 
 When the solutions are already known to converge pointwise, every subsequence has a further
 subsequence converging with all its derivatives, necessarily to the same limit, so the whole
@@ -65,23 +73,23 @@ convergence of the derivatives is then checked on each bounded domain separately
 
 ## Main results
 
-* `TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_norm_le`:
-  `J`-holomorphic half-discs with boundary on `L`, compact target image and locally bounded
+* {forward}`TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_norm_le`:
+  $`J`-holomorphic half-discs with boundary on $`L`, compact target image and locally bounded
   derivatives have a subsequence converging with all derivatives up to the real axis, to a smooth
-  `J`-holomorphic limit with boundary on `L`.
-* `TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_subseq_off_finset`:
-  bounded-energy `J`-holomorphic half-discs with boundary on `L` and compact target image have a
-  subsequence converging with all derivatives up to the real axis off finitely many bubbling
-  points, to a smooth `J`-holomorphic limit with boundary on `L`.
-* `TauCeti.contDiffOn_and_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_tendsto`:
-  `J`-holomorphic half-discs with boundary on `L`, compact target image and derivatives bounded
-  on compact sets uniformly in `n` that converge pointwise converge with all derivatives up to
-  the real axis.
+  $`J`-holomorphic limit with boundary on $`L`.
+* {forward}`TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_subseq_off_finset`:
+  bounded-energy $`J`-holomorphic half-discs with boundary on $`L` and compact target image have a
+  subsequence converging with all derivatives up to the real axis off finitely many bubbling points,
+  to a smooth $`J`-holomorphic limit with boundary on $`L`.
+* {forward}`TauCeti.contDiffOn_and_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_tendsto`:
+  $`J`-holomorphic half-discs with boundary on $`L`, compact target image and derivatives bounded on
+  compact sets uniformly in $`n` that converge pointwise converge with all derivatives up to the
+  real axis.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.6 and Appendix B.4.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.6 and Appendix B.4.
 -/
 
 public section
@@ -96,9 +104,10 @@ variable {J : V → V →L[ℝ] V} {W K : Set V} {L : Submodule ℝ V}
 
 /-! ### Smooth convergence under gradient bounds -/
 
-/-- A smooth `J` on `W ⊇ K` agrees on `K` with a smooth map on all of `V`. When `L` has half the
-dimension of `V` and `J(p)` maps `L` into `Lᗮ` for `p ∈ L ∩ W`, this map anticommutes with the
-reflection in `L` at the points of `K ∩ L`. -/
+/-- A smooth {lean}`J` on $`W \supseteq K` agrees on {lean}`K` with a smooth map on all of
+{lean}`V`. When {lean}`L` has half the dimension of {lean}`V` and $`J(p)` maps {lean}`L` into
+{lean}`Lᗮ` for $`p \in L \cap W`, this map anticommutes with the reflection in {lean}`L` at the
+points of $`K \cap L`. -/
 private theorem exists_contDiff_eqOn_reflection_apply_eq_neg (hW : IsOpen W)
     (hJ : ContDiffOn ℝ ∞ J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hLV : finrank ℝ V = 2 * finrank ℝ L)
@@ -112,9 +121,10 @@ private theorem exists_contDiff_eqOn_reflection_apply_eq_neg (hW : IsOpen W)
   exact L.reflection_apply_eq_neg_apply_reflection (A := (J x : V →ₗ[ℝ] V)) (hJsq x hxK)
     (fun w hw => (Submodule.mem_orthogonal _ _).2 fun v hv => hJL x ⟨hxL, hKW hxK⟩ v hv w hw) hLV w
 
-/-- A `C¹` solution of `∂ₜu = J(u) ∂ₛu` on `Ω ∩ {0 ≤ im}` with values in a set `K` on which
-`J² = -1` is a weak solution of `∂ₛu + J'(u) ∂ₜu = 0` there, for every `J'` agreeing with `J`
-on `K`. -/
+/-- A $`C^1` solution of $`\partial_t u = J(u)\, \partial_s u` on
+$`\Omega \cap \{0 \le \operatorname{im}\}` with values in a set {lean}`K` on which $`J^2 = -1` is a
+weak solution of $`\partial_s u + J'(u)\, \partial_t u = 0` there, for every {lean}`J'` agreeing
+with {lean}`J` on {lean}`K`. -/
 private theorem isWeakCauchyRiemannOn_of_fderivWithin_apply_I_eq {p : ℝ≥0∞}
     {J' : V → V →L[ℝ] V} (hJ'K : EqOn J' J K) (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v)
     {Ω : Opens ℂ} {u : ℂ → V} (hu : ContDiffOn ℝ 1 u ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -131,8 +141,9 @@ private theorem isWeakCauchyRiemannOn_of_fderivWithin_apply_I_eq {p : ℝ≥0∞
   simp
 
 omit [FiniteDimensional ℝ V] in
-/-- The equation `∂ₜu = J(u) ∂ₛu` at a point `y` of `{0 ≤ im}` passes to limits of the values and
-first derivatives within `{0 ≤ im}` at `y`, when `J` is continuous at the limit value. -/
+/-- The equation $`\partial_t u = J(u)\, \partial_s u` at a point {lean}`y` of
+$`\{0 \le \operatorname{im}\}` passes to limits of the values and first derivatives within
+$`\{0 \le \operatorname{im}\}` at {lean}`y`, when {lean}`J` is continuous at the limit value. -/
 private theorem fderivWithin_apply_I_eq_of_tendsto {u : ℕ → ℂ → V} {v : ℂ → V} {y : ℂ}
     (hy : 0 ≤ y.im) (h0 : Tendsto (fun n ↦ u n y) atTop (𝓝 (v y)))
     (h1 : Tendsto (fun n ↦ iteratedFDerivWithin ℝ 1 (u n) {z | 0 ≤ z.im} y) atTop
@@ -150,15 +161,19 @@ private theorem fderivWithin_apply_I_eq_of_tendsto {u : ℕ → ℂ → V} {v : 
     (((isBoundedBilinearMap_apply.continuous.tendsto _).comp
       ((hJ.tendsto.comp h0).prodMk_nhds (hd 1))).congr fun n => (hCR n).symm)
 
-/-- **Smooth compactness up to the boundary under gradient bounds.** Let `J` be smooth on an
-open set `W` containing a compact set `K`, with `J(x)² = -1` on `K`, and let `L` be a subspace of
-half the dimension of `V` such that `J(p)` maps `L` into `Lᗮ` for every `p ∈ L ∩ W`. Let `Ω ⊆ ℂ`
-be open and let `uₙ` be solutions of `∂ₜu = J(u) ∂ₛu` on `Ω ∩ {0 ≤ im z}`, `C¹` up to the real
-axis, mapping the real points of `Ω` into `L` and `Ω ∩ {0 ≤ im z}` into `K`, whose derivatives are
-bounded on every compact subset of `Ω ∩ {0 ≤ im z}` uniformly in `n`. Then a subsequence
-converges with all its derivatives, locally uniformly on `Ω ∩ {0 ≤ im z}`, to a map `v` that is
-smooth there up to the real axis, maps `Ω ∩ {0 ≤ im z}` into `K` and the real points of `Ω` into
-`L`, and solves `∂ₜv = J(v) ∂ₛv`. Derivatives are taken within the closed upper half-plane. -/
+/-- *Smooth compactness up to the boundary under gradient bounds.* Let {lean}`J` be smooth on an
+open set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and let
+{lean}`L` be a subspace of half the dimension of {lean}`V` such that $`J(p)` maps {lean}`L` into
+{lean}`Lᗮ` for every $`p \in L \cap W`. Let $`\Omega \subseteq \mathbb{C}` be open and let $`u_n` be
+solutions of $`\partial_t u = J(u)\, \partial_s u` on $`\Omega \cap \{0 \le \operatorname{im} z\}`,
+$`C^1` up to the real axis, mapping the real points of {lean}`Ω` into {lean}`L` and
+$`\Omega \cap \{0 \le \operatorname{im} z\}` into {lean}`K`, whose derivatives are bounded on every
+compact subset of $`\Omega \cap \{0 \le \operatorname{im} z\}` uniformly in $`n`. Then a subsequence
+converges with all its derivatives, locally uniformly on
+$`\Omega \cap \{0 \le \operatorname{im} z\}`, to a map $`v` that is smooth there up to the real
+axis, maps $`\Omega \cap \{0 \le \operatorname{im} z\}` into {lean}`K` and the real points of
+{lean}`Ω` into {lean}`L`, and solves $`\partial_t v = J(v)\, \partial_s v`. Derivatives are taken
+within the closed upper half-plane. -/
 theorem exists_subseq_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_norm_le
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ∞ J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hLV : finrank ℝ V = 2 * finrank ℝ L)
@@ -223,9 +238,10 @@ theorem exists_subseq_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_n
   simpa [hy'] using (L.reflection_eq_self_iff _).1 (hvR y.re hyΩ)
 
 /-- Under the hypotheses of
-`contDiffOn_and_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_tendsto`, every
+{forward}`contDiffOn_and_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_tendsto`, every
 subsequence has a further subsequence converging with all its derivatives to the pointwise limit
-`v`, which is therefore a smooth solution with boundary values in `L` and values in `K`. -/
+{lean}`v`, which is therefore a smooth solution with boundary values in {lean}`L` and values in
+{lean}`K`. -/
 private theorem exists_subseq_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_tendsto
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ∞ J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hLV : finrank ℝ V = 2 * finrank ℝ L)
@@ -282,16 +298,21 @@ private theorem exists_subseq_forall_tendstoLocallyUniformlyOn_iteratedFDerivWit
   · rw [← hderiv hy, ← hwv hy]
     exact hwCR y hy
 
-/-- **Smooth convergence of convergent half-discs.** Let `J` be smooth on an open set `W`
-containing a compact set `K`, with `J(x)² = -1` on `K`, and let `L` be a subspace of half the
-dimension of `V` such that `J(p)` maps `L` into `Lᗮ` for every `p ∈ L ∩ W`. Let `Ω ⊆ ℂ` be open
-and let `uₙ` eventually be solutions of `∂ₜu = J(u) ∂ₛu` on `Ω ∩ {0 ≤ im z}`, `C¹` up to the real
-axis, mapping the real points of `Ω` into `L` and `Ω ∩ {0 ≤ im z}` into `K`, whose derivatives are
-bounded on every compact subset of `Ω ∩ {0 ≤ im z}` uniformly in `n` from some index on. If the
-`uₙ` converge pointwise on `Ω ∩ {0 ≤ im z}` to `v`, then `v` is smooth there up to the real axis,
-maps `Ω ∩ {0 ≤ im z}` into `K` and the real points of `Ω` into `L`, solves `∂ₜv = J(v) ∂ₛv`, and
-the derivatives of every order of the whole sequence `uₙ` converge to those of `v`, locally
-uniformly on `Ω ∩ {0 ≤ im z}`. Derivatives are taken within the closed upper half-plane. -/
+/-- *Smooth convergence of convergent half-discs.* Let {lean}`J` be smooth on an open set {lean}`W`
+containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and let {lean}`L` be a
+subspace of half the dimension of {lean}`V` such that $`J(p)` maps {lean}`L` into {lean}`Lᗮ` for
+every $`p \in L \cap W`. Let $`\Omega \subseteq \mathbb{C}` be open and let $`u_n` eventually be
+solutions of $`\partial_t u = J(u)\, \partial_s u` on $`\Omega \cap \{0 \le \operatorname{im} z\}`,
+$`C^1` up to the real axis, mapping the real points of {lean}`Ω` into {lean}`L` and
+$`\Omega \cap \{0 \le \operatorname{im} z\}` into {lean}`K`, whose derivatives are bounded on every
+compact subset of $`\Omega \cap \{0 \le \operatorname{im} z\}` uniformly in $`n` from some index on.
+If the $`u_n` converge pointwise on $`\Omega \cap \{0 \le \operatorname{im} z\}` to {lean}`v`, then
+{lean}`v` is smooth there up to the real axis, maps $`\Omega \cap \{0 \le \operatorname{im} z\}`
+into {lean}`K` and the real points of {lean}`Ω` into {lean}`L`, solves
+$`\partial_t v = J(v)\, \partial_s v`, and the derivatives of every order of the whole sequence
+$`u_n` converge to those of {lean}`v`, locally uniformly on
+$`\Omega \cap \{0 \le \operatorname{im} z\}`. Derivatives are taken within the closed upper
+half-plane. -/
 theorem contDiffOn_and_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_tendsto
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ∞ J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hLV : finrank ℝ V = 2 * finrank ℝ L)
@@ -325,21 +346,25 @@ theorem contDiffOn_and_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_
 
 /-! ### Smooth convergence off bubbling points -/
 
-/-- **Smooth compactness up to the boundary off finitely many bubbling points.** Let `J` be
-smooth on an open set `W` containing a compact set `K`, with `J(x)² = -1` on `K`, and let `L` be
-a subspace of half the dimension of `V` such that `J(p)` maps `L` into `Lᗮ` for every
-`p ∈ L ∩ W`. There is a threshold `δ > 0` with the following property. Let `U ⊆ ℂ` be open and let
-`uₖ` be solutions of `∂ₜu = J(u) ∂ₛu` on `{0 ≤ im z} ∩ U`, `C³` up to the real axis, mapping the
-axis into `L` and `{0 ≤ im z} ∩ U` into `K`, with integrable energy density and energy
-`∫ ‖∂ₛuₖ‖² ≤ E` over `{0 ≤ im z} ∩ U`. Then there are a subsequence `φ`, a finite set
-`Z ⊆ {0 ≤ im z} ∩ U` with `#Z * δ ≤ E`, and a map `v` such that:
+/-- *Smooth compactness up to the boundary off finitely many bubbling points.* Let {lean}`J` be
+smooth on an open set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on
+{lean}`K`, and let {lean}`L` be a subspace of half the dimension of {lean}`V` such that $`J(p)` maps
+{lean}`L` into {lean}`Lᗮ` for every $`p \in L \cap W`. There is a threshold $`\delta > 0` with the
+following property. Let $`U \subseteq \mathbb{C}` be open and let $`u_k` be solutions of
+$`\partial_t u = J(u)\, \partial_s u` on $`\{0 \le \operatorname{im} z\} \cap U`, $`C^3` up to the
+real axis, mapping the axis into {lean}`L` and $`\{0 \le \operatorname{im} z\} \cap U` into
+{lean}`K`, with integrable energy density and energy $`\int \|\partial_s u_k\|^2 \le E` over
+$`\{0 \le \operatorname{im} z\} \cap U`. Then there are a subsequence $`\varphi`, a finite set
+$`Z \subseteq \{0 \le \operatorname{im} z\} \cap U` with $`\#Z \cdot \delta \le E`, and a map $`v`
+such that:
 
-* along `φ`, every disc about a point of `Z` eventually carries energy at least `δ` in
-  `{0 ≤ im z} ∩ U`;
-* `v` is smooth on `({0 ≤ im z} ∩ U) \ Z`, maps it into `K`, maps its points on the real axis into
-  `L`, and solves `∂ₜv = J(v) ∂ₛv` there;
-* the derivatives of every order of `u_{φ n}` converge to those of `v`, locally uniformly on
-  `({0 ≤ im z} ∩ U) \ Z`.
+* along $`\varphi`, every disc about a point of $`Z` eventually carries energy at least $`\delta` in
+  $`\{0 \le \operatorname{im} z\} \cap U`;
+* $`v` is smooth on $`(\{0 \le \operatorname{im} z\} \cap U) \setminus Z`, maps it into {lean}`K`,
+  maps its points on the real axis into {lean}`L`, and solves $`\partial_t v = J(v)\, \partial_s v`
+  there;
+* the derivatives of every order of $`u_{\varphi n}` converge to those of $`v`, locally uniformly on
+  $`(\{0 \le \operatorname{im} z\} \cap U) \setminus Z`.
 
 Derivatives are taken within the closed upper half-plane. -/
 theorem

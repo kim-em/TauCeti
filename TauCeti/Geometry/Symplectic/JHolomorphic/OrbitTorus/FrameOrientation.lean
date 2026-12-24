@@ -7,70 +7,80 @@ module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.PeriodicOrientation
 public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant signs of the orbit-torus operators of a surface map
 
-Let `x` be a periodic point of period `d > 0` of a diffeomorphism of a surface preserving an area
-form `σ`, with linearized return map `P = dφ^d_x` on the tangent plane `V`, and let `K(t)` be the
-complex structures along the orbit, with the seam identity `P K(t + d) = K(t) P`. A *unitary frame*
-is a `C¹` path of isomorphisms `Φ(t) : W → V`, complex linear for `J₀` on the model space `W` and
-`K(t)` on `V`, pulling `σ` back to `⟪J₀ ·, ·⟫`, and compatible with the seam,
-`P Φ(t + d) = Φ(t)`. Unitary frames exist for every model space `W` with an orthogonal complex
-structure `J₀` of the dimension of `V`, such as `W = ℂ` with `J₀` multiplication by `i`
-(`TauCeti.exists_unitary_frame`). In such a frame the normal operator
-`∂s + K(t) ∂t` of the orbit torus is conjugate to `∂s + J₀ ∂t + S(t)`
-(`TauCeti.orbitTorusVerticalOperator_frame_apply`), with `S` the connection of the frame
-(`TauCeti.frameConnection`). Written as `∂s + J₀ (∂t - M(t))`, the form of
-`TauCeti.periodicTorusOperator`, this is the operator of the loop `M(t) = J₀ S(t)`.
+Let $`x` be a periodic point of period $`d > 0` of a diffeomorphism of a surface preserving an area
+form $`\sigma`, with linearized return map $`P = d\varphi^d_x` on the tangent plane $`V`, and let
+$`K(t)` be the complex structures along the orbit, with the seam identity $`P K(t + d) = K(t) P`. A
+_unitary frame_ is a $`C^1` path of isomorphisms $`\Phi(t) : W \to V`, complex linear for $`J_0` on
+the model space $`W` and $`K(t)` on $`V`, pulling $`\sigma` back to
+$`\langle J_0 \cdot, \cdot \rangle`, and compatible with the seam, $`P \Phi(t + d) = \Phi(t)`.
+Unitary frames exist for every model space $`W` with an orthogonal complex structure $`J_0` of the
+dimension of $`V`, such as $`W = \mathbb{C}` with $`J_0` multiplication by $`i`
+({name}`TauCeti.exists_unitary_frame`). In such a frame the normal operator
+$`\partial s + K(t) \partial t` of the orbit torus is conjugate to
+$`\partial s + J_0 \partial t + S(t)` ({name}`TauCeti.orbitTorusVerticalOperator_frame_apply`), with
+$`S` the connection of the frame ({name}`TauCeti.frameConnection`). Written as
+$`\partial s + J_0 (\partial t - M(t))`, the form of {name}`TauCeti.periodicTorusOperator`, this is
+the operator of the loop $`M(t) = J_0 S(t)`.
 
-The determinant signs of these model operators are computed from the return map `Ψ(d)` of the
-loop equation `ζ' = M ζ`: `sgn det (1 - Ψ(d))` for the operator periodic along both factors
-(`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_eq_sign_det`) and
-`sgn det (1 + Ψ(d))` for the one twisted along the orbit
-(`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_eq_sign_det`).
+The determinant signs of these model operators are computed from the return map $`\Psi(d)` of the
+loop equation $`\zeta' = M \zeta`: $`\operatorname{sgn} \det (1 - \Psi(d))` for the operator
+periodic along both factors
+({name}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_eq_sign_det`) and
+$`\operatorname{sgn} \det (1 + \Psi(d))` for the one twisted along the orbit
+({name}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_eq_sign_det`).
 This file identifies these with the signs of the actual return map.
 
-* **The loop.** `M` is `d`-periodic and continuous, so it is a loop on `ℝ / dℤ`
-  (`TauCeti.exists_continuousMap_addCircle_eq_comp_frameConnection`). For a unitary frame from
-  `ℂ` it is infinitesimally symplectic, `Im ⟪M v, w⟫ + Im ⟪v, M w⟫ = 0`, because `S` is symmetric
-  (`TauCeti.im_inner_comp_frameConnection_add_eq_zero`); this is the hypothesis under which the
-  model operators are Fredholm. It is linear in the loop, so it holds along the straight path
-  `τ ↦ τ M` from the complex-linear zero loop to `M`.
-* **The return map.** The propagator of `ζ' = M ζ` undoes the frame, so the seam identity gives
-  `Φ(d) Ψ(d) = P Φ(d)` (`TauCeti.comp_dysonSeriesLeft_frameConnection_eq_comp`): `Ψ(d)` is
-  conjugate to `P`, and `det (1 ∓ Ψ(d)) = det (1 ∓ P)`
-  (`TauCeti.det_aeval_dysonSeriesLeft_frameConnection`).
-* **The signs.** Along any path of infinitesimally symplectic loops from a complex-linear loop to
-  `M`, the complex orientation transports to an orientation of the determinant line of the
-  untwisted operator of sign `sgn det (1 - P)`
-  (`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_eq_sign_det_of_frame`), and to
-  one of the operator twisted along the orbit of sign `sgn det (1 + P)`, by
-  `sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_eq_sign_det_of_frame`.
+* *The loop.* $`M` is $`d`-periodic and continuous, so it is a loop on $`\mathbb{R} / d\mathbb{Z}`
+  ({name}`TauCeti.exists_continuousMap_addCircle_eq_comp_frameConnection`). For a unitary frame from
+  $`\mathbb{C}` it is infinitesimally symplectic,
+  $`\operatorname{Im} \langle M v, w \rangle + \operatorname{Im} \langle v, M w \rangle = 0`,
+  because $`S` is symmetric ({name}`TauCeti.im_inner_comp_frameConnection_add_eq_zero`); this is the
+  hypothesis under which the model operators are Fredholm. It is linear in the loop, so it holds
+  along the straight path $`\tau \mapsto \tau M` from the complex-linear zero loop to $`M`.
+* *The return map.* The propagator of $`\zeta' = M \zeta` undoes the frame, so the seam identity
+  gives $`\Phi(d) \Psi(d) = P \Phi(d)`
+  ({name}`TauCeti.comp_dysonSeriesLeft_frameConnection_eq_comp`): $`\Psi(d)` is conjugate to $`P`,
+  and $`\det (1 \mp \Psi(d)) = \det (1 \mp P)`
+  ({name}`TauCeti.det_aeval_dysonSeriesLeft_frameConnection`).
+* *The signs.* Along any path of infinitesimally symplectic loops from a complex-linear loop to
+  $`M`, the complex orientation transports to an orientation of the determinant line of the
+  untwisted operator of sign $`\operatorname{sgn} \det (1 - P)`
+  ({forward}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_eq_sign_det_of_frame`), and
+  to one of the operator twisted along the orbit of sign $`\operatorname{sgn} \det (1 + P)`, by
+  {forward (full := TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_eq_sign_det_of_frame)}`sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_eq_sign_det_of_frame`.
 
-So the signs of the two operators periodic along the circle factor do not depend on the frame,
-and they are the signs `TauCeti.orbitTorusTwistSign` attaches to the return map on the two sign
-characters trivial on the circle factor, which label the orbit tori in the orbit zeta function
-(`SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative`).
+So the signs of the two operators periodic along the circle factor do not depend on the frame, and
+they are the signs
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight")}`TauCeti.orbitTorusTwistSign`
+attaches to the return map on the two sign characters trivial on the circle factor, which label the
+orbit tori in the orbit zeta function
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.ClosedOrbit")}`TauCeti.SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative`).
 The two characters nontrivial on the circle factor have positive sign for every loop
-(`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.AntiperiodicOrientation`). The operators
-here are the Sobolev realizations of the model operators in the frame; the conjugation by `Φ` is
-only the pointwise identity `TauCeti.orbitTorusVerticalOperator_frame_apply` on classical
-sections. Identifying these model operators with a Fredholm realization of the actual normal
-operator of the orbit torus is not done here.
+({module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.AntiperiodicOrientation`).
+The operators here are the Sobolev realizations of the model operators in the frame; the conjugation
+by $`\Phi` is only the pointwise identity {name}`TauCeti.orbitTorusVerticalOperator_frame_apply` on
+classical sections. Identifying these model operators with a Fredholm realization of the actual
+normal operator of the orbit torus is not done here.
 
 ## Main results
 
-* `TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_eq_sign_det_of_frame` and
-  `sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_eq_sign_det_of_frame`:
-  the determinant signs `sgn det (1 - P)` and `sgn det (1 + P)`.
+* {forward}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_eq_sign_det_of_frame` and
+  {forward (full := TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_eq_sign_det_of_frame)}`sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_eq_sign_det_of_frame`:
+  the determinant signs $`\operatorname{sgn} \det (1 - P)` and $`\operatorname{sgn} \det (1 + P)`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893 (the determinant signs of the twisted normal operators
   of tori).
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127--158, Lemma 3.2 (the local factors of the orbit tori of a mapping torus, read off from the
   return maps).
 -/
@@ -97,13 +107,14 @@ variable (d : ℝ) [Fact (0 < d)] {F : Type*} [NormedAddCommGroup F] [InnerProdu
 /-- The `L²` space of mode sequences, the target of `TauCeti.torusModeOperator`. -/
 local notation "𝕐[" F "]" => ℓ²(ℕ, WithLp 2 (CircleSobolev 0 F × CircleSobolev 0 F))
 
-/-- **The untwisted orbit-torus operator has determinant sign `sgn det (1 - P)`.** Let `Φ` be a
-`C¹` frame compatible with the seam map `P`, `P Φ(t + d) = Φ(t)`, with `J₀² = -1`, and let `M` be
-a path of infinitesimally symplectic loops, continuous on `[a, b]`, from a loop `M a` of
-complex-linear maps to the loop `M b = J₀ S` of the frame. If `∂s + J₀ (∂t - M b)` is bijective,
-every element `x` of its determinant line in the orientation transported from the complex
-orientation of `∂s + J₀ (∂t - M a)` reads, in the trivialization given by bijectivity, with the
-sign of `det (1 - P)`. -/
+/-- *The untwisted orbit-torus operator has determinant sign $`\operatorname{sgn} \det (1 - P)`.*
+Let {lean}`Φ` be a $`C^1` frame compatible with the seam map {lean}`P`, $`P \Phi(t + d) = \Phi(t)`,
+with $`J_0^2 = -1`, and let {lean}`M` be a path of infinitesimally symplectic loops, continuous on
+$`[a, b]`, from a loop {lean}`M a` of complex-linear maps to the loop $`M b = J_0 S` of the frame.
+If $`\partial s + J_0 (\partial t - M(b))` is bijective, every element {lean}`x` of its determinant
+line in the orientation transported from the complex orientation of
+$`\partial s + J_0 (\partial t - M(a))` reads, in the trivialization given by bijectivity, with the
+sign of {lean}`det (1 - P)`. -/
 theorem sign_detLineEquivOfBijective_periodicTorusOperator_eq_sign_det_of_frame (hℓ : ℓ ≠ 0)
     (hΦ1 : ContDiff ℝ 1 Φ) (hΦ : ∀ t, (Φ t).IsInvertible) (hJ₀sq : ∀ x, J₀ (J₀ x) = -x)
     (hseam : ∀ t, P ∘L Φ (t + d) = Φ t) (hM : ContinuousOn M (uIcc a b))
@@ -136,13 +147,15 @@ theorem sign_detLineEquivOfBijective_periodicTorusOperator_eq_sign_det_of_frame 
   simpa only [map_sub (Polynomial.aeval _), map_one (Polynomial.aeval _), Polynomial.aeval_X]
     using h
 
-/-- **The orbit-torus operator twisted along the orbit has determinant sign `sgn det (1 + P)`.**
-In the situation of
-`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_eq_sign_det_of_frame`, on maps
-periodic in `s` and antiperiodic along the orbit, realized in the periodic gauge by the loops
-`TauCeti.CircleSobolev.antiperiodicGaugeLoop d (M τ)`: if the operator at `b` is bijective, every
-element of its determinant line in the orientation transported from the complex orientation at `a`
-reads, in the trivialization given by bijectivity, with the sign of `det (1 + P)`. -/
+/-- *The orbit-torus operator twisted along the orbit has determinant sign
+$`\operatorname{sgn} \det (1 + P)`.* In the situation of
+{name}`TauCeti.sign_detLineEquivOfBijective_periodicTorusOperator_eq_sign_det_of_frame`, on maps
+periodic in $`s` and antiperiodic along the orbit, realized in the periodic gauge by the loops
+{lean}`fun τ => TauCeti.CircleSobolev.antiperiodicGaugeLoop d (M τ)`: if the operator at {lean}`b`
+is bijective, every element of its determinant line in the orientation transported from the complex
+orientation at {lean}`a` reads, in the trivialization given by bijectivity, with the sign of
+{lean}`det (1 + P)`.
+-/
 theorem
     sign_detLineEquivOfBijective_periodicTorusOperator_antiperiodicGaugeLoop_eq_sign_det_of_frame
     (hℓ : ℓ ≠ 0) (hΦ1 : ContDiff ℝ 1 Φ) (hΦ : ∀ t, (Φ t).IsInvertible)

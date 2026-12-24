@@ -11,35 +11,40 @@ public import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 public import TauCeti.Geometry.Symplectic.Lagrangian.Constructions
 import Mathlib.LinearAlgebra.Dimension.Finite
 import TauCeti.Geometry.Symplectic.CompatibleMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotating a Lagrangian subspace off another one
 
-Let `V` be a finite-dimensional real inner product space with a symplectic form `ω` and an almost
-complex structure `J` compatible with it, `ω(v, J w) = ⟪v, w⟫`. The rotations
-`R_θ = cos θ + sin θ J` (`TauCeti.AlmostComplexStructure.rotation`) act on `V` as multiplication by
-`e^{iθ}`, and they satisfy
+Let $`V` be a finite-dimensional real inner product space with a symplectic form $`\omega` and an
+almost complex structure $`J` compatible with it, $`\omega(v, J w) = \langle v, w \rangle`. The
+rotations $`R_{\theta} = \cos \theta + \sin \theta J`
+({name}`TauCeti.AlmostComplexStructure.rotation`) act on $`V` as multiplication by $`e^{i\theta}`,
+and they satisfy
 
-`ω(R_a v, R_b w) = cos (b - a) ω(v, w) + sin (b - a) ⟪v, w⟫`
+$`\omega(R_a v, R_b w) = \cos(b - a) \, \omega(v, w) + \sin(b - a) \langle v, w \rangle`
 
-(`TauCeti.SymplecticForm.apply_rotation_rotation`). In particular every `R_θ` preserves `ω`, so it
-carries Lagrangian subspaces to Lagrangian subspaces
-(`TauCeti.SymplecticForm.IsLagrangian.map_rotation`).
+({forward}`TauCeti.SymplecticForm.apply_rotation_rotation`). In particular every $`R_{\theta}`
+preserves $`\omega`, so it carries Lagrangian subspaces to Lagrangian subspaces
+({forward}`TauCeti.SymplecticForm.IsLagrangian.map_rotation`).
 
-For two isotropic subspaces `L₀` and `L₁`, the angles `θ` at which the rotated subspace `R_θ L₁`
-meets `L₀` are rare: in every half-open interval of length `π` there are only finitely many of them
-(`TauCeti.SymplecticForm.IsIsotropic.finite_setOf_not_disjoint_map_rotation`). Indeed, if `R_θ w`
-and `R_θ' w'` lie in `L₀` for nonzero `w, w' ∈ L₁`, then
-`0 = ω(R_θ w, R_θ' w') = sin (θ' - θ) ⟪w, w'⟫`, so `w` and `w'` are orthogonal as soon as
-`0 < |θ' - θ| < π`; nonzero pairwise orthogonal vectors are linearly independent, so there are at
-most `dim L₁` such angles. Hence every nonempty open interval of angles contains one at which
-`R_θ L₁` is transverse to `L₀`
-(`TauCeti.SymplecticForm.IsIsotropic.exists_mem_Ioo_disjoint_map_rotation`).
+For two isotropic subspaces $`L_0` and $`L_1`, the angles $`\theta` at which the rotated subspace
+$`R_{\theta} L_1` meets $`L_0` are rare: in every half-open interval of length $`\pi` there are only
+finitely many of them
+({forward}`TauCeti.SymplecticForm.IsIsotropic.finite_setOf_not_disjoint_map_rotation`). Indeed, if
+$`R_{\theta} w` and $`R_{\theta}' w'` lie in $`L_0` for nonzero $`w, w' \in L_1`, then
+$`0 = \omega(R_{\theta} w, R_{\theta}' w') = \sin(\theta' - \theta) \langle w, w' \rangle`, so $`w`
+and $`w'` are orthogonal as soon as $`0 < |\theta' - \theta| < \pi`; nonzero pairwise orthogonal
+vectors are linearly independent, so there are at most $`\dim L_1` such angles. Hence every nonempty
+open interval of angles contains one at which $`R_{\theta} L_1` is transverse to $`L_0`
+({forward}`TauCeti.SymplecticForm.IsIsotropic.exists_mem_Ioo_disjoint_map_rotation`).
 
-This is how a Cauchy–Riemann operator on the strip `ℝ × [0, 1]` with Lagrangian boundary conditions
-`L₀` and `L₁` that are not transverse is reduced to transverse ones: reading sections in the frame
-`e^{-θ t J}` replaces the boundary condition `L₁` at `t = 1` by `R_θ L₁`, at the cost of a constant
-zeroth-order term.
+This is how a Cauchy–Riemann operator on the strip $`\mathbb{R} \times [0, 1]` with Lagrangian
+boundary conditions $`L_0` and $`L_1` that are not transverse is reduced to transverse ones: reading
+sections in the frame $`e^{-\theta t J}` replaces the boundary condition $`L_1` at $`t = 1` by
+$`R_{\theta} L_1`, at the cost of a constant zeroth-order term.
 -/
 
 public section
@@ -52,8 +57,9 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {L L₀ L₁ : Submodule ℝ V}
 
-/-- **The symplectic form between rotated vectors.** For `J` compatible with `ω`,
-`ω(R_a v, R_b w) = cos (b - a) ω(v, w) + sin (b - a) ⟪v, w⟫`, where `R_θ = cos θ + sin θ J`. -/
+/-- *The symplectic form between rotated vectors.* For {lean}`J` compatible with {lean}`ω`,
+$`\omega(R_a v, R_b w) = \cos(b - a) \, \omega(v, w) + \sin(b - a) \langle v, w \rangle`, where
+$`R_{\theta} = \cos \theta + \sin \theta J`. -/
 theorem apply_rotation_rotation (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (a b : ℝ) (v w : V) :
     ω (J.rotation (cos a, sin a) v) (J.rotation (cos b, sin b) w) =
       cos (b - a) * ω v w + sin (b - a) * ⟪v, w⟫ := by
@@ -67,14 +73,15 @@ theorem apply_rotation_rotation (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (a b : �
   rw [h₁, h₂, h₃, cos_sub, sin_sub]
   ring
 
-/-- For `J` compatible with `ω`, every rotation `R_θ = cos θ + sin θ J` preserves `ω`. -/
+/-- For {lean}`J` compatible with {lean}`ω`, every rotation
+$`R_{\theta} = \cos \theta + \sin \theta J` preserves {lean}`ω`. -/
 theorem apply_rotation_rotation_self (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (θ : ℝ) (v w : V) :
     ω (J.rotation (cos θ, sin θ) v) (J.rotation (cos θ, sin θ) w) = ω v w := by
   rw [apply_rotation_rotation hg]
   simp
 
-/-- For `J` compatible with `ω`, the rotation `R_θ` carries a Lagrangian subspace to a Lagrangian
-subspace. -/
+/-- For {lean}`J` compatible with {lean}`ω`, the rotation $`R_{\theta}` carries a Lagrangian
+subspace to a Lagrangian subspace. -/
 theorem IsLagrangian.map_rotation (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL : ω.IsLagrangian L)
     (θ : ℝ) : ω.IsLagrangian (L.map (J.rotation (cos θ, sin θ) : V →ₗ[ℝ] V)) := by
   have h := (IsSymplectomorphism.isLagrangian_map_iff (ω' := ω)
@@ -87,10 +94,11 @@ theorem IsLagrangian.map_rotation (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL : 
   ext v
   simp
 
-/-- **Few angles rotate one isotropic subspace onto another.** Let `J` be compatible with `ω` and
-let `L₀` and `L₁` be isotropic subspaces. In every half-open interval
-`[a, a + π)` there are only finitely many angles `θ` at which the rotated subspace `R_θ L₁` meets
-`L₀` in a nonzero vector, where `R_θ = cos θ + sin θ J`. -/
+/-- *Few angles rotate one isotropic subspace onto another.* Let {lean}`J` be compatible with
+{lean}`ω` and let {lean}`L₀` and {lean}`L₁` be isotropic subspaces. In every half-open interval
+$`[a, a + \pi)` there are only finitely many angles $`\theta` at which the rotated subspace
+$`R_{\theta} L_1` meets {lean}`L₀` in a nonzero vector, where
+$`R_{\theta} = \cos \theta + \sin \theta J`. -/
 theorem IsIsotropic.finite_setOf_not_disjoint_map_rotation
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL₀ : ω.IsIsotropic L₀) (hL₁ : ω.IsIsotropic L₁) (a : ℝ) :
     {θ ∈ Ico a (a + π) |
@@ -122,10 +130,10 @@ theorem IsIsotropic.finite_setOf_not_disjoint_map_rotation
   have : Finite S := (linearIndependent_of_ne_zero_of_inner_eq_zero (𝕜 := ℝ) hw0 horth).finite
   exact Set.toFinite S
 
-/-- **Rotating an isotropic subspace off another one.** Let `J` be compatible with `ω` and let `L₀`
-and `L₁` be isotropic subspaces. Every nonempty open interval
-contains an angle `θ` at which the rotated subspace `R_θ L₁` is transverse to `L₀`, where
-`R_θ = cos θ + sin θ J`. -/
+/-- *Rotating an isotropic subspace off another one.* Let {lean}`J` be compatible with {lean}`ω` and
+let {lean}`L₀` and {lean}`L₁` be isotropic subspaces. Every nonempty open interval contains an angle
+$`\theta` at which the rotated subspace $`R_{\theta} L_1` is transverse to {lean}`L₀`, where
+$`R_{\theta} = \cos \theta + \sin \theta J`. -/
 theorem IsIsotropic.exists_mem_Ioo_disjoint_map_rotation
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hL₀ : ω.IsIsotropic L₀) (hL₁ : ω.IsIsotropic L₁) {a b : ℝ}
     (hab : a < b) :

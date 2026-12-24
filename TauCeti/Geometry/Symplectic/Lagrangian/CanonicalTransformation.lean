@@ -9,35 +9,38 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import TauCeti.Geometry.Symplectic.Lagrangian.Graph
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrangian relations with diffeomorphic projections
 
-Let `σ` and `τ` be nondegenerate two-forms on `M` and `N`. A relation between `M` and `N`
-parametrized by a manifold `L` is a pair of maps `a : L → M` and `b : L → N`, that is the map
-`x ↦ (a x, b x)` into `M × N`; it is Lagrangian when this map is Lagrangian for the twisted
-product `pr₁*σ - pr₂*τ`. This file shows that such a relation is the graph of a canonical
-transformation wherever its projections `a` and `b` are diffeomorphisms.
+Let $`\sigma` and $`\tau` be nondegenerate two-forms on $`M` and $`N`. A relation between $`M` and
+$`N` parametrized by a manifold $`L` is a pair of maps $`a : L \to M` and $`b : L \to N`, that is
+the map $`x \mapsto (a x, b x)` into $`M \times N`; it is Lagrangian when this map is Lagrangian for
+the twisted product $`pr_1\cdot\sigma - pr_2\cdot\tau`. This file shows that such a relation is the
+graph of a canonical transformation wherever its projections $`a` and $`b` are diffeomorphisms.
 
-* The relation is isotropic exactly when `a^* σ = b^* τ`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isIsotropicMap_prodMk_iff`). This needs no hypothesis on
-  the projections.
-* When the differentials of `a` and `b` are invertible at every point, its tangent images are
+* The relation is isotropic exactly when $`a^* \sigma = b^* \tau`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isIsotropicMap_prodMk_iff`). This needs no
+  hypothesis on the projections.
+* When the differentials of $`a` and $`b` are invertible at every point, its tangent images are
   graphs of linear isomorphisms, so it is Lagrangian exactly when it is isotropic
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianMap_prodMk_iff`). For finite-dimensional
-  `M` and `N` of the same dimension, invertibility of the differentials of `a` suffices: along an
-  isotropic relation, the differential of `b` is then invertible as well
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isInvertible_mfderiv_of_isIsotropic`), and so `b` is a
-  local diffeomorphism wherever `a` is, at interior points near which `b` is smooth
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isLocalDiffeomorphAt_of_isIsotropic`).
-* When `a` and `b` are diffeomorphisms, the relation is the graph of `φ = b ∘ a⁻¹`, and it is
-  Lagrangian exactly when `φ^* τ = σ`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianMap_prodMk_diffeomorph_iff`).
-* When `a` and `b` are only local diffeomorphisms at a point `x`, an isotropic (for instance
-  Lagrangian) relation is near `x` the graph of a partial diffeomorphism `Φ` between open subsets
-  of `M` and `N` with `Φ^* τ = σ` on its source
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicMap.exists_partialDiffeomorph`). This is a
-  statement about one branch near one point; no global canonical transformation is asserted.
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianMap_prodMk_iff`). For
+  finite-dimensional $`M` and $`N` of the same dimension, invertibility of the differentials of $`a`
+  suffices: along an isotropic relation, the differential of $`b` is then invertible as well
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isInvertible_mfderiv_of_isIsotropic`), and so
+  $`b` is a local diffeomorphism wherever $`a` is, at interior points near which $`b` is smooth
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isLocalDiffeomorphAt_of_isIsotropic`).
+* When $`a` and $`b` are diffeomorphisms, the relation is the graph of $`\varphi = b \circ a^{-1}`,
+  and it is Lagrangian exactly when $`\varphi^* \tau = \sigma`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianMap_prodMk_diffeomorph_iff`).
+* When $`a` and $`b` are only local diffeomorphisms at a point $`x`, an isotropic (for instance
+  Lagrangian) relation is near $`x` the graph of a partial diffeomorphism $`\Phi` between open
+  subsets of $`M` and $`N` with $`\Phi^* \tau = \sigma` on its source
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicMap.exists_partialDiffeomorph`). This
+  is a statement about one branch near one point; no global canonical transformation is asserted.
 
 These are the statements by which Lagrangian correspondences with diffeomorphic projections, such
 as those cut out by generating functions with nondegenerate mixed Hessian, become (local)
@@ -45,9 +48,9 @@ symplectomorphisms.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 3 and 4.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.4.
 -/
 
@@ -75,8 +78,9 @@ section Pointwise
 
 variable (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate) {x : L}
 
-/-- The tangent image of `y ↦ (a y, b y)` at `x` is isotropic for the twisted product exactly when
-`σ(da v, da w) = τ(db v, db w)` for all tangent vectors `v` and `w` at `x`. -/
+/-- The tangent image of $`y \mapsto (a y, b y)` at {lean}`x` is isotropic for the twisted product
+exactly when $`\sigma(da v, da w) = \tau(db v, db w)` for all tangent vectors $`v` and $`w` at
+{lean}`x`. -/
 theorem isIsotropic_range_mfderiv_prodMk_iff (ha : MDifferentiableAt K I a x)
     (hb : MDifferentiableAt K J b x) :
     ((hσ.twistedProd hτ).symplecticFormAt (a x, b x)).IsIsotropic
@@ -97,10 +101,10 @@ theorem isIsotropic_range_mfderiv_prodMk_iff (ha : MDifferentiableAt K I a x)
     forall_apply_eq_imp_iff, symplecticFormAt_apply, ContinuousLinearMap.coe_coe,
     eval₂_twistedProd, h₁, h₂, sub_eq_zero]
 
-/-- **Pointwise canonical relations.** Where the differentials of `a` and `b` are invertible, the
-tangent image of `y ↦ (a y, b y)` is Lagrangian for the twisted product exactly when
-`σ(da v, da w) = τ(db v, db w)` for all tangent vectors `v` and `w`. It is then the graph of the
-linear symplectomorphism `db ∘ da⁻¹`. -/
+/-- *Pointwise canonical relations.* Where the differentials of {lean}`a` and {lean}`b` are
+invertible, the tangent image of $`y \mapsto (a y, b y)` is Lagrangian for the twisted product
+exactly when $`\sigma(da v, da w) = \tau(db v, db w)` for all tangent vectors $`v` and $`w`. It is
+then the graph of the linear symplectomorphism $`db \circ da^{-1}`. -/
 theorem isLagrangian_range_mfderiv_prodMk_iff (ha : MDifferentiableAt K I a x)
     (hb : MDifferentiableAt K J b x) (ha' : (mfderiv K I a x).IsInvertible)
     (hb' : (mfderiv K J b x).IsInvertible) :
@@ -135,10 +139,10 @@ theorem isLagrangian_range_mfderiv_prodMk_iff (ha : MDifferentiableAt K I a x)
   rw [← ContinuousLinearEquiv.coe_coe ea, ← ContinuousLinearEquiv.coe_coe eb, hea, heb]
   exact (h v w).symm
 
-/-- In equal finite dimensions, where the tangent image of `y ↦ (a y, b y)` is isotropic for the
-twisted product (for instance Lagrangian), the differential of `b` is invertible wherever that of
-`a` is: the tangent image is the graph of a linear map preserving the nondegenerate forms, which
-is injective, hence bijective. -/
+/-- In equal finite dimensions, where the tangent image of $`y \mapsto (a y, b y)` is isotropic for
+the twisted product (for instance Lagrangian), the differential of {lean}`b` is invertible wherever
+that of {lean}`a` is: the tangent image is the graph of a linear map preserving the nondegenerate
+forms, which is injective, hence bijective. -/
 theorem isInvertible_mfderiv_of_isIsotropic [FiniteDimensional ℝ F]
     (hEF : finrank ℝ E = finrank ℝ F) (ha : MDifferentiableAt K I a x)
     (hb : MDifferentiableAt K J b x)
@@ -159,10 +163,11 @@ theorem isInvertible_mfderiv_of_isIsotropic [FiniteDimensional ℝ F]
   refine (isInvertible_mfderiv_iff_injective ?_).2 hinj
   exact ea.toLinearEquiv.finrank_eq.trans hEF
 
-/-- **Isotropic relations project to local diffeomorphisms together.** In equal finite
-dimensions, if the tangent image of `y ↦ (a y, b y)` at an interior point `x` is isotropic for the
-twisted product (for instance Lagrangian), `a` is a local diffeomorphism at `x` and `b` is smooth
-on an open neighbourhood of `x`, then `b` is a local diffeomorphism at `x` too. -/
+/-- *Isotropic relations project to local diffeomorphisms together.* In equal finite dimensions, if
+the tangent image of $`y \mapsto (a y, b y)` at an interior point {lean}`x` is isotropic for the
+twisted product (for instance Lagrangian), {lean}`a` is a local diffeomorphism at {lean}`x` and
+{lean}`b` is smooth on an open neighbourhood of {lean}`x`, then {lean}`b` is a local diffeomorphism
+at {lean}`x` too. -/
 theorem isLocalDiffeomorphAt_of_isIsotropic [IsManifold K ∞ L] [FiniteDimensional ℝ F]
     (hEF : finrank ℝ E = finrank ℝ F)
     (h : ((hσ.twistedProd hτ).symplecticFormAt (a x, b x)).IsIsotropic
@@ -186,8 +191,8 @@ section Global
 
 variable [IsManifold K ∞ L] (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate)
 
-/-- **Isotropic relations.** The relation `x ↦ (a x, b x)` is isotropic for the twisted product
-`pr₁*σ - pr₂*τ` exactly when `a^* σ = b^* τ`. -/
+/-- *Isotropic relations.* The relation $`x \mapsto (a x, b x)` is isotropic for the twisted product
+$`pr_1\cdot\sigma - pr_2\cdot\tau` exactly when $`a^* \sigma = b^* \tau`. -/
 theorem isIsotropicMap_prodMk_iff (ha : ContMDiff K I ∞ a) (hb : ContMDiff K J ∞ b) :
     (hσ.twistedProd hτ).IsIsotropicMap K (fun x ↦ (a x, b x)) ↔
       SmoothForm.mpullback a ha σ = SmoothForm.mpullback b hb τ := by
@@ -196,9 +201,9 @@ theorem isIsotropicMap_prodMk_iff (ha : ContMDiff K I ∞ a) (hb : ContMDiff K J
   simp only [isIsotropic_range_mfderiv_prodMk_iff hσ hτ (ha.mdifferentiableAt (by simp))
     (hb.mdifferentiableAt (by simp)), SmoothForm.eval₂_mpullback]
 
-/-- **Lagrangian relations with invertible differentials.** If the differentials of `a` and `b`
-are invertible everywhere, the relation `x ↦ (a x, b x)` is Lagrangian for the twisted product
-`pr₁*σ - pr₂*τ` exactly when `a^* σ = b^* τ`. -/
+/-- *Lagrangian relations with invertible differentials.* If the differentials of {lean}`a` and
+{lean}`b` are invertible everywhere, the relation $`x \mapsto (a x, b x)` is Lagrangian for the
+twisted product $`pr_1\cdot\sigma - pr_2\cdot\tau` exactly when $`a^* \sigma = b^* \tau`. -/
 theorem isLagrangianMap_prodMk_iff (ha : ContMDiff K I ∞ a) (hb : ContMDiff K J ∞ b)
     (ha' : ∀ x, (mfderiv K I a x).IsInvertible) (hb' : ∀ x, (mfderiv K J b x).IsInvertible) :
     (hσ.twistedProd hτ).IsLagrangianMap K (fun x ↦ (a x, b x)) ↔
@@ -208,9 +213,10 @@ theorem isLagrangianMap_prodMk_iff (ha : ContMDiff K I ∞ a) (hb : ContMDiff K 
   simp only [isLagrangian_range_mfderiv_prodMk_iff hσ hτ (ha.mdifferentiableAt (by simp))
     (hb.mdifferentiableAt (by simp)) (ha' x) (hb' x), SmoothForm.eval₂_mpullback]
 
-/-- **Lagrangian relations in equal finite dimensions.** If `M` and `N` are finite-dimensional of
-the same dimension and the differential of `a` is invertible everywhere, the relation
-`x ↦ (a x, b x)` is Lagrangian for the twisted product exactly when `a^* σ = b^* τ`. -/
+/-- *Lagrangian relations in equal finite dimensions.* If {lean}`M` and {lean}`N` are
+finite-dimensional of the same dimension and the differential of {lean}`a` is invertible everywhere,
+the relation $`x \mapsto (a x, b x)` is Lagrangian for the twisted product exactly when
+$`a^* \sigma = b^* \tau`. -/
 theorem isLagrangianMap_prodMk_iff_of_finrank_eq [FiniteDimensional ℝ F]
     (hEF : finrank ℝ E = finrank ℝ F) (ha : ContMDiff K I ∞ a) (hb : ContMDiff K J ∞ b)
     (ha' : ∀ x, (mfderiv K I a x).IsInvertible) :
@@ -230,9 +236,11 @@ section Diffeomorph
 
 variable (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate)
 
-/-- **Canonical transformations from Lagrangian relations.** If both projections of the relation
-`x ↦ (a x, b x)` are diffeomorphisms, it is the graph of `φ = b ∘ a⁻¹`, and it is Lagrangian for
-the twisted product `pr₁*σ - pr₂*τ` exactly when `φ^* τ = σ`. -/
+/-- *Canonical transformations from Lagrangian relations.* If both projections of the relation
+$`x \mapsto (a x, b x)` are diffeomorphisms, it is the graph of $`\varphi = b \circ a^{-1}`, and it
+is Lagrangian for the twisted product $`pr_1\cdot\sigma - pr_2\cdot\tau` exactly when
+$`\varphi^* \tau = \sigma`.
+-/
 @[simp]
 theorem isLagrangianMap_prodMk_diffeomorph_iff (e₁ : L ≃ₘ⟮K, I⟯ M) (e₂ : L ≃ₘ⟮K, J⟯ N) :
     (hσ.twistedProd hτ).IsLagrangianMap K (fun x ↦ (e₁ x, e₂ x)) ↔
@@ -251,11 +259,11 @@ section Local
 
 variable (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate)
 
-/-- **Local canonical transformations from Lagrangian relations.** If both projections of an
-isotropic (for instance Lagrangian) relation `x ↦ (a x, b x)` are local diffeomorphisms at `x`,
-then near `x` the relation is the graph of a partial diffeomorphism `Φ` from an open neighbourhood
-of `a x` in `M` onto an open subset of `N` which pulls `τ` back to `σ` at every point of its
-source. -/
+/-- *Local canonical transformations from Lagrangian relations.* If both projections of an isotropic
+(for instance Lagrangian) relation $`x \mapsto (a x, b x)` are local diffeomorphisms at {lean}`x`,
+then near {lean}`x` the relation is the graph of a partial diffeomorphism $`\Phi` from an open
+neighbourhood of {lean}`a x` in {lean}`M` onto an open subset of {lean}`N` which pulls {lean}`τ`
+back to {lean}`σ` at every point of its source. -/
 theorem IsIsotropicMap.exists_partialDiffeomorph
     (h : (hσ.twistedProd hτ).IsIsotropicMap K (fun x ↦ (a x, b x))) {x : L}
     (ha : IsLocalDiffeomorphAt K I ∞ a x) (hb : IsLocalDiffeomorphAt K J ∞ b x) :

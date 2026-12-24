@@ -23,135 +23,150 @@ import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Chart
 import TauCeti.Topology.Codiscrete
 import TauCeti.Topology.MapClusterPt
 import TauCeti.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical points, fibres and coincident branches of pseudoholomorphic curves on Riemann surfaces
 
-Let `S` be a Riemann surface, a complex manifold modelled on `ℂ`, with its almost complex structure
-`SmoothAlmostComplexStructure.ofComplexManifold ℂ S`, let `N` be a finite-dimensional manifold
-without boundary carrying a smooth almost complex structure `J`, and let `u : S → N` be a
-pseudoholomorphic map. Nothing is assumed about `J` beyond smoothness: no taming form, no
-integrability and no genericity. This file globalizes the local theory of
-`TauCeti.Geometry.Symplectic.JHolomorphic.UniqueContinuation`,
-`TauCeti.Geometry.Symplectic.JHolomorphic.CriticalPoint` (McDuff–Salamon, Lemma 2.4.1) and
-`TauCeti.Geometry.Symplectic.JHolomorphic.Coincidence` (McDuff–Salamon, Lemma 2.4.3) from
-domains in `ℂ` and targets in a normed space to such maps:
+Let $`S` be a Riemann surface, a complex manifold modelled on $`\mathbb{C}`, with its almost complex
+structure {name}`TauCeti.SmoothAlmostComplexStructure.ofComplexManifold` (with model space
+$`\mathbb{C}`), let $`N` be a finite-dimensional manifold without boundary carrying a smooth almost
+complex structure $`J`, and let $`u : S \to N` be a pseudoholomorphic map. Nothing is
+assumed about $`J` beyond smoothness: no taming form, no integrability and no genericity. This file
+globalizes the local theory of
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.UniqueContinuation`,
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.CriticalPoint` (McDuff–Salamon, Lemma 2.4.1) and
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Coincidence` (McDuff–Salamon, Lemma 2.4.3) from
+domains in $`\mathbb{C}` and targets in a normed space to such maps:
 
-* **unique continuation**: on a connected `S`, a `C¹` pseudoholomorphic map that is constant near
-  one point is constant (`TauCeti.eq_of_isPseudoholomorphic_of_eventually_eq`);
-* **isolated fibres**: if such a map is not constant, each of its fibres is a discrete subset of
-  `S` (`TauCeti.setOf_ne_mem_codiscrete_of_isPseudoholomorphic`);
-* **isolated critical points**: if such a map is not constant, its critical points, where its
-  manifold derivative vanishes, form a discrete subset of `S`
-  (`TauCeti.setOf_mfderiv_ne_zero_mem_codiscrete_of_isPseudoholomorphic`); at every other point
-  its derivative is injective, since it intertwines multiplication by `i` with `J`
-  (`TauCeti.IsPseudoholomorphicAt.injective_mfderiv_iff_ne_zero`);
-* **accumulating coincidences factor**: for a second pseudoholomorphic map `u₁ : S' → N` of class
-  `C¹`, a target `N` that is Hausdorff and `u` of class `C²` and immersed at `a₀`, if the points
-  `b ≠ b₀` at which `u₁` meets the image under `u` of a neighbourhood of `a₀` accumulate at `b₀`,
-  however small the neighbourhood, then `u₁ = u ∘ φ` near `b₀` for a map `φ` holomorphic near `b₀`
-  with `φ b₀ = a₀` (`TauCeti.germFactorsThrough_of_frequently_mem_image`, and
-  `TauCeti.germFactorsThrough_of_tendsto` for sequences of coincidences). In the terms of
-  `TauCeti.RiemannSurface.GermFactorsThrough`, the germ of `u₁` at `b₀` factors holomorphically
-  through the germ of `u` at `a₀`, and this property is characterized by the accumulation of
-  coincidences (`TauCeti.germFactorsThrough_iff_frequently_mem_image`).
+* *unique continuation*: on a connected $`S`, a $`C^1` pseudoholomorphic map that is constant near
+  one point is constant ({forward}`TauCeti.eq_of_isPseudoholomorphic_of_eventually_eq`);
+* *isolated fibres*: if such a map is not constant, each of its fibres is a discrete subset of
+  $`S` ({forward}`TauCeti.setOf_ne_mem_codiscrete_of_isPseudoholomorphic`);
+* *isolated critical points*: if such a map is not constant, its critical points, where its manifold
+  derivative vanishes, form a discrete subset of $`S`
+  ({forward}`TauCeti.setOf_mfderiv_ne_zero_mem_codiscrete_of_isPseudoholomorphic`); at every other
+  point its derivative is injective, since it intertwines multiplication by $`i` with $`J`
+  ({forward}`TauCeti.IsPseudoholomorphicAt.injective_mfderiv_iff_ne_zero`);
+* *accumulating coincidences factor*: for a second pseudoholomorphic map $`u_1 : S' \to N` of class
+  $`C^1`, a target $`N` that is Hausdorff and $`u` of class $`C^2` and immersed at $`a_0`, if the
+  points $`b \ne b_0` at which $`u_1` meets the image under $`u` of a neighbourhood of $`a_0`
+  accumulate at $`b_0`, however small the neighbourhood, then $`u_1 = u \circ \varphi` near $`b_0`
+  for a map $`\varphi` holomorphic near $`b_0` with $`\varphi b_0 = a_0`
+  ({forward}`TauCeti.germFactorsThrough_of_frequently_mem_image`, and
+  {forward}`TauCeti.germFactorsThrough_of_tendsto` for sequences of coincidences). In the terms of
+  {name}`TauCeti.RiemannSurface.GermFactorsThrough`, the germ of $`u_1` at $`b_0` factors
+  holomorphically through the germ of $`u` at $`a_0`, and this property is characterized by the
+  accumulation of coincidences ({forward}`TauCeti.germFactorsThrough_iff_frequently_mem_image`).
 
-On a compact connected Riemann surface a nonconstant `C¹` pseudoholomorphic map therefore has
-finitely many critical points (`TauCeti.finite_setOf_mfderiv_eq_zero_of_isPseudoholomorphic`) and
-finite fibres (`TauCeti.finite_preimage_singleton_of_isPseudoholomorphic`), so the preimage
-`u⁻¹(u(Crit u))` of its critical values is finite
-(`TauCeti.criticalValuePreimage`, `TauCeti.finite_criticalValuePreimage`). This finite
-exceptional set is where the factorization of a nonconstant closed curve through a simple curve
-starts (McDuff–Salamon, Proposition 2.5.1). Off it the curve is immersed, and the factorization is
-built from the relation `Γ₀` under which two points `z` and `ζ` are related when the branches of
-`u` at `z` and at `ζ` differ by a holomorphic change of source coordinate,
-`GermFactorsThrough u ζ u z`. On the points where `u` is immersed this relation is an equivalence
-relation (`TauCeti.equivalence_germFactorsThrough`): it is reflexive and transitive for any map,
-and it is symmetric (`TauCeti.RiemannSurface.GermFactorsThrough.symm`) because a factor `φ` with
-`u = u ∘ φ` cannot be constant near an immersed point, so the coincidences it produces accumulate.
-It is closed there (`TauCeti.germFactorsThrough_of_mem_closure`,
-`TauCeti.isClosed_setOf_germFactorsThrough`): near a limit of related pairs, coincidences
+On a compact connected Riemann surface a nonconstant $`C^1` pseudoholomorphic map therefore has
+finitely many critical points
+({forward}`TauCeti.finite_setOf_mfderiv_eq_zero_of_isPseudoholomorphic`) and finite fibres
+({forward}`TauCeti.finite_preimage_singleton_of_isPseudoholomorphic`), so the preimage
+$`u^{-1}(u(\operatorname{Crit}(u)))` of its critical values is finite
+({forward}`TauCeti.criticalValuePreimage`, {forward}`TauCeti.finite_criticalValuePreimage`). This
+finite exceptional set is where the factorization of a nonconstant closed curve through a simple
+curve starts (McDuff–Salamon, Proposition 2.5.1). Off it the curve is immersed, and the
+factorization is built from the relation $`\Gamma_0` under which two points $`z` and $`\zeta` are
+related when the branches of $`u` at $`z` and at $`\zeta` differ by a holomorphic change of source
+coordinate, {forward}`TauCeti.RiemannSurface.GermFactorsThrough` u ζ u z. On the points where $`u`
+is immersed this relation is an equivalence relation
+({forward}`TauCeti.equivalence_germFactorsThrough`): it is reflexive and transitive for any map, and
+it is symmetric ({forward}`TauCeti.RiemannSurface.GermFactorsThrough.symm`) because a factor
+$`\varphi` with $`u = u \circ \varphi` cannot be constant near an immersed point, so the
+coincidences it produces accumulate. It is closed there
+({forward}`TauCeti.germFactorsThrough_of_mem_closure`,
+{forward}`TauCeti.isClosed_setOf_germFactorsThrough`): near a limit of related pairs, coincidences
 accumulate.
 
 This closedness, together with the propagation of a factorization of germs to nearby points,
-globalizes the factorization of germs between two curves. If `u₀` is an immersion of a compact
-Riemann surface and the points at which a curve `u₁` on a connected Riemann surface meets the
-image of `u₀` accumulate, then the points at which the germ of `u₁` factors through some germ of
-`u₀` form a nonempty open and closed set, so `u₁` takes all its values in the image of `u₀`
-(`TauCeti.range_subset_range_of_accPt`). For a compact source of `u₁` this says that
-`u₁` meets the image of `u₀` at finitely many points or lies in it
-(`TauCeti.finite_preimage_range_or_range_subset_range`).
+globalizes the factorization of germs between two curves. If $`u_0` is an immersion of a compact
+Riemann surface and the points at which a curve $`u_1` on a connected Riemann surface meets the
+image of $`u_0` accumulate, then the points at which the germ of $`u_1` factors through some germ of
+$`u_0` form a nonempty open and closed set, so $`u_1` takes all its values in the image of $`u_0`
+({forward}`TauCeti.range_subset_range_of_accPt`). For a compact source of $`u_1` this says that
+$`u_1` meets the image of $`u_0` at finitely many points or lies in it
+({forward}`TauCeti.finite_preimage_range_or_range_subset_range`).
 
-Finite fibres also bound the reparametrizations preserving a curve. On a connected Hausdorff `S`,
-a continuous self-map `φ` with `u ∘ φ = u` that fixes one point at which `u` is
-immersed is the identity (`TauCeti.eq_id_of_comp_eq_of_isPseudoholomorphic`): it is the identity
-near every immersed fixed point, where `u` is injective, and the immersed points form a connected
-open set with discrete complement. So such a homeomorphism `φ` is determined by the image of one
-immersed point `z`, which lies in the fibre `u⁻¹(u z)`, and on a compact connected Hausdorff `S`
-only finitely many homeomorphisms `φ` satisfy `u ∘ φ = u`
-(`TauCeti.finite_setOf_comp_eq_of_isPseudoholomorphic`). This is the analytic input to the
+Finite fibres also bound the reparametrizations preserving a curve. On a connected Hausdorff $`S`, a
+continuous self-map $`\varphi` with $`u \circ \varphi = u` that fixes one point at which $`u` is
+immersed is the identity ({forward}`TauCeti.eq_id_of_comp_eq_of_isPseudoholomorphic`): it is the
+identity near every immersed fixed point, where $`u` is injective, and the immersed points form a
+connected open set with discrete complement. So such a homeomorphism $`\varphi` is determined by the
+image of one immersed point $`z`, which lies in the fibre $`u^{-1}(u z)`, and on a compact connected
+Hausdorff $`S` only finitely many homeomorphisms $`\varphi` satisfy $`u \circ \varphi = u`
+({forward}`TauCeti.finite_setOf_comp_eq_of_isPseudoholomorphic`). This is the analytic input to the
 finiteness of the automorphism groups of stable maps.
 
-The proofs read `u` in the preferred chart `φ` of `S` at a point `x` and the preferred extended
-chart `ψ` of `N` at `u x`. Since the charts of `S` are holomorphic, the coordinate expression
-`ψ ∘ u ∘ φ⁻¹` solves the Cauchy–Riemann equation `∂ₜw = J_ψ(w) ∂ₛw` for the structure
-`J_ψ = J.inChart (u x)` read in `ψ`, which is smooth and squares to `-1` on the chart target; the
-local theorems apply to it on a ball about `φ x`. The set of points near which `u` is constant is
-open, and it is closed by local unique continuation, which gives the global statement. The critical
-points of `u` correspond to those of its coordinate expression because the tangent coordinate
-changes of the charts are invertible. For two curves, both are read in the chart of `N` at their
-common value; the local factor `φ'` of the coordinate expressions gives the factor
-`φ₀⁻¹ ∘ φ' ∘ φ₁` of the curves, for the charts `φ₀` and `φ₁` of the two Riemann surfaces.
+The proofs read $`u` in the preferred chart $`\varphi` of $`S` at a point $`x` and the preferred
+extended chart $`\psi` of $`N` at $`u(x)`. Since the charts of $`S` are holomorphic, the coordinate
+expression $`\psi \circ u \circ \varphi^{-1}` solves the Cauchy–Riemann equation
+$`\partial_t w = J_\psi(w)\, \partial_s w` for the structure
+$`J_\psi`, the {name}`TauCeti.SmoothAlmostComplexStructure.inChart` of $`J` at $`u(x)` read in
+$`\psi`, which is smooth and squares to $`-1` on the chart target; the local theorems apply to it on
+a ball about $`\varphi x`. The set of points near which $`u` is constant is open, and it is closed
+by local unique continuation, which gives the global statement. The critical points of $`u`
+correspond to those of its coordinate expression because the tangent coordinate changes of the
+charts are invertible. For two curves, both are read in the chart of $`N` at their common value; the
+local factor $`\varphi'` of the coordinate expressions gives the factor
+$`\varphi_0^{-1} \circ \varphi' \circ \varphi_1` of the curves, for the charts $`\varphi_0` and
+$`\varphi_1` of the two Riemann surfaces.
 
 ## Main definitions
 
-* `TauCeti.criticalValuePreimage`: the preimage `B = u⁻¹(u(Crit u))` of the critical values.
+* {forward}`TauCeti.criticalValuePreimage`: the preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))` of
+  the critical values.
 
 ## Main results
 
-* `TauCeti.criticalValuePreimage_comp`: composing with a map injective on the image with injective
-  differential, such as an embedding, does not change the preimage of the critical values.
+* {forward}`TauCeti.criticalValuePreimage_comp`: composing with a map injective on the image with
+  injective differential, such as an embedding, does not change the preimage of the critical values.
 
-* `TauCeti.exists_cauchyRiemann_extChartAt_of_isPseudoholomorphic_of_apply_eq`: two
+* {forward}`TauCeti.exists_cauchyRiemann_extChartAt_of_isPseudoholomorphic_of_apply_eq`: two
   pseudoholomorphic curves with a common value, read in the charts at that value, solve the
   Cauchy–Riemann equation for the same structure read in the chart.
-* `TauCeti.eq_of_isPseudoholomorphic_of_eventually_eq`: unique continuation on a connected
+* {forward}`TauCeti.eq_of_isPseudoholomorphic_of_eventually_eq`: unique continuation on a connected
   Riemann surface.
-* `TauCeti.exists_writtenInExtChartAt_ne_of_isPseudoholomorphic`: the coordinate expression of a
-  nonconstant curve is not constant near the chart image of any point.
-* `TauCeti.setOf_ne_mem_codiscrete_of_isPseudoholomorphic`: the fibres of a nonconstant
+* {forward}`TauCeti.exists_writtenInExtChartAt_ne_of_isPseudoholomorphic`: the coordinate expression
+  of a nonconstant curve is not constant near the chart image of any point.
+* {forward}`TauCeti.setOf_ne_mem_codiscrete_of_isPseudoholomorphic`: the fibres of a nonconstant
   pseudoholomorphic map are discrete.
-* `TauCeti.setOf_mfderiv_ne_zero_mem_codiscrete_of_isPseudoholomorphic`: the critical points of a
-  nonconstant `C¹` pseudoholomorphic map are isolated.
-* `TauCeti.finite_preimage_singleton_of_isPseudoholomorphic`,
-  `TauCeti.finite_setOf_mfderiv_eq_zero_of_isPseudoholomorphic`,
-  `TauCeti.finite_criticalValuePreimage`: on a compact connected Riemann surface the fibres, the
-  critical set and the preimage of the critical values of a nonconstant `C¹` pseudoholomorphic map
-  are finite.
-* `TauCeti.exists_isOpen_forall_mem_closure_apply_eq_imp_eq`: each point has arbitrarily small
-  open neighbourhoods whose closures meet its fibre only at that point.
-* `TauCeti.eventually_ne_imp_notMem_criticalValuePreimage`,
-  `TauCeti.eventually_nhdsNE_notMem_criticalValuePreimage`: points sufficiently near a given
-  source point other than that point lie outside the preimage of the critical values.
-* `TauCeti.eq_id_of_comp_eq_of_isPseudoholomorphic`,
-  `TauCeti.finite_setOf_comp_eq_of_isPseudoholomorphic`: a reparametrization preserving a
+* {forward}`TauCeti.setOf_mfderiv_ne_zero_mem_codiscrete_of_isPseudoholomorphic`: the critical
+  points of a nonconstant $`C^1` pseudoholomorphic map are isolated.
+* {forward}`TauCeti.finite_preimage_singleton_of_isPseudoholomorphic`,
+  {forward}`TauCeti.finite_setOf_mfderiv_eq_zero_of_isPseudoholomorphic`,
+  {forward}`TauCeti.finite_criticalValuePreimage`: on a compact connected Riemann surface the
+  fibres, the critical set and the preimage of the critical values of a nonconstant $`C^1`
+  pseudoholomorphic map are finite.
+* {forward}`TauCeti.exists_isOpen_forall_mem_closure_apply_eq_imp_eq`: each point has arbitrarily
+  small open neighbourhoods whose closures meet its fibre only at that point.
+* {forward}`TauCeti.eventually_ne_imp_notMem_criticalValuePreimage`,
+  {forward}`TauCeti.eventually_nhdsNE_notMem_criticalValuePreimage`: points sufficiently near a
+  given source point other than that point lie outside the preimage of the critical values.
+* {forward}`TauCeti.eq_id_of_comp_eq_of_isPseudoholomorphic`,
+  {forward}`TauCeti.finite_setOf_comp_eq_of_isPseudoholomorphic`: a reparametrization preserving a
   nonconstant curve and fixing an immersed point is the identity, and on a compact connected
   Hausdorff Riemann surface only finitely many homeomorphisms preserve a nonconstant curve.
-* `TauCeti.germFactorsThrough_of_frequently_mem_image`, `TauCeti.germFactorsThrough_of_tendsto`:
-  accumulating coincidences factor a pseudoholomorphic curve (McDuff–Salamon, Lemma 2.4.3).
-* `TauCeti.germFactorsThrough_iff_frequently_mem_image`: holomorphic factorization of germs at an
-  immersed point is characterized by accumulating coincidences.
-* `TauCeti.RiemannSurface.GermFactorsThrough.symm`, `TauCeti.equivalence_germFactorsThrough`:
-  coincidence of branches is an equivalence relation on the immersed points.
-* `TauCeti.germFactorsThrough_of_mem_closure`, `TauCeti.isClosed_setOf_germFactorsThrough`:
-  coincidence of branches is a closed relation on the immersed points.
-* `TauCeti.range_subset_range_of_accPt`, `TauCeti.finite_preimage_range_or_range_subset_range`:
-  a closed curve meets the image of an immersed closed curve at finitely many points or lies in
-  it.
+* {forward}`TauCeti.germFactorsThrough_of_frequently_mem_image`,
+  {forward}`TauCeti.germFactorsThrough_of_tendsto`: accumulating coincidences factor a
+  pseudoholomorphic curve (McDuff–Salamon, Lemma 2.4.3).
+* {forward}`TauCeti.germFactorsThrough_iff_frequently_mem_image`: holomorphic factorization of germs
+  at an immersed point is characterized by accumulating coincidences.
+* {forward}`TauCeti.RiemannSurface.GermFactorsThrough.symm`,
+  {forward}`TauCeti.equivalence_germFactorsThrough`: coincidence of branches is an equivalence
+  relation on the immersed points.
+* {forward}`TauCeti.germFactorsThrough_of_mem_closure`,
+  {forward}`TauCeti.isClosed_setOf_germFactorsThrough`: coincidence of branches is a closed relation
+  on the immersed points.
+* {forward}`TauCeti.range_subset_range_of_accPt`,
+  {forward}`TauCeti.finite_preimage_range_or_range_subset_range`: a closed curve meets the image of
+  an immersed closed curve at finitely many points or lies in it.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Lemmas 2.4.1 and 2.4.3 and Proposition 2.5.1.
 -/
 
@@ -173,8 +188,9 @@ variable {S : Type*} [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(
 /-! ### The coordinate expression of a pseudoholomorphic curve -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- In the preferred charts at `x` and at `u x`, a pseudoholomorphic curve on a Riemann surface
-solves the Cauchy–Riemann equation `∂ₜw = J_ψ(w) ∂ₛw` for the structure read in the target chart. -/
+/-- In the preferred charts at {lean}`x` and at {lean}`u x`, a pseudoholomorphic curve on a Riemann
+surface solves the Cauchy–Riemann equation $`\partial_t w = J_\psi(w)\, \partial_s w` for the
+structure read in the target chart. -/
 private theorem fderiv_writtenInExtChartAt_I (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hu : Continuous u) {x : S} {z : ℂ} (hz : z ∈ (extChartAt 𝓘(ℝ, ℂ) x).target)
     (hzu : u ((extChartAt 𝓘(ℝ, ℂ) x).symm z) ∈ (extChartAt I (u x)).source) :
@@ -197,9 +213,10 @@ private theorem fderiv_writtenInExtChartAt_I (hJu : IsPseudoholomorphic (ofCompl
     (hu.continuousAt.comp (continuousAt_extChartAt_symm'' hz)) hzu h
 
 omit [FiniteDimensional ℝ E] in
-/-- The local data of a pseudoholomorphic curve near `x`: a connected open neighbourhood `B` of the
-chart image of `x` on which the coordinate expression `ψ ∘ u ∘ φ⁻¹` is `C^n` and solves the
-Cauchy–Riemann equation for a `C¹` field of complex structures. -/
+/-- The local data of a pseudoholomorphic curve near {lean}`x`: a connected open neighbourhood $`B`
+of the chart image of {lean}`x` on which the coordinate expression
+$`\psi \circ u \circ \varphi^{-1}` is $`C^n` and solves the Cauchy–Riemann equation for a $`C^1`
+field of complex structures. -/
 private theorem exists_chartBall (n : WithTop ℕ∞) [IsManifold 𝓘(ℝ, ℂ) n S] [IsManifold I n N]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I n u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (x : S) :
@@ -224,8 +241,8 @@ private theorem exists_chartBall (n : WithTop ℕ∞) [IsManifold 𝓘(ℝ, ℂ)
     fun z hz ↦ fderiv_writtenInExtChartAt_I hJu hc (hball hz).1 (hball hz).2⟩
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- If the coordinate expression of `u` takes the value `ψ (u y)` near the chart image of a point
-`x'` of the chart source, then `u` takes the value `u y` near `x'`. -/
+/-- If the coordinate expression of {lean}`u` takes the value $`\psi(u(y))` near the chart image of
+a point {lean}`x'` of the chart source, then {lean}`u` takes the value $`u(y)` near {lean}`x'`. -/
 private theorem eventually_eq_of_writtenInExtChartAt {x x' : S} {y : N}
     (hy : y ∈ (extChartAt I (u x)).source) {B : Set ℂ} (hB : IsOpen B)
     (hBs : ∀ z ∈ B, u ((extChartAt 𝓘(ℝ, ℂ) x).symm z) ∈ (extChartAt I (u x)).source)
@@ -245,7 +262,7 @@ private theorem eventually_eq_of_writtenInExtChartAt {x x' : S} {y : N}
 
 /-! ### Unique continuation -/
 
-/-- The set of points near which `u` is constant is closed, by local unique continuation. -/
+/-- The set of points near which {lean}`u` is constant is closed, by local unique continuation. -/
 private theorem isClosed_setOf_eventually_eq (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) :
     IsClosed {x | ∀ᶠ x' in 𝓝 x, u x' = u x} := by
@@ -278,7 +295,7 @@ private theorem isClosed_setOf_eventually_eq (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 
   rw [mem_ofPred_eq, hxy]
   exact hux
 
-/-- **Unique continuation for pseudoholomorphic curves.** On a connected Riemann surface, a `C¹`
+/-- *Unique continuation for pseudoholomorphic curves.* On a connected Riemann surface, a $`C^1`
 pseudoholomorphic map into an almost complex manifold that is constant near one point is
 constant. -/
 theorem eq_of_isPseudoholomorphic_of_eventually_eq [PreconnectedSpace S]
@@ -293,10 +310,10 @@ theorem eq_of_isPseudoholomorphic_of_eventually_eq [PreconnectedSpace S]
     exact hx
   exact hlc.apply_eq_of_preconnectedSpace x x₀
 
-/-- A nonconstant `C¹` pseudoholomorphic map on a connected Riemann surface has, in the charts at
-any point `x`, a coordinate expression that is not constant on any open neighbourhood `B` of the
-chart image of `x` mapped into the target chart: it takes a value other than its value at `x`
-somewhere on `B`. -/
+/-- A nonconstant $`C^1` pseudoholomorphic map on a connected Riemann surface has, in the charts at
+any point {lean}`x`, a coordinate expression that is not constant on any open neighbourhood
+{lean}`B` of the chart image of {lean}`x` mapped into the target chart: it takes a value other than
+its value at {lean}`x` somewhere on {lean}`B`. -/
 theorem exists_writtenInExtChartAt_ne_of_isPseudoholomorphic [PreconnectedSpace S]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) {x : S} {B : Set ℂ} (hB : IsOpen B)
@@ -313,10 +330,10 @@ theorem exists_writtenInExtChartAt_ne_of_isPseudoholomorphic [PreconnectedSpace 
 /-! ### Immersed points -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **A pseudoholomorphic curve is immersed wherever its differential does not vanish.** The
-manifold derivative at `x` of a map from a Riemann surface that is pseudoholomorphic at `x`
-intertwines multiplication by `i` with the complex structure `J (u x)`, so it is injective exactly
-when it is nonzero. -/
+/-- *A pseudoholomorphic curve is immersed wherever its differential does not vanish.* The manifold
+derivative at {lean}`x` of a map from a Riemann surface that is pseudoholomorphic at {lean}`x`
+intertwines multiplication by $`i` with the complex structure {lean}`J (u x)`, so it is injective
+exactly when it is nonzero. -/
 theorem IsPseudoholomorphicAt.injective_mfderiv_iff_ne_zero {x : S}
     (hu : IsPseudoholomorphicAt (ofComplexManifold ℂ S) J u x) :
     Injective (mfderiv 𝓘(ℝ, ℂ) I u x) ↔ mfderiv 𝓘(ℝ, ℂ) I u x ≠ 0 := by
@@ -336,7 +353,7 @@ theorem IsPseudoholomorphicAt.injective_mfderiv_iff_ne_zero {x : S}
 
 omit [IsManifold 𝓘(ℂ) ∞ S] in
 /-- A property of the chart images of points, holding on a punctured neighbourhood of the chart
-image of `x`, holds on a punctured neighbourhood of `x`, inside the chart source. -/
+image of {lean}`x`, holds on a punctured neighbourhood of {lean}`x`, inside the chart source. -/
 private theorem eventually_nhdsNE_of_extChartAt {x : S} {p : ℂ → Prop}
     (h : ∀ᶠ z in 𝓝[≠] extChartAt 𝓘(ℝ, ℂ) x x, p z) :
     ∀ᶠ x' in 𝓝[≠] x, x' ∈ (extChartAt 𝓘(ℝ, ℂ) x).source ∧ p (extChartAt 𝓘(ℝ, ℂ) x x') := by
@@ -344,8 +361,8 @@ private theorem eventually_nhdsNE_of_extChartAt {x : S} {p : ℂ → Prop}
     (𝓘(ℝ, ℂ).tendsto_extChartAt_nhdsNE x).eventually h] with x' hx' hp
   exact ⟨hx', hp⟩
 
-/-- **The fibres of a pseudoholomorphic curve are discrete.** On a connected Riemann surface, a
-nonconstant `C¹` pseudoholomorphic map into an almost complex manifold takes each value on a
+/-- *The fibres of a pseudoholomorphic curve are discrete.* On a connected Riemann surface, a
+nonconstant $`C^1` pseudoholomorphic map into an almost complex manifold takes each value on a
 discrete subset. -/
 theorem setOf_ne_mem_codiscrete_of_isPseudoholomorphic [PreconnectedSpace S]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -367,8 +384,8 @@ theorem setOf_ne_mem_codiscrete_of_isPseudoholomorphic [PreconnectedSpace S]
   · have := I.t1Space N
     exact nhdsWithin_le_nhds (hu.continuous.continuousAt.eventually_ne hxy)
 
-/-- **The critical points of a pseudoholomorphic curve are isolated.** On a connected Riemann
-surface, the critical points of a nonconstant `C¹` pseudoholomorphic map into an almost complex
+/-- *The critical points of a pseudoholomorphic curve are isolated.* On a connected Riemann
+surface, the critical points of a nonconstant $`C^1` pseudoholomorphic map into an almost complex
 manifold, the points where its manifold derivative vanishes, form a discrete subset. -/
 theorem setOf_mfderiv_ne_zero_mem_codiscrete_of_isPseudoholomorphic [PreconnectedSpace S]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -398,15 +415,19 @@ variable {S' : Type*} [TopologicalSpace S'] [ChartedSpace ℂ S'] [IsManifold �
   {u₀ : S → N} {u₁ : S' → N} {a₀ : S} {b₀ : S'}
 
 omit [FiniteDimensional ℝ E] in
-/-- **Two pseudoholomorphic curves read in the charts at a common value.** Let `u₀ : S → N` and
-`u₁ : S' → N` be pseudoholomorphic curves on Riemann surfaces, of classes `C^n₀` and `C^n₁`, with
-`u₁ b₀ = u₀ a₀` and with `u₀` immersed at `a₀`. Let `φ₀`, `φ₁` and `ψ` be the preferred extended
-charts of `S` at `a₀`, of `S'` at `b₀` and of `N` at `u₀ a₀`. There are open neighbourhoods `B₀`
-of `φ₀ a₀`, inside the target of `φ₀`, and `B₁` of `φ₁ b₀`, mapped by `φ₀⁻¹` and `φ₁⁻¹` into the
-preimages under `u₀` and `u₁` of the source of `ψ`, on which the coordinate expressions
-`w₀ = ψ ∘ u₀ ∘ φ₀⁻¹` and `w₁ = ψ ∘ u₁ ∘ φ₁⁻¹` are of class `C^n₀` and `C^n₁` and solve the
-Cauchy–Riemann equation `∂ₛw + J_ψ(w) ∂ₜw = 0` for the structure `J_ψ = J.inChart (u₀ a₀)` read in
-`ψ`. Moreover `w₀` maps `B₀` into the target of `ψ`, and `dw₀(φ₀ a₀) ≠ 0`. -/
+/-- *Two pseudoholomorphic curves read in the charts at a common value.* Let $`u_0 : S \to N` and
+$`u_1 : S' \to N` be pseudoholomorphic curves on Riemann surfaces, of classes $`C^n_0` and $`C^n_1`,
+with {lean}`u₁ b₀ = u₀ a₀` and with {lean}`u₀` immersed at {lean}`a₀`. Let $`\varphi_0`,
+$`\varphi_1` and $`\psi` be the preferred extended charts of {lean}`S` at {lean}`a₀`, of {lean}`S'`
+at {lean}`b₀` and of {lean}`N` at {lean}`u₀ a₀`. There are open neighbourhoods $`B_0` of
+$`\varphi_0 a_0`, inside the target of $`\varphi_0`, and $`B_1` of $`\varphi_1 b_0`, mapped by
+$`\varphi_0^{-1}` and $`\varphi_1^{-1}` into the preimages under {lean}`u₀` and {lean}`u₁` of the
+source of $`\psi`, on which the coordinate expressions $`w_0 = \psi \circ u_0 \circ \varphi_0^{-1}`
+and $`w_1 = \psi \circ u_1 \circ \varphi_1^{-1}` are of class $`C^n_0` and $`C^n_1` and solve the
+Cauchy–Riemann equation $`\partial_s w + J_\psi(w)\, \partial_t w = 0` for the structure $`J_\psi` =
+{lean}`J.inChart (u₀ a₀)` read in $`\psi`. Moreover $`w_0` maps $`B_0` into the target of $`\psi`,
+and $`dw_0(\varphi_0 a_0) \ne 0`.
+-/
 theorem exists_cauchyRiemann_extChartAt_of_isPseudoholomorphic_of_apply_eq {n₀ n₁ : WithTop ℕ∞}
     [IsManifold 𝓘(ℝ, ℂ) n₀ S] [IsManifold 𝓘(ℝ, ℂ) n₁ S'] [IsManifold I n₀ N] [IsManifold I n₁ N]
     (hu₀ : ContMDiff 𝓘(ℝ, ℂ) I n₀ u₀) (hJu₀ : IsPseudoholomorphic (ofComplexManifold ℂ S) J u₀)
@@ -453,11 +474,13 @@ theorem exists_cauchyRiemann_extChartAt_of_isPseudoholomorphic_of_apply_eq {n₀
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
 /-- A holomorphic factorization of coordinate expressions is a holomorphic factorization of germs.
-Let `B₀` and `B₁` be open sets of chart images of points near `a₀` and `b₀` that `u₀` and `u₁`
-map into the source of the chart of `N` at `y`. If `φ'` is holomorphic at the chart image of `b₀`,
-sends it to the chart image of `a₀`, and factors the coordinate expression of `u₁` through that of
-`u₀` near it, then the germ of `u₁` at `b₀` factors holomorphically through the germ of `u₀` at
-`a₀`, by `φ₀⁻¹ ∘ φ' ∘ φ₁` for the charts `φ₀` at `a₀` and `φ₁` at `b₀`. -/
+Let {lean}`B₀` and {lean}`B₁` be open sets of chart images of points near {lean}`a₀` and {lean}`b₀`
+that {lean}`u₀` and {lean}`u₁` map into the source of the chart of {lean}`N` at {lean}`y`. If
+{lean}`φ'` is holomorphic at the chart image of {lean}`b₀`, sends it to the chart image of
+{lean}`a₀`, and factors the coordinate expression of {lean}`u₁` through that of {lean}`u₀` near it,
+then the germ of {lean}`u₁` at {lean}`b₀` factors holomorphically through the germ of {lean}`u₀` at
+{lean}`a₀`, by $`\varphi_0^{-1} \circ \varphi' \circ \varphi_1` for the charts $`\varphi_0` at
+{lean}`a₀` and $`\varphi_1` at {lean}`b₀`. -/
 private theorem germFactorsThrough_of_eventuallyEq_comp {y : N} {B₀ B₁ : Set ℂ}
     (hB₀o : IsOpen B₀) (ha₀B : extChartAt 𝓘(ℝ, ℂ) a₀ a₀ ∈ B₀)
     (hB₀t : B₀ ⊆ (extChartAt 𝓘(ℝ, ℂ) a₀).target)
@@ -495,8 +518,8 @@ private theorem germFactorsThrough_of_eventuallyEq_comp {y : N} {B₀ B₁ : Set
     refine (extChartAt I y).injOn h₁ (hB₀s _ hb₀) ?_
     simpa only [Function.comp_apply, (extChartAt 𝓘(ℝ, ℂ) b₀).left_inv hbs] using hbu
 
-/-- The core of `TauCeti.germFactorsThrough_of_frequently_mem_image`, given that the two curves
-take the same value at `a₀` and at `b₀`. -/
+/-- The core of {forward}`TauCeti.germFactorsThrough_of_frequently_mem_image`, given that the two
+curves take the same value at {lean}`a₀` and at {lean}`b₀`. -/
 private theorem germFactorsThrough_of_frequently_mem_image_of_eq (hu₀ : ContMDiff 𝓘(ℝ, ℂ) I 2 u₀)
     (hJu₀ : IsPseudoholomorphic (ofComplexManifold ℂ S) J u₀) (hu₁ : ContMDiff 𝓘(ℝ, ℂ) I 1 u₁)
     (hJu₁ : IsPseudoholomorphic (ofComplexManifold ℂ S') J u₁)
@@ -525,13 +548,14 @@ private theorem germFactorsThrough_of_frequently_mem_image_of_eq (hu₀ : ContMD
     hCR₀ hdw₀ hB₁o hb₀B hcd₁ hCR₁ hacc'
   exact germFactorsThrough_of_eventuallyEq_comp hB₀o ha₀B hB₀t hB₀s hB₁o hb₀B hB₁s hφ'a hφ'b hφ'u
 
-/-- **Accumulating coincidences factor a pseudoholomorphic curve** (McDuff–Salamon, Lemma 2.4.3).
-Let `u₀ : S → N` and `u₁ : S' → N` be pseudoholomorphic maps from Riemann surfaces into a
-Hausdorff almost complex manifold, `u₀` of class `C²` and immersed at `a₀`, and `u₁` of class `C¹`.
-If for every neighbourhood `s` of `a₀` the points `b ≠ b₀` with `u₁ b ∈ u₀ '' s` accumulate at
-`b₀`, then the germ of `u₁` at `b₀` factors holomorphically through the germ of `u₀` at `a₀`:
-`u₁ = u₀ ∘ φ` near `b₀` for a map `φ` holomorphic near `b₀` with `φ b₀ = a₀`. The curve `u₁` may
-be critical at `b₀`. -/
+/-- *Accumulating coincidences factor a pseudoholomorphic curve* (McDuff–Salamon, Lemma 2.4.3). Let
+$`u_0 : S \to N` and $`u_1 : S' \to N` be pseudoholomorphic maps from Riemann surfaces into a
+Hausdorff almost complex manifold, {lean}`u₀` of class $`C^2` and immersed at {lean}`a₀`, and
+{lean}`u₁` of class $`C^1`. If for every neighbourhood $`s` of {lean}`a₀` the points $`b \ne b_0`
+with $`u_1 b \in u_0 '' s` accumulate at {lean}`b₀`, then the germ of {lean}`u₁` at {lean}`b₀`
+factors holomorphically through the germ of {lean}`u₀` at {lean}`a₀`: $`u_1 = u_0 \circ \varphi`
+near {lean}`b₀` for a map $`\varphi` holomorphic near {lean}`b₀` with $`\varphi b_0 = a_0`. The
+curve {lean}`u₁` may be critical at {lean}`b₀`. -/
 theorem germFactorsThrough_of_frequently_mem_image [T2Space N] (hu₀ : ContMDiff 𝓘(ℝ, ℂ) I 2 u₀)
     (hJu₀ : IsPseudoholomorphic (ofComplexManifold ℂ S) J u₀) (hu₁ : ContMDiff 𝓘(ℝ, ℂ) I 1 u₁)
     (hJu₁ : IsPseudoholomorphic (ofComplexManifold ℂ S') J u₁)
@@ -541,11 +565,11 @@ theorem germFactorsThrough_of_frequently_mem_image [T2Space N] (hu₀ : ContMDif
     (eq_of_frequently_mem_image hu₀.continuous.continuousAt hu₁.continuous.continuousAt
       fun s hs ↦ (hacc s hs).filter_mono nhdsWithin_le_nhds) hacc
 
-/-- **Accumulating coincidences factor a pseudoholomorphic curve**, for sequences
-(McDuff–Salamon, Lemma 2.4.3). Under the hypotheses on `u₀` and `u₁` of
-`TauCeti.germFactorsThrough_of_frequently_mem_image`, if `u₀ (z k) = u₁ (ζ k)` with `z k → a₀`,
-`ζ k → b₀` and `ζ k ≠ b₀`, then the germ of `u₁` at `b₀` factors holomorphically through the germ
-of `u₀` at `a₀`. -/
+/-- *Accumulating coincidences factor a pseudoholomorphic curve*, for sequences (McDuff–Salamon,
+Lemma 2.4.3). Under the hypotheses on {lean}`u₀` and {lean}`u₁` of
+{name}`TauCeti.germFactorsThrough_of_frequently_mem_image`, if {lean}`∀ k, u₀ (z k) = u₁ (ζ k)` with
+$`z k \to a_0`, $`\zeta k \to b_0` and $`\zeta k \ne b_0`, then the germ of {lean}`u₁` at {lean}`b₀`
+factors holomorphically through the germ of {lean}`u₀` at {lean}`a₀`. -/
 theorem germFactorsThrough_of_tendsto [T2Space N] (hu₀ : ContMDiff 𝓘(ℝ, ℂ) I 2 u₀)
     (hJu₀ : IsPseudoholomorphic (ofComplexManifold ℂ S) J u₀) (hu₁ : ContMDiff 𝓘(ℝ, ℂ) I 1 u₁)
     (hJu₁ : IsPseudoholomorphic (ofComplexManifold ℂ S') J u₁)
@@ -556,11 +580,12 @@ theorem germFactorsThrough_of_tendsto [T2Space N] (hu₀ : ContMDiff 𝓘(ℝ, �
   have hζ' : Tendsto ζ atTop (𝓝[≠] b₀) := tendsto_nhdsWithin_iff.2 ⟨hζ, .of_forall hζb₀⟩
   exact hζ'.frequently ((hz.eventually hs).frequently.mono fun k hk ↦ ⟨z k, hk, hzζ k⟩)
 
-/-- **Coincident branches are characterized by accumulating coincidences.** For pseudoholomorphic
-maps `u₀ : S → N` and `u₁ : S' → N` into a Hausdorff almost complex manifold, `u₀` of class `C²`
-and immersed at `a₀` and `u₁` of class `C¹`, the germ of `u₁` at `b₀` factors holomorphically
-through the germ of `u₀` at `a₀` exactly when, for every neighbourhood `s` of `a₀`, the points
-`b ≠ b₀` with `u₁ b ∈ u₀ '' s` accumulate at `b₀`. -/
+/-- *Coincident branches are characterized by accumulating coincidences.* For pseudoholomorphic maps
+$`u_0 : S \to N` and $`u_1 : S' \to N` into a Hausdorff almost complex manifold, {lean}`u₀` of class
+$`C^2` and immersed at {lean}`a₀` and {lean}`u₁` of class $`C^1`, the germ of {lean}`u₁` at
+{lean}`b₀` factors holomorphically through the germ of {lean}`u₀` at {lean}`a₀` exactly when, for
+every neighbourhood $`s` of {lean}`a₀`, the points $`b \ne b_0` with $`u_1 b \in u_0 '' s`
+accumulate at {lean}`b₀`. -/
 theorem germFactorsThrough_iff_frequently_mem_image [T2Space N]
     (hu₀ : ContMDiff 𝓘(ℝ, ℂ) I 2 u₀) (hJu₀ : IsPseudoholomorphic (ofComplexManifold ℂ S) J u₀)
     (hu₁ : ContMDiff 𝓘(ℝ, ℂ) I 1 u₁) (hJu₁ : IsPseudoholomorphic (ofComplexManifold ℂ S') J u₁)
@@ -569,11 +594,11 @@ theorem germFactorsThrough_iff_frequently_mem_image [T2Space N]
   ⟨fun h _ hs ↦ h.frequently_mem_image hs,
     germFactorsThrough_of_frequently_mem_image hu₀ hJu₀ hu₁ hJu₁ hdu₀⟩
 
-/-- **Coincidence of immersed branches is symmetric.** Let `u₀ : S → N` and `u₁ : S' → N` be
-pseudoholomorphic maps into an almost complex manifold, `u₀` of class `C¹` and `u₁` of
-class `C²` and immersed at `b₀`. If the germ of `u₁` at `b₀` factors holomorphically through the
-germ of `u₀` at `a₀`, then the germ of `u₀` at `a₀` factors holomorphically through the germ of
-`u₁` at `b₀`. -/
+/-- *Coincidence of immersed branches is symmetric.* Let $`u_0 : S \to N` and $`u_1 : S' \to N` be
+pseudoholomorphic maps into an almost complex manifold, {lean}`u₀` of class $`C^1` and {lean}`u₁` of
+class $`C^2` and immersed at {lean}`b₀`. If the germ of {lean}`u₁` at {lean}`b₀` factors
+holomorphically through the germ of {lean}`u₀` at {lean}`a₀`, then the germ of {lean}`u₀` at
+{lean}`a₀` factors holomorphically through the germ of {lean}`u₁` at {lean}`b₀`. -/
 theorem RiemannSurface.GermFactorsThrough.symm (hu₀ : ContMDiff 𝓘(ℝ, ℂ) I 1 u₀)
     (hJu₀ : IsPseudoholomorphic (ofComplexManifold ℂ S) J u₀) (hu₁ : ContMDiff 𝓘(ℝ, ℂ) I 2 u₁)
     (hJu₁ : IsPseudoholomorphic (ofComplexManifold ℂ S') J u₁)
@@ -594,11 +619,12 @@ theorem RiemannSurface.GermFactorsThrough.symm (hu₀ : ContMDiff 𝓘(ℝ, ℂ)
     simp only [hb, hφu.self_of_nhds, Function.comp_apply, hφa, hφb]
   exact hdu₁ (by rw [hc.mfderiv_eq, mfderiv_const, ContinuousLinearMap.comp_zero])
 
-/-- **The coincident-branch relation is closed at immersed points.** Let `u₀ : S → N` and
-`u₁ : S' → N` be pseudoholomorphic maps into a Hausdorff almost complex manifold, `u₀` of class
-`C²` and `u₁` of class `C¹`. If `(a₀, b₀)` is a limit of pairs `(a, b)` such that the germ of `u₁`
-at `b` factors holomorphically through the germ of `u₀` at `a`, and `u₀` is immersed at `a₀`, then
-the germ of `u₁` at `b₀` factors holomorphically through the germ of `u₀` at `a₀`. -/
+/-- *The coincident-branch relation is closed at immersed points.* Let $`u_0 : S \to N` and
+$`u_1 : S' \to N` be pseudoholomorphic maps into a Hausdorff almost complex manifold, {lean}`u₀` of
+class $`C^2` and {lean}`u₁` of class $`C^1`. If $`(a_0, b_0)` is a limit of pairs $`(a, b)` such
+that the germ of {lean}`u₁` at $`b` factors holomorphically through the germ of {lean}`u₀` at $`a`,
+and {lean}`u₀` is immersed at {lean}`a₀`, then the germ of {lean}`u₁` at {lean}`b₀` factors
+holomorphically through the germ of {lean}`u₀` at {lean}`a₀`. -/
 theorem germFactorsThrough_of_mem_closure [T2Space N] (hu₀ : ContMDiff 𝓘(ℝ, ℂ) I 2 u₀)
     (hJu₀ : IsPseudoholomorphic (ofComplexManifold ℂ S) J u₀) (hu₁ : ContMDiff 𝓘(ℝ, ℂ) I 1 u₁)
     (hJu₁ : IsPseudoholomorphic (ofComplexManifold ℂ S') J u₁)
@@ -623,11 +649,11 @@ theorem germFactorsThrough_of_mem_closure [T2Space N] (hu₀ : ContMDiff 𝓘(�
   obtain ⟨y, hyb, hyW, hys⟩ := (hne.and (nhdsWithin_le_nhds (hWev.and hev))).exists
   exact ⟨y, hWU ⟨interior_subset hyW, hyb⟩, image_mono interior_subset hys⟩
 
-/-- **The coincident-branch relation is closed on immersed points.** For pseudoholomorphic maps
-`u₀ : S → N` of class `C²` and `u₁ : S' → N` of class `C¹` into a Hausdorff almost complex
-manifold, a set `s` of points at which `u₀` is immersed and any set `t`, the pairs `(a, b)` of
-`s × t` such that the germ of `u₁` at `b` factors holomorphically through the germ of `u₀` at `a`
-form a closed subset of `s × t`. -/
+/-- *The coincident-branch relation is closed on immersed points.* For pseudoholomorphic maps
+$`u_0 : S \to N` of class $`C^2` and $`u_1 : S' \to N` of class $`C^1` into a Hausdorff almost
+complex manifold, a set {lean}`s` of points at which {lean}`u₀` is immersed and any set {lean}`t`,
+the pairs $`(a, b)` of $`s \times t` such that the germ of {lean}`u₁` at $`b` factors
+holomorphically through the germ of {lean}`u₀` at $`a` form a closed subset of $`s \times t`. -/
 theorem isClosed_setOf_germFactorsThrough [T2Space N] (hu₀ : ContMDiff 𝓘(ℝ, ℂ) I 2 u₀)
     (hJu₀ : IsPseudoholomorphic (ofComplexManifold ℂ S) J u₀) (hu₁ : ContMDiff 𝓘(ℝ, ℂ) I 1 u₁)
     (hJu₁ : IsPseudoholomorphic (ofComplexManifold ℂ S') J u₁) {s : Set S}
@@ -637,11 +663,11 @@ theorem isClosed_setOf_germFactorsThrough [T2Space N] (hu₀ : ContMDiff 𝓘(�
     (map_mem_closure (f := Prod.map Subtype.val Subtype.val)
       (continuous_subtypeVal.prodMap continuous_subtypeVal) hp fun _ hq ↦ hq) (hs _ p.1.prop)
 
-/-- **Coincidence of branches is an equivalence relation on the immersed points.** For a
-pseudoholomorphic map `u` of class `C²` from a Riemann surface into an almost complex manifold,
-the relation on the points where `u` is immersed, under which `z` and `ζ` are related
-when the branches of `u` at `z` and at `ζ` differ by a holomorphic change of source coordinate,
-is an equivalence relation. -/
+/-- *Coincidence of branches is an equivalence relation on the immersed points.* For a
+pseudoholomorphic map {lean}`u` of class $`C^2` from a Riemann surface into an almost complex
+manifold, the relation on the points where {lean}`u` is immersed, under which $`z` and $`\zeta` are
+related when the branches of {lean}`u` at $`z` and at $`\zeta` differ by a holomorphic change of
+source coordinate, is an equivalence relation. -/
 theorem equivalence_germFactorsThrough (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) :
     Equivalence fun z ζ : {x // mfderiv 𝓘(ℝ, ℂ) I u x ≠ 0} ↦ GermFactorsThrough u (ζ : S) u z :=
@@ -649,11 +675,12 @@ theorem equivalence_germFactorsThrough (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     fun h₁ h₂ ↦ h₂.trans h₁⟩
 
 
-/-- **A curve meeting an immersed closed curve in an accumulating set lies in its image.** Let
-`u₀ : S → N` be a pseudoholomorphic immersion of class `C²` from a compact Riemann surface into a
-Hausdorff almost complex manifold, and `u₁ : S' → N` a pseudoholomorphic map of class `C¹` from a
-connected Riemann surface. If the points of `S'` that `u₁` maps into the image of `u₀` accumulate at
-some point, then `u₁` takes all its values in the image of `u₀`. -/
+/-- *A curve meeting an immersed closed curve in an accumulating set lies in its image.* Let
+$`u_0 : S \to N` be a pseudoholomorphic immersion of class $`C^2` from a compact Riemann surface
+into a Hausdorff almost complex manifold, and $`u_1 : S' \to N` a pseudoholomorphic map of class
+$`C^1` from a connected Riemann surface. If the points of {lean}`S'` that {lean}`u₁` maps into the
+image of {lean}`u₀` accumulate at some point, then {lean}`u₁` takes all its values in the image of
+{lean}`u₀`. -/
 theorem range_subset_range_of_accPt [CompactSpace S] [T2Space N] [PreconnectedSpace S']
     (hu₀ : ContMDiff 𝓘(ℝ, ℂ) I 2 u₀) (hJu₀ : IsPseudoholomorphic (ofComplexManifold ℂ S) J u₀)
     (hdu₀ : ∀ a, mfderiv 𝓘(ℝ, ℂ) I u₀ a ≠ 0) (hu₁ : ContMDiff 𝓘(ℝ, ℂ) I 1 u₁)
@@ -684,11 +711,12 @@ theorem range_subset_range_of_accPt [CompactSpace S] [T2Space N] [PreconnectedSp
   obtain ⟨⟨a, b⟩, hab, rfl⟩ := (hG.eq_univ ⟨b₀, (a₀, b₀), h₀, rfl⟩).symm ▸ mem_univ b
   exact ⟨a, (GermFactorsThrough.apply_eq hab).symm⟩
 
-/-- **Closed curves meet an immersed closed curve finitely often or lie in its image.** Let
-`u₀ : S → N` be a pseudoholomorphic immersion of class `C²` from a compact Riemann surface into a
-Hausdorff almost complex manifold, and `u₁ : S' → N` a pseudoholomorphic map of class `C¹` from a
-compact connected Riemann surface. Then either only finitely many points of `S'` are mapped by
-`u₁` into the image of `u₀`, or `u₁` takes all its values in the image of `u₀`. -/
+/-- *Closed curves meet an immersed closed curve finitely often or lie in its image.* Let
+$`u_0 : S \to N` be a pseudoholomorphic immersion of class $`C^2` from a compact Riemann surface
+into a Hausdorff almost complex manifold, and $`u_1 : S' \to N` a pseudoholomorphic map of class
+$`C^1` from a compact connected Riemann surface. Then either only finitely many points of {lean}`S'`
+are mapped by {lean}`u₁` into the image of {lean}`u₀`, or {lean}`u₁` takes all its values in the
+image of {lean}`u₀`. -/
 theorem finite_preimage_range_or_range_subset_range [CompactSpace S] [T2Space N]
     [CompactSpace S'] [PreconnectedSpace S'] (hu₀ : ContMDiff 𝓘(ℝ, ℂ) I 2 u₀)
     (hJu₀ : IsPseudoholomorphic (ofComplexManifold ℂ S) J u₀)
@@ -706,9 +734,10 @@ end Coincidence
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
 variable (I) in
-/-- The preimage `B = u⁻¹(u(Crit u))` of the critical values of a map `u : S → N` from a Riemann
-surface: the points `z` whose fibre `u⁻¹(u z)` contains a point at which the derivative of `u`
-vanishes. Off `B` all the points of each fibre are immersed. -/
+/-- The preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))` of the critical values of a map
+$`u : S \to N` from a Riemann surface: the points $`z` whose fibre $`u^{-1}(u z)` contains a point
+at which the derivative of {lean}`u` vanishes. Off $`B` all the points of each fibre are immersed.
+-/
 def criticalValuePreimage (u : S → N) : Set S :=
   u ⁻¹' (u '' {x | mfderiv 𝓘(ℝ, ℂ) I u x = 0})
 
@@ -719,7 +748,7 @@ theorem mem_criticalValuePreimage {z : S} :
   Iff.rfl
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- The set `u⁻¹(u(Crit u))` is a union of fibres of `u`. -/
+/-- The set $`u^{-1}(u(\operatorname{Crit}(u)))` is a union of fibres of {lean}`u`. -/
 theorem mem_criticalValuePreimage_iff_of_apply_eq {z ζ : S} (h : u z = u ζ) :
     z ∈ criticalValuePreimage I u ↔ ζ ∈ criticalValuePreimage I u := by
   simp only [criticalValuePreimage, mem_preimage, h]
@@ -727,11 +756,11 @@ theorem mem_criticalValuePreimage_iff_of_apply_eq {z ζ : S} (h : u z = u ζ) :
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
 variable {E' H' N' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N'] [ChartedSpace H' N'] in
-/-- **The preimage of the critical values is unchanged by a map injective on the image with
-injective differential**, for instance by an embedding. If `ι` is injective on the image of `u`
-and has injective differential at the points of that image, then `ι ∘ u` has the same critical
-points and the same fibres as `u`, hence the same preimage `B = u⁻¹(u(Crit u))` of its critical
-values. -/
+/-- *The preimage of the critical values is unchanged by a map injective on the image with injective
+differential*, for instance by an embedding. If {lean}`ι` is injective on the image of {lean}`u` and
+has injective differential at the points of that image, then $`\iota \circ u` has the same critical
+points and the same fibres as {lean}`u`, hence the same preimage
+$`B = u^{-1}(u(\operatorname{Crit}(u)))` of its critical values. -/
 theorem criticalValuePreimage_comp {ι : N → N'} (hι : InjOn ι (range u))
     (hι' : ∀ x, Injective (mfderiv I I' ι (u x))) (hu : MDifferentiable 𝓘(ℝ, ℂ) I u) :
     criticalValuePreimage I' (ι ∘ u) = criticalValuePreimage I u := by
@@ -757,16 +786,17 @@ theorem exists_apply_ne_of_notMem_criticalValuePreimage {z : S}
   exact hd rfl
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- A point related to a point outside `u⁻¹(u(Crit u))` lies outside it too. -/
+/-- A point related to a point outside $`u^{-1}(u(\operatorname{Crit}(u)))` lies outside it too. -/
 theorem RiemannSurface.GermFactorsThrough.notMem_criticalValuePreimage {z ζ : S}
     (h : GermFactorsThrough u z u ζ) (hz : z ∉ criticalValuePreimage I u) :
     ζ ∉ criticalValuePreimage I u :=
   (mem_criticalValuePreimage_iff_of_apply_eq h.apply_eq).not.1 hz
 
-/-- **Coincidence of branches is symmetric off `u⁻¹(u(Crit u))`.** For a `C²` pseudoholomorphic
-map `u` from a Riemann surface and a point `z` outside the preimage of its critical values, if the
-branch of `u` at `z` factors holomorphically through its branch at `ζ`, then the branch at `ζ`
-factors holomorphically through the branch at `z`. -/
+/-- *Coincidence of branches is symmetric off $`u^{-1}(u(\operatorname{Crit}(u)))`.* For a $`C^2`
+pseudoholomorphic map {lean}`u` from a Riemann surface and a point {lean}`z` outside the preimage of
+its critical values, if the branch of {lean}`u` at {lean}`z` factors holomorphically through its
+branch at {lean}`ζ`, then the branch at {lean}`ζ` factors holomorphically through the branch at
+{lean}`z`. -/
 theorem RiemannSurface.GermFactorsThrough.symm_of_notMem_criticalValuePreimage {z ζ : S}
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (h : GermFactorsThrough u z u ζ) (hz : z ∉ criticalValuePreimage I u) :
@@ -775,7 +805,7 @@ theorem RiemannSurface.GermFactorsThrough.symm_of_notMem_criticalValuePreimage {
 
 /-! ### Compact Riemann surfaces -/
 
-/-- **Finite fibres.** On a compact connected Riemann surface, a nonconstant `C¹`
+/-- *Finite fibres.* On a compact connected Riemann surface, a nonconstant $`C^1`
 pseudoholomorphic map into an almost complex manifold takes each value finitely often. -/
 theorem finite_preimage_singleton_of_isPseudoholomorphic [CompactSpace S] [PreconnectedSpace S]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -786,9 +816,9 @@ theorem finite_preimage_singleton_of_isPseudoholomorphic [CompactSpace S] [Preco
   ext x
   simp
 
-/-- For a nonconstant `C¹` pseudoholomorphic map from a compact connected Hausdorff Riemann
-surface, every neighbourhood of `ξ` contains an open neighbourhood `W'` of `ξ` whose closure meets
-the fibre `u⁻¹(u ξ)` only at `ξ`, since that fibre is finite. -/
+/-- For a nonconstant $`C^1` pseudoholomorphic map from a compact connected Hausdorff Riemann
+surface, every neighbourhood of {lean}`ξ` contains an open neighbourhood $`W'` of {lean}`ξ` whose
+closure meets the fibre $`u^{-1}(u \xi)` only at {lean}`ξ`, since that fibre is finite. -/
 theorem exists_isOpen_forall_mem_closure_apply_eq_imp_eq [CompactSpace S]
     [PreconnectedSpace S] [T2Space S] (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
@@ -802,7 +832,7 @@ theorem exists_isOpen_forall_mem_closure_apply_eq_imp_eq [CompactSpace S]
     mem_interior_iff_mem_nhds.2 hC, fun y hy hyu ↦ by_contra fun h ↦ ?_⟩
   exact (hCW (closure_minimal interior_subset hCc hy)).2 ⟨hyu, h⟩
 
-/-- **Finitely many critical points.** On a compact connected Riemann surface, a nonconstant `C¹`
+/-- *Finitely many critical points.* On a compact connected Riemann surface, a nonconstant $`C^1`
 pseudoholomorphic map into an almost complex manifold has finitely many critical points. -/
 theorem finite_setOf_mfderiv_eq_zero_of_isPseudoholomorphic [CompactSpace S] [PreconnectedSpace S]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -813,17 +843,19 @@ theorem finite_setOf_mfderiv_eq_zero_of_isPseudoholomorphic [CompactSpace S] [Pr
   ext x
   simp
 
-/-- **The preimage of the critical values is finite.** On a compact connected Riemann surface, a
-nonconstant `C¹` pseudoholomorphic map `u` into an almost complex manifold has finitely many
-points in `u⁻¹(u(Crit u))`, the preimage of the images of its critical points. -/
+/-- *The preimage of the critical values is finite.* On a compact connected Riemann surface, a
+nonconstant $`C^1` pseudoholomorphic map {lean}`u` into an almost complex manifold has finitely many
+points in $`u^{-1}(u(\operatorname{Crit}(u)))`, the preimage of the images of its critical points.
+-/
 theorem finite_criticalValuePreimage [CompactSpace S] [PreconnectedSpace S]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) : (criticalValuePreimage I u).Finite :=
   ((finite_setOf_mfderiv_eq_zero_of_isPseudoholomorphic hu hJu hne).image u).preimage' fun y _ ↦
     finite_preimage_singleton_of_isPseudoholomorphic hu hJu hne y
 
-/-- For a nonconstant `C¹` pseudoholomorphic map from a compact connected Riemann surface, the
-points near `z` other than `z` lie outside the finite set `u⁻¹(u(Crit u))`. -/
+/-- For a nonconstant $`C^1` pseudoholomorphic map from a compact connected Riemann surface, the
+points near {lean}`z` other than {lean}`z` lie outside the finite set
+$`u^{-1}(u(\operatorname{Crit}(u)))`. -/
 theorem eventually_ne_imp_notMem_criticalValuePreimage [CompactSpace S] [PreconnectedSpace S]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) (z : S) :
@@ -833,7 +865,7 @@ theorem eventually_ne_imp_notMem_criticalValuePreimage [CompactSpace S] [Preconn
   filter_upwards [hB.compl_mem_nhds (fun hz ↦ hz.2 rfl)] with w hw hwz hwB
   exact hw ⟨hwB, hwz⟩
 
-/-- For a nonconstant `C¹` pseudoholomorphic map from a compact connected Riemann surface, the
+/-- For a nonconstant $`C^1` pseudoholomorphic map from a compact connected Riemann surface, the
 preimage of the critical values is avoided in the punctured neighbourhood filter at every point. -/
 theorem eventually_nhdsNE_notMem_criticalValuePreimage [CompactSpace S] [PreconnectedSpace S]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -844,9 +876,9 @@ theorem eventually_nhdsNE_notMem_criticalValuePreimage [CompactSpace S] [Preconn
 /-! ### Reparametrizations preserving a curve -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- A continuous self-map `φ` of a Riemann surface with `u ∘ φ = u` that fixes a point at which the
-pseudoholomorphic map `u` is immersed is the identity near that point, since `u` is injective
-there. -/
+/-- A continuous self-map {lean}`φ` of a Riemann surface with $`u \circ \varphi = u` that fixes a
+point at which the pseudoholomorphic map {lean}`u` is immersed is the identity near that point,
+since {lean}`u` is injective there. -/
 private theorem eventually_apply_eq_self_of_comp_eq (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) {φ : S → S} (hφ : Continuous φ)
     (hφu : u ∘ φ = u) {x : S} (hx : mfderiv 𝓘(ℝ, ℂ) I u x ≠ 0) (hφx : φ x = x) :
@@ -856,10 +888,10 @@ private theorem eventually_apply_eq_self_of_comp_eq (hu : ContMDiff 𝓘(ℝ, �
   filter_upwards [ht, hφ.continuousAt.preimage_mem_nhds (by rwa [hφx])] with y hy hφy
   exact hinj hφy hy (congrFun hφu y)
 
-/-- **A reparametrization preserving a curve and fixing an immersed point is the identity.** On a
-connected Hausdorff Riemann surface, let `u` be a `C¹` pseudoholomorphic map into an almost complex
-manifold and `φ` a continuous self-map with `u ∘ φ = u`. If `φ` fixes a point at which `u` is
-immersed, then `φ` is the identity. -/
+/-- *A reparametrization preserving a curve and fixing an immersed point is the identity.* On a
+connected Hausdorff Riemann surface, let {lean}`u` be a $`C^1` pseudoholomorphic map into an almost
+complex manifold and {lean}`φ` a continuous self-map with $`u \circ \varphi = u`. If {lean}`φ` fixes
+a point at which {lean}`u` is immersed, then {lean}`φ` is the identity. -/
 theorem eq_id_of_comp_eq_of_isPseudoholomorphic [PreconnectedSpace S] [T2Space S]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     {φ : S → S} (hφ : Continuous φ) (hφu : u ∘ φ = u) {z : S}
@@ -888,9 +920,10 @@ theorem eq_id_of_comp_eq_of_isPseudoholomorphic [PreconnectedSpace S] [T2Space S
   exact isOpen_univ.eqOn_of_eventuallyEq_codiscreteWithin hφ.continuousOn continuousOn_id
     (mem_of_superset hcd fun y hy ↦ (hUO hy).self_of_nhds) (mem_univ x)
 
-/-- **Finitely many reparametrizations preserve a nonconstant closed curve.** On a compact
-connected Hausdorff Riemann surface, a nonconstant `C¹` pseudoholomorphic map `u` into an almost
-complex manifold satisfies `u ∘ φ = u` for only finitely many homeomorphisms `φ`. -/
+/-- *Finitely many reparametrizations preserve a nonconstant closed curve.* On a compact connected
+Hausdorff Riemann surface, a nonconstant $`C^1` pseudoholomorphic map {lean}`u` into an almost
+complex manifold satisfies $`u \circ \varphi = u` for only finitely many homeomorphisms $`\varphi`.
+-/
 theorem finite_setOf_comp_eq_of_isPseudoholomorphic [CompactSpace S] [PreconnectedSpace S]
     [T2Space S] (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :

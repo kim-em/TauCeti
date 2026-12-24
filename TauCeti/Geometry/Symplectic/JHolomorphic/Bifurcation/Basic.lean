@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Data.Finsupp.Filter
 public import TauCeti.Geometry.Symplectic.JHolomorphic.ConfigurationCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of the weighted configuration count under local bifurcations
@@ -18,50 +21,52 @@ together; a torus undergoes period doubling, in which one of its twisted normal 
 sign while a torus in twice its class appears or disappears. Taubes's weighted count is invariant
 because each of these changes leaves the local contribution of the curves involved unchanged.
 This file proves that cancellation for the abstract count
-`TauCeti.configurationCount r cls w s A` of compatible configurations.
+$`\operatorname{configurationCount}(r, \operatorname{cls}, w, s, A)` of compatible configurations.
 
-The curves taking part in a bifurcation are close to each other, so they form a *cluster* `K`:
-every candidate `d` outside the cluster is compatible with either all or none of its members.
-Writing `U` for the candidates compatible with the cluster, a configuration of `K ∪ s` either
-avoids `K`, or splits into a nonempty configuration of `K` in some class `B` and a configuration
-of `U` in class `A - B`. Hence, when the configurations of `K ∪ s` in class `A` are finite in
-number (`TauCeti.configurationCount_union`),
+The curves taking part in a bifurcation are close to each other, so they form a _cluster_ $`K`:
+every candidate $`d` outside the cluster is compatible with either all or none of its members.
+Writing $`U` for the candidates compatible with the cluster, a configuration of $`K \cup s` either
+avoids $`K`, or splits into a nonempty configuration of $`K` in some class $`B` and a configuration
+of $`U` in class $`A - B`. Hence, when the configurations of $`K \cup s` in class $`A` are finite in
+number ({forward}`TauCeti.configurationCount_union`),
 
-`N_{K ∪ s}(A) = N_s(A) + ∑ᶠ B ≠ 0, N_K(B) N_U(A - B)`,
+$`N_{K \cup s}(A) = N_s(A) + \sum_{B \ne 0} N_K(B) N_U(A - B)`,
 
-so the count in class `A` depends on the cluster only through its *local counts* `N_K(B)` in the
-classes `B ≠ 0` for which `U` has a configuration in class `A - B`; for candidates of nonnegative
-area `ω`, these classes have `ω B ≤ ω A`. Replacing `K` by a cluster `K'` with the same
-compatibility with `s` and the same local counts in these classes does not change the count in
-class `A` (`TauCeti.configurationCount_union_eq_union`). The local counts are then computed for
-the three bifurcations:
+so the count in class $`A` depends on the cluster only through its _local counts_ $`N_K(B)` in the
+classes $`B \ne 0` for which $`U` has a configuration in class $`A - B`; for candidates of
+nonnegative area $`\omega`, these classes have $`\omega B \le \omega A`. Replacing $`K` by a cluster
+$`K'` with the same compatibility with $`s` and the same local counts in these classes does not
+change the count in class $`A` ({forward}`TauCeti.configurationCount_union_eq_union`). The local
+counts are then computed for the three bifurcations:
 
-* **Ordinary birth and death.** Two incompatible candidates `c` and `d` of the same class, with
-  the same compatibility with the other candidates and opposite weights `w d k = -w c k`, have
-  vanishing local counts (`TauCeti.configurationCount_pair_eq_zero`). Adding them does not change
-  the count (`TauCeti.configurationCount_insert_insert_of_weight_eq_neg`).
-* **Tori on a ray.** For candidates of positive area `ω` with finitely many of area at most
-  `ω A`, the local counts of a finite pairwise compatible cluster of tori on the ray of a class
-  `A₀` are the coefficients of its ray series `∏ f_(σ c, i c)(t ^ m c)`
-  (`TauCeti.rayTorusWeightSeries`). Two such clusters whose ray series agree up to area `ω A`
-  give the same count in class `A`
-  (`TauCeti.configurationCount_union_eq_union_of_coeff_rayTorusWeightSeries_eq`). In particular,
-  adding two compatible tori of the same class and index with opposite determinant signs does not
-  change the count (`TauCeti.configurationCount_insert_insert_of_eq_torusWeight_not`), and neither
-  does period doubling: a torus of label `(σ, j)` contributes as much as a torus of label
-  `(σ, j + 1)` in the same class together with a torus of label `(σ, j % 2)` in twice its class
-  (`TauCeti.configurationCount_insert_eq_insert_insert_of_eq_torusWeight_castSucc`), or with a
-  torus of label `(!σ, j % 2)` when the first torus has label `(σ, j + 1)` and is replaced by one
-  of label `(σ, j)` (`TauCeti.configurationCount_insert_eq_insert_insert_of_eq_torusWeight_succ`).
-  When the double cover of a torus has area larger than `ω A`, its index may change with no other
-  torus appearing (`TauCeti.configurationCount_insert_eq_insert_of_area_lt_two_mul`).
+* *Ordinary birth and death.* Two incompatible candidates $`c` and $`d` of the same class, with the
+  same compatibility with the other candidates and opposite weights $`w(d, k) = -w(c, k)`, have
+  vanishing local counts ({forward}`TauCeti.configurationCount_pair_eq_zero`). Adding them does not
+  change the count ({forward}`TauCeti.configurationCount_insert_insert_of_weight_eq_neg`).
+* *Tori on a ray.* For candidates of positive area $`\omega` with finitely many of area at most
+  $`\omega A`, the local counts of a finite pairwise compatible cluster of tori on the ray of a
+  class $`A_0` are the coefficients of its ray series $`\prod f_{\sigma c, i c}(t^{m c})`
+  ({name}`TauCeti.rayTorusWeightSeries`). Two such clusters whose ray series agree up to area
+  $`\omega A` give the same count in class $`A`
+  ({forward}`TauCeti.configurationCount_union_eq_union_of_coeff_rayTorusWeightSeries_eq`). In
+  particular, adding two compatible tori of the same class and index with opposite determinant signs
+  does not change the count
+  ({forward}`TauCeti.configurationCount_insert_insert_of_eq_torusWeight_not`), and neither does
+  period doubling: a torus of label $`(\sigma, j)` contributes as much as a torus of label
+  $`(\sigma, j + 1)` in the same class together with a torus of label {forward_lean}`(σ, j % 2)` in
+  twice its class
+  ({forward}`TauCeti.configurationCount_insert_eq_insert_insert_of_eq_torusWeight_castSucc`), or
+  with a torus of label {forward_lean}`(!σ, j % 2)` when the first torus has label
+  $`(\sigma, j + 1)` and is replaced by one of label $`(\sigma, j)`
+  ({forward}`TauCeti.configurationCount_insert_eq_insert_insert_of_eq_torusWeight_succ`). When the
+  double cover of a torus has area larger than $`\omega A`, its index may change with no other torus
+  appearing ({forward}`TauCeti.configurationCount_insert_eq_insert_of_area_lt_two_mul`).
 
-The ray-series identities behind the torus statements are
-`TauCeti.torusWeightSeries_mul_not`, `TauCeti.torusWeightSeries_castSucc` and
-`TauCeti.torusWeightSeries_succ`. Unlike the ray-series statements of
-`TauCeti.Geometry.Symplectic.JHolomorphic.TorusWeight`, the invariance here holds for the count
-over a set of candidates whose members need not be pairwise compatible and need not lie on one
-ray.
+The ray-series identities behind the torus statements are {name}`TauCeti.torusWeightSeries_mul_not`,
+{name}`TauCeti.torusWeightSeries_castSucc` and {name}`TauCeti.torusWeightSeries_succ`. Unlike the
+ray-series statements of {module}`TauCeti.Geometry.Symplectic.JHolomorphic.TorusWeight`, the
+invariance here holds for the count over a set of candidates whose members need not be pairwise
+compatible and need not lie on one ray.
 
 The candidates, their classes, weights and compatibility, and the description of a bifurcation
 as the replacement of one cluster by another, are inputs here; constructing the one-dimensional
@@ -69,28 +74,30 @@ bifurcation models of a generic path of almost complex structures is separate.
 
 ## Main results
 
-* `TauCeti.configurationCount_union`: the cluster expansion of the count.
-* `TauCeti.configurationCount_union_eq_union`: replacing a cluster by one with the same local
-  counts.
-* `TauCeti.configurationCount_insert_insert_of_weight_eq_neg`: ordinary birth and death.
-* `TauCeti.configurationCount_union_eq_union_of_coeff_rayTorusWeightSeries_eq`: replacing a
+* {forward}`TauCeti.configurationCount_union`: the cluster expansion of the count.
+* {forward}`TauCeti.configurationCount_union_eq_union`: replacing a cluster by one with the same
+  local counts.
+* {forward}`TauCeti.configurationCount_insert_insert_of_weight_eq_neg`: ordinary birth and death.
+* {forward}`TauCeti.configurationCount_union_eq_union_of_coeff_rayTorusWeightSeries_eq`: replacing a
   cluster of tori by one with the same ray series up to the area cutoff.
-* `TauCeti.configurationCount_insert_insert_of_eq_torusWeight_not`: birth and death of tori.
-* `TauCeti.configurationCount_insert_eq_insert_insert_of_torusWeightSeries_eq`: replacing a torus
-  by a torus in the same class and one in twice the class, when their local series factor that
+* {forward}`TauCeti.configurationCount_insert_insert_of_eq_torusWeight_not`: birth and death of
+  tori.
+* {forward}`TauCeti.configurationCount_insert_eq_insert_insert_of_torusWeightSeries_eq`: replacing a
+  torus by a torus in the same class and one in twice the class, when their local series factor that
   of the first.
-* `TauCeti.configurationCount_insert_eq_insert_insert_of_eq_torusWeight_castSucc`,
-  `TauCeti.configurationCount_insert_eq_insert_insert_of_eq_torusWeight_succ`: period doubling.
-* `TauCeti.configurationCount_insert_eq_insert_of_area_lt_two_mul`: changing the index of a torus
-  whose double cover lies beyond the area cutoff.
-* `TauCeti.configurationCount_insert_eq_insert_of_eq_torusWeight`: replacing a torus by one of the
-  same class, label and compatibility.
+* {forward}`TauCeti.configurationCount_insert_eq_insert_insert_of_eq_torusWeight_castSucc`,
+  {forward}`TauCeti.configurationCount_insert_eq_insert_insert_of_eq_torusWeight_succ`: period
+  doubling.
+* {forward}`TauCeti.configurationCount_insert_eq_insert_of_area_lt_two_mul`: changing the index of a
+  torus whose double cover lies beyond the area cutoff.
+* {forward}`TauCeti.configurationCount_insert_eq_insert_of_eq_torusWeight`: replacing a torus by one
+  of the same class, label and compatibility.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* D. McDuff, *Lectures on Gromov invariants for symplectic 4-manifolds*, arXiv:dg-ga/9606005.
+* D. McDuff, _Lectures on Gromov invariants for symplectic 4-manifolds_, arXiv:dg-ga/9606005.
 -/
 
 public section
@@ -105,8 +112,8 @@ section Cluster
 
 variable [AddCommGroup H] {r : ι → ι → Prop} {cls : ι → H} {K K' s U : Set ι} {A B : H}
 
-/-- A configuration of `K ∪ s` meeting the cluster `K` splits into a configuration of `K` and a
-configuration of the candidates `U` compatible with `K`. -/
+/-- A configuration of $`K \cup s` meeting the cluster {lean}`K` splits into a configuration of
+{lean}`K` and a configuration of the candidates {lean}`U` compatible with {lean}`K`. -/
 private theorem filter_mem_compatibleConfigurations [DecidablePred (· ∈ K)]
     (hU : ∀ k ∈ K, ∀ d ∈ s, r k d ∧ r d k ↔ d ∈ U) {l : ι →₀ ℕ}
     (hl : l ∈ compatibleConfigurations r cls (K ∪ s) A) (hlK : l.filter (· ∈ K) ≠ 0) :
@@ -129,7 +136,8 @@ private theorem filter_mem_compatibleConfigurations [DecidablePred (· ∈ K)]
       hl.2.1 hd.1 hk.1 fun h ↦ hd.2 (h ▸ hk.2)⟩
   · rw [eq_sub_iff_add_eq', ← map_add, Finsupp.filter_add_filter_not, hl.2.2]
 
-/-- The configurations of `K ∪ s` avoiding the cluster `K` are the configurations of `s`. -/
+/-- The configurations of $`K \cup s` avoiding the cluster {lean}`K` are the configurations of
+{lean}`s`. -/
 private theorem mem_compatibleConfigurations_union_and_filter_eq_zero_iff
     [DecidablePred (· ∈ K)] (hKs : Disjoint K s) {l : ι →₀ ℕ} :
     l ∈ compatibleConfigurations r cls (K ∪ s) A ∧ l.filter (· ∈ K) = 0 ↔
@@ -140,9 +148,9 @@ private theorem mem_compatibleConfigurations_union_and_filter_eq_zero_iff
     ⟨⟨hl.1.trans Set.subset_union_right, hl.2⟩, fun c hcK ↦
       Finsupp.notMem_support_iff.1 fun hc ↦ Set.disjoint_left.1 hKs hcK (hl.1 hc)⟩⟩
 
-/-- If the configurations of `T` in class `A` are finite in number, then the part in `K` of such a
-configuration, when nonempty, has nonzero class: a nonempty part of class zero could be added to
-the configuration any number of times. -/
+/-- If the configurations of {lean}`T` in class {lean}`A` are finite in number, then the part in
+{lean}`K` of such a configuration, when nonempty, has nonzero class: a nonempty part of class zero
+could be added to the configuration any number of times. -/
 private theorem linearCombination_filter_ne_zero_of_finite [DecidablePred (· ∈ K)] {T : Set ι}
     (hfin : (compatibleConfigurations r cls T A).Finite) {l : ι →₀ ℕ}
     (hl : l ∈ compatibleConfigurations r cls T A) (hlK : l.filter (· ∈ K) ≠ 0) :
@@ -165,9 +173,9 @@ private theorem linearCombination_filter_ne_zero_of_finite [DecidablePred (· �
     exact ⟨(hsupp j).trans hl.1, hl.2.1.mono (hsupp j), by
       rw [map_add, map_nsmul, h, smul_zero, add_zero, hl.2.2]⟩
 
-/-- If the configurations of `K ∪ s` in class `A` are finite in number, then so are those of the
-cluster `K` in every class `B` for which the candidates `U` compatible with `K` have a
-configuration in class `A - B`. -/
+/-- If the configurations of $`K \cup s` in class {lean}`A` are finite in number, then so are those
+of the cluster {lean}`K` in every class {lean}`B` for which the candidates {lean}`U` compatible with
+{lean}`K` have a configuration in class $`A - B`. -/
 theorem finite_compatibleConfigurations_of_union (hKs : Disjoint K s) (hUs : U ⊆ s)
     (hU : ∀ k ∈ K, ∀ d ∈ s, r k d ∧ r d k ↔ d ∈ U)
     (hfin : (compatibleConfigurations r cls (K ∪ s) A).Finite)
@@ -178,9 +186,10 @@ theorem finite_compatibleConfigurations_of_union (hKs : Disjoint K s) (hUs : U �
   exact (hfin.preimage (add_left_injective n).injOn).subset fun m hm ↦
     (add_mem_compatibleConfigurations_union hKs hUs hU hm hn).1
 
-/-- If every member `k` of a cluster, given by a predicate `p`, has the same compatibility with the
-candidates of `s` as `c`, then a candidate of `s` is compatible with a member of the cluster exactly
-when it lies in the set of candidates of `s` compatible with `c`. -/
+/-- If every member {lean}`k` of a cluster, given by a predicate {lean}`p`, has the same
+compatibility with the candidates of {lean}`s` as {lean}`c`, then a candidate of {lean}`s` is
+compatible with a member of the cluster exactly when it lies in the set of candidates of {lean}`s`
+compatible with {lean}`c`. -/
 private theorem compatible_iff_mem_sep {p : ι → Prop} {c : ι}
     (hcomp : ∀ k, p k → ∀ e ∈ s, r k e ∧ r e k ↔ r c e ∧ r e c) :
     ∀ k, p k → ∀ e ∈ s, r k e ∧ r e k ↔ e ∈ {e ∈ s | r c e ∧ r e c} :=
@@ -188,12 +197,12 @@ private theorem compatible_iff_mem_sep {p : ι → Prop} {c : ι}
 
 variable [CommSemiring R] {w : ι → ℕ → R}
 
-/-- **Cluster expansion of the count.** Let `K` be a cluster of candidates, disjoint from `s`,
-such that a candidate `d ∈ s` is compatible with a member of `K` exactly when `d ∈ U`. If the
-configurations of `K ∪ s` in class `A` are finite in number, then the count in class `A` over
-`K ∪ s` is the count over `s` plus the contributions of the nonempty configurations of `K`: the
-local count `N_K(B)` in each class `B ≠ 0`, times the count over `U` in the complementary class
-`A - B`. -/
+/-- *Cluster expansion of the count.* Let {lean}`K` be a cluster of candidates, disjoint from
+{lean}`s`, such that a candidate $`d \in s` is compatible with a member of {lean}`K` exactly when
+$`d \in U`. If the configurations of $`K \cup s` in class {lean}`A` are finite in number, then the
+count in class {lean}`A` over $`K \cup s` is the count over {lean}`s` plus the contributions of the
+nonempty configurations of {lean}`K`: the local count $`N_K(B)` in each class $`B \ne 0`, times the
+count over {lean}`U` in the complementary class $`A - B`. -/
 theorem configurationCount_union (hKs : Disjoint K s) (hUs : U ⊆ s)
     (hU : ∀ k ∈ K, ∀ d ∈ s, r k d ∧ r d k ↔ d ∈ U)
     (hfin : (compatibleConfigurations r cls (K ∪ s) A).Finite) :
@@ -275,13 +284,14 @@ theorem configurationCount_union (hKs : Disjoint K s) (hUs : U ⊆ s)
       · rw [Finset.mem_filter] at hl
         exact hlB ▸ (hsplit hl.1 hl.2).1
 
-/-- **Replacing a cluster.** Let `K` and `K'` be two clusters of candidates, disjoint from `s`,
-with the same compatibility with `s`: a candidate `d ∈ s` is compatible with a member of `K`, or
-of `K'`, exactly when `d ∈ U`. Suppose that the configurations of `K ∪ s` and of `K' ∪ s` in
-class `A` are finite in number. If `K` and `K'` have the same local counts `N_K(B) = N_K'(B)` in
-every class `B ≠ 0` for which `U` has a configuration in class `A - B`, then replacing `K` by `K'`
-does not change the count in class `A`. When the candidates of `U` have nonnegative area `ω`, only
-the classes `B` with `ω B ≤ ω A` matter. -/
+/-- *Replacing a cluster.* Let {lean}`K` and {lean}`K'` be two clusters of candidates, disjoint from
+{lean}`s`, with the same compatibility with {lean}`s`: a candidate $`d \in s` is compatible with a
+member of {lean}`K`, or of {lean}`K'`, exactly when $`d \in U`. Suppose that the configurations of
+$`K \cup s` and of $`K' \cup s` in class {lean}`A` are finite in number. If {lean}`K` and {lean}`K'`
+have the same local counts $`N_K(B) = N_K'(B)` in every class $`B \ne 0` for which {lean}`U` has a
+configuration in class $`A - B`, then replacing {lean}`K` by {lean}`K'` does not change the count in
+class {lean}`A`. When the candidates of {lean}`U` have nonnegative area $`\omega`, only the classes
+$`B` with $`\omega B \le \omega A` matter. -/
 theorem configurationCount_union_eq_union (hKs : Disjoint K s) (hK's : Disjoint K' s)
     (hUs : U ⊆ s) (hU : ∀ k ∈ K, ∀ d ∈ s, r k d ∧ r d k ↔ d ∈ U)
     (hU' : ∀ k ∈ K', ∀ d ∈ s, r k d ∧ r d k ↔ d ∈ U)
@@ -306,9 +316,9 @@ section BirthDeath
 variable [AddCommGroup H] [CommRing R] {r : ι → ι → Prop} {cls : ι → H} {w : ι → ℕ → R}
   {s : Set ι} {A B : H} {c d : ι}
 
-/-- **Local count of a birth or death pair.** Two distinct incompatible candidates of the same
-class with opposite weights `w d k = -w c k` have vanishing local count in every nonzero class `B`
-in which they have finitely many configurations. -/
+/-- *Local count of a birth or death pair.* Two distinct incompatible candidates of the same class
+with opposite weights $`w(d, k) = -w(c, k)` have vanishing local count in every nonzero class
+{lean}`B` in which they have finitely many configurations. -/
 theorem configurationCount_pair_eq_zero (hcd : c ≠ d) (hr : ¬(r c d ∧ r d c))
     (hcls : cls d = cls c) (hw : ∀ k ≠ 0, w d k = -w c k)
     (hfin : (compatibleConfigurations r cls {c, d} B).Finite) (hB : B ≠ 0) :
@@ -363,11 +373,12 @@ theorem configurationCount_pair_eq_zero (hcd : c ≠ d) (hr : ¬(r c d ∧ r d c
   · obtain ⟨e, -, k, -, rfl, -⟩ := hsingle l ((Set.Finite.mem_toFinset _).1 hl)
     rw [Finsupp.equivMapDomain_single, Finsupp.equivMapDomain_single, Equiv.swap_apply_self]
 
-/-- **Ordinary birth and death.** Let `c` and `d` be two incompatible candidates outside `s` of
-the same class, with the same compatibility with the candidates of `s` and opposite weights
-`w d k = -w c k` for `k ≠ 0`. If the configurations of `s ∪ {c, d}` in class `A` are finite in
-number, then adding `c` and `d` to `s` does not change the count in class `A`. Two distinct
-embedded curves in the same class of positive square intersect, so they are incompatible. -/
+/-- *Ordinary birth and death.* Let {lean}`c` and {lean}`d` be two incompatible candidates outside
+{lean}`s` of the same class, with the same compatibility with the candidates of {lean}`s` and
+opposite weights $`w(d, k) = -w(c, k)` for $`k \ne 0`. If the configurations of {lean}`s ∪ {c, d}`
+in class {lean}`A` are finite in number, then adding {lean}`c` and {lean}`d` to {lean}`s` does not
+change the count in class {lean}`A`. Two distinct embedded curves in the same class of positive
+square intersect, so they are incompatible. -/
 theorem configurationCount_insert_insert_of_weight_eq_neg (hcd : c ≠ d) (hc : c ∉ s)
     (hd : d ∉ s) (hr : ¬(r c d ∧ r d c)) (hcls : cls d = cls c)
     (hcomp : ∀ e ∈ s, r d e ∧ r e d ↔ r c e ∧ r e c) (hw : ∀ k ≠ 0, w d k = -w c k)
@@ -401,13 +412,14 @@ section Ray
 variable [AddCommGroup H] {r : ι → ι → Prop} {cls : ι → H} {w : ι → ℕ → ℤ}
   {s U : Set ι} {A A₀ : H} {ω : H →+ ℝ} {m : ι → ℕ+} {σ : ι → Bool} {i : ι → Fin 4}
 
-/-- **Replacing a cluster of tori.** Let `K` and `K'` be finite families of pairwise compatible
-tori, disjoint from `s`, on the ray of a class `A₀`, the torus `c` having class `m c • A₀` and
-the four-twist weights `w c = w_(σ c, i c)`. Suppose that a candidate `d ∈ s` is compatible with
-a torus of `K`, or of `K'`, exactly when `d ∈ U`. If the candidates have positive area `ω`, with
-finitely many of area at most `ω A`, and the ray series `∏ f_(σ c, i c)(t ^ m c)` of `K` and `K'`
-have the same coefficients up to area `ω A`, then replacing `K` by `K'` does not change the count
-in class `A`. -/
+/-- *Replacing a cluster of tori.* Let {lean}`K` and {lean}`K'` be finite families of pairwise
+compatible tori, disjoint from {lean}`s`, on the ray of a class {lean}`A₀`, the torus $`c` having
+class $`m c \cdot A_0` and the four-twist weights $`w c = w_{\sigma c, i c}`. Suppose that a
+candidate $`d \in s` is compatible with a torus of {lean}`K`, or of {lean}`K'`, exactly when
+$`d \in U`. If the candidates have positive area {lean}`ω`, with finitely many of area at most
+{lean}`ω A`, and the ray series $`\prod f_{\sigma c, i c}(t^{m c})` of {lean}`K` and {lean}`K'` have
+the same coefficients up to area {lean}`ω A`, then replacing {lean}`K` by {lean}`K'` does not change
+the count in class {lean}`A`. -/
 theorem configurationCount_union_eq_union_of_coeff_rayTorusWeightSeries_eq {K K' : Finset ι}
     (hKs : Disjoint (K : Set ι) s) (hK's : Disjoint (K' : Set ι) s) (hUs : U ⊆ s)
     (hU : ∀ k ∈ K, ∀ d ∈ s, r k d ∧ r d k ↔ d ∈ U) (hU' : ∀ k ∈ K', ∀ d ∈ s, r k d ∧ r d k ↔ d ∈ U)
@@ -457,11 +469,11 @@ theorem configurationCount_union_eq_union_of_coeff_rayTorusWeightSeries_eq {K K'
       exact (hB ⟨_, hl.2.2.symm.trans (linearCombination_eq_nsmul_of_support_subset hT hl.1)⟩).elim
     rw [h₀ fun c hc ↦ hcls c (Or.inl hc), h₀ fun c hc ↦ hcls c (Or.inr hc)]
 
-/-- **Birth and death of tori.** Let `c` and `d` be two compatible tori outside `s` of the same
-class, with the same compatibility with the candidates of `s`, with the same index and opposite
-determinant signs: `w c = w_(σ, j)` and `w d = w_(!σ, j)`. If the candidates have positive area
-`ω`, with finitely many of area at most `ω A`, then adding `c` and `d` to `s` does not change the
-count in class `A`. -/
+/-- *Birth and death of tori.* Let {lean}`c` and {lean}`d` be two compatible tori outside {lean}`s`
+of the same class, with the same compatibility with the candidates of {lean}`s`, with the same index
+and opposite determinant signs: $`w c = w_{\sigma, j}` and $`w d = w_{!\sigma, j}`. If the
+candidates have positive area {lean}`ω`, with finitely many of area at most {lean}`ω A`, then adding
+{lean}`c` and {lean}`d` to {lean}`s` does not change the count in class {lean}`A`. -/
 theorem configurationCount_insert_insert_of_eq_torusWeight_not {c d : ι} (hc : c ∉ s)
     (hd : d ∉ s) (hr : r c d ∧ r d c) (hcls : cls d = cls c)
     (hcomp : ∀ e ∈ s, r d e ∧ r e d ↔ r c e ∧ r e c) {σ₀ : Bool} {j : Fin 4}
@@ -503,12 +515,14 @@ theorem configurationCount_insert_insert_of_eq_torusWeight_not {c d : ι} (hc : 
   · rw [rayTorusWeightSeries_insert_insert (c := c) (d := d) (s := ∅) (by simp)
       (Finset.notMem_empty d) rfl (by simp [Ne.symm hcd]) rfl]
 
-/-- **Replacing a torus by a pair.** Let `c` be a torus outside `s` of label `(σc, ic)`, and let
-`c'` and `d` be compatible tori outside `s`, of labels `(σc', ic')` and `(σd, id)`, `c'` of the
-class of `c` and `d` of twice that class, all three with the same compatibility with the
-candidates of `s`. If the candidates have positive area `ω`, with finitely many of area at most
-`ω A`, and the local series satisfy `f_(σc, ic)(t) = f_(σc', ic')(t) f_(σd, id)(t ^ 2)`, then
-replacing `c` by `c'` and `d` does not change the count in class `A`. -/
+/-- *Replacing a torus by a pair.* Let {lean}`c` be a torus outside {lean}`s` of label
+{lean}`(σc, ic)`, and let {lean}`c'` and {lean}`d` be compatible tori outside {lean}`s`, of labels
+{lean}`(σc', ic')` and {lean}`(σd, id)`, {lean}`c'` of the class of {lean}`c` and {lean}`d` of twice
+that class, all three with the same compatibility with the candidates of {lean}`s`. If the
+candidates have positive area {lean}`ω`, with finitely many of area at most {lean}`ω A`, and the
+local series satisfy $`f_{\sigma_c, i_c}(t) = f_{\sigma_{c'}, i_{c'}}(t) \, f_{\sigma_d, i_d}(t^2)`,
+then replacing {lean}`c` by {lean}`c'` and {lean}`d` does not change the count in class {lean}`A`.
+-/
 theorem configurationCount_insert_eq_insert_insert_of_torusWeightSeries_eq {c c' d : ι}
     (hc : c ∉ s) (hc' : c' ∉ s) (hd : d ∉ s) (hr : r c' d ∧ r d c') (hcls' : cls c' = cls c)
     (hclsd : cls d = 2 • cls c) (hcomp' : ∀ e ∈ s, r c' e ∧ r e c' ↔ r c e ∧ r e c)
@@ -585,11 +599,13 @@ theorem configurationCount_insert_eq_insert_insert_of_torusWeightSeries_eq {c c'
       Finset.prod_pair hc'd]
     simp [hm, hσ, hi, hcd, hc'd, Ne.symm hcc', Ne.symm hcd, Ne.symm hc'd, hseries]
 
-/-- **Period doubling.** Let `c` be a torus outside `s` of label `(σ, j)`, `j ∈ {0, 1, 2}`, and let
-`c'` and `d` be compatible tori outside `s`: `c'` of the class of `c` and label `(σ, j + 1)`, and
-`d` of twice that class and label `(σ, j % 2)`, all three with the same compatibility with the
-candidates of `s`. If the candidates have positive area `ω`, with finitely many of area at most
-`ω A`, then replacing `c` by `c'` and `d` does not change the count in class `A`. -/
+/-- *Period doubling.* Let {lean}`c` be a torus outside {lean}`s` of label $`(\sigma, j)`,
+$`j \in \{0, 1, 2\}`, and let {lean}`c'` and {lean}`d` be compatible tori outside {lean}`s`:
+{lean}`c'` of the class of {lean}`c` and label $`(\sigma, j + 1)`, and {lean}`d` of twice that class
+and label {forward_lean}`(σ, j % 2)`, all three with the same compatibility with the candidates of
+{lean}`s`. If the candidates have positive area {lean}`ω`, with finitely many of area at most
+{lean}`ω A`, then replacing {lean}`c` by {lean}`c'` and {lean}`d` does not change the count in class
+{lean}`A`. -/
 theorem configurationCount_insert_eq_insert_insert_of_eq_torusWeight_castSucc {c c' d : ι}
     (hc : c ∉ s) (hc' : c' ∉ s) (hd : d ∉ s) (hr : r c' d ∧ r d c') (hcls' : cls c' = cls c)
     (hclsd : cls d = 2 • cls c) (hcomp' : ∀ e ∈ s, r c' e ∧ r e c' ↔ r c e ∧ r e c)
@@ -603,12 +619,13 @@ theorem configurationCount_insert_eq_insert_insert_of_eq_torusWeight_castSucc {c
   configurationCount_insert_eq_insert_insert_of_torusWeightSeries_eq hc hc' hd hr hcls' hclsd
     hcomp' hcompd hwc hwc' hwd hpos hfin (torusWeightSeries_castSucc σ₀ j)
 
-/-- **Period doubling**, in the other direction. Let `c` be a torus outside `s` of label
-`(σ, j + 1)`, `j ∈ {0, 1, 2}`, and let `c'` and `d` be compatible tori outside `s`: `c'` of the
-class of `c` and label `(σ, j)`, and `d` of twice that class and label `(!σ, j % 2)`, all three
-with the same compatibility with the candidates of `s`. If the candidates have positive area `ω`,
-with finitely many of area at most `ω A`, then replacing `c` by `c'` and `d` does not change the
-count in class `A`. -/
+/-- *Period doubling*, in the other direction. Let {lean}`c` be a torus outside {lean}`s` of label
+$`(\sigma, j + 1)`, $`j \in \{0, 1, 2\}`, and let {lean}`c'` and {lean}`d` be compatible tori
+outside {lean}`s`: {lean}`c'` of the class of {lean}`c` and label $`(\sigma, j)`, and {lean}`d` of
+twice that class and label {forward_lean}`(!σ, j % 2)`, all three with the same compatibility with
+the candidates of {lean}`s`. If the candidates have positive area {lean}`ω`, with finitely many of
+area at most {lean}`ω A`, then replacing {lean}`c` by {lean}`c'` and {lean}`d` does not change the
+count in class {lean}`A`. -/
 theorem configurationCount_insert_eq_insert_insert_of_eq_torusWeight_succ {c c' d : ι}
     (hc : c ∉ s) (hc' : c' ∉ s) (hd : d ∉ s) (hr : r c' d ∧ r d c') (hcls' : cls c' = cls c)
     (hclsd : cls d = 2 • cls c) (hcomp' : ∀ e ∈ s, r c' e ∧ r e c' ↔ r c e ∧ r e c)
@@ -622,12 +639,13 @@ theorem configurationCount_insert_eq_insert_insert_of_eq_torusWeight_succ {c c' 
   configurationCount_insert_eq_insert_insert_of_torusWeightSeries_eq hc hc' hd hr hcls' hclsd
     hcomp' hcompd hwc hwc' hwd hpos hfin (torusWeightSeries_succ σ₀ j)
 
-/-- **Changing the index of a torus below its double cover.** Let `c` and `c'` be tori outside
-`s` of the same class and the same determinant sign `σ`, with any indices `j` and `j'`, and with
-the same compatibility with the candidates of `s`. If the candidates have positive area `ω`, with
-finitely many of area at most `ω A`, and `ω A` is less than the area of the double cover of `c`,
-then replacing `c` by `c'` does not change the count in class `A`: only the weights
-`w_(σ, j)(1) = w_(σ, j')(1) = ±1` of the tori taken once contribute. -/
+/-- *Changing the index of a torus below its double cover.* Let {lean}`c` and {lean}`c'` be tori
+outside {lean}`s` of the same class and the same determinant sign $`\sigma`, with any indices
+{lean}`j` and {lean}`j'`, and with the same compatibility with the candidates of {lean}`s`. If the
+candidates have positive area {lean}`ω`, with finitely many of area at most {lean}`ω A`, and
+{lean}`ω A` is less than the area of the double cover of {lean}`c`, then replacing {lean}`c` by
+{lean}`c'` does not change the count in class {lean}`A`: only the weights
+$`w_{\sigma, j}(1) = w_{\sigma, j'}(1) = \pm1` of the tori taken once contribute. -/
 theorem configurationCount_insert_eq_insert_of_area_lt_two_mul {c c' : ι} (hc : c ∉ s)
     (hc' : c' ∉ s) (hcls' : cls c' = cls c) (hcomp' : ∀ e ∈ s, r c' e ∧ r e c' ↔ r c e ∧ r e c)
     {σ₀ : Bool} {j j' : Fin 4} (hwc : w c = torusWeight σ₀ j) (hwc' : w c' = torusWeight σ₀ j')
@@ -670,10 +688,11 @@ theorem configurationCount_insert_eq_insert_of_area_lt_two_mul {c c' : ι} (hc :
         constantCoeff_torusWeightSeries, constantCoeff_torusWeightSeries]
     · simp
 
-/-- **Replacing a torus by one of the same label.** Let `c` and `c'` be tori outside `s` of the
-same class, the same label `(σ, j)` and the same compatibility with the candidates of `s`. If the
-candidates have positive area `ω`, with finitely many of area at most `ω A`, then replacing `c` by
-`c'` does not change the count in class `A`. -/
+/-- *Replacing a torus by one of the same label.* Let {lean}`c` and {lean}`c'` be tori outside
+{lean}`s` of the same class, the same label $`(\sigma, j)` and the same compatibility with the
+candidates of {lean}`s`. If the candidates have positive area {lean}`ω`, with finitely many of area
+at most {lean}`ω A`, then replacing {lean}`c` by {lean}`c'` does not change the count in class
+{lean}`A`. -/
 theorem configurationCount_insert_eq_insert_of_eq_torusWeight {c c' : ι} (hc : c ∉ s)
     (hc' : c' ∉ s) (hcls' : cls c' = cls c) (hcomp' : ∀ e ∈ s, r c' e ∧ r e c' ↔ r c e ∧ r e c)
     {σ₀ : Bool} {j : Fin 4} (hwc : w c = torusWeight σ₀ j) (hwc' : w c' = torusWeight σ₀ j)

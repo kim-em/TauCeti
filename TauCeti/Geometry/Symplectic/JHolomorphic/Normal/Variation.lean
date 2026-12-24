@@ -9,45 +9,49 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Operator
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
 import TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variations through pseudoholomorphic maps lie in the kernel of the normal operator
 
-Let `f : M → X` be a `C²` embedding, pseudoholomorphic for almost complex structures `j` on `M`
-and `J` on `X`, and let `F t`, `t ∈ ℝ`, be a family of maps `M → X`, jointly `C²` in `(t, y)`,
-with `F 0 = f` and each `F t` pseudoholomorphic at `x`. The variation `∂ₜ F t y` at `t = 0` is a
-vector field along `f`; its class in the normal bundle `N_y = T_{f y} X ⧸ range (df_y)` is the
-normal variation of the family. This file proves that the normal Cauchy–Riemann operator of `f`
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) vanishes at `x` on the normal variation
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_eq_zero_of_variation`). So the
-infinitesimal deformations of `f` through pseudoholomorphic maps, read in the normal bundle, are
-solutions of `D_N ν = 0`: for a family of embedded curves, their normal variations are elements of
-the kernel of the normal operator. The target `J` need not be integrable, and the family need not
-consist of embeddings or of reparametrizations of `f`.
+Let $`f : M \to X` be a $`C^2` embedding, pseudoholomorphic for almost complex structures $`j` on
+$`M` and $`J` on $`X`, and let $`F(t)`, $`t \in \mathbb{R}`, be a family of maps $`M \to X`, jointly
+$`C^2` in $`(t, y)`, with $`F(0) = f` and each $`F(t)` pseudoholomorphic at $`x`. The variation
+$`\partial_t F(t, y)` at $`t = 0` is a vector field along $`f`; its class in the normal bundle
+$`N_y = T_{f(y)} X / \operatorname{range}(df_y)` is the normal variation of the family. This file
+proves that the normal Cauchy–Riemann operator of $`f`
+({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) vanishes at $`x` on the normal
+variation ({forward}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_eq_zero_of_variation`). So
+the infinitesimal deformations of $`f` through pseudoholomorphic maps, read in the normal bundle,
+are solutions of $`D_N \nu = 0`: for a family of embedded curves, their normal variations are
+elements of the kernel of the normal operator. The target $`J` need not be integrable, and the
+family need not consist of embeddings or of reparametrizations of $`f`.
 
-**The proof.** In the charts at `x` and at `f x` the maps of the family read as a jointly `C²`
-family `u t` of maps between normed spaces, and every `u t` solves the Cauchy–Riemann equation
-`du ∘ j_x - J'(u) ∘ du = 0` at the chart centre, the source structure being read at its value
-`j_x` there. Differentiating this identity in `t`, the linearization of the Cauchy–Riemann defect
-at `u 0` vanishes in the direction `ξ = ∂ₜ u` of the family
-(`TauCeti.cauchyRiemannLinearization_eq_zero_of_eventually_cauchyRiemannOperator_eq_zero`). In the
-tangent trivialization at `f x` the field `ξ` lifts the normal variation, and the normal class of
-the linearization does not depend on the lift
-(`TauCeti.SmoothEmbedding.normalClass_cauchyRiemannLinearization_eq_of_lift`), so the normal
+*The proof.* In the charts at $`x` and at $`f(x)` the maps of the family read as a jointly $`C^2`
+family $`u(t)` of maps between normed spaces, and every $`u(t)` solves the Cauchy–Riemann equation
+$`du \circ j_x - J'(u) \circ du = 0` at the chart centre, the source structure being read at its
+value $`j_x` there. Differentiating this identity in $`t`, the linearization of the Cauchy–Riemann
+defect at $`u(0)` vanishes in the direction $`\xi = \partial_t u` of the family
+({name}`TauCeti.cauchyRiemannLinearization_eq_zero_of_eventually_cauchyRiemannOperator_eq_zero`). In
+the tangent trivialization at $`f(x)` the field $`\xi` lifts the normal variation, and the normal
+class of the linearization does not depend on the lift
+({name}`TauCeti.SmoothEmbedding.normalClass_cauchyRiemannLinearization_eq_of_lift`), so the normal
 operator vanishes.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_eq_zero_of_variation`: the normal
+* {forward}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_eq_zero_of_variation`: the normal
   Cauchy–Riemann operator of a pseudoholomorphic embedding vanishes on the normal variation of a
   family of maps pseudoholomorphic at the point.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 3.1 (the linearized operator as the derivative of
   the Cauchy–Riemann section, and the normal bundle of an embedded curve).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893 (the normal operator of an embedded curve and its
   kernel).
 -/
@@ -76,12 +80,12 @@ variable {E V P G H H' M X : Type*}
   {f : SmoothEmbedding I I' n M X} {hn : n ≠ 0}
   {j : SmoothAlmostComplexStructure I M} {J : SmoothAlmostComplexStructure I' X}
 
-/-- **Variations through pseudoholomorphic maps lie in the kernel of the normal operator.** Let
-`f` be a `C²` embedding, pseudoholomorphic near `x`, and let `F t` be maps `M → X` with
-`F 0 = f`, jointly `C²` in `(t, y)` at `(0, x)`, and pseudoholomorphic at `x` for `t` near `0`.
-If a section `ν` of the complex normal bundle, differentiable at `x`, is near `x` the normal class
-of the variation `∂ₜ F t y` at `t = 0`, then the normal Cauchy–Riemann operator of `f` vanishes on
-`ν` at `x`. -/
+/-- *Variations through pseudoholomorphic maps lie in the kernel of the normal operator.* Let
+{lean}`f` be a $`C^2` embedding, pseudoholomorphic near {lean}`x`, and let $`F(t)` be maps
+$`M \to X` with {lean}`F 0 = f`, jointly $`C^2` in $`(t, y)` at $`(0, x)`, and pseudoholomorphic at
+{lean}`x` for $`t` near $`0`. If a section {lean}`ν` of the complex normal bundle, differentiable at
+{lean}`x`, is near {lean}`x` the normal class of the variation $`\partial_t F(t, y)` at $`t = 0`,
+then the normal Cauchy–Riemann operator of {lean}`f` vanishes on {lean}`ν` at {lean}`x`. -/
 theorem normalCauchyRiemannOperator_eq_zero_of_variation (h2 : 2 ≤ n)
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E)
     (hJ : ∀ x, MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)

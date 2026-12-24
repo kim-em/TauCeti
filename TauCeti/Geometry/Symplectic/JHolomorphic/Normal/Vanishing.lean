@@ -12,46 +12,47 @@ public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Surjective
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.EulerClass
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.NormalBundle.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automatic regularity of embedded pseudoholomorphic curves in four-manifolds
 
-Let `f : S → X` be a smooth pseudoholomorphic embedding of a closed connected Riemann surface
-into a manifold of real dimension four with a smooth almost complex structure `J`. Its complex
-normal bundle `N` is then a complex line bundle, and the normal Cauchy–Riemann operator `D_N` of
-`f` (`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) is a smooth real Cauchy–Riemann
-operator on it, realized as `W^{1,p}(S, N) → Lᵖ(S, Λ^{0,1} ⊗ N)`, `1 < p < ∞`. The vanishing
-theorem for line bundles decides from the normal Chern number `c₁(N)[S]` alone, whatever `J`,
-whether `D_N` is onto or injective:
+Let $`f : S \to X` be a smooth pseudoholomorphic embedding of a closed connected Riemann surface
+into a manifold of real dimension four with a smooth almost complex structure $`J`. Its complex
+normal bundle $`N` is then a complex line bundle, and the normal Cauchy–Riemann operator $`D_N` of
+$`f` ({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) is a smooth real Cauchy–Riemann
+operator on it, realized as $`W^{1,p}(S, N) \to L^p(S, \Lambda^{0,1} \otimes N)`, $`1 < p < \infty`.
+The vanishing theorem for line bundles decides from the normal Chern number $`c_1(N)[S]` alone,
+whatever $`J`, whether $`D_N` is onto or injective:
 
-* if `c₁(N)[S] + χ(S) > 0`, the realization is onto, so `f` is regular
-  (`TauCeti.SmoothEmbedding.`
-  `sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_add_eulerChar_pos`).
-  By the adjunction identity `⟨c₁(TX, J), f_*[S]⟩ = χ(S) + c₁(N)[S]`
-  (`TauCeti.SmoothEmbedding.evalFundamentalClass_firstChernClass_eq_eulerChar_add_normal`), this
-  is the condition `⟨c₁(TX, J), f_*[S]⟩ > 0` of automatic regularity
-  (`TauCeti.SmoothEmbedding.`
-  `sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_pos`), met for instance
-  by a line of the complex projective plane, where it is `3`;
-* if `c₁(N)[S] < 0`, every `C¹` section `ν` of `N` with `D_N ν = 0` vanishes
-  (`TauCeti.SmoothEmbedding.`
-  `eq_zero_of_normalCauchyRiemannOperator_eq_zero_of_evalFundamentalClass_neg`);
-* an embedded sphere with `c₁(N)[S] = -1`, such as an exceptional sphere, satisfies both, so its
+* if $`c_1(N)[S] + \chi(S) > 0`, the realization is onto, so $`f` is regular (
+  {forward (full := TauCeti.SmoothEmbedding.sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_add_eulerChar_pos)}`sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_add_eulerChar_pos`).
+  By the adjunction identity $`\langle c_1(TX, J), f_*[S] \rangle = \chi(S) + c_1(N)[S]`
+  ({name}`TauCeti.SmoothEmbedding.evalFundamentalClass_firstChernClass_eq_eulerChar_add_normal`),
+  this is the condition $`\langle c_1(TX, J), f_*[S] \rangle > 0` of automatic regularity (
+  {forward (full := TauCeti.SmoothEmbedding.sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_pos)}`sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_pos`),
+  met for instance by a line of the complex projective plane, where it is $`3`;
+* if $`c_1(N)[S] < 0`, every $`C^1` section $`\nu` of $`N` with $`D_N \nu = 0` vanishes (
+  {forward (full := TauCeti.SmoothEmbedding.eq_zero_of_normalCauchyRiemannOperator_eq_zero_of_evalFundamentalClass_neg)}`eq_zero_of_normalCauchyRiemannOperator_eq_zero_of_evalFundamentalClass_neg`);
+* an embedded sphere with $`c_1(N)[S] = -1`, such as an exceptional sphere, satisfies both, so its
   normal operator is an isomorphism and the curve is rigid. Embedded spheres of every degree
-  `c₁(N)[S] ≥ -1`, constrained to pass through `c₁(N)[S] + 1` points, are treated in
-  `TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Sphere`.
+  $`c_1(N)[S] \ge -1`, constrained to pass through $`c_1(N)[S] + 1` points, are treated in
+  {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Sphere`.
 
 The normal Chern number is written, as in
-`TauCeti.EmbeddedPseudoholomorphicCurve.normalChernNumber`, as the first Chern class of
-`(N, J_N)` evaluated on the fundamental class of `S` for its complex orientation.
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.EmbeddedCurve.Genus")}`TauCeti.EmbeddedPseudoholomorphicCurve.normalChernNumber`,
+as the first Chern class of $`(N, J_N)` evaluated on the fundamental class of $`S` for its complex
+orientation.
 
 ## References
 
 * H. Hofer, V. Lizan, J.-C. Sikorav, *On genericity for holomorphic curves in four-dimensional
   almost-complex manifolds*, J. Geom. Anal. 7 (1997), 149–159.
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Theorem C.1.10 (iii) and Lemma 3.3.3.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
 -/
 
@@ -86,10 +87,11 @@ local notation "hNs" => (f.contMDiffVectorBundle_normalComplexStructure hn J ℂ
 variable [RiemannianBundle (fun y : X ↦ TangentSpace I' y)]
   [IsContMDiffRiemannianBundle I' ∞ V (fun y : X ↦ TangentSpace I' y)]
 
-/-- **Automatic regularity of embedded curves.** For a pseudoholomorphic embedding `f` of a closed
-connected Riemann surface `S` with complex normal line bundle `N`, if `c₁(N)[S] + χ(S) > 0`, the
-realization `W^{1,p}(S, N) → Lᵖ(S, Λ^{0,1} ⊗ N)`, `1 < p < ∞`, of the normal Cauchy–Riemann
-operator of `f`, on any finite bundle atlas of `N`, is onto. -/
+/-- *Automatic regularity of embedded curves.* For a pseudoholomorphic embedding {lean}`f` of a
+closed connected Riemann surface {lean}`S` with complex normal line bundle $`N`, if
+$`c_1(N)[S] + \chi(S) > 0`, the realization $`W^{1,p}(S, N) \to L^p(S, \Lambda^{0,1} \otimes N)`,
+$`1 < p < \infty`, of the normal Cauchy–Riemann operator of {lean}`f`, on any finite bundle atlas of
+$`N`, is onto. -/
 theorem sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_add_eulerChar_pos
     (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f)
     (A : letI := f.normalSpaceFiberBundle hn hdim
@@ -120,14 +122,15 @@ theorem sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_
   exact IsRealCauchyRiemannOperator.sobolevL_surjective_of_evalFundamentalClass_add_eulerChar_pos
     A _ _ hp hp_top hpos
 
-/-- **Automatic regularity of embedded curves, in terms of the class.** For a pseudoholomorphic
-embedding `f` of a closed connected Riemann surface `S` into a Hausdorff σ-compact almost complex
-four-manifold `X`, if `⟨c₁(TX, J), f_*[S]⟩ > 0`, the realization
-`W^{1,p}(S, N) → Lᵖ(S, Λ^{0,1} ⊗ N)`, `1 < p < ∞`, of the normal Cauchy–Riemann operator of `f`, on
-any finite bundle atlas of its normal bundle `N`, is onto. By the adjunction identity
-`⟨c₁(TX, J), f_*[S]⟩ = χ(S) + c₁(N)[S]` this is the condition `c₁(N)[S] + χ(S) > 0` of
-`TauCeti.SmoothEmbedding.`
-`sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_add_eulerChar_pos`. -/
+/-- *Automatic regularity of embedded curves, in terms of the class.* For a pseudoholomorphic
+embedding {lean}`f` of a closed connected Riemann surface {lean}`S` into a Hausdorff σ-compact
+almost complex four-manifold {lean}`X`, if $`\langle c_1(TX, J), f_*[S] \rangle > 0`, the
+realization $`W^{1,p}(S, N) \to L^p(S, \Lambda^{0,1} \otimes N)`, $`1 < p < \infty`, of the normal
+Cauchy–Riemann operator of {lean}`f`, on any finite bundle atlas of its normal bundle $`N`, is onto.
+By the adjunction identity $`\langle c_1(TX, J), f_*[S] \rangle = \chi(S) + c_1(N)[S]` this is the
+condition $`c_1(N)[S] + \chi(S) > 0` of
+{name}`sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_add_eulerChar_pos`.
+-/
 theorem sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_pos [T2Space X]
     [SigmaCompactSpace X] (G' : Type) [NormedAddCommGroup G'] [NormedSpace ℂ G']
     [FiniteDimensional ℂ G'] [Fact (finrank ℝ V = 2 * finrank ℂ G')]
@@ -156,10 +159,10 @@ theorem sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_
   exact sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_add_eulerChar_pos
     f J hn hdim hJ hf A hp hp_top (by rw [add_comm]; exact h ▸ hpos)
 
-/-- **The normal operator has no kernel in negative degree.** For a pseudoholomorphic embedding `f`
-of a closed connected Riemann surface `S` with complex normal line bundle `N`, if `c₁(N)[S] < 0`,
-every `C¹` section `ν` of `N` with `D_N ν = 0` vanishes: a nonzero one would have finitely many
-zeros, of positive orders adding up to `c₁(N)[S]`. -/
+/-- *The normal operator has no kernel in negative degree.* For a pseudoholomorphic embedding
+{lean}`f` of a closed connected Riemann surface {lean}`S` with complex normal line bundle $`N`, if
+$`c_1(N)[S] < 0`, every $`C^1` section {lean}`ν` of $`N` with $`D_N \nu = 0` vanishes: a nonzero one
+would have finitely many zeros, of positive orders adding up to $`c_1(N)[S]`. -/
 theorem eq_zero_of_normalCauchyRiemannOperator_eq_zero_of_evalFundamentalClass_neg
     (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f)
     (hneg : letI := f.normalSpaceFiberBundle hn hdim

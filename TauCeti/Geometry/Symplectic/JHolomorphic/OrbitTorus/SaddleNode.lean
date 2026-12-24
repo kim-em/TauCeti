@@ -11,94 +11,101 @@ public import TauCeti.Dynamics.PeriodicPts.SaddleNode
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Bifurcation.TwistSign
 public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight
 import TauCeti.Topology.Algebra.Module.Determinant.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saddle-node bifurcations of orbit tori
 
-Let `φ` be an area-preserving map of a surface. A periodic orbit `γ` of `φ` with linearized return
-map `P` gives an orbit torus `S¹ × γ` in `S¹ × Y_φ`, with the four-twist signs
-`TauCeti.orbitTorusTwistSign P`: `+` on the two sign characters nontrivial on the circle `S¹`,
-`sgn det (1 - P)` on the trivial character and `sgn det (1 + P)` on the character nontrivial on
-`γ` only. Taubes's count of embedded tori is invariant under the bifurcations of a generic path.
-In a *birth* two tori of the same class appear, whose signs differ only on the trivial character,
-and the count is unchanged
-(`TauCeti.configurationCount_insert_insert_of_eq_torusWeight_update_zero`, which takes these signs
-as hypotheses). This file derives them for orbit tori from the fixed-point index of the plane return
-maps, assuming the finite-dimensional reduction that identifies the tori near the bifurcation with
-those fixed points (not formalized here): the weights of the tori are hypotheses, required to be
-the labels that the return maps prescribe.
+Let $`\varphi` be an area-preserving map of a surface. A periodic orbit $`\gamma` of $`\varphi` with
+linearized return map $`P` gives an orbit torus $`S^1 \times \gamma` in $`S^1 \times Y_{\varphi}`,
+with the four-twist signs {name}`TauCeti.orbitTorusTwistSign` of $`P`: $`+` on the two sign
+characters nontrivial on the circle $`S^1`, $`\operatorname{sgn} \det (1 - P)` on the trivial
+character and $`\operatorname{sgn} \det (1 + P)` on the character nontrivial on $`\gamma` only.
+Taubes's count of embedded tori is invariant under the bifurcations of a generic path. In a _birth_
+two tori of the same class appear, whose signs differ only on the trivial character, and the count
+is unchanged ({name}`TauCeti.configurationCount_insert_insert_of_eq_torusWeight_update_zero`, which
+takes these signs as hypotheses). This file derives them for orbit tori from the fixed-point index
+of the plane return maps, assuming the finite-dimensional reduction that identifies the tori near
+the bifurcation with those fixed points (not formalized here): the weights of the tori are
+hypotheses, required to be the labels that the return maps prescribe.
 
-Along a homotopy `φ_τ` of plane maps undergoing a saddle-node bifurcation
-(`ContinuousMap.Homotopy.IsSaddleNode`), `φ₀` has no fixed point near the bifurcation, while `φ₁`
-has two, `p` and `q`, with return maps `P` and `Q`. The fixed-point index gives
-`sgn det (1 - Q) = -sgn det (1 - P)` (`TauCeti.Dynamics.PeriodicPts.SaddleNode`). Therefore
+Along a homotopy $`\varphi_{\tau}` of plane maps undergoing a saddle-node bifurcation
+({name}`ContinuousMap.Homotopy.IsSaddleNode`), $`\varphi_0` has no fixed point near the bifurcation,
+while $`\varphi_1` has two, $`p` and $`q`, with return maps $`P` and $`Q`. The fixed-point index
+gives $`\operatorname{sgn} \det (1 - Q) = -\operatorname{sgn} \det (1 - P)`
+({module}`TauCeti.Dynamics.PeriodicPts.SaddleNode`). Therefore
 
-* if `det (1 + P)` and `det (1 + Q)` have the same sign, the signs of the torus of `q` are those
-  of the torus of `p` with the untwisted sign reversed
-  (`TauCeti.orbitTorusTwistSign_eq_update_zero_neg`), and adding both tori leaves the count
-  unchanged, for any two return maps with `det (1 - P) · det (1 - Q) < 0`
-  (`TauCeti.configurationCount_insert_insert_of_det_one_sub_mul_neg`, and through points
-  `TauCeti.pointConfigurationCount_insert_insert_of_det_one_sub_mul_neg`).
+* if $`\det (1 + P)` and $`\det (1 + Q)` have the same sign, the signs of the torus of $`q` are
+  those of the torus of $`p` with the untwisted sign reversed
+  ({forward}`TauCeti.orbitTorusTwistSign_eq_update_zero_neg`), and adding both tori leaves the count
+  unchanged, for any two return maps with $`\det (1 - P) \cdot \det (1 - Q) < 0`
+  ({forward}`TauCeti.configurationCount_insert_insert_of_det_one_sub_mul_neg`, and through points
+  {forward}`TauCeti.pointConfigurationCount_insert_insert_of_det_one_sub_mul_neg`).
 
-The index of `φ_τ` does not give this condition, but the index of the second iterates `φ_τ²`
-does, which counts the double covers of the tori. If the second iterates undergo a saddle-node
-bifurcation creating the same two points, as happens for instance when no point of `U` has least
-period two along the homotopy (`ContinuousMap.Homotopy.IsSaddleNode.comp_self`), and `p` and `q`
-are nondegenerate fixed points of `φ₁²`, then `det (1 + P)` and `det (1 + Q)` have the same sign
-(`ContinuousMap.Homotopy.IsSaddleNode.sign_det_one_add_eq`). When both signs are positive, both
-tori have twist index `0`.
+The index of $`\varphi_{\tau}` does not give this condition, but the index of the second iterates
+$`\varphi_{\tau}^2` does, which counts the double covers of the tori. If the second iterates undergo
+a saddle-node bifurcation creating the same two points, as happens for instance when no point of
+$`U` has least period two along the homotopy
+({name}`ContinuousMap.Homotopy.IsSaddleNode.comp_self`), and $`p` and $`q` are nondegenerate fixed
+points of $`\varphi_1^2`, then $`\det (1 + P)` and $`\det (1 + Q)` have the same sign
+({name}`ContinuousMap.Homotopy.IsSaddleNode.sign_det_one_add_eq`). When both signs are positive,
+both tori have twist index $`0`.
 
-Together, the weighted count is unchanged when the tori of `p` and `q` are added, both with the
+Together, the weighted count is unchanged when the tori of $`p` and $`q` are added, both with the
 labels that their return maps prescribe, as soon as the second iterates undergo a saddle-node
-bifurcation creating the same points, of which `p` and `q` are nondegenerate fixed points (for
-instance when no orbit of period two passes through `U`)
-(`TauCeti.configurationCount_insert_insert_of_isSaddleNode`, and through points
-`TauCeti.pointConfigurationCount_insert_insert_of_isSaddleNode`). For instance an elliptic fixed
-point, of local series `1 / (1 - t)`, is born together with a positive hyperbolic one, of series
-`1 - t`, and their product is `1`. Read backwards, the same statement covers a pair of fixed
-points dying together.
+bifurcation creating the same points, of which $`p` and $`q` are nondegenerate fixed points (for
+instance when no orbit of period two passes through $`U`)
+({forward}`TauCeti.configurationCount_insert_insert_of_isSaddleNode`, and through points
+{forward}`TauCeti.pointConfigurationCount_insert_insert_of_isSaddleNode`). For instance an elliptic
+fixed point, of local series $`1 / (1 - t)`, is born together with a positive hyperbolic one, of
+series $`1 - t`, and their product is $`1`. Read backwards, the same statement covers a pair of
+fixed points dying together.
 
-**Folds.** The same conclusion holds without the index of the second iterates for a generic
-`C²` family `φ τ`, at a *fold* `(τ₀, x)` of its fixed points: `x` is a fixed point of `φ τ₀`
-whose derivative `P*` has the eigenvalue `1` with a one-dimensional eigenspace, spanned by `v`,
-and with `ψ` vanishing on the range of `P* - 1`, the coefficient
-`b = ψ (D²(φ τ₀)_x (v, v)) · ψ (∂_τ φ (τ₀, x))` is nonzero. Then for `τ` near `τ₀` with
-`b (τ - τ₀) < 0`, `φ τ` has exactly two fixed points `p` and `q` near `x`, with
-`det (1 - P) · det (1 - Q) < 0` (`TauCeti.exists_mem_nhds_fixedPoints_inter_eq_pair`), and
-their return maps `P` and `Q` are close to `P*`. If `-1` is not an eigenvalue of `P*`, then
-`det (1 + P)` and `det (1 + Q)` have the sign of `det (1 + P*)`
-(`TauCeti.exists_mem_nhds_fixedPoints_inter_eq_pair_of_det_one_add_ne_zero`). This holds for
-area-preserving maps, for which `det (1 + P*) = 4`
-(`Matrix.eventually_det_one_add_pos_of_det_one_sub_eq_zero`). So the count is unchanged when the
-tori of `p` and `q` are added
-(`TauCeti.exists_mem_nhds_eventually_configurationCount_insert_insert_of_fold`, and through points
-`TauCeti.exists_mem_nhds_eventually_pointConfigurationCount_insert_insert_of_fold`).
+*Folds.* The same conclusion holds without the index of the second iterates for a generic $`C^2`
+family $`\varphi \tau`, at a _fold_ $`(\tau_0, x)` of its fixed points: $`x` is a fixed point of
+$`\varphi \tau_0` whose derivative $`P^*` has the eigenvalue $`1` with a one-dimensional eigenspace,
+spanned by $`v`, and with $`\psi` vanishing on the range of $`P^* - 1`, the coefficient
+$`b = \psi(D^2(\varphi \tau_0)_x(v, v)) \cdot \psi(\partial_\tau \varphi(\tau_0, x))` is nonzero.
+Then for $`\tau` near $`\tau_0` with $`b (\tau - \tau_0) < 0`, $`\varphi \tau` has exactly two fixed
+points $`p` and $`q` near $`x`, with $`\det (1 - P) \cdot \det (1 - Q) < 0`
+({name}`TauCeti.exists_mem_nhds_fixedPoints_inter_eq_pair`), and their return maps $`P` and $`Q` are
+close to $`P^*`. If $`-1` is not an eigenvalue of $`P^*`, then $`\det (1 + P)` and $`\det (1 + Q)`
+have the sign of $`\det (1 + P^*)`
+({name}`TauCeti.exists_mem_nhds_fixedPoints_inter_eq_pair_of_det_one_add_ne_zero`). This holds for
+area-preserving maps, for which $`\det (1 + P^*) = 4`
+({name (scope := "TauCeti.Topology.Instances.Matrix")}`Matrix.eventually_det_one_add_pos_of_det_one_sub_eq_zero`).
+So the count is unchanged when the tori of $`p` and $`q` are added
+({forward}`TauCeti.exists_mem_nhds_eventually_configurationCount_insert_insert_of_fold`, and through
+points {forward}`TauCeti.exists_mem_nhds_eventually_pointConfigurationCount_insert_insert_of_fold`).
 
-As in `TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight`, the labels here are those that
-the signs of `det (1 ∓ P)` prescribe; that these are the determinant signs of the twisted normal
-operators of the orbit tori is a separate comparison.
+As in {module}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight`, the labels here are
+those that the signs of $`\det (1 \mp P)` prescribe; that these are the determinant signs of the
+twisted normal operators of the orbit tori is a separate comparison.
 
 ## Main results
 
-* `TauCeti.orbitTorusTwistSign_eq_update_zero_neg`: the signs of an orbit torus whose untwisted
-  sign is opposite to that of another, with the same twisted signs.
-* `TauCeti.configurationCount_insert_insert_of_det_one_sub_mul_neg`: invariance of the count
-  under the addition of two orbit tori whose return maps have opposite signs of `det (1 - ·)` and
-  the same sign of `det (1 + ·)`.
-* `TauCeti.pointConfigurationCount_insert_insert_of_det_one_sub_mul_neg`: the same through points.
-* `TauCeti.configurationCount_insert_insert_of_isSaddleNode`: invariance of the count under the
-  birth of a pair of orbit tori at a saddle-node bifurcation.
-* `TauCeti.pointConfigurationCount_insert_insert_of_isSaddleNode`: the same through points.
-* `TauCeti.exists_mem_nhds_eventually_configurationCount_insert_insert_of_fold`: invariance of the
-  count under the birth of a pair of orbit tori at a fold of the return maps.
-* `TauCeti.exists_mem_nhds_eventually_pointConfigurationCount_insert_insert_of_fold`: the same
-  through points.
+* {forward}`TauCeti.orbitTorusTwistSign_eq_update_zero_neg`: the signs of an orbit torus whose
+  untwisted sign is opposite to that of another, with the same twisted signs.
+* {forward}`TauCeti.configurationCount_insert_insert_of_det_one_sub_mul_neg`: invariance of the
+  count under the addition of two orbit tori whose return maps have opposite signs of
+  $`\det (1 - \cdot)` and the same sign of $`\det (1 + \cdot)`.
+* {forward}`TauCeti.pointConfigurationCount_insert_insert_of_det_one_sub_mul_neg`: the same through
+  points.
+* {forward}`TauCeti.configurationCount_insert_insert_of_isSaddleNode`: invariance of the count under
+  the birth of a pair of orbit tori at a saddle-node bifurcation.
+* {forward}`TauCeti.pointConfigurationCount_insert_insert_of_isSaddleNode`: the same through points.
+* {forward}`TauCeti.exists_mem_nhds_eventually_configurationCount_insert_insert_of_fold`: invariance
+  of the count under the birth of a pair of orbit tori at a fold of the return maps.
+* {forward}`TauCeti.exists_mem_nhds_eventually_pointConfigurationCount_insert_insert_of_fold`: the
+  same through points.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127--158.
 -/
 
@@ -112,9 +119,10 @@ section Signs
 
 variable {R : Type*} [CommRing R] [LinearOrder R] {P Q : Matrix (Fin 2) (Fin 2) R}
 
-/-- **The signs of an orbit torus of the opposite untwisted sign.** If
-`sgn det (1 - Q) = -sgn det (1 - P)` and `sgn det (1 + Q) = sgn det (1 + P)`, then the signs that
-`Q` prescribes are those of `P` with the untwisted sign reversed. -/
+/-- *The signs of an orbit torus of the opposite untwisted sign.* If
+$`\operatorname{sgn} \det (1 - Q) = -\operatorname{sgn} \det (1 - P)` and
+$`\operatorname{sgn} \det (1 + Q) = \operatorname{sgn} \det (1 + P)`, then the signs that {lean}`Q`
+prescribes are those of {lean}`P` with the untwisted sign reversed. -/
 theorem orbitTorusTwistSign_eq_update_zero_neg [DecidableEq (ℤ × ℤ →+ ZMod 2)]
     (h₁ : SignType.sign (1 - Q).det = -SignType.sign (1 - P).det)
     (h₂ : SignType.sign (1 + Q).det = SignType.sign (1 + P).det) :
@@ -131,9 +139,10 @@ end Signs
 variable {ι G Pt : Type*} [AddCommGroup G] {r : ι → ι → Prop} {cls : ι → G}
   {pts : ι → Finset Pt} {w : ι → ℕ → ℤ} {s : Set ι} {A : G} {ω : G →+ ℝ}
 
-/-- The signs of the orbit tori of two return maps `P` and `Q` with
-`det (1 - P) · det (1 - Q) < 0` and `det (1 + P)`, `det (1 + Q)` of the same sign: the untwisted
-sign of `P` is nonzero, and the signs of `Q` are those of `P` with the untwisted sign reversed. -/
+/-- The signs of the orbit tori of two return maps {lean}`P` and {lean}`Q` with
+$`\det (1 - P) \cdot \det (1 - Q) < 0` and $`\det (1 + P)`, $`\det (1 + Q)` of the same sign: the
+untwisted sign of {lean}`P` is nonzero, and the signs of {lean}`Q` are those of {lean}`P` with the
+untwisted sign reversed. -/
 private theorem orbitTorusTwistSign_toMatrix'_eq_update_zero_neg
     [DecidableEq (ℤ × ℤ →+ ZMod 2)] {P Q : (Fin 2 → ℝ) →L[ℝ] Fin 2 → ℝ}
     (h₁ : (1 - P).det * (1 - Q).det < 0)
@@ -151,13 +160,13 @@ private theorem orbitTorusTwistSign_toMatrix'_eq_update_zero_neg
     ContinuousLinearMap.det_one_add_eq_det_one_add_toMatrix'] at h₁ h h₂
   exact ⟨by simpa using left_ne_zero_of_mul h₁.ne, orbitTorusTwistSign_eq_update_zero_neg h h₂⟩
 
-/-- **Two orbit tori of opposite untwisted signs leave the count unchanged.** Let `P` and `Q` be
-return maps of the plane with `det (1 - P) · det (1 - Q) < 0` and with `det (1 + P)` and
-`det (1 + Q)` of the same sign. Let `c` and `d` be tori outside `s`, weighted by the labels that
-`P` and `Q` prescribe, of the same class, compatible with each other and with the same
-compatibility with the candidates of `s`. If the candidates have positive area `ω`, with finitely
-many of area at most `ω A`, then adding `c` and `d` to `s` does not change the count in class
-`A`. -/
+/-- *Two orbit tori of opposite untwisted signs leave the count unchanged.* Let {lean}`P` and
+{lean}`Q` be return maps of the plane with $`\det (1 - P) \cdot \det (1 - Q) < 0` and with
+$`\det (1 + P)` and $`\det (1 + Q)` of the same sign. Let {lean}`c` and {lean}`d` be tori outside
+{lean}`s`, weighted by the labels that {lean}`P` and {lean}`Q` prescribe, of the same class,
+compatible with each other and with the same compatibility with the candidates of {lean}`s`. If the
+candidates have positive area {lean}`ω`, with finitely many of area at most {lean}`ω A`, then adding
+{lean}`c` and {lean}`d` to {lean}`s` does not change the count in class {lean}`A`. -/
 theorem configurationCount_insert_insert_of_det_one_sub_mul_neg
     {P Q : (Fin 2 → ℝ) →L[ℝ] Fin 2 → ℝ} (h₁ : (1 - P).det * (1 - Q).det < 0)
     (h₂ : SignType.sign (1 + Q).det = SignType.sign (1 + P).det)
@@ -179,10 +188,10 @@ theorem configurationCount_insert_insert_of_det_one_sub_mul_neg
   exact configurationCount_insert_insert_of_eq_torusWeight_update_zero (by simp) hc hd hr hcls
     hcomp h₀ hwc (by rw [hwd, hupd]) hpos hfin
 
-/-- **Two orbit tori of opposite untwisted signs leave the count through the points unchanged.**
-With the hypotheses of `TauCeti.configurationCount_insert_insert_of_det_one_sub_mul_neg`, for tori
-`c` and `d` through the same points, adding `c` and `d` to `s` does not change the count through
-the points in class `A`. -/
+/-- *Two orbit tori of opposite untwisted signs leave the count through the points unchanged.* With
+the hypotheses of {name}`TauCeti.configurationCount_insert_insert_of_det_one_sub_mul_neg`, for tori
+{lean}`c` and {lean}`d` through the same points, adding {lean}`c` and {lean}`d` to {lean}`s` does
+not change the count through the points in class {lean}`A`. -/
 theorem pointConfigurationCount_insert_insert_of_det_one_sub_mul_neg
     {P Q : (Fin 2 → ℝ) →L[ℝ] Fin 2 → ℝ} (h₁ : (1 - P).det * (1 - Q).det < 0)
     (h₂ : SignType.sign (1 + Q).det = SignType.sign (1 + P).det)
@@ -205,17 +214,18 @@ theorem pointConfigurationCount_insert_insert_of_det_one_sub_mul_neg
   exact pointConfigurationCount_insert_insert_of_eq_torusWeight_update_zero (by simp) hc hd hr
     hcls hpts hcomp h₀ hwc (by rw [hwd, hupd]) hpos hfin
 
-/-- **The birth of a pair of orbit tori leaves the count unchanged.** Let `φ_τ` be a homotopy of
-maps of the plane undergoing a saddle-node bifurcation on `U`
-(`ContinuousMap.Homotopy.IsSaddleNode`), creating the fixed points `p` and `q` of `φ₁`, with
-derivatives `P` and `Q`, and suppose that the second iterates `φ_τ²` undergo a saddle-node
-bifurcation on `U` creating the same points (as happens for instance when no orbit of period two
-passes through `U`, by `ContinuousMap.Homotopy.IsSaddleNode.comp_self`), and that `p` and `q` are
-nondegenerate fixed points of `φ₁²`. Let `c` and `d` be tori outside `s`, weighted by the labels
-that the return maps `P` and `Q` prescribe, of the same class, compatible with each other and with
-the same compatibility with the candidates of `s`. If the candidates have positive area `ω`, with
-finitely many of area at most `ω A`, then adding `c` and `d` to `s` does not change the count in
-class `A`. -/
+/-- *The birth of a pair of orbit tori leaves the count unchanged.* Let $`\varphi_{\tau}` be a
+homotopy of maps of the plane undergoing a saddle-node bifurcation on {lean}`U`
+({name}`ContinuousMap.Homotopy.IsSaddleNode`), creating the fixed points {lean}`p` and {lean}`q` of
+{lean}`φ₁`, with derivatives {lean}`P` and {lean}`Q`, and suppose that the second iterates
+$`\varphi_{\tau}^2` undergo a saddle-node bifurcation on {lean}`U` creating the same points (as
+happens for instance when no orbit of period two passes through {lean}`U`, by
+{name}`ContinuousMap.Homotopy.IsSaddleNode.comp_self`), and that {lean}`p` and {lean}`q` are
+nondegenerate fixed points of $`\varphi_1^2`. Let {lean}`c` and {lean}`d` be tori outside {lean}`s`,
+weighted by the labels that the return maps {lean}`P` and {lean}`Q` prescribe, of the same class,
+compatible with each other and with the same compatibility with the candidates of {lean}`s`. If the
+candidates have positive area {lean}`ω`, with finitely many of area at most {lean}`ω A`, then adding
+{lean}`c` and {lean}`d` to {lean}`s` does not change the count in class {lean}`A`. -/
 theorem configurationCount_insert_insert_of_isSaddleNode
     {φ₀ φ₁ : C(Fin 2 → ℝ, Fin 2 → ℝ)} {Φ : φ₀.Homotopy φ₁} {U : Opens (Fin 2 → ℝ)}
     {p q : Fin 2 → ℝ} (hΦ : Φ.IsSaddleNode U p q) (hΦ₂ : (Φ.comp Φ).IsSaddleNode U p q)
@@ -245,10 +255,10 @@ theorem configurationCount_insert_insert_of_isSaddleNode
   -- Opposite nonzero signs give a negative product.
   rw [sign_mul, h, mul_neg, ← sign_mul, sign_pos (mul_self_pos.2 hP')]
 
-/-- **The birth of a pair of orbit tori leaves the count through the points unchanged.** With the
-hypotheses of `TauCeti.configurationCount_insert_insert_of_isSaddleNode`, for tori `c` and `d`
-through the same points, adding `c` and `d` to `s` does not change the count through the points
-in class `A`. -/
+/-- *The birth of a pair of orbit tori leaves the count through the points unchanged.* With the
+hypotheses of {name}`TauCeti.configurationCount_insert_insert_of_isSaddleNode`, for tori {lean}`c`
+and {lean}`d` through the same points, adding {lean}`c` and {lean}`d` to {lean}`s` does not change
+the count through the points in class {lean}`A`. -/
 theorem pointConfigurationCount_insert_insert_of_isSaddleNode
     {φ₀ φ₁ : C(Fin 2 → ℝ, Fin 2 → ℝ)} {Φ : φ₀.Homotopy φ₁} {U : Opens (Fin 2 → ℝ)}
     {p q : Fin 2 → ℝ} (hΦ : Φ.IsSaddleNode U p q) (hΦ₂ : (Φ.comp Φ).IsSaddleNode U p q)
@@ -283,19 +293,22 @@ section Fold
 
 variable {φ : ℝ → (Fin 2 → ℝ) → Fin 2 → ℝ} {τ₀ : ℝ} {x : Fin 2 → ℝ}
 
-/-- **A fold of the return maps leaves the count unchanged.** Let `φ τ` be a family of maps of the
-plane, jointly `C²` at `(τ₀, x)`, whose fixed points fold at `(τ₀, x)`: `x` is a fixed point of
-`φ τ₀`, the kernel of `D(φ τ₀)_x - 1` is the line through `v`, `ψ` vanishes on the range of
-`D(φ τ₀)_x - 1`, and `b = ψ (D²(φ τ₀)_x (v, v)) · ψ (∂_τ φ (τ₀, x)) ≠ 0`. Suppose that `-1` is not
-an eigenvalue of `D(φ τ₀)_x`, as holds for area-preserving maps, where `det (1 + D(φ τ₀)_x) = 4`
-(`Matrix.eventually_det_one_add_pos_of_det_one_sub_eq_zero`). Then `x` has a neighbourhood `U`,
-inside any prescribed neighbourhood `V` of `x`, such that for `τ` near `τ₀` with
-`b (τ - τ₀) < 0`, `φ τ` has exactly two fixed points `p` and `q` in `U`, and the following holds.
-Let `c` and `d` be tori outside `s`, weighted by the labels that the return maps `D(φ τ)_p` and
-`D(φ τ)_q` prescribe, of the same class, compatible with each other and with the same
-compatibility with the candidates of `s`. If the candidates have positive area `ω`, with finitely
-many of area at most `ω A`, then adding `c` and `d` to `s` does not change the count in class
-`A`. -/
+/-- *A fold of the return maps leaves the count unchanged.* Let $`\varphi \tau` be a family of maps
+of the plane, jointly $`C^2` at $`(\tau_0, x)`, whose fixed points fold at $`(\tau_0, x)`: {lean}`x`
+is a fixed point of {lean}`φ τ₀`, the kernel of $`D(\varphi \tau_0)_x - 1` is the line through
+{lean}`v`, {lean}`ψ` vanishes on the range of $`D(\varphi \tau_0)_x - 1`, and
+$`b = \psi(D^2(\varphi \tau_0)_x(v, v)) \cdot \psi(\partial_\tau \varphi(\tau_0, x)) \ne 0`. Suppose
+that $`-1` is not an eigenvalue of $`D(\varphi \tau_0)_x`, as holds for area-preserving maps, where
+$`\det (1 + D(\varphi \tau_0)_x) = 4`
+({name (scope := "TauCeti.Topology.Instances.Matrix")}`Matrix.eventually_det_one_add_pos_of_det_one_sub_eq_zero`).
+Then {lean}`x` has a neighbourhood $`U`, inside any prescribed neighbourhood {lean}`V` of {lean}`x`,
+such that for $`\tau` near {lean}`τ₀` with $`b (\tau - \tau_0) < 0`, $`\varphi \tau` has exactly two
+fixed points $`p` and $`q` in $`U`, and the following holds. Let $`c` and $`d` be tori outside
+{lean}`s`, weighted by the labels that the return maps $`D(\varphi \tau)_p` and $`D(\varphi \tau)_q`
+prescribe, of the same class, compatible with each other and with the same compatibility with the
+candidates of {lean}`s`. If the candidates have positive area {lean}`ω`, with finitely many of area
+at most {lean}`ω A`, then adding $`c` and $`d` to {lean}`s` does not change the count in class
+{lean}`A`. -/
 theorem exists_mem_nhds_eventually_configurationCount_insert_insert_of_fold
     (hφ : ContDiffAt ℝ 2 (Function.uncurry φ) (τ₀, x)) (hx : Function.IsFixedPt (φ τ₀) x)
     {v : Fin 2 → ℝ}
@@ -329,10 +342,10 @@ theorem exists_mem_nhds_eventually_configurationCount_insert_insert_of_fold
     configurationCount_insert_insert_of_det_one_sub_mul_neg hdet' (hq.trans hp.symm) hc hd hr hcls
       hcomp hwc hwd hpos hfin⟩
 
-/-- **A fold of the return maps leaves the count through the points unchanged.** With the
-hypotheses of `TauCeti.exists_mem_nhds_eventually_configurationCount_insert_insert_of_fold`, for
-tori `c` and `d` through the same points, adding `c` and `d` to `s` does not change the count
-through the points in class `A`. -/
+/-- *A fold of the return maps leaves the count through the points unchanged.* With the hypotheses
+of {name}`TauCeti.exists_mem_nhds_eventually_configurationCount_insert_insert_of_fold`, for tori
+$`c` and $`d` through the same points, adding $`c` and $`d` to {lean}`s` does not change the count
+through the points in class {lean}`A`. -/
 theorem exists_mem_nhds_eventually_pointConfigurationCount_insert_insert_of_fold
     (hφ : ContDiffAt ℝ 2 (Function.uncurry φ) (τ₀, x)) (hx : Function.IsFixedPt (φ τ₀) x)
     {v : Fin 2 → ℝ}

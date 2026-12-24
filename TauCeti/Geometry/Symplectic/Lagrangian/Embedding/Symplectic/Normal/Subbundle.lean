@@ -11,91 +11,101 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Symplectic.Normal
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Frame
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic normal bundle as a subbundle of the ambient tangent bundle
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional manifold `N`, and let `f : M → N` be a
-smooth embedding with symplectic tangent images, so that `f` parametrizes a symplectic
-submanifold. At `x : M` the **symplectic normal space**
-(`TauCeti.SmoothEmbedding.symplecticNormalSpace`) is the symplectic complement
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional manifold $`N`, and let
+$`f : M \to N` be a smooth embedding with symplectic tangent images, so that $`f` parametrizes a
+symplectic submanifold. At $`x : M` the *symplectic normal space*
+({name}`TauCeti.SmoothEmbedding.symplecticNormalSpace`) is the symplectic complement
 
-`(T_x M)^σ = {w ∈ T_(f x) N | σ(df_x u, w) = 0 for all u ∈ T_x M}`
+$`(T_x M)^{\sigma} = \{w \in T_{f(x)} N \mid \sigma(df_x u, w) = 0 \text{ for all } u \in T_x M\}`
 
-of the tangent space. It is a symplectic subspace, complementary to `df_x(T_x M)`, of dimension
-`dim N - dim M`. This file makes these spaces a smooth vector bundle `TM^σ` over `M`, a subbundle
-of the pulled-back tangent bundle `f *ᵖ TN`, carrying the restriction of `σ` as its fibre form.
+of the tangent space. It is a symplectic subspace, complementary to $`df_x(T_x M)`, of dimension
+$`\dim N - \dim M`. This file makes these spaces a smooth vector bundle $`TM^{\sigma}` over $`M`, a
+subbundle of the pulled-back tangent bundle $`f^{*}TN`, carrying the restriction of $`\sigma` as its
+fibre form.
 
-The projection of `T_(f x) N` onto `(T_x M)^σ` along the tangent space
-(`TauCeti.SmoothEmbedding.symplecticNormalProjection`) sends `v` to the symplectic representative
-of its normal class. With the tangential part (`TauCeti.SmoothEmbedding.symplecticTangentialPart`)
-it splits `T_(f x) N` as `T_x M × (T_x M)^σ`
-(`TauCeti.SmoothEmbedding.isInvertible_symplecticTangentialPart_prod_symplecticNormalProjection`).
-For a `C^n` embedding with `m + 1 ≤ n` and `m + 1 ≤ ∞` (so `m` is finite or
-`∞`, not analytic) it is a `C^m` self-map of `f *ᵖ TN`, since the symplectic representatives are
-(`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalRepresentative_normalClass`). The symplectic
-normal spaces are its ranges, of constant rank, so they have `C^m` local frames by
-`TauCeti.hasLocalContMDiffSubbundleFrames_of_contMDiff_totalSpace_range`, and with the subspace
-topology of `f *ᵖ TN` they form a `C^m` vector bundle
-(`TauCeti.SmoothEmbedding.symplecticNormalFiberBundle`,
-`TauCeti.SmoothEmbedding.symplecticNormalVectorBundle`,
-`TauCeti.SmoothEmbedding.symplecticNormalContMDiffVectorBundle`). As for the orthogonal normal
-bundle of a Riemannian immersion (`TauCeti.orthogonalNormalFiberBundle`), the fibre bundle
-structure is a definition installed with `letI`, since it depends on the regularity hypotheses.
+The projection of $`T_{f x} N` onto $`(T_x M)^{\sigma}` along the tangent space
+({forward}`TauCeti.SmoothEmbedding.symplecticNormalProjection`) sends $`v` to the symplectic
+representative of its normal class. With the tangential part
+({name}`TauCeti.SmoothEmbedding.symplecticTangentialPart`) it splits $`T_{f x} N` as
+$`T_x M \times (T_x M)^{\sigma}`
+({forward}`TauCeti.SmoothEmbedding.isInvertible_symplecticTangentialPart_prod_symplecticNormalProjection`).
+For a $`C^n` embedding with $`m + 1 \le n` and $`m + 1 \le \infty` (so $`m` is finite or $`\infty`,
+not analytic) it is a $`C^m` self-map of $`f^{*}TN`, since the symplectic representatives are
+({name}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalRepresentative_normalClass`). The
+symplectic normal spaces are its ranges, of constant rank, so they have $`C^m` local frames by
+{name}`TauCeti.hasLocalContMDiffSubbundleFrames_of_contMDiff_totalSpace_range`, and with the
+subspace topology of $`f^{*}TN` they form a $`C^m` vector bundle
+({forward}`TauCeti.SmoothEmbedding.symplecticNormalFiberBundle`,
+{forward}`TauCeti.SmoothEmbedding.symplecticNormalVectorBundle`,
+{forward}`TauCeti.SmoothEmbedding.symplecticNormalContMDiffVectorBundle`). As for the orthogonal
+normal bundle of a Riemannian immersion
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Immersion.Normal.Bundle")}`TauCeti.orthogonalNormalFiberBundle`),
+the fibre bundle structure is a definition installed with {tactic}`letI`, since it depends on the
+regularity hypotheses.
 
-The inclusions of `TM^σ` into `f *ᵖ TN` and into `TN` are `C^m`, a map with symplectic normal
-values is `C^k` into `TM^σ` exactly when it is `C^k` into `f *ᵖ TN`, for `k ≤ m`
-(`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalSpace_mk_iff`), and the projection
-`f *ᵖ TN → TM^σ` is `C^m` (`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalProjection`). The
-projections kill exactly the tangent spaces, so the map `w ↦ [w]` is a `C^m` diffeomorphism from
-`TM^σ` onto the intrinsic normal bundle `f*TN / df(TM)` of the embedding, linear on fibres, whose
-inverse takes symplectic representatives
-(`TauCeti.SmoothEmbedding.symplecticNormalBundleDiffeomorph`).
+The inclusions of $`TM^{\sigma}` into $`f^{*}TN` and into $`TN` are $`C^m`, a map with symplectic
+normal values is $`C^k` into $`TM^{\sigma}` exactly when it is $`C^k` into $`f^{*}TN`, for
+$`k \le m` ({forward}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalSpace_mk_iff`), and the
+projection $`f^{*}TN \to TM^{\sigma}` is $`C^m`
+({forward}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalProjection`). The projections kill
+exactly the tangent spaces, so the map $`w \mapsto [w]` is a $`C^m` diffeomorphism from
+$`TM^{\sigma}` onto the intrinsic normal bundle $`f^{*}TN / df(TM)` of the embedding, linear on
+fibres, whose inverse takes symplectic representatives
+({forward}`TauCeti.SmoothEmbedding.symplecticNormalBundleDiffeomorph`).
 
-The fibre form of `TM^σ` is `σ` restricted to the symplectic normal spaces
-(`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat`). It is a `C^m` section of the bundle of
-bilinear forms on `TM^σ` (`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalSpaceFlat`),
-nondegenerate on every fibre (`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat_injective`),
-and the symplectic projection carries it to the normal symplectic form
-`TauCeti.SmoothEmbedding.symplecticNormalFlat` of the intrinsic normal bundle
-(`TauCeti.SmoothEmbedding.symplecticNormalFlat_normalClass_normalClass`). So the comparison
-diffeomorphism is a fibrewise linear symplectic isomorphism from `(TM^σ, σ)` onto the intrinsic
-normal bundle with its normal symplectic form. No compactness of `M`, closedness of `σ` or choice
-of normal frame is used.
+The fibre form of $`TM^{\sigma}` is $`\sigma` restricted to the symplectic normal spaces
+({forward}`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat`). It is a $`C^m` section of the bundle
+of bilinear forms on $`TM^{\sigma}`
+({forward}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalSpaceFlat`), nondegenerate on every
+fibre ({forward}`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat_injective`), and the symplectic
+projection carries it to the normal symplectic form
+{name}`TauCeti.SmoothEmbedding.symplecticNormalFlat` of the intrinsic normal bundle
+({forward}`TauCeti.SmoothEmbedding.symplecticNormalFlat_normalClass_normalClass`). So the comparison
+diffeomorphism is a fibrewise linear symplectic isomorphism from $`(TM^{\sigma}, \sigma)` onto the
+intrinsic normal bundle with its normal symplectic form. No compactness of $`M`, closedness of
+$`\sigma` or choice of normal frame is used.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.symplecticNormalProjection`: the projection onto the symplectic normal
-  space along the tangent space.
-* `TauCeti.SmoothEmbedding.symplecticNormalFiberBundle`: the symplectic normal bundle `TM^σ`, a
-  subbundle of `f *ᵖ TN`.
-* `TauCeti.SmoothEmbedding.symplecticNormalBundleDiffeomorph`: its identification with the
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalProjection`: the projection onto the symplectic
+  normal space along the tangent space.
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalFiberBundle`: the symplectic normal bundle
+  $`TM^{\sigma}`, a subbundle of $`f^{*}TN`.
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalBundleDiffeomorph`: its identification with the
   intrinsic normal bundle.
-* `TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat`: its fibre form.
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat`: its fibre form.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.isInvertible_symplecticTangentialPart_prod_symplecticNormalProjection`:
+* {forward}`TauCeti.SmoothEmbedding.isInvertible_symplecticTangentialPart_prod_symplecticNormalProjection`:
   the tangential part and the symplectic projection split the ambient tangent space.
-* `TauCeti.SmoothEmbedding.hasLocalContMDiffSubbundleFrames_symplecticNormalSpace`: the symplectic
-  normal spaces have `C^m` local frames in `f *ᵖ TN`.
-* `TauCeti.SmoothEmbedding.symplecticNormalContMDiffVectorBundle`: they form a `C^m` vector
-  bundle of rank `dim N - dim M`.
-* `TauCeti.SmoothEmbedding.contMDiff_symplecticNormalSpace_mk_iff`: maps into `TM^σ` are `C^k`
-  exactly when they are `C^k` into `f *ᵖ TN`.
-* `TauCeti.SmoothEmbedding.contMDiff_symplecticNormalProjection`: the symplectic projection is a
-  `C^m` map `f *ᵖ TN → TM^σ`.
-* `TauCeti.SmoothEmbedding.contMDiff_symplecticNormalSpaceFlat`,
-  `TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat_injective`: the fibre form is a smooth
+* {forward}`TauCeti.SmoothEmbedding.hasLocalContMDiffSubbundleFrames_symplecticNormalSpace`: the
+  symplectic normal spaces have $`C^m` local frames in $`f^{*}TN`.
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalContMDiffVectorBundle`: they form a $`C^m`
+  vector bundle of rank $`\dim N - \dim M`.
+* {forward}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalSpace_mk_iff`: maps into
+  $`TM^{\sigma}` are $`C^k` exactly when they are $`C^k` into $`f^{*}TN`.
+* {forward}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalProjection`: the symplectic projection
+  is a $`C^m` map $`f^{*}TN \to TM^{\sigma}`.
+* {forward}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalSpaceFlat`,
+  {forward}`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat_injective`: the fibre form is a smooth
   nondegenerate section.
-* `TauCeti.SmoothEmbedding.exists_contMDiffOn_symplecticNormalSpaceFlat_symm_apply_eq`: near every
-  point, `TM^σ` has a `C^m` local frame in which its fibre form has constant coefficients.
+* {forward}`TauCeti.SmoothEmbedding.exists_contMDiffOn_symplecticNormalSpaceFlat_symm_apply_eq`:
+  near every point, $`TM^{\sigma}` has a $`C^m` local frame in which its fibre form has constant
+  coefficients.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 3.4 (the symplectic normal bundle).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 7.
 -/
 
@@ -122,23 +132,24 @@ variable {E V H G M N : Type*}
 section Pointwise
 
 /-- The symplectic normal space has the codimension of the embedding:
-`dim (T_x M)^σ + dim M = dim N`. -/
+$`\dim (T_x M)^{\sigma} + \dim M = \dim N`. -/
 theorem finrank_symplecticNormalSpace_add_finrank (f : SmoothEmbedding I J n M N)
     (hσ : σ.IsNondegenerate) (x : M) (hn : n ≠ 0) :
     finrank ℝ (f.symplecticNormalSpace hσ x hn) + finrank ℝ E = finrank ℝ V := by
   rw [symplecticNormalSpace_def, IsImmersion.tangentRange_def, add_comm]
   exact hσ.finrank_add_finrank_orthogonal_range_mfderiv (f.isImmersion.mfderiv_injective hn x)
 
-/-- The **symplectic projection** at `x`: the projection of `T_(f x) N` onto the symplectic normal
-space along the tangent space of the symplectic submanifold (`Submodule.projectionOntoL`). It
-sends `v` to the symplectic representative of the normal class of `v`. -/
+/-- The *symplectic projection* at {lean}`x`: the projection of $`T_{f x} N` onto the symplectic
+normal space along the tangent space of the symplectic submanifold
+({name}`Submodule.projectionOntoL`). It sends $`v` to the symplectic representative of the normal
+class of $`v`. -/
 def symplecticNormalProjection (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (x : M) (hn : n ≠ 0) :
     TangentSpace J (f x) →L[ℝ] f.symplecticNormalSpace hσ x hn :=
   (f.symplecticNormalSpace hσ x hn).projectionOntoL (f.isImmersion.tangentRange x hn)
     (f.isTopCompl_tangentRange_symplecticNormalSpace h x hn).symm
 
-/-- The symplectic projection of `v` is the symplectic representative of its normal class. -/
+/-- The symplectic projection of {lean}`v` is the symplectic representative of its normal class. -/
 @[simp]
 theorem coe_symplecticNormalProjection_apply (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (x : M) (hn : n ≠ 0) (v : TangentSpace J (f x)) :
@@ -177,7 +188,7 @@ theorem symplecticNormalProjection_surjective (f : SmoothEmbedding I J n M N)
   Submodule.projectionOntoL_surjective _
 
 /-- An ambient tangent vector is the image of its tangential part plus its symplectic projection:
-`v = df_x u + w` with `u ∈ T_x M` and `w ∈ (T_x M)^σ`. -/
+$`v = df_x u + w` with $`u \in T_x M` and $`w \in (T_x M)^{\sigma}`. -/
 theorem mfderiv_symplecticTangentialPart_add_symplecticNormalProjection [FiniteDimensional ℝ E]
     (f : SmoothEmbedding I J n M N) (h : hσ.HasSymplecticTangentImages I f) (x : M) (hn : n ≠ 0)
     (v : TangentSpace J (f x)) :
@@ -188,7 +199,7 @@ theorem mfderiv_symplecticTangentialPart_add_symplecticNormalProjection [FiniteD
 
 /-- The tangential part and the symplectic projection split the ambient tangent space along a
 symplectic submanifold: together they form an invertible map
-`T_(f x) N → T_x M × (T_x M)^σ`. -/
+$`T_{f x} N \to T_x M \times (T_x M)^{\sigma}`. -/
 theorem isInvertible_symplecticTangentialPart_prod_symplecticNormalProjection
     [FiniteDimensional ℝ E] (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (x : M) (hn : n ≠ 0) :
@@ -212,9 +223,9 @@ section Bundle
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] {m : ℕ∞ω}
 
-/-- **The symplectic projection is smooth.** For a `C^n` symplectic submanifold embedding with
-`m + 1 ≤ n` and `m + 1 ≤ ∞`, the symplectic projection is a `C^m` self-map of the pulled-back
-tangent bundle `f *ᵖ TN`. Both the base point and the ambient vector may vary. -/
+/-- *The symplectic projection is smooth.* For a $`C^n` symplectic submanifold embedding with
+$`m + 1 \le n` and $`m + 1 \le \infty`, the symplectic projection is a $`C^m` self-map of the
+pulled-back tangent bundle $`f^{*}TN`. Both the base point and the ambient vector may vary. -/
 theorem contMDiff_coe_symplecticNormalProjection (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞) :
     ContMDiff (I.prod 𝓘(ℝ, V)) (I.prod 𝓘(ℝ, V)) m
@@ -228,9 +239,9 @@ theorem contMDiff_coe_symplecticNormalProjection (f : SmoothEmbedding I J n M N)
       congrArg (TotalSpace.mk (f q.proj))
         (f.coe_symplecticNormalProjection_apply h q.proj hn q.snd)⟩
 
-/-- **Local frames of the symplectic normal bundle.** For a `C^n` symplectic submanifold embedding
-with `m + 1 ≤ n`, `m + 1 ≤ ∞` and `dim N = dim M + r`, the symplectic normal spaces have `C^m`
-local frames of size `r` in the pulled-back tangent bundle `f *ᵖ TN`. -/
+/-- *Local frames of the symplectic normal bundle.* For a $`C^n` symplectic submanifold embedding
+with $`m + 1 \le n`, $`m + 1 \le \infty` and $`\dim N = \dim M + r`, the symplectic normal spaces
+have $`C^m` local frames of size {lean}`r` in the pulled-back tangent bundle $`f^{*}TN`. -/
 theorem hasLocalContMDiffSubbundleFrames_symplecticNormalSpace {r : ℕ}
     (f : SmoothEmbedding I J n M N) (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0)
     (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞) (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -252,20 +263,21 @@ theorem hasLocalContMDiffSubbundleFrames_symplecticNormalSpace {r : ℕ}
     (E₁ := (f : M → N) *ᵖ (TangentSpace J)) (E₂ := (f : M → N) *ᵖ (TangentSpace J)) _
     (f.contMDiff_coe_symplecticNormalProjection h hn hm hm') hrange hfin
 
-/-- The total space of the symplectic normal spaces of `f` carries the subspace topology
-(`TauCeti.subbundleTopology`) of the pulled-back tangent bundle `f *ᵖ TN`. The model-fibre
-parameter `P` of `Bundle.TotalSpace` plays no role. -/
+/-- The total space of the symplectic normal spaces of {lean}`f` carries the subspace topology
+({name}`TauCeti.subbundleTopology`) of the pulled-back tangent bundle $`f^{*}TN`. The model-fibre
+parameter {lean}`P` of {name}`Bundle.TotalSpace` plays no role. -/
 instance instTopologicalSpaceTotalSpaceSymplecticNormalSpace (P : Type*)
     (f : SmoothEmbedding I J n M N) (hσ : σ.IsNondegenerate) (hn : n ≠ 0) :
     TopologicalSpace (TotalSpace P fun x ↦ f.symplecticNormalSpace hσ x hn) :=
   subbundleTopology V (E := (f : M → N) *ᵖ (TangentSpace J))
     (fun x ↦ f.symplecticNormalSpace hσ x hn)
 
-/-- **The symplectic normal bundle `TM^σ`.** For a `C^n` symplectic submanifold embedding with
-`m + 1 ≤ n`, `m + 1 ≤ ∞` and `dim N = dim M + r`, the symplectic normal spaces form a fibre bundle
-over `M` with model fibre `Fin r → ℝ`, carrying the subspace topology from `f *ᵖ TN`. Install this
-definition locally with `letI`. Its trivializations are those of the `C^m` local frames of the
-symplectic normal spaces, so the structure depends on `m`. -/
+/-- *The symplectic normal bundle $`TM^{\sigma}`.* For a $`C^n` symplectic submanifold embedding
+with $`m + 1 \le n`, $`m + 1 \le \infty` and $`\dim N = \dim M + r`, the symplectic normal spaces
+form a fibre bundle over {lean}`M` with model fibre {lean}`Fin r → ℝ`, carrying the subspace
+topology from $`f^{*}TN`. Install this definition locally with {tactic}`letI`. Its trivializations
+are those of the $`C^m` local frames of the symplectic normal spaces, so the structure depends on
+{lean}`m`. -/
 @[instance_reducible]
 def symplecticNormalFiberBundle {r : ℕ} (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞)
@@ -273,9 +285,9 @@ def symplecticNormalFiberBundle {r : ℕ} (f : SmoothEmbedding I J n M N)
     FiberBundle (Fin r → ℝ) fun x ↦ f.symplecticNormalSpace hσ x hn :=
   (f.hasLocalContMDiffSubbundleFrames_symplecticNormalSpace h hn hm hm' hr).fiberBundle
 
-/-- The fibre bundle structure of `TM^σ` is the one given by its `C^m` local frames
-(`TauCeti.HasLocalContMDiffSubbundleFrames.fiberBundle`); its trivializations are described by
-`TauCeti.HasLocalContMDiffSubbundleFrames.mem_trivializationAtlas_fiberBundle_iff`. -/
+/-- The fibre bundle structure of $`TM^{\sigma}` is the one given by its $`C^m` local frames
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames.fiberBundle`); its trivializations are described by
+{name}`TauCeti.HasLocalContMDiffSubbundleFrames.mem_trivializationAtlas_fiberBundle_iff`. -/
 theorem symplecticNormalFiberBundle_def {r : ℕ} (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞)
     (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -283,8 +295,8 @@ theorem symplecticNormalFiberBundle_def {r : ℕ} (f : SmoothEmbedding I J n M N
       (f.hasLocalContMDiffSubbundleFrames_symplecticNormalSpace h hn hm hm' hr).fiberBundle :=
   (rfl)
 
-/-- **The symplectic normal bundle is a topological vector bundle**, with the fibre bundle
-structure `TauCeti.SmoothEmbedding.symplecticNormalFiberBundle` installed by `letI`. -/
+/-- *The symplectic normal bundle is a topological vector bundle*, with the fibre bundle structure
+{name}`TauCeti.SmoothEmbedding.symplecticNormalFiberBundle` installed by {tactic}`letI`. -/
 theorem symplecticNormalVectorBundle {r : ℕ} (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞)
     (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -292,9 +304,10 @@ theorem symplecticNormalVectorBundle {r : ℕ} (f : SmoothEmbedding I J n M N)
     VectorBundle ℝ (Fin r → ℝ) fun x ↦ f.symplecticNormalSpace hσ x hn :=
   (f.hasLocalContMDiffSubbundleFrames_symplecticNormalSpace h hn hm hm' hr).vectorBundle
 
-/-- **The symplectic normal bundle is a `C^m` vector bundle**, a `C^m` subbundle of `f *ᵖ TN` of
-rank `r = dim N - dim M`, with the structures `TauCeti.SmoothEmbedding.symplecticNormalFiberBundle`
-and `TauCeti.SmoothEmbedding.symplecticNormalVectorBundle` installed by `letI`. -/
+/-- *The symplectic normal bundle is a $`C^m` vector bundle*, a $`C^m` subbundle of $`f^{*}TN` of
+rank $`r = \dim N - \dim M`, with the structures
+{name}`TauCeti.SmoothEmbedding.symplecticNormalFiberBundle` and
+{name}`TauCeti.SmoothEmbedding.symplecticNormalVectorBundle` installed by {tactic}`letI`. -/
 theorem symplecticNormalContMDiffVectorBundle {r : ℕ} (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞)
     (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -308,7 +321,7 @@ theorem symplecticNormalContMDiffVectorBundle {r : ℕ} (f : SmoothEmbedding I J
   exact (f.hasLocalContMDiffSubbundleFrames_symplecticNormalSpace h hn hm hm' hr
     ).contMDiffVectorBundle
 
-/-- The canonical inclusion `TM^σ → f *ᵖ TN` of the symplectic normal bundle is `C^m`. -/
+/-- The canonical inclusion $`TM^{\sigma} \to f^{*}TN` of the symplectic normal bundle is $`C^m`. -/
 theorem contMDiff_symplecticNormalSpace_inclusion {r : ℕ} (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞)
     (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -325,8 +338,8 @@ theorem contMDiff_symplecticNormalSpace_inclusion {r : ℕ} (f : SmoothEmbedding
   exact (f.hasLocalContMDiffSubbundleFrames_symplecticNormalSpace h hn hm hm' hr
     ).contMDiff_totalSpace_inclusion
 
-/-- The map `TM^σ → TN` sending a symplectic normal vector at `x` to the same vector at `f x` is
-`C^m`. -/
+/-- The map $`TM^{\sigma} \to TN` sending a symplectic normal vector at {lean}`x` to the same vector
+at $`f(x)` is $`C^m`. -/
 theorem contMDiff_symplecticNormalSpace_inclusion_tangentBundle {r : ℕ}
     (f : SmoothEmbedding I J n M N) (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0)
     (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞) (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -346,8 +359,9 @@ section UniversalProperty
 variable {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [TopologicalSpace HX]
   {IX : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X] {k : ℕ∞ω}
 
-/-- **Universal property of `TM^σ` in `f *ᵖ TN`.** For `k ≤ m`, a map with symplectic normal
-values is `C^k` at `z₀` into `TM^σ` exactly when it is `C^k` at `z₀` into `f *ᵖ TN`. -/
+/-- *Universal property of $`TM^{\sigma}` in $`f^{*}TN`.* For $`k \le m`, a map with symplectic
+normal values is $`C^k` at {lean}`z₀` into $`TM^{\sigma}` exactly when it is $`C^k` at {lean}`z₀`
+into $`f^{*}TN`. -/
 theorem contMDiffAt_symplecticNormalSpace_mk_iff {r : ℕ} (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞)
     (hr : finrank ℝ V = finrank ℝ E + r) (hk : k ≤ m) {b : X → M}
@@ -371,8 +385,8 @@ theorem contMDiffAt_symplecticNormalSpace_mk_iff {r : ℕ} (f : SmoothEmbedding 
     fun hw ↦ (f.hasLocalContMDiffSubbundleFrames_symplecticNormalSpace h hn hm hm' hr
       ).contMDiffWithinAt_totalSpace_mk hk hw hmem⟩
 
-/-- **Universal property of `TM^σ` in `f *ᵖ TN`.** For `k ≤ m`, a map with symplectic normal
-values is `C^k` into `TM^σ` exactly when it is `C^k` into `f *ᵖ TN`. -/
+/-- *Universal property of $`TM^{\sigma}` in $`f^{*}TN`.* For $`k \le m`, a map with symplectic
+normal values is $`C^k` into $`TM^{\sigma}` exactly when it is $`C^k` into $`f^{*}TN`. -/
 theorem contMDiff_symplecticNormalSpace_mk_iff {r : ℕ} (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞)
     (hr : finrank ℝ V = finrank ℝ E + r) (hk : k ≤ m) {b : X → M}
@@ -389,8 +403,8 @@ theorem contMDiff_symplecticNormalSpace_mk_iff {r : ℕ} (f : SmoothEmbedding I 
 
 end UniversalProperty
 
-/-- **The symplectic projection into `TM^σ` is smooth.** The projection of the pulled-back tangent
-bundle `f *ᵖ TN` onto the symplectic normal bundle along the tangent spaces is `C^m`. -/
+/-- *The symplectic projection into $`TM^{\sigma}` is smooth.* The projection of the pulled-back
+tangent bundle $`f^{*}TN` onto the symplectic normal bundle along the tangent spaces is $`C^m`. -/
 theorem contMDiff_symplecticNormalProjection {r : ℕ} (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞)
     (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -412,12 +426,12 @@ theorem contMDiff_symplecticNormalProjection {r : ℕ} (f : SmoothEmbedding I J 
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- **The symplectic normal bundle is the intrinsic normal bundle.** For a `C^n` symplectic
-submanifold embedding with `m + 1 ≤ n` and `m + 1 ≤ ∞`, the map `w ↦ [w]` from the symplectic
-normal bundle `TM^σ` to the intrinsic normal bundle `f*TN / df(TM)` is a `C^m` diffeomorphism of
-total spaces, over the identity of `M` and linear on fibres. Its inverse takes symplectic
-representatives. The model fibres are `Fin r → ℝ` for `TM^σ` and any `P` of dimension
-`r = dim N - dim M` for the intrinsic bundle. -/
+/-- *The symplectic normal bundle is the intrinsic normal bundle.* For a $`C^n` symplectic
+submanifold embedding with $`m + 1 \le n` and $`m + 1 \le \infty`, the map $`w \mapsto [w]` from the
+symplectic normal bundle $`TM^{\sigma}` to the intrinsic normal bundle $`f^{*}TN / df(TM)` is a
+$`C^m` diffeomorphism of total spaces, over the identity of {lean}`M` and linear on fibres. Its
+inverse takes symplectic representatives. The model fibres are {lean}`Fin r → ℝ` for $`TM^{\sigma}`
+and any {lean}`P` of dimension $`r = \dim N - \dim M` for the intrinsic bundle. -/
 def symplecticNormalBundleDiffeomorph {r : ℕ} (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞)
     (hr : finrank ℝ V = finrank ℝ E + r) (hP : finrank ℝ P = r) :
@@ -494,8 +508,8 @@ end Bundle
 
 section Flat
 
-/-- The fibre form of the symplectic normal bundle at `x`: the restriction of `σ_(f x)` to the
-symplectic normal space, as a continuous bilinear form. -/
+/-- The fibre form of the symplectic normal bundle at {lean}`x`: the restriction of $`\sigma_{f x}`
+to the symplectic normal space, as a continuous bilinear form. -/
 def symplecticNormalSpaceFlat (f : SmoothEmbedding I J n M N) (hσ : σ.IsNondegenerate) (x : M)
     (hn : n ≠ 0) :
     f.symplecticNormalSpace hσ x hn →L[ℝ] f.symplecticNormalSpace hσ x hn →L[ℝ] ℝ :=
@@ -503,7 +517,7 @@ def symplecticNormalSpaceFlat (f : SmoothEmbedding I J n M N) (hσ : σ.IsNondeg
     ((σ.flat (f x)).comp (f.symplecticNormalSpace hσ x hn).subtypeL)
 
 omit [FiniteDimensional ℝ V] in
-/-- The fibre form of the symplectic normal bundle evaluates as `σ`. -/
+/-- The fibre form of the symplectic normal bundle evaluates as {lean}`σ`. -/
 @[simp]
 theorem symplecticNormalSpaceFlat_apply (f : SmoothEmbedding I J n M N) (hσ : σ.IsNondegenerate)
     (x : M) (hn : n ≠ 0) (v w : f.symplecticNormalSpace hσ x hn) :
@@ -518,8 +532,8 @@ theorem symplecticNormalSpaceFlat_swap (f : SmoothEmbedding I J n M N) (hσ : σ
   rw [symplecticNormalSpaceFlat_apply, symplecticNormalSpaceFlat_apply,
     SmoothBundleForm.eval₂_swap]
 
-/-- **The fibre form is nondegenerate.** On the symplectic normal space of a symplectic
-submanifold embedding, the flat map of `σ` is injective: a vector pairing to zero under `σ` with
+/-- *The fibre form is nondegenerate.* On the symplectic normal space of a symplectic submanifold
+embedding, the flat map of {lean}`σ` is injective: a vector pairing to zero under {lean}`σ` with
 every symplectic normal vector is zero. -/
 theorem symplecticNormalSpaceFlat_injective (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (x : M) (hn : n ≠ 0) :
@@ -530,7 +544,7 @@ theorem symplecticNormalSpaceFlat_injective (f : SmoothEmbedding I J n M N)
 
 /-- The normal symplectic form pairs two normal classes as the fibre form of the symplectic normal
 bundle pairs the symplectic projections of their representatives. So the comparison
-diffeomorphism `TauCeti.SmoothEmbedding.symplecticNormalBundleDiffeomorph` is symplectic on
+diffeomorphism {name}`TauCeti.SmoothEmbedding.symplecticNormalBundleDiffeomorph` is symplectic on
 fibres. -/
 theorem symplecticNormalFlat_normalClass_normalClass (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (x : M) (hn : n ≠ 0) (v w : TangentSpace J (f x)) :
@@ -543,9 +557,9 @@ theorem symplecticNormalFlat_normalClass_normalClass (f : SmoothEmbedding I J n 
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] {m : ℕ∞ω}
 
-/-- **The fibre form of the symplectic normal bundle is smooth.** For a `C^n` symplectic
-submanifold embedding with `m + 1 ≤ n` and `m + 1 ≤ ∞`, the restrictions of `σ` to the symplectic
-normal spaces are a `C^m` section of the bundle of bilinear forms on `TM^σ`. -/
+/-- *The fibre form of the symplectic normal bundle is smooth.* For a $`C^n` symplectic submanifold
+embedding with $`m + 1 \le n` and $`m + 1 \le \infty`, the restrictions of {lean}`σ` to the
+symplectic normal spaces are a $`C^m` section of the bundle of bilinear forms on $`TM^{\sigma}`. -/
 theorem contMDiff_symplecticNormalSpaceFlat {r : ℕ} (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞)
     (hr : finrank ℝ V = finrank ℝ E + r) :
@@ -562,12 +576,13 @@ theorem contMDiff_symplecticNormalSpaceFlat {r : ℕ} (f : SmoothEmbedding I J n
   exact σ.contMDiff_precomp_comp_flat_comp (fun x ↦ (f.symplecticNormalSpace hσ x hn).subtypeL)
     (f.contMDiff_symplecticNormalSpace_inclusion_tangentBundle h hn hm hm' hr)
 
-/-- **Local symplectic frames of the symplectic normal bundle.** For a `C^n` embedding of a
-symplectic submanifold with `dim N = dim M + r`, `m + 1 ≤ n` and `m + 1 ≤ ∞`, every point `x₀` has
-an open neighbourhood `U` in the base set of the preferred trivialization `e` of the symplectic
-normal bundle `TM^σ` at `x₀`, and a `C^m` family `P` of invertible operators on `ℝʳ`, equal to the
-identity at `x₀` and with `C^m` inverses, in whose frame `u ↦ e.symm y (P y u)` the restriction of
-`σ` to the fibres of `TM^σ` has the constant coefficients it has at `x₀` in `e`. -/
+/-- *Local symplectic frames of the symplectic normal bundle.* For a $`C^n` embedding of a
+symplectic submanifold with $`\dim N = \dim M + r`, $`m + 1 \le n` and $`m + 1 \le \infty`, every
+point {lean}`x₀` has an open neighbourhood $`U` in the base set of the preferred trivialization $`e`
+of the symplectic normal bundle $`TM^{\sigma}` at {lean}`x₀`, and a $`C^m` family $`P` of invertible
+operators on $`\mathbb{R}^r`, equal to the identity at {lean}`x₀` and with $`C^m` inverses, in whose
+frame $`u \mapsto e^{-1}(y, P(y, u))` the restriction of {lean}`σ` to the fibres of $`TM^{\sigma}`
+has the constant coefficients it has at {lean}`x₀` in $`e`. -/
 theorem exists_contMDiffOn_symplecticNormalSpaceFlat_symm_apply_eq {r : ℕ}
     (f : SmoothEmbedding I J n M N) (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0)
     (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞) (hr : finrank ℝ V = finrank ℝ E + r) (x₀ : M) :

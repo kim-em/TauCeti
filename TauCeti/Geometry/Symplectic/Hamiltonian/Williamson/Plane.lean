@@ -11,77 +11,88 @@ public import TauCeti.Geometry.Symplectic.SymplecticTransport
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Geometry.Symplectic.Plane
 import TauCeti.LinearAlgebra.End.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Williamson normal forms on a symplectic plane
 
-Let `(V, ω)` be a real symplectic vector space and `A` an endomorphism of `V`. A *normal pair*
-for `A` is a pair `(q, p)` with `ω(q, p) = 1` on which `A` takes one of the three standard forms
-of the elements of `sp(2, ℝ)`:
+Let $`(V, \omega)` be a real symplectic vector space and $`A` an endomorphism of $`V`. A _normal
+pair_ for $`A` is a pair $`(q, p)` with $`\omega(q, p) = 1` on which $`A` takes one of the three
+standard forms of the elements of $`sp(2, \mathbb{R})`:
 
-* **elliptic**, `A q = -c p` and `A p = c q` with `c ≠ 0`, so `A² = -c²`;
-* **hyperbolic**, `A q = a q` and `A p = -a p` with `a ≠ 0`, so `A² = a²`;
-* **parabolic**, `A q = 0` and `A p = ε q` with `ε ≠ 0`, so `A² = 0`.
+* *elliptic*, $`A q = -c p` and $`A p = c q` with $`c \ne 0`, so $`A^2 = -c^2`;
+* *hyperbolic*, $`A q = a q` and $`A p = -a p` with $`a \ne 0`, so $`A^2 = a^2`;
+* *parabolic*, $`A q = 0` and $`A p = \varepsilon q` with $`\varepsilon \ne 0`, so $`A^2 = 0`.
 
-In the coordinates `v = x q + y p`, the quadratic Hamiltonian `v ↦ ω(A v, v) / 2` of `A` (see
-`TauCeti.SymplecticForm.hamiltonianEnd`) is `c (x² + y²) / 2`, `a x y` and `ε y² / 2`
-respectively. These are the elliptic and hyperbolic blocks of Williamson's normal forms of
-quadratic Hamiltonians, and the nilpotent block of a degenerate one. Williamson's classification
-of the Cartan subalgebras of `sp(V, ω)`, which describes the nondegenerate rank-zero points of
-integrable systems (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`), assembles such
-blocks, together with four-dimensional focus-focus blocks, into a Darboux basis.
+In the coordinates $`v = x q + y p`, the quadratic Hamiltonian $`v \mapsto \omega(A v, v) / 2` of
+$`A` (see {name}`TauCeti.SymplecticForm.hamiltonianEnd`) is $`c (x^2 + y^2) / 2`, $`a x y` and
+$`\varepsilon y^2 / 2` respectively. These are the elliptic and hyperbolic blocks of Williamson's
+normal forms of quadratic Hamiltonians, and the nilpotent block of a degenerate one. Williamson's
+classification of the Cartan subalgebras of $`sp(V, \omega)`, which describes the nondegenerate
+rank-zero points of integrable systems
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.NondegenerateRankZero")}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`),
+assembles such blocks, together with four-dimensional focus-focus blocks, into a Darboux basis.
 
 This file constructs normal pairs.
 
-* An elliptic pair through a vector `v` exists as soon as `A² v = -c² v` and `c ω(A v, v) > 0`
-  (`TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_neg_smul_apply_eq_smul`); the vector `q`
-  is a positive multiple of `v`. The sign of `c` is the sign of the Hamiltonian, which is definite
-  on the plane spanned by the pair.
-* A parabolic pair through `v` exists as soon as `A² v = 0` and `ε ω(A v, v) > 0`
-  (`TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_zero_apply_eq_smul`); the vector `p` is a
-  positive multiple of `v`. Any `ε` of the right sign occurs, since rescaling `(q, p)` to
-  `(t q, t⁻¹ p)` changes `ε` to `t⁻² ε`.
-* For `A` in the symplectic Lie algebra `sp(V, ω)` with `A² = a²`, `a ≠ 0`, every eigenvector `q`
-  for `a` has a partner `p` in the eigenspace for `-a` with `ω(q, p) = 1`
-  (`TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_neg_smul`), and on a nonzero space such an
-  eigenvector exists, giving a hyperbolic pair
-  (`TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_smul_apply_eq_neg_smul`).
+* An elliptic pair through a vector $`v` exists as soon as $`A^2 v = -c^2 v` and
+  $`c \omega(A v, v) > 0`
+  ({forward}`TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_neg_smul_apply_eq_smul`); the
+  vector $`q` is a positive multiple of $`v`. The sign of $`c` is the sign of the Hamiltonian, which
+  is definite on the plane spanned by the pair.
+* A parabolic pair through $`v` exists as soon as $`A^2 v = 0` and $`\varepsilon \omega(A v, v) > 0`
+  ({forward}`TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_zero_apply_eq_smul`); the vector
+  $`p` is a positive multiple of $`v`. Any $`\varepsilon` of the right sign occurs, since rescaling
+  $`(q, p)` to $`(t q, t^{-1} p)` changes $`\varepsilon` to $`t^{-2} \varepsilon`.
+* For $`A` in the symplectic Lie algebra $`sp(V, \omega)` with $`A^2 = a^2`, $`a \ne 0`, every
+  eigenvector $`q` for $`a` has a partner $`p` in the eigenspace for $`-a` with $`\omega(q, p) = 1`
+  ({forward}`TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_neg_smul`), and on a nonzero space
+  such an eigenvector exists, giving a hyperbolic pair
+  ({forward}`TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_smul_apply_eq_neg_smul`).
 
-None of these needs `V` to be two-dimensional. On a plane, where a pair with `ω(q, p) = 1` is a
-basis, every element of `sp(V, ω)` has a normal pair or vanishes, and normal pairs classify
-`sp(V, ω)` up to linear symplectomorphism. The square of `A ∈ sp(V, ω)` is a homothety `κ`
-(`TauCeti.SymplecticForm.exists_mul_self_eq_smul_one`), and two elements `A`, `B` of the
-symplectic Lie algebras of two symplectic planes are conjugate by a linear symplectomorphism
-exactly when they have the same `κ` and their Hamiltonians `v ↦ ω(A v, v)` take positive values
-together and negative values together
-(`TauCeti.SymplecticForm.exists_isSymplectomorphism_forall_apply_eq_iff`). Thus the nonzero orbits
-are the hyperbolic ones (`κ > 0`, one for each `κ`), the elliptic ones (`κ < 0`, two for each
-`κ`, told apart by the sign of the Hamiltonian) and the two parabolic ones (`κ = 0`).
+None of these needs $`V` to be two-dimensional. On a plane, where a pair with $`\omega(q, p) = 1` is
+a basis, every element of $`sp(V, \omega)` has a normal pair or vanishes, and normal pairs classify
+$`sp(V, \omega)` up to linear symplectomorphism. The square of $`A \in sp(V, \omega)` is a homothety
+$`\kappa` ({name}`TauCeti.SymplecticForm.exists_mul_self_eq_smul_one`), and two elements $`A`, $`B`
+of the symplectic Lie algebras of two symplectic planes are conjugate by a linear symplectomorphism
+exactly when they have the same $`\kappa` and their Hamiltonians $`v \mapsto \omega(A v, v)` take
+positive values together and negative values together
+({forward}`TauCeti.SymplecticForm.exists_isSymplectomorphism_forall_apply_eq_iff`). Thus the nonzero
+orbits are the hyperbolic ones ($`\kappa > 0`, one for each $`\kappa`), the elliptic ones
+($`\kappa < 0`, two for each $`\kappa`, told apart by the sign of the Hamiltonian) and the two
+parabolic ones ($`\kappa = 0`).
 
-In terms of quadratic forms rather than endomorphisms, a quadratic form `Q` on a symplectic plane
-that takes both a negative and a positive value is `ν x y` with `ν > 0` in the dual coordinates of
-some Darboux basis (`TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_smul_hyperbolic`). After
-making the two given vectors `u`, `w` orthogonal for `Q`, the vectors `√(Q w) u ± √(-Q u) w` are
-null for `Q`, and a rescaling of them is a Darboux basis in which `Q` is a multiple of the
-hyperbolic block (`TauCeti.SymplecticForm.eq_polar_smul_hyperbolic_of_apply_eq_zero`).
+In terms of quadratic forms rather than endomorphisms, a quadratic form $`Q` on a symplectic plane
+that takes both a negative and a positive value is $`\nu x y` with $`\nu > 0` in the dual
+coordinates of some Darboux basis
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_smul_hyperbolic`). After making the two
+given vectors $`u`, $`w` orthogonal for $`Q`, the vectors $`\sqrt{Q w} u \pm \sqrt{-Q u} w` are null
+for $`Q`, and a rescaling of them is a Darboux basis in which $`Q` is a multiple of the hyperbolic
+block ({name}`TauCeti.SymplecticForm.eq_polar_smul_hyperbolic_of_apply_eq_zero`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_neg_smul_apply_eq_smul`: elliptic pairs.
-* `TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_zero_apply_eq_smul`: parabolic pairs.
-* `TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_smul_apply_eq_neg_smul`: hyperbolic pairs.
-* `exists_apply_eq_one_apply_eq_neg_smul_apply_eq_smul_of_neg_of_mul_self_eq_smul_one`:
-  elliptic pairs on a plane for `A² = κ`, `κ < 0`.
-* `TauCeti.SymplecticForm.exists_isSymplectomorphism_forall_apply_eq_iff`: the classification of
-  the symplectic Lie algebra of a plane up to linear symplectomorphism.
-* `TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_smul_hyperbolic`: an indefinite quadratic form
-  on a symplectic plane is a positive multiple of the hyperbolic block of a Darboux basis.
+* {forward}`TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_neg_smul_apply_eq_smul`: elliptic
+  pairs.
+* {forward}`TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_zero_apply_eq_smul`: parabolic
+  pairs.
+* {forward}`TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_smul_apply_eq_neg_smul`: hyperbolic
+  pairs.
+* {forward (full := TauCeti.SymplecticForm.exists_apply_eq_one_apply_eq_neg_smul_apply_eq_smul_of_neg_of_mul_self_eq_smul_one)}`exists_apply_eq_one_apply_eq_neg_smul_apply_eq_smul_of_neg_of_mul_self_eq_smul_one`:
+  elliptic pairs on a plane for $`A^2 = \kappa`, $`\kappa < 0`.
+* {forward}`TauCeti.SymplecticForm.exists_isSymplectomorphism_forall_apply_eq_iff`: the
+  classification of the symplectic Lie algebra of a plane up to linear symplectomorphism.
+* {forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_smul_hyperbolic`: an indefinite
+  quadratic form on a symplectic plane is a positive multiple of the hyperbolic block of a Darboux
+  basis.
 
 ## References
 
 * J. Williamson, *On the algebraic problem concerning the normal forms of linear dynamical
   systems*, American Journal of Mathematics 58 (1936), 141–163.
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Appendix 6.
 * A. V. Bolsinov and A. T. Fomenko, *Integrable Hamiltonian Systems: Geometry, Topology,
   Classification*, Chapman & Hall/CRC, 2004, Section 1.8.
@@ -100,9 +111,10 @@ variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module 
 
 /-! ### Normal pairs -/
 
-/-- **Elliptic normal pairs.** If `A² v = -c² v` and `c ω(A v, v) > 0`, then a positive multiple
-`q` of `v` and the vector `p = -c⁻¹ A q` satisfy `ω(q, p) = 1`, `A q = -c p` and `A p = c q`. On
-the plane they span, the Hamiltonian `ω(A ·, ·) / 2` of `A` is `c (x² + y²) / 2`. -/
+/-- *Elliptic normal pairs.* If $`A^2 v = -c^2 v` and $`c \omega(A v, v) > 0`, then a positive
+multiple $`q` of {lean}`v` and the vector $`p = -c^{-1} A q` satisfy $`\omega(q, p) = 1`,
+$`A q = -c p` and $`A p = c q`. On the plane they span, the Hamiltonian
+$`\omega(A \cdot, \cdot) / 2` of {lean}`A` is $`c (x^2 + y^2) / 2`. -/
 theorem exists_apply_eq_one_apply_eq_neg_smul_apply_eq_smul {A : Module.End ℝ V} {v : V} {c : ℝ}
     (hAv : A (A v) = -(c ^ 2) • v) (hv : 0 < c * ω (A v) v) :
     ∃ q p : V, ω q p = 1 ∧ A q = -c • p ∧ A p = c • q ∧ ∃ μ : ℝ, 0 < μ ∧ q = μ • v := by
@@ -121,9 +133,10 @@ theorem exists_apply_eq_one_apply_eq_neg_smul_apply_eq_smul {A : Module.End ℝ 
     congr 1
     field_simp
 
-/-- **Parabolic normal pairs.** If `A² v = 0` and `ε ω(A v, v) > 0`, then a positive multiple `p`
-of `v` and the vector `q = ε⁻¹ A p` satisfy `ω(q, p) = 1`, `A q = 0` and `A p = ε q`. On the
-plane they span, the Hamiltonian `ω(A ·, ·) / 2` of `A` is `ε y² / 2`. -/
+/-- *Parabolic normal pairs.* If $`A^2 v = 0` and $`\varepsilon \omega(A v, v) > 0`, then a positive
+multiple $`p` of {lean}`v` and the vector $`q = \varepsilon^{-1} A p` satisfy $`\omega(q, p) = 1`,
+$`A q = 0` and $`A p = \varepsilon q`. On the plane they span, the Hamiltonian
+$`\omega(A \cdot, \cdot) / 2` of {lean}`A` is $`\varepsilon y^2 / 2`. -/
 theorem exists_apply_eq_one_apply_eq_zero_apply_eq_smul {A : Module.End ℝ V} {v : V} {ε : ℝ}
     (hAv : A (A v) = 0) (hv : 0 < ε * ω (A v) v) :
     ∃ q p : V, ω q p = 1 ∧ A q = 0 ∧ A p = ε • q ∧ ∃ μ : ℝ, 0 < μ ∧ p = μ • v := by
@@ -138,8 +151,9 @@ theorem exists_apply_eq_one_apply_eq_zero_apply_eq_smul {A : Module.End ℝ V} {
     congr 1
     field_simp
 
-/-- **Hyperbolic partners.** Let `A ∈ sp(V, ω)` satisfy `A² = a²` with `a ≠ 0`. Every nonzero
-eigenvector `q` of `A` for `a` has a partner `p`, an eigenvector for `-a`, with `ω(q, p) = 1`. -/
+/-- *Hyperbolic partners.* Let $`A \in sp(V, \omega)` satisfy $`A^2 = a^2` with $`a \ne 0`. Every
+nonzero eigenvector {lean}`q` of {lean}`A` for {lean}`a` has a partner $`p`, an eigenvector for
+$`-a`, with $`\omega(q, p) = 1`. -/
 theorem exists_apply_eq_one_apply_eq_neg_smul {A : Module.End ℝ V}
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) {a : ℝ} (ha : a ≠ 0)
     (hAA : A * A = a ^ 2 • 1) {q : V} (hq : q ≠ 0) (hAq : A q = a • q) :
@@ -159,9 +173,10 @@ theorem exists_apply_eq_one_apply_eq_neg_smul {A : Module.End ℝ V}
   · rw [map_smul, map_sub, map_smul, hAAy]
     module
 
-/-- **Hyperbolic normal pairs.** On a nonzero space, an element `A ∈ sp(V, ω)` with `A² = a²`,
-`a ≠ 0`, has a pair `(q, p)` with `ω(q, p) = 1`, `A q = a q` and `A p = -a p`. On the plane they
-span, the Hamiltonian `ω(A ·, ·) / 2` of `A` is `a x y`. -/
+/-- *Hyperbolic normal pairs.* On a nonzero space, an element $`A \in sp(V, \omega)` with
+$`A^2 = a^2`, $`a \ne 0`, has a pair $`(q, p)` with $`\omega(q, p) = 1`, $`A q = a q` and
+$`A p = -a p`. On the plane they span, the Hamiltonian $`\omega(A \cdot, \cdot) / 2` of {lean}`A` is
+$`a x y`. -/
 theorem exists_apply_eq_one_apply_eq_smul_apply_eq_neg_smul [Nontrivial V] {A : Module.End ℝ V}
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) {a : ℝ} (ha : a ≠ 0)
     (hAA : A * A = a ^ 2 • 1) :
@@ -186,9 +201,9 @@ theorem exists_apply_eq_one_apply_eq_smul_apply_eq_neg_smul [Nontrivial V] {A : 
 
 section Plane
 
-/-- **Elliptic normal pairs on a plane.** On a symplectic plane, an endomorphism `A` with
-`A² = κ`, `κ < 0`, has a pair `(q, p)` with `ω(q, p) = 1`, `A q = -c p` and `A p = c q` for some
-`c` with `c² = -κ`. -/
+/-- *Elliptic normal pairs on a plane.* On a symplectic plane, an endomorphism {lean}`A` with
+$`A^2 = \kappa`, $`\kappa < 0`, has a pair $`(q, p)` with $`\omega(q, p) = 1`, $`A q = -c p` and
+$`A p = c q` for some $`c` with $`c^2 = -\kappa`. -/
 theorem exists_apply_eq_one_apply_eq_neg_smul_apply_eq_smul_of_neg_of_mul_self_eq_smul_one
     (hV : finrank ℝ V = 2) {A : Module.End ℝ V} {κ : ℝ} (hκ : κ < 0) (hAA : A * A = κ • 1) :
     ∃ c : ℝ, c ^ 2 = -κ ∧ ∃ q p : V, ω q p = 1 ∧ A q = -c • p ∧ A p = c • q := by
@@ -207,11 +222,11 @@ theorem exists_apply_eq_one_apply_eq_neg_smul_apply_eq_smul_of_neg_of_mul_self_e
   obtain ⟨q, p, hqp, hAq, hAp, -⟩ := exists_apply_eq_one_apply_eq_neg_smul_apply_eq_smul hAAv hc
   exact ⟨c, hsq, q, p, hqp, hAq, hAp⟩
 
-/-- **Williamson's classification on a symplectic plane.** Two elements `A` and `B` of the
-symplectic Lie algebras of symplectic planes `(V, ω)` and `(W, ω')` are conjugate by a linear
-symplectomorphism exactly when their squares are the same homothety and their Hamiltonians
-`v ↦ ω(A v, v)` and `w ↦ ω'(B w, w)` take positive values together and negative values
-together. -/
+/-- *Williamson's classification on a symplectic plane.* Two elements {lean}`A` and {lean}`B` of the
+symplectic Lie algebras of symplectic planes $`(V, \omega)` and $`(W, \omega')` are conjugate by a
+linear symplectomorphism exactly when their squares are the same homothety and their Hamiltonians
+$`v \mapsto \omega(A v, v)` and $`w \mapsto \omega'(B w, w)` take positive values together and
+negative values together. -/
 theorem exists_isSymplectomorphism_forall_apply_eq_iff (hV : finrank ℝ V = 2)
     (hW : finrank ℝ W = 2) {A : Module.End ℝ V} {B : Module.End ℝ W}
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm)
@@ -304,10 +319,10 @@ theorem exists_isSymplectomorphism_forall_apply_eq_iff (hV : finrank ℝ V = 2)
       (x₁ := √κ) (y₁ := 0) (x₂ := 0) (y₂ := -√κ) (by simp [hAq]) (by simp [hAp])
       (by simp [hBq]) (by simp [hBp])
 
-/-- A quadratic form taking a negative value at `u` and a positive value at `w`, with
-`B(u, w) = 0` for its polar form `B` and `ω(u, w) > 0`, is a positive multiple of the hyperbolic
-block of a Darboux basis. The two vectors `√(Q w) u ± √(-Q u) w` are null for `Q`, and a rescaling
-of them is a Darboux basis. -/
+/-- A quadratic form taking a negative value at {lean}`u` and a positive value at {lean}`w`, with
+$`B(u, w) = 0` for its polar form $`B` and $`\omega(u, w) > 0`, is a positive multiple of the
+hyperbolic block of a Darboux basis. The two vectors $`\sqrt{Q w} u \pm \sqrt{-Q u} w` are null for
+{lean}`Q`, and a rescaling of them is a Darboux basis. -/
 private theorem exists_isDarbouxBasis_eq_smul_hyperbolic_of_polar_eq_zero (hV : finrank ℝ V = 2)
     {Q : QuadraticForm ℝ V} {u w : V} (hu : Q u < 0) (hw : 0 < Q w)
     (huw : QuadraticMap.polar Q u w = 0) (hω : 0 < ω u w) :
@@ -355,9 +370,10 @@ private theorem exists_isDarbouxBasis_eq_smul_hyperbolic_of_polar_eq_zero (hV : 
   have : 0 < -Q u * Q w * k⁻¹ := by have := neg_pos.2 hu; positivity
   linarith
 
-/-- **The hyperbolic normal form on a symplectic plane.** On a symplectic plane `(V, ω)`, a
-quadratic form `Q` taking both a negative and a positive value is a positive multiple `ν x y` of
-the hyperbolic block of some Darboux basis `(q, p)` with dual coordinates `(x, y)`. -/
+/-- *The hyperbolic normal form on a symplectic plane.* On a symplectic plane $`(V, \omega)`, a
+quadratic form {lean}`Q` taking both a negative and a positive value is a positive multiple
+$`\nu x y` of the hyperbolic block of some Darboux basis $`(q, p)` with dual coordinates $`(x, y)`.
+-/
 theorem exists_isDarbouxBasis_eq_smul_hyperbolic (hV : finrank ℝ V = 2) {Q : QuadraticForm ℝ V}
     {u v : V} (hu : Q u < 0) (hv : 0 < Q v) :
     ∃ (b : Basis (Fin 1 × Fin 2) ℝ V) (ν : ℝ), ω.IsDarbouxBasis b ∧ 0 < ν ∧

@@ -9,55 +9,63 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.DoubleCover
 public import TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.GroupTheory.Index.DomRestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant signs of the covers of a torus of degree a power of two
 
-Let `C = ℂ ⧸ Λ` be a torus and `D = ∂bar + ν + μ conj` the normal Cauchy–Riemann operator of an
-embedded pseudoholomorphic torus in a `Λ`-periodic unitary frame of its normal line. In Taubes's
-count of pseudoholomorphic curves a square-zero torus `C` carries the determinant signs
-`s χ = TauCeti.torusTwistSign` of `D` twisted by its sign characters `χ : Λ → ℤ/2`, and a torus
-covering `C` with multiplicity carries those of the pulled-back operator on the cover. A subgroup
-`Λ' ≤ Λ` of finite index defines the cover `C' = ℂ ⧸ Λ'`, with signs `s' φ` for the sign
-characters `φ : Λ' → ℤ/2`. The splitting of the flat bundle of `φ` along the cover prescribes the
-signs
+Let $`C = \mathbb{C} / \Lambda` be a torus and $`D = \bar{\partial} + \nu + \mu \operatorname{conj}`
+the normal Cauchy–Riemann operator of an embedded pseudoholomorphic torus in a $`\Lambda`-periodic
+unitary frame of its normal line. In Taubes's count of pseudoholomorphic curves a square-zero torus
+$`C` carries the determinant signs $`s \chi = ` {name}`TauCeti.torusTwistSign` of $`D` twisted by
+its sign characters $`\chi : \Lambda \to \mathbb{Z}/2`, and a torus covering $`C` with multiplicity
+carries those of the pulled-back operator on the cover. A subgroup $`\Lambda' \le \Lambda` of finite
+index defines the cover $`C' = \mathbb{C} / \Lambda'`, with signs $`s' \varphi` for the sign
+characters $`\varphi : \Lambda' \to \mathbb{Z}/2`. The splitting of the flat bundle of $`\varphi`
+along the cover prescribes the signs
 
-`s' φ = ∏ s χ`, over the sign characters `χ` of `Λ` restricting to `φ`
+$`s' \varphi = \prod s \chi`, over the sign characters $`\chi` of $`\Lambda` restricting to
+$`\varphi`
 
-(`TauCeti.coverTwistSign`), the twists by these `χ` contributing `s χ` and the remaining summands,
-which commute with a complex structure, contributing `+`.
+({name}`TauCeti.coverTwistSign`), the twists by these $`\chi` contributing $`s \chi` and the
+remaining summands, which commute with a complex structure, contributing $`+`.
 
-This file proves this for covers whose degree `[Λ : Λ']` is a power of two, at every sign character
-`φ` at which the twisted operator of the cover is nondegenerate
-(`TauCeti.torusTwistSign_eq_coverTwistSign_of_relIndex_eq_two_pow`). Nondegeneracy is needed: a
-summand commuting with a complex structure contributes `+` only when it is bijective, and `0`
-otherwise.
+This file proves this for covers whose degree $`[\Lambda : \Lambda']` is a power of two, at every
+sign character $`\varphi` at which the twisted operator of the cover is nondegenerate
+({forward}`TauCeti.torusTwistSign_eq_coverTwistSign_of_relIndex_eq_two_pow`). Nondegeneracy is
+needed: a summand commuting with a complex structure contributes $`+` only when it is bijective, and
+$`0` otherwise.
 
-**The argument.** A cover of even degree factors through a double cover `ℂ ⧸ ker ι → ℂ ⧸ Λ`, for a
-nonzero sign character `ι` of `Λ` vanishing on `Λ'`
-(`AddMonoidHom.exists_ne_zero_le_ker_zmod_of_dvd_index`), and `ℂ ⧸ Λ' → ℂ ⧸ ker ι` has half the
-degree. By induction on the degree, `s' φ` is the product of the signs `s₁ ψ` of the double cover
-over the sign characters `ψ` of `ker ι` restricting to `φ`; since `s' φ ≠ 0`, each of these is
-nonzero. For the double cover, a restriction `ψ = χ|ker ι` has `s₁ ψ = s χ * s (χ + ι)`
-(`TauCeti.torusTwistSign_comp_inclusion_of_eq_map_ker`), the product over the two sign characters
-restricting to `ψ`; any other `ψ` has `s₁ ψ ≠ -1`
-(`TauCeti.torusTwistSign_ne_neg_one_of_eq_map_ker`), so `s₁ ψ = 1`, the empty product. Regrouping
-the sign characters of `Λ` restricting to `φ` by their restrictions to `ker ι`
-(`TauCeti.finprod_mem_fiberwise`) gives the product over them.
+*The argument.* A cover of even degree factors through a double cover
+$`\mathbb{C} / \ker \iota \to \mathbb{C} / \Lambda`, for a nonzero sign character $`\iota` of
+$`\Lambda` vanishing on $`\Lambda'` ({name}`AddMonoidHom.exists_ne_zero_le_ker_zmod_of_dvd_index`),
+and $`\mathbb{C} / \Lambda' \to \mathbb{C} / \ker \iota` has half the degree. By induction on the
+degree, $`s' \varphi` is the product of the signs $`s_1 \psi` of the double cover over the sign
+characters $`\psi` of $`\ker \iota` restricting to $`\varphi`; since $`s' \varphi \ne 0`, each of
+these is nonzero. For the double cover, a restriction $`\psi = \chi|\ker \iota` has
+$`s_1(\psi) = s(\chi) \cdot s(\chi + \iota)`
+({name}`TauCeti.torusTwistSign_comp_inclusion_of_eq_map_ker`), the product over the two sign
+characters restricting to $`\psi`; any other $`\psi` has $`s_1 \psi \ne -1`
+({name}`TauCeti.torusTwistSign_ne_neg_one_of_eq_map_ker`), so $`s_1 \psi = 1`, the empty product.
+Regrouping the sign characters of $`\Lambda` restricting to $`\varphi` by their restrictions to
+$`\ker \iota` ({name}`TauCeti.finprod_mem_fiberwise`) gives the product over them.
 
 The covers of odd degree, on which restriction of sign characters is a bijection, are treated in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.OddDegree`, and the two cases combine
-to covers of every finite degree in `TauCeti.torusTwistSign_eq_coverTwistSign`.
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.OddDegree`, and the
+two cases combine to covers of every finite degree in
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.TwistSign")}`TauCeti.torusTwistSign_eq_coverTwistSign`.
 
 ## Main results
 
-* `TauCeti.torusTwistSign_eq_coverTwistSign_of_relIndex_eq_two_pow`: on a cover of degree `2 ^ n`,
-  the twisted determinant signs are the cover signs at every nondegenerate twist.
+* {forward}`TauCeti.torusTwistSign_eq_coverTwistSign_of_relIndex_eq_two_pow`: on a cover of degree
+  $`2^n`, the twisted determinant signs are the cover signs at every nondegenerate twist.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
 -/
 
 public section
@@ -77,11 +85,11 @@ variable {Λ Λ' : AddSubgroup ℂ} [DiscreteTopology Λ] [DiscreteTopology Λ']
   (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν') (hμ' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ')
 
 include hν hμ in
-/-- **The cover signs of a double cover.** Let `ι` be a nonzero sign character of a full lattice
-`Λ` and `Λ' = ker ι`, with the coefficients on `ℂ ⧸ Λ'` pulled back from `ℂ ⧸ Λ`. At a sign
-character `ψ` of `Λ'` at which the twisted operator of the double cover is nondegenerate, its
-twisted determinant sign is the product of the twisted signs of `ℂ ⧸ Λ` over the sign characters
-restricting to `ψ`. -/
+/-- *The cover signs of a double cover.* Let {lean}`ι` be a nonzero sign character of a full lattice
+{lean}`Λ` and $`\Lambda' = \ker \iota`, with the coefficients on $`\mathbb{C} / \Lambda'` pulled
+back from $`\mathbb{C} / \Lambda`. At a sign character {lean}`ψ` of {lean}`Λ'` at which the twisted
+operator of the double cover is nondegenerate, its twisted determinant sign is the product of the
+twisted signs of $`\mathbb{C} / \Lambda` over the sign characters restricting to {lean}`ψ`. -/
 private theorem torusTwistSign_eq_finprod_of_eq_map_ker [IsZLattice ℝ Λ.toIntSubmodule]
     [IsZLattice ℝ Λ'.toIntSubmodule] {ι : Λ →+ ZMod 2} (hΛ' : Λ' = ι.ker.map Λ.subtype)
     (hΛ : Λ' ≤ Λ) (hι : ι ≠ 0) (hν'_eq : ∀ z : ℂ, ν' z = ν z) (hμ'_eq : ∀ z : ℂ, μ' z = μ z)
@@ -112,11 +120,12 @@ private theorem torusTwistSign_eq_finprod_of_eq_map_ker [IsZLattice ℝ Λ.toInt
     cases torusTwistSign A' hν' hμ' hp hp_top ψ <;> decide
 
 include hν hμ in
-/-- **The inductive step.** Let `Λ' ≤ K ≤ Λ`, with `K = ker ι` the double cover of `ℂ ⧸ Λ` cut out
-by a nonzero sign character `ι`, and the coefficients on `ℂ ⧸ K` pulled back from `ℂ ⧸ Λ`. If at a
-nondegenerate twist `φ` of `ℂ ⧸ Λ'` the twisted sign is the product of the twisted signs of `ℂ ⧸ K`
-over the sign characters of `K` restricting to `φ`, it is the product of the twisted signs of
-`ℂ ⧸ Λ` over the sign characters of `Λ` restricting to `φ`. -/
+/-- *The inductive step.* Let $`\Lambda' \le K \le \Lambda`, with $`K = \ker \iota` the double cover
+of $`\mathbb{C} / \Lambda` cut out by a nonzero sign character {lean}`ι`, and the coefficients on
+$`\mathbb{C} / K` pulled back from $`\mathbb{C} / \Lambda`. If at a nondegenerate twist {lean}`φ` of
+$`\mathbb{C} / \Lambda'` the twisted sign is the product of the twisted signs of $`\mathbb{C} / K`
+over the sign characters of {lean}`K` restricting to {lean}`φ`, it is the product of the twisted
+signs of $`\mathbb{C} / \Lambda` over the sign characters of {lean}`Λ` restricting to {lean}`φ`. -/
 private theorem torusTwistSign_eq_finprod_of_le_map_ker [IsZLattice ℝ Λ.toIntSubmodule]
     [IsZLattice ℝ Λ'.toIntSubmodule] {K : AddSubgroup ℂ} [DiscreteTopology K]
     [IsZLattice ℝ K.toIntSubmodule] {ι : Λ →+ ZMod 2} (hK : K = ι.ker.map Λ.subtype)
@@ -165,8 +174,8 @@ private theorem torusTwistSign_eq_finprod_of_le_map_ker [IsZLattice ℝ Λ.toInt
   · rw [Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_ofPred_eq, hres]
 
 include hν hμ in
-/-- The product form of `TauCeti.torusTwistSign_eq_coverTwistSign_of_relIndex_eq_two_pow`, proved
-by induction on the exponent. -/
+/-- The product form of {forward}`TauCeti.torusTwistSign_eq_coverTwistSign_of_relIndex_eq_two_pow`,
+proved by induction on the exponent. -/
 private theorem torusTwistSign_eq_finprod_of_relIndex_eq_two_pow [IsZLattice ℝ Λ.toIntSubmodule]
     [IsZLattice ℝ Λ'.toIntSubmodule] (hΛ : Λ' ≤ Λ) {n : ℕ} (hn : Λ'.relIndex Λ = 2 ^ n)
     (hν'_eq : ∀ z : ℂ, ν' z = ν z) (hμ'_eq : ∀ z : ℂ, μ' z = μ z) (hp : 1 < p) (hp_top : p ≠ ⊤)
@@ -218,19 +227,22 @@ private theorem torusTwistSign_eq_finprod_of_relIndex_eq_two_pow [IsZLattice ℝ
         (hμ'_eq := fun z ↦ (hμ'_eq z).trans (hμK_eq z).symm))
 
 include hν hμ in
-/-- **The determinant signs of a cover of a torus of degree a power of two.** Let `Λ` be a full
-lattice and `Λ' ≤ Λ` a sublattice of index `2 ^ n`, so that `ℂ ⧸ Λ'` is a cover of the torus
-`ℂ ⧸ Λ` of degree `2 ^ n`, and let the coefficients `ν'`, `μ'` on `ℂ ⧸ Λ'` be pulled back from
-`ν`, `μ` on `ℂ ⧸ Λ`, as for the normal operator of a torus covered by `ℂ ⧸ Λ'`. For `1 < p < ∞`
-and a sign character `φ` of `Λ'` at which the twisted operator of the cover is nondegenerate, its
-twisted determinant sign (`TauCeti.torusTwistSign`) is the sign `TauCeti.coverTwistSign` prescribes
-from the twisted signs of `ℂ ⧸ Λ`,
+/-- *The determinant signs of a cover of a torus of degree a power of two.* Let {lean}`Λ` be a full
+lattice and $`\Lambda' \le \Lambda` a sublattice of index $`2^n`, so that $`\mathbb{C} / \Lambda'`
+is a cover of the torus $`\mathbb{C} / \Lambda` of degree $`2^n`, and let the coefficients
+{lean}`ν'`, {lean}`μ'` on $`\mathbb{C} / \Lambda'` be pulled back from {lean}`ν`, {lean}`μ` on
+$`\mathbb{C} / \Lambda`, as for the normal operator of a torus covered by $`\mathbb{C} / \Lambda'`.
+For $`1 < p < \infty` and a sign character {lean}`φ` of {lean}`Λ'` at which the twisted operator of
+the cover is nondegenerate, its twisted determinant sign ({name}`TauCeti.torusTwistSign`) is the
+sign {name}`TauCeti.coverTwistSign` prescribes from the twisted signs of $`\mathbb{C} / \Lambda`,
 
-`s' φ = ∏ s χ`, over the sign characters `χ` of `Λ` restricting to `φ`,
+$`s' \varphi = \prod s \chi`, over the sign characters $`\chi` of {lean}`Λ` restricting to
+{lean}`φ`,
 
-with the sign characters of `Λ'` read as those of the subgroup `Λ'.addSubgroupOf Λ` of `Λ`. The
-hypothesis `s' φ ≠ 0` is used: an intermediate twist that is not a restriction contributes `0`
-rather than `+` when it is degenerate, so the statement may fail at a degenerate `φ`. -/
+with the sign characters of {lean}`Λ'` read as those of the subgroup {lean}`Λ'.addSubgroupOf Λ` of
+{lean}`Λ`. The hypothesis $`s' \varphi \ne 0` is used: an intermediate twist that is not a
+restriction contributes $`0` rather than $`+` when it is degenerate, so the statement may fail at a
+degenerate {lean}`φ`. -/
 theorem torusTwistSign_eq_coverTwistSign_of_relIndex_eq_two_pow [IsZLattice ℝ Λ.toIntSubmodule]
     [IsZLattice ℝ Λ'.toIntSubmodule] (hΛ : Λ' ≤ Λ) {n : ℕ} (hn : Λ'.relIndex Λ = 2 ^ n)
     (hν'_eq : ∀ z : ℂ, ν' z = ν z) (hμ'_eq : ∀ z : ℂ, μ' z = μ z) (hp : 1 < p) (hp_top : p ≠ ⊤)

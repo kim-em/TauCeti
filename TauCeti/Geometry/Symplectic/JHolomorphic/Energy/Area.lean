@@ -7,45 +7,54 @@ module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Integral
 public import TauCeti.Geometry.Symplectic.Wirtinger
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric area between energy and symplectic area
 
-For a compatible pair `(ω, J)` with associated metric `g = ω(·, J ·)`, the metric area density of
-a real-linear map `F` out of the standard complex line is the wedge norm
-`|F ∂s ∧ F ∂t|_g` (`TauCeti.SymplecticForm.wedgeNorm`). It sits between the two densities of
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Basic`:
+For a compatible pair $`(\omega, J)` with associated metric $`g = \omega(\cdot, J \cdot)`, the
+metric area density of a real-linear map $`F` out of the standard complex line is the wedge norm
+$`|F \partial s \land F \partial t|_g` ({name}`TauCeti.SymplecticForm.wedgeNorm`). It sits between
+the two densities of {module}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Basic`:
 
-`ω(F ∂s, F ∂t) ≤ |F ∂s ∧ F ∂t|_g ≤ (g(F ∂s, F ∂s) + g(F ∂t, F ∂t)) / 2`.
+$`\omega(F \partial s, F \partial t) \le |F \partial s \land F \partial t|_g \le (g(F \partial s, F \partial s) + g(F \partial t, F \partial t)) / 2`.
 
-The first inequality is the Wirtinger inequality. It is an equality `0 = 0` when `F ∂s` and `F ∂t`
-are linearly dependent (`F` has rank at most one); when `F` has rank two it is an equality exactly
-when the image plane is a `J`-complex line with its complex orientation. The second is an equality
-exactly when `F` is conformal for `g`. Both are equalities exactly when `F` is complex linear.
+The first inequality is the Wirtinger inequality. It is an equality $`0 = 0` when $`F \partial s`
+and $`F \partial t` are linearly dependent ($`F` has rank at most one); when $`F` has rank two it is
+an equality exactly when the image plane is a $`J`-complex line with its complex orientation. The
+second is an equality exactly when $`F` is conformal for $`g`. Both are equalities exactly when $`F`
+is complex linear.
 
-Integrating over a measure on the source gives the chain `E(u) ≥ Area_g(u) ≥ ∫ u^*ω` for the
-energy `TauCeti.SymplecticForm.stdComplexLineEnergy` and the metric area
-`TauCeti.SymplecticForm.stdComplexLineArea` of a field of differentials, with equality throughout
-for an almost everywhere complex-linear differential, in particular for a constant-structure
-`J`-holomorphic map. As there, the differential is kept explicit and all integrals are lower
-Lebesgue integrals of positive parts.
+Integrating over a measure on the source gives the chain
+$`E(u) \ge \operatorname{Area}_g(u) \ge \int u^*\omega` for the energy
+{name}`TauCeti.SymplecticForm.stdComplexLineEnergy` and the metric area
+{forward}`TauCeti.SymplecticForm.stdComplexLineArea` of a field of differentials, with equality
+throughout for an almost everywhere complex-linear differential, in particular for a
+constant-structure $`J`-holomorphic map. As there, the differential is kept explicit and all
+integrals are lower Lebesgue integrals of positive parts.
 
 ## Main declarations
 
-* `TauCeti.SymplecticForm.two_mul_wedgeNorm_le_stdComplexLineEnergyDensity`: the pointwise
-  inequality `2 |F ∂s ∧ F ∂t|_g ≤ energyDensity F`, with equality case
-  `TauCeti.SymplecticForm.two_mul_wedgeNorm_eq_stdComplexLineEnergyDensity_iff` for conformal `F`.
-* `TauCeti.SymplecticForm.stdComplexLineArea`: the metric area of a field of differentials.
-* `TauCeti.SymplecticForm.lintegral_symplecticForm_le_stdComplexLineArea`: `∫ u^*ω ≤ Area_g(u)`.
-* `TauCeti.SymplecticForm.stdComplexLineArea_le_stdComplexLineEnergy`: `Area_g(u) ≤ E(u)`.
-* `TauCeti.SymplecticForm.stdComplexLineArea_eq_stdComplexLineEnergy` and
-  `TauCeti.SymplecticForm.fderiv_stdComplexLineArea_eq_stdComplexLineEnergy`: equality for
-  complex-linear differentials and for constant-structure `J`-holomorphic maps.
+* {forward}`TauCeti.SymplecticForm.two_mul_wedgeNorm_le_stdComplexLineEnergyDensity`: the pointwise
+  inequality $`2 |F \partial_s \wedge F \partial_t|_g \le \operatorname{energyDensity}(F)`, with
+  equality case
+  {forward}`TauCeti.SymplecticForm.two_mul_wedgeNorm_eq_stdComplexLineEnergyDensity_iff` for
+  conformal $`F`.
+* {forward}`TauCeti.SymplecticForm.stdComplexLineArea`: the metric area of a field of differentials.
+* {forward}`TauCeti.SymplecticForm.lintegral_symplecticForm_le_stdComplexLineArea`:
+  $`\int u^*\omega \le \operatorname{Area}_g(u)`.
+* {forward}`TauCeti.SymplecticForm.stdComplexLineArea_le_stdComplexLineEnergy`:
+  $`\operatorname{Area}_g(u) \le E(u)`.
+* {forward}`TauCeti.SymplecticForm.stdComplexLineArea_eq_stdComplexLineEnergy` and
+  {forward}`TauCeti.SymplecticForm.fderiv_stdComplexLineArea_eq_stdComplexLineEnergy`: equality for
+  complex-linear differentials and for constant-structure $`J`-holomorphic maps.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Lemma 2.2.1.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Lemma 2.2.1.
 -/
 
 public section
@@ -62,9 +71,9 @@ section Pointwise
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 variable {J : AlmostComplexStructure V} {ω : SymplecticForm V}
 
-/-- **Area is at most energy, pointwise.** For a compatible pair, twice the metric area density
-`|F ∂s ∧ F ∂t|_g` of a real-linear map out of the standard complex line is at most its energy
-density. -/
+/-- *Area is at most energy, pointwise.* For a compatible pair, twice the metric area density
+$`|F \partial s \land F \partial t|_g` of a real-linear map out of the standard complex line is at
+most its energy density. -/
 theorem two_mul_wedgeNorm_le_stdComplexLineEnergyDensity (hcompat : ω.Compatible J)
     (F : (ℝ × ℝ) →ₗ[ℝ] V) :
     2 * ω.wedgeNorm J (F stdComplexLineReal) (F stdComplexLineImag) ≤
@@ -72,8 +81,9 @@ theorem two_mul_wedgeNorm_le_stdComplexLineEnergyDensity (hcompat : ω.Compatibl
   rw [stdComplexLineEnergyDensity_def]
   exact hcompat.two_mul_wedgeNorm_le _ _
 
-/-- Twice the metric area density equals the energy density exactly when the map is conformal
-for the associated metric: `F ∂s` and `F ∂t` have the same length and are orthogonal. -/
+/-- Twice the metric area density equals the energy density exactly when the map is conformal for
+the associated metric: $`F \partial s` and $`F \partial t` have the same length and are orthogonal.
+-/
 theorem two_mul_wedgeNorm_eq_stdComplexLineEnergyDensity_iff (hcompat : ω.Compatible J)
     (F : (ℝ × ℝ) →ₗ[ℝ] V) :
     2 * ω.wedgeNorm J (F stdComplexLineReal) (F stdComplexLineImag) =
@@ -92,10 +102,11 @@ variable {J : AlmostComplexStructure V} {ω : SymplecticForm V}
 variable {μ ν : Measure X} {du dv : X → (ℝ × ℝ) →ₗ[ℝ] V}
 
 /-- The metric area of a field of real-linear maps out of the standard complex line: the lower
-Lebesgue integral of the wedge norm `|du ∂s ∧ du ∂t|_g` for the associated form
-`g = ω(·, J ·)`. The source measure `μ` is arbitrary. For a compatible pair, Lebesgue measure on a
-planar domain `X`, and the differential `du` of a `C¹` immersion `u`, the area formula identifies
-this with the area of the image surface counted with multiplicity, measured in `g`. -/
+Lebesgue integral of the wedge norm $`|du \partial s \land du \partial t|_g` for the associated form
+$`g = \omega(\cdot, J \cdot)`. The source measure {lean}`μ` is arbitrary. For a compatible pair,
+Lebesgue measure on a planar domain {lean}`X`, and the differential {lean}`du` of a $`C^1` immersion
+$`u`, the area formula identifies this with the area of the image surface counted with multiplicity,
+measured in $`g`. -/
 noncomputable def stdComplexLineArea
     (ω : SymplecticForm V) (J : AlmostComplexStructure V)
     (du : X → ((ℝ × ℝ) →ₗ[ℝ] V)) (μ : Measure X) : ℝ≥0∞ :=
@@ -137,7 +148,7 @@ lemma stdComplexLineArea_mono_measure (hμν : μ ≤ ν) :
   rw [stdComplexLineArea_def, stdComplexLineArea_def]
   exact lintegral_mono' hμν le_rfl
 
-/-- **Integrated Wirtinger inequality, area form.** For a compatible pair, the integral of the
+/-- *Integrated Wirtinger inequality, area form.* For a compatible pair, the integral of the
 positive symplectic area density is at most the metric area. -/
 theorem lintegral_symplecticForm_le_stdComplexLineArea (hcompat : ω.Compatible J) :
     (∫⁻ x, ENNReal.ofReal
@@ -146,7 +157,7 @@ theorem lintegral_symplecticForm_le_stdComplexLineArea (hcompat : ω.Compatible 
   rw [stdComplexLineArea_def]
   exact lintegral_mono fun x => ENNReal.ofReal_le_ofReal (hcompat.apply_le_wedgeNorm _ _)
 
-/-- **Area is at most energy.** For a compatible pair, the metric area of a differential field is
+/-- *Area is at most energy.* For a compatible pair, the metric area of a differential field is
 at most its energy. -/
 theorem stdComplexLineArea_le_stdComplexLineEnergy (hcompat : ω.Compatible J) :
     ω.stdComplexLineArea J du μ ≤ ω.stdComplexLineEnergy J du μ := by
@@ -154,10 +165,10 @@ theorem stdComplexLineArea_le_stdComplexLineEnergy (hcompat : ω.Compatible J) :
   refine lintegral_mono fun x => ENNReal.ofReal_le_ofReal ?_
   linarith [two_mul_wedgeNorm_le_stdComplexLineEnergyDensity hcompat (du x)]
 
-/-- For a compatible pair, a differential field that is complex linear almost everywhere has
-metric area equal to its energy, and hence, by
-`TauCeti.SymplecticForm.stdComplexLineEnergy_eq_lintegral_symplecticForm`, to the integral of its
-symplectic area density. -/
+/-- For a compatible pair, a differential field that is complex linear almost everywhere has metric
+area equal to its energy, and hence, by
+{name}`TauCeti.SymplecticForm.stdComplexLineEnergy_eq_lintegral_symplecticForm`, to the integral of
+its symplectic area density. -/
 theorem stdComplexLineArea_eq_stdComplexLineEnergy (hcompat : ω.Compatible J)
     (hdu : ∀ᵐ x ∂μ, IsComplexLinearMap (AlmostComplexStructure.product ℝ) J (du x)) :
     ω.stdComplexLineArea J du μ = ω.stdComplexLineEnergy J du μ := by
@@ -171,8 +182,8 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 variable {J : AlmostComplexStructure W} {ω : SymplecticForm W}
 variable {f : ℝ × ℝ → W} {μ : Measure (ℝ × ℝ)}
 
-/-- For a compatible pair, a map that is constant-structure `J`-holomorphic almost everywhere has
-metric area equal to its energy. -/
+/-- For a compatible pair, a map that is constant-structure {lean}`J`-holomorphic almost everywhere
+has metric area equal to its energy. -/
 theorem fderiv_stdComplexLineArea_eq_stdComplexLineEnergy (hcompat : ω.Compatible J)
     (hf : ∀ᵐ x ∂μ, IsConstStructureJHolomorphicAt (AlmostComplexStructure.product ℝ) J f x) :
     ω.stdComplexLineArea J (fun x ↦ (fderiv ℝ f x).toLinearMap) μ =

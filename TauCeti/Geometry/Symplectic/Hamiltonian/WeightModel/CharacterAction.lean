@@ -22,8 +22,9 @@ set_option doc.verso true
 
 Let $`G` be a commutative Lie group with Lie algebra $`\mathfrak{g}`, and let $`\chi_k : G \to S^1`,
 $`k \in \iota`, be continuous characters with real weights $`\alpha_k \in \mathfrak{g}^*`,
-$`\chi_k(\exp \xi) = e^{i \alpha_k(\xi)}`. Then $`G` acts on $`\mathbb{C}^{\iota} = \operatorname{EuclideanSpace}(\mathbb{R}, \iota) \times \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` by
-multiplying the coordinate $`z_k = q_k + i p_k` by $`\chi_k(g)`
+$`\chi_k(\exp \xi) = e^{i \alpha_k(\xi)}`. Then $`G` acts on
+$`\mathbb{C}^{\iota} = \operatorname{EuclideanSpace}(\mathbb{R}, \iota) \times \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`
+by multiplying the coordinate $`z_k = q_k + i p_k` by $`\chi_k(g)`
 ({forward}`TauCeti.characterRotationAction`), that is by the rotation
 $`\operatorname{weightRotation}(\arg \circ \chi(g))`. This file makes it a Hamiltonian $`G`-space:
 
@@ -41,15 +42,15 @@ $`\operatorname{weightRotation}(\arg \circ \chi(g))`. This file makes it a Hamil
   is a Hamiltonian torus action whose moment map is the quadratic moment map of a linear symplectic
   action ({forward}`TauCeti.hamiltonianTorusData_linearActionMomentMap_of_smul_eq_weightRotation`,
   an instance of {name}`TauCeti.SymplecticForm.hamiltonianTorusData_linearActionMomentMap`). That
-  moment map is the moment map of the weight model, $`\mu(q, p) = -\frac{1}{2} \sum_k (q_k^2 + p_k^2) \alpha_k`
-  ({name}`TauCeti.weightMomentMap`)
+  moment map is the moment map of the weight model,
+  $`\mu(q, p) = -\frac{1}{2} \sum_k (q_k^2 + p_k^2) \alpha_k` ({name}`TauCeti.weightMomentMap`)
   ({forward}`TauCeti.linearActionMomentMap_apply_eq_weightMomentMap_apply`,
   {forward}`TauCeti.toContinuousLinearMap_linearActionMomentMap`).
 * *Its automorphisms are moment twists.* If the weights map $`\mathfrak{g}` onto
   $`\mathbb{R}^{\iota}`, then every smooth map over an open set of $`\mathfrak{g}^*` which commutes
   with $`G`, preserves $`\mu` and preserves the standard form is, near every point, the moment twist
-  $`x \mapsto \exp(k(\mu(x))) \cdot x` ({name}`TauCeti.momentTwist`) by the gradient $`k = \nabla F` of a smooth
-  function of the moment map
+  $`x \mapsto \exp(k(\mu(x))) \cdot x` ({name}`TauCeti.momentTwist`) by the gradient $`k = \nabla F`
+  of a smooth function of the moment map
   ({forward}`TauCeti.exists_hasFDerivAt_eq_momentTwist_linearActionMomentMap`). This holds also at
   the points with vanishing coordinates, whose stabilizers are nontrivial.
 
@@ -60,17 +61,18 @@ rotations, and near an orbit over the relative interior of a face of the moment 
 is the invariant set where the coordinates of the facets not containing that face do not vanish.
 Since this space is itself a manifold with a Hamiltonian action of $`G`, whose equivariant moment
 map is part of the Hamiltonian torus data above, it is a candidate for the orbit comparison theorem
-{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocalUniqueness.Orbit")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_partialDiffeomorph_apply_eq_of_symplecticSlice`, in the namespace
-{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`. That theorem has further hypotheses, not
-checked here: among them, $`G` is compact (for instance a torus), both forms are closed and
-nondegenerate, the two points have equal moment values, and their stabilizers and symplectic slice
-representations match. Two local isomorphisms of toric manifolds over a face then differ by one of
-the automorphisms classified here, as in the uniqueness half of Delzant's classification.
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocalUniqueness.Orbit")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_partialDiffeomorph_apply_eq_of_symplecticSlice`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`. That theorem has further
+hypotheses, not checked here: among them, $`G` is compact (for instance a torus), both forms are
+closed and nondegenerate, the two points have equal moment values, and their stabilizers and
+symplectic slice representations match. Two local isomorphisms of toric manifolds over a face then
+differ by one of the automorphisms classified here, as in the uniqueness half of Delzant's
+classification.
 
 ## Main definitions
 
-* `TauCeti.characterRotationAction χ`: the action of $`G` on $`\mathbb{C}^{\iota}` through the
-  characters $`\chi`.
+* {forward_lean}`TauCeti.characterRotationAction χ`: the action of $`G` on $`\mathbb{C}^{\iota}`
+  through the characters $`\chi`.
 
 ## Main results
 
@@ -122,8 +124,8 @@ variable {G : Type*} [Group G] {F : Type*} [FunLike F G Circle] [MonoidHomClass 
 
 /-- The action of a group {lean}`G` on $`\mathbb{C}^{\iota}` through characters
 $`\chi_k : G \to S^1`: $`g` multiplies the coordinate $`z_k = q_k + i p_k` by $`\chi_k(g)`, that is
-$`g \cdot z = \operatorname{weightRotation}(k \mapsto \arg(\chi_k(g)))(z)`. It is linear, and it is not an instance since it
-depends on the characters. -/
+$`g \cdot z = \operatorname{weightRotation}(k \mapsto \arg(\chi_k(g)))(z)`. It is linear, and it is
+not an instance since it depends on the characters. -/
 @[instance_reducible]
 def characterRotationAction : DistribMulAction G (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) where
   smul g z := weightRotation (fun k ↦ arg (χ k g : ℂ)) z
@@ -214,8 +216,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   {χ : ι → F} {α : ι → StrongDual ℝ E}
 
 /-- *The exponential acts by the weights.* If {lean}`G` acts on $`\mathbb{C}^{\iota}` through
-characters $`\chi_k` with real weights $`\alpha_k`, $`\chi_k(\exp \xi) = e^{i \alpha_k(\xi)}`, then $`\exp \xi`
-acts by the rotation by the angles $`\alpha_k(\xi)`. -/
+characters $`\chi_k` with real weights $`\alpha_k`, $`\chi_k(\exp \xi) = e^{i \alpha_k(\xi)}`, then
+$`\exp \xi` acts by the rotation by the angles $`\alpha_k(\xi)`. -/
 theorem mulInvariantExp_smul_eq_weightRotation
     (hχ : ∀ (g : G) z, g • z = weightRotation (fun k ↦ arg (χ k g : ℂ)) z)
     (hα : ∀ k (ξ : GroupLieAlgebra I G), χ k (mulInvariantExp (I := I) ξ) = Circle.exp (α k ξ))
@@ -283,8 +285,8 @@ omit [DistribMulAction G (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)]
 symplectic space $`(V, \omega_V)`, and let $`L : V \to \mathbb{C}^{\iota}` be a continuous linear
 map carrying $`\omega_V` to the standard symplectic form and the action of $`g` to the rotation
 $`z_k \mapsto \chi_k(g) z_k` through characters with real weights $`\alpha_k`. Then the quadratic
-moment map $`\mu_V(v)(\xi) = \frac{1}{2} \omega_V(\xi_V v, v)` of {lean}`V` is the moment map of the weight model at
-{lean}`L v`, $`-\frac{1}{2} \sum_k |(L(v))_k|^2 \alpha_k`. -/
+moment map $`\mu_V(v)(\xi) = \frac{1}{2} \omega_V(\xi_V v, v)` of {lean}`V` is the moment map of the
+weight model at {lean}`L v`, $`-\frac{1}{2} \sum_k |(L(v))_k|^2 \alpha_k`. -/
 theorem linearActionMomentMap_apply_eq_weightMomentMap_apply_of_continuousLinearMap
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [DistribMulAction G V]
     [SMulCommClass G ℝ V] [ContMDiffSMul I 𝓘(ℝ, V) ∞ G V] {ωV : SymplecticForm V}
@@ -302,8 +304,8 @@ theorem linearActionMomentMap_apply_eq_weightMomentMap_apply_of_continuousLinear
   ring
 
 /-- *The moment map of the action through characters is the moment map of the weight model.* The
-quadratic moment map $`\mu(z)(\xi) = \frac{1}{2} \omega(\xi_V z, z)` of the linear action of {lean}`G` on
-$`(\mathbb{C}^{\iota}, \omega)` through characters with real weights $`\alpha_k` is
+quadratic moment map $`\mu(z)(\xi) = \frac{1}{2} \omega(\xi_V z, z)` of the linear action of
+{lean}`G` on $`(\mathbb{C}^{\iota}, \omega)` through characters with real weights $`\alpha_k` is
 {lean}`weightMomentMap α`, $`-\frac{1}{2} \sum_k (q_k^2 + p_k^2) \alpha_k`. -/
 theorem linearActionMomentMap_apply_eq_weightMomentMap_apply
     (hχ : ∀ (g : G) z, g • z = weightRotation (fun k ↦ arg (χ k g : ℂ)) z)
@@ -374,13 +376,14 @@ variable {U : Set (StrongDual ℝ E)}
 
 /-- *Automorphisms of the weight model are moment twists by gradients.* Let {lean}`G` act on
 $`\mathbb{C}^{\iota}` through characters $`\chi_k` with real weights $`\alpha_k`,
-$`\chi_k(\exp \xi) = e^{i \alpha_k(\xi)}`, which map $`\mathfrak{g}` onto $`\mathbb{R}^{\iota}`, so that its
-moment map is $`\mu = \operatorname{weightMomentMap}(\alpha)`. Let {lean}`Φ` be a smooth map, on the
-points whose moment value lies in an open set $`U \subseteq \mathfrak{g}^*`, which commutes with the
-action of {lean}`G`, preserves $`\mu` and preserves the standard symplectic form. Then near every
-such point {lean}`x₀` there are an open set $`V \ni \mu x_0` and a smooth function {lean}`F` on $`V`
-with differential $`dF_c = (b \mapsto b(k(c)))` for a smooth $`k : \mathfrak{g}^* \to \mathfrak{g}`, such
-that {lean}`Φ` is the moment twist $`x \mapsto \exp(k(\mu(x))) \cdot x` at every $`x` with $`\mu x \in V`. -/
+$`\chi_k(\exp \xi) = e^{i \alpha_k(\xi)}`, which map $`\mathfrak{g}` onto $`\mathbb{R}^{\iota}`, so
+that its moment map is $`\mu = \operatorname{weightMomentMap}(\alpha)`. Let {lean}`Φ` be a smooth
+map, on the points whose moment value lies in an open set $`U \subseteq \mathfrak{g}^*`, which
+commutes with the action of {lean}`G`, preserves $`\mu` and preserves the standard symplectic form.
+Then near every such point {lean}`x₀` there are an open set $`V \ni \mu x_0` and a smooth function
+{lean}`F` on $`V` with differential $`dF_c = (b \mapsto b(k(c)))` for a smooth
+$`k : \mathfrak{g}^* \to \mathfrak{g}`, such that {lean}`Φ` is the moment twist
+$`x \mapsto \exp(k(\mu(x))) \cdot x` at every $`x` with $`\mu x \in V`. -/
 theorem exists_hasFDerivAt_eq_momentTwist_linearActionMomentMap
     (hχ : ∀ (g : G) z, g • z = weightRotation (fun k ↦ arg (χ k g : ℂ)) z)
     (hα : ∀ k (ξ : GroupLieAlgebra I G), χ k (mulInvariantExp (I := I) ξ) = Circle.exp (α k ξ))

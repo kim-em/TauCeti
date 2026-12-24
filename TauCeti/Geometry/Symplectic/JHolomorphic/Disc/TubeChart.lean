@@ -13,54 +13,59 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem.DomRestrict
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chart of a tube foliated by pseudoholomorphic normal discs
 
-Near an embedded pseudoholomorphic curve `C` in an almost complex four-manifold, Taubes reads the
-fields in coordinates `(z, w)` from a disc bundle over `C`, given by a map `F(z, w)` with
-`F(z, 0) = z` whose restriction to each normal disc `w ↦ F(z, w)` is a `J`-holomorphic disc
-through `z`. The tube map of `TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Foliation`,
-`Φ(p, w) = ι p + u_{p, ξ₀}(w)`, built from the `J`-holomorphic discs `u_{p, ξ₀}` through the
-points `ι p` of a piece of the curve with first jet `ξ₀`, is such a map: it is an antilipschitz
-`C¹` embedding of a tube `‖p - p₀‖ < δ`, `|w| < ε` onto an open set. This file inverts it, and
-reads the almost complex structure in the resulting coordinates.
+Near an embedded pseudoholomorphic curve $`C` in an almost complex four-manifold, Taubes reads the
+fields in coordinates $`(z, w)` from a disc bundle over $`C`, given by a map $`F(z, w)` with
+$`F(z, 0) = z` whose restriction to each normal disc $`w \mapsto F(z, w)` is a $`J`-holomorphic disc
+through $`z`. The tube map of {module}`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Foliation`,
+$`\Phi(p, w) = \iota p + u_{p, \xi_0}(w)`, built from the $`J`-holomorphic discs $`u_{p, \xi_0}`
+through the points $`\iota p` of a piece of the curve with first jet $`\xi_0`, is such a map: it is
+an antilipschitz $`C^1` embedding of a tube $`\|p - p_0\| < \delta`, $`|w| < \varepsilon` onto an
+open set. This file inverts it, and reads the almost complex structure in the resulting coordinates.
 
-When `E × ℂ` and the ambient space `F` have the same real dimension, the tube map is a chart on
-the whole tube: an open partial homeomorphism `e` with source the tube, `C¹` with `C¹` inverse
-(`TauCeti.exists_pos_exists_openPartialHomeomorph_pullbackEnd_apply_zero_mk_eq`). Its derivative
-along the zero section is the linear model `(v, ζ) ↦ ι v + ζ ξ₀`, the identification of the
-tangent directions of the curve and the normal direction `ξ₀`. The derivative of a map that is
-antilipschitz on an open set is antilipschitz there (`HasFDerivAt.antilipschitzWith`), so the
-derivative of the tube map is invertible at every point of the tube, and the injective tube map is
-a chart with `C¹` inverse by the inverse function theorem
-(`ContDiffOn.exists_openPartialHomeomorph_source_eq`). Write
-`e.pullbackEnd J q = De_q⁻¹ ∘ J(e q) ∘ De_q` for the structure read in the chart.
+When $`E \times \mathbb{C}` and the ambient space $`F` have the same real dimension, the tube map is
+a chart on the whole tube: an open partial homeomorphism $`e` with source the tube, $`C^1` with
+$`C^1` inverse
+({forward}`TauCeti.exists_pos_exists_openPartialHomeomorph_pullbackEnd_apply_zero_mk_eq`). Its
+derivative along the zero section is the linear model $`(v, \zeta) \mapsto \iota v + \zeta \xi_0`,
+the identification of the tangent directions of the curve and the normal direction $`\xi_0`. The
+derivative of a map that is antilipschitz on an open set is antilipschitz there
+({name}`HasFDerivAt.antilipschitzWith`), so the derivative of the tube map is invertible at every
+point of the tube, and the injective tube map is a chart with $`C^1` inverse by the inverse function
+theorem ({name}`ContDiffOn.exists_openPartialHomeomorph_source_eq`). Write
+$`\operatorname{pullbackEnd}(e, J, q) = De_q^{-1} \circ J(e(q)) \circ De_q` for the structure read
+in the chart.
 
-* **The vertical discs are complex curves.** At every point `q` of the tube, the slice
-  `w ↦ e (q.1, w)` is `J`-holomorphic, so the structure read in the chart preserves the vertical
-  line `{0} × ℂ` and is multiplication by `i` on it:
-  `e.pullbackEnd J q (0, ζ) = (0, i ζ)`
-  (`OpenPartialHomeomorph.pullbackEnd_apply_zero_mk_of_cauchyRiemann`). This is the hypothesis
-  on the coordinate fields under which pseudoholomorphic curves project holomorphically, and
-  hence positively, to the base in
-  `TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Projection`.
-* **The zero section.** If the base `E` is a complex space and `ι` is complex linear, as for a
-  holomorphic chart of the curve, the structure read in the chart is multiplication by `i` at
-  every point `(p, 0)` of the zero section
-  (`OpenPartialHomeomorph.pullbackEnd_mk_zero_eq_I_smul_of_hasFDerivAt`); in particular the
+* *The vertical discs are complex curves.* At every point $`q` of the tube, the slice
+  $`w \mapsto e(q_1, w)` is $`J`-holomorphic, so the structure read in the chart preserves the
+  vertical line $`\{0\} \times \mathbb{C}` and is multiplication by $`i` on it:
+  $`\operatorname{pullbackEnd}(e, J, q)(0, \zeta) = (0, i \zeta)`
+  ({forward}`OpenPartialHomeomorph.pullbackEnd_apply_zero_mk_of_cauchyRiemann`). This is the
+  hypothesis on the coordinate fields under which pseudoholomorphic curves project holomorphically,
+  and hence positively, to the base in
+  {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Projection`.
+* *The zero section.* If the base $`E` is a complex space and $`\iota` is complex linear, as for a
+  holomorphic chart of the curve, the structure read in the chart is multiplication by $`i` at
+  every point $`(p, 0)` of the zero section
+  ({forward}`OpenPartialHomeomorph.pullbackEnd_mk_zero_eq_I_smul_of_hasFDerivAt`); in particular the
   base coordinate is holomorphic along the curve.
 
 The same block form for a chart whose first factor is the disc variable, built from discs with
-varying centres, is `TauCeti.Geometry.Symplectic.JHolomorphic.Disc.FamilyChart`. The chart here is
-only `C¹`, so the structure read in it is only continuous; estimates that differentiate the
-structure need more regularity of the tube map in the base point.
+varying centres, is {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.FamilyChart`.
+The chart here is only $`C^1`, so the structure read in it is only continuous; estimates that
+differentiate the structure need more regularity of the tube map in the base point.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Appendix E.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -76,10 +81,11 @@ open TauCeti
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
   [NormedSpace ℝ V]
 
-/-- **The structure read in a chart by normal discs is standard on vertical vectors.** At a point
-`q` of the source of a chart `e` on `E × ℂ` whose vertical slice `w ↦ e (q.1, w)` solves the
-Cauchy–Riemann equation `∂ₛu + J(u) ∂ₜu = 0` at `q.2`, with `J(e q)² = -1`, the structure
-`e.pullbackEnd J q` read in the chart sends `(0, ζ)` to `(0, i ζ)`. -/
+/-- *The structure read in a chart by normal discs is standard on vertical vectors.* At a point
+{lean}`q` of the source of a chart {lean}`e` on $`E \times \mathbb{C}` whose vertical slice
+$`w \mapsto e(q_1, w)` solves the Cauchy–Riemann equation $`\partial_s u + J(u) \partial_t u = 0` at
+{lean}`q.2`, with $`J(e q)^2 = -1`, the structure {lean}`e.pullbackEnd J q` read in the chart sends
+$`(0, \zeta)` to $`(0, i \zeta)`. -/
 theorem pullbackEnd_apply_zero_mk_of_cauchyRiemann {e : OpenPartialHomeomorph (E × ℂ) V}
     {J : V → V →L[ℝ] V} {q : E × ℂ} (hq : q ∈ e.source) (he : DifferentiableAt ℝ e q)
     (hs : DifferentiableAt ℝ e.symm (e q)) (hsq : ∀ v, J (e q) (J (e q) v) = -v)
@@ -94,10 +100,11 @@ theorem pullbackEnd_apply_zero_mk_of_cauchyRiemann {e : OpenPartialHomeomorph (E
     simpa [fderiv_slice_right hd] using h
   rw [pullbackEnd_apply, ← h', e.fderiv_symm_apply_fderiv_apply_of_mem_source hq he hs]
 
-/-- **The structure read in a chart by normal discs along the zero section.** Let `E` and `F` be
-complex spaces and `ι : E →L[ℝ] F` complex linear. At a point `(p, 0)` of the source of a chart
-`e` on `E × ℂ` where `e` has the derivative `(v, ζ) ↦ ι v + ζ ξ₀` and `J(e (p, 0))` is
-multiplication by `i`, the structure read in the chart is multiplication by `i`. -/
+/-- *The structure read in a chart by normal discs along the zero section.* Let {lean}`E` and
+{lean}`F` be complex spaces and {lean}`ι : E →L[ℝ] F` complex linear. At a point $`(p, 0)` of the
+source of a chart {lean}`e` on $`E \times \mathbb{C}` where {lean}`e` has the derivative
+$`(v, \zeta) \mapsto \iota v + \zeta \xi_0` and $`J(e(p, 0))` is multiplication by $`i`, the
+structure read in the chart is multiplication by $`i`. -/
 theorem pullbackEnd_mk_zero_eq_I_smul_of_hasFDerivAt [NormedSpace ℂ E] [IsScalarTower ℝ ℂ E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {e : OpenPartialHomeomorph (E × ℂ) F}
     {J : F → F →L[ℝ] F} {ι : E →L[ℝ] F} {ξ₀ : F} {p : E} (hp : (p, 0) ∈ e.source)
@@ -116,9 +123,10 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℂ F]
 
-/-- The derivative at `(p, 0)` of a map `Φ` on `E × ℂ` that agrees with `ι` along `E × {0}` near
-`p`, and whose slice `w ↦ Φ (p, w)` solves the Cauchy–Riemann equation at `0` for the standard
-structure with first jet `ξ₀`, is the linear model `(v, ζ) ↦ ι v + ζ ξ₀`. -/
+/-- The derivative at $`(p, 0)` of a map {lean}`Φ` on $`E \times \mathbb{C}` that agrees with
+{lean}`ι` along $`E \times \{0\}` near {lean}`p`, and whose slice $`w \mapsto \Phi (p, w)` solves
+the Cauchy–Riemann equation at $`0` for the standard structure with first jet {lean}`ξ₀`, is the
+linear model $`(v, \zeta) \mapsto \iota v + \zeta \xi_0`. -/
 private theorem hasFDerivAt_mk_zero_of_cauchyRiemann {Φ : E × ℂ → F} {ι : E →L[ℝ] F} {ξ₀ : F}
     {p : E} (hΦ : DifferentiableAt ℝ Φ (p, 0)) (hι : (fun x ↦ Φ (x, 0)) =ᶠ[𝓝 p] ι)
     (hξ : fderiv ℝ (fun w ↦ Φ (p, w)) 0 1 = ξ₀)
@@ -141,9 +149,9 @@ private theorem hasFDerivAt_mk_zero_of_cauchyRiemann {Φ : E × ℂ → F} {ι :
 variable [FiniteDimensional ℂ F]
 
 /-- The tube map of
-`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_isOpen_image` on a tube
-`ball p₀ r ×ˢ ball 0 r` small enough that `J² = -1` on its image and `J` is standard along its
-zero section. -/
+{name}`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_isOpen_image` on a tube
+$`\operatorname{ball}(p_0, r) \times \operatorname{ball}(0, r)` small enough that $`J^2 = -1` on its
+image and {lean}`J` is standard along its zero section. -/
 private theorem exists_pos_tubeMap [FiniteDimensional ℝ E] {J : F → F →L[ℝ] F} {ι : E →L[ℝ] F}
     {p₀ : E} (hJ : ContDiffAt ℝ 3 J (ι p₀)) (hJι : ∀ᶠ p in 𝓝 p₀, ∀ v, J (ι p) v = I • v)
     (hJJ : ∀ᶠ x in 𝓝 (ι p₀), ∀ v, J x (J x v) = -v) {ξ₀ : F} (hξ₀ : ‖ξ₀‖ < 1) {K : ℝ≥0}
@@ -180,22 +188,25 @@ private theorem exists_pos_tubeMap [FiniteDimensional ℝ E] {J : F → F →L[�
   obtain ⟨-, hι, hξ, -⟩ := hΦ p (hST _ hp0).1
   exact ⟨hι, hξ, (hSN _ hp0).2.2⟩
 
-/-- **The chart of a tube foliated by `J`-holomorphic normal discs.** Let `J : F → (F →L[ℝ] F)`
-be a field of real endomorphisms of a finite-dimensional complex normed space, of class `C³` near
-`ι p₀`, with `J(x)² = -1` near `ι p₀`, and standard along the image of the real-linear map
-`ι : E →L[ℝ] F` from a finite-dimensional space: `J (ι p) v = i v` for `p` near `p₀`. Let
-`ξ₀ ∈ F` with `‖ξ₀‖ < 1` be such that the linear model `L (p, w) = ι p + w ξ₀` is antilipschitz,
-and let `E × ℂ` and `F` have the same real dimension. Then there are `δ, ε > 0` and an open
-partial homeomorphism `e` from the tube `‖p - p₀‖ < δ`, `|w| < ε` onto an open subset of `F`,
-`C¹` with `C¹` inverse, such that
+/-- *The chart of a tube foliated by {lean}`J`-holomorphic normal discs.* Let
+{lean}`J : F → (F →L[ℝ] F)` be a field of real endomorphisms of a finite-dimensional complex normed
+space, of class $`C^3` near {lean}`ι p₀`, with $`J(x)^2 = -1` near {lean}`ι p₀`, and standard along
+the image of the real-linear map {lean}`ι : E →L[ℝ] F` from a finite-dimensional space:
+$`J(\iota(p))(v) = i v` for $`p` near {lean}`p₀`. Let $`\xi_0 \in F` with $`\|\xi_0\| < 1` be such
+that the linear model $`L (p, w) = \iota p + w \xi_0` is antilipschitz, and let
+$`E \times \mathbb{C}` and {lean}`F` have the same real dimension. Then there are
+$`\delta, \varepsilon > 0` and an open partial homeomorphism $`e` from the tube
+$`\|p - p_0\| < \delta`, $`|w| < \varepsilon` onto an open subset of {lean}`F`, $`C^1` with $`C^1`
+inverse, such that
 
-* along the zero section, `e (p, 0) = ι p`, `J (ι p)` is multiplication by `i`, and `e` has the
-  derivative `L`;
-* at every point `q` of the tube, `J(e q)² = -1` and the vertical slice `w ↦ e (q.1, w)` solves the
-  Cauchy–Riemann equation `∂ₛu + J(u) ∂ₜu = 0` at `q.2`, so the tube is foliated by the
-  `J`-holomorphic discs `w ↦ e (p, w)` through the points `ι p`;
-* the structure `e.pullbackEnd J q` read in the chart sends each vertical vector `(0, ζ)` to
-  `(0, i ζ)`. -/
+* along the zero section, $`e (p, 0) = \iota p`, $`J(\iota(p))` is multiplication by $`i`, and $`e`
+  has the derivative $`L`;
+* at every point $`q` of the tube, $`J(e q)^2 = -1` and the vertical slice $`w \mapsto e(q_1, w)`
+  solves the Cauchy–Riemann equation $`\partial_s u + J(u) \partial_t u = 0` at $`q_2`, so the tube
+  is foliated by the {lean}`J`-holomorphic discs $`w \mapsto e (p, w)` through the points
+  $`\iota p`;
+* the structure {name}`OpenPartialHomeomorph.pullbackEnd` of $`e`, $`J` and $`q` read in the chart
+  sends each vertical vector $`(0, \zeta)` to $`(0, i \zeta)`. -/
 theorem exists_pos_exists_openPartialHomeomorph_pullbackEnd_apply_zero_mk_eq
     [FiniteDimensional ℝ E] {J : F → F →L[ℝ] F} {ι : E →L[ℝ] F} {p₀ : E}
     (hJ : ContDiffAt ℝ 3 J (ι p₀)) (hJι : ∀ᶠ p in 𝓝 p₀, ∀ v, J (ι p) v = I • v)

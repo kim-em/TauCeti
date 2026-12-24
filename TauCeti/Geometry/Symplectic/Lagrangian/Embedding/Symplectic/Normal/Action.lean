@@ -10,64 +10,72 @@ public import TauCeti.Topology.VectorBundle.LinearAction
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.HaarAverage
 import TauCeti.Geometry.Manifold.Diffeomorph.Tangent
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.SubmoduleNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a symmetry group on the symplectic normal bundle
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional manifold `N`, and let `f : M → N` be a
-smooth embedding with symplectic tangent images, so that `f` parametrizes a symplectic
-submanifold, with symplectic normal bundle `TM^σ` (`TauCeti.SmoothEmbedding.symplecticNormalSpace`,
-a subbundle of `f *ᵖ TN`). Let a group `Γ` act on `N` by smooth maps preserving `σ`, and on `M` so
-that `f` is equivariant, `f (g • x) = g • f x`; for instance `Γ` may fix the submanifold pointwise
-and act trivially on `M`. The differential of `g •` at `f x` carries tangent vectors of the
-submanifold at `x` to tangent vectors at `g • x`, and preserves `σ`, so it carries the symplectic
-complement at `x` into the symplectic complement at `g • x`
-(`TauCeti.SmoothEmbedding.mfderiv_smul_mem_symplecticNormalSpace`).
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional manifold $`N`, and let
+$`f : M \to N` be a smooth embedding with symplectic tangent images, so that $`f` parametrizes a
+symplectic submanifold, with symplectic normal bundle $`TM^\sigma`
+({name}`TauCeti.SmoothEmbedding.symplecticNormalSpace`, a subbundle of $`f^{*} TN`). Let a group
+$`\Gamma` act on $`N` by smooth maps preserving $`\sigma`, and on $`M` so that $`f` is equivariant,
+$`f (g \cdot x) = g \cdot f x`; for instance $`\Gamma` may fix the submanifold pointwise and act
+trivially on $`M`. The differential of $`g \cdot` at $`f(x)` carries tangent vectors of the
+submanifold at $`x` to tangent vectors at $`g \cdot x`, and preserves $`\sigma`, so it carries the
+symplectic complement at $`x` into the symplectic complement at $`g \cdot x`
+({forward}`TauCeti.SmoothEmbedding.mfderiv_smul_mem_symplecticNormalSpace`).
 
-For a Lie group `Γ` acting smoothly on `N`, these differentials form a linear action of `Γ` on the
-symplectic normal bundle covering the action on `M`
-(`TauCeti.SmoothEmbedding.symplecticNormalAction`, a `TauCeti.LinearBundleAction`): `g` acts on the
-fibres by the differential of `g •`, and on the total space by `(g, v) ↦ g⁻¹ • v`, which is
-continuous since it is the restriction of the tangent lift of the action on `N`
-(`TangentBundle.instContMDiffSMul`). The action preserves the fibre form `Ω = σ|TM^σ`
-(`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat_symplecticNormalAction`), and it is `C^m` on
-`Γ × TM^σ` for the `C^m` vector bundle structure of `TM^σ`, when the embedding is `C^(m + 1)`
-(`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalAction_symm`). These are the hypotheses on the
-action in `CovariantDerivative.mpullback_minimalCouplingForm_inv_smul`, by which a connection on
-`(TM^σ, Ω)` invariant under the action has an invariant minimal coupling form: the model for the
-equivariant normal form of a symplectic action near an invariant symplectic submanifold, such as a
-component of the fixed set of a compact group of symplectomorphisms.
+For a Lie group $`\Gamma` acting smoothly on $`N`, these differentials form a linear action of
+$`\Gamma` on the symplectic normal bundle covering the action on $`M`
+({forward}`TauCeti.SmoothEmbedding.symplecticNormalAction`, a {name}`TauCeti.LinearBundleAction`):
+$`g` acts on the fibres by the differential of $`g \cdot`, and on the total space by
+$`(g, v) \mapsto g^{-1} \cdot v`, which is continuous since it is the restriction of the tangent
+lift of the action on $`N` ({name}`TangentBundle.instContMDiffSMul`). The action preserves the fibre
+form $`\Omega = \sigma|_{TM^\sigma}`
+({forward}`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat_symplecticNormalAction`), and it is
+$`C^m` on $`\Gamma \times TM^\sigma` for the $`C^m` vector bundle structure of $`TM^\sigma`, when
+the embedding is $`C^{m + 1}`
+({forward}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalAction_symm`). These are the hypotheses
+on the action in
+{name (scope := "TauCeti.Geometry.Symplectic.MinimalCoupling.Bundle.Invariant")}`CovariantDerivative.mpullback_minimalCouplingForm_inv_smul`,
+by which a connection on $`(TM^\sigma, \Omega)` invariant under the action has an invariant minimal
+coupling form: the model for the equivariant normal form of a symplectic action near an invariant
+symplectic submanifold, such as a component of the fixed set of a compact group of
+symplectomorphisms.
 
-For a compact Lie group `Γ` and a σ-compact `M`, the symplectic normal bundle carries a smooth
-connection invariant under this action
-(`TauCeti.SmoothEmbedding.exists_contMDiffCovariantDerivative_symplecticNormalAction`), the Haar
-average of any smooth connection
-(`TauCeti.LinearBundleAction.exists_contMDiffCovariantDerivative_smul_section`).
-The averaging theorem asks for normed fibres; the fibres of `TM^σ`, submodules of tangent spaces,
-are given the model norm, whose topology is their subspace topology
-(`Submodule.tangentSpaceNormedAddCommGroup`).
+For a compact Lie group $`\Gamma` and a σ-compact $`M`, the symplectic normal bundle carries a
+smooth connection invariant under this action
+({forward}`TauCeti.SmoothEmbedding.exists_contMDiffCovariantDerivative_symplecticNormalAction`), the
+Haar average of any smooth connection
+({name}`TauCeti.LinearBundleAction.exists_contMDiffCovariantDerivative_smul_section`). The averaging
+theorem asks for normed fibres; the fibres of $`TM^\sigma`, submodules of tangent spaces, are given
+the model norm, whose topology is their subspace topology
+({name}`Submodule.tangentSpaceNormedAddCommGroup`).
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.symplecticNormalAction`: the action of `Γ` on the symplectic normal
-  bundle by the differentials of the action on `N`.
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalAction`: the action of $`\Gamma` on the
+  symplectic normal bundle by the differentials of the action on $`N`.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.mfderiv_smul_mem_symplecticNormalSpace`: the differentials of the
-  action preserve the symplectic normal spaces.
-* `TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat_symplecticNormalAction`: the action preserves
-  the fibre form of the symplectic normal bundle.
-* `TauCeti.SmoothEmbedding.contMDiff_symplecticNormalAction_symm`: the action is `C^m` for the
-  `C^m` vector bundle structure of `TM^σ`.
-* `TauCeti.SmoothEmbedding.exists_contMDiffCovariantDerivative_symplecticNormalAction`: for a
-  compact Lie group, `TM^σ` carries a smooth invariant connection.
+* {forward}`TauCeti.SmoothEmbedding.mfderiv_smul_mem_symplecticNormalSpace`: the differentials of
+  the action preserve the symplectic normal spaces.
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat_symplecticNormalAction`: the action
+  preserves the fibre form of the symplectic normal bundle.
+* {forward}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalAction_symm`: the action is $`C^m` for
+  the $`C^m` vector bundle structure of $`TM^\sigma`.
+* {forward}`TauCeti.SmoothEmbedding.exists_contMDiffCovariantDerivative_symplecticNormalAction`: for
+  a compact Lie group, $`TM^\sigma` carries a smooth invariant connection.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 3.4 (the symplectic normal bundle).
-* V. Guillemin and S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin and S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 22 (equivariant normal forms near invariant submanifolds).
 -/
 
@@ -90,10 +98,10 @@ variable {E V H G M N : Type*}
   {n : ℕ∞ω} {σ : SmoothTwoForm J N}
   {Γ : Type*} [Group Γ] [MulAction Γ M] [MulAction Γ N]
 
-/-- **Symmetries preserve symplectic normal spaces.** Let a group `Γ` act on `N` by smooth maps
-preserving `σ`, and on `M` so that the embedding `f` is equivariant. Then the differential of
-`g •` at `f x` maps the symplectic normal space at `x` into the symplectic normal space at
-`g • x`. -/
+/-- *Symmetries preserve symplectic normal spaces.* Let a group {lean}`Γ` act on {lean}`N` by smooth
+maps preserving {lean}`σ`, and on {lean}`M` so that the embedding {lean}`f` is equivariant. Then the
+differential of $`g \cdot` at $`f(x)` maps the symplectic normal space at {lean}`x` into the
+symplectic normal space at $`g \cdot x`. -/
 theorem mfderiv_smul_mem_symplecticNormalSpace [ContMDiffConstSMul J ∞ Γ N]
     (f : SmoothEmbedding I J n M N) (hσ : σ.IsNondegenerate)
     (hf : ∀ (g : Γ) x, f (g • x) = g • f x)
@@ -136,9 +144,9 @@ variable [ContMDiffConstSMul J ∞ Γ N] (f : SmoothEmbedding I J n M N) (hσ : 
   (hσΓ : ∀ g : Γ, SmoothForm.mpullback (fun y : N ↦ g • y) (contMDiff_const_smul g) σ = σ)
   (hn : n ≠ 0)
 
-/-- The fibre map of `g` on the symplectic normal bundle, from the fibre over `g⁻¹ • y` to the fibre
-over `y`: the differential of `g •` at `f (g⁻¹ • y)`, with inverse the differential of `g⁻¹ •` at
-`f y`. -/
+/-- The fibre map of {lean}`g` on the symplectic normal bundle, from the fibre over
+$`g^{-1} \cdot y` to the fibre over {lean}`y`: the differential of $`g \cdot` at
+{lean}`f (g⁻¹ • y)`, with inverse the differential of $`g^{-1} \cdot` at {lean}`f y`. -/
 private def symplecticNormalEquiv (g : Γ) (y : M) :
     f.symplecticNormalSpace hσ (g⁻¹ • y) hn ≃L[ℝ] f.symplecticNormalSpace hσ y hn :=
   -- Moving `g⁻¹ • y` by `g` gives `y` back, on `M` and on `N`.
@@ -181,7 +189,7 @@ private theorem coe_symplecticNormalEquiv_symm_apply (g : Γ) (y : M)
   -- equal points `g⁻¹ • f y` and `f (g⁻¹ • y)`.
   eq_of_heq (heq_tangentSpaceCast (show g⁻¹ • f y = f (g⁻¹ • y) from (hf g⁻¹ y).symm) _)
 
-/-- The fibre map of `1` moves every section to itself. -/
+/-- The fibre map of $`1` moves every section to itself. -/
 private theorem symplecticNormalEquiv_one (s : ∀ x, f.symplecticNormalSpace hσ x hn) (y : M) :
     f.symplecticNormalEquiv hσ hf hσΓ hn 1 y (s ((1 : Γ)⁻¹ • y)) = s y := Subtype.ext <| by
   have hs : ((s ((1 : Γ)⁻¹ • y) : TangentSpace J (f ((1 : Γ)⁻¹ • y))) : V) =
@@ -198,8 +206,8 @@ private theorem symplecticNormalEquiv_one (s : ∀ x, f.symplecticNormalSpace h�
       (s ((1 : Γ)⁻¹ • y) : TangentSpace J (f ((1 : Γ)⁻¹ • y)))
   exact (f.coe_symplecticNormalEquiv_apply hσ hf hσΓ hn 1 y _).trans (hid.trans hs)
 
-/-- Moving a section by the fibre maps of `g * h` is moving it by those of `h` and then by those
-of `g`. -/
+/-- Moving a section by the fibre maps of $`g \cdot h` is moving it by those of {lean}`h` and then
+by those of {lean}`g`. -/
 private theorem symplecticNormalEquiv_mul (g h : Γ) (s : ∀ x, f.symplecticNormalSpace hσ x hn)
     (y : M) :
     f.symplecticNormalEquiv hσ hf hσΓ hn (g * h) y (s ((g * h)⁻¹ • y)) =
@@ -237,8 +245,8 @@ variable {EΓ HΓ : Type*} [NormedAddCommGroup EΓ] [NormedSpace ℝ EΓ] [Topol
   (IΓ : ModelWithCorners ℝ EΓ HΓ) [TopologicalSpace Γ] [ChartedSpace HΓ Γ] [LieGroup IΓ ∞ Γ]
   [ContMDiffSMul IΓ J ∞ Γ N]
 
-/-- The map `(g, v) ↦ g⁻¹ • v` on `Γ × TM^σ` is continuous: read in `TN`, it is the tangent lift of
-the action, which is smooth. -/
+/-- The map $`(g, v) \mapsto g^{-1} \cdot v` on $`\Gamma \times TM^\sigma` is continuous: read in
+$`TN`, it is the tangent lift of the action, which is smooth. -/
 private theorem continuous_symplecticNormalEquiv_symm (F : Type*) (f : SmoothEmbedding I J n M N)
     (hσ : σ.IsNondegenerate) (hf : ∀ (g : Γ) x, f (g • x) = g • f x)
     (hσΓ : ∀ g : Γ, SmoothForm.mpullback (fun y : N ↦ g • y)
@@ -269,13 +277,15 @@ private theorem continuous_symplecticNormalEquiv_symm (F : Type*) (f : SmoothEmb
   exact (f.isEmbedding.continuous_iff.2
     ((FiberBundle.continuous_proj V (TangentSpace J)).comp hT)).prodMk hT
 
-/-- **The action of a symmetry group on the symplectic normal bundle.** Let a Lie group `Γ` act
-smoothly on `N` preserving `σ`, and on `M` so that the embedding `f` of a symplectic submanifold is
-equivariant. Then `g` maps the symplectic normal space at `x` to the symplectic normal space at
-`g • x` by the differential of `g •`, and these maps form a continuous linear action of `Γ` on the
-symplectic normal bundle `TM^σ`, covering the action on `M`. The fibre map `Φ g y` from the fibre
-over `g⁻¹ • y` to the fibre over `y` is the differential of `g •` at `f (g⁻¹ • y)`
-(`TauCeti.SmoothEmbedding.coe_symplecticNormalAction_apply`). The model fibre `F` is arbitrary. -/
+/-- *The action of a symmetry group on the symplectic normal bundle.* Let a Lie group {lean}`Γ` act
+smoothly on {lean}`N` preserving {lean}`σ`, and on {lean}`M` so that the embedding {lean}`f` of a
+symplectic submanifold is equivariant. Then $`g` maps the symplectic normal space at $`x` to the
+symplectic normal space at $`g \cdot x` by the differential of $`g \cdot`, and these maps form a
+continuous linear action of {lean}`Γ` on the symplectic normal bundle $`TM^\sigma`, covering the
+action on {lean}`M`. The fibre map $`\Phi g y` from the fibre over $`g^{-1} \cdot y` to the fibre
+over $`y` is the differential of $`g \cdot` at $`f (g^{-1} \cdot y)`
+({forward}`TauCeti.SmoothEmbedding.coe_symplecticNormalAction_apply`). The model fibre {lean}`F` is
+arbitrary. -/
 def symplecticNormalAction (F : Type*) (f : SmoothEmbedding I J n M N) (hσ : σ.IsNondegenerate)
     (hf : ∀ (g : Γ) x, f (g • x) = g • f x)
     (hσΓ : ∀ g : Γ, SmoothForm.mpullback (fun y : N ↦ g • y)
@@ -292,8 +302,8 @@ variable {IΓ} {F : Type*} {f : SmoothEmbedding I J n M N} {hσ : σ.IsNondegene
   {hσΓ : ∀ g : Γ, SmoothForm.mpullback (fun y : N ↦ g • y)
     (ContMDiffSMul.contMDiff_const_smul (I := IΓ) g) σ = σ} {hn : n ≠ 0}
 
-/-- The fibre map of `g` from the fibre over `g⁻¹ • y` to the fibre over `y` is the differential of
-`g •` at `f (g⁻¹ • y)`. -/
+/-- The fibre map of {lean}`g` from the fibre over $`g^{-1} \cdot y` to the fibre over {lean}`y` is
+the differential of $`g \cdot` at {lean}`f (g⁻¹ • y)`. -/
 @[simp]
 theorem coe_symplecticNormalAction_apply (g : Γ) (y : M)
     (v : f.symplecticNormalSpace hσ (g⁻¹ • y) hn) :
@@ -302,8 +312,8 @@ theorem coe_symplecticNormalAction_apply (g : Γ) (y : M)
   haveI : ContMDiffConstSMul J ∞ Γ N := ContMDiffSMul.contMDiffConstSMul IΓ
   f.coe_symplecticNormalEquiv_apply hσ hf hσΓ hn g y v
 
-/-- The inverse of the fibre map of `g` from the fibre over `g⁻¹ • y` to the fibre over `y` is the
-differential of `g⁻¹ •` at `f y`. -/
+/-- The inverse of the fibre map of {lean}`g` from the fibre over $`g^{-1} \cdot y` to the fibre
+over {lean}`y` is the differential of $`g^{-1} \cdot` at {lean}`f y`. -/
 @[simp]
 theorem coe_symplecticNormalAction_symm_apply (g : Γ) (y : M)
     (w : f.symplecticNormalSpace hσ y hn) :
@@ -313,8 +323,9 @@ theorem coe_symplecticNormalAction_symm_apply (g : Γ) (y : M)
   haveI : ContMDiffConstSMul J ∞ Γ N := ContMDiffSMul.contMDiffConstSMul IΓ
   f.coe_symplecticNormalEquiv_symm_apply hσ hf hσΓ hn g y w
 
-/-- **The action on the symplectic normal bundle preserves its fibre form.** The fibre maps of the
-action of `Γ` on `TM^σ` are linear symplectic maps for the restrictions of `σ` to the fibres. -/
+/-- *The action on the symplectic normal bundle preserves its fibre form.* The fibre maps of the
+action of {lean}`Γ` on $`TM^\sigma` are linear symplectic maps for the restrictions of {lean}`σ` to
+the fibres. -/
 theorem symplecticNormalSpaceFlat_symplecticNormalAction (g : Γ) (y : M)
     (u v : f.symplecticNormalSpace hσ (g⁻¹ • y) hn) :
     f.symplecticNormalSpaceFlat hσ y hn (f.symplecticNormalAction IΓ F hσ hf hσΓ hn g y u)
@@ -342,11 +353,12 @@ variable {EΓ HΓ : Type*} [NormedAddCommGroup EΓ] [NormedSpace ℝ EΓ] [Topol
   (hm' : m + 1 ≤ ∞) (hr : finrank ℝ V = finrank ℝ E + r)
 
 include h hf hm hm' hr in
-/-- **The action on the symplectic normal bundle is `C^m`.** For a `C^n` embedding of a
-symplectic submanifold of codimension `r`, equivariant for a smooth action of a Lie group `Γ`
-preserving `σ`, and for `m + 1 ≤ n`, the map `(g, v) ↦ g⁻¹ • v` on `Γ × TM^σ`, sending a
-symplectic normal vector `v` over `y` to its image `d(g⁻¹ •) v` over `g⁻¹ • y`, is `C^m` for the
-`C^m` vector bundle structure `TauCeti.SmoothEmbedding.symplecticNormalFiberBundle` of `TM^σ`. -/
+/-- *The action on the symplectic normal bundle is $`C^m`.* For a $`C^n` embedding of a symplectic
+submanifold of codimension {lean}`r`, equivariant for a smooth action of a Lie group {lean}`Γ`
+preserving {lean}`σ`, and for $`m + 1 \le n`, the map $`(g, v) \mapsto g^{-1} \cdot v` on
+$`\Gamma \times TM^\sigma`, sending a symplectic normal vector $`v` over $`y` to its image
+$`d(g^{-1} \cdot) v` over $`g^{-1} \cdot y`, is $`C^m` for the $`C^m` vector bundle structure
+{name}`TauCeti.SmoothEmbedding.symplecticNormalFiberBundle` of $`TM^\sigma`. -/
 theorem contMDiff_symplecticNormalAction_symm :
     letI := f.symplecticNormalFiberBundle h hn hm hm' hr
     letI := f.symplecticNormalVectorBundle h hn hm hm' hr
@@ -392,13 +404,14 @@ variable {EΓ HΓ : Type*} [NormedAddCommGroup EΓ] [NormedSpace ℝ EΓ] [Topol
   [ContMDiffSMul IΓ J ∞ Γ N] [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [IsManifold I ∞ M]
   {r : ℕ}
 
-/-- **Invariant connections on the symplectic normal bundle.** Let a compact Lie group `Γ` act
-smoothly on `N` preserving `σ`, and on a σ-compact Hausdorff manifold `M` so that the smooth
-embedding `f` of a symplectic submanifold of codimension `r` is equivariant. Then the symplectic
-normal bundle `TM^σ` carries a smooth connection `∇` invariant under the action of `Γ` by the
-differentials of the action on `N` (`TauCeti.SmoothEmbedding.symplecticNormalAction`): for every
-`g` and every section `s` differentiable at `g⁻¹ • y`,
-`∇ (g • s) y = Φ g y ∘ ∇ s (g⁻¹ • y) ∘ d(g⁻¹ •)_y`. -/
+/-- *Invariant connections on the symplectic normal bundle.* Let a compact Lie group {lean}`Γ` act
+smoothly on {lean}`N` preserving {lean}`σ`, and on a σ-compact Hausdorff manifold {lean}`M` so that
+the smooth embedding {lean}`f` of a symplectic submanifold of codimension {lean}`r` is equivariant.
+Then the symplectic normal bundle $`TM^\sigma` carries a smooth connection $`\nabla` invariant under
+the action of {lean}`Γ` by the differentials of the action on {lean}`N`
+({name}`TauCeti.SmoothEmbedding.symplecticNormalAction`): for every $`g` and every section $`s`
+differentiable at $`g^{-1} \cdot y`,
+$`\nabla (g \cdot s) y = \Phi g y \circ \nabla s (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`. -/
 theorem exists_contMDiffCovariantDerivative_symplecticNormalAction [T2Space M]
     [SigmaCompactSpace M] [CompactSpace Γ] [T2Space Γ] {f : SmoothEmbedding I J ∞ M N}
     {hσ : σ.IsNondegenerate} (h : hσ.HasSymplecticTangentImages I f)

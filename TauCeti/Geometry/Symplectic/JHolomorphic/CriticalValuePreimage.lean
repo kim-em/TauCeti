@@ -8,27 +8,32 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.Polynomial
 public import TauCeti.Geometry.Symplectic.JHolomorphic.RiemannSurface
 import TauCeti.Analysis.Complex.RiemannSurface.CriticalPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The preimage of the critical values of a polynomial map of the sphere
 
-For a map `u : S → N` from a Riemann surface, the factorization of a closed pseudoholomorphic
-curve through a simple one is built off the finite set `B = u⁻¹(u(Crit u))`
-(`TauCeti.criticalValuePreimage`), the full preimage of the critical values rather than the
-critical set `Crit u` alone. This file computes `B` for polynomial maps of the Riemann sphere.
+For a map $`u : S \to N` from a Riemann surface, the factorization of a closed pseudoholomorphic
+curve through a simple one is built off the finite set $`B = u^{-1}(u(\operatorname{Crit}(u)))`
+({name}`TauCeti.criticalValuePreimage`), the full preimage of the critical values rather than the
+critical set $`\operatorname{Crit}(u)` alone. This file computes $`B` for polynomial maps of the
+Riemann sphere.
 
-For a polynomial `p` of degree at least `2`, the critical points of its extension to the Riemann
-sphere are `∞` and the roots of `p'`
-(`TauCeti.RiemannSurface.setOf_mfderiv_real_onePointMap_eval_eq_zero`). These are its ramification
-points, so `u(Crit u)` is its set of branch values `∞` and the critical values of `p`
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues_spherePolynomial`), and `B` consists
-of `∞` and of the finite points `z` with `p(z) = p(c)` for some root `c` of `p'`
-(`TauCeti.criticalValuePreimage_onePointMap_eval`). Such a `z` need not be critical itself: for
-`p = X² (X - 1)` the point `1` has the critical value `p(0) = 0` but `p'(1) = 1`.
+For a polynomial $`p` of degree at least $`2`, the critical points of its extension to the Riemann
+sphere are $`\infty` and the roots of $`p'`
+({name}`TauCeti.RiemannSurface.setOf_mfderiv_real_onePointMap_eval_eq_zero`). These are its
+ramification points, so $`u(\operatorname{Crit}(u))` is its set of branch values $`\infty` and the
+critical values of $`p`
+({name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues_spherePolynomial`), and $`B`
+consists of $`\infty` and of the finite points $`z` with $`p(z) = p(c)` for some root $`c` of $`p'`
+({forward}`TauCeti.criticalValuePreimage_onePointMap_eval`). Such a $`z` need not be critical
+itself: for $`p = X^2 (X - 1)` the point $`1` has the critical value $`p(0) = 0` but $`p'(1) = 1`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012, Proposition 2.5.1 and its proof.
 -/
 
@@ -43,10 +48,11 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- **The preimage of the critical values of a polynomial map of the Riemann sphere.** For a
-polynomial `p` of degree at least `2`, the set `B = u⁻¹(u(Crit u))` of its extension `u` to the
-Riemann sphere is the preimage under `u` of `∞` and the critical values of `p`: the critical
-points of `u` are its ramification points, so `u(Crit u)` is the set of branch values of `u`. -/
+/-- *The preimage of the critical values of a polynomial map of the Riemann sphere.* For a
+polynomial {lean}`p` of degree at least $`2`, the set $`B = u^{-1}(u(\operatorname{Crit}(u)))` of
+its extension $`u` to the Riemann sphere is the preimage under $`u` of $`\infty` and the critical
+values of {lean}`p`: the critical points of $`u` are its ramification points, so
+$`u(\operatorname{Crit}(u))` is the set of branch values of $`u`. -/
 theorem criticalValuePreimage_onePointMap_eval {p : ℂ[X]} (hp : 1 < p.natDegree) :
     criticalValuePreimage 𝓘(ℝ, ℂ) (OnePoint.map fun z : ℂ ↦ p.eval z) =
       (OnePoint.map fun z : ℂ ↦ p.eval z) ⁻¹' insert ∞ ((↑) '' p.criticalValues ℂ) := by

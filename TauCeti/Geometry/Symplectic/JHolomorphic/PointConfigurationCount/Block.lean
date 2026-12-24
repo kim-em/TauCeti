@@ -7,55 +7,60 @@ module
 
 public import TauCeti.Data.Finsupp.Filter
 public import TauCeti.Geometry.Symplectic.JHolomorphic.PointConfigurationCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The count through points over a block of candidates carrying no points
 
-Taubes's invariant of a class `A` with `d(A) = 2k` counts configurations of embedded
-pseudoholomorphic curves through `k` generic points (`TauCeti.pointConfigurationCount`). The
-square-zero tori `T` with `κ · T = 0` have index zero, so generic points avoid them, while they
-may occur with any multiplicity. This file shows that such candidates split off the count through
-the points: the count is the count through the points of the remaining candidates, convolved with
-the count without points of the tori, which on a ray is a coefficient of the ray series.
+Taubes's invariant of a class $`A` with $`d(A) = 2k` counts configurations of embedded
+pseudoholomorphic curves through $`k` generic points ({name}`TauCeti.pointConfigurationCount`). The
+square-zero tori $`T` with $`\kappa \cdot T = 0` have index zero, so generic points avoid them,
+while they may occur with any multiplicity. This file shows that such candidates split off the count
+through the points: the count is the count through the points of the remaining candidates, convolved
+with the count without points of the tori, which on a ray is a coefficient of the ray series.
 
-* **Two blocks.** Let `s` and `t` be disjoint sets of candidates such that every candidate of `s`
-  is compatible, in both orders, with every candidate of `t`, and let the candidates of `t` carry
-  none of the points. A point configuration of `s ∪ t` is then the same as a point configuration
-  of `s` together with a configuration of `t`: the components in `t` cover no point, so those in
-  `s` cover all of them. For candidates of positive area `ω`, finitely many of area at most `ω A`,
-  the count through the points over `s ∪ t` is the convolution
-  (`TauCeti.pointConfigurationCount_union_eq_finsum`)
+* *Two blocks.* Let $`s` and $`t` be disjoint sets of candidates such that every candidate of $`s`
+  is compatible, in both orders, with every candidate of $`t`, and let the candidates of $`t` carry
+  none of the points. A point configuration of $`s \cup t` is then the same as a point configuration
+  of $`s` together with a configuration of $`t`: the components in $`t` cover no point, so those in
+  $`s` cover all of them. For candidates of positive area $`\omega`, finitely many of area at most
+  $`\omega A`, the count through the points over $`s \cup t` is the convolution
+  ({forward}`TauCeti.pointConfigurationCount_union_eq_finsum`)
 
-  `N^P_{s ∪ t}(A) = ∑ᶠ B, N^P_s(B) N_t(A - B)`.
+  $`N^P_{s \cup t}(A) = \sum^{f}_{B} N^P_s(B) N_t(A - B)`.
 
-  Without points this is `TauCeti.configurationCount_union_eq_finsum`.
-* **On a ray.** If the classes of the candidates of `t` are multiples of a class `A₀` of positive
-  area, only the classes `B = A - j • A₀` with `j • ω A₀ ≤ ω A` contribute, and the convolution is
-  a finite sum over `j` (`TauCeti.pointConfigurationCount_union_eq_sum_range`). When `t` is a
-  pairwise compatible family of tori with the four-twist weights, the count of `t` in class
-  `j • A₀` is the `j`-th coefficient of its ray series `∏ f_(σ c, i c)(t ^ m c)`, so
-  (`TauCeti.pointConfigurationCount_union_eq_sum_coeff_rayTorusWeightSeries`)
+  Without points this is
+  {name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.ConfigurationCount.Block")}`TauCeti.configurationCount_union_eq_finsum`.
+* *On a ray.* If the classes of the candidates of $`t` are multiples of a class $`A_0` of positive
+  area, only the classes $`B = A - j \cdot A_0` with $`j \cdot \omega A_0 \le \omega A` contribute,
+  and the convolution is a finite sum over $`j`
+  ({forward}`TauCeti.pointConfigurationCount_union_eq_sum_range`). When $`t` is a pairwise
+  compatible family of tori with the four-twist weights, the count of $`t` in class $`j \cdot A_0`
+  is the $`j`-th coefficient of its ray series $`\prod_c f_{(\sigma(c), i(c))}(t^{m(c)})`, so
+  ({forward}`TauCeti.pointConfigurationCount_union_eq_sum_coeff_rayTorusWeightSeries`)
 
-  `N^P_{s ∪ t}(A) = ∑_{j ≤ J} N^P_s(A - j • A₀) [t ^ j] ∏ f_(σ c, i c)(t ^ m c)`.
+  $`N^P_{s \cup t}(A) = \sum_{j \le J} N^P_s(A - j \cdot A_0) \, [t^j] \prod_c f_{(\sigma(c), i(c))}(t^{m(c)})`.
 
 The candidates, their classes, point incidences, compatibility and weights are inputs here, as in
-`TauCeti.Geometry.Symplectic.JHolomorphic.PointConfigurationCount`; that generic points avoid the
-tori of index zero is a separate geometric theorem.
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.PointConfigurationCount`; that generic points
+avoid the tori of index zero is a separate geometric theorem.
 
 ## Main results
 
-* `TauCeti.pointConfigurationCount_union_eq_finsum`: the count through the points over a block
-  carrying no points, compatible with the other candidates, is a convolution.
-* `TauCeti.pointConfigurationCount_union_eq_sum_range`: the convolution for a block whose classes
-  lie on a ray of positive area.
-* `TauCeti.pointConfigurationCount_union_eq_sum_coeff_rayTorusWeightSeries`: the convolution with
-  the coefficients of the ray series of a family of tori.
+* {forward}`TauCeti.pointConfigurationCount_union_eq_finsum`: the count through the points over a
+  block carrying no points, compatible with the other candidates, is a convolution.
+* {forward}`TauCeti.pointConfigurationCount_union_eq_sum_range`: the convolution for a block whose
+  classes lie on a ray of positive area.
+* {forward}`TauCeti.pointConfigurationCount_union_eq_sum_coeff_rayTorusWeightSeries`: the
+  convolution with the coefficients of the ray series of a family of tori.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* D. McDuff, *Lectures on Gromov invariants for symplectic 4-manifolds*, arXiv:dg-ga/9606005.
+* D. McDuff, _Lectures on Gromov invariants for symplectic 4-manifolds_, arXiv:dg-ga/9606005.
 -/
 
 public section
@@ -71,9 +76,9 @@ section Union
 variable [AddCommGroup H] {r : ι → ι → Prop} {cls : ι → H} {pts : ι → Finset P} {s t : Set ι}
   {A B : H}
 
-/-- A point configuration `m` of `s` in class `B` together with a configuration `n` of `t` in
-class `A - B` is a point configuration of `s ∪ t` in class `A`, and splitting it along `s`
-recovers `m` and `n`. -/
+/-- A point configuration {lean}`m` of {lean}`s` in class {lean}`B` together with a configuration
+{lean}`n` of {lean}`t` in class $`A - B` is a point configuration of $`s \cup t` in class {lean}`A`,
+and splitting it along {lean}`s` recovers {lean}`m` and {lean}`n`. -/
 private theorem add_mem_pointConfigurations_union [DecidablePred (· ∈ s)] (hst : Disjoint s t)
     (hcomp : ∀ c ∈ s, ∀ d ∈ t, r c d ∧ r d c) {m n : ι →₀ ℕ}
     (hm : m ∈ pointConfigurations r cls pts s B)
@@ -88,8 +93,8 @@ private theorem add_mem_pointConfigurations_union [DecidablePred (· ∈ s)] (hs
   rw [← hs, Finsupp.mem_support_filter] at hc
   exact ⟨c, hc.1, hpc⟩
 
-/-- A point configuration of `s ∪ t`, where the candidates of `t` carry no points, splits into a
-point configuration of `s` and a configuration of `t`. -/
+/-- A point configuration of $`s \cup t`, where the candidates of {lean}`t` carry no points, splits
+into a point configuration of {lean}`s` and a configuration of {lean}`t`. -/
 private theorem filter_mem_pointConfigurations [DecidablePred (· ∈ s)]
     (hpts : ∀ d ∈ t, pts d = ∅) {l : ι →₀ ℕ} (hl : l ∈ pointConfigurations r cls pts (s ∪ t) A) :
     l.filter (· ∈ s) ∈ pointConfigurations r cls pts s
@@ -112,10 +117,10 @@ private theorem filter_mem_pointConfigurations [DecidablePred (· ∈ s)]
     exact (hl.1 hdl).resolve_left hds
   · rw [eq_sub_iff_add_eq', ← map_add, Finsupp.filter_add_filter_not, hl.2.2]
 
-/-- Both parts of a point configuration of `s ∪ t` in class `A`, where the candidates of `t`
-carry no points, have area at most `ω A`. So if the candidates have positive area, finitely many
-of area at most `ω A`, the configurations of the two blocks in the classes of the parts are finite
-in number. -/
+/-- Both parts of a point configuration of $`s \cup t` in class {lean}`A`, where the candidates of
+{lean}`t` carry no points, have area at most {lean}`ω A`. So if the candidates have positive area,
+finitely many of area at most {lean}`ω A`, the configurations of the two blocks in the classes of
+the parts are finite in number. -/
 private theorem finite_of_mem_pointConfigurations_union [DecidablePred (· ∈ s)] {ω : H →+ ℝ}
     (hpts : ∀ d ∈ t, pts d = ∅) (hpos : ∀ c ∈ s ∪ t, 0 < ω (cls c))
     (hfin : {c ∈ s ∪ t | ω (cls c) ≤ ω A}.Finite) {l : ι →₀ ℕ}
@@ -137,12 +142,13 @@ private theorem finite_of_mem_pointConfigurations_union [DecidablePred (· ∈ s
 
 variable [CommSemiring R] {w : ι → ℕ → R} {ω : H →+ ℝ}
 
-/-- **The count through the points over a block carrying no points.** Let `s` and `t` be disjoint
-sets of candidates such that every candidate of `s` is compatible, in both orders, with every
-candidate of `t`, and such that the candidates of `t` carry none of the points. If the candidates
-have positive area, finitely many of area at most `ω A`, then the count through the points in
-class `A` over `s ∪ t` is the convolution `∑ᶠ B, N^P_s(B) N_t(A - B)` of the count through the
-points over `s` with the count without points over `t`, a sum with finitely many nonzero terms. -/
+/-- *The count through the points over a block carrying no points.* Let {lean}`s` and {lean}`t` be
+disjoint sets of candidates such that every candidate of {lean}`s` is compatible, in both orders,
+with every candidate of {lean}`t`, and such that the candidates of {lean}`t` carry none of the
+points. If the candidates have positive area, finitely many of area at most {lean}`ω A`, then the
+count through the points in class {lean}`A` over $`s \cup t` is the convolution
+$`\sum^{f}_{B} N^P_s(B) N_t(A - B)` of the count through the points over {lean}`s` with the count
+without points over {lean}`t`, a sum with finitely many nonzero terms. -/
 theorem pointConfigurationCount_union_eq_finsum (hst : Disjoint s t)
     (hcomp : ∀ c ∈ s, ∀ d ∈ t, r c d ∧ r d c) (hpts : ∀ d ∈ t, pts d = ∅)
     (hpos : ∀ c ∈ s ∪ t, 0 < ω (cls c)) (hfin : {c ∈ s ∪ t | ω (cls c) ≤ ω A}.Finite) :
@@ -190,11 +196,11 @@ theorem pointConfigurationCount_union_eq_finsum (hst : Disjoint s t)
     simp only [κ, hK]
     exact (mem_compatibleConfigurations.1 (pointConfigurations_subset hm)).2.2
 
-/-- **The count through the points over a block on a ray.** Under the hypotheses of
-`TauCeti.pointConfigurationCount_union_eq_finsum`, let the classes of the candidates of `t` be
-multiples of a class `A₀` of positive area. Then for every `J` with `ω A < (J + 1) ω A₀`, the count
-through the points in class `A` over `s ∪ t` is
-`∑_{j ≤ J} N^P_s(A - j • A₀) N_t(j • A₀)`. -/
+/-- *The count through the points over a block on a ray.* Under the hypotheses of
+{name}`TauCeti.pointConfigurationCount_union_eq_finsum`, let the classes of the candidates of
+{lean}`t` be multiples of a class {lean}`A₀` of positive area. Then for every {lean}`J` with
+$`\omega A < (J + 1) \omega A_0`, the count through the points in class {lean}`A` over $`s \cup t`
+is $`\sum_{j \le J} N^P_s(A - j \cdot A_0) N_t(j \cdot A_0)`. -/
 theorem pointConfigurationCount_union_eq_sum_range (hst : Disjoint s t)
     (hcomp : ∀ c ∈ s, ∀ d ∈ t, r c d ∧ r d c) (hpts : ∀ d ∈ t, pts d = ∅)
     (hpos : ∀ c ∈ s ∪ t, 0 < ω (cls c)) (hfin : {c ∈ s ∪ t | ω (cls c) ≤ ω A}.Finite)
@@ -231,14 +237,16 @@ section Ray
 variable [AddCommGroup H] {r : ι → ι → Prop} {cls : ι → H} {pts : ι → Finset P} {s t : Set ι}
   {A A₀ : H} {ω : H →+ ℝ} {w : ι → ℕ → ℤ} {m : ι → ℕ+} {σ : ι → Bool} {i : ι → Fin 4}
 
-/-- **The count through the points with tori on a ray.** Let `s` and `t` be disjoint sets of
-candidates such that every candidate of `s` is compatible, in both orders, with every candidate of
-`t`, where `t` is a pairwise compatible family of tori carrying none of the points, the torus `c`
-having class `m c • A₀` for a class `A₀` of positive area and the four-twist weights
-`w c = w_(σ c, i c)`. Let the candidates of `s` have positive area, finitely many of area at most
-`ω A`. Then for every `J` with `ω A < (J + 1) ω A₀` and every finite subfamily `F` of `t`
-containing the tori of class at most `J • A₀`, the count through the points in class `A` over
-`s ∪ t` is `∑_{j ≤ J} N^P_s(A - j • A₀) [t ^ j] ∏_{c ∈ F} f_(σ c, i c)(t ^ m c)`. -/
+/-- *The count through the points with tori on a ray.* Let {lean}`s` and {lean}`t` be disjoint sets
+of candidates such that every candidate of {lean}`s` is compatible, in both orders, with every
+candidate of {lean}`t`, where {lean}`t` is a pairwise compatible family of tori carrying none of the
+points, the torus $`c` having class $`m c \cdot A_0` for a class {lean}`A₀` of positive area and the
+four-twist weights $`w c = w_{\sigma c, i c}`. Let the candidates of {lean}`s` have positive area,
+finitely many of area at most {lean}`ω A`. Then for every {lean}`J` with
+$`\omega A < (J + 1) \omega A_0` and every finite subfamily {lean}`F` of {lean}`t` containing the
+tori of class at most $`J \cdot A_0`, the count through the points in class {lean}`A` over
+$`s \cup t` is
+$`\sum_{j \le J} N^P_s(A - j \cdot A_0) [t^j] \prod_{c \in F} f_{\sigma c, i c}(t^m c)`. -/
 theorem pointConfigurationCount_union_eq_sum_coeff_rayTorusWeightSeries (hst : Disjoint s t)
     (hcomp : ∀ c ∈ s, ∀ d ∈ t, r c d ∧ r d c) (hpts : ∀ d ∈ t, pts d = ∅)
     (hpos : ∀ c ∈ s, 0 < ω (cls c)) (hfin : {c ∈ s | ω (cls c) ≤ ω A}.Finite)

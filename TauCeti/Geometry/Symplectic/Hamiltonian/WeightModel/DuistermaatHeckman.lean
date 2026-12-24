@@ -22,36 +22,38 @@ set_option doc.verso true
 The Duistermaat–Heckman measure of a Hamiltonian torus action is the pushforward of the Liouville
 measure by the moment map. This file computes it for the linear model $`\mathbb{C}^{\iota}` of
 {module}`TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Basic`, whose moment map is
-`μ(q, p) = -½ Σ_i (q_i² + p_i²) α_i` for weights $`\alpha_i \in \mathfrak{t}^*`. The Liouville
-measure $`|\omega^n / n!|` of the standard form $`\omega = \Sigma dq_i \land dp_i` is Lebesgue
-measure in the coordinates $`(q, p)`
+$`\mu(q, p) = -\frac{1}{2} \sum_i (q_i^2 + p_i^2) \alpha_i` for weights
+$`\alpha_i \in \mathfrak{t}^*`. The Liouville measure $`|\omega^n / n!|` of the standard form
+$`\omega = \Sigma dq_i \land dp_i` is Lebesgue measure in the coordinates $`(q, p)`
 ({name}`TauCeti.SymplecticForm.liouvilleMeasure_constSmooth_stdSymplecticForm`), so the computations
-are carried out for the pushforward of `volume` on
+are carried out for the pushforward of {name (full := MeasureTheory.MeasureSpace.volume)}`volume` on
 {forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`, and then restated for the
 Duistermaat–Heckman measure of the symplectic manifold $`\mathbb{C}^{\iota}`
 ({forward}`TauCeti.duistermaatHeckmanMeasure_weightMomentMap`,
 {forward}`Module.Basis.duistermaatHeckmanMeasure_weightMomentMap_neg`).
 
 Since $`\mu` is the linear map $`a \mapsto \Sigma_i a_i (-\alpha_i)` applied to the moment map
-`(|z_i|² / 2)_i` of the reversed rotation action $`z_i \mapsto \exp(-i \theta_i) z_i`
+$`(|z_i|^2 / 2)_i` of the reversed rotation action $`z_i \mapsto \exp(-i \theta_i) z_i`
 ({name}`TauCeti.weightMomentMap_eq_linearCombination_comp_halfSqRadii`), and the latter pushes
-Lebesgue measure to `(2π)^|ι|` times Lebesgue measure on the closed positive orthant
+Lebesgue measure to $`(2\pi)^{|\iota|}` times Lebesgue measure on the closed positive orthant
 ({name}`TauCeti.map_volume_euclideanSpace_half_sq_add_sq`), for arbitrary weights the pushforward of
-Lebesgue measure by $`\mu` is `(2π)^|ι|` times the image of Lebesgue measure on the orthant under
-that linear map ({forward}`TauCeti.map_volume_weightMomentMap`).
+Lebesgue measure by $`\mu` is $`(2\pi)^{|\iota|}` times the image of Lebesgue measure on the orthant
+under that linear map ({forward}`TauCeti.map_volume_weightMomentMap`).
 
 When the negated weights form a basis $`b` of $`\mathfrak{t}^*`, so that
-`μ = ½ Σ_i (q_i² + p_i²) b_i` is the moment map of the action $`z_i \mapsto \exp(-i b_i(\xi)) z_i`,
-this pushforward is `(2π)^|ι|` times the Haar measure `b.addHaar` (which gives the parallelepiped
-spanned by $`b` measure one) restricted to the cone `{ν | ∀ i, 0 ≤ b.repr ν i}`
+$`\mu = \frac{1}{2} \sum_i (q_i^2 + p_i^2) b_i` is the moment map of the action
+$`z_i \mapsto \exp(-i b_i(\xi)) z_i`, this pushforward is $`(2\pi)^{|\iota|}` times the Haar measure
+{name}`Module.Basis.addHaar` of $`b` (which gives the parallelepiped spanned by $`b` measure one)
+restricted to the cone $`\{\nu \mid \forall i,\ 0 \le \operatorname{repr}_b(\nu)_i\}`
 ({forward}`Module.Basis.map_volume_weightMomentMap_neg`); that cone is the image of $`\mu`
 ({name}`Module.Basis.range_weightMomentMap_neg`). If $`b` is a $`\mathbb{Z}`-basis of the weight
-lattice of a torus, `b.addHaar` is the Lebesgue measure on $`\mathfrak{t}^*` for which the weight
-lattice has covolume one. For the standard torus `ℝ^ι / (2πℤ)^ι` acting on $`\mathbb{C}^{\iota}` by
-$`z_j \mapsto \exp(-i \theta_j) z_j`, with moment map `μ_j = |z_j|² / 2`, this is the statement that
-the Duistermaat–Heckman measure is `(2π)^|ι|` times Lebesgue measure on the positive orthant. Near a
-fixed point of a symplectic toric manifold the action is modelled on this one, so this is also the
-local form of the Duistermaat–Heckman measure there.
+lattice of a torus, {name}`Module.Basis.addHaar` of $`b` is the Lebesgue measure on
+$`\mathfrak{t}^*` for which the weight lattice has covolume one. For the standard torus
+$`\mathbb{R}^{\iota} / (2\pi\mathbb{Z})^{\iota}` acting on $`\mathbb{C}^{\iota}` by
+$`z_j \mapsto \exp(-i \theta_j) z_j`, with moment map $`\mu_j = |z_j|^2 / 2`, this is the statement
+that the Duistermaat–Heckman measure is $`(2\pi)^{|\iota|}` times Lebesgue measure on the positive
+orthant. Near a fixed point of a symplectic toric manifold the action is modelled on this one, so
+this is also the local form of the Duistermaat–Heckman measure there.
 
 For a circle acting with positive weights, $`z_i \mapsto \exp(-i a_i \theta) z_i` with $`a_i > 0`,
 the moment map is $`H = \Sigma_i a_i (q_i^2 + p_i^2) / 2`, and its Duistermaat–Heckman measure has a
@@ -88,9 +90,9 @@ namespace TauCeti
 variable [MeasurableSpace (StrongDual ℝ 𝔱)] [BorelSpace (StrongDual ℝ 𝔱)]
 
 /-- *The Duistermaat–Heckman measure of the weight model.* For arbitrary weights {lean}`α`, the
-moment map `μ = -½ Σ_i (q_i² + p_i²) α_i` pushes Lebesgue measure on $`\mathbb{C}^{\iota}` to
-`(2π)^|ι|` times the image of Lebesgue measure on the closed positive orthant under
-$`a \mapsto \Sigma_i a_i (-\alpha_i)`. -/
+moment map $`\mu = -\frac{1}{2} \sum_i (q_i^2 + p_i^2) \alpha_i` pushes Lebesgue measure on
+$`\mathbb{C}^{\iota}` to $`(2\pi)^{|\iota|}` times the image of Lebesgue measure on the closed
+positive orthant under $`a \mapsto \Sigma_i a_i (-\alpha_i)`. -/
 theorem map_volume_weightMomentMap (α : ι → StrongDual ℝ 𝔱) :
     (volume : Measure (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)).map (weightMomentMap α) =
       ENNReal.ofReal (2 * π) ^ Fintype.card ι •
@@ -111,8 +113,8 @@ theorem map_volume_weightMomentMap (α : ι → StrongDual ℝ 𝔱) :
 /-- *The Duistermaat–Heckman measure of the weight model, as a symplectic manifold.* Regard
 $`\mathbb{C}^{\iota}` as a manifold with the standard symplectic form $`\Sigma dq_i \land dp_i`,
 whose Liouville measure is Lebesgue measure. Then the Duistermaat–Heckman measure of
-`μ = -½ Σ_i (q_i² + p_i²) α_i` is `(2π)^|ι|` times the image of Lebesgue measure on the closed
-positive orthant under $`a \mapsto \Sigma_i a_i (-\alpha_i)`. -/
+$`\mu = -\frac{1}{2} \sum_i (q_i^2 + p_i^2) \alpha_i` is $`(2\pi)^{|\iota|}` times the image of
+Lebesgue measure on the closed positive orthant under $`a \mapsto \Sigma_i a_i (-\alpha_i)`. -/
 theorem duistermaatHeckmanMeasure_weightMomentMap (α : ι → StrongDual ℝ 𝔱) :
     (stdSymplecticForm (V := EuclideanSpace ℝ ι)).constSmooth.duistermaatHeckmanMeasure
         (Fintype.card ι) (weightMomentMap α) =
@@ -125,10 +127,11 @@ theorem duistermaatHeckmanMeasure_weightMomentMap (α : ι → StrongDual ℝ �
 /-! ### Circle actions with positive weights -/
 
 /-- *The Duistermaat–Heckman measure of the weight model of a circle action.* For weights $`a_i > 0`
-and a covector $`\nu \in \mathfrak{t}^*`, the moment map `μ = ½ Σ_i (q_i² + p_i²) a_i ν` of the
-action $`z_i \mapsto \exp(-i a_i \nu(\xi)) z_i` on $`\mathbb{C}^{\iota}`, for {lean}`ι` with
-$`n \ge 1` elements, pushes Lebesgue measure to $`(2\pi)^n` times the image under $`s \mapsto s \nu`
-of the measure on $`[0, \infty)` with density `s^(n-1) / ((n-1)! ∏ i, a i)`. -/
+and a covector $`\nu \in \mathfrak{t}^*`, the moment map
+$`\mu = \frac{1}{2} \sum_i (q_i^2 + p_i^2) a_i \nu` of the action
+$`z_i \mapsto \exp(-i a_i \nu(\xi)) z_i` on $`\mathbb{C}^{\iota}`, for {lean}`ι` with $`n \ge 1`
+elements, pushes Lebesgue measure to $`(2\pi)^n` times the image under $`s \mapsto s \nu` of the
+measure on $`[0, \infty)` with density $`s^{n-1} / ((n-1)! \prod_i a_i)`. -/
 theorem map_volume_weightMomentMap_neg_smul [Nonempty ι] {a : ι → ℝ} (ha : ∀ i, 0 < a i)
     (ν : StrongDual ℝ 𝔱) :
     (volume : Measure (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)).map
@@ -154,9 +157,10 @@ theorem map_volume_weightMomentMap_neg_smul [Nonempty ι] {a : ι → ℝ} (ha :
 /-- *The Duistermaat–Heckman measure of the weight model of a circle action, as a symplectic
 manifold.* Regard $`\mathbb{C}^{\iota}`, for {lean}`ι` with $`n \ge 1` elements, as a manifold with
 the standard symplectic form $`\Sigma dq_i \land dp_i`. For weights $`a_i > 0` and a covector
-$`\nu \in \mathfrak{t}^*`, the Duistermaat–Heckman measure of `μ = ½ Σ_i (q_i² + p_i²) a_i ν` is
-$`(2\pi)^n` times the image under $`s \mapsto s \nu` of the measure on $`[0, \infty)` with density
-`s^(n-1) / ((n-1)! ∏ i, a i)`. -/
+$`\nu \in \mathfrak{t}^*`, the Duistermaat–Heckman measure of
+$`\mu = \frac{1}{2} \sum_i (q_i^2 + p_i^2) a_i \nu` is $`(2\pi)^n` times the image under
+$`s \mapsto s \nu` of the measure on $`[0, \infty)` with density $`s^{n-1} / ((n-1)! \prod_i a_i)`.
+-/
 theorem duistermaatHeckmanMeasure_weightMomentMap_neg_smul [Nonempty ι] {a : ι → ℝ}
     (ha : ∀ i, 0 < a i) (ν : StrongDual ℝ 𝔱) :
     (stdSymplecticForm (V := EuclideanSpace ℝ ι)).constSmooth.duistermaatHeckmanMeasure
@@ -178,11 +182,11 @@ open TauCeti
 variable [MeasurableSpace (StrongDual ℝ 𝔱)] [BorelSpace (StrongDual ℝ 𝔱)]
 
 /-- *The Duistermaat–Heckman measure of the weight model with a basis of negated weights.* If
-{lean}`b` is a basis of $`\mathfrak{t}^*`, the moment map `μ = ½ Σ_i (q_i² + p_i²) b_i` of the
-action $`z_i \mapsto \exp(-i b_i(\xi)) z_i` pushes Lebesgue measure on $`\mathbb{C}^{\iota}` to
-`(2π)^|ι|` times the Haar measure normalized by {lean}`b`, restricted to the cone
-{lean}`{ν | ∀ i, 0 ≤ b.repr ν i}`, which is the image of $`\mu`
-({name}`Module.Basis.range_weightMomentMap_neg`). -/
+{lean}`b` is a basis of $`\mathfrak{t}^*`, the moment map
+$`\mu = \frac{1}{2} \sum_i (q_i^2 + p_i^2) b_i` of the action $`z_i \mapsto \exp(-i b_i(\xi)) z_i`
+pushes Lebesgue measure on $`\mathbb{C}^{\iota}` to $`(2\pi)^{|\iota|}` times the Haar measure
+normalized by {lean}`b`, restricted to the cone {lean}`{ν | ∀ i, 0 ≤ b.repr ν i}`, which is the
+image of $`\mu` ({name}`Module.Basis.range_weightMomentMap_neg`). -/
 theorem map_volume_weightMomentMap_neg (b : Basis ι ℝ (StrongDual ℝ 𝔱)) :
     (volume : Measure (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)).map (weightMomentMap (-⇑b)) =
       ENNReal.ofReal (2 * π) ^ Fintype.card ι • b.addHaar.restrict {ν | ∀ i, 0 ≤ b.repr ν i} := by
@@ -211,12 +215,13 @@ theorem map_volume_weightMomentMap_neg (b : Basis ι ℝ (StrongDual ℝ 𝔱)) 
 
 /-- *The Duistermaat–Heckman measure of the weight model with a basis of negated weights, as a
 symplectic manifold.* If {lean}`b` is a basis of $`\mathfrak{t}^*`, the moment map
-`μ = ½ Σ_i (q_i² + p_i²) b_i` of the action $`z_i \mapsto \exp(-i b_i(\xi)) z_i` on
-$`\mathbb{C}^{\iota}`, with the standard symplectic form, has Duistermaat–Heckman measure `(2π)^|ι|`
-times the Haar measure normalized by {lean}`b`, restricted to the cone
-{lean}`{ν | ∀ i, 0 ≤ b.repr ν i}`. For the standard torus `ℝ^ι / (2πℤ)^ι` acting by
-$`z_j \mapsto \exp(-i \theta_j) z_j`, with {lean}`b` the standard basis of the weight lattice, this
-is `(2π)^|ι|` times Lebesgue measure on the positive orthant. -/
+$`\mu = \frac{1}{2} \sum_i (q_i^2 + p_i^2) b_i` of the action $`z_i \mapsto \exp(-i b_i(\xi)) z_i`
+on $`\mathbb{C}^{\iota}`, with the standard symplectic form, has Duistermaat–Heckman measure
+$`(2\pi)^{|\iota|}` times the Haar measure normalized by {lean}`b`, restricted to the cone
+{lean}`{ν | ∀ i, 0 ≤ b.repr ν i}`. For the standard torus
+$`\mathbb{R}^{\iota} / (2\pi\mathbb{Z})^{\iota}` acting by $`z_j \mapsto \exp(-i \theta_j) z_j`,
+with {lean}`b` the standard basis of the weight lattice, this is $`(2\pi)^{|\iota|}` times Lebesgue
+measure on the positive orthant. -/
 theorem duistermaatHeckmanMeasure_weightMomentMap_neg (b : Basis ι ℝ (StrongDual ℝ 𝔱)) :
     (stdSymplecticForm (V := EuclideanSpace ℝ ι)).constSmooth.duistermaatHeckmanMeasure
         (Fintype.card ι) (weightMomentMap (-⇑b)) =

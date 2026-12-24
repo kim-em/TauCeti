@@ -17,113 +17,120 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.SliceLimit
 import TauCeti.Analysis.Calculus.MeanValue.Quadratic
 import TauCeti.Topology.UniformSpace.HeineCantor
 import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal rescaling of an almost complex structure along a pseudoholomorphic curve
 
-Near an embedded pseudoholomorphic curve `C` in an almost complex manifold, choose coordinates
-`(z, W) ∈ E × N` in which `C` is the zero section `E × {0}`, for instance through a tubular
-map `F` of the normal bundle with `F(z, 0) = z`. The almost complex structure becomes a field
-`J : E × N → (E × N →L[ℝ] E × N)`, and `C` is `J`-holomorphic exactly when `J(z, 0)` preserves the
-tangent spaces `E × {0}` of the zero section, that is, the normal component of `J(z, 0) (v, 0)`
-vanishes. Taubes studies pseudoholomorphic curves and Seiberg–Witten solutions near `C` in the
-coordinates `Φ_a(z, W) = F(z, a W)`, which magnify the normal directions by `a⁻¹` as `a → 0`. In
-the local coordinates this is the normal dilation `δ_a(z, W) = (z, a W)`, and the structure read
+Near an embedded pseudoholomorphic curve $`C` in an almost complex manifold, choose coordinates
+$`(z, W) \in E \times N` in which $`C` is the zero section $`E \times \{0\}`, for instance through a
+tubular map $`F` of the normal bundle with $`F(z, 0) = z`. The almost complex structure becomes a
+field $`J` assigning to each point of $`E \times N` a continuous $`\mathbb{R}`-linear endomorphism
+of $`E \times N`, and $`C` is $`J`-holomorphic exactly when $`J(z, 0)` preserves the tangent spaces
+$`E \times \{0\}` of the zero section, that is, the normal component of $`J(z, 0)(v, 0)` vanishes.
+Taubes studies pseudoholomorphic curves and Seiberg–Witten solutions near $`C` in the coordinates
+$`\Phi_a(z, W) = F(z, a W)`, which magnify the normal directions by $`a^{-1}` as $`a \to 0`. In the
+local coordinates this is the normal dilation $`\delta_a(z, W) = (z, a W)`, and the structure read
 in the dilated coordinates is the pullback
 
-`(δ_a^* J)(z, W) = S_a⁻¹ ∘ J(z, a W) ∘ S_a`,  `S_a (v, n) = (v, a n)`
+$`(\delta_a^* J)(z, W) = S_a^{-1} \circ J(z, a W) \circ S_a`,  $`S_a (v, n) = (v, a n)`
 
-(`TauCeti.normalDilation J a`; for `a ≠ 0` it is `OpenPartialHomeomorph.pullbackEnd` along the
-dilation, `TauCeti.normalDilation_eq_pullbackEnd`, and the dilations compose,
-`TauCeti.normalDilation_normalDilation`). For `a ≠ 0` the pullback of a family of almost complex
-structures is again one (`TauCeti.AlmostComplexStructure.normalDilation`). Writing `J` in blocks
-along `E × N`, the dilation multiplies the block `N → E` by `a` and divides the block `E → N` by
-`a`. The latter vanishes on the zero section, so its quotient by `a` converges to its normal
-derivative, and the limit is the
-**normal linearization** of `J` along the zero section (`TauCeti.normalLinearization J`):
+({forward}`TauCeti.normalDilation` of $`J` and $`a`; for $`a \ne 0` it is
+{name}`OpenPartialHomeomorph.pullbackEnd` along the dilation,
+{forward}`TauCeti.normalDilation_eq_pullbackEnd`, and the dilations compose,
+{forward}`TauCeti.normalDilation_normalDilation`). For $`a \ne 0` the pullback of a family of almost
+complex structures is again one ({forward}`TauCeti.AlmostComplexStructure.normalDilation`). Writing
+$`J` in blocks along $`E \times N`, the dilation multiplies the block $`N \to E` by $`a` and divides
+the block $`E \to N` by $`a`. The latter vanishes on the zero section, so its quotient by $`a`
+converges to its normal derivative, and the limit is the *normal linearization* of $`J` along the
+zero section ({forward}`TauCeti.normalLinearization` of $`J`):
 
-`J_N(z, W) (v, n) = (J_EE(z, 0) v,  ∂_W J_NE(z, 0)[W] v + J_NN(z, 0) n)`.
+$`J_N(z, W)(v, n) = (J_{EE}(z, 0) v, \partial_W J_{NE}(z, 0)[W] v + J_{NN}(z, 0) n)`.
 
-Read off from this coordinate formula (`TauCeti.normalLinearization_apply`), the vertical
-directions `{0} × N` are `J_N`-invariant and the projection to `E` intertwines `J_N(z, W)` with
-the structure `j(z) = J_EE(z, 0)` of the curve. The term `∂_W J_NE(z, 0)[W]`, linear in `W`, is
-retained in the limit: it is the zeroth-order coefficient of the real-linear equation cut out by
-the `J_N`-holomorphic graphs (last item below), the normal Cauchy–Riemann equation of the zero
-section in these coordinates.
+Read off from this coordinate formula ({forward}`TauCeti.normalLinearization_apply`), the vertical
+directions $`\{0\} \times N` are $`J_N`-invariant and the projection to $`E` intertwines
+$`J_N(z, W)` with the structure $`j(z) = J_{EE}(z, 0)` of the curve. The term
+$`\partial_W J_{NE}(z, 0)[W]`, linear in $`W`, is retained in the limit: it is the zeroth-order
+coefficient of the real-linear equation cut out by the $`J_N`-holomorphic graphs (last item below),
+the normal Cauchy–Riemann equation of the zero section in these coordinates.
 
 The coordinate field is only required to be defined, differentiable and almost complex on an open
-set `Ω ⊆ E × N` around the relevant points of the zero section, as for the pullback of `J` by a
-tubular map defined on a disk bundle. This file proves:
+set $`\Omega \subseteq E \times N` around the relevant points of the zero section, as for the
+pullback of $`J` by a tubular map defined on a disk bundle. This file proves:
 
-* **convergence in `Cᵏ`**: if `J` is `C^(k+1)` on an open `Ω` and the zero section is
-  `J`-holomorphic where it meets `Ω`, then for every `i ≤ k` the `i`-th derivatives of `δ_a^* J`
-  converge to those of `J_N` uniformly on every compact set `K` with `(z, 0) ∈ Ω` for
-  `(z, W) ∈ K`, as `a → 0`, `a ≠ 0`
-  (`TauCeti.tendstoUniformlyOn_iteratedFDeriv_normalDilation_of_isOpen`;
-  `TauCeti.tendstoUniformlyOn_normalDilation_of_isOpen` for the fields themselves when `J` is
-  `C¹`, and `TauCeti.tendstoUniformlyOn_iteratedFDeriv_normalDilation`,
-  `TauCeti.tendstoUniformlyOn_normalDilation` for globally defined fields), so those derivatives
-  are bounded on `K` uniformly in small `a`
-  (`TauCeti.exists_eventually_forall_norm_iteratedFDeriv_normalDilation_le`). The proof writes
-  `δ_a^* J` through Hadamard's lemma as a field depending smoothly on `(a, z, W)` jointly,
-  including `a = 0`, where its value is `J_N`. It is smooth on the open set
-  `TauCeti.normalSegmentDomain Ω` of parameters whose normal segments from `(z, 0)` to `(z, a W)`
-  lie in `Ω`. Hadamard's lemma along these segments is stated for any function on `Ω` in
-  `TauCeti.Analysis.Calculus.FDeriv.NormalSegment`
-  (`TauCeti.contDiffOn_integral_fderiv_normalSegmentDomain`,
-  `TauCeti.inv_smul_sub_eq_integral_fderiv_of_mem_normalSegmentDomain`, and
-  `TauCeti.integral_clm_fderiv_eq_integral_fderiv_of_mem_normalSegmentDomain` to pass a fixed
+* *convergence in $`C^k`*: if $`J` is $`C^{k+1}` on an open $`\Omega` and the zero section is
+  $`J`-holomorphic where it meets $`\Omega`, then for every $`i \le k` the $`i`-th derivatives of
+  $`\delta_a^* J` converge to those of $`J_N` uniformly on every compact set $`K` with
+  $`(z, 0) \in \Omega` for $`(z, W) \in K`, as $`a \to 0`, $`a \ne 0`
+  ({forward}`TauCeti.tendstoUniformlyOn_iteratedFDeriv_normalDilation_of_isOpen`;
+  {forward}`TauCeti.tendstoUniformlyOn_normalDilation_of_isOpen` for the fields themselves when $`J`
+  is $`C^1`, and {forward}`TauCeti.tendstoUniformlyOn_iteratedFDeriv_normalDilation`,
+  {forward}`TauCeti.tendstoUniformlyOn_normalDilation` for globally defined fields), so those
+  derivatives are bounded on $`K` uniformly in small $`a`
+  ({forward}`TauCeti.exists_eventually_forall_norm_iteratedFDeriv_normalDilation_le`). The proof
+  writes $`\delta_a^* J` through Hadamard's lemma as a field depending smoothly on $`(a, z, W)`
+  jointly, including $`a = 0`, where its value is $`J_N`. It is smooth on the open set
+  {name}`TauCeti.normalSegmentDomain` $`\Omega` of parameters whose normal segments from $`(z, 0)`
+  to $`(z, a W)` lie in $`\Omega`. Hadamard's lemma along these segments is stated
+  for any function on $`\Omega` in
+  {module}`TauCeti.Analysis.Calculus.FDeriv.NormalSegment`
+  ({name}`TauCeti.contDiffOn_integral_fderiv_normalSegmentDomain`,
+  {name}`TauCeti.inv_smul_sub_eq_integral_fderiv_of_mem_normalSegmentDomain`, and
+  {name}`TauCeti.integral_clm_fderiv_eq_integral_fderiv_of_mem_normalSegmentDomain` to pass a fixed
   linear map such as a block projection through the average), so that it also serves the normal
-  dilations of maps. The convergence theorems take `N` complete, so that the average in
-  Hadamard's lemma is a Bochner integral;
-* **the rate `O(a)`**: if moreover `J` is `C²`, then `‖δ_a^* J(p) - J_N(p)‖ ≤ C |a|` for `p` in a
-  compact set `K` as above and all small `a ≠ 0`
-  (`TauCeti.exists_forall_norm_normalDilation_sub_normalLinearization_le_of_isOpen`,
-  `TauCeti.exists_forall_norm_normalDilation_sub_normalLinearization_le`). At each point the
-  constant is explicit:
-  `‖δ_a^* J(z, W) - J_N(z, W)‖ ≤ |a| (‖J(z, a W)‖ + M₁ ‖W‖ + (M₂ / 2) ‖W‖²)` for a bound `M₁`
-  on the derivative of `J` on the normal segment from `(z, 0)` to `(z, a W)` and a Lipschitz
-  constant `M₂` of that derivative relative to `(z, 0)`, such as a bound on the second derivative
-  (`TauCeti.norm_normalDilation_sub_normalLinearization_le`). The constant `M₂` enters through the
-  block `E → N`, where `a⁻¹ J_NE(z, a W)` differs from `∂_W J_NE(z, 0)[W]` by a Taylor remainder
-  divided by `a`;
-* **the rate `O(a)` in `Cᵏ`**: if `J` is `C^(k+2)` on `Ω`, then for every `i ≤ k` the `i`-th
-  derivatives satisfy `‖Dⁱ(δ_a^* J)(p) - Dⁱ J_N(p)‖ ≤ C |a|` for `p` in a compact set `K` as above
-  and all small `a ≠ 0`
-  (`TauCeti.exists_forall_norm_iteratedFDeriv_normalDilation_sub_normalLinearization_le_of_isOpen`,
-  `TauCeti.exists_forall_norm_iteratedFDeriv_normalDilation_sub_normalLinearization_le`). This is
-  the controlled `Cᵏ` convergence of Taubes's rescaled structures `Φ_a^* J → J_N` in the chart.
-  The Hadamard form of `δ_a^* J` is `C^(k+1)` in `(a, z, W)` jointly, and the mean value
-  inequality in `a` bounds the distance of its `i`-th derivatives in `(z, W)` from their values at
-  `a = 0` (`ContDiffOn.exists_forall_norm_iteratedFDeriv_slice_sub_le`). For `i = 0` the previous
-  item gives the same rate with explicit constants, and without completeness of `N`;
-* the base block of `δ_a^* J` at `(z, W)` is that of `J` at `(z, a W)`
-  (`TauCeti.fst_comp_normalDilation_comp_inl`), so it converges to the base block of `J` on the
-  zero section uniformly on compact sets as `a → 0` when `J` is only continuous along the zero
-  section (`TauCeti.tendstoUniformlyOn_fst_comp_normalDilation_comp_inl`);
-* `J_N(z, W)` squares to `-1` when `J` squares to `-1` near `(z, 0)` and `J(z, 0)` preserves
-  `E × {0}`
-  (`TauCeti.normalLinearization_apply_normalLinearization_apply`); `J_N` is `Cᵐ` near `(z, W)`
-  when `J` is `C^(m+1)` near `(z, 0)` (`TauCeti.contDiffAt_normalLinearization`); and it is
-  invariant under every nonzero normal dilation (`TauCeti.normalDilation_normalLinearization`);
-* a linear map `(v ↦ (v, D v))`, such as the derivative at `z` of the graph of a section `s` with
-  `s(z) = W` and `D = ds(z)`, is complex linear from `j(z)` to `J_N(z, W)` exactly when
-  `D ∘ j(z) = ∂_W J_NE(z, 0)[W] + J_NN(z, 0) ∘ D`
-  (`TauCeti.normalLinearization_comp_prod_eq_iff`). So the `J_N`-holomorphic graphs are the
-  solutions of a real-linear first-order equation in `s`, with the zeroth-order coefficient
-  `W ↦ ∂_W J_NE(z, 0)[W]`. In terms of `TauCeti.cauchyRiemannOperator`, the Cauchy–Riemann defect
-  of the graph of `s` for `J_N` is the normal component of the linearization
-  `TauCeti.cauchyRiemannLinearization` of the Cauchy–Riemann operator of `J` at the zero section
-  in the direction `(0, s)` (`TauCeti.cauchyRiemannOperator_normalLinearization`).
+  dilations of maps. The convergence theorems take $`N` complete, so that the average in Hadamard's
+  lemma is a Bochner integral;
+* *the rate $`O(a)`*: if moreover $`J` is $`C^2`, then $`\|\delta_a^* J(p) - J_N(p)\| \le C |a|` for
+  $`p` in a compact set $`K` as above and all small $`a \ne 0`
+  ({forward}`TauCeti.exists_forall_norm_normalDilation_sub_normalLinearization_le_of_isOpen`,
+  {forward}`TauCeti.exists_forall_norm_normalDilation_sub_normalLinearization_le`). At each point
+  the constant is explicit:
+  $`\|\delta_a^* J(z, W) - J_N(z, W)\| \le |a| (\|J(z, a W)\| + M_1 \|W\| + (M_2 / 2) \|W\|^2)` for
+  a bound $`M_1` on the derivative of $`J` on the normal segment from $`(z, 0)` to $`(z, a W)` and a
+  Lipschitz constant $`M_2` of that derivative relative to $`(z, 0)`, such as a bound on the second
+  derivative ({forward}`TauCeti.norm_normalDilation_sub_normalLinearization_le`). The constant
+  $`M_2` enters through the block $`E \to N`, where $`a^{-1} J_{NE}(z, a W)` differs from
+  $`\partial_W J_{NE}(z, 0)[W]` by a Taylor remainder divided by $`a`;
+* *the rate $`O(a)` in $`C^k`*: if $`J` is $`C^{k+2}` on $`\Omega`, then for every $`i \le k` the
+  $`i`-th derivatives satisfy $`\|D^i(\delta_a^* J)(p) - D^i J_N(p)\| \le C |a|` for $`p` in a
+  compact set $`K` as above and all small $`a \ne 0`
+  ({forward}`TauCeti.exists_forall_norm_iteratedFDeriv_normalDilation_sub_normalLinearization_le_of_isOpen`,
+  {forward}`TauCeti.exists_forall_norm_iteratedFDeriv_normalDilation_sub_normalLinearization_le`).
+  This is the controlled $`C^k` convergence of Taubes's rescaled structures $`\Phi_a^* J \to J_N` in
+  the chart. The Hadamard form of $`\delta_a^* J` is $`C^{k+1}` in $`(a, z, W)` jointly, and the
+  mean value inequality in $`a` bounds the distance of its $`i`-th derivatives in $`(z, W)` from
+  their values at $`a = 0` ({name}`ContDiffOn.exists_forall_norm_iteratedFDeriv_slice_sub_le`). For
+  $`i = 0` the previous item gives the same rate with explicit constants, and without completeness
+  of $`N`;
+* the base block of $`\delta_a^* J` at $`(z, W)` is that of $`J` at $`(z, a W)`
+  ({forward}`TauCeti.fst_comp_normalDilation_comp_inl`), so it converges to the base block of $`J`
+  on the zero section uniformly on compact sets as $`a \to 0` when $`J` is only continuous along the
+  zero section ({forward}`TauCeti.tendstoUniformlyOn_fst_comp_normalDilation_comp_inl`);
+* $`J_N(z, W)` squares to $`-1` when $`J` squares to $`-1` near $`(z, 0)` and $`J(z, 0)` preserves
+  $`E \times \{0\}` ({forward}`TauCeti.normalLinearization_apply_normalLinearization_apply`); $`J_N`
+  is $`C^m` near $`(z, W)` when $`J` is $`C^{m+1}` near $`(z, 0)`
+  ({forward}`TauCeti.contDiffAt_normalLinearization`); and it is invariant under every nonzero
+  normal dilation ({forward}`TauCeti.normalDilation_normalLinearization`);
+* a linear map $`(v \mapsto (v, D v))`, such as the derivative at $`z` of the graph of a section
+  $`s` with $`s(z) = W` and $`D = \operatorname{ds}(z)`, is complex linear from $`j(z)` to
+  $`J_N(z, W)` exactly when $`D \circ j(z) = \partial_W J_{NE}(z, 0)[W] + J_{NN}(z, 0) \circ D`
+  ({forward}`TauCeti.normalLinearization_comp_prod_eq_iff`). So the $`J_N`-holomorphic graphs are
+  the solutions of a real-linear first-order equation in $`s`, with the zeroth-order coefficient
+  $`W \mapsto \partial_W J_{NE}(z, 0)[W]`. In terms of {name}`TauCeti.cauchyRiemannOperator`, the
+  Cauchy–Riemann defect of the graph of $`s` for $`J_N` is the normal component of the linearization
+  {name}`TauCeti.cauchyRiemannLinearization` of the Cauchy–Riemann operator of $`J` at the zero
+  section in the direction $`(0, s)` ({forward}`TauCeti.cauchyRiemannOperator_normalLinearization`).
 
-The coordinates are those of a fixed tubular chart: the global choice of `F` (Taubes uses a
-foliation by `J`-holomorphic normal disks) is a separate construction.
+The coordinates are those of a fixed tubular chart: the global choice of $`F` (Taubes uses a
+foliation by $`J`-holomorphic normal disks) is a separate construction.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893.
-* C. H. Taubes, *GR = SW: counting curves and connections*,
+* C. H. Taubes, _GR = SW: counting curves and connections_,
   J. Differential Geom. 52 (1999), 453–609.
 -/
 
@@ -138,9 +145,10 @@ namespace TauCeti
 variable {E N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup N]
   [NormedSpace ℝ N]
 
-/-- **The normal dilation of an endomorphism field.** For a field `J` on `E × N` and `a : ℝ`, the
-field `(z, W) ↦ S_a⁻¹ ∘ J(z, a W) ∘ S_a`, where `S_a (v, n) = (v, a n)`. For `a ≠ 0` it is the
-pullback of `J` along the normal dilation `(z, W) ↦ (z, a W)`. -/
+/-- *The normal dilation of an endomorphism field.* For a field {lean}`J` on $`E \times N` and
+$`a : \mathbb{R}`, the field $`(z, W) \mapsto S_a^{-1} \circ J(z, a W) \circ S_a`, where
+$`S_a (v, n) = (v, a n)`. For $`a \ne 0` it is the pullback of {lean}`J` along the normal dilation
+$`(z, W) \mapsto (z, a W)`. -/
 def normalDilation (J : E × N → E × N →L[ℝ] E × N) (a : ℝ) (p : E × N) : E × N →L[ℝ] E × N :=
   (ContinuousLinearMap.id ℝ E).prodMap (a⁻¹ • ContinuousLinearMap.id ℝ N) ∘L J (p.1, a • p.2) ∘L
     (ContinuousLinearMap.id ℝ E).prodMap (a • ContinuousLinearMap.id ℝ N)
@@ -163,7 +171,8 @@ theorem normalDilation_one (J : E × N → E × N →L[ℝ] E × N) : normalDila
   refine ContinuousLinearMap.ext fun v ↦ ?_
   simp
 
-/-- Normal dilations compose: dilating by `a` and then by `b` is dilating by `a b`. -/
+/-- Normal dilations compose: dilating by {lean}`a` and then by {lean}`b` is dilating by
+{lean}`a * b`. -/
 @[simp]
 theorem normalDilation_normalDilation (J : E × N → E × N →L[ℝ] E × N) (a b : ℝ) :
     normalDilation (normalDilation J a) b = normalDilation J (a * b) := by
@@ -171,8 +180,9 @@ theorem normalDilation_normalDilation (J : E × N → E × N →L[ℝ] E × N) (
   refine ContinuousLinearMap.ext fun v ↦ ?_
   simp [smul_smul, mul_comm]
 
-/-- For `a ≠ 0` the normal dilation of `J` is its pullback (`OpenPartialHomeomorph.pullbackEnd`)
-along the linear automorphism `(z, W) ↦ (z, a W)` of `E × N`. -/
+/-- For $`a \ne 0` the normal dilation of {lean}`J` is its pullback
+({name}`OpenPartialHomeomorph.pullbackEnd`) along the linear automorphism $`(z, W) \mapsto (z, a W)`
+of $`E \times N`. -/
 theorem normalDilation_eq_pullbackEnd (J : E × N → E × N →L[ℝ] E × N) {a : ℝ} (ha : a ≠ 0) :
     normalDilation J a = OpenPartialHomeomorph.pullbackEnd
       (Homeomorph.toOpenPartialHomeomorph (ContinuousLinearEquiv.toHomeomorph
@@ -183,11 +193,12 @@ theorem normalDilation_eq_pullbackEnd (J : E × N → E × N →L[ℝ] E × N) {
   simp [OpenPartialHomeomorph.pullbackEnd_apply, ContinuousLinearEquiv.fderiv, Prod.map,
     Units.smul_def]
 
-/-- **The normal linearization of an endomorphism field along the zero section**:
-`J_N(z, W) (v, n) = (J_EE(z, 0) v, ∂_W J_NE(z, 0)[W] v + J_NN(z, 0) n)`, where `J_EE`, `J_NE`
-and `J_NN` are the blocks of `J` along `E × N`. It is the limit of the normal dilations of `J` when
-`J` is `C¹` near the zero section and the zero section is `J`-holomorphic
-(`TauCeti.tendstoUniformlyOn_normalDilation_of_isOpen`, which takes `N` complete). -/
+/-- *The normal linearization of an endomorphism field along the zero section*:
+$`J_N(z, W)(v, n) = (J_{EE}(z, 0) v, \partial_W J_{NE}(z, 0)[W] v + J_{NN}(z, 0) n)`, where
+$`J_{EE}`, $`J_{NE}` and $`J_{NN}` are the blocks of {lean}`J` along $`E \times N`. It is the limit
+of the normal dilations of {lean}`J` when {lean}`J` is $`C^1` near the zero section and the zero
+section is {lean}`J`-holomorphic ({forward}`TauCeti.tendstoUniformlyOn_normalDilation_of_isOpen`,
+which takes {lean}`N` complete). -/
 def normalLinearization (J : E × N → E × N →L[ℝ] E × N) (p : E × N) : E × N →L[ℝ] E × N :=
   ContinuousLinearMap.inl ℝ E N ∘L ContinuousLinearMap.fst ℝ E N ∘L J (p.1, 0) ∘L
       ContinuousLinearMap.inl ℝ E N ∘L ContinuousLinearMap.fst ℝ E N +
@@ -213,21 +224,21 @@ theorem normalLinearization_apply (J : E × N → E × N →L[ℝ] E × N) (p v 
         (fderiv ℝ J (p.1, 0) (0, p.2) (v.1, 0)).2 + (J (p.1, 0) (0, v.2)).2) := by
   simp [normalLinearization]
 
-/-- The normal linearization preserves the vertical directions `{0} × N`, acting on them by the
-block `J_NN(z, 0)`. -/
+/-- The normal linearization preserves the vertical directions $`\{0\} \times N`, acting on them by
+the block $`J_{NN}(z, 0)`. -/
 theorem normalLinearization_apply_zero_mk (J : E × N → E × N →L[ℝ] E × N) (p : E × N) (n : N) :
     normalLinearization J p (0, n) = (0, (J (p.1, 0) (0, n)).2) := by
   simp [Prod.mk_zero_zero]
 
-/-- The normal linearization acts on a general vector `(v, n)` as on `(v, 0)`, plus the block
-`J_NN(z, 0)` acting on the vertical part `(0, n)`. -/
+/-- The normal linearization acts on a general vector $`(v, n)` as on $`(v, 0)`, plus the block
+$`J_{NN}(z, 0)` acting on the vertical part $`(0, n)`. -/
 theorem normalLinearization_apply_mk (J : E × N → E × N →L[ℝ] E × N) (p : E × N) (v : E)
     (n : N) : normalLinearization J p (v, n) =
       normalLinearization J p (v, 0) + (0, (J (p.1, 0) (0, n)).2) := by
   rw [← normalLinearization_apply_zero_mk, ← map_add, Prod.mk_add_mk, add_zero, zero_add]
 
 /-- The operator norm of the normal linearization grows at most linearly in the normal
-coordinate: `‖J_N(z, W)‖ ≤ ‖J(z, 0)‖ + ‖dJ(z, 0)‖ ‖W‖`. -/
+coordinate: $`\|J_N(z, W)\| \le \|J(z, 0)\| + \|dJ(z, 0)\| \|W\|`. -/
 theorem norm_normalLinearization_le (J : E × N → E × N →L[ℝ] E × N) (p : E × N) :
     ‖normalLinearization J p‖ ≤ ‖J (p.1, 0)‖ + ‖fderiv ℝ J (p.1, 0)‖ * ‖p.2‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ ?_
@@ -252,8 +263,8 @@ theorem norm_normalLinearization_le (J : E × N → E × N →L[ℝ] E × N) (p 
 
 /-! ### Algebraic properties -/
 
-/-- For `a ≠ 0` the normal dilation of `J` squares to `-1` at `p` when `J` squares to `-1` at the
-dilated point `(p.1, a • p.2)`. -/
+/-- For $`a \ne 0` the normal dilation of {lean}`J` squares to $`-1` at {lean}`p` when {lean}`J`
+squares to $`-1` at the dilated point {lean}`(p.1, a • p.2)`. -/
 theorem normalDilation_apply_normalDilation_apply {J : E × N → E × N →L[ℝ] E × N} {a : ℝ}
     (ha : a ≠ 0) {p : E × N} (hJ : ∀ w, J (p.1, a • p.2) (J (p.1, a • p.2) w) = -w)
     (v : E × N) : normalDilation J a p (normalDilation J a p v) = -v := by
@@ -263,13 +274,15 @@ theorem normalDilation_apply_normalDilation_apply {J : E × N → E × N →L[�
     inv_smul_smul₀ ha]
   rfl
 
-/-- **The normal dilation of a family of almost complex structures.** For `a ≠ 0`, the pullback
-`δ_a^* J` of a family `J` of almost complex structures of `E × N` along the normal dilation
-`δ_a (z, W) = (z, a W)`: at `p` it is `S_a⁻¹ ∘ J(p.1, a p.2) ∘ S_a`, the transport
-(`TauCeti.AlmostComplexStructure.transport`) of `J(p.1, a p.2)` along `S_a⁻¹`. Its endomorphisms
-are the normal dilation `TauCeti.normalDilation` of those of `J`
-(`TauCeti.AlmostComplexStructure.toContinuousLinearMap_normalDilation`), and `δ_a` intertwines it
-with `J` (`TauCeti.AlmostComplexStructure.mk_fst_smul_snd_normalDilation_apply`). -/
+/-- *The normal dilation of a family of almost complex structures.* For $`a \ne 0`, the pullback
+$`\delta_a^* J` of a family {lean}`J` of almost complex structures of $`E \times N` along the normal
+dilation $`\delta_a (z, W) = (z, a W)`: at {lean}`p` it is $`S_a^{-1}` composed with
+{lean}`J (p.1, a • p.2)` composed with $`S_a`, the transport
+({name}`TauCeti.AlmostComplexStructure.transport`) of {lean}`J (p.1, a • p.2)` along $`S_a^{-1}`.
+Its endomorphisms are the normal dilation {name}`TauCeti.normalDilation` of those of {lean}`J`
+({forward}`TauCeti.AlmostComplexStructure.toContinuousLinearMap_normalDilation`), and $`\delta_a`
+intertwines it with {lean}`J`
+({forward}`TauCeti.AlmostComplexStructure.mk_fst_smul_snd_normalDilation_apply`). -/
 def AlmostComplexStructure.normalDilation (J : E × N → AlmostComplexStructure (E × N))
     {a : ℝ} (ha : a ≠ 0) (p : E × N) : AlmostComplexStructure (E × N) :=
   (J (p.1, a • p.2)).transport
@@ -292,15 +305,16 @@ theorem AlmostComplexStructure.toContinuousLinearMap_normalDilation [FiniteDimen
       TauCeti.normalDilation (fun q ↦ LinearMap.toContinuousLinearMap (J q).toLinearMap) a p := by
   ext v <;> simp [AlmostComplexStructure.normalDilation_apply, TauCeti.normalDilation_apply]
 
-/-- The normal dilation `δ_a (z, W) = (z, a W)` intertwines the normal dilation `δ_a^* J` of a
-family of almost complex structures with `J`: `δ_a ∘ (δ_a^* J)(p) = J(δ_a p) ∘ δ_a`. -/
+/-- The normal dilation $`\delta_a (z, W) = (z, a W)` intertwines the normal dilation
+$`\delta_a^* J` of a family of almost complex structures with {lean}`J`:
+$`\delta_a \circ (\delta_a^* J)(p) = J(\delta_a p) \circ \delta_a`. -/
 theorem AlmostComplexStructure.mk_fst_smul_snd_normalDilation_apply
     (J : E × N → AlmostComplexStructure (E × N)) {a : ℝ} (ha : a ≠ 0) (p v : E × N) :
     ((normalDilation J ha p v).1, a • (normalDilation J ha p v).2) =
       J (p.1, a • p.2) (v.1, a • v.2) := by
   rw [normalDilation_apply, smul_inv_smul₀ ha]
 
-/-- **The normal linearization is invariant under nonzero normal dilations**: its block `E → N`
+/-- *The normal linearization is invariant under nonzero normal dilations*: its block $`E \to N`
 is linear in the normal coordinate and its other blocks do not depend on it. -/
 @[simp]
 theorem normalDilation_normalLinearization (J : E × N → E × N →L[ℝ] E × N) {b : ℝ}
@@ -312,10 +326,11 @@ theorem normalDilation_normalLinearization (J : E × N → E × N →L[ℝ] E ×
   simp only [normalDilation_apply, normalLinearization_apply, hdir, hv, map_smul]
   simp [inv_smul_smul₀ hb]
 
-/-- **Holomorphic graphs of the normal linearization.** Let `j = J_EE(z, 0)` be the structure of
-the zero section at `z`. A linear map `v ↦ (v, D v)`, such as the derivative at `z` of the graph of
-a section `s` with `s(z) = W` and `D = ds(z)`, is complex linear from `j` to `J_N(z, W)` exactly
-when `D` solves the real-linear equation `D ∘ j = ∂_W J_NE(z, 0)[W] + J_NN(z, 0) ∘ D`. -/
+/-- *Holomorphic graphs of the normal linearization.* Let $`j = J_{EE}(z, 0)` be the structure of
+the zero section at {lean}`z`. A linear map $`v \mapsto (v, D v)`, such as the derivative at
+{lean}`z` of the graph of a section $`s` with $`s(z) = W` and $`D = \operatorname{ds}(z)`, is
+complex linear from $`j` to $`J_N(z, W)` exactly when {lean}`D` solves the real-linear equation
+$`D \circ j = \partial_W J_{NE}(z, 0)[W] + J_{NN}(z, 0) \circ D`. -/
 theorem normalLinearization_comp_prod_eq_iff (J : E × N → E × N →L[ℝ] E × N) (z : E) (W : N)
     (D : E →L[ℝ] N) :
     normalLinearization J (z, W) ∘L (ContinuousLinearMap.id ℝ E).prod D =
@@ -332,10 +347,11 @@ theorem normalLinearization_comp_prod_eq_iff (J : E × N → E × N →L[ℝ] E 
     true_and]
   exact forall_congr' fun _ ↦ eq_comm
 
-/-- **The Cauchy–Riemann defect of a graph for the normal linearization.** For a section `s`
-differentiable at `z`, the Cauchy–Riemann defect at `z` of its graph `w ↦ (w, s w)` for `J_N`, with
-source structure `j = J_EE(z, 0)`, is the normal component of the linearization at the zero
-section `w ↦ (w, 0)` of the Cauchy–Riemann operator of `J` in the direction `w ↦ (0, s w)`. -/
+/-- *The Cauchy–Riemann defect of a graph for the normal linearization.* For a section {lean}`s`
+differentiable at {lean}`z`, the Cauchy–Riemann defect at {lean}`z` of its graph
+$`w \mapsto (w, s w)` for $`J_N`, with source structure $`j = J_{EE}(z, 0)`, is the normal component
+of the linearization at the zero section $`w \mapsto (w, 0)` of the Cauchy–Riemann operator of
+{lean}`J` in the direction $`w \mapsto (0, s w)`. -/
 theorem cauchyRiemannOperator_normalLinearization (J : E × N → E × N →L[ℝ] E × N) {s : E → N}
     {z : E} (hs : DifferentiableAt ℝ s z) :
     cauchyRiemannOperator (ContinuousLinearMap.fst ℝ E N ∘L J (z, 0) ∘L
@@ -359,11 +375,11 @@ theorem cauchyRiemannOperator_normalLinearization (J : E × N → E × N →L[�
   · simp only [Prod.snd_sub]
     abel
 
-/-- **The normal linearization of an almost complex structure is an almost complex structure.**
-At `p`, it suffices that `J` squares to `-1` near `(p.1, 0)` and `J(p.1, 0)` preserves `E × {0}`:
-the identity `J' J + J J' = 0` obtained by differentiating `J² = -1` in the direction `(0, p.2)`
-(`TauCeti.fderiv_apply_apply_eq_neg_of_eventually_sq`) makes the block `E → N` of `J_N(p)`
-anticommute with the diagonal blocks. -/
+/-- *The normal linearization of an almost complex structure is an almost complex structure.* At
+{lean}`p`, it suffices that {lean}`J` squares to $`-1` near {lean}`(p.1, 0)` and {lean}`J (p.1, 0)`
+preserves $`E \times \{0\}`: the identity $`J' J + J J' = 0` obtained by differentiating $`J^2 = -1`
+in the direction {lean}`(0, p.2)` ({name}`TauCeti.fderiv_apply_apply_eq_neg_of_eventually_sq`) makes
+the block $`E \to N` of $`J_N(p)` anticommute with the diagonal blocks. -/
 theorem normalLinearization_apply_normalLinearization_apply {J : E × N → E × N →L[ℝ] E × N}
     {p : E × N} (hJ₀ : ∀ w, (J (p.1, 0) (w, 0)).2 = 0)
     (hJ₂ : ∀ᶠ q in 𝓝 (p.1, 0), ∀ w, J q (J q w) = -w) (v : E × N) :
@@ -393,17 +409,18 @@ theorem normalLinearization_apply_normalLinearization_apply {J : E × N → E ×
 
 /-! ### The base block of the normal dilation -/
 
-/-- The base block of the normal dilation of `J` at `p` is the base block of `J` at the dilated
-point `(p.1, a p.2)`: the dilation only rescales the normal directions. -/
+/-- The base block of the normal dilation of {lean}`J` at {lean}`p` is the base block of {lean}`J`
+at the dilated point {lean}`(p.1, a • p.2)`: the dilation only rescales the normal directions. -/
 theorem fst_comp_normalDilation_comp_inl (J : E × N → E × N →L[ℝ] E × N) (a : ℝ) (p : E × N) :
     ContinuousLinearMap.fst ℝ E N ∘L normalDilation J a p ∘L ContinuousLinearMap.inl ℝ E N =
       ContinuousLinearMap.fst ℝ E N ∘L J (p.1, a • p.2) ∘L ContinuousLinearMap.inl ℝ E N := by
   ext v
   simp
 
-/-- **The base blocks of the normal dilations converge to that of the zero section.** If `J` is
-continuous along the zero section over a compact set `K`, the base blocks of `δ_a^* J` converge to
-the base block of `J` on the zero section, uniformly on `K`, as `a → 0`. -/
+/-- *The base blocks of the normal dilations converge to that of the zero section.* If {lean}`J` is
+continuous along the zero section over a compact set {lean}`K`, the base blocks of $`\delta_a^* J`
+converge to the base block of {lean}`J` on the zero section, uniformly on {lean}`K`, as $`a \to 0`.
+-/
 theorem tendstoUniformlyOn_fst_comp_normalDilation_comp_inl {J : E × N → E × N →L[ℝ] E × N}
     {K : Set (E × N)} (hK : IsCompact K) (hJ : ∀ p ∈ K, ContinuousAt J (p.1, 0)) :
     TendstoUniformlyOn
@@ -425,7 +442,8 @@ theorem tendstoUniformlyOn_fst_comp_normalDilation_comp_inl {J : E × N → E ×
 
 /-! ### Regularity -/
 
-/-- The normal dilation of `J` by `a` is `Cⁿ` at `p` when `J` is `Cⁿ` at `(p.1, a • p.2)`. -/
+/-- The normal dilation of {lean}`J` by {lean}`a` is $`C^n` at {lean}`p` when {lean}`J` is $`C^n` at
+{lean}`(p.1, a • p.2)`. -/
 theorem contDiffAt_normalDilation {J : E × N → E × N →L[ℝ] E × N} {n : WithTop ℕ∞} {a : ℝ}
     {p : E × N} (hJ : ContDiffAt ℝ n J (p.1, a • p.2)) :
     ContDiffAt ℝ n (normalDilation J a) p := by
@@ -433,7 +451,8 @@ theorem contDiffAt_normalDilation {J : E × N → E × N →L[ℝ] E × N} {n : 
     hJ.comp p (contDiffAt_fst.prodMk (contDiffAt_snd.const_smul a))
   exact contDiffAt_const.clm_comp (hg.clm_comp contDiffAt_const)
 
-/-- The normal dilation of `J` by `a` is `Cⁿ` on the preimage of a set where `J` is `Cⁿ`. -/
+/-- The normal dilation of {lean}`J` by {lean}`a` is $`C^n` on the preimage of a set where {lean}`J`
+is $`C^n`. -/
 theorem contDiffOn_normalDilation {J : E × N → E × N →L[ℝ] E × N} {n : WithTop ℕ∞} {a : ℝ}
     {s : Set (E × N)} (hJ : ContDiffOn ℝ n J s) :
     ContDiffOn ℝ n (normalDilation J a) {p | (p.1, a • p.2) ∈ s} := by
@@ -441,13 +460,13 @@ theorem contDiffOn_normalDilation {J : E × N → E × N →L[ℝ] E × N} {n : 
     hJ.comp (contDiff_fst.prodMk (contDiff_snd.const_smul a)).contDiffOn fun _ hp ↦ hp
   exact contDiffOn_const.clm_comp (hg.clm_comp contDiffOn_const)
 
-/-- The normal dilations of a `Cⁿ` field are `Cⁿ`. -/
+/-- The normal dilations of a $`C^n` field are $`C^n`. -/
 theorem contDiff_normalDilation {J : E × N → E × N →L[ℝ] E × N} {n : WithTop ℕ∞}
     (hJ : ContDiff ℝ n J) (a : ℝ) : ContDiff ℝ n (normalDilation J a) :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_normalDilation hJ.contDiffAt
 
-/-- The normal linearization of `J` is `Cᵐ` at `p` when `J` is `Cⁿ` at `(p.1, 0)` and
-`m + 1 ≤ n`. -/
+/-- The normal linearization of {lean}`J` is $`C^m` at {lean}`p` when {lean}`J` is $`C^n` at
+{lean}`(p.1, 0)` and $`m + 1 \le n`. -/
 theorem contDiffAt_normalLinearization {J : E × N → E × N →L[ℝ] E × N} {m n : WithTop ℕ∞}
     {p : E × N} (hJ : ContDiffAt ℝ n J (p.1, 0)) (hmn : m + 1 ≤ n) :
     ContDiffAt ℝ m (normalLinearization J) p := by
@@ -462,14 +481,14 @@ theorem contDiffAt_normalLinearization {J : E × N → E × N →L[ℝ] E × N} 
     (contDiffAt_const.clm_comp (contDiffAt_const.clm_comp
       ((hD.clm_comp contDiffAt_const).add (hJ₀.clm_comp contDiffAt_const))))
 
-/-- The normal linearization of `J` is `Cᵐ` wherever the zero-section point lies in an open set
-on which `J` is `Cⁿ`, for `m + 1 ≤ n`. -/
+/-- The normal linearization of {lean}`J` is $`C^m` wherever the zero-section point lies in an open
+set on which {lean}`J` is $`C^n`, for $`m + 1 \le n`. -/
 theorem contDiffOn_normalLinearization {J : E × N → E × N →L[ℝ] E × N} {m n : WithTop ℕ∞}
     {Ω : Set (E × N)} (hΩ : IsOpen Ω) (hJ : ContDiffOn ℝ n J Ω) (hmn : m + 1 ≤ n) :
     ContDiffOn ℝ m (normalLinearization J) {p | (p.1, 0) ∈ Ω} := fun _ hp ↦
   (contDiffAt_normalLinearization (hJ.contDiffAt (hΩ.mem_nhds hp)) hmn).contDiffWithinAt
 
-/-- The normal linearization of a `Cⁿ` field is `Cᵐ` for `m + 1 ≤ n`. -/
+/-- The normal linearization of a $`C^n` field is $`C^m` for $`m + 1 \le n`. -/
 theorem contDiff_normalLinearization {J : E × N → E × N →L[ℝ] E × N} {m n : WithTop ℕ∞}
     (hJ : ContDiff ℝ n J) (hmn : m + 1 ≤ n) : ContDiff ℝ m (normalLinearization J) :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_normalLinearization hJ.contDiffAt hmn
@@ -477,9 +496,9 @@ theorem contDiff_normalLinearization {J : E × N → E × N →L[ℝ] E × N} {m
 /-! ### The rate of convergence of the normal dilations -/
 
 /-- The difference of the normal dilation and the normal linearization in blocks: with
-`A = J(z, a W)`, `A₀ = J(z, 0)` and `D = DJ(z, 0)`, its base component is
-`(A - A₀)(v, 0) + a A(0, n)` and its normal component is
-`a⁻¹ (A - A₀ - D(0, a W))(v, 0) + (A - A₀)(0, n)`, read through the projections. -/
+$`A = J(z, a W)`, $`A_0 = J(z, 0)` and $`D = DJ(z, 0)`, its base component is
+$`(A - A_0)(v, 0) + a A(0, n)` and its normal component is
+$`a^{-1} (A - A_0 - D(0, a W))(v, 0) + (A - A_0)(0, n)`, read through the projections. -/
 private theorem normalDilation_sub_normalLinearization_apply {J : E × N → E × N →L[ℝ] E × N}
     {a : ℝ} (ha : a ≠ 0) {z : E} {W : N} (hJ₀ : ∀ v, (J (z, 0) (v, 0)).2 = 0) (v : E × N) :
     (normalDilation J a (z, W) - normalLinearization J (z, W)) v =
@@ -500,7 +519,7 @@ private theorem normalDilation_sub_normalLinearization_apply {J : E × N → E �
     abel
 
 /-- The rate of convergence of the normal dilations from bounds on the increment
-`A - A₀ = J(z, a W) - J(z, 0)` and on the Taylor remainder `A - A₀ - DJ(z, 0)(0, a W)`. -/
+$`A - A_0 = J(z, a W) - J(z, 0)` and on the Taylor remainder $`A - A_0 - DJ(z, 0)(0, a W)`. -/
 private theorem norm_normalDilation_sub_normalLinearization_le_of_norm_sub_le
     {J : E × N → E × N →L[ℝ] E × N} {a M₁ M₂ : ℝ} (ha : a ≠ 0) {z : E} {W : N}
     (hJ₀ : ∀ v, (J (z, 0) (v, 0)).2 = 0) (hM₁ : 0 ≤ M₁) (hM₂ : 0 ≤ M₂)
@@ -539,15 +558,17 @@ private theorem norm_normalDilation_sub_normalLinearization_le_of_norm_sub_le
   have h₄ : 0 ≤ |a| * ‖A‖ * ‖v‖ := by positivity
   exact max_le (hfst.trans (by nlinarith)) (hsnd.trans (by nlinarith))
 
-/-- **The normal dilations converge to the normal linearization at rate `O(a)`.** Let `J` be
-differentiable on the normal segment from `(z, 0)` to `(z, a W)`, with derivative of norm at most
-`M₁` there and moving by at most `M₂ ≥ 0` times the distance to `(z, 0)` (as when `M₂` bounds the
-second derivative), and let `J(z, 0)` preserve `E × {0}`. Then for `a ≠ 0`,
+/-- *The normal dilations converge to the normal linearization at rate $`O(a)`.* Let {lean}`J` be
+differentiable on the normal segment from $`(z, 0)` to $`(z, a W)`, with derivative of norm at most
+{lean}`M₁` there and moving by at most $`M_2 \ge 0` times the distance to $`(z, 0)` (as when
+{lean}`M₂` bounds the second derivative), and let $`J(z, 0)` preserve $`E \times \{0\}`. Then for
+$`a \ne 0`,
 
-`‖δ_a^* J(z, W) - J_N(z, W)‖ ≤ |a| (‖J(z, a W)‖ + M₁ ‖W‖ + (M₂ / 2) ‖W‖²)`.
+$`\|\delta_a^* J(z, W) - J_N(z, W)\| \le |a| (\|J(z, a W)\| + M_1 \|W\| + (M_2 / 2) \|W\|^2)`.
 
-The block `E → N` of `δ_a^* J` is `a⁻¹ J_NE(z, a W)`, and its distance to `∂_W J_NE(z, 0)[W]` is
-the Taylor remainder of `J_NE` divided by `a`, which is where `M₂` enters. -/
+The block $`E \to N` of $`\delta_a^* J` is $`a^{-1} J_{NE}(z, a W)`, and its distance to
+$`\partial_W J_{NE}(z, 0)[W]` is the Taylor remainder of $`J_{NE}` divided by {lean}`a`, which is
+where {lean}`M₂` enters. -/
 theorem norm_normalDilation_sub_normalLinearization_le {J : E × N → E × N →L[ℝ] E × N}
     {a M₁ M₂ : ℝ} {p : E × N} (ha : a ≠ 0)
     (hJ : ∀ x ∈ segment ℝ (p.1, 0) (p.1, a • p.2), DifferentiableAt ℝ J x)
@@ -576,10 +597,11 @@ theorem norm_normalDilation_sub_normalLinearization_le {J : E × N → E × N �
     simp only [hd, haW, sub_self, norm_zero, zero_add] at h
     linarith [show M₂ / 2 * (|a| * ‖W‖) * (|a| * ‖W‖) = |a| * (|a| * (M₂ / 2 * ‖W‖ ^ 2)) by ring]
 
-/-- **The normal dilations converge to the normal linearization at rate `O(a)`, uniformly on
-compact sets.** If `J` is `C²` on an open set `Ω` and the zero section is `J`-holomorphic where it
-meets `Ω`, then for every compact set `K` with `(z, 0) ∈ Ω` for `(z, W) ∈ K` there is a constant
-`C` with `‖δ_a^* J(p) - J_N(p)‖ ≤ C |a|` for all `p ∈ K` and all small `a ≠ 0`. -/
+/-- *The normal dilations converge to the normal linearization at rate $`O(a)`, uniformly on compact
+sets.* If {lean}`J` is $`C^2` on an open set {lean}`Ω` and the zero section is {lean}`J`-holomorphic
+where it meets {lean}`Ω`, then for every compact set {lean}`K` with $`(z, 0) \in \Omega` for
+$`(z, W) \in K` there is a constant $`C` with $`\|\delta_a^* J(p) - J_N(p)\| \le C |a|` for all
+$`p \in K` and all small $`a \ne 0`. -/
 theorem exists_forall_norm_normalDilation_sub_normalLinearization_le_of_isOpen
     {J : E × N → E × N →L[ℝ] E × N} {Ω K : Set (E × N)} (hΩ : IsOpen Ω)
     (hJ : ContDiffOn ℝ 2 J Ω) (hJ₀ : ∀ z, (z, 0) ∈ Ω → ∀ v, (J (z, 0) (v, 0)).2 = 0)
@@ -623,9 +645,10 @@ theorem exists_forall_norm_normalDilation_sub_normalLinearization_le_of_isOpen
   rw [mul_comm _ |a|]
   gcongr
 
-/-- **The normal dilations converge to the normal linearization at rate `O(a)`.** If `J` is `C²`
-and the zero section `E × {0}` is `J`-holomorphic, then for every compact set `K` there is a
-constant `C` with `‖δ_a^* J(p) - J_N(p)‖ ≤ C |a|` for all `p ∈ K` and all small `a ≠ 0`. -/
+/-- *The normal dilations converge to the normal linearization at rate $`O(a)`.* If {lean}`J` is
+$`C^2` and the zero section $`E \times \{0\}` is {lean}`J`-holomorphic, then for every compact set
+{lean}`K` there is a constant $`C` with $`\|\delta_a^* J(p) - J_N(p)\| \le C |a|` for all $`p \in K`
+and all small $`a \ne 0`. -/
 theorem exists_forall_norm_normalDilation_sub_normalLinearization_le
     {J : E × N → E × N →L[ℝ] E × N} (hJ : ContDiff ℝ 2 J) (hJ₀ : ∀ z v, (J (z, 0) (v, 0)).2 = 0)
     {K : Set (E × N)} (hK : IsCompact K) :
@@ -636,9 +659,11 @@ theorem exists_forall_norm_normalDilation_sub_normalLinearization_le
 
 /-! ### The normal dilation through Hadamard's lemma -/
 
-/-- The normal dilation of `J` at `(a, p)`, written with Hadamard's lemma so that it is defined
-and smooth in `(a, p)` jointly, including `a = 0`: the block `E → N` of `J(z, a W)` divided by
-`a` is replaced by the average `∫₀¹ ∂_W J_NE(z, t a W)[W] dt` of the normal derivative. -/
+/-- The normal dilation of {lean}`J` at $`(a, p)`, written with Hadamard's lemma so that it is
+defined and smooth in $`(a, p)` jointly, including $`a = 0`: the block $`E \to N` of $`J(z, a W)`
+divided by $`a` is replaced by the average $`\int_0^1 \partial_W J_{NE}(z, t a W)[W] \, dt` of the
+normal derivative.
+-/
 private def hadamardField (J : E × N → E × N →L[ℝ] E × N) (q : ℝ × (E × N)) :
     E × N →L[ℝ] E × N :=
   ContinuousLinearMap.inl ℝ E N ∘L ContinuousLinearMap.fst ℝ E N ∘L J (q.2.1, q.1 • q.2.2) ∘L
@@ -664,8 +689,8 @@ private theorem hadamardField_apply (J : E × N → E × N →L[ℝ] E × N) (q 
     ContinuousLinearMap.inl_apply, ContinuousLinearMap.inr_apply, Prod.smul_mk, smul_zero,
     Prod.mk_add_mk, add_zero, zero_add]
 
-/-- On `normalSegmentDomain Ω`, the block `E → N` of the average normal derivative of `J` is the
-average normal derivative of the block `x ↦ J_NE(x)` of `J`. -/
+/-- On {lean}`normalSegmentDomain Ω`, the block $`E \to N` of the average normal derivative of
+{lean}`J` is the average normal derivative of the block $`x \mapsto J_{NE}(x)` of {lean}`J`. -/
 private theorem integral_fderiv_blockNE_eq {J : E × N → E × N →L[ℝ] E × N} {Ω : Set (E × N)}
     (hΩ : IsOpen Ω) (hJ : ContDiffOn ℝ 1 J Ω) {q : ℝ × (E × N)} (hq : q ∈ normalSegmentDomain Ω) :
     ∫ t in (0 : ℝ)..1, ContinuousLinearMap.snd ℝ E N ∘L
@@ -679,8 +704,8 @@ private theorem integral_fderiv_blockNE_eq {J : E × N → E × N →L[ℝ] E ×
   simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,
     ContinuousLinearMap.compL_apply] using h
 
-/-- The Hadamard form of the normal dilation is `Cⁿ` in `(a, z, W)` where the segments lie in an
-open set on which `J` is `C^(n+1)`. -/
+/-- The Hadamard form of the normal dilation is $`C^n` in $`(a, z, W)` where the segments lie in an
+open set on which {lean}`J` is $`C^{n+1}`. -/
 private theorem contDiffOn_hadamardField {J : E × N → E × N →L[ℝ] E × N} {Ω : Set (E × N)}
     (hΩ : IsOpen Ω) {n : ℕ∞} (hJ : ContDiffOn ℝ ((n : WithTop ℕ∞) + 1) J Ω) :
     ContDiffOn ℝ n (hadamardField J) (normalSegmentDomain Ω) := by
@@ -704,16 +729,16 @@ private theorem contDiffOn_hadamardField {J : E × N → E × N →L[ℝ] E × N
 
 variable [CompleteSpace N]
 
-/-- At `a = 0` the Hadamard form of the normal dilation is the normal linearization. -/
+/-- At $`a = 0` the Hadamard form of the normal dilation is the normal linearization. -/
 private theorem hadamardField_zero (J : E × N → E × N →L[ℝ] E × N) (p : E × N) :
     hadamardField J (0, p) = normalLinearization J p := by
   refine ContinuousLinearMap.ext fun v ↦ ?_
   rw [hadamardField_apply, normalLinearization_apply]
   simp
 
-/-- Away from `a = 0` the Hadamard form is the normal dilation, provided `J` is `C¹` on an open
-set containing the segment from `(p.1, 0)` to `(p.1, a • p.2)` and `J(p.1, 0)` preserves
-`E × {0}`. -/
+/-- Away from $`a = 0` the Hadamard form is the normal dilation, provided {lean}`J` is $`C^1` on an
+open set containing the segment from {lean}`(p.1, 0)` to {lean}`(p.1, a • p.2)` and
+{lean}`J (p.1, 0)` preserves $`E \times \{0\}`. -/
 private theorem hadamardField_of_ne_zero {J : E × N → E × N →L[ℝ] E × N} {Ω : Set (E × N)}
     (hΩ : IsOpen Ω) (hJ : ContDiffOn ℝ 1 J Ω) {a : ℝ} {p : E × N}
     (hJ₀ : ∀ v, (J (p.1, 0) (v, 0)).2 = 0) (ha : a ≠ 0) (hq : (a, p) ∈ normalSegmentDomain Ω) :
@@ -740,8 +765,9 @@ private theorem hadamardField_of_ne_zero {J : E × N → E × N →L[ℝ] E × N
 
 variable {J : E × N → E × N →L[ℝ] E × N}
 
-/-- For `a ≠ 0`, the normal dilation is the Hadamard form on `normalSegmentDomain Ω`, when `J` is
-`C¹` on `Ω` and the zero section is `J`-holomorphic where it meets `Ω`. -/
+/-- For $`a \ne 0`, the normal dilation is the Hadamard form on {lean}`normalSegmentDomain Ω`, when
+{lean}`J` is $`C^1` on {lean}`Ω` and the zero section is {lean}`J`-holomorphic where it meets
+{lean}`Ω`. -/
 private theorem eventually_normalDilation_eq_hadamardField {Ω : Set (E × N)} (hΩ : IsOpen Ω)
     (hJ : ContDiffOn ℝ 1 J Ω) (hJ₀ : ∀ z, (z, 0) ∈ Ω → ∀ v, (J (z, 0) (v, 0)).2 = 0) :
     ∀ᶠ a in 𝓝[≠] (0 : ℝ), ∀ p, (a, p) ∈ normalSegmentDomain Ω →
@@ -749,10 +775,11 @@ private theorem eventually_normalDilation_eq_hadamardField {Ω : Set (E × N)} (
   eventually_nhdsWithin_of_forall fun _ ha p hp ↦ (hadamardField_of_ne_zero hΩ hJ
     (hJ₀ p.1 (mk_zero_mem_of_mem_normalSegmentDomain hp)) ha hp).symm
 
-/-- **The normal dilations of `J` converge to its normal linearization in `Cᵏ`.** Let `J` be
-`Cⁿ` on an open set `Ω`, with `i + 1 ≤ n`, and let the zero section be `J`-holomorphic where it
-meets `Ω`. Then the `i`-th derivatives of `δ_a^* J` converge to those of `J_N` uniformly on every
-compact set `K` with `(z, 0) ∈ Ω` for `(z, W) ∈ K`, as `a → 0`, `a ≠ 0`. -/
+/-- *The normal dilations of {lean}`J` converge to its normal linearization in $`C^k`.* Let
+{lean}`J` be $`C^n` on an open set {lean}`Ω`, with $`i + 1 \le n`, and let the zero section be
+{lean}`J`-holomorphic where it meets {lean}`Ω`. Then the {lean}`i`-th derivatives of $`\delta_a^* J`
+converge to those of $`J_N` uniformly on every compact set {lean}`K` with $`(z, 0) \in \Omega` for
+$`(z, W) \in K`, as $`a \to 0`, $`a \ne 0`. -/
 theorem tendstoUniformlyOn_iteratedFDeriv_normalDilation_of_isOpen {Ω K : Set (E × N)}
     {n : WithTop ℕ∞} {i : ℕ} (hΩ : IsOpen Ω) (hJ : ContDiffOn ℝ n J Ω)
     (hJ₀ : ∀ z, (z, 0) ∈ Ω → ∀ v, (J (z, 0) (v, 0)).2 = 0) (hi : (i + 1 : WithTop ℕ∞) ≤ n)
@@ -766,9 +793,10 @@ theorem tendstoUniformlyOn_iteratedFDeriv_normalDilation_of_isOpen {Ω K : Set (
       (hJ.of_le (le_trans (by exact_mod_cast Nat.le_add_left 1 i) hi)) hJ₀)
   rwa [funext (hadamardField_zero J)] at h
 
-/-- **The normal dilations of `J` converge to its normal linearization.** If `J` is `C¹` on an
-open set `Ω` and the zero section is `J`-holomorphic where it meets `Ω`, then `δ_a^* J → J_N`
-uniformly on every compact set `K` with `(z, 0) ∈ Ω` for `(z, W) ∈ K`, as `a → 0`, `a ≠ 0`. -/
+/-- *The normal dilations of {lean}`J` converge to its normal linearization.* If {lean}`J` is $`C^1`
+on an open set {lean}`Ω` and the zero section is {lean}`J`-holomorphic where it meets {lean}`Ω`,
+then $`\delta_a^* J \to J_N` uniformly on every compact set {lean}`K` with $`(z, 0) \in \Omega` for
+$`(z, W) \in K`, as $`a \to 0`, $`a \ne 0`. -/
 theorem tendstoUniformlyOn_normalDilation_of_isOpen {Ω K : Set (E × N)} (hΩ : IsOpen Ω)
     (hJ : ContDiffOn ℝ 1 J Ω) (hJ₀ : ∀ z, (z, 0) ∈ Ω → ∀ v, (J (z, 0) (v, 0)).2 = 0)
     (hK : IsCompact K) (hKΩ : ∀ p ∈ K, (p.1, 0) ∈ Ω) :
@@ -779,9 +807,10 @@ theorem tendstoUniformlyOn_normalDilation_of_isOpen {Ω K : Set (E × N)} (hΩ :
         hK hKΩ)
   simpa [Function.comp_def] using h
 
-/-- **The normal dilations of `J` converge to its normal linearization in `Cᵏ`.** If `J` is `Cⁿ`
-with `i + 1 ≤ n` and the zero section `E × {0}` is `J`-holomorphic, then the `i`-th derivatives of
-`δ_a^* J` converge to those of `J_N` uniformly on every compact set as `a → 0`, `a ≠ 0`. -/
+/-- *The normal dilations of {lean}`J` converge to its normal linearization in $`C^k`.* If {lean}`J`
+is $`C^n` with $`i + 1 \le n` and the zero section $`E \times \{0\}` is {lean}`J`-holomorphic, then
+the {lean}`i`-th derivatives of $`\delta_a^* J` converge to those of $`J_N` uniformly on every
+compact set as $`a \to 0`, $`a \ne 0`. -/
 theorem tendstoUniformlyOn_iteratedFDeriv_normalDilation {n : WithTop ℕ∞} {i : ℕ}
     (hJ : ContDiff ℝ n J) (hJ₀ : ∀ z v, (J (z, 0) (v, 0)).2 = 0)
     (hi : (i + 1 : WithTop ℕ∞) ≤ n) {K : Set (E × N)} (hK : IsCompact K) :
@@ -790,19 +819,20 @@ theorem tendstoUniformlyOn_iteratedFDeriv_normalDilation {n : WithTop ℕ∞} {i
   tendstoUniformlyOn_iteratedFDeriv_normalDilation_of_isOpen isOpen_univ hJ.contDiffOn
     (fun z _ ↦ hJ₀ z) hi hK fun _ _ ↦ mem_univ _
 
-/-- **The normal dilations of `J` converge to its normal linearization.** If `J` is `C¹` and the
-zero section `E × {0}` is `J`-holomorphic, then `δ_a^* J → J_N` uniformly on every compact set as
-`a → 0`, `a ≠ 0`. -/
+/-- *The normal dilations of {lean}`J` converge to its normal linearization.* If {lean}`J` is $`C^1`
+and the zero section $`E \times \{0\}` is {lean}`J`-holomorphic, then $`\delta_a^* J \to J_N`
+uniformly on every compact set as $`a \to 0`, $`a \ne 0`. -/
 theorem tendstoUniformlyOn_normalDilation (hJ : ContDiff ℝ 1 J)
     (hJ₀ : ∀ z v, (J (z, 0) (v, 0)).2 = 0) {K : Set (E × N)} (hK : IsCompact K) :
     TendstoUniformlyOn (normalDilation J) (normalLinearization J) (𝓝[≠] 0) K :=
   tendstoUniformlyOn_normalDilation_of_isOpen isOpen_univ hJ.contDiffOn (fun z _ ↦ hJ₀ z) hK
     fun _ _ ↦ mem_univ _
 
-/-- **The normal dilations of `J` have uniformly bounded derivatives.** Let `J` be `Cⁿ` on an open
-set `Ω`, with `i + 1 ≤ n`, and let the zero section be `J`-holomorphic where it meets `Ω`. For every
-compact set `K` with `(z, 0) ∈ Ω` for `(z, W) ∈ K`, the `i`-th derivatives of `δ_a^* J` are bounded
-on `K` uniformly in `a` near `0`, `a ≠ 0`. -/
+/-- *The normal dilations of {lean}`J` have uniformly bounded derivatives.* Let {lean}`J` be $`C^n`
+on an open set {lean}`Ω`, with $`i + 1 \le n`, and let the zero section be {lean}`J`-holomorphic
+where it meets {lean}`Ω`. For every compact set {lean}`K` with $`(z, 0) \in \Omega` for
+$`(z, W) \in K`, the {lean}`i`-th derivatives of $`\delta_a^* J` are bounded on {lean}`K` uniformly
+in $`a` near $`0`, $`a \ne 0`. -/
 theorem exists_eventually_forall_norm_iteratedFDeriv_normalDilation_le {Ω K : Set (E × N)}
     {n : WithTop ℕ∞} {i : ℕ} (hΩ : IsOpen Ω) (hJ : ContDiffOn ℝ n J Ω)
     (hJ₀ : ∀ z, (z, 0) ∈ Ω → ∀ v, (J (z, 0) (v, 0)).2 = 0) (hi : (i + 1 : WithTop ℕ∞) ≤ n)
@@ -819,12 +849,13 @@ theorem exists_eventually_forall_norm_iteratedFDeriv_normalDilation_le {Ω K : S
   exact hK.exists_eventually_forall_norm_le_of_tendstoUniformlyOn hcont continuous_snd
     (tendstoUniformlyOn_iteratedFDeriv_normalDilation_of_isOpen hΩ hJ hJ₀ hi hK hKΩ)
 
-/-! ### The rate of convergence in `Cᵏ` -/
+/-! ### The rate of convergence in $`C^k` -/
 
-/-- **The derivatives of the normal dilations converge at rate `O(a)`.** Let `J` be `Cⁿ` on an
-open set `Ω`, with `i + 2 ≤ n`, and let the zero section be `J`-holomorphic where it meets `Ω`.
-Then for every compact set `K` with `(z, 0) ∈ Ω` for `(z, W) ∈ K` there is a constant `C` with
-`‖Dⁱ(δ_a^* J)(p) - Dⁱ J_N(p)‖ ≤ C |a|` for all `p ∈ K` and all small `a ≠ 0`. -/
+/-- *The derivatives of the normal dilations converge at rate $`O(a)`.* Let {lean}`J` be $`C^n` on
+an open set {lean}`Ω`, with $`i + 2 \le n`, and let the zero section be {lean}`J`-holomorphic where
+it meets {lean}`Ω`. Then for every compact set {lean}`K` with $`(z, 0) \in \Omega` for
+$`(z, W) \in K` there is a constant $`C` with $`\|D^i(\delta_a^* J)(p) - D^i J_N(p)\| \le C |a|` for
+all $`p \in K` and all small $`a \ne 0`. -/
 theorem exists_forall_norm_iteratedFDeriv_normalDilation_sub_normalLinearization_le_of_isOpen
     {Ω K : Set (E × N)} {n : WithTop ℕ∞} {i : ℕ} (hΩ : IsOpen Ω) (hJ : ContDiffOn ℝ n J Ω)
     (hJ₀ : ∀ z, (z, 0) ∈ Ω → ∀ v, (J (z, 0) (v, 0)).2 = 0) (hi : (i + 2 : WithTop ℕ∞) ≤ n)
@@ -842,10 +873,10 @@ theorem exists_forall_norm_iteratedFDeriv_normalDilation_sub_normalLinearization
   refine ⟨C, ?_⟩
   simpa [funext (hadamardField_zero J)] using hC
 
-/-- **The derivatives of the normal dilations converge at rate `O(a)`.** If `J` is `Cⁿ` with
-`i + 2 ≤ n` and the zero section `E × {0}` is `J`-holomorphic, then for every compact set `K` there
-is a constant `C` with `‖Dⁱ(δ_a^* J)(p) - Dⁱ J_N(p)‖ ≤ C |a|` for all `p ∈ K` and all small
-`a ≠ 0`. -/
+/-- *The derivatives of the normal dilations converge at rate $`O(a)`.* If {lean}`J` is $`C^n` with
+$`i + 2 \le n` and the zero section $`E \times \{0\}` is {lean}`J`-holomorphic, then for every
+compact set {lean}`K` there is a constant $`C` with
+$`\|D^i(\delta_a^* J)(p) - D^i J_N(p)\| \le C |a|` for all $`p \in K` and all small $`a \ne 0`. -/
 theorem exists_forall_norm_iteratedFDeriv_normalDilation_sub_normalLinearization_le
     {n : WithTop ℕ∞} {i : ℕ} (hJ : ContDiff ℝ n J) (hJ₀ : ∀ z v, (J (z, 0) (v, 0)).2 = 0)
     (hi : (i + 2 : WithTop ℕ∞) ≤ n) {K : Set (E × N)} (hK : IsCompact K) :

@@ -8,39 +8,51 @@ module
 public import TauCeti.Geometry.Manifold.FiberProduct.Associativity
 public import TauCeti.Geometry.Manifold.FiberProduct.TransverseAssociativity
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of transverse composition of Lagrangian correspondences
 
-Let `f : L₁ → M₁ × M₂`, `g : L₂ → M₂ × M₃` and `k : L₃ → M₃ × M₄` be smooth Lagrangian maps for
-the twisted products `pr₁*σᵢ - pr₂*σᵢ₊₁`, and suppose that both consecutive compositions are
-transverse: `x ↦ (f x).2` is transverse to `y ↦ (g y).1`, and `y ↦ (g y).2` is transverse to
-`z ↦ (k z).1`. The composite of the three correspondences can be formed in two ways.
+Let $`f : L_1 \to M_1 \times M_2`, $`g : L_2 \to M_2 \times M_3` and $`k : L_3 \to M_3 \times M_4`
+be smooth Lagrangian maps for the twisted products $`pr_1\cdot\sigma_i - pr_2\cdot\sigma_{i+1}`, and
+suppose that both consecutive compositions are transverse: $`x \mapsto \operatorname{pr}_2(f(x))` is
+transverse to $`y \mapsto \operatorname{pr}_1(g(y))`, and $`y \mapsto \operatorname{pr}_2(g(y))` is
+transverse to $`z \mapsto \operatorname{pr}_1(k(z))`. The composite of the three correspondences can
+be formed in two ways.
 
-* **Left grouping.** The transverse composite of `f` and `g` is the Lagrangian map
-  `(x, y) ↦ ((f x).1, (g y).2)` on the fibre-product manifold `L₁ ×_{M₂} L₂`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.relComp_transverseFiberProduct`).
-  Composing it with `k` needs `(x, y) ↦ (g y).2` on `L₁ ×_{M₂} L₂` to be transverse to
-  `z ↦ (k z).1`, and gives `((x, y), z) ↦ ((f x).1, (k z).2)` on `(L₁ ×_{M₂} L₂) ×_{M₃} L₃`.
-* **Right grouping.** Composing `f` with the transverse composite of `g` and `k` needs
-  `x ↦ (f x).2` to be transverse to `(y, z) ↦ (g y).1` on `L₂ ×_{M₃} L₃`, and gives
-  `(x, (y, z)) ↦ ((f x).1, (k z).2)` on `L₁ ×_{M₂} (L₂ ×_{M₃} L₃)`.
+* *Left grouping.* The transverse composite of $`f` and $`g` is the Lagrangian map
+  $`(x, y) \mapsto (\operatorname{pr}_1(f(x)), \operatorname{pr}_2(g(y)))` on the fibre-product
+  manifold $`L_1 \times_{M_2} L_2`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.relComp_transverseFiberProduct`).
+  Composing it with $`k` needs $`(x, y) \mapsto \operatorname{pr}_2(g(y))` on
+  $`L_1 \times_{M_2} L_2` to be transverse to $`z \mapsto \operatorname{pr}_1(k(z))`, and gives
+  $`((x, y), z) \mapsto (\operatorname{pr}_1(f(x)), \operatorname{pr}_2(k(z)))` on
+  $`(L_1 \times_{M_2} L_2) \times_{M_3} L_3`.
+* *Right grouping.* Composing $`f` with the transverse composite of $`g` and $`k` needs
+  $`x \mapsto \operatorname{pr}_2(f(x))` to be transverse to
+  $`(y, z) \mapsto \operatorname{pr}_1(g(y))` on $`L_2 \times_{M_3} L_3`, and gives
+  $`(x, (y, z)) \mapsto (\operatorname{pr}_1(f(x)), \operatorname{pr}_2(k(z)))` on
+  $`L_1 \times_{M_2} (L_2 \times_{M_3} L_3)`.
 
 The outer transversality conditions of the two groupings are equivalent
-(`TauCeti.transverse_fiberProduct_assoc_iff`). So whenever the left grouping is defined by
+({name}`TauCeti.transverse_fiberProduct_assoc_iff`). So whenever the left grouping is defined by
 transverse compositions, so is the right one, and its composite is again a Lagrangian map
-(`IsLagrangianMap.relComp_assoc_transverseFiberProduct`), a Lagrangian immersion when `f`, `g`
-and `k` are (`IsLagrangianImmersion.relComp_assoc_transverseFiberProduct`). The two composites
-are the same correspondence: the associator `TauCeti.fiberProductAssocDiffeomorph` of the iterated
-fibre-product manifolds carries one parametrization to the other. In particular the left
-composite is a Lagrangian correspondence `M₁ ⇝ M₄` exactly when the right one is
-(`IsLagrangianImmersion.isLagrangianEmbedding_relComp_assoc_transverseFiberProduct_iff`).
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.relComp_assoc_transverseFiberProduct)}`IsLagrangianMap.relComp_assoc_transverseFiberProduct`),
+a Lagrangian immersion when $`f`, $`g` and $`k` are
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianImmersion.relComp_assoc_transverseFiberProduct)}`IsLagrangianImmersion.relComp_assoc_transverseFiberProduct`).
+The two composites are the same correspondence: the associator
+{name}`TauCeti.fiberProductAssocDiffeomorph` of the iterated fibre-product manifolds carries one
+parametrization to the other. In particular the left composite is a Lagrangian correspondence
+$`M_1 \rightsquigarrow M_4` exactly when the right one is
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianImmersion.isLagrangianEmbedding_relComp_assoc_transverseFiberProduct_iff)}`IsLagrangianImmersion.isLagrangianEmbedding_relComp_assoc_transverseFiberProduct_iff`).
 
-All results are in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`.
+All results are in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278
   (composition of canonical relations).
 -/
 
@@ -114,12 +126,15 @@ section Smooth
 
 include hf hg hk h₁₂ h₂₃
 
-/-- **Associativity of transverse composition of Lagrangian correspondences.** Let
-`f : L₁ → M₁ × M₂`, `g : L₂ → M₂ × M₃` and `k : L₃ → M₃ × M₄` be smooth Lagrangian maps for the
-twisted products, such that both consecutive compositions are transverse and the composite of
-`f` and `g` is transverse to `k`. Then the composite of `f` with the transverse composite of `g`
-and `k` is again transverse, and on the fibre-product manifold `L₁ ×_{M₂} (L₂ ×_{M₃} L₃)` the map
-`(x, (y, z)) ↦ ((f x).1, (k z).2)` is a Lagrangian map for `pr₁*σ₁ - pr₂*σ₄`. -/
+/-- *Associativity of transverse composition of Lagrangian correspondences.* Let
+$`f : L_1 \to M_1 \times M_2`, $`g : L_2 \to M_2 \times M_3` and $`k : L_3 \to M_3 \times M_4` be
+smooth Lagrangian maps for the twisted products, such that both consecutive compositions are
+transverse and the composite of {lean}`f` and {lean}`g` is transverse to {lean}`k`. Then the
+composite of {lean}`f` with the transverse composite of {lean}`g` and {lean}`k` is again transverse,
+and on the fibre-product manifold $`L_1 \times_{M_2} (L_2 \times_{M_3} L_3)` the map
+$`(x, (y, z)) \mapsto (\operatorname{pr}_1(f(x)), \operatorname{pr}_2(k(z)))` is a Lagrangian map
+for $`pr_1\cdot\sigma_1 - pr_2\cdot\sigma_4`.
+-/
 theorem IsLagrangianMap.relComp_assoc_transverseFiberProduct
     (hL : letI := transverseFiberProductChartedSpace (by simp) hf.snd hg.fst h₁₂
       ∀ p : {p : L₁ × L₂ // (f p.1).2 = (g p.2).1} × L₃, (g p.1.val.2).2 = (k p.2).1 →
@@ -154,10 +169,12 @@ variable [I₁.Boundaryless] [I₄.Boundaryless]
 
 include h₁₂ h₂₃
 
-/-- **Associativity of transverse composition of Lagrangian immersions.** Under the hypotheses of
-`IsLagrangianMap.relComp_assoc_transverseFiberProduct`, if `f`, `g` and `k` are Lagrangian
-immersions, then on the fibre-product manifold `L₁ ×_{M₂} (L₂ ×_{M₃} L₃)` the map
-`(x, (y, z)) ↦ ((f x).1, (k z).2)` is a Lagrangian immersion for `pr₁*σ₁ - pr₂*σ₄`. -/
+/-- *Associativity of transverse composition of Lagrangian immersions.* Under the hypotheses of
+{name}`IsLagrangianMap.relComp_assoc_transverseFiberProduct`, if {lean}`f`, {lean}`g` and {lean}`k`
+are Lagrangian immersions, then on the fibre-product manifold
+$`L_1 \times_{M_2} (L_2 \times_{M_3} L_3)` the map
+$`(x, (y, z)) \mapsto (\operatorname{pr}_1(f(x)), \operatorname{pr}_2(k(z)))` is a Lagrangian
+immersion for $`pr_1\cdot\sigma_1 - pr_2\cdot\sigma_4`. -/
 theorem IsLagrangianImmersion.relComp_assoc_transverseFiberProduct
     (hfL : (hσ₁.twistedProd hσ₂).IsLagrangianImmersion K₁ f)
     (hgL : (hσ₂.twistedProd hσ₃).IsLagrangianImmersion K₂ g)
@@ -194,12 +211,15 @@ theorem IsLagrangianImmersion.relComp_assoc_transverseFiberProduct
     (IsLagrangianImmersion.relComp_transverseFiberProduct (hσ₁ := hσ₂) (hσ₂ := hσ₃) (hσ₃ := hσ₄)
       h₂₃ hgL hkL)
 
-/-- **The two groupings of a transverse triple composite are the same correspondence.** Under the
-hypotheses of `IsLagrangianImmersion.relComp_assoc_transverseFiberProduct`, the composite
-`((x, y), z) ↦ ((f x).1, (k z).2)` on `(L₁ ×_{M₂} L₂) ×_{M₃} L₃` is a Lagrangian correspondence
-`M₁ ⇝ M₄` exactly when the composite `(x, (y, z)) ↦ ((f x).1, (k z).2)` on
-`L₁ ×_{M₂} (L₂ ×_{M₃} L₃)` is. The associator `TauCeti.fiberProductAssocDiffeomorph` of the two
-fibre-product manifolds carries the second parametrization to the first. -/
+/-- *The two groupings of a transverse triple composite are the same correspondence.* Under the
+hypotheses of {name}`IsLagrangianImmersion.relComp_assoc_transverseFiberProduct`, the composite
+$`((x, y), z) \mapsto (\operatorname{pr}_1(f(x)), \operatorname{pr}_2(k(z)))` on
+$`(L_1 \times_{M_2} L_2) \times_{M_3} L_3` is a Lagrangian correspondence
+$`M_1 \rightsquigarrow M_4` exactly when the composite
+$`(x, (y, z)) \mapsto (\operatorname{pr}_1(f(x)), \operatorname{pr}_2(k(z)))` on
+$`L_1 \times_{M_2} (L_2 \times_{M_3} L_3)` is. The associator
+{name}`TauCeti.fiberProductAssocDiffeomorph` of the two fibre-product manifolds carries the second
+parametrization to the first. -/
 theorem IsLagrangianImmersion.isLagrangianEmbedding_relComp_assoc_transverseFiberProduct_iff
     (hfL : (hσ₁.twistedProd hσ₂).IsLagrangianImmersion K₁ f)
     (hgL : (hσ₂.twistedProd hσ₃).IsLagrangianImmersion K₂ g)

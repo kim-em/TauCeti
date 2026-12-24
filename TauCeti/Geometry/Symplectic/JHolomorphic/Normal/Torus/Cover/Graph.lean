@@ -7,68 +7,78 @@ module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Model
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.TwistedKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curves over the covers of a torus in its normal line are graphs of twisted solutions
 
-Let `C = ℂ / L` be an embedded square-zero pseudoholomorphic torus, with normal line the flat line
-`N = TauCeti.FlatLine ψ` of a unitary character `ψ : L → S¹`, normal Cauchy–Riemann operator
-`D v = ∂bar v + ν v + μ conj v` on the cover `ℂ`, and the almost complex structure `J_N` of the
-normal model on `N` (`TauCeti.FlatLine.smoothNormalModelStructure`). In Taubes's analysis of a torus
-that a limit of Seiberg–Witten solutions covers with multiplicity, a component of the limiting
-`J_N`-cycle that is not vertical is an embedded torus covering `C` without branching
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.`
-`isCoveringMap_and_genus_eq_one_and_singularity_eq_zero`).
-Read on the universal cover `ℂ` of that torus, it is a `C¹` map `u : ℂ → N` lying over the
-projection `ℂ → C`, `proj (u z) = [z]`, and periodic along the lattice `Λ' ⊆ L` of the cover. This
-file shows that such a curve is the graph of a solution of `D v = 0` on the cover, so that the
-nondegeneracy of the normal operator on the finite covers of `C` excludes it.
+Let $`C = \mathbb{C} / L` be an embedded square-zero pseudoholomorphic torus, with normal line the
+flat line {forward_lean}`N = TauCeti.FlatLine ψ` of a unitary character $`\psi : L \to S^1`, normal
+Cauchy–Riemann operator $`D v = \bar\partial v + \nu v + \mu \operatorname{conj}(v)` on the cover
+$`\mathbb{C}`, and the almost complex structure $`J_N` of the normal model on $`N`
+({name}`TauCeti.FlatLine.smoothNormalModelStructure`). In Taubes's analysis of a torus that a limit
+of Seiberg–Witten solutions covers with multiplicity, a component of the limiting $`J_N`-cycle that
+is not vertical is an embedded torus covering $`C` without branching (the theorem
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.Basic")}`TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero`).
+Read on the universal cover $`\mathbb{C}` of that torus, it is a $`C^1` map $`u : \mathbb{C} \to N`
+lying over the projection $`\mathbb{C} \to C`, $`\operatorname{proj}(u(z)) = [z]`, and periodic
+along the lattice $`\Lambda' \subseteq L` of the cover. This file shows that such a curve is the
+graph of a solution of $`D v = 0` on the cover, so that the nondegeneracy of the normal operator on
+the finite covers of $`C` excludes it.
 
-* **The fibre coordinate is a solution.** The fibre coordinate `v z` of `u z` over the lift `z` of
-  its base point (`TauCeti.FlatLine.fiberCoord`) is as regular as `u`
-  (`TauCeti.FlatLine.contDiff_fiberCoord_self`), and `u z = [(z, v z)]`. Since the orbit projection
-  `ℂ × ℂ → N` is a pseudoholomorphic local diffeomorphism, the graph `[(z, v z)]` is
-  `J_N`-holomorphic at `z` exactly when the graph `(z, v z)` is `J_N`-holomorphic in `ℂ × ℂ`
-  (`TauCeti.FlatLine.isPseudoholomorphicAt_mk_comp_iff`), that is when
-  `∂bar v + ν v + μ conj v = 0` at `z`
-  (`TauCeti.FlatLine.isPseudoholomorphicAt_mk_graph_iff`). So `u` is `J_N`-holomorphic exactly
-  when `v` lies in the space `TauCeti.contDiffCauchyRiemannKernel ν μ` of `C¹` solutions
-  (`TauCeti.FlatLine.forall_isPseudoholomorphicAt_iff_fiberCoord_mem`).
-* **Periodicity becomes twisted periodicity.** Moving the lift by a lattice vector `γ` multiplies
-  the fibre coordinate by the holonomy `ψ γ`, so `u` is periodic along `Λ'` exactly when
-  `v (z + γ) = ψ γ v z` for `γ ∈ Λ'` (`TauCeti.FlatLine.fiberCoord_add`,
-  `TauCeti.FlatLine.mk_add_mul`): `v` is a section of the normal line pulled back to the cover
-  `ℂ / Λ'`, in the kernel of the normal operator of that cover.
-* **The torus branch.** If the normal operator of the cover `ℂ / Λ'` is nondegenerate, that is if
-  every `C¹` solution `v` with `v (z + γ) = ψ γ v z` for `γ ∈ Λ'` vanishes, then every such curve
-  lies on the zero section: `u z = [(z, 0)]`
-  (`TauCeti.FlatLine.apply_eq_mk_zero_of_isPseudoholomorphicAt`). Conversely, the graph of a
-  twisted solution is `J_N`-holomorphic
-  (`TauCeti.FlatLine.isPseudoholomorphicAt_mk_graph_of_mem`), lies over the projection
-  (`TauCeti.FlatLine.proj_mk`), and is periodic along `Λ'` (`TauCeti.FlatLine.mk_add_mul`).
+* *The fibre coordinate is a solution.* The fibre coordinate $`v(z)` of $`u(z)` over the lift $`z`
+  of its base point ({name}`TauCeti.FlatLine.fiberCoord`) is as regular as $`u`
+  ({name}`TauCeti.FlatLine.contDiff_fiberCoord_self`), and $`u(z) = [(z, v(z))]`. Since the orbit
+  projection $`\mathbb{C} \times \mathbb{C} \to N` is a pseudoholomorphic local diffeomorphism, the
+  graph $`[(z, v(z))]` is $`J_N`-holomorphic at $`z` exactly when the graph $`(z, v(z))` is
+  $`J_N`-holomorphic in $`\mathbb{C} \times \mathbb{C}`
+  ({name}`TauCeti.FlatLine.isPseudoholomorphicAt_mk_comp_iff`), that is when
+  $`\bar\partial v + \nu v + \mu \operatorname{conj}(v) = 0` at $`z`
+  ({forward}`TauCeti.FlatLine.isPseudoholomorphicAt_mk_graph_iff`). So $`u` is $`J_N`-holomorphic
+  exactly when $`v` lies in the space {forward_lean}`TauCeti.contDiffCauchyRiemannKernel ν μ` of
+  $`C^1` solutions ({forward}`TauCeti.FlatLine.forall_isPseudoholomorphicAt_iff_fiberCoord_mem`).
+* *Periodicity becomes twisted periodicity.* Moving the lift by a lattice vector $`\gamma`
+  multiplies the fibre coordinate by the holonomy $`\psi \gamma`, so $`u` is periodic along
+  $`\Lambda'` exactly when $`v (z + \gamma) = \psi \gamma v z` for $`\gamma \in \Lambda'`
+  ({name}`TauCeti.FlatLine.fiberCoord_add`, {name}`TauCeti.FlatLine.mk_add_mul`): $`v` is a section
+  of the normal line pulled back to the cover $`\mathbb{C} / \Lambda'`, in the kernel of the normal
+  operator of that cover.
+* *The torus branch.* If the normal operator of the cover $`\mathbb{C} / \Lambda'` is nondegenerate,
+  that is if every $`C^1` solution $`v` with $`v (z + \gamma) = \psi \gamma v z` for
+  $`\gamma \in \Lambda'` vanishes, then every such curve lies on the zero section:
+  $`u(z) = [(z, 0)]` ({forward}`TauCeti.FlatLine.apply_eq_mk_zero_of_isPseudoholomorphicAt`).
+  Conversely, the graph of a twisted solution is $`J_N`-holomorphic
+  ({forward}`TauCeti.FlatLine.isPseudoholomorphicAt_mk_graph_of_mem`), lies over the projection
+  ({name}`TauCeti.FlatLine.proj_mk`), and is periodic along $`\Lambda'`
+  ({name}`TauCeti.FlatLine.mk_add_mul`).
 
-This nondegeneracy of the normal operators of the finite covers of `C` is Taubes's nondegeneracy
+This nondegeneracy of the normal operators of the finite covers of $`C` is Taubes's nondegeneracy
 condition on tori in the Gromov count (Taubes, *Counting pseudo-holomorphic submanifolds in
-dimension 4*, below); for the untwisted realizations `W^{1,p} → Lᵖ` on a torus, the kernel is the
-space of `C¹` periodic solutions (`TauCeti.kerTorusCauchyRiemannSobolevLEquiv`). A curve from a
-Riemann surface covering `C` is reduced to this case, through its lift to the plane, in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.Curve`
-(`TauCeti.FlatLine.exists_eq_mk_zero_of_isCoveringMap`).
+dimension 4*, below); for the untwisted realizations $`W^{1,p} \to L^p` on a torus, the kernel is
+the space of $`C^1` periodic solutions
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Operator")}`TauCeti.kerTorusCauchyRiemannSobolevLEquiv`).
+A curve from a Riemann surface covering $`C` is reduced to this case, through its lift to the plane,
+in {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.Curve`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.Curve")}`TauCeti.FlatLine.exists_eq_mk_zero_of_isCoveringMap`).
 
 ## Main results
 
-* `TauCeti.FlatLine.isPseudoholomorphicAt_mk_graph_iff`: the graph of `v` in the flat line is
-  `J_N`-holomorphic at `z` exactly when `∂bar v + ν v + μ conj v = 0` at `z`.
-* `TauCeti.FlatLine.forall_isPseudoholomorphicAt_iff_fiberCoord_mem`: a `C¹` map lying over the
-  projection is `J_N`-holomorphic exactly when its fibre coordinate solves `D v = 0`.
-* `TauCeti.FlatLine.apply_eq_mk_zero_of_isPseudoholomorphicAt`: if the normal operator of the cover
-  `ℂ / Λ'` is nondegenerate, a `J_N`-curve over that cover lies on the zero section.
+* {forward}`TauCeti.FlatLine.isPseudoholomorphicAt_mk_graph_iff`: the graph of $`v` in the flat line
+  is $`J_N`-holomorphic at $`z` exactly when
+  $`\bar\partial v + \nu v + \mu \operatorname{conj}(v) = 0` at $`z`.
+* {forward}`TauCeti.FlatLine.forall_isPseudoholomorphicAt_iff_fiberCoord_mem`: a $`C^1` map lying
+  over the projection is $`J_N`-holomorphic exactly when its fibre coordinate solves $`D v = 0`.
+* {forward}`TauCeti.FlatLine.apply_eq_mk_zero_of_isPseudoholomorphicAt`: if the normal operator of
+  the cover $`\mathbb{C} / \Lambda'` is nondegenerate, a $`J_N`-curve over that cover lies on the
+  zero section.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (the nondegeneracy of the normal operators of the covers of a torus).
 -/
 
@@ -92,10 +102,11 @@ variable {L : Submodule ℤ ℂ} {ψ : AddChar L Circle} {ν μ : ℂ → ℂ} [
 variable (hν : ContDiff ℝ ∞ ν) (hμ : ContDiff ℝ ∞ μ) (hνL : ∀ (γ : L) z, ν (z + γ) = ν z)
   (hμL : ∀ (γ : L) z, μ (z + γ) = (ψ γ : ℂ) ^ 2 * μ z)
 
-/-- **Graphs in the flat line are `J_N`-holomorphic exactly at the solutions.** For a map
-`v : ℂ → ℂ` differentiable at `z`, the graph `w ↦ [(w, v w)]` in the flat line is pseudoholomorphic
-at `z`, from the standard structure of `ℂ` to the normal model structure, exactly when
-`∂bar v + ν v + μ conj v = 0` at `z`. -/
+/-- *Graphs in the flat line are $`J_N`-holomorphic exactly at the solutions.* For a map
+$`v : \mathbb{C} \to \mathbb{C}` differentiable at {lean}`z`, the graph $`w \mapsto [(w, v w)]` in
+the flat line is pseudoholomorphic at {lean}`z`, from the standard structure of $`\mathbb{C}` to the
+normal model structure, exactly when $`\bar\partial v + \nu v + \mu \operatorname{conj}(v) = 0` at
+{lean}`z`. -/
 theorem isPseudoholomorphicAt_mk_graph_iff {v : ℂ → ℂ} {z : ℂ} (hv : DifferentiableAt ℝ v z) :
     IsPseudoholomorphicAt (AlmostComplexStructure.ofComplexModule ℂ).constSmooth
         (smoothNormalModelStructure hν hμ hνL hμL)
@@ -114,10 +125,11 @@ theorem isPseudoholomorphicAt_mk_graph_iff {v : ℂ → ℂ} {z : ℂ} (hv : Dif
   exact isPseudoholomorphicAt_mk_comp_iff hν hμ hνL hμL
     (differentiableAt_id.prodMk hv).mdifferentiableAt
 
-/-- **The graph of a solution is a `J_N`-curve.** For a `C¹` solution `v` of
-`∂bar v + ν v + μ conj v = 0`, the graph `z ↦ [(z, v z)]` in the flat line is pseudoholomorphic
-everywhere; it lies over the projection `ℂ → ℂ / L`, and is periodic along every lattice vector
-`γ` with `v (z + γ) = ψ γ v z` (`TauCeti.FlatLine.mk_add_mul`). -/
+/-- *The graph of a solution is a $`J_N`-curve.* For a $`C^1` solution {lean}`v` of
+$`\bar\partial v + \nu v + \mu \operatorname{conj}(v) = 0`, the graph $`z \mapsto [(z, v z)]` in the
+flat line is pseudoholomorphic everywhere; it lies over the projection
+$`\mathbb{C} \to \mathbb{C} / L`, and is periodic along every lattice vector $`\gamma` with
+$`v (z + \gamma) = \psi \gamma v z` ({name}`TauCeti.FlatLine.mk_add_mul`). -/
 theorem isPseudoholomorphicAt_mk_graph_of_mem {v : ℂ → ℂ}
     (hv : v ∈ contDiffCauchyRiemannKernel ν μ) (z : ℂ) :
     IsPseudoholomorphicAt (AlmostComplexStructure.ofComplexModule ℂ).constSmooth
@@ -128,11 +140,13 @@ theorem isPseudoholomorphicAt_mk_graph_of_mem {v : ℂ → ℂ}
 
 /-! ### Curves over the projection -/
 
-/-- **A map over the projection is a `J_N`-curve exactly when its fibre coordinate is a solution.**
-Let `u : ℂ → N` be `C¹` and lie over the projection `ℂ → ℂ / L`. Then `u` is pseudoholomorphic
-everywhere, from the standard structure of `ℂ` to the normal model structure of the flat line,
-exactly when its fibre coordinate `v z = fiberCoord z (u z)` is a `C¹` solution of
-`∂bar v + ν v + μ conj v = 0`; and `u z = [(z, v z)]` (`TauCeti.FlatLine.mk_fiberCoord`). -/
+/-- *A map over the projection is a $`J_N`-curve exactly when its fibre coordinate is a solution.*
+Let $`u : \mathbb{C} \to N` be $`C^1` and lie over the projection $`\mathbb{C} \to \mathbb{C} / L`.
+Then {lean}`u` is pseudoholomorphic everywhere, from the standard structure of $`\mathbb{C}` to the
+normal model structure of the flat line, exactly when its fibre coordinate
+$`v(z) = \operatorname{fiberCoord}(z, u(z))` is a $`C^1` solution of
+$`\bar\partial v + \nu v + \mu \operatorname{conj}(v) = 0`; and $`u(z) = [(z, v(z))]`
+({name}`TauCeti.FlatLine.mk_fiberCoord`). -/
 theorem forall_isPseudoholomorphicAt_iff_fiberCoord_mem {u : ℂ → FlatLine ψ}
     (hu : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) 1 u)
     (hb : ∀ z, proj (u z) = Quotient.mk (AddAction.orbitRel L ℂ) z) :
@@ -149,13 +163,16 @@ theorem forall_isPseudoholomorphicAt_iff_fiberCoord_mem {u : ℂ → FlatLine ψ
   conv_lhs => rw [hu']
   exact forall_congr' fun z ↦ isPseudoholomorphicAt_mk_graph_iff hν hμ hνL hμL (hd z)
 
-/-- **`J_N`-curves over a nondegenerate cover lie on the zero section.** Let `Λ' ⊆ L` be a
-sublattice, so that `ℂ / Λ'` covers the torus `ℂ / L`, and let `u : ℂ → N` be a `C¹`
-`J_N`-holomorphic map lying over the projection `ℂ → ℂ / L` and periodic along `Λ'`: the lift to
-the plane of a curve `ℂ / Λ' → N` lying over the covering map. Suppose that the normal operator of
-the cover is nondegenerate: every `C¹` solution `v` of `∂bar v + ν v + μ conj v = 0` with
-`v (z + γ) = ψ γ v z` for `γ ∈ Λ'`, a section of the normal line pulled back to `ℂ / Λ'`, vanishes.
-Then `u` lies on the zero section, `u z = [(z, 0)]`: its fibre coordinate is such a solution. -/
+/-- *$`J_N`-curves over a nondegenerate cover lie on the zero section.* Let $`\Lambda' \subseteq L`
+be a sublattice, so that $`\mathbb{C} / \Lambda'` covers the torus $`\mathbb{C} / L`, and let
+$`u : \mathbb{C} \to N` be a $`C^1` $`J_N`-holomorphic map lying over the projection
+$`\mathbb{C} \to \mathbb{C} / L` and periodic along {lean}`Λ'`: the lift to the plane of a curve
+$`\mathbb{C} / \Lambda' \to N` lying over the covering map. Suppose that the normal operator of the
+cover is nondegenerate: every $`C^1` solution $`v` of
+$`\bar\partial v + \nu v + \mu \operatorname{conj}(v) = 0` with $`v (z + \gamma) = \psi \gamma v z`
+for $`\gamma \in \Lambda'`, a section of the normal line pulled back to $`\mathbb{C} / \Lambda'`,
+vanishes. Then {lean}`u` lies on the zero section, $`u(z) = [(z, 0)]`: its fibre coordinate is such
+a solution. -/
 theorem apply_eq_mk_zero_of_isPseudoholomorphicAt {Λ' : Submodule ℤ ℂ} (hΛ : Λ' ≤ L)
     {u : ℂ → FlatLine ψ} (hu : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) 1 u)
     (hhol : ∀ z, IsPseudoholomorphicAt (AlmostComplexStructure.ofComplexModule ℂ).constSmooth

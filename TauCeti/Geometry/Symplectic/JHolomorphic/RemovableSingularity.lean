@@ -13,6 +13,9 @@ import TauCeti.Analysis.Complex.Conformal.Area
 import TauCeti.Analysis.Calculus.FDeriv.Puncture
 import TauCeti.Analysis.Normed.Field.Inversion
 import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Puncture
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous removal of finite-energy punctures
@@ -21,58 +24,66 @@ A finite-energy solution of the Cauchy--Riemann equation on a punctured disc, wi
 image and a uniformly taming target structure, extends continuously across the puncture.
 The extension takes values in the same compact set and is continuous on the entire original
 disc. The target structure may vary with the image point. The original value of the map at
-the puncture is unrestricted and is replaced by its limit using `Function.update`.
+the puncture is unrestricted and is replaced by its limit using {name}`Function.update`.
 
-The same holds at the end of a plane. A finite-energy solution on the exterior `‖z‖ > R` of a
+The same holds at the end of a plane. A finite-energy solution on the exterior $`\|z\| > R` of a
 disc, with compact image, has a limit at infinity
-(`SymplecticForm.exists_tendsto_cocompact_of_finite_energy`). The inverted map `w ↦ u w⁻¹` again
-solves the Cauchy--Riemann equation on the punctured disc of radius `R⁻¹`, since the inversion is
-holomorphic, and it again has finite energy: the Jacobian `‖w‖⁻⁴` of the inversion cancels the
-square of its conformal factor `‖w‖⁻²`, up to a factor depending on the norm of the target
-structure, which is bounded on the compact set `K`. The factor is needed because the structure is
-only tamed, so it need not be an isometry (`TauCeti.fderiv_comp_inv_apply_I_eq`,
-`TauCeti.integrableOn_norm_fderiv_comp_inv_apply_one_sq`). A finite-energy solution on the whole
-plane therefore extends to a continuous map on the Riemann sphere `OnePoint ℂ`
-(`SymplecticForm.exists_continuous_onePoint_elim_of_finite_energy`). This identifies the end at
-infinity of a finite-energy plane with a point of a sphere. The hypotheses for the inverted map are
-packaged in `SymplecticForm.contDiffOn_comp_inv_and_integrableOn_of_finite_energy`.
+({forward (full := TauCeti.SymplecticForm.exists_tendsto_cocompact_of_finite_energy)}`SymplecticForm.exists_tendsto_cocompact_of_finite_energy`).
+The inverted map $`w \mapsto u w^{-1}` again solves the Cauchy--Riemann equation on the punctured
+disc of radius $`R^{-1}`, since the inversion is holomorphic, and it again has finite energy: the
+Jacobian $`\|w\|^{-4}` of the inversion cancels the square of its conformal factor $`\|w\|^{-2}`, up
+to a factor depending on the norm of the target structure, which is bounded on the compact set $`K`.
+The factor is needed because the structure is only tamed, so it need not be an isometry
+({name}`TauCeti.fderiv_comp_inv_apply_I_eq`,
+{name}`TauCeti.integrableOn_norm_fderiv_comp_inv_apply_one_sq`). A finite-energy solution on the
+whole plane therefore extends to a continuous map on the Riemann sphere {lean}`OnePoint ℂ`
+({forward (full := TauCeti.SymplecticForm.exists_continuous_onePoint_elim_of_finite_energy)}`SymplecticForm.exists_continuous_onePoint_elim_of_finite_energy`).
+This identifies the end at infinity of a finite-energy plane with a point of a sphere. The
+hypotheses for the inverted map are packaged in
+{forward (full := TauCeti.SymplecticForm.contDiffOn_comp_inv_and_integrableOn_of_finite_energy)}`SymplecticForm.contDiffOn_comp_inv_and_integrableOn_of_finite_energy`.
 
 The same holds at a boundary puncture. A finite-energy solution on the punctured closed half-disc
-`{0 ≤ im z} ∩ B_R(x₀) \ {x₀}` about a point `x₀` of the real axis, with derivatives taken within
-the closed upper half-plane, compact image and boundary values in a subspace `L` on which the
-symplectic form vanishes and which `J` maps into `Lᗮ`, converges as `z → x₀` within the half-plane
-to a point of `K ∩ L`, and updating it there gives a map continuous on the half-disc
-(`SymplecticForm.exists_continuousOn_update_inter_of_finite_energy`). The inputs are
-`SymplecticForm.exists_pos_integrableOn_deriv_radial_inter` (finite length along the real
-radius), `TauCeti.tendsto_norm_sub_mul_norm_fderivWithin_nhdsWithin` (shrinking half-circle
-images) and `TauCeti.exists_continuousOn_update_inter_of_integrableOn_radial_deriv_of_tendsto`.
-This is the flat model of a constant taming form and a linear boundary condition. When `J` is `C^ℓ`,
-`ℓ ≥ 2`, and also maps `Lᗮ` into `L` along `L`, the filling is `C^ℓ` up to the boundary, the
-puncture included, by `SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy` in
-`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Boundary`.
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}` about a point $`x_0` of the real
+axis, with derivatives taken within the closed upper half-plane, compact image and boundary values
+in a subspace $`L` on which the symplectic form vanishes and which $`J` maps into $`L^{\perp}`,
+converges as $`z \to x_0` within the half-plane to a point of $`K \cap L`, and updating it there
+gives a map continuous on the half-disc
+({forward (full := TauCeti.SymplecticForm.exists_continuousOn_update_inter_of_finite_energy)}`SymplecticForm.exists_continuousOn_update_inter_of_finite_energy`).
+The inputs are
+{name (full := TauCeti.SymplecticForm.exists_pos_integrableOn_deriv_radial_inter)}`SymplecticForm.exists_pos_integrableOn_deriv_radial_inter`
+(finite length along the real radius),
+{name}`TauCeti.tendsto_norm_sub_mul_norm_fderivWithin_nhdsWithin` (shrinking half-circle images) and
+{name}`TauCeti.exists_continuousOn_update_inter_of_integrableOn_radial_deriv_of_tendsto`. This is
+the flat model of a constant taming form and a linear boundary condition. When $`J` is
+$`C^{\mathcal{l}}`, $`\mathcal{l} \ge 2`, and also maps $`L^{\perp}` into $`L` along $`L`, the
+filling is $`C^{\mathcal{l}}` up to the boundary, the puncture included, by
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Boundary")}`TauCeti.SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy`
+in {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Boundary`.
 
 This is the continuous part of removal of singularities for pseudoholomorphic curves. That the
 filling solves the Cauchy--Riemann equation weakly across the puncture, and the inverted filling
-weakly at infinity, is proved in `TauCeti.Geometry.Symplectic.JHolomorphic.WeakDerivative`
-(`SymplecticForm.exists_isWeakCauchyRiemannOn_update_of_finite_energy`,
-`SymplecticForm.exists_isWeakCauchyRiemannOn_update_comp_inv_of_finite_energy`). Elliptic
-regularity then makes the filling `C^ℓ` for a `C^ℓ` structure, solving the classical equation at
-the puncture and at infinity, and extends a finite-energy plane to a `C^ℓ` map of the sphere, in
-`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth`
-(`SymplecticForm.exists_contDiffOn_update_of_finite_energy`,
-`SymplecticForm.exists_contDiffOn_update_comp_inv_of_finite_energy`,
-`SymplecticForm.exists_contMDiff_onePoint_elim_of_finite_energy`).
+weakly at infinity, is proved in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.WeakDerivative`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.WeakDerivative")}`TauCeti.SymplecticForm.exists_isWeakCauchyRiemannOn_update_of_finite_energy`,
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.WeakDerivative")}`TauCeti.SymplecticForm.exists_isWeakCauchyRiemannOn_update_comp_inv_of_finite_energy`).
+Elliptic regularity then makes the filling $`C^{\mathcal{l}}` for a $`C^{\mathcal{l}}` structure,
+solving the classical equation at the puncture and at infinity, and extends a finite-energy plane to
+a $`C^{\mathcal{l}}` map of the sphere, in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth")}`TauCeti.SymplecticForm.exists_contDiffOn_update_of_finite_energy`,
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth")}`TauCeti.SymplecticForm.exists_contDiffOn_update_comp_inv_of_finite_energy`,
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth")}`TauCeti.SymplecticForm.exists_contMDiff_onePoint_elim_of_finite_energy`).
 
 The analytic inputs are
-`SymplecticForm.exists_pos_integrableOn_deriv_radial` (finite radial length) and
-`TauCeti.tendsto_norm_sub_mul_norm_fderiv_nhdsNE` (shrinking circle images).
-`TauCeti.exists_continuousOn_update_of_integrableOn_radial_deriv_of_tendsto` combines them.
-The real inner product is the caller's, identified with a fixed compatible symplectic metric;
+{name (full := TauCeti.SymplecticForm.exists_pos_integrableOn_deriv_radial)}`SymplecticForm.exists_pos_integrableOn_deriv_radial`
+(finite radial length) and {name}`TauCeti.tendsto_norm_sub_mul_norm_fderiv_nhdsNE` (shrinking circle
+images). {name}`TauCeti.exists_continuousOn_update_of_integrableOn_radial_deriv_of_tendsto` combines
+them. The real inner product is the caller's, identified with a fixed compatible symplectic metric;
 no alternative norm or inner-product instance is installed.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5 (removal of singularities, including boundary punctures with totally real boundary
   conditions).
 -/
@@ -88,13 +99,13 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {u : ℂ → V} {J : V → V →L[ℝ] V} {z₀ : ℂ} {R c : ℝ} {W K : Set V}
 
 open Classical in
-/-- **Continuous removal of a finite-energy puncture.** A `C³` pseudoholomorphic curve on a
-punctured disc with compact image, uniformly positive taming constant, and `C²`
+/-- *Continuous removal of a finite-energy puncture.* A $`C^3` pseudoholomorphic curve on a
+punctured disc with compact image, uniformly positive taming constant, and $`C^2`
 target structure near its image has a limit at the puncture. Updating the map at that point yields a
 continuous map on the original disc with image in the same compact set.
 
-The fixed structure `J₀` identifies the given inner product with a symplectic metric. The
-varying structure `J` need only be tamed, not compatible. No regularity at the puncture is
+The fixed structure {lean}`J₀` identifies the given inner product with a symplectic metric. The
+varying structure {lean}`J` need only be tamed, not compatible. No regularity at the puncture is
 assumed or concluded beyond continuity. -/
 theorem exists_continuousOn_update_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c) (hR : 0 < R)
@@ -134,12 +145,14 @@ theorem exists_continuousOn_update_of_finite_energy
       simpa using hqK
     · simpa [Function.update_of_ne hzz] using huK ⟨hz, hzz⟩
 
-/-- **The inverted end of a plane is a finite-energy puncture.** Let `u` be a `C³` solution of
-`∂ₜu = J(u) ∂ₛu` on the exterior `‖z‖ > R` of a disc, with image in a compact set `K` on which `J`
-is continuous and `J² = -1`, tamed by `ω` with constant `c`, and of finite energy. Then the
-inverted map `w ↦ u w⁻¹` satisfies the same hypotheses on the punctured disc `B(0, R⁻¹) \ {0}`:
-it is `C³`, solves the Cauchy--Riemann equation, takes values in `K`, is tamed by `ω` with the
-same constant, and has finite energy on `B(0, R⁻¹)`. -/
+/-- *The inverted end of a plane is a finite-energy puncture.* Let {lean}`u` be a $`C^3` solution of
+$`\partial_t u = J(u) \partial_s u` on the exterior $`\|z\| > R` of a disc, with image in a compact
+set {lean}`K` on which {lean}`J` is continuous and $`J^2 = -1`, tamed by {lean}`ω` with constant
+{lean}`c`, and of finite energy. Then the inverted map $`w \mapsto u w^{-1}` satisfies the same
+hypotheses on the punctured disc $`B(0, R^{-1}) \setminus \{0\}`: it is $`C^3`, solves the
+Cauchy--Riemann equation, takes values in {lean}`K`, is tamed by {lean}`ω` with the same constant,
+and has finite energy on $`B(0, R^{-1})`.
+-/
 theorem contDiffOn_comp_inv_and_integrableOn_of_finite_energy
     (hJ : ContinuousOn J K) (hK : IsCompact K) (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v)
     (hu : ContDiffOn ℝ 3 u (closedBall 0 R)ᶜ)
@@ -160,10 +173,10 @@ theorem contDiffOn_comp_inv_and_integrableOn_of_finite_energy
     huK.comp hDE, fun w hw ↦ htame _ (hDE hw),
     integrableOn_norm_fderiv_comp_inv_apply_one_sq hCR (fun z hz ↦ hM _ (huK hz)) henergy⟩
 
-/-- **A finite-energy plane has a limit at infinity.** A `C³` pseudoholomorphic curve on the
-exterior `‖z‖ > R` of a disc, with compact image, uniformly positive taming constant, `C²` target
-structure near its image and integrable energy density, converges as `z → ∞` to a point of the
-compact set `K` containing its image. -/
+/-- *A finite-energy plane has a limit at infinity.* A $`C^3` pseudoholomorphic curve on the
+exterior $`\|z\| > R` of a disc, with compact image, uniformly positive taming constant, $`C^2`
+target structure near its image and integrable energy density, converges as $`z \to \infty` to a
+point of the compact set {lean}`K` containing its image. -/
 theorem exists_tendsto_cocompact_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -190,11 +203,11 @@ theorem exists_tendsto_cocompact_of_finite_energy
   rw [← Metric.cobounded_eq_cocompact]
   simpa [Function.comp_def] using hlim.comp tendsto_inv₀_cobounded'
 
-/-- **A finite-energy plane extends to a sphere.** A `C³` pseudoholomorphic curve on the whole
-plane, with compact image, uniformly positive taming constant, `C²` target structure near its image
-and integrable energy density, extends continuously to the Riemann sphere `OnePoint ℂ`: sending
-the point at infinity to the limit of the curve gives a continuous map with image in the same
-compact set. -/
+/-- *A finite-energy plane extends to a sphere.* A $`C^3` pseudoholomorphic curve on the whole
+plane, with compact image, uniformly positive taming constant, $`C^2` target structure near its
+image and integrable energy density, extends continuously to the Riemann sphere {lean}`OnePoint ℂ`:
+sending the point at infinity to the limit of the curve gives a continuous map with image in the
+same compact set. -/
 theorem exists_continuous_onePoint_elim_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -218,16 +231,18 @@ open scoped RealInnerProductSpace
 variable {L : Submodule ℝ V} {x₀ : ℂ}
 
 open Classical in
-/-- **Continuous removal of a finite-energy boundary puncture.** Let `x₀` lie on the real axis and
-let `u` be a `C³` pseudoholomorphic curve on the punctured closed half-disc
-`{0 ≤ im z} ∩ B_R(x₀) \ {x₀}`, with derivatives taken within the closed upper half-plane, mapping
-the real axis into a subspace `L` and the half-disc into a compact set `K`. Suppose that the target
-structure `J` is `C²` near `K` with `J² = -1` there, that `J(p)` maps `L` into `Lᗮ` for `p ∈ L`
-near `K`, that `ω` vanishes on `L` and uniformly tames `J` along `u`, and that `u` has finite
-energy. Then `u` has a limit `q ∈ K ∩ L` as `z → x₀` within the half-plane, and updating `u` at
-`x₀` to `q` yields a continuous map on the half-disc `{0 ≤ im z} ∩ B_R(x₀)` with image in `K`.
+/-- *Continuous removal of a finite-energy boundary puncture.* Let {lean}`x₀` lie on the real axis
+and let {lean}`u` be a $`C^3` pseudoholomorphic curve on the punctured closed half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}`, with derivatives taken within the
+closed upper half-plane, mapping the real axis into a subspace {lean}`L` and the half-disc into a
+compact set {lean}`K`. Suppose that the target structure {lean}`J` is $`C^2` near {lean}`K` with
+$`J^2 = -1` there, that $`J(p)` maps {lean}`L` into {lean}`Lᗮ` for $`p \in L` near {lean}`K`, that
+{lean}`ω` vanishes on {lean}`L` and uniformly tames {lean}`J` along {lean}`u`, and that {lean}`u`
+has finite energy. Then {lean}`u` has a limit $`q \in K \cap L` as $`z \to x_0` within the
+half-plane, and updating {lean}`u` at {lean}`x₀` to $`q` yields a continuous map on the half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0)` with image in {lean}`K`.
 
-The fixed structure `J₀` identifies the given inner product with a symplectic metric. No
+The fixed structure {lean}`J₀` identifies the given inner product with a symplectic metric. No
 regularity at the puncture is assumed or concluded beyond continuity. -/
 theorem exists_continuousOn_update_inter_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (hR : 0 < R)

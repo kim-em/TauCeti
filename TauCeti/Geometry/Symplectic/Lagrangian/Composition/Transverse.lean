@@ -8,65 +8,74 @@ module
 public import TauCeti.Geometry.Manifold.FiberProduct.Composition
 public import TauCeti.Geometry.Symplectic.Lagrangian.Composition.Basic
 import TauCeti.Geometry.Manifold.Immersion.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse composition of Lagrangian correspondences
 
-Let `f : L₁ → M₁ × M₂` be a smooth Lagrangian map for `pr₁*σ₁ - pr₂*σ₂` and `g : L₂ → M₂ × M₃` a
-smooth Lagrangian map for `pr₁*σ₂ - pr₂*σ₃`. Their composite is parametrized by the fibre product
+Let $`f : L_1 \to M_1 \times M_2` be a smooth Lagrangian map for
+$`pr_1\cdot\sigma_1 - pr_2\cdot\sigma_2` and $`g : L_2 \to M_2 \times M_3` a smooth Lagrangian map
+for $`pr_1\cdot\sigma_2 - pr_2\cdot\sigma_3`. Their composite is parametrized by the fibre product
 
-`L₁ ×_{M₂} L₂ = {(x, y) | (f x).2 = (g y).1}`
+$`L_1 \times_{M_2} L_2 = \{(x, y) \mid \operatorname{pr}_2(f(x)) = \operatorname{pr}_1(g(y))\}`
 
-through the map `(x, y) ↦ ((f x).1, (g y).2)` into `M₁ × M₃`. The composition is **transverse**
-when the two maps `x ↦ (f x).2` and `y ↦ (g y).1` into `M₂` are transverse: at every pair `(x, y)`
-of the fibre product, the images of their differentials span `T M₂`. Then the fibre product is an
-embedded submanifold of `L₁ × L₂`, of dimension `dim L₁ + dim L₂ - dim M₂`, with the atlas
-`TauCeti.transverseFiberProductChartedSpace`, and its tangent vectors are exactly the pairs
-`(u, w)` with `(df u).2 = (dg w).1`.
+through the map $`(x, y) \mapsto (\operatorname{pr}_1(f(x)), \operatorname{pr}_2(g(y)))` into
+$`M_1 \times M_3`. The composition is *transverse* when the two maps
+$`x \mapsto \operatorname{pr}_2(f(x))` and $`y \mapsto \operatorname{pr}_1(g(y))` into $`M_2` are
+transverse: at every pair $`(x, y)` of the fibre product, the images of their differentials span
+$`T M_2`. Then the fibre product is an embedded submanifold of $`L_1 \times L_2`, of dimension
+$`\dim L_1 + \dim L_2 - \dim M_2`, with the atlas
+{name}`TauCeti.transverseFiberProductChartedSpace`, and its tangent vectors are exactly the pairs
+$`(u, w)` with $`\operatorname{pr}_2(df(u)) = \operatorname{pr}_1(dg(w))`.
 
-This is the tangent hypothesis of `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.relComp`,
-so on this actual fibre-product manifold the composite is a Lagrangian map for `pr₁*σ₁ - pr₂*σ₃`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.relComp_transverseFiberProduct`).
+This is the tangent hypothesis of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.relComp`, so on this actual
+fibre-product manifold the composite is a Lagrangian map for
+$`pr_1\cdot\sigma_1 - pr_2\cdot\sigma_3`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.relComp_transverseFiberProduct`).
 
-The composite is smooth (`TauCeti.contMDiff_relComp_transverseFiberProduct`) but need not be an
-immersion: its differential is injective exactly when the composition has no **excess**
-(`TauCeti.injective_mfderiv_relComp_transverseFiberProduct_iff`). These general facts about
+The composite is smooth ({name}`TauCeti.contMDiff_relComp_transverseFiberProduct`) but need not be
+an immersion: its differential is injective exactly when the composition has no *excess*
+({name}`TauCeti.injective_mfderiv_relComp_transverseFiberProduct_iff`). These general facts about
 composites over transverse fibre products live in
-`TauCeti.Geometry.Manifold.FiberProduct.Composition`.
+{module}`TauCeti.Geometry.Manifold.FiberProduct.Composition`.
 
-For isotropic immersions, transversality itself removes the excess, so the composite is an
-immersion (`IsIsotropicMap.isImmersion_relComp_transverseFiberProduct`). A tangent vector killed
-by the differential gives `v ∈ T M₂` with `(0, v)` tangent to `f` and `(v, 0)` tangent to `g`.
-Isotropy makes `v` orthogonal to the projections of both tangent images, which span `T M₂` by
-transversality, so `v = 0`
-(`TauCeti.SymplecticForm.IsIsotropic.relCompExcess_eq_bot_of_map_snd_sup_map_fst_eq_top`).
-This instantiates the pointwise statement `IsIsotropicMap.injective_mfderiv_relComp`. Hence the
-transverse composite of Lagrangian immersions is a Lagrangian immersion
-(`IsLagrangianImmersion.relComp_transverseFiberProduct`). Conversely, for linear canonical
-relations the absence of excess directions already forces transversality
-(`TauCeti.SymplecticForm.IsLagrangian.map_snd_sup_map_fst_eq_top_iff`), so at the tangent level
-the immersion conclusion is equivalent to the transversality hypothesis.
+For isotropic immersions, transversality itself removes the excess, so the composite is an immersion
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicMap.isImmersion_relComp_transverseFiberProduct)}`IsIsotropicMap.isImmersion_relComp_transverseFiberProduct`).
+A tangent vector killed by the differential gives $`v \in T M_2` with $`(0, v)` tangent to $`f` and
+$`(v, 0)` tangent to $`g`. Isotropy makes $`v` orthogonal to the projections of both tangent images,
+which span $`T M_2` by transversality, so $`v = 0`
+({name}`TauCeti.SymplecticForm.IsIsotropic.relCompExcess_eq_bot_of_map_snd_sup_map_fst_eq_top`).
+This instantiates the pointwise statement
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicMap.injective_mfderiv_relComp)}`IsIsotropicMap.injective_mfderiv_relComp`.
+Hence the transverse composite of Lagrangian immersions is a Lagrangian immersion
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianImmersion.relComp_transverseFiberProduct)}`IsLagrangianImmersion.relComp_transverseFiberProduct`).
+Conversely, for linear canonical relations the absence of excess directions already forces
+transversality ({name}`TauCeti.SymplecticForm.IsLagrangian.map_snd_sup_map_fst_eq_top_iff`), so at
+the tangent level the immersion conclusion is equivalent to the transversality hypothesis.
 
 A transverse composite without excess that is a topological embedding is therefore a Lagrangian
-correspondence `M₁ ⇝ M₃`; this embedded case is in
-`TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Composition`.
+correspondence $`M_1 \rightsquigarrow M_3`; this embedded case is in
+{module -checked}`TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Composition`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `IsLagrangianMap.relComp_transverseFiberProduct`: the transverse composite of Lagrangian maps
-  is Lagrangian.
-* `IsIsotropicMap.isImmersion_relComp_transverseFiberProduct`: the transverse composite of
-  isotropic immersions is an immersion.
-* `IsLagrangianImmersion.relComp_transverseFiberProduct`: the transverse composite of Lagrangian
-  immersions is a Lagrangian immersion.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.relComp_transverseFiberProduct)}`IsLagrangianMap.relComp_transverseFiberProduct`:
+  the transverse composite of Lagrangian maps is Lagrangian.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicMap.isImmersion_relComp_transverseFiberProduct)}`IsIsotropicMap.isImmersion_relComp_transverseFiberProduct`:
+  the transverse composite of isotropic immersions is an immersion.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianImmersion.relComp_transverseFiberProduct)}`IsLagrangianImmersion.relComp_transverseFiberProduct`:
+  the transverse composite of Lagrangian immersions is a Lagrangian immersion.
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278
   (transversal composition of canonical relations).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public section
@@ -118,12 +127,13 @@ section Smooth
 
 include hf hg htrans
 
-/-- **Transverse composition of Lagrangian correspondences.** Let `f : L₁ → M₁ × M₂` and
-`g : L₂ → M₂ × M₃` be smooth Lagrangian maps for the twisted products, such that `x ↦ (f x).2`
-and `y ↦ (g y).1` are transverse. Then on the fibre product `L₁ ×_{M₂} L₂`, with its manifold
-structure as a transverse fibre product, the composite `(x, y) ↦ ((f x).1, (g y).2)` is a
-Lagrangian map for `pr₁*σ₁ - pr₂*σ₃`. It may have excess kernel; see
-`injective_mfderiv_relComp_transverseFiberProduct_iff`. -/
+/-- *Transverse composition of Lagrangian correspondences.* Let $`f : L_1 \to M_1 \times M_2` and
+$`g : L_2 \to M_2 \times M_3` be smooth Lagrangian maps for the twisted products, such that
+$`x \mapsto \operatorname{pr}_2(f(x))` and $`y \mapsto \operatorname{pr}_1(g(y))` are transverse.
+Then on the fibre product $`L_1 \times_{M_2} L_2`, with its manifold structure as a transverse fibre
+product, the composite $`(x, y) \mapsto (\operatorname{pr}_1(f(x)), \operatorname{pr}_2(g(y)))` is a
+Lagrangian map for $`pr_1\cdot\sigma_1 - pr_2\cdot\sigma_3`. It may have excess kernel; see
+{name}`injective_mfderiv_relComp_transverseFiberProduct_iff`. -/
 theorem IsLagrangianMap.relComp_transverseFiberProduct
     (hfL : (hσ₁.twistedProd hσ₂).IsLagrangianMap K₁ f)
     (hgL : (hσ₂.twistedProd hσ₃).IsLagrangianMap K₂ g) :
@@ -141,10 +151,11 @@ theorem IsLagrangianMap.relComp_transverseFiberProduct
 
 end Smooth
 
-/-- **Transverse composition has no excess.** If `f : L₁ → M₁ × M₂` and `g : L₂ → M₂ × M₃` are
-isotropic immersions for the twisted products and `x ↦ (f x).2`, `y ↦ (g y).1` are transverse,
-then on the transverse fibre-product manifold `L₁ ×_{M₂} L₂` the composite
-`(x, y) ↦ ((f x).1, (g y).2)` is an immersion. -/
+/-- *Transverse composition has no excess.* If $`f : L_1 \to M_1 \times M_2` and
+$`g : L_2 \to M_2 \times M_3` are isotropic immersions for the twisted products and
+$`x \mapsto \operatorname{pr}_2(f(x))`, $`y \mapsto \operatorname{pr}_1(g(y))` are transverse, then
+on the transverse fibre-product manifold $`L_1 \times_{M_2} L_2` the composite
+$`(x, y) \mapsto (\operatorname{pr}_1(f(x)), \operatorname{pr}_2(g(y)))` is an immersion. -/
 theorem IsIsotropicMap.isImmersion_relComp_transverseFiberProduct
     (hfL : (hσ₁.twistedProd hσ₂).IsIsotropicMap K₁ f)
     (hgL : (hσ₂.twistedProd hσ₃).IsIsotropicMap K₂ g)
@@ -169,10 +180,12 @@ theorem IsIsotropicMap.isImmersion_relComp_transverseFiberProduct
     (eq_zero_of_mfderiv_transverseFiberProduct (by simp) hf.snd hg.fst htrans p)
         (htrans p.val p.property)
 
-/-- **Transverse composition of Lagrangian immersions.** If `f : L₁ → M₁ × M₂` and
-`g : L₂ → M₂ × M₃` are Lagrangian immersions for the twisted products and `x ↦ (f x).2`,
-`y ↦ (g y).1` are transverse, then on the transverse fibre-product manifold `L₁ ×_{M₂} L₂` the
-composite `(x, y) ↦ ((f x).1, (g y).2)` is a Lagrangian immersion for `pr₁*σ₁ - pr₂*σ₃`. -/
+/-- *Transverse composition of Lagrangian immersions.* If $`f : L_1 \to M_1 \times M_2` and
+$`g : L_2 \to M_2 \times M_3` are Lagrangian immersions for the twisted products and
+$`x \mapsto \operatorname{pr}_2(f(x))`, $`y \mapsto \operatorname{pr}_1(g(y))` are transverse, then
+on the transverse fibre-product manifold $`L_1 \times_{M_2} L_2` the composite
+$`(x, y) \mapsto (\operatorname{pr}_1(f(x)), \operatorname{pr}_2(g(y)))` is a Lagrangian immersion
+for $`pr_1\cdot\sigma_1 - pr_2\cdot\sigma_3`. -/
 theorem IsLagrangianImmersion.relComp_transverseFiberProduct [I₁.Boundaryless] [I₃.Boundaryless]
     (hfL : (hσ₁.twistedProd hσ₂).IsLagrangianImmersion K₁ f)
     (hgL : (hσ₂.twistedProd hσ₃).IsLagrangianImmersion K₂ g) :

@@ -12,65 +12,76 @@ import Mathlib.Analysis.Complex.Convex
 import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.RCLike.OperatorNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Energy quantization and bubbling up to the boundary for `J`-holomorphic half-discs
+# Energy quantization and bubbling up to the boundary for $`J`-holomorphic half-discs
 
-Let `J` be a `C²` almost complex structure, written as a matrix-valued function
-`J : V → (V →L[ℝ] V)` on an open set `W` of a real inner product space, let `K ⊆ W` be compact,
-and let `L ⊆ V` be a closed subspace such that `J(p)` maps `L` into `Lᗮ` for `p ∈ L ∩ W`.
-Curves are solutions `u : ℂ → V` of the Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu` on (parts of)
-the closed upper half-plane `{0 ≤ im z}`, regular up to the real axis, with boundary condition
-`u(s) ∈ L` on the axis. Derivatives are taken within the closed upper half-plane, and the energy
-is the real-direction energy `∫ ‖∂ₛu‖²`.
+Let $`J` be a $`C^2` almost complex structure, written as a matrix-valued function
+$`J : V \to \mathcal{L}_{\mathbb{R}}(V, V)` (continuous $`\mathbb{R}`-linear maps) on an
+open set $`W` of a real inner product space, let $`K \subseteq W` be compact,
+and let $`L \subseteq V` be a closed subspace such that $`J(p)` maps $`L` into $`L^\perp`
+for $`p \in L \cap W`. Curves are solutions $`u : \mathbb{C} \to V` of the Cauchy--Riemann equation
+$`\partial_t u = J(u)\, \partial_s u` on (parts of) the closed upper half-plane
+$`\{0 \le \operatorname{im} z\}`, regular up to the real axis, with boundary condition $`u(s) \in L`
+on the axis. Derivatives are taken within the closed upper half-plane, and the energy is the
+real-direction energy $`\int \|\partial_s u\|^2`.
 
 The boundary mean-value inequality
-`exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball`
-provides a threshold `δ > 0` such that a curve with energy less than `δ` on
-`{0 ≤ im z} ∩ ball x₀ r`, for any `x₀` in the closed upper half-plane, satisfies
-`π r² ‖∂ₛu(x₀)‖² ≤ 16 ∫ ‖∂ₛu‖²`. This file draws the consequences of this estimate that control
-bubbling at the boundary in Gromov compactness for strips and discs with totally real boundary
-conditions. They are the boundary counterparts of
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Quantization` and
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Bubbling`.
+{name (full := TauCeti.exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball)}`exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball`
+provides a threshold $`\delta > 0` such that a curve with energy less than $`\delta` on
+$`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(x_0, r)`, for any $`x_0` in the closed
+upper half-plane, satisfies $`\pi r^2 \|\partial_s u(x_0)\|^2 \le 16 \int \|\partial_s u\|^2`. This
+file draws the consequences of this estimate that control bubbling at the boundary in Gromov
+compactness for strips and discs with totally real boundary conditions. They are the boundary
+counterparts of {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Quantization` and
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Bubbling`.
 
-* **Energy quantization for half-planes.** A `J`-holomorphic half-plane with boundary on `L`,
-  image in `K` and energy less than `δ` is constant: the mean-value inequality on
-  `{0 ≤ im z} ∩ ball x r` for every radius `r` bounds `‖∂ₛu(x)‖²` by `16 δ / (π r²)`. So every
-  nonconstant half-plane has energy at least `δ`. Rescaling at a boundary point produces disc
-  bubbles as half-planes of this kind, so this is the lower bound for their energy.
-* **Small-energy Lipschitz bound up to the boundary.** A curve with energy less than `δ` on
-  `{0 ≤ im z} ∩ ball z₀ r` is Lipschitz on `{0 ≤ im z} ∩ closedBall z₀ (r / 2)`, with a constant
-  depending only on `r`: the mean-value inequality on the sets `{0 ≤ im z} ∩ ball z (r / 4)` bounds
-  the derivative there.
-* **Energy concentration up to the boundary.** If the derivatives of a family of curves blow up
-  at points of the closed upper half-plane converging to `z₀`, possibly on the real axis, then
-  eventually every `{0 ≤ im z} ∩ ball z₀ ε` carries energy at least `δ`.
-* **Finitely many bubbling points up to the boundary.** A sequence of curves on
-  `{0 ≤ im z} ∩ U`, `U` open, with energy at most `E` has a subsequence whose derivatives are
-  uniformly bounded on compact subsets of `{0 ≤ im z} ∩ U` off a finite set of at most `E / δ`
-  points, which may lie on the real axis, at each of which energy at least `δ` concentrates.
+* *Energy quantization for half-planes.* A $`J`-holomorphic half-plane with boundary on $`L`, image
+  in $`K` and energy less than $`\delta` is constant: the mean-value inequality on
+  $`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(x, r)` for every radius $`r` bounds
+  $`\|\partial_s u(x)\|^2` by $`16 \delta / (\pi r^2)`. So every nonconstant half-plane has energy
+  at least $`\delta`. Rescaling at a boundary point produces disc bubbles as half-planes of this
+  kind, so this is the lower bound for their energy.
+* *Small-energy Lipschitz bound up to the boundary.* A curve with energy less than $`\delta` on
+  $`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(z_0, r)` is Lipschitz on
+  $`\{0 \le \operatorname{im} z\} \cap \operatorname{closedBall}(z_0, r / 2)`, with a constant
+  depending only on $`r`: the mean-value inequality on the sets
+  $`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(z, r / 4)` bounds the derivative there.
+* *Energy concentration up to the boundary.* If the derivatives of a family of curves blow up at
+  points of the closed upper half-plane converging to $`z_0`, possibly on the real axis, then
+  eventually every $`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(z_0, \varepsilon)`
+  carries energy at least $`\delta`.
+* *Finitely many bubbling points up to the boundary.* A sequence of curves on
+  $`\{0 \le \operatorname{im} z\} \cap U`, $`U` open, with energy at most $`E` has a subsequence
+  whose derivatives are uniformly bounded on compact subsets of
+  $`\{0 \le \operatorname{im} z\} \cap U` off a finite set of at most $`E / \delta` points, which
+  may lie on the real axis, at each of which energy at least $`\delta` concentrates.
 
 The convergence of a subsequence away from these points, up to the real axis, is
-`TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq_off_finset`.
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Boundary.Convergence")}`TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_setOfPred_le_im_inter_subseq_off_finset`.
 The rescaling that produces sphere and disc bubbles at these points is not carried out here.
 
 ## Main results
 
-* `TauCeti.exists_pos_forall_le_setIntegral_norm_fderivWithin_one_sq_of_ne`: a nonconstant
-  `J`-holomorphic half-plane with boundary on `L` and image in `K` has energy at least `δ`.
-* `TauCeti.exists_pos_forall_lipschitzOnWith_setOfPred_le_im_inter_of_small_energy`: curves of
-  small energy on `{0 ≤ im z} ∩ ball z₀ r` share a Lipschitz bound up to the real axis.
-* `TauCeti.exists_pos_forall_eventually_le_setIntegral_norm_fderivWithin_one_sq_inter_ball`:
-  energy at least `δ` concentrates near every point of the closed upper half-plane at which the
-  derivatives of a family of `J`-holomorphic half-discs blow up.
-* `TauCeti.exists_pos_forall_exists_strictMono_finset_norm_fderivWithin_le`: finitely many
-  bubbling points, at most `E / δ`, for curves with energy at most `E` on `{0 ≤ im z} ∩ U`.
+* {forward}`TauCeti.exists_pos_forall_le_setIntegral_norm_fderivWithin_one_sq_of_ne`: a nonconstant
+  $`J`-holomorphic half-plane with boundary on $`L` and image in $`K` has energy at least $`\delta`.
+* {forward}`TauCeti.exists_pos_forall_lipschitzOnWith_setOfPred_le_im_inter_of_small_energy`: curves
+  of small energy on $`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(z_0, r)` share a
+  Lipschitz bound up to the real axis.
+* {forward}`TauCeti.exists_pos_forall_eventually_le_setIntegral_norm_fderivWithin_one_sq_inter_ball`:
+  energy at least $`\delta` concentrates near every point of the closed upper half-plane at which
+  the derivatives of a family of $`J`-holomorphic half-discs blow up.
+* {forward}`TauCeti.exists_pos_forall_exists_strictMono_finset_norm_fderivWithin_le`: finitely many
+  bubbling points, at most $`E / \delta`, for curves with energy at most $`E` on
+  $`\{0 \le \operatorname{im} z\} \cap U`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.1 (the lower bound for the energy of
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.1 (the lower bound for the energy of
   nonconstant spheres and discs), Section 4.3 (the boundary mean-value inequality) and
   Section 4.6 (the points at which the derivatives blow up).
 -/
@@ -85,13 +96,15 @@ open scoped NNReal
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable {J : V → V →L[ℝ] V} {W K : Set V} {L : Submodule ℝ V}
 
-/-- **Energy quantization for `J`-holomorphic half-planes.** Let `J` be `C²` on an open set `W`
-containing a compact set `K`, with `J(x)² = -1` on `K`, and let `L` be a closed subspace such that
-`J(p)` maps `L` into `Lᗮ` for every `p ∈ L ∩ W`. There is a threshold `δ > 0` such that every
-solution `u` of `∂ₜu = J(u) ∂ₛu` on the closed upper half-plane, `C³` up to the real axis, mapping
-the axis into `L` and the closed upper half-plane into `K`, with integrable energy density and
-nonconstant on the closed upper half-plane, has energy `∫_{0 ≤ im z} ‖∂ₛu‖² ≥ δ`. Derivatives are
-taken within the closed upper half-plane. -/
+/-- *Energy quantization for {lean}`J`-holomorphic half-planes.* Let {lean}`J` be $`C^2` on an open
+set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and let
+{lean}`L` be a closed subspace such that $`J(p)` maps {lean}`L` into {lean}`Lᗮ` for every
+$`p \in L \cap W`. There is a threshold $`\delta > 0` such that every solution $`u` of
+$`\partial_t u = J(u)\, \partial_s u` on the closed upper half-plane, $`C^3` up to the real axis,
+mapping the axis into {lean}`L` and the closed upper half-plane into {lean}`K`, with integrable
+energy density and nonconstant on the closed upper half-plane, has energy
+$`\int_{0 \le \operatorname{im} z} \|\partial_s u\|^2 \ge \delta`. Derivatives are taken within the
+closed upper half-plane. -/
 theorem exists_pos_forall_le_setIntegral_norm_fderivWithin_one_sq_of_ne
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hL : IsClosed (L : Set V))
@@ -136,12 +149,14 @@ theorem exists_pos_forall_le_setIntegral_norm_fderivWithin_one_sq_of_ne
   exact hzw ((convex_halfSpace_im_ge 0).is_const_of_fderivWithin_eq_zero
     (hu.differentiableOn (by norm_num)) hfderiv hz hw)
 
-/-- The pointwise small-energy bound behind the Lipschitz and concentration theorems. Let `δ`
-be a threshold for the boundary mean-value inequality `hmean` and `a` a bound for `‖J‖` on `K`. A
-curve with energy less than `δ` on `{0 ≤ im z} ∩ ball z₀ R` has `‖du(z)‖ ≤ (1 + max a 0) * B`,
-with `B = 1 + 16 δ / (π ρ²)`, at every `z` of the closed upper half-plane with
-`closedBall z ρ ⊆ ball z₀ R`: the mean-value inequality on `{0 ≤ im z} ∩ ball z ρ` bounds
-`‖∂ₛu(z)‖` by `B`, and then the Cauchy--Riemann equation bounds `‖du(z)‖`. -/
+/-- The pointwise small-energy bound behind the Lipschitz and concentration theorems. Let {lean}`δ`
+be a threshold for the boundary mean-value inequality {lean}`hmean` and {lean}`a` a bound for
+$`\|J\|` on {lean}`K`. A curve with energy less than {lean}`δ` on
+$`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(z_0, R)` has
+$`\|du(z)\| \le (1 + \max(a, 0)) \cdot B`, with $`B = 1 + 16 \delta / (\pi \rho^2)`, at every
+{lean}`z` of the closed upper half-plane with {lean}`closedBall z ρ ⊆ ball z₀ R`: the mean-value
+inequality on $`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(z, \rho)` bounds
+$`\|\partial_s u(z)\|` by $`B`, and then the Cauchy--Riemann equation bounds $`\|du(z)\|`. -/
 private theorem norm_fderivWithin_le_of_small_energy {δ a ρ R : ℝ} {z₀ z : ℂ} {u : ℂ → V}
     (hmean : ∀ ⦃u : ℂ → V⦄ ⦃x₀ z : ℂ⦄ ⦃r ρ : ℝ⦄, 0 ≤ x₀.im → 0 ≤ z.im → 0 ≤ ρ →
       ball z ρ ⊆ ball x₀ r →
@@ -189,14 +204,17 @@ private theorem norm_fderivWithin_le_of_small_energy {δ a ρ R : ℝ} {z₀ z :
     ((ha _ (huK hzr)).trans (le_max_left _ _))
     (by nlinarith [sq_nonneg (‖fderivWithin ℝ u H z 1‖ - 1)])
 
-/-- **Small-energy Lipschitz bound up to the boundary.** Let `J` be `C²` on an open set `W`
-containing a compact set `K`, with `J(x)² = -1` on `K`, and let `L` be a closed subspace such that
-`J(p)` maps `L` into `Lᗮ` for every `p ∈ L ∩ W`. There is a threshold `δ > 0` such that for every
-radius `r > 0` there is a constant `C` with the following property. Every solution `u` of
-`∂ₜu = J(u) ∂ₛu` on `{0 ≤ im z} ∩ ball z₀ r`, `C³` up to the real axis, mapping the axis into
-`L` and `{0 ≤ im z} ∩ ball z₀ r` into `K`, with integrable energy density and energy less than `δ`
-there, is `C`-Lipschitz on `{0 ≤ im z} ∩ closedBall z₀ (r / 2)`. The constant `C` does not
-depend on `z₀` or `u`. Derivatives are taken within the closed upper half-plane. -/
+/-- *Small-energy Lipschitz bound up to the boundary.* Let {lean}`J` be $`C^2` on an open set
+{lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and let {lean}`L` be
+a closed subspace such that $`J(p)` maps {lean}`L` into {lean}`Lᗮ` for every $`p \in L \cap W`.
+There is a threshold $`\delta > 0` such that for every radius $`r > 0` there is a constant $`C` with
+the following property. Every solution $`u` of $`\partial_t u = J(u)\, \partial_s u` on
+$`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(z_0, r)`, $`C^3` up to the real axis,
+mapping the axis into {lean}`L` and
+$`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(z_0, r)` into {lean}`K`, with integrable
+energy density and energy less than $`\delta` there, is $`C`-Lipschitz on
+$`\{0 \le \operatorname{im} z\} \cap \operatorname{closedBall}(z_0, r / 2)`. The constant $`C` does
+not depend on $`z_0` or $`u`. Derivatives are taken within the closed upper half-plane. -/
 theorem exists_pos_forall_lipschitzOnWith_setOfPred_le_im_inter_of_small_energy
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hL : IsClosed (L : Set V))
@@ -234,15 +252,20 @@ theorem exists_pos_forall_lipschitzOnWith_setOfPred_le_im_inter_of_small_energy
   exact (((hu.differentiableOn (by norm_num)) z hzr).hasFDerivWithinAt).mono
     (inter_subset_inter_right _ hinner)
 
-/-- **Energy concentration at blow-up points, up to the boundary.** Let `J` be `C²` on an open
-set `W` containing a compact set `K`, with `J(x)² = -1` on `K`, and let `L` be a closed subspace
-such that `J(p)` maps `L` into `Lᗮ` for every `p ∈ L ∩ W`. There is a threshold `δ > 0` with the
-following property. Let `uᵢ` be a family of solutions of `∂ₜu = J(u) ∂ₛu` on
-`{0 ≤ im z} ∩ ball z₀ r`, `C³` up to the real axis, mapping the axis into `L` and
-`{0 ≤ im z} ∩ ball z₀ r` into `K`, with integrable energy density, and let `zᵢ → z₀` be points of
-the closed upper half-plane at which the differentials blow up, `‖duᵢ(zᵢ)‖ → ∞`. Then for every
-`0 < ε ≤ r`, eventually `∫_{{0 ≤ im z} ∩ ball z₀ ε} ‖∂ₛuᵢ‖² ≥ δ`. Derivatives are taken within the
-closed upper half-plane. -/
+/-- *Energy concentration at blow-up points, up to the boundary.* Let {lean}`J` be $`C^2` on an open
+set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and let
+{lean}`L` be a closed subspace such that $`J(p)` maps {lean}`L` into {lean}`Lᗮ` for every
+$`p \in L \cap W`. There is a threshold $`\delta > 0` with the following property. Let $`u_i` be a
+family of solutions of $`\partial_t u = J(u)\, \partial_s u` on
+$`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(z_0, r)`, $`C^3` up to the real axis,
+mapping the axis into {lean}`L` and
+$`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(z_0, r)` into {lean}`K`, with integrable
+energy density, and let $`z_i \to z_0` be points of the closed upper half-plane at which the
+differentials blow up, $`\|du_i(z_i)\| \to \infty`. Then for every $`0 < \varepsilon \le r`,
+eventually
+$`\int_{\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(z_0, \varepsilon)} \|\partial_s u_i\|^2 \ge \delta`.
+Derivatives are taken within the closed upper half-plane.
+-/
 theorem exists_pos_forall_eventually_le_setIntegral_norm_fderivWithin_one_sq_inter_ball
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hL : IsClosed (L : Set V))
@@ -279,16 +302,20 @@ theorem exists_pos_forall_eventually_le_setIntegral_norm_fderivWithin_one_sq_int
       ((huK i).mono_left hεr') ((hInt i).mono_set hεr') hE
   linarith
 
-/-- **Finitely many bubbling points, up to the boundary.** Let `J` be `C²` on an open set `W`
-containing a compact set `K`, with `J(x)² = -1` on `K`, and let `L` be a closed subspace such that
-`J(p)` maps `L` into `Lᗮ` for every `p ∈ L ∩ W`. There is a threshold `δ > 0` with the following
-property. Let `U ⊆ ℂ` be open and let `uₖ` be solutions of `∂ₜu = J(u) ∂ₛu` on `{0 ≤ im z} ∩ U`,
-`C³` up to the real axis, mapping the axis into `L` and `{0 ≤ im z} ∩ U` into `K`, with integrable
-energy density and energy `∫ ‖∂ₛuₖ‖² ≤ E` over `{0 ≤ im z} ∩ U`. Then there are a subsequence `φ`
-and a finite set `Z ⊆ {0 ≤ im z} ∩ U`, possibly meeting the real axis, with `#Z * δ ≤ E` such
-that, along `φ`, every disc about a point of `Z` eventually carries energy at least `δ` in
-`{0 ≤ im z} ∩ U`, and the differentials `du_{φ n}` are uniformly bounded on every compact subset
-of `({0 ≤ im z} ∩ U) \ Z`. Derivatives are taken within the closed upper half-plane. -/
+/-- *Finitely many bubbling points, up to the boundary.* Let {lean}`J` be $`C^2` on an open set
+{lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and let {lean}`L` be
+a closed subspace such that $`J(p)` maps {lean}`L` into {lean}`Lᗮ` for every $`p \in L \cap W`.
+There is a threshold $`\delta > 0` with the following property. Let $`U \subseteq \mathbb{C}` be
+open and let $`u_k` be solutions of $`\partial_t u = J(u)\, \partial_s u` on
+$`\{0 \le \operatorname{im} z\} \cap U`, $`C^3` up to the real axis, mapping the axis into {lean}`L`
+and $`\{0 \le \operatorname{im} z\} \cap U` into {lean}`K`, with integrable energy density and
+energy $`\int \|\partial_s u_k\|^2 \le E` over $`\{0 \le \operatorname{im} z\} \cap U`. Then there
+are a subsequence $`\varphi` and a finite set $`Z \subseteq \{0 \le \operatorname{im} z\} \cap U`,
+possibly meeting the real axis, with $`\#Z \cdot \delta \le E` such that, along $`\varphi`, every
+disc about a point of $`Z` eventually carries energy at least $`\delta` in
+$`\{0 \le \operatorname{im} z\} \cap U`, and the differentials $`du_{\varphi n}` are uniformly
+bounded on every compact subset of $`(\{0 \le \operatorname{im} z\} \cap U) \setminus Z`.
+Derivatives are taken within the closed upper half-plane. -/
 theorem exists_pos_forall_exists_strictMono_finset_norm_fderivWithin_le
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hL : IsClosed (L : Set V))

@@ -12,61 +12,68 @@ import TauCeti.Geometry.Symplectic.Complex.ImInner.Basis
 import TauCeti.Geometry.Symplectic.Lagrangian.Constructions
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.Algebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Robbin–Salamon index of a pair of paths of Lagrangian subspaces
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space. A *path of Lagrangian subspaces*
-(`TauCeti.SymplecticForm.LagrangianPath`) is a family `t ↦ Λ t`, `t ∈ [0, 1]`, of the form
-`Λ t = Φ t L` for a Lagrangian subspace `L` and a continuous path `Φ` of linear maps preserving
-`ω`. Graphs of paths of linear symplectic maps are of this form: the graph of `Ψ t` is the image of
-the diagonal under `id × Ψ t`.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space. A _path of Lagrangian subspaces_
+({forward}`TauCeti.SymplecticForm.LagrangianPath`) is a family $`t \mapsto \Lambda t`,
+$`t \in [0, 1]`, of the form $`\Lambda t = \Phi t L` for a Lagrangian subspace $`L` and a continuous
+path $`\Phi` of linear maps preserving $`\omega`. Graphs of paths of linear symplectic maps are of
+this form: the graph of $`\Psi t` is the image of the diagonal under $`id \times \Psi t`.
 
-The **Robbin–Salamon index** `μ(Λ, Λ')` of a pair of such paths
-(`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex`) is defined in coordinates. By the linear
-Darboux theorem `(V, ω)` is symplectomorphic to `ℂᵐ` with the form `Im ⟪·, ·⟫`
-(`TauCeti.SymplecticForm.exists_isSymplectomorphism_euclideanSpace`), and the images of
-`Λ` and `Λ'` under a symplectomorphism `e` have continuous unitary frames
-(`TauCeti.SymplecticForm.LagrangianPath.exists_path_realImage_eq`). The index is the pair
-index `Matrix.UnitaryGroup.pairMaslovIndex` of these frames. It depends neither on the frames nor
-on `e`: two symplectomorphisms onto coordinate spaces differ by a linear symplectomorphism between
-the coordinate spaces, under which the pair index is natural
-(`Matrix.UnitaryGroup.pairMaslovIndex_eq_of_isSymplectomorphism`). So the index is the pair index of
-*any* frames of the images under *any* symplectomorphism onto a coordinate space
-(`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_eq`), which is how it is computed.
+The *Robbin–Salamon index* $`\mu(\Lambda, \Lambda')` of a pair of such paths
+({forward}`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex`) is defined in coordinates. By the
+linear Darboux theorem $`(V, \omega)` is symplectomorphic to $`\mathbb{C}^m` with the form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`
+({name}`TauCeti.SymplecticForm.exists_isSymplectomorphism_euclideanSpace`), and the images of
+$`\Lambda` and $`\Lambda'` under a symplectomorphism $`e` have continuous unitary frames
+({forward}`TauCeti.SymplecticForm.LagrangianPath.exists_path_realImage_eq`). The index is the pair
+index {name}`Matrix.UnitaryGroup.pairMaslovIndex` of these frames. It depends neither on the frames
+nor on $`e`: two symplectomorphisms onto coordinate spaces differ by a linear symplectomorphism
+between the coordinate spaces, under which the pair index is natural
+({name}`Matrix.UnitaryGroup.pairMaslovIndex_eq_of_isSymplectomorphism`). So the index is the pair
+index of _any_ frames of the images under _any_ symplectomorphism onto a coordinate space
+({forward}`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_eq`), which is how it is computed.
 
-The symplectomorphism `e` is required to preserve the symplectic forms, not to reverse them, so the
-index is that of Robbin and Salamon for `ω` itself and not for `-ω` (by their sign conventions,
-which are not formalized here, the index for `-ω` has the opposite sign). On `ℂⁿ` it is the pair
-index whose crossings are counted by the crossing forms of `Im ⟪·, ·⟫`
-(`Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum`).
+The symplectomorphism $`e` is required to preserve the symplectic forms, not to reverse them, so the
+index is that of Robbin and Salamon for $`\omega` itself and not for $`-\omega` (by their sign
+conventions, which are not formalized here, the index for $`-\omega` has the opposite sign). On
+$`\mathbb{C}^n` it is the pair index whose crossings are counted by the crossing forms of
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`
+({name (scope := "TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.RegularCrossing")}`Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum`).
 
 The following axioms carry over:
 
 * it vanishes on a pair of equal paths and is antisymmetric
-  (`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_self`,
-  `TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_swap`);
-* reversing both paths negates it (`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_symm`);
+  ({forward}`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_self`,
+  {forward}`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_swap`);
+* reversing both paths negates it
+  ({forward}`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_symm`);
 * it is natural under linear symplectomorphisms
-  (`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_map`);
-* it vanishes when the intersections `Λ t ∩ Λ' t` keep the same dimension, the zero axiom
-  (`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_eq_zero_of_finrank_eq`).
+  ({forward}`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_map`);
+* it vanishes when the intersections $`\Lambda t \cap \Lambda' t` keep the same dimension, the zero
+  axiom ({forward}`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_eq_zero_of_finrank_eq`).
 
 The homotopy, catenation, product and localization axioms of Robbin–Salamon's Theorem 3.2 are
 not yet proved for this index.
 
 ## Main declarations
 
-* `TauCeti.SymplecticForm.LagrangianPath`: paths of Lagrangian subspaces.
-* `TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex`: the Robbin–Salamon index of a pair.
-* `TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_eq`: it is computed by the pair index of
-  the unitary frames of the images under any symplectomorphism onto a coordinate space.
+* {forward}`TauCeti.SymplecticForm.LagrangianPath`: paths of Lagrangian subspaces.
+* {forward}`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex`: the Robbin–Salamon index of a
+  pair.
+* {forward}`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_eq`: it is computed by the pair
+  index of the unitary frames of the images under any symplectomorphism onto a coordinate space.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827--844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827--844,
   Theorem 3.2 (the axioms of the Maslov index for pairs of Lagrangian paths).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.3 (Lagrangian subspaces and the Maslov index).
 -/
 
@@ -83,14 +90,14 @@ section Path
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (ω : SymplecticForm V)
 
-/-- A **path of Lagrangian subspaces** of a symplectic vector space `(V, ω)`: a family
-`t ↦ Λ t` of the form `Λ t = Φ t L`, for a Lagrangian subspace `L` and a continuous path `Φ` of
-linear maps preserving `ω`. -/
+/-- A *path of Lagrangian subspaces* of a symplectic vector space $`(V, \omega)`: a family
+$`t \mapsto \Lambda t` of the form $`\Lambda t = \Phi t L`, for a Lagrangian subspace $`L` and a
+continuous path $`\Phi` of linear maps preserving {lean}`ω`. -/
 structure LagrangianPath where
-  /-- The subspace at time `t`. -/
+  /-- The subspace at time $`t`. -/
   toFun : I → Submodule ℝ V
   /-- The path is the image of a Lagrangian subspace under a continuous path of linear maps
-  preserving `ω`. -/
+  preserving {lean}`ω`. -/
   exists_frame : ∃ L : Submodule ℝ V, ω.IsLagrangian L ∧ ∃ Φ : I → V →L[ℝ] V, Continuous Φ ∧
     (∀ t u v, ω (Φ t u) (Φ t v) = ω u v) ∧ ∀ t, toFun t = L.map (Φ t : V →ₗ[ℝ] V)
 
@@ -124,7 +131,7 @@ def const {L : Submodule ℝ V} (hL : ω.IsLagrangian L) : ω.LagrangianPath whe
 theorem const_apply {L : Submodule ℝ V} (hL : ω.IsLagrangian L) (t : I) : const ω hL t = L :=
   (rfl)
 
-/-- The reversed path `t ↦ Λ (1 - t)`. -/
+/-- The reversed path $`t \mapsto \Lambda (1 - t)`. -/
 def symm (Λ : ω.LagrangianPath) : ω.LagrangianPath where
   toFun t := Λ (σ t)
   exists_frame := by
@@ -214,8 +221,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 namespace LagrangianPath
 
-/-- The subspaces of a path of Lagrangian subspaces of `ℂⁿ`, for the form `Im ⟪·, ·⟫`, are the
-images `γ t ℝⁿ` of `ℝⁿ` under a continuous family `γ` of unitary matrices. -/
+/-- The subspaces of a path of Lagrangian subspaces of $`\mathbb{C}^n`, for the form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, are the images $`\gamma t \mathbb{R}^n` of
+$`\mathbb{R}^n` under a continuous family $`\gamma` of unitary matrices. -/
 private theorem exists_continuous_realImage_eq_of_euclideanSpace {n : Type*} [Fintype n]
     [DecidableEq n] (Λ : (imInnerSymplecticForm (EuclideanSpace ℂ n)).LagrangianPath) :
     ∃ γ : C(I, unitaryGroup n ℂ), ∀ t, (γ t : Matrix n n ℂ).realImage = Λ t := by
@@ -238,8 +246,9 @@ private theorem exists_continuous_realImage_eq_of_euclideanSpace {n : Type*} [Fi
     GLSymplectic.continuous_imageUnitaryFrame.comp (hPc.prodMk continuous_const)⟩, fun t ↦ ?_⟩
   rw [ContinuousMap.coe_mk, GLSymplectic.realImage_imageUnitaryFrame, hP, hU, h t]
 
-/-- The images of the subspaces `Λ t` under a symplectomorphism `e` onto `ℂⁿ` are the images
-`γ t ℝⁿ` of `ℝⁿ` under a continuous family `γ` of unitary matrices. -/
+/-- The images of the subspaces $`\Lambda t` under a symplectomorphism {lean}`e` onto
+$`\mathbb{C}^n` are the images $`\gamma t \mathbb{R}^n` of $`\mathbb{R}^n` under a continuous family
+$`\gamma` of unitary matrices. -/
 private theorem exists_continuous_realImage_eq (Λ : ω.LagrangianPath) {n : Type*} [Fintype n]
     [DecidableEq n] (e : V ≃ₗ[ℝ] EuclideanSpace ℂ n)
     (he : IsSymplectomorphism ω (imInnerSymplecticForm _) e) :
@@ -248,9 +257,9 @@ private theorem exists_continuous_realImage_eq (Λ : ω.LagrangianPath) {n : Typ
   obtain ⟨γ, hγ⟩ := exists_continuous_realImage_eq_of_euclideanSpace (Λ.map e he)
   exact ⟨γ, fun t ↦ (hγ t).trans (Λ.map_apply e he t)⟩
 
-/-- **A path of Lagrangian subspaces has paths of unitary frames.** The images of the subspaces
-`Λ t` under a linear symplectomorphism `e` onto `ℂⁿ` are the images `γ t ℝⁿ` of `ℝⁿ` under a path
-`γ` of unitary matrices. -/
+/-- *A path of Lagrangian subspaces has paths of unitary frames.* The images of the subspaces
+$`\Lambda t` under a linear symplectomorphism {lean}`e` onto $`\mathbb{C}^n` are the images
+$`\gamma t \mathbb{R}^n` of $`\mathbb{R}^n` under a path $`\gamma` of unitary matrices. -/
 theorem exists_path_realImage_eq (Λ : ω.LagrangianPath) {n : Type*} [Fintype n]
     [DecidableEq n] (e : V ≃ₗ[ℝ] EuclideanSpace ℂ n)
     (he : IsSymplectomorphism ω (imInnerSymplecticForm _) e) :
@@ -260,13 +269,13 @@ theorem exists_path_realImage_eq (Λ : ω.LagrangianPath) {n : Type*} [Fintype n
   exact ⟨_, _, ⟨γ, rfl, rfl⟩, hγ⟩
 
 variable (ω) in
-/-- The dimension `m` of the Darboux coordinates `ℂᵐ` chosen for `(V, ω)`. -/
+/-- The dimension $`m` of the Darboux coordinates $`\mathbb{C}^m` chosen for $`(V, \omega)`. -/
 private def darbouxDim : ℕ :=
   (exists_isSymplectomorphism_euclideanSpace ω).choose
 
 variable (ω) in
-/-- The Darboux coordinates chosen for `(V, ω)`, by
-`TauCeti.SymplecticForm.exists_isSymplectomorphism_euclideanSpace`. -/
+/-- The Darboux coordinates chosen for $`(V, \omega)`, by
+{name}`TauCeti.SymplecticForm.exists_isSymplectomorphism_euclideanSpace`. -/
 private def darbouxEquiv : V ≃ₗ[ℝ] EuclideanSpace ℂ (Fin (darbouxDim ω)) :=
   (exists_isSymplectomorphism_euclideanSpace ω).choose_spec.choose
 
@@ -275,11 +284,11 @@ private theorem isSymplectomorphism_darbouxEquiv :
     IsSymplectomorphism ω (imInnerSymplecticForm _) (darbouxEquiv ω) :=
   (exists_isSymplectomorphism_euclideanSpace ω).choose_spec.choose_spec
 
-/-- The continuous unitary frames of the images of `Λ` in the chosen Darboux coordinates. -/
+/-- The continuous unitary frames of the images of {lean}`Λ` in the chosen Darboux coordinates. -/
 private def darbouxFrame (Λ : ω.LagrangianPath) : C(I, unitaryGroup (Fin (darbouxDim ω)) ℂ) :=
   (Λ.exists_continuous_realImage_eq _ (isSymplectomorphism_darbouxEquiv ω)).choose
 
-/-- `TauCeti.SymplecticForm.LagrangianPath.darbouxFrame`, as a path. -/
+/-- {name}`TauCeti.SymplecticForm.LagrangianPath.darbouxFrame`, as a path. -/
 private def darbouxPath (Λ : ω.LagrangianPath) : Path (Λ.darbouxFrame 0) (Λ.darbouxFrame 1) where
   toContinuousMap := Λ.darbouxFrame
   source' := rfl
@@ -290,11 +299,11 @@ private theorem realImage_darbouxPath (Λ : ω.LagrangianPath) (t : I) :
       (darbouxEquiv ω : V →ₗ[ℝ] EuclideanSpace ℂ (Fin (darbouxDim ω))) :=
   (Λ.exists_continuous_realImage_eq _ (isSymplectomorphism_darbouxEquiv ω)).choose_spec t
 
-/-- The **Robbin–Salamon index** `μ(Λ, Λ')` of a pair of paths of Lagrangian subspaces of a
-finite-dimensional symplectic vector space: the pair index of the continuous unitary frames of
-their images under a linear symplectomorphism onto `ℂᵐ` with the form `Im ⟪·, ·⟫`. It does not
-depend on the symplectomorphism or the frames
-(`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_eq`). -/
+/-- The *Robbin–Salamon index* $`\mu(\Lambda, \Lambda')` of a pair of paths of Lagrangian subspaces
+of a finite-dimensional symplectic vector space: the pair index of the continuous unitary frames of
+their images under a linear symplectomorphism onto $`\mathbb{C}^m` with the form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`. It does not depend on the symplectomorphism or
+the frames ({forward}`TauCeti.SymplecticForm.LagrangianPath.pairMaslovIndex_eq`). -/
 def pairMaslovIndex (Λ Λ' : ω.LagrangianPath) : ℝ :=
   Matrix.UnitaryGroup.pairMaslovIndex Λ.darbouxPath Λ'.darbouxPath
 
@@ -303,10 +312,11 @@ private theorem pairMaslovIndex_eq_darbouxPath (Λ Λ' : ω.LagrangianPath) :
     Λ.pairMaslovIndex Λ' = Matrix.UnitaryGroup.pairMaslovIndex Λ.darbouxPath Λ'.darbouxPath :=
   (rfl)
 
-/-- **The index in coordinates.** For every linear symplectomorphism `e` of `(V, ω)` onto `ℂⁿ` with
-the form `Im ⟪·, ·⟫`, and all paths `γ` and `δ` of unitary frames of the images under `e` of the
-paths of Lagrangian subspaces `Λ` and `Λ'`, the Robbin–Salamon index `μ(Λ, Λ')` is the pair index of
-`γ` and `δ`. -/
+/-- *The index in coordinates.* For every linear symplectomorphism {lean}`e` of $`(V, \omega)` onto
+$`\mathbb{C}^n` with the form $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and all paths
+{lean}`γ` and {lean}`δ` of unitary frames of the images under {lean}`e` of the paths of Lagrangian
+subspaces {lean}`Λ` and {lean}`Λ'`, the Robbin–Salamon index $`\mu(\Lambda, \Lambda')` is the pair
+index of {lean}`γ` and {lean}`δ`. -/
 theorem pairMaslovIndex_eq (Λ Λ' : ω.LagrangianPath) {n : Type*} [Fintype n] [DecidableEq n]
     (e : V ≃ₗ[ℝ] EuclideanSpace ℂ n) (he : IsSymplectomorphism ω (imInnerSymplecticForm _) e)
     {U₀ U₁ U₀' U₁' : unitaryGroup n ℂ} (γ : Path U₀ U₁) (δ : Path U₀' U₁')
@@ -320,7 +330,8 @@ theorem pairMaslovIndex_eq (Λ Λ' : ω.LagrangianPath) {n : Type*} [Fintype n] 
     (fun t ↦ by rw [hγ, realImage_darbouxPath, Submodule.map_map_symm_trans])
     fun t ↦ by rw [hδ, realImage_darbouxPath, Submodule.map_map_symm_trans]).symm
 
-/-- **Antisymmetry.** Exchanging the two paths negates the index: `μ(Λ', Λ) = -μ(Λ, Λ')`. -/
+/-- *Antisymmetry.* Exchanging the two paths negates the index:
+$`\mu(\Lambda', \Lambda) = -\mu(\Lambda, \Lambda')`. -/
 theorem pairMaslovIndex_swap (Λ Λ' : ω.LagrangianPath) :
     Λ'.pairMaslovIndex Λ = -Λ.pairMaslovIndex Λ' :=
   Matrix.UnitaryGroup.pairMaslovIndex_swap _ _
@@ -330,7 +341,7 @@ theorem pairMaslovIndex_swap (Λ Λ' : ω.LagrangianPath) :
 theorem pairMaslovIndex_self (Λ : ω.LagrangianPath) : Λ.pairMaslovIndex Λ = 0 :=
   Matrix.UnitaryGroup.pairMaslovIndex_self _
 
-/-- **Reversal.** Reversing both paths negates the index. -/
+/-- *Reversal.* Reversing both paths negates the index. -/
 @[simp]
 theorem pairMaslovIndex_symm (Λ Λ' : ω.LagrangianPath) :
     Λ.symm.pairMaslovIndex Λ'.symm = -Λ.pairMaslovIndex Λ' := by
@@ -339,8 +350,8 @@ theorem pairMaslovIndex_symm (Λ Λ' : ω.LagrangianPath) :
       fun t ↦ Λ'.realImage_darbouxPath (σ t),
     Matrix.UnitaryGroup.pairMaslovIndex_symm, Λ.pairMaslovIndex_eq_darbouxPath Λ']
 
-/-- **The zero axiom.** If the intersections `Λ t ∩ Λ' t` keep the same dimension, the index
-vanishes. -/
+/-- *The zero axiom.* If the intersections $`\Lambda t \cap \Lambda' t` keep the same dimension, the
+index vanishes. -/
 theorem pairMaslovIndex_eq_zero_of_finrank_eq (Λ Λ' : ω.LagrangianPath) {k : ℕ}
     (h : ∀ t, finrank ℝ (Λ t ⊓ Λ' t : Submodule ℝ V) = k) : Λ.pairMaslovIndex Λ' = 0 := by
   rw [Λ.pairMaslovIndex_eq_darbouxPath Λ']
@@ -360,7 +371,7 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensi
 
 namespace LagrangianPath
 
-/-- **Naturality.** Moving both paths by a linear symplectomorphism does not change the index. -/
+/-- *Naturality.* Moving both paths by a linear symplectomorphism does not change the index. -/
 @[simp]
 theorem pairMaslovIndex_map (Λ Λ' : ω.LagrangianPath) (f : V ≃ₗ[ℝ] W)
     (hf : IsSymplectomorphism ω ω' f) :

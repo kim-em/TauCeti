@@ -10,20 +10,21 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Radial
 import TauCeti.Analysis.Calculus.PowerGrowth
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Power decay of energy at a puncture
 
-For a finite-energy solution of `∂ₜu = J(u) ∂ₛu`, a uniform taming constant `c > 0`
-and bound `‖J‖ ≤ M` give the radial inequality
-`2c E(r) ≤ (1 + M)² r E'(r)` for the real-direction energy.
-Consequently `E(r) / r^(2c / (1 + M)²)` is nondecreasing, giving a quantitative
-power bound at the puncture. No extension at the puncture or compactness of the
-image is assumed. This is the energy-decay step in removal of singularities;
-continuous extension and elliptic regularity require further arguments.
+For a finite-energy solution of $`\partial_t u = J(u) \partial_s u`, a uniform taming constant
+$`c > 0` and bound $`\|J\| \le M` give the radial inequality $`2c E(r) \le (1 + M)^2 r E'(r)` for
+the real-direction energy. Consequently $`E(r) / r^{2c / (1 + M)^2}` is nondecreasing, giving a
+quantitative power bound at the puncture. No extension at the puncture or compactness of the image
+is assumed. This is the energy-decay step in removal of singularities; continuous extension and
+elliptic regularity require further arguments.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5.
 -/
 
@@ -82,8 +83,8 @@ theorem mul_integral_norm_fderiv_one_sq_ball_le_mul_deriv
   nlinarith
 
 /-- Power decay of finite energy at a puncture: any two positive interior radii satisfy
-the explicit bound with exponent `2c / (1 + M)²`. The value of `u` at the puncture
-is unrestricted, and the target almost complex structure may vary with `u`. -/
+the explicit bound with exponent $`2c / (1 + M)^2`. The value of {lean}`u` at the puncture
+is unrestricted, and the target almost complex structure may vary with {lean}`u`. -/
 theorem integral_norm_fderiv_one_sq_ball_le_rpow
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c)
     (hu : ContDiffOn ℝ 2 u (ball z₀ R \ {z₀}))

@@ -19,127 +19,148 @@ import TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.VariableStructure
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Complex.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isolated critical points of J-holomorphic curves
 
-Let `E` be a finite-dimensional real normed space and `u : ℂ → E` a map of class `C¹` on an open
-set `Ω ⊆ ℂ` solving the Cauchy–Riemann equation
+Let $`E` be a finite-dimensional real normed space and $`u : \mathbb{C} \to E` a map of class $`C^1`
+on an open set $`\Omega \subseteq \mathbb{C}` solving the Cauchy–Riemann equation
 
-`∂ₜu = A(z) ∂ₛu`
+$`\partial_t u = A(z) \partial_s u`
 
-on `Ω`, in the coordinate `z = s + i t`, for a `C¹` field `A : ℂ → E →L[ℝ] E` of complex
-structures, `A(z)² = -1`. The main case is `A = J ∘ u` for an almost complex structure `J` on `E`
-of class `C¹`, which makes `u` a `J`-holomorphic curve in local coordinates; a structure that also
-depends on the domain point, such as `A(z) = J(z, u(z))`, is covered as well. This file shows that
-the critical points of `u`, the points where its differential vanishes, behave like the zeros of
-the derivative of a holomorphic function (McDuff–Salamon, Lemma 2.4.1, the part about critical
-points):
+on $`\Omega`, in the coordinate $`z = s + i t`, for a $`C^1` field $`A`, mapping each
+$`z \in \mathbb{C}` to a continuous $`\mathbb{R}`-linear map from $`E` to $`E`, of complex
+structures, $`A(z)^2 = -1`. The main case is $`A = J \circ u` for an almost complex structure $`J`
+on $`E` of class $`C^1`, which makes $`u` a $`J`-holomorphic curve in local coordinates; a structure
+that also depends on the domain point, such as $`A(z) = J(z, u(z))`, is covered as well. This file
+shows that the critical points of $`u`, the points where its differential vanishes, behave like the
+zeros of the derivative of a holomorphic function (McDuff–Salamon, Lemma 2.4.1, the part about
+critical points):
 
-* **unique continuation**: if `Ω` is connected and the differential of `u` vanishes near one point
-  of `Ω`, or to infinite order at one point, then `u` is constant on `Ω`
-  (`TauCeti.eqOn_const_of_cauchyRiemann_of_eventually_fderiv_eq_zero`,
-  `TauCeti.eqOn_const_of_cauchyRiemann_of_forall_fderiv_isBigO`);
-* **isolated critical points**: otherwise the critical points of `u` form a discrete subset of
-  `Ω` (`TauCeti.setOf_fderiv_ne_zero_mem_codiscreteWithin_of_cauchyRiemann`), so finitely many of
-  them lie in each compact subset of `Ω`
-  (`TauCeti.finite_inter_setOf_fderiv_eq_zero_of_cauchyRiemann`);
-* **order of a critical point**: at each critical point `z₀` the differential vanishes to a finite
-  positive order `m`, `‖du_z‖ ≍ ‖z - z₀‖ ^ m` near `z₀`
-  (`TauCeti.exists_isTheta_pow_fderiv_of_cauchyRiemann`).
+* *unique continuation*: if $`\Omega` is connected and the differential of $`u` vanishes near one
+  point of $`\Omega`, or to infinite order at one point, then $`u` is constant on $`\Omega`
+  ({forward}`TauCeti.eqOn_const_of_cauchyRiemann_of_eventually_fderiv_eq_zero`,
+  {forward}`TauCeti.eqOn_const_of_cauchyRiemann_of_forall_fderiv_isBigO`);
+* *isolated critical points*: otherwise the critical points of $`u` form a discrete subset of
+  $`\Omega` ({forward}`TauCeti.setOf_fderiv_ne_zero_mem_codiscreteWithin_of_cauchyRiemann`), so
+  finitely many of them lie in each compact subset of $`\Omega`
+  ({forward}`TauCeti.finite_inter_setOf_fderiv_eq_zero_of_cauchyRiemann`);
+* *order of a critical point*: at each critical point $`z_0` the differential vanishes to a finite
+  positive order $`m`, $`\|du_z\| \asymp \|z - z_0\|^m` near $`z_0`
+  ({forward}`TauCeti.exists_isTheta_pow_fderiv_of_cauchyRiemann`).
 
-The theorems with the suffix `_comp` state the two main results for `A = J ∘ u`, assuming `J` of
-class `C¹` near the image of `u` and `J² = -1` along it. Combined with the finiteness of the fibres
-of `u` on compact sets (`TauCeti.finite_inter_preimage_singleton_of_cauchyRiemann`), they give the
-last assertion of McDuff–Salamon, Lemma 2.4.1: for compact subsets `K` and `K'` of `Ω`, only
-finitely many points of `K` lie over the values of `u` at its critical points in `K'`, so a
-nonconstant curve on a compact domain has finite `u⁻¹(u(Crit u))`
-(`TauCeti.finite_inter_preimage_image_inter_setOf_fderiv_eq_zero_of_cauchyRiemann_comp`).
+The theorems
+{forward}`TauCeti.setOf_fderiv_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_comp` and
+{forward}`TauCeti.finite_inter_setOf_fderiv_eq_zero_of_cauchyRiemann_comp` state the two main
+results for $`A = J \circ u`, assuming $`J` of class $`C^1` near the image of $`u` and $`J^2 = -1`
+along it. Combined with the finiteness of the
+fibres of $`u` on compact sets ({name}`TauCeti.finite_inter_preimage_singleton_of_cauchyRiemann`),
+they give the last assertion of McDuff–Salamon, Lemma 2.4.1: for compact subsets $`K` and $`K'` of
+$`\Omega`, only finitely many points of $`K` lie over the values of $`u` at its critical points in
+$`K'`, so a nonconstant curve on a compact domain has finite $`u^{-1}(u(\operatorname{Crit}(u)))`
+({forward}`TauCeti.finite_inter_preimage_image_inter_setOf_fderiv_eq_zero_of_cauchyRiemann_comp`).
 
 The argument applies the similarity principle to the differentiated equation. Since
-`∂ₜu = A ∂ₛu` and `A² = -1`, the differential of `u` vanishes exactly where `∂ₛu` does
-(`ContinuousLinearMap.eq_zero_iff_apply_one_eq_zero_of_apply_I_eq`), and exactly where
-`ξ = ∂ₜu` does. A `C¹` solution is in `W^{2,p}_loc` for every finite `p`
-(`TauCeti.memWkpLoc_two_of_contDiffOn_of_cauchyRiemann`), and differentiating the equation
-`∂ₛu + A ∂ₜu = 0` in `t` shows that `ξ` is a weak solution of the linear Cauchy–Riemann equation
+$`\partial_t u = A \partial_s u` and $`A^2 = -1`, the differential of $`u` vanishes exactly where
+$`\partial_s u` does ({name}`ContinuousLinearMap.eq_zero_iff_apply_one_eq_zero_of_apply_I_eq`), and
+exactly where $`\xi = \partial_t u` does. A $`C^1` solution is in $`W^{2,p}_{\mathrm{loc}}` for
+every finite $`p` ({name}`TauCeti.memWkpLoc_two_of_contDiffOn_of_cauchyRiemann`), and
+differentiating the equation $`\partial_s u + A \partial_t u = 0` in $`t` shows that $`\xi` is a
+weak solution of the linear Cauchy–Riemann equation
 
-`∂ₛξ + A ∂ₜξ + (∂ₜA) ξ = 0`
+$`\partial_s \xi + A \partial_t \xi + (\partial_t A) \xi = 0`
 
-with the continuous coefficient `∂ₜA`
-(`TauCeti.isWeakLinearCauchyRiemannOn_fderiv_I_of_contDiffOn_of_cauchyRiemann`). Its structure
-`A` genuinely varies, so the weak variable-structure unique continuation theorems of
-`TauCeti.Analysis.Complex.CauchyRiemann.Similarity.Weak` apply to `ξ`.
+with the continuous coefficient $`\partial_t A`
+({name}`TauCeti.isWeakLinearCauchyRiemannOn_fderiv_I_of_contDiffOn_of_cauchyRiemann`). Its structure
+$`A` genuinely varies, so the weak variable-structure unique continuation theorems of
+{module}`TauCeti.Analysis.Complex.CauchyRiemann.Similarity.Weak` apply to $`\xi`.
 
-For a `C²` solution the same holds classically for `ξ = ∂ₛu`: differentiating the equation in `s`
-and using the symmetry of the second derivative gives `∂ₜξ = (∂ₛA) ξ + A ∂ₛξ`, and applying `A`
-turns this into the linear Cauchy–Riemann equation
+For a $`C^2` solution the same holds classically for $`\xi = \partial_s u`: differentiating the
+equation in $`s` and using the symmetry of the second derivative gives
+$`\partial_t \xi = (\partial_s A) \xi + A \partial_s \xi`, and applying $`A` turns this into the
+linear Cauchy–Riemann equation
 
-`∂ₛξ + A ∂ₜξ - A (∂ₛA) ξ = 0`
+$`\partial_s \xi + A \partial_t \xi - A (\partial_s A) \xi = 0`
 
-with the continuous coefficient `-A ∘ ∂ₛA` (`TauCeti.cauchyRiemann_fderiv_one`; the same
-computation for the equation `∂ₛu + A ∂ₜu = 0` on `ℝ × ℝ` is
-`TauCeti.cauchyRiemann_fderiv_apply_eq_neg`). The order of a critical point
-(`TauCeti.exists_isTheta_pow_fderiv_of_cauchyRiemann`) is proved from this classical equation, by
-the `C¹` theorems of `TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation.VariableStructure`,
-and still assumes `u` of class `C²`.
+with the continuous coefficient $`-A \circ \partial_s A`
+({forward}`TauCeti.cauchyRiemann_fderiv_one`; the same computation for the equation
+$`\partial_s u + A \partial_t u = 0` on $`\mathbb{R} \times \mathbb{R}` is
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Hessian")}`TauCeti.cauchyRiemann_fderiv_apply_eq_neg`).
+The order of a critical point ({forward}`TauCeti.exists_isTheta_pow_fderiv_of_cauchyRiemann`) is
+proved from this classical equation, by the $`C^1` theorems of
+{module}`TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation.VariableStructure`, and still
+assumes $`u` of class $`C^2`.
 
-**Totally real boundary values.** Isolated critical points and unique continuation also hold up to
-the boundary of a half-disc with totally real boundary values, the local model of a
-pseudoholomorphic strip or disc with boundary on a totally real submanifold: `u` of class `C²` up
-to the real axis on the closed upper part `Ω ∩ {0 ≤ im}` of an open set, solving `∂ₜu = A ∂ₛu`
-off the axis, and a real-linear automorphism `R` of `E` which fixes the boundary values `u(s)` and
-anticommutes with `A(s)` on `Ω ∩ ℝ`. In coordinates where the totally real submanifold is
-`ℝⁿ ⊆ ℂⁿ` and the almost complex structure is `i` along it, `R` is complex conjugation. The
-critical points are the zeros of the derivative of `u` within the closed upper half-plane. Since
-the boundary values are fixed by `R`, so is their derivative `ξ = ∂ₛu` on the axis, and `ξ` is a
-weak solution of the linearized equation up to the axis. The similarity principle for a variable
+*Totally real boundary values.* Isolated critical points and unique continuation also hold up to the
+boundary of a half-disc with totally real boundary values, the local model of a pseudoholomorphic
+strip or disc with boundary on a totally real submanifold: $`u` of class $`C^2` up to the real axis
+on the closed upper part $`\Omega \cap \{0 \le \operatorname{im}\}` of an open set, solving
+$`\partial_t u = A \partial_s u` off the axis, and a real-linear automorphism $`R` of $`E` which
+fixes the boundary values $`u(s)` and anticommutes with $`A(s)` on $`\Omega \cap \mathbb{R}`. In
+coordinates where the totally real submanifold is $`\mathbb{R}^n \subseteq \mathbb{C}^n` and the
+almost complex structure is $`i` along it, $`R` is complex conjugation. The critical points are the
+zeros of the derivative of $`u` within the closed upper half-plane. Since the boundary values are
+fixed by $`R`, so is their derivative $`\xi = \partial_s u` on the axis, and $`\xi` is a weak
+solution of the linearized equation up to the axis. The similarity principle for a variable
 structure up to a totally real boundary
-(`TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.VariableStructure`), proved by reflection
-across the axis, then shows that the critical points of a nonconstant `u` are isolated in
-`Ω ∩ {0 ≤ im}`, also at the points of the axis
-(`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`).
-With the discreteness of the fibres of `u` under the same boundary condition
-(`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`), this gives the last
-assertion of McDuff–Salamon, Lemma 2.4.1, up to the boundary: for compact subsets `K` and `K'` of
-`Ω ∩ {0 ≤ im}`, which may meet the axis, only finitely many points of `K` lie over the values of
-`u` at its critical points in `K'`
-(`TauCeti.finite_inter_preimage_image_sep_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg`).
-This is the finiteness of `u⁻¹(u(Crit u))` that the injective-point arguments for strips and
-discs with totally real boundary conditions start from.
+({module}`TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.VariableStructure`), proved by
+reflection across the axis, then shows that the critical points of a nonconstant $`u` are isolated
+in $`\Omega \cap \{0 \le \operatorname{im}\}`, also at the points of the axis
+({forward}`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`).
+With the discreteness of the fibres of $`u` under the same boundary condition
+({name}`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`), this gives the
+last assertion of McDuff–Salamon, Lemma 2.4.1, up to the boundary: for compact subsets $`K` and
+$`K'` of $`\Omega \cap \{0 \le \operatorname{im}\}`, which may meet the axis, only finitely many
+points of $`K` lie over the values of $`u` at its critical points in $`K'`
+({forward}`TauCeti.finite_inter_preimage_image_sep_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg`).
+This is the finiteness of $`u^{-1}(u(\operatorname{Crit}(u)))` that the injective-point arguments
+for strips and discs with totally real boundary conditions start from.
 
 ## Main results
 
-* `TauCeti.cauchyRiemann_fderiv_one`: `∂ₛu` solves the linearized Cauchy–Riemann equation.
-* `TauCeti.eqOn_const_of_cauchyRiemann_of_eventually_fderiv_eq_zero`: a solution whose
+* {forward}`TauCeti.cauchyRiemann_fderiv_one`: $`\partial_s u` solves the linearized Cauchy–Riemann
+  equation.
+* {forward}`TauCeti.eqOn_const_of_cauchyRiemann_of_eventually_fderiv_eq_zero`: a solution whose
   differential vanishes near one point of a connected domain is constant on the domain.
-* `TauCeti.eqOn_const_of_cauchyRiemann_of_forall_fderiv_isBigO`: a solution whose differential
-  vanishes to infinite order at one point of a connected domain is constant on the domain.
-* `TauCeti.setOf_fderiv_ne_zero_mem_codiscreteWithin_of_cauchyRiemann`: the critical points of a
-  nonconstant solution on a connected domain are isolated.
-* `TauCeti.finite_inter_setOf_fderiv_eq_zero_of_cauchyRiemann`: a nonconstant solution on a
+* {forward}`TauCeti.eqOn_const_of_cauchyRiemann_of_forall_fderiv_isBigO`: a solution whose
+  differential vanishes to infinite order at one point of a connected domain is constant on the
+  domain.
+* {forward}`TauCeti.setOf_fderiv_ne_zero_mem_codiscreteWithin_of_cauchyRiemann`: the critical points
+  of a nonconstant solution on a connected domain are isolated.
+* {forward}`TauCeti.finite_inter_setOf_fderiv_eq_zero_of_cauchyRiemann`: a nonconstant solution on a
   connected domain has finitely many critical points in each compact subset.
-* `TauCeti.exists_isTheta_pow_fderiv_of_cauchyRiemann`: the differential vanishes to a finite
-  positive order at each critical point of a nonconstant solution.
-* `TauCeti.finite_inter_preimage_image_inter_setOf_fderiv_eq_zero_of_cauchyRiemann_comp`: for
-  compact `K, K' ⊆ Ω`, a nonconstant J-holomorphic curve has finitely many points of `K` over the
-  values of `u` at its critical points in `K'`.
-* `TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg` and
-  `TauCeti.finite_inter_setOf_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg`: the critical
-  points of a nonconstant solution with totally real boundary values are isolated in
-  `Ω ∩ {0 ≤ im}`, and finitely many lie in each of its compact subsets, also near the real axis;
-  the theorems with the suffix `_comp` state them for `A = J ∘ u`.
-* `TauCeti.eqOn_const_of_cauchyRiemann_inter_im_nonneg_of_forall_fderivWithin_isBigO` and
-  `TauCeti.eqOn_const_of_cauchyRiemann_inter_im_nonneg_of_eventually_fderivWithin_eq_zero`: a
-  solution with totally real boundary values whose differential vanishes to infinite order, or
+* {forward}`TauCeti.exists_isTheta_pow_fderiv_of_cauchyRiemann`: the differential vanishes to a
+  finite positive order at each critical point of a nonconstant solution.
+* {forward}`TauCeti.finite_inter_preimage_image_inter_setOf_fderiv_eq_zero_of_cauchyRiemann_comp`:
+  for compact $`K, K' \subseteq \Omega`, a nonconstant J-holomorphic curve has finitely many points
+  of $`K` over the values of $`u` at its critical points in $`K'`.
+* {forward}`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`
+  and {forward}`TauCeti.finite_inter_setOf_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg`:
+  the critical points of a nonconstant solution with totally real boundary values are isolated in
+  $`\Omega \cap \{0 \le \operatorname{im}\}`, and finitely many lie in each of its compact subsets,
+  also near the real axis; for $`A = J \circ u` they are stated by
+  {forward}`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg_comp`
+  (isolated) and
+  {forward}`TauCeti.finite_inter_setOf_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg_comp`
+  (finitely many).
+* {forward}`TauCeti.eqOn_const_of_cauchyRiemann_inter_im_nonneg_of_forall_fderivWithin_isBigO` and
+  {forward}`TauCeti.eqOn_const_of_cauchyRiemann_inter_im_nonneg_of_eventually_fderivWithin_eq_zero`:
+  a solution with totally real boundary values whose differential vanishes to infinite order, or
   near one point, possibly on the real axis, is constant.
-* `TauCeti.finite_inter_preimage_image_sep_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg`
-  and its `_comp` version for `A = J ∘ u`: for compact `K, K' ⊆ Ω ∩ {0 ≤ im}`, a nonconstant
-  solution with totally real boundary values has finitely many points of `K` over the values of
-  `u` at its critical points in `K'`.
+* {forward}`TauCeti.finite_inter_preimage_image_sep_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg`
+  and its version
+  {forward}`TauCeti.finite_inter_preimage_image_sep_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg_comp`
+  for $`A = J \circ u`: for compact
+  $`K, K' \subseteq \Omega \cap \{0 \le \operatorname{im}\}`, a nonconstant solution with totally
+  real boundary values has finitely many points of $`K` over the values of $`u` at its critical
+  points in $`K'`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Lemma 2.4.1 and its proof via the similarity principle, Theorem 2.3.5, with the reflection
   across a totally real boundary of Appendix B.4.
 -/
@@ -155,10 +176,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The differentiated equation -/
 
-/-- **The linearized equation of a Cauchy–Riemann solution.** Let `u` be of class `C²` on an open
-set `Ω` and solve `∂ₜu = A ∂ₛu` there, for a differentiable field `A` of endomorphisms. At a
-point `z ∈ Ω` where `A(z)² = -1`, the map `ξ = ∂ₛu` solves the linear Cauchy–Riemann equation
-`∂ₛξ + A ∂ₜξ - A (∂ₛA) ξ = 0`. -/
+/-- *The linearized equation of a Cauchy–Riemann solution.* Let {lean}`u` be of class $`C^2` on an
+open set {lean}`Ω` and solve $`\partial_t u = A \partial_s u` there, for a differentiable field
+{lean}`A` of endomorphisms. At a point $`z \in \Omega` where $`A(z)^2 = -1`, the map
+$`\xi = \partial_s u` solves the linear Cauchy–Riemann equation
+$`\partial_s \xi + A \partial_t \xi - A (\partial_s A) \xi = 0`. -/
 theorem cauchyRiemann_fderiv_one (hΩ : IsOpen Ω) (hA : DifferentiableOn ℝ A Ω)
     (hu : ContDiffOn ℝ 2 u Ω) (hCR : ∀ z ∈ Ω, fderiv ℝ u z I = A z (fderiv ℝ u z 1)) {z : ℂ}
     (hz : z ∈ Ω) (hAA : A z ∘L A z = -ContinuousLinearMap.id ℝ E) :
@@ -183,9 +205,9 @@ theorem cauchyRiemann_fderiv_one (hΩ : IsOpen Ω) (hA : DifferentiableOn ℝ A 
   rw [h, map_add, hAA', neg_apply, ContinuousLinearMap.comp_apply]
   abel
 
-/-! ### The zero structure of `∂ₛu` -/
+/-! ### The zero structure of $`\partial_s u` -/
 
-/-- A solution with `∂ₛu ≡ 0` on a connected open set is constant there. -/
+/-- A solution with $`\partial_s u \equiv 0` on a connected open set is constant there. -/
 private theorem eqOn_const_of_cauchyRiemann_of_eqOn_zero (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) (hu : DifferentiableOn ℝ u Ω)
     (hCR : ∀ z ∈ Ω, fderiv ℝ u z I = A z (fderiv ℝ u z 1))
@@ -194,7 +216,7 @@ private theorem eqOn_const_of_cauchyRiemann_of_eqOn_zero (hΩ : IsOpen Ω)
     (ContinuousLinearMap.eq_zero_iff_apply_one_eq_zero_of_apply_I_eq (K := ℂ) (hCR y hy)).2
       (h₀ hy)) hz hz₀
 
-/-- A nonconstant solution on a connected open set has a point where `∂ₛu ≠ 0`. -/
+/-- A nonconstant solution on a connected open set has a point where $`\partial_s u \ne 0`. -/
 private theorem exists_fderiv_one_ne_zero_of_cauchyRiemann (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) (hu : DifferentiableOn ℝ u Ω)
     (hCR : ∀ z ∈ Ω, fderiv ℝ u z I = A z (fderiv ℝ u z 1))
@@ -207,9 +229,9 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E]
 
-/-- The hypotheses of the variable-structure unique continuation theorems for `ξ = ∂ₛu`: `ξ` is
-`C¹`, the coefficient `-A ∘ ∂ₛA` is measurable and locally bounded, since it is continuous, and `ξ`
-solves the linearized equation. -/
+/-- The hypotheses of the variable-structure unique continuation theorems for $`\xi = \partial_s u`:
+$`\xi` is $`C^1`, the coefficient $`-A \circ \partial_s A` is measurable and locally bounded, since
+it is continuous, and $`\xi` solves the linearized equation. -/
 private theorem linearizedCoeff_of_cauchyRiemann (hΩ : IsOpen Ω) (hA : ContDiffOn ℝ 1 A Ω)
     (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ E) (hu : ContDiffOn ℝ 2 u Ω)
     (hCR : ∀ z ∈ Ω, fderiv ℝ u z I = A z (fderiv ℝ u z 1)) :
@@ -229,10 +251,11 @@ private theorem linearizedCoeff_of_cauchyRiemann (hΩ : IsOpen Ω) (hA : ContDif
   filter_upwards [(hC.continuousAt (hΩ.mem_nhds hz)).norm.eventually
     (gt_mem_nhds (lt_add_one _))] with w hw using hw.le
 
-/-- The hypotheses of the weak unique continuation theorems for `ξ = ∂ₜu`, at the exponent `3`:
-`A ∈ W^{1,3}_loc`, the coefficient `∂ₜA` is locally `L³`, and `ξ` solves the linearized equation
-`∂ₛξ + A ∂ₜξ + (∂ₜA) ξ = 0` weakly
-(`TauCeti.isWeakLinearCauchyRiemannOn_fderiv_I_of_contDiffOn_of_cauchyRiemann`). -/
+/-- The hypotheses of the weak unique continuation theorems for $`\xi = \partial_t u`, at the
+exponent $`3`: $`A \in W^{1,3}_{\mathrm{loc}}`, the coefficient $`\partial_t A` is locally $`L^3`,
+and $`\xi` solves the linearized equation
+$`\partial_s \xi + A \partial_t \xi + (\partial_t A) \xi = 0` weakly
+({name}`TauCeti.isWeakLinearCauchyRiemannOn_fderiv_I_of_contDiffOn_of_cauchyRiemann`). -/
 private theorem weakLinearized_of_cauchyRiemann (hΩ : IsOpen Ω) (hA : ContDiffOn ℝ 1 A Ω)
     (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ E) (hu : ContDiffOn ℝ 1 u Ω)
     (hCR : ∀ z ∈ Ω, fderiv ℝ u z I = A z (fderiv ℝ u z 1)) :
@@ -244,10 +267,11 @@ private theorem weakLinearized_of_cauchyRiemann (hΩ : IsOpen Ω) (hA : ContDiff
     isWeakLinearCauchyRiemannOn_fderiv_I_of_contDiffOn_of_cauchyRiemann (Ω := ⟨Ω, hΩ⟩) hA hAA hu
       hCR ENNReal.ofNat_ne_top⟩
 
-/-- **Unique continuation for critical points.** Let `u` be of class `C¹` on a connected open set
-`Ω` and solve the Cauchy–Riemann equation `∂ₜu = A ∂ₛu` there, for a `C¹` field `A` of complex
-structures, `A(z)² = -1`, on a finite-dimensional real normed space. If the differential of `u`
-vanishes near one point `z₀ ∈ Ω`, then `u` is constant on `Ω`. -/
+/-- *Unique continuation for critical points.* Let {lean}`u` be of class $`C^1` on a connected open
+set {lean}`Ω` and solve the Cauchy–Riemann equation $`\partial_t u = A \partial_s u` there, for a
+$`C^1` field {lean}`A` of complex structures, $`A(z)^2 = -1`, on a finite-dimensional real normed
+space. If the differential of {lean}`u` vanishes near one point $`z_0 \in \Omega`, then {lean}`u` is
+constant on {lean}`Ω`. -/
 theorem eqOn_const_of_cauchyRiemann_of_eventually_fderiv_eq_zero (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) (hA : ContDiffOn ℝ 1 A Ω)
     (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ E) (hu : ContDiffOn ℝ 1 u Ω)
@@ -262,11 +286,12 @@ theorem eqOn_const_of_cauchyRiemann_of_eventually_fderiv_eq_zero (hΩ : IsOpen �
     (fun z hz ↦ (ContinuousLinearMap.apply_I_eq_zero_iff_apply_one_eq_zero_of_apply_I_eq
       (hAA z hz) (hCR z hz)).1 (h hz)) hz₀
 
-/-- **Unique continuation for critical points of infinite order.** Let `u` be of class `C¹` on a
-connected open set `Ω` and solve the Cauchy–Riemann equation `∂ₜu = A ∂ₛu` there, for a `C¹`
-field `A` of complex structures, `A(z)² = -1`, on a finite-dimensional real normed space. If the
-differential of `u` is `O(‖z - z₀‖ⁿ)` at a point `z₀ ∈ Ω` for every `n`, then `u` is constant on
-`Ω`. -/
+/-- *Unique continuation for critical points of infinite order.* Let {lean}`u` be of class $`C^1` on
+a connected open set {lean}`Ω` and solve the Cauchy–Riemann equation
+$`\partial_t u = A \partial_s u` there, for a $`C^1` field {lean}`A` of complex structures,
+$`A(z)^2 = -1`, on a finite-dimensional real normed space. If the differential of {lean}`u` is
+$`O(\|z - z_0\|^n)` at a point $`z_0 \in \Omega` for every $`n`, then {lean}`u` is constant on
+{lean}`Ω`. -/
 theorem eqOn_const_of_cauchyRiemann_of_forall_fderiv_isBigO (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) (hA : ContDiffOn ℝ 1 A Ω)
     (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ E) (hu : ContDiffOn ℝ 1 u Ω)
@@ -281,10 +306,10 @@ theorem eqOn_const_of_cauchyRiemann_of_forall_fderiv_isBigO (hΩ : IsOpen Ω)
     (fun z hz ↦ (ContinuousLinearMap.apply_I_eq_zero_iff_apply_one_eq_zero_of_apply_I_eq
       (hAA z hz) (hCR z hz)).1 (h hz)) hz₀
 
-/-- **Isolated critical points.** Let `u` be of class `C¹` on a connected open set `Ω` and solve
-the Cauchy–Riemann equation `∂ₜu = A ∂ₛu` there, for a `C¹` field `A` of complex structures,
-`A(z)² = -1`, on a finite-dimensional real normed space. If `u` is not constant on `Ω`, its
-critical points form a discrete subset of `Ω`. -/
+/-- *Isolated critical points.* Let {lean}`u` be of class $`C^1` on a connected open set {lean}`Ω`
+and solve the Cauchy–Riemann equation $`\partial_t u = A \partial_s u` there, for a $`C^1` field
+{lean}`A` of complex structures, $`A(z)^2 = -1`, on a finite-dimensional real normed space. If
+{lean}`u` is not constant on {lean}`Ω`, its critical points form a discrete subset of {lean}`Ω`. -/
 theorem setOf_fderiv_ne_zero_mem_codiscreteWithin_of_cauchyRiemann (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) (hA : ContDiffOn ℝ 1 A Ω)
     (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ E) (hu : ContDiffOn ℝ 1 u Ω)
@@ -301,10 +326,11 @@ theorem setOf_fderiv_ne_zero_mem_codiscreteWithin_of_cauchyRiemann (hΩ : IsOpen
     fun z hz h₀ ↦ ?_
   exact hz (by simp [h₀])
 
-/-- **Finitely many critical points on compact sets.** Let `u` be of class `C¹` on a connected
-open set `Ω` and solve the Cauchy–Riemann equation `∂ₜu = A ∂ₛu` there, for a `C¹` field `A` of
-complex structures, `A(z)² = -1`, on a finite-dimensional real normed space. If `u` is not
-constant on `Ω`, each compact subset of `Ω` contains finitely many critical points of `u`. -/
+/-- *Finitely many critical points on compact sets.* Let {lean}`u` be of class $`C^1` on a connected
+open set {lean}`Ω` and solve the Cauchy–Riemann equation $`\partial_t u = A \partial_s u` there, for
+a $`C^1` field {lean}`A` of complex structures, $`A(z)^2 = -1`, on a finite-dimensional real normed
+space. If {lean}`u` is not constant on {lean}`Ω`, each compact subset of {lean}`Ω` contains finitely
+many critical points of {lean}`u`. -/
 theorem finite_inter_setOf_fderiv_eq_zero_of_cauchyRiemann (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) (hA : ContDiffOn ℝ 1 A Ω)
     (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ E) (hu : ContDiffOn ℝ 1 u Ω)
@@ -317,11 +343,12 @@ theorem finite_inter_setOf_fderiv_eq_zero_of_cauchyRiemann (hΩ : IsOpen Ω)
   ext z
   simp
 
-/-- **The order of a critical point.** Let `u` be of class `C²` on a connected open set `Ω` and
-solve the Cauchy–Riemann equation `∂ₜu = A ∂ₛu` there, for a `C¹` field `A` of complex
-structures, `A(z)² = -1`, on a finite-dimensional real normed space. If `u` is not constant on
-`Ω`, its differential vanishes to a finite positive order `m` at each critical point `z₀ ∈ Ω`:
-`‖du_z‖` is comparable to `‖z - z₀‖ ^ m` near `z₀`. -/
+/-- *The order of a critical point.* Let {lean}`u` be of class $`C^2` on a connected open set
+{lean}`Ω` and solve the Cauchy–Riemann equation $`\partial_t u = A \partial_s u` there, for a $`C^1`
+field {lean}`A` of complex structures, $`A(z)^2 = -1`, on a finite-dimensional real normed space. If
+{lean}`u` is not constant on {lean}`Ω`, its differential vanishes to a finite positive order $`m` at
+each critical point $`z_0 \in \Omega`: $`\|du_z\|` is comparable to $`\|z - z_0\|^m` near
+{lean}`z₀`. -/
 theorem exists_isTheta_pow_fderiv_of_cauchyRiemann (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
     (hA : ContDiffOn ℝ 1 A Ω) (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ E)
     (hu : ContDiffOn ℝ 2 u Ω) (hCR : ∀ z ∈ Ω, fderiv ℝ u z I = A z (fderiv ℝ u z 1))
@@ -343,11 +370,12 @@ theorem exists_isTheta_pow_fderiv_of_cauchyRiemann (hΩ : IsOpen Ω) (hΩc : IsP
 
 /-! ### J-holomorphic curves in local coordinates -/
 
-/-- **Isolated critical points of J-holomorphic curves.** Let `u` be of class `C¹` on a connected
-open set `Ω` and solve the Cauchy–Riemann equation `∂ₜu = J(u) ∂ₛu` there, for a field `J` of
-endomorphisms of a finite-dimensional real normed space which is `C¹` near the image of `u` and
-satisfies `J(u)² = -1` along it. If `u` is not constant on `Ω`, its critical points form a
-discrete subset of `Ω`. -/
+/-- *Isolated critical points of J-holomorphic curves.* Let {lean}`u` be of class $`C^1` on a
+connected open set {lean}`Ω` and solve the Cauchy–Riemann equation
+$`\partial_t u = J(u) \partial_s u` there, for a field {lean}`J` of endomorphisms of a
+finite-dimensional real normed space which is $`C^1` near the image of {lean}`u` and satisfies
+$`J(u)^2 = -1` along it. If {lean}`u` is not constant on {lean}`Ω`, its critical points form a
+discrete subset of {lean}`Ω`. -/
 theorem setOf_fderiv_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_comp {J : E → E →L[ℝ] E}
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hJ : ∀ z ∈ Ω, ContDiffAt ℝ 1 J (u z))
     (hJJ : ∀ z ∈ Ω, J (u z) ∘L J (u z) = -ContinuousLinearMap.id ℝ E) (hu : ContDiffOn ℝ 1 u Ω)
@@ -356,11 +384,12 @@ theorem setOf_fderiv_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_comp {J : E �
   setOf_fderiv_ne_zero_mem_codiscreteWithin_of_cauchyRiemann (A := fun z ↦ J (u z)) hΩ hΩc
     (fun z hz ↦ (hJ z hz).comp_contDiffWithinAt z (hu z hz)) hJJ hu hCR hne
 
-/-- **Finitely many critical points of J-holomorphic curves on compact sets.** Let `u` be of class
-`C¹` on a connected open set `Ω` and solve the Cauchy–Riemann equation `∂ₜu = J(u) ∂ₛu` there,
-for a field `J` of endomorphisms of a finite-dimensional real normed space which is `C¹` near the
-image of `u` and satisfies `J(u)² = -1` along it. If `u` is not constant on `Ω`, each compact
-subset of `Ω` contains finitely many critical points of `u`. -/
+/-- *Finitely many critical points of J-holomorphic curves on compact sets.* Let {lean}`u` be of
+class $`C^1` on a connected open set {lean}`Ω` and solve the Cauchy–Riemann equation
+$`\partial_t u = J(u) \partial_s u` there, for a field {lean}`J` of endomorphisms of a
+finite-dimensional real normed space which is $`C^1` near the image of {lean}`u` and satisfies
+$`J(u)^2 = -1` along it. If {lean}`u` is not constant on {lean}`Ω`, each compact subset of {lean}`Ω`
+contains finitely many critical points of {lean}`u`. -/
 theorem finite_inter_setOf_fderiv_eq_zero_of_cauchyRiemann_comp {J : E → E →L[ℝ] E}
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hJ : ∀ z ∈ Ω, ContDiffAt ℝ 1 J (u z))
     (hJJ : ∀ z ∈ Ω, J (u z) ∘L J (u z) = -ContinuousLinearMap.id ℝ E) (hu : ContDiffOn ℝ 1 u Ω)
@@ -372,13 +401,14 @@ theorem finite_inter_setOf_fderiv_eq_zero_of_cauchyRiemann_comp {J : E → E →
 
 /-! ### Fibres through critical points -/
 
-/-- **Finitely many points over the critical values of a J-holomorphic curve.** Let `u` be of
-class `C¹` on a connected open set `Ω` and solve the Cauchy–Riemann equation `∂ₜu = J(u) ∂ₛu`
-there, for a field `J` of endomorphisms of a finite-dimensional real normed space which is `C¹`
-near the image of `u` and satisfies `J(u)² = -1` along it. If `u` is not constant on `Ω`, then for
-compact subsets `K` and `K'` of `Ω`, only finitely many points of `K` are mapped by `u` to the
-image of a critical point of `u` lying in `K'`. For `K = K'` this is the finiteness of
-`u⁻¹(u(Crit u))` on a compact domain. -/
+/-- *Finitely many points over the critical values of a J-holomorphic curve.* Let {lean}`u` be of
+class $`C^1` on a connected open set {lean}`Ω` and solve the Cauchy–Riemann equation
+$`\partial_t u = J(u) \partial_s u` there, for a field {lean}`J` of endomorphisms of a
+finite-dimensional real normed space which is $`C^1` near the image of {lean}`u` and satisfies
+$`J(u)^2 = -1` along it. If {lean}`u` is not constant on {lean}`Ω`, then for compact subsets
+{lean}`K` and {lean}`K'` of {lean}`Ω`, only finitely many points of {lean}`K` are mapped by
+{lean}`u` to the image of a critical point of {lean}`u` lying in {lean}`K'`. For $`K = K'` this is
+the finiteness of $`u^{-1}(u(\operatorname{Crit}(u)))` on a compact domain. -/
 theorem finite_inter_preimage_image_inter_setOf_fderiv_eq_zero_of_cauchyRiemann_comp
     {J : E → E →L[ℝ] E} (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
     (hJ : ∀ z ∈ Ω, ContDiffAt ℝ 1 J (u z))
@@ -407,9 +437,10 @@ theorem finite_inter_preimage_image_inter_setOf_fderiv_eq_zero_of_cauchyRiemann_
 /-! ### Critical points up to a totally real boundary -/
 
 omit [FiniteDimensional ℝ E] in
-/-- A map of class `C¹` up to the real axis on `Ω ∩ {0 ≤ im}`, solving `∂ₜu = A ∂ₛu` off the axis,
-whose derivative `∂ₛu` within the closed upper half-plane vanishes on a preconnected
-`Ω ∩ {0 ≤ im}`, is constant there. -/
+/-- A map of class $`C^1` up to the real axis on $`\Omega \cap \{0 \le \operatorname{im}\}`, solving
+$`\partial_t u = A \partial_s u` off the axis, whose derivative $`\partial_s u` within the closed
+upper half-plane vanishes on a preconnected $`\Omega \cap \{0 \le \operatorname{im}\}`, is constant
+there. -/
 private theorem eqOn_const_of_cauchyRiemann_of_eqOn_zero_inter_im_nonneg (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im})) (hu : ContDiffOn ℝ 1 u (Ω ∩ {z | 0 ≤ z.im}))
     (hCR : ∀ z ∈ Ω, 0 < z.im → fderiv ℝ u z I = A z (fderiv ℝ u z 1))
@@ -437,9 +468,11 @@ private theorem eqOn_const_of_cauchyRiemann_of_eqOn_zero_inter_im_nonneg (hΩ : 
     (hu.differentiableOn one_ne_zero) hzero hz hz₀
 
 omit [FiniteDimensional ℝ E] in
-/-- Off the real axis, the derivative `ξ = ∂ₛu` within the closed upper half-plane of a `C²`
-solution of `∂ₜu = A ∂ₛu` solves `∂ₛξ + A ∂ₜξ - A (∂ₛA) ξ = 0` classically at each point of
-`Ω ∩ {0 < im}`, by the computation `TauCeti.cauchyRiemann_fderiv_one`. -/
+/-- Off the real axis, the derivative $`\xi = \partial_s u` within the closed upper half-plane of a
+$`C^2` solution of $`\partial_t u = A \partial_s u` solves
+$`\partial_s \xi + A \partial_t \xi - A (\partial_s A) \xi = 0` classically at each point of
+$`\Omega \cap \{0 < \operatorname{im}\}`, by the computation
+{name}`TauCeti.cauchyRiemann_fderiv_one`. -/
 private theorem fderiv_fderivWithin_one_inter_im_pos (hΩ : IsOpen Ω)
     (hA : ContDiffOn ℝ 1 A (Ω ∩ {z | 0 ≤ z.im}))
     (hAA : ∀ z ∈ Ω ∩ {z | 0 ≤ z.im}, A z ∘L A z = -ContinuousLinearMap.id ℝ E)
@@ -465,12 +498,13 @@ private theorem fderiv_fderivWithin_one_inter_im_pos (hΩ : IsOpen Ω)
   rw [hξz.fderiv_eq, hDIA hz.2, hDIu hz.2, ← sub_eq_zero, sub_neg_eq_add]
   exact h
 
-/-- **The linearized equation up to the boundary.** For `u` of class `C²` up to the real axis
-solving `∂ₜu = A ∂ₛu` off the axis, with boundary values fixed by `R`, the derivative
-`ξ = ∂ₛu` within the closed upper half-plane satisfies the hypotheses of the boundary similarity
-principle at the exponent `3`: `A ∈ W^{1,3}_loc` up to the axis, the coefficient `-A ∘ ∂ₛA` is
-locally `L³` up to the axis, `ξ` is a weak solution of `∂ₛξ + A ∂ₜξ - A (∂ₛA) ξ = 0` on
-`Ω ∩ {0 ≤ im}`, and `R ξ(s) = ξ(s)` on the axis. -/
+/-- *The linearized equation up to the boundary.* For {lean}`u` of class $`C^2` up to the real axis
+solving $`\partial_t u = A \partial_s u` off the axis, with boundary values fixed by {lean}`R`, the
+derivative $`\xi = \partial_s u` within the closed upper half-plane satisfies the hypotheses of the
+boundary similarity principle at the exponent $`3`: $`A \in W^{1,3}_{\mathrm{loc}}` up to the axis,
+the coefficient $`-A \circ \partial_s A` is locally $`L^3` up to the axis, $`\xi` is a weak solution
+of $`\partial_s \xi + A \partial_t \xi - A (\partial_s A) \xi = 0` on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, and $`R \xi(s) = \xi(s)` on the axis. -/
 private theorem linearized_inter_im_nonneg {R : E ≃L[ℝ] E} (hΩ : IsOpen Ω)
     (hA : ContDiffOn ℝ 1 A (Ω ∩ {z | 0 ≤ z.im}))
     (hAA : ∀ z ∈ Ω ∩ {z | 0 ≤ z.im}, A z ∘L A z = -ContinuousLinearMap.id ℝ E)
@@ -515,11 +549,12 @@ private theorem linearized_inter_im_nonneg {R : E ≃L[ℝ] E} (hΩ : IsOpen Ω)
     rw [← hDSu hx]
     exact hR.unique hd
 
-/-- **Reduction to a conjugation-invariant domain.** Under the hypotheses of the boundary
-critical-point theorems there is a conjugation-invariant open set `Ω'` with the same closed upper
-part `Ω' ∩ {0 ≤ im} = Ω ∩ {0 ≤ im}`, on which `u` still solves `∂ₜu = A ∂ₛu` off the axis, `R`
-still anticommutes with `A` on the axis, and `ξ = ∂ₛu` satisfies the hypotheses of the boundary
-similarity principle given by `linearized_inter_im_nonneg`. -/
+/-- *Reduction to a conjugation-invariant domain.* Under the hypotheses of the boundary
+critical-point theorems there is a conjugation-invariant open set $`\Omega'` with the same closed
+upper part $`\Omega' \cap \{0 \le \operatorname{im}\} = \Omega \cap \{0 \le \operatorname{im}\}`, on
+which {lean}`u` still solves $`\partial_t u = A \partial_s u` off the axis, {lean}`R` still
+anticommutes with {lean}`A` on the axis, and $`\xi = \partial_s u` satisfies the hypotheses of the
+boundary similarity principle given by {name}`linearized_inter_im_nonneg`. -/
 private theorem exists_mapsTo_conj_linearized_inter_im_nonneg {R : E ≃L[ℝ] E} (hΩ : IsOpen Ω)
     (hA : ContDiffOn ℝ 1 A (Ω ∩ {z | 0 ≤ z.im}))
     (hAA : ∀ z ∈ Ω ∩ {z | 0 ≤ z.im}, A z ∘L A z = -ContinuousLinearMap.id ℝ E)
@@ -547,14 +582,17 @@ private theorem exists_mapsTo_conj_linearized_inter_im_nonneg {R : E ≃L[ℝ] E
   exact ⟨Ω', hΩ', hΩs, heq, hCR', fun x hx ↦ hAR x (hsub hx (by simp)),
     linearized_inter_im_nonneg hΩ' hA hAA hu hCR' fun x hx ↦ hbd x (hsub hx (by simp))⟩
 
-/-- **Isolated critical points up to a totally real boundary.** Let `R` be a real-linear
-automorphism of a finite-dimensional real normed space `E`, such as complex conjugation on `ℂⁿ`.
-Let `Ω` be open with `Ω ∩ {0 ≤ im}` preconnected, and `u` a map of class `C²` up to the real
-axis on `Ω ∩ {0 ≤ im}`, solving `∂ₜu = A ∂ₛu` off the axis, for a field `A` of class `C¹` up to
-the axis with `A(z)² = -1`. Assume the totally real boundary condition: `R` fixes the boundary
-values `u(s)` and anticommutes with `A(s)` on `Ω ∩ ℝ`. If `u` is not constant on `Ω ∩ {0 ≤ im}`,
-the points where its derivative within the closed upper half-plane vanishes form a discrete
-subset of `Ω ∩ {0 ≤ im}`, also near the real axis. -/
+/-- *Isolated critical points up to a totally real boundary.* Let {lean}`R` be a real-linear
+automorphism of a finite-dimensional real normed space {lean}`E`, such as complex conjugation on
+$`\mathbb{C}^n`. Let {lean}`Ω` be open with $`\Omega \cap \{0 \le \operatorname{im}\}` preconnected,
+and {lean}`u` a map of class $`C^2` up to the real axis on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, solving $`\partial_t u = A \partial_s u` off the axis,
+for a field {lean}`A` of class $`C^1` up to the axis with $`A(z)^2 = -1`. Assume the totally real
+boundary condition: {lean}`R` fixes the boundary values $`u(s)` and anticommutes with $`A(s)` on
+$`\Omega \cap \mathbb{R}`. If {lean}`u` is not constant on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, the points where its derivative within the closed upper
+half-plane vanishes form a discrete subset of $`\Omega \cap \{0 \le \operatorname{im}\}`, also near
+the real axis. -/
 theorem setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg
     {R : E ≃L[ℝ] E} (hΩ : IsOpen Ω) (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im}))
     (hA : ContDiffOn ℝ 1 A (Ω ∩ {z | 0 ≤ z.im}))
@@ -581,12 +619,13 @@ theorem setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_i
       (Ω := ⟨Ω', hΩ'⟩) (by norm_num) hΩs hΩc hAw hA.continuousOn hAA hAR' hC hξ hξR hξne)
     fun z hz h₀ ↦ hz (by simp [h₀])
 
-/-- **Unique continuation for critical points of infinite order, up to a totally real
-boundary.** Let `Ω`, `u`, `A` and `R` be as in
-`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`. If
-the derivative of `u` within the closed upper half-plane is `O(‖z - z₀‖ⁿ)` within `{0 ≤ im}` for
-every `n`, at a point `z₀ ∈ Ω ∩ {0 ≤ im}` possibly on the real axis, then `u` is constant on
-`Ω ∩ {0 ≤ im}`. -/
+/-- *Unique continuation for critical points of infinite order, up to a totally real boundary.* Let
+{lean}`Ω`, {lean}`u`, {lean}`A` and {lean}`R` be as in
+{name}`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`. If
+the derivative of {lean}`u` within the closed upper half-plane is $`O(\|z - z_0\|^n)` within
+$`\{0 \le \operatorname{im}\}` for every $`n`, at a point
+$`z_0 \in \Omega \cap \{0 \le \operatorname{im}\}` possibly on the real axis, then {lean}`u` is
+constant on $`\Omega \cap \{0 \le \operatorname{im}\}`. -/
 theorem eqOn_const_of_cauchyRiemann_inter_im_nonneg_of_forall_fderivWithin_isBigO
     {R : E ≃L[ℝ] E} (hΩ : IsOpen Ω) (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im}))
     (hA : ContDiffOn ℝ 1 A (Ω ∩ {z | 0 ≤ z.im}))
@@ -606,12 +645,13 @@ theorem eqOn_const_of_cauchyRiemann_inter_im_nonneg_of_forall_fderivWithin_isBig
       (Ω := ⟨Ω', hΩ'⟩) (by norm_num) hΩs hΩc hAw hA.continuousOn hAA hAR' hC hξ hξR hz₀
       fun n ↦ ((ContinuousLinearMap.apply ℝ E (1 : ℂ)).isBigO_comp _ _).trans (h₀ n)) hz₀
 
-/-- **Unique continuation for critical points up to a totally real boundary.** Let `Ω`, `u`,
-`A` and `R` be as in
-`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`. If
-the derivative of `u` within the closed upper half-plane vanishes at the points of `{0 ≤ im}`
-near a point `z₀ ∈ Ω ∩ {0 ≤ im}`, possibly on the real axis, then `u` is constant on
-`Ω ∩ {0 ≤ im}`. -/
+/-- *Unique continuation for critical points up to a totally real boundary.* Let {lean}`Ω`,
+{lean}`u`, {lean}`A` and {lean}`R` be as in
+{name}`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`. If
+the derivative of {lean}`u` within the closed upper half-plane vanishes at the points of
+$`\{0 \le \operatorname{im}\}` near a point $`z_0 \in \Omega \cap \{0 \le \operatorname{im}\}`,
+possibly on the real axis, then {lean}`u` is constant on $`\Omega \cap \{0 \le \operatorname{im}\}`.
+-/
 theorem eqOn_const_of_cauchyRiemann_inter_im_nonneg_of_eventually_fderivWithin_eq_zero
     {R : E ≃L[ℝ] E} (hΩ : IsOpen Ω) (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im}))
     (hA : ContDiffOn ℝ 1 A (Ω ∩ {z | 0 ≤ z.im}))
@@ -625,12 +665,12 @@ theorem eqOn_const_of_cauchyRiemann_inter_im_nonneg_of_eventually_fderivWithin_e
   eqOn_const_of_cauchyRiemann_inter_im_nonneg_of_forall_fderivWithin_isBigO hΩ hΩc hA hAA hAR
     hu hCR hbd hz₀ fun _ ↦ (isBigO_zero _ _).congr' (h₀.mono fun _ h ↦ h.symm) .rfl
 
-/-- **Finitely many critical points on compact sets, up to a totally real boundary.** Let `Ω`,
-`u`, `A` and `R` be as in
-`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`, with
-`u` not constant on `Ω ∩ {0 ≤ im}`. Each compact subset of `Ω ∩ {0 ≤ im}`, which may meet the
-real axis, contains finitely many points where the derivative of `u` within the closed upper
-half-plane vanishes. -/
+/-- *Finitely many critical points on compact sets, up to a totally real boundary.* Let {lean}`Ω`,
+{lean}`u`, {lean}`A` and {lean}`R` be as in
+{name}`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`,
+with {lean}`u` not constant on $`\Omega \cap \{0 \le \operatorname{im}\}`. Each compact subset of
+$`\Omega \cap \{0 \le \operatorname{im}\}`, which may meet the real axis, contains finitely many
+points where the derivative of {lean}`u` within the closed upper half-plane vanishes. -/
 theorem finite_inter_setOf_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg
     {R : E ≃L[ℝ] E} (hΩ : IsOpen Ω) (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im}))
     (hA : ContDiffOn ℝ 1 A (Ω ∩ {z | 0 ≤ z.im}))
@@ -649,14 +689,17 @@ theorem finite_inter_setOf_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg
   ext z
   simp
 
-/-- **Isolated critical points of J-holomorphic curves up to a totally real boundary.** Let `R`
-be a real-linear automorphism of a finite-dimensional real normed space `E`, and `J` a field of
-endomorphisms of `E`. Let `Ω` be open with `Ω ∩ {0 ≤ im}` preconnected, and `u` a map of class
-`C²` up to the real axis on `Ω ∩ {0 ≤ im}`, solving `∂ₜu = J(u) ∂ₛu` off the axis, with `J` of
-class `C¹` near the image of `u` and `J(u)² = -1` along it. Assume that `R` fixes the boundary
-values `u(s)` and anticommutes with `J(u(s))` on `Ω ∩ ℝ`; in coordinates where a totally real
-submanifold is `ℝⁿ ⊆ ℂⁿ` and `J = i` along it, `R` is complex conjugation. If `u` is not constant
-on `Ω ∩ {0 ≤ im}`, its critical points form a discrete subset of `Ω ∩ {0 ≤ im}`. -/
+/-- *Isolated critical points of J-holomorphic curves up to a totally real boundary.* Let {lean}`R`
+be a real-linear automorphism of a finite-dimensional real normed space {lean}`E`, and {lean}`J` a
+field of endomorphisms of {lean}`E`. Let {lean}`Ω` be open with
+$`\Omega \cap \{0 \le \operatorname{im}\}` preconnected, and {lean}`u` a map of class $`C^2` up to
+the real axis on $`\Omega \cap \{0 \le \operatorname{im}\}`, solving
+$`\partial_t u = J(u) \partial_s u` off the axis, with {lean}`J` of class $`C^1` near the image of
+{lean}`u` and $`J(u)^2 = -1` along it. Assume that {lean}`R` fixes the boundary values $`u(s)` and
+anticommutes with $`J(u(s))` on $`\Omega \cap \mathbb{R}`; in coordinates where a totally real
+submanifold is $`\mathbb{R}^n \subseteq \mathbb{C}^n` and $`J = i` along it, {lean}`R` is complex
+conjugation. If {lean}`u` is not constant on $`\Omega \cap \{0 \le \operatorname{im}\}`, its
+critical points form a discrete subset of $`\Omega \cap \{0 \le \operatorname{im}\}`. -/
 theorem setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg_comp
     {R : E ≃L[ℝ] E} {J : E → E →L[ℝ] E} (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im}))
@@ -673,11 +716,12 @@ theorem setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_i
     (fun z hz ↦ (hJ z hz).comp_contDiffWithinAt z ((hu z hz).of_le one_le_two)) hJJ hJR hu hCR
     hbd hne
 
-/-- **Finitely many critical points of J-holomorphic curves on compact sets, up to a totally real
-boundary.** Let `Ω`, `u`, `J` and `R` be as in
-`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg_comp`,
-with `u` not constant on `Ω ∩ {0 ≤ im}`. Each compact subset of `Ω ∩ {0 ≤ im}`, which may meet
-the real axis, contains finitely many critical points of `u`. -/
+/-- *Finitely many critical points of J-holomorphic curves on compact sets, up to a totally real
+boundary.* Let {lean}`Ω`, {lean}`u`, {lean}`J` and {lean}`R` be as in
+{name}`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg_comp`,
+with {lean}`u` not constant on $`\Omega \cap \{0 \le \operatorname{im}\}`. Each compact subset of
+$`\Omega \cap \{0 \le \operatorname{im}\}`, which may meet the real axis, contains finitely many
+critical points of {lean}`u`. -/
 theorem finite_inter_setOf_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg_comp
     {R : E ≃L[ℝ] E} {J : E → E →L[ℝ] E} (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im}))
@@ -697,13 +741,14 @@ theorem finite_inter_setOf_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg
 
 /-! ### Fibres through critical points up to a totally real boundary -/
 
-/-- **Finitely many points over the critical values, up to a totally real boundary.** Let `Ω`,
-`u`, `A` and `R` be as in
-`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`, with
-`u` not constant on `Ω ∩ {0 ≤ im}`. For compact subsets `K` and `K'` of `Ω ∩ {0 ≤ im}`, which
-may meet the real axis, only finitely many points of `K` are mapped by `u` to the image of a
-critical point of `u` lying in `K'`. For `K = K'` this is the finiteness of `u⁻¹(u(Crit u))` on a
-compact domain up to its boundary. -/
+/-- *Finitely many points over the critical values, up to a totally real boundary.* Let {lean}`Ω`,
+{lean}`u`, {lean}`A` and {lean}`R` be as in
+{name}`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`,
+with {lean}`u` not constant on $`\Omega \cap \{0 \le \operatorname{im}\}`. For compact subsets
+{lean}`K` and {lean}`K'` of $`\Omega \cap \{0 \le \operatorname{im}\}`, which may meet the real
+axis, only finitely many points of {lean}`K` are mapped by {lean}`u` to the image of a critical
+point of {lean}`u` lying in {lean}`K'`. For $`K = K'` this is the finiteness of
+$`u^{-1}(u(\operatorname{Crit}(u)))` on a compact domain up to its boundary. -/
 theorem finite_inter_preimage_image_sep_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg
     {R : E ≃L[ℝ] E} (hΩ : IsOpen Ω) (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im}))
     (hA : ContDiffOn ℝ 1 A (Ω ∩ {z | 0 ≤ z.im}))
@@ -732,13 +777,14 @@ theorem finite_inter_preimage_image_sep_fderivWithin_eq_zero_of_cauchyRiemann_in
   rintro z ⟨hzK, c, hc, hcz⟩
   exact mem_biUnion hc ⟨hzK, hcz.symm⟩
 
-/-- **Finitely many points over the critical values of a J-holomorphic curve, up to a totally
-real boundary.** Let `Ω`, `u`, `J` and `R` be as in
-`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg_comp`,
-with `u` not constant on `Ω ∩ {0 ≤ im}`. For compact subsets `K` and `K'` of `Ω ∩ {0 ≤ im}`,
-which may meet the real axis, only finitely many points of `K` are mapped by `u` to the image of
-a critical point of `u` lying in `K'`. For `K = K'` this is the finiteness of `u⁻¹(u(Crit u))` on
-a compact domain up to its boundary. -/
+/-- *Finitely many points over the critical values of a J-holomorphic curve, up to a totally real
+boundary.* Let {lean}`Ω`, {lean}`u`, {lean}`J` and {lean}`R` be as in
+{name}`TauCeti.setOf_fderivWithin_ne_zero_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg_comp`,
+with {lean}`u` not constant on $`\Omega \cap \{0 \le \operatorname{im}\}`. For compact subsets
+{lean}`K` and {lean}`K'` of $`\Omega \cap \{0 \le \operatorname{im}\}`, which may meet the real
+axis, only finitely many points of {lean}`K` are mapped by {lean}`u` to the image of a critical
+point of {lean}`u` lying in {lean}`K'`. For $`K = K'` this is the finiteness of
+$`u^{-1}(u(\operatorname{Crit}(u)))` on a compact domain up to its boundary. -/
 theorem finite_inter_preimage_image_sep_fderivWithin_eq_zero_of_cauchyRiemann_inter_im_nonneg_comp
     {R : E ≃L[ℝ] E} {J : E → E →L[ℝ] E} (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im}))

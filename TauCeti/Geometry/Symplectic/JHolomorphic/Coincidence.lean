@@ -11,55 +11,63 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.AdaptedChart
 import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
 import TauCeti.Geometry.Symplectic.Complex.Module.Conjugacy
 import TauCeti.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Accumulating coincidences of pseudoholomorphic discs
 
-Let `J` be an almost complex structure of class `C²` on a finite-dimensional real normed space
-`V`, written in coordinates, and let `u₀, u₁ : ℂ → V` be `J`-holomorphic discs,
-`∂ₛu + J(u) ∂ₜu = 0`, with `u₀` immersed at `a₀`. If the images of `u₀` near `a₀` and of `u₁`
-near `b₀` meet at points `u₁ ζ` with `ζ ≠ b₀` accumulating at `b₀`, then near `b₀` the disc `u₁`
-is a reparametrization of `u₀`: `u₁ = u₀ ∘ φ` for a holomorphic `φ` with `φ b₀ = a₀`
-(`TauCeti.exists_analyticAt_eventuallyEq_comp_of_frequently_mem_image`, and
-`TauCeti.exists_analyticAt_eventuallyEq_comp_of_tendsto` for sequences of coincidences
-`u₀ (z k) = u₁ (ζ k)` with `z k → a₀`, `ζ k → b₀` and `ζ k ≠ b₀`). The disc `u₁` may be
-critical at `b₀`, and then so is `φ`: for `u₀ z = (z, 0)` and `u₁ ζ = (ζ², 0)` the factor is
-`φ ζ = ζ²`.
+Let $`J` be an almost complex structure of class $`C^2` on a finite-dimensional real normed space
+$`V`, written in coordinates, and let $`u_0, u_1 : \mathbb{C} \to V` be $`J`-holomorphic discs,
+$`\partial_s u + J(u)\, \partial_t u = 0`, with $`u_0` immersed at $`a_0`. If the images of $`u_0`
+near $`a_0` and of $`u_1` near $`b_0` meet at points $`u_1 \zeta` with $`\zeta \ne b_0` accumulating
+at $`b_0`, then near $`b_0` the disc $`u_1` is a reparametrization of $`u_0`:
+$`u_1 = u_0 \circ \varphi` for a holomorphic $`\varphi` with $`\varphi b_0 = a_0`
+({forward}`TauCeti.exists_analyticAt_eventuallyEq_comp_of_frequently_mem_image`, and
+{forward}`TauCeti.exists_analyticAt_eventuallyEq_comp_of_tendsto` for sequences of coincidences
+$`u_0(z(k)) = u_1(\zeta(k))` with $`z k \to a_0`, $`\zeta k \to b_0` and $`\zeta k \ne b_0`). The
+disc $`u_1` may be critical at $`b_0`, and then so is $`\varphi`: for $`u_0 z = (z, 0)` and
+$`u_1 \zeta = (\zeta^2, 0)` the factor is $`\varphi \zeta = \zeta^2`.
 
-This is McDuff–Salamon's Lemma 2.4.3, the local input for the factorization of a
-pseudoholomorphic curve through a simple one. Their proof is followed here. In the coordinates
-adapted to `u₀` of `TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le`, the disc `u₀`
-is the zero section `a ↦ (a, 0)` of `ℂ × N`, and the structure read in the chart is `i` along it
-and differs from `i` by at most `C ‖w‖` at `(a, w)`. Write `u₁ = (φ, b)` in these coordinates.
+This is McDuff–Salamon's Lemma 2.4.3, the local input for the factorization of a pseudoholomorphic
+curve through a simple one. Their proof is followed here. In the coordinates adapted to $`u_0` of
+{name}`TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le`, the disc $`u_0` is the zero
+section $`a \mapsto (a, 0)` of $`\mathbb{C} \times N`, and the structure read in the chart is $`i`
+along it and differs from $`i` by at most $`C \|w\|` at $`(a, w)`. Write $`u_1 = (\varphi, b)` in
+these coordinates.
 
-* The normal component satisfies `‖∂ₛb + i ∂ₜb‖ ≤ C ‖∂ₜ(φ, b)‖ ‖b‖`
-  (`TauCeti.norm_fderiv_snd_add_I_smul_le_of_contDiffOn`), so by Carleman's similarity principle
-  for this differential inequality (`TauCeti.hasSimilarityFactorizationAt_of_norm_le`) it has a
-  similarity factorization (`TauCeti.hasSimilarityFactorizationAt_snd_of_norm_sub_le`).
-* Hence `b` either vanishes near `b₀` or has no zeros in a punctured neighbourhood of `b₀`. A
-  coincidence `u₁ ζ = u₀ a` with `a` near `a₀` is a zero of `b`, so `b` vanishes near `b₀`.
-* Then `u₁ ζ = u₀ (φ ζ)`, and along the zero section the structure read in the chart is `i`, so
-  the Cauchy–Riemann equation of `u₁` makes `φ` holomorphic.
+* The normal component satisfies
+  $`\|\partial_s b + i\, \partial_t b\| \le C\, \|\partial_t(\varphi, b)\|\, \|b\|`
+  ({name}`TauCeti.norm_fderiv_snd_add_I_smul_le_of_contDiffOn`), so by Carleman's similarity
+  principle for this differential inequality
+  ({name}`TauCeti.hasSimilarityFactorizationAt_of_norm_le`) it has a similarity factorization
+  ({forward}`TauCeti.hasSimilarityFactorizationAt_snd_of_norm_sub_le`).
+* Hence $`b` either vanishes near $`b_0` or has no zeros in a punctured neighbourhood of $`b_0`. A
+  coincidence $`u_1 \zeta = u_0 a` with $`a` near $`a_0` is a zero of $`b`, so $`b` vanishes near
+  $`b_0`.
+* Then $`u_1(\zeta) = u_0(\varphi(\zeta))`, and along the zero section the structure read in the
+  chart is $`i`, so the Cauchy–Riemann equation of $`u_1` makes $`\varphi` holomorphic.
 
 The normal frame of the adapted coordinates is the orthogonal complement, in a complex frame of
-`J(u₀ a₀)`, of the complex tangent line of `u₀` at `a₀`
-(`TauCeti.exists_euclideanSpace_bijective_coprod`). The disc `u₀` is assumed of class `C²`,
-the regularity of the adapted coordinates; for `J` of class `C²` this follows from elliptic
-regularity, which is not used here.
+$`J(u_0 a_0)`, of the complex tangent line of $`u_0` at $`a_0`
+({name}`TauCeti.exists_euclideanSpace_bijective_coprod`). The disc $`u_0` is assumed of class
+$`C^2`, the regularity of the adapted coordinates; for $`J` of class $`C^2` this follows from
+elliptic regularity, which is not used here.
 
 ## Main results
 
-* `TauCeti.hasSimilarityFactorizationAt_snd_of_norm_sub_le`: in coordinates where the structure
-  is `i` to first order along the zero section of `ℂ × N`, the normal component of a disc has a
-  similarity factorization.
-* `TauCeti.exists_analyticAt_eventuallyEq_comp_of_frequently_mem_image`: accumulating
-  coincidences force `u₁ = u₀ ∘ φ` near `b₀` for a holomorphic `φ`.
-* `TauCeti.exists_analyticAt_eventuallyEq_comp_of_tendsto`: the same for convergent sequences of
-  coincidences.
+* {forward}`TauCeti.hasSimilarityFactorizationAt_snd_of_norm_sub_le`: in coordinates where the
+  structure is $`i` to first order along the zero section of $`\mathbb{C} \times N`, the normal
+  component of a disc has a similarity factorization.
+* {forward}`TauCeti.exists_analyticAt_eventuallyEq_comp_of_frequently_mem_image`: accumulating
+  coincidences force $`u_1 = u_0 \circ \varphi` near $`b_0` for a holomorphic $`\varphi`.
+* {forward}`TauCeti.exists_analyticAt_eventuallyEq_comp_of_tendsto`: the same for convergent
+  sequences of coincidences.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 2.4, Lemma 2.4.3.
 -/
 
@@ -76,12 +84,14 @@ section NormalComponent
 
 variable {N : Type*} [NormedAddCommGroup N] [InnerProductSpace ℂ N] [FiniteDimensional ℂ N]
 
-/-- **The normal component of a nearly standard disc has a similarity factorization.** Let
-`ψ : ℂ → ℂ × N` be `C¹` on an open set `Ω₁` and solve `∂ₛψ + A ∂ₜψ = 0` for a field `A` of
-endomorphisms of `ℂ × N` which is multiplication by `i` to first order along the zero section:
-`‖A ζ - i‖ ≤ C ‖(ψ ζ).2‖`. Then the normal component `b = (ψ ·).2` satisfies the differential
-inequality `‖∂ₛb + i ∂ₜb‖ ≤ C ‖∂ₜψ‖ ‖b‖`, and so has a similarity factorization at every point
-of `Ω₁`. -/
+/-- *The normal component of a nearly standard disc has a similarity factorization.* Let
+$`\psi : \mathbb{C} \to \mathbb{C} \times N` be $`C^1` on an open set {lean}`Ω₁` and solve
+$`\partial_s \psi + A\, \partial_t \psi = 0` for a field {lean}`A` of endomorphisms of
+$`\mathbb{C} \times N` which is multiplication by $`i` to first order along the zero section:
+$`\|A(\zeta) - i\| \le C\, \|\operatorname{pr}_2(\psi(\zeta))\|`. Then the normal component $`b` =
+{lean}`fun ζ ↦ (ψ ζ).2` satisfies the differential inequality
+$`\|\partial_s b + i\, \partial_t b\| \le C\, \|\partial_t \psi\|\, \|b\|`, and so has a similarity
+factorization at every point of {lean}`Ω₁`. -/
 theorem hasSimilarityFactorizationAt_snd_of_norm_sub_le {ψ : ℂ → ℂ × N}
     {A : ℂ → ℂ × N →L[ℝ] ℂ × N} {Ω₁ : Set ℂ} {C : ℝ} (hΩ₁ : IsOpen Ω₁)
     (hψ : ContDiffOn ℝ 1 ψ Ω₁)
@@ -91,9 +101,9 @@ theorem hasSimilarityFactorizationAt_snd_of_norm_sub_le {ψ : ℂ → ℂ × N}
   obtain ⟨hM, hle⟩ := norm_fderiv_snd_add_I_smul_le_of_contDiffOn hΩ₁ hψ hCR hA
   exact hasSimilarityFactorizationAt_of_norm_le hΩ₁ hψ.snd hM hle hζ₀
 
-/-- **Accumulating coincidences in a prescribed normal frame.** The form of
-`TauCeti.exists_analyticAt_eventuallyEq_comp_of_frequently_mem_image` in which the normal frame
-`W` of the adapted coordinates is given. -/
+/-- *Accumulating coincidences in a prescribed normal frame.* The form of
+{forward}`TauCeti.exists_analyticAt_eventuallyEq_comp_of_frequently_mem_image` in which the normal
+frame {lean}`W` of the adapted coordinates is given. -/
 private theorem exists_analyticAt_eventuallyEq_comp_of_frame [CompleteSpace V] [CompleteSpace N]
     {W : N →L[ℝ] V}
     (hU : IsOpen U) (hΩ : IsOpen Ω) (ha₀ : a₀ ∈ U) (hu₀ : ContDiffOn ℝ 2 u₀ U)
@@ -159,13 +169,14 @@ private theorem exists_analyticAt_eventuallyEq_comp_of_frame [CompleteSpace V] [
 
 end NormalComponent
 
-/-- **Accumulating coincidences factor a pseudoholomorphic disc** (McDuff–Salamon, Lemma 2.4.3).
-Let `J` be of class `C²` on an open set `Ω` of a finite-dimensional real normed space `V`, and let
-`u₀` be a `J`-holomorphic disc of class `C²` on an open `U ∋ a₀` with values in `Ω`, where
-`J(u₀ a)² = -1`, and with `du₀(a₀) ≠ 0`. Let `u₁` be a `J`-holomorphic disc of class `C¹` on an
-open `U₁ ∋ b₀`. Suppose that for every neighbourhood `S` of `a₀` the points `ζ ≠ b₀` with
-`u₁ ζ ∈ u₀ (S)` accumulate at `b₀`. Then there is a function `φ`, holomorphic at `b₀`, with
-`φ b₀ = a₀` and `u₁ = u₀ ∘ φ` near `b₀`. -/
+/-- *Accumulating coincidences factor a pseudoholomorphic disc* (McDuff–Salamon, Lemma 2.4.3). Let
+{lean}`J` be of class $`C^2` on an open set {lean}`Ω` of a finite-dimensional real normed space
+{lean}`V`, and let {lean}`u₀` be a {lean}`J`-holomorphic disc of class $`C^2` on an open
+$`U \ni a_0` with values in {lean}`Ω`, where $`J(u_0 a)^2 = -1`, and with $`du_0(a_0) \ne 0`. Let
+{lean}`u₁` be a {lean}`J`-holomorphic disc of class $`C^1` on an open $`U_1 \ni b_0`. Suppose that
+for every neighbourhood $`S` of {lean}`a₀` the points $`\zeta \ne b_0` with $`u_1 \zeta \in u_0 (S)`
+accumulate at {lean}`b₀`. Then there is a function $`\varphi`, holomorphic at {lean}`b₀`, with
+$`\varphi b_0 = a_0` and $`u_1 = u_0 \circ \varphi` near {lean}`b₀`. -/
 theorem exists_analyticAt_eventuallyEq_comp_of_frequently_mem_image [FiniteDimensional ℝ V]
     (hU : IsOpen U) (hΩ : IsOpen Ω) (ha₀ : a₀ ∈ U) (hu₀ : ContDiffOn ℝ 2 u₀ U)
     (hJ : ContDiffOn ℝ 2 J Ω) (hu₀Ω : MapsTo u₀ U Ω)
@@ -186,11 +197,12 @@ theorem exists_analyticAt_eventuallyEq_comp_of_frequently_mem_image [FiniteDimen
   exact exists_analyticAt_eventuallyEq_comp_of_frame hU hΩ ha₀ hu₀ hJ hu₀Ω hsq hCR₀ hW hbij hU₁
     hb₀ hu₁ hCR₁ hub hacc
 
-/-- **Accumulating coincidences factor a pseudoholomorphic disc**, for sequences
-(McDuff–Salamon, Lemma 2.4.3). Under the hypotheses on `J`, `u₀` and `u₁` of
-`TauCeti.exists_analyticAt_eventuallyEq_comp_of_frequently_mem_image`, if
-`u₀ (z k) = u₁ (ζ k)` with `z k → a₀`, `ζ k → b₀` and `ζ k ≠ b₀`, then `u₁ = u₀ ∘ φ` near `b₀`
-for a function `φ` holomorphic at `b₀` with `φ b₀ = a₀`. -/
+/-- *Accumulating coincidences factor a pseudoholomorphic disc*, for sequences (McDuff–Salamon,
+Lemma 2.4.3). Under the hypotheses on {lean}`J`, {lean}`u₀` and {lean}`u₁` of
+{name}`TauCeti.exists_analyticAt_eventuallyEq_comp_of_frequently_mem_image`, if
+$`u_0(z(k)) = u_1(\zeta(k))` with $`z k \to a_0`, $`\zeta k \to b_0` and $`\zeta k \ne b_0`, then
+$`u_1 = u_0 \circ \varphi` near {lean}`b₀` for a function $`\varphi` holomorphic at {lean}`b₀` with
+$`\varphi b_0 = a_0`. -/
 theorem exists_analyticAt_eventuallyEq_comp_of_tendsto [FiniteDimensional ℝ V]
     (hU : IsOpen U) (hΩ : IsOpen Ω) (ha₀ : a₀ ∈ U) (hu₀ : ContDiffOn ℝ 2 u₀ U)
     (hJ : ContDiffOn ℝ 2 J Ω) (hu₀Ω : MapsTo u₀ U Ω)

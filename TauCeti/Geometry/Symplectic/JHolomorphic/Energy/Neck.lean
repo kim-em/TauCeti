@@ -13,90 +13,97 @@ import TauCeti.Analysis.RCLike.OperatorNorm
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.MeasureTheory.Integral.Disc
 import TauCeti.Topology.MetricSpace.Annulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy along long annuli: exponential decay and no loss in the necks
 
-In Gromov compactness, a bubble is attached to the rest of the limit through a *neck*: a long
-annulus `a ≤ |z - z₀| ≤ b`, conformally the cylinder `[log a, log b] × S¹` of length
-`log (b / a)`, which carries little energy. This file proves that the energy of a solution of
-`∂ₜu = J(u) ∂ₛu` decays exponentially towards the middle of such a cylinder, that its
-derivative decays there pointwise, and that the middle of the cylinder has small image. It then
+In Gromov compactness, a bubble is attached to the rest of the limit through a _neck_: a long
+annulus $`a \le |z - z_0| \le b`, conformally the cylinder $`[\log a, \log b] \times S^1` of length
+$`\log (b / a)`, which carries little energy. This file proves that the energy of a solution of
+$`\partial_t u = J(u) \partial_s u` decays exponentially towards the middle of such a cylinder, that
+its derivative decays there pointwise, and that the middle of the cylinder has small image. It then
 shows that the energy of a neck is controlled by the energy near its two boundary circles, so that
 no energy is lost in the necks of a sequence and the middles of the necks shrink to points.
 
-Let a constant symplectic form `ω` with compatible inner product tame `J` along `u` with constant
-`c > 0`, and let `‖J(u)‖ ≤ M`. Write `E(r₁, r₂)` for the real-direction energy `∫ ‖∂ₛu‖²` over the
-annulus `r₁ ≤ |z - z₀| ≤ r₂`, and `κ = 2c / (1 + M)²`.
+Let a constant symplectic form $`\omega` with compatible inner product tame $`J` along $`u` with
+constant $`c > 0`, and let $`\|J(u)\| \le M`. Write $`E(r_1, r_2)` for the real-direction energy
+$`\int \|\partial_s u\|^2` over the annulus $`r_1 \le |z - z_0| \le r_2`, and
+$`\kappa = 2c / (1 + M)^2`.
 
-* **Boundary control.** `2c E(a, b)` is at most `(1 + M)²` times the sum of the boundary densities
-  `r² ∫ ‖∂ₛu(z₀ + r e^{iθ})‖² dθ` of the two circles `r = a` and `r = b`
-  (`TauCeti.SymplecticForm.two_mul_mul_integral_norm_fderiv_one_sq_annulus_le`). This combines
-  the isoperimetric bound of the annulus by its boundary-loop energies
-  (`TauCeti.SymplecticForm.integral_norm_fderiv_one_sq_annulus_le`) with the angular bound
-  `TauCeti.integral_norm_deriv_comp_circleMap_sq_le`.
-* **Exponential decay.** Shrinking the annulus symmetrically in the cylinder coordinate, the
-  function `f(T) = E(a e^T, b e^{-T})` has derivative `-(ρ₁² g(ρ₁) + ρ₂² g(ρ₂))` at the radii
-  `ρ₁ = a e^T`, `ρ₂ = b e^{-T}`, where `g` is the circle integral of the energy density. Boundary
-  control therefore reads `κ f ≤ -f'`, so `e^{κT} f(T)` is antitone and
-  `E(a e^T, b e^{-T}) ≤ e^{-κT} E(a, b)`
-  (`TauCeti.SymplecticForm.integral_norm_fderiv_one_sq_annulus_le_exp_mul`). For a general
-  subannulus, `E(r₁, r₂) ≤ max (a / r₁) (r₂ / b) ^ κ E(a, b)`
-  (`TauCeti.SymplecticForm.integral_norm_fderiv_one_sq_annulus_le_rpow_mul`). Neither statement
-  assumes small energy or compact image.
-* **The mean-value inequality on a collar.** If `J` is `C²` near a compact set `K`, there is a
-  threshold `δ > 0` such that a solution on the collar `r / 2 ≤ |w - z₀| ≤ 3r / 2` of a circle
-  `|z - z₀| = r`, with image in `K` and energy `E < δ` there, satisfies
-  `π r² ‖∂ₛu(z)‖² ≤ 32 E` on the circle
-  (`TauCeti.SymplecticForm.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_collar`): apply
-  the mean-value inequality on the disc of radius `r / 2` about `z`. Integrating over the circle,
-  its boundary density is at most `64 E`
-  (`TauCeti.SymplecticForm.exists_pos_forall_mul_mul_integral_norm_fderiv_one_sq_circleMap_le`).
-* **Pointwise decay.** If moreover `J` is `C²` near a compact set `K` containing the image, then
-  there is a threshold `δ > 0` such that every such solution with `E(a, b) < δ` satisfies
-  `π |z - z₀|² ‖∂ₛu(z)‖² ≤ 32 max (2a / |z - z₀|) (3 |z - z₀| / (2b)) ^ κ E(a, b)` for
-  `2a ≤ |z - z₀|` and `3 |z - z₀| ≤ 2b`
-  (`TauCeti.SymplecticForm.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_annulus`):
-  apply the mean-value inequality on the disc of radius `|z - z₀| / 2` about `z`, which lies in
-  the annulus `|z - z₀| / 2 ≤ |w - z₀| ≤ 3 |z - z₀| / 2`, and the exponential decay to that
-  annulus.
-  In the cylinder coordinate this is exponential decay of `|du|` towards the middle of the neck.
-* **Small image.** Integrating this bound along an arc and a ray, the image of the middle annulus
-  `r₁ ≤ |w - z₀| ≤ r₂`, for `2a ≤ r₁` and `3 r₂ ≤ 2b`, has diameter at most
-  `(1 + M) (2π + 1 / γ) √(32 E(a, b) / π) ((2a / r₁) ^ γ + (3 r₂ / (2b)) ^ γ)` with `γ = κ / 2`
-  (`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_annulus`). So the middle of a neck of small
-  energy is mapped into a small ball; this is the step used to show that the two ends of a neck
-  converge to the same node point.
-* **Small image of the whole neck.** If moreover `|z - z₀| ‖du(z)‖ ≤ η` on the neck, which
-  controls its two collars of bounded modulus, the whole annulus `a ≤ |w - z₀| ≤ b` has image of
-  diameter at most `6 (π + 1) η + 2 (1 + M) (2π + (1 + M)² / c) √(32 E / π)`
-  (`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_annulus_of_norm_sub_mul_norm_fderiv_le`).
+* *Boundary control.* $`2c E(a, b)` is at most $`(1 + M)^2` times the sum of the boundary densities
+  $`r^2 \int \|\partial_s u(z_0 + r e^{i\theta})\|^2 \, d\theta` of the two circles $`r = a` and
+  $`r = b` ({name}`TauCeti.SymplecticForm.two_mul_mul_integral_norm_fderiv_one_sq_annulus_le`). This
+  combines the isoperimetric bound of the annulus by its boundary-loop energies
+  ({name}`TauCeti.SymplecticForm.integral_norm_fderiv_one_sq_annulus_le`) with the angular bound
+  {name}`TauCeti.integral_norm_deriv_comp_circleMap_sq_le`.
+* *Exponential decay.* Shrinking the annulus symmetrically in the cylinder coordinate, the function
+  $`f(T) = E(a e^T, b e^{-T})` has derivative $`-(\rho_1^2 g(\rho_1) + \rho_2^2 g(\rho_2))` at the
+  radii $`\rho_1 = a e^T`, $`\rho_2 = b e^{-T}`, where $`g` is the circle integral of the energy
+  density. Boundary control therefore reads $`\kappa f \le -f'`, so $`e^{\kappa T} f(T)` is antitone
+  and $`E(a e^T, b e^{-T}) \le e^{-\kappa T} E(a, b)`
+  ({forward}`TauCeti.SymplecticForm.integral_norm_fderiv_one_sq_annulus_le_exp_mul`). For a general
+  subannulus, $`E(r_1, r_2) \le \max (a / r_1) (r_2 / b)^{\kappa} E(a, b)`
+  ({forward}`TauCeti.SymplecticForm.integral_norm_fderiv_one_sq_annulus_le_rpow_mul`). Neither
+  statement assumes small energy or compact image.
+* *The mean-value inequality on a collar.* If $`J` is $`C^2` near a compact set $`K`, there is a
+  threshold $`\delta > 0` such that a solution on the collar $`r / 2 \le |w - z_0| \le 3r / 2` of a
+  circle $`|z - z_0| = r`, with image in $`K` and energy $`E < \delta` there, satisfies
+  $`\pi r^2 \|\partial_s u(z)\|^2 \le 32 E` on the circle
+  ({forward}`TauCeti.SymplecticForm.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_collar`):
+  apply the mean-value inequality on the disc of radius $`r / 2` about $`z`. Integrating over the
+  circle, its boundary density is at most $`64 E`
+  ({forward}`TauCeti.SymplecticForm.exists_pos_forall_mul_mul_integral_norm_fderiv_one_sq_circleMap_le`).
+* *Pointwise decay.* If moreover $`J` is $`C^2` near a compact set $`K` containing the image, then
+  there is a threshold $`\delta > 0` such that every such solution with $`E(a, b) < \delta`
+  satisfies
+  $`\pi |z - z_0|^2 \|\partial_s u(z)\|^2 \le 32 \max(2a / |z - z_0|, 3 |z - z_0| / (2b))^{\kappa} E(a, b)`
+  for $`2a \le |z - z_0|` and $`3 |z - z_0| \le 2b`
+  ({forward}`TauCeti.SymplecticForm.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_annulus`):
+  apply the mean-value inequality on the disc of radius $`|z - z_0| / 2` about $`z`, which lies in
+  the annulus $`|z - z_0| / 2 \le |w - z_0| \le 3 |z - z_0| / 2`, and the exponential decay to that
+  annulus. In the cylinder coordinate this is exponential decay of $`|du|` towards the middle of the
+  neck.
+* *Small image.* Integrating this bound along an arc and a ray, the image of the middle annulus
+  $`r_1 \le |w - z_0| \le r_2`, for $`2a \le r_1` and $`3 r_2 \le 2b`, has diameter at most
+  $`(1 + M) (2\pi + 1 / \gamma) \sqrt{32 E(a, b) / \pi} ((2a / r_1)^{\gamma} + (3 r_2 / (2b))^{\gamma})`
+  with $`\gamma = \kappa / 2`
+  ({forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_annulus`). So the middle of a neck
+  of small energy is mapped into a small ball; this is the step used to show that the two ends of a
+  neck converge to the same node point.
+* *Small image of the whole neck.* If moreover $`|z - z_0| \|du(z)\| \le \eta` on the neck, which
+  controls its two collars of bounded modulus, the whole annulus $`a \le |w - z_0| \le b` has image
+  of diameter at most $`6 (\pi + 1) \eta + 2 (1 + M) (2\pi + (1 + M)^2 / c) \sqrt{32 E / \pi}`
+  ({forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_annulus_of_norm_sub_mul_norm_fderiv_le`).
   This keeps a finite-energy curve on a punctured disc in a single chart of a manifold.
-* **Collar control of a neck.** Boundary control together with the bound on boundary densities
-  gives a threshold `δ > 0`, depending only on `J` and `K`, such that if the collars
-  `a / 2 ≤ |z - z₀| ≤ 3a / 2` and `b / 2 ≤ |z - z₀| ≤ 3b / 2` of the two boundary circles have
-  image in `K` and energies `E_a, E_b < δ`, then `c E(a, b) ≤ 32 (1 + M)² (E_a + E_b)`
-  (`TauCeti.SymplecticForm.exists_pos_forall_mul_integral_norm_fderiv_one_sq_annulus_le`), for a
-  neck of any length and with no smallness assumption on its own energy.
-* **No energy is lost in the necks.** Consequently, along a sequence (or any filter) of solutions
-  with common constants `c > 0` and `M`, if the energies of the collars of both boundary circles
-  tend to `0`, so do the energies of the necks
-  (`TauCeti.SymplecticForm.tendsto_integral_norm_fderiv_one_sq_annulus_of_tendsto`), and, if
-  moreover the necks themselves have image in `K` and `0 < a`, the middles
-  `2a ≤ |w - z₀| ≤ 2b / 3` of the necks are mapped into sets of diameter tending to `0`
-  (`TauCeti.SymplecticForm.eventually_forall_norm_sub_lt_annulus_of_tendsto`). In the bubbling
-  analysis of Gromov compactness these are applied along a diagonal sequence whose collars shrink
-  to the bubbling point of the limit map and to the node of the rescaled bubble; there they say
-  that no energy remains in the necks between the two, and that the middles of the necks shrink to
-  points.
+* *Collar control of a neck.* Boundary control together with the bound on boundary densities gives a
+  threshold $`\delta > 0`, depending only on $`J` and $`K`, such that if the collars
+  $`a / 2 \le |z - z_0| \le 3a / 2` and $`b / 2 \le |z - z_0| \le 3b / 2` of the two boundary
+  circles have image in $`K` and energies $`E_a, E_b < \delta`, then
+  $`c E(a, b) \le 32 (1 + M)^2 (E_a + E_b)`
+  ({forward}`TauCeti.SymplecticForm.exists_pos_forall_mul_integral_norm_fderiv_one_sq_annulus_le`),
+  for a neck of any length and with no smallness assumption on its own energy.
+* *No energy is lost in the necks.* Consequently, along a sequence (or any filter) of solutions with
+  common constants $`c > 0` and $`M`, if the energies of the collars of both boundary circles tend
+  to $`0`, so do the energies of the necks
+  ({forward}`TauCeti.SymplecticForm.tendsto_integral_norm_fderiv_one_sq_annulus_of_tendsto`), and,
+  if moreover the necks themselves have image in $`K` and $`0 < a`, the middles
+  $`2a \le |w - z_0| \le 2b / 3` of the necks are mapped into sets of diameter tending to $`0`
+  ({forward}`TauCeti.SymplecticForm.eventually_forall_norm_sub_lt_annulus_of_tendsto`). In the
+  bubbling analysis of Gromov compactness these are applied along a diagonal sequence whose collars
+  shrink to the bubbling point of the limit map and to the node of the rescaled bubble; there they
+  say that no energy remains in the necks between the two, and that the middles of the necks shrink
+  to points.
 
 The energy decay is the isoperimetric argument of McDuff and Salamon for long cylinders of small
 energy, and the statements are those of Ivashkovich and Shevchishin's long-cylinder lemma.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Sections 4.4 and 4.7 (the isoperimetric inequality, and
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Sections 4.4 and 4.7 (the isoperimetric inequality, and
   long cylinders of small energy in the proof that bubbles connect).
 * S. Ivashkovich and V. Shevchishin, *Gromov compactness theorem for J-complex curves with
   boundary*, arXiv:math/9903047, Lemma 3.7 (long cylinders of small energy).
@@ -114,7 +121,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {u : ℂ → V} {J : V → V →L[ℝ] V} {z₀ : ℂ} {a b c M : ℝ}
 
 omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- For `0 ≤ t ≤ T` with `a e^T ≤ b e^{-T}`, the radii `a e^t ≤ b e^{-t}` lie in `[a, b]`. -/
+/-- For $`0 \le t \le T` with $`a e^T \le b e^{-T}`, the radii $`a e^t \le b e^{-t}` lie in
+$`[a, b]`. -/
 private theorem radii_mem {T t : ℝ} (ha : 0 < a) (hTab : a * Real.exp T ≤ b * Real.exp (-T))
     (ht : t ∈ Icc 0 T) :
     a ≤ a * Real.exp t ∧ a * Real.exp t ≤ b * Real.exp (-t) ∧ b * Real.exp (-t) ≤ b := by
@@ -127,10 +135,10 @@ private theorem radii_mem {T t : ℝ} (ha : 0 < a) (hTab : a * Real.exp T ≤ b 
     _ ≤ b * Real.exp (-t) := by gcongr; exact ht.2
 
 omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- The Grönwall step of the exponential decay. Let `P` be continuous on `[a, b]` with derivative
-`G` on `(a, b)`, `0 < a`, and write `f(t) = P (b e^{-t}) - P (a e^t)`, whose derivative is
-`-(b e^{-t} G(b e^{-t}) + a e^t G(a e^t))`. If `κ f ≤ -f'` on `(0, T)`, then
-`e^{κ T} f(T) ≤ f(0)`. -/
+/-- The Grönwall step of the exponential decay. Let {lean}`P` be continuous on $`[a, b]` with
+derivative {lean}`G` on $`(a, b)`, $`0 < a`, and write $`f(t) = P(b e^{-t}) - P(a e^t)`, whose
+derivative is $`-(b e^{-t} G(b e^{-t}) + a e^t G(a e^t))`. If $`\kappa f \le -f'` on $`(0, T)`, then
+$`e^{\kappa T} f(T) \le f(0)`. -/
 private theorem exp_mul_sub_le_sub {P G : ℝ → ℝ} {κ T : ℝ} (ha : 0 < a) (hT : 0 ≤ T)
     (hTab : a * Real.exp T ≤ b * Real.exp (-T)) (hPc : ContinuousOn P (Icc a b))
     (hPd : ∀ x ∈ Ioo a b, HasDerivAt P (G x) x)
@@ -176,10 +184,10 @@ private theorem exp_mul_sub_le_sub {P G : ℝ → ℝ} {κ T : ℝ} (ha : 0 < a)
   simpa [hh_def, hα_def, hβ_def] using hanti ⟨le_rfl, hT⟩ ⟨hT, le_rfl⟩ hT
 
 omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- The integration step of the exponential decay. Let `G` be continuous on `[a, b]`, `0 < a`,
-and write `f(t) = ∫_{a e^t}^{b e^{-t}} G`, whose derivative is
-`-(b e^{-t} G(b e^{-t}) + a e^t G(a e^t))`. If `κ f ≤ -f'` on `(0, T)`, then
-`e^{κ T} f(T) ≤ f(0)`. -/
+/-- The integration step of the exponential decay. Let {lean}`G` be continuous on $`[a, b]`,
+$`0 < a`, and write $`f(t) = \int_{a e^t}^{b e^{-t}} G`, whose derivative is
+$`-(b e^{-t} G(b e^{-t}) + a e^t G(a e^t))`. If $`\kappa f \le -f'` on $`(0, T)`, then
+$`e^{\kappa T} f(T) \le f(0)`. -/
 private theorem exp_mul_integral_le_integral {G : ℝ → ℝ} {κ T : ℝ} (ha : 0 < a) (hT : 0 ≤ T)
     (hTab : a * Real.exp T ≤ b * Real.exp (-T)) (hG : ContinuousOn G (Icc a b))
     (hle : ∀ t ∈ Ioo 0 T, κ * ∫ r in a * Real.exp t..b * Real.exp (-t), G r ≤
@@ -210,8 +218,8 @@ private theorem exp_mul_integral_le_integral {G : ℝ → ℝ} {κ T : ℝ} (ha 
   rwa [← hf T ⟨hT, le_rfl⟩, intervalIntegral.integral_same, sub_zero] at key
 
 omit [FiniteDimensional ℝ V] in
-/-- The energy density `‖∂ₛu‖²` of a `C¹` map on the annulus `a ≤ |z - z₀| ≤ b` is continuous
-there. -/
+/-- The energy density $`\|\partial_s u\|^2` of a $`C^1` map on the annulus $`a \le |z - z_0| \le b`
+is continuous there. -/
 private theorem continuousOn_norm_fderiv_one_sq_annulus
     (hu : ∀ z ∈ {z : ℂ | a ≤ ‖z - z₀‖ ∧ ‖z - z₀‖ ≤ b}, ContDiffAt ℝ 1 u z) :
     ContinuousOn (fun z ↦ ‖fderiv ℝ u z 1‖ ^ 2) {z : ℂ | a ≤ ‖z - z₀‖ ∧ ‖z - z₀‖ ≤ b} :=
@@ -219,8 +227,8 @@ private theorem continuousOn_norm_fderiv_one_sq_annulus
     continuousAt_const).norm.pow 2).continuousWithinAt
 
 omit [FiniteDimensional ℝ V] in
-/-- The energy density `‖∂ₛu‖²` of a `C¹` map on the annulus `a ≤ |z - z₀| ≤ b` is integrable
-on every subannulus. -/
+/-- The energy density $`\|\partial_s u\|^2` of a $`C^1` map on the annulus $`a \le |z - z_0| \le b`
+is integrable on every subannulus. -/
 private theorem integrableOn_norm_fderiv_one_sq_annulus
     (hu : ∀ z ∈ {z : ℂ | a ≤ ‖z - z₀‖ ∧ ‖z - z₀‖ ≤ b}, ContDiffAt ℝ 1 u z) {r₁ r₂ : ℝ}
     (h₁ : a ≤ r₁) (h₂ : r₂ ≤ b) :
@@ -229,11 +237,11 @@ private theorem integrableOn_norm_fderiv_one_sq_annulus
     (setOf_le_norm_sub_le_subset h₁ h₂)).integrableOn_compact
     (isCompact_setOf_le_norm_sub_le z₀ r₁ r₂)
 
-/-- **Exponential decay of energy along a long annulus.** For a uniformly tamed solution of
-`∂ₜu = J(u) ∂ₛu` on the annulus `a ≤ |z - z₀| ≤ b` with `‖J(u)‖ ≤ M`, the energy of the
-subannulus `a e^T ≤ |z - z₀| ≤ b e^{-T}`, obtained by removing collars of length `T` from both
-ends of the cylinder `[log a, log b] × S¹`, is at most `e^{-κT}` times the energy of the whole
-annulus, where `κ = 2c / (1 + M)²`. -/
+/-- *Exponential decay of energy along a long annulus.* For a uniformly tamed solution of
+$`\partial_t u = J(u) \partial_s u` on the annulus $`a \le |z - z_0| \le b` with $`\|J(u)\| \le M`,
+the energy of the subannulus $`a e^T \le |z - z_0| \le b e^{-T}`, obtained by removing collars of
+length {lean}`T` from both ends of the cylinder $`[\log a, \log b] \times S^1`, is at most
+$`e^{-\kappa T}` times the energy of the whole annulus, where $`\kappa = 2c / (1 + M)^2`. -/
 theorem integral_norm_fderiv_one_sq_annulus_le_exp_mul
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (ha : 0 < a)
     (hu : ∀ z ∈ {z : ℂ | a ≤ ‖z - z₀‖ ∧ ‖z - z₀‖ ≤ b}, ContDiffAt ℝ 2 u z)
@@ -275,10 +283,11 @@ theorem integral_norm_fderiv_one_sq_annulus_le_exp_mul
   rw [← hpolar _ _ hT'.1 hT'.2.1 hT'.2.2, ← hpolar _ _ le_rfl hab le_rfl] at hkey
   rwa [Real.exp_neg (2 * c / (1 + M) ^ 2 * T), inv_mul_eq_div, le_div_iff₀' (Real.exp_pos _)]
 
-/-- **Energy decay towards the middle of an annulus.** For a uniformly tamed solution of
-`∂ₜu = J(u) ∂ₛu` on the annulus `a ≤ |z - z₀| ≤ b` with `‖J(u)‖ ≤ M`, and `a ≤ r₁ ≤ r₂ ≤ b`, the
-energy of the subannulus `r₁ ≤ |z - z₀| ≤ r₂` is at most `max (a / r₁) (r₂ / b) ^ κ` times the
-energy of the whole annulus, where `κ = 2c / (1 + M)²`. -/
+/-- *Energy decay towards the middle of an annulus.* For a uniformly tamed solution of
+$`\partial_t u = J(u) \partial_s u` on the annulus $`a \le |z - z_0| \le b` with $`\|J(u)\| \le M`,
+and $`a \le r_1 \le r_2 \le b`, the energy of the subannulus $`r_1 \le |z - z_0| \le r_2` is at most
+$`\max (a / r_1) (r_2 / b)^{\kappa}` times the energy of the whole annulus, where
+$`\kappa = 2c / (1 + M)^2`. -/
 theorem integral_norm_fderiv_one_sq_annulus_le_rpow_mul
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (ha : 0 < a)
     (hu : ∀ z ∈ {z : ℂ | a ≤ ‖z - z₀‖ ∧ ‖z - z₀‖ ≤ b}, ContDiffAt ℝ 2 u z)
@@ -323,11 +332,12 @@ theorem integral_norm_fderiv_one_sq_annulus_le_rpow_mul
   exact hmono.trans hdecay
 
 omit [FiniteDimensional ℝ V] in
-/-- **The mean-value inequality on a collar.** Let `J` be `C²` on an open set `W` containing a
-compact set `K`, with `J(x)² = -1` on `K`. There is `δ > 0`, depending only on `J` and `K`, with
-the following property. Let `z` lie on the circle `|z - z₀| = r`, and let `u` be a `C³` solution
-of `∂ₜu = J(u) ∂ₛu` on the collar `r / 2 ≤ |w - z₀| ≤ 3r / 2` of that circle, with image in `K`
-and energy `E` less than `δ` there. Then `π r² ‖∂ₛu(z)‖² ≤ 32 E`. -/
+/-- *The mean-value inequality on a collar.* Let {lean}`J` be $`C^2` on an open set {lean}`W`
+containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`. There is $`\delta > 0`,
+depending only on {lean}`J` and {lean}`K`, with the following property. Let $`z` lie on the circle
+$`|z - z_0| = r`, and let $`u` be a $`C^3` solution of $`\partial_t u = J(u) \partial_s u` on the
+collar $`r / 2 \le |w - z_0| \le 3r / 2` of that circle, with image in {lean}`K` and energy $`E`
+less than $`\delta` there. Then $`\pi r^2 \|\partial_s u(z)\|^2 \le 32 E`. -/
 theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_collar {W K : Set V}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) :
@@ -367,14 +377,16 @@ theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_collar {W K : Set 
     _ ≤ _ := by linarith
 
 omit [FiniteDimensional ℝ V] in
-/-- **The boundary density of a circle is controlled by the energy of its collar.** Let `J` be
-`C²` on an open set `W` containing a compact set `K`, with `J(x)² = -1` on `K`. There is `δ > 0`,
-depending only on `J` and `K`, with the following property. Let `0 ≤ r`, and let `u` be a `C³`
-solution of `∂ₜu = J(u) ∂ₛu` on the collar `r / 2 ≤ |w - z₀| ≤ 3r / 2` of the circle
-`|z - z₀| = r`, with image in `K` and energy `E` less than `δ` there. Then the boundary density
-`r (r ∫ ‖∂ₛu(z₀ + r e^{iθ})‖² dθ)` of the circle, the quantity that controls the energy of an
-annulus in `TauCeti.SymplecticForm.two_mul_mul_integral_norm_fderiv_one_sq_annulus_le`, is at most
-`64 E`. -/
+/-- *The boundary density of a circle is controlled by the energy of its collar.* Let {lean}`J` be
+$`C^2` on an open set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on
+{lean}`K`. There is $`\delta > 0`, depending only on {lean}`J` and {lean}`K`, with the following
+property. Let $`0 \le r`, and let $`u` be a $`C^3` solution of $`\partial_t u = J(u) \partial_s u`
+on the collar $`r / 2 \le |w - z_0| \le 3r / 2` of the circle $`|z - z_0| = r`, with image in
+{lean}`K` and energy $`E` less than $`\delta` there. Then the boundary density
+$`r (r \int \|\partial_s u(z_0 + r e^{i\theta})\|^2 \, d\theta)` of the circle, the quantity that
+controls the energy of an annulus in
+{name}`TauCeti.SymplecticForm.two_mul_mul_integral_norm_fderiv_one_sq_annulus_le`, is at most
+$`64 E`. -/
 theorem exists_pos_forall_mul_mul_integral_norm_fderiv_one_sq_circleMap_le {W K : Set V}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) :
@@ -416,14 +428,15 @@ theorem exists_pos_forall_mul_mul_integral_norm_fderiv_one_sq_circleMap_le {W K 
         field_simp
         ring
 
-/-- **Pointwise decay of the derivative in the middle of a neck.** Let `J` be `C²` on an open set
-`W` containing a compact set `K`, with `J(x)² = -1` on `K`. There is `δ > 0`, depending only on
-`J` and `K`, with the following property. Let `u` be a `C³` solution of `∂ₜu = J(u) ∂ₛu` on the
-annulus `a ≤ |z - z₀| ≤ b` with image in `K`, uniformly tamed by `ω` with constant `c`, with
-`‖J(u)‖ ≤ M`, and with energy `E` less than `δ`. Then every `z` with `2a ≤ |z - z₀|` and
-`3 |z - z₀| ≤ 2b` satisfies
-`π |z - z₀|² ‖∂ₛu(z)‖² ≤ 32 max (2a / |z - z₀|) (3 |z - z₀| / (2b)) ^ κ E`, where
-`κ = 2c / (1 + M)²`. -/
+/-- *Pointwise decay of the derivative in the middle of a neck.* Let {lean}`J` be $`C^2` on an open
+set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`. There is
+$`\delta > 0`, depending only on {lean}`J` and {lean}`K`, with the following property. Let $`u` be a
+$`C^3` solution of $`\partial_t u = J(u) \partial_s u` on the annulus $`a \le |z - z_0| \le b` with
+image in {lean}`K`, uniformly tamed by {lean}`ω` with constant $`c`, with $`\|J(u)\| \le M`, and
+with energy $`E` less than $`\delta`. Then every $`z` with $`2a \le |z - z_0|` and
+$`3 |z - z_0| \le 2b` satisfies
+$`\pi |z - z_0|^2 \|\partial_s u(z)\|^2 \le 32 \max(2a / |z - z_0|, 3 |z - z_0| / (2b))^{\kappa} E`,
+where $`\kappa = 2c / (1 + M)^2`. -/
 theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_annulus
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) {W K : Set V} (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W)
     (hK : IsCompact K) (hKW : K ⊆ W) (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) :
@@ -465,9 +478,9 @@ theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_annulus
   exact hmean.trans (by gcongr)
 
 omit [FiniteDimensional ℝ V] in
-/-- A path whose speed at `ρ` is at most `K ((x / ρ) ^ γ + (ρ y) ^ γ) / ρ`, the profile of the
-derivative in the middle of a neck, moves by at most `K ((x / s) ^ γ + (t y) ^ γ) / γ` between the
-radii `s ≤ t`. -/
+/-- A path whose speed at $`\rho` is at most $`K ((x / \rho)^{\gamma} + (\rho y)^{\gamma}) / \rho`,
+the profile of the derivative in the middle of a neck, moves by at most
+$`K ((x / s)^{\gamma} + (t y)^{\gamma}) / \gamma` between the radii $`s \le t`. -/
 private theorem norm_sub_le_of_norm_deriv_le {φ φ' : ℝ → V} {K x y γ s t : ℝ}
     (hK : 0 ≤ K) (hx : 0 ≤ x) (hy : 0 ≤ y) (hγ : 0 < γ) (hs : 0 < s) (hst : s ≤ t)
     (hφ : ∀ ρ ∈ Icc s t, HasDerivAt φ (φ' ρ) ρ)
@@ -504,9 +517,11 @@ private theorem norm_sub_le_of_norm_deriv_le {φ φ' : ℝ → V} {K x y γ s t 
 
 omit [FiniteDimensional ℝ V] in
 /-- The squared pointwise bound of
-`TauCeti.SymplecticForm.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_annulus` in linear
-form, for the whole derivative: with `γ = c / (1 + M)²`, `E ≥ 0` and `ρ = |z - z₀| > 0`,
-`‖du(z)‖ ≤ (1 + M) √(32 E / π) ((2a / ρ) ^ γ + (ρ (3 / (2b))) ^ γ) / ρ`. -/
+{name}`TauCeti.SymplecticForm.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_annulus` in
+linear form, for the whole derivative: with $`\gamma = c / (1 + M)^2`, $`E \ge 0` and
+$`\rho = |z - z_0| > 0`,
+$`\|du(z)\| \le (1 + M) \sqrt{32 E / \pi} ((2a / \rho)^{\gamma} + (\rho (3 / (2b)))^{\gamma}) / \rho`.
+-/
 private theorem norm_fderiv_le_of_pi_mul_sq_mul_norm_fderiv_one_sq_le {z : ℂ} {E : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hE : 0 ≤ E) (hρ : 0 < ‖z - z₀‖)
     (hCR : fderiv ℝ u z I = J (u z) (fderiv ℝ u z 1)) (hJ : ‖J (u z)‖ ≤ M)
@@ -543,9 +558,10 @@ private theorem norm_fderiv_le_of_pi_mul_sq_mul_norm_fderiv_one_sq_le {z : ℂ} 
     _ = _ := by ring
 
 omit [FiniteDimensional ℝ V] in
-/-- If `‖du‖ ≤ Kc ((2a / ρ) ^ γ + (ρ (3 / (2b))) ^ γ) / ρ` on the middle `2a ≤ ρ`, `3ρ ≤ 2b` of an
-annulus, `ρ = |z - z₀|`, then `u` moves by at most `Kc ((2a / s) ^ γ + (t (3 / (2b))) ^ γ) / γ`
-along a ray from radius `s` to radius `t` in the middle. -/
+/-- If $`\|du\| \le Kc ((2a / \rho)^{\gamma} + (\rho (3 / (2b)))^{\gamma}) / \rho` on the middle
+$`2a \le \rho`, $`3\rho \le 2b` of an annulus, $`\rho = |z - z_0|`, then {lean}`u` moves by at most
+$`Kc ((2a / s)^{\gamma} + (t (3 / (2b)))^{\gamma}) / \gamma` along a ray from radius {lean}`s` to
+radius {lean}`t` in the middle. -/
 private theorem norm_sub_le_of_forall_norm_fderiv_le_ray {Kc γ s t θ : ℝ} (hKc : 0 ≤ Kc)
     (hγ : 0 < γ) (ha : 0 < a) (hb : 0 ≤ b) (hs : 2 * a ≤ s) (hst : s ≤ t) (ht : 3 * t ≤ 2 * b)
     (hdiff : ∀ z, 2 * a ≤ ‖z - z₀‖ → 3 * ‖z - z₀‖ ≤ 2 * b → DifferentiableAt ℝ u z)
@@ -570,10 +586,11 @@ private theorem norm_sub_le_of_forall_norm_fderiv_le_ray {Kc γ s t θ : ℝ} (h
         rw [norm_circleMap_sub_center _ (hs0.le.trans hρ.1)]
 
 omit [FiniteDimensional ℝ V] in
-/-- If `‖du‖ ≤ Kc ((2a / ρ) ^ γ + (ρ (3 / (2b))) ^ γ) / ρ` on the middle `2a ≤ ρ`, `3ρ ≤ 2b` of an
-annulus, `ρ = |z - z₀|`, then for `2a ≤ r₁ ≤ r₂` and `3 r₂ ≤ 2b` any two points of the annulus
-`r₁ ≤ |w - z₀| ≤ r₂` have images at distance at most
-`Kc (2π + 1 / γ) ((2a / r₁) ^ γ + (r₂ (3 / (2b))) ^ γ)`: join them by an arc and a ray. -/
+/-- If $`\|du\| \le Kc ((2a / \rho)^{\gamma} + (\rho (3 / (2b)))^{\gamma}) / \rho` on the middle
+$`2a \le \rho`, $`3\rho \le 2b` of an annulus, $`\rho = |z - z_0|`, then for $`2a \le r_1 \le r_2`
+and $`3 r_2 \le 2b` any two points of the annulus $`r_1 \le |w - z_0| \le r_2` have images at
+distance at most $`Kc (2\pi + 1 / \gamma) ((2a / r_1)^{\gamma} + (r_2 (3 / (2b)))^{\gamma})`: join
+them by an arc and a ray. -/
 private theorem norm_sub_le_of_forall_norm_fderiv_le {Kc γ r₁ r₂ : ℝ} (hKc : 0 ≤ Kc)
     (hγ : 0 < γ) (ha : 0 < a) (hb : 0 ≤ b) (h₁ : 2 * a ≤ r₁) (h₂ : 3 * r₂ ≤ 2 * b)
     (hdiff : ∀ z, 2 * a ≤ ‖z - z₀‖ → 3 * ‖z - z₀‖ ≤ 2 * b → DifferentiableAt ℝ u z)
@@ -627,15 +644,16 @@ private theorem norm_sub_le_of_forall_norm_fderiv_le {Kc γ r₁ r₂ : ℝ} (hK
         (mul_nonneg hKc hQs))) hrad).trans_eq ?_
       ring
 
-/-- **The middle of a neck has small image.** Let `J` be `C²` on an open set `W` containing a
-compact set `K`, with `J(x)² = -1` on `K`. There is `δ > 0`, depending only on `J` and `K`, with
-the following property. Let `u` be a `C³` solution of `∂ₜu = J(u) ∂ₛu` on the annulus
-`a ≤ |z - z₀| ≤ b` with image in `K`, uniformly tamed by `ω` with constant `c`, with
-`‖J(u)‖ ≤ M`, and with energy `E` less than `δ`. If `2a ≤ r₁ ≤ r₂` and `3 r₂ ≤ 2b`, then any two
-points `w₁`, `w₂` of the annulus `r₁ ≤ |w - z₀| ≤ r₂` satisfy
-`‖u w₁ - u w₂‖ ≤ (1 + M) (2π + 1 / γ) √(32 E / π) ((2a / r₁) ^ γ + (3 r₂ / (2b)) ^ γ)`,
-where `γ = c / (1 + M)²`. So the image of the middle of a neck has diameter bounded by the square
-root of its energy, and it shrinks as the collars `[a, r₁]` and `[r₂, b]` grow. -/
+/-- *The middle of a neck has small image.* Let {lean}`J` be $`C^2` on an open set {lean}`W`
+containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`. There is $`\delta > 0`,
+depending only on {lean}`J` and {lean}`K`, with the following property. Let $`u` be a $`C^3`
+solution of $`\partial_t u = J(u) \partial_s u` on the annulus $`a \le |z - z_0| \le b` with image
+in {lean}`K`, uniformly tamed by {lean}`ω` with constant $`c`, with $`\|J(u)\| \le M`, and with
+energy $`E` less than $`\delta`. If $`2a \le r_1 \le r_2` and $`3 r_2 \le 2b`, then any two points
+$`w_1`, $`w_2` of the annulus $`r_1 \le |w - z_0| \le r_2` satisfy
+$`\|u w_1 - u w_2\| \le (1 + M) (2\pi + 1 / \gamma) \sqrt{32 E / \pi} ((2a / r_1)^{\gamma} + (3 r_2 / (2b))^{\gamma})`,
+where $`\gamma = c / (1 + M)^2`. So the image of the middle of a neck has diameter bounded by the
+square root of its energy, and it shrinks as the collars $`[a, r_1]` and $`[r_2, b]` grow. -/
 theorem exists_pos_forall_norm_sub_le_annulus
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) {W K : Set V} (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W)
     (hK : IsCompact K) (hKW : K ⊆ W) (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) :
@@ -672,20 +690,21 @@ theorem exists_pos_forall_norm_sub_le_annulus
   refine h.trans_eq ?_
   ring
 
-/-- **A neck of small energy and small scaled derivative has small image.** Let `J` be `C²` on an
-open set `W` containing a compact set `K`, with `J(x)² = -1` on `K`. There is `δ > 0`, depending
-only on `J` and `K`, with the following property. Let `u` be a `C³` solution of
-`∂ₜu = J(u) ∂ₛu` on the annulus `a ≤ |z - z₀| ≤ b`, `0 < a`, with image in `K`, uniformly tamed by
-`ω` with constant `c`, with `‖J(u)‖ ≤ M`, with energy `E` less than `δ`, and with
-`|z - z₀| ‖du(z)‖ ≤ η` on the annulus. Then any two points `w₁`, `w₂` of the whole annulus
-satisfy `‖u w₁ - u w₂‖ ≤ 6 (π + 1) η + 2 (1 + M) (2π + (1 + M)² / c) √(32 E / π)`.
+/-- *A neck of small energy and small scaled derivative has small image.* Let {lean}`J` be $`C^2` on
+an open set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`. There is
+$`\delta > 0`, depending only on {lean}`J` and {lean}`K`, with the following property. Let $`u` be a
+$`C^3` solution of $`\partial_t u = J(u) \partial_s u` on the annulus $`a \le |z - z_0| \le b`,
+$`0 < a`, with image in {lean}`K`, uniformly tamed by {lean}`ω` with constant $`c`, with
+$`\|J(u)\| \le M`, with energy $`E` less than $`\delta`, and with $`|z - z_0| \|du(z)\| \le \eta` on
+the annulus. Then any two points $`w_1`, $`w_2` of the whole annulus satisfy
+$`\|u w_1 - u w_2\| \le 6 (\pi + 1) \eta + 2 (1 + M) (2\pi + (1 + M)^2 / c) \sqrt{32 E / \pi}`.
 
-Unlike `TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_annulus`, which bounds the image of
-the middle of the neck by its energy alone, this bounds the image of the whole neck, up to its
-boundary circles: the collars `a ≤ |z - z₀| ≤ 2a` and `2b / 3 ≤ |z - z₀| ≤ b`, of bounded modulus,
-are controlled by the bound `η` on the scaled derivative. For a map of finite energy on a punctured
-disc both terms are small on small annuli about the puncture, which keeps the map in a single
-chart when the target is a manifold. -/
+Unlike {name}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_annulus`, which bounds the image
+of the middle of the neck by its energy alone, this bounds the image of the whole neck, up to its
+boundary circles: the collars $`a \le |z - z_0| \le 2a` and $`2b / 3 \le |z - z_0| \le b`, of
+bounded modulus, are controlled by the bound $`\eta` on the scaled derivative. For a map of finite
+energy on a punctured disc both terms are small on small annuli about the puncture, which keeps the
+map in a single chart when the target is a manifold. -/
 theorem exists_pos_forall_norm_sub_le_annulus_of_norm_sub_mul_norm_fderiv_le
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) {W K : Set V} (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W)
     (hK : IsCompact K) (hKW : K ⊆ W) (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) :
@@ -765,16 +784,17 @@ theorem exists_pos_forall_norm_sub_le_annulus_of_norm_sub_mul_norm_fderiv_le
         gcongr
     _ = 6 * (π + 1) * η + 2 * D := by ring
 
-/-- **The energy of a neck is controlled by the energy of its two collars.** Let `J` be `C²` on an
-open set `W` containing a compact set `K`, with `J(x)² = -1` on `K`. There is `δ > 0`, depending
-only on `J` and `K`, with the following property. Let `u` be a `C³` solution of
-`∂ₜu = J(u) ∂ₛu` on the annulus `a / 2 ≤ |z - z₀| ≤ 3b / 2`, uniformly tamed by `ω` with
-constant `c` and with `‖J(u)‖ ≤ M` on the neck `a ≤ |z - z₀| ≤ b`. Suppose that on the collars
-`a / 2 ≤ |z - z₀| ≤ 3a / 2` and `b / 2 ≤ |z - z₀| ≤ 3b / 2` of the two boundary circles the image
-lies in `K` and the energies `E_a`, `E_b` are less than `δ`. Then the energy `E` of the neck
-satisfies `c E ≤ 32 (1 + M)² (E_a + E_b)`.
+/-- *The energy of a neck is controlled by the energy of its two collars.* Let {lean}`J` be $`C^2`
+on an open set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`. There
+is $`\delta > 0`, depending only on {lean}`J` and {lean}`K`, with the following property. Let $`u`
+be a $`C^3` solution of $`\partial_t u = J(u) \partial_s u` on the annulus
+$`a / 2 \le |z - z_0| \le 3b / 2`, uniformly tamed by {lean}`ω` with constant $`c` and with
+$`\|J(u)\| \le M` on the neck $`a \le |z - z_0| \le b`. Suppose that on the collars
+$`a / 2 \le |z - z_0| \le 3a / 2` and $`b / 2 \le |z - z_0| \le 3b / 2` of the two boundary circles
+the image lies in {lean}`K` and the energies $`E_a`, $`E_b` are less than $`\delta`. Then the energy
+$`E` of the neck satisfies $`c E \le 32 (1 + M)^2 (E_a + E_b)`.
 
-No bound on the length `log (b / a)` of the neck or on its own energy is assumed: a neck of a
+No bound on the length $`\log (b / a)` of the neck or on its own energy is assumed: a neck of a
 solution in a symplectic vector space carries at most a fixed multiple of the energy near its
 boundary circles. -/
 theorem exists_pos_forall_mul_integral_norm_fderiv_one_sq_annulus_le
@@ -846,12 +866,13 @@ theorem exists_pos_forall_mul_integral_norm_fderiv_one_sq_annulus_le
     (fun z hz ↦ hCR z (setOf_le_norm_sub_le_subset (by linarith) le_rfl hz)) huKb hEb
   nlinarith [mul_le_mul_of_nonneg_left (add_le_add hB hA) hM]
 
-/-- **No energy is lost in the necks.** Let `J` be `C²` on an open set `W` containing a compact
-set `K`, with `J(x)² = -1` on `K`, and let `u i` be `C³` solutions of `∂ₜu = J(u) ∂ₛu` on annuli
-`a i / 2 ≤ |z - z₀ i| ≤ 3 b i / 2`, for `i` eventually along a filter `l`, uniformly tamed by `ω`
-with a common constant `c > 0` and with `‖J(u i)‖ ≤ M` on the necks `a i ≤ |z - z₀ i| ≤ b i`.
-If on the collars of the two boundary circles of the necks the images lie in `K` and the energies
-tend to `0`, then the energies of the necks tend to `0` as well, whatever their lengths.
+/-- *No energy is lost in the necks.* Let {lean}`J` be $`C^2` on an open set {lean}`W` containing a
+compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and let $`u(i)` be $`C^3` solutions of
+$`\partial_t u = J(u) \partial_s u` on annuli $`a i / 2 \le |z - z_0 i| \le 3 b i / 2`, for $`i`
+eventually along a filter {lean}`l`, uniformly tamed by {lean}`ω` with a common constant $`c > 0`
+and with $`\|J(u i)\| \le M` on the necks $`a i \le |z - z_0 i| \le b i`. If on the collars of the
+two boundary circles of the necks the images lie in {lean}`K` and the energies tend to $`0`, then
+the energies of the necks tend to $`0` as well, whatever their lengths.
 
 In the bubbling analysis of Gromov compactness this is applied along a diagonal sequence whose
 collars shrink to the bubbling point of the limit map and to the node of the rescaled bubble, so
@@ -889,15 +910,16 @@ theorem tendsto_integral_norm_fderiv_one_sq_annulus_of_tendsto
   rw [div_mul_eq_mul_div, le_div_iff₀ hc]
   linarith
 
-/-- **The middles of necks shrink to points.** Under the hypotheses of
-`TauCeti.SymplecticForm.tendsto_integral_norm_fderiv_one_sq_annulus_of_tendsto`, with moreover
-`0 < a i` and the images of the necks `a i ≤ |z - z₀ i| ≤ b i` in `K`, the images of the middles
-`2 a i ≤ |w - z₀ i| ≤ 2 b i / 3` of the necks have diameters tending to `0`: for every `ε > 0`,
-eventually any two of their points have images at distance less than `ε`.
+/-- *The middles of necks shrink to points.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.tendsto_integral_norm_fderiv_one_sq_annulus_of_tendsto`, with moreover
+$`0 < a(i)` and the images of the necks $`a i \le |z - z_0 i| \le b i` in {lean}`K`, the images of
+the middles $`2 a i \le |w - z_0 i| \le 2 b i / 3` of the necks have diameters tending to $`0`: for
+every $`\varepsilon > 0`, eventually any two of their points have images at distance less than
+{lean}`ε`.
 
 Applied in the bubbling analysis of Gromov compactness as in
-`TauCeti.SymplecticForm.tendsto_integral_norm_fderiv_one_sq_annulus_of_tendsto`, this is the step
-used to show that the two ends of the necks converge to the same node point. -/
+{name}`TauCeti.SymplecticForm.tendsto_integral_norm_fderiv_one_sq_annulus_of_tendsto`, this is the
+step used to show that the two ends of the necks converge to the same node point. -/
 theorem eventually_forall_norm_sub_lt_annulus_of_tendsto
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) {W K : Set V} (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W)
     (hK : IsCompact K) (hKW : K ⊆ W) (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v)

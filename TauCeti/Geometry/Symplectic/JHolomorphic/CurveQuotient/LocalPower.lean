@@ -12,18 +12,20 @@ import TauCeti.Analysis.Analytic.Order
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.Complex.Chart
 
+set_option doc.verso true
+
 /-!
 # Exact multiplicity and power coordinates for branch products
 
 For a branch product taken in a centred holomorphic coordinate, the pullback has vanishing order
-`TauCeti.coincidentBranchMultiplicity` if the support isolates the quotient fibre at the centre
-and the pullback is holomorphic near the centre, vanishing there exactly on that fibre. The
+{name}`TauCeti.coincidentBranchMultiplicity` if the support isolates the quotient fibre at the
+centre and the pullback is holomorphic near the centre, vanishing there exactly on that fibre. The
 nearby fibres outside the preimage of the critical values must meet the support in
-`TauCeti.coincidentBranchMultiplicity` points.
+{name}`TauCeti.coincidentBranchMultiplicity` points.
 
 The existence theorem keeps the product support inside the given coordinate chart and any
 prescribed neighbourhood. This is the local branch model used in McDuff–Salamon,
-*J-holomorphic Curves and Symplectic Topology*, Proposition 2.5.1.
+_J-holomorphic Curves and Symplectic Topology_, Proposition 2.5.1.
 -/
 
 public section
@@ -216,11 +218,12 @@ theorem localMultiplicity_branchProduct_comp_mk
   (localMultiplicity_branchProduct_comp_mk_and_exists_chart hu hJu hne his
     hφ hzφ hφ0 hf hzero hcount univ_mem).1
 
-/-- There is an open neighbourhood `V ⊆ W ∩ φ.source` of `z` on which to take the branch product.
-Its pullback is holomorphic near `z` and has vanishing order `coincidentBranchMultiplicity I u z`,
-and its only zero on the quotient is `mk I u z`. There is a centred chart `χ` with source in `V`
-in which the pullback is `χ w ^ coincidentBranchMultiplicity I u z` for every `w ∈ χ.source`.
-This is the local branch model in McDuff–Salamon, Proposition 2.5.1. -/
+/-- There is an open neighbourhood $`V \subseteq W \cap {}` {lean}`φ.source` of {lean}`z` on which
+to take the branch product. Its pullback is holomorphic near {lean}`z` and has vanishing order
+{lean}`coincidentBranchMultiplicity I u z`, and its only zero on the quotient is {lean}`mk I u z`.
+There is a centred chart $`\chi` with source in $`V` in which the pullback is $`\chi(w)` raised to
+the power {lean}`coincidentBranchMultiplicity I u z` for every $`w` in the source of $`\chi`. This
+is the local branch model in McDuff–Salamon, Proposition 2.5.1. -/
 theorem exists_isOpen_branchProduct_eq_pow
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)

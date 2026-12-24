@@ -10,57 +10,65 @@ import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 import TauCeti.Analysis.Normed.Module.ContinuousInverse
 import TauCeti.Analysis.Normed.Operator.Splitting.RangeComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Surfaces with `J`-invariant tangent planes are images of `J`-holomorphic curves
+# Surfaces with $`J`-invariant tangent planes are images of $`J`-holomorphic curves
 
-Let `J` be a field of endomorphisms of a real normed space `E` with `J² = -1`, for instance an
-almost complex structure read in a chart, and let `φ : ℂ → E` be an immersion near `c` whose
-tangent planes are `J`-invariant: `J (φ z)` maps the range of `dφ_z` into itself. This file shows
-that, near `c`, the surface `φ` is the image of a `J`-holomorphic curve: there is a chart `e` of
-`ℂ` at `c` such that `u = φ ∘ e⁻¹` is an immersion solving the Cauchy–Riemann equation
+Let $`J` be a field of endomorphisms of a real normed space $`E` with $`J^2 = -1`, for instance an
+almost complex structure read in a chart, and let $`\varphi : \mathbb{C} \to E` be an immersion near
+$`c` whose tangent planes are $`J`-invariant: $`J(\varphi(z))` maps the range of $`d\varphi_z` into
+itself. This file shows that, near $`c`, the surface $`\varphi` is the image of a $`J`-holomorphic
+curve: there is a chart $`e` of $`\mathbb{C}` at $`c` such that $`u = \varphi \circ e^{-1}` is an
+immersion solving the Cauchy–Riemann equation
 
-`du_w (i v) = J (u w) (du_w v)`
+$`du_w(i v) = J(u(w))(du_w(v))`
 
-(`TauCeti.exists_openPartialHomeomorph_fderiv_comp_symm_I_mul`). For a natural number `k`, it
-needs `φ` of class `C^(k+2)` at `c` and `J` of class `C^(k+1)` at `φ c`, and then `e`, `e⁻¹` and
-`u` are `C^(k+1)`. If `φ` and `J` are smooth near `c` and `φ c`, then `e`, `e⁻¹` and `u` are smooth
-(`TauCeti.exists_openPartialHomeomorph_fderiv_comp_symm_I_mul_of_contDiffAt_infty`).
+({forward}`TauCeti.exists_openPartialHomeomorph_fderiv_comp_symm_I_mul`). For a natural number $`k`,
+it needs $`\varphi` of class $`C^{k+2}` at $`c` and $`J` of class $`C^{k+1}` at $`\varphi c`, and
+then $`e`, $`e^{-1}` and $`u` are $`C^{k+1}`. If $`\varphi` and $`J` are smooth near $`c` and
+$`\varphi c`, then $`e`, $`e^{-1}` and $`u` are smooth
+({forward}`TauCeti.exists_openPartialHomeomorph_fderiv_comp_symm_I_mul_of_contDiffAt_infty`).
 
 This is the step of the local regularity of pseudoholomorphic curves that turns a surface with
-`J`-complex tangent planes into a `J`-holomorphic parametrization, as in the reconstruction of a
+$`J`-complex tangent planes into a $`J`-holomorphic parametrization, as in the reconstruction of a
 pseudoholomorphic curve from its tangent data in Taubes's analysis of the large-parameter limits of
 the Seiberg–Witten equations.
 
-**The induced structure.** Since the tangent planes are `J`-invariant and `dφ_z` is injective,
-there is a unique endomorphism `j z` of the parameter space with `dφ_z ∘ j z = J (φ z) ∘ dφ_z`, and
-`j z ∘ j z = -1`. With a continuous left inverse `P` of `dφ_c`, it is
-`j z = (P ∘ dφ_z)⁻¹ ∘ P ∘ J (φ z) ∘ dφ_z` near `c`, built from the left inverse
-`ContinuousLinearMap.leftInverseAlong` of `dφ_z` along `ker P`. So it is as regular as `dφ` and
-`J ∘ φ` (`TauCeti.exists_contDiffAt_fderiv_apply_eq_apply_fderiv`).
+*The induced structure.* Since the tangent planes are $`J`-invariant and $`d\varphi_z` is injective,
+there is a unique endomorphism $`j(z)` of the parameter space with
+$`d\varphi_z \circ j(z) = J(\varphi(z)) \circ d\varphi_z`, and $`j z \circ j z = -1`. With a
+continuous left inverse $`P` of $`d\varphi_c`, it is
+$`j(z) = (P \circ d\varphi_z)^{-1} \circ P \circ J(\varphi(z)) \circ d\varphi_z` near $`c`, built
+from the left inverse {name}`ContinuousLinearMap.leftInverseAlong` of $`d\varphi_z` along $`\ker P`.
+So it is as regular as $`d\varphi` and $`J \circ \varphi`
+({forward}`TauCeti.exists_contDiffAt_fderiv_apply_eq_apply_fderiv`).
 
-**The isothermal chart.** The planar field `j` has an isothermal chart `e` at `c`, in which it is
-multiplication by `i`, of class `C^(k+1)` with `C^(k+1)` inverse when `j` is
-(`TauCeti.Beltrami.exists_isothermal_chart_finite_order`), and smooth with smooth inverse when `j`
-is smooth (`TauCeti.Beltrami.contDiffOn_infty_and_symm_of_contDiffOn_field`). Writing
-`v = de_z v'`, the chain rule `dφ_z = du_(e z) ∘ de_z` gives
-`du (i v) = du (de_z (j z v')) = dφ_z (j z v') = J (φ z) (dφ_z v') = J (u (e z)) (du v)`.
+*The isothermal chart.* The planar field $`j` has an isothermal chart $`e` at $`c`, in which it is
+multiplication by $`i`, of class $`C^{k+1}` with $`C^{k+1}` inverse when $`j` is
+({name}`TauCeti.Beltrami.exists_isothermal_chart_finite_order`), and smooth with smooth inverse when
+$`j` is smooth ({name}`TauCeti.Beltrami.contDiffOn_infty_and_symm_of_contDiffOn_field`). Writing
+$`v = de_z v'`, the chain rule $`d\varphi_z = du_{e(z)} \circ de_z` gives
+$`du(i v) = du(de_z(j(z)(v'))) = d\varphi_z(j(z)(v')) = J(\varphi(z))(d\varphi_z(v')) = J(u(e(z)))(du(v))`.
 
 ## Main results
 
-* `TauCeti.exists_contDiffAt_fderiv_apply_eq_apply_fderiv`: the structure induced on the parameter
-  space of an immersion with `J`-invariant tangent planes.
-* `TauCeti.exists_openPartialHomeomorph_fderiv_comp_symm_I_mul`: a `C^(k+2)` immersion with
-  `J`-invariant tangent planes, for `J` of class `C^(k+1)`, is, near each point, a `C^(k+1)`
-  reparametrization of a `C^(k+1)` `J`-holomorphic immersion.
-* `TauCeti.exists_openPartialHomeomorph_fderiv_comp_symm_I_mul_of_contDiffAt_infty`: the same with
-  smooth reparametrization and smooth `J`-holomorphic immersion, when `φ` and `J` are smooth.
+* {forward}`TauCeti.exists_contDiffAt_fderiv_apply_eq_apply_fderiv`: the structure induced on the
+  parameter space of an immersion with $`J`-invariant tangent planes.
+* {forward}`TauCeti.exists_openPartialHomeomorph_fderiv_comp_symm_I_mul`: a $`C^{k+2}` immersion
+  with $`J`-invariant tangent planes, for $`J` of class $`C^{k+1}`, is, near each point, a
+  $`C^{k+1}` reparametrization of a $`C^{k+1}` $`J`-holomorphic immersion.
+* {forward}`TauCeti.exists_openPartialHomeomorph_fderiv_comp_symm_I_mul_of_contDiffAt_infty`: the
+  same with smooth reparametrization and smooth $`J`-holomorphic immersion, when $`\varphi` and $`J`
+  are smooth.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Appendix E.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6.
 -/
 
@@ -74,12 +82,13 @@ namespace TauCeti
 variable {U E : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
   [NormedAddCommGroup E] [NormedSpace ℝ E] {J : E → E →L[ℝ] E}
 
-/-- **The structure induced on a surface with `J`-invariant tangent planes.** Let `φ` be of class
-`C^n` near `c` with injective derivative at `c`, and let `J` be of class `C^m` along `φ`, with
-`m + 1 ≤ n` and `J (φ z)² = -1` near `c`. If `J (φ z)` maps the range of `dφ_z` into itself for
-`z` near `c`, then there is a field `j` of endomorphisms of the parameter space with
-`dφ_z ∘ j z = J (φ z) ∘ dφ_z` and `j z ∘ j z = -1`, of class `C^m` near `c`; near `c` the
-derivative of `φ` stays injective. -/
+/-- *The structure induced on a surface with {lean}`J`-invariant tangent planes.* Let {lean}`φ` be
+of class $`C^n` near {lean}`c` with injective derivative at {lean}`c`, and let {lean}`J` be of class
+$`C^m` along {lean}`φ`, with $`m + 1 \le n` and $`J (\varphi z)^2 = -1` near {lean}`c`. If
+$`J(\varphi(z))` maps the range of $`d\varphi_z` into itself for $`z` near {lean}`c`, then there is
+a field $`j` of endomorphisms of the parameter space with
+$`d\varphi_z \circ j(z) = J(\varphi(z)) \circ d\varphi_z` and $`j z \circ j z = -1`, of class $`C^m`
+near {lean}`c`; near {lean}`c` the derivative of {lean}`φ` stays injective. -/
 theorem exists_contDiffAt_fderiv_apply_eq_apply_fderiv {φ : U → E} {c : U} {m n : WithTop ℕ∞}
     (hφ : ∀ᶠ z in 𝓝 c, ContDiffAt ℝ n φ z) (hJ : ∀ᶠ z in 𝓝 c, ContDiffAt ℝ m J (φ z))
     (hmn : m + 1 ≤ n) (hinj : Function.Injective (fderiv ℝ φ c))
@@ -115,9 +124,9 @@ theorem exists_contDiffAt_fderiv_apply_eq_apply_fderiv {φ : U → E} {c : U} {m
   · simp only [ContinuousLinearMap.comp_apply, map_neg]
     rw [hj, hj, hJJz]
 
-/-- If `e` is an isothermal chart at `e⁻¹ w` for a structure `j` that `dφ` carries to `J`, then
-`φ ∘ e⁻¹` solves the Cauchy–Riemann equation at `w`, and it is an immersion there when `φ` is one
-at `e⁻¹ w`. -/
+/-- If {lean}`e` is an isothermal chart at $`e^{-1} w` for a structure {lean}`j` that $`d\varphi`
+carries to {lean}`J`, then $`\varphi \circ e^{-1}` solves the Cauchy–Riemann equation at {lean}`w`,
+and it is an immersion there when {lean}`φ` is one at $`e^{-1} w`. -/
 private theorem fderiv_comp_symm_I_mul_of_fderiv_apply_eq {e : OpenPartialHomeomorph ℂ ℂ}
     {φ : ℂ → E} {j : ℂ → ℂ →L[ℝ] ℂ} {w : ℂ} (hw : w ∈ e.target)
     (hφ : DifferentiableAt ℝ φ (e.symm w)) (he : DifferentiableAt ℝ e (e.symm w))
@@ -144,9 +153,9 @@ private theorem fderiv_comp_symm_I_mul_of_fderiv_apply_eq {e : OpenPartialHomeom
     rw [← hsurj v, ← hsurj v', hinj h]
   · rw [← hsurj v, ← hej, ← hchain, hφj, hchain]
 
-/-- The assembly of the two main results: a `C^(k+1)` isothermal chart of the induced structure,
-cut down into `s` and to where the induced structure is defined, reparametrizes `φ` as an immersion
-solving the Cauchy–Riemann equation. -/
+/-- The assembly of the two main results: a $`C^{k+1}` isothermal chart of the induced structure,
+cut down into {lean}`s` and to where the induced structure is defined, reparametrizes {lean}`φ` as
+an immersion solving the Cauchy–Riemann equation. -/
 private theorem exists_openPartialHomeomorph_of_fderiv_apply_eq (k : ℕ) {φ : ℂ → E} {c : ℂ}
     {j : ℂ → ℂ →L[ℝ] ℂ} (hjc : ContDiffAt ℝ (k + 1 : ℕ) j c)
     (hj : ∀ᶠ z in 𝓝 c, ContDiffAt ℝ (k + 1 : ℕ) φ z ∧ Function.Injective (fderiv ℝ φ z) ∧
@@ -193,14 +202,15 @@ private theorem exists_openPartialHomeomorph_of_fderiv_apply_eq (k : ℕ) {φ : 
       ((hes.contDiffAt (e.open_target.mem_nhds hw)).differentiableAt (by simp)) hinj hφj
       (hlin _ (e.map_target hw))
 
-/-- **A surface with `J`-invariant tangent planes is the image of a `J`-holomorphic curve.** Let
-`k` be a natural number, let `φ : ℂ → E` be of class `C^(k+2)` at `c` with injective derivative
-there, and let `J` be a field of endomorphisms of `E`, of class `C^(k+1)` at `φ c`, with
-`J (φ z)² = -1` near `c`. If, for `z` near `c`, `J (φ z)` maps the tangent plane `range dφ_z` into
-itself, then for every neighbourhood `s` of `c` there is a `C^(k+1)` chart `e` of `ℂ` with
-`C^(k+1)` inverse, defined at `c` and on a subset of `s`, such that `u = φ ∘ e⁻¹` is a `C^(k+1)`
-immersion solving the Cauchy–Riemann equation `du_w (i v) = J (u w) (du_w v)` on the target of
-`e`. -/
+/-- *A surface with {lean}`J`-invariant tangent planes is the image of a {lean}`J`-holomorphic
+curve.* Let {lean}`k` be a natural number, let $`\varphi : \mathbb{C} \to E` be of class $`C^{k+2}`
+at {lean}`c` with injective derivative there, and let {lean}`J` be a field of endomorphisms of
+{lean}`E`, of class $`C^{k+1}` at {lean}`φ c`, with $`J (\varphi z)^2 = -1` near {lean}`c`. If, for
+$`z` near {lean}`c`, $`J(\varphi(z))` maps the tangent plane $`\operatorname{range} d\varphi_z` into
+itself, then for every neighbourhood {lean}`s` of {lean}`c` there is a $`C^{k+1}` chart $`e` of
+$`\mathbb{C}` with $`C^{k+1}` inverse, defined at {lean}`c` and on a subset of {lean}`s`, such that
+$`u = \varphi \circ e^{-1}` is a $`C^{k+1}` immersion solving the Cauchy–Riemann equation
+$`du_w(i v) = J(u(w))(du_w(v))` on the target of $`e`. -/
 theorem exists_openPartialHomeomorph_fderiv_comp_symm_I_mul (k : ℕ) {φ : ℂ → E} {c : ℂ}
     (hφ : ContDiffAt ℝ (k + 2 : ℕ) φ c) (hinj : Function.Injective (fderiv ℝ φ c))
     (hJ : ContDiffAt ℝ (k + 1 : ℕ) J (φ c)) (hJJ : ∀ᶠ z in 𝓝 c, ∀ v, J (φ z) (J (φ z) v) = -v)
@@ -222,13 +232,15 @@ theorem exists_openPartialHomeomorph_fderiv_comp_symm_I_mul (k : ℕ) {φ : ℂ 
     ((hφ'.and hj).mono fun z hz ↦ ⟨hz.1.of_le (by exact_mod_cast Nat.le_succ _), hz.2.2⟩) hs
   exact ⟨e, hc, hs, he, hes, hu, hCR⟩
 
-/-- **A smooth surface with `J`-invariant tangent planes is the image of a smooth `J`-holomorphic
-curve.** Let `φ : ℂ → E` be smooth near `c` with injective derivative at `c`, and let `J` be a
-field of endomorphisms of `E`, smooth along `φ` near `c`, with `J (φ z)² = -1` near `c`. If, for `z`
-near `c`, `J (φ z)` maps the tangent plane `range dφ_z` into itself, then for every neighbourhood
-`s` of `c` there is a smooth chart `e` of `ℂ` with smooth inverse, defined at `c` and on a subset of
-`s`, such that `u = φ ∘ e⁻¹` is a smooth immersion solving the Cauchy–Riemann equation
-`du_w (i v) = J (u w) (du_w v)` on the target of `e`. -/
+/-- *A smooth surface with {lean}`J`-invariant tangent planes is the image of a smooth
+{lean}`J`-holomorphic curve.* Let $`\varphi : \mathbb{C} \to E` be smooth near {lean}`c` with
+injective derivative at {lean}`c`, and let {lean}`J` be a field of endomorphisms of {lean}`E`,
+smooth along {lean}`φ` near {lean}`c`, with $`J (\varphi z)^2 = -1` near {lean}`c`. If, for $`z`
+near {lean}`c`, $`J(\varphi(z))` maps the tangent plane $`\operatorname{range} d\varphi_z` into
+itself, then for every neighbourhood {lean}`s` of {lean}`c` there is a smooth chart $`e` of
+$`\mathbb{C}` with smooth inverse, defined at {lean}`c` and on a subset of {lean}`s`, such that
+$`u = \varphi \circ e^{-1}` is a smooth immersion solving the Cauchy–Riemann equation
+$`du_w(i v) = J(u(w))(du_w(v))` on the target of $`e`. -/
 theorem exists_openPartialHomeomorph_fderiv_comp_symm_I_mul_of_contDiffAt_infty {φ : ℂ → E}
     {c : ℂ} (hφ : ∀ᶠ z in 𝓝 c, ContDiffAt ℝ ∞ φ z) (hinj : Function.Injective (fderiv ℝ φ c))
     (hJ : ∀ᶠ z in 𝓝 c, ContDiffAt ℝ ∞ J (φ z)) (hJJ : ∀ᶠ z in 𝓝 c, ∀ v, J (φ z) (J (φ z) v) = -v)

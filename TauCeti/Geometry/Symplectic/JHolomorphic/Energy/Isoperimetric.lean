@@ -12,14 +12,18 @@ import TauCeti.Topology.MetricSpace.Annulus
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Geometry.Symplectic.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary control of energy on annuli and half-annuli
 
-A solution of `∂ₜu = J(u) ∂ₛu` on a closed annulus has its real-direction energy bounded by
-its two boundary-loop energies, provided a constant symplectic form uniformly tames `J` along
-its image. The norm is measured in a fixed compatible inner product, not a metric varying
-with `J`. No regularity of `J` beyond the equation and the quantitative taming bound is needed.
+A solution of $`\partial_t u = J(u)\, \partial_s u` on a closed annulus has its real-direction
+energy bounded by its two boundary-loop energies, provided a constant symplectic form uniformly
+tames $`J` along its image. The norm is measured in a fixed compatible inner product, not a metric
+varying with $`J`. No regularity of $`J` beyond the equation and the quantitative taming bound is
+needed.
 
 The estimate combines the annular Stokes formula with the symplectic isoperimetric inequality.
 It does not assume an extension over the inner disc. In a punctured-disc argument, sending the
@@ -27,24 +31,24 @@ inner radius to zero and controlling the inner boundary term gives the boundary-
 used to prove energy decay. This file supplies the annular estimate, not that limiting argument
 or removal of singularities.
 
-Along a circle, the equation and a bound `‖J(u)‖ ≤ M` bound the angular energy of the boundary
-loop by `(1 + M)² r²` times the circle integral of `‖∂ₛu‖²`
-(`TauCeti.integral_norm_deriv_comp_circleMap_sq_le`). Combined with the annular estimate, this
-bounds the energy of the annulus by the boundary densities of its two circles
-(`TauCeti.SymplecticForm.two_mul_mul_integral_norm_fderiv_one_sq_annulus_le`).
+Along a circle, the equation and a bound $`\|J(u)\| \le M` bound the angular energy of the boundary
+loop by $`(1 + M)^2 r^2` times the circle integral of $`\|\partial_s u\|^2`
+({forward}`TauCeti.integral_norm_deriv_comp_circleMap_sq_le`). Combined with the annular estimate,
+this bounds the energy of the annulus by the boundary densities of its two circles
+({forward}`TauCeti.SymplecticForm.two_mul_mul_integral_norm_fderiv_one_sq_annulus_le`).
 
 The same bound holds on the closed upper half of an annulus about a point of the real axis, for a
-solution that is `C²` up to the axis and maps it into a subspace on which the taming form
+solution that is $`C^2` up to the axis and maps it into a subspace on which the taming form
 vanishes, with derivatives taken within the closed upper half-plane and the boundary densities of
 the two half-circles in place of those of the circles
-(`TauCeti.SymplecticForm.two_mul_mul_integral_norm_fderivWithin_one_sq_upperHalfAnnulus_le`,
-with the angular bound `TauCeti.integral_norm_apply_circleMap_sq_le` on the arc `[0, π]`). No
-reflection across the axis is used: the boundary half-circles are arcs with endpoints in the
-subspace, to which the isoperimetric inequality for such arcs applies.
+({forward}`TauCeti.SymplecticForm.two_mul_mul_integral_norm_fderivWithin_one_sq_upperHalfAnnulus_le`,
+with the angular bound {forward}`TauCeti.integral_norm_apply_circleMap_sq_le` on the arc
+$`[0, \pi]`). No reflection across the axis is used: the boundary half-circles are arcs with
+endpoints in the subspace, to which the isoperimetric inequality for such arcs applies.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Sections 4.4 and 4.5.
 -/
 
@@ -60,11 +64,11 @@ section Angular
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {u : ℂ → V} {J : V → V →L[ℝ] V} {z₀ : ℂ} {M : ℝ}
 
-/-- The angular energy of the arc `θ ↦ z₀ + r e^{iθ}`, `α ≤ θ ≤ β`, measured by a family `D` of
-derivatives along it, is at most `(1 + M)² r²` times the arc integral of `‖D 1‖²`, when
-`D I = J(u) (D 1)` along it with `‖J(u)‖ ≤ M`. For `D` the derivative of `u`, or its derivative
-within a closed half-plane, this bounds boundary energies by the boundary densities of radial
-energy integrals. -/
+/-- The angular energy of the arc $`\theta \mapsto z_0 + r e^{i\theta}`,
+$`\alpha \le \theta \le \beta`, measured by a family {lean}`D` of derivatives along it, is at most
+$`(1 + M)^2 r^2` times the arc integral of $`\|D(1)\|^2`, when $`D(I) = J(u)(D(1))` along it with
+$`\|J(u)\| \le M`. For {lean}`D` the derivative of {lean}`u`, or its derivative within a closed
+half-plane, this bounds boundary energies by the boundary densities of radial energy integrals. -/
 theorem integral_norm_apply_circleMap_sq_le {D : ℂ → ℂ →L[ℝ] V} {r α β : ℝ} (hr : 0 ≤ r)
     (hαβ : α ≤ β) (hD : ContinuousOn (fun θ ↦ D (circleMap z₀ r θ)) (Icc α β))
     (hCR : ∀ θ ∈ Icc α β,
@@ -93,10 +97,11 @@ theorem integral_norm_apply_circleMap_sq_le {D : ℂ → ℂ →L[ℝ] V} {r α 
       gcongr
     _ = _ := by ring
 
-/-- The angular energy of the loop `θ ↦ u (z₀ + r e^{iθ})` is at most `(1 + M)² r²` times the
-circle integral of `‖∂ₛu‖²`, for a solution of `∂ₜu = J(u) ∂ₛu` along the circle with
-`‖J(u)‖ ≤ M`. This converts the boundary-loop energies of the isoperimetric estimates into the
-boundary densities of radial energy integrals. -/
+/-- The angular energy of the loop $`\theta \mapsto u(z_0 + r e^{i\theta})` is at most
+$`(1 + M)^2 r^2` times the circle integral of $`\|\partial_s u\|^2`, for a solution of
+$`\partial_t u = J(u)\, \partial_s u` along the circle with $`\|J(u)\| \le M`. This converts the
+boundary-loop energies of the isoperimetric estimates into the boundary densities of radial energy
+integrals. -/
 theorem integral_norm_deriv_comp_circleMap_sq_le {r : ℝ} (hr : 0 ≤ r)
     (hu : ∀ θ, ContDiffAt ℝ 1 u (circleMap z₀ r θ))
     (hCR : ∀ θ, fderiv ℝ u (circleMap z₀ r θ) I =
@@ -124,12 +129,12 @@ namespace SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V}
 
-/-- For a uniformly tamed solution of `∂ₜu = J(u) ∂ₛu` on an annulus, the integral of
-`‖∂ₛu‖²` is at most the sum of the two boundary-loop energies divided by twice the taming
-constant. Both loops are parametrized counterclockwise on `[-π, π]`.
+/-- For a uniformly tamed solution of $`\partial_t u = J(u)\, \partial_s u` on an annulus, the
+integral of $`\|\partial_s u\|^2` is at most the sum of the two boundary-loop energies divided by
+twice the taming constant. Both loops are parametrized counterclockwise on $`[-\pi, \pi]`.
 
-The inner product is the fixed compatible metric of `(ω, J₀)`, while `J` may vary with the
-target point. Smoothness is required only near the closed annulus, not in its hole. -/
+The inner product is the fixed compatible metric of $`(\omega, J_0)`, while {lean}`J` may vary with
+the target point. Smoothness is required only near the closed annulus, not in its hole. -/
 theorem integral_norm_fderiv_one_sq_annulus_le {u : ℂ → V} {J : V → V →L[ℝ] V}
     (z₀ : ℂ) {a b c : ℝ} (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫)
     (ha : 0 ≤ a) (hab : a ≤ b) (hc : 0 < c)
@@ -159,11 +164,12 @@ theorem integral_norm_fderiv_one_sq_annulus_le {u : ℂ → V} {J : V → V →L
   rw [le_div_iff₀ (by positivity)]
   linarith
 
-/-- **Boundary control of the energy of an annulus.** For a uniformly tamed solution of
-`∂ₜu = J(u) ∂ₛu` on the annulus `a ≤ |z - z₀| ≤ b` with `‖J(u)‖ ≤ M`, twice the taming constant
-times the energy `∫ ‖∂ₛu‖²` is at most `(1 + M)²` times the sum of the boundary densities
-`r (r ∫ ‖∂ₛu(z₀ + r e^{iθ})‖² dθ)` of the two boundary circles. The inner product is the fixed
-compatible metric of `(ω, J₀)`. -/
+/-- *Boundary control of the energy of an annulus.* For a uniformly tamed solution of
+$`\partial_t u = J(u)\, \partial_s u` on the annulus $`a \le |z - z_0| \le b` with
+$`\|J(u)\| \le M`, twice the taming constant times the energy $`\int \|\partial_s u\|^2` is at most
+$`(1 + M)^2` times the sum of the boundary densities
+$`r \left(r \int \|\partial_s u(z_0 + r e^{i\theta})\|^2 \, d\theta\right)` of the two boundary
+circles. The inner product is the fixed compatible metric of $`(\omega, J_0)`. -/
 theorem two_mul_mul_integral_norm_fderiv_one_sq_annulus_le {u : ℂ → V} {J : V → V →L[ℝ] V}
     {z₀ : ℂ} {a b c M : ℝ} (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (ha : 0 ≤ a) (hab : a ≤ b)
     (hu : ∀ z ∈ {z : ℂ | a ≤ ‖z - z₀‖ ∧ ‖z - z₀‖ ≤ b}, ContDiffAt ℝ 2 u z)
@@ -187,15 +193,16 @@ theorem two_mul_mul_integral_norm_fderiv_one_sq_annulus_le {u : ℂ → V} {J : 
   rw [le_div_iff₀ (by positivity)] at hbound
   nlinarith
 
-/-- **Boundary control of the energy of an upper half-annulus.** Let `u` solve
-`∂ₜu = J(u) ∂ₛu` on the closed upper half `S` of the annulus of radii `0 ≤ a ≤ b` about a point
-`x₀` of the real axis, with derivatives taken within the closed upper half-plane. Suppose that `u`
-is `C²` on `{z | 0 ≤ z.im} ∩ O` for an open set `O` containing `S`, maps the points of `O` on the
-real axis into a subspace `L` on which `ω` vanishes, is uniformly tamed by `ω` with
-constant `c` and satisfies `‖J(u)‖ ≤ M` on `S`. Then twice the taming constant times the energy
-`∫_S ‖∂ₛu‖²` is at most `(1 + M)²` times the sum of the boundary densities
-`r (r ∫₀^π ‖∂ₛu(x₀ + r e^{iθ})‖² dθ)` of the two boundary half-circles. The inner product is the
-fixed compatible metric of `(ω, J₀)`. -/
+/-- *Boundary control of the energy of an upper half-annulus.* Let {lean}`u` solve
+$`\partial_t u = J(u)\, \partial_s u` on the closed upper half $`S` of the annulus of radii
+$`0 \le a \le b` about a point {lean}`x₀` of the real axis, with derivatives taken within the closed
+upper half-plane. Suppose that {lean}`u` is $`C^2` on {lean}`{z | 0 ≤ z.im} ∩ O` for an open set
+{lean}`O` containing $`S`, maps the points of {lean}`O` on the real axis into a subspace {lean}`L`
+on which {lean}`ω` vanishes, is uniformly tamed by {lean}`ω` with constant {lean}`c` and satisfies
+$`\|J(u)\| \le M` on $`S`. Then twice the taming constant times the energy
+$`\int_S \|\partial_s u\|^2` is at most $`(1 + M)^2` times the sum of the boundary densities
+$`r \left(r \int_0^\pi \|\partial_s u(x_0 + r e^{i\theta})\|^2 \, d\theta\right)` of the two
+boundary half-circles. The inner product is the fixed compatible metric of $`(\omega, J_0)`. -/
 theorem two_mul_mul_integral_norm_fderivWithin_one_sq_upperHalfAnnulus_le {u : ℂ → V}
     {J : V → V →L[ℝ] V} {x₀ : ℂ} {O : Set ℂ} {L : Submodule ℝ V} {a b c M : ℝ}
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (ha : 0 ≤ a) (hab : a ≤ b) (hx₀ : x₀.im = 0)

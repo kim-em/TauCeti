@@ -8,23 +8,29 @@ module
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Basic
 public import TauCeti.Geometry.Symplectic.Lagrangian.Rescale
 public import TauCeti.Geometry.Symplectic.Manifold.TwistedProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposes and products of Lagrangian correspondences
 
-A Lagrangian correspondence from `(M, σ)` to `(N, τ)` is a Lagrangian embedding
-`f : L → M × N` for the twisted product `pr₁*σ - pr₂*τ`, that is, an embedded Lagrangian
-submanifold of `M × N⁻`. Graphs of symplectomorphisms and the diagonal are the basic
-examples (`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianEmbedding_graph_iff`). This file
-constructs two operations on correspondences.
+A Lagrangian correspondence from $`(M, \sigma)` to $`(N, \tau)` is a Lagrangian embedding
+$`f : L \to M \times N` for the twisted product $`pr_1\cdot\sigma - pr_2\cdot\tau`, that is, an
+embedded Lagrangian submanifold of $`M \times N^-`. Graphs of symplectomorphisms and the diagonal
+are the basic examples
+({name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Graph")}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianEmbedding_graph_iff`).
+This file constructs two operations on correspondences.
 
-* **Transpose.** Exchanging the factors turns a correspondence `M ⇝ N` into a correspondence
-  `N ⇝ M`. The exchange pulls `pr₁*τ - pr₂*σ` back to the negative of `pr₁*σ - pr₂*τ`, and a
-  Lagrangian subspace stays Lagrangian when the form changes sign.
-* **Product.** Correspondences `M₁ ⇝ N₁` and `M₂ ⇝ N₂` give a correspondence
-  `M₁ × M₂ ⇝ N₁ × N₂`, after regrouping `(M₁ × N₁) × (M₂ × N₂)` as `(M₁ × M₂) × (N₁ × N₂)`.
-  The regrouping pulls the twisted product of the product forms back to the product of the
-  twisted products, for which products of Lagrangian embeddings are Lagrangian.
+* *Transpose.* Exchanging the factors turns a correspondence $`M \rightsquigarrow N` into a
+  correspondence $`N \rightsquigarrow M`. The exchange pulls $`pr_1\cdot\tau - pr_2\cdot\sigma` back
+  to the negative of $`pr_1\cdot\sigma - pr_2\cdot\tau`, and a Lagrangian subspace stays Lagrangian
+  when the form changes sign.
+* *Product.* Correspondences $`M_1 \rightsquigarrow N_1` and $`M_2 \rightsquigarrow N_2` give a
+  correspondence $`M_1 \times M_2 \rightsquigarrow N_1 \times N_2`, after regrouping
+  $`(M_1 \times N_1) \times (M_2 \times N_2)` as $`(M_1 \times M_2) \times (N_1 \times N_2)`. The
+  regrouping pulls the twisted product of the product forms back to the product of the twisted
+  products, for which products of Lagrangian embeddings are Lagrangian.
 
 Both operations change the model of the ambient product, so the manifolds are finite
 dimensional and boundaryless, as in symplectic geometry; this is what lets a diffeomorphism
@@ -32,16 +38,16 @@ between different models carry immersions to immersions.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianEmbedding_swap_comp_iff`: the transpose
-  of a map into `M × N` is a Lagrangian correspondence `N ⇝ M` exactly when the map is a
-  Lagrangian correspondence `M ⇝ N`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding.prodProdProdComm_comp_prodMap`:
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianEmbedding_swap_comp_iff`: the
+  transpose of a map into $`M \times N` is a Lagrangian correspondence $`N \rightsquigarrow M`
+  exactly when the map is a Lagrangian correspondence $`M \rightsquigarrow N`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding.prodProdProdComm_comp_prodMap`:
   the regrouped product of two Lagrangian correspondences is a Lagrangian correspondence.
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public section
@@ -63,8 +69,8 @@ variable {E H M F H' N EL HL L : Type*}
   {σ : SmoothTwoForm I M} {τ : SmoothTwoForm J N}
   (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate)
 
-/-- **Transpose of a Lagrangian correspondence.** Exchanging the factors of a Lagrangian
-correspondence `M ⇝ N` gives a Lagrangian correspondence `N ⇝ M`. -/
+/-- *Transpose of a Lagrangian correspondence.* Exchanging the factors of a Lagrangian
+correspondence $`M \rightsquigarrow N` gives a Lagrangian correspondence $`N \rightsquigarrow M`. -/
 theorem IsLagrangianEmbedding.swap_comp {f : L → M × N}
     (h : (hσ.twistedProd hτ).IsLagrangianEmbedding K f) :
     (hτ.twistedProd hσ).IsLagrangianEmbedding K (Prod.swap ∘ f) := by
@@ -78,8 +84,9 @@ theorem IsLagrangianEmbedding.swap_comp {f : L → M × N}
   exact (isLagrangianMap_diffeomorph_comp_iff _ hpull).mpr
     (((hσ.twistedProd hτ).isLagrangianMap_smul_iff (-1) (by norm_num)).mpr h.isLagrangianMap)
 
-/-- **Transpose of a Lagrangian correspondence.** A map into `M × N` is a Lagrangian
-correspondence `M ⇝ N` exactly when its transpose is a Lagrangian correspondence `N ⇝ M`. -/
+/-- *Transpose of a Lagrangian correspondence.* A map into $`M \times N` is a Lagrangian
+correspondence $`M \rightsquigarrow N` exactly when its transpose is a Lagrangian correspondence
+$`N \rightsquigarrow M`. -/
 @[simp]
 theorem isLagrangianEmbedding_swap_comp_iff {f : L → M × N} :
     (hτ.twistedProd hσ).IsLagrangianEmbedding K (Prod.swap ∘ f) ↔
@@ -102,9 +109,10 @@ variable {E₂ H₂ M₂ F₂ H₂' N₂ EL₂ HL₂ L₂ : Type*}
   {σ₂ : SmoothTwoForm I₂ M₂} {τ₂ : SmoothTwoForm J₂ N₂}
   (hσ₂ : σ₂.IsNondegenerate) (hτ₂ : τ₂.IsNondegenerate)
 
-/-- **Product of Lagrangian correspondences.** Lagrangian correspondences `M ⇝ N` and
-`M₂ ⇝ N₂` give a Lagrangian correspondence `M × M₂ ⇝ N × N₂`: the product embedding, with
-`(M × N) × (M₂ × N₂)` regrouped as `(M × M₂) × (N × N₂)`. -/
+/-- *Product of Lagrangian correspondences.* Lagrangian correspondences $`M \rightsquigarrow N` and
+$`M_2 \rightsquigarrow N_2` give a Lagrangian correspondence
+$`M \times M_2 \rightsquigarrow N \times N_2`: the product embedding, with
+$`(M \times N) \times (M_2 \times N_2)` regrouped as $`(M \times M_2) \times (N \times N_2)`. -/
 theorem IsLagrangianEmbedding.prodProdProdComm_comp_prodMap {f : L → M × N} {g : L₂ → M₂ × N₂}
     (hf : (hσ.twistedProd hτ).IsLagrangianEmbedding K f)
     (hg : (hσ₂.twistedProd hτ₂).IsLagrangianEmbedding K₂ g) :

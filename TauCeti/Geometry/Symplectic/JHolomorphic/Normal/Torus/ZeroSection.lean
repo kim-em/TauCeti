@@ -11,60 +11,67 @@ public import TauCeti.Analysis.Complex.Wirtinger.Basic
 import Mathlib.Analysis.Convex.Contractible
 import TauCeti.Analysis.Complex.QuasiPeriodic.CauchyRiemann
 import TauCeti.Topology.Covering.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unbranched covers of a torus in its normal model lie on the zero section
 
-Let `C` be an embedded pseudoholomorphic torus in a symplectic four-manifold, a square-zero class
-orthogonal to the canonical class, and write `C = ℂ ⧸ Λ` for a lattice `Λ`. Over the universal
-cover `ℂ` of `C`, in a `Λ`-periodic unitary frame of the normal line, the normal Cauchy–Riemann
-operator of `C` reads `D v = ∂bar v + ν v + μ conj v`, and the graph of a map `v : ℂ → ℂ` is
-holomorphic for the normal model structure `J_N` exactly when `D v = 0`
-(`TauCeti.isJHolomorphic_graph_normalModelStructure_iff`).
+Let $`C` be an embedded pseudoholomorphic torus in a symplectic four-manifold, a square-zero class
+orthogonal to the canonical class, and write $`C = \mathbb{C} / \Lambda` for a lattice $`\Lambda`.
+Over the universal cover $`\mathbb{C}` of $`C`, in a $`\Lambda`-periodic unitary frame of the normal
+line, the normal Cauchy–Riemann operator of $`C` reads
+$`D(v) = \bar\partial v + \nu v + \mu \overline{v}`, and the graph of a map
+$`v : \mathbb{C} \to \mathbb{C}` is holomorphic for the normal model structure $`J_N` exactly when
+$`D(v) = 0`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Model")}`TauCeti.isJHolomorphic_graph_normalModelStructure_iff`).
 
-In Taubes's analysis of Seiberg–Witten solutions concentrating along `C` with a multiplicity, the
-limit is a holomorphic cycle in the total space of the normal bundle. Each of its components that
-is not contained in a fibre is an embedded torus whose projection to `C` is an unbranched covering
-(`FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero`). Lifted to the
-universal cover, such a component is a set `E ⊆ ℂ × ℂ`, invariant under the deck translations by
-`Λ`, whose projection to the base `ℂ` is a covering map with finite fibres, and which near each of
-its points is the graph of a local solution of `D v = 0`.
+In Taubes's analysis of Seiberg–Witten solutions concentrating along $`C` with a multiplicity, the
+limit is a holomorphic cycle in the total space of the normal bundle. Each of its components that is
+not contained in a fibre is an embedded torus whose projection to $`C` is an unbranched covering
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.Basic")}`TauCeti.FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero`).
+Lifted to the universal cover, such a component is a set
+$`E \subseteq \mathbb{C} \times \mathbb{C}`, invariant under the deck translations by $`\Lambda`,
+whose projection to the base $`\mathbb{C}` is a covering map with finite fibres, and which near each
+of its points is the graph of a local solution of $`D(v) = 0`.
 
-The torus `C` is *nondegenerate on its finite covers* when, for every subgroup `L' ≤ Λ` of finite
-index, the operator `D` pulled back to the covering torus `ℂ ⧸ L'` has no kernel: every
-`L'`-periodic solution of `D v = 0` vanishes. This file shows that under this condition the
-component lies on the zero section `C`
-(`TauCeti.snd_eq_zero_of_isCoveringMap_of_conjWirtingerDeriv_add_add_eq_zero`).
+The torus $`C` is _nondegenerate on its finite covers_ when, for every subgroup $`L' \le \Lambda` of
+finite index, the operator $`D` pulled back to the covering torus $`\mathbb{C} / L'` has no kernel:
+every $`L'`-periodic solution of $`D(v) = 0` vanishes. This file shows that under this condition the
+component lies on the zero section $`C`
+({forward}`TauCeti.snd_eq_zero_of_isCoveringMap_of_conjWirtingerDeriv_add_add_eq_zero`).
 
-Indeed, since `ℂ` is simply connected, `E` is the union of the graphs of global continuous
-sections, one through each of its points
-(`IsCoveringMap.exists_continuous_forall_prodMk_mem`). Each section solves `D v = 0`, as it agrees
-near every point with a local solution. There are finitely many sections, and the deck
-translations permute them, so each one is periodic for a subgroup `L'` of finite index of `Λ`
-(`IsCoveringMap.exists_relIndex_ne_zero_forall_add_eq`): it is a solution on the covering torus
-`ℂ ⧸ L'`, a normal section of `C` pulled back to that cover. By nondegeneracy it vanishes.
+Indeed, since $`\mathbb{C}` is simply connected, $`E` is the union of the graphs of global
+continuous sections, one through each of its points
+({name}`IsCoveringMap.exists_continuous_forall_prodMk_mem`). Each section solves $`D(v) = 0`, as it
+agrees near every point with a local solution. There are finitely many sections, and the deck
+translations permute them, so each one is periodic for a subgroup $`L'` of finite index of
+$`\Lambda` ({name}`IsCoveringMap.exists_relIndex_ne_zero_forall_add_eq`): it is a solution on the
+covering torus $`\mathbb{C} / L'`, a normal section of $`C` pulled back to that cover. By
+nondegeneracy it vanishes.
 
-The condition holds for the flat normal structure `D = ∂bar + c` with a constant `c` whose
+The condition holds for the flat normal structure $`D = \bar\partial + c` with a constant $`c` whose
 holonomy has infinite order
-(`TauCeti.eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero_of_irrational`), which gives the
+({name}`TauCeti.eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero_of_irrational`), which gives the
 unconditional statement in that case
-(`TauCeti.snd_eq_zero_of_isCoveringMap_of_conjWirtingerDeriv_add_mul_eq_zero_of_irrational`).
+({forward}`TauCeti.snd_eq_zero_of_isCoveringMap_of_conjWirtingerDeriv_add_mul_eq_zero_of_irrational`).
 
 ## Main results
 
-* `TauCeti.snd_eq_zero_of_isCoveringMap_of_conjWirtingerDeriv_add_add_eq_zero`: a
+* {forward}`TauCeti.snd_eq_zero_of_isCoveringMap_of_conjWirtingerDeriv_add_add_eq_zero`: a
   deck-invariant curve covering the torus without branching, locally the graph of solutions of
-  `D v = 0`, lies on the zero section when `D` has no nonzero periodic solution on any finite
+  $`D(v) = 0`, lies on the zero section when $`D` has no nonzero periodic solution on any finite
   covering torus.
-* `TauCeti.snd_eq_zero_of_isCoveringMap_of_conjWirtingerDeriv_add_mul_eq_zero_of_irrational`:
-  the same for `D = ∂bar + c` with holonomy of infinite order, with no further hypothesis on
-  `D`.
+* {forward}`TauCeti.snd_eq_zero_of_isCoveringMap_of_conjWirtingerDeriv_add_mul_eq_zero_of_irrational`:
+  the same for $`D = \bar\partial + c` with holonomy of infinite order, with no further hypothesis
+  on $`D`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (nondegeneracy of square-zero tori on their finite covers).
 -/
 
@@ -76,8 +83,8 @@ namespace TauCeti
 
 variable {ν μ : ℂ → ℂ} {E : Set (ℂ × ℂ)}
 
-/-- A continuous map whose graph lies in `E` solves `D v = 0` at every point, if `E` is near each
-of its points contained in the graph of a local solution. -/
+/-- A continuous map whose graph lies in {lean}`E` solves $`D(v) = 0` at every point, if {lean}`E`
+is near each of its points contained in the graph of a local solution. -/
 private theorem differentiableAt_and_conjWirtingerDeriv_add_add_eq_zero
     (hloc : ∀ q ∈ E, ∃ v : ℂ → ℂ, DifferentiableAt ℝ v q.1 ∧
       conjWirtingerDeriv v q.1 1 + ν q.1 * v q.1 + μ q.1 * conj (v q.1) = 0 ∧
@@ -94,12 +101,13 @@ private theorem differentiableAt_and_conjWirtingerDeriv_add_add_eq_zero
   rw [hgv.conjWirtingerDeriv_eq, hgv.self_of_nhds]
   exact heq
 
-/-- **Unbranched covers of a nondegenerate torus lie on the zero section.** Let `E ⊆ ℂ × ℂ` be
-invariant under the translations of the base by a subgroup `Λ`, with a finite fibre, such that
-the projection of `E` to the base is a covering map and, near each of its points, `E` is
-contained in the graph of a local solution of `D v = ∂bar v + ν v + μ conj v = 0`. Suppose that
-for every subgroup `L' ≤ Λ` of finite index, every `L'`-periodic solution of `D v = 0` on `ℂ`
-vanishes. Then every point of `E` lies on the zero section. -/
+/-- *Unbranched covers of a nondegenerate torus lie on the zero section.* Let
+$`E \subseteq \mathbb{C} \times \mathbb{C}` be invariant under the translations of the base by a
+subgroup {lean}`Λ`, with a finite fibre, such that the projection of {lean}`E` to the base is a
+covering map and, near each of its points, {lean}`E` is contained in the graph of a local solution
+of $`D(v) = \bar\partial v + \nu v + \mu \overline{v} = 0`. Suppose that for every subgroup
+$`L' \le \Lambda` of finite index, every $`L'`-periodic solution of $`D(v) = 0` on $`\mathbb{C}`
+vanishes. Then every point of {lean}`E` lies on the zero section. -/
 theorem snd_eq_zero_of_isCoveringMap_of_conjWirtingerDeriv_add_add_eq_zero
     (hE : IsCoveringMap fun q : E ↦ (q : ℂ × ℂ).1)
     {Λ : AddSubgroup ℂ} (hΛ : ∀ ω ∈ Λ, ∀ q ∈ E, (q.1 + ω, q.2) ∈ E) {z₀ : ℂ}
@@ -117,12 +125,14 @@ theorem snd_eq_zero_of_isCoveringMap_of_conjWirtingerDeriv_add_add_eq_zero
   have hsol := differentiableAt_and_conjWirtingerDeriv_add_add_eq_zero hloc hg hgE
   rw [← hgq, hgap L' hL' hidx g (fun z ↦ (hsol z).1) (fun z ↦ (hsol z).2) hper, Pi.zero_apply]
 
-/-- **Unbranched covers of a torus with irrational flat normal line lie on the zero section.** Let
-`L ⊆ ℂ` be a lattice and let the normal operator be `D v = ∂bar v + c v` with a constant `c` such
-that `Im (c conj ω₀) / π` is irrational for some `ω₀ ∈ L`. Let `E ⊆ ℂ × ℂ` be invariant under the
-translations of the base by `L`, with a finite fibre, such that the projection of `E` to the base
-is a covering map and, near each of its points, `E` is contained in the graph of a local solution
-of `D v = 0`. Then every point of `E` lies on the zero section. -/
+/-- *Unbranched covers of a torus with irrational flat normal line lie on the zero section.* Let
+$`L \subseteq \mathbb{C}` be a lattice and let the normal operator be
+$`D(v) = \partial\operatorname{bar}(v) + c(v)` with a constant {lean}`c` such that
+$`\operatorname{Im}(c \overline{\omega_0}) / \pi` is irrational for some $`\omega_0 \in L`. Let
+$`E \subseteq \mathbb{C} \times \mathbb{C}` be invariant under the translations of the base by
+{lean}`L`, with a finite fibre, such that the projection of {lean}`E` to the base is a covering map
+and, near each of its points, {lean}`E` is contained in the graph of a local solution of
+$`D(v) = 0`. Then every point of {lean}`E` lies on the zero section. -/
 theorem snd_eq_zero_of_isCoveringMap_of_conjWirtingerDeriv_add_mul_eq_zero_of_irrational
     {L : Submodule ℤ ℂ} [DiscreteTopology L] [IsZLattice ℝ L] {c ω₀ : ℂ} (hω₀L : ω₀ ∈ L)
     (hω₀ : Irrational ((c * conj ω₀).im / π))

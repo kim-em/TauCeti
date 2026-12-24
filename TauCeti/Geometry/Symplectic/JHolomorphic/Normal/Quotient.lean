@@ -8,53 +8,58 @@ module
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Operator
 public import TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann.Operator
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal Cauchy–Riemann operator is the quotient of the linearized operator
 
-Let `f : S → X` be a smooth pseudoholomorphic embedding of a Riemann surface into a manifold with
-a smooth almost complex structure `J`, and let `N = f^*TX ⧸ df(TS)` be its normal bundle, a complex
-vector bundle for `J_N [w] = [J w]`. Two real Cauchy–Riemann operators are attached to `f`: the
-linearized operator `D_f` on the sections of `f^*(TX, J)`
-(`TauCeti.linearizedCauchyRiemannOperator`), and the normal operator `D_N` on the sections of `N`
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`). This file proves that `D_N` is the
-operator induced by `D_f` on the quotient: at a point `x` near which `f` is pseudoholomorphic, for
-every section `ξ` of `f^*TX` differentiable at `x` whose normal class is `ν` near `x`,
+Let $`f : S \to X` be a smooth pseudoholomorphic embedding of a Riemann surface into a manifold with
+a smooth almost complex structure $`J`, and let $`N = f^*TX / df(TS)` be its normal bundle, a
+complex vector bundle for $`J_N [w] = [J w]`. Two real Cauchy–Riemann operators are attached to
+$`f`: the linearized operator $`D_f` on the sections of $`f^*(TX, J)`
+({name}`TauCeti.linearizedCauchyRiemannOperator`), and the normal operator $`D_N` on the sections of
+$`N` ({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`). This file proves that $`D_N` is
+the operator induced by $`D_f` on the quotient: at a point $`x` near which $`f` is
+pseudoholomorphic, for every section $`\xi` of $`f^*TX` differentiable at $`x` whose normal class is
+$`\nu` near $`x`,
 
-`[D_f ξ] = D_N ν` at `x`
+$`[D_f \xi] = D_N \nu` at $`x`
 
-(`TauCeti.SmoothEmbedding.normalClass_fiberEquiv_linearizedCauchyRiemannOperator`, and
-`TauCeti.SmoothEmbedding.normalClass_normalizedManifoldCauchyRiemannLinearization` for the chart
-formula of `D_f` on sections of the real bundle `f^*TX`). In particular `[D_f ξ]` depends only on
-`[ξ]`: a tangent section `df · a` is sent to a tangent form, which is the cancellation of the
-tangent directions, the infinitesimal reparametrizations, in the passage from `D_f` to `D_N`. The
-target `J` need not be integrable, and the lift `ξ` is arbitrary; `D_N` itself is built from the
-orthogonal lift for a metric on `X`.
+({forward}`TauCeti.SmoothEmbedding.normalClass_fiberEquiv_linearizedCauchyRiemannOperator`, and
+{forward}`TauCeti.SmoothEmbedding.normalClass_normalizedManifoldCauchyRiemannLinearization` for the
+chart formula of $`D_f` on sections of the real bundle $`f^*TX`). In particular $`[D_f \xi]` depends
+only on $`[\xi]`: a tangent section $`df \cdot a` is sent to a tangent form, which is the
+cancellation of the tangent directions, the infinitesimal reparametrizations, in the passage from
+$`D_f` to $`D_N`. The target $`J` need not be integrable, and the lift $`\xi` is arbitrary; $`D_N`
+itself is built from the orthogonal lift for a metric on $`X`.
 
-As a consequence `D_N` inherits the smoothness of `D_f`
-(`TauCeti.contMDiffCovariantDerivativeOn_linearizedCauchyRiemannOperator`): with a smooth metric on
-`X`, it sends smooth sections of `N` to smooth `N`-valued one-forms
-(`TauCeti.SmoothEmbedding.contMDiffCovariantDerivativeOn_normalCauchyRiemannOperator`). Indeed
-`D_N ν = [D_f ξ]` for the orthogonal lift `ξ` of `ν`, which is smooth, and taking normal classes is
-a smooth bundle map. The complex normal bundle is a smooth vector bundle
-(`TauCeti.SmoothEmbedding.contMDiffVectorBundle_normalComplexStructure`), so on a closed Riemann
-surface the Fredholm theory of smooth real Cauchy–Riemann operators applies to `D_N`: its Sobolev
-realizations `W^{k+1,p} → W^{k,p}`, `1 < p < ∞`, are Fredholm
-(`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevSuccL`), with an index independent of `k`
-and `p` (`TauCeti.IsRealCauchyRiemannOperator.index_sobolevSuccL_eq`).
+As a consequence $`D_N` inherits the smoothness of $`D_f`
+({name}`TauCeti.contMDiffCovariantDerivativeOn_linearizedCauchyRiemannOperator`): with a smooth
+metric on $`X`, it sends smooth sections of $`N` to smooth $`N`-valued one-forms
+({forward}`TauCeti.SmoothEmbedding.contMDiffCovariantDerivativeOn_normalCauchyRiemannOperator`).
+Indeed $`D_N \nu = [D_f \xi]` for the orthogonal lift $`\xi` of $`\nu`, which is smooth, and taking
+normal classes is a smooth bundle map. The complex normal bundle is a smooth vector bundle
+({name}`TauCeti.SmoothEmbedding.contMDiffVectorBundle_normalComplexStructure`), so on a closed
+Riemann surface the Fredholm theory of smooth real Cauchy–Riemann operators applies to $`D_N`: its
+Sobolev realizations $`W^{k+1,p} \to W^{k,p}`, $`1 < p < \infty`, are Fredholm
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.HigherOrder.Fredholm")}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevSuccL`),
+with an index independent of $`k` and $`p`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.HigherOrder.Fredholm")}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevSuccL_eq`).
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.normalClass_fiberEquiv_linearizedCauchyRiemannOperator`: the normal
-  class of `D_f ξ` is `D_N` of the normal class of `ξ`.
-* `TauCeti.SmoothEmbedding.contMDiffCovariantDerivativeOn_normalCauchyRiemannOperator`: the normal
-  Cauchy–Riemann operator of a smooth pseudoholomorphic embedding is smooth.
+* {forward}`TauCeti.SmoothEmbedding.normalClass_fiberEquiv_linearizedCauchyRiemannOperator`: the
+  normal class of $`D_f \xi` is $`D_N` of the normal class of $`\xi`.
+* {forward}`TauCeti.SmoothEmbedding.contMDiffCovariantDerivativeOn_normalCauchyRiemannOperator`: the
+  normal Cauchy–Riemann operator of a smooth pseudoholomorphic embedding is smooth.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 (the linearized operator and the normal bundle of an embedded curve).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893 (the normal operator of an embedded curve).
 -/
 
@@ -94,9 +99,9 @@ section Quotient
 
 variable [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)]
 
-/-- The chart step of the quotient identity: in the charts at `x` and `f x`, the linearization in
-the direction of the chart reading of a lift `ξ` of `ν` has the normal class of the chart
-linearization of `ν`. -/
+/-- The chart step of the quotient identity: in the charts at {lean}`x` and {lean}`f x`, the
+linearization in the direction of the chart reading of a lift {lean}`ξ` of {lean}`ν` has the normal
+class of the chart linearization of {lean}`ν`. -/
 private theorem normalClass_cauchyRiemannLinearization_sectionCoord
     {x : S} (hf : ∀ᶠ y in 𝓝 x, IsPseudoholomorphicAt j J f y)
     {ξ : Π x, ((f.toContMDiffMap : S → X) *ᵖ (TangentSpace I')) x}
@@ -156,10 +161,11 @@ private theorem normalClass_cauchyRiemannLinearization_sectionCoord
   exact (congrArg _ (Manifold.sectionCoord_apply ..)).trans
     (Trivialization.symmL_continuousLinearMapAt (R := ℝ) _ hz _)
 
-/-- **The normal operator is the quotient of the linearization**, in the chart formula. Let `f` be
-a smooth embedding of a Riemann surface, pseudoholomorphic near `x`, and `ξ` a section of `f^*TX`,
-differentiable at `x`, whose normal class is the normal section `ν` near `x`. Then the normal class
-of the linearization of `f` in the direction `ξ` at `x` is `D_N ν` at `x`. -/
+/-- *The normal operator is the quotient of the linearization*, in the chart formula. Let {lean}`f`
+be a smooth embedding of a Riemann surface, pseudoholomorphic near {lean}`x`, and {lean}`ξ` a
+section of $`f^*TX`, differentiable at {lean}`x`, whose normal class is the normal section {lean}`ν`
+near {lean}`x`. Then the normal class of the linearization of {lean}`f` in the direction {lean}`ξ`
+at {lean}`x` is $`D_N \nu` at {lean}`x`. -/
 theorem normalClass_normalizedManifoldCauchyRiemannLinearization
     {x : S} (hf : ∀ᶠ y in 𝓝 x, IsPseudoholomorphicAt j J f y)
     {ξ : Π x, ((f.toContMDiffMap : S → X) *ᵖ (TangentSpace I')) x}
@@ -212,10 +218,10 @@ theorem normalClass_normalizedManifoldCauchyRiemannLinearization
   rw [normalComplexStructureAt_normalClass, h4]
   exact map_smul _ _ _
 
-/-- **The normal operator is the quotient of the linearized operator.** Let `f` be a smooth
-embedding of a Riemann surface, pseudoholomorphic near `x`, and `ξ` a section of `f^*(TX, J)`,
-differentiable at `x`, whose normal class is the normal section `ν` near `x`. Then
-`[D_f ξ] = D_N ν` at `x`. -/
+/-- *The normal operator is the quotient of the linearized operator.* Let {lean}`f` be a smooth
+embedding of a Riemann surface, pseudoholomorphic near {lean}`x`, and {lean}`ξ` a section of
+$`f^*(TX, J)`, differentiable at {lean}`x`, whose normal class is the normal section {lean}`ν` near
+{lean}`x`. Then $`[D_f \xi] = D_N \nu` at {lean}`x`. -/
 theorem normalClass_fiberEquiv_linearizedCauchyRiemannOperator
     {x : S} (hf : ∀ᶠ y in 𝓝 x, IsPseudoholomorphicAt j J f y) {ξ : Π x, (Jf).Fiber x}
     {ν : letI := f.normalSpaceFiberBundle hn hdim
@@ -238,9 +244,9 @@ theorem normalClass_fiberEquiv_linearizedCauchyRiemannOperator
     (fiberEquiv_linearizedCauchyRiemannOperator_apply _ _ _ _ _)).trans
     (normalClass_normalizedManifoldCauchyRiemannLinearization f J hn hdim hJ hf hξ hξν v)
 
-/-- The normal operator, written through the orthogonal lift: `D_N ν` is the normal class of the
-linearization of `f` in the direction of the orthogonal lift of `ν`, read in the complex normal
-bundle. -/
+/-- The normal operator, written through the orthogonal lift: $`D_N \nu` is the normal class of the
+linearization of {lean}`f` in the direction of the orthogonal lift of {lean}`ν`, read in the complex
+normal bundle. -/
 private theorem normalCauchyRiemannOperator_eq_comp (hf : IsPseudoholomorphic j J f)
     {ν : letI := f.normalSpaceFiberBundle hn hdim
       letI := f.normalSpaceVectorBundle hn hdim
@@ -273,12 +279,13 @@ section Smooth
 
 variable [IsContMDiffRiemannianBundle I' ∞ V (fun y : X ↦ TangentSpace I' y)]
 
-/-- **The normal Cauchy–Riemann operator is smooth.** For a smooth pseudoholomorphic embedding `f`
-of a Riemann surface into a boundaryless manifold with a smooth almost complex structure and a
-smooth metric, the normal Cauchy–Riemann operator `D_N` sends smooth sections of the complex normal
-bundle to smooth one-forms with values in it. Together with
-`TauCeti.SmoothEmbedding.isRealCauchyRiemannOperator_normalCauchyRiemannOperator`, this is what the
-Fredholm theory of smooth real Cauchy–Riemann operators on closed surfaces asks of `D_N`. -/
+/-- *The normal Cauchy–Riemann operator is smooth.* For a smooth pseudoholomorphic embedding
+{lean}`f` of a Riemann surface into a boundaryless manifold with a smooth almost complex structure
+and a smooth metric, the normal Cauchy–Riemann operator $`D_N` sends smooth sections of the complex
+normal bundle to smooth one-forms with values in it. Together with
+{name}`TauCeti.SmoothEmbedding.isRealCauchyRiemannOperator_normalCauchyRiemannOperator`, this is
+what the Fredholm theory of smooth real Cauchy–Riemann operators on closed surfaces asks of $`D_N`.
+-/
 theorem contMDiffCovariantDerivativeOn_normalCauchyRiemannOperator
     (hf : IsPseudoholomorphic j J f) :
     letI := f.normalSpaceFiberBundle hn hdim

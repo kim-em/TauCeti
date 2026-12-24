@@ -12,82 +12,99 @@ public import Mathlib.Analysis.InnerProductSpace.TwoDim
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Calculus.DifferentialForm.Regularity
 import TauCeti.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coupling form of a Hermitian connection on the normal line
 
-Let `C` be an embedded pseudoholomorphic curve in a symplectic four-manifold, read in coordinates
-`(z, w) ∈ E × ℂ` in which `C` is the zero section and the normal line is trivialized by a unitary
-frame. A Hermitian connection on the normal line is `d + i A` for a real one-form `A` on the base,
-and with `w = ρ e^(iθ)` its covariant derivative of the fibre coordinate is
-`∇w = dw + i A w`. The **coupling primitive**
+Let $`C` be an embedded pseudoholomorphic curve in a symplectic four-manifold, read in coordinates
+$`(z, w) \in E \times \mathbb{C}` in which $`C` is the zero section and the normal line is
+trivialized by a unitary frame. A Hermitian connection on the normal line is $`d + i A` for a real
+one-form $`A` on the base, and with $`w = \rho e^{i\theta}` its covariant derivative of the fibre
+coordinate is $`\nabla w = dw + i A w`. The *coupling primitive*
 
-`λ = Im (conj w ∇w) / 2 = (ρ² / 2) (dθ + A)`
+$`\lambda = \operatorname{Im}(\operatorname{conj}(w) \nabla w) / 2 = (\rho^2 / 2) (d\theta + A)`
 
-(`TauCeti.normalCouplingPrimitive`) is smooth across the zero section, and for a two-form `ω` on
-the base the **coupling form** is
+({forward}`TauCeti.normalCouplingPrimitive`) is smooth across the zero section, and for a two-form
+$`\omega` on the base the *coupling form* is
 
-`ω_N = π^* ω + dλ`
+$`\omega_N = \pi^* \omega + d\lambda`
 
-(`TauCeti.normalCouplingForm`). This is Sternberg's minimal coupling form of the connection: with
-the area form `Im (conj n n')` of `ℂ` as fibre form and the connection form `v ↦ i A(v)` acting by
-multiplication on `ℂ` (`TauCeti.normalConnectionForm`), it is `TauCeti.minimalCouplingForm`
-(`TauCeti.normalCouplingForm_eq_minimalCouplingForm`). It is the model symplectic form on the
-normal disk bundle of `C` with which Taubes compares the ambient symplectic form, and the taming
-form `Ω = K π^* ω + dλ` controlling the mass of the currents near `C`. This file computes it and
-proves the following; the value, fibre, horizontal, kernel, regularity and closedness statements
-are specializations of the general minimal coupling form results.
+({forward}`TauCeti.normalCouplingForm`). This is Sternberg's minimal coupling form of the
+connection: with the area form $`\operatorname{Im}(\operatorname{conj}(n, n'))` of $`\mathbb{C}` as
+fibre form and the connection form $`v \mapsto i A(v)` acting by multiplication on $`\mathbb{C}`
+({forward}`TauCeti.normalConnectionForm`), it is {name}`TauCeti.minimalCouplingForm`
+({forward}`TauCeti.normalCouplingForm_eq_minimalCouplingForm`). It is the model symplectic form on
+the normal disk bundle of $`C` with which Taubes compares the ambient symplectic form, and the
+taming form $`\Omega = K \pi^* \omega + d\lambda` controlling the mass of the currents near $`C`.
+This file computes it and proves the following; the value, fibre, horizontal, kernel, regularity and
+closedness statements are specializations of the general minimal coupling form results.
 
-* **Value.** On a pair of tangent vectors `u = (v, n)`, `u' = (v', n')` at `(z, w)`,
-  `ω_N(u, u') = ω(v, v') + Im (conj (∇_u w) ∇_{u'} w) + (|w|² / 2) dA(v, v')`, with
-  `∇_{(v, n)} w = n + i A(v) w` (`TauCeti.normalCouplingForm_apply_pair`), the general formula
-  `TauCeti.extDeriv_minimalCouplingPrimitive_apply_pair_eq_add_curvature` for the curvature `i dA`.
-* **The fibres.** On each normal fibre `ω_N` restricts to the area form `Im (conj n n')` of `ℂ`
-  (`TauCeti.normalCouplingForm_apply_inr_inr`), and so it tames multiplication by `i` there,
-  `ω_N((0, n), (0, i n)) = |n|²` (`TauCeti.normalCouplingForm_apply_inr_inr_I_mul`).
-* **Horizontal and vertical.** The horizontal lift `(v, -i A(v) w)` of `v`, the kernel of `∇w`, is
-  `ω_N`-orthogonal to the fibre (`TauCeti.normalCouplingForm_apply_horizontal_inr`), and on two
-  horizontal lifts `ω_N` is `ω + (|w|² / 2) dA` (`TauCeti.normalCouplingForm_apply_horizontal`).
-  Hence the kernel of `ω_N` at `(z, w)` consists of the horizontal lifts of the kernel of
-  `ω + (|w|² / 2) dA` at `z` (`TauCeti.forall_normalCouplingForm_apply_eq_zero_iff`): `ω_N` is
-  nondegenerate at `(z, w)` exactly when `ω + (|w|² / 2) dA` is nondegenerate at `z`. For a flat
-  connection, `dA = 0`, this is nondegeneracy of `ω`, on the whole normal line.
-* **Regularity.** `ω_N` is `C^n` where `ω` is `C^n` and `A` is `C^(n+1)`
-  (`TauCeti.contDiffAt_normalCouplingForm`, `TauCeti.contDiff_normalCouplingForm`), and it is
-  continuous on the disk bundles over a set where `ω` is continuous and `A` is `C¹`
-  (`TauCeti.continuousOn_normalCouplingForm`).
-* **Closedness.** `ω_N` is closed where `ω` is (`TauCeti.extDeriv_normalCouplingForm_eq_zero`),
-  being the sum of a pullback of `ω` and an exact form.
-* **Taming.** If `ω` tames the complex structure of the curve and the almost complex structure
-  `J` acts by `i` on the normal fibres along `C`, then for every large `K` the coupling form of
-  `K ω` tames the normal linearization `J_N` of `J` on each disk bundle over a compact set of
-  base points (`TauCeti.exists_forall_div_two_mul_norm_sq_le_normalCouplingForm`), by
-  `TauCeti.exists_forall_div_two_mul_norm_sq_le_normalLinearization`.
+* *Value.* On a pair of tangent vectors $`u = (v, n)`, $`u' = (v', n')` at $`(z, w)`,
+  $`\omega_N(u, u') = \omega(v, v') + \operatorname{Im}(\operatorname{conj}(\nabla_u w) \nabla_{u'} w) + (|w|^2 / 2) dA(v, v')`,
+  with $`\nabla_{(v, n)} w = n + i A(v) w` ({forward}`TauCeti.normalCouplingForm_apply_pair`), the
+  general formula {name}`TauCeti.extDeriv_minimalCouplingPrimitive_apply_pair_eq_add_curvature` for
+  the curvature $`i\, dA`.
+* *The fibres.* On each normal fibre $`\omega_N` restricts to the area form
+  $`\operatorname{Im}(\operatorname{conj}(n, n'))` of $`\mathbb{C}`
+  ({forward}`TauCeti.normalCouplingForm_apply_inr_inr`), and so it tames multiplication by $`i`
+  there, $`\omega_N((0, n), (0, i n)) = |n|^2`
+  ({forward}`TauCeti.normalCouplingForm_apply_inr_inr_I_mul`).
+* *Horizontal and vertical.* The horizontal lift $`(v, -i A(v) w)` of $`v`, the kernel of
+  $`\nabla w`, is $`\omega_N`-orthogonal to the fibre
+  ({forward}`TauCeti.normalCouplingForm_apply_horizontal_inr`), and on two horizontal lifts
+  $`\omega_N` is $`\omega + (|w|^2 / 2) dA`
+  ({forward}`TauCeti.normalCouplingForm_apply_horizontal`). Hence the kernel of $`\omega_N` at
+  $`(z, w)` consists of the horizontal lifts of the kernel of $`\omega + (|w|^2 / 2) dA` at $`z`
+  ({forward}`TauCeti.forall_normalCouplingForm_apply_eq_zero_iff`): $`\omega_N` is nondegenerate at
+  $`(z, w)` exactly when $`\omega + (|w|^2 / 2) dA` is nondegenerate at $`z`. For a flat connection,
+  $`dA = 0`, this is nondegeneracy of $`\omega`, on the whole normal line.
+* *Regularity.* $`\omega_N` is $`C^n` where $`\omega` is $`C^n` and $`A` is $`C^{n+1}`
+  ({forward}`TauCeti.contDiffAt_normalCouplingForm`,
+  {forward}`TauCeti.contDiff_normalCouplingForm`), and it is continuous on the disk bundles over a
+  set where $`\omega` is continuous and $`A` is $`C^1`
+  ({forward}`TauCeti.continuousOn_normalCouplingForm`).
+* *Closedness.* $`\omega_N` is closed where $`\omega` is
+  ({forward}`TauCeti.extDeriv_normalCouplingForm_eq_zero`), being the sum of a pullback of $`\omega`
+  and an exact form.
+* *Taming.* If $`\omega` tames the complex structure of the curve and the almost complex structure
+  $`J` acts by $`i` on the normal fibres along $`C`, then for every large $`K` the coupling form of
+  $`K \omega` tames the normal linearization $`J_N` of $`J` on each disk bundle over a compact set
+  of base points ({forward}`TauCeti.exists_forall_div_two_mul_norm_sq_le_normalCouplingForm`), by
+  {name}`TauCeti.exists_forall_div_two_mul_norm_sq_le_normalLinearization`.
 
-Under a change of unitary frame `w ↦ e^(iφ(z)) w` the connection form becomes `A - dφ`. Since
-`λ` is half the cutoff phase form for `χ = id` of the pair `(π^* A, w)`
-(`TauCeti.normalCouplingPrimitive_eq_smul_cutoffPhaseForm`), its gauge invariance
-`TauCeti.SeibergWitten.cutoffPhaseForm_sub_phaseForm_mul`, which only needs `χ 0 = 0`, and its
-naturality under pullback `TauCeti.SeibergWitten.cutoffPhaseForm_comp` relate the coupling
-primitives of the two frames. The comparison is stated at the level of coupling forms, not
-primitives, in `Normal/Connection.lean`: the gauge transformation `TauCeti.normalModelGauge`
-pulls the coupling form of `A - dφ` back to that of `A` where the two have the same curvature
-(`TauCeti.normalCouplingForm_normalModelGauge_apply`).
+Under a change of unitary frame $`w \mapsto e^{i\varphi(z)} w` the connection form becomes
+$`A - d\varphi`. Since $`\lambda` is half the cutoff phase form for $`\chi = id` of the pair
+$`(\pi^* A, w)` ({forward}`TauCeti.normalCouplingPrimitive_eq_smul_cutoffPhaseForm`), its gauge
+invariance {name}`TauCeti.SeibergWitten.cutoffPhaseForm_sub_phaseForm_mul`, which only needs
+$`\chi 0 = 0`, and its naturality under pullback {name}`TauCeti.SeibergWitten.cutoffPhaseForm_comp`
+relate the coupling primitives of the two frames. The comparison is stated at the level of coupling
+forms, not primitives, in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Connection`: the gauge
+transformation
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Connection")}`TauCeti.normalModelGauge`
+pulls the coupling form of $`A - d\varphi` back to that of $`A` where the two have the same
+curvature
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Connection")}`TauCeti.normalCouplingForm_normalModelGauge_apply`).
 
 ## Main definitions
 
-* `TauCeti.normalCouplingPrimitive A`: the one-form `λ = Im (conj w ∇w) / 2` on `E × ℂ`.
-* `TauCeti.normalCouplingForm ω A`: the two-form `ω_N = π^* ω + dλ` on `E × ℂ`.
-* `TauCeti.normalConnectionForm A`: the connection form `v ↦ i A(v)` of `d + i A`, as a field of
-  real endomorphisms of `ℂ`.
+* {forward}`TauCeti.normalCouplingPrimitive` of $`A`: the one-form
+  $`\lambda = \operatorname{Im}(\operatorname{conj}(w) \nabla w) / 2` on $`E \times \mathbb{C}`.
+* {forward}`TauCeti.normalCouplingForm` of $`\omega` and $`A`: the two-form
+  $`\omega_N = \pi^* \omega + d\lambda` on $`E \times \mathbb{C}`.
+* {forward}`TauCeti.normalConnectionForm` of $`A`: the connection form $`v \mapsto i A(v)` of
+  $`d + i A`, as a field of real endomorphisms of $`\mathbb{C}`.
 
 ## References
 
 * S. Sternberg, *Minimal coupling and the symplectic mechanics of a classical particle in the
   presence of a Yang–Mills field*, Proc. Nat. Acad. Sci. U.S.A. 74 (1977), 5253–5254.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
 -/
 
@@ -109,22 +126,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The coupling primitive -/
 
-/-- The **coupling primitive** `λ = Im (conj w ∇w) / 2 = (|w|² / 2) (dθ + A)` of the connection
-`d + i A` on the trivial line over `E`, a one-form on the total space `E × ℂ`. It is half the
-cutoff phase form for `χ = id` of the fibre coordinate `w` and the pulled-back connection form
-`π^* A`. -/
+/-- The *coupling primitive*
+$`\lambda = \operatorname{Im}(\operatorname{conj}(w) \nabla w) / 2 = (|w|^2 / 2) (d\theta + A)` of
+the connection $`d + i A` on the trivial line over {lean}`E`, a one-form on the total space
+$`E \times \mathbb{C}`. It is half the cutoff phase form for $`\chi = id` of the fibre coordinate
+$`w` and the pulled-back connection form $`\pi^* A`. -/
 def normalCouplingPrimitive (A : E → E [⋀^Fin 1]→L[ℝ] ℝ) : E × ℂ → (E × ℂ) [⋀^Fin 1]→L[ℝ] ℝ :=
   (2⁻¹ : ℝ) • cutoffPhaseForm id
     (fun p ↦ (A p.1).compContinuousLinearMap (ContinuousLinearMap.fst ℝ E ℂ)) Prod.snd
 
-/-- The coupling primitive is half the cutoff phase form for `χ = id` of the fibre coordinate and
-the pulled-back connection form `π^* A`. -/
+/-- The coupling primitive is half the cutoff phase form for $`\chi = id` of the fibre coordinate
+and the pulled-back connection form $`\pi^* A`. -/
 theorem normalCouplingPrimitive_eq_smul_cutoffPhaseForm (A : E → E [⋀^Fin 1]→L[ℝ] ℝ) :
     normalCouplingPrimitive A = (2⁻¹ : ℝ) • cutoffPhaseForm id
       (fun p ↦ (A p.1).compContinuousLinearMap (ContinuousLinearMap.fst ℝ E ℂ)) Prod.snd :=
   (rfl)
 
-/-- The coupling primitive on a vector `(v, n)` at `(z, w)` is `Im (conj w (n + i A(v) w)) / 2`. -/
+/-- The coupling primitive on a vector $`(v, n)` at $`(z, w)` is
+$`\operatorname{Im}(\operatorname{conj}(w) (n + i A(v) w)) / 2`.
+-/
 @[simp]
 theorem normalCouplingPrimitive_apply (A : E → E [⋀^Fin 1]→L[ℝ] ℝ) (z : E) (w : ℂ) (v : E)
     (n : ℂ) :
@@ -137,29 +157,30 @@ theorem normalCouplingPrimitive_apply (A : E → E [⋀^Fin 1]→L[ℝ] ℝ) (z 
     ContinuousLinearMap.coe_snd', smul_eq_mul, Complex.real_smul]
   ring_nf
 
-/-- The coupling primitive of a connection form that is `C^n` at `z` is `C^n` at every point
-`(z, w)` of the fibre over `z`. -/
+/-- The coupling primitive of a connection form that is $`C^n` at {lean}`z` is $`C^n` at every point
+$`(z, w)` of the fibre over {lean}`z`. -/
 theorem contDiffAt_normalCouplingPrimitive {n : WithTop ℕ∞} (hA : ContDiffAt ℝ n A z) (w : ℂ) :
     ContDiffAt ℝ n (normalCouplingPrimitive A) (z, w) :=
   (contDiffAt_cutoffPhaseForm_id contDiff_snd.contDiffAt
     (contDiffAt_pullback_continuousLinearMap (ContinuousLinearMap.fst ℝ E ℂ) hA)).const_smul
     (2⁻¹ : ℝ)
 
-/-- The coupling primitive of a `C^n` connection form is `C^n`. -/
+/-- The coupling primitive of a $`C^n` connection form is $`C^n`. -/
 theorem contDiff_normalCouplingPrimitive {n : WithTop ℕ∞} (hA : ContDiff ℝ n A) :
     ContDiff ℝ n (normalCouplingPrimitive A) :=
   contDiff_iff_contDiffAt.2 fun p ↦ contDiffAt_normalCouplingPrimitive hA.contDiffAt p.2
 
 /-! ### The coupling form -/
 
-/-- The **coupling form** `ω_N = π^* ω + dλ` on `E × ℂ` of a two-form `ω` on the base and the
-connection `d + i A` on the trivial line, where `λ` is the coupling primitive. -/
+/-- The *coupling form* $`\omega_N = \pi^* \omega + d\lambda` on $`E \times \mathbb{C}` of a
+two-form {lean}`ω` on the base and the connection $`d + i A` on the trivial line, where $`\lambda`
+is the coupling primitive. -/
 def normalCouplingForm (ω : E → E [⋀^Fin 2]→L[ℝ] ℝ) (A : E → E [⋀^Fin 1]→L[ℝ] ℝ) (p : E × ℂ) :
     (E × ℂ) [⋀^Fin 2]→L[ℝ] ℝ :=
   (ω p.1).compContinuousLinearMap (ContinuousLinearMap.fst ℝ E ℂ) +
     extDeriv (normalCouplingPrimitive A) p
 
-/-- The coupling form is `π^* ω + dλ`, evaluated on vectors. -/
+/-- The coupling form is $`\pi^* \omega + d\lambda`, evaluated on vectors. -/
 @[simp]
 theorem normalCouplingForm_apply (ω : E → E [⋀^Fin 2]→L[ℝ] ℝ) (A : E → E [⋀^Fin 1]→L[ℝ] ℝ)
     (p : E × ℂ) (u : Fin 2 → E × ℂ) :
@@ -168,32 +189,32 @@ theorem normalCouplingForm_apply (ω : E → E [⋀^Fin 2]→L[ℝ] ℝ) (A : E 
 
 /-! ### The coupling form as a minimal coupling form -/
 
-/-- The connection form `v ↦ i A(v)` of the connection `d + i A` on the trivial line over `E`, as a
-field of real endomorphisms of `ℂ` acting by multiplication. -/
+/-- The connection form $`v \mapsto i A(v)` of the connection $`d + i A` on the trivial line over
+{lean}`E`, as a field of real endomorphisms of $`\mathbb{C}` acting by multiplication. -/
 def normalConnectionForm (A : E → E [⋀^Fin 1]→L[ℝ] ℝ) (z : E) : E →L[ℝ] ℂ →L[ℝ] ℂ :=
   (ContinuousLinearMap.toSpanSingleton ℝ (ContinuousLinearMap.mul ℝ ℂ I)).comp
     ((ofSubsingletonLIE (0 : Fin 1)).symm (A z))
 
-/-- The connection form `i A(v)` acts on `n` by `n ↦ i A(v) n`. -/
+/-- The connection form $`i A(v)` acts on {lean}`n` by $`n \mapsto i A(v) n`. -/
 @[simp]
 theorem normalConnectionForm_apply_apply (A : E → E [⋀^Fin 1]→L[ℝ] ℝ) (z v : E) (n : ℂ) :
     normalConnectionForm A z v n = I * A z (fun _ ↦ v) * n := by
   simp [normalConnectionForm]
   ring
 
-/-- The connection form `i A` is `C^n` at `z` where `A` is. -/
+/-- The connection form $`i A` is $`C^n` at {lean}`z` where {lean}`A` is. -/
 theorem contDiffAt_normalConnectionForm {n : WithTop ℕ∞} (hA : ContDiffAt ℝ n A z) :
     ContDiffAt ℝ n (normalConnectionForm A) z := by
   unfold normalConnectionForm
   fun_prop
 
-/-- The connection form `i A` is differentiable at `z` where `A` is. -/
+/-- The connection form $`i A` is differentiable at {lean}`z` where {lean}`A` is. -/
 theorem differentiableAt_normalConnectionForm (hA : DifferentiableAt ℝ A z) :
     DifferentiableAt ℝ (normalConnectionForm A) z := by
   unfold normalConnectionForm
   fun_prop
 
-/-- The derivative of the connection form `i A` is `i DA`, acting by multiplication. -/
+/-- The derivative of the connection form $`i A` is $`i\, DA`, acting by multiplication. -/
 theorem fderiv_normalConnectionForm_apply_apply_apply (hA : DifferentiableAt ℝ A z)
     (v v' : E) (n : ℂ) :
     fderiv ℝ (normalConnectionForm A) z v v' n = I * fderiv ℝ A z v (fun _ ↦ v') * n := by
@@ -206,23 +227,23 @@ theorem fderiv_normalConnectionForm_apply_apply_apply (hA : DifferentiableAt ℝ
   simp [hD.fderiv]
   ring
 
-/-- The curvature of the connection `d + i A` is `i dA`, acting by multiplication. -/
+/-- The curvature of the connection $`d + i A` is $`i\, dA`, acting by multiplication. -/
 theorem connectionCurvature_normalConnectionForm_apply (hA : DifferentiableAt ℝ A z)
     (v v' : E) (n : ℂ) :
     connectionCurvature ℝ (normalConnectionForm A) z v v' n = I * extDeriv A z ![v, v'] * n := by
   simp [fderiv_normalConnectionForm_apply_apply_apply hA, extDeriv_apply_pair, Ring.lie_def]
   ring
 
-/-- The connection `d + i A` is symplectic for the area form of `ℂ`: `i A(v)` lies in its Lie
-algebra. -/
+/-- The connection $`d + i A` is symplectic for the area form of $`\mathbb{C}`: $`i A(v)` lies in
+its Lie algebra. -/
 theorem areaForm'_normalConnectionForm_apply (A : E → E [⋀^Fin 1]→L[ℝ] ℝ) (z v : E) (n n' : ℂ) :
     Complex.orientation.areaForm' (normalConnectionForm A z v n) n' =
       -Complex.orientation.areaForm' n (normalConnectionForm A z v n') := by
   simp [Complex.areaForm]
   ring
 
-/-- The coupling primitive is the minimal coupling primitive of the connection form `i A` for the
-area form of `ℂ`. -/
+/-- The coupling primitive is the minimal coupling primitive of the connection form $`i A` for the
+area form of $`\mathbb{C}`. -/
 theorem normalCouplingPrimitive_eq_minimalCouplingPrimitive (A : E → E [⋀^Fin 1]→L[ℝ] ℝ) :
     normalCouplingPrimitive A =
       minimalCouplingPrimitive Complex.orientation.areaForm' (normalConnectionForm A) := by
@@ -231,9 +252,10 @@ theorem normalCouplingPrimitive_eq_minimalCouplingPrimitive (A : E → E [⋀^Fi
   rw [hu, normalCouplingPrimitive_apply, minimalCouplingPrimitive_apply]
   simp [Complex.areaForm]
 
-/-- **The differential of the coupling primitive.** Where `A` is differentiable,
+/-- *The differential of the coupling primitive.* Where {lean}`A` is differentiable,
 
-`dλ((v, n), (v', n')) = Im (conj (n + i A(v) w) (n' + i A(v') w)) + (|w|² / 2) dA(v, v')`. -/
+$`d\lambda((v, n), (v', n')) = \operatorname{Im}(\operatorname{conj}(n + i A(v) w) (n' + i A(v') w)) + (|w|^2 / 2) dA(v, v')`.
+-/
 theorem extDeriv_normalCouplingPrimitive_apply_pair (hA : DifferentiableAt ℝ A z) (v v' : E)
     (n n' : ℂ) :
     extDeriv (normalCouplingPrimitive A) (z, w) ![(v, n), (v', n')] =
@@ -246,8 +268,8 @@ theorem extDeriv_normalCouplingPrimitive_apply_pair (hA : DifferentiableAt ℝ A
   simp [Complex.areaForm, normSq_apply]
   ring
 
-/-- On a normal fibre, the differential of the coupling primitive is the area form of `ℂ`:
-`dλ((0, n), (0, n')) = Im (conj n n')`. -/
+/-- On a normal fibre, the differential of the coupling primitive is the area form of $`\mathbb{C}`:
+$`d\lambda((0, n), (0, n')) = \operatorname{Im}(\operatorname{conj}(n) n')`. -/
 theorem extDeriv_normalCouplingPrimitive_apply_inr_inr (hA : DifferentiableAt ℝ A z) (n n' : ℂ) :
     extDeriv (normalCouplingPrimitive A) (z, w) ![(0, n), (0, n')] = (conj n * n').im := by
   have hA₀ : A z (fun _ ↦ 0) = 0 := (A z).map_coord_zero 0 rfl
@@ -255,8 +277,8 @@ theorem extDeriv_normalCouplingPrimitive_apply_inr_inr (hA : DifferentiableAt �
   rw [extDeriv_normalCouplingPrimitive_apply_pair hA, hA₀, hdA₀]
   simp
 
-/-- The coupling form is the minimal coupling form of the connection form `i A` for the area form
-of `ℂ`. -/
+/-- The coupling form is the minimal coupling form of the connection form $`i A` for the area form
+of $`\mathbb{C}`. -/
 theorem normalCouplingForm_eq_minimalCouplingForm (ω : E → E [⋀^Fin 2]→L[ℝ] ℝ)
     (A : E → E [⋀^Fin 1]→L[ℝ] ℝ) :
     normalCouplingForm ω A =
@@ -265,33 +287,35 @@ theorem normalCouplingForm_eq_minimalCouplingForm (ω : E → E [⋀^Fin 2]→L[
   rw [normalCouplingForm_apply, minimalCouplingForm_apply,
     normalCouplingPrimitive_eq_minimalCouplingPrimitive]
 
-/-- The coupling form of a two-form that is `C^n` at `z` and a connection form that is `C^(n+1)`
-at `z` is `C^n` at every point `(z, w)` of the fibre over `z`. -/
+/-- The coupling form of a two-form that is $`C^n` at {lean}`z` and a connection form that is
+$`C^{n+1}` at {lean}`z` is $`C^n` at every point $`(z, w)` of the fibre over {lean}`z`. -/
 theorem contDiffAt_normalCouplingForm {n : WithTop ℕ∞} (hω : ContDiffAt ℝ n ω z)
     (hA : ContDiffAt ℝ (n + 1) A z) (w : ℂ) :
     ContDiffAt ℝ n (normalCouplingForm ω A) (z, w) := by
   rw [normalCouplingForm_eq_minimalCouplingForm]
   exact contDiffAt_minimalCouplingForm hω (contDiffAt_normalConnectionForm hA) w
 
-/-- The coupling form of a `C^n` two-form and a `C^(n+1)` connection form is `C^n`. -/
+/-- The coupling form of a $`C^n` two-form and a $`C^{n+1}` connection form is $`C^n`. -/
 theorem contDiff_normalCouplingForm {n : WithTop ℕ∞} (hω : ContDiff ℝ n ω)
     (hA : ContDiff ℝ (n + 1) A) : ContDiff ℝ n (normalCouplingForm ω A) :=
   contDiff_iff_contDiffAt.2 fun p ↦
     contDiffAt_normalCouplingForm hω.contDiffAt hA.contDiffAt p.2
 
-/-- The coupling form of a two-form continuous on a set `B` of base points and a connection form
-that is `C¹` at the points of `B` is continuous on `B ×ˢ s` for every set `s` of fibre points. -/
+/-- The coupling form of a two-form continuous on a set {lean}`B` of base points and a connection
+form that is $`C^1` at the points of {lean}`B` is continuous on {lean}`B ×ˢ s` for every set
+{lean}`s` of fibre points. -/
 theorem continuousOn_normalCouplingForm {B : Set E} (hω : ContinuousOn ω B)
     (hA : ∀ z ∈ B, ContDiffAt ℝ 1 A z) (s : Set ℂ) :
     ContinuousOn (normalCouplingForm ω A) (B ×ˢ s) := by
   rw [normalCouplingForm_eq_minimalCouplingForm]
   exact continuousOn_minimalCouplingForm hω (fun z hz ↦ contDiffAt_normalConnectionForm (hA z hz)) s
 
-/-- **The coupling form on a pair of vectors.** Where `A` is differentiable,
+/-- *The coupling form on a pair of vectors.* Where {lean}`A` is differentiable,
 
-`ω_N((v, n), (v', n')) = ω(v, v') + Im (conj (∇_u w) ∇_{u'} w) + (|w|² / 2) dA(v, v')`,
+$`\omega_N((v, n), (v', n')) = \omega(v, v') + \operatorname{Im}(\operatorname{conj}(\nabla_u w) \nabla_{u'} w) + (|w|^2 / 2) dA(v, v')`,
 
-where `∇_u w = n + i A(v) w` and `∇_{u'} w = n' + i A(v') w` for `u = (v, n)`, `u' = (v', n')`. -/
+where $`\nabla_u w = n + i A(v) w` and $`\nabla_{u'} w = n' + i A(v') w` for $`u = (v, n)`,
+$`u' = (v', n')`. -/
 theorem normalCouplingForm_apply_pair (hA : DifferentiableAt ℝ A z) (v v' : E) (n n' : ℂ) :
     normalCouplingForm ω A (z, w) ![(v, n), (v', n')] =
       ω z ![v, v'] +
@@ -300,33 +324,34 @@ theorem normalCouplingForm_apply_pair (hA : DifferentiableAt ℝ A z) (v v' : E)
   rw [normalCouplingForm_apply, Matrix.comp_vec2, extDeriv_normalCouplingPrimitive_apply_pair hA,
     add_assoc]
 
-/-- **The coupling form on a normal fibre** is the area form of `ℂ`:
-`ω_N((0, n), (0, n')) = Im (conj n n')`. -/
+/-- *The coupling form on a normal fibre* is the area form of $`\mathbb{C}`:
+$`\omega_N((0, n), (0, n')) = \operatorname{Im}(\operatorname{conj}(n, n'))`. -/
 theorem normalCouplingForm_apply_inr_inr (hA : DifferentiableAt ℝ A z) (n n' : ℂ) :
     normalCouplingForm ω A (z, w) ![(0, n), (0, n')] = (conj n * n').im := by
   rw [normalCouplingForm_eq_minimalCouplingForm, minimalCouplingForm_apply_inr_inr
     Complex.orientation.areaForm_swap (differentiableAt_normalConnectionForm hA)]
   simp [Complex.areaForm]
 
-/-- The coupling form tames multiplication by `i` on the normal fibres:
-`ω_N((0, n), (0, i n)) = |n|²`. -/
+/-- The coupling form tames multiplication by $`i` on the normal fibres:
+$`\omega_N((0, n), (0, i n)) = |n|^2`. -/
 theorem normalCouplingForm_apply_inr_inr_I_mul (hA : DifferentiableAt ℝ A z) (n : ℂ) :
     normalCouplingForm ω A (z, w) ![(0, n), (0, I * n)] = ‖n‖ ^ 2 := by
   rw [normalCouplingForm_apply_inr_inr hA, ← normSq_eq_norm_sq, normSq_apply]
   simp only [mul_im, mul_re, conj_re, conj_im, I_re, I_im]
   ring
 
-/-- **Horizontal lifts are orthogonal to the fibres.** The horizontal lift `(v, -i A(v) w)` of `v`
-at `(z, w)`, on which `∇w` vanishes, is `ω_N`-orthogonal to every vertical vector `(0, n)`. -/
+/-- *Horizontal lifts are orthogonal to the fibres.* The horizontal lift $`(v, -i A(v) w)` of
+{lean}`v` at $`(z, w)`, on which $`\nabla w` vanishes, is $`\omega_N`-orthogonal to every vertical
+vector $`(0, n)`. -/
 theorem normalCouplingForm_apply_horizontal_inr (hA : DifferentiableAt ℝ A z) (v : E) (n : ℂ) :
     normalCouplingForm ω A (z, w) ![(v, -(I * A z (fun _ ↦ v) * w)), (0, n)] = 0 := by
   simpa [normalCouplingForm_eq_minimalCouplingForm] using
     minimalCouplingForm_apply_horizontal_inr (ω := ω) (w := w) Complex.orientation.areaForm_swap
       (areaForm'_normalConnectionForm_apply A z) (differentiableAt_normalConnectionForm hA) v n
 
-/-- **The coupling form on horizontal lifts** is `ω + (|w|² / 2) dA`: on the horizontal lifts
-`(v, -i A(v) w)` and `(v', -i A(v') w)` at `(z, w)` it takes the value
-`ω(v, v') + (|w|² / 2) dA(v, v')`. For a flat connection this is `ω(v, v')`. -/
+/-- *The coupling form on horizontal lifts* is $`\omega + (|w|^2 / 2) dA`: on the horizontal lifts
+$`(v, -i A(v) w)` and $`(v', -i A(v') w)` at $`(z, w)` it takes the value
+$`\omega(v, v') + (|w|^2 / 2) dA(v, v')`. For a flat connection this is $`\omega(v, v')`. -/
 theorem normalCouplingForm_apply_horizontal (hA : DifferentiableAt ℝ A z) (v v' : E) :
     normalCouplingForm ω A (z, w)
         ![(v, -(I * A z (fun _ ↦ v) * w)), (v', -(I * A z (fun _ ↦ v') * w))] =
@@ -340,10 +365,11 @@ theorem normalCouplingForm_apply_horizontal (hA : DifferentiableAt ℝ A z) (v v
   simp [Complex.areaForm, normSq_apply]
   ring
 
-/-- **The kernel of the coupling form.** Where `A` is differentiable, a vector `(v, n)` at `(z, w)`
-pairs to zero with every vector under `ω_N` exactly when it is the horizontal lift of `v`,
-`n = -i A(v) w`, and `v` pairs to zero with every vector under `ω + (|w|² / 2) dA`. So `ω_N` is
-nondegenerate at `(z, w)` exactly when `ω + (|w|² / 2) dA` is nondegenerate at `z`. -/
+/-- *The kernel of the coupling form.* Where {lean}`A` is differentiable, a vector $`(v, n)` at
+$`(z, w)` pairs to zero with every vector under $`\omega_N` exactly when it is the horizontal lift
+of {lean}`v`, $`n = -i A(v) w`, and {lean}`v` pairs to zero with every vector under
+$`\omega + (|w|^2 / 2) dA`. So $`\omega_N` is nondegenerate at $`(z, w)` exactly when
+$`\omega + (|w|^2 / 2) dA` is nondegenerate at {lean}`z`. -/
 theorem forall_normalCouplingForm_apply_eq_zero_iff (hA : DifferentiableAt ℝ A z) (v : E)
     (n : ℂ) :
     (∀ u : E × ℂ, normalCouplingForm ω A (z, w) ![(v, n), u] = 0) ↔
@@ -360,8 +386,9 @@ theorem forall_normalCouplingForm_apply_eq_zero_iff (hA : DifferentiableAt ℝ A
   simp [Complex.areaForm, normSq_apply]
   ring
 
-/-- **The coupling form is closed** where `ω` is: if `ω` is differentiable and closed at `z` and
-`A` is `C²` at `z`, then `dω_N = 0` at every point `(z, w)` of the fibre over `z`. -/
+/-- *The coupling form is closed* where {lean}`ω` is: if {lean}`ω` is differentiable and closed at
+{lean}`z` and {lean}`A` is $`C^2` at {lean}`z`, then $`d\omega_N = 0` at every point $`(z, w)` of
+the fibre over {lean}`z`. -/
 theorem extDeriv_normalCouplingForm_eq_zero (hω : DifferentiableAt ℝ ω z)
     (hdω : extDeriv ω z = 0) (hA : ContDiffAt ℝ 2 A z) :
     extDeriv (normalCouplingForm ω A) (z, w) = 0 := by
@@ -370,12 +397,13 @@ theorem extDeriv_normalCouplingForm_eq_zero (hω : DifferentiableAt ℝ ω z)
 
 /-! ### Taming the normal linearization -/
 
-/-- **The coupling form tames the normal linearization on disk bundles.** Let `B` be a compact
-set of base points, along which `z ↦ J(z, 0)` and `z ↦ dJ(z, 0)` are continuous, `J(z, 0)` acts
-by multiplication by `i` on the normal fibre, and `ω` tames the structure of the zero section,
-`ω(v, j(z) v) ≥ m |v|²` with `m > 0`. If `A` is `C¹` at the points of `B`, then for every large
-`K` the coupling form of `K ω` and `A`, that is `K π^* ω + dλ`, tames the normal linearization
-`J_N` with constant `min m 1 / 2` at every point of the disk bundle of radius `R` over `B`. -/
+/-- *The coupling form tames the normal linearization on disk bundles.* Let {lean}`B` be a compact
+set of base points, along which $`z \mapsto J(z, 0)` and $`z \mapsto dJ(z, 0)` are continuous,
+$`J(z, 0)` acts by multiplication by $`i` on the normal fibre, and {lean}`ω` tames the structure of
+the zero section, $`\omega(v, j(z) v) \ge m |v|^2` with $`m > 0`. If {lean}`A` is $`C^1` at the
+points of {lean}`B`, then for every large $`K` the coupling form of $`K \omega` and {lean}`A`, that
+is $`K \pi^* \omega + d\lambda`, tames the normal linearization $`J_N` with constant
+{lean}`min m 1 / 2` at every point of the disk bundle of radius {lean}`R` over {lean}`B`. -/
 theorem exists_forall_div_two_mul_norm_sq_le_normalCouplingForm
     {J : E × ℂ → E × ℂ →L[ℝ] E × ℂ} {B : Set E} {m R : ℝ} (hB : IsCompact B)
     (hJ : ContinuousOn (fun z ↦ J (z, 0)) B) (hdJ : ContinuousOn (fun z ↦ fderiv ℝ J (z, 0)) B)

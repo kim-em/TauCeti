@@ -8,32 +8,38 @@ module
 public import TauCeti.Analysis.Calculus.FDeriv.NormalQuotient
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Naturality
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Linearization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate covariance of the normal Cauchy–Riemann operator
 
-The normal fiber of a parametrized curve `u` is the quotient by the actual derivative image
-`range (du)`. The differential of any target map `Φ` induces the map of normal quotients
-`normalFDerivMap` into the quotient by `range (d(Φ ∘ u))`.
+The normal fiber of a parametrized curve $`u` is the quotient by the actual derivative image
+$`\operatorname{range}(du)`. The differential of any target map $`\Phi` induces the map of normal
+quotients {forward_lean (ns := TauCeti)}`normalFDerivMap` into the quotient by
+$`\operatorname{range}(d(\Phi \circ u))`.
 
 At a pseudoholomorphic map, this quotient map intertwines the normal linearizations when
-`Φ` is `C²` and intertwines the target structures near the image point. In particular, local
+$`\Phi` is $`C^2` and intertwines the target structures near the image point. In particular, local
 normal operators agree on target-coordinate overlaps. The statement applies to arbitrary
 ambient lifts of normal variations, without choosing a metric complement or assuming
-integrability. It does not require `u` to be immersive or `Φ` to be invertible; coordinate
+integrability. It does not require $`u` to be immersive or $`\Phi` to be invertible; coordinate
 changes are a special case.
 
-On the source side, let the differential of `ψ : U' → U` at `y` intertwine the source
-endomorphisms. The normal fiber of `u ∘ ψ` at `y` maps onto that of `u` at `ψ y` by
-`Submodule.factor`, since `range (d(u ∘ ψ) y) ≤ range (du (ψ y))`, and this map carries the
-normal linearization of `u ∘ ψ` on `ξ ∘ ψ` to the normal linearization of `u` on `ξ` composed
-with `dψ y`. Only first derivatives at the point enter, and `u` need not be pseudoholomorphic.
-When `dψ y` is surjective the two normal fibers are identified by `Submodule.quotEquivOfEq`, so
-local normal operators also agree on overlaps of holomorphic source coordinates.
+On the source side, let the differential of $`\psi : U' \to U` at $`y` intertwine the source
+endomorphisms. The normal fiber of $`u \circ \psi` at $`y` maps onto that of $`u` at $`\psi y` by
+{name}`Submodule.factor`, since
+$`\operatorname{range}(d(u \circ \psi)(y)) \le \operatorname{range}(du(\psi(y)))`, and this map
+carries the normal linearization of $`u \circ \psi` on $`\xi \circ \psi` to the normal linearization
+of $`u` on $`\xi` composed with $`d\psi(y)`. Only first derivatives at the point enter, and $`u`
+need not be pseudoholomorphic. When $`d\psi(y)` is surjective the two normal fibers are identified
+by {name}`Submodule.quotEquivOfEq`, so local normal operators also agree on overlaps of holomorphic
+source coordinates.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 (linearization of the Cauchy–Riemann operator and its independence of
   coordinates at a holomorphic map).
 -/
@@ -52,9 +58,9 @@ variable {U V W : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- The map of normal quotients induced by a `C²` target map intertwines the normal
+/-- The map of normal quotients induced by a $`C^2` target map intertwines the normal
 Cauchy–Riemann linearizations at a zero of the nonlinear defect. The hypothesis on the
-target structures is local near `u x`, as needed for coordinate overlaps. -/
+target structures is local near {lean}`u x`, as needed for coordinate overlaps. -/
 theorem normalCauchyRiemannLinearization_comp_of_cauchyRiemannOperator_eq_zero
     (j : U →L[ℝ] U) (J : V → V →L[ℝ] V) (K : W → W →L[ℝ] W)
     (u ξ : U → V) (Φ : V → W) (x : U)
@@ -79,9 +85,10 @@ section Source
 
 variable {U' : Type*} [NormedAddCommGroup U'] [NormedSpace ℝ U']
 
-/-- Under a source map whose differential intertwines the source endomorphisms, the map of
-normal fibers `V ⧸ range (d(u ∘ ψ) y) → V ⧸ range (du (ψ y))` carries the normal linearization
-of `u ∘ ψ` on `ξ ∘ ψ` to the normal linearization of `u` on `ξ` composed with `dψ y`. -/
+/-- Under a source map whose differential intertwines the source endomorphisms, the map of normal
+fibers $`V / \operatorname{range}(d(u \circ \psi)(y)) \to V / \operatorname{range}(du(\psi(y)))`
+carries the normal linearization of $`u \circ \psi` on $`\xi \circ \psi` to the normal linearization
+of {lean}`u` on {lean}`ξ` composed with $`d\psi(y)`. -/
 theorem normalCauchyRiemannLinearization_comp_right
     (j' : U' →L[ℝ] U') (j : U →L[ℝ] U) (J : V → V →L[ℝ] V) (u ξ : U → V) (ψ : U' → U)
     (y : U') (hu : DifferentiableAt ℝ u (ψ y)) (hξ : DifferentiableAt ℝ ξ (ψ y))
@@ -95,10 +102,11 @@ theorem normalCauchyRiemannLinearization_comp_right
     cauchyRiemannLinearization_comp_right j' j J u ξ ψ y hu hξ hψ hj,
     ContinuousLinearMap.comp_apply]
 
-/-- When the differential of the source map is moreover surjective, as for a holomorphic change
-of source coordinate, the identification `V ⧸ range (d(u ∘ ψ) y) ≃ V ⧸ range (du (ψ y))` of the
-normal fibers carries the normal linearization of `u ∘ ψ` on `ξ ∘ ψ` to the normal linearization
-of `u` on `ξ` composed with `dψ y`. -/
+/-- When the differential of the source map is moreover surjective, as for a holomorphic change of
+source coordinate, the identification
+$`V / \operatorname{range}(d(u \circ \psi)(y)) \simeq V / \operatorname{range}(du(\psi(y)))` of the
+normal fibers carries the normal linearization of $`u \circ \psi` on $`\xi \circ \psi` to the normal
+linearization of {lean}`u` on {lean}`ξ` composed with $`d\psi(y)`. -/
 theorem normalCauchyRiemannLinearization_comp_right_of_surjective
     (j' : U' →L[ℝ] U') (j : U →L[ℝ] U) (J : V → V →L[ℝ] V) (u ξ : U → V) (ψ : U' → U)
     (y : U') (hu : DifferentiableAt ℝ u (ψ y)) (hξ : DifferentiableAt ℝ ξ (ψ y))

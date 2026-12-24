@@ -10,13 +10,15 @@ public import TauCeti.Analysis.Calculus.FDeriv.Smul
 import TauCeti.Analysis.Calculus.FDeriv.Integrable.Basic
 import TauCeti.Geometry.Symplectic.CompatibleMetric
 
+set_option doc.verso true
+
 /-!
 # Interior estimates for a perturbed Cauchy–Riemann operator
 
-For `D_A u = ∂s u + A(z) ∂t u`, small uniform perturbations of a constant compatible complex
-structure preserve the homogeneous `L²` estimate. Applying this to a compactly supported cutoff
-times `u` gives an interior estimate for arbitrary maps, with an error involving only `u` and
-the cutoff derivative. No differentiability of the coefficient field is needed.
+For $`D_A u = \partial s u + A(z) \partial t u`, small uniform perturbations of a constant
+compatible complex structure preserve the homogeneous $`L^2` estimate. Applying this to a compactly
+supported cutoff times $`u` gives an interior estimate for arbitrary maps, with an error involving
+only $`u` and the cutoff derivative. No differentiability of the coefficient field is needed.
 
 The norm is the caller's norm: the hypothesis identifying the associated metric with the inner
 product makes the constant complex structure an isometry without installing a new norm instance.
@@ -25,7 +27,7 @@ full differential: for the product norm on the source, its operator norm squared
 the sum of the squared norms in the two coordinate directions.
 
 The freezing and cutoff argument follows D. McDuff and D. Salamon, *J-holomorphic Curves and
-Symplectic Topology*, 2nd ed., AMS Colloquium Publications **52**, 2012, Appendix B.
+Symplectic Topology*, 2nd ed., AMS Colloquium Publications *52*, 2012, Appendix B.
 -/
 
 public section
@@ -42,8 +44,8 @@ variable {ω : SymplecticForm V} {J : AlmostComplexStructure V}
 variable {u : ℝ × ℝ → V} {A : ℝ × ℝ → V →L[ℝ] V}
 
 /-- A coefficient field within one half of a constant compatible complex structure preserves
-the homogeneous `L²` derivative estimate for compactly supported `C²` maps. The constant `4`
-is for the squared norms and the normalization `D_A u = ∂s u + A ∂t u`. -/
+the homogeneous $`L^2` derivative estimate for compactly supported $`C^2` maps. The constant $`4`
+is for the squared norms and the normalization $`D_A u = \partial s u + A \partial t u`. -/
 theorem integral_norm_partialDeriv_sq_le_of_close_complexStructure
     (hg : ∀ v w, ω v (J w) = ⟪v, w⟫) (hA : ContinuousOn A (tsupport u))
     (hu : ContDiff ℝ 2 u) (hc : HasCompactSupport u)
@@ -189,7 +191,7 @@ private lemma cutoff_defect_le_of_close {χ : ℝ × ℝ → ℝ} (hg : ∀ v w,
     rw [fderiv_smul_apply hχ hu, fderiv_smul_apply hχ hu]
     simp [hχzero, hdχzero]
 
-/-- An interior `L²` derivative estimate with a compactly supported `C²` cutoff. The coefficient
+/-- An interior $`L^2` derivative estimate with a compactly supported $`C^2` cutoff. The coefficient
 field is within one half of a constant compatible complex structure on the cutoff support.
 The error term uses only the map values and the cutoff derivative, so setting the cutoff to one
 on an interior region controls its derivative energy by the defect and values in a larger region.

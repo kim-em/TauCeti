@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Opens
 public import TauCeti.Geometry.Symplectic.Lagrangian.Prod
 public import TauCeti.Geometry.Symplectic.Lagrangian.Rescale
 
+set_option doc.verso true
+
 /-!
 # Lagrangian embeddings
 
@@ -29,8 +31,8 @@ No global dimension condition is imposed on an empty embedding.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Section 3.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Section 3.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public noncomputable section
@@ -82,7 +84,7 @@ theorem IsIsotropicMap.isLagrangianEmbedding_of_finrank [FiniteDimensional ℝ E
   (isLagrangianEmbedding_iff_of_isSmoothEmbedding hf).mpr
     (h.isLagrangianMap_of_finrank (hf.isImmersion.mfderiv_injective (by simp)) hdim)
 
-/-- **Embedded curves in a surface are Lagrangian embeddings.** A smooth embedding of a
+/-- *Embedded curves in a surface are Lagrangian embeddings.* A smooth embedding of a
 one-dimensional manifold into a two-dimensional manifold with a nondegenerate two-form is a
 Lagrangian embedding. -/
 theorem isLagrangianEmbedding_of_finrank_eq_one (hf : Manifold.IsSmoothEmbedding J I ∞ f)

@@ -13,25 +13,27 @@ import TauCeti.Analysis.RCLike.OperatorNorm
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso true
+
 /-!
 # Pointwise power bounds at a puncture
 
 Power decay of the energy of a pseudoholomorphic curve gives a power bound on its full
-differential. With taming constant `c > 0` and structure bound `M ≥ 0`, the exponent is
-`c / (1 + M)² - 1`, which is strictly greater than `-1`. Consequently the speed along
+differential. With taming constant $`c > 0` and structure bound $`M \ge 0`, the exponent is
+$`c / (1 + M)^2 - 1`, which is strictly greater than $`-1`. Consequently the speed along
 every radial segment is integrable up to the puncture. This supplies the finite radial
 length needed to extend the curve continuously; no value or regularity at the puncture
 is assumed here.
 
-The target structure may vary with the image point. A compact image in a neighbourhood
-where the structure is `C²` supplies the uniform small-energy mean-value inequality.
-The energy-decay input is `SymplecticForm.integral_norm_fderiv_one_sq_ball_le_rpow`;
-the punctured-disc mean-value input is
-`TauCeti.exists_pos_sq_norm_fderiv_one_le_energy`.
+The target structure may vary with the image point. A compact image in a neighbourhood where the
+structure is $`C^2` supplies the uniform small-energy mean-value inequality. The energy-decay input
+is
+{name (full := TauCeti.SymplecticForm.integral_norm_fderiv_one_sq_ball_le_rpow)}`SymplecticForm.integral_norm_fderiv_one_sq_ball_le_rpow`;
+the punctured-disc mean-value input is {name}`TauCeti.exists_pos_sq_norm_fderiv_one_le_energy`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5.
 -/
 
@@ -72,7 +74,7 @@ private theorem exists_energy_power_bound
   simpa only [b, α, E, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using h
 
 /-- The differential of a finite-energy pseudoholomorphic curve on a punctured disc has a
-power bound with exponent strictly greater than `-1`. Both the radius and the bound are
+power bound with exponent strictly greater than $`-1`. Both the radius and the bound are
 uniform in the direction of approach. The value of the curve at the puncture is unrestricted.
 -/
 theorem exists_pos_norm_fderiv_le_rpow

@@ -10,42 +10,48 @@ import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularizing kernel elements of the model normal operator of an orbit torus
 
-Let `D u = ∂s u + (J₀ ∂t u + S(t) u)` be the model normal operator of an orbit torus
-(`TauCeti.orbitTorusOperator`), acting on maps `u : ℝ × ℝ → V`, with `J₀² = -1` and a `C¹` path
-`S` of operators depending on `t` only. Its kernel is described in
-`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.NormalOperator` for `C²` maps twisted
+Let $`D u = \partial s u + (J_0 \partial t u + S(t) u)` be the model normal operator of an orbit
+torus ({name}`TauCeti.orbitTorusOperator`), acting on maps
+$`u : \mathbb{R} \times \mathbb{R} \to V`, with $`J_0^2 = -1` and a $`C^1` path $`S` of operators
+depending on $`t` only. Its kernel is described in
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.NormalOperator` for $`C^2` maps twisted
 by signs along the generators of the deck group of a finite cover of the torus, while the Fredholm
-realizations of normal operators see their kernel as `C¹` maps. This file closes the gap: a nonzero
-`C¹` kernel element produces a nonzero `C²` kernel element with all the twists of the first, that
-is with `w (z + q) = ε • w z` whenever `u (z + q) = ε • u z`, for every translation `q`
-(`TauCeti.exists_contDiff_two_ne_zero_orbitTorusOperator_eq_zero_of_contDiff_one`). The
-translations include those of the skew covers, along `(a ℓ, n d)`.
+realizations of normal operators see their kernel as $`C^1` maps. This file closes the gap: a
+nonzero $`C^1` kernel element produces a nonzero $`C^2` kernel element with all the twists of the
+first, that is with $`w (z + q) = \varepsilon \cdot w z` whenever
+$`u (z + q) = \varepsilon \cdot u z`, for every translation $`q`
+({forward}`TauCeti.exists_contDiff_two_ne_zero_orbitTorusOperator_eq_zero_of_contDiff_one`). The
+translations include those of the skew covers, along $`(a \mathcal{l}, n d)`.
 
-The operator does not depend on `s`, so it commutes with averaging in `s`. For a smooth compactly
-supported weight `ρ`, the average
+The operator does not depend on $`s`, so it commutes with averaging in $`s`. For a smooth compactly
+supported weight $`\rho`, the average
 
-`u_ρ (s, t) = ∫ ρ(σ) u (s - σ, t) dσ`
+$`u_\rho(s, t) = \int \rho(\sigma) u(s - \sigma, t) \, d\sigma`
 
-is again a `C¹` kernel element with the same twists, since averaging in `s` commutes with every
-translation of the plane. Its `s`-derivative is, after an integration
-by parts, the average of `u` against `ρ'`, a `C¹` map; and the equation
-`J₀ ∂t u_ρ = -∂s u_ρ - S(t) u_ρ` with `J₀⁻¹ = -J₀` shows that its `t`-derivative is `C¹` as well.
-So `u_ρ` is `C²`. If every such average vanished, `u` would vanish by the fundamental lemma of the
-calculus of variations (`ae_eq_zero_of_integral_contDiff_smul_eq_zero`). Averaging smooths only
-in `s`: the extra regularity in `t` comes from the equation above, and the twists are inherited.
+is again a $`C^1` kernel element with the same twists, since averaging in $`s` commutes with every
+translation of the plane. Its $`s`-derivative is, after an integration by parts, the average of $`u`
+against $`\rho'`, a $`C^1` map; and the equation
+$`J_0 \partial t u_{\rho} = -\partial s u_{\rho} - S(t) u_{\rho}` with $`J_0^{-1} = -J_0` shows that
+its $`t`-derivative is $`C^1` as well. So $`u_{\rho}` is $`C^2`. If every such average vanished,
+$`u` would vanish by the fundamental lemma of the calculus of variations
+({name}`ae_eq_zero_of_integral_contDiff_smul_eq_zero`). Averaging smooths only in $`s`: the extra
+regularity in $`t` comes from the equation above, and the twists are inherited.
 
 ## Main results
 
-* `TauCeti.exists_contDiff_two_ne_zero_orbitTorusOperator_eq_zero_of_contDiff_one`: a nonzero
-  `C¹` kernel element of `D` gives a nonzero `C²` one with the same twists.
+* {forward}`TauCeti.exists_contDiff_two_ne_zero_orbitTorusOperator_eq_zero_of_contDiff_one`: a
+  nonzero $`C^1` kernel element of $`D` gives a nonzero $`C^2` one with the same twists.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Springer, 1983,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Springer, 1983,
   Theorem 1.3.2 (regularization by convolution); here the convolution is in one variable only.
 -/
 
@@ -61,7 +67,8 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {J₀ : V →L[ℝ] V} {S : ℝ → V →L[ℝ] V} {u : ℝ × ℝ → V} {ρ : ℝ → ℝ} {q : ℝ × ℝ} {ε : ℝ}
 
-/-- The average `∫ ρ(σ) u (z + (-σ, 0)) dσ` of `u` in its first variable against the weight `ρ`. -/
+/-- The average $`\int \rho(\sigma) u(z + (-\sigma, 0)) \, d\sigma` of {lean}`u` in its first
+variable against the weight {lean}`ρ`. -/
 private def fstAverage (ρ : ℝ → ℝ) (u : ℝ × ℝ → V) (z : ℝ × ℝ) : V :=
   ∫ σ, ρ σ • u (z + (-σ, 0))
 
@@ -95,15 +102,15 @@ private theorem fderiv_smul_comp_add (hu : Differentiable ℝ u) (r : ℝ) (c x 
     (hu (x + c)).comp x (differentiableAt_id.add_const c)
   rw [fderiv_fun_const_smul h, fderiv_comp_add_right]
 
-/-- An average of a `C¹` map against a `C¹` compactly supported weight is `C¹`. -/
+/-- An average of a $`C^1` map against a $`C^1` compactly supported weight is $`C^1`. -/
 private theorem contDiff_fstAverage (hρ : ContDiff ℝ 1 ρ) (hρs : HasCompactSupport ρ)
     (hu : ContDiff ℝ 1 u) : ContDiff ℝ 1 (fstAverage ρ u) := by
   rw [fstAverage_eq_setIntegral_tsupport]
   exact ContDiff.parametric_integral hρs.isCompact subset_rfl hρs.isCompact.measure_ne_top
     (contDiff_uncurry_smul_comp (n := 1) hρ hu)
 
-/-- **Differentiation under the average.** The derivative of an average of a `C¹` map in a
-direction `w` is the average of the derivatives of the map in the direction `w`. -/
+/-- *Differentiation under the average.* The derivative of an average of a $`C^1` map in a
+direction {lean}`w` is the average of the derivatives of the map in the direction {lean}`w`. -/
 private theorem fderiv_fstAverage_apply (hρ : ContDiff ℝ 1 ρ) (hρs : HasCompactSupport ρ)
     (hu : ContDiff ℝ 1 u) (z w : ℝ × ℝ) :
     fderiv ℝ (fstAverage ρ u) z w = ∫ σ, ρ σ • fderiv ℝ u (z + (-σ, 0)) w := by
@@ -118,9 +125,9 @@ private theorem fderiv_fstAverage_apply (hρ : ContDiff ℝ 1 ρ) (hρs : HasCom
     simp_rw [fderiv_smul_comp_add (hu.differentiable one_ne_zero)]
     exact hρ.continuous.smul ((hu.continuous_fderiv one_ne_zero).comp (by fun_prop))
 
-/-- **The `s`-derivative of an average.** After an integration by parts in `σ`, the derivative
-of an average of a `C¹` map in the direction `(1, 0)` is the average against the derivative of the
-weight. -/
+/-- *The $`s`-derivative of an average.* After an integration by parts in $`\sigma`, the derivative
+of an average of a $`C^1` map in the direction $`(1, 0)` is the average against the derivative of
+the weight. -/
 private theorem fderiv_fstAverage_apply_one_zero (hρ : ContDiff ℝ 2 ρ) (hρs : HasCompactSupport ρ)
     (hu : ContDiff ℝ 1 u) (z : ℝ × ℝ) :
     fderiv ℝ (fstAverage ρ u) z (1, 0) = fstAverage (deriv ρ) u z := by
@@ -150,8 +157,8 @@ private theorem fderiv_fstAverage_apply_one_zero (hρ : ContDiff ℝ 2 ρ) (hρs
   simp only [ContinuousLinearMap.lsmul_apply, smul_neg, integral_neg, neg_inj] at hibp
   exact hibp
 
-/-- **Averages commute with the operator.** The operator `D` does not depend on `s`, so the
-average of a `C¹` kernel element of `D` is a kernel element. -/
+/-- *Averages commute with the operator.* The operator $`D` does not depend on $`s`, so the
+average of a $`C^1` kernel element of $`D` is a kernel element. -/
 private theorem orbitTorusOperator_fstAverage [CompleteSpace V] (hρ : ContDiff ℝ 1 ρ)
     (hρs : HasCompactSupport ρ)
     (hu : ContDiff ℝ 1 u) (hD : ∀ z, orbitTorusOperator J₀ S u z = 0)
@@ -178,8 +185,9 @@ private theorem orbitTorusOperator_fstAverage [CompleteSpace V] (hρ : ContDiff 
   simp only [map_smul, ← smul_add, Prod.snd_add, add_zero] at h ⊢
   rw [h, smul_zero]
 
-/-- An average of a map twisted by `ε` along a translation `q` is twisted by `ε` along `q`: the
-average is a convolution in the first variable, which commutes with every translation. -/
+/-- An average of a map twisted by {lean}`ε` along a translation {lean}`q` is twisted by {lean}`ε`
+along {lean}`q`: the average is a convolution in the first variable, which commutes with every
+translation. -/
 private theorem fstAverage_add (h : ∀ z, u (z + q) = ε • u z) (z : ℝ × ℝ) :
     fstAverage ρ u (z + q) = ε • fstAverage ρ u z := by
   rw [fstAverage, fstAverage, ← integral_smul]
@@ -187,7 +195,7 @@ private theorem fstAverage_add (h : ∀ z, u (z + q) = ε • u z) (z : ℝ × �
   dsimp only
   rw [add_right_comm, h, smul_comm]
 
-/-- **Averages detect nonzero maps.** If every average of a continuous map against a smooth
+/-- *Averages detect nonzero maps.* If every average of a continuous map against a smooth
 compactly supported weight vanishes, the map vanishes. -/
 private theorem eq_zero_of_forall_fstAverage_eq_zero [CompleteSpace V] (hu : Continuous u)
     (h : ∀ ρ : ℝ → ℝ, ContDiff ℝ ∞ ρ → HasCompactSupport ρ → fstAverage ρ u = 0) : u = 0 := by
@@ -201,11 +209,12 @@ private theorem eq_zero_of_forall_fstAverage_eq_zero [CompleteSpace V] (hu : Con
   have h := congr_fun h0 0
   rwa [neg_zero, Prod.mk_zero_zero, add_zero] at h
 
-/-- **Regularization of kernel elements.** Let `J₀² = -1` and let `S` be a `C¹` path of operators.
-If `u` is a nonzero `C¹` map with `D u = ∂s u + (J₀ ∂t u + S(t) u) = 0`, then there is a nonzero
-`C²` map `w` with `D w = 0` which has every twist of `u`: whenever `u (z + q) = ε • u z` for all
-`z`, also `w (z + q) = ε • w z` for all `z`. It is an average of `u` in `s` against a smooth
-compactly supported weight. -/
+/-- *Regularization of kernel elements.* Let $`J_0^2 = -1` and let {lean}`S` be a $`C^1` path of
+operators. If {lean}`u` is a nonzero $`C^1` map with
+$`D u = \partial s u + (J_0 \partial t u + S(t) u) = 0`, then there is a nonzero $`C^2` map $`w`
+with $`D w = 0` which has every twist of {lean}`u`: whenever $`u (z + q) = \varepsilon \cdot u z`
+for all $`z`, also $`w (z + q) = \varepsilon \cdot w z` for all $`z`. It is an average of {lean}`u`
+in $`s` against a smooth compactly supported weight. -/
 theorem exists_contDiff_two_ne_zero_orbitTorusOperator_eq_zero_of_contDiff_one [CompleteSpace V]
     (hJ₀sq : ∀ x, J₀ (J₀ x) = -x) (hS : ContDiff ℝ 1 S) (hu : ContDiff ℝ 1 u) (hu0 : u ≠ 0)
     (hD : ∀ z, orbitTorusOperator J₀ S u z = 0) :

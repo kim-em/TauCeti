@@ -17,6 +17,9 @@ import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-energy rigidity for maps into tame symplectic spaces
@@ -29,22 +32,23 @@ may be any measure positive on nonempty open sets.
 
 This is the elementary rigidity input in the compactness theory of holomorphic disks and strips:
 nonconstant components must have positive energy. The energy convention is that of
-`TauCeti.SymplecticForm.stdComplexLineEnergy`.
+{name}`TauCeti.SymplecticForm.stdComplexLineEnergy`.
 
 For a varying tame target structure, vanishing symplectic area likewise forces a holomorphic
-map from a connected open subset of `ℂ` to be constant, as well as a solution of
-`∂ₜu = J(z) ∂ₛu` on a connected open subset of `ℝ × ℝ`
-(`TauCeti.SymplecticForm.exists_eqOn_const_of_isComplexLinearMap_of_integral_eq_zero`).
+map from a connected open subset of $`\mathbb{C}` to be constant, as well as a solution of
+$`\partial_t u = J(z)\, \partial_s u` on a connected open subset of $`\mathbb{R} \times \mathbb{R}`
+({forward}`TauCeti.SymplecticForm.exists_eqOn_const_of_isComplexLinearMap_of_integral_eq_zero`).
 No regularity of the structure is needed. Continuity of the area density is explicit for
 arbitrary normed targets.
 
-On the whole plane, a finite-energy `C²` map into a finite-dimensional symplectic vector space
-has zero symplectic area (`TauCeti.SymplecticForm.integral_fderiv_apply_eq_zero`). So a
+On the whole plane, a finite-energy $`C^2` map into a finite-dimensional symplectic vector space has
+zero symplectic area ({name}`TauCeti.SymplecticForm.integral_fderiv_apply_eq_zero`). So a
 finite-energy pseudoholomorphic plane in a symplectic vector space is constant, both for maps
-`ℂ → V` holomorphic for a target structure `J(u)`
-(`TauCeti.SymplecticForm.exists_eq_const_of_isJHolomorphicAt_of_integrable_norm_fderiv_sq`) and
-for maps `ℝ × ℝ → V` solving `∂ₜu = J(z) ∂ₛu` for a domain-dependent structure `J(z)`
-(`TauCeti.SymplecticForm.exists_eq_const_of_isComplexLinearMap_of_integrable_norm_fderiv_sq`).
+$`\mathbb{C} \to V` holomorphic for a target structure $`J(u)`
+({forward}`TauCeti.SymplecticForm.exists_eq_const_of_isJHolomorphicAt_of_integrable_norm_fderiv_sq`)
+and for maps $`\mathbb{R} \times \mathbb{R} \to V` solving $`\partial_t u = J(z)\, \partial_s u` for
+a domain-dependent structure $`J(z)`
+({forward}`TauCeti.SymplecticForm.exists_eq_const_of_isComplexLinearMap_of_integrable_norm_fderiv_sq`).
 
 The mathematical argument is standard; see McDuff--Salamon, *J-holomorphic Curves and Symplectic
 Topology*, 2nd ed., Section 4.1 (energy and area) and Section 4.5 (the end of a finite-energy
@@ -63,9 +67,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 variable {ω : SymplecticForm V} {J : AlmostComplexStructure V}
 variable {U : Set (ℝ × ℝ)} {f : ℝ × ℝ → V} {μ : Measure (ℝ × ℝ)}
 
-/-- On a connected open domain, zero energy is equivalent to constancy for a `C¹` map
+/-- On a connected open domain, zero energy is equivalent to constancy for a $`C^1` map
 into a tame almost complex target. The real energy density must be a.e. measurable, as in
-`stdComplexLineEnergy_eq_zero_iff`; holomorphicity is not required. -/
+{name}`stdComplexLineEnergy_eq_zero_iff`; holomorphicity is not required. -/
 theorem stdComplexLineEnergy_eq_zero_iff_exists_eqOn_const [μ.IsOpenPosMeasure]
     (hU : IsOpen U) (hconn : IsPreconnected U) (hf : ContDiffOn ℝ 1 f U)
     (htame : ω.Tames J)
@@ -97,7 +101,7 @@ theorem stdComplexLineEnergy_eq_zero_iff_exists_eqOn_const [μ.IsOpenPosMeasure]
     filter_upwards [ae_restrict_mem hU.measurableSet] with x hx
     simp [hzero x hx]
 
-/-- A nonconstant `C¹` map on a connected open domain has strictly positive energy when its
+/-- A nonconstant $`C^1` map on a connected open domain has strictly positive energy when its
 target form tames the almost complex structure. -/
 theorem stdComplexLineEnergy_pos_of_ne [μ.IsOpenPosMeasure]
     (hU : IsOpen U) (hconn : IsPreconnected U) (hf : ContDiffOn ℝ 1 f U)
@@ -113,7 +117,7 @@ theorem stdComplexLineEnergy_pos_of_ne [μ.IsOpenPosMeasure]
     (ω.stdComplexLineEnergy_eq_zero_iff_exists_eqOn_const hU hconn hf htame hmeas).mp hzero
   exact hxy ((hc x hx).trans (hc y hy).symm)
 
-/-- A holomorphic map on a connected open subset of `ℂ` with zero symplectic area is
+/-- A holomorphic map on a connected open subset of $`\mathbb{C}` with zero symplectic area is
 constant. The target structure may vary, and needs only to be tamed at the image points.
 The measure must be positive on nonempty open sets, and integrability of the area density
 is explicit so a divergent integral cannot count as zero. Continuity of the area density
@@ -161,9 +165,11 @@ theorem exists_eqOn_const_of_integral_eq_zero_of_continuousOn
   exact hU.exists_is_const_of_fderiv_eq_zero hconn
     (fun z hz ↦ (hhol z hz).differentiableAt.differentiableWithinAt) hderiv
 
-/-- **Finite-energy holomorphic planes in a symplectic vector space are constant.** Let
-`u : ℂ → V` be a `C²` map, holomorphic for a target structure `J(u)` tamed by `ω` at every image
-point. If `‖du‖²` is integrable over the plane, then `u` is constant. -/
+/-- *Finite-energy holomorphic planes in a symplectic vector space are constant.* Let
+$`u : \mathbb{C} \to V` be a $`C^2` map, holomorphic for a target structure $`J(u)` tamed by
+{lean}`ω` at every image point. If $`\|du\|^2` is integrable over the plane, then {lean}`u` is
+constant.
+-/
 theorem exists_eq_const_of_isJHolomorphicAt_of_integrable_norm_fderiv_sq [FiniteDimensional ℝ V]
     (ω : SymplecticForm V) {u : ℂ → V} {J : V → AlmostComplexStructure V} (hu : ContDiff ℝ 2 u)
     (hhol : ∀ z, IsJHolomorphicAt (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ) J u z)
@@ -178,11 +184,11 @@ theorem exists_eq_const_of_isJHolomorphicAt_of_integrable_norm_fderiv_sq [Finite
     (by rw [setIntegral_univ]; exact ω.integral_fderiv_apply_eq_zero hu henergy)
   exact ⟨c, funext fun z ↦ hc (mem_univ z)⟩
 
-/-- A solution of `∂ₜu = J(z) ∂ₛu` on a connected open subset of `ℝ × ℝ` with zero symplectic
-area is constant, when each `J(z)` is tamed by `ω`. The measure must be positive on nonempty open
-sets, and integrability of the area density is explicit so a divergent integral cannot count as
-zero. Continuity of the area density is assumed explicitly, allowing arbitrary real normed
-targets. -/
+/-- A solution of $`\partial_t u = J(z)\, \partial_s u` on a connected open subset of
+$`\mathbb{R} \times \mathbb{R}` with zero symplectic area is constant, when each $`J(z)` is tamed by
+{lean}`ω`. The measure must be positive on nonempty open sets, and integrability of the area density
+is explicit so a divergent integral cannot count as zero. Continuity of the area density is assumed
+explicitly, allowing arbitrary real normed targets. -/
 theorem exists_eqOn_const_of_isComplexLinearMap_of_integral_eq_zero
     {ν : Measure (ℝ × ℝ)} [ν.IsOpenPosMeasure] {u : ℝ × ℝ → V}
     {J : ℝ × ℝ → AlmostComplexStructure V}
@@ -216,11 +222,11 @@ theorem exists_eqOn_const_of_isComplexLinearMap_of_integral_eq_zero
       (((hCR z hz).eq_zero_iff_apply_stdComplexLineReal).2 hreal)
   exact hU.exists_is_const_of_fderiv_eq_zero hconn hu hderiv
 
-/-- **Finite-energy pseudoholomorphic planes in a symplectic vector space are constant, in real
-coordinates.** Let `u : ℝ × ℝ → V` be a `C²` solution of the Cauchy–Riemann equation
-`∂ₜu = J(z) ∂ₛu`, where each `J(z)` is tamed by `ω`. If `‖du‖²` is integrable over the plane, then
-`u` is constant. The structure may depend on the domain point, and through `u` on the target
-point. -/
+/-- *Finite-energy pseudoholomorphic planes in a symplectic vector space are constant, in real
+coordinates.* Let $`u : \mathbb{R} \times \mathbb{R} \to V` be a $`C^2` solution of the
+Cauchy–Riemann equation $`\partial_t u = J(z)\, \partial_s u`, where each $`J(z)` is tamed by
+{lean}`ω`. If $`\|du\|^2` is integrable over the plane, then {lean}`u` is constant. The structure
+may depend on the domain point, and through {lean}`u` on the target point. -/
 theorem exists_eq_const_of_isComplexLinearMap_of_integrable_norm_fderiv_sq
     [FiniteDimensional ℝ V] (ω : SymplecticForm V) {u : ℝ × ℝ → V}
     {J : ℝ × ℝ → AlmostComplexStructure V} (hu : ContDiff ℝ 2 u) (hJ : ∀ z, ω.Tames (J z))

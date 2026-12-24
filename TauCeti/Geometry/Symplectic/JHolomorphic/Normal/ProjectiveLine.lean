@@ -11,48 +11,51 @@ import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Sphere
 import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.Normal
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.SphereIndex
 import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Nijenhuis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The incidence sign of a line of complex projective space
 
-A line of `CPⁿ⁺¹`, the map `[x] ↦ [A x]` of an injective linear map `A : ℂ² → ℂⁿ⁺²`, is a smooth
-pseudoholomorphic embedding of the Riemann sphere
-(`TauCeti.ComplexProjectiveSpace.lineEmbedding`,
-`TauCeti.ComplexProjectiveSpace.isPseudoholomorphic_lineEmbedding`). So it has an incidence sign
-through any finitely many points of the sphere (`TauCeti.SmoothEmbedding.normalIncidenceSign`), the
-sign with which it is counted among the embedded curves through their images. The almost complex
-structure of `CPⁿ⁺¹` is integrable
-(`TauCeti.SmoothAlmostComplexStructure.nijenhuis_ofComplexManifold`), so the normal operator of
-the line is complex linear, and a nonzero incidence sign of a line is `1`
-(`TauCeti.ComplexProjectiveSpace.normalIncidenceSign_lineEmbedding_eq_one_of_ne_zero`): a line is
-never counted negatively, for any smooth metric on `CPⁿ⁺¹`.
+A line of $`\mathrm{CP}^{n+1}`, the map $`[x] \mapsto [A x]` of an injective linear map
+$`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`, is a smooth pseudoholomorphic embedding of the Riemann
+sphere ({name}`TauCeti.ComplexProjectiveSpace.lineEmbedding`,
+{name}`TauCeti.ComplexProjectiveSpace.isPseudoholomorphic_lineEmbedding`). So it has an incidence
+sign through any finitely many points of the sphere
+({name}`TauCeti.SmoothEmbedding.normalIncidenceSign`), the sign with which it is counted among the
+embedded curves through their images. The almost complex structure of $`\mathrm{CP}^{n+1}` is
+integrable ({name}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_ofComplexManifold`), so the normal
+operator of the line is complex linear, and a nonzero incidence sign of a line is $`1`
+({forward}`TauCeti.ComplexProjectiveSpace.normalIncidenceSign_lineEmbedding_eq_one_of_ne_zero`): a
+line is never counted negatively, for any smooth metric on $`\mathrm{CP}^{n+1}`.
 
-For `n = 1` this is the sign with which the count of lines of `CP²` through two distinct points
-counts the line through them, and it is `1`
-(`TauCeti.ComplexProjectiveSpace.normalIncidenceSign_lineEmbedding_eq_one`). The sign is nonzero
-exactly when the normal operator of the line augmented by the evaluation at the two distinct points
-is bijective (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_zero_iff`). The normal bundle
-of a line of `CP²` has degree `1`
-(`TauCeti.ComplexProjectiveSpace.`
-`evalFundamentalClass_firstChernClass_normalComplexStructure_lineEmbedding`), so by the
-Riemann–Roch formula over the sphere
-(`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_two_mul_succ_of_eulerChar_eq_two`) its
-normal operator has index `4`, and on a line bundle of degree `1` with index at least `4` the
+For $`n = 1` this is the sign with which the count of lines of $`\mathrm{CP}^2` through two distinct
+points counts the line through them, and it is $`1`
+({forward}`TauCeti.ComplexProjectiveSpace.normalIncidenceSign_lineEmbedding_eq_one`). The sign is
+nonzero exactly when the normal operator of the line augmented by the evaluation at the two distinct
+points is bijective ({name}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_zero_iff`). The
+normal bundle of a line of $`\mathrm{CP}^2` has degree $`1` (namespace
+{name}`TauCeti.ComplexProjectiveSpace`:
+{name (full := TauCeti.ComplexProjectiveSpace.evalFundamentalClass_firstChernClass_normalComplexStructure_lineEmbedding)}`evalFundamentalClass_firstChernClass_normalComplexStructure_lineEmbedding`),
+so by the Riemann–Roch formula over the sphere
+({name}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_two_mul_succ_of_eulerChar_eq_two`) its
+normal operator has index $`4`, and on a line bundle of degree $`1` with index at least $`4` the
 augmented operator at two distinct points is bijective
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_bijective_of_le_index`).
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_bijective_of_le_index`).
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.normalIncidenceSign_lineEmbedding_eq_one_of_ne_zero`: a nonzero
-  incidence sign of a line of `CPⁿ⁺¹` is `1`.
-* `TauCeti.ComplexProjectiveSpace.normalIncidenceSign_lineEmbedding_eq_one`: the incidence sign of
-  a line of `CP²` through two distinct points is `1`.
+* {forward}`TauCeti.ComplexProjectiveSpace.normalIncidenceSign_lineEmbedding_eq_one_of_ne_zero`: a
+  nonzero incidence sign of a line of $`\mathrm{CP}^{n+1}` is $`1`.
+* {forward}`TauCeti.ComplexProjectiveSpace.normalIncidenceSign_lineEmbedding_eq_one`: the incidence
+  sign of a line of $`\mathrm{CP}^2` through two distinct points is $`1`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (curves through fixed points and their signs).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52, 2012, Section 3.1 (the normal bundle of an embedded curve) and
   Example 1.3.4 (the lines of projective space).
 -/
@@ -77,10 +80,11 @@ variable {n : ℕ} {A : (Fin 2 → ℂ) →ₗ[ℂ] Fin (n + 2) → ℂ}
   [IsContMDiffRiemannianBundle 𝓘(ℝ, Fin (n + 1) → ℂ) ∞ (Fin (n + 1) → ℂ)
     (fun y : ComplexProjectiveSpace (n + 1) ↦ TangentSpace 𝓘(ℝ, Fin (n + 1) → ℂ) y)]
 
-/-- **A line of `CPⁿ⁺¹` is never counted negatively.** For every smooth metric on `CPⁿ⁺¹` and
-finitely many points `x` of the Riemann sphere, the incidence sign of the line of an injective
-linear map `A : ℂ² → ℂⁿ⁺²` through the points is `1` as soon as it is nonzero. The almost complex
-structure of `CPⁿ⁺¹` is integrable, so the normal operator of the line is complex linear. -/
+/-- *A line of $`\mathrm{CP}^{n+1}` is never counted negatively.* For every smooth metric on
+$`\mathrm{CP}^{n+1}` and finitely many points {lean}`x` of the Riemann sphere, the incidence sign of
+the line of an injective linear map $`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}` through the points is
+$`1` as soon as it is nonzero. The almost complex structure of $`\mathrm{CP}^{n+1}` is integrable,
+so the normal operator of the line is complex linear. -/
 theorem normalIncidenceSign_lineEmbedding_eq_one_of_ne_zero (hA : Injective A)
     (hdim : finrank ℝ P = finrank ℝ (Fin (n + 1) → ℂ) - finrank ℝ ℂ) {ι : Type*} [Finite ι]
     (x : ι → OnePoint ℂ)
@@ -103,16 +107,16 @@ variable {A : (Fin 2 → ℂ) →ₗ[ℂ] Fin 3 → ℂ}
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [Fact (finrank ℝ P = 2 * finrank ℂ ℂ)]
 
-/-- **The line of `CP²` through two points is counted with sign `1`.** For every smooth metric on
-`CP²` and two distinct points `x` of the Riemann sphere, the incidence sign of the line of an
-injective linear map `A : ℂ² → ℂ³` through the points, with its complex normal bundle read as a
-line bundle, is `1`. The metric `g` is an explicit argument since `CP²` carries no preferred
-metric instance. The normal bundle has first Chern number `1`
-(`TauCeti.ComplexProjectiveSpace.`
-`evalFundamentalClass_firstChernClass_normalComplexStructure_lineEmbedding`), so by the
-Riemann–Roch formula the normal operator has index `4`, and a solution vanishing at two distinct
+/-- *The line of $`\mathrm{CP}^2` through two points is counted with sign $`1`.* For every smooth
+metric on $`\mathrm{CP}^2` and two distinct points {lean}`x` of the Riemann sphere, the incidence
+sign of the line of an injective linear map $`A : \mathbb{C}^2 \to \mathbb{C}^3` through the points,
+with its complex normal bundle read as a line bundle, is $`1`. The metric {lean}`g` is an explicit
+argument since $`\mathrm{CP}^2` carries no preferred metric instance. The normal bundle has first
+Chern number $`1` (namespace {name}`TauCeti.ComplexProjectiveSpace`:
+{name}`evalFundamentalClass_firstChernClass_normalComplexStructure_lineEmbedding`), so by the
+Riemann–Roch formula the normal operator has index $`4`, and a solution vanishing at two distinct
 points vanishes: the normal operator augmented by the evaluation at the points is bijective. It is
-complex linear since `CP²` is a complex manifold. -/
+complex linear since $`\mathrm{CP}^2` is a complex manifold. -/
 theorem normalIncidenceSign_lineEmbedding_eq_one (hA : Injective A)
     (g : RiemannianBundle (fun y : ComplexProjectiveSpace 2 ↦ TangentSpace 𝓘(ℝ, Fin 2 → ℂ) y))
     (hg : IsContMDiffRiemannianBundle 𝓘(ℝ, Fin 2 → ℂ) ∞ (Fin 2 → ℂ)

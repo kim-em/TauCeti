@@ -10,72 +10,80 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.DeterminantS
 import Mathlib.Data.Int.Order.Units
 import TauCeti.Analysis.Complex.QuasiPeriodic.CauchyRiemann
 import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal operator of a torus with a flat normal line
 
-Let `C = ℂ ⧸ Λ` be a torus, for a full lattice `Λ ⊆ ℂ`. When the normal line of an embedded
-square-zero torus carries a flat unitary connection, its normal Cauchy–Riemann operator is, in a
-periodic unitary frame, the complex-linear operator `∂bar + c` with a constant coefficient `c ∈ ℂ`.
-Its periodic solutions on the plane are governed by the holonomy `exp (2i Im (c conj ω))` of that
-flat line around the periods `ω ∈ Λ`. This file computes the Fredholm realization
-`W^{1,p}(C, ℂ) → Lᵖ(C, Λ^{0,1})` of `∂bar + c` (`TauCeti.torusCauchyRiemannSobolevL` with constant
-coefficients), `1 < p < ∞`, and its determinant sign.
+Let $`C = \mathbb{C} / \Lambda` be a torus, for a full lattice $`\Lambda \subseteq \mathbb{C}`. When
+the normal line of an embedded square-zero torus carries a flat unitary connection, its normal
+Cauchy–Riemann operator is, in a periodic unitary frame, the complex-linear operator
+$`\bar{\partial} + c` with a constant coefficient $`c \in \mathbb{C}`. Its periodic solutions on the
+plane are governed by the holonomy $`\exp(2i \operatorname{Im}(c \overline{\omega}))` of that flat
+line around the periods $`\omega \in \Lambda`. This file computes the Fredholm realization
+$`W^{1,p}(C, \mathbb{C}) \to L^p(C, \Lambda^{0,1})` of $`\bar{\partial} + c`
+({name}`TauCeti.torusCauchyRiemannSobolevL` with constant coefficients), $`1 < p < \infty`, and its
+determinant sign.
 
-**Invertibility.** The realization of `∂bar + c` is bijective exactly when the holonomy is
-nontrivial, that is when `Im (c conj ω)` is not an integer multiple of `π` for some `ω ∈ Λ`
-(`TauCeti.bijective_torusCauchyRiemannSobolevL_const_iff`). If the holonomy is nontrivial, every
-periodic solution vanishes (`TauCeti.eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero`), so the
-realization is injective, and it has index `0` (`TauCeti.index_torusCauchyRiemannSobolevL_eq_zero`).
-If the holonomy is trivial, the twisted exponential `exp (conj c z - c conj z)` is a nonzero
-smooth periodic solution. Since `∂bar + c` is complex linear, an invertible realization has
-determinant sign `1` for its canonical orientation
-(`TauCeti.detLineSign_torusCanonicalDetLineOrientation_const`).
+*Invertibility.* The realization of $`\bar{\partial} + c` is bijective exactly when the holonomy is
+nontrivial, that is when $`\operatorname{Im}(c \overline{\omega})` is not an integer multiple of
+$`\pi` for some $`\omega \in \Lambda`
+({forward}`TauCeti.bijective_torusCauchyRiemannSobolevL_const_iff`). If the holonomy is nontrivial,
+every periodic solution vanishes ({name}`TauCeti.eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero`), so
+the realization is injective, and it has index $`0`
+({name}`TauCeti.index_torusCauchyRiemannSobolevL_eq_zero`). If the holonomy is trivial, the twisted
+exponential $`\exp(\overline{c} z - c \overline{z})` is a nonzero smooth periodic solution. Since
+$`\bar{\partial} + c` is complex linear, an invertible realization has determinant sign $`1` for its
+canonical orientation ({forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_const`).
 
-**Irrational holonomy.** Taubes normalizes the flat normal line of a square-zero torus to have
-holonomy of infinite order: `Im (c conj ω₀) / π` is irrational for some period `ω₀`. Then the
-holonomy stays nontrivial after each of the operations under which the four-twist labels of the
-torus are read (`TauCeti.exists_mem_forall_im_mul_conj_ne_of_irrational`):
+*Irrational holonomy.* Taubes normalizes the flat normal line of a square-zero torus to have
+holonomy of infinite order: $`\operatorname{Im}(c \overline{\omega_0}) / \pi` is irrational for some
+period $`\omega_0`. Then the holonomy stays nontrivial after each of the operations under which the
+four-twist labels of the torus are read
+({name}`TauCeti.exists_mem_forall_im_mul_conj_ne_of_irrational`):
 
-* passing to a finite covering torus `ℂ ⧸ Λ'`, `Λ'` of finite index, since a positive multiple
-  of `ω₀` is a period of the cover;
-* passing to a power `N ^ j`, `j ≠ 0`, of the normal line, whose coefficient is `j c`;
-* twisting by a real sign line `χ`, whose phase frame adds the constant
-  `π i (c' 1 + i c' i)` for a real linear form `c'` lifting `χ`, with
-  `exp (2π i c' ω) = (-1) ^ χ ω`; it shifts `Im (c conj ω) / π` by the half-integer `c' ω`
-  (`TauCeti.exists_im_mul_conj_eq_ratCast_mul_pi_of_signTwisted`).
+* passing to a finite covering torus $`\mathbb{C} / \Lambda'`, $`\Lambda'` of finite index, since a
+  positive multiple of $`\omega_0` is a period of the cover;
+* passing to a power $`N^j`, $`j \ne 0`, of the normal line, whose coefficient is $`j c`;
+* twisting by a real sign line $`\chi`, whose phase frame adds the constant
+  $`\pi i (c'(1) + i c'(i))` for a real linear form $`c'` lifting $`\chi`, with
+  $`\exp (2\pi i c' \omega) = (-1)^{\chi} \omega`; it shifts
+  $`\operatorname{Im}(c \overline{\omega}) / \pi` by the half-integer $`c' \omega`
+  ({forward}`TauCeti.exists_im_mul_conj_eq_ratCast_mul_pi_of_signTwisted`).
 
-So on every finite cover, for every power `j ≠ 0` and every rational shift `κ`, the realization of
-the constant-coefficient operator `∂bar + j c + κ` is invertible with determinant sign `1`
-(`TauCeti.bijective_torusCauchyRiemannSobolevL_of_irrational`,
-`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_irrational`). In the phase frame of a sign
-twist the coefficient of the twisted operator becomes `j c + κ` with such a `κ`
-(`TauCeti.torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv_torusLinearPhase`). The
-consequence is that all four twisted determinant signs of such a torus and of each of its finite
-covers are positive, Taubes's label `(+, 0)`
-(`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Flat.Label`). On the divisor bundles
-`N ⊕ N ^ 2 ⊕ ⋯ ⊕ N ^ m` of a multiply covered torus, each leading operator `∂bar + j c`,
-`1 ≤ j ≤ m`, is the case `κ = 0`.
+So on every finite cover, for every power $`j \ne 0` and every rational shift $`\kappa`, the
+realization of the constant-coefficient operator $`\bar{\partial} + j c + \kappa` is invertible with
+determinant sign $`1` ({forward}`TauCeti.bijective_torusCauchyRiemannSobolevL_of_irrational`,
+{forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_irrational`). In the phase frame
+of a sign twist the coefficient of the twisted operator becomes $`j c + \kappa` with such a
+$`\kappa` ({name}`TauCeti.torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv_torusLinearPhase`).
+The consequence is that all four twisted determinant signs of such a torus and of each of its finite
+covers are positive, Taubes's label $`(+, 0)`
+({module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Flat.Label`). On the
+divisor bundles $`N \oplus N^2 \oplus \cdots \oplus N^m` of a multiply covered torus, each leading
+operator $`\bar{\partial} + j c`, $`1 \le j \le m`, is the case $`\kappa = 0`.
 
 ## Main results
 
-* `TauCeti.bijective_torusCauchyRiemannSobolevL_const_iff`: the realization of `∂bar + c` is
-  invertible exactly when its holonomy is nontrivial.
-* `TauCeti.detLineSign_torusCanonicalDetLineOrientation_const`: an invertible realization of
-  `∂bar + c` has determinant sign `1`.
-* `TauCeti.exists_im_mul_conj_eq_ratCast_mul_pi_of_signTwisted`: the phase frame of a sign twist
-  shifts the holonomy by a rational amount.
-* `TauCeti.bijective_torusCauchyRiemannSobolevL_of_irrational`,
-  `TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_irrational`: for irrational holonomy, the
-  flat normal operator on a finite cover, on a power and in a sign twist is invertible with
-  determinant sign `1`.
+* {forward}`TauCeti.bijective_torusCauchyRiemannSobolevL_const_iff`: the realization of
+  $`\bar{\partial} + c` is invertible exactly when its holonomy is nontrivial.
+* {forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_const`: an invertible realization
+  of $`\bar{\partial} + c` has determinant sign $`1`.
+* {forward}`TauCeti.exists_im_mul_conj_eq_ratCast_mul_pi_of_signTwisted`: the phase frame of a sign
+  twist shifts the holonomy by a rational amount.
+* {forward}`TauCeti.bijective_torusCauchyRiemannSobolevL_of_irrational`,
+  {forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_irrational`: for irrational
+  holonomy, the flat normal operator on a finite cover, on a power and in a sign twist is invertible
+  with determinant sign $`1`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893 (square-zero tori, their twisted normal operators and labels).
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
-  J. Differential Geom. **51** (1999), 203–334 (the flat normal model of a square-zero torus).
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893 (square-zero tori, their twisted normal operators and labels).
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
+  J. Differential Geom. *51* (1999), 203–334 (the flat normal model of a square-zero torus).
 -/
 
 public section
@@ -89,10 +97,12 @@ namespace TauCeti
 
 /-! ### Holonomy of the flat line -/
 
-/-- **The phase shift of a sign twist is a half-integer.** Let `c'` be a real linear form lifting a
-sign character `χ` of `Λ`, `exp (2π i c' ω) = (-1) ^ χ ω` for `ω ∈ Λ`. The phase frame of `c'`
-adds the constant `κ = π i (c' 1 + i c' i)` to the coefficient of a twisted operator, and
-`Im (κ conj ω) = π c' ω` is a rational multiple of `π` for every `ω ∈ Λ`. -/
+/-- *The phase shift of a sign twist is a half-integer.* Let {lean}`c'` be a real linear form
+lifting a sign character {lean}`χ` of {lean}`Λ`, $`\exp (2\pi i c' \omega) = (-1)^{\chi} \omega` for
+$`\omega \in \Lambda`. The phase frame of {lean}`c'` adds the constant
+$`\kappa = \pi i (c'(1) + i c'(i))` to the coefficient of a twisted operator, and
+$`\operatorname{Im}(\kappa \overline{\omega}) = \pi c'(\omega)` is a rational multiple of $`\pi` for
+every $`\omega \in \Lambda`. -/
 theorem exists_im_mul_conj_eq_ratCast_mul_pi_of_signTwisted {Λ : AddSubgroup ℂ}
     (c' : ℂ →L[ℝ] ℝ) {χ : Λ →+ ZMod 2}
     (hc' : ∀ g, cexp (2 * π * I * c' (Λ.subtype g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ)) {γ : ℂ}
@@ -127,10 +137,10 @@ theorem exists_im_mul_conj_eq_ratCast_mul_pi_of_signTwisted {Λ : AddSubgroup �
   push_cast
   ring
 
-/-! ### The realization of `∂bar + c` -/
+/-! ### The realization of $`\bar{\partial} + c` -/
 
-/-- For trivial holonomy, the twisted exponential `exp (conj c z - c conj z)` is a smooth
-`Λ`-periodic solution of `∂bar v + c v = 0`. -/
+/-- For trivial holonomy, the twisted exponential $`\exp(\overline{c} z - c \overline{z})` is a
+smooth {lean}`Λ`-periodic solution of $`\partial\operatorname{bar}(v) + c(v) = 0`. -/
 private theorem cexp_mem_signTwisted_inf_contDiffCauchyRiemannKernel {Λ : AddSubgroup ℂ} {c : ℂ}
     (h : ∀ γ ∈ Λ, ∃ n : ℤ, (c * conj γ).im = n * π) :
     (fun z ↦ cexp (conj c * z - conj (conj c) * conj z)) ∈
@@ -156,10 +166,12 @@ section Realization
 variable {Λ : AddSubgroup ℂ} [DiscreteTopology Λ]
   (A : FiniteBundleAtlas ℂ (ℂ ⧸ Λ) ℂ (Trivial (ℂ ⧸ Λ) ℂ)) {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The realization of `∂bar + c` is invertible exactly when its holonomy is nontrivial.** For a
-full lattice `Λ ⊆ ℂ`, `c ∈ ℂ` and `1 < p < ∞`, the realization
-`W^{1,p}(ℂ ⧸ Λ, ℂ) → Lᵖ(ℂ ⧸ Λ, Λ^{0,1})` of `∂bar + c` is bijective if and only if
-`Im (c conj ω)` is not an integer multiple of `π` for some `ω ∈ Λ`. -/
+/-- *The realization of $`\bar{\partial} + c` is invertible exactly when its holonomy is
+nontrivial.* For a full lattice $`\Lambda \subseteq \mathbb{C}`, $`c \in \mathbb{C}` and
+$`1 < p < \infty`, the realization
+$`W^{1,p}(\mathbb{C} / \Lambda, \mathbb{C}) \to L^p(\mathbb{C} / \Lambda, \Lambda^{0,1})` of
+$`\bar{\partial} + c` is bijective if and only if $`\operatorname{Im}(c \overline{\omega})` is not
+an integer multiple of $`\pi` for some $`\omega \in \Lambda`. -/
 theorem bijective_torusCauchyRiemannSobolevL_const_iff [IsZLattice ℝ Λ.toIntSubmodule] (c : ℂ)
     (hp : 1 < p) (hp_top : p ≠ ⊤) :
     Function.Bijective (torusCauchyRiemannSobolevL A (ν := fun _ ↦ c) (μ := fun _ ↦ 0)
@@ -180,10 +192,11 @@ theorem bijective_torusCauchyRiemannSobolevL_const_iff [IsZLattice ℝ Λ.toIntS
     exact eq_zero_of_conjWirtingerDeriv_add_mul_eq_zero (L := Λ.toIntSubmodule) hω₀Λ hω₀ hv
       (fun z ↦ by simpa using heq z) fun γ hγ z ↦ mem_signTwisted_zero.1 hper ⟨γ, hγ⟩ z
 
-/-- **An invertible flat normal operator has determinant sign `1`.** For a full lattice `Λ ⊆ ℂ`
-and `c ∈ ℂ` such that `Im (c conj ω₀)` is not an integer multiple of `π` for some `ω₀ ∈ Λ`, the
-canonical orientation of the realization of the complex-linear operator `∂bar + c`, `1 < p < ∞`,
-has determinant sign `1`. -/
+/-- *An invertible flat normal operator has determinant sign $`1`.* For a full lattice
+$`\Lambda \subseteq \mathbb{C}` and $`c \in \mathbb{C}` such that
+$`\operatorname{Im}(c \overline{\omega_0})` is not an integer multiple of $`\pi` for some
+$`\omega_0 \in \Lambda`, the canonical orientation of the realization of the complex-linear operator
+$`\bar{\partial} + c`, $`1 < p < \infty`, has determinant sign $`1`. -/
 theorem detLineSign_torusCanonicalDetLineOrientation_const [IsZLattice ℝ Λ.toIntSubmodule]
     {c ω₀ : ℂ} (hω₀Λ : ω₀ ∈ Λ) (hω₀ : ∀ n : ℤ, (c * conj ω₀).im ≠ n * π) (hp : 1 < p)
     (hp_top : p ≠ ⊤) :
@@ -196,12 +209,14 @@ theorem detLineSign_torusCanonicalDetLineOrientation_const [IsZLattice ℝ Λ.to
 
 variable [IsZLattice ℝ Λ.toIntSubmodule] {L : AddSubgroup ℂ} {c κ ω₀ : ℂ}
 
-/-- **The flat normal operator of irrational holonomy is invertible on covers, powers and
-twists.** Let `Im (c conj ω₀) / π` be irrational for a period `ω₀` of a subgroup `L ⊆ ℂ`, and let
-the full lattice `Λ` have finite index in `L`. For every integer `j ≠ 0` and every `κ ∈ ℂ` with
-`Im (κ conj ω) / π` rational for `ω ∈ Λ`, such as the phase shift of a sign twist
-(`TauCeti.exists_im_mul_conj_eq_ratCast_mul_pi_of_signTwisted`), the realization of
-`∂bar + j c + κ` on `ℂ ⧸ Λ`, `1 < p < ∞`, is bijective. -/
+/-- *The flat normal operator of irrational holonomy is invertible on covers, powers and twists.*
+Let $`\operatorname{Im}(c \overline{\omega_0}) / \pi` be irrational for a period {lean}`ω₀` of a
+subgroup $`L \subseteq \mathbb{C}`, and let the full lattice {lean}`Λ` have finite index in
+{lean}`L`. For every integer $`j \ne 0` and every $`\kappa \in \mathbb{C}` with
+$`\operatorname{Im}(\kappa \overline{\omega}) / \pi` rational for $`\omega \in \Lambda`, such as the
+phase shift of a sign twist ({name}`TauCeti.exists_im_mul_conj_eq_ratCast_mul_pi_of_signTwisted`),
+the realization of $`\bar{\partial} + j c + \kappa` on $`\mathbb{C} / \Lambda`, $`1 < p < \infty`,
+is bijective. -/
 theorem bijective_torusCauchyRiemannSobolevL_of_irrational (hω₀L : ω₀ ∈ L)
     (hω₀ : Irrational ((c * conj ω₀).im / π)) (hidx : Λ.relIndex L ≠ 0) {j : ℤ} (hj : j ≠ 0)
     (hκ : ∀ γ ∈ Λ, ∃ q : ℚ, (κ * conj γ).im = q * π) (hp : 1 < p) (hp_top : p ≠ ⊤) :
@@ -210,10 +225,10 @@ theorem bijective_torusCauchyRiemannSobolevL_of_irrational (hω₀L : ω₀ ∈ 
   (bijective_torusCauchyRiemannSobolevL_const_iff A _ hp hp_top).2
     (exists_mem_forall_im_mul_conj_ne_of_irrational hω₀L hω₀ hidx hj hκ)
 
-/-- **The flat normal operator of irrational holonomy has determinant sign `1` on covers, powers
-and twists.** Under the hypotheses of
-`TauCeti.bijective_torusCauchyRiemannSobolevL_of_irrational`, the canonical orientation of the
-realization of `∂bar + j c + κ` on `ℂ ⧸ Λ` has determinant sign `1`. -/
+/-- *The flat normal operator of irrational holonomy has determinant sign $`1` on covers, powers and
+twists.* Under the hypotheses of {name}`TauCeti.bijective_torusCauchyRiemannSobolevL_of_irrational`,
+the canonical orientation of the realization of $`\bar{\partial} + j c + \kappa` on
+$`\mathbb{C} / \Lambda` has determinant sign $`1`. -/
 theorem detLineSign_torusCanonicalDetLineOrientation_of_irrational (hω₀L : ω₀ ∈ L)
     (hω₀ : Irrational ((c * conj ω₀).im / π)) (hidx : Λ.relIndex L ≠ 0) {j : ℤ} (hj : j ≠ 0)
     (hκ : ∀ γ ∈ Λ, ∃ q : ℚ, (κ * conj γ).im = q * π) (hp : 1 < p) (hp_top : p ≠ ⊤) :

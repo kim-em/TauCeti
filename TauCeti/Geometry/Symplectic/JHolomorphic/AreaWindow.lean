@@ -9,50 +9,57 @@ public import Mathlib.GroupTheory.OrderOfElement
 public import TauCeti.Algebra.Module.ZLattice.LiftBaseChange
 import Mathlib.Data.Finset.Finsupp
 import Mathlib.Data.Set.Finite.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many curve classes below an area bound
 
-Let `X` be a closed symplectic manifold with symplectic form `ω` and a compatible almost complex
-structure `J`. Write `H = H₂(X; ℤ)` and `ω : H → ℝ` for the symplectic area. Choose closed
-two-forms `ζ₁, …, ζₙ` whose de Rham classes span `H²(X; ℝ)` and let `l : H → ℝⁿ` record their
-integrals. The real extension of `l` to `ℝ ⊗[ℤ] H = H₂(X; ℝ)` is injective. The class `C` of a
-nonconstant `J`-holomorphic curve satisfies two numerical inequalities:
+Let $`X` be a closed symplectic manifold with symplectic form $`\omega` and a compatible almost
+complex structure $`J`. Write $`H = H_2(X; \mathbb{Z})` and $`\omega : H \to \mathbb{R}` for the
+symplectic area. Choose closed two-forms $`\zeta_1, \ldots, \zeta_n` whose de Rham classes span
+$`H^2(X; \mathbb{R})` and let $`l : H \to \mathbb{R}^n` record their integrals. The real extension
+of $`l` to $`\mathbb{R} \otimes_{\mathbb{Z}} H = H_2(X; \mathbb{R})` is injective. The class $`C` of
+a nonconstant $`J`-holomorphic curve satisfies two numerical inequalities:
 
-* its area is positive, `ω(C) > 0`, because `ω` restricts to a positive area form on every
-  complex tangent line;
-* its periods are bounded by its area, `‖l(C)‖ ≤ K ω(C)`, because the integral of `ζᵢ` over the
-  curve is at most the comass of `ζᵢ` times its area, and the area of a `J`-holomorphic curve is
-  its symplectic area `ω(C)`.
+* its area is positive, $`\omega(C) > 0`, because $`\omega` restricts to a positive area form on
+  every complex tangent line;
+* its periods are bounded by its area, $`\|l(C)\| \le K \omega(C)`, because the integral of
+  $`\zeta_i` over the curve is at most the comass of $`\zeta_i` times its area, and the area of a
+  $`J`-holomorphic curve is its symplectic area $`\omega(C)`.
 
-`TauCeti.IsComassBounded l ω K S` records these two inequalities for a set `S ⊆ H` of classes.
-This file derives the finiteness statements that the bounded-window compactness of Taubes's curve
-count needs, for any finitely generated abelian group `H` with such data:
+The predicate {forward}`TauCeti.IsComassBounded`, applied to $`l`, $`\omega`, $`K` and $`S`, records
+these two inequalities for a set $`S \subseteq H` of classes. This file derives the finiteness
+statements that the bounded-window compactness of Taubes's curve count needs, for any finitely
+generated abelian group $`H` with such data:
 
-* only finitely many classes of `S` have area at most `R`, torsion parts included
-  (`TauCeti.IsComassBounded.finite_setOf_area_le`);
-* the areas of the classes of `S` are bounded below by a positive constant
-  (`TauCeti.IsComassBounded.exists_pos_forall_le_area`), even when the periods of `ω` are dense
-  in `ℝ`;
-* the class-level shadow of a positive cycle `∑ m_C C = A`, a multiplicity `m : H →₀ ℕ` supported
-  in `S`, has total multiplicity bounded by a constant depending only on `A`
-  (`TauCeti.IsComassBounded.exists_forall_sum_le`), and only finitely many such `m` represent a
-  given class `A` (`TauCeti.IsComassBounded.finite_setOf_sum_smul_eq`);
-* a class of nonpositive area, in particular a torsion class, is represented only by the empty
-  cycle (`TauCeti.eq_zero_of_area_sum_smul_nonpos`, `TauCeti.eq_zero_of_isOfFinAddOrder_sum_smul`).
-  These need only positivity of area. A nonzero torsion class therefore has no positive
-  representative, although all its real periods vanish.
+* only finitely many classes of $`S` have area at most $`R`, torsion parts included
+  ({forward}`TauCeti.IsComassBounded.finite_setOf_area_le`);
+* the areas of the classes of $`S` are bounded below by a positive constant
+  ({forward}`TauCeti.IsComassBounded.exists_pos_forall_le_area`), even when the periods of $`\omega`
+  are dense in $`\mathbb{R}`;
+* the class-level shadow of a positive cycle $`\sum m_C C = A`, a finitely supported
+  multiplicity $`m \colon H \to \mathbb{N}` supported in $`S`, has total multiplicity bounded by
+  a constant depending only on $`A`
+  ({forward}`TauCeti.IsComassBounded.exists_forall_sum_le`), and only finitely many such $`m`
+  represent a given class $`A` ({forward}`TauCeti.IsComassBounded.finite_setOf_sum_smul_eq`);
+* a class of nonpositive area, in particular a torsion class, is represented only by the empty cycle
+  ({forward}`TauCeti.eq_zero_of_area_sum_smul_nonpos`,
+  {forward}`TauCeti.eq_zero_of_isOfFinAddOrder_sum_smul`). These need only positivity of area. A
+  nonzero torsion class therefore has no positive representative, although all its real periods
+  vanish.
 
-The lattice input is `LinearMap.finite_preimage_of_injective_liftBaseChange`. The geometric
-inputs, positivity of area and the comass bound, are the fields of `TauCeti.IsComassBounded`;
-for finitely many real periods each bounded by a multiple of the area, they are assembled by
-`TauCeti.IsComassBounded.pi_of_abs_le_mul`.
+The lattice input is {name}`LinearMap.finite_preimage_of_injective_liftBaseChange`. The geometric
+inputs, positivity of area and the comass bound, are the fields of
+{forward}`TauCeti.IsComassBounded`; for finitely many real periods each bounded by a multiple of the
+area, they are assembled by {forward}`TauCeti.IsComassBounded.pi_of_abs_le_mul`.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
 -/
 
@@ -96,23 +103,24 @@ theorem eq_zero_of_isOfFinAddOrder_sum_smul (hS : ∀ C ∈ S, 0 < ω C) {m : H 
 
 end Positive
 
-/-- A set `S` of classes in an abelian group `H`, with an area `ω : H → ℝ` and a period map
-`l : H → E`, is *comass bounded* with constant `K` if every class of `S` has positive area and
-periods of norm at most `K` times its area. For `H = H₂(X; ℤ)` these are the inequalities
-satisfied by the classes of nonconstant `J`-holomorphic curves, with `K` bounding the comasses of
-the closed forms defining `l`. -/
+/-- A set {lean}`S` of classes in an abelian group {lean}`H`, with an area
+$`\omega : H \to \mathbb{R}` and a period map $`l : H \to E`, is _comass bounded_ with constant
+{lean}`K` if every class of {lean}`S` has positive area and periods of norm at most {lean}`K` times
+its area. For $`H = H_2(X; \mathbb{Z})` these are the inequalities satisfied by the classes of
+nonconstant $`J`-holomorphic curves, with {lean}`K` bounding the comasses of the closed forms
+defining {lean}`l`. -/
 structure IsComassBounded (l : H →ₗ[ℤ] E) (ω : H →+ ℝ) (K : ℝ) (S : Set H) : Prop where
-  /-- Every class of `S` has positive area. -/
+  /-- Every class of {lean}`S` has positive area. -/
   area_pos : ∀ C ∈ S, 0 < ω C
-  /-- The periods of every class of `S` are bounded by `K` times its area. -/
+  /-- The periods of every class of {lean}`S` are bounded by {lean}`K` times its area. -/
   norm_le : ∀ C ∈ S, ‖l C‖ ≤ K * ω C
 
 namespace IsComassBounded
 
 variable {l : H →ₗ[ℤ] E} {ω : H →+ ℝ} {K : ℝ} {S : Set H}
 
-/-- A set of classes of positive area is comass bounded for finitely many real periods `ζ i`,
-each bounded by `K i` times the area, with the constant `∑ i, K i`. -/
+/-- A set of classes of positive area is comass bounded for finitely many real periods $`\zeta i`,
+each bounded by $`K i` times the area, with the constant {lean}`∑ i, K i`. -/
 theorem pi_of_abs_le_mul {ι : Type*} [Fintype ι] {ζ : ι → H →+ ℝ} {K : ι → ℝ}
     (hpos : ∀ C ∈ S, 0 < ω C) (hK : ∀ i, 0 ≤ K i) (hb : ∀ i, ∀ C ∈ S, |ζ i C| ≤ K i * ω C) :
     IsComassBounded (AddMonoidHom.pi ζ).toIntLinearMap ω (∑ i, K i) S := by
@@ -124,8 +132,8 @@ theorem pi_of_abs_le_mul {ι : Type*} [Fintype ι] {ζ : ι → H →+ ℝ} {K :
   have hKi : K i ≤ ∑ i, K i := Finset.single_le_sum (fun i _ ↦ hK i) (Finset.mem_univ i)
   exact (hb i C hC).trans (mul_le_mul_of_nonneg_right hKi harea)
 
-/-- **Gromov's finiteness of classes.** If the real extension of the period map is injective,
-only finitely many classes of a comass bounded set have area at most `R`. -/
+/-- *Gromov's finiteness of classes.* If the real extension of the period map is injective,
+only finitely many classes of a comass bounded set have area at most {lean}`R`. -/
 theorem finite_setOf_area_le [AddGroup.FG H] [NormedSpace ℝ E] (h : IsComassBounded l ω K S)
     (hl : Function.Injective (l.liftBaseChange ℝ)) (R : ℝ) : {C ∈ S | ω C ≤ R}.Finite := by
   refine (l.finite_preimage_of_injective_liftBaseChange hl
@@ -136,7 +144,7 @@ theorem finite_setOf_area_le [AddGroup.FG H] [NormedSpace ℝ E] (h : IsComassBo
     _ ≤ |K| * ω C := mul_le_mul_of_nonneg_right (le_abs_self K) (h.area_pos C hC).le
     _ ≤ |K| * R := mul_le_mul_of_nonneg_left hCR (abs_nonneg K)
 
-/-- **Uniform positive area.** If the real extension of the period map is injective, the areas of
+/-- *Uniform positive area.* If the real extension of the period map is injective, the areas of
 the classes of a comass bounded set are bounded below by a positive constant. -/
 theorem exists_pos_forall_le_area [AddGroup.FG H] [NormedSpace ℝ E] (h : IsComassBounded l ω K S)
     (hl : Function.Injective (l.liftBaseChange ℝ)) : ∃ ε > 0, ∀ C ∈ S, ε ≤ ω C := by
@@ -151,7 +159,7 @@ theorem exists_pos_forall_le_area [AddGroup.FG H] [NormedSpace ℝ E] (h : IsCom
     · exact hmin _ (Set.mem_insert_of_mem _ ⟨C, ⟨hC, hC1⟩, rfl⟩)
     · exact (hmin 1 (Set.mem_insert _ _)).trans hC1.le
 
-/-- **Bounded component count.** If the real extension of the period map is injective, the total
+/-- *Bounded component count.* If the real extension of the period map is injective, the total
 multiplicity of a cycle supported in a comass bounded set is bounded in terms of its class. -/
 theorem exists_forall_sum_le [AddGroup.FG H] [NormedSpace ℝ E] (h : IsComassBounded l ω K S)
     (hl : Function.Injective (l.liftBaseChange ℝ)) (A : H) :
@@ -165,7 +173,7 @@ theorem exists_forall_sum_le [AddGroup.FG H] [NormedSpace ℝ E] (h : IsComassBo
     rw [map_nsmul, nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_left (hεS C (hm hC)) (Nat.cast_nonneg _)
 
-/-- **Finitely many cycles in a class.** If the real extension of the period map is injective, only
+/-- *Finitely many cycles in a class.* If the real extension of the period map is injective, only
 finitely many multiplicity functions supported in a comass bounded set represent a given class. -/
 theorem finite_setOf_sum_smul_eq [AddGroup.FG H] [NormedSpace ℝ E] (h : IsComassBounded l ω K S)
     (hl : Function.Injective (l.liftBaseChange ℝ)) (A : H) :

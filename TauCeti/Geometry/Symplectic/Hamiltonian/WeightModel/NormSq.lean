@@ -10,42 +10,51 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm square of a map read as the weight model in a chart
 
-Let `F` be a subspace of a finite-dimensional real normed space `𝔱`, let `βₖ ∈ F*`, `k ∈ ι`, be
-weights, and let `g : ℂ^ι → 𝔱*`, with `ℂ^ι = ℝ^ι × ℝ^ι`, be `C^n` near `0`, `n ≥ 1`, and read on `F`
-as the weight model moment map near `0`: `g = g(0) + μ_β` on `F`. Suppose that the derivative of `g`
-at `0` is onto the covectors vanishing on `F`, and vanishes on the vectors whose coordinates of
-weight zero vanish. This is how a moment map of a torus reads in the weight chart of the stabilizer
-of a point (`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightChart_stabilizer`).
+Let $`F` be a subspace of a finite-dimensional real normed space $`\mathfrak{t}`, let
+$`\beta_k \in F^*`, $`k \in \iota`, be weights, and let
+$`g : \mathbb{C}^{\iota} \to \mathfrak{t}^*`, with
+$`\mathbb{C}^{\iota} = \mathbb{R}^{\iota} \times \mathbb{R}^{\iota}`, be $`C^n` near $`0`,
+$`n \ge 1`, and read on $`F` as the weight model moment map near $`0`: $`g = g(0) + \mu_{\beta}` on
+$`F`. Suppose that the derivative of $`g` at $`0` is onto the covectors vanishing on $`F`, and
+vanishes on the vectors whose coordinates of weight zero vanish. This is how a moment map of a torus
+reads in the weight chart of the stabilizer of a point
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Convexity")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightChart_stabilizer`).
 
-This file shows that for every continuous linear map `T` from `𝔱*` to a real inner product space
-`V`, the norm square `‖T ∘ g‖²` is near `0` the polynomial model
+This file shows that for every continuous linear map $`T` from $`\mathfrak{t}^*` to a real inner
+product space $`V`, the norm square $`\|T \circ g\|^2` is near $`0` the polynomial model
 
-`p(a, z) = ‖T g(0) + a + ∑ₖ ‖zₖ‖² wₖ‖²` on `W × ℂ^s`,
+$`p(a, z) = \|T g(0) + a + \sum_k \|z_k\|^2 w_k\|^2` on $`W \times \mathbb{C}^s`,
 
-composed with a `C^n` map `Φ` with `Φ 0 = 0` whose derivative at `0` has a continuous right inverse
-(`TauCeti.exists_eventuallyEq_norm_sq_comp_of_comp_eq_weightMomentMap`). Here `W ⊆ V` is a
-finite-dimensional subspace, `s` is the set of coordinates of nonzero weight and `wₖ ∈ V`. The local
-analysis of the polynomial `p`, its Łojasiewicz inequality
-(`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv`) and its minimal degeneracy
-(`TauCeti.eventually_fderiv_norm_add_sum_smul_sq_eq_zero_iff_and_eq`), therefore passes to the norm
-square of a torus moment map.
+composed with a $`C^n` map $`\Phi` with $`\Phi 0 = 0` whose derivative at $`0` has a continuous
+right inverse ({forward}`TauCeti.exists_eventuallyEq_norm_sq_comp_of_comp_eq_weightMomentMap`). Here
+$`W \subseteq V` is a finite-dimensional subspace, $`s` is the set of coordinates of nonzero weight
+and $`w_k \in V`. The local analysis of the polynomial $`p`, its Łojasiewicz inequality
+({name (scope := "TauCeti.Analysis.Calculus.Lojasiewicz.WeightMomentNormSq")}`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv`)
+and its minimal degeneracy
+({name (scope := "TauCeti.Analysis.Calculus.Morse.WeightMomentNormSq")}`TauCeti.eventually_fderiv_norm_add_sum_smul_sq_eq_zero_iff_and_eq`),
+therefore passes to the norm square of a torus moment map.
 
-Choose a left inverse `r` of the inclusion of `F`. Every covector `λ ∈ 𝔱*` splits as
-`λ = P λ + (λ|_F) ∘ r`, where `P λ = λ - (λ|_F) ∘ r` vanishes on `F`
-(`ContinuousLinearMap.projKerOfRightInverse`). Since `(g - g(0))|_F = μ_β`,
+Choose a left inverse $`r` of the inclusion of $`F`. Every covector $`\lambda \in \mathfrak{t}^*`
+splits as $`\lambda = P \lambda + (\lambda|_F) \circ r`, where
+$`P \lambda = \lambda - (\lambda|_F) \circ r` vanishes on $`F`
+({name}`ContinuousLinearMap.projKerOfRightInverse`). Since $`(g - g(0))|_F = \mu_{\beta}`,
 
-`T g = T g(0) + T P (g - g(0)) + ∑_{βₖ ≠ 0} |zₖ|² wₖ`, with `wₖ = -½ T (βₖ ∘ r)`,
+$`T g = T g(0) + T P (g - g(0)) + \sum_{\beta_k \ne 0} |z_k|^2 w_k`, with
+$`w_k = -\tfrac{1}{2} T (\beta_k \circ r)`,
 
-so `W` is the image of `T P` and `Φ = (T P (g - g(0)), (zₖ)_{k ∈ s})`. The derivative of `Φ` at `0`
-is onto, by the two hypotheses on the derivative of `g`.
+so $`W` is the image of $`T P` and $`\Phi = (T P (g - g(0)), (z_k)_{k \in s})`. The derivative of
+$`\Phi` at $`0` is onto, by the two hypotheses on the derivative of $`g`.
 
 ## References
 
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. (2) 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. (2) 51 (2005),
   117–127, arXiv:math/0410568 (the local normal form of the norm square of a moment map).
 -/
 
@@ -59,14 +68,16 @@ variable {ι : Type*} [Fintype ι] {𝔱 : Type*} [NormedAddCommGroup 𝔱] [Nor
   {F : Submodule ℝ 𝔱} {β : ι → StrongDual ℝ F} {s : Finset ι}
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The identification `ℝ^s × ℝ^s ≃ ℂ^s`, `(q, p) ↦ q + i p`
-(`TauCeti.complexEuclideanEquivRealProd`), with values in plain functions. -/
+/-- The identification $`\mathbb{R}^s \times \mathbb{R}^s \simeq \mathbb{C}^s`,
+$`(q, p) \mapsto q + i p` ({name}`TauCeti.complexEuclideanEquivRealProd`), with values in plain
+functions. -/
 private noncomputable def complexCoordEquiv (s : Finset ι) :
     (EuclideanSpace ℝ s × EuclideanSpace ℝ s) ≃L[ℝ] (s → ℂ) :=
   (complexEuclideanEquivRealProd s).symm.trans (PiLp.continuousLinearEquiv 2 ℝ fun _ : s ↦ ℂ)
 
-/-- The complex coordinates `zₖ = qₖ + i pₖ`, `k ∈ s`, of `ℂ^ι = ℝ^ι × ℝ^ι`: the coordinates
-`TauCeti.finsetCoord s` read through `complexCoordEquiv s`. -/
+/-- The complex coordinates $`z_k = q_k + i p_k`, $`k \in s`, of
+$`\mathbb{C}^{\iota} = \mathbb{R}^{\iota} \times \mathbb{R}^{\iota}`: the coordinates
+{lean}`TauCeti.finsetCoord s` read through {lean}`complexCoordEquiv s`. -/
 private noncomputable def complexCoord (s : Finset ι) :
     (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) →L[ℝ] (s → ℂ) :=
   (complexCoordEquiv s : _ →L[ℝ] _).comp (finsetCoord s)
@@ -79,9 +90,10 @@ private theorem norm_complexCoord_sq (s : Finset ι) (v : EuclideanSpace ℝ ι 
     (k : s) : ‖complexCoord s v k‖ ^ 2 = v.1 k ^ 2 + v.2 k ^ 2 := by
   rw [complexCoord_apply, Complex.sq_norm, Complex.normSq_add_mul_I]
 
-/-- If `λ - λ₀` reads as the weight model `μ_β(v)` on `F`, then for a left inverse `r` of the
-inclusion of `F`, `T λ = T λ₀ + T P (λ - λ₀) + ∑_{βₖ ≠ 0} |zₖ|² (-½ T (βₖ ∘ r))`, where
-`P μ = μ - (μ|_F) ∘ r`. -/
+/-- If $`\lambda - \lambda_0` reads as the weight model $`\mu_{\beta}(v)` on {lean}`F`, then for a
+left inverse {lean}`r` of the inclusion of {lean}`F`,
+$`T \lambda = T \lambda_0 + T P (\lambda - \lambda_0) + \sum_{\beta_k \ne 0} |z_k|^2 \left(-\tfrac{1}{2} T (\beta_k \circ r)\right)`,
+where $`P \mu = \mu - (\mu|_F) \circ r`. -/
 private theorem apply_eq_add_add_sum (hs : ∀ k, k ∈ s ↔ β k ≠ 0) {r : 𝔱 →L[ℝ] F}
     (T : StrongDual ℝ 𝔱 →L[ℝ] V) {lam₀ lam : StrongDual ℝ 𝔱}
     {v : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
@@ -99,9 +111,9 @@ private theorem apply_eq_add_add_sum (hs : ∀ k, k ∈ s ↔ β k ≠ 0) {r : �
     ring
   rw [← hsum, ← h, add_assoc, ← map_add, ← map_add, sub_add_cancel, add_sub_cancel]
 
-/-- If `Q` is onto from the covectors vanishing on `F`, `D` is onto the covectors vanishing on `F`
-and vanishes on the vectors supported on the coordinates of nonzero weight, then
-`v ↦ (Q (D v), (zₖ)_{βₖ ≠ 0})` is onto. -/
+/-- If {lean}`Q` is onto from the covectors vanishing on {lean}`F`, {lean}`D` is onto the covectors
+vanishing on {lean}`F` and vanishes on the vectors supported on the coordinates of nonzero weight,
+then $`v \mapsto (Q(D(v)), (z_k)_{\beta_k \ne 0})` is onto. -/
 private theorem range_prod_complexCoord_eq_top (hs : ∀ k, k ∈ s ↔ β k ≠ 0)
     {W : Type*} [AddCommGroup W]
     [Module ℝ W] [TopologicalSpace W] {Q : StrongDual ℝ 𝔱 →L[ℝ] W}
@@ -125,16 +137,17 @@ private theorem range_prod_complexCoord_eq_top (hs : ∀ k, k ∈ s ↔ β k ≠
 
 variable [FiniteDimensional ℝ 𝔱]
 
-/-- **The norm square of a map read as the weight model is the polynomial model near `0`.** Let `F`
-be a subspace of a finite-dimensional real normed space `𝔱`, let `βₖ ∈ F*` be weights, and let
-`g : ℂ^ι → 𝔱*` be `C^n` at `0`, `n ≠ 0`, with `g = g(0) + μ_β` on `F` near `0`. Suppose that the
-derivative of `g` at `0` is onto the covectors vanishing on `F` and vanishes on the vectors whose
-coordinates of weight zero vanish. Then for every continuous linear map `T` from `𝔱*` to a real
-inner product space `V`, there are a finite-dimensional subspace `W ⊆ V`, a finite set `s` of
-coordinates, vectors `wₖ ∈ V` and a `C^n` map `Φ` with `Φ 0 = 0`, whose derivative at `0` has a
-continuous right inverse, such that near `0`
+/-- *The norm square of a map read as the weight model is the polynomial model near $`0`.* Let
+{lean}`F` be a subspace of a finite-dimensional real normed space {lean}`𝔱`, let $`\beta_k \in F^*`
+be weights, and let $`g : \mathbb{C}^{\iota} \to \mathfrak{t}^*` be $`C^n` at $`0`, $`n \ne 0`, with
+$`g = g(0) + \mu_{\beta}` on {lean}`F` near $`0`. Suppose that the derivative of {lean}`g` at $`0`
+is onto the covectors vanishing on {lean}`F` and vanishes on the vectors whose coordinates of weight
+zero vanish. Then for every continuous linear map {lean}`T` from $`\mathfrak{t}^*` to a real inner
+product space {lean}`V`, there are a finite-dimensional subspace $`W \subseteq V`, a finite set $`s`
+of coordinates, vectors $`w_k \in V` and a $`C^n` map $`\Phi` with $`\Phi 0 = 0`, whose derivative
+at $`0` has a continuous right inverse, such that near $`0`
 
-`‖T (g v)‖² = ‖T g(0) + a + ∑ₖ ‖zₖ‖² wₖ‖²`, where `(a, z) = Φ v`. -/
+$`\|T(g(v))\|^2 = \|T g(0) + a + \sum_k \|z_k\|^2 w_k\|^2`, where $`(a, z) = \Phi v`. -/
 theorem exists_eventuallyEq_norm_sq_comp_of_comp_eq_weightMomentMap
     {g : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι → StrongDual ℝ 𝔱} {n : WithTop ℕ∞}
     (hn : n ≠ 0) (hg : ContDiffAt ℝ n g 0)

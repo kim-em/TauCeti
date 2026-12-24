@@ -23,77 +23,87 @@ import TauCeti.Geometry.Symplectic.Manifold.EquivariantDarboux
 import TauCeti.Geometry.Symplectic.Manifold.Invariants
 import TauCeti.Geometry.Symplectic.WeightDecomposition
 import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight normal form of a Hamiltonian torus action at a fixed point
 
-Let a compact commutative Lie group `G`, such as a torus, act smoothly on a finite-dimensional
-symplectic manifold `(M, σ)` without boundary, preserving `σ`, with moment map
-`μ : M → 𝔤*` (`d⟨μ, ξ⟩ = ι_{ξ_M} σ` for the fundamental vector fields `ξ_M`), and let `p` be a
-fixed point of the action. This file proves that near `p` the action, the form and the moment map
-are those of the linear weight model of `TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Basic`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`). There are continuous characters
-`χ₁, …, χₙ : G → S¹`, with real weights `αₖ ∈ 𝔤*` determined by `χₖ (exp ξ) = e^{i αₖ(ξ)}`, and a
-smooth chart `z = (q, p)` of `M` at `p` with values in `ℂⁿ = ℝⁿ × ℝⁿ` and `z(p) = 0`, whose image
-is a round ball `‖q‖² + ‖p‖² < r²`, such that
+Let a compact commutative Lie group $`G`, such as a torus, act smoothly on a finite-dimensional
+symplectic manifold $`(M, \sigma)` without boundary, preserving $`\sigma`, with moment map
+$`\mu : M \to \mathfrak{g}^*` ($`d\langle\mu, \xi\rangle = \iota_{\xi_M} \sigma` for the fundamental
+vector fields $`\xi_M`), and let $`p` be a fixed point of the action. This file proves that near
+$`p` the action, the form and the moment map are those of the linear weight model of
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Basic`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`). There are continuous
+characters $`\chi_1, \ldots, \chi_n : G \to S^1`, with real weights $`\alpha_k \in \mathfrak{g}^*`
+determined by $`\chi_k(\exp(\xi)) = e^{i \alpha_k(\xi)}`, and a smooth chart $`z = (q, p)` of $`M`
+at $`p` with values in $`\mathbb{C}^n = \mathbb{R}^n \times \mathbb{R}^n` and $`z(p) = 0`, whose
+image is a round ball $`\|q\|^2 + \|p\|^2 < r^2`, such that
 
-* the source of the chart is `G`-invariant and `g` acts by `zₖ ↦ χₖ(g) zₖ`;
-* the chart pulls the standard form `Σ dqₖ ∧ dpₖ` back to `σ`;
-* the chart sends the fundamental vector field `ξ_M` to the model one
-  (`TauCeti.weightInfinitesimalAction`), the generator of the rotation by the angles `αₖ(ξ)`;
-* the moment map is the model one up to its value at `p`:
+* the source of the chart is $`G`-invariant and $`g` acts by $`z_k \mapsto \chi_k(g) z_k`;
+* the chart pulls the standard form $`\Sigma dq_k \land dp_k` back to $`\sigma`;
+* the chart sends the fundamental vector field $`\xi_M` to the model one
+  ({name}`TauCeti.weightInfinitesimalAction`), the generator of the rotation by the angles
+  $`\alpha_k(\xi)`;
+* the moment map is the model one up to its value at $`p`:
 
-  `μ = μ(p) - ½ Σₖ (qₖ² + pₖ²) αₖ`.
+  $`\mu = \mu(p) - \frac{1}{2} \sum_k (q_k^2 + p_k^2) \alpha_k`.
 
-So near `p` the image of `μ` lies in `μ(p) - cone{αₖ}`, and the component `μ^ξ` is, in these
-symplectic coordinates, the constant `μ^ξ(p)` plus the quadratic form
-`-½ Σₖ αₖ(ξ) (qₖ² + pₖ²)`. This is the chart through
-which the results on the model, such as `TauCeti.range_weightMomentMap`,
-`TauCeti.weightRotation_apply_eq_self_iff`, `TauCeti.finrank_range_weightInfinitesimalAction` and
-`TauCeti.morseIndex_weightMomentMap_apply`, are read on `M`. The weights are integral on the
-period lattice: `αₖ(ξ) ∈ ℤ` whenever `exp (2π ξ) = 1`.
+So near $`p` the image of $`\mu` lies in $`\mu(p) - \operatorname{cone}\{\alpha_k\}`, and the
+component $`\mu^{\xi}` is, in these symplectic coordinates, the constant $`\mu^{\xi}(p)` plus the
+quadratic form $`-\frac{1}{2} \sum_k \alpha_k(\xi) (q_k^2 + p_k^2)`. This is the chart through which
+the results on the model, such as {name}`TauCeti.range_weightMomentMap`,
+{name}`TauCeti.weightRotation_apply_eq_self_iff`,
+{name}`TauCeti.finrank_range_weightInfinitesimalAction` and
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Hessian")}`TauCeti.morseIndex_weightMomentMap_apply`,
+are read on $`M`. The weights are integral on the period lattice: $`\alpha_k(\xi) \in \mathbb{Z}`
+whenever $`\exp(2\pi \xi) = 1`.
 
-Without a moment map the same chart exists for any symplectic action of a compact commutative
-group with a fixed point (`TauCeti.SmoothTwoForm.IsSymplectic.exists_weightRotation_darbouxChart`),
-and its linear part is the weight decomposition of a symplectic representation in standard
-coordinates (`TauCeti.SymplecticForm.exists_continuousLinearEquiv_weightRotation`).
+Without a moment map the same chart exists for any symplectic action of a compact commutative group
+with a fixed point
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_weightRotation_darbouxChart`), and its linear
+part is the weight decomposition of a symplectic representation in standard coordinates
+({forward}`TauCeti.SymplecticForm.exists_continuousLinearEquiv_weightRotation`).
 
 The proof composes three linearizations. The equivariant Darboux theorem
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_equivariant_darbouxChart`) gives a chart into
-`T_p M` in which `G` acts through its isotropy representation and `σ` is constant. The isotropy
-representation of the compact commutative group `G` on the symplectic space `(T_p M, σ_p)` splits
-into rotations of complex lines in a Darboux basis
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq`), whose coordinates identify
-`T_p M` symplectically with `ℂⁿ`. In the resulting chart the curve `t ↦ exp (t ξ) • x` is the
-rotation by the angles `t αₖ(ξ)` (`ContinuousMonoidHom.apply_lieExp_eq_circleExp_lieWeight`), so
-the chart carries `ξ_M` to the generator of that rotation. Both `μ^ξ` and the model component
-`-½ Σₖ αₖ(ξ) (qₖ² + pₖ²)` then have Hamiltonian vector field `ξ_M`
-(`TauCeti.stdSymplecticForm_weightInfinitesimalAction`), so their difference has zero derivative
-on the connected ball and is the constant `μ^ξ(p)`.
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_equivariant_darbouxChart`) gives a chart into
+$`T_p M` in which $`G` acts through its isotropy representation and $`\sigma` is constant. The
+isotropy representation of the compact commutative group $`G` on the symplectic space
+$`(T_p M, \sigma_p)` splits into rotations of complex lines in a Darboux basis
+({name}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq`), whose coordinates identify
+$`T_p M` symplectically with $`\mathbb{C}^n`. In the resulting chart the curve
+$`t \mapsto \exp(t \xi) \cdot x` is the rotation by the angles $`t \alpha_k(\xi)`
+({name}`ContinuousMonoidHom.apply_lieExp_eq_circleExp_lieWeight`), so the chart carries $`\xi_M` to
+the generator of that rotation. Both $`\mu^{\xi}` and the model component
+$`-\frac{1}{2} \sum_k \alpha_k(\xi) (q_k^2 + p_k^2)` then have Hamiltonian vector field $`\xi_M`
+({name}`TauCeti.stdSymplecticForm_weightInfinitesimalAction`), so their difference has zero
+derivative on the connected ball and is the constant $`\mu^{\xi}(p)`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_continuousLinearEquiv_weightRotation`: a symplectic
-  representation of a compact commutative group is, in linear symplectic coordinates `V ≃ ℂⁿ`,
-  the rotation of the coordinates by characters;
-  `TauCeti.SymplecticForm.exists_continuousLinearEquiv_smul_eq_weightRotation` states this for a
-  jointly continuous linear action.
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_weightRotation_darbouxChart`: the equivariant Darboux
-  theorem in these coordinates, on a round ball around a fixed point.
-* `TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`: the weight normal form of a
+* {forward}`TauCeti.SymplecticForm.exists_continuousLinearEquiv_weightRotation`: a symplectic
+  representation of a compact commutative group is, in linear symplectic coordinates
+  $`V \simeq \mathbb{C}^n`, the rotation of the coordinates by characters;
+  {forward}`TauCeti.SymplecticForm.exists_continuousLinearEquiv_smul_eq_weightRotation` states this
+  for a jointly continuous linear action.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_weightRotation_darbouxChart`: the equivariant
+  Darboux theorem in these coordinates, on a round ball around a fixed point.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`: the weight normal form of a
   Hamiltonian action of a compact commutative Lie group at a fixed point.
-* `MonoidHom.groupLieAlgebraMap_eq_zero_of_forall_weight_eq_zero`: for an effective action, the
-  weights of a weight chart of a subgroup separate its Lie algebra.
-* `TauCeti.eq_one_of_weightRotation_eq_id`: for an effective action, an element acting in a weight
-  chart by a rotation through multiples of `2π` is `1`.
+* {forward}`MonoidHom.groupLieAlgebraMap_eq_zero_of_forall_weight_eq_zero`: for an effective action,
+  the weights of a weight chart of a subgroup separate its Lie algebra.
+* {forward}`TauCeti.eq_one_of_weightRotation_eq_id`: for an effective action, an element acting in a
+  weight chart by a rotation through multiples of $`2\pi` is $`1`.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513, Section 2 (the local form of the moment map at a fixed point).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 22 and 27 (equivariant Darboux and the weights at a fixed point).
-* J. Hilgert, K.-H. Neeb and W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb and W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Math. 94 (1994), 129–180, Lemmas 2.1–2.2 (the quadratic weight formula).
 -/
 
@@ -108,11 +118,11 @@ namespace TauCeti
 
 namespace SymplecticForm
 
-/-- **The linear weight normal form.** A continuous representation `ρ` of a compact commutative
-group `G` on a finite-dimensional symplectic space `(V, ω)` preserving `ω` is, in suitable linear
-symplectic coordinates `L : V ≃ ℂⁿ`, the action of `n` continuous characters `χₖ : G → S¹` by
-rotation of the coordinates: `L (ρ g v) = (χₖ(g) L(v)ₖ)ₖ`, and `L` carries `ω` to the standard
-form. -/
+/-- *The linear weight normal form.* A continuous representation {lean}`ρ` of a compact commutative
+group {lean}`G` on a finite-dimensional symplectic space $`(V, \omega)` preserving {lean}`ω` is, in
+suitable linear symplectic coordinates $`L : V \simeq \mathbb{C}^n`, the action of $`n` continuous
+characters $`\chi_k : G \to S^1` by rotation of the coordinates:
+$`L (\rho g v) = (\chi_k(g) L(v)_k)_k`, and $`L` carries {lean}`ω` to the standard form. -/
 theorem exists_continuousLinearEquiv_weightRotation {V G : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] [CommGroup G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] (ω : SymplecticForm V) (ρ : ContRepresentation ℝ G V)
@@ -142,11 +152,11 @@ theorem exists_continuousLinearEquiv_weightRotation {V G : Type*} [NormedAddComm
   rw [Module.Basis.coe_darbouxBasisContinuousLinearEquiv]
   exact LinearMap.congr_fun key v
 
-/-- **The linear weight normal form of a linear action.** A jointly continuous linear action of a
-compact commutative group `G` on a finite-dimensional symplectic space `(V, ω)` preserving `ω` is,
-in suitable linear symplectic coordinates `L : V ≃ ℂⁿ`, the action of `n` continuous characters
-`χₖ : G → S¹` by rotation of the coordinates: `L (g • v) = (χₖ(g) L(v)ₖ)ₖ`, and `L` carries `ω` to
-the standard form. -/
+/-- *The linear weight normal form of a linear action.* A jointly continuous linear action of a
+compact commutative group {lean}`G` on a finite-dimensional symplectic space $`(V, \omega)`
+preserving {lean}`ω` is, in suitable linear symplectic coordinates $`L : V \simeq \mathbb{C}^n`, the
+action of $`n` continuous characters $`\chi_k : G \to S^1` by rotation of the coordinates:
+$`L (g \cdot v) = (\chi_k(g) L(v)_k)_k`, and $`L` carries {lean}`ω` to the standard form. -/
 theorem exists_continuousLinearEquiv_smul_eq_weightRotation {V G : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] [CommGroup G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] [DistribMulAction G V] [SMulCommClass G ℝ V]
@@ -177,10 +187,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [MulAction G M] [ContMDiffSMul I I' ∞ G M]
 
-/-- Let `f : M → ℂ^ι` be differentiable at `x`, and let `g` act at `x` through `f` by the rotation
-`zₖ ↦ χₖ(g) zₖ`, for characters `χₖ` with real weights `αₖ`, `χₖ (exp ξ) = e^{i αₖ(ξ)}`. Then `f`
-sends the fundamental vector field `ξ_M` at `x` to the generator of the rotation by the angles
-`αₖ(ξ)`: along `t ↦ exp (t ξ) • x`, the map `f` is the rotation by the angles `t αₖ(ξ)`. -/
+/-- Let $`f : M \to \mathbb{C}^{\iota}` be differentiable at {lean}`x`, and let $`g` act at
+{lean}`x` through {lean}`f` by the rotation $`z_k \mapsto \chi_k(g) z_k`, for characters $`\chi_k`
+with real weights $`\alpha_k`, $`\chi_k(\exp(\xi)) = e^{i \alpha_k(\xi)}`. Then {lean}`f` sends the
+fundamental vector field $`\xi_M` at {lean}`x` to the generator of the rotation by the angles
+$`\alpha_k(\xi)`: along $`t \mapsto \exp(t \xi) \cdot x`, the map {lean}`f` is the rotation by the
+angles $`t \alpha_k(\xi)`. -/
 theorem mfderiv_fundamentalVectorField_eq_weightGenerator {ι : Type*} [Fintype ι]
     {f : M → EuclideanSpace ℝ ι × EuclideanSpace ℝ ι} {x : M}
     (hf : MDifferentiableAt I' 𝓘(ℝ, EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) f x)
@@ -223,9 +235,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsTopologicalGroup G] [CompactSpace G] [MulAction G M] [ContMDiffSMul I I' ∞ G M]
 
 omit [I'.Boundaryless] [I.Boundaryless] in
-/-- The isotropy representation `g ↦ d(g • ·)_p` at a fixed point `p` of a compact commutative
-group preserving `σ` is, in linear symplectic coordinates `L : (T_p M, σ_p) ≃ ℂⁿ`, the rotation of
-the coordinates by continuous characters. -/
+/-- The isotropy representation $`g \mapsto d(g \cdot \cdot)_p` at a fixed point {lean}`p` of a
+compact commutative group preserving {lean}`σ` is, in linear symplectic coordinates
+$`L : (T_p M, \sigma_p) \simeq \mathbb{C}^n`, the rotation of the coordinates by continuous
+characters. -/
 private theorem IsNondegenerate.exists_continuousLinearEquiv_mfderiv_smul
     (hσ : σ.IsNondegenerate)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -255,13 +268,14 @@ private theorem IsNondegenerate.exists_continuousLinearEquiv_mfderiv_smul
     ((continuous_tangentRepresentation I hd).comp (continuous_id.subtype_mk _)) hω
   exact ⟨n, χ, L, hL, fun g v ↦ (congrArg L (DFunLike.congr_fun (hρ g) v)).symm.trans (hLρ g v)⟩
 
-/-- **The equivariant Darboux theorem in weight coordinates.** Let a compact commutative group
-`G`, a manifold without boundary, act smoothly on a finite-dimensional manifold `M` without
-boundary, preserving a symplectic form `σ`, and let `p` be a fixed point. Then there are
-continuous characters `χₖ : G → S¹`, `k < n`, and a smooth chart of `M` at `p` with values in
-`ℂⁿ = ℝⁿ × ℝⁿ`, sending `p` to `0`, whose image is the ball `‖q‖² + ‖p‖² < r²`, such that its
-source is `G`-invariant, `g` acts in it by the rotation `zₖ ↦ χₖ(g) zₖ`, and it pulls the standard
-symplectic form back to `σ`. -/
+/-- *The equivariant Darboux theorem in weight coordinates.* Let a compact commutative group
+{lean}`G`, a manifold without boundary, act smoothly on a finite-dimensional manifold {lean}`M`
+without boundary, preserving a symplectic form {lean}`σ`, and let {lean}`p` be a fixed point. Then
+there are continuous characters $`\chi_k : G \to S^1`, $`k < n`, and a smooth chart of {lean}`M` at
+{lean}`p` with values in $`\mathbb{C}^n = \mathbb{R}^n \times \mathbb{R}^n`, sending {lean}`p` to
+$`0`, whose image is the ball $`\|q\|^2 + \|p\|^2 < r^2`, such that its source is
+{lean}`G`-invariant, $`g` acts in it by the rotation $`z_k \mapsto \chi_k(g) z_k`, and it pulls the
+standard symplectic form back to {lean}`σ`. -/
 theorem IsSymplectic.exists_weightRotation_darbouxChart (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) g) σ = σ)
@@ -338,10 +352,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 omit [I'.Boundaryless] [I.Boundaryless] [T2Space G] [IsTopologicalGroup G] [CompactSpace G] in
-/-- Let `f : M → ℂ^ι` be a chart at `x` pulling the standard form back to `σ`, which sends `ξ_M`
-at `x` to the generator of the rotation by the angles `αₖ(ξ)`. Then the component `μ^ξ` of a
-moment map and the model component `-½ Σₖ αₖ(ξ) (qₖ² + pₖ²)` read through `f` have the same
-differential at `x`: both are contractions of `σ` with `ξ_M`. -/
+/-- Let $`f : M \to \mathbb{C}^{\iota}` be a chart at {lean}`x` pulling the standard form back to
+{lean}`σ`, which sends $`\xi_M` at {lean}`x` to the generator of the rotation by the angles
+$`\alpha_k(\xi)`. Then the component $`\mu^{\xi}` of a moment map and the model component
+$`-\frac{1}{2} \sum_k \alpha_k(\xi) (q_k^2 + p_k^2)` read through {lean}`f` have the same
+differential at {lean}`x`: both are contractions of {lean}`σ` with $`\xi_M`. -/
 private theorem mfderiv_sub_weightMomentMap_eq_zero
     (hμ : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ) {ι : Type*} [Fintype ι]
     {f : M → EuclideanSpace ℝ ι × EuclideanSpace ℝ ι} {x : M}
@@ -363,20 +378,25 @@ private theorem mfderiv_sub_weightMomentMap_eq_zero
   rw [weightInfinitesimalAction_apply] at h
   exact (DFunLike.congr_fun hd.fderiv u).trans h.symm
 
-/-- **The weight normal form at a fixed point.** Let a compact commutative Lie group `G`, with Lie
-algebra `𝔤 = E`, act smoothly on a finite-dimensional symplectic manifold `(M, σ)` without
-boundary, preserving `σ`, with moment map `μ`, and let `p` be a fixed point. Then there are
-continuous characters `χₖ : G → S¹`, `k < n`, with real weights `αₖ ∈ 𝔤*` determined by
-`χₖ (exp ξ) = e^{i αₖ(ξ)}`, and a smooth chart of `M` at `p` with values in `ℂⁿ = ℝⁿ × ℝⁿ`,
-sending `p` to `0`, whose image is the ball `‖q‖² + ‖p‖² < r²`, such that
+/-- *The weight normal form at a fixed point.* Let a compact commutative Lie group {lean}`G`, with
+Lie algebra $`\mathfrak{g} = E`, act smoothly on a finite-dimensional symplectic manifold
+$`(M, \sigma)` without boundary, preserving {lean}`σ`, with moment map {lean}`μ`, and let {lean}`p`
+be a fixed point. Then there are continuous characters $`\chi_k : G \to S^1`, $`k < n`, with real
+weights $`\alpha_k \in \mathfrak{g}^*` determined by $`\chi_k(\exp(\xi)) = e^{i \alpha_k(\xi)}`, and
+a smooth chart of {lean}`M` at {lean}`p` with values in
+$`\mathbb{C}^n = \mathbb{R}^n \times \mathbb{R}^n`, sending {lean}`p` to $`0`, whose image is the
+ball $`\|q\|^2 + \|p\|^2 < r^2`, such that
 
-* its source is `G`-invariant and `g` acts in it by the rotation `zₖ ↦ χₖ(g) zₖ`;
-* it pulls the standard symplectic form back to `σ`;
-* its differential sends the fundamental vector field `ξ_M` to the model one,
-  `weightInfinitesimalAction α · ξ`, the generator of the rotation by the angles `αₖ(ξ)`;
-* `μ = μ(p) - ½ Σₖ (qₖ² + pₖ²) αₖ` on its source.
+* its source is {lean}`G`-invariant and $`g` acts in it by the rotation
+  $`z_k \mapsto \chi_k(g) z_k`;
+* it pulls the standard symplectic form back to {lean}`σ`;
+* its differential sends the fundamental vector field $`\xi_M` to the model one,
+  $`\operatorname{weightInfinitesimalAction}(\alpha) \cdot \xi`, the generator of the rotation by
+  the angles $`\alpha_k(\xi)`;
+* $`\mu = \mu(p) - \frac{1}{2} \sum_k (q_k^2 + p_k^2) \alpha_k` on its source.
 
-The weights are integral on the period lattice: `αₖ(ξ) ∈ ℤ` whenever `exp (2π ξ) = 1`. -/
+The weights are integral on the period lattice: $`\alpha_k(\xi) \in \mathbb{Z}` whenever
+$`\exp(2\pi \xi) = 1`. -/
 theorem exists_weightModelChart (hμ : σ.IsMomentMap (InfinitesimalAction.fundamental I G I' M) μ)
     (hσ : σ.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -455,12 +475,12 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [CommGroup G] [LieGroup I ∞ G]
   [CompactSpace G] [MulAction G M] [ContMDiffSMul I I' ∞ G M] [FaithfulSMul G M]
 
-/-- **Weights of an effective action.** Let `K` act on a preconnected manifold `M` through a
-homomorphism `φ : K →* G`, and let `chart` be a chart of `M` in which the fundamental vector fields
-of `K` are the generators of the rotations with weights `βⱼ`, as in the weight normal form
-`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`. If the compact commutative Lie group
-`G` acts effectively, an element of the Lie algebra of `K` killed by every weight is mapped to `0`
-by `dφ`. -/
+/-- *Weights of an effective action.* Let {lean}`K` act on a preconnected manifold {lean}`M` through
+a homomorphism {lean}`φ : K →* G`, and let {lean}`chart` be a chart of {lean}`M` in which the
+fundamental vector fields of {lean}`K` are the generators of the rotations with weights $`\beta_j`,
+as in the weight normal form {name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`. If
+the compact commutative Lie group {lean}`G` acts effectively, an element of the Lie algebra of
+{lean}`K` killed by every weight is mapped to $`0` by $`d\varphi`. -/
 theorem _root_.MonoidHom.groupLieAlgebraMap_eq_zero_of_forall_weight_eq_zero [PreconnectedSpace M]
     {F HK : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace HK]
     {IK : ModelWithCorners ℝ F HK} {K : Type*} [TopologicalSpace K] [ChartedSpace HK K] [Group K]
@@ -492,10 +512,11 @@ theorem _root_.MonoidHom.groupLieAlgebraMap_eq_zero_of_forall_weight_eq_zero [Pr
 
 omit [FiniteDimensional ℝ E] in
 include I I' in
-/-- **An effective action is effective in a weight chart.** If the compact commutative Lie group
-`G` acts effectively on a preconnected manifold `M`, an element `g` acting in a chart at `p` by the
-rotation of the coordinates through angles `θₖ`, all multiples of `2π`, is `1`: it fixes every
-point of the chart, hence acts as the identity near `p`, hence everywhere. -/
+/-- *An effective action is effective in a weight chart.* If the compact commutative Lie group
+{lean}`G` acts effectively on a preconnected manifold {lean}`M`, an element {lean}`g` acting in a
+chart at {lean}`p` by the rotation of the coordinates through angles $`\theta_k`, all multiples of
+$`2\pi`, is $`1`: it fixes every point of the chart, hence acts as the identity near {lean}`p`,
+hence everywhere. -/
 theorem eq_one_of_weightRotation_eq_id [SigmaCompactSpace M] [PreconnectedSpace M] {ι : Type*}
     [Fintype ι] {chart : OpenPartialHomeomorph M (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)}
     {p : M} (hp : p ∈ chart.source) {g : G} {θ : ι → ℝ}

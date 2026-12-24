@@ -10,77 +10,85 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.SomewhereInjective
 import TauCeti.Geometry.Manifold.Connected
 import TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.Pseudoholomorphic
 import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A closed curve factors through a somewhere injective curve
 
-Let `S` be a compact connected Hausdorff Riemann surface, `N` a Hausdorff manifold with a smooth
-almost complex structure `J`, and `u : S → N` a nonconstant pseudoholomorphic map of class `C¹`,
-with the finite preimage `B = u⁻¹(u(Crit u))` of its critical values. In McDuff–Salamon's
-construction of the simple curve underlying `u` (Proposition 2.5.1), `u` factors as `u = v ∘ π`
-through the quotient map `π : S → S / Γ` by the closure `Γ` of the coincident-branch relation, a
-finite holomorphic map onto the compact connected Riemann surface `S / Γ`
-(`TauCeti.CoincidentBranchQuotient.finiteHolomorphicMap`), with a smooth pseudoholomorphic curve
-`v : S / Γ → N` (`TauCeti.CoincidentBranchQuotient.contMDiff_curve`,
-`TauCeti.CoincidentBranchQuotient.isPseudoholomorphic_curve`). This file shows that `v` is
-somewhere injective (`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_curve`): it has a point
-`q` at which `dv` is injective and with `v⁻¹(v q) = {q}`. So every nonconstant closed
-pseudoholomorphic curve factors through a finite holomorphic map onto a compact connected Riemann
-surface followed by a somewhere injective curve
-(`TauCeti.exists_isSomewhereInjective_comp_finiteHolomorphicMap`), whatever the genus of `S`. The
-sphere case, `TauCeti.exists_finiteHolomorphicMap_eq_comp_and_isSimpleSphere` in
-`TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.Sphere`, is derived from it.
+Let $`S` be a compact connected Hausdorff Riemann surface, $`N` a Hausdorff manifold with a smooth
+almost complex structure $`J`, and $`u : S \to N` a nonconstant pseudoholomorphic map of class
+$`C^1`, with the finite preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))` of its critical values. In
+McDuff–Salamon's construction of the simple curve underlying $`u` (Proposition 2.5.1), $`u` factors
+as $`u = v \circ \pi` through the quotient map $`\pi : S \to S / \Gamma` by the closure $`\Gamma` of
+the coincident-branch relation, a finite holomorphic map onto the compact connected Riemann surface
+$`S / \Gamma` ({name}`TauCeti.CoincidentBranchQuotient.finiteHolomorphicMap`), with a smooth
+pseudoholomorphic curve $`v : S / \Gamma \to N`
+({name}`TauCeti.CoincidentBranchQuotient.contMDiff_curve`,
+{name}`TauCeti.CoincidentBranchQuotient.isPseudoholomorphic_curve`). This file shows that $`v` is
+somewhere injective ({forward}`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_curve`): it has
+a point $`q` at which $`dv` is injective and with $`v^{-1}(v(q)) = \{q\}`. So every nonconstant
+closed pseudoholomorphic curve factors through a finite holomorphic map onto a compact connected
+Riemann surface followed by a somewhere injective curve
+({forward}`TauCeti.exists_isSomewhereInjective_comp_finiteHolomorphicMap`), whatever the genus of
+$`S`. The sphere case,
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.Sphere")}`TauCeti.exists_finiteHolomorphicMap_eq_comp_and_isSimpleSphere`
+in {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.Sphere`, is derived from
+it.
 
-**Degree one.** `u` is somewhere injective exactly when `π` is injective
-(`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_iff_mk_injective`), exactly when `π` has
-degree one (`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_iff_degree_mk_eq_one`). A
-somewhere injective map factors only through covers of degree one
-(`TauCeti.IsSomewhereInjective.degree_eq_one`), and a cover of degree one is a biholomorphism.
-Conversely, if `π` is injective, the coincident branches of `u` at a point off `B`, which form the
-fibre of `π` through it, reduce to the point itself, so `u` has an injective point
-(`TauCeti.isSomewhereInjective_iff_forall_ncard_setOf_germFactorsThrough_eq_one`).
+*Degree one.* $`u` is somewhere injective exactly when $`\pi` is injective
+({forward}`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_iff_mk_injective`), exactly when
+$`\pi` has degree one
+({forward}`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_iff_degree_mk_eq_one`). A somewhere
+injective map factors only through covers of degree one
+({name}`TauCeti.IsSomewhereInjective.degree_eq_one`), and a cover of degree one is a biholomorphism.
+Conversely, if $`\pi` is injective, the coincident branches of $`u` at a point off $`B`, which form
+the fibre of $`\pi` through it, reduce to the point itself, so $`u` has an injective point
+({name}`TauCeti.isSomewhereInjective_iff_forall_ncard_setOf_germFactorsThrough_eq_one`).
 
-**The counting argument.** Let `u = w ∘ χ ∘ φ` for finite holomorphic maps `φ : S → Q` and
-`χ : Q → R` of connected Riemann surfaces, where the fibres of `φ` contain the coincident branches
-of `u` at the points off `B`. At unramified points, two points with the same image under `χ ∘ φ`
-carry coincident branches of `u` (`TauCeti.RiemannSurface.germFactorsThrough_comp_iff`), so they
-have the same image under `φ`. A generic fibre of `χ ∘ φ`, with `deg χ · deg φ` points, then lies
-in one fibre of `φ`, with at most `deg φ` points, so `deg χ = 1`
-(`TauCeti.degree_eq_one_of_eq_comp_comp`).
+*The counting argument.* Let $`u = w \circ \chi \circ \varphi` for finite holomorphic maps
+$`\varphi : S \to Q` and $`\chi : Q \to R` of connected Riemann surfaces, where the fibres of
+$`\varphi` contain the coincident branches of $`u` at the points off $`B`. At unramified points, two
+points with the same image under $`\chi \circ \varphi` carry coincident branches of $`u`
+({name}`TauCeti.RiemannSurface.germFactorsThrough_comp_iff`), so they have the same image under
+$`\varphi`. A generic fibre of $`\chi \circ \varphi`, with $`\deg \chi \cdot \deg \varphi` points,
+then lies in one fibre of $`\varphi`, with at most $`\deg \varphi` points, so $`\deg \chi = 1`
+({forward}`TauCeti.degree_eq_one_of_eq_comp_comp`).
 
-**The proof.** The curve `v` is itself a nonconstant `C¹` pseudoholomorphic map from a compact
-connected Hausdorff Riemann surface, so it is somewhere injective exactly when its own quotient
-map `π_v : S / Γ → (S / Γ) / Γ_v` has degree one
-(`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_iff_degree_mk_eq_one`). Now
-`u = w ∘ π_v ∘ π` for the curve `w` of `v`, and the fibres of `π` contain the coincident branches
-of `u` at the points off `B`, since these are related by `Γ`. A generic fibre of `π_v ∘ π`
-therefore lies in a fibre of `π`, which forces `deg π_v = 1`
-(`TauCeti.degree_eq_one_of_eq_comp_comp`).
+*The proof.* The curve $`v` is itself a nonconstant $`C^1` pseudoholomorphic map from a compact
+connected Hausdorff Riemann surface, so it is somewhere injective exactly when its own quotient map
+$`\pi_v : S / \Gamma \to (S / \Gamma) / \Gamma_v` has degree one
+({forward}`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_iff_degree_mk_eq_one`). Now
+$`u = w \circ \pi_v \circ \pi` for the curve $`w` of $`v`, and the fibres of $`\pi` contain the
+coincident branches of $`u` at the points off $`B`, since these are related by $`\Gamma`. A generic
+fibre of $`\pi_v \circ \pi` therefore lies in a fibre of $`\pi`, which forces $`\deg \pi_v = 1`
+({forward}`TauCeti.degree_eq_one_of_eq_comp_comp`).
 
-As a consequence, `u` is somewhere injective exactly when every factorization `u = v' ∘ π'`
-through a finite holomorphic map `π'` onto a connected Riemann surface has `deg π' = 1`
-(`TauCeti.isSomewhereInjective_iff_forall_degree_eq_one`): such a map is a simple curve.
+As a consequence, $`u` is somewhere injective exactly when every factorization $`u = v' \circ \pi'`
+through a finite holomorphic map $`\pi'` onto a connected Riemann surface has $`\deg \pi' = 1`
+({forward}`TauCeti.isSomewhereInjective_iff_forall_degree_eq_one`): such a map is a simple curve.
 
 ## Main results
 
-* `TauCeti.CoincidentBranchQuotient.isSomewhereInjective_iff_degree_mk_eq_one`: `u` is somewhere
-  injective exactly when `π` has degree one.
-* `TauCeti.degree_eq_one_of_eq_comp_comp`: a factor through a cover whose fibres contain the
-  coincident branches of `u` is no multiple cover.
-* `TauCeti.CoincidentBranchQuotient.isSomewhereInjective_curve`: the curve `v` on `S / Γ` with
-  `u = v ∘ π` is somewhere injective.
-* `TauCeti.exists_isSomewhereInjective_comp_finiteHolomorphicMap`: `u` factors as `v ∘ π` through
-  a finite holomorphic map `π` onto a compact connected Riemann surface, whose fibres are the
-  classes of `Γ` and whose degree is the number of coincident branches at a point off `B`, and a
-  smooth pseudoholomorphic somewhere injective `v`.
-* `TauCeti.isSomewhereInjective_iff_forall_degree_eq_one`: `u` is somewhere injective exactly
-  when it factors through no finite holomorphic map of degree greater than one.
+* {forward}`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_iff_degree_mk_eq_one`: $`u` is
+  somewhere injective exactly when $`\pi` has degree one.
+* {forward}`TauCeti.degree_eq_one_of_eq_comp_comp`: a factor through a cover whose fibres contain
+  the coincident branches of $`u` is no multiple cover.
+* {forward}`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_curve`: the curve $`v` on
+  $`S / \Gamma` with $`u = v \circ \pi` is somewhere injective.
+* {forward}`TauCeti.exists_isSomewhereInjective_comp_finiteHolomorphicMap`: $`u` factors as
+  $`v \circ \pi` through a finite holomorphic map $`\pi` onto a compact connected Riemann surface,
+  whose fibres are the classes of $`\Gamma` and whose degree is the number of coincident branches at
+  a point off $`B`, and a smooth pseudoholomorphic somewhere injective $`v`.
+* {forward}`TauCeti.isSomewhereInjective_iff_forall_degree_eq_one`: $`u` is somewhere injective
+  exactly when it factors through no finite holomorphic map of degree greater than one.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012, Proposition 2.5.1 and its proof.
-* C. Wendl, *Lectures on holomorphic curves in symplectic and contact geometry*,
+* C. Wendl, _Lectures on holomorphic curves in symplectic and contact geometry_,
   arXiv:1011.1690, Definition 4.5 and Proposition 4.3.
 -/
 
@@ -105,12 +113,14 @@ variable {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace ℂ R] [IsManifold 𝓘(ℂ) 1 R] [T2Space R] [PreconnectedSpace R] {u : S → N}
 
 omit [T2Space N] in
-/-- **A factor through the coincident-branch classes is no multiple cover.** Let `u` be a
-nonconstant `C¹` pseudoholomorphic map from a compact connected Riemann surface `S`, with the
-preimage `B = u⁻¹(u(Crit u))` of its critical values, and let `u = w ∘ χ ∘ φ` for finite
-holomorphic maps `φ : S → Q` and `χ : Q → R` of connected Riemann surfaces, where the fibres of `φ`
-contain the coincident branches of `u` at the points off `B`. Then `χ` has degree one: a generic
-fibre of `χ ∘ φ` lies in a fibre of `φ`, so `deg χ · deg φ ≤ deg φ`. -/
+/-- *A factor through the coincident-branch classes is no multiple cover.* Let {lean}`u` be a
+nonconstant $`C^1` pseudoholomorphic map from a compact connected Riemann surface {lean}`S`, with
+the preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))` of its critical values, and let
+$`u = w \circ \chi \circ \varphi` for finite holomorphic maps $`\varphi : S \to Q` and
+$`\chi : Q \to R` of connected Riemann surfaces, where the fibres of {lean}`φ` contain the
+coincident branches of {lean}`u` at the points off $`B`. Then {lean}`χ` has degree one: a generic
+fibre of $`\chi \circ \varphi` lies in a fibre of {lean}`φ`, so
+$`\deg \chi \cdot \deg \varphi \le \deg \varphi`. -/
 theorem degree_eq_one_of_eq_comp_comp (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     {φ : FiniteHolomorphicMap S Q} {χ : FiniteHolomorphicMap Q R} {w : R → N}
@@ -164,9 +174,9 @@ variable {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {S : Type w} [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(ℂ) ∞ S]
   [CompactSpace S] [PreconnectedSpace S] [T2Space S] {u : S → N}
 
-/-! ### Somewhere injectivity and the degree of `π` -/
+/-! ### Somewhere injectivity and the degree of $`\pi` -/
 
-/-- **A somewhere injective curve has a quotient map of degree one.** -/
+/-- *A somewhere injective curve has a quotient map of degree one.* -/
 private theorem degree_mk_eq_one_of_isSomewhereInjective (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     (h : IsSomewhereInjective 𝓘(ℝ, ℂ) I u) :
@@ -183,7 +193,7 @@ private theorem degree_mk_eq_one_of_isSomewhereInjective (hu : ContMDiff 𝓘(�
     (by rw [hcomp]; exact hu)
   rwa [coe_finiteHolomorphicMap] at hd
 
-/-- **A quotient map of degree one is injective.** -/
+/-- *A quotient map of degree one is injective.* -/
 private theorem mk_injective_of_degree_mk_eq_one (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     (h : letI := chartedSpace hu hJu hne; degree (mk I u) = 1) :
@@ -197,8 +207,9 @@ private theorem mk_injective_of_degree_mk_eq_one (hu : ContMDiff 𝓘(ℝ, ℂ) 
     rwa [coe_finiteHolomorphicMap]
   rwa [coe_finiteHolomorphicMap] at hinj
 
-/-- **A curve with an injective quotient map is somewhere injective**: the coincident branches of
-`u` at a point off `B`, which form the fibre of `π` through it, reduce to the point itself. -/
+/-- *A curve with an injective quotient map is somewhere injective*: the coincident branches of
+{lean}`u` at a point off $`B`, which form the fibre of $`\pi` through it, reduce to the point
+itself. -/
 private theorem isSomewhereInjective_of_mk_injective (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     (h : Injective (mk I u)) : IsSomewhereInjective 𝓘(ℝ, ℂ) I u := by
@@ -211,10 +222,10 @@ private theorem isSomewhereInjective_of_mk_injective (hu : ContMDiff 𝓘(ℝ, �
   rw [← preimage_mk_singleton_mk_of_notMem hu₂ hJu hne hz, ← image_singleton, h.preimage_image,
     ncard_singleton]
 
-/-- **A closed curve is somewhere injective exactly when its quotient map is injective.** A
-nonconstant `C¹` pseudoholomorphic map `u` from a compact connected Hausdorff Riemann
+/-- *A closed curve is somewhere injective exactly when its quotient map is injective.* A
+nonconstant $`C^1` pseudoholomorphic map {lean}`u` from a compact connected Hausdorff Riemann
 surface into a Hausdorff almost complex manifold has an injective point if and only if the quotient
-map `π : S → S / Γ` by the closure of its coincident-branch relation is injective. -/
+map $`\pi : S \to S / \Gamma` by the closure of its coincident-branch relation is injective. -/
 theorem isSomewhereInjective_iff_mk_injective (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
     IsSomewhereInjective 𝓘(ℝ, ℂ) I u ↔ Injective (mk I u) :=
@@ -222,11 +233,12 @@ theorem isSomewhereInjective_iff_mk_injective (hu : ContMDiff 𝓘(ℝ, ℂ) I 1
       (degree_mk_eq_one_of_isSomewhereInjective hu hJu hne h),
     isSomewhereInjective_of_mk_injective hu hJu hne⟩
 
-/-- **A closed curve is somewhere injective exactly when its quotient map has degree one.** A
-nonconstant `C¹` pseudoholomorphic map `u` from a compact connected Hausdorff Riemann surface into a
-Hausdorff almost complex manifold has an injective point if and only if the quotient map
-`π : S → S / Γ` by the closure of its coincident-branch relation, a finite holomorphic map for the
-atlas of branch charts `TauCeti.CoincidentBranchQuotient.chartedSpace`, has degree one. -/
+/-- *A closed curve is somewhere injective exactly when its quotient map has degree one.* A
+nonconstant $`C^1` pseudoholomorphic map {lean}`u` from a compact connected Hausdorff Riemann
+surface into a Hausdorff almost complex manifold has an injective point if and only if the quotient
+map $`\pi : S \to S / \Gamma` by the closure of its coincident-branch relation, a finite holomorphic
+map for the atlas of branch charts {name}`TauCeti.CoincidentBranchQuotient.chartedSpace`, has degree
+one. -/
 theorem isSomewhereInjective_iff_degree_mk_eq_one (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
     letI := chartedSpace hu hJu hne
@@ -236,11 +248,11 @@ theorem isSomewhereInjective_iff_degree_mk_eq_one (hu : ContMDiff 𝓘(ℝ, ℂ)
 
 /-! ### The curve on the quotient -/
 
-/-- **The curve underlying a closed curve is somewhere injective.** Let `u` be a nonconstant `C¹`
-pseudoholomorphic map from a compact connected Hausdorff Riemann surface `S` into a Hausdorff
-almost complex manifold. Then the curve `v : S / Γ → N` with `u = v ∘ π`, on the Riemann surface
-`S / Γ` with the atlas of branch charts `TauCeti.CoincidentBranchQuotient.chartedSpace`, has an
-injective point. -/
+/-- *The curve underlying a closed curve is somewhere injective.* Let {lean}`u` be a nonconstant
+$`C^1` pseudoholomorphic map from a compact connected Hausdorff Riemann surface {lean}`S` into a
+Hausdorff almost complex manifold. Then the curve $`v : S / \Gamma \to N` with $`u = v \circ \pi`,
+on the Riemann surface $`S / \Gamma` with the atlas of branch charts
+{name}`TauCeti.CoincidentBranchQuotient.chartedSpace`, has an injective point. -/
 theorem isSomewhereInjective_curve (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
     letI := chartedSpace hu hJu hne
@@ -284,20 +296,21 @@ variable {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {S : Type w} [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(ℂ) ∞ S]
   [CompactSpace S] [PreconnectedSpace S] [T2Space S] {u : S → N}
 
-/-- **A closed curve factors through a somewhere injective curve.** Let `u` be a nonconstant `C¹`
-pseudoholomorphic map from a compact connected Hausdorff Riemann surface `S` into a Hausdorff
-almost complex manifold, with the preimage `B = u⁻¹(u(Crit u))` of its critical values. Then
-`u = v ∘ π` for a finite holomorphic map `π : S → S₀` onto a compact connected Hausdorff Riemann
-surface `S₀` and a smooth pseudoholomorphic somewhere injective `v : S₀ → N`, where
+/-- *A closed curve factors through a somewhere injective curve.* Let {lean}`u` be a nonconstant
+$`C^1` pseudoholomorphic map from a compact connected Hausdorff Riemann surface {lean}`S` into a
+Hausdorff almost complex manifold, with the preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))` of its
+critical values. Then $`u = v \circ \pi` for a finite holomorphic map $`\pi : S \to S_0` onto a
+compact connected Hausdorff Riemann surface $`S_0` and a smooth pseudoholomorphic somewhere
+injective $`v : S_0 \to N`, where
 
-* two points have the same image under `π` exactly when they are related by the closure `Γ` of the
-  coincident-branch relation of `u`;
-* the local multiplicity of `π` at `z` is the local multiplicity `e_z` of the coincident-branch
-  relation (`TauCeti.coincidentBranchMultiplicity`);
-* the degree of `π` is the number of points whose branch the branch of `u` at a point `z ∉ B`
-  factors holomorphically through.
+* two points have the same image under $`\pi` exactly when they are related by the closure $`\Gamma`
+  of the coincident-branch relation of {lean}`u`;
+* the local multiplicity of $`\pi` at $`z` is the local multiplicity $`e_z` of the coincident-branch
+  relation ({name}`TauCeti.coincidentBranchMultiplicity`);
+* the degree of $`\pi` is the number of points whose branch the branch of {lean}`u` at a point
+  $`z \notin B` factors holomorphically through.
 
-The surface `S₀` is the quotient `S / Γ` with its atlas of branch charts. -/
+The surface $`S_0` is the quotient $`S / \Gamma` with its atlas of branch charts. -/
 theorem exists_isSomewhereInjective_comp_finiteHolomorphicMap (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
     ∃ (S₀ : Type w) (_ : TopologicalSpace S₀) (_ : ChartedSpace ℂ S₀) (_ : IsManifold 𝓘(ℂ) ∞ S₀)
@@ -326,11 +339,12 @@ theorem exists_isSomewhereInjective_comp_finiteHolomorphicMap (hu : ContMDiff �
   · rw [coe_finiteHolomorphicMap]
     exact degree_mk_eq_ncard_setOf_germFactorsThrough hu hJu hne hz
 
-/-- **A closed curve is somewhere injective exactly when it is simple**: a nonconstant `C¹`
-pseudoholomorphic map `u` from a compact connected Hausdorff Riemann surface `S` into a Hausdorff
-almost complex manifold has an injective point if and only if every factorization `u = v ∘ π`
-through a finite holomorphic map `π` onto a connected Hausdorff Riemann surface has `deg π = 1`.
-The cover `π` is taken in the universe of `S`, which contains the quotient `S / Γ`. -/
+/-- *A closed curve is somewhere injective exactly when it is simple*: a nonconstant $`C^1`
+pseudoholomorphic map {lean}`u` from a compact connected Hausdorff Riemann surface {lean}`S` into a
+Hausdorff almost complex manifold has an injective point if and only if every factorization
+$`u = v \circ \pi` through a finite holomorphic map $`\pi` onto a connected Hausdorff Riemann
+surface has $`\deg \pi = 1`. The cover $`\pi` is taken in the universe of {lean}`S`, which contains
+the quotient $`S / \Gamma`. -/
 theorem isSomewhereInjective_iff_forall_degree_eq_one (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
     IsSomewhereInjective 𝓘(ℝ, ℂ) I u ↔

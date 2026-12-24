@@ -9,45 +9,52 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Calculus.FDeriv.Pow
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A genuinely nonlinear constant-structure `J`-holomorphic map
+# A genuinely nonlinear constant-structure $`J`-holomorphic map
 
-The whole `IsConstStructureJHolomorphic*` family is so far only ever instantiated at the identity,
-the constants, and continuous real-linear maps. This file records an acceptance example that the
-predicate is not vacuous on its intended nonlinear content: the complex squaring map `z ↦ z²`,
-written in real coordinates `ℝ × ℝ ≅ ℂ` as `(x, y) ↦ (x² - y², 2xy)`, is globally
-constant-structure `J`-holomorphic for the standard structure `AlmostComplexStructure.product ℝ`,
-`(s, t) ↦ (-t, s)`, on both source and target, even though it is genuinely nonlinear.
+The whole {name}`TauCeti.IsConstStructureJHolomorphic` family is so far only ever instantiated at
+the identity, the constants, and continuous real-linear maps. This file records an acceptance
+example that the predicate is not vacuous on its intended nonlinear content: the complex squaring
+map $`z \mapsto z^2`, written in real coordinates $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}`
+as $`(x, y) \mapsto (x^2 - y^2, 2xy)`, is globally constant-structure $`J`-holomorphic for the
+standard structure {forward_lean (ns := TauCeti)}`AlmostComplexStructure.product ℝ`,
+$`(s, t) \mapsto (-t, s)`, on both source and target, even though it is genuinely nonlinear.
 
 This rules out a vacuous definition: the constant-structure Cauchy--Riemann equation
-`df ∘ J = J' ∘ df` really does hold for a map whose derivative varies from point to point, so the
-predicate captures ordinary complex differentiability and is not accidentally restricted to the
-linear instances.
+$`df \circ J = J' \circ df` really does hold for a map whose derivative varies from point to point,
+so the predicate captures ordinary complex differentiability and is not accidentally restricted to
+the linear instances.
 
 The proof is the pointwise linear algebra behind the Cauchy--Riemann equations: the Frechet
-derivative of `z ↦ z²` at `a` is the real-linear map `(u, v) ↦ (2a₁u - 2a₂v, 2a₂u + 2a₁v)`, which
-is multiplication by `2a` in the identification `ℝ × ℝ ≅ ℂ` and therefore commutes with the
+derivative of $`z \mapsto z^2` at $`a` is the real-linear map
+$`(u, v) \mapsto (2a_1u - 2a_2v, 2a_2u + 2a_1v)`, which is multiplication by $`2a` in the
+identification $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` and therefore commutes with the
 standard structure.
 
 ## Main declarations
 
-* `TauCeti.sqMap`: the real-coordinate squaring map `(x, y) ↦ (x² - y², 2xy)`.
-* `TauCeti.not_isLinearMap_sqMap`: `sqMap` is genuinely nonlinear.
-* `TauCeti.isConstStructureJHolomorphicAt_sqMap` and
-  `TauCeti.isConstStructureJHolomorphic_sqMap`: `sqMap` is constant-structure `J`-holomorphic at
-  every point, hence globally.
+* {forward}`TauCeti.sqMap`: the real-coordinate squaring map $`(x, y) \mapsto (x^2 - y^2, 2xy)`.
+* {forward}`TauCeti.not_isLinearMap_sqMap`: {forward (full := TauCeti.sqMap)}`sqMap` is genuinely
+  nonlinear.
+* {forward}`TauCeti.isConstStructureJHolomorphicAt_sqMap` and
+  {forward}`TauCeti.isConstStructureJHolomorphic_sqMap`: {forward (full := TauCeti.sqMap)}`sqMap` is
+  constant-structure $`J`-holomorphic at every point, hence globally.
 
 The Cauchy--Riemann sign convention matches McDuff--Salamon, *J-holomorphic Curves and Symplectic
-Topology*, Section 2.1: `du ∘ j = J ∘ du`.
+Topology*, Section 2.1: $`du \circ j = J \circ du`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The complex squaring map `z ↦ z²` on `ℝ²`, written in real coordinates under the
-identification `ℝ × ℝ ≅ ℂ` as `(x, y) ↦ (x² - y², 2xy)`. -/
+/-- The complex squaring map $`z \mapsto z^2` on $`\mathbb{R}^2`, written in real coordinates under
+the identification $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` as
+$`(x, y) \mapsto (x^2 - y^2, 2xy)`. -/
 def sqMap (p : ℝ × ℝ) : ℝ × ℝ :=
   (p.1 ^ 2 - p.2 ^ 2, 2 * (p.1 * p.2))
 
@@ -55,16 +62,16 @@ def sqMap (p : ℝ × ℝ) : ℝ × ℝ :=
 lemma sqMap_apply (p : ℝ × ℝ) : sqMap p = (p.1 ^ 2 - p.2 ^ 2, 2 * (p.1 * p.2)) :=
   (rfl)
 
-/-- `sqMap` is genuinely nonlinear: it does not commute with scalar multiplication, so it is not one
-of the linear instances of the constant-structure `J`-holomorphic predicate. -/
+/-- {name}`sqMap` is genuinely nonlinear: it does not commute with scalar multiplication, so it is
+not one of the linear instances of the constant-structure $`J`-holomorphic predicate. -/
 lemma not_isLinearMap_sqMap : ¬ IsLinearMap ℝ sqMap := by
   intro h
   have hkey := h.map_smul 2 (1, 0)
   simp only [sqMap_apply, Prod.smul_mk, smul_eq_mul, Prod.mk.injEq] at hkey
   norm_num at hkey
 
-/-- The complex squaring map is constant-structure `J`-holomorphic at every point of `ℝ²` for the
-standard almost complex structure on source and target. -/
+/-- The complex squaring map is constant-structure $`J`-holomorphic at every point of
+$`\mathbb{R}^2` for the standard almost complex structure on source and target. -/
 theorem isConstStructureJHolomorphicAt_sqMap (a : ℝ × ℝ) :
     IsConstStructureJHolomorphicAt (AlmostComplexStructure.product ℝ)
       (AlmostComplexStructure.product ℝ) sqMap a := by
@@ -83,7 +90,7 @@ theorem isConstStructureJHolomorphicAt_sqMap (a : ℝ × ℝ) :
   apply Prod.ext <;>
     simp [AlmostComplexStructure.product_apply] <;> ring
 
-/-- The complex squaring map is globally constant-structure `J`-holomorphic for the standard almost
+/-- The complex squaring map is globally constant-structure $`J`-holomorphic for the standard almost
 complex structure on source and target. -/
 theorem isConstStructureJHolomorphic_sqMap :
     IsConstStructureJHolomorphic (AlmostComplexStructure.product ℝ)

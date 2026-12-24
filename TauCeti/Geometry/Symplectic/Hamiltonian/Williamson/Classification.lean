@@ -8,56 +8,62 @@ module
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Mixed
 import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Regular
 import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Type
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Williamson type of a nondegenerate family of quadratic forms
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space. A family `Q` of quadratic
-forms on `V` is nondegenerate (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`) when the
-Hamiltonian endomorphisms `A_{Q i}` generate a Cartan subalgebra of `sp(V, ω)`. Williamson's
-classification
-(`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks`) says
-that, after a linear symplectic change of coordinates, such a family spans the same space as
-`k_e` elliptic blocks `(xₖ² + yₖ²) / 2`, `k_h` hyperbolic blocks `xₖ yₖ` and `k_f` focus-focus
-pairs `x y + x' y'`, `x y' - x' y`, on disjoint symplectic coordinate planes
-(`TauCeti.SymplecticForm.williamsonBlocks`). This file packages the numbers `(k_e, k_h, k_f)` as
-the **Williamson type** of the family.
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space. A family $`Q` of quadratic
+forms on $`V` is nondegenerate ({name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`) when
+the Hamiltonian endomorphisms $`A_{Q i}` generate a Cartan subalgebra of $`sp(V, \omega)`.
+Williamson's classification
+({name (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks)}`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks`)
+says that, after a linear symplectic change of coordinates, such a family spans the same space as
+$`k_e` elliptic blocks $`(x_k^2 + y_k^2) / 2`, $`k_h` hyperbolic blocks $`x_k y_k` and $`k_f`
+focus-focus pairs $`x y + x' y'`, $`x y' - x' y`, on disjoint symplectic coordinate planes
+({name}`TauCeti.SymplecticForm.williamsonBlocks`). This file packages the numbers $`(k_e, k_h, k_f)`
+as the *Williamson type* of the family.
 
-The family `Q` has type `(k_e, k_h, k_f)` (`TauCeti.SymplecticForm.HasWilliamsonType`) when its
-span is the span of the Williamson blocks of a Darboux basis with `k_e + k_h + 2 k_f` planes, of
-which `k_e` carry elliptic blocks, the other `k_h` of the first `k_e + k_h` planes carry hyperbolic
-blocks, and the last `2 k_f` carry focus-focus pairs. Then:
+The family $`Q` has type $`(k_e, k_h, k_f)` ({forward}`TauCeti.SymplecticForm.HasWilliamsonType`)
+when its span is the span of the Williamson blocks of a Darboux basis with $`k_e + k_h + 2 k_f`
+planes, of which $`k_e` carry elliptic blocks, the other $`k_h` of the first $`k_e + k_h` planes
+carry hyperbolic blocks, and the last $`2 k_f` carry focus-focus pairs. Then:
 
 * every nondegenerate family has a type
-  (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_hasWilliamsonType`);
-* the type is unique (`TauCeti.SymplecticForm.HasWilliamsonType.unique`), by the invariance of the
-  numbers of blocks
-  (`IsDarbouxBasis.eq_and_eq_and_card_eq_of_span_williamsonBlocks_eq`);
-* it fills the dimension: `2 (k_e + k_h + 2 k_f) = dim V`
-  (`TauCeti.SymplecticForm.HasWilliamsonType.two_mul_add_add_eq_finrank`);
+  ({forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_hasWilliamsonType`);
+* the type is unique ({forward}`TauCeti.SymplecticForm.HasWilliamsonType.unique`), by the invariance
+  of the numbers of blocks
+  ({name (full := TauCeti.SymplecticForm.IsDarbouxBasis.eq_and_eq_and_card_eq_of_span_williamsonBlocks_eq)}`IsDarbouxBasis.eq_and_eq_and_card_eq_of_span_williamsonBlocks_eq`);
+* it fills the dimension: $`2 (k_e + k_h + 2 k_f) = \dim V`
+  ({forward}`TauCeti.SymplecticForm.HasWilliamsonType.two_mul_add_add_eq_finrank`);
 * it depends only on the span of the family
-  (`TauCeti.SymplecticForm.hasWilliamsonType_iff_of_span_eq`) and is invariant under linear
-  symplectomorphisms (`TauCeti.SymplecticForm.hasWilliamsonType_comp_iff`), in particular under
-  the reduction by the whole space
-  (`TauCeti.SymplecticForm.hasWilliamsonType_reduction_iff_of_eq_top`);
-* the Williamson blocks of a Darboux basis with `m + 2 f` planes and elliptic planes `u` have type
-  `(|u|, m - |u|, f)` (`TauCeti.SymplecticForm.IsDarbouxBasis.hasWilliamsonType_williamsonBlocks`);
-  in particular the elliptic–hyperbolic blocks of a Darboux basis with `n` planes and elliptic
-  planes `s` have type `(|s|, n - |s|, 0)`
-  (`TauCeti.SymplecticForm.IsDarbouxBasis.hasWilliamsonType_ellipticHyperbolic`), so its elliptic
-  blocks have type `(n, 0, 0)` (`TauCeti.SymplecticForm.IsDarbouxBasis.hasWilliamsonType_elliptic`)
-  and its hyperbolic blocks have type `(0, n, 0)`
-  (`TauCeti.SymplecticForm.IsDarbouxBasis.hasWilliamsonType_hyperbolic`); moreover the
-  focus-focus block of a Darboux basis with two planes has type `(0, 0, 1)`
-  (`TauCeti.SymplecticForm.IsDarbouxBasis.hasWilliamsonType_focusFocus`).
+  ({forward}`TauCeti.SymplecticForm.hasWilliamsonType_iff_of_span_eq`) and is invariant under linear
+  symplectomorphisms ({forward}`TauCeti.SymplecticForm.hasWilliamsonType_comp_iff`), in particular
+  under the reduction by the whole space
+  ({forward}`TauCeti.SymplecticForm.hasWilliamsonType_reduction_iff_of_eq_top`);
+* the Williamson blocks of a Darboux basis with $`m + 2 f` planes and elliptic planes $`u` have type
+  $`(|u|, m - |u|, f)`
+  ({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.hasWilliamsonType_williamsonBlocks`); in
+  particular the elliptic–hyperbolic blocks of a Darboux basis with $`n` planes and elliptic planes
+  $`s` have type $`(|s|, n - |s|, 0)`
+  ({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.hasWilliamsonType_ellipticHyperbolic`), so its
+  elliptic blocks have type $`(n, 0, 0)`
+  ({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.hasWilliamsonType_elliptic`) and its hyperbolic
+  blocks have type $`(0, n, 0)`
+  ({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.hasWilliamsonType_hyperbolic`); moreover the
+  focus-focus block of a Darboux basis with two planes has type $`(0, 0, 1)`
+  ({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.hasWilliamsonType_focusFocus`).
 
 The type of a nondegenerate singular point of an integrable system is the type of its family of
-transversal Hessians, in `TauCeti.Geometry.Symplectic.Hamiltonian.SingularPoint.Williamson`.
+transversal Hessians, in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.SingularPoint.Williamson`.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.HasWilliamsonType ω Q kₑ kₕ k_f`: the family `Q` has Williamson type
-  `(kₑ, kₕ, k_f)`.
+* $`\operatorname{HasWilliamsonType}(\omega, Q, k_e, k_h, k_f)`: the family $`Q` has Williamson type
+  $`(k_e, k_h, k_f)`.
 
 ## References
 
@@ -80,10 +86,11 @@ variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module 
   {ι κ : Type*} {kₑ kₕ k_f : ℕ}
 
 variable (ω : SymplecticForm V) in
-/-- A family `Q` of quadratic forms on `(V, ω)` has **Williamson type** `(kₑ, kₕ, k_f)` when its
-span is the span of the Williamson blocks `williamsonBlocks b u` of a Darboux basis `b` with
-`m + 2 k_f` planes, `m = kₑ + kₕ`, and a set `u` of `kₑ` planes among the first `m`: `kₑ` elliptic
-blocks `(xₖ² + yₖ²) / 2`, `kₕ` hyperbolic blocks `xₖ yₖ` and `k_f` focus-focus pairs. -/
+/-- A family {lean}`Q` of quadratic forms on $`(V, \omega)` has *Williamson type* $`(k_e, k_h, k_f)`
+when its span is the span of the Williamson blocks $`\operatorname{williamsonBlocks}(b, u)` of a
+Darboux basis $`b` with $`m + 2 k_f` planes, $`m = k_e + k_h`, and a set $`u` of {lean}`kₑ` planes
+among the first $`m`: {lean}`kₑ` elliptic blocks $`(x_k^2 + y_k^2) / 2`, {lean}`kₕ` hyperbolic
+blocks $`x_k y_k` and {lean}`k_f` focus-focus pairs. -/
 def HasWilliamsonType (Q : ι → QuadraticForm ℝ V) (kₑ kₕ k_f : ℕ) : Prop :=
   ∃ (m : ℕ) (b : Basis (Fin (m + k_f * 2) × Fin 2) ℝ V) (u : Finset (Fin m)),
     ω.IsDarbouxBasis b ∧ u.card = kₑ ∧ m = kₑ + kₕ ∧
@@ -91,7 +98,7 @@ def HasWilliamsonType (Q : ι → QuadraticForm ℝ V) (kₑ kₕ k_f : ℕ) : P
 
 variable {ω : SymplecticForm V}
 
-/-- Unfolding `HasWilliamsonType`. -/
+/-- Unfolding {name}`HasWilliamsonType`. -/
 theorem hasWilliamsonType_iff (Q : ι → QuadraticForm ℝ V) :
     ω.HasWilliamsonType Q kₑ kₕ k_f ↔
       ∃ (m : ℕ) (b : Basis (Fin (m + k_f * 2) × Fin 2) ℝ V) (u : Finset (Fin m)),
@@ -105,16 +112,16 @@ theorem hasWilliamsonType_iff_of_span_eq {Q : ι → QuadraticForm ℝ V} {Q' : 
     ω.HasWilliamsonType Q kₑ kₕ k_f ↔ ω.HasWilliamsonType Q' kₑ kₕ k_f := by
   simp only [HasWilliamsonType, h]
 
-/-- **The type of a Williamson normal form.** The Williamson blocks of a Darboux basis with
-`m + 2 f` planes and a set `u` of elliptic planes among the first `m` have Williamson type
-`(|u|, m - |u|, f)`. -/
+/-- *The type of a Williamson normal form.* The Williamson blocks of a Darboux basis with $`m + 2 f`
+planes and a set {lean}`u` of elliptic planes among the first {lean}`m` have Williamson type
+$`(|u|, m - |u|, f)`. -/
 theorem IsDarbouxBasis.hasWilliamsonType_williamsonBlocks {m f : ℕ}
     {b : Basis (Fin (m + f * 2) × Fin 2) ℝ V} (hb : ω.IsDarbouxBasis b) (u : Finset (Fin m)) :
     ω.HasWilliamsonType (williamsonBlocks b u) u.card (m - u.card) f :=
   ⟨m, b, u, hb, rfl, by have := (Finset.card_le_univ u).trans_eq (Fintype.card_fin m); omega, rfl⟩
 
-/-- **The elliptic–hyperbolic type.** The elliptic–hyperbolic blocks of a Darboux basis with `n`
-planes and elliptic planes `s` have Williamson type `(|s|, n - |s|, 0)`. -/
+/-- *The elliptic–hyperbolic type.* The elliptic–hyperbolic blocks of a Darboux basis with {lean}`n`
+planes and elliptic planes {lean}`s` have Williamson type $`(|s|, n - |s|, 0)`. -/
 theorem IsDarbouxBasis.hasWilliamsonType_ellipticHyperbolic {n : ℕ}
     {b : Basis (Fin n × Fin 2) ℝ V} (hb : ω.IsDarbouxBasis b) (s : Finset (Fin n)) :
     ω.HasWilliamsonType (ellipticHyperbolic b s) s.card (n - s.card) 0 := by
@@ -137,20 +144,20 @@ theorem IsDarbouxBasis.hasWilliamsonType_ellipticHyperbolic {n : ℕ}
   · exact ⟨k, (hk k).symm⟩
   · exact j.elim0
 
-/-- **The elliptic type.** The elliptic blocks `(xₖ² + yₖ²) / 2` of a Darboux basis with `n`
-planes have Williamson type `(n, 0, 0)`. -/
+/-- *The elliptic type.* The elliptic blocks $`(x_k^2 + y_k^2) / 2` of a Darboux basis with
+{lean}`n` planes have Williamson type $`(n, 0, 0)`. -/
 theorem IsDarbouxBasis.hasWilliamsonType_elliptic {n : ℕ} {b : Basis (Fin n × Fin 2) ℝ V}
     (hb : ω.IsDarbouxBasis b) : ω.HasWilliamsonType (elliptic b) n 0 0 := by
   simpa using hb.hasWilliamsonType_ellipticHyperbolic Finset.univ
 
-/-- **The hyperbolic type.** The hyperbolic blocks `xₖ yₖ` of a Darboux basis with `n` planes have
-Williamson type `(0, n, 0)`. -/
+/-- *The hyperbolic type.* The hyperbolic blocks $`x_k y_k` of a Darboux basis with {lean}`n` planes
+have Williamson type $`(0, n, 0)`. -/
 theorem IsDarbouxBasis.hasWilliamsonType_hyperbolic {n : ℕ} {b : Basis (Fin n × Fin 2) ℝ V}
     (hb : ω.IsDarbouxBasis b) : ω.HasWilliamsonType (hyperbolic b) 0 n 0 := by
   simpa using hb.hasWilliamsonType_ellipticHyperbolic ∅
 
-/-- **The focus-focus type.** The focus-focus block `q₁ p₁ + q₂ p₂`, `q₁ p₂ - q₂ p₁` of a Darboux
-basis with two planes has Williamson type `(0, 0, 1)`. -/
+/-- *The focus-focus type.* The focus-focus block $`q_1 p_1 + q_2 p_2`, $`q_1 p_2 - q_2 p_1` of a
+Darboux basis with two planes has Williamson type $`(0, 0, 1)`. -/
 theorem IsDarbouxBasis.hasWilliamsonType_focusFocus {b : Basis (Fin 2 × Fin 2) ℝ V}
     (hb : ω.IsDarbouxBasis b) : ω.HasWilliamsonType (focusFocus b) 0 0 1 := by
   have h := hb.hasWilliamsonType_williamsonBlocks (m := 0) (f := 1) ∅
@@ -168,7 +175,7 @@ theorem IsDarbouxBasis.hasWilliamsonType_focusFocus {b : Basis (Fin 2 × Fin 2) 
   · exact k.elim0
   · exact ⟨l.2, (hl l).symm⟩
 
-/-- **Uniqueness of the Williamson type.** A family has at most one Williamson type: the numbers of
+/-- *Uniqueness of the Williamson type.* A family has at most one Williamson type: the numbers of
 elliptic, hyperbolic and focus-focus blocks of a normal form are determined by its span. -/
 theorem HasWilliamsonType.unique [FiniteDimensional ℝ V] {Q : ι → QuadraticForm ℝ V}
     {kₑ' kₕ' k_f' : ℕ} (h : ω.HasWilliamsonType Q kₑ kₕ k_f)
@@ -179,9 +186,9 @@ theorem HasWilliamsonType.unique [FiniteDimensional ℝ V] {Q : ι → Quadratic
     hb.eq_and_eq_and_card_eq_of_span_williamsonBlocks_eq hb' (hspan.symm.trans hspan')
   exact ⟨huu, by omega, hff⟩
 
-/-- **The Williamson type fills the dimension.** A family of Williamson type `(kₑ, kₕ, k_f)` lives
-on a space of dimension `2 (kₑ + kₕ + 2 k_f)`: the normal form has `kₑ + kₕ` planes carrying an
-elliptic or a hyperbolic block and `k_f` pairs of planes carrying a focus-focus pair. -/
+/-- *The Williamson type fills the dimension.* A family of Williamson type $`(k_e, k_h, k_f)` lives
+on a space of dimension $`2 (k_e + k_h + 2 k_f)`: the normal form has $`k_e + k_h` planes carrying
+an elliptic or a hyperbolic block and {lean}`k_f` pairs of planes carrying a focus-focus pair. -/
 theorem HasWilliamsonType.two_mul_add_add_eq_finrank {Q : ι → QuadraticForm ℝ V}
     (h : ω.HasWilliamsonType Q kₑ kₕ k_f) :
     2 * (kₑ + kₕ + 2 * k_f) = finrank ℝ V := by
@@ -189,8 +196,9 @@ theorem HasWilliamsonType.two_mul_add_add_eq_finrank {Q : ι → QuadraticForm �
   rw [finrank_eq_card_basis b, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]
   ring
 
-/-- **Existence of the Williamson type.** Every nondegenerate family of quadratic forms, one whose
-Hamiltonian endomorphisms generate a Cartan subalgebra of `sp(V, ω)`, has a Williamson type. -/
+/-- *Existence of the Williamson type.* Every nondegenerate family of quadratic forms, one whose
+Hamiltonian endomorphisms generate a Cartan subalgebra of $`sp(V, \omega)`, has a Williamson type.
+-/
 theorem IsNondegenerateQuadraticFamily.exists_hasWilliamsonType [FiniteDimensional ℝ V]
     {Q : ι → QuadraticForm ℝ V} (h : ω.IsNondegenerateQuadraticFamily Q) :
     ∃ kₑ kₕ k_f, ω.HasWilliamsonType Q kₑ kₕ k_f := by
@@ -198,10 +206,10 @@ theorem IsNondegenerateQuadraticFamily.exists_hasWilliamsonType [FiniteDimension
   exact ⟨_, _, _, (hasWilliamsonType_iff_of_span_eq hspan).2
     (hb.hasWilliamsonType_williamsonBlocks u)⟩
 
-/-- Pulling a family of Williamson type `(kₑ, kₕ, k_f)` on `(W, ω')` back along a linear
-symplectomorphism `e : (V, ω) → (W, ω')` gives a family of the same type: the Darboux basis is
-transported along `e⁻¹`, and its Williamson blocks are those of the original basis composed with
-`e`. -/
+/-- Pulling a family of Williamson type $`(k_e, k_h, k_f)` on $`(W, \omega')` back along a linear
+symplectomorphism $`e : (V, \omega) \to (W, \omega')` gives a family of the same type: the Darboux
+basis is transported along $`e^{-1}`, and its Williamson blocks are those of the original basis
+composed with {lean}`e`. -/
 private theorem HasWilliamsonType.comp {ω' : SymplecticForm W} {e : V ≃ₗ[ℝ] W}
     (he : IsSymplectomorphism ω ω' e) {Q : ι → QuadraticForm ℝ W}
     (h : ω'.HasWilliamsonType Q kₑ kₕ k_f) :
@@ -223,9 +231,10 @@ private theorem HasWilliamsonType.comp {ω' : SymplecticForm W} {e : V ≃ₗ[�
   have hc (R : QuadraticForm ℝ W) : R.comp (e : V →ₗ[ℝ] W) = c R := rfl
   simp only [← hblocks, hc, Set.range_comp', ← Submodule.map_span, hspan]
 
-/-- **Invariance of the Williamson type under linear symplectomorphisms.** If `e : V ≃ W` carries
-`ω` to `ω'`, a family `Q` of quadratic forms on `W` has Williamson type `(kₑ, kₕ, k_f)` for `ω'`
-exactly when its pullback `Q ∘ e` has this type for `ω`. -/
+/-- *Invariance of the Williamson type under linear symplectomorphisms.* If $`e : V \simeq W`
+carries {lean}`ω` to {lean}`ω'`, a family {lean}`Q` of quadratic forms on {lean}`W` has Williamson
+type $`(k_e, k_h, k_f)` for {lean}`ω'` exactly when its pullback $`Q \circ e` has this type for
+{lean}`ω`. -/
 theorem hasWilliamsonType_comp_iff {ω' : SymplecticForm W} {e : V ≃ₗ[ℝ] W}
     (he : IsSymplectomorphism ω ω' e) (Q : ι → QuadraticForm ℝ W) :
     ω.HasWilliamsonType (fun i ↦ (Q i).comp (e : V →ₗ[ℝ] W)) kₑ kₕ k_f ↔

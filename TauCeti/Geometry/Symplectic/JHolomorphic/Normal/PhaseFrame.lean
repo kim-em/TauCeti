@@ -12,93 +12,112 @@ import Mathlib.Algebra.CharP.Two
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Pair
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted normal operators of a torus in a phase frame
 
-Let `C = ℂ ⧸ Λ` be an embedded pseudoholomorphic torus, with normal Cauchy–Riemann operator
-`D v = ∂bar v + ν v + μ conj v` in a `Λ`-periodic unitary frame of its normal line. Taubes's labels
-of `C` are read off from `D` twisted by each of the four real flat sign lines `χ : Λ → ZMod 2` of
-the torus, acting on the maps `v : ℂ → ℂ` with `v (z + ω) = (-1) ^ χ ω v z`
-(`TauCeti.signTwisted`); its kernel is `TauCeti.signTwisted ℝ Λ.subtype χ ⊓
-TauCeti.cauchyRiemannKernel ν μ`. This file shows that each twisted operator is, in a suitable
-unitary frame, an operator of the same form on `Λ`-periodic maps, that is on sections of the
-trivial line over the torus.
+Let $`C = \mathbb{C} / \Lambda` be an embedded pseudoholomorphic torus, with normal Cauchy–Riemann
+operator $`D(v) = \partial\operatorname{bar}(v) + \nu v + \mu \operatorname{conj}(v)` in a
+$`\Lambda`-periodic unitary frame of its normal line. Taubes's labels of $`C` are read off from $`D`
+twisted by each of the four real flat sign lines $`\chi : \Lambda \to \operatorname{ZMod}(2)` of the
+torus, acting on the maps $`v : \mathbb{C} \to \mathbb{C}` with
+$`v (z + \omega) = (-1)^{\chi} \omega v z` ({name}`TauCeti.signTwisted`); its kernel is
+{lean}`fun (Λ : AddSubgroup ℂ) (χ : Λ →+ ZMod 2) (ν μ : ℂ → ℂ) => TauCeti.signTwisted ℝ Λ.subtype χ ⊓ TauCeti.cauchyRiemannKernel ν μ`.
+This file shows that each twisted operator is, in a suitable unitary frame, an operator of the same
+form on $`\Lambda`-periodic maps, that is on sections of the trivial line over the torus.
 
-**Change of frame.** Writing a section as `v = e w` for a nowhere vanishing real-differentiable
-function `e`, the Leibniz rule `∂bar (e w) = e ∂bar w + w ∂bar e` gives
+*Change of frame.* Writing a section as $`v = e w` for a nowhere vanishing real-differentiable
+function $`e`, the Leibniz rule
+$`\partial\operatorname{bar}(e(w)) = e \partial\operatorname{bar}(w) + w \partial\operatorname{bar}(e)`
+gives
 
-`D (e w) = e (∂bar w + (ν + ∂bar e / e) w + (μ conj e / e) conj w)`.
+$`D(e w) = e(\partial\operatorname{bar}(w) + (\nu + \partial\operatorname{bar}(e) / e) w + (\mu \operatorname{conj}(e) / e) \operatorname{conj}(w))`.
 
-So `e w` solves `D` exactly when `w` solves the operator with coefficients `ν + ∂bar e / e` and
-`μ conj e / e` (`TauCeti.mul_mem_cauchyRiemannKernel_iff`); this is the law
-`g ν' - ∂bar g = (ν ∘ φ) g conj φ'`, `g μ' = (μ ∘ φ) conj g conj φ'` of
-`TauCeti.isJHolomorphicOn_prodMk_mul_normalModelStructure_iff` with `φ = id`, read on solutions
-rather than on the normal model structure. If `e` is twisted by `χ`, multiplication by `e`
-carries maps twisted by `χ'` to maps twisted by `χ + χ'` (`TauCeti.mul_mem_signTwisted`), and
-restricts to a linear equivalence between the two twisted kernels
-(`TauCeti.twistedKernelFrameEquiv`).
+So $`e w` solves $`D` exactly when $`w` solves the operator with coefficients
+$`\nu + \partial\operatorname{bar}(e) / e` and $`\mu \operatorname{conj}(e) / e`
+({forward}`TauCeti.mul_mem_cauchyRiemannKernel_iff`); this is the law
+$`g \nu' - \partial\operatorname{bar}(g) = (\nu \circ \varphi) g \operatorname{conj}(\varphi')`,
+$`g \mu' = (\mu \circ \varphi) \operatorname{conj}(g) \operatorname{conj}(\varphi')` of
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.ChartChange")}`TauCeti.isJHolomorphicOn_prodMk_mul_normalModelStructure_iff`
+with $`\varphi = id`, read on solutions rather than on the normal model structure. If $`e` is
+twisted by $`\chi`, multiplication by $`e` carries maps twisted by $`\chi'` to maps twisted by
+$`\chi + \chi'` ({name}`TauCeti.mul_mem_signTwisted`), and restricts to a linear equivalence between
+the two twisted kernels ({forward}`TauCeti.twistedKernelFrameEquiv`).
 
-**The phase of a sign character.** For a real linear form `c` on `ℂ`, the phase
-`e_c (z) = exp (2π i c z)` (`TauCeti.linearPhase`) has modulus one,
-`∂bar e_c = π i (c 1 + i c i) e_c` and `conj e_c / e_c = e_(-2c)`. It is twisted by `χ` when
-`exp (2π i c ω) = (-1) ^ χ ω` on the lattice (`TauCeti.linearPhase_mem_signTwisted`), and then
-`e_(-2c)` is `Λ`-periodic (`TauCeti.linearPhase_neg_two_smul_periodic`). Such a form `c` is a lift
-of the sign character, read as the unitary character `ω ↦ (-1) ^ χ ω`, to a real linear form, and
-the sum of lifts of `χ` and `χ'` lifts `χ + χ'` (`TauCeti.cexp_add_apply_eq_neg_one_uzpow`); for
-a full lattice one is obtained by prescribing `c bᵢ = χ(bᵢ) / 2` on a `ℤ`-basis `bᵢ`, which is an
-`ℝ`-basis of `ℂ` (`TauCeti.exists_cexp_eq_neg_one_uzpow`). One such lift is chosen for every `χ`,
-with `0` for the trivial character (`TauCeti.signCharacterLift`).
+*The phase of a sign character.* For a real linear form $`c` on $`\mathbb{C}`, the phase
+$`e_c(z) = \exp(2\pi i c(z))` ({forward}`TauCeti.linearPhase`) has modulus one,
+$`\partial\operatorname{bar}(e_c) = \pi(i, c(1) + i(c, i), e_c)` and
+$`\operatorname{conj}(e_c) / e_c = e_{-2c}`. It is twisted by $`\chi` when
+$`\exp (2\pi i c \omega) = (-1)^{\chi} \omega` on the lattice
+({forward}`TauCeti.linearPhase_mem_signTwisted`), and then $`e_{-2c}` is $`\Lambda`-periodic
+({forward}`TauCeti.linearPhase_neg_two_smul_periodic`). Such a form $`c` is a lift of the sign
+character, read as the unitary character $`\omega \mapsto (-1)^{\chi} \omega`, to a real linear
+form, and the sum of lifts of $`\chi` and $`\chi'` lifts $`\chi + \chi'`
+({forward}`TauCeti.cexp_add_apply_eq_neg_one_uzpow`); for a full lattice one is obtained by
+prescribing $`c b_i = \chi(b_i) / 2` on a $`\mathbb{Z}`-basis $`b_i`, which is an
+$`\mathbb{R}`-basis of $`\mathbb{C}` ({forward}`TauCeti.exists_cexp_eq_neg_one_uzpow`). One such
+lift is chosen for every $`\chi`, with $`0` for the trivial character
+({forward}`TauCeti.signCharacterLift`).
 
-**The twisted operators as periodic operators.** Consequently, for such a lift `c`, the kernel of
-`D` twisted by `χ` is isomorphic, by multiplication by `e_c`, to the kernel on `Λ`-periodic maps of
-the operator `∂bar + (ν + κ) + μ ρ conj` with the constant `κ = π i (c 1 + i c i)` and the smooth
-`Λ`-periodic function `ρ = e_(-2c)` of modulus one (`TauCeti.phaseKernelEquiv`). For `Λ`-periodic
-(and smooth) `ν` and `μ` the new coefficients are again `Λ`-periodic (and smooth), so the twisted
-operator becomes a real Cauchy–Riemann operator of the form `∂bar + ν' + μ' conj` on the trivial
-line `C × ℂ`, and it has no kernel exactly when this periodic operator has none
-(`TauCeti.signTwisted_inf_cauchyRiemannKernel_eq_bot_iff`). The frame preserves the
-complex-linear reference: `μ' = μ ρ` vanishes exactly when `μ` does. As `e_c` is smooth, the
-equivalence restricts to the `C¹` solutions (`TauCeti.contDiffCauchyRiemannKernel`,
-`TauCeti.phaseContDiffKernelEquiv`). On the trivial line of a closed
-surface, `∂bar` plus a zeroth-order term is the setting of the Fredholm realizations
-`TauCeti.IsRealCauchyRiemannOperator.isFredholm_perturbedSobolevL`; the realizations on the torus
-itself are not constructed here.
+*The twisted operators as periodic operators.* Consequently, for such a lift $`c`, the kernel of
+$`D` twisted by $`\chi` is isomorphic, by multiplication by $`e_c`, to the kernel on
+$`\Lambda`-periodic maps of the operator
+$`\partial\operatorname{bar} + (\nu + \kappa) + \mu \rho \operatorname{conj}` with the constant
+$`\kappa = \pi i (c(1) + i c(i))` and the smooth $`\Lambda`-periodic function $`\rho = e_{-2c}` of
+modulus one ({forward}`TauCeti.phaseKernelEquiv`). For $`\Lambda`-periodic (and smooth) $`\nu` and
+$`\mu` the new coefficients are again $`\Lambda`-periodic (and smooth), so the twisted operator
+becomes a real Cauchy–Riemann operator of the form
+$`\partial\operatorname{bar} + \nu' + \mu' \operatorname{conj}` on the trivial line
+$`C \times \mathbb{C}`, and it has no kernel exactly when this periodic operator has none
+({forward}`TauCeti.signTwisted_inf_cauchyRiemannKernel_eq_bot_iff`). The frame preserves the
+complex-linear reference: $`\mu' = \mu \rho` vanishes exactly when $`\mu` does. As $`e_c` is smooth,
+the equivalence restricts to the $`C^1` solutions ({name}`TauCeti.contDiffCauchyRiemannKernel`,
+{forward}`TauCeti.phaseContDiffKernelEquiv`). On the trivial line of a closed surface,
+$`\partial\operatorname{bar}` plus a zeroth-order term is the setting of the Fredholm realizations
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Fredholm")}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_perturbedSobolevL`;
+the realizations on the torus itself are not constructed here.
 
-The flat real line of `χ` is the line bundle with transition functions `±1`; as a complex line it
-is trivial, and `e_c` is a unitary trivialization of it which is not flat. This is why the
-coefficient `ν` changes by the constant `κ`, the `(0,1)`-part of the connection form `e_c⁻¹ de_c`
-of the frame.
+The flat real line of $`\chi` is the line bundle with transition functions $`\pm1`; as a complex
+line it is trivial, and $`e_c` is a unitary trivialization of it which is not flat. This is why the
+coefficient $`\nu` changes by the constant $`\kappa`, the $`(0,1)`-part of the connection form
+$`e_c^{-1} de_c` of the frame.
 
 ## Main definitions
 
-* `TauCeti.frameMulEquiv e he`: multiplication by a nowhere vanishing function, as a real linear
-  automorphism of the maps `ℂ → ℂ`.
-* `TauCeti.twistedKernelFrameEquiv`: the change of frame on twisted kernels.
-* `TauCeti.linearPhase c`: the phase `z ↦ exp (2π i c z)` of a real linear form `c`.
-* `TauCeti.phaseKernelEquiv`: a twisted kernel in the phase frame of its sign character.
-* `TauCeti.signCharacterLift`: a chosen lift of a sign character of a full lattice.
-* `TauCeti.phaseContDiffKernelEquiv`: the phase frame on `C¹` twisted solutions.
+* {forward_lean (ns := TauCeti)}`fun (e : ℂ → ℂ) (he : ∀ z, e z ≠ 0) => frameMulEquiv e he`:
+  multiplication by a nowhere vanishing function, as a real linear automorphism of the maps
+  $`\mathbb{C} \to \mathbb{C}`.
+* {forward}`TauCeti.twistedKernelFrameEquiv`: the change of frame on twisted kernels.
+* {forward_lean}`TauCeti.linearPhase c`: the phase $`z \mapsto \exp(2\pi i c(z))` of a real linear
+  form $`c`.
+* {forward}`TauCeti.phaseKernelEquiv`: a twisted kernel in the phase frame of its sign character.
+* {forward}`TauCeti.signCharacterLift`: a chosen lift of a sign character of a full lattice.
+* {forward}`TauCeti.phaseContDiffKernelEquiv`: the phase frame on $`C^1` twisted solutions.
 
 ## Main results
 
-* `TauCeti.mul_mem_cauchyRiemannKernel_iff`: the coefficients of `D` in a new frame.
-* `TauCeti.map_frameMulEquiv_signTwisted_inf_cauchyRiemannKernel`: multiplication by a twisted
-  frame identifies the twisted kernels.
-* `TauCeti.linearPhase_mem_signTwisted`, `TauCeti.linearPhase_neg_two_smul_periodic`,
-  `TauCeti.conjWirtingerDeriv_linearPhase`: the phase of a lift of a sign character, its twisting
-  and its connection form.
-* `TauCeti.conjWirtingerDeriv_linearPhase_mul`: the Leibniz rule in the phase frame,
-  `∂bar (e_c v) = e_c (∂bar v + π i (c 1 + i c i) v)`.
-* `TauCeti.signTwisted_inf_cauchyRiemannKernel_eq_bot_iff`: a twisted operator is nondegenerate
-  exactly when its periodic operator in the phase frame is.
-* `TauCeti.exists_cexp_eq_neg_one_uzpow`: every sign character of a full lattice has a lift.
+* {forward}`TauCeti.mul_mem_cauchyRiemannKernel_iff`: the coefficients of $`D` in a new frame.
+* {forward}`TauCeti.map_frameMulEquiv_signTwisted_inf_cauchyRiemannKernel`: multiplication by a
+  twisted frame identifies the twisted kernels.
+* {forward}`TauCeti.linearPhase_mem_signTwisted`,
+  {forward}`TauCeti.linearPhase_neg_two_smul_periodic`,
+  {forward}`TauCeti.conjWirtingerDeriv_linearPhase`: the phase of a lift of a sign character, its
+  twisting and its connection form.
+* {forward}`TauCeti.conjWirtingerDeriv_linearPhase_mul`: the Leibniz rule in the phase frame,
+  $`\partial\operatorname{bar}(e_c(v)) = e_c(\partial\operatorname{bar}(v) + \pi(i, c(1) + i(c, i), v))`.
+* {forward}`TauCeti.signTwisted_inf_cauchyRiemannKernel_eq_bot_iff`: a twisted operator is
+  nondegenerate exactly when its periodic operator in the phase frame is.
+* {forward}`TauCeti.exists_cexp_eq_neg_one_uzpow`: every sign character of a full lattice has a
+  lift.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1 (real Cauchy–Riemann operators and changes of trivialization).
 -/
 
@@ -117,8 +136,9 @@ section Frame
 
 variable {ν μ : ℂ → ℂ} {e w : ℂ → ℂ}
 
-/-- Multiplication by a nowhere vanishing function `e : ℂ → ℂ`, a change of frame (trivialization)
-of the normal line, as a real linear automorphism of the maps `ℂ → ℂ`. -/
+/-- Multiplication by a nowhere vanishing function $`e : \mathbb{C} \to \mathbb{C}`, a change of
+frame (trivialization) of the normal line, as a real linear automorphism of the maps
+$`\mathbb{C} \to \mathbb{C}`. -/
 def frameMulEquiv (e : ℂ → ℂ) (he : ∀ z, e z ≠ 0) : (ℂ → ℂ) ≃ₗ[ℝ] (ℂ → ℂ) :=
   (LinearEquiv.smulOfUnit ⟨e, e⁻¹, funext fun z ↦ mul_inv_cancel₀ (he z),
     funext fun z ↦ inv_mul_cancel₀ (he z)⟩).restrictScalars ℝ
@@ -133,9 +153,10 @@ theorem frameMulEquiv_symm_apply (he : ∀ z, e z ≠ 0) (v : ℂ → ℂ) :
     (frameMulEquiv e he).symm v = e⁻¹ * v :=
   (rfl)
 
-/-- **The normal operator in a new frame.** For a nowhere vanishing real-differentiable `e`, the
-product `e w` solves `∂bar v + ν v + μ conj v = 0` exactly when `w` solves the operator with
-coefficients `ν + ∂bar e / e` and `μ conj e / e`. -/
+/-- *The normal operator in a new frame.* For a nowhere vanishing real-differentiable {lean}`e`, the
+product $`e w` solves $`\partial\operatorname{bar}(v) + \nu v + \mu \operatorname{conj}(v) = 0`
+exactly when {lean}`w` solves the operator with coefficients
+$`\nu + \partial\operatorname{bar}(e) / e` and $`\mu \operatorname{conj}(e) / e`. -/
 theorem mul_mem_cauchyRiemannKernel_iff (he : Differentiable ℝ e) (he₀ : ∀ z, e z ≠ 0) :
     e * w ∈ cauchyRiemannKernel ν μ ↔
       w ∈ cauchyRiemannKernel (fun z ↦ ν z + conjWirtingerDeriv e z 1 / e z)
@@ -162,10 +183,11 @@ theorem mul_mem_cauchyRiemannKernel_iff (he : Differentiable ℝ e) (he₀ : ∀
 
 variable {G : Type*} [AddCommGroup G] {j : G →+ ℂ} {χ χ' : G →+ ZMod 2}
 
-/-- **Multiplication by a twisted frame identifies twisted kernels.** If `e` is real
-differentiable, vanishes nowhere and is twisted by `χ`, multiplication by `e` carries the
-solutions twisted by `χ'` of the operator with coefficients `ν + ∂bar e / e` and `μ conj e / e`
-onto the solutions twisted by `χ + χ'` of `∂bar + ν + μ conj`. -/
+/-- *Multiplication by a twisted frame identifies twisted kernels.* If {lean}`e` is real
+differentiable, vanishes nowhere and is twisted by {lean}`χ`, multiplication by {lean}`e` carries
+the solutions twisted by {lean}`χ'` of the operator with coefficients
+$`\nu + \partial\operatorname{bar}(e) / e` and $`\mu \operatorname{conj}(e) / e` onto the solutions
+twisted by $`\chi + \chi'` of $`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}`. -/
 theorem map_frameMulEquiv_signTwisted_inf_cauchyRiemannKernel (he : Differentiable ℝ e)
     (he₀ : ∀ z, e z ≠ 0) (heχ : e ∈ signTwisted ℝ j χ) :
     (signTwisted ℝ j χ' ⊓ cauchyRiemannKernel (fun z ↦ ν z + conjWirtingerDeriv e z 1 / e z)
@@ -186,10 +208,11 @@ theorem map_frameMulEquiv_signTwisted_inf_cauchyRiemannKernel (he : Differentiab
       simp only [AddMonoidHom.add_apply, ← add_assoc, CharTwo.add_self_eq_zero, zero_add]
     rwa [hχ] at h'
 
-/-- **The change of frame on twisted kernels.** For a real-differentiable, nowhere vanishing `e`
-twisted by `χ`, multiplication by `e` is a linear equivalence from the kernel twisted by `χ'` of
-the operator with coefficients `ν + ∂bar e / e` and `μ conj e / e` onto the kernel twisted by
-`χ + χ'` of `∂bar + ν + μ conj`. -/
+/-- *The change of frame on twisted kernels.* For a real-differentiable, nowhere vanishing {lean}`e`
+twisted by {lean}`χ`, multiplication by {lean}`e` is a linear equivalence from the kernel twisted by
+{lean}`χ'` of the operator with coefficients $`\nu + \partial\operatorname{bar}(e) / e` and
+$`\mu \operatorname{conj}(e) / e` onto the kernel twisted by $`\chi + \chi'` of
+$`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}`. -/
 def twistedKernelFrameEquiv (he : Differentiable ℝ e) (he₀ : ∀ z, e z ≠ 0)
     (heχ : e ∈ signTwisted ℝ j χ) :
     ↥(signTwisted ℝ j χ' ⊓ cauchyRiemannKernel (fun z ↦ ν z + conjWirtingerDeriv e z 1 / e z)
@@ -218,9 +241,10 @@ end Frame
 
 section Phase
 
-/-- The **linear phase** `z ↦ exp (2π i c z)` of a real linear form `c` on `ℂ`. When
-`exp (2π i c ω) = (-1) ^ χ ω` on a lattice, it is a unitary frame of the flat real line of the sign
-character `χ` (`TauCeti.linearPhase_mem_signTwisted`). -/
+/-- The *linear phase* $`z \mapsto \exp(2\pi i c(z))` of a real linear form {lean}`c` on
+$`\mathbb{C}`. When $`\exp (2\pi i c \omega) = (-1)^{\chi} \omega` on a lattice, it is a unitary
+frame of the flat real line of the sign character $`\chi`
+({forward}`TauCeti.linearPhase_mem_signTwisted`). -/
 def linearPhase (c : ℂ →L[ℝ] ℝ) (z : ℂ) : ℂ :=
   cexp (2 * π * I * c z)
 
@@ -242,18 +266,18 @@ theorem norm_linearPhase (z : ℂ) : ‖linearPhase c z‖ = 1 := by
 theorem linearPhase_add (z w : ℂ) : linearPhase c (z + w) = linearPhase c z * linearPhase c w := by
   simp only [linearPhase_apply, map_add, ofReal_add, mul_add, Complex.exp_add]
 
-/-- The phase of a sum of linear forms is the product of their phases: `e_(c + c') = e_c e_c'`. -/
+/-- The phase of a sum of linear forms is the product of their phases: $`e_{c + c'} = e_c e_c'`. -/
 theorem linearPhase_add_left (c' : ℂ →L[ℝ] ℝ) (z : ℂ) :
     linearPhase (c + c') z = linearPhase c z * linearPhase c' z := by
   simp only [linearPhase_apply, add_apply, ofReal_add, mul_add, Complex.exp_add]
 
-/-- `e_c e_(-c) = 1`. -/
+/-- $`e_c e_{-c} = 1`. -/
 @[simp]
 theorem linearPhase_mul_linearPhase_neg (z : ℂ) : linearPhase c z * linearPhase (-c) z = 1 := by
   rw [linearPhase_apply, linearPhase_apply, ← Complex.exp_add]
   simp
 
-/-- The conjugate of the phase, divided by the phase, is the phase of `-2 c`. -/
+/-- The conjugate of the phase, divided by the phase, is the phase of {lean}`-2 • c`. -/
 theorem conj_linearPhase_div (z : ℂ) :
     conj (linearPhase c z) / linearPhase c z = linearPhase (-2 • c) z := by
   rw [div_eq_iff (linearPhase_ne_zero c z)]
@@ -264,7 +288,7 @@ theorem conj_linearPhase_div (z : ℂ) :
   push_cast
   ring
 
-/-- The derivative of the phase: `d e_c = 2π i e_c c`. -/
+/-- The derivative of the phase: $`d e_c = 2\pi i e_c c`. -/
 theorem hasFDerivAt_linearPhase (z : ℂ) :
     HasFDerivAt (linearPhase c)
       (linearPhase c z • ((2 * π * I) • (ofRealCLM.comp c).restrictScalars ℝ)) z := by
@@ -284,7 +308,7 @@ theorem differentiable_linearPhase : Differentiable ℝ (linearPhase c) :=
 theorem contDiff_linearPhase {n : WithTop ℕ∞} : ContDiff ℝ n (linearPhase c) :=
   (contDiff_const.mul (ofRealCLM.contDiff.comp c.contDiff)).cexp
 
-/-- Multiplication by the phase `e_c` preserves `C^n` maps, and so does its inverse. -/
+/-- Multiplication by the phase $`e_c` preserves $`C^n` maps, and so does its inverse. -/
 theorem contDiff_linearPhase_mul_iff {n : WithTop ℕ∞} {w : ℂ → ℂ} :
     ContDiff ℝ n (linearPhase c * w) ↔ ContDiff ℝ n w := by
   refine ⟨fun h ↦ ?_, fun h ↦ (contDiff_linearPhase c).mul h⟩
@@ -294,7 +318,8 @@ theorem contDiff_linearPhase_mul_iff {n : WithTop ℕ∞} {w : ℂ → ℂ} :
   ext z
   simp
 
-/-- **The connection form of the phase frame.** `∂bar e_c = π i (c 1 + i c i) e_c`. -/
+/-- *The connection form of the phase frame.*
+$`\partial\operatorname{bar}(e_c) = \pi(i, c(1) + i(c, i), e_c)`. -/
 theorem conjWirtingerDeriv_linearPhase (z : ℂ) :
     conjWirtingerDeriv (linearPhase c) z 1 = π * I * (c 1 + I * c I) * linearPhase c z := by
   rw [conjWirtingerDeriv_apply, fderiv_linearPhase]
@@ -302,7 +327,9 @@ theorem conjWirtingerDeriv_linearPhase (z : ℂ) :
     ContinuousLinearMap.comp_apply, ofRealCLM_apply, smul_eq_mul, mul_one]
   ring
 
-/-- **The phase frame.** `∂bar (e_c v) = e_c (∂bar v + κ v)` with `κ = π i (c 1 + i c i)`. -/
+/-- *The phase frame.*
+$`\partial\operatorname{bar}(e_c(v)) = e_c(\partial\operatorname{bar}(v) + \kappa(v))` with
+$`\kappa = \pi i (c(1) + i c(i))`. -/
 theorem conjWirtingerDeriv_linearPhase_mul {v : ℂ → ℂ} {z : ℂ} (hv : DifferentiableAt ℝ v z) :
     conjWirtingerDeriv (fun y ↦ linearPhase c y * v y) z 1 =
       linearPhase c z * (conjWirtingerDeriv v z 1 + π * I * (c 1 + I * c I) * v z) := by
@@ -313,8 +340,8 @@ theorem conjWirtingerDeriv_linearPhase_mul {v : ℂ → ℂ} {z : ℂ} (hv : Dif
 
 variable {G : Type*} [AddCommGroup G] {j : G →+ ℂ} {χ : G →+ ZMod 2}
 
-/-- **The phase is a frame of the twisted line.** If `exp (2π i c (j g)) = (-1) ^ χ g` for every
-`g`, the phase of `c` is twisted by `χ` along `j`. -/
+/-- *The phase is a frame of the twisted line.* If $`\exp (2\pi i c (j g)) = (-1)^{\chi} g` for
+every {lean}`g`, the phase of {lean}`c` is twisted by {lean}`χ` along {lean}`j`. -/
 theorem linearPhase_mem_signTwisted
     (hc : ∀ g, cexp (2 * π * I * c (j g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ)) :
     linearPhase c ∈ signTwisted ℝ j χ := by
@@ -322,7 +349,7 @@ theorem linearPhase_mem_signTwisted
   intro g z
   rw [linearPhase_add, linearPhase_apply c (j g), hc g, Units.smul_def, zsmul_eq_mul, mul_comm]
 
-/-- Under the same hypothesis the phase of `-2 c` is periodic along `j`. -/
+/-- Under the same hypothesis the phase of {lean}`-2 • c` is periodic along {lean}`j`. -/
 theorem linearPhase_neg_two_smul_periodic
     (hc : ∀ g, cexp (2 * π * I * c (j g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ)) (g : G) :
     Function.Periodic (linearPhase (-2 • c)) (j g) := by
@@ -330,9 +357,10 @@ theorem linearPhase_neg_two_smul_periodic
   rw [linearPhase_add, ← conj_linearPhase_div c (j g), linearPhase_apply c (j g), hc g]
   rcases Int.units_eq_one_or ((-1 : ℤˣ) ^ χ g) with h | h <;> simp [h]
 
-/-- **Lifts add.** If `c` lifts `χ` and `c'` lifts `χ'` along `j`, in the sense that
-`exp (2π i c (j g)) = (-1) ^ χ g` and `exp (2π i c' (j g)) = (-1) ^ χ' g` for every `g`, then
-`c + c'` lifts `χ + χ'`. -/
+/-- *Lifts add.* If {lean}`c` lifts {lean}`χ` and {lean}`c'` lifts {lean}`χ'` along {lean}`j`, in
+the sense that $`\exp (2\pi i c (j g)) = (-1)^{\chi} g` and
+$`\exp(2\pi i c'(j(g))) = (-1)^{\chi'(g)}` for every {lean}`g`, then $`c + c'` lifts
+$`\chi + \chi'`. -/
 theorem cexp_add_apply_eq_neg_one_uzpow {c' : ℂ →L[ℝ] ℝ} {χ' : G →+ ZMod 2}
     (hc : ∀ g, cexp (2 * π * I * c (j g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ))
     (hc' : ∀ g, cexp (2 * π * I * c' (j g)) = (((-1 : ℤˣ) ^ χ' g : ℤˣ) : ℂ)) (g : G) :
@@ -340,10 +368,11 @@ theorem cexp_add_apply_eq_neg_one_uzpow {c' : ℂ →L[ℝ] ℝ} {χ' : G →+ Z
   simp only [add_apply, ofReal_add, mul_add, Complex.exp_add, hc, hc',
     AddMonoidHom.add_apply, uzpow_add, Units.val_mul, Int.cast_mul]
 
-/-- **A twisted kernel in the phase frame.** If `exp (2π i c (j g)) = (-1) ^ χ g` for every `g`,
-multiplication by the phase `e_c` is a linear equivalence from the kernel on maps periodic along
-`j` of `∂bar + (ν + κ) + μ e_(-2c) conj`, with the constant `κ = π i (c 1 + i c i)`, onto the
-kernel of `∂bar + ν + μ conj` on maps twisted by `χ`. -/
+/-- *A twisted kernel in the phase frame.* If $`\exp (2\pi i c (j g)) = (-1)^{\chi} g` for every
+$`g`, multiplication by the phase $`e_c` is a linear equivalence from the kernel on maps periodic
+along {lean}`j` of $`\partial\operatorname{bar} + (\nu + \kappa) + \mu e_{-2c} \operatorname{conj}`,
+with the constant $`\kappa = \pi i (c(1) + i c(i))`, onto the kernel of
+$`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` on maps twisted by {lean}`χ`. -/
 def phaseKernelEquiv
     (hc : ∀ g, cexp (2 * π * I * c (j g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ)) (ν μ : ℂ → ℂ) :
     ↥(signTwisted ℝ j 0 ⊓ cauchyRiemannKernel (fun z ↦ ν z + π * I * (c 1 + I * c I))
@@ -371,10 +400,12 @@ theorem coe_phaseKernelEquiv_symm_apply
     ((phaseKernelEquiv c hc ν μ).symm v : ℂ → ℂ) = (linearPhase c)⁻¹ * v :=
   (rfl)
 
-/-- **Nondegeneracy of a twisted operator is that of a periodic operator.** If
-`exp (2π i c (j g)) = (-1) ^ χ g` for every `g`, then `∂bar + ν + μ conj` has no nonzero solution
-twisted by `χ` exactly when `∂bar + (ν + κ) + μ e_(-2c) conj`, with `κ = π i (c 1 + i c i)`, has
-no nonzero solution periodic along `j`. -/
+/-- *Nondegeneracy of a twisted operator is that of a periodic operator.* If
+$`\exp (2\pi i c (j g)) = (-1)^{\chi} g` for every $`g`, then
+$`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` has no nonzero solution twisted by
+{lean}`χ` exactly when
+$`\partial\operatorname{bar} + (\nu + \kappa) + \mu e_{-2c} \operatorname{conj}`, with
+$`\kappa = \pi i (c(1) + i c(i))`, has no nonzero solution periodic along {lean}`j`. -/
 theorem signTwisted_inf_cauchyRiemannKernel_eq_bot_iff
     (hc : ∀ g, cexp (2 * π * I * c (j g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ)) (ν μ : ℂ → ℂ) :
     signTwisted ℝ j χ ⊓ cauchyRiemannKernel ν μ = ⊥ ↔
@@ -392,10 +423,11 @@ section Lift
 
 variable {Λ : AddSubgroup ℂ} [DiscreteTopology Λ] [IsZLattice ℝ Λ.toIntSubmodule]
 
-/-- **Every sign character of a full lattice lifts to a real linear form.** For a full lattice
-`Λ ⊆ ℂ` and a sign character `χ : Λ → ℤ/2` there is a real linear form `c` with
-`exp (2π i c ω) = (-1) ^ χ ω` for every `ω ∈ Λ`. Its phase `exp (2π i c z)` is then a unitary
-frame of the flat real line of `χ` (`TauCeti.linearPhase_mem_signTwisted`). -/
+/-- *Every sign character of a full lattice lifts to a real linear form.* For a full lattice
+$`\Lambda \subseteq \mathbb{C}` and a sign character $`\chi : \Lambda \to \mathbb{Z}/2` there is a
+real linear form $`c` with $`\exp (2\pi i c \omega) = (-1)^{\chi} \omega` for every
+$`\omega \in \Lambda`. Its phase $`\exp(2\pi i c(z))` is then a unitary frame of the flat real line
+of {lean}`χ` ({name}`TauCeti.linearPhase_mem_signTwisted`). -/
 theorem exists_cexp_eq_neg_one_uzpow (χ : Λ →+ ZMod 2) :
     ∃ c : ℂ →L[ℝ] ℝ, ∀ g, cexp (2 * π * I * c (Λ.subtype g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ) := by
   obtain ⟨L, hmem⟩ := Λ.exists_periodPair_mem_iff_of_isZLattice
@@ -424,10 +456,11 @@ theorem exists_cexp_eq_neg_one_uzpow (χ : Λ →+ ZMod 2) :
   push_cast
   ring
 
-/-- A **lift of a sign character** `χ` of a full lattice `Λ ⊆ ℂ`: a real linear form `c` with
-`exp (2π i c ω) = (-1) ^ χ ω` for every `ω ∈ Λ` (`TauCeti.cexp_signCharacterLift`), chosen once for
-every `χ`. The trivial character gets the lift `0` (`TauCeti.signCharacterLift_zero`), so that
-its phase frame is the given trivialization. -/
+/-- A *lift of a sign character* {lean}`χ` of a full lattice $`\Lambda \subseteq \mathbb{C}`: a real
+linear form $`c` with $`\exp (2\pi i c \omega) = (-1)^{\chi} \omega` for every $`\omega \in \Lambda`
+({forward}`TauCeti.cexp_signCharacterLift`), chosen once for every {lean}`χ`. The trivial character
+gets the lift $`0` ({forward}`TauCeti.signCharacterLift_zero`), so that its phase frame is the given
+trivialization. -/
 def signCharacterLift (χ : Λ →+ ZMod 2) : ℂ →L[ℝ] ℝ :=
   open Classical in if χ = 0 then 0 else (exists_cexp_eq_neg_one_uzpow χ).choose
 
@@ -441,7 +474,8 @@ theorem cexp_signCharacterLift (χ : Λ →+ ZMod 2) (g : Λ) :
 theorem signCharacterLift_zero : signCharacterLift (0 : Λ →+ ZMod 2) = 0 := by
   simp [signCharacterLift]
 
-/-- The phase of `-2` times a lift is periodic: `exp (2π i (-2 c) ω) = 1` for every `ω ∈ Λ`. -/
+/-- The phase of $`-2` times a lift is periodic: $`\exp (2\pi i (-2 c) \omega) = 1` for every
+$`\omega \in \Lambda`. -/
 theorem cexp_neg_two_smul_signCharacterLift (χ : Λ →+ ZMod 2) (g : Λ) :
     cexp (2 * π * I * (-2 • signCharacterLift χ) g) = 1 := by
   have h := linearPhase_neg_two_smul_periodic (signCharacterLift χ) (cexp_signCharacterLift χ) g 0
@@ -449,16 +483,17 @@ theorem cexp_neg_two_smul_signCharacterLift (χ : Λ →+ ZMod 2) (g : Λ) :
 
 end Lift
 
-/-! ### `C¹` solutions in the phase frame -/
+/-! ### $`C^1` solutions in the phase frame -/
 
 section ContDiff
 
 variable {G : Type*} [AddCommGroup G] {j : G →+ ℂ} {χ : G →+ ZMod 2} (c : ℂ →L[ℝ] ℝ)
 
-/-- **`C¹` twisted solutions in the phase frame.** If `exp (2π i c (j g)) = (-1) ^ χ g` for every
-`g`, multiplication by the phase `e_c` carries the `C¹` solutions periodic along `j` of
-`∂bar + (ν + κ) + μ e_(-2c) conj`, with `κ = π i (c 1 + i c i)`, onto the `C¹` solutions of
-`∂bar + ν + μ conj` twisted by `χ`. -/
+/-- *$`C^1` twisted solutions in the phase frame.* If $`\exp (2\pi i c (j g)) = (-1)^{\chi} g` for
+every $`g`, multiplication by the phase $`e_c` carries the $`C^1` solutions periodic along {lean}`j`
+of $`\partial\operatorname{bar} + (\nu + \kappa) + \mu e_{-2c} \operatorname{conj}`, with
+$`\kappa = \pi i (c(1) + i c(i))`, onto the $`C^1` solutions of
+$`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` twisted by {lean}`χ`. -/
 theorem map_frameMulEquiv_linearPhase_signTwisted_inf_contDiffCauchyRiemannKernel
     (hc : ∀ g, cexp (2 * π * I * c (j g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ)) (ν μ : ℂ → ℂ) :
     (signTwisted ℝ j 0 ⊓ contDiffCauchyRiemannKernel (fun z ↦ ν z + π * I * (c 1 + I * c I))
@@ -491,11 +526,13 @@ theorem map_frameMulEquiv_linearPhase_signTwisted_inf_contDiffCauchyRiemannKerne
   simp only [Submodule.mem_inf, mem_contDiffCauchyRiemannKernel] at key ⊢
   tauto
 
-/-- **The phase frame on `C¹` twisted solutions.** If `exp (2π i c (j g)) = (-1) ^ χ g` for every
-`g`, multiplication by the phase `e_c` is a linear equivalence from the `C¹` solutions periodic
-along `j` of `∂bar + (ν + κ) + μ e_(-2c) conj`, with `κ = π i (c 1 + i c i)`, onto the `C¹`
-solutions of `∂bar + ν + μ conj` twisted by `χ`. It is `TauCeti.phaseKernelEquiv` on `C¹`
-solutions. -/
+/-- *The phase frame on $`C^1` twisted solutions.* If $`\exp (2\pi i c (j g)) = (-1)^{\chi} g` for
+every $`g`, multiplication by the phase $`e_c` is a linear equivalence from the $`C^1` solutions
+periodic along {lean}`j` of
+$`\partial\operatorname{bar} + (\nu + \kappa) + \mu e_{-2c} \operatorname{conj}`, with
+$`\kappa = \pi i (c(1) + i c(i))`, onto the $`C^1` solutions of
+$`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` twisted by {lean}`χ`. It is
+{name}`TauCeti.phaseKernelEquiv` on $`C^1` solutions. -/
 def phaseContDiffKernelEquiv
     (hc : ∀ g, cexp (2 * π * I * c (j g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ)) (ν μ : ℂ → ℂ) :
     ↥(signTwisted ℝ j 0 ⊓ contDiffCauchyRiemannKernel (fun z ↦ ν z + π * I * (c 1 + I * c I))

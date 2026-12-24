@@ -12,82 +12,88 @@ import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
 import TauCeti.Geometry.Symplectic.Manifold.Rescale
 import TauCeti.Geometry.Symplectic.Liouville.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed characteristics swept by a Liouville flow
 
-Let `Z` be a complete smooth Liouville vector field of a nondegenerate two-form `σ`,
-`L_Z σ = σ`, with flow `ψ`. The flow is conformally symplectic, `ψ_t^* σ = e^t σ`
-(`TauCeti.IsLiouvilleVectorField.mpullback_globalFlow_eq_exp_smul`), so it carries the
-characteristic foliation of a hypersurface `Σ` to that of `ψ_t(Σ)`: the level `c` of `F` carries a
-closed characteristic contractible in `W` exactly when the level `c` of `F ∘ ψ_{-t}`, which is
-`ψ_t(F⁻¹(c))`, carries one contractible in `ψ_t(W)`
-(`TauCeti.IsLiouvilleVectorField.hasContractibleClosedCharacteristic_image_flowOf_iff`).
+Let $`Z` be a complete smooth Liouville vector field of a nondegenerate two-form $`\sigma`,
+$`L_Z \sigma = \sigma`, with flow $`\psi`. The flow is conformally symplectic,
+$`\psi_t^* \sigma = e^t \sigma`
+({name}`TauCeti.IsLiouvilleVectorField.mpullback_globalFlow_eq_exp_smul`), so it carries the
+characteristic foliation of a hypersurface $`\Sigma` to that of $`\psi_t(\Sigma)`: the level $`c` of
+$`F` carries a closed characteristic contractible in $`W` exactly when the level $`c` of
+$`F \circ \psi_{-t}`, which is $`\psi_t(F^{-1}(c))`, carries one contractible in $`\psi_t(W)`
+({forward}`TauCeti.IsLiouvilleVectorField.hasContractibleClosedCharacteristic_image_flowOf_iff`).
 
-This is the Liouville-flow argument that turns almost existence into existence for hypersurfaces
-of contact type. Suppose that near the level `F⁻¹(c)` the flow translates `F`,
-`F(ψ_t x) = F(x) + t`, so that the nearby levels `F⁻¹(c + t) = ψ_t(F⁻¹(c))` are swept out of
-`F⁻¹(c)` by the flow. Then every nearby value is regular, since `dF(Z) = 1`. If `F⁻¹(c)` has the
-contractible almost existence property in `W`, some nearby level `F⁻¹(c')` carries a closed
-characteristic contractible in `W`, and flowing it back for time `c - c'` gives a closed
-characteristic of `F⁻¹(c)` itself, contractible in `ψ_{c - c'}(W)`
-(`TauCeti.IsLiouvilleVectorField.exists_hasContractibleClosedCharacteristic_image_flowOf`). When
-`W` is the whole manifold, the closed characteristic is contractible in it
-(`TauCeti.IsLiouvilleVectorField.hasContractibleClosedCharacteristic_univ`).
+This is the Liouville-flow argument that turns almost existence into existence for hypersurfaces of
+contact type. Suppose that near the level $`F^{-1}(c)` the flow translates $`F`,
+$`F(\psi_t x) = F(x) + t`, so that the nearby levels $`F^{-1}(c + t) = \psi_t(F^{-1}(c))` are swept
+out of $`F^{-1}(c)` by the flow. Then every nearby value is regular, since
+$`\operatorname{dF}(Z) = 1`. If $`F^{-1}(c)` has the contractible almost existence property in $`W`,
+some nearby level $`F^{-1}(c')` carries a closed characteristic contractible in $`W`, and flowing it
+back for time $`c - c'` gives a closed characteristic of $`F^{-1}(c)` itself, contractible in
+$`\psi_{c - c'}(W)`
+({forward}`TauCeti.IsLiouvilleVectorField.exists_hasContractibleClosedCharacteristic_image_flowOf`).
+When $`W` is the whole manifold, the closed characteristic is contractible in it
+({forward}`TauCeti.IsLiouvilleVectorField.hasContractibleClosedCharacteristic_univ`).
 
-None of this needs `Z` to be complete. The maximal flow `φ` of a Liouville field that is not
+None of this needs $`Z` to be complete. The maximal flow $`\varphi` of a Liouville field that is not
 complete is still conformally symplectic wherever it is defined
-(`TauCeti.IsLiouvilleVectorField.mpullback_flowOf_apply_eq_exp_smul`). So where the time-`t` map
-translates `F` by `t`, its differential carries the Hamiltonian vector field of `F` to `eᵗ` times
-itself
-(`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_flowOf_hamiltonianVectorField_of_mlieDerivForm_eq`),
-and carries closed characteristics of `F⁻¹(c')` to closed characteristics of `F⁻¹(c' + t)`. If `φ`
-translates `F` across a band around `c`, and the motions of the band preserve `W`, almost existence
-for the level `c` in `W` gives a closed characteristic of `F⁻¹(c)` contractible in `W`
-(`TauCeti.IsLiouvilleVectorField.hasContractibleClosedCharacteristic`):
-the times between `0` and `c - c'` move the nearby closed characteristic to the new one inside `W`.
-For `W` the whole manifold this is the contact-type step from almost existence to existence; for a
-complete field it gives `TauCeti.IsLiouvilleVectorField.hasContractibleClosedCharacteristic_univ`.
+({name}`TauCeti.IsLiouvilleVectorField.mpullback_flowOf_apply_eq_exp_smul`). So where the time-$`t`
+map translates $`F` by $`t`, its differential carries the Hamiltonian vector field of $`F` to $`e^t`
+times itself
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_flowOf_hamiltonianVectorField_of_mlieDerivForm_eq`),
+and carries closed characteristics of $`F^{-1}(c')` to closed characteristics of $`F^{-1}(c' + t)`.
+If $`\varphi` translates $`F` across a band around $`c`, and the motions of the band preserve $`W`,
+almost existence for the level $`c` in $`W` gives a closed characteristic of $`F^{-1}(c)`
+contractible in $`W`
+({forward}`TauCeti.IsLiouvilleVectorField.hasContractibleClosedCharacteristic`): the times between
+$`0` and $`c - c'` move the nearby closed characteristic to the new one inside $`W`. For $`W` the
+whole manifold this is the contact-type step from almost existence to existence; for a complete
+field it gives {forward}`TauCeti.IsLiouvilleVectorField.hasContractibleClosedCharacteristic_univ`.
 
-Nor does the argument need `Z` to be a Liouville field away from the band, as for the Liouville
+Nor does the argument need $`Z` to be a Liouville field away from the band, as for the Liouville
 field of a hypersurface of contact type, which is defined only near it: the flow only runs inside
-the band, so `L_Z σ = σ` there suffices
-(`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_flowOf_hamiltonianVectorField_of_mlieDerivForm_eq`,
-`TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_mlieDerivForm_eq`).
+the band, so $`L_Z \sigma = \sigma` there suffices
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_flowOf_hamiltonianVectorField_of_mlieDerivForm_eq`,
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_mlieDerivForm_eq`).
 
-On the completion `M` of a Liouville domain `W`, the function translated by the Liouville flow is
-the time coordinate `log r` of the cylindrical end, where `r` is the radial coordinate
-(`TauCeti.IsLiouvilleCompletion.log_liouvilleRadialCoordinate_flowOf`); it is smooth outside `W`.
-So each level `{log r = T}`, `T > 0`, which is the hypersurface `ψ_T(∂W)`, carries a closed
-characteristic contractible in `M` as soon as it has the contractible almost existence property in
-`M`
-(`TauCeti.IsLiouvilleCompletion.hasContractibleClosedCharacteristic_univ`).
+On the completion $`M` of a Liouville domain $`W`, the function translated by the Liouville flow is
+the time coordinate $`\log r` of the cylindrical end, where $`r` is the radial coordinate
+({name}`TauCeti.IsLiouvilleCompletion.log_liouvilleRadialCoordinate_flowOf`); it is smooth outside
+$`W`. So each level $`\{\log r = T\}`, $`T > 0`, which is the hypersurface $`\psi_T(\partial W)`,
+carries a closed characteristic contractible in $`M` as soon as it has the contractible almost
+existence property in $`M`
+({forward}`TauCeti.IsLiouvilleCompletion.hasContractibleClosedCharacteristic_univ`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_flowOf_comp_of_mlieDerivForm_eq`: the
-  flow of a field that is a Liouville field on a band of levels carries characteristics of one
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isMIntegralCurve_flowOf_comp_of_mlieDerivForm_eq`:
+  the flow of a field that is a Liouville field on a band of levels carries characteristics of one
   level to characteristics of another.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_mlieDerivForm_eq`:
-  almost existence gives existence for a level whose neighbours are swept out by the flow of a
-  field that is a Liouville field on the band of neighbouring levels.
-* `TauCeti.IsLiouvilleVectorField.hasContractibleClosedCharacteristic`:
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasContractibleClosedCharacteristic_of_mlieDerivForm_eq`:
+  almost existence gives existence for a level whose neighbours are swept out by the flow of a field
+  that is a Liouville field on the band of neighbouring levels.
+* {forward}`TauCeti.IsLiouvilleVectorField.hasContractibleClosedCharacteristic`:
   almost existence gives existence for a level whose neighbours are swept out by the local
   Liouville flow, with no completeness assumption.
-* `TauCeti.IsLiouvilleVectorField.hasContractibleClosedCharacteristic_image_flowOf_iff`: the
-  Liouville flow conjugates closed characteristics of levels.
-* `TauCeti.IsLiouvilleVectorField.exists_hasContractibleClosedCharacteristic_image_flowOf`:
+* {forward}`TauCeti.IsLiouvilleVectorField.hasContractibleClosedCharacteristic_image_flowOf_iff`:
+  the Liouville flow conjugates closed characteristics of levels.
+* {forward}`TauCeti.IsLiouvilleVectorField.exists_hasContractibleClosedCharacteristic_image_flowOf`:
   almost existence gives existence for a level whose neighbours are swept out by the Liouville
   flow.
-* `TauCeti.IsLiouvilleCompletion.exists_hasContractibleClosedCharacteristic_image_flowOf`: the
-  same for the levels of the time coordinate of the cylindrical end of a completion.
+* {forward}`TauCeti.IsLiouvilleCompletion.exists_hasContractibleClosedCharacteristic_image_flowOf`:
+  the same for the levels of the time coordinate of the cylindrical end of a completion.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Section 4.2 (existence of closed characteristics on hypersurfaces of contact type from the
   almost existence theorem).
-* C. Viterbo, *A proof of Weinstein's conjecture in ℝ²ⁿ*, Ann. Inst. H. Poincaré Anal. Non
+* C. Viterbo, _A proof of Weinstein's conjecture in ℝ²ⁿ_, Ann. Inst. H. Poincaré Anal. Non
   Linéaire 4 (1987), 337–356.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Corollary E.
@@ -114,12 +120,14 @@ section Band
 variable (hσ : σ.IsNondegenerate) (hZ : ContMDiff I I.tangent 1 (T% Z))
 include hσ hZ
 
-/-- **A field that is Liouville along a trajectory rescales Hamiltonian vector fields.** Let `Z` be
-a `C¹` vector field of a manifold with a nondegenerate two-form `σ`, with maximal flow `φ`, and let
-`φₜ` be defined at `x` and translate `F` near `x`: `F(φₜ y) = F(y) + t` for `y` near `x`. If
-`L_Z σ = σ` along the trajectory from `x` to `φₜ x` and `F` is differentiable at `φₜ x`, then
-`dφₜ(X_F(x)) = eᵗ X_F(φₜ x)`, since `φₜ^* σ = eᵗ σ` at `x`. Neither completeness of `Z` nor the
-Liouville condition away from this trajectory is needed. -/
+/-- *A field that is Liouville along a trajectory rescales Hamiltonian vector fields.* Let {lean}`Z`
+be a $`C^1` vector field of a manifold with a nondegenerate two-form {lean}`σ`, with maximal flow
+$`\varphi`, and let $`\varphi_t` be defined at {lean}`x` and translate {lean}`F` near {lean}`x`:
+$`F(\varphi_t y) = F(y) + t` for $`y` near {lean}`x`. If $`L_Z \sigma = \sigma` along the trajectory
+from {lean}`x` to $`\varphi_t x` and {lean}`F` is differentiable at $`\varphi_t x`, then
+$`d\varphi_t(X_F(x)) = e^t X_F(\varphi_t x)`, since $`\varphi_t^* \sigma = e^t \sigma` at {lean}`x`.
+Neither completeness of {lean}`Z` nor the Liouville condition away from this trajectory is needed.
+-/
 theorem mfderiv_flowOf_hamiltonianVectorField_of_mlieDerivForm_eq {t : ℝ} {x : M}
     (hx : (t, x) ∈ flowDomain Z)
     (hZσ : ∀ s ∈ uIcc 0 t, mlieDerivForm Z σ.val (flowOf Z s x) = σ.val (flowOf Z s x))
@@ -152,12 +160,13 @@ theorem mfderiv_flowOf_hamiltonianVectorField_of_mlieDerivForm_eq {t : ℝ} {x :
   rw [hσ.hamiltonianVectorField_smul hexp, Pi.smul_apply, map_smul] at hmap
   rw [← hmap, smul_inv_smul₀ hexp]
 
-/-- **A field that is Liouville near the levels carries characteristics to characteristics.** Let
-the maximal flow `φ` of `Z` translate `F` across the band `c - ε < F < c + ε`, on which `Z` is a
-Liouville field of `σ`, `L_Z σ = σ`, and `F` is differentiable: whenever `F x` and `F x + t` lie in
-the band, `φₜ x` is defined and `F(φₜ x) = F(x) + t`. If `δ` is an integral curve of `X_F` on the
-level `F⁻¹(c')` of the band and `c' + t` lies in the band, then `φₜ ∘ δ` is an integral curve of
-`eᵗ X_F`, on the level `F⁻¹(c' + t)`. -/
+/-- *A field that is Liouville near the levels carries characteristics to characteristics.* Let the
+maximal flow $`\varphi` of {lean}`Z` translate {lean}`F` across the band
+$`c - \varepsilon < F < c + \varepsilon`, on which {lean}`Z` is a Liouville field of {lean}`σ`,
+$`L_Z \sigma = \sigma`, and {lean}`F` is differentiable: whenever $`F(x)` and $`F(x) + t` lie in the
+band, $`\varphi_t x` is defined and $`F(\varphi_t x) = F(x) + t`. If {lean}`δ` is an integral curve
+of $`X_F` on the level $`F^{-1}(c')` of the band and $`c' + t` lies in the band, then
+$`\varphi_t \circ \delta` is an integral curve of $`e^t X_F`, on the level $`F^{-1}(c' + t)`. -/
 theorem isMIntegralCurve_flowOf_comp_of_mlieDerivForm_eq {ε c' t : ℝ}
     (hZσ : ∀ x, F x ∈ Ioo (c - ε) (c + ε) → mlieDerivForm Z σ.val x = σ.val x)
     (hF : ∀ x, F x ∈ Ioo (c - ε) (c + ε) → MDifferentiableAt I 𝓘(ℝ) F x)
@@ -193,18 +202,19 @@ theorem isMIntegralCurve_flowOf_comp_of_mlieDerivForm_eq {ε c' t : ℝ}
   exact hσ.mfderiv_flowOf_hamiltonianVectorField_of_mlieDerivForm_eq hZ (hdom s).1 (hLiou s)
     (hF _ (by rw [(hdom s).2, hδF]; exact hct)) (hloc s)
 
-/-- **Almost existence gives existence along a field that is Liouville near the level.** Let `Z`
-be a `C¹` vector field, not necessarily complete, with maximal flow `φ`, on a manifold with a
-nondegenerate two-form `σ`. Let `F` be differentiable on the band `c - ε < F < c + ε`, let `Z` be
-a Liouville field of `σ` there, `L_Z σ = σ`, and let the flow translate `F` across the band:
-whenever `F x` and `F x + t` lie in the band, `φₜ x` is defined and `F(φₜ x) = F(x) + t`. Let these
-motions preserve `W`, as they do when `W` is the whole manifold. If the level `F⁻¹(c)` has the
-contractible almost existence property in `W`, then it carries a closed characteristic
-contractible in `W`.
+/-- *Almost existence gives existence along a field that is Liouville near the level.* Let {lean}`Z`
+be a $`C^1` vector field, not necessarily complete, with maximal flow $`\varphi`, on a manifold with
+a nondegenerate two-form {lean}`σ`. Let {lean}`F` be differentiable on the band
+$`c - \varepsilon < F < c + \varepsilon`, let {lean}`Z` be a Liouville field of {lean}`σ` there,
+$`L_Z \sigma = \sigma`, and let the flow translate {lean}`F` across the band: whenever $`F(x)` and
+$`F(x) + t` lie in the band, $`\varphi_t x` is defined and $`F(\varphi_t x) = F(x) + t`. Let these
+motions preserve {lean}`W`, as they do when {lean}`W` is the whole manifold. If the level
+$`F^{-1}(c)` has the contractible almost existence property in {lean}`W`, then it carries a closed
+characteristic contractible in {lean}`W`.
 
-Some nearby level `F⁻¹(c')` carries a closed characteristic contractible in `W`, and `φ_{c - c'}`
-carries it to one of `F⁻¹(c)`; the times between `0` and `c - c'` move the first loop to the
-second inside `W`. -/
+Some nearby level $`F^{-1}(c')` carries a closed characteristic contractible in {lean}`W`, and
+$`\varphi_{c - c'}` carries it to one of $`F^{-1}(c)`; the times between $`0` and $`c - c'` move the
+first loop to the second inside {lean}`W`. -/
 theorem hasContractibleClosedCharacteristic_of_mlieDerivForm_eq {ε : ℝ} (hε : 0 < ε)
     (hZσ : ∀ x, F x ∈ Ioo (c - ε) (c + ε) → mlieDerivForm Z σ.val x = σ.val x)
     (hF : ∀ x, F x ∈ Ioo (c - ε) (c + ε) → MDifferentiableAt I 𝓘(ℝ) F x)
@@ -266,13 +276,14 @@ variable (hZσ : IsLiouvilleVectorField σ.val Z) (hσ : σ.IsNondegenerate)
   (hZ : ContMDiff I I.tangent 1 (T% Z))
 include hZσ hσ hZ
 
-/-- **Almost existence gives existence along a local Liouville flow.** Let `Z` be a `C¹`
-Liouville vector field of a nondegenerate two-form `σ`, not necessarily complete, with maximal flow
-`φ`. Let `F` be differentiable on the band `c - ε < F < c + ε`, and let the flow translate `F`
-across the band: whenever `F x` and `F x + t` lie in the band, `φₜ x` is defined and
-`F(φₜ x) = F(x) + t`. Let these motions preserve `W`, as they do when `W` is the whole manifold. If
-the level `F⁻¹(c)` has the contractible almost existence property in `W`, then it carries a closed
-characteristic contractible in `W`. -/
+/-- *Almost existence gives existence along a local Liouville flow.* Let {lean}`Z` be a $`C^1`
+Liouville vector field of a nondegenerate two-form {lean}`σ`, not necessarily complete, with maximal
+flow $`\varphi`. Let {lean}`F` be differentiable on the band
+$`c - \varepsilon < F < c + \varepsilon`, and let the flow translate {lean}`F` across the band:
+whenever $`F(x)` and $`F(x) + t` lie in the band, $`\varphi_t x` is defined and
+$`F(\varphi_t x) = F(x) + t`. Let these motions preserve {lean}`W`, as they do when {lean}`W` is the
+whole manifold. If the level $`F^{-1}(c)` has the contractible almost existence property in
+{lean}`W`, then it carries a closed characteristic contractible in {lean}`W`. -/
 theorem hasContractibleClosedCharacteristic {ε : ℝ}
     (hε : 0 < ε) (hF : ∀ x, F x ∈ Ioo (c - ε) (c + ε) → MDifferentiableAt I 𝓘(ℝ) F x)
     (hFZ : ∀ x t, F x ∈ Ioo (c - ε) (c + ε) → F x + t ∈ Ioo (c - ε) (c + ε) →
@@ -294,11 +305,11 @@ variable (hZσ : IsLiouvilleVectorField σ.val Z) (hσ : σ.IsNondegenerate)
   (hc : IsCompleteVectorField Z) (hZ : ContMDiff I I.tangent (⊤ : ℕ∞) (T% Z))
 include hZσ hσ hc hZ
 
-/-- **The Liouville flow conjugates closed characteristics.** Let `Z` be a complete smooth
-Liouville vector field of a nondegenerate two-form `σ`, with flow `ψ`, and let `F` be
-differentiable along its level `F⁻¹(c)`. Then the level `c` of `F ∘ ψ_{-t}`, the image
-`ψ_t(F⁻¹(c))`, carries a closed characteristic contractible in `ψ_t(W)` exactly when `F⁻¹(c)`
-carries one contractible in `W`. -/
+/-- *The Liouville flow conjugates closed characteristics.* Let {lean}`Z` be a complete smooth
+Liouville vector field of a nondegenerate two-form {lean}`σ`, with flow $`\psi`, and let {lean}`F`
+be differentiable along its level $`F^{-1}(c)`. Then the level {lean}`c` of $`F \circ \psi_{-t}`,
+the image $`\psi_t(F^{-1}(c))`, carries a closed characteristic contractible in $`\psi_t(W)` exactly
+when $`F^{-1}(c)` carries one contractible in {lean}`W`. -/
 theorem hasContractibleClosedCharacteristic_image_flowOf_iff (t : ℝ)
     (hF : ∀ x, F x = c → MDifferentiableAt I 𝓘(ℝ) F x) :
     σ.HasContractibleClosedCharacteristic (flowOf Z t '' W) (F ∘ flowOf Z (-t)) c ↔
@@ -317,12 +328,12 @@ theorem hasContractibleClosedCharacteristic_image_flowOf_iff (t : ℝ)
   exact hσ.hasContractibleClosedCharacteristic_image_iff_of_mpullback_eq_smul ψ
     (Real.exp_pos t).ne' hpull hF
 
-/-- **Almost existence gives existence along a Liouville flow.** Let `Z` be a complete smooth
-Liouville vector field of a nondegenerate two-form `σ`, with flow `ψ`, and let `F` be
-differentiable on the band `c - ε < F < c + ε` and translated by the flow there:
-`F(ψ_t x) = F(x) + t` whenever both values lie in the band. If the level `F⁻¹(c)` has the
-contractible almost existence property in `W`, then it carries a closed characteristic contractible
-in `ψ_t(W)` for some `|t| < ε`. -/
+/-- *Almost existence gives existence along a Liouville flow.* Let {lean}`Z` be a complete smooth
+Liouville vector field of a nondegenerate two-form {lean}`σ`, with flow $`\psi`, and let {lean}`F`
+be differentiable on the band $`c - \varepsilon < F < c + \varepsilon` and translated by the flow
+there: $`F(\psi_t x) = F(x) + t` whenever both values lie in the band. If the level $`F^{-1}(c)` has
+the contractible almost existence property in {lean}`W`, then it carries a closed characteristic
+contractible in $`\psi_t(W)` for some $`|t| < \varepsilon`. -/
 theorem exists_hasContractibleClosedCharacteristic_image_flowOf {ε : ℝ} (hε : 0 < ε)
     (hF : ∀ x, F x ∈ Ioo (c - ε) (c + ε) → MDifferentiableAt I 𝓘(ℝ) F x)
     (hFZ : ∀ x t, F x ∈ Ioo (c - ε) (c + ε) → F x + t ∈ Ioo (c - ε) (c + ε) →
@@ -368,11 +379,11 @@ theorem exists_hasContractibleClosedCharacteristic_image_flowOf {ε : ℝ} (hε 
     simp
 
 omit hZ in
-/-- **Almost existence gives existence along a Liouville flow**, for contractibility in the whole
+/-- *Almost existence gives existence along a Liouville flow*, for contractibility in the whole
 manifold. Under the hypotheses of
-`TauCeti.IsLiouvilleVectorField.exists_hasContractibleClosedCharacteristic_image_flowOf`, with `Z`
-only `C¹`, if the level `F⁻¹(c)` has the contractible almost existence property in `M`, then it
-carries a closed characteristic contractible in `M`. -/
+{name}`TauCeti.IsLiouvilleVectorField.exists_hasContractibleClosedCharacteristic_image_flowOf`, with
+{lean}`Z` only $`C^1`, if the level $`F^{-1}(c)` has the contractible almost existence property in
+{lean}`M`, then it carries a closed characteristic contractible in {lean}`M`. -/
 theorem hasContractibleClosedCharacteristic_univ (hZ : ContMDiff I I.tangent 1 (T% Z)) {ε : ℝ}
     (hε : 0 < ε) (hF : ∀ x, F x ∈ Ioo (c - ε) (c + ε) → MDifferentiableAt I 𝓘(ℝ) F x)
     (hFZ : ∀ x t, F x ∈ Ioo (c - ε) (c + ε) → F x + t ∈ Ioo (c - ε) (c + ε) →
@@ -390,11 +401,12 @@ namespace IsLiouvilleCompletion
 
 variable {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {U : Set M} {T : ℝ}
 
-/-- **Almost existence gives existence on the cylindrical end of a completion.** Let `M` be a
-completion of the Liouville domain `W`, with Liouville field `Z`, Liouville flow `ψ` and radial
-coordinate `r`, and let `T > 0`. If the level `T` of the time coordinate `log r`, the hypersurface
-`ψ_T(∂W)`, has the contractible almost existence property in `U`, then it carries a closed
-characteristic contractible in `ψ_t(U)` for some `|t| < T`. -/
+/-- *Almost existence gives existence on the cylindrical end of a completion.* Let {lean}`M` be a
+completion of the Liouville domain {lean}`W`, with Liouville field {lean}`Z`, Liouville flow $`\psi`
+and radial coordinate $`r`, and let $`T > 0`. If the level {lean}`T` of the time coordinate
+$`\log r`, the hypersurface $`\psi_T(\partial W)`, has the contractible almost existence property in
+{lean}`U`, then it carries a closed characteristic contractible in $`\psi_t(U)` for some $`|t| < T`.
+-/
 theorem exists_hasContractibleClosedCharacteristic_image_flowOf (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hT : 0 < T)
     (hae : ω.HasContractibleAlmostExistence U
@@ -420,11 +432,11 @@ theorem exists_hasContractibleClosedCharacteristic_image_flowOf (h : IsLiouville
     exact h.log_liouvilleRadialCoordinate_flowOf hZ (fun hi ↦ hband x hx (interior_subset hi))
       hxt.1.le
 
-/-- **Almost existence gives existence on the cylindrical end of a completion**, for
-contractibility in the completion. Let `M` be a completion of the Liouville domain `W`, with
-radial coordinate `r`, and let `T > 0`. If the level `T` of `log r`, the hypersurface `ψ_T(∂W)`,
-has the contractible almost existence property in `M`, then it carries a closed characteristic
-contractible in `M`. -/
+/-- *Almost existence gives existence on the cylindrical end of a completion*, for contractibility
+in the completion. Let {lean}`M` be a completion of the Liouville domain {lean}`W`, with radial
+coordinate $`r`, and let $`T > 0`. If the level {lean}`T` of $`\log r`, the hypersurface
+$`\psi_T(\partial W)`, has the contractible almost existence property in {lean}`M`, then it carries
+a closed characteristic contractible in {lean}`M`. -/
 theorem hasContractibleClosedCharacteristic_univ
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) (hT : 0 < T)
     (hae : ω.HasContractibleAlmostExistence univ

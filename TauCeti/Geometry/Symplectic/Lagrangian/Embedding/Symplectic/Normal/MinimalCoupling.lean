@@ -12,66 +12,72 @@ import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
 import TauCeti.Topology.FiberBundle.Countable
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal coupling model of a neighbourhood of a symplectic submanifold
 
-Let `θ` be a closed nondegenerate two-form on a Hausdorff, second-countable manifold `M` without
-boundary, and let `i : Q → M` be an embedding of a boundaryless manifold, compact or not, with
-symplectic tangent images, so that `(Q, i^* θ)` is a symplectic submanifold. Its symplectic normal
-bundle `TQ^θ`, whose fibre at `q` is the `θ`-orthogonal of the tangent image `di_q(T_q Q)`, is a
-smooth vector bundle with the fibrewise symplectic form `Ω` restricted from `θ`
-(`TauCeti.SmoothEmbedding.symplecticNormalContMDiffVectorBundle`,
-`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat`). For any smooth connection `∇` on `TQ^θ`,
-Sternberg's minimal coupling construction gives a closed two-form
+Let $`\theta` be a closed nondegenerate two-form on a Hausdorff, second-countable manifold $`M`
+without boundary, and let $`i : Q \to M` be an embedding of a boundaryless manifold, compact or not,
+with symplectic tangent images, so that $`(Q, i^* \theta)` is a symplectic submanifold. Its
+symplectic normal bundle $`TQ^{\theta}`, whose fibre at $`q` is the $`\theta`-orthogonal of the
+tangent image $`di_q(T_q Q)`, is a smooth vector bundle with the fibrewise symplectic form $`\Omega`
+restricted from $`\theta` ({name}`TauCeti.SmoothEmbedding.symplecticNormalContMDiffVectorBundle`,
+{name}`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat`). For any smooth connection $`\nabla` on
+$`TQ^{\theta}`, Sternberg's minimal coupling construction gives a closed two-form
 
-`ω_∇ = π^* (i^* θ) + dλ_∇`
+$`\omega_\nabla = \pi^* (i^* \theta) + d\lambda_\nabla`
 
-on the total space of `TQ^θ` (`CovariantDerivative.minimalCouplingForm`), the **minimal coupling
-model** of the submanifold. This file proves that it models a neighbourhood of the submanifold
-(`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_mfderiv_eq_minimalCouplingForm`): there are open
-neighbourhoods `U₀` of `i(Q)` in `M` and `U₁` of the zero section in `TQ^θ`, and a diffeomorphism
-`φ : U₀ → U₁` with `φ (i q) = 0_q` and `φ^* ω_∇ = θ`. In particular `ω_∇` is symplectic on `U₁`.
-So near a symplectic submanifold, the symplectic form is determined up to
-symplectomorphism by the submanifold with its induced form and its symplectic normal bundle, and
-every connection on that bundle gives an explicit model.
+on the total space of $`TQ^{\theta}` ({name}`CovariantDerivative.minimalCouplingForm`), the *minimal
+coupling model* of the submanifold. This file proves that it models a neighbourhood of the
+submanifold
+({forward}`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_mfderiv_eq_minimalCouplingForm`): there
+are open neighbourhoods $`U_0` of $`i(Q)` in $`M` and $`U_1` of the zero section in $`TQ^{\theta}`,
+and a diffeomorphism $`\varphi : U_0 \to U_1` with $`\varphi(i(q)) = 0_q` and
+$`\varphi^* \omega_\nabla = \theta`. In particular $`\omega_\nabla` is symplectic on $`U_1`. So near
+a symplectic submanifold, the symplectic form is determined up to symplectomorphism by the
+submanifold with its induced form and its symplectic normal bundle, and every connection on that
+bundle gives an explicit model.
 
-The differential of `φ` at `i q` is the canonical one. The ambient tangent space splits as
-`T_(i q) M = di_q(T_q Q) ⊕ (T_q Q)^θ`, a vector `v` having the tangential part
-`TauCeti.SmoothEmbedding.symplecticTangentialPart` and the symplectic projection
-`TauCeti.SmoothEmbedding.symplecticNormalProjection` as its components, and the tangent space of
-`TQ^θ` at `0_q` splits as `T_q Q × (T_q Q)^θ` (`TauCeti.Bundle.zeroSectionTangentEquiv`). The
-differential of `φ` matches the two splittings. Along the zero section, `ω_∇` is `i^* θ` on the
-first summand plus `Ω` on the second, for every connection
-(`CovariantDerivative.eval₂_minimalCouplingForm_zeroSection`), and the two summands of
-`T_(i q) M` are `θ`-orthogonal, so this linear map carries `ω_∇` to `θ`. It is smooth along `Q` in
-tangent coordinates, since the tangential part, the symplectic projection, the differential of the
-zero section and the vertical lift `V_q → T_(0_q) V` are smooth
-(`TauCeti.SmoothEmbedding.contMDiff_symplecticTangentialPart`,
-`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalProjection`,
-`TauCeti.Bundle.contMDiff_zeroSectionTangentEquiv_symm_inr`). The neighbourhood theorem with a
-prescribed ambient derivative (`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq`), whose
-target form only needs to be closed, then gives `φ`.
+The differential of $`\varphi` at $`i(q)` is the canonical one. The ambient tangent space splits as
+$`T_{i q} M = di_q(T_q Q) \oplus (T_q Q)^{\theta}`, a vector $`v` having the tangential part
+{name}`TauCeti.SmoothEmbedding.symplecticTangentialPart` and the symplectic projection
+{name}`TauCeti.SmoothEmbedding.symplecticNormalProjection` as its components, and the tangent space
+of $`TQ^{\theta}` at $`0_q` splits as $`T_q Q \times (T_q Q)^{\theta}`
+({name}`TauCeti.Bundle.zeroSectionTangentEquiv`). The differential of $`\varphi` matches the two
+splittings. Along the zero section, $`\omega_\nabla` is $`i^* \theta` on the first summand plus
+$`\Omega` on the second, for every connection
+({name}`CovariantDerivative.eval₂_minimalCouplingForm_zeroSection`), and the two summands of
+$`T_{i q} M` are $`\theta`-orthogonal, so this linear map carries $`\omega_\nabla` to $`\theta`. It
+is smooth along $`Q` in tangent coordinates, since the tangential part, the symplectic projection,
+the differential of the zero section and the vertical lift $`V_q \to T_{0_q} V` are smooth
+({name}`TauCeti.SmoothEmbedding.contMDiff_symplecticTangentialPart`,
+{name}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalProjection`,
+{name}`TauCeti.Bundle.contMDiff_zeroSectionTangentEquiv_symm_inr`). The neighbourhood theorem with a
+prescribed ambient derivative ({name}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq`),
+whose target form only needs to be closed, then gives $`\varphi`.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_diffeomorph_opens_mfderiv_eq_minimalCouplingForm`: a
+* {forward}`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_mfderiv_eq_minimalCouplingForm`: a
   neighbourhood of a symplectic submanifold is symplectomorphic to a neighbourhood of the
   zero section of its symplectic normal bundle with the minimal coupling form of any smooth
   connection, by a map sending each point of the submanifold to the zero vector over it, with the
   canonical differential there.
 
 The same normal form, read from the model side and with a prescribed neighbourhood of the zero
-section on which `ω_∇` is nondegenerate, is
-`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_minimalCouplingForm_of_isNondegenerate`; the
-statement here needs no such neighbourhood and no nonemptiness of `Q`.
+section on which $`\omega_\nabla` is nondegenerate, is
+{name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Symplectic.NormalForm")}`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_minimalCouplingForm_of_isNondegenerate`;
+the statement here needs no such neighbourhood and no nonemptiness of $`Q`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 3.4 (the symplectic neighbourhood theorem and the minimal
   coupling form).
-* V. Guillemin, E. Lerman and S. Sternberg, *Symplectic fibrations and multiplicity diagrams*,
+* V. Guillemin, E. Lerman and S. Sternberg, _Symplectic fibrations and multiplicity diagrams_,
   Cambridge University Press, 1996, Section 1.4 (minimal coupling).
 -/
 
@@ -98,9 +104,10 @@ section Model
 variable (i : SmoothEmbedding I J ∞ Q M) (hi : hθ.HasSymplecticTangentImages I i)
   (hn : (∞ : ℕ∞ω) ≠ 0) (hr : finrank ℝ V = finrank ℝ E + r)
 
-/-- The splitting of `T_(i q) M` into tangential part and symplectic projection, read as a tangent
-vector at the zero vector over `q` of `TQ^θ`, is smooth along `Q`: it is the differential of the
-zero section on the tangential part plus the vertical lift of the symplectic projection. -/
+/-- The splitting of $`T_{i q} M` into tangential part and symplectic projection, read as a tangent
+vector at the zero vector over $`q` of $`TQ^{\theta}`, is smooth along {lean}`Q`: it is the
+differential of the zero section on the tangential part plus the vertical lift of the symplectic
+projection. -/
 private theorem contMDiff_zeroSectionTangentEquiv_symm_prod :
     letI := i.symplecticNormalFiberBundle hi hn (m := ∞) ENat.coe_top_add_one.le
       ENat.coe_top_add_one.le hr
@@ -140,10 +147,11 @@ private theorem contMDiff_zeroSectionTangentEquiv_symm_prod :
   exact (ContMDiff.add_sectionAlong h₁ h₂).congr fun p ↦
     congrArg (TotalSpace.mk _) (Bundle.zeroSectionTangentEquiv_symm_eq _ _ _)
 
-/-- Read as a tangent vector at the zero vector over `q`, the splitting of `T_(i q) M` into
-tangential part and symplectic projection carries every minimal coupling form `ω_∇` of `i^* θ`
-to `θ`: along the zero section `ω_∇` is `i^* θ` on the base components plus the fibre form on the
-fibre components, and the two summands of `T_(i q) M` are `θ`-orthogonal. -/
+/-- Read as a tangent vector at the zero vector over {lean}`q`, the splitting of $`T_{i q} M` into
+tangential part and symplectic projection carries every minimal coupling form $`\omega_\nabla` of
+$`i^* \theta` to {lean}`θ`: along the zero section $`\omega_\nabla` is $`i^* \theta` on the base
+components plus the fibre form on the fibre components, and the two summands of $`T_{i q} M` are
+{lean}`θ`-orthogonal. -/
 private theorem eval₂_minimalCouplingForm_zeroSectionTangentEquiv_symm_prod [T2Space Q] :
     letI := i.symplecticNormalFiberBundle hi hn (m := ∞) ENat.coe_top_add_one.le
       ENat.coe_top_add_one.le hr
@@ -186,14 +194,15 @@ private theorem eval₂_minimalCouplingForm_zeroSectionTangentEquiv_symm_prod [T
   simp only [SmoothBundleForm.eval₂_add_left, SmoothBundleForm.eval₂_add_right, horth, horth',
     add_zero, zero_add]
 
-/-- **The minimal coupling model of a neighbourhood of a symplectic submanifold.** Let
-`θ` be a closed nondegenerate two-form on a Hausdorff, second-countable boundaryless manifold `M`,
-let `i : Q → M` be an embedding of a boundaryless manifold, compact or not, with symplectic tangent
-images, of codimension `r`, and let `∇` be a smooth connection on its symplectic normal bundle
-`TQ^θ`. Then there are open neighbourhoods `U₀` of `i(Q)` and `U₁` of the zero section of `TQ^θ` and
-a diffeomorphism `φ : U₀ → U₁` pulling the minimal coupling form `ω_∇` of `i^* θ` back to `θ`, with
-`φ (i q) = 0_q`, whose differential at `i q` sends `v` to the tangent vector at `0_q` with base
-component the tangential part of `v` and fibre component its symplectic projection. -/
+/-- *The minimal coupling model of a neighbourhood of a symplectic submanifold.* Let {lean}`θ` be a
+closed nondegenerate two-form on a Hausdorff, second-countable boundaryless manifold {lean}`M`, let
+$`i : Q \to M` be an embedding of a boundaryless manifold, compact or not, with symplectic tangent
+images, of codimension {lean}`r`, and let $`\nabla` be a smooth connection on its symplectic normal
+bundle $`TQ^{\theta}`. Then there are open neighbourhoods $`U_0` of $`i(Q)` and $`U_1` of the zero
+section of $`TQ^{\theta}` and a diffeomorphism $`\varphi : U_0 \to U_1` pulling the minimal coupling
+form $`\omega_\nabla` of $`i^* \theta` back to {lean}`θ`, with $`\varphi(i(q)) = 0_q`, whose
+differential at $`i(q)` sends $`v` to the tangent vector at $`0_q` with base component the
+tangential part of $`v` and fibre component its symplectic projection. -/
 theorem exists_diffeomorph_opens_mfderiv_eq_minimalCouplingForm [I.Boundaryless] [J.Boundaryless]
     [T2Space M] [SecondCountableTopology M] (hθc : θ.IsClosed) :
     letI := i.symplecticNormalFiberBundle hi hn (m := ∞) ENat.coe_top_add_one.le

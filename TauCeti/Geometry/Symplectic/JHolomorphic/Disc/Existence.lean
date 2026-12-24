@@ -28,134 +28,148 @@ import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.Normed.Operator.ComplexLinearPart
 import TauCeti.Topology.MetricSpace.BallCutoff
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudoholomorphic discs with a prescribed centre and first jet
 
-Let `F` be a finite-dimensional complex normed space and `J : F → (F →L[ℝ] F)` a field of real
-endomorphisms with `J(0) v = i v`, such as an almost complex structure written in coordinates
-centred at a point where it is standard. This file solves the nonlinear Cauchy–Riemann equation
+Let $`F` be a finite-dimensional complex normed space and $`J` (a map from $`F` to the continuous
+real-linear maps from $`F` to $`F`) a field of real endomorphisms with $`J(0)(v) = i v`, such as an
+almost complex structure written in coordinates centred at a point where it is standard. This file
+solves the nonlinear Cauchy–Riemann equation
 
-`∂ₛu + J(u) ∂ₜu = 0`
+$`\partial_s u + J(u) \partial_t u = 0`
 
-for maps `u` from a disc in `ℂ = {s + i t}` to `F`, with `u(0) = 0` and a prescribed first jet
-`∂ₛu(0) = ξ`, when the derivative of `J` and its Lipschitz constant are small on a fixed ball of
-`F`. Structures of class `C²` are reduced to this case by rescaling in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Rescaling`. When every `J(x)` is an almost complex
-structure, `J(x)² = -1`, a solution is `J`-holomorphic for the standard structure of `ℂ` in the
-sense of `TauCeti.IsJHolomorphicAt`
-(`TauCeti.isJHolomorphicAt_iff_fderiv_one_add_apply_fderiv_I_eq_zero`).
+for maps $`u` from a disc in $`\mathbb{C} = \{s + i t\}` to $`F`, with $`u(0) = 0` and a prescribed
+first jet $`\partial_s u(0) = \xi`, when the derivative of $`J` and its Lipschitz constant are small
+on a fixed ball of $`F`. Structures of class $`C^2` are reduced to this case by rescaling in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Rescaling`. When every $`J(x)` is an
+almost complex structure, $`J(x)^2 = -1`, a solution is $`J`-holomorphic for the standard structure
+of $`\mathbb{C}` in the sense of
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Varying")}`TauCeti.IsJHolomorphicAt`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Varying")}`TauCeti.isJHolomorphicAt_iff_fderiv_one_add_apply_fderiv_I_eq_zero`).
 
-The proof is a contraction for the Cauchy transform `T h(w) = π⁻¹ ∫ (w - z)⁻¹ h(z) dz`
-(`TauCeti.cauchyTransform`), which satisfies `\bar∂ T h = h`. The equation is written as
-`\bar∂u = K(u) ℓ(Du)` for a coefficient `K : F → (F →L[ℝ] F)` with `K(0) = 0` and a real-linear
-`ℓ` of norm at most `1` applied to the derivative `Du`. Its solutions with the prescribed centre
-and first jet are sought as
+The proof is a contraction for the Cauchy transform
+$`T h(w) = \pi^{-1} \int (w - z)^{-1} h(z) \, dz` ({name}`TauCeti.cauchyTransform`), which satisfies
+$`\bar\partial T h = h`. The equation is written as $`\bar\partial u = K(u) \ell(Du)` for a
+coefficient $`K` (a map from $`F` to the continuous real-linear maps from $`F` to $`F`) with
+$`K(0) = 0` and a real-linear $`\mathcal{l}` of norm at most $`1` applied to the derivative $`Du`.
+Its solutions with the prescribed centre and first jet are sought as
 
-`u(w) = w ξ + T h(w) - T h(0) - w · ∂ₛ(T h)(0)`    (`TauCeti.NormalizedDisc.discMap`),
+$`u(w) = w \xi + T h(w) - T h(0) - w \cdot \partial_s(T h)(0)`
+({name}`TauCeti.NormalizedDisc.discMap`),
 
-whose centre and first jet do not depend on the source `h`, because the subtracted terms are
+whose centre and first jet do not depend on the source $`h`, because the subtracted terms are
 holomorphic; the linear theory of these discs is
-`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Normalized`. The source solves the fixed-point
-equation `h = χ · K(u) ℓ(Du)` with the radial cutoff `χ(z) = min 1 (max 0 (2 - 2|z|))`, equal to
-`1` on `|z| ≤ 1/2` and vanishing off the unit disc. On the Banach space of `1/2`-Hölder sources
-supported in the unit disc the right side is a contraction with constant `1/2` on a fixed ball of
-sources as soon as the first derivative of `K` and the Lipschitz constant of that derivative are
-small on a fixed ball of `F`: the Cauchy
-transform gains a derivative in Hölder norm (`TauCeti.cauchyDerivativeCLM`), so `Du` is Hölder,
-and the Lipschitz bounds on `K` and its derivative make `h ↦ K(u)` Lipschitz in the Hölder norm.
-So the source is unique in that ball. On `|w| < 1/2`, where `χ = 1`, the fixed point solves the
-equation.
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Normalized`. The source solves the
+fixed-point equation $`h = \chi \cdot K(u) \ell(Du)` with the radial cutoff
+$`\chi(z) = \min 1 (\max 0 (2 - 2|z|))`, equal to $`1` on $`|z| \le 1/2` and vanishing off the unit
+disc. On the Banach space of $`1/2`-Hölder sources supported in the unit disc the right side is a
+contraction with constant $`1/2` on a fixed ball of sources as soon as the first derivative of $`K`
+and the Lipschitz constant of that derivative are small on a fixed ball of $`F`: the Cauchy
+transform gains a derivative in Hölder norm ({name}`TauCeti.cauchyDerivativeCLM`), so $`Du` is
+Hölder, and the Lipschitz bounds on $`K` and its derivative make $`h \mapsto K(u)` Lipschitz in the
+Hölder norm. So the source is unique in that ball. On $`|w| < 1/2`, where $`\chi = 1`, the fixed
+point solves the equation.
 
 Two forms of the equation are used.
 
-* With `J(x) = i + K(x)`, the equation `∂ₛu + J(u) ∂ₜu = 0` reads `\bar∂u = K(u) (-∂ₜu / 2)`
-  (`TauCeti.exists_pos_forall_exists_fderiv_one_add_apply_fderiv_I_eq_zero`).
-* The **Beltrami form** `\bar∂u = Q(u) ∂u`, with `∂u = (∂ₛu - i ∂ₜu) / 2`
-  (`TauCeti.exists_pos_exists_conjWirtingerDeriv_eq_and_apply_smul_eq_and_norm_sub_le`).
-  For `J(x)² = -1` with `i + J(x)` invertible it is equivalent to `∂ₛu + J(u) ∂ₜu = 0` when
-  `Q = (J + i)⁻¹ (i - J)` is the Beltrami coefficient of `J`, minus its Cayley coordinate
-  `TauCeti.cayleyCoord i J` relative to `i`, which is conjugate linear
-  (`TauCeti.cayleyCoord_mul_eq_neg_mul`). Both forms have the same solutions, and these are
-  preserved by rotations `w ↦ c w` of the domain with `|c| = 1`. What the Beltrami form adds is
-  that, for conjugate-linear `Q`, its right side `Q(u) ∂u` is compatible with the source rotation
-  `h ↦ c⁻¹ h(c ·)`, unlike `K(u) (-∂ₜu / 2)`, so the fixed-point map commutes with it.
-  The cutoff `χ` and the Cauchy transform (`TauCeti.cauchyTransform_comp_mul_left`) are rotation
-  invariant too, so `z ↦ c⁻¹ h(c z)` is the source of the disc with first jet `c ξ`, and by
-  uniqueness of the source the discs satisfy `u_{c ξ}(w) = u_ξ(c w)`.
+* With $`J(x) = i + K(x)`, the equation $`\partial_s u + J(u) \partial_t u = 0` reads
+  $`\bar\partial u = K(u) (-\partial_t u / 2)`
+  ({forward}`TauCeti.exists_pos_forall_exists_fderiv_one_add_apply_fderiv_I_eq_zero`).
+* The *Beltrami form* $`\bar\partial u = Q(u) \partial u`, with
+  $`\partial u = (\partial_s u - i \partial_t u) / 2`
+  ({forward}`TauCeti.exists_pos_exists_conjWirtingerDeriv_eq_and_apply_smul_eq_and_norm_sub_le`).
+  For $`J(x)^2 = -1` with $`i + J(x)` invertible it is equivalent to
+  $`\partial_s u + J(u) \partial_t u = 0` when $`Q = (J + i)^{-1} (i - J)` is the Beltrami
+  coefficient of $`J`, minus its Cayley coordinate
+  {name (scope := "TauCeti.Algebra.Ring.CayleyChart")}`TauCeti.cayleyCoord` applied to $`i` and $`J`
+  relative to $`i`, which is conjugate linear
+  ({name (scope := "TauCeti.Algebra.Ring.CayleyChart")}`TauCeti.cayleyCoord_mul_eq_neg_mul`). Both
+  forms have the same solutions, and these are preserved by rotations $`w \mapsto c w` of the domain
+  with $`|c| = 1`. What the Beltrami form adds is that, for conjugate-linear $`Q`, its right side
+  $`Q(u) \partial u` is compatible with the source rotation $`h \mapsto c^{-1} h(c \cdot)`, unlike
+  $`K(u) (-\partial_t u / 2)`, so the fixed-point map commutes with it. The cutoff $`\chi` and the
+  Cauchy transform ({name}`TauCeti.cauchyTransform_comp_mul_left`) are rotation invariant too, so
+  $`z \mapsto c^{-1} h(c z)` is the source of the disc with first jet $`c \xi`, and by uniqueness of
+  the source the discs satisfy $`u_{c \xi}(w) = u_{\xi}(c w)`.
 
-**Dependence on the coefficient and the first jet.** The source of the disc is the unique fixed
-point of a contraction with constant `1/2`, so it depends Lipschitz continuously on the data of
-the fixed-point map. If `Q - Q'` and `DQ - DQ'` are bounded by `ε` on the ball of radius `4`, the
-right sides `Q(u) ∂u` and `Q'(u') ∂u'` of a common source with first jets `ξ` and `ξ'` differ by
-`O(‖ξ - ξ'‖ + ε)` in Hölder norm, and the fixed points `h`, `h'` satisfy
-`‖h - h'‖ ≤ ‖Φ h - Φ h'‖ + ‖Φ h' - Φ' h'‖ ≤ ‖h - h'‖ / 2 + O(‖ξ - ξ'‖ + ε)`. The Cauchy transform
-gains a derivative, so on the unit disc the discs `u_{Q, ξ}` and `u_{Q', ξ'}` and their derivatives
-differ by at most `C (‖ξ - ξ'‖ + ε)`, with `C` depending only on `F`. In the normal disc families
-of the large-parameter analysis, `Q` is the Beltrami coefficient of the almost complex structure in
-coordinates centred at a point of the curve and `ξ` a unit normal vector there, so this is the
-estimate behind the Lipschitz dependence of the family on the base point, which is transferred
-through the rescaling in `TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Rescaling`.
+*Dependence on the coefficient and the first jet.* The source of the disc is the unique fixed point
+of a contraction with constant $`1/2`, so it depends Lipschitz continuously on the data of the
+fixed-point map. If $`Q - Q'` and $`DQ - DQ'` are bounded by $`\varepsilon` on the ball of radius
+$`4`, the right sides $`Q(u) \partial u` and $`Q'(u') \partial u'` of a common source with first
+jets $`\xi` and $`\xi'` differ by $`O(\|\xi - \xi'\| + \varepsilon)` in Hölder norm, and the fixed
+points $`h`, $`h'` satisfy
+$`\|h - h'\| \le \|\Phi h - \Phi h'\| + \|\Phi h' - \Phi' h'\| \le \|h - h'\| / 2 + O(\|\xi - \xi'\| + \varepsilon)`.
+The Cauchy transform gains a derivative, so on the unit disc the discs $`u_{Q, \xi}` and
+$`u_{Q', \xi'}` and their derivatives differ by at most $`C (\|\xi - \xi'\| + \varepsilon)`, with
+$`C` depending only on $`F`. In the normal disc families of the large-parameter analysis, $`Q` is
+the Beltrami coefficient of the almost complex structure in coordinates centred at a point of the
+curve and $`\xi` a unit normal vector there, so this is the estimate behind the Lipschitz dependence
+of the family on the base point, which is transferred through the rescaling in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Rescaling`.
 
-**Smooth dependence on parameters.** Let the coefficient `Q p` depend on a parameter `p` in a
-finite-dimensional real normed space, jointly of class `C^(n+2)` in `(p, x)` for `‖x‖ ≤ 4`, with
-`n ≥ 1`. Multiplying by a cutoff gives a compactly supported coefficient `G` of class `C^(n+2)`
-that equals `Q` where the discs take their values, and evaluating `G` along the disc is a `C^n`
-map of Hölder functions (`TauCeti.HolderSpace.contDiff_compLeft`). Since the disc and its
-derivative are continuous linear in the first jet and the source
-(`TauCeti.NormalizedDisc.discValueL`, `TauCeti.NormalizedDisc.derivOp`), the fixed-point map is a
-`C^n` function of `(p, ξ, h)`. It contracts in `h` with constant `1/2` near the source, so its
-partial derivative in `h` has norm at most `1/2`, and the implicit function theorem continues the
-source to a `C^n` function of `(p, ξ)`
-(`ContDiffAt.exists_contDiffAt_and_eventually_apply_eq_iff_of_norm_lt_one`). By uniqueness of the
-source among the small sources the continuation is the source itself. So on the unit disc the
-disc `u_{Q p, ξ}` and its derivative are `C^n` functions of `(p, ξ)` in the `1/2`-Hölder norms,
-where `‖ξ‖ < 1`. When `(p, x) ↦ Q p x` is itself Lipschitz and `C^(n+2)` with bounded derivatives
-of orders `2, …, n + 2`, it can serve as `G`, and the parameter may range over any Banach space
-(`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Smooth`).
+*Smooth dependence on parameters.* Let the coefficient $`Q(p)` depend on a parameter $`p` in a
+finite-dimensional real normed space, jointly of class $`C^{n+2}` in $`(p, x)` for $`\|x\| \le 4`,
+with $`n \ge 1`. Multiplying by a cutoff gives a compactly supported coefficient $`G` of class
+$`C^{n+2}` that equals $`Q` where the discs take their values, and evaluating $`G` along the disc is
+a $`C^n` map of Hölder functions ({name}`TauCeti.HolderSpace.contDiff_compLeft`). Since the disc and
+its derivative are continuous linear in the first jet and the source
+({name}`TauCeti.NormalizedDisc.discValueL`, {name}`TauCeti.NormalizedDisc.derivOp`), the fixed-point
+map is a $`C^n` function of $`(p, \xi, h)`. It contracts in $`h` with constant $`1/2` near the
+source, so its partial derivative in $`h` has norm at most $`1/2`, and the implicit function theorem
+continues the source to a $`C^n` function of $`(p, \xi)`
+({name}`ContDiffAt.exists_contDiffAt_and_eventually_apply_eq_iff_of_norm_lt_one`). By uniqueness of
+the source among the small sources the continuation is the source itself. So on the unit disc the
+disc $`u_{Q p, \xi}` and its derivative are $`C^n` functions of $`(p, \xi)` in the $`1/2`-Hölder
+norms, where $`\|\xi\| < 1`. When $`(p, x) \mapsto Q p x` is itself Lipschitz and $`C^{n+2}` with
+bounded derivatives of orders $`2, \ldots, n + 2`, it can serve as $`G`, and the parameter may range
+over any Banach space ({module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Smooth`).
 
 The contraction adapts the small-coefficient Beltrami fixed point
-`TauCeti.exists_conjWirtingerDeriv_eq_mul_wirtingerDeriv`
-(`TauCeti/Analysis/Complex/Beltrami/Holder.lean`) to a nonlinear coefficient, and shares its
-Cauchy transform regularity lemmas
-`TauCeti.contDiff_cauchyTransform_of_mem_supportedHolderSubmodule` and
-`TauCeti.conjWirtingerDeriv_cauchyTransform_of_mem_supportedHolderSubmodule`. The Lipschitz bound
-for `h ↦ K(u)` is the second-difference estimate
-`Convex.norm_image_sub_sub_sub_le_of_norm_fderiv_le`.
+{name (scope := "TauCeti.Analysis.Complex.Beltrami.Holder")}`TauCeti.exists_conjWirtingerDeriv_eq_mul_wirtingerDeriv`
+({module -checked}`TauCeti.Analysis.Complex.Beltrami.Holder`) to a nonlinear coefficient, and shares
+its Cauchy transform regularity lemmas
+{name}`TauCeti.contDiff_cauchyTransform_of_mem_supportedHolderSubmodule` and
+{name}`TauCeti.conjWirtingerDeriv_cauchyTransform_of_mem_supportedHolderSubmodule`. The Lipschitz
+bound for $`h \mapsto K(u)` is the second-difference estimate
+{name}`Convex.norm_image_sub_sub_sub_le_of_norm_fderiv_le`.
 
 ## Main definitions
 
-* `TauCeti.beltramiDisc`: the disc `u_{Q, ξ}` with coefficient `Q` and first jet `ξ`, built from
-  the fixed source of the contraction.
+* {forward}`TauCeti.beltramiDisc`: the disc $`u_{Q, \xi}` with coefficient $`Q` and first jet
+  $`\xi`, built from the fixed source of the contraction.
 
 ## Main results
 
-* `TauCeti.exists_pos_forall_exists_fderiv_one_add_apply_fderiv_I_eq_zero`: for structures whose
-  derivative and its Lipschitz constant are small on the ball of radius `4`, a solution on
-  `|w| < 1/2` with `u(0) = 0`, `∂ₛu(0) = ξ` for each `‖ξ‖ ≤ 1`, which is `C¹` on `|w| < 2` and has
-  values of norm at most `2` on the unit disc.
-* `TauCeti.exists_pos_exists_conjWirtingerDeriv_eq_and_apply_smul_eq_and_norm_sub_le`:
-  the same for the Beltrami equation `\bar∂u = Q(u) ∂u` when `Q(0) = 0` and `DQ` and its
-  Lipschitz constant are small on the closed ball of radius `4`, for the family
-  `u_{Q, ξ} = TauCeti.beltramiDisc Q ξ`; if `Q` is also conjugate-linear on the closed ball of
-  radius `2`, the family satisfies `u_{Q, c ξ}(w) = u_{Q, ξ}(c w)` for `|c| = 1`; for `Q = 0` the
-  discs are the complex lines `w ↦ w ξ`; on the unit disc `u_{Q, ξ}` and its derivative depend
-  Lipschitz continuously on `ξ` and on `Q` in the `C¹` norm on the ball of radius `4`, and for a
-  fixed `Q` the derivative of `u_{Q, ξ} - u_{Q, ξ'}` is within `‖ξ - ξ'‖ / 8` of that of
-  `w ↦ w (ξ - ξ')`; and for
-  coefficients `Q p` depending `C^(n+2)` on a parameter `p`, with `n ≥ 1`, the disc and its
-  derivative depend `C^n` on `(p, ξ)` at each `(p₀, ξ₀)` with `‖ξ₀‖ < 1`, in the `1/2`-Hölder
-  norms on the unit disc.
+* {forward}`TauCeti.exists_pos_forall_exists_fderiv_one_add_apply_fderiv_I_eq_zero`: for structures
+  whose derivative and its Lipschitz constant are small on the ball of radius $`4`, a solution on
+  $`|w| < 1/2` with $`u(0) = 0`, $`\partial_s u(0) = \xi` for each $`\|\xi\| \le 1`, which is $`C^1`
+  on $`|w| < 2` and has values of norm at most $`2` on the unit disc.
+* {forward}`TauCeti.exists_pos_exists_conjWirtingerDeriv_eq_and_apply_smul_eq_and_norm_sub_le`: the
+  same for the Beltrami equation $`\bar\partial u = Q(u) \partial u` when $`Q(0) = 0` and $`DQ` and
+  its Lipschitz constant are small on the closed ball of radius $`4`, for the family $`u_{Q, \xi}`,
+  that is {forward}`TauCeti.beltramiDisc` applied to $`Q` and $`\xi`; if $`Q` is also
+  conjugate-linear on the closed ball of radius $`2`, the family satisfies
+  $`u_{Q, c \xi}(w) = u_{Q, \xi}(c w)` for $`|c| = 1`; for $`Q = 0` the discs are the complex lines
+  $`w \mapsto w \xi`; on the unit disc $`u_{Q, \xi}` and its derivative depend Lipschitz
+  continuously on $`\xi` and on $`Q` in the $`C^1` norm on the ball of radius $`4`, and for a fixed
+  $`Q` the derivative of $`u_{Q, \xi} - u_{Q, \xi'}` is within $`\|\xi - \xi'\| / 8` of that of
+  $`w \mapsto w (\xi - \xi')`; and for coefficients $`Q(p)` depending $`C^{n+2}` on a parameter
+  $`p`, with $`n \ge 1`, the disc and its derivative depend $`C^n` on $`(p, \xi)` at each
+  $`(p_0, \xi_0)` with $`\|\xi_0\| < 1`, in the $`1/2`-Hölder norms on the unit disc.
 
 ## References
 
 * A. Nijenhuis and W. B. Woolf, *Some integration problems in almost-complex and complex
   manifolds*, Ann. of Math. (2) 77 (1963), 424–489.
-* J.-C. Sikorav, *Some properties of holomorphic curves in almost complex manifolds*, in
-  *Holomorphic curves in symplectic geometry*, Progr. Math. 117, Birkhäuser, 1994, 165–189.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* J.-C. Sikorav, _Some properties of holomorphic curves in almost complex manifolds_, in
+  _Holomorphic curves in symplectic geometry_, Progr. Math. 117, Birkhäuser, 1994, 165–189.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Appendix E.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -174,8 +188,8 @@ open NormalizedDisc
 
 section Cutoff
 
-/-- The radial cutoff `z ↦ min 1 (max 0 (2 - 2 ‖z‖))`, the cutoff of the closed ball of radius
-`1 / 2`. -/
+/-- The radial cutoff $`z \mapsto \min 1 (\max 0 (2 - 2 \|z\|))`, the cutoff of the closed ball of
+radius $`1 / 2`. -/
 private def discCutoff (z : ℂ) : ℝ :=
   ballCutoff 0 2⁻¹ z
 
@@ -185,7 +199,7 @@ private theorem discCutoff_eq_one {z : ℂ} (hz : ‖z‖ ≤ 2⁻¹) : discCuto
 private theorem discCutoff_eq_zero {z : ℂ} (hz : 1 ≤ ‖z‖) : discCutoff z = 0 :=
   ballCutoff_eq_zero_of_two_mul_le_dist (by norm_num) (by norm_num [hz])
 
-/-- The cutoff is invariant under rotations `z ↦ c z`, `|c| = 1`. -/
+/-- The cutoff is invariant under rotations $`z \mapsto c z`, $`|c| = 1`. -/
 private theorem discCutoff_mul_left {c : ℂ} (hc : ‖c‖ = 1) (z : ℂ) :
     discCutoff (c * z) = discCutoff z := by
   simp [discCutoff, ballCutoff_apply, hc]
@@ -198,7 +212,7 @@ private def cutoffBCF : ℂ →ᵇ ℝ :=
 private theorem coe_cutoffBCF : ⇑cutoffBCF = discCutoff :=
   BoundedContinuousFunction.coe_ofNormedAddCommGroup _ _ _ _
 
-/-- The radial cutoff as a `1/2`-Hölder function supported in the unit disc. -/
+/-- The radial cutoff as a $`1/2`-Hölder function supported in the unit disc. -/
 private def cutoffHolder : supportedHolderSubmodule (Y := ℝ) (2⁻¹ : ℝ≥0) (closedBall (0 : ℂ) 1) :=
   ⟨HolderSpace.ofBoundedContinuousFunction cutoffBCF (by
       rw [coe_cutoffBCF]
@@ -230,13 +244,13 @@ section DiscMap
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- The coefficient `z ↦ K(u(z))` along the disc `u` of a source, on the unit disc. -/
+/-- The coefficient $`z \mapsto K(u(z))` along the disc $`u` of a source, on the unit disc. -/
 private def kFun (K : F → F →L[ℝ] F) (ξ : F) (f : Source F) (z : closedBall (0 : ℂ) 1) :
     F →L[ℝ] F :=
   K (discMap ξ ⇑f.val z)
 
 open Classical in
-/-- The coefficient `kFun` as a `1/2`-Hölder field when it is one, and `0` otherwise. -/
+/-- The coefficient {name}`kFun` as a $`1/2`-Hölder field when it is one, and $`0` otherwise. -/
 private def kField (K : F → F →L[ℝ] F) (ξ : F) (f : Source F) :
     HolderSpace (2⁻¹ : ℝ≥0) (closedBall (0 : ℂ) 1) (F →L[ℝ] F) :=
   if h : ∃ p : ℝ≥0 × ℝ, HolderWith p.1 (2⁻¹ : ℝ≥0) (kFun K ξ f) ∧ ∀ z, ‖kFun K ξ f z‖ ≤ p.2 then
@@ -256,7 +270,7 @@ private theorem kField_apply {K : F → F →L[ℝ] F} {ξ : F} {f : Source F} {
     BoundedContinuousFunction.coe_ofNormedAddCommGroup]
 
 variable (F) in
-/-- The bilinear map `(v, t) ↦ t v`. -/
+/-- The bilinear map $`(v, t) \mapsto t v`. -/
 private def smulPair : F →L[ℝ] ℝ →L[ℝ] F :=
   (ContinuousLinearMap.lsmul ℝ ℝ).flip
 
@@ -265,7 +279,7 @@ private theorem norm_smulPair_le : ‖smulPair F‖ ≤ 1 := by
   exact ContinuousLinearMap.opNorm_lsmul_le
 
 /-- Multiplication by the cutoff, as an operator from fields on the unit disc to sources, has norm
-at most `‖χ‖`. -/
+at most $`\|\chi\|`. -/
 private theorem norm_cutoffMul_le :
     ‖(smulPair F).compHolder₂ExtendByZero cutoffHolder‖ ≤ ‖cutoffHolder‖ :=
   (ContinuousLinearMap.norm_compHolder₂ExtendByZero_le _ _).trans
@@ -275,8 +289,8 @@ private theorem nonneg_of_norm_fderiv_le {K : F → F →L[ℝ] F} {η : ℝ}
     (h1 : ∀ x ∈ closedBall (0 : F) 4, ‖fderiv ℝ K x‖ ≤ η) : 0 ≤ η :=
   (norm_nonneg (fderiv ℝ K 0)).trans (h1 0 (mem_closedBall_self (by norm_num)))
 
-/-- A structure whose derivative is bounded by `η` on the ball of radius `4` is `η`-Lipschitz
-there. -/
+/-- A structure whose derivative is bounded by {lean}`η` on the ball of radius $`4` is
+{lean}`η`-Lipschitz there. -/
 private theorem norm_sub_le_of_norm_fderiv_le {K : F → F →L[ℝ] F} {η : ℝ}
     (hd : ∀ x ∈ closedBall (0 : F) 4, DifferentiableAt ℝ K x)
     (h1 : ∀ x ∈ closedBall (0 : F) 4, ‖fderiv ℝ K x‖ ≤ η) {x y : F}
@@ -292,7 +306,7 @@ section FixedPoint
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- The field `z ↦ ℓ(Du(z))` of the disc `u` of a source, on the unit disc. -/
+/-- The field $`z \mapsto \ell(Du(z))` of the disc $`u` of a source, on the unit disc. -/
 private def wField {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (ℓ : (ℂ →L[ℝ] F) →L[ℝ] E) (ξ : F) (f : Source F) :
     HolderSpace (2⁻¹ : ℝ≥0) (closedBall (0 : ℂ) 1) E :=
@@ -306,8 +320,8 @@ private theorem wField_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   rw [fderiv_discMap ξ f z.property]
   simp [wField, HolderSpace.compLeftL_apply, HolderSpace.const_apply]
 
-/-- The part `z ↦ ℓ(D(T f)(z)) - ℓ(∂ₛ(T f)(0))` of `ℓ(Du)` that depends on the source is bounded
-by `2 ‖D‖ ‖f‖` when `‖ℓ‖ ≤ 1`. -/
+/-- The part $`z \mapsto \ell(D(T f)(z)) - \ell(\partial_s(T f)(0))` of $`\ell(Du)` that depends on
+the source is bounded by $`2 \|D\| \|f\|` when $`\|\mathcal{l}\| \le 1`. -/
 private theorem norm_compLeftL_sub_const_le {ℓ : (ℂ →L[ℝ] F) →L[ℝ] F} (hℓ : ‖ℓ‖ ≤ 1)
     (f : Source F) :
     ‖HolderSpace.compLeftL ℓ (derivOp F f) -
@@ -351,12 +365,14 @@ private theorem norm_wField_sub_le {ℓ : (ℂ →L[ℝ] F) →L[ℝ] F} (ξ : F
   rw [heq]
   exact norm_compLeftL_sub_const_le hℓ (f - g)
 
-/-- The right side `z ↦ K(u(z)) ℓ(Du(z))` of the equation `\bar∂u = K(u) ℓ(Du)`. -/
+/-- The right side $`z \mapsto K(u(z)) \ell(Du(z))` of the equation
+$`\bar\partial u = K(u) \ell(Du)`. -/
 private def gField (ℓ : (ℂ →L[ℝ] F) →L[ℝ] F) (K : F → F →L[ℝ] F) (ξ : F) (f : Source F) :
     HolderSpace (2⁻¹ : ℝ≥0) (closedBall (0 : ℂ) 1) F :=
   (ContinuousLinearMap.id ℝ (F →L[ℝ] F)).compHolder₂ (kField K ξ f) (wField ℓ ξ f)
 
-/-- The fixed-point map `f ↦ χ · K(u) ℓ(Du)` on sources, with the radial cutoff `χ`. -/
+/-- The fixed-point map $`f \mapsto \chi \cdot K(u) \ell(Du)` on sources, with the radial cutoff
+$`\chi`. -/
 private def fixedPointMap (ℓ : (ℂ →L[ℝ] F) →L[ℝ] F) (K : F → F →L[ℝ] F) (ξ : F) (f : Source F) :
     Source F :=
   (smulPair F).compHolder₂ExtendByZero cutoffHolder (gField ℓ K ξ f)
@@ -384,8 +400,8 @@ section Estimates
 
 variable {ℓ : (ℂ →L[ℝ] F) →L[ℝ] F} {K : F → F →L[ℝ] F} {ξ : F} {η : ℝ}
 
-/-- For a small source the coefficient `K(u)` is bounded by `2 η` and `2 η`-Lipschitz on the
-unit disc. -/
+/-- For a small source the coefficient $`K(u)` is bounded by $`2 \eta` and $`2 \eta`-Lipschitz on
+the unit disc. -/
 private theorem kFun_bounds (hξ : ‖ξ‖ ≤ 1) (hK0 : K 0 = 0)
     (hd : ∀ x ∈ closedBall (0 : F) 4, DifferentiableAt ℝ K x)
     (h1 : ∀ x ∈ closedBall (0 : F) 4, ‖fderiv ℝ K x‖ ≤ η) {f : Source F}
@@ -426,11 +442,11 @@ private theorem norm_kField_le (hξ : ‖ξ‖ ≤ 1) (hK0 : K 0 = 0)
     (fun z ↦ by simpa [hval] using hM z)
     (fun z w ↦ by simpa [hval] using hL z w)).trans (le_of_eq (by ring))
 
-/-- **Comparison of two coefficient fields.** Let `u = u_{ξ, f}` and `u' = u_{ξ', g}` be the discs
-of two small sources, whose difference is bounded by `δ ≤ 2` and `δ`-Lipschitz on the unit disc,
-and let `K'` be a second coefficient such that `K - K'` and its derivative are bounded by `ε` on
-the ball of radius `4`. Then the fields `K(u)` and `K'(u')` differ by at most `6 η δ + 5 ε` in
-Hölder norm. -/
+/-- *Comparison of two coefficient fields.* Let $`u = u_{\xi, f}` and $`u' = u_{\xi', g}` be the
+discs of two small sources, whose difference is bounded by $`\delta \le 2` and {lean}`δ`-Lipschitz
+on the unit disc, and let {lean}`K'` be a second coefficient such that $`K - K'` and its derivative
+are bounded by {lean}`ε` on the ball of radius $`4`. Then the fields $`K(u)` and $`K'(u')` differ by
+at most $`6 \eta \delta + 5 \varepsilon` in Hölder norm. -/
 private theorem norm_kField_sub_kField_le {K' : F → F →L[ℝ] F} {ξ' : F} {δ ε : ℝ}
     (hξ : ‖ξ‖ ≤ 1) (hξ' : ‖ξ'‖ ≤ 1) (hK0 : K 0 = 0) (hK0' : K' 0 = 0)
     (hd : ∀ x ∈ closedBall (0 : F) 4, DifferentiableAt ℝ K x)
@@ -498,7 +514,7 @@ private theorem norm_kField_sub_kField_le {K' : F → F →L[ℝ] F} {ξ' : F} {
         _ ≤ ε * (2 * ‖(z : ℂ) - w‖) := by gcongr
         _ = 2 * ε * ‖(z : ℂ) - w‖ := by ring
 
-/-- For two small sources the coefficients differ by at most `12 η ‖D‖ ‖f - g‖` in Hölder
+/-- For two small sources the coefficients differ by at most $`12 \eta \|D\| \|f - g\|` in Hölder
 norm. -/
 private theorem norm_kField_sub_le (hξ : ‖ξ‖ ≤ 1) (hK0 : K 0 = 0)
     (hd : ∀ x ∈ closedBall (0 : F) 4, DifferentiableAt ℝ K x)
@@ -589,8 +605,8 @@ private theorem radius_pos : 0 < radius F := by
   positivity
 
 variable (F) in
-/-- A coefficient `K` vanishing at `0` whose derivative is bounded by `smallness F` and is
-`smallness F`-Lipschitz on the ball of radius `4`. -/
+/-- A coefficient {lean}`K` vanishing at $`0` whose derivative is bounded by {lean}`smallness F` and
+is {lean}`smallness F`-Lipschitz on the ball of radius $`4`. -/
 private structure SmallCoeff (K : F → F →L[ℝ] F) : Prop where
   map_zero : K 0 = 0
   differentiableAt : ∀ x ∈ closedBall (0 : F) 4, DifferentiableAt ℝ K x
@@ -611,7 +627,7 @@ private theorem small_of_mem_closedBall {f : Source F}
 
 variable {ℓ : (ℂ →L[ℝ] F) →L[ℝ] F} {K : F → F →L[ℝ] F} {ξ : F}
 
-/-- On the unit disc, the fixed-point map of a small source is `χ · K(u) ℓ(Du)`. -/
+/-- On the unit disc, the fixed-point map of a small source is $`\chi \cdot K(u) \ell(Du)`. -/
 private theorem fixedPointMap_apply_of_small (hξ : ‖ξ‖ ≤ 1) (hK : SmallCoeff F K) {f : Source F}
     (hf : 2 * ‖derivOp F‖ * ‖f‖ ≤ 1) {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) 1) :
     (fixedPointMap ℓ K ξ f).val z =
@@ -620,8 +636,8 @@ private theorem fixedPointMap_apply_of_small (hξ : ‖ξ‖ ≤ 1) (hK : SmallC
     ContinuousLinearMap.id_apply,
     kField_eq hξ hK.map_zero hK.differentiableAt hK.norm_fderiv_le hf, wField_apply, kFun]
 
-/-- The fixed-point map sends the ball of radius `radius F` into itself, since
-`‖χ‖ · 16 η ≤ radius F`. -/
+/-- The fixed-point map sends the ball of radius {lean}`radius F` into itself, since
+$`\|\chi\| \cdot 16 \eta \le` {lean}`radius F`. -/
 private theorem mapsTo_fixedPointMap (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1) (hK : SmallCoeff F K) :
     MapsTo (fixedPointMap ℓ K ξ) (closedBall 0 (radius F)) (closedBall 0 (radius F)) := by
   set X := ‖cutoffHolder‖
@@ -642,8 +658,9 @@ private theorem mapsTo_fixedPointMap (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ �
         show radius F * (40 * (X + 1) * (D + 1)) = 10 * (X + 1) by rw [radius]; field_simp; ring]
       linarith
 
-/-- On the small sources, with `2 ‖D‖ ‖f‖ ≤ 1`, among them the ball of radius `radius F`, the
-fixed-point map is a contraction with constant `1 / 2`, since `‖χ‖ · 40 η ‖D‖ ≤ 1 / 2`. -/
+/-- On the small sources, with $`2 \|D\| \|f\| \le 1`, among them the ball of radius
+{lean}`radius F`, the fixed-point map is a contraction with constant $`1 / 2`, since
+$`\|\chi\| \cdot 40 \eta \|D\| \le 1 / 2`. -/
 private theorem norm_fixedPointMap_sub_le_half (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1)
     (hK : SmallCoeff F K) {f g : Source F} (hf : 2 * ‖derivOp F‖ * ‖f‖ ≤ 1)
     (hg : 2 * ‖derivOp F‖ * ‖g‖ ≤ 1) :
@@ -665,8 +682,8 @@ private theorem norm_fixedPointMap_sub_le_half (hℓ : ‖ℓ‖ ≤ 1) (hξ : �
       rw [div_le_iff₀ (by positivity)]
       nlinarith [mul_nonneg hX hD]
 
-/-- The fixed-point map, restricted to the ball of radius `radius F`, is a contraction with
-constant `1 / 2`. -/
+/-- The fixed-point map, restricted to the ball of radius {lean}`radius F`, is a contraction with
+constant $`1 / 2`. -/
 private theorem contractingWith_restrict_fixedPointMap (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1)
     (hK : SmallCoeff F K) :
     ContractingWith 2⁻¹ ((mapsTo_fixedPointMap hℓ hξ hK).restrict _ _ _) := by
@@ -676,7 +693,7 @@ private theorem contractingWith_restrict_fixedPointMap (hℓ : ‖ℓ‖ ≤ 1) 
   simpa using norm_fixedPointMap_sub_le_half hℓ hξ hK (small_of_mem_closedBall f.property)
     (small_of_mem_closedBall g.property)
 
-/-- The fixed-point map has a fixed point in the ball of radius `radius F`. -/
+/-- The fixed-point map has a fixed point in the ball of radius {lean}`radius F`. -/
 private theorem exists_fixedPointMap_eq (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1) (hK : SmallCoeff F K) :
     ∃ f ∈ closedBall (0 : Source F) (radius F), fixedPointMap ℓ K ξ f = f := by
   have := FiniteDimensional.completeSpace ℂ F
@@ -685,8 +702,8 @@ private theorem exists_fixedPointMap_eq (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖
     (mem_closedBall_self radius_pos.le) (edist_ne_top _ _)
   exact ⟨f, hf, hfix⟩
 
-/-- **Uniqueness of the source.** The fixed-point map has at most one fixed point among the small
-sources, with `2 ‖D‖ ‖f‖ ≤ 1`, in particular in the ball of radius `radius F`. -/
+/-- *Uniqueness of the source.* The fixed-point map has at most one fixed point among the small
+sources, with $`2 \|D\| \|f\| \le 1`, in particular in the ball of radius {lean}`radius F`. -/
 private theorem eq_of_fixedPointMap_eq (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1) (hK : SmallCoeff F K)
     {f g : Source F} (hf : 2 * ‖derivOp F‖ * ‖f‖ ≤ 1) (hg : 2 * ‖derivOp F‖ * ‖g‖ ≤ 1)
     (hff : fixedPointMap ℓ K ξ f = f) (hgg : fixedPointMap ℓ K ξ g = g) : f = g := by
@@ -695,8 +712,8 @@ private theorem eq_of_fixedPointMap_eq (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ 
   exact sub_eq_zero.mp (norm_eq_zero.mp (by linarith [norm_nonneg (f - g)]))
 
 open Classical in
-/-- The source of the disc: the fixed point of `fixedPointMap` in the ball of radius
-`radius F`, unique when the coefficient is small, and `0` if there is none. -/
+/-- The source of the disc: the fixed point of {name}`fixedPointMap` in the ball of radius
+{lean}`radius F`, unique when the coefficient is small, and $`0` if there is none. -/
 private def discSource (ℓ : (ℂ →L[ℝ] F) →L[ℝ] F) (K : F → F →L[ℝ] F) (ξ : F) : Source F :=
   if h : ∃ f ∈ closedBall (0 : Source F) (radius F), fixedPointMap ℓ K ξ f = f then h.choose
   else 0
@@ -715,10 +732,10 @@ private theorem discSource_eq (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1) (h
   eq_of_fixedPointMap_eq hℓ hξ hK (small_of_mem_closedBall (discSource_spec hℓ hξ hK).1) hf
     (discSource_spec hℓ hξ hK).2 hff
 
-/-- The disc of the fixed source: it is `C¹` on the disc of radius `2`, has centre `0`, first jet
-`ξ` and values of norm at most `2` on the unit disc, and on the disc of radius `1/2` it solves
-`\bar∂u = K(u) ℓ(Du)`, where `\bar∂u = \bar∂ (T f)` because the other terms of `u` are
-holomorphic. -/
+/-- The disc of the fixed source: it is $`C^1` on the disc of radius $`2`, has centre $`0`, first
+jet {lean}`ξ` and values of norm at most $`2` on the unit disc, and on the disc of radius $`1/2` it
+solves $`\bar\partial u = K(u) \ell(Du)`, where $`\bar\partial u = \bar\partial (T f)` because the
+other terms of $`u` are holomorphic. -/
 private theorem discSource_props (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1) (hK : SmallCoeff F K) :
     ContDiffOn ℝ 1 (discMap ξ ⇑(discSource ℓ K ξ).val) (ball 0 2) ∧
       discMap ξ ⇑(discSource ℓ K ξ).val 0 = 0 ∧
@@ -745,7 +762,7 @@ private theorem discSource_props (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1)
     conv_lhs => rw [← hfix]
     rw [fixedPointMap_apply_of_small hξ hK hf hz1, discCutoff_eq_one hzn, one_smul]
 
-/-- The fixed source vanishes at the centre, since `K(u(0)) = K(0) = 0`. -/
+/-- The fixed source vanishes at the centre, since $`K(u(0)) = K(0) = 0`. -/
 private theorem discSource_apply_zero (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1) (hK : SmallCoeff F K) :
     (discSource ℓ K ξ).val 0 = 0 := by
   obtain ⟨hmem, hfix⟩ := discSource_spec hℓ hξ hK
@@ -753,8 +770,8 @@ private theorem discSource_apply_zero (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ �
     (mem_closedBall_self zero_le_one)]
   simp [hK.map_zero]
 
-/-- For the zero coefficient the fixed source is `0`, so the disc is the complex line
-`w ↦ w ξ`. -/
+/-- For the zero coefficient the fixed source is $`0`, so the disc is the complex line
+$`w \mapsto w \xi`. -/
 private theorem discMap_discSource_zero (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1) (w : ℂ) :
     discMap ξ ⇑(discSource ℓ (0 : F → F →L[ℝ] F) ξ).val w = w • ξ := by
   have hs := (smallness_pos (F := F)).le
@@ -783,7 +800,8 @@ section Dependence
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 variable {ℓ : (ℂ →L[ℝ] F) →L[ℝ] F} {K K' : F → F →L[ℝ] F} {ξ ξ' : F} {ε : ℝ}
 
-/-- Changing the first jet adds the constant `ℓ(w ↦ w (ξ - ξ'))` to the field `ℓ(Du)`. -/
+/-- Changing the first jet adds the constant $`\mathcal{l}(w \mapsto w (\xi - \xi'))` to the field
+$`\ell(Du)`. -/
 private theorem norm_wField_sub_wField_le (hℓ : ‖ℓ‖ ≤ 1) (ξ ξ' : F) (f : Source F) :
     ‖wField ℓ ξ f - wField ℓ ξ' f‖ ≤ ‖ξ - ξ'‖ := by
   have heq : wField ℓ ξ f - wField ℓ ξ' f =
@@ -797,9 +815,10 @@ private theorem norm_wField_sub_wField_le (hℓ : ‖ℓ‖ ≤ 1) (ξ ξ' : F) 
   exact (HolderSpace.norm_const_le _).trans <| (ℓ.le_opNorm _).trans <|
     (mul_le_of_le_one_left (norm_nonneg _) hℓ).trans (ContinuousLinearMap.norm_id_smulRight_le _)
 
-/-- At a common small source, the right sides `K(u) ℓ(Du)` for two small coefficients `K`, `K'` and
-two first jets `ξ`, `ξ'` differ by at most `20 η ‖ξ - ξ'‖ + 10 ε` in Hölder norm, where `K - K'`
-and its derivative are bounded by `ε` on the ball of radius `4`. -/
+/-- At a common small source, the right sides $`K(u) \ell(Du)` for two small coefficients {lean}`K`,
+{lean}`K'` and two first jets {lean}`ξ`, {lean}`ξ'` differ by at most
+$`20 \eta \|\xi - \xi'\| + 10 \varepsilon` in Hölder norm, where $`K - K'` and its derivative are
+bounded by {lean}`ε` on the ball of radius $`4`. -/
 private theorem norm_gField_sub_gField_le (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1) (hξ' : ‖ξ'‖ ≤ 1)
     (hK : SmallCoeff F K) (hK' : SmallCoeff F K')
     (hε0 : ∀ x ∈ closedBall (0 : F) 4, ‖K x - K' x‖ ≤ ε)
@@ -837,11 +856,13 @@ private theorem norm_gField_sub_gField_le (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ�
           (mul_le_mul hkd hw (norm_nonneg _) ((norm_nonneg _).trans hkd))
     _ = 20 * smallness F * ‖ξ - ξ'‖ + 10 * ε := by ring
 
-/-- **Lipschitz dependence of the source.** The sources of the discs for two small coefficients
-`K`, `K'` and two first jets `ξ`, `ξ'` differ by at most `2 ‖χ‖ (20 η ‖ξ - ξ'‖ + 10 ε)`, where
-`K - K'` and its derivative are bounded by `ε` on the ball of radius `4`. The fixed-point map `Φ` of
-`(K, ξ)` contracts with constant `1/2`, so the fixed point `h'` of the fixed-point map `Φ'` of
-`(K', ξ')` lies within `2 ‖h' - Φ h'‖ = 2 ‖Φ' h' - Φ h'‖` of the fixed point of `Φ`. -/
+/-- *Lipschitz dependence of the source.* The sources of the discs for two small coefficients
+{lean}`K`, {lean}`K'` and two first jets {lean}`ξ`, {lean}`ξ'` differ by at most
+$`2 \|\chi\| (20 \eta \|\xi - \xi'\| + 10 \varepsilon)`, where $`K - K'` and its derivative are
+bounded by {lean}`ε` on the ball of radius $`4`. The fixed-point map $`\Phi` of $`(K, \xi)`
+contracts with constant $`1/2`, so the fixed point $`h'` of the fixed-point map $`\Phi'` of
+$`(K', \xi')` lies within $`2 \|h' - \Phi h'\| = 2 \|\Phi' h' - \Phi h'\|` of the fixed point of
+$`\Phi`. -/
 private theorem norm_discSource_sub_discSource_le (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1)
     (hξ' : ‖ξ'‖ ≤ 1) (hK : SmallCoeff F K) (hK' : SmallCoeff F K')
     (hε0 : ∀ x ∈ closedBall (0 : F) 4, ‖K x - K' x‖ ≤ ε)
@@ -871,8 +892,8 @@ private theorem norm_discSource_sub_discSource_le (hℓ : ‖ℓ‖ ≤ 1) (hξ 
       (norm_nonneg _) (norm_nonneg _))
   linarith
 
-/-- On the unit disc, the discs `u = u_{ξ, f}` and `u' = u_{ξ', g}` of two sources, and their
-derivatives, differ by at most `‖ξ - ξ'‖ + 2 ‖D‖ ‖f - g‖`. -/
+/-- On the unit disc, the discs $`u = u_{\xi, f}` and $`u' = u_{\xi', g}` of two sources, and their
+derivatives, differ by at most $`\|\xi - \xi'\| + 2 \|D\| \|f - g\|`. -/
 private theorem norm_discMap_sub_discMap_le_and_norm_fderiv_sub_le (ξ ξ' : F) (f g : Source F)
     {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) 1) :
     ‖discMap ξ ⇑f.val z - discMap ξ' ⇑g.val z‖ ≤ ‖ξ - ξ'‖ + 2 * ‖derivOp F‖ * ‖f - g‖ ∧
@@ -889,9 +910,9 @@ private theorem norm_discMap_sub_discMap_le_and_norm_fderiv_sub_le (ξ ξ' : F) 
     exact (norm_add_le _ _).trans (add_le_add (ContinuousLinearMap.norm_id_smulRight_le _)
       (norm_fderiv_discMap_sub_le ξ f g hz))
 
-/-- **The first-jet dependence of the disc is close to that of the complex line.** For a single
-small coefficient `K`, the discs `u_ξ` and `u_{ξ'}` of two first jets have derivatives on the unit
-disc that differ from `w ↦ w (ξ - ξ')` by at most `‖ξ - ξ'‖ / 8`. -/
+/-- *The first-jet dependence of the disc is close to that of the complex line.* For a single small
+coefficient {lean}`K`, the discs $`u_{\xi}` and $`u_{\xi'}` of two first jets have derivatives on
+the unit disc that differ from $`w \mapsto w (\xi - \xi')` by at most $`\|\xi - \xi'\| / 8`. -/
 private theorem norm_fderiv_discMap_discSource_sub_sub_le (hℓ : ‖ℓ‖ ≤ 1) (hξ : ‖ξ‖ ≤ 1)
     (hξ' : ‖ξ'‖ ≤ 1) (hK : SmallCoeff F K) {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) 1) :
     ‖fderiv ℝ (discMap ξ ⇑(discSource ℓ K ξ).val) z -
@@ -933,7 +954,7 @@ section Smooth
 
 variable {F : Type u} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- The field `ℓ(Du)` is a continuous linear function of the first jet and the source, so it is
+/-- The field $`\ell(Du)` is a continuous linear function of the first jet and the source, so it is
 smooth in them. -/
 private theorem contDiff_wField {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (ℓ : (ℂ →L[ℝ] F) →L[ℝ] E) {n : ℕ∞ω} : ContDiff ℝ n fun q : F × Source F ↦ wField ℓ q.1 q.2 := by
@@ -950,9 +971,9 @@ private theorem contDiff_wField {E : Type*} [NormedAddCommGroup E] [NormedSpace 
   rw [h]
   fun_prop
 
-/-- For a coefficient `G (p, ·)` depending on a parameter `p`, the fixed-point map
-`((p, ξ), f) ↦ χ · G(p, u) ℓ(Du)` of the disc `u = u_{ξ, f}`, with `G` evaluated along `u` by
-postcomposition. -/
+/-- For a coefficient $`G (p, \cdot)` depending on a parameter $`p`, the fixed-point map
+$`((p, \xi), f) \mapsto \chi \cdot G(p, u) \ell(Du)` of the disc $`u = u_{\xi, f}`, with {lean}`G`
+evaluated along $`u` by postcomposition. -/
 private def paramFixedPointMap {P : Type u} [NormedAddCommGroup P] [NormedSpace ℝ P]
     (ℓ : (ℂ →L[ℝ] F) →L[ℝ] F) {G : P × F → F →L[ℝ] F} {L : ℝ≥0} (hG : LipschitzWith L G)
     (v : (P × F) × Source F) : Source F :=
@@ -962,8 +983,8 @@ private def paramFixedPointMap {P : Type u} [NormedAddCommGroup P] [NormedSpace 
         (HolderSpace.prodMkL (HolderSpace.constL v.1.1, discValueL F (v.1.2, v.2))))
       (wField ℓ v.1.2 v.2))
 
-/-- The parametrized fixed-point map is `C^n` when `G` is `C^(n+2)` with bounded derivatives,
-by the smoothness of postcomposition. -/
+/-- The parametrized fixed-point map is $`C^n` when {lean}`G` is $`C^{n+2}` with bounded
+derivatives, by the smoothness of postcomposition. -/
 private theorem contDiff_paramFixedPointMap {P : Type u} [NormedAddCommGroup P]
     [NormedSpace ℝ P] (ℓ : (ℂ →L[ℝ] F) →L[ℝ] F) {G : P × F → F →L[ℝ] F} {L : ℝ≥0}
     (hG : LipschitzWith L G) {n : ℕ} (hGn : ContDiff ℝ (n + 2 : ℕ) G)
@@ -980,8 +1001,8 @@ private theorem contDiff_paramFixedPointMap {P : Type u} [NormedAddCommGroup P]
   exact ((smulPair F).compHolder₂ExtendByZero cutoffHolder).contDiff.comp
     ((((ContinuousLinearMap.id ℝ (F →L[ℝ] F)).compHolder₂).contDiff.comp hk).clm_apply hw)
 
-/-- Where `G (p, ·)` agrees with `Q` on the ball of radius `2`, the parametrized fixed-point map is
-the fixed-point map of `Q` on the small sources. -/
+/-- Where $`G (p, \cdot)` agrees with {lean}`Q` on the ball of radius $`2`, the parametrized
+fixed-point map is the fixed-point map of {lean}`Q` on the small sources. -/
 private theorem paramFixedPointMap_eq {P : Type u} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {ℓ : (ℂ →L[ℝ] F) →L[ℝ] F} {G : P × F → F →L[ℝ] F} {L : ℝ≥0} (hG : LipschitzWith L G)
     {Q : F → F →L[ℝ] F} {p : P} {ξ : F} (hGQ : ∀ x ∈ closedBall (0 : F) 2, G (p, x) = Q x)
@@ -996,7 +1017,8 @@ private theorem paramFixedPointMap_eq {P : Type u} [NormedAddCommGroup P] [Norme
       exact hGQ _ (mem_closedBall_zero_iff.2 (norm_discMap_le hξ hf z.property))
   rw [paramFixedPointMap, hk, fixedPointMap, gField]
 
-/-- The sources within `radius F` of a source in the ball of radius `radius F` are small. -/
+/-- The sources within {lean}`radius F` of a source in the ball of radius {lean}`radius F` are
+small. -/
 private theorem small_of_mem_ball {f g : Source F} (hf : f ∈ closedBall (0 : Source F) (radius F))
     (hg : g ∈ ball f (radius F)) : 2 * ‖derivOp F‖ * ‖g‖ ≤ 1 := by
   have hD : 0 ≤ ‖derivOp F‖ := (derivOp F).opNorm_nonneg
@@ -1007,15 +1029,16 @@ private theorem small_of_mem_ball {f g : Source F} (hf : f ∈ closedBall (0 : S
     _ = ‖derivOp F‖ / (‖derivOp F‖ + 1) := by rw [radius]; field_simp; ring
     _ ≤ 1 := (div_le_one (by positivity)).2 (by linarith)
 
-/-- **Smooth dependence of the source on a parameter, for a global coefficient.** Let `Q p`, for
-`p` near `p₀` in a Banach space, be small coefficients that agree, for `p` within `r > 0` of `p₀`
-and on the ball of radius `2`, with a Lipschitz family `G (p, ·)` of class `C^(n+2)` with bounded
-derivatives of orders `2, …, n + 2`, `n ≥ 1`. Then the source of the disc of `Q p` with first jet
-`ξ` is a `C^n` function of `(p, ξ)` at every `(p₀, ξ₀)` with `‖ξ₀‖ < 1`, in the Hölder norm. The
-fixed-point map, written with `G` and postcomposition, is `C^n` in `((p, ξ), f)` and contracts in
-`f` with constant `1/2` near the source, so its fixed point continues smoothly
-(`ContDiffAt.exists_contDiffAt_and_eventually_apply_eq_iff_of_norm_lt_one`); by uniqueness of the
-source among small sources, the continuation is the source. -/
+/-- *Smooth dependence of the source on a parameter, for a global coefficient.* Let $`Q(p)`, for
+$`p` near {lean}`p₀` in a Banach space, be small coefficients that agree, for $`p` within $`r > 0`
+of {lean}`p₀` and on the ball of radius $`2`, with a Lipschitz family $`G (p, \cdot)` of class
+$`C^{n+2}` with bounded derivatives of orders $`2, \ldots, n + 2`, $`n \ge 1`. Then the source of
+the disc of $`Q(p)` with first jet $`\xi` is a $`C^n` function of $`(p, \xi)` at every
+$`(p_0, \xi_0)` with $`\|\xi_0\| < 1`, in the Hölder norm. The fixed-point map, written with
+{lean}`G` and postcomposition, is $`C^n` in $`((p, \xi), f)` and contracts in $`f` with constant
+$`1/2` near the source, so its fixed point continues smoothly
+({name}`ContDiffAt.exists_contDiffAt_and_eventually_apply_eq_iff_of_norm_lt_one`); by uniqueness of
+the source among small sources, the continuation is the source. -/
 private theorem contDiffAt_discSource_of_eq {P : Type u} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [CompleteSpace P] {ℓ : (ℂ →L[ℝ] F) →L[ℝ] F} (hℓ : ‖ℓ‖ ≤ 1) {Q : P → F → F →L[ℝ] F}
     {p₀ : P} {ξ₀ : F} {n : ℕ} (hn : n ≠ 0) (hξ₀ : ‖ξ₀‖ < 1) {G : P × F → F →L[ℝ] F} {L : ℝ≥0}
@@ -1065,11 +1088,11 @@ private theorem contDiffAt_discSource_of_eq {P : Type u} [NormedAddCommGroup P] 
   have hs := small_of_mem_ball hmem hqb.2
   exact discSource_eq hℓ hqξ hqQ hs (((hagree hqp hqQ hqξ hs).symm.trans (hq.2 rfl)))
 
-/-- **Smooth dependence of the source.** Let `Q p`, for `p` near `p₀` in a finite-dimensional
-space, be small coefficients depending `C^(n+2)` on `(p, x)` for `‖x‖ ≤ 4`, `n ≥ 1`. Then the
-source of the disc of `Q p` with first jet `ξ` is a `C^n` function of `(p, ξ)` at every `(p₀, ξ₀)`
-with `‖ξ₀‖ < 1`, in the Hölder norm: a compactly supported extension `G` of `Q` satisfies the
-hypotheses of `contDiffAt_discSource_of_eq`. -/
+/-- *Smooth dependence of the source.* Let $`Q(p)`, for $`p` near {lean}`p₀` in a finite-dimensional
+space, be small coefficients depending $`C^{n+2}` on $`(p, x)` for $`\|x\| \le 4`, $`n \ge 1`. Then
+the source of the disc of $`Q(p)` with first jet $`\xi` is a $`C^n` function of $`(p, \xi)` at every
+$`(p_0, \xi_0)` with $`\|\xi_0\| < 1`, in the Hölder norm: a compactly supported extension $`G` of
+{lean}`Q` satisfies the hypotheses of {name}`contDiffAt_discSource_of_eq`. -/
 private theorem contDiffAt_discSource {P : Type u} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [FiniteDimensional ℝ P] {ℓ : (ℂ →L[ℝ] F) →L[ℝ] F} (hℓ : ‖ℓ‖ ≤ 1) {Q : P → F → F →L[ℝ] F}
     {p₀ : P} {ξ₀ : F} {n : ℕ} (hn : n ≠ 0) (hξ₀ : ‖ξ₀‖ < 1)
@@ -1082,9 +1105,9 @@ private theorem contDiffAt_discSource {P : Type u} [NormedAddCommGroup P] [Norme
       (by norm_num : (2 : ℝ) < 4) (hQs.mono fun p hp x hx ↦ by exact_mod_cast hp x hx)
   exact contDiffAt_discSource_of_eq hℓ hn hξ₀ hGL hG (fun i _ hi ↦ hbdd i hi) hr hGQ hQ
 
-/-- **Smooth dependence of the disc.** If the source of the disc of `Q p` with first jet `ξ` is a
-`C^n` function of `(p, ξ)` at `(p₀, ξ₀)` (`contDiffAt_discSource`), then so are the disc
-`u_{Q p, ξ}` and its derivative on the unit disc, in the `1/2`-Hölder norms. -/
+/-- *Smooth dependence of the disc.* If the source of the disc of $`Q(p)` with first jet $`\xi` is a
+$`C^n` function of $`(p, \xi)` at $`(p_0, \xi_0)` ({name}`contDiffAt_discSource`), then so are the
+disc $`u_{Q p, \xi}` and its derivative on the unit disc, in the $`1/2`-Hölder norms. -/
 private theorem exists_contDiffAt_discMap_discSource {P : Type u} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {ℓ : (ℂ →L[ℝ] F) →L[ℝ] F} {Q : P → F → F →L[ℝ] F} {p₀ : P} {ξ₀ : F}
     {n : ℕ} (hS : ContDiffAt ℝ n (fun q : P × F ↦ discSource ℓ (Q q.1) q.2) (p₀, ξ₀)) :
@@ -1106,13 +1129,14 @@ private theorem exists_contDiffAt_discMap_discSource {P : Type u} [NormedAddComm
 
 end Smooth
 
-/-! ### Discs solving `∂ₛu + J(u) ∂ₜu = 0` -/
+/-! ### Discs solving $`\partial_s u + J(u) \partial_t u = 0` -/
 
 section AlmostComplexDisc
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- The operator `L ↦ -L(i) / 2`, minus half the derivative `∂ₜ`, has norm at most `1`. -/
+/-- The operator $`L \mapsto -L(i) / 2`, minus half the derivative $`\partial_t`, has norm at most
+$`1`. -/
 private theorem norm_neg_half_smul_apply_I_le :
     ‖(-(2 : ℝ)⁻¹) • ContinuousLinearMap.apply ℝ F I‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun L ↦ by
@@ -1121,7 +1145,8 @@ private theorem norm_neg_half_smul_apply_I_le :
     rw [norm_I, mul_one] at h
     exact (mul_le_of_le_one_left (norm_nonneg _) (by norm_num)).trans h
 
-/-- If `\bar∂u(z) = -(A(∂ₜu(z)) - i ∂ₜu(z)) / 2`, then `∂ₛu(z) + A(∂ₜu(z)) = 0`. -/
+/-- If $`\bar\partial u(z) = -(A(\partial_t u(z)) - i \partial_t u(z)) / 2`, then
+$`\partial_s u(z) + A(\partial_t u(z)) = 0`. -/
 private theorem fderiv_one_add_apply_fderiv_I_eq_zero_of_conjWirtingerDeriv_eq
     {u : ℂ → F} {A : F → F} {z : ℂ}
     (hbar : conjWirtingerDeriv u z 1 = (-(2 : ℝ)⁻¹) • (A (fderiv ℝ u z I) - I • fderiv ℝ u z I)) :
@@ -1131,12 +1156,14 @@ private theorem fderiv_one_add_apply_fderiv_I_eq_zero_of_conjWirtingerDeriv_eq
   norm_num at h
   linear_combination (norm := module) h
 
-/-- **Discs solving `∂ₛu + J(u) ∂ₜu = 0` for a nearly constant structure.** There is `η > 0`,
-depending only on `F`, with the following property. Let `J : F → (F →L[ℝ] F)` satisfy
-`J(0) v = i v`, and on the closed ball of radius `4` let `J` be differentiable with `‖DJ‖ ≤ η` and
-with `DJ` `η`-Lipschitz. Then for every `ξ` with `‖ξ‖ ≤ 1` there is a map `u : ℂ → F`, `C¹` on
-the disc of radius `2`, with `u(0) = 0`, `∂ₛu(0) = ξ` and values of norm at most `2` on the unit
-disc, which solves `∂ₛu + J(u) ∂ₜu = 0` on the disc of radius `1/2`. -/
+/-- *Discs solving $`\partial_s u + J(u) \partial_t u = 0` for a nearly constant structure.* There
+is $`\eta > 0`, depending only on {lean}`F`, with the following property. Let $`J` (a map from $`F`
+to the continuous real-linear maps from $`F` to $`F`) satisfy $`J(0)(v) = i v`, and on the closed
+ball of radius $`4` let $`J` be differentiable with $`\|DJ\| \le \eta` and with $`DJ`
+$`\eta`-Lipschitz. Then for every $`\xi` with $`\|\xi\| \le 1` there is a map
+$`u : \mathbb{C} \to F`, $`C^1` on the disc of radius $`2`, with $`u(0) = 0`,
+$`\partial_s u(0) = \xi` and values of norm at most $`2` on the unit disc, which solves
+$`\partial_s u + J(u) \partial_t u = 0` on the disc of radius $`1/2`. -/
 theorem exists_pos_forall_exists_fderiv_one_add_apply_fderiv_I_eq_zero [FiniteDimensional ℂ F] :
     ∃ η > 0, ∀ (J : F → F →L[ℝ] F) (ξ : F), ‖ξ‖ ≤ 1 → (∀ v, J 0 v = I • v) →
       (∀ x ∈ closedBall (0 : F) 4, DifferentiableAt ℝ J x) →
@@ -1161,15 +1188,15 @@ theorem exists_pos_forall_exists_fderiv_one_add_apply_fderiv_I_eq_zero [FiniteDi
 
 end AlmostComplexDisc
 
-/-! ### Discs solving the Beltrami equation `\bar∂u = Q(u) ∂u` -/
+/-! ### Discs solving the Beltrami equation $`\bar\partial u = Q(u) \partial u` -/
 
 section BeltramiDisc
 
 variable {F : Type u} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
 variable (F) in
-/-- The Wirtinger derivative `∂ = (∂ₛ - i ∂ₜ) / 2` at `1`, as an operator on real-linear maps
-`ℂ → F`. -/
+/-- The Wirtinger derivative $`\partial = (\partial_s - i \partial_t) / 2` at $`1`, as an operator
+on real-linear maps $`\mathbb{C} \to F`. -/
 private def wirtingerAtOne : (ℂ →L[ℝ] F) →L[ℝ] F :=
   (2⁻¹ : ℝ) • (ContinuousLinearMap.apply ℝ F (1 : ℂ) - I • ContinuousLinearMap.apply ℝ F I)
 
@@ -1189,7 +1216,7 @@ private theorem norm_wirtingerAtOne_le : ‖wirtingerAtOne F‖ ≤ 1 :=
     rw [norm_I, mul_one] at hI
     linarith
 
-/-- On the unit circle `|c| = 1`, rotate a source: `z ↦ c⁻¹ h(c z)`. -/
+/-- On the unit circle $`|c| = 1`, rotate a source: $`z \mapsto c^{-1} h(c z)`. -/
 private def rotSource {c : ℂ} (hc : ‖c‖ = 1) (f : Source F) : Source F :=
   ⟨HolderSpace.compLeftL (ContinuousLinearMap.lsmul ℝ ℂ c⁻¹)
       (HolderSpace.compLipschitzL (fun z : ℂ ↦ c * z)
@@ -1229,7 +1256,7 @@ section FiniteDim
 variable [FiniteDimensional ℂ F]
 
 /-- Rotating the source of a disc whose source vanishes at the centre rotates the disc:
-`u_{c ξ}(w) = u_ξ(c w)` for the rotated source. -/
+$`u_{c \xi}(w) = u_{\xi}(c w)` for the rotated source. -/
 private theorem discMap_rotSource {c : ℂ} (hc : ‖c‖ = 1) (ξ : F) {f : Source F}
     (hf0 : f.val 0 = 0) (w : ℂ) :
     discMap (c • ξ) ⇑(rotSource hc f).val w = discMap ξ ⇑f.val (c * w) := by
@@ -1249,8 +1276,9 @@ private theorem discMap_rotSource {c : ℂ} (hc : ‖c‖ = 1) (ξ : F) {f : Sou
   rw [discMap_apply, discMap_apply, hT, hd]
   simp only [mul_zero, mul_one, hlin, smul_smul, mul_comm w c]
 
-/-- **Rotation equivariance of the source.** For a conjugate-linear coefficient `Q`, rotating the
-source of the disc with first jet `ξ` gives the source of the disc with first jet `c ξ`. -/
+/-- *Rotation equivariance of the source.* For a conjugate-linear coefficient {lean}`Q`, rotating
+the source of the disc with first jet {lean}`ξ` gives the source of the disc with first jet
+$`c \xi`. -/
 private theorem discSource_smul {Q : F → F →L[ℝ] F} {ξ : F} (hξ : ‖ξ‖ ≤ 1) (hQ : SmallCoeff F Q)
     (hQI : ∀ x ∈ closedBall (0 : F) 2, ∀ v, Q x (I • v) = -(I • Q x v)) {c : ℂ} (hc : ‖c‖ = 1) :
     discSource (wirtingerAtOne F) Q (c • ξ) = rotSource hc (discSource (wirtingerAtOne F) Q ξ) := by
@@ -1283,52 +1311,56 @@ private theorem discSource_smul {Q : F → F →L[ℝ] F} {ξ : F} (hξ : ‖ξ�
   · rw [mem_supportedHolderSubmodule_iff.mp (fixedPointMap _ _ _ g).property z hz,
       mem_supportedHolderSubmodule_iff.mp g.property z hz]
 
-/-- The **Beltrami disc** `u_{Q, ξ}` with coefficient `Q` and first jet `ξ`: the map
-`w ↦ w ξ + T h(w) - T h(0) - w ∂ₛ(T h)(0)` whose source `h` is the fixed point of
-`h ↦ χ · Q(u) ∂u` in a fixed ball of `1/2`-Hölder sources supported in the unit disc, with
-`h = 0` if there is none. When `Q` is small and `‖ξ‖ ≤ 1` it solves `\bar∂u = Q(u) ∂u` near `0` with
-`u(0) = 0` and `∂ₛu(0) = ξ`
-(`TauCeti.exists_pos_exists_conjWirtingerDeriv_eq_and_apply_smul_eq_and_norm_sub_le`). -/
+/-- The *Beltrami disc* $`u_{Q, \xi}` with coefficient {lean}`Q` and first jet {lean}`ξ`: the map
+$`w \mapsto w \xi + T h(w) - T h(0) - w \partial_s(T h)(0)` whose source $`h` is the fixed point of
+$`h \mapsto \chi \cdot Q(u) \partial u` in a fixed ball of $`1/2`-Hölder sources supported in the
+unit disc, with $`h = 0` if there is none. When {lean}`Q` is small and $`\|\xi\| \le 1` it solves
+$`\bar\partial u = Q(u) \partial u` near $`0` with $`u(0) = 0` and $`\partial_s u(0) = \xi`
+({forward}`TauCeti.exists_pos_exists_conjWirtingerDeriv_eq_and_apply_smul_eq_and_norm_sub_le`). -/
 def beltramiDisc (Q : F → F →L[ℝ] F) (ξ : F) : ℂ → F :=
   discMap ξ ⇑(discSource (wirtingerAtOne F) Q ξ).val
 
-/-- Every Beltrami disc is centred at the origin: `u_{Q, ξ}(0) = 0`, for any coefficient `Q` and
-first jet `ξ`. -/
+/-- Every Beltrami disc is centred at the origin: $`u_{Q, \xi}(0) = 0`, for any coefficient
+{lean}`Q` and first jet {lean}`ξ`. -/
 @[simp]
 theorem beltramiDisc_apply_zero (Q : F → F →L[ℝ] F) (ξ : F) : beltramiDisc Q ξ 0 = 0 :=
   discMap_zero ξ _
 
-/-- For the zero coefficient the Beltrami disc with first jet `‖ξ‖ ≤ 1` is the complex line
-`u_{0, ξ}(w) = w ξ`. -/
+/-- For the zero coefficient the Beltrami disc with first jet $`\|\xi\| \le 1` is the complex line
+$`u_{0, \xi}(w) = w \xi`. -/
 @[simp]
 theorem beltramiDisc_zero_apply {ξ : F} (hξ : ‖ξ‖ ≤ 1) (w : ℂ) : beltramiDisc 0 ξ w = w • ξ :=
   discMap_discSource_zero norm_wirtingerAtOne_le hξ w
 
-/-- **Rotation-equivariant discs solving `\bar∂u = Q(u) ∂u`, depending Lipschitz continuously on
-the coefficient and the first jet.** There are `η > 0` and `C ≥ 0`, depending only on `F`, such
-that the Beltrami discs `u_{Q, ξ} = TauCeti.beltramiDisc Q ξ` have the following properties, for
-all `Q : F → (F →L[ℝ] F)` vanishing at `0` which, on the closed ball of radius `4`, are
-differentiable with `‖DQ‖ ≤ η` and `η`-Lipschitz derivative, and all `ξ` with `‖ξ‖ ≤ 1`.
+/-- *Rotation-equivariant discs solving $`\bar\partial u = Q(u) \partial u`, depending Lipschitz
+continuously on the coefficient and the first jet.* There are $`\eta > 0` and $`C \ge 0`, depending
+only on {lean}`F`, such that the Beltrami discs $`u_{Q, \xi}`, that is
+{forward}`TauCeti.beltramiDisc` applied to $`Q` and $`\xi` have the following properties, for all
+$`Q` (maps from $`F` to the continuous real-linear maps from $`F` to $`F`) vanishing at $`0` which,
+on the closed ball of radius $`4`, are differentiable with $`\|DQ\| \le \eta` and $`\eta`-Lipschitz
+derivative, and all $`\xi` with $`\|\xi\| \le 1`.
 
-* Each `u_{Q, ξ}` is `C¹` on the disc of radius `2` with `u_{Q, ξ}(0) = 0`, `∂ₛu_{Q, ξ}(0) = ξ` and
-  values of norm at most `2` on the unit disc, and solves the Beltrami equation
-  `\bar∂u = Q(u) ∂u` on the disc of radius `1/2`.
-* If `Q` takes conjugate-linear values on the closed ball of radius `2`, `Q(x)(i v) = -i Q(x) v`,
-  as the Beltrami coefficient of a complex structure near `i` does, then the family is equivariant
-  under rotations: `u_{Q, c ξ}(w) = u_{Q, ξ}(c w)` for `|c| = 1`.
-* For the zero coefficient the discs are the complex lines `u_{0, ξ}(w) = w ξ`.
-* For a second such coefficient `Q'`, if `Q - Q'` and `DQ - DQ'` are bounded by `ε` on the closed
-  ball of radius `4`, then on the unit disc the discs `u_{Q, ξ}` and `u_{Q', ξ'}` and their
-  derivatives differ by at most `C (‖ξ - ξ'‖ + ε)`. With `Q' = 0` this says that the disc of a
-  coefficient bounded by `ε` is within `C ε` of the complex line `w ↦ w ξ` in the `C¹` norm.
-* For a single such coefficient, the first-jet dependence is close to that of the complex lines:
-  on the unit disc, `Du_{Q, ξ} - Du_{Q, ξ'}` is within `‖ξ - ξ'‖ / 8` of the derivative
-  `w ↦ w (ξ - ξ')` of `w ↦ w ξ - w ξ'`. The constant `1 / 8` does not depend on `F`.
-* The discs depend smoothly on a parameter of the coefficient and on the first jet. Let `Q p`,
-  for `p` near `p₀` in a finite-dimensional real normed space, be coefficients as above that depend
-  `C^(n+2)` on `(p, x)` for `‖x‖ ≤ 4`, with `n ≥ 1`, and let `‖ξ₀‖ < 1`. Then on the unit disc the
-  disc `u_{Q p, ξ}` and its derivative, in the `1/2`-Hölder norms, are `C^n` functions of `(p, ξ)`
-  at `(p₀, ξ₀)`. -/
+* Each $`u_{Q, \xi}` is $`C^1` on the disc of radius $`2` with $`u_{Q, \xi}(0) = 0`,
+  $`\partial_s u_{Q, \xi}(0) = \xi` and values of norm at most $`2` on the unit disc, and solves the
+  Beltrami equation $`\bar\partial u = Q(u) \partial u` on the disc of radius $`1/2`.
+* If $`Q` takes conjugate-linear values on the closed ball of radius $`2`, $`Q(x)(i v) = -i Q(x) v`,
+  as the Beltrami coefficient of a complex structure near $`i` does, then the family is equivariant
+  under rotations: $`u_{Q, c \xi}(w) = u_{Q, \xi}(c w)` for $`|c| = 1`.
+* For the zero coefficient the discs are the complex lines $`u_{0, \xi}(w) = w \xi`.
+* For a second such coefficient $`Q'`, if $`Q - Q'` and $`DQ - DQ'` are bounded by $`\varepsilon` on
+  the closed ball of radius $`4`, then on the unit disc the discs $`u_{Q, \xi}` and $`u_{Q', \xi'}`
+  and their derivatives differ by at most $`C (\|\xi - \xi'\| + \varepsilon)`. With $`Q' = 0` this
+  says that the disc of a coefficient bounded by $`\varepsilon` is within $`C \varepsilon` of the
+  complex line $`w \mapsto w \xi` in the $`C^1` norm.
+* For a single such coefficient, the first-jet dependence is close to that of the complex lines: on
+  the unit disc, $`Du_{Q, \xi} - Du_{Q, \xi'}` is within $`\|\xi - \xi'\| / 8` of the derivative
+  $`w \mapsto w (\xi - \xi')` of $`w \mapsto w \xi - w \xi'`. The constant $`1 / 8` does not depend
+  on {lean}`F`.
+* The discs depend smoothly on a parameter of the coefficient and on the first jet. Let $`Q(p)`, for
+  $`p` near $`p_0` in a finite-dimensional real normed space, be coefficients as above that depend
+  $`C^{n+2}` on $`(p, x)` for $`\|x\| \le 4`, with $`n \ge 1`, and let $`\|\xi_0\| < 1`. Then on the
+  unit disc the disc $`u_{Q p, \xi}` and its derivative, in the $`1/2`-Hölder norms, are $`C^n`
+  functions of $`(p, \xi)` at $`(p_0, \xi_0)`. -/
 theorem exists_pos_exists_conjWirtingerDeriv_eq_and_apply_smul_eq_and_norm_sub_le :
     ∃ η > 0, ∃ C ≥ 0,
       (∀ Q : F → F →L[ℝ] F, Q 0 = 0 →

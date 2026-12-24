@@ -11,74 +11,80 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import TauCeti.Geometry.Symplectic.Lagrangian.TotallyReal
 public import TauCeti.Geometry.Symplectic.Liouville.Linear
 public import TauCeti.LinearAlgebra.TotallyReal.CompatibleForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal primitive of a maximal totally real subspace
 
-Let `J` be an almost complex structure on a real vector space `V` and `L` a maximal totally real
-subspace, so that every vector is uniquely `x = a + ν` with `a ∈ L` and `ν ∈ J L`. Write `P` for
-the projection onto `L` along `J L`, and let `g` be a bilinear form, positive on `L`. The one-form
-field
+Let $`J` be an almost complex structure on a real vector space $`V` and $`L` a maximal totally real
+subspace, so that every vector is uniquely $`x = a + \nu` with $`a \in L` and $`\nu \in J L`. Write
+$`P` for the projection onto $`L` along $`J L`, and let $`g` be a bilinear form, positive on $`L`.
+The one-form field
 
-`β_x(ζ) = g(P (J x), P ζ)`
+$`\beta_x(\zeta) = g(P(J(x)), P(\zeta))`
 
-depends only on the normal component `ν = x - P x` of the base point: it is `g(J ν, P ζ)`, the
-pairing of `-J⁻¹ ν` with the tangential part of `ζ`. It vanishes along `L`, and its exterior
-derivative is the constant two-form
+depends only on the normal component $`\nu = x - P x` of the base point: it is $`g(J \nu, P \zeta)`,
+the pairing of $`-J^{-1} \nu` with the tangential part of $`\zeta`. It vanishes along $`L`, and its
+exterior derivative is the constant two-form
 
-`σ(v, w) = β_v(w) - β_w(v)`.
+$`\sigma(v, w) = \beta_v(w) - \beta_w(v)`.
 
-This form tames `J`, since `σ(v, J v) = g(P v, P v) + g(P (J v), P (J v))`, and `L` is Lagrangian
-for it. When `g` is symmetric on `L`, `σ` is moreover `J`-invariant and its metric `σ(·, J ·)` is
-the `J`-invariant extension of `g` constructed in
-`TauCeti.LinearAlgebra.TotallyReal.CompatibleForm`, for which `J L` is the orthogonal complement
-of `L`. With respect to that metric `β` is bounded by
-the distance to `L`: `β_x(ζ)² ≤ |x - a|² |ζ|²` for every `a ∈ L`.
+This form tames $`J`, since $`\sigma(v, J(v)) = g(P(v), P(v)) + g(P(J(v)), P(J(v)))`, and $`L` is
+Lagrangian for it. When $`g` is symmetric on $`L`, $`\sigma` is moreover $`J`-invariant and its
+metric $`\sigma(\cdot, J \cdot)` is the $`J`-invariant extension of $`g` constructed in
+{module}`TauCeti.LinearAlgebra.TotallyReal.CompatibleForm`, for which $`J L` is the orthogonal
+complement of $`L`. With respect to that metric $`\beta` is bounded by the distance to $`L`:
+$`\beta_x(\zeta)^2 \le |x - a|^2 |\zeta|^2` for every $`a \in L`.
 
-So a maximal totally real subspace is Lagrangian for a symplectic form compatible with `J`, and on
+So a maximal totally real subspace is Lagrangian for a symplectic form compatible with $`J`, and on
 a finite-dimensional space this characterizes maximal totally real subspaces. This is the converse
-of `TauCeti.SymplecticForm.IsLagrangian.isMaximalTotallyReal_of_compatible`.
+of {name}`TauCeti.SymplecticForm.IsLagrangian.isMaximalTotallyReal_of_compatible`.
 
-The form `β` is the linear model of the primitive used in the removal of boundary singularities of
-holomorphic curves with totally real boundary: on the `J`-normal tube `y + ν` around a totally
-real submanifold, with `ν ∈ J T_y L`, McDuff and Salamon use `β_(y,ν)(ζ) = -g(J⁻¹ ν, dπ ζ)`. Its
-differential tames `J` near `L`, it vanishes on `T L`, and it is bounded by the distance to `L`.
-In the linear model, with `J` constant and `L` a linear subspace, these properties hold on the
-whole space, and `L` is Lagrangian for `σ` although it need not be Lagrangian for any form given in
-advance. For a varying `J`, read in coordinates in which `L` is linear, the normal primitive is
-`Submodule.IsTopCompl.normalPrimitive`
-(`TauCeti.Geometry.Symplectic.Lagrangian.NormalPrimitive.Varying`), whose differential tames `J`
-only near `L`.
+The form $`\beta` is the linear model of the primitive used in the removal of boundary singularities
+of holomorphic curves with totally real boundary: on the $`J`-normal tube $`y + \nu` around a
+totally real submanifold, with $`\nu \in J T_y L`, McDuff and Salamon use
+$`\beta_{(y,\nu)}(\zeta) = -g(J^{-1} \nu, d\pi(\zeta))`. Its differential tames $`J` near $`L`, it
+vanishes on $`T L`, and it is bounded by the distance to $`L`. In the linear model, with $`J`
+constant and $`L` a linear subspace, these properties hold on the whole space, and $`L` is
+Lagrangian for $`\sigma` although it need not be Lagrangian for any form given in advance. For a
+varying $`J`, read in coordinates in which $`L` is linear, the normal primitive is
+{name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.NormalPrimitive.Varying")}`TauCeti.Submodule.IsTopCompl.normalPrimitive`
+({module -checked}`TauCeti.Geometry.Symplectic.Lagrangian.NormalPrimitive.Varying`), whose
+differential tames $`J` only near $`L`.
 
 ## Main definitions
 
-* `TauCeti.IsMaximalTotallyReal.normalPrimitive`: the bilinear form `(x, ζ) ↦ β_x(ζ)`.
-* `TauCeti.IsMaximalTotallyReal.symplecticForm`: the symplectic form `σ = dβ`.
-* `TauCeti.IsMaximalTotallyReal.normalPrimitiveForm`: on a finite-dimensional normed space, `β` as
-  a differential one-form.
+* {forward}`TauCeti.IsMaximalTotallyReal.normalPrimitive`: the bilinear form
+  $`(x, \zeta) \mapsto \beta_x(\zeta)`.
+* {forward}`TauCeti.IsMaximalTotallyReal.symplecticForm`: the symplectic form $`\sigma = d\beta`.
+* {forward}`TauCeti.IsMaximalTotallyReal.normalPrimitiveForm`: on a finite-dimensional normed space,
+  $`\beta` as a differential one-form.
 
 ## Main results
 
-* `TauCeti.IsMaximalTotallyReal.normalPrimitive_apply_of_mem`: `β` vanishes along `L`.
-* `TauCeti.IsMaximalTotallyReal.normalPrimitive_eq_compatibleForm`: `β_x(ζ)` is the metric pairing
-  of `J (x - P x)` with `ζ`.
-* `TauCeti.IsMaximalTotallyReal.sq_normalPrimitive_apply_le`: `β_x(ζ)² ≤ |x - a|² |ζ|²` for every
-  `a ∈ L`.
-* `TauCeti.IsMaximalTotallyReal.symplecticForm_tames`,
-  `TauCeti.IsMaximalTotallyReal.symplecticForm_compatible`,
-  `TauCeti.IsMaximalTotallyReal.isLagrangian_symplecticForm` and
-  `TauCeti.IsMaximalTotallyReal.associatedBilinForm_symplecticForm`: `σ` tames `J`, is compatible
-  with `J` when `g` is symmetric on `L`, makes `L` Lagrangian, and has metric the compatible form
-  of `g`.
-* `TauCeti.isMaximalTotallyReal_iff_exists_compatible_isLagrangian`: on a finite-dimensional space,
-  `L` is maximal totally real exactly when it is Lagrangian for some symplectic form compatible
-  with `J`.
-* `TauCeti.IsMaximalTotallyReal.extDeriv_normalPrimitiveForm_apply`: `dβ = σ`.
+* {forward}`TauCeti.IsMaximalTotallyReal.normalPrimitive_apply_of_mem`: $`\beta` vanishes along
+  $`L`.
+* {forward}`TauCeti.IsMaximalTotallyReal.normalPrimitive_eq_compatibleForm`: $`\beta_x(\zeta)` is
+  the metric pairing of $`J(x - P(x))` with $`\zeta`.
+* {forward}`TauCeti.IsMaximalTotallyReal.sq_normalPrimitive_apply_le`:
+  $`\beta_x(\zeta)^2 \le |x - a|^2 |\zeta|^2` for every $`a \in L`.
+* {forward}`TauCeti.IsMaximalTotallyReal.symplecticForm_tames`,
+  {forward}`TauCeti.IsMaximalTotallyReal.symplecticForm_compatible`,
+  {forward}`TauCeti.IsMaximalTotallyReal.isLagrangian_symplecticForm` and
+  {forward}`TauCeti.IsMaximalTotallyReal.associatedBilinForm_symplecticForm`: $`\sigma` tames $`J`,
+  is compatible with $`J` when $`g` is symmetric on $`L`, makes $`L` Lagrangian, and has metric the
+  compatible form of $`g`.
+* {forward}`TauCeti.isMaximalTotallyReal_iff_exists_compatible_isLagrangian`: on a
+  finite-dimensional space, $`L` is maximal totally real exactly when it is Lagrangian for some
+  symplectic form compatible with $`J`.
+* {forward}`TauCeti.IsMaximalTotallyReal.extDeriv_normalPrimitiveForm_apply`: $`d\beta = \sigma`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52** (2012), Chapter 4 (the primitive on a tube around a totally real
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52* (2012), Chapter 4 (the primitive on a tube around a totally real
   submanifold, in the removal of boundary singularities) and Appendix C.1.
 -/
 
@@ -95,9 +101,10 @@ section Algebra
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {J : AlmostComplexStructure V}
   {L : Submodule ℝ V} (hL : IsMaximalTotallyReal J.toLinearMap L) (g : LinearMap.BilinForm ℝ V)
 
-/-- The normal primitive `β_x(ζ) = g(P (J x), P ζ)` of a maximal totally real subspace `L`, where
-`P` is the projection onto `L` along `J L`. It vanishes for `x ∈ L`, and `β_v(w) - β_w(v)` is the
-symplectic form `TauCeti.IsMaximalTotallyReal.symplecticForm`. -/
+/-- The normal primitive $`\beta_x(\zeta) = g(P(J(x)), P(\zeta))` of a maximal totally real subspace
+{lean}`L`, where $`P` is the projection onto {lean}`L` along $`J L`. It vanishes for $`x \in L`, and
+$`\beta_v(w) - \beta_w(v)` is the symplectic form
+{forward}`TauCeti.IsMaximalTotallyReal.symplecticForm`. -/
 def normalPrimitive : LinearMap.BilinForm ℝ V :=
   g.compl₁₂ (L.projection (L.map J.toLinearMap) hL.isCompl ∘ₗ J.toLinearMap)
     (L.projection (L.map J.toLinearMap) hL.isCompl)
@@ -110,19 +117,19 @@ theorem normalPrimitive_apply (x ζ : V) :
         (L.projection (L.map J.toLinearMap) hL.isCompl ζ) := by
   simp [normalPrimitive]
 
-/-- The normal primitive vanishes along `L`. -/
+/-- The normal primitive vanishes along {lean}`L`. -/
 theorem normalPrimitive_apply_of_mem {x : V} (hx : x ∈ L) (ζ : V) :
     hL.normalPrimitive g x ζ = 0 := by
   rw [normalPrimitive_apply, hL.projection_map_of_mem hx, map_zero, LinearMap.zero_apply]
 
-/-- The normal primitive vanishes on the normal directions `J L`. -/
+/-- The normal primitive vanishes on the normal directions $`J L`. -/
 theorem normalPrimitive_apply_map_of_mem (x : V) {b : V} (hb : b ∈ L) :
     hL.normalPrimitive g x (J b) = 0 := by
   rw [normalPrimitive_apply, hL.projection_map_of_mem hb, map_zero]
 
-/-- The normal primitive is the pairing of `J ν` with `ζ` for the compatible form of `g`, where
-`ν = x - P x` is the normal component of `x`. Since `J ν = -J⁻¹ ν`, this is the formula
-`β_x(ζ) = -g(J⁻¹ ν, P ζ)`. -/
+/-- The normal primitive is the pairing of $`J \nu` with {lean}`ζ` for the compatible form of
+{lean}`g`, where $`\nu = x - P x` is the normal component of {lean}`x`. Since
+$`J \nu = -J^{-1} \nu`, this is the formula $`\beta_x(\zeta) = -g(J^{-1} \nu, P \zeta)`. -/
 theorem normalPrimitive_eq_compatibleForm (x ζ : V) :
     hL.normalPrimitive g x ζ =
       hL.compatibleForm g (J (x - L.projection (L.map J.toLinearMap) hL.isCompl x)) ζ := by
@@ -134,8 +141,8 @@ theorem normalPrimitive_eq_compatibleForm (x ζ : V) :
   rw [hx, map_neg, AlmostComplexStructure.apply_apply, neg_neg,
     hL.compatibleForm_apply_of_mem g (L.projection_apply_mem hL.isCompl _), normalPrimitive_apply]
 
-/-- The normal primitive is bounded by the distance to `L` for the compatible form of `g`:
-`β_x(ζ)² ≤ |x - a|² |ζ|²` for every `a ∈ L`. -/
+/-- The normal primitive is bounded by the distance to {lean}`L` for the compatible form of
+{lean}`g`: $`\beta_x(\zeta)^2 \le |x - a|^2 |\zeta|^2` for every $`a \in L`. -/
 theorem sq_normalPrimitive_apply_le (hg : ∀ a ∈ L, 0 ≤ g a a)
     (hsymm : ∀ a ∈ L, ∀ b ∈ L, g a b = g b a) {a : V}
     (ha : a ∈ L) (x ζ : V) :
@@ -163,7 +170,8 @@ theorem sq_normalPrimitive_apply_le (hg : ∀ a ∈ L, 0 ≤ g a a)
   rw [normalPrimitive_apply]
   exact hCS.trans (mul_le_mul h₁ h₂ (hg _ (hPmem _)) ((hg _ (hPmem _)).trans h₁))
 
-/-- The alternation of the normal primitive on `(v, J v)` is the compatible form of `g` on `v`. -/
+/-- The alternation of the normal primitive on {lean}`(v, J v)` is the compatible form of {lean}`g`
+on {lean}`v`. -/
 theorem normalPrimitive_apply_sub_normalPrimitive_apply (v : V) :
     hL.normalPrimitive g v (J v) - hL.normalPrimitive g (J v) v = hL.compatibleForm g v v := by
   simp only [normalPrimitive_apply, compatibleForm_apply, AlmostComplexStructure.apply_apply,
@@ -172,10 +180,11 @@ theorem normalPrimitive_apply_sub_normalPrimitive_apply (v : V) :
 
 variable {g}
 
-/-- The symplectic form `σ(v, w) = β_v(w) - β_w(v)` of a maximal totally real subspace, for a
-bilinear form `g` positive on `L`; here `β` is `TauCeti.IsMaximalTotallyReal.normalPrimitive`.
-It tames `J` and makes `L` Lagrangian, and it is the exterior derivative of `β`
-(`TauCeti.IsMaximalTotallyReal.extDeriv_normalPrimitiveForm_apply`). -/
+/-- The symplectic form $`\sigma(v, w) = \beta_v(w) - \beta_w(v)` of a maximal totally real
+subspace, for a bilinear form {lean}`g` positive on {lean}`L`; here $`\beta` is
+{name}`TauCeti.IsMaximalTotallyReal.normalPrimitive`. It tames {lean}`J` and makes {lean}`L`
+Lagrangian, and it is the exterior derivative of $`\beta`
+({forward}`TauCeti.IsMaximalTotallyReal.extDeriv_normalPrimitiveForm_apply`). -/
 def symplecticForm (hg : ∀ a ∈ L, a ≠ 0 → 0 < g a a) : SymplecticForm V :=
   -- `σ(v, J v)` is the compatible form of `g` on `v`, positive for `v ≠ 0`.
   SymplecticForm.ofTames (J := J) (hL.normalPrimitive g - LinearMap.flip (hL.normalPrimitive g))
@@ -186,7 +195,7 @@ def symplecticForm (hg : ∀ a ∈ L, a ≠ 0 → 0 < g a a) : SymplecticForm V 
 
 variable (hg : ∀ a ∈ L, a ≠ 0 → 0 < g a a)
 
-/-- Evaluation of the symplectic form of `L`: `σ(v, w) = β_v(w) - β_w(v)`. -/
+/-- Evaluation of the symplectic form of {lean}`L`: $`\sigma(v, w) = \beta_v(w) - \beta_w(v)`. -/
 @[simp]
 theorem symplecticForm_apply (v w : V) :
     hL.symplecticForm hg v w = hL.normalPrimitive g v w - hL.normalPrimitive g w v :=
@@ -194,17 +203,18 @@ theorem symplecticForm_apply (v w : V) :
   -- type `∀ v, σ v v = 0`, which does not match `IsAlt` at reducible transparency.
   (SymplecticForm.ofTames_apply _ _ v w).trans (by simp)
 
-/-- The symplectic form of `L` evaluates on `(v, J v)` to the compatible form of `g`. -/
+/-- The symplectic form of {lean}`L` evaluates on {lean}`(v, J v)` to the compatible form of
+{lean}`g`. -/
 theorem symplecticForm_apply_map_self (v : V) :
     hL.symplecticForm hg v (J v) = hL.compatibleForm g v v := by
   rw [symplecticForm_apply, normalPrimitive_apply_sub_normalPrimitive_apply]
 
-/-- The symplectic form of `L` tames `J`. -/
+/-- The symplectic form of {lean}`L` tames {lean}`J`. -/
 theorem symplecticForm_tames : (hL.symplecticForm hg).Tames J := fun v hv ↦ by
   rw [symplecticForm_apply_map_self]
   exact hL.compatibleForm_pos J.square_neg hg hv
 
-/-- `L` is Lagrangian for its symplectic form. -/
+/-- {lean}`L` is Lagrangian for its symplectic form. -/
 theorem isLagrangian_symplecticForm : (hL.symplecticForm hg).IsLagrangian L := by
   set P := L.projection (L.map J.toLinearMap) hL.isCompl
   refine SymplecticForm.isLagrangian_iff.2 ⟨SymplecticForm.isIsotropic_iff.2 fun a ha b hb ↦ ?_,
@@ -223,8 +233,9 @@ theorem isLagrangian_symplecticForm : (hL.symplecticForm hg).IsLagrangian L := b
 
 variable {hg}
 
-/-- When `g` is symmetric on `L`, the metric `σ(·, J ·)` of the symplectic form of `L` is the
-compatible form of `g`, the `J`-invariant extension of `g` for which `J L` is orthogonal to `L`. -/
+/-- When {lean}`g` is symmetric on {lean}`L`, the metric $`\sigma(\cdot, J \cdot)` of the symplectic
+form of {lean}`L` is the compatible form of {lean}`g`, the {lean}`J`-invariant extension of
+{lean}`g` for which $`J L` is orthogonal to {lean}`L`. -/
 theorem associatedBilinForm_symplecticForm (hsymm : ∀ a ∈ L, ∀ b ∈ L, g a b = g b a) :
     (hL.symplecticForm hg).associatedBilinForm J = hL.compatibleForm g := by
   ext v w
@@ -234,7 +245,8 @@ theorem associatedBilinForm_symplecticForm (hsymm : ∀ a ∈ L, ∀ b ∈ L, g 
   rw [hsymm _ (L.projection_apply_mem hL.isCompl w) _ (L.projection_apply_mem hL.isCompl v)]
   exact add_comm _ _
 
-/-- When `g` is symmetric on `L`, the symplectic form of `L` is `J`-invariant. -/
+/-- When {lean}`g` is symmetric on {lean}`L`, the symplectic form of {lean}`L` is
+{lean}`J`-invariant. -/
 theorem symplecticForm_invariant (hsymm : ∀ a ∈ L, ∀ b ∈ L, g a b = g b a) :
     (hL.symplecticForm hg).Invariant J := by
   refine (SymplecticForm.invariant_iff _ _).2 fun v w ↦ ?_
@@ -244,14 +256,15 @@ theorem symplecticForm_invariant (hsymm : ∀ a ∈ L, ∀ b ∈ L, g a b = g b 
     hsymm _ (L.projection_apply_mem hL.isCompl w) _ (L.projection_apply_mem hL.isCompl (J v))]
   ring
 
-/-- When `g` is symmetric on `L`, the symplectic form of `L` is compatible with `J`. -/
+/-- When {lean}`g` is symmetric on {lean}`L`, the symplectic form of {lean}`L` is compatible with
+{lean}`J`. -/
 theorem symplecticForm_compatible (hsymm : ∀ a ∈ L, ∀ b ∈ L, g a b = g b a) :
     (hL.symplecticForm hg).Compatible J :=
   .of_tames (hL.symplecticForm_invariant hsymm) (hL.symplecticForm_tames hg)
 
 include hL in
 /-- A maximal totally real subspace of a finite-dimensional space is Lagrangian for some symplectic
-form compatible with `J`. -/
+form compatible with {lean}`J`. -/
 theorem exists_compatible_isLagrangian [FiniteDimensional ℝ V] :
     ∃ ω : SymplecticForm V, ω.Compatible J ∧ ω.IsLagrangian L := by
   -- Any inner product on `V` will do; take the dot product in a basis.
@@ -275,7 +288,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {J : AlmostComplexStructure V} {L : Submodule ℝ V} (hL : IsMaximalTotallyReal J.toLinearMap L)
   (g : LinearMap.BilinForm ℝ V)
 
-/-- The normal primitive `TauCeti.IsMaximalTotallyReal.normalPrimitive` of `L` on a
+/-- The normal primitive {name}`TauCeti.IsMaximalTotallyReal.normalPrimitive` of {lean}`L` on a
 finite-dimensional normed space, as a differential one-form: a continuous linear function of the
 base point with values in continuous alternating one-forms. -/
 def normalPrimitiveForm : V →L[ℝ] V [⋀^Fin 1]→L[ℝ] ℝ :=
@@ -289,8 +302,8 @@ theorem normalPrimitiveForm_apply (x : V) (v : Fin 1 → V) :
   simp [normalPrimitiveForm]
 
 variable {g} in
-/-- **The symplectic form of `L` is the exterior derivative of the normal primitive**:
-`dβ = σ`. -/
+/-- *The symplectic form of {lean}`L` is the exterior derivative of the normal primitive*:
+$`d\beta = \sigma`. -/
 theorem extDeriv_normalPrimitiveForm_apply
     (hg : ∀ a ∈ L, a ≠ 0 → 0 < g a a) (x : V) (v : Fin 2 → V) :
     extDeriv (hL.normalPrimitiveForm g) x v = hL.symplecticForm hg (v 0) (v 1) := by
@@ -301,8 +314,8 @@ end Normed
 
 end IsMaximalTotallyReal
 
-/-- On a finite-dimensional space, a subspace is maximal totally real for `J` exactly when it is
-Lagrangian for some symplectic form compatible with `J`. -/
+/-- On a finite-dimensional space, a subspace is maximal totally real for {lean}`J` exactly when it
+is Lagrangian for some symplectic form compatible with {lean}`J`. -/
 theorem isMaximalTotallyReal_iff_exists_compatible_isLagrangian {V : Type*} [AddCommGroup V]
     [Module ℝ V] [FiniteDimensional ℝ V] {J : AlmostComplexStructure V} {L : Submodule ℝ V} :
     IsMaximalTotallyReal J.toLinearMap L ↔

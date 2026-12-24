@@ -7,49 +7,52 @@ module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Branch.GenusOne
 public import Mathlib.LinearAlgebra.BilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curves near a square-zero torus are unbranched torus covers
 
-Let `C` be an embedded pseudoholomorphic torus in a symplectic four-manifold, with class `A`
-satisfying `A · A = 0` and `κ · A = 0`, where `κ` is the canonical class. In Taubes's analysis of
-Seiberg–Witten solutions concentrating along `C` with multiplicity, the rescaled limit is a
-holomorphic cycle in the normal bundle of `C`, and its components that are not contained in a
-single fibre project onto `C` with positive degree. Such a component is the image of a compact
-connected Riemann surface `X`, its normalization, and its projection to `C` is a finite
-holomorphic map `f : X → C` of some degree `d`. Its class is `d A`, so its square and its pairing
-with `κ` vanish.
+Let $`C` be an embedded pseudoholomorphic torus in a symplectic four-manifold, with class $`A`
+satisfying $`A \cdot A = 0` and $`\kappa \cdot A = 0`, where $`\kappa` is the canonical class. In
+Taubes's analysis of Seiberg–Witten solutions concentrating along $`C` with multiplicity, the
+rescaled limit is a holomorphic cycle in the normal bundle of $`C`, and its components that are not
+contained in a single fibre project onto $`C` with positive degree. Such a component is the image of
+a compact connected Riemann surface $`X`, its normalization, and its projection to $`C` is a finite
+holomorphic map $`f : X \to C` of some degree $`d`. Its class is $`d A`, so its square and its
+pairing with $`\kappa` vanish.
 
 Two formulas then pin the component down. The adjunction formula for a simple curve with
-normalization of genus `g` and singularity number `δ ≥ 0` gives
-`2 g - 2 + 2 δ = (d A) · (d A) + κ · (d A) = 0`, so `g ≤ 1`. Since `C` has Euler characteristic
-zero, the Riemann–Hurwitz formula gives `R(f) = 2 g - 2 ≥ 0`
-(`TauCeti.RiemannSurface.FiniteHolomorphicMap.eulerChar_eq_neg_ramificationDegree`), so
-`g ≥ 1`. Hence `g = 1`, `δ = 0` and `R(f) = 0`: the component is an embedded torus and its
-projection is an unbranched covering map of `C`
-(`FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero`). Only the
-inequality `2 g - 2 + 2 δ ≤ 0` matters for this conclusion
-(`FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero_of_le_zero`).
+normalization of genus $`g` and singularity number $`\delta \ge 0` gives
+$`2 g - 2 + 2 \delta = (d A) \cdot (d A) + \kappa \cdot (d A) = 0`, so $`g \le 1`. Since $`C` has
+Euler characteristic zero, the Riemann–Hurwitz formula gives $`R(f) = 2 g - 2 \ge 0`
+({name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.eulerChar_eq_neg_ramificationDegree`), so
+$`g \ge 1`. Hence $`g = 1`, $`\delta = 0` and $`R(f) = 0`: the component is an embedded torus and
+its projection is an unbranched covering map of $`C`
+({forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero)}`FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero`).
+Only the inequality $`2 g - 2 + 2 \delta \le 0` matters for this conclusion
+({forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero_of_le_zero)}`FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero_of_le_zero`).
 
-The adjunction formula, the computation of the class and the Euler characteristic of the target
-are inputs here; the intersection form `B` and the canonical class `κ` are an arbitrary integral
-bilinear form and linear functional on an abelian group `H`, as in
-`TauCeti.Geometry.Symplectic.JHolomorphic.GoodCycle`.
+The adjunction formula, the computation of the class and the Euler characteristic of the target are
+inputs here; the intersection form $`B` and the canonical class $`\kappa` are an arbitrary integral
+bilinear form and linear functional on an abelian group $`H`, as in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.GoodCycle`.
 
 ## Main results
 
-* `FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero_of_le_zero`:
-  if `2 genus X - 2 + 2 δ ≤ 0` over a target of Euler characteristic zero, then `f` is a
-  covering map, `X` has genus one and `δ = 0`.
-* `FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero`:
-  a component over a square-zero torus orthogonal to `κ` satisfying the adjunction formula is an
-  embedded torus covering `C` without branching.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero_of_le_zero)}`FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero_of_le_zero`:
+  if $`2 \operatorname{genus}(X) - 2 + 2 \delta \le 0` over a target of Euler characteristic zero,
+  then $`f` is a covering map, $`X` has genus one and $`\delta = 0`.
+* {forward (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero)}`FiniteHolomorphicMap.isCoveringMap_and_genus_eq_one_and_singularity_eq_zero`:
+  a component over a square-zero torus orthogonal to $`\kappa` satisfying the adjunction formula is
+  an embedded torus covering $`C` without branching.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Section 2.6 (the adjunction formula).
 -/
 
@@ -68,9 +71,9 @@ variable {X Y : Type u} [TopologicalSpace X] [ChartedSpace ℂ X]
   [FiniteCWType X] [FiniteCWType Y]
   (f : FiniteHolomorphicMap X Y)
 
-/-- Let `f : X → Y` be a finite holomorphic map from a compact connected Riemann surface to a
-surface `Y` with `χ(Y) = 0`. If `2 genus X - 2 + 2 δ ≤ 0`, then `f` is a covering map, `X` has
-genus one and `δ = 0`. -/
+/-- Let $`f : X \to Y` be a finite holomorphic map from a compact connected Riemann surface to a
+surface {lean}`Y` with $`\chi(Y) = 0`. If $`2 \operatorname{genus}(X) - 2 + 2 \delta \le 0`, then
+{lean}`f` is a covering map, {lean}`X` has genus one and $`\delta = 0`. -/
 theorem isCoveringMap_and_genus_eq_one_and_singularity_eq_zero_of_le_zero [ConnectedSpace X]
     (hY : eulerChar Y = 0) {δ : ℕ} (hadj : 2 * (genus X : ℤ) - 2 + 2 * δ ≤ 0) :
     IsCoveringMap f ∧ genus X = 1 ∧ δ = 0 := by
@@ -79,11 +82,12 @@ theorem isCoveringMap_and_genus_eq_one_and_singularity_eq_zero_of_le_zero [Conne
   rw [f.isCoveringMap_iff_ramificationDegree_eq_zero]
   omega
 
-/-- **Curves over a square-zero torus.** Let `f : X → Y` be a finite holomorphic map from a
-compact connected Riemann surface to a surface `Y` with `χ(Y) = 0`, and let
-`A` be a class with `B A A = 0` and `κ A = 0`. If `δ` satisfies the adjunction formula
-`2 genus X - 2 + 2 δ = B c c + κ c` for a class `c = n • A`, such as `c = deg f • A`, then `f` is
-a covering map, `X` has genus one and `δ = 0`. -/
+/-- *Curves over a square-zero torus.* Let $`f : X \to Y` be a finite holomorphic map from a compact
+connected Riemann surface to a surface {lean}`Y` with $`\chi(Y) = 0`, and let {lean}`A` be a class
+with {lean}`B A A = 0` and {lean}`κ A = 0`. If {lean}`δ` satisfies the adjunction formula
+$`2 \operatorname{genus}(X) - 2 + 2 \delta = B(c, c) + \kappa(c)` for a class $`c = n \cdot A`, such
+as $`c = \deg f \cdot A`, then {lean}`f` is a covering map, {lean}`X` has genus one and
+$`\delta = 0`. -/
 theorem isCoveringMap_and_genus_eq_one_and_singularity_eq_zero {H : Type*} [AddCommGroup H]
     {B : LinearMap.BilinForm ℤ H} {κ : H →ₗ[ℤ] ℤ} {A : H} [ConnectedSpace X] (hA : B A A = 0)
     (hκA : κ A = 0) (hY : eulerChar Y = 0) {n δ : ℕ}

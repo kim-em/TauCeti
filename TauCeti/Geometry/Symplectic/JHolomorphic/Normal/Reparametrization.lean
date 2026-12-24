@@ -11,57 +11,63 @@ import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
 import TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure
 import TauCeti.Geometry.Symplectic.JHolomorphic.Naturality
 import TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal Cauchy–Riemann operator under reparametrization of the curve
 
-Let `f : M → X` be a pseudoholomorphic embedding of a manifold with almost complex structure `j`
-into `(X, J)`, let `φ : M' → M` be pseudoholomorphic for an almost complex structure `j'` on `M'`,
-and suppose that `g = f ∘ φ` is again an embedding, for instance when `φ` is a biholomorphism, or
-the restriction of a holomorphic covering map to a sheet. Since `dg = df ∘ dφ`, every tangent
-vector of `g` is a tangent vector of `f`, so the identity of `X` descends to the normal maps
-`N_y : T_{g y} X ⧸ range (dg_y) → T_{f (φ y)} X ⧸ range (df_{φ y})`
-(`TauCeti.SmoothEmbedding.normalMap`, for the square `id ∘ g = f ∘ φ`). This file shows that they
-intertwine the normal Cauchy–Riemann operators of `g` and of `f`
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`): if a normal section `ν'` of `g` and a
-normal section `ν` of `f` correspond, `N_y (ν' y) = ν (φ y)` near `x`, then
+Let $`f : M \to X` be a pseudoholomorphic embedding of a manifold with almost complex structure $`j`
+into $`(X, J)`, let $`\varphi : M' \to M` be pseudoholomorphic for an almost complex structure $`j'`
+on $`M'`, and suppose that $`g = f \circ \varphi` is again an embedding, for instance when
+$`\varphi` is a biholomorphism, or the restriction of a holomorphic covering map to a sheet. Since
+$`dg = df \circ d\varphi`, every tangent vector of $`g` is a tangent vector of $`f`, so the identity
+of $`X` descends to the normal maps
+$`N_y : T_{g(y)} X / \operatorname{range}(dg_y) \to T_{f(\varphi(y))} X / \operatorname{range}(df_{\varphi(y)})`
+({name}`TauCeti.SmoothEmbedding.normalMap`, for the square $`id \circ g = f \circ \varphi`). This
+file shows that they intertwine the normal Cauchy–Riemann operators of $`g` and of $`f`
+({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`): if a normal section $`\nu'` of $`g`
+and a normal section $`\nu` of $`f` correspond, $`N_y(\nu'(y)) = \nu(\varphi(y))` near $`x`, then
 
-`N_x (D_N^g ν' x w) = D_N^f ν (φ x) (dφ_x w)`.
+$`N_x(D_N^g \nu'(x, w)) = D_N^f \nu(\varphi(x), d\varphi_x w)`.
 
 So the normal operator of a reparametrized curve is the normal operator of the curve, pulled back
 along the reparametrization.
 
-* `N_x` intertwines the normal complex structures `J_N [w] = [J w]` of `g` and of `f`
-  (`TauCeti.SmoothEmbedding.normalMap_normalComplexStructureAt`).
-* `N_y` is injective, the two source manifolds having the same model space
-  (`TauCeti.SmoothEmbedding.normalMap_injective_of_comp`).
+* $`N_x` intertwines the normal complex structures $`J_N [w] = [J w]` of $`g` and of $`f`
+  ({name}`TauCeti.SmoothEmbedding.normalMap_normalComplexStructureAt`).
+* $`N_y` is injective, the two source manifolds having the same model space
+  ({name}`TauCeti.SmoothEmbedding.normalMap_injective_of_comp`).
 * The chart linearizations correspond
-  (`TauCeti.SmoothEmbedding.normalMap_normalClass_normalChartLinearization_of_comp_right`). In the
-  charts at `x`, `φ x` and `g x = f (φ x)`, the coordinate expression of `g` is `u ∘ ψ`, where `u`
-  and `ψ` are those of `f` and `φ`. The chart lift `ξ` of `ν` composed with `ψ` lifts `ν'` near the
-  chart centre, so the normal class of the linearization of `g` may be computed in its direction
-  (`TauCeti.SmoothEmbedding.normalClass_cauchyRiemannLinearization_eq_of_lift`). Since `dψ`
-  intertwines the source structures at the chart centre, the linearization of `u ∘ ψ` on `ξ ∘ ψ` is
-  the linearization of `u` on `ξ` composed with `dψ`
-  (`TauCeti.cauchyRiemannLinearization_comp_right`; its normal form for parametrized curves in
-  coordinates is `TauCeti.normalCauchyRiemannLinearization_comp_right`).
+  ({forward}`TauCeti.SmoothEmbedding.normalMap_normalClass_normalChartLinearization_of_comp_right`).
+  In the charts at $`x`, $`\varphi x` and $`g(x) = f(\varphi(x))`, the coordinate expression of $`g`
+  is $`u \circ \psi`, where $`u` and $`\psi` are those of $`f` and $`\varphi`. The chart lift $`\xi`
+  of $`\nu` composed with $`\psi` lifts $`\nu'` near the chart centre, so the normal class of the
+  linearization of $`g` may be computed in its direction
+  ({name}`TauCeti.SmoothEmbedding.normalClass_cauchyRiemannLinearization_eq_of_lift`). Since
+  $`d\psi` intertwines the source structures at the chart centre, the linearization of
+  $`u \circ \psi` on $`\xi \circ \psi` is the linearization of $`u` on $`\xi` composed with $`d\psi`
+  ({name}`TauCeti.cauchyRiemannLinearization_comp_right`; its normal form for parametrized curves in
+  coordinates is
+  {name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Naturality")}`TauCeti.normalCauchyRiemannLinearization_comp_right`).
 * Together these give the statement on the complex normal bundles
-  (`TauCeti.SmoothEmbedding.normalMap_fiberEquiv_normalCauchyRiemannOperator_of_comp_right`).
+  ({forward}`TauCeti.SmoothEmbedding.normalMap_fiberEquiv_normalCauchyRiemannOperator_of_comp_right`).
 
-No integrability of `j`, `j'` or `J` is assumed.
+No integrability of $`j`, $`j'` or $`J` is assumed.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.normalMap_normalClass_normalChartLinearization_of_comp_right`:
+* {forward}`TauCeti.SmoothEmbedding.normalMap_normalClass_normalChartLinearization_of_comp_right`:
   naturality of the chart linearizations under reparametrization.
-* `TauCeti.SmoothEmbedding.normalMap_fiberEquiv_normalCauchyRiemannOperator_of_comp_right`:
+* {forward}`TauCeti.SmoothEmbedding.normalMap_fiberEquiv_normalCauchyRiemannOperator_of_comp_right`:
   naturality of the normal Cauchy–Riemann operator under reparametrization.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 (the linearized operator, its normal part and reparametrizations).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893 (the normal operator of an embedded curve).
 * The proof follows the structure of the target-side naturality argument of
   https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls/16059 (lift the section through
@@ -97,9 +103,10 @@ variable [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
 omit [IsManifold I ∞ M] [IsManifold I₀ ∞ M'] [I.Boundaryless] [I₀.Boundaryless] [I'.Boundaryless]
   [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)] in
-/-- Near the chart centre, the chart lift of a normal section `ν` of `f` at `φ x`, composed with
-the coordinate expression of `φ`, is a vector field along the coordinate expression of `g` that
-lifts any normal section `ν'` of `g` corresponding to `ν` under the normal maps. -/
+/-- Near the chart centre, the chart lift of a normal section {lean}`ν` of {lean}`f` at {lean}`φ x`,
+composed with the coordinate expression of {lean}`φ`, is a vector field along the coordinate
+expression of {lean}`g` that lifts any normal section {lean}`ν'` of {lean}`g` corresponding to
+{lean}`ν` under the normal maps. -/
 private theorem eventually_normalClass_trivializationAt_symm_normalChartLift_comp (hn : n ≠ 0)
     (hn' : n' ≠ 0) (h : f ∘ φ = g) {x : M'} (hφc : ContinuousAt φ x)
     (ν : Π x, f.isImmersion.NormalSpace x hn) {ν' : Π x, g.isImmersion.NormalSpace x hn'}
@@ -137,9 +144,9 @@ private theorem eventually_normalClass_trivializationAt_symm_normalChartLift_com
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ P] [I'.Boundaryless]
   [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)] in
 /-- At the chart centre, the Cauchy–Riemann linearization of the coordinate expression of
-`g = f ∘ φ`, in the direction of the chart lift of a normal section `ν` of `f` at `φ x` composed
-with the coordinate expression of `φ`, is the chart linearization of `f` at `φ x` composed with
-`dφ_x`. -/
+$`g = f \circ \varphi`, in the direction of the chart lift of a normal section {lean}`ν` of
+{lean}`f` at {lean}`φ x` composed with the coordinate expression of {lean}`φ`, is the chart
+linearization of {lean}`f` at {lean}`φ x` composed with $`d\varphi_x`. -/
 private theorem cauchyRiemannLinearization_normalChartLift_comp (hn : n ≠ 0) (h : f ∘ φ = g)
     (h2 : 2 ≤ n) {x : M'} (hφ : IsPseudoholomorphicAt j' j φ x)
     {ν : Π x, f.isImmersion.NormalSpace x hn}
@@ -185,12 +192,13 @@ private theorem cauchyRiemannLinearization_normalChartLift_comp (hn : n ≠ 0) (
   -- The two sides differ only in the model spaces read as tangent spaces.
   rfl
 
-/-- **Naturality of the chart linearizations under reparametrization.** Let `f` be a `C²`
-embedding pseudoholomorphic near `φ x`, `φ` pseudoholomorphic near `x`, and `g = f ∘ φ` a `C²`
-embedding. If normal sections `ν` of `f` and `ν'` of `g`, differentiable at `φ x` and at `x`,
-correspond near `x` under the normal maps `N` from `g` to `f`, then `N` sends the normal class of
-the chart linearization of `g` at `x` in the direction `w` to the normal class of the chart
-linearization of `f` at `φ x` in the direction `dφ_x w`. -/
+/-- *Naturality of the chart linearizations under reparametrization.* Let {lean}`f` be a $`C^2`
+embedding pseudoholomorphic near {lean}`φ x`, {lean}`φ` pseudoholomorphic near {lean}`x`, and
+$`g = f \circ \varphi` a $`C^2` embedding. If normal sections {lean}`ν` of {lean}`f` and {lean}`ν'`
+of {lean}`g`, differentiable at {lean}`φ x` and at {lean}`x`, correspond near {lean}`x` under the
+normal maps $`N` from {lean}`g` to {lean}`f`, then $`N` sends the normal class of the chart
+linearization of {lean}`g` at {lean}`x` in the direction {lean}`w` to the normal class of the chart
+linearization of {lean}`f` at {lean}`φ x` in the direction $`d\varphi_x w`. -/
 theorem normalMap_normalClass_normalChartLinearization_of_comp_right (hn : n ≠ 0)
     (hn' : n' ≠ 0) (h : f ∘ φ = g) (h2 : 2 ≤ n) (h2' : 2 ≤ n')
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E) {x : M'}
@@ -233,14 +241,16 @@ theorem normalMap_normalClass_normalChartLinearization_of_comp_right (hn : n ≠
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ P = 2 * finrank ℂ G)]
 
-/-- **Naturality of the normal Cauchy–Riemann operator under reparametrization.** Let `f` be a
-`C²` embedding with `J`-invariant tangent spaces, pseudoholomorphic near `φ x`, let `φ` be
-pseudoholomorphic near `x`, and let `g = f ∘ φ` be a `C²` embedding with `J`-invariant tangent
-spaces. Let `ν` and `ν'` be sections of the complex normal bundles of `f` and of `g`,
-differentiable at `φ x` and at `x`, which correspond near `x` under the normal maps `N` from `g`
-to `f`. Then `N` sends the normal Cauchy–Riemann operator of `g` at `x` on `ν'`, in the direction
-`w`, to the normal Cauchy–Riemann operator of `f` at `φ x` on `ν`, in the direction `dφ_x w`. The
-complex normal fibres are read as the real normal spaces through `fiberEquiv`. -/
+/-- *Naturality of the normal Cauchy–Riemann operator under reparametrization.* Let {lean}`f` be a
+$`C^2` embedding with {lean}`J`-invariant tangent spaces, pseudoholomorphic near {lean}`φ x`, let
+{lean}`φ` be pseudoholomorphic near {lean}`x`, and let $`g = f \circ \varphi` be a $`C^2` embedding
+with {lean}`J`-invariant tangent spaces. Let {lean}`ν` and {lean}`ν'` be sections of the complex
+normal bundles of {lean}`f` and of {lean}`g`, differentiable at {lean}`φ x` and at {lean}`x`, which
+correspond near {lean}`x` under the normal maps $`N` from {lean}`g` to {lean}`f`. Then $`N` sends
+the normal Cauchy–Riemann operator of {lean}`g` at {lean}`x` on {lean}`ν'`, in the direction
+{lean}`w`, to the normal Cauchy–Riemann operator of {lean}`f` at {lean}`φ x` on {lean}`ν`, in the
+direction $`d\varphi_x w`. The complex normal fibres are read as the real normal spaces through
+{name (full := TauCeti.Bundle.ContinuousComplexStructure.fiberEquiv)}`fiberEquiv`. -/
 theorem normalMap_fiberEquiv_normalCauchyRiemannOperator_of_comp_right (hn : n ≠ 0)
     (hn' : n' ≠ 0) (h : f ∘ φ = g) (h2 : 2 ≤ n) (h2' : 2 ≤ n')
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E) {x : M'}

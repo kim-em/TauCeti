@@ -15,114 +15,129 @@ import TauCeti.Geometry.Manifold.ContMDiff.LineMap
 import TauCeti.Geometry.Manifold.Algebra.Quotient.Tangent
 import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Quotient
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal operator of a torus on the trivial line and its Fredholm realization
 
-Let `C = ℂ ⧸ Λ` be a torus, for a discrete subgroup `Λ` of `ℂ`, with its complex structure as a
-quotient manifold. In Taubes's count of pseudoholomorphic curves, an embedded square-zero torus is
-labelled by its normal Cauchy–Riemann operator twisted by each of its four real flat sign lines
-(`TauCeti.signTwisted`, `TauCeti.cauchyRiemannKernel`). In the phase frame of a sign character
-each twisted operator becomes an operator `∂bar + ν + μ conj` on `Λ`-periodic maps
-(`TauCeti.phaseKernelEquiv`), that is on sections of the trivial line over `C`. This file builds
-that operator on `C` and its Fredholm realization.
+Let $`C = \mathbb{C} / \Lambda` be a torus, for a discrete subgroup $`\Lambda` of $`\mathbb{C}`,
+with its complex structure as a quotient manifold. In Taubes's count of pseudoholomorphic curves, an
+embedded square-zero torus is labelled by its normal Cauchy–Riemann operator twisted by each of its
+four real flat sign lines ({name}`TauCeti.signTwisted`, {name}`TauCeti.cauchyRiemannKernel`). In the
+phase frame of a sign character each twisted operator becomes an operator
+$`\bar\partial + \nu + \mu \operatorname{conj}` on $`\Lambda`-periodic maps
+({name}`TauCeti.phaseKernelEquiv`), that is on sections of the trivial line over $`C`. This file
+builds that operator on $`C` and its Fredholm realization.
 
-**The operator.** For coefficients `ν μ : C → ℂ`,
-`TauCeti.torusCauchyRiemannOperator Λ ν μ` sends a function `σ : C → ℂ`, a section of the trivial
-line `C × ℂ`, to the `(0,1)`-form
+*The operator.* For coefficients $`\nu \mu : C \to \mathbb{C}`,
+{forward_lean (ns := TauCeti)}`torusCauchyRiemannOperator Λ ν μ` sends a function
+$`\sigma : C \to \mathbb{C}`, a section of the trivial line $`C \times \mathbb{C}`, to the
+$`(0,1)`-form
 
-`D σ = ∂bar σ + (ν σ + μ conj σ) dzbar`,
+$`D \sigma = \bar\partial \sigma + (\nu \sigma + \mu \operatorname{conj}(\sigma)) \, d\bar z`,
 
-where `∂bar` is `TauCeti.SmoothAlmostComplexStructure.dbarFunction` for the complex structure of
-`C`, and `dzbar = TauCeti.torusConjForm Λ x : v ↦ conj v` on every tangent space `ℂ`. It is a real
+where $`\bar\partial` is {name}`TauCeti.SmoothAlmostComplexStructure.dbarFunction` for the complex
+structure of $`C`, and $`d\bar z` $`=` {forward_lean (ns := TauCeti)}`torusConjForm Λ x`
+$`: v \mapsto \operatorname{conj}(v)` on every tangent space $`\mathbb{C}`. It is a real
 Cauchy–Riemann operator in the sense of McDuff–Salamon, Definition C.1.5
-(`TauCeti.isRealCauchyRiemannOperator_torusCauchyRiemannOperator`), and for smooth coefficients it
-is smooth (`TauCeti.contMDiffCovariantDerivativeOn_torusCauchyRiemannOperator`): the tangent bundle
-of `C` is trivial, with `dzbar` a smooth one-form (`AddSubgroup.contMDiffAt_oneForm_quotient_iff`).
+({forward}`TauCeti.isRealCauchyRiemannOperator_torusCauchyRiemannOperator`), and for smooth
+coefficients it is smooth
+({forward}`TauCeti.contMDiffCovariantDerivativeOn_torusCauchyRiemannOperator`): the tangent bundle
+of $`C` is trivial, with $`d\bar z` a smooth one-form
+({name}`AddSubgroup.contMDiffAt_oneForm_quotient_iff`).
 
-**On the plane.** At the class of `z ∈ ℂ`, `D σ` is `(∂bar v + ν v + μ conj v)(z) dzbar` for the
-lift `v = σ ∘ (↑)` (`TauCeti.torusCauchyRiemannOperator_quotientMk_apply`), so `σ` is a
-differentiable solution of `D σ = 0` exactly when `v` lies in the kernel
-`TauCeti.cauchyRiemannKernel` for the lifted coefficients
-(`TauCeti.comp_quotientMk_mem_cauchyRiemannKernel_iff`); lifts are `Λ`-periodic
-(`TauCeti.comp_quotientMk_mem_signTwisted_zero`). For constant coefficients `α`, `β`, the
-operator sends a constant `c` to the constant form `(α c + β conj c) dzbar`
-(`TauCeti.torusCauchyRiemannOperator_const`).
+*On the plane.* At the class of $`z \in \mathbb{C}`, $`D \sigma` is
+$`(\bar\partial v + \nu v + \mu \operatorname{conj}(v))(z) \, d\bar z` for the lift
+$`v = \sigma \circ (\uparrow)` ({forward}`TauCeti.torusCauchyRiemannOperator_quotientMk_apply`), so
+$`\sigma` is a differentiable solution of $`D \sigma = 0` exactly when $`v` lies in the kernel
+{name}`TauCeti.cauchyRiemannKernel` for the lifted coefficients
+({forward}`TauCeti.comp_quotientMk_mem_cauchyRiemannKernel_iff`); lifts are $`\Lambda`-periodic
+({name}`TauCeti.comp_quotientMk_mem_signTwisted_zero`). For constant coefficients $`\alpha`,
+$`\beta`, the operator sends a constant $`c` to the constant form
+$`(\alpha c + \beta \operatorname{conj}(c)) \, d\bar z`
+({forward}`TauCeti.torusCauchyRiemannOperator_const`).
 
-**The realization.** Given a finite bundle atlas of the trivial line, which exists when `C` is
-compact (`TauCeti.FiniteBundleAtlas.nonempty`), for instance when `Λ` is a full lattice
-(`QuotientAddGroup.instCompactSpaceOfIsZLattice`), and smooth coefficients,
-`TauCeti.torusCauchyRiemannSobolevL` is the realization
-`W^{1,p}(C, ℂ) → Lᵖ(C, Λ^{0,1})` of `D`. For `1 < p < ∞`:
+*The realization.* Given a finite bundle atlas of the trivial line, which exists when $`C` is
+compact ({name}`TauCeti.FiniteBundleAtlas.nonempty`), for instance when $`\Lambda` is a full lattice
+({name}`QuotientAddGroup.instCompactSpaceOfIsZLattice`), and smooth coefficients,
+{forward}`TauCeti.torusCauchyRiemannSobolevL` is the realization
+$`W^{1,p}(C, \mathbb{C}) \to L^p(C, \Lambda^{0,1})` of $`D`. For $`1 < p < \infty`:
 
-* with zero coefficients it is the realization of `∂bar` on functions
-  (`TauCeti.torusCauchyRiemannSobolevL_zero_eq_sobolevL_dbarFunction`);
-* it is Fredholm (`TauCeti.isFredholm_torusCauchyRiemannSobolevL`), and its index does not depend
-  on the coefficients (`TauCeti.index_torusCauchyRiemannSobolevL_eq`);
-* it is affine in the coefficients: for real `t` the realization with coefficients
-  `ν + t (ν' - ν)` and `μ + t (μ' - μ)` is the point at `t` of the segment between the
-  realizations with coefficients `ν, μ` and `ν', μ'`
-  (`TauCeti.torusCauchyRiemannSobolevL_add_smul_sub`), and in particular the realization with
-  coefficient `t μ` is the point at `t` of the segment from the realization with `μ = 0` to that
-  with `μ` (`TauCeti.torusCauchyRiemannSobolevL_ofReal_mul`);
-* for `p ≤ p'` it commutes with lowering the exponent
-  (`TauCeti.IsRealCauchyRiemannOperator.sobolevL_ofExponentLEL`), and a `W^{1,p}` section with
-  image in `L^{p'}` is a `W^{1,p'}` section
-  (`TauCeti.IsRealCauchyRiemannOperator.exists_ofExponentLEL_eq_of_sobolevL_eq`);
-* its kernel embeds into the `Λ`-periodic solutions of `∂bar v + ν v + μ conj v = 0` on `ℂ` by
-  lifting (`TauCeti.kerTorusCauchyRiemannSobolevLLift`,
-  `TauCeti.kerTorusCauchyRiemannSobolevLLift_injective`), with image exactly the `C¹` periodic
-  solutions (`TauCeti.mem_range_kerTorusCauchyRiemannSobolevLLift_iff`), so that lifting
-  identifies it with the `C¹` periodic solutions (`TauCeti.kerTorusCauchyRiemannSobolevLEquiv`)
-  and, in the phase frame of a sign character `χ`, with the `C¹` solutions twisted by `χ`
-  (`TauCeti.kerTorusCauchyRiemannSobolevLEquivSignTwisted`); on a cover `ℂ ⧸ Λ'`, with `Λ'` the
-  image of a subgroup `H` of `Λ`, the kernel of the operator twisted by a sign character of `H` is
-  likewise the space of `C¹` solutions twisted along `H`
-  (`TauCeti.kerTorusCauchyRiemannSobolevLEquivSignTwistedDomRestrict`);
-* its kernel is finite-dimensional for every `p > 1`, being that of the Fredholm realization at
-  `p = 2` (`TauCeti.finiteDimensional_ker_torusCauchyRiemannSobolevL`);
+* with zero coefficients it is the realization of $`\bar\partial` on functions
+  ({forward}`TauCeti.torusCauchyRiemannSobolevL_zero_eq_sobolevL_dbarFunction`);
+* it is Fredholm ({forward}`TauCeti.isFredholm_torusCauchyRiemannSobolevL`), and its index does not
+  depend on the coefficients ({forward}`TauCeti.index_torusCauchyRiemannSobolevL_eq`);
+* it is affine in the coefficients: for real $`t` the realization with coefficients
+  $`\nu + t (\nu' - \nu)` and $`\mu + t (\mu' - \mu)` is the point at $`t` of the segment between
+  the realizations with coefficients $`\nu, \mu` and $`\nu', \mu'`
+  ({forward}`TauCeti.torusCauchyRiemannSobolevL_add_smul_sub`), and in particular the realization
+  with coefficient $`t \mu` is the point at $`t` of the segment from the realization with $`\mu = 0`
+  to that with $`\mu` ({forward}`TauCeti.torusCauchyRiemannSobolevL_ofReal_mul`);
+* for $`p \le p'` it commutes with lowering the exponent
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_ofExponentLEL`), and a $`W^{1,p}` section
+  with image in $`L^{p'}` is a $`W^{1,p'}` section
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.exists_ofExponentLEL_eq_of_sobolevL_eq`);
+* its kernel embeds into the $`\Lambda`-periodic solutions of
+  $`\bar\partial v + \nu v + \mu \operatorname{conj}(v) = 0` on $`\mathbb{C}` by lifting
+  ({forward}`TauCeti.kerTorusCauchyRiemannSobolevLLift`,
+  {forward}`TauCeti.kerTorusCauchyRiemannSobolevLLift_injective`), with image exactly the $`C^1`
+  periodic solutions ({forward}`TauCeti.mem_range_kerTorusCauchyRiemannSobolevLLift_iff`), so that
+  lifting identifies it with the $`C^1` periodic solutions
+  ({forward}`TauCeti.kerTorusCauchyRiemannSobolevLEquiv`) and, in the phase frame of a sign
+  character $`\chi`, with the $`C^1` solutions twisted by $`\chi`
+  ({forward}`TauCeti.kerTorusCauchyRiemannSobolevLEquivSignTwisted`); on a cover
+  $`\mathbb{C} / \Lambda'`, with $`\Lambda'` the image of a subgroup $`H` of $`\Lambda`, the kernel
+  of the operator twisted by a sign character of $`H` is likewise the space of $`C^1` solutions
+  twisted along $`H` ({forward}`TauCeti.kerTorusCauchyRiemannSobolevLEquivSignTwistedDomRestrict`);
+* its kernel is finite-dimensional for every $`p > 1`, being that of the Fredholm realization at
+  $`p = 2` ({forward}`TauCeti.finiteDimensional_ker_torusCauchyRiemannSobolevL`);
 * hence it is injective when there is no nonzero periodic solution
-  (`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot`), and, in the phase frame of a sign character
-  `χ`, when the normal operator has no nonzero solution twisted by `χ`
-  (`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_of_signTwisted`).
+  ({forward}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot`), and, in the phase frame of a sign
+  character $`\chi`, when the normal operator has no nonzero solution twisted by $`\chi`
+  ({forward}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_of_signTwisted`).
 
-The index itself is `0`, by the Riemann–Roch theorem for the trivial line over a torus, for every
-full lattice (`TauCeti.index_torusCauchyRiemannSobolevL_eq_zero` in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Index`); the determinant lines of these
-realizations are not computed here. For the square torus, modelled
-as the product of two circles, the kernel and cokernel of `∂bar` on smooth sections are computed by
-Fourier series in `TauCeti.UnitAddTorus.finrank_ker_sub_finrank_cokernel_cauchyRiemannOperatorₗ`.
+The index itself is $`0`, by the Riemann–Roch theorem for the trivial line over a torus, for every
+full lattice
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Index")}`TauCeti.index_torusCauchyRiemannSobolevL_eq_zero`
+in {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Index`); the determinant
+lines of these realizations are not computed here. For the square torus, modelled as the product of
+two circles, the kernel and cokernel of $`\bar\partial` on smooth sections are computed by Fourier
+series in
+{name (scope := "TauCeti.Analysis.Fourier.Torus.CauchyRiemannOperator")}`TauCeti.UnitAddTorus.finrank_ker_sub_finrank_cokernel_cauchyRiemannOperatorₗ`.
 
 ## Main definitions
 
-* `TauCeti.torusCauchyRiemannOperator`: the operator `∂bar + ν + μ conj` on functions on `ℂ ⧸ Λ`.
-* `TauCeti.torusCauchyRiemannSobolevL`: its realization `W^{1,p} → Lᵖ`.
-* `TauCeti.kerTorusCauchyRiemannSobolevLLift`: the kernel of the realization, lifted to periodic
-  solutions on `ℂ`.
-* `TauCeti.kerTorusCauchyRiemannSobolevLEquiv`,
-  `TauCeti.kerTorusCauchyRiemannSobolevLEquivSignTwisted`: the kernel of a realization as a space
-  of `C¹` periodic, respectively twisted, solutions on the plane.
-* `TauCeti.kerTorusCauchyRiemannSobolevLEquivSignTwistedDomRestrict`: the kernel of a twisted
-  operator on a cover as twisted `C¹` solutions on the plane.
+* {forward}`TauCeti.torusCauchyRiemannOperator`: the operator
+  $`\bar\partial + \nu + \mu \operatorname{conj}` on functions on $`\mathbb{C} / \Lambda`.
+* {forward}`TauCeti.torusCauchyRiemannSobolevL`: its realization $`W^{1,p} \to L^p`.
+* {forward}`TauCeti.kerTorusCauchyRiemannSobolevLLift`: the kernel of the realization, lifted to
+  periodic solutions on $`\mathbb{C}`.
+* {forward}`TauCeti.kerTorusCauchyRiemannSobolevLEquiv`,
+  {forward}`TauCeti.kerTorusCauchyRiemannSobolevLEquivSignTwisted`: the kernel of a realization as a
+  space of $`C^1` periodic, respectively twisted, solutions on the plane.
+* {forward}`TauCeti.kerTorusCauchyRiemannSobolevLEquivSignTwistedDomRestrict`: the kernel of a
+  twisted operator on a cover as twisted $`C^1` solutions on the plane.
 
 ## Main results
 
-* `TauCeti.isRealCauchyRiemannOperator_torusCauchyRiemannOperator`,
-  `TauCeti.contMDiffCovariantDerivativeOn_torusCauchyRiemannOperator`: it is a smooth real
+* {forward}`TauCeti.isRealCauchyRiemannOperator_torusCauchyRiemannOperator`,
+  {forward}`TauCeti.contMDiffCovariantDerivativeOn_torusCauchyRiemannOperator`: it is a smooth real
   Cauchy–Riemann operator.
-* `TauCeti.isFredholm_torusCauchyRiemannSobolevL`: the realization is Fredholm.
-* `TauCeti.finiteDimensional_ker_torusCauchyRiemannSobolevL`: its kernel is finite-dimensional
-  for every `p > 1`.
-* `TauCeti.mem_range_kerTorusCauchyRiemannSobolevLLift_iff`: its kernel is the space of `C¹`
-  periodic solutions.
-* `TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_of_signTwisted`: nondegeneracy of a twisted
-  normal operator makes the realization of its periodic operator injective.
+* {forward}`TauCeti.isFredholm_torusCauchyRiemannSobolevL`: the realization is Fredholm.
+* {forward}`TauCeti.finiteDimensional_ker_torusCauchyRiemannSobolevL`: its kernel is
+  finite-dimensional for every $`p > 1`.
+* {forward}`TauCeti.mem_range_kerTorusCauchyRiemannSobolevLLift_iff`: its kernel is the space of
+  $`C^1` periodic solutions.
+* {forward}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_of_signTwisted`: nondegeneracy of a
+  twisted normal operator makes the realization of its periodic operator injective.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1 (real Cauchy–Riemann operators) and Theorem C.1.10.
 -/
 
@@ -140,7 +155,8 @@ variable {Λ : AddSubgroup ℂ} [DiscreteTopology Λ]
 open SmoothAlmostComplexStructure ComplexConjugate
 
 variable (Λ) in
-/-- The one-form `dzbar : v ↦ conj v` on the tangent space `ℂ` of `ℂ ⧸ Λ` at `x`. -/
+/-- The one-form $`d\bar z : v \mapsto \operatorname{conj}(v)` on the tangent space $`\mathbb{C}` of
+$`\mathbb{C} / \Lambda` at {lean}`x`. -/
 def torusConjForm (x : ℂ ⧸ Λ) : TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] ℂ :=
   (Complex.conjCLE : ℂ →L[ℝ] ℂ)
 
@@ -149,14 +165,16 @@ theorem torusConjForm_apply (x : ℂ ⧸ Λ) (v : ℂ) : torusConjForm Λ x v = 
   (rfl)
 
 variable (Λ) in
-/-- The **normal Cauchy–Riemann operator of a torus on the trivial line**: for coefficients
-`ν μ : ℂ ⧸ Λ → ℂ`, the operator
+/-- The *normal Cauchy–Riemann operator of a torus on the trivial line*: for coefficients
+$`\nu \mu : \mathbb{C} / \Lambda \to \mathbb{C}`, the operator
 
-`D σ = ∂bar σ + (ν σ + μ conj σ) dzbar`
+$`D \sigma = \bar\partial \sigma + (\nu \sigma + \mu \operatorname{conj}(\sigma)) \, d\bar z`
 
-on functions `σ : ℂ ⧸ Λ → ℂ`, the sections of the trivial line `(ℂ ⧸ Λ) × ℂ`. Here `∂bar` is
-`TauCeti.SmoothAlmostComplexStructure.dbarFunction` for the complex structure of `ℂ ⧸ Λ`, and
-`dzbar` is the one-form `v ↦ conj v` on every tangent space `ℂ`. -/
+on functions $`\sigma : \mathbb{C} / \Lambda \to \mathbb{C}`, the sections of the trivial line
+$`(\mathbb{C} / \Lambda) \times \mathbb{C}`. Here $`\bar\partial` is
+{name}`TauCeti.SmoothAlmostComplexStructure.dbarFunction` for the complex structure of
+$`\mathbb{C} / \Lambda`, and $`d\bar z` is the one-form $`v \mapsto \operatorname{conj}(v)` on every
+tangent space $`\mathbb{C}`. -/
 def torusCauchyRiemannOperator (ν μ : ℂ ⧸ Λ → ℂ) (σ : ℂ ⧸ Λ → ℂ) (x : ℂ ⧸ Λ) :
     TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] ℂ :=
   (ofComplexManifold ℂ (ℂ ⧸ Λ)).dbarFunction σ x +
@@ -170,15 +188,17 @@ theorem torusCauchyRiemannOperator_apply (σ : ℂ ⧸ Λ → ℂ) (x : ℂ ⧸ 
         (ν x * σ x + μ x * conj (σ x)) * conj v :=
   (rfl)
 
-/-- On a constant function `c`, the operator `∂bar + ν + μ conj` is its zeroth-order term
-`(ν c + μ conj c) dzbar`; on the tangent vector `1` it is `ν c + μ conj c`. -/
+/-- On a constant function {lean}`c`, the operator $`\bar\partial + \nu + \mu \operatorname{conj}`
+is its zeroth-order term $`(\nu c + \mu \operatorname{conj}(c)) \, d\bar z`; on the tangent vector
+$`1` it is $`\nu c + \mu \operatorname{conj}(c)`. -/
 theorem torusCauchyRiemannOperator_const_apply_one (c : ℂ) (x : ℂ ⧸ Λ) :
     torusCauchyRiemannOperator Λ ν μ (fun _ ↦ c) x (1 : ℂ) = ν x * c + μ x * conj c := by
   rw [torusCauchyRiemannOperator_apply, dbarFunction_const_apply _ c x (1 : ℂ), zero_add, map_one,
     mul_one]
 
 variable (Λ ν μ) in
-/-- The zeroth-order term `ξ ↦ (ν ξ + μ conj ξ) dzbar` of `torusCauchyRiemannOperator`. -/
+/-- The zeroth-order term $`\xi \mapsto (\nu \xi + \mu \operatorname{conj}(\xi)) \, d\bar z` of
+{name}`torusCauchyRiemannOperator`. -/
 private def zeroOrder (x : ℂ ⧸ Λ) : ℂ →L[ℝ] ℂ →L[ℝ] ℂ :=
   ((ContinuousLinearMap.lsmul ℝ ℂ).flip (Complex.conjCLE : ℂ →L[ℝ] ℂ)).comp
     (ν x • ContinuousLinearMap.id ℝ ℂ + μ x • (Complex.conjCLE : ℂ →L[ℝ] ℂ))
@@ -190,7 +210,8 @@ private theorem zeroOrder_apply (x : ℂ ⧸ Λ) (ξ v : ℂ) :
   ring
 
 omit [DiscreteTopology Λ] in
-/-- `zeroOrder Λ ν μ x ξ` is `(ν x ξ + μ x conj ξ) • dzbar`, with `dzbar = conj`. -/
+/-- {lean}`zeroOrder Λ ν μ x ξ` is $`(\nu(x) \xi + \mu(x) \operatorname{conj}(\xi)) \cdot d\bar z`,
+with $`d\bar z = \operatorname{conj}`. -/
 private theorem zeroOrder_eq_smul (x : ℂ ⧸ Λ) (ξ : ℂ) :
     zeroOrder Λ ν μ x ξ = (ν x * ξ + μ x * conj ξ) • (Complex.conjCLE : ℂ →L[ℝ] ℂ) := by
   ext v
@@ -198,9 +219,10 @@ private theorem zeroOrder_eq_smul (x : ℂ ⧸ Λ) (ξ : ℂ) :
     smul_eq_mul]
 
 variable (ν μ) in
-/-- `torusCauchyRiemannOperator` is a **real Cauchy–Riemann operator** on the trivial line over
-`ℂ ⧸ Λ`: `∂bar` is one, and `(ν σ + μ conj σ) dzbar` is a real-linear zeroth-order term with values
-in `(0,1)`-forms. -/
+/-- {name}`torusCauchyRiemannOperator` is a *real Cauchy–Riemann operator* on the trivial line over
+$`\mathbb{C} / \Lambda`: $`\bar\partial` is one, and
+$`(\nu \sigma + \mu \operatorname{conj}(\sigma)) \, d\bar z` is a real-linear zeroth-order term with
+values in $`(0,1)`-forms. -/
 theorem isRealCauchyRiemannOperator_torusCauchyRiemannOperator :
     IsRealCauchyRiemannOperator ℂ (ofComplexManifold ℂ (ℂ ⧸ Λ)) (V := Trivial (ℂ ⧸ Λ) ℂ)
       (torusCauchyRiemannOperator Λ ν μ) := by
@@ -223,8 +245,9 @@ theorem isRealCauchyRiemannOperator_torusCauchyRiemannOperator :
     simp only [map_mul, Complex.conj_I]
     ring
 
-/-- For `C^n` coefficients, `n ≤ ∞`, `torusCauchyRiemannOperator` is **`C^n`**: it sends
-`C^(n + 1)` functions to `C^n` sections of `Hom(T(ℂ ⧸ Λ), ℂ)`. -/
+/-- For $`C^n` coefficients, $`n \le \infty`, {name}`torusCauchyRiemannOperator` is *$`C^n`*: it
+sends $`C^{n + 1}` functions to $`C^n` sections of
+$`\operatorname{Hom}(T(\mathbb{C} / \Lambda), \mathbb{C})`. -/
 theorem contMDiffCovariantDerivativeOn_torusCauchyRiemannOperator {n : ℕ∞ω} (hn : n ≤ (∞ : ℕ∞ω))
     (hν : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) n ν) (hμ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) n μ) :
     ContMDiffCovariantDerivativeOn ℂ n (V := Trivial (ℂ ⧸ Λ) ℂ)
@@ -247,9 +270,10 @@ theorem contMDiffCovariantDerivativeOn_torusCauchyRiemannOperator {n : ℕ∞ω}
           (Complex.conjCLE : ℂ →L[ℝ] ℂ)).contDiff.comp_contMDiff hf) x)
     exact hd.add_section hz
 
-/-- **The operator read on the cover.** At the class of `z`, the value of
-`torusCauchyRiemannOperator` on `σ` is that of `∂bar + ν + μ conj` on the lift `σ ∘ (↑)` at `z`,
-times `dzbar`. -/
+/-- *The operator read on the cover.* At the class of {lean}`z`, the value of
+{name}`torusCauchyRiemannOperator` on {lean}`σ` is that of
+$`\bar\partial + \nu + \mu \operatorname{conj}` on the lift $`\sigma \circ (\uparrow)` at {lean}`z`,
+times $`d\bar z`. -/
 theorem torusCauchyRiemannOperator_quotientMk_apply (σ : ℂ ⧸ Λ → ℂ) (z v : ℂ) :
     torusCauchyRiemannOperator Λ ν μ σ z v =
       (conjWirtingerDeriv (fun w : ℂ ↦ σ w) z 1 + ν z * σ z + μ z * conj (σ z)) * conj v := by
@@ -257,9 +281,9 @@ theorem torusCauchyRiemannOperator_quotientMk_apply (σ : ℂ ⧸ Λ → ℂ) (z
     conjWirtingerDeriv_apply_eq_conj_smul_apply_one, smul_eq_mul]
   ring
 
-/-- **The operator on a constant.** For constant coefficients `α`, `β`, the value of
-`torusCauchyRiemannOperator` on the constant function `c` is the constant form
-`(α c + β conj c) dzbar`. -/
+/-- *The operator on a constant.* For constant coefficients {lean}`α`, {lean}`β`, the value of
+{name}`torusCauchyRiemannOperator` on the constant function {lean}`c` is the constant form
+$`(\alpha c + \beta \operatorname{conj}(c)) \, d\bar z`. -/
 @[simp]
 theorem torusCauchyRiemannOperator_const (α β c : ℂ) (x : ℂ ⧸ Λ) (v : ℂ) :
     torusCauchyRiemannOperator Λ (fun _ ↦ α) (fun _ ↦ β) (fun _ ↦ c) x v =
@@ -268,15 +292,18 @@ theorem torusCauchyRiemannOperator_const (α β c : ℂ) (x : ℂ ⧸ Λ) (v : �
   rw [torusCauchyRiemannOperator_quotientMk_apply]
   simp
 
-/-- A function on `ℂ ⧸ Λ` is real differentiable exactly when its lift to `ℂ` is. -/
+/-- A function on $`\mathbb{C} / \Lambda` is real differentiable exactly when its lift to
+$`\mathbb{C}` is. -/
 theorem differentiable_comp_quotientMk_iff {σ : ℂ ⧸ Λ → ℂ} :
     Differentiable ℝ (fun z : ℂ ↦ σ z) ↔ MDifferentiable 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) σ := by
   rw [← mdifferentiable_iff_differentiable]
   exact (Λ.mdifferentiable_quotient_iff (I := 𝓘(ℝ, ℂ)) (n := ∞) (by simp) σ).symm
 
-/-- **Solutions on the torus are periodic solutions on the plane.** A function `σ` on `ℂ ⧸ Λ` is
-real differentiable with `torusCauchyRiemannOperator Λ ν μ σ = 0` exactly when its lift
-`σ ∘ (↑)` solves `∂bar v + ν v + μ conj v = 0` on `ℂ` for the lifted coefficients. -/
+/-- *Solutions on the torus are periodic solutions on the plane.* A function {lean}`σ` on
+$`\mathbb{C} / \Lambda` is real differentiable with {lean}`torusCauchyRiemannOperator Λ ν μ σ = 0`
+exactly when its lift $`\sigma \circ (\uparrow)` solves
+$`\bar\partial v + \nu v + \mu \operatorname{conj}(v) = 0` on $`\mathbb{C}` for the lifted
+coefficients. -/
 theorem comp_quotientMk_mem_cauchyRiemannKernel_iff {σ : ℂ ⧸ Λ → ℂ} :
     (fun z : ℂ ↦ σ z) ∈ cauchyRiemannKernel (fun z : ℂ ↦ ν z) (fun z : ℂ ↦ μ z) ↔
       MDifferentiable 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) σ ∧ ∀ x, torusCauchyRiemannOperator Λ ν μ σ x = 0 := by
@@ -300,27 +327,28 @@ variable (A : FiniteBundleAtlas ℂ (ℂ ⧸ Λ) ℂ (Trivial (ℂ ⧸ Λ) ℂ))
   (hν : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν) (hμ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ)
   (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The **realization** `W^{1,p}(ℂ ⧸ Λ, ℂ) → Lᵖ(ℂ ⧸ Λ, Λ^{0,1})` of the normal operator
-`∂bar + ν + μ conj` of a torus on the trivial line, for smooth coefficients, through a finite
-bundle atlas `A` of the trivial line
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevL`). Such an atlas exists when `ℂ ⧸ Λ` is compact
-(`TauCeti.FiniteBundleAtlas.nonempty`), for instance when `Λ` is a full lattice
-(`QuotientAddGroup.instCompactSpaceOfIsZLattice`). -/
+/-- The *realization*
+$`W^{1,p}(\mathbb{C} / \Lambda, \mathbb{C}) \to L^p(\mathbb{C} / \Lambda, \Lambda^{0,1})` of the
+normal operator $`\bar\partial + \nu + \mu \operatorname{conj}` of a torus on the trivial line, for
+smooth coefficients, through a finite bundle atlas {lean}`A` of the trivial line
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`). Such an atlas exists when
+$`\mathbb{C} / \Lambda` is compact ({name}`TauCeti.FiniteBundleAtlas.nonempty`), for instance when
+{lean}`Λ` is a full lattice ({name}`QuotientAddGroup.instCompactSpaceOfIsZLattice`). -/
 def torusCauchyRiemannSobolevL :
     SobolevSection A volume p 1 →L[ℝ] zeroOneSobolevSections A volume p 0 :=
   (isRealCauchyRiemannOperator_torusCauchyRiemannOperator ν μ).sobolevL A
     (contMDiffCovariantDerivativeOn_torusCauchyRiemannOperator le_rfl hν hμ) volume p
 
 /-- The realization is the generic realization
-`TauCeti.IsRealCauchyRiemannOperator.sobolevL` of the normal operator of the torus. -/
+{name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL` of the normal operator of the torus. -/
 theorem torusCauchyRiemannSobolevL_def :
     torusCauchyRiemannSobolevL A hν hμ p =
       (isRealCauchyRiemannOperator_torusCauchyRiemannOperator ν μ).sobolevL A
         (contMDiffCovariantDerivativeOn_torusCauchyRiemannOperator le_rfl hν hμ) volume p :=
   (rfl)
 
-/-- **The realization on `C¹` sections.** The realization sends the Sobolev section of a `C¹`
-section `σ` to the `(0,1)`-form represented by the normal operator applied to `σ`. -/
+/-- *The realization on $`C^1` sections.* The realization sends the Sobolev section of a $`C^1`
+section {lean}`σ` to the $`(0,1)`-form represented by the normal operator applied to {lean}`σ`. -/
 theorem represents_torusCauchyRiemannSobolevL_ofContMDiffSection
     (σ : Cₛ^((1 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, ℂ); ℂ, Trivial (ℂ ⧸ Λ) ℂ⟯) :
     ((torusCauchyRiemannSobolevL A hν hμ p (SobolevSection.ofContMDiffSection A volume p 1 σ) :
@@ -331,8 +359,8 @@ theorem represents_torusCauchyRiemannSobolevL_ofContMDiffSection
       (IsRealCauchyRiemannOperator.chartValueL_sobolevL_ofContMDiffSection_ae A _ _ volume p σ i)
 
 /-- With both coefficients zero, the realization on any finite atlas is the realization of the
-canonical Dolbeault operator `∂bar` on functions
-(`TauCeti.SmoothAlmostComplexStructure.dbarFunction`), at every exponent. -/
+canonical Dolbeault operator $`\bar\partial` on functions
+({name}`TauCeti.SmoothAlmostComplexStructure.dbarFunction`), at every exponent. -/
 theorem torusCauchyRiemannSobolevL_zero_eq_sobolevL_dbarFunction :
     torusCauchyRiemannSobolevL A (ν := fun _ ↦ 0) (μ := fun _ ↦ 0)
       contMDiff_const contMDiff_const p =
@@ -346,15 +374,15 @@ theorem torusCauchyRiemannSobolevL_zero_eq_sobolevL_dbarFunction :
     (torusCauchyRiemannOperator_apply (ν := fun _ ↦ 0) (μ := fun _ ↦ 0) σ x (v : ℂ)).trans ?_
   simp only [zero_mul, add_zero]
 
-/-- **The normal operator of a torus is Fredholm** on `W^{1,p}`, `1 < p < ∞`
-(`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevL`). -/
+/-- *The normal operator of a torus is Fredholm* on $`W^{1,p}`, $`1 < p < \infty`
+({name}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevL`). -/
 theorem isFredholm_torusCauchyRiemannSobolevL (hp : 1 < p) (hp_top : p ≠ ⊤) :
     (torusCauchyRiemannSobolevL A hν hμ p).IsFredholm := by
   rw [torusCauchyRiemannSobolevL_def]
   exact IsRealCauchyRiemannOperator.isFredholm_sobolevL A _ _ hp hp_top
 
-/-- **The index does not depend on the coefficients**: any two pairs of smooth coefficients give
-realizations of the same index (`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq`). -/
+/-- *The index does not depend on the coefficients*: any two pairs of smooth coefficients give
+realizations of the same index ({name}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq`). -/
 theorem index_torusCauchyRiemannSobolevL_eq {ν' μ' : ℂ ⧸ Λ → ℂ}
     (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν') (hμ' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ')
     (hp : 1 < p) (hp_top : p ≠ ⊤) :
@@ -372,10 +400,11 @@ theorem torusCauchyRiemannSobolevL_congr {ν' μ' : ℂ ⧸ Λ → ℂ}
   subst hνν' hμμ'
   rfl
 
-/-- **Segments between two normal operators.** For real `t`, the realization of the normal
-operator with coefficients `ν + t (ν' - ν)` and `μ + t (μ' - μ)` is the point at `t` of the
-segment from the realization with coefficients `ν`, `μ` to that with coefficients `ν'`, `μ'`
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevL_eq_add_smul_sub`). -/
+/-- *Segments between two normal operators.* For real {lean}`t`, the realization of the normal
+operator with coefficients $`\nu + t (\nu' - \nu)` and $`\mu + t (\mu' - \mu)` is the point at
+{lean}`t` of the segment from the realization with coefficients {lean}`ν`, {lean}`μ` to that with
+coefficients {lean}`ν'`, {lean}`μ'`
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_eq_add_smul_sub`). -/
 theorem torusCauchyRiemannSobolevL_add_smul_sub {ν' μ' : ℂ ⧸ Λ → ℂ}
     (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν') (hμ' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ') (t : ℝ)
     (hνt : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ fun x ↦ ν x + t * (ν' x - ν x))
@@ -392,9 +421,10 @@ theorem torusCauchyRiemannSobolevL_add_smul_sub {ν' μ' : ℂ ⧸ Λ → ℂ}
     torusCauchyRiemannOperator_apply σ x v]
   ring
 
-/-- **Segments of normal operators.** For real `t`, the realization of `∂bar + ν + t μ conj` is
-the point at `t` of the segment from the realization of `∂bar + ν` to that of
-`∂bar + ν + μ conj` (`TauCeti.torusCauchyRiemannSobolevL_add_smul_sub`). -/
+/-- *Segments of normal operators.* For real {lean}`t`, the realization of
+$`\bar\partial + \nu + t \mu \operatorname{conj}` is the point at {lean}`t` of the segment from the
+realization of $`\bar\partial + \nu` to that of $`\bar\partial + \nu + \mu \operatorname{conj}`
+({name}`TauCeti.torusCauchyRiemannSobolevL_add_smul_sub`). -/
 theorem torusCauchyRiemannSobolevL_ofReal_mul (t : ℝ) :
     torusCauchyRiemannSobolevL A hν (μ := fun x ↦ (t : ℂ) * μ x)
         ((contDiff_const.mul contDiff_id).contMDiff.comp hμ) p =
@@ -408,8 +438,8 @@ theorem torusCauchyRiemannSobolevL_ofReal_mul (t : ℝ) :
 
 variable {p}
 
-/-- The lift to `ℂ` of a `C¹` section whose Sobolev section lies in the kernel of the
-realization: a periodic solution of `∂bar v + ν v + μ conj v = 0`. -/
+/-- The lift to $`\mathbb{C}` of a $`C^1` section whose Sobolev section lies in the kernel of the
+realization: a periodic solution of $`\bar\partial v + \nu v + \mu \operatorname{conj}(v) = 0`. -/
 private def liftKer (hp : 1 < p) :
     ((torusCauchyRiemannSobolevL A hν hμ p).ker.comap
         (SobolevSection.ofContMDiffSection A volume p 1)) →ₗ[ℝ]
@@ -423,10 +453,11 @@ private def liftKer (hp : 1 < p) :
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- **The kernel of the realization on the plane.** Every element of the kernel of the
-realization, `p > 1`, is the Sobolev section of a smooth function `σ` on `ℂ ⧸ Λ`
-(`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`); this linear map sends
-it to the lift `σ ∘ (↑)`, a `Λ`-periodic solution of `∂bar v + ν v + μ conj v = 0` on `ℂ`. -/
+/-- *The kernel of the realization on the plane.* Every element of the kernel of the realization,
+$`p > 1`, is the Sobolev section of a smooth function $`\sigma` on $`\mathbb{C} / \Lambda`
+({name}`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`); this linear map
+sends it to the lift $`\sigma \circ (\uparrow)`, a {lean}`Λ`-periodic solution of
+$`\bar\partial v + \nu v + \mu \operatorname{conj}(v) = 0` on $`\mathbb{C}`. -/
 def kerTorusCauchyRiemannSobolevLLift (hp : 1 < p) :
     (torusCauchyRiemannSobolevL A hν hμ p).ker →ₗ[ℝ]
       ↥(signTwisted ℝ Λ.subtype 0 ⊓
@@ -434,7 +465,8 @@ def kerTorusCauchyRiemannSobolevLLift (hp : 1 < p) :
   (liftKer A hν hμ hp).comp
     (IsRealCauchyRiemannOperator.kerSobolevLEquivComap A _ _ hp).symm.toLinearMap
 
-/-- The lift of the Sobolev section of a `C¹` function `σ` in the kernel is `σ ∘ (↑)`. -/
+/-- The lift of the Sobolev section of a $`C^1` function {lean}`σ` in the kernel is
+$`\sigma \circ (\uparrow)`. -/
 @[simp]
 theorem coe_kerTorusCauchyRiemannSobolevLLift_ofContMDiffSection (hp : 1 < p)
     {σ : Cₛ^((1 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, ℂ); ℂ, Trivial (ℂ ⧸ Λ) ℂ⟯}
@@ -459,9 +491,10 @@ theorem kerTorusCauchyRiemannSobolevLLift_injective (hp : 1 < p) :
   (liftKer_injective A hν hμ hp).comp
     (IsRealCauchyRiemannOperator.kerSobolevLEquivComap A _ _ hp).symm.injective
 
-/-- **The kernel of the realization is the space of `C¹` periodic solutions.** A `Λ`-periodic
-solution `v` of `∂bar v + ν v + μ conj v = 0` on `ℂ` is the lift of an element of the kernel of the
-realization exactly when it is `C¹`: it then descends to a `C¹` function on `ℂ ⧸ Λ`. -/
+/-- *The kernel of the realization is the space of $`C^1` periodic solutions.* A {lean}`Λ`-periodic
+solution {lean}`v` of $`\bar\partial v + \nu v + \mu \operatorname{conj}(v) = 0` on $`\mathbb{C}` is
+the lift of an element of the kernel of the realization exactly when it is $`C^1`: it then descends
+to a $`C^1` function on $`\mathbb{C} / \Lambda`. -/
 theorem mem_range_kerTorusCauchyRiemannSobolevLLift_iff (hp : 1 < p)
     {v : ↥(signTwisted ℝ Λ.subtype 0 ⊓
       cauchyRiemannKernel (fun z : ℂ ↦ ν z) (fun z : ℂ ↦ μ z))} :
@@ -495,8 +528,8 @@ theorem mem_range_kerTorusCauchyRiemannSobolevLLift_iff (hp : 1 < p)
   exact ⟨⟨_, hs⟩, Subtype.ext ((coe_kerTorusCauchyRiemannSobolevLLift_ofContMDiffSection
     A hν hμ hp hs).trans hσv)⟩
 
-/-- The lifts of the kernel of the realization, as maps on the plane, are the `C¹` periodic
-solutions (`TauCeti.mem_range_kerTorusCauchyRiemannSobolevLLift_iff`). -/
+/-- The lifts of the kernel of the realization, as maps on the plane, are the $`C^1` periodic
+solutions ({name}`TauCeti.mem_range_kerTorusCauchyRiemannSobolevLLift_iff`). -/
 theorem range_subtype_comp_kerTorusCauchyRiemannSobolevLLift (hp : 1 < p) :
     LinearMap.range ((Submodule.subtype _).comp (kerTorusCauchyRiemannSobolevLLift A hν hμ hp)) =
       signTwisted ℝ Λ.subtype 0 ⊓
@@ -512,10 +545,10 @@ theorem range_subtype_comp_kerTorusCauchyRiemannSobolevLLift (hp : 1 < p) :
       (v := ⟨v, h₀, hk⟩)).2 hv
     exact ⟨w, congrArg Subtype.val hw⟩
 
-/-- **The kernel of the realization as `C¹` periodic solutions.** For `p > 1`, lifting to the plane
-is a linear equivalence from the kernel of the realization `W^{1,p} → Lᵖ` of
-`∂bar + ν + μ conj` on `ℂ ⧸ Λ` onto the `C¹` `Λ`-periodic solutions on `ℂ` of the operator with the
-lifted coefficients. -/
+/-- *The kernel of the realization as $`C^1` periodic solutions.* For $`p > 1`, lifting to the plane
+is a linear equivalence from the kernel of the realization $`W^{1,p} \to L^p` of
+$`\bar\partial + \nu + \mu \operatorname{conj}` on $`\mathbb{C} / \Lambda` onto the $`C^1`
+{lean}`Λ`-periodic solutions on $`\mathbb{C}` of the operator with the lifted coefficients. -/
 def kerTorusCauchyRiemannSobolevLEquiv (hp : 1 < p) :
     (torusCauchyRiemannSobolevL A hν hμ p).ker ≃ₗ[ℝ]
       ↥(signTwisted ℝ Λ.subtype 0 ⊓
@@ -535,9 +568,10 @@ theorem coe_kerTorusCauchyRiemannSobolevLEquiv_apply (hp : 1 < p)
   rw [LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply, LinearEquiv.ofInjective_apply,
     LinearMap.comp_apply, Submodule.coe_subtype]
 
-/-- **The kernel of the realization is finite-dimensional** for every `p > 1`, including `p = ∞`:
-it is the space of `C¹` periodic solutions (`TauCeti.kerTorusCauchyRiemannSobolevLEquiv`), which is
-also the kernel of the Fredholm realization at `p = 2`. -/
+/-- *The kernel of the realization is finite-dimensional* for every $`p > 1`, including
+$`p = \infty`: it is the space of $`C^1` periodic solutions
+({name}`TauCeti.kerTorusCauchyRiemannSobolevLEquiv`), which is also the kernel of the Fredholm
+realization at $`p = 2`. -/
 theorem finiteDimensional_ker_torusCauchyRiemannSobolevL (hp : 1 < p) :
     FiniteDimensional ℝ (torusCauchyRiemannSobolevL A hν hμ p).ker := by
   have := (isFredholm_torusCauchyRiemannSobolevL A hν hμ 2 ENNReal.one_lt_two
@@ -547,12 +581,14 @@ theorem finiteDimensional_ker_torusCauchyRiemannSobolevL (hp : 1 < p) :
 
 open Complex in
 open scoped Real in
-/-- **The kernel of the realization of a twisted operator in its phase frame.** Let `c` be a real
-linear form lifting the sign character `χ`, `exp (2π i c ω) = (-1) ^ χ ω` on `Λ`, and let the
-coefficients on `ℂ ⧸ Λ` be those of `∂bar + ν₀ + μ₀ conj` in the phase frame `e_c`:
-`ν = ν₀ + π i (c 1 + i c i)` and `μ = μ₀ e_(-2c)` on `ℂ`. For `p > 1`, the kernel of the realization
-on `ℂ ⧸ Λ` is linearly equivalent, by lifting and multiplying by `e_c`, to the `C¹` solutions of
-`∂bar v + ν₀ v + μ₀ conj v = 0` twisted by `χ`. -/
+/-- *The kernel of the realization of a twisted operator in its phase frame.* Let {lean}`c` be a
+real linear form lifting the sign character {lean}`χ`,
+$`\exp (2\pi i c \omega) = (-1)^{\chi} \omega` on {lean}`Λ`, and let the coefficients on
+$`\mathbb{C} / \Lambda` be those of $`\bar\partial + \nu_0 + \mu_0 \operatorname{conj}` in the phase
+frame $`e_c`: $`\nu = \nu_0 + \pi i (c(1) + i c(i))` and $`\mu = \mu_0 e_{-2c}` on $`\mathbb{C}`.
+For $`p > 1`, the kernel of the realization on $`\mathbb{C} / \Lambda` is linearly equivalent, by
+lifting and multiplying by $`e_c`, to the $`C^1` solutions of
+$`\bar\partial v + \nu_0 v + \mu_0 \operatorname{conj}(v) = 0` twisted by {lean}`χ`. -/
 def kerTorusCauchyRiemannSobolevLEquivSignTwisted (c : ℂ →L[ℝ] ℝ) {χ : Λ →+ ZMod 2}
     (hc : ∀ g, cexp (2 * π * I * c (Λ.subtype g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ))
     {ν₀ μ₀ : ℂ → ℂ} (hν₀ : ∀ z : ℂ, ν z = ν₀ z + π * I * (c 1 + I * c I))
@@ -576,8 +612,9 @@ theorem coe_kerTorusCauchyRiemannSobolevLEquivSignTwisted_apply (c : ℂ →L[�
       linearPhase c * kerTorusCauchyRiemannSobolevLLift A hν hμ hp w := by
   simp [kerTorusCauchyRiemannSobolevLEquivSignTwisted]
 
-/-- **Nondegeneracy from the periodic kernel.** If `∂bar v + ν v + μ conj v = 0` has no nonzero
-`Λ`-periodic solution on `ℂ`, then the realization of the normal operator on `ℂ ⧸ Λ` is
+/-- *Nondegeneracy from the periodic kernel.* If
+$`\bar\partial v + \nu v + \mu \operatorname{conj}(v) = 0` has no nonzero {lean}`Λ`-periodic
+solution on $`\mathbb{C}`, then the realization of the normal operator on $`\mathbb{C} / \Lambda` is
 injective. -/
 theorem ker_torusCauchyRiemannSobolevL_eq_bot (hp : 1 < p)
     (h : signTwisted ℝ Λ.subtype 0 ⊓
@@ -592,12 +629,15 @@ theorem ker_torusCauchyRiemannSobolevL_eq_bot (hp : 1 < p)
 
 open Complex in
 open scoped Real in
-/-- **Nondegeneracy from a twisted kernel.** Let `c` be a real linear form lifting the sign
-character `χ`, `exp (2π i c ω) = (-1) ^ χ ω` on `Λ`, and let the coefficients on `ℂ ⧸ Λ` be those
-of `∂bar + ν₀ + μ₀ conj` in the phase frame `e_c` (`TauCeti.phaseKernelEquiv`):
-`ν = ν₀ + π i (c 1 + i c i)` and `μ = μ₀ e_(-2c)` on `ℂ`. If `∂bar v + ν₀ v + μ₀ conj v = 0` has no
-nonzero solution twisted by `χ`, then the realization on `ℂ ⧸ Λ` of the periodic operator with
-coefficients `ν` and `μ` is injective. -/
+/-- *Nondegeneracy from a twisted kernel.* Let {lean}`c` be a real linear form lifting the sign
+character {lean}`χ`, $`\exp (2\pi i c \omega) = (-1)^{\chi} \omega` on {lean}`Λ`, and let the
+coefficients on $`\mathbb{C} / \Lambda` be those of
+$`\bar\partial + \nu_0 + \mu_0 \operatorname{conj}` in the phase frame $`e_c`
+({name}`TauCeti.phaseKernelEquiv`): $`\nu = \nu_0 + \pi i (c(1) + i c(i))` and
+$`\mu = \mu_0 e_{-2c}` on $`\mathbb{C}`. If
+$`\bar\partial v + \nu_0 v + \mu_0 \operatorname{conj}(v) = 0` has no nonzero solution twisted by
+{lean}`χ`, then the realization on $`\mathbb{C} / \Lambda` of the periodic operator with
+coefficients {lean}`ν` and {lean}`μ` is injective. -/
 theorem ker_torusCauchyRiemannSobolevL_eq_bot_of_signTwisted (c : ℂ →L[ℝ] ℝ)
     {χ : Λ →+ ZMod 2}
     (hc : ∀ g, cexp (2 * π * I * c (Λ.subtype g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ))
@@ -624,14 +664,16 @@ variable {Λ' : AddSubgroup ℂ} [DiscreteTopology Λ'] {ν'' μ'' : ℂ ⧸ Λ'
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {H : AddSubgroup Λ} {φ : H →+ ZMod 2}
 
 omit [DiscreteTopology Λ] in
-/-- **The kernel of a twisted operator on a cover, in its phase frame.** Let `H` be a subgroup of
-`Λ` with image `Λ'`, so that `ℂ ⧸ Λ'` covers the torus `ℂ ⧸ Λ`, and let `c` be a real linear form
-lifting a sign character `φ` of `H`, `exp (2π i c ω) = (-1) ^ φ ω` on `H`. Let the coefficients on
-`ℂ ⧸ Λ'` be those of `∂bar + ν₀ + μ₀ conj` in the phase frame `e_c`:
-`ν'' = ν₀ + π i (c 1 + i c i)` and `μ'' = μ₀ e_(-2c)` on `ℂ`. For `p > 1`, the kernel of the
-realization on `ℂ ⧸ Λ'` is linearly equivalent, by lifting and multiplying by `e_c`, to the `C¹`
-solutions of `∂bar v + ν₀ v + μ₀ conj v = 0` twisted along `H` by `φ`. For `H = Λ` this is
-`TauCeti.kerTorusCauchyRiemannSobolevLEquivSignTwisted`. -/
+/-- *The kernel of a twisted operator on a cover, in its phase frame.* Let {lean}`H` be a subgroup
+of {lean}`Λ` with image {lean}`Λ'`, so that $`\mathbb{C} / \Lambda'` covers the torus
+$`\mathbb{C} / \Lambda`, and let {lean}`c` be a real linear form lifting a sign character {lean}`φ`
+of {lean}`H`, $`\exp (2\pi i c \omega) = (-1)^{\varphi} \omega` on {lean}`H`. Let the coefficients
+on $`\mathbb{C} / \Lambda'` be those of $`\bar\partial + \nu_0 + \mu_0 \operatorname{conj}` in the
+phase frame $`e_c`: $`\nu'' = \nu_0 + \pi i (c(1) + i c(i))` and $`\mu'' = \mu_0 e_{-2c}` on
+$`\mathbb{C}`. For $`p > 1`, the kernel of the realization on $`\mathbb{C} / \Lambda'` is linearly
+equivalent, by lifting and multiplying by $`e_c`, to the $`C^1` solutions of
+$`\bar\partial v + \nu_0 v + \mu_0 \operatorname{conj}(v) = 0` twisted along {lean}`H` by {lean}`φ`.
+For $`H = \Lambda` this is {name}`TauCeti.kerTorusCauchyRiemannSobolevLEquivSignTwisted`. -/
 def kerTorusCauchyRiemannSobolevLEquivSignTwistedDomRestrict (hΛ' : Λ' = H.map Λ.subtype)
     (c : ℂ →L[ℝ] ℝ)
     (hc : ∀ g, cexp (2 * π * I * c (Λ.subtype.domRestrict H g)) = (((-1 : ℤˣ) ^ φ g : ℤˣ) : ℂ))

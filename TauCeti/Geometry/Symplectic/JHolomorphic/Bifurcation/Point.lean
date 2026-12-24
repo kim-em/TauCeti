@@ -7,62 +7,68 @@ module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Bifurcation.Basic
 public import TauCeti.Geometry.Symplectic.JHolomorphic.PointConfigurationCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of the weighted count through points under local bifurcations
 
-Taubes's invariant of a class `A` counts configurations of embedded pseudoholomorphic curves
-through fixed generic points (`TauCeti.pointConfigurationCount`). Along a generic path of almost
-complex structures, with the points held fixed, the curves through the points change only by
-local bifurcations: the curves taking part in one bifurcation are close to each other, so they
-pass through the same points. This file proves that the count through the points is unchanged by
-such bifurcations, transferring the invariance of the count without points proved in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Bifurcation.Basic`.
+Taubes's invariant of a class $`A` counts configurations of embedded pseudoholomorphic curves
+through fixed generic points ({name}`TauCeti.pointConfigurationCount`). Along a generic path of
+almost complex structures, with the points held fixed, the curves through the points change only by
+local bifurcations: the curves taking part in one bifurcation are close to each other, so they pass
+through the same points. This file proves that the count through the points is unchanged by such
+bifurcations, transferring the invariance of the count without points proved in
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Bifurcation.Basic`.
 
 The transfer rests on the inclusion–exclusion formula of
-`TauCeti.Geometry.Symplectic.JHolomorphic.PointConfigurationCount`. Write `s_T` for the
-candidates of `s` whose images avoid a set `T` of points. A configuration of `s` lies in `s_T`
-exactly when its images avoid `T`, and the alternating sum `∑ (-1) ^ |T|` over the sets `T`
-avoided by the images is `1` when the images cover all the points and `0` otherwise. Hence,
-when the configurations of `s` in class `A` are finite in number
-(`TauCeti.pointConfigurationCount_eq_sum_neg_one_pow`),
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.PointConfigurationCount`. Write $`s_T` for the
+candidates of $`s` whose images avoid a set $`T` of points. A configuration of $`s` lies in $`s_T`
+exactly when its images avoid $`T`, and the alternating sum $`\sum (-1)^{|T|}` over the sets $`T`
+avoided by the images is $`1` when the images cover all the points and $`0` otherwise. Hence,
+when the configurations of $`s` in class $`A` are finite in number
+({name}`TauCeti.pointConfigurationCount_eq_sum_neg_one_pow`),
 
-`N^P_s(A) = ∑_{T ⊆ P} (-1) ^ |T| N_{s_T}(A)`,
+$`N^P_s(A) = \sum_{T \subseteq P} (-1)^{|T|} N_{s_T}(A)`,
 
-where `N^P` is the count through the points `P` and `N` the count without points. Consequently:
+where $`N^P` is the count through the points $`P` and $`N` the count without points. Consequently:
 
-* **Point-refined local counts.** Replacing a cluster `K` by a cluster `K'` with the same
-  compatibility with `s` does not change the count through the points in class `A` if, for every
-  set `T` of points, the members of `K` and of `K'` avoiding `T` have the same local counts
-  (`TauCeti.pointConfigurationCount_union_eq_union`).
-* **Clusters through common points.** If every member of `K` and of `K'` passes through the same
-  set of points, and replacing `K` by `K'` leaves the count without points unchanged over every
-  subfamily of `s`, then it leaves the count through the points unchanged
-  (`TauCeti.pointConfigurationCount_union_eq_union_of_forall_eq`).
+* *Point-refined local counts.* Replacing a cluster $`K` by a cluster $`K'` with the same
+  compatibility with $`s` does not change the count through the points in class $`A` if, for every
+  set $`T` of points, the members of $`K` and of $`K'` avoiding $`T` have the same local counts
+  ({forward}`TauCeti.pointConfigurationCount_union_eq_union`).
+* *Clusters through common points.* If every member of $`K` and of $`K'` passes through the same
+  set of points, and replacing $`K` by $`K'` leaves the count without points unchanged over every
+  subfamily of $`s`, then it leaves the count through the points unchanged
+  ({forward}`TauCeti.pointConfigurationCount_union_eq_union_of_forall_eq`).
 
 The second criterion applies to each bifurcation of
-`TauCeti.Geometry.Symplectic.JHolomorphic.Bifurcation.Basic`, whose hypotheses pass to every
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Bifurcation.Basic`, whose hypotheses pass to every
 subfamily: ordinary birth and death of two curves through the same points
-(`TauCeti.pointConfigurationCount_insert_insert_of_weight_eq_neg`), replacement of a cluster of
-tori on a ray (`TauCeti.pointConfigurationCount_union_eq_union_of_coeff_rayTorusWeightSeries_eq`),
-birth and death of tori (`TauCeti.pointConfigurationCount_insert_insert_of_eq_torusWeight_not`),
+({forward}`TauCeti.pointConfigurationCount_insert_insert_of_weight_eq_neg`), replacement of a
+cluster of tori on a ray
+({forward}`TauCeti.pointConfigurationCount_union_eq_union_of_coeff_rayTorusWeightSeries_eq`), birth
+and death of tori ({forward}`TauCeti.pointConfigurationCount_insert_insert_of_eq_torusWeight_not`),
 replacement of a torus by a torus in the same class and one in twice the class whose local series
-factor its own (`TauCeti.pointConfigurationCount_insert_eq_insert_insert_of_torusWeightSeries_eq`),
-period doubling
-(`TauCeti.pointConfigurationCount_insert_eq_insert_insert_of_eq_torusWeight_castSucc`,
-`TauCeti.pointConfigurationCount_insert_eq_insert_insert_of_eq_torusWeight_succ`) and a change
-of index of a torus below its double cover
-(`TauCeti.pointConfigurationCount_insert_eq_insert_of_area_lt_two_mul`). For generic points, the
-tori of index zero pass through none of them, so the torus statements apply with empty point sets.
+factor its own
+({forward}`TauCeti.pointConfigurationCount_insert_eq_insert_insert_of_torusWeightSeries_eq`), period
+doubling
+({forward}`TauCeti.pointConfigurationCount_insert_eq_insert_insert_of_eq_torusWeight_castSucc`,
+{forward}`TauCeti.pointConfigurationCount_insert_eq_insert_insert_of_eq_torusWeight_succ`) and a
+change of index of a torus below its double cover
+({forward}`TauCeti.pointConfigurationCount_insert_eq_insert_of_area_lt_two_mul`). For generic
+points, the tori of index zero pass through none of them, so the torus statements apply with empty
+point sets.
 
 As in the count without points, the candidates, their classes, point incidences and weights, and
 the description of a bifurcation as the replacement of one cluster by another, are inputs here.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* D. McDuff, *Lectures on Gromov invariants for symplectic 4-manifolds*, arXiv:dg-ga/9606005.
+* D. McDuff, _Lectures on Gromov invariants for symplectic 4-manifolds_, arXiv:dg-ga/9606005.
 -/
 
 public section
@@ -77,7 +83,8 @@ section Cluster
 
 variable {r : ι → ι → Prop} {pts : ι → Finset P} {s K K' : Set ι}
 
-/-- The members of a family `K` all passing through the points `Q` avoid `T` together. -/
+/-- The members of a family {lean}`K` all passing through the points {lean}`Q` avoid {lean}`T`
+together. -/
 private theorem sep_disjoint_eq_sep {Q T : Finset P} (hK : ∀ c ∈ K, pts c = Q) :
     {c ∈ K | Disjoint (pts c) T} = {c ∈ K | Disjoint Q T} := by
   ext c
@@ -85,13 +92,14 @@ private theorem sep_disjoint_eq_sep {Q T : Finset P} (hK : ∀ c ∈ K, pts c = 
 
 variable [CommRing R] {w : ι → ℕ → R}
 
-/-- **Replacing a cluster, through the points.** Let `K` and `K'` be two clusters of candidates,
-disjoint from `s`, with the same compatibility with `s`: a candidate `d ∈ s` is compatible with a
-member of `K`, or of `K'`, exactly when `d ∈ U`. Suppose that the configurations of `K ∪ s` and of
-`K' ∪ s` in class `A` are finite in number. If for every set `T` of points, the members of `K`
-and of `K'` avoiding `T` have the same local counts in every class `B ≠ 0` for which the members
-of `U` avoiding `T` have a configuration in class `A - B`, then replacing `K` by `K'` does not
-change the count through the points in class `A`. -/
+/-- *Replacing a cluster, through the points.* Let {lean}`K` and {lean}`K'` be two clusters of
+candidates, disjoint from {lean}`s`, with the same compatibility with {lean}`s`: a candidate
+$`d \in s` is compatible with a member of {lean}`K`, or of {lean}`K'`, exactly when $`d \in U`.
+Suppose that the configurations of $`K \cup s` and of $`K' \cup s` in class {lean}`A` are finite in
+number. If for every set $`T` of points, the members of {lean}`K` and of {lean}`K'` avoiding $`T`
+have the same local counts in every class $`B \ne 0` for which the members of {lean}`U` avoiding
+$`T` have a configuration in class $`A - B`, then replacing {lean}`K` by {lean}`K'` does not change
+the count through the points in class {lean}`A`. -/
 theorem pointConfigurationCount_union_eq_union [AddCommGroup H] {cls : ι → H} {U : Set ι} {A : H}
     (hKs : Disjoint K s) (hK's : Disjoint K' s) (hU : ∀ k ∈ K, ∀ d ∈ s, r k d ∧ r d k ↔ d ∈ U)
     (hU' : ∀ k ∈ K', ∀ d ∈ s, r k d ∧ r d k ↔ d ∈ U)
@@ -128,11 +136,12 @@ theorem pointConfigurationCount_union_eq_union [AddCommGroup H] {cls : ι → H}
     (hfin'.subset (compatibleConfigurations_mono hsub)) fun B hB hn ↦
       hK T B hB (hn.mono (compatibleConfigurations_mono hUT))
 
-/-- **Replacing a cluster through common points.** Let `K` and `K'` be two families of candidates
-all of whose members pass through the same set `Q` of points. Suppose that the configurations of
-`K ∪ s` and of `K' ∪ s` in class `A` are finite in number, and that replacing `K` by `K'` does not
-change the count without points in class `A` over `K ∪ t`, for every subfamily `t ⊆ s`. Then it
-does not change the count through the points in class `A`. -/
+/-- *Replacing a cluster through common points.* Let {lean}`K` and {lean}`K'` be two families of
+candidates all of whose members pass through the same set {lean}`Q` of points. Suppose that the
+configurations of $`K \cup s` and of $`K' \cup s` in class {lean}`A` are finite in number, and that
+replacing {lean}`K` by {lean}`K'` does not change the count without points in class {lean}`A` over
+$`K \cup t`, for every subfamily $`t \subseteq s`. Then it does not change the count through the
+points in class {lean}`A`. -/
 theorem pointConfigurationCount_union_eq_union_of_forall_eq [AddCommMonoid H] {cls : ι → H}
     {A : H} {Q : Finset P} (hK : ∀ c ∈ K, pts c = Q) (hK' : ∀ c ∈ K', pts c = Q)
     (hfin : (compatibleConfigurations r cls (K ∪ s) A).Finite)
@@ -154,8 +163,8 @@ theorem pointConfigurationCount_union_eq_union_of_forall_eq [AddCommMonoid H] {c
     exact h _ (Set.sep_subset _ _)
   · simp [hQ]
 
-/-- Adding two candidates `c` and `d` through the same points transfers from the count without
-points to the count through the points, provided it holds over every subfamily. -/
+/-- Adding two candidates {lean}`c` and {lean}`d` through the same points transfers from the count
+without points to the count through the points, provided it holds over every subfamily. -/
 private theorem pointConfigurationCount_insert_insert_eq [AddCommMonoid H] {cls : ι → H} {A : H}
     {c d : ι} (hpts : pts d = pts c)
     (hfin : (compatibleConfigurations r cls (insert c (insert d s)) A).Finite)
@@ -182,11 +191,11 @@ section BirthDeath
 variable [AddCommGroup H] [CommRing R] {r : ι → ι → Prop} {cls : ι → H}
   {pts : ι → Finset P} {w : ι → ℕ → R} {s : Set ι} {A : H} {c d : ι}
 
-/-- **Ordinary birth and death through the points.** Let `c` and `d` be two incompatible
-candidates outside `s` of the same class, through the same points, with the same compatibility
-with the candidates of `s` and opposite weights `w d k = -w c k` for `k ≠ 0`. If the
-configurations of `s ∪ {c, d}` in class `A` are finite in number, then adding `c` and `d` to `s`
-does not change the count through the points in class `A`. -/
+/-- *Ordinary birth and death through the points.* Let {lean}`c` and {lean}`d` be two incompatible
+candidates outside {lean}`s` of the same class, through the same points, with the same compatibility
+with the candidates of {lean}`s` and opposite weights $`w(d, k) = -w(c, k)` for $`k \ne 0`. If the
+configurations of {lean}`s ∪ {c, d}` in class {lean}`A` are finite in number, then adding {lean}`c`
+and {lean}`d` to {lean}`s` does not change the count through the points in class {lean}`A`. -/
 theorem pointConfigurationCount_insert_insert_of_weight_eq_neg (hcd : c ≠ d) (hc : c ∉ s)
     (hd : d ∉ s) (hr : ¬(r c d ∧ r d c)) (hcls : cls d = cls c) (hpts : pts d = pts c)
     (hcomp : ∀ e ∈ s, r d e ∧ r e d ↔ r c e ∧ r e c) (hw : ∀ k ≠ 0, w d k = -w c k)
@@ -208,14 +217,15 @@ variable [AddCommGroup H] {r : ι → ι → Prop} {cls : ι → H} {pts : ι �
   {w : ι → ℕ → ℤ} {s U : Set ι} {A A₀ : H} {ω : H →+ ℝ} {m : ι → ℕ+} {σ : ι → Bool}
   {i : ι → Fin 4} {Q : Finset P}
 
-/-- **Replacing a cluster of tori through the points.** Let `K` and `K'` be finite families of
-pairwise compatible tori, disjoint from `s`, on the ray of a class `A₀`, all passing through the
-same set `Q` of points, the torus `c` having class `m c • A₀` and the four-twist weights
-`w c = w_(σ c, i c)`. Suppose that a candidate `d ∈ s` is compatible with a torus of `K`, or of
-`K'`, exactly when `d ∈ U`. If the candidates have positive area `ω`, with finitely many of area
-at most `ω A`, and the ray series `∏ f_(σ c, i c)(t ^ m c)` of `K` and `K'` have the same
-coefficients up to area `ω A`, then replacing `K` by `K'` does not change the count through the
-points in class `A`. -/
+/-- *Replacing a cluster of tori through the points.* Let {lean}`K` and {lean}`K'` be finite
+families of pairwise compatible tori, disjoint from {lean}`s`, on the ray of a class {lean}`A₀`, all
+passing through the same set {lean}`Q` of points, the torus $`c` having class $`m c \cdot A_0` and
+the four-twist weights $`w c = w_{\sigma c, i c}`. Suppose that a candidate $`d \in s` is compatible
+with a torus of {lean}`K`, or of {lean}`K'`, exactly when $`d \in U`. If the candidates have
+positive area {lean}`ω`, with finitely many of area at most {lean}`ω A`, and the ray series
+$`\prod f_{\sigma c, i c}(t^{m c})` of {lean}`K` and {lean}`K'` have the same coefficients up to
+area {lean}`ω A`, then replacing {lean}`K` by {lean}`K'` does not change the count through the
+points in class {lean}`A`. -/
 theorem pointConfigurationCount_union_eq_union_of_coeff_rayTorusWeightSeries_eq
     {K K' : Finset ι} (hKs : Disjoint (K : Set ι) s) (hK's : Disjoint (K' : Set ι) s)
     (hU : ∀ k ∈ K, ∀ d ∈ s, r k d ∧ r d k ↔ d ∈ U)
@@ -248,12 +258,12 @@ theorem pointConfigurationCount_union_eq_union_of_coeff_rayTorusWeightSeries_eq
     (fun k hk d hd ↦ (hU' k hk d (ht hd)).trans (and_iff_left hd).symm) hK hK' hcls hw
     (fun c hc ↦ hpos c (hmono hc)) (hfin.subset fun c hc ↦ ⟨hmono hc.1, hc.2⟩) hseries
 
-/-- **Birth and death of tori through the points.** Let `c` and `d` be two compatible tori outside
-`s` of the same class, through the same points, with the same compatibility with the candidates
-of `s`, with the same index and opposite determinant signs: `w c = w_(σ, j)` and
-`w d = w_(!σ, j)`. If the candidates have positive area `ω`, with finitely many of area at most
-`ω A`, then adding `c` and `d` to `s` does not change the count through the points in class
-`A`. -/
+/-- *Birth and death of tori through the points.* Let {lean}`c` and {lean}`d` be two compatible tori
+outside {lean}`s` of the same class, through the same points, with the same compatibility with the
+candidates of {lean}`s`, with the same index and opposite determinant signs: $`w c = w_{\sigma, j}`
+and $`w d = w_{!\sigma, j}`. If the candidates have positive area {lean}`ω`, with finitely many of
+area at most {lean}`ω A`, then adding {lean}`c` and {lean}`d` to {lean}`s` does not change the count
+through the points in class {lean}`A`. -/
 theorem pointConfigurationCount_insert_insert_of_eq_torusWeight_not {c d : ι} (hc : c ∉ s)
     (hd : d ∉ s) (hr : r c d ∧ r d c) (hcls : cls d = cls c) (hpts : pts d = pts c)
     (hcomp : ∀ e ∈ s, r d e ∧ r e d ↔ r c e ∧ r e c) {σ₀ : Bool} {j : Fin 4}
@@ -269,8 +279,9 @@ theorem pointConfigurationCount_insert_insert_of_eq_torusWeight_not {c d : ι} (
       (fun h ↦ hd (ht h)) hr hcls (fun e he ↦ hcomp e (ht he)) hwc hwd
       (fun e he ↦ hpos e (hmono he)) (hfin.subset fun e he ↦ ⟨hmono he.1, he.2⟩)
 
-/-- Replacing a torus `c` by two tori `c'` and `d` through the same points transfers from the
-count without points to the count through the points, provided it holds over every subfamily. -/
+/-- Replacing a torus {lean}`c` by two tori {lean}`c'` and {lean}`d` through the same points
+transfers from the count without points to the count through the points, provided it holds over
+every subfamily. -/
 private theorem pointConfigurationCount_insert_eq_insert_insert {c c' d : ι}
     (hpts' : pts c' = pts c) (hptsd : pts d = pts c)
     (hpos : ∀ e ∈ insert c (insert c' (insert d s)), 0 < ω (cls e))
@@ -295,13 +306,14 @@ private theorem pointConfigurationCount_insert_eq_insert_insert {c c' d : ι}
   · rw [Set.singleton_union, ← hunion]
     exact h t ht
 
-/-- **Replacing a torus by a pair, through the points.** Let `c` be a torus outside `s` of label
-`(σc, ic)`, and let `c'` and `d` be compatible tori outside `s`, of labels `(σc', ic')` and
-`(σd, id)`, `c'` of the class of `c` and `d` of twice that class, all three through the same points
-and with the same compatibility with the candidates of `s`. If the candidates have positive area
-`ω`, with finitely many of area at most `ω A`, and the local series satisfy
-`f_(σc, ic)(t) = f_(σc', ic')(t) f_(σd, id)(t ^ 2)`, then replacing `c` by `c'` and `d` does not
-change the count through the points in class `A`. -/
+/-- *Replacing a torus by a pair, through the points.* Let {lean}`c` be a torus outside {lean}`s` of
+label {lean}`(σc, ic)`, and let {lean}`c'` and {lean}`d` be compatible tori outside {lean}`s`, of
+labels {lean}`(σc', ic')` and {lean}`(σd, id)`, {lean}`c'` of the class of {lean}`c` and {lean}`d`
+of twice that class, all three through the same points and with the same compatibility with the
+candidates of {lean}`s`. If the candidates have positive area {lean}`ω`, with finitely many of area
+at most {lean}`ω A`, and the local series satisfy
+$`f_{\sigma c, ic}(t) = f_{\sigma c', ic'}(t)\, f_{\sigma d, id}(t^2)`, then replacing {lean}`c` by
+{lean}`c'` and {lean}`d` does not change the count through the points in class {lean}`A`. -/
 theorem pointConfigurationCount_insert_eq_insert_insert_of_torusWeightSeries_eq {c c' d : ι}
     (hc : c ∉ s) (hc' : c' ∉ s) (hd : d ∉ s) (hr : r c' d ∧ r d c') (hcls' : cls c' = cls c)
     (hclsd : cls d = 2 • cls c) (hpts' : pts c' = pts c) (hptsd : pts d = pts c)
@@ -323,12 +335,13 @@ theorem pointConfigurationCount_insert_eq_insert_insert_of_torusWeightSeries_eq 
       (fun e he ↦ hcompd e (ht he)) hwc hwc' hwd (fun e he ↦ hpos e (hmono he))
       (hfin.subset fun e he ↦ ⟨hmono he.1, he.2⟩) hseries
 
-/-- **Period doubling through the points.** Let `c` be a torus outside `s` of label `(σ, j)`,
-`j ∈ {0, 1, 2}`, and let `c'` and `d` be compatible tori outside `s`: `c'` of the class of `c` and
-label `(σ, j + 1)`, and `d` of twice that class and label `(σ, j % 2)`, all three through the same
-points and with the same compatibility with the candidates of `s`. If the candidates have
-positive area `ω`, with finitely many of area at most `ω A`, then replacing `c` by `c'` and `d`
-does not change the count through the points in class `A`. -/
+/-- *Period doubling through the points.* Let {lean}`c` be a torus outside {lean}`s` of label
+$`(\sigma, j)`, $`j \in \{0, 1, 2\}`, and let {lean}`c'` and {lean}`d` be compatible tori outside
+{lean}`s`: {lean}`c'` of the class of {lean}`c` and label $`(\sigma, j + 1)`, and {lean}`d` of twice
+that class and label {forward_lean}`(σ, j % 2)`, all three through the same points and with the same
+compatibility with the candidates of {lean}`s`. If the candidates have positive area {lean}`ω`, with
+finitely many of area at most {lean}`ω A`, then replacing {lean}`c` by {lean}`c'` and {lean}`d` does
+not change the count through the points in class {lean}`A`. -/
 theorem pointConfigurationCount_insert_eq_insert_insert_of_eq_torusWeight_castSucc {c c' d : ι}
     (hc : c ∉ s) (hc' : c' ∉ s) (hd : d ∉ s) (hr : r c' d ∧ r d c') (hcls' : cls c' = cls c)
     (hclsd : cls d = 2 • cls c) (hpts' : pts c' = pts c) (hptsd : pts d = pts c)
@@ -343,12 +356,13 @@ theorem pointConfigurationCount_insert_eq_insert_insert_of_eq_torusWeight_castSu
   pointConfigurationCount_insert_eq_insert_insert_of_torusWeightSeries_eq hc hc' hd hr hcls'
     hclsd hpts' hptsd hcomp' hcompd hwc hwc' hwd hpos hfin (torusWeightSeries_castSucc σ₀ j)
 
-/-- **Period doubling through the points**, in the other direction. Let `c` be a torus outside `s`
-of label `(σ, j + 1)`, `j ∈ {0, 1, 2}`, and let `c'` and `d` be compatible tori outside `s`: `c'`
-of the class of `c` and label `(σ, j)`, and `d` of twice that class and label `(!σ, j % 2)`, all
-three through the same points and with the same compatibility with the candidates of `s`. If the
-candidates have positive area `ω`, with finitely many of area at most `ω A`, then replacing `c`
-by `c'` and `d` does not change the count through the points in class `A`. -/
+/-- *Period doubling through the points*, in the other direction. Let {lean}`c` be a torus outside
+{lean}`s` of label $`(\sigma, j + 1)`, $`j \in \{0, 1, 2\}`, and let {lean}`c'` and {lean}`d` be
+compatible tori outside {lean}`s`: {lean}`c'` of the class of {lean}`c` and label $`(\sigma, j)`,
+and {lean}`d` of twice that class and label {forward_lean}`(!σ, j % 2)`, all three through the same
+points and with the same compatibility with the candidates of {lean}`s`. If the candidates have
+positive area {lean}`ω`, with finitely many of area at most {lean}`ω A`, then replacing {lean}`c` by
+{lean}`c'` and {lean}`d` does not change the count through the points in class {lean}`A`. -/
 theorem pointConfigurationCount_insert_eq_insert_insert_of_eq_torusWeight_succ {c c' d : ι}
     (hc : c ∉ s) (hc' : c' ∉ s) (hd : d ∉ s) (hr : r c' d ∧ r d c') (hcls' : cls c' = cls c)
     (hclsd : cls d = 2 • cls c) (hpts' : pts c' = pts c) (hptsd : pts d = pts c)
@@ -363,12 +377,13 @@ theorem pointConfigurationCount_insert_eq_insert_insert_of_eq_torusWeight_succ {
   pointConfigurationCount_insert_eq_insert_insert_of_torusWeightSeries_eq hc hc' hd hr hcls'
     hclsd hpts' hptsd hcomp' hcompd hwc hwc' hwd hpos hfin (torusWeightSeries_succ σ₀ j)
 
-/-- **Changing the index of a torus below its double cover, through the points.** Let `c` and `c'`
-be tori outside `s` of the same class, through the same points, with the same determinant sign
-`σ`, with any indices `j` and `j'`, and with the same compatibility with the candidates of `s`. If
-the candidates have positive area `ω`, with finitely many of area at most `ω A`, and `ω A` is less
-than the area of the double cover of `c`, then replacing `c` by `c'` does not change the count
-through the points in class `A`. -/
+/-- *Changing the index of a torus below its double cover, through the points.* Let {lean}`c` and
+{lean}`c'` be tori outside {lean}`s` of the same class, through the same points, with the same
+determinant sign $`\sigma`, with any indices {lean}`j` and {lean}`j'`, and with the same
+compatibility with the candidates of {lean}`s`. If the candidates have positive area {lean}`ω`, with
+finitely many of area at most {lean}`ω A`, and {lean}`ω A` is less than the area of the double cover
+of {lean}`c`, then replacing {lean}`c` by {lean}`c'` does not change the count through the points in
+class {lean}`A`. -/
 theorem pointConfigurationCount_insert_eq_insert_of_area_lt_two_mul {c c' : ι} (hc : c ∉ s)
     (hc' : c' ∉ s) (hcls' : cls c' = cls c) (hpts' : pts c' = pts c)
     (hcomp' : ∀ e ∈ s, r c' e ∧ r e c' ↔ r c e ∧ r e c)

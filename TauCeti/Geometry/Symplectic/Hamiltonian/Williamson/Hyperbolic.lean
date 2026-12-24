@@ -10,74 +10,78 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Toral
 import Mathlib.Data.Finset.Sort
 import TauCeti.Geometry.Symplectic.Darboux.SkewAdjoint
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Williamson's classification of nondegenerate families: the hyperbolic case
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space. A family `Q` of quadratic forms
-on `V` is nondegenerate (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`) when the
-Hamiltonian endomorphisms `A_{Q i}` generate a Cartan subalgebra `𝔥` of `sp(V, ω)`. Williamson's
-classification puts such a family, up to its span, into a normal form made of elliptic,
-hyperbolic and focus-focus blocks in a suitable Darboux basis. This file proves the classification
-for the **split** Cartan subalgebras, those containing an element with `dim V` distinct real
-eigenvalues:
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space. A family $`Q` of quadratic
+forms on $`V` is nondegenerate ({name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`) when
+the Hamiltonian endomorphisms $`A_{Q i}` generate a Cartan subalgebra $`\mathfrak{h}` of
+$`sp(V, \omega)`. Williamson's classification puts such a family, up to its span, into a normal form
+made of elliptic, hyperbolic and focus-focus blocks in a suitable Darboux basis. This file proves
+the classification for the *split* Cartan subalgebras, those containing an element with $`\dim V`
+distinct real eigenvalues:
 
-`∃ P ∈ span Q, A_P has dim V distinct real eigenvalues  ↔  span Q = span (H₁, …, Hₙ)`
+$`\exists P \in \operatorname{span} Q,\ A_P \text{ has } \dim V \text{ distinct real eigenvalues} \iff \operatorname{span} Q = \operatorname{span}(H_1, \ldots, H_n)`
 
-for the hyperbolic blocks `Hₖ = xₖ yₖ` (`TauCeti.SymplecticForm.hyperbolic`) of some Darboux basis
-`(q₁, p₁, …, qₙ, pₙ)`
-(`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_mem_span_card_eq_finrank_iff`).
-In particular every form in the span of such a family is a combination `∑ₖ cₖ xₖ yₖ` in these
-common coordinates.
+for the hyperbolic blocks $`H_k = x_k y_k` ({name}`TauCeti.SymplecticForm.hyperbolic`) of some
+Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)`
+({forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_mem_span_card_eq_finrank_iff`).
+In particular every form in the span of such a family is a combination $`\sum_k c_k x_k y_k` in
+these common coordinates.
 
 The proof has two steps.
 
-* **Normal form of a regular hyperbolic Hamiltonian.** Let `A_P` have `dim V` distinct real
-  eigenvalues, with eigenvectors `e_μ`; they form a basis. Since `A_P ∈ sp(V, ω)`,
-  `(μ + ν) ω(e_μ, e_ν) = 0`, so by nondegeneracy each `e_μ` pairs nontrivially with some `e_ν`
-  and then `ν = -μ`. Hence the eigenvalues are `±a₁, …, ±aₙ` with `aₖ > 0`, and the eigenvectors
-  `qₖ = e_(aₖ)` together with suitably rescaled `pₖ ∝ e_(-aₖ)` form a Darboux basis in which
-  `P = ∑ₖ aₖ xₖ yₖ`
-  (`TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_sum_smul_hyperbolic`).
-* **Equality of spans.** The forms `Q i` Poisson-commute with `P`, since `𝔥` is abelian, and the
-  coefficients `aₖ` are nonzero with distinct squares, so every `Q i` is a combination of the
-  hyperbolic blocks
-  (`IsDarbouxBasis.mem_span_hyperbolic_of_quadraticPoissonBracket_eq_zero` in the namespace
-  `TauCeti.SymplecticForm`).
-  The hyperbolic blocks Poisson-commute, and a nondegenerate family is maximal among
-  Poisson-commuting families
-  (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.span_eq_of_span_le`), so the two spans
-  are equal.
+* *Normal form of a regular hyperbolic Hamiltonian.* Let $`A_P` have $`\dim V` distinct real
+  eigenvalues, with eigenvectors $`e_{\mu}`; they form a basis. Since $`A_P \in sp(V, \omega)`,
+  $`(\mu + \nu) \omega(e_{\mu}, e_{\nu}) = 0`, so by nondegeneracy each $`e_{\mu}` pairs
+  nontrivially with some $`e_{\nu}` and then $`\nu = -\mu`. Hence the eigenvalues are
+  $`\pm a_1, \ldots, \pm a_n` with $`a_k > 0`, and the eigenvectors $`q_k = e_{a_k}` together with
+  suitably rescaled $`p_k \propto e_{-a_k}` form a Darboux basis in which $`P = \sum_k a_k x_k y_k`
+  ({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_sum_smul_hyperbolic`).
+* *Equality of spans.* The forms $`Q_i` Poisson-commute with $`P`, since $`\mathfrak{h}` is abelian,
+  and the coefficients $`a_k` are nonzero with distinct squares, so every $`Q_i` is a combination of
+  the hyperbolic blocks
+  ({name (full := TauCeti.SymplecticForm.IsDarbouxBasis.mem_span_hyperbolic_of_quadraticPoissonBracket_eq_zero)}`IsDarbouxBasis.mem_span_hyperbolic_of_quadraticPoissonBracket_eq_zero`
+  in the namespace {name}`TauCeti.SymplecticForm`). The hyperbolic blocks Poisson-commute, and a
+  nondegenerate family is maximal among Poisson-commuting families
+  ({name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.span_eq_of_span_le`), so the two
+  spans are equal.
 
-Conversely the form `∑ₖ (k + 1) xₖ yₖ` has the `2n` distinct eigenvalues `±(k + 1)`.
+Conversely the form $`\sum_k (k + 1) x_k y_k` has the $`2n` distinct eigenvalues $`\pm(k + 1)`.
 
-Equivalently, the split Cartan subalgebras are those all of whose elements have real spectra:
-a nondegenerate family whose members `A_{Q i}` have real spectra (their generalized eigenspaces
-span `V`) spans the hyperbolic blocks of a Darboux basis
-(`exists_isDarbouxBasis_span_eq_span_hyperbolic_of_iSup_maxGenEigenspace_eq_top` in the namespace
-`IsNondegenerateQuadraticFamily`).
-Here the members are semisimple and commute, so the simultaneous hyperbolic normal form
-`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_smul_of_skewAdjoint` writes every
-`Q i` as `∑ₖ c i k Hₖ` in a common Darboux basis, without choosing a regular element. This
-characterizes the split nondegenerate families
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_span_eq_span_hyperbolic_iff`).
+Equivalently, the split Cartan subalgebras are those all of whose elements have real spectra: a
+nondegenerate family whose members $`A_{Q i}` have real spectra (their generalized eigenspaces span
+$`V`) spans the hyperbolic blocks of a Darboux basis
+({forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_hyperbolic_of_iSup_maxGenEigenspace_eq_top)}`exists_isDarbouxBasis_span_eq_span_hyperbolic_of_iSup_maxGenEigenspace_eq_top`
+in the namespace {name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`). Here the members
+are semisimple and commute, so the simultaneous hyperbolic normal form
+{name}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_smul_of_skewAdjoint` writes
+every $`Q_i` as $`\sum_k c(i, k) H_k` in a common Darboux basis, without choosing a regular element.
+This characterizes the split nondegenerate families
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_span_eq_span_hyperbolic_iff`).
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SymplecticForm`.
+All declarations are in the namespace {name}`TauCeti.SymplecticForm`.
 
-* `exists_isDarbouxBasis_eq_sum_smul_hyperbolic`: a quadratic form whose Hamiltonian endomorphism
-  has `dim V` distinct real eigenvalues is `∑ₖ aₖ xₖ yₖ` with `0 < a₁ < ⋯ < aₙ` in some Darboux
+* {forward (full := TauCeti.SymplecticForm.exists_isDarbouxBasis_eq_sum_smul_hyperbolic)}`exists_isDarbouxBasis_eq_sum_smul_hyperbolic`:
+  a quadratic form whose Hamiltonian endomorphism has $`\dim V` distinct real eigenvalues is
+  $`\sum_k a_k x_k y_k` with $`0 < a_1 < \cdots < a_n` in some Darboux basis.
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_hyperbolic)}`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_hyperbolic`:
+  a nondegenerate family whose span contains such a form spans the hyperbolic blocks of a Darboux
   basis.
-* `IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_hyperbolic`: a nondegenerate
-  family whose span contains such a form spans the hyperbolic blocks of a Darboux basis.
-* `IsNondegenerateQuadraticFamily.exists_mem_span_card_eq_finrank_iff`: this characterizes the
-  nondegenerate families of purely hyperbolic type.
-* `exists_isDarbouxBasis_span_eq_span_hyperbolic_of_iSup_maxGenEigenspace_eq_top`, in the namespace
-  `IsNondegenerateQuadraticFamily`: a nondegenerate family whose members have real spectra spans
-  the hyperbolic blocks of a Darboux basis.
-* `exists_isDarbouxBasis_span_eq_span_hyperbolic_iff`: a family spans the hyperbolic blocks of some
-  Darboux basis exactly when it is nondegenerate and its members have real spectra.
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_mem_span_card_eq_finrank_iff)}`IsNondegenerateQuadraticFamily.exists_mem_span_card_eq_finrank_iff`:
+  this characterizes the nondegenerate families of purely hyperbolic type.
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_hyperbolic_of_iSup_maxGenEigenspace_eq_top)}`exists_isDarbouxBasis_span_eq_span_hyperbolic_of_iSup_maxGenEigenspace_eq_top`,
+  in the namespace {name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`: a nondegenerate
+  family whose members have real spectra spans the hyperbolic blocks of a Darboux basis.
+* {forward (full := TauCeti.SymplecticForm.exists_isDarbouxBasis_span_eq_span_hyperbolic_iff)}`exists_isDarbouxBasis_span_eq_span_hyperbolic_iff`:
+  a family spans the hyperbolic blocks of some Darboux basis exactly when it is nondegenerate and
+  its members have real spectra.
 
 ## References
 
@@ -95,7 +99,7 @@ namespace TauCeti.SymplecticForm
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] {ω : SymplecticForm V}
 
-/-- The values `±cₖ` of an injective positive family `c` are pairwise distinct. -/
+/-- The values $`\pm c_k` of an injective positive family {lean}`c` are pairwise distinct. -/
 private theorem injective_matrixVecCons_neg {n : ℕ} {c : Fin n → ℝ} (hc : Function.Injective c)
     (hpos : ∀ k, 0 < c k) : Function.Injective fun i : Fin n × Fin 2 ↦ ![c i.1, -c i.1] i.2 := by
   rintro ⟨k, i⟩ ⟨l, j⟩ h
@@ -110,9 +114,9 @@ private theorem injective_matrixVecCons_neg {n : ℕ} {c : Fin n → ℝ} (hc : 
   · linarith
   · rw [hc h]
 
-/-- If the Hamiltonian endomorphism `A_P` has `dim V` distinct real eigenvalues `μ ∈ s`, with
-eigenvectors `e μ`, then each `e μ` pairs nontrivially with the eigenvector `e ν` for `ν = -μ`; in
-particular `-μ ∈ s`. -/
+/-- If the Hamiltonian endomorphism $`A_P` has $`\dim V` distinct real eigenvalues $`\mu \in s`,
+with eigenvectors {lean}`e μ`, then each {lean}`e μ` pairs nontrivially with the eigenvector
+$`e \nu` for $`\nu = -\mu`; in particular $`-\mu \in s`. -/
 private theorem exists_neg_apply_ne_zero {P : QuadraticForm ℝ V} {s : Finset ℝ}
     (hs : s.card = finrank ℝ V) {e : s → V}
     (he : ∀ μ : s, (ω.hamiltonianEnd P).HasEigenvector μ (e μ)) (μ : s) :
@@ -132,9 +136,9 @@ private theorem exists_neg_apply_ne_zero {P : QuadraticForm ℝ V} {s : Finset �
         (he μ).1 (he ν).1
   exact (he μ).2 (ω.nondegenerate.1 _ fun w ↦ by rw [h0, LinearMap.zero_apply])
 
-/-- A basis `(q₁, p₁, …, qₙ, pₙ)` of eigenvectors of `A_P`, with `A_P qₖ = aₖ qₖ` and
-`A_P pₖ = -aₖ pₖ` for distinct positive `aₖ` and with `ω(qₖ, pₖ) = 1`, is a Darboux basis: `ω`
-pairs eigenvectors trivially unless their eigenvalues add up to `0`. -/
+/-- A basis $`(q_1, p_1, \ldots, q_n, p_n)` of eigenvectors of $`A_P`, with $`A_P q_k = a_k q_k` and
+$`A_P p_k = -a_k p_k` for distinct positive $`a_k` and with $`\omega(q_k, p_k) = 1`, is a Darboux
+basis: {lean}`ω` pairs eigenvectors trivially unless their eigenvalues add up to $`0`. -/
 private theorem isDarbouxBasis_of_hasEigenvector {P : QuadraticForm ℝ V} {n : ℕ}
     {b : Basis (Fin n × Fin 2) ℝ V} {a : Fin n → ℝ} (ha : Function.Injective a)
     (ha0 : ∀ k, 0 < a k) (hq : ∀ k, (ω.hamiltonianEnd P).HasEigenvector (a k) (b (k, 0)))
@@ -152,8 +156,8 @@ private theorem isDarbouxBasis_of_hasEigenvector {P : QuadraticForm ℝ V} {n : 
   · exact hkl ▸ hqp k
   · exact horth (hq k) (hp l) fun h ↦ hkl (ha (by linarith))
 
-/-- A finite set `s` of reals, stable under negation and not containing `0`, is enumerated by the
-values `±aₖ`, where `a₀ < ⋯ < aₙ₋₁` are its positive elements. -/
+/-- A finite set {lean}`s` of reals, stable under negation and not containing $`0`, is enumerated by
+the values $`\pm a_k`, where $`a_0 < \cdots < a_{n-1}` are its positive elements. -/
 private theorem image_univ_matrixVecCons_neg_orderEmbOfFin {s : Finset ℝ}
     (hneg : ∀ μ ∈ s, -μ ∈ s) (hzero : (0 : ℝ) ∉ s) :
     Finset.univ.image (fun i : Fin (s.filter (0 < ·)).card × Fin 2 ↦
@@ -181,10 +185,10 @@ private theorem image_univ_matrixVecCons_neg_orderEmbOfFin {s : Finset ℝ}
       exact ⟨(k, 0), by simp [hk]⟩
 
 variable (ω) in
-/-- **A Darboux basis of eigenvectors of a regular hyperbolic Hamiltonian.** If the Hamiltonian
-endomorphism `A_P` of a quadratic form `P` has `dim V` distinct real eigenvalues, listed in a
-finite set `s`, then there are a Darboux basis `(q₁, p₁, …, qₙ, pₙ)` and reals
-`0 < a₁ < ⋯ < aₙ` with `A_P qₖ = aₖ qₖ` and `A_P pₖ = -aₖ pₖ`. -/
+/-- *A Darboux basis of eigenvectors of a regular hyperbolic Hamiltonian.* If the Hamiltonian
+endomorphism $`A_P` of a quadratic form {lean}`P` has $`\dim V` distinct real eigenvalues, listed in
+a finite set {lean}`s`, then there are a Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)` and reals
+$`0 < a_1 < \cdots < a_n` with $`A_P q_k = a_k q_k` and $`A_P p_k = -a_k p_k`. -/
 theorem exists_isDarbouxBasis_hamiltonianEnd_apply_eq {P : QuadraticForm ℝ V} {s : Finset ℝ}
     (hs : s.card = finrank ℝ V) (hP : ∀ μ ∈ s, (ω.hamiltonianEnd P).HasEigenvalue μ) :
     ∃ (n : ℕ) (b : Basis (Fin n × Fin 2) ℝ V) (a : Fin n → ℝ), ω.IsDarbouxBasis b ∧
@@ -234,10 +238,10 @@ theorem exists_isDarbouxBasis_hamiltonianEnd_apply_eq {P : QuadraticForm ℝ V} 
     ⟨(hbf k 0).apply_eq_smul, (hbf k 1).apply_eq_smul⟩⟩
 
 variable (ω) in
-/-- **Williamson's normal form of a regular hyperbolic quadratic Hamiltonian.** If the Hamiltonian
-endomorphism `A_P` of a quadratic form `P` has `dim V` distinct real eigenvalues, listed in a
-finite set `s`, then there are a Darboux basis `(q₁, p₁, …, qₙ, pₙ)` and reals
-`0 < a₁ < ⋯ < aₙ` with `P = ∑ₖ aₖ xₖ yₖ`. -/
+/-- *Williamson's normal form of a regular hyperbolic quadratic Hamiltonian.* If the Hamiltonian
+endomorphism $`A_P` of a quadratic form {lean}`P` has $`\dim V` distinct real eigenvalues, listed in
+a finite set {lean}`s`, then there are a Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)` and reals
+$`0 < a_1 < \cdots < a_n` with $`P = \sum_k a_k x_k y_k`. -/
 theorem exists_isDarbouxBasis_eq_sum_smul_hyperbolic {P : QuadraticForm ℝ V} {s : Finset ℝ}
     (hs : s.card = finrank ℝ V) (hP : ∀ μ ∈ s, (ω.hamiltonianEnd P).HasEigenvalue μ) :
     ∃ (n : ℕ) (b : Basis (Fin n × Fin 2) ℝ V) (a : Fin n → ℝ), ω.IsDarbouxBasis b ∧
@@ -251,10 +255,10 @@ namespace IsNondegenerateQuadraticFamily
 
 variable {ι : Type*} {Q : ι → QuadraticForm ℝ V}
 
-/-- **Williamson's classification, hyperbolic case.** If the span of a nondegenerate family `Q` of
-quadratic forms contains a form whose Hamiltonian endomorphism has `dim V` distinct real
-eigenvalues, then there is a Darboux basis whose hyperbolic blocks `Hₖ = xₖ yₖ` span the same
-space as `Q`. -/
+/-- *Williamson's classification, hyperbolic case.* If the span of a nondegenerate family {lean}`Q`
+of quadratic forms contains a form whose Hamiltonian endomorphism has $`\dim V` distinct real
+eigenvalues, then there is a Darboux basis whose hyperbolic blocks $`H_k = x_k y_k` span the same
+space as {lean}`Q`. -/
 theorem exists_isDarbouxBasis_span_eq_span_hyperbolic (h : ω.IsNondegenerateQuadraticFamily Q)
     {P : QuadraticForm ℝ V} (hP : P ∈ Submodule.span ℝ (Set.range Q)) {s : Finset ℝ}
     (hs : s.card = finrank ℝ V) (hPs : ∀ μ ∈ s, (ω.hamiltonianEnd P).HasEigenvalue μ) :
@@ -273,9 +277,9 @@ theorem exists_isDarbouxBasis_span_eq_span_hyperbolic (h : ω.IsNondegenerateQua
     (ω.quadraticPoissonBracket_eq_zero_of_mem_span h.quadraticPoissonBracket_eq_zero
       (Submodule.subset_span ⟨i, rfl⟩) hP)
 
-/-- **Nondegenerate families of hyperbolic type.** The span of a nondegenerate family `Q` of
-quadratic forms contains a form whose Hamiltonian endomorphism has `dim V` distinct real
-eigenvalues exactly when it is the span of the hyperbolic blocks `Hₖ = xₖ yₖ` of some Darboux
+/-- *Nondegenerate families of hyperbolic type.* The span of a nondegenerate family {lean}`Q` of
+quadratic forms contains a form whose Hamiltonian endomorphism has $`\dim V` distinct real
+eigenvalues exactly when it is the span of the hyperbolic blocks $`H_k = x_k y_k` of some Darboux
 basis. -/
 theorem exists_mem_span_card_eq_finrank_iff (h : ω.IsNondegenerateQuadraticFamily Q) :
     (∃ P ∈ Submodule.span ℝ (Set.range Q), ∃ s : Finset ℝ, s.card = finrank ℝ V ∧
@@ -305,9 +309,9 @@ theorem exists_mem_span_card_eq_finrank_iff (h : ω.IsNondegenerateQuadraticFami
     · rw [hb.hamiltonianEnd_sum_smul_hyperbolic_apply_snd]
       simp [ev]
 
-/-- **Williamson's theorem for split Cartan subalgebras.** A nondegenerate family of quadratic
-forms whose Hamiltonian endomorphisms have real spectra (their generalized eigenspaces span `V`)
-spans the same space of quadratic forms as the hyperbolic blocks `Hₖ = xₖ yₖ` of some Darboux
+/-- *Williamson's theorem for split Cartan subalgebras.* A nondegenerate family of quadratic forms
+whose Hamiltonian endomorphisms have real spectra (their generalized eigenspaces span {lean}`V`)
+spans the same space of quadratic forms as the hyperbolic blocks $`H_k = x_k y_k` of some Darboux
 basis. -/
 theorem exists_isDarbouxBasis_span_eq_span_hyperbolic_of_iSup_maxGenEigenspace_eq_top
     (h : ω.IsNondegenerateQuadraticFamily Q)
@@ -331,9 +335,9 @@ end IsNondegenerateQuadraticFamily
 
 variable {ι : Type*} {Q : ι → QuadraticForm ℝ V}
 
-/-- **Classification of split nondegenerate families.** A family of quadratic forms spans the same
-space as the hyperbolic blocks `Hₖ = xₖ yₖ` of some Darboux basis exactly when it is nondegenerate
-and the Hamiltonian endomorphisms of its members have real spectra. -/
+/-- *Classification of split nondegenerate families.* A family of quadratic forms spans the same
+space as the hyperbolic blocks $`H_k = x_k y_k` of some Darboux basis exactly when it is
+nondegenerate and the Hamiltonian endomorphisms of its members have real spectra. -/
 theorem exists_isDarbouxBasis_span_eq_span_hyperbolic_iff :
     (∃ (n : ℕ) (b : Basis (Fin n × Fin 2) ℝ V), ω.IsDarbouxBasis b ∧
       Submodule.span ℝ (Set.range Q) = Submodule.span ℝ (Set.range (hyperbolic b))) ↔

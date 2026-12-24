@@ -12,77 +12,83 @@ import TauCeti.Analysis.Calculus.FDeriv.PullbackEnd
 import TauCeti.Analysis.Complex.CauchyRiemann.NearlyHolomorphic
 import TauCeti.Geometry.Symplectic.Complex.Module.Conjugacy
 import TauCeti.LinearAlgebra.Complex.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity of intersections with an immersed pseudoholomorphic disc
 
-Let `J : V → (V →L[ℝ] V)` be an almost complex structure on a real normed space `V` of
-dimension four, written in coordinates, and let `u₀ : ℂ → V` be a `J`-holomorphic disc,
-`∂ₛu₀ + J(u₀) ∂ₜu₀ = 0`, immersed at a point `a₀`. The structure `J` need not be integrable. This
-file proves that `J`-holomorphic discs meet `u₀` near `u₀ a₀` positively: for a `C¹`
-`J`-holomorphic disc with values in the target of a chart `e` adapted to `u₀`, write
-`u₀ {a | (a, 0) ∈ e.source}` for the piece of `u₀` flattened by `e`. If the preimage of this piece
-under the disc is compact, the zero charge (`ContinuousMap.zeroCharge`) of the disc, counting its
-intersections with this piece with their topological multiplicities, is positive as soon as the
-disc meets this piece.
+Let $`J`, sending each point of $`V` to a continuous $`\mathbb{R}`-linear map from $`V` to $`V`, be
+an almost complex structure on a real normed space $`V` of dimension four, written in coordinates,
+and let $`u_0 : \mathbb{C} \to V` be a $`J`-holomorphic disc,
+$`\partial_s u_0 + J(u_0) \partial_t u_0 = 0`, immersed at a point $`a_0`. The structure $`J` need
+not be integrable. This file proves that $`J`-holomorphic discs meet $`u_0` near $`u_0 a_0`
+positively: for a $`C^1` $`J`-holomorphic disc with values in the target of a chart $`e` adapted to
+$`u_0`, write $`u_0(\{a \mid (a, 0) \in \operatorname{source}(e)\})` for the piece of $`u_0`
+flattened by $`e`. If the preimage of this piece under the disc is compact, the zero charge
+({name}`ContinuousMap.zeroCharge`) of the disc, counting its intersections with this piece with
+their topological multiplicities, is positive as soon as the disc meets this piece.
 
-* **Adapted coordinates with a complex normal coordinate.** In dimension four the normal space of
-  `u₀` is a complex line, so the coordinates adapted to `u₀` of
-  `TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le` can be taken with values in
-  `ℂ × ℂ`, and shrunk so that the structure read in them differs from `i` by at most a constant
-  times the normal coordinate on their whole source
-  (`TauCeti.exists_holomorphicAdaptedChart_complex_norm_pullbackEnd_sub_le`). In such a chart `e`,
-  the disc `u₀` is the zero section: a point `x` of the target of `e` lies on the piece
-  `u₀ {a | (a, 0) ∈ e.source}` of `u₀` flattened by `e` exactly when its normal coordinate
-  `(e.symm x).2` vanishes (`OpenPartialHomeomorph.isImage_of_coe_eq_normalExtension`). Other parts
-  of `u₀` passing through the target of `e` need not have vanishing normal coordinate.
-* **Positivity.** For a `C¹` `J`-holomorphic disc `u` in the target of such a chart, the normal
-  coordinate `b = (e.symm ∘ u).2` satisfies the Cauchy–Riemann inequality
-  `‖∂ₛb + i ∂ₜb‖ ≤ C ‖∂ₜ(e.symm ∘ u)‖ ‖b‖` (`TauCeti.norm_fderiv_snd_add_I_smul_le`). By the
-  similarity principle `b` is, near each of its zeros, a nonvanishing continuous function times a
-  holomorphic function, so each zero of `b` that is isolated has positive local index, and the
-  zeros of `b` are isolated when they form a compact set. So the zero charge of such a disc for
-  the normal coordinate is positive when the normal coordinate vanishes somewhere
-  (`TauCeti.zeroCharge_pos_of_cauchyRiemann`, from
-  `ContinuousMap.zeroCharge_pos_of_norm_le`).
-* **Local intersection numbers in any oriented normal coordinate.** Intersections are usually
-  counted through a normal coordinate that is not the one of an adapted chart, such as the
-  coordinate of a tube around `u₀` in a frame of its normal bundle. Let `ν : V → ℂ` vanish on `u₀`
-  near `a₀` and be strictly differentiable at `u₀ a₀` with derivative `L` orienting the normal
-  directions like `J`: `Im (conj (L n) L (J n)) > 0` for some `n` (necessarily off the tangent line
-  of `u₀`). In an adapted chart `e`, `ν ∘ e` vanishes on the zero section, so
-  `ν ∘ u = L W b + o(‖b‖)` for the normal frame `W` of the chart
-  (`HasStrictFDerivAt.isLittleO_sub_apply_inr`), and `L W` is a real-linear map of `ℂ` of
-  positive determinant (`TauCeti.det_comp_pos_of_im_conj_mul_pos`, from the oriented-area identity
-  `LinearMap.im_conj_apply_mul_apply_I_mul`). So `ν ∘ u` has, at an intersection point, the local
-  index of `b`
-  (`TauCeti.HomologicalOrientation.localIndex_eq_sign_det_mul_of_isLittleO`), which is positive
-  unless `ν ∘ u` vanishes identically there
-  (`TauCeti.HomologicalOrientation.localIndex_pos_of_isLittleO_of_norm_le`,
-  `TauCeti.localIndex_pos_of_cauchyRiemann`). In particular the intersection point is isolated.
+* *Adapted coordinates with a complex normal coordinate.* In dimension four the normal space of
+  $`u_0` is a complex line, so the coordinates adapted to $`u_0` of
+  {name}`TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le` can be taken with values in
+  $`\mathbb{C} \times \mathbb{C}`, and shrunk so that the structure read in them differs from $`i`
+  by at most a constant times the normal coordinate on their whole source
+  ({forward}`TauCeti.exists_holomorphicAdaptedChart_complex_norm_pullbackEnd_sub_le`). In such a
+  chart $`e`, the disc $`u_0` is the zero section: a point $`x` of the target of $`e` lies on the
+  piece $`u_0(\{a \mid (a, 0) \in \operatorname{source}(e)\})` of $`u_0` flattened by $`e` exactly
+  when its normal coordinate $`(e^{-1}(x))_2` vanishes
+  ({name}`OpenPartialHomeomorph.isImage_of_coe_eq_normalExtension`). Other parts of $`u_0` passing
+  through the target of $`e` need not have vanishing normal coordinate.
+* *Positivity.* For a $`C^1` $`J`-holomorphic disc $`u` in the target of such a chart, the normal
+  coordinate $`b = (e^{-1} \circ u)_2` satisfies the Cauchy–Riemann inequality
+  $`\|\partial_s b + i \partial_t b\| \le C \|\partial_t(e^{-1} \circ u)\| \|b\|`
+  ({name}`TauCeti.norm_fderiv_snd_add_I_smul_le`). By the similarity principle $`b` is, near each of
+  its zeros, a nonvanishing continuous function times a holomorphic function, so each zero of $`b`
+  that is isolated has positive local index, and the zeros of $`b` are isolated when they form a
+  compact set. So the zero charge of such a disc for the normal coordinate is positive when the
+  normal coordinate vanishes somewhere ({forward}`TauCeti.zeroCharge_pos_of_cauchyRiemann`, from
+  {name}`ContinuousMap.zeroCharge_pos_of_norm_le`).
+* *Local intersection numbers in any oriented normal coordinate.* Intersections are usually counted
+  through a normal coordinate that is not the one of an adapted chart, such as the coordinate of a
+  tube around $`u_0` in a frame of its normal bundle. Let $`\nu : V \to \mathbb{C}` vanish on $`u_0`
+  near $`a_0` and be strictly differentiable at $`u_0 a_0` with derivative $`L` orienting the normal
+  directions like $`J`: $`\operatorname{Im}(\operatorname{conj}(L(n), L, J(n))) > 0` for some $`n`
+  (necessarily off the tangent line of $`u_0`). In an adapted chart $`e`, $`\nu \circ e` vanishes on
+  the zero section, so $`\nu \circ u = L W b + o(\|b\|)` for the normal frame $`W` of the chart
+  ({name}`HasStrictFDerivAt.isLittleO_sub_apply_inr`), and $`L W` is a real-linear map of
+  $`\mathbb{C}` of positive determinant ({name}`TauCeti.det_comp_pos_of_im_conj_mul_pos`, from the
+  oriented-area identity {name}`LinearMap.im_conj_apply_mul_apply_I_mul`). So $`\nu \circ u` has, at
+  an intersection point, the local index of $`b`
+  ({name}`TauCeti.HomologicalOrientation.localIndex_eq_sign_det_mul_of_isLittleO`), which is
+  positive unless $`\nu \circ u` vanishes identically there
+  ({name}`TauCeti.HomologicalOrientation.localIndex_pos_of_isLittleO_of_norm_le`,
+  {forward}`TauCeti.localIndex_pos_of_cauchyRiemann`). In particular the intersection point is
+  isolated.
 
-The disc `u` may be tangent to `u₀` or singular at an intersection: such intersections are not
-excluded. The second disc is only required to be of class `C¹`.
+The disc $`u` may be tangent to $`u_0` or singular at an intersection: such intersections are not
+excluded. The second disc is only required to be of class $`C^1`.
 
 ## Main results
 
-* `TauCeti.exists_holomorphicAdaptedChart_complex_norm_pullbackEnd_sub_le`: in dimension four,
-  coordinates adapted to an immersed `J`-holomorphic disc with a complex normal coordinate and the
-  normal control on their whole source.
-* `TauCeti.exists_norm_fderiv_snd_symm_comp_add_I_smul_le`: in such a chart, the normal coordinate
-  of a `J`-holomorphic map satisfies a Cauchy–Riemann inequality.
-* `TauCeti.zeroCharge_pos_of_cauchyRiemann`: positivity of the zero charge, for the normal
-  coordinate of such a chart, of a `J`-holomorphic disc meeting the zero section.
-* `TauCeti.localIndex_pos_of_cauchyRiemann`: the local intersection number of two
-  `J`-holomorphic discs, measured by any oriented normal coordinate of the first, is positive
-  unless `ν ∘ u` vanishes identically near the intersection point.
+* {forward}`TauCeti.exists_holomorphicAdaptedChart_complex_norm_pullbackEnd_sub_le`: in dimension
+  four, coordinates adapted to an immersed $`J`-holomorphic disc with a complex normal coordinate
+  and the normal control on their whole source.
+* {forward}`TauCeti.exists_norm_fderiv_snd_symm_comp_add_I_smul_le`: in such a chart, the normal
+  coordinate of a $`J`-holomorphic map satisfies a Cauchy–Riemann inequality.
+* {forward}`TauCeti.zeroCharge_pos_of_cauchyRiemann`: positivity of the zero charge, for the normal
+  coordinate of such a chart, of a $`J`-holomorphic disc meeting the zero section.
+* {forward}`TauCeti.localIndex_pos_of_cauchyRiemann`: the local intersection number of two
+  $`J`-holomorphic discs, measured by any oriented normal coordinate of the first, is positive
+  unless $`\nu \circ u` vanishes identically near the intersection point.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 2.4 (adapted coordinates and the similarity
   principle) and Appendix E.2 (positivity of intersections).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6 (charges of discs).
 -/
 
@@ -97,14 +103,16 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {J : V → V →
 
 /-! ### Adapted coordinates with a complex normal coordinate -/
 
-/-- **Adapted coordinates in dimension four** (McDuff–Salamon, Lemma 2.4.2). Let `V` have real
-dimension four, let `u₀` be a `J`-holomorphic disc of class `C^ℓ`, `2 ≤ ℓ`, on an open `U ∋ a₀`,
-immersed at `a₀`, and let `J` be an almost complex structure of class `C^ℓ` on an open
-`Ω ⊇ u₀ (U)`. Then there are coordinates `e : ℂ × ℂ → V` adapted to `u₀`, the adapted extension
-`(a, w) ↦ u₀ a + Θ_a w` of some real-linear map `W : ℂ →L[ℝ] V`, complex-linear at `a₀` and
-spanning with `du₀(a₀)` all of `V`, defined near `(a₀, 0)`, of class `C^ℓ` with `C^ℓ` inverse, in
-which the structure read in the chart differs from multiplication by `i` by at most a constant times
-the normal coordinate on the whole source. -/
+/-- *Adapted coordinates in dimension four* (McDuff–Salamon, Lemma 2.4.2). Let {lean}`V` have real
+dimension four, let {lean}`u₀` be a {lean}`J`-holomorphic disc of class $`C^{\mathcal{l}}`,
+$`2 \le \mathcal{l}`, on an open $`U \ni a_0`, immersed at {lean}`a₀`, and let {lean}`J` be an
+almost complex structure of class $`C^{\mathcal{l}}` on an open $`\Omega \supseteq u_0 (U)`. Then
+there are coordinates $`e : \mathbb{C} \times \mathbb{C} \to V` adapted to {lean}`u₀`, the adapted
+extension $`(a, w) \mapsto u_0 a + \Theta_a w` of some continuous real-linear map
+$`W : \mathbb{C} \to V`, complex-linear at {lean}`a₀` and spanning with $`du_0(a_0)` all of
+{lean}`V`, defined near $`(a_0, 0)`, of class $`C^{\mathcal{l}}` with $`C^{\mathcal{l}}` inverse,
+in which the structure read in the chart differs from multiplication by $`i` by at most a constant
+times the normal coordinate on the whole source. -/
 theorem exists_holomorphicAdaptedChart_complex_norm_pullbackEnd_sub_le (hV : finrank ℝ V = 4)
     {U : Set ℂ} {Ω : Set V} {u₀ : ℂ → V} {a₀ : ℂ} {ℓ : ℕ∞ω}
     (hU : IsOpen U) (hΩ : IsOpen Ω) (ha₀ : a₀ ∈ U) (hℓ : 2 ≤ ℓ) (hu₀ : ContDiffOn ℝ ℓ u₀ U)
@@ -161,13 +169,15 @@ theorem exists_holomorphicAdaptedChart_complex_norm_pullbackEnd_sub_le (hV : fin
 
 /-! ### The normal coordinate of a pseudoholomorphic map -/
 
-/-- **The normal coordinate of a pseudoholomorphic map satisfies a Cauchy–Riemann inequality.** Let
-`e` be a chart `ℂ × ℂ → V`, of class `C¹` with `C¹` inverse, in which the structure `J` read in the
-chart differs from multiplication by `i` by at most `C` times the normal coordinate, such as the
-adapted coordinates of `TauCeti.exists_holomorphicAdaptedChart_complex_norm_pullbackEnd_sub_le`. For
-a `J`-holomorphic map `u` of class `C¹` on an open set `Ω`, with values in the target of `e`, the
-normal coordinate `b = (e.symm ∘ u).2` satisfies `‖∂ₛb + i ∂ₜb‖ ≤ M ‖b‖` on `Ω` for a function `M`
-bounded above near every point of `Ω`. -/
+/-- *The normal coordinate of a pseudoholomorphic map satisfies a Cauchy–Riemann inequality.* Let
+{lean}`e` be a chart $`\mathbb{C} \times \mathbb{C} \to V`, of class $`C^1` with $`C^1` inverse, in
+which the structure {lean}`J` read in the chart differs from multiplication by $`i` by at most
+{lean}`C` times the normal coordinate, such as the adapted coordinates of
+{name}`TauCeti.exists_holomorphicAdaptedChart_complex_norm_pullbackEnd_sub_le`. For a
+{lean}`J`-holomorphic map {lean}`u` of class $`C^1` on an open set {lean}`Ω`, with values in the
+target of {lean}`e`, the normal coordinate $`b = (e^{-1} \circ u)_2` satisfies
+$`\|\partial_s b + i \partial_t b\| \le M \|b\|` on {lean}`Ω` for a function $`M` bounded above near
+every point of {lean}`Ω`. -/
 theorem exists_norm_fderiv_snd_symm_comp_add_I_smul_le {e : OpenPartialHomeomorph (ℂ × ℂ) V}
     {C : ℝ} (he : ContDiffOn ℝ 1 e e.source) (hes : ContDiffOn ℝ 1 e.symm e.target)
     (hC : ∀ p ∈ e.source,
@@ -194,16 +204,18 @@ theorem exists_norm_fderiv_snd_symm_comp_add_I_smul_le {e : OpenPartialHomeomorp
 
 /-! ### Positivity of the zero charge -/
 
-/-- **Positivity of intersections with an immersed pseudoholomorphic disc.** Let `e` be a chart
-`ℂ × ℂ → V`, of class `C¹` with `C¹` inverse, in which the structure `J` read in the chart differs
-from multiplication by `i` by at most `C` times the normal coordinate, such as the adapted
-coordinates of `TauCeti.exists_holomorphicAdaptedChart_complex_norm_pullbackEnd_sub_le`. Let `u` be
-a `J`-holomorphic map of class `C¹` on the unit disc with values in the target of `e`, and let `σ`
-be a continuous disc in a space `Y` and `f : Y → ℂ` continuous with `f ∘ σ` the normal coordinate
-`(e.symm ∘ u).2` of `u`. If `σ⁻¹(f⁻¹(0))` is compact and nonempty, the zero charge of `σ` is
-positive. When `e` is adapted to a disc `u₀`, the zeros of `f ∘ σ` are the intersections of `u`
-with the piece `u₀ {a | (a, 0) ∈ e.source}` of `u₀` flattened by `e`, and the charge counts them
-with multiplicity. -/
+/-- *Positivity of intersections with an immersed pseudoholomorphic disc.* Let {lean}`e` be a chart
+$`\mathbb{C} \times \mathbb{C} \to V`, of class $`C^1` with $`C^1` inverse, in which the structure
+{lean}`J` read in the chart differs from multiplication by $`i` by at most {lean}`C` times the
+normal coordinate, such as the adapted coordinates of
+{name}`TauCeti.exists_holomorphicAdaptedChart_complex_norm_pullbackEnd_sub_le`. Let {lean}`u` be a
+{lean}`J`-holomorphic map of class $`C^1` on the unit disc with values in the target of {lean}`e`,
+and let {lean}`σ` be a continuous disc in a space {lean}`Y` and $`f : Y \to \mathbb{C}` continuous
+with $`f \circ \sigma` the normal coordinate {lean}`fun z => (e.symm (u z)).2` of {lean}`u`. If
+$`\sigma^{-1}(f^{-1}(0))` is compact and nonempty, the zero charge of {lean}`σ` is positive. When
+{lean}`e` is adapted to a disc $`u_0`, the zeros of $`f \circ \sigma` are the intersections of
+{lean}`u` with the piece $`u_0(\{a \mid (a, 0) \in \operatorname{source}(e)\})` of $`u_0` flattened
+by {lean}`e`, and the charge counts them with multiplicity. -/
 theorem zeroCharge_pos_of_cauchyRiemann {e : OpenPartialHomeomorph (ℂ × ℂ) V} {C : ℝ}
     (he : ContDiffOn ℝ 1 e e.source) (hes : ContDiffOn ℝ 1 e.symm e.target)
     (hC : ∀ p ∈ e.source,
@@ -220,16 +232,20 @@ theorem zeroCharge_pos_of_cauchyRiemann {e : OpenPartialHomeomorph (ℂ × ℂ) 
 
 /-! ### Positivity of local intersection numbers -/
 
-/-- **Positivity of the local intersection number of two pseudoholomorphic discs.** Let `V` have
-real dimension four, let `u₀` be a `J`-holomorphic disc of class `C^ℓ`, `2 ≤ ℓ`, on an open
-`U ∋ a₀`, immersed at `a₀`, with `J` of class `C^ℓ` on an open `Ω ⊇ u₀ (U)`, and let `u` be a
-`J`-holomorphic map of class `C¹` on an open `D ∋ z₀` with `u z₀ = u₀ a₀`. Let `ν : V → ℂ` be an
-oriented normal coordinate of `u₀` at `u₀ a₀`: it vanishes on `u₀` near `a₀`, it is strictly
-differentiable at `u₀ a₀` with derivative `L`, and `L` carries `n` and `J n` to a positive basis of
-`ℂ`, `Im (conj (L n) L (J n)) > 0`, for some vector `n` (necessarily not tangent to `u₀` at `a₀`,
-since `L` vanishes on that tangent line). If `f` agrees with `ν ∘ u` near `z₀` and does not vanish
-identically near `z₀`, the local index of `f` at `z₀` is positive, for the same orientation `o` of
-`ℂ` on source and target. In particular `z₀` is an isolated zero of `f`. -/
+/-- *Positivity of the local intersection number of two pseudoholomorphic discs.* Let {lean}`V` have
+real dimension four, let {lean}`u₀` be a {lean}`J`-holomorphic disc of class $`C^{\mathcal{l}}`,
+$`2 \le \mathcal{l}`, on an open $`U \ni a_0`, immersed at {lean}`a₀`, with {lean}`J` of class
+$`C^{\mathcal{l}}` on an open $`\Omega \supseteq u_0 (U)`, and let {lean}`u` be a
+{lean}`J`-holomorphic map of class $`C^1` on an open $`D \ni z_0` with {lean}`u z₀ = u₀ a₀`. Let
+$`\nu : V \to \mathbb{C}` be an oriented normal coordinate of {lean}`u₀` at {lean}`u₀ a₀`: it
+vanishes on {lean}`u₀` near {lean}`a₀`, it is strictly differentiable at {lean}`u₀ a₀` with
+derivative {lean}`L`, and {lean}`L` carries {lean}`n` and {lean}`J n` to a positive basis of
+$`\mathbb{C}`, $`\operatorname{Im}(\operatorname{conj}(L(n), L, J(n))) > 0`, for some vector
+{lean}`n` (necessarily not tangent to {lean}`u₀` at {lean}`a₀`, since {lean}`L` vanishes on that
+tangent line). If {lean}`f` agrees with $`\nu \circ u` near {lean}`z₀` and does not vanish
+identically near {lean}`z₀`, the local index of {lean}`f` at {lean}`z₀` is positive, for the same
+orientation {lean}`o` of $`\mathbb{C}` on source and target. In particular {lean}`z₀` is an isolated
+zero of {lean}`f`. -/
 theorem localIndex_pos_of_cauchyRiemann (hV : finrank ℝ V = 4)
     (o : HomologicalOrientation ℂ ℂ 2) {U : Set ℂ} {Ω : Set V} {u₀ : ℂ → V} {a₀ : ℂ} {ℓ : ℕ∞ω}
     (hU : IsOpen U) (hΩ : IsOpen Ω) (ha₀ : a₀ ∈ U) (hℓ : 2 ≤ ℓ) (hu₀ : ContDiffOn ℝ ℓ u₀ U)

@@ -7,42 +7,49 @@ module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Quantization
 public import TauCeti.MeasureTheory.Integral.EnergyConcentration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many bubbling points
 
-Let `J` be a `C²` almost complex structure, written as a matrix-valued function
-`J : V → (V →L[ℝ] V)` on an open set `W` of a real inner product space, and let `K ⊆ W` be
-compact. Consider a sequence of solutions `uₖ : ℂ → V` of the Cauchy--Riemann equation
-`∂ₜu = J(u) ∂ₛu` on an open set `Ω ⊆ ℂ`, with image in `K` and energy `∫_Ω ‖∂ₛuₖ‖² ≤ E`.
+Let $`J` be a $`C^2` almost complex structure, written as a matrix-valued function $`J`, a map from
+$`V` to the continuous $`\mathbb{R}`-linear maps from $`V` to $`V`, on an open set $`W` of a real
+inner product space, and let $`K \subseteq W` be compact. Consider a sequence of solutions
+$`u_k : \mathbb{C} \to V` of the Cauchy--Riemann equation $`\partial_t u = J(u)\, \partial_s u` on
+an open set $`\Omega \subseteq \mathbb{C}`, with image in $`K` and energy
+$`\int_\Omega \|\partial_s u_k\|^2 \le E`.
 
 This file proves the first step of Gromov compactness for such a sequence. There is a threshold
-`δ > 0`, depending only on `J` and `K`, such that after passing to a subsequence the differentials
-`duₖ` are uniformly bounded on every compact subset of `Ω` off a finite set `Z ⊆ Ω` of *bubbling
-points*, with `#Z ≤ E / δ`. At every point of `Z` energy at least `δ` concentrates: for each
-`ε > 0`, the disk of radius `ε` about it eventually carries energy at least `δ`.
+$`\delta > 0`, depending only on $`J` and $`K`, such that after passing to a subsequence the
+differentials $`du_k` are uniformly bounded on every compact subset of $`\Omega` off a finite set
+$`Z \subseteq \Omega` of *bubbling points*, with $`\#Z \le E / \delta`. At every point of $`Z`
+energy at least $`\delta` concentrates: for each $`\varepsilon > 0`, the disk of radius
+$`\varepsilon` about it eventually carries energy at least $`\delta`.
 
 The threshold is that of the energy concentration theorem
-`TauCeti.exists_pos_forall_eventually_le_setIntegral_norm_fderiv_one_sq_ball`: wherever the
-differentials blow up, every small disk eventually carries energy at least `δ`. The counting
+{name}`TauCeti.exists_pos_forall_eventually_le_setIntegral_norm_fderiv_one_sq_ball`: wherever the
+differentials blow up, every small disk eventually carries energy at least $`\delta`. The counting
 argument that turns this into finitely many blow-up points is
-`TauCeti.exists_strictMono_finset_forall_le_of_concentration`.
+{name}`TauCeti.exists_strictMono_finset_forall_le_of_concentration`.
 
-Off `Z`, these uniform bounds are the input for Arzelà--Ascoli, which extracts a subsequence
+Off $`Z`, these uniform bounds are the input for Arzelà--Ascoli, which extracts a subsequence
 converging uniformly on compact sets. That extraction, the elliptic regularity that upgrades it to
-`C^∞` convergence to a `J`-holomorphic limit, and the rescaling that produces bubbles at the
-points of `Z` are not carried out here.
+$`C^{\infty}` convergence to a $`J`-holomorphic limit, and the rescaling that produces bubbles at
+the points of $`Z` are not carried out here.
 
 ## Main results
 
-* `TauCeti.exists_pos_forall_exists_strictMono_finset_norm_fderiv_le`: a sequence of
-  `J`-holomorphic curves with bounded energy has a subsequence whose differentials are uniformly
-  bounded on compact sets off finitely many bubbling points, each carrying energy at least `δ`.
+* {forward}`TauCeti.exists_pos_forall_exists_strictMono_finset_norm_fderiv_le`: a sequence of
+  $`J`-holomorphic curves with bounded energy has a subsequence whose differentials are uniformly
+  bounded on compact sets off finitely many bubbling points, each carrying energy at least
+  $`\delta`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.6 (the finite set of points at which the
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.6 (the finite set of points at which the
   derivatives of a sequence of curves with bounded energy blow up).
 -/
 
@@ -55,13 +62,15 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable {J : V → V →L[ℝ] V} {W K : Set V}
 
-/-- **Finitely many bubbling points.** Let `J` be `C²` on an open set `W` containing a compact
-set `K`, with `J(x)² = -1` on `K`. There is a threshold `δ > 0` with the following property. Let
-`uₖ` be `C³` solutions of `∂ₜu = J(u) ∂ₛu` on an open set `Ω ⊆ ℂ`, with image in `K`, integrable
-energy density on `Ω`, and energy `∫_Ω ‖∂ₛuₖ‖² ≤ E`. Then there are a subsequence `φ` and a
-finite set `Z ⊆ Ω` with `#Z * δ ≤ E` such that, along `φ`, every disk about a point of `Z`
-eventually carries energy at least `δ`, and the differentials `du_{φ n}` are uniformly bounded on
-every compact subset of `Ω \ Z`. -/
+/-- *Finitely many bubbling points.* Let {lean}`J` be $`C^2` on an open set {lean}`W` containing a
+compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be $`C^3` solutions of $`\partial_t u = J(u)\, \partial_s u` on an
+open set $`\Omega \subseteq \mathbb{C}`, with image in {lean}`K`, integrable energy density on
+$`\Omega`, and energy $`\int_\Omega \|\partial_s u_k\|^2 \le E`. Then there are a subsequence
+$`\varphi` and a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E` such that, along
+$`\varphi`, every disk about a point of $`Z` eventually carries energy at least $`\delta`, and the
+differentials $`du_{\varphi n}` are uniformly bounded on every compact subset of
+$`\Omega \setminus Z`. -/
 theorem exists_pos_forall_exists_strictMono_finset_norm_fderiv_le
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) :

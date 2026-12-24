@@ -10,52 +10,60 @@ import Mathlib.Data.Nat.Factorization.Basic
 import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Cover.OddDegree
 import TauCeti.GroupTheory.Index.DvdPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted determinant signs of the covers of a torus of every finite degree
 
-Let `C = ℂ ⧸ Λ` be a torus and `D = ∂bar + ν + μ conj` the normal Cauchy–Riemann operator of an
-embedded pseudoholomorphic torus in a `Λ`-periodic unitary frame of its normal line. In Taubes's
-count of pseudoholomorphic curves a square-zero torus `C` carries the determinant signs
-`s χ = TauCeti.torusTwistSign` of `D` twisted by its sign characters `χ : Λ → ℤ/2`, and a torus
-covering `C` with multiplicity carries those of the pulled-back operator on the cover. A sublattice
-`Λ' ≤ Λ` defines the cover `C' = ℂ ⧸ Λ'`, of degree `[Λ : Λ']`, with signs `s' φ` for the sign
-characters `φ : Λ' → ℤ/2`. The splitting of the flat bundle of `φ` along the cover prescribes the
-signs (`TauCeti.coverTwistSign`)
+Let $`C = \mathbb{C} / \Lambda` be a torus and $`D = \bar\partial + \nu + \mu \operatorname{conj}`
+the normal Cauchy–Riemann operator of an embedded pseudoholomorphic torus in a $`\Lambda`-periodic
+unitary frame of its normal line. In Taubes's count of pseudoholomorphic curves a square-zero torus
+$`C` carries the determinant signs $`s(\chi)`, given by {name}`TauCeti.torusTwistSign`, of $`D`
+twisted by its sign characters $`\chi : \Lambda \to \mathbb{Z}/2`, and a torus covering $`C` with
+multiplicity carries those of the pulled-back operator on the cover. A sublattice
+$`\Lambda' \le \Lambda` defines the cover $`C' = \mathbb{C} / \Lambda'`, of degree
+$`[\Lambda : \Lambda']`, with signs $`s' \varphi` for the sign characters
+$`\varphi : \Lambda' \to \mathbb{Z}/2`. The splitting of the flat bundle of $`\varphi` along the
+cover prescribes the signs ({name}`TauCeti.coverTwistSign`)
 
-`s' φ = ∏ s χ`, over the sign characters `χ` of `Λ` restricting to `φ`.
+$`s'(\varphi) = \prod s(\chi)`, over the sign characters $`\chi` of $`\Lambda` restricting to
+$`\varphi`.
 
-This file proves this law for covers of every finite degree, at every sign character `φ` at which
-the twisted operator of the cover is nondegenerate (`TauCeti.torusTwistSign_eq_coverTwistSign`).
-It combines the two cases already treated:
+This file proves this law for covers of every finite degree, at every sign character $`\varphi` at
+which the twisted operator of the cover is nondegenerate
+({forward}`TauCeti.torusTwistSign_eq_coverTwistSign`). It combines the two cases already treated:
 
 * covers of degree a power of two
-  (`TauCeti.torusTwistSign_eq_coverTwistSign_of_relIndex_eq_two_pow`);
+  ({name}`TauCeti.torusTwistSign_eq_coverTwistSign_of_relIndex_eq_two_pow`);
 * covers of odd degree, on which restriction of sign characters is a bijection and
-  `s'(χ|Λ') = s(χ)` (`TauCeti.torusTwistSign_comp_inclusion_of_odd_relIndex`).
+  $`s'(\chi|\Lambda') = s(\chi)` ({name}`TauCeti.torusTwistSign_comp_inclusion_of_odd_relIndex`).
 
-**The argument.** Write `[Λ : Λ'] = 2 ^ k * m` with `m` odd. The vectors `v ∈ Λ` with `m • v ∈ Λ'`
-form a lattice `Λ''` between `Λ'` and `Λ` with `[Λ'' : Λ'] = m` and `[Λ : Λ''] = 2 ^ k`
-(`AddSubgroup.exists_relIndex_eq_and_relIndex_eq_of_coprime`), so the cover factors as
-`ℂ ⧸ Λ' → ℂ ⧸ Λ'' → ℂ ⧸ Λ`, of odd degree followed by degree a power of two. The sign character `φ`
-of `Λ'` is the restriction of a unique sign character `ψ` of `Λ''`, and `s' φ = s'' ψ` by the odd
-case. Then `s'' ψ ≠ 0`, and the power-of-two case writes `s'' ψ` as the product of the signs `s χ`
-over the `χ` restricting to `ψ`. These are exactly the `χ` restricting to `φ`, since restriction
-from `Λ''` to `Λ'` is injective.
+*The argument.* Write $`[\Lambda : \Lambda'] = 2^k \cdot m` with $`m` odd. The vectors
+$`v \in \Lambda` with $`m \cdot v \in \Lambda'` form a lattice $`\Lambda''` between $`\Lambda'` and
+$`\Lambda` with $`[\Lambda'' : \Lambda'] = m` and $`[\Lambda : \Lambda''] = 2^k`
+({name}`AddSubgroup.exists_relIndex_eq_and_relIndex_eq_of_coprime`), so the cover factors as
+$`\mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda'' \to \mathbb{C} / \Lambda`, of odd degree followed
+by degree a power of two. The sign character $`\varphi` of $`\Lambda'` is the restriction of a
+unique sign character $`\psi` of $`\Lambda''`, and $`s' \varphi = s'' \psi` by the odd case. Then
+$`s'' \psi \ne 0`, and the power-of-two case writes $`s'' \psi` as the product of the signs
+$`s \chi` over the $`\chi` restricting to $`\psi`. These are exactly the $`\chi` restricting to
+$`\varphi`, since restriction from $`\Lambda''` to $`\Lambda'` is injective.
 
 The nondegeneracy of the twisted operator of the cover is a hypothesis, as in the power-of-two
-case: a summand of the splitting that commutes with a complex structure contributes `+` only when
-it is bijective, and `0` otherwise.
+case: a summand of the splitting that commutes with a complex structure contributes $`+` only when
+it is bijective, and $`0` otherwise.
 
 ## Main results
 
-* `TauCeti.torusTwistSign_eq_coverTwistSign`: on a cover of a torus of any finite degree, the
-  twisted determinant signs are the cover signs at every nondegenerate twist.
+* {forward}`TauCeti.torusTwistSign_eq_coverTwistSign`: on a cover of a torus of any finite degree,
+  the twisted determinant signs are the cover signs at every nondegenerate twist.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
 -/
 
 public section
@@ -75,19 +83,22 @@ variable {Λ Λ' : AddSubgroup ℂ} [DiscreteTopology Λ] [DiscreteTopology Λ']
   (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν') (hμ' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ')
 
 include hν hμ in
-/-- **The determinant signs of a cover of a torus of any finite degree.** Let `Λ` be a full
-lattice and `Λ' ≤ Λ` a sublattice, so that `ℂ ⧸ Λ'` is a finite cover of the torus `ℂ ⧸ Λ`, and
-let the coefficients `ν'`, `μ'` on `ℂ ⧸ Λ'` be pulled back from `ν`, `μ` on `ℂ ⧸ Λ`, as for the
-normal operator of a torus covered by `ℂ ⧸ Λ'`. For `1 < p < ∞` and a sign character `φ` of `Λ'`
-at which the twisted operator of the cover is nondegenerate, its twisted determinant sign
-(`TauCeti.torusTwistSign`) is the sign `TauCeti.coverTwistSign` prescribes from the twisted signs
-of `ℂ ⧸ Λ`,
+/-- *The determinant signs of a cover of a torus of any finite degree.* Let {lean}`Λ` be a full
+lattice and $`\Lambda' \le \Lambda` a sublattice, so that $`\mathbb{C} / \Lambda'` is a finite cover
+of the torus $`\mathbb{C} / \Lambda`, and let the coefficients {lean}`ν'`, {lean}`μ'` on
+$`\mathbb{C} / \Lambda'` be pulled back from {lean}`ν`, {lean}`μ` on $`\mathbb{C} / \Lambda`, as for
+the normal operator of a torus covered by $`\mathbb{C} / \Lambda'`. For $`1 < p < \infty` and a sign
+character {lean}`φ` of {lean}`Λ'` at which the twisted operator of the cover is nondegenerate, its
+twisted determinant sign ({name}`TauCeti.torusTwistSign`) is the sign {name}`TauCeti.coverTwistSign`
+prescribes from the twisted signs of $`\mathbb{C} / \Lambda`,
 
-`s' φ = ∏ s χ`, over the sign characters `χ` of `Λ` restricting to `φ`,
+$`s'(\varphi) = \prod s(\chi)`, over the sign characters $`\chi` of {lean}`Λ` restricting to
+{lean}`φ`,
 
-with the sign characters of `Λ'` read as those of the subgroup `Λ'.addSubgroupOf Λ` of `Λ`. This
-extends `TauCeti.torusTwistSign_eq_coverTwistSign_of_relIndex_eq_two_pow` from covers of degree
-a power of two to all finite covers. The hypothesis `s' φ ≠ 0` is used as there. -/
+with the sign characters of {lean}`Λ'` read as those of the subgroup {lean}`Λ'.addSubgroupOf Λ` of
+{lean}`Λ`. This extends {name}`TauCeti.torusTwistSign_eq_coverTwistSign_of_relIndex_eq_two_pow` from
+covers of degree a power of two to all finite covers. The hypothesis $`s' \varphi \ne 0` is used as
+there. -/
 theorem torusTwistSign_eq_coverTwistSign [IsZLattice ℝ Λ.toIntSubmodule]
     [IsZLattice ℝ Λ'.toIntSubmodule] (hΛ : Λ' ≤ Λ) (hν'_eq : ∀ z : ℂ, ν' z = ν z)
     (hμ'_eq : ∀ z : ℂ, μ' z = μ z) (hp : 1 < p) (hp_top : p ≠ ⊤) {φ : Λ' →+ ZMod 2}

@@ -12,90 +12,101 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight
 
 import TauCeti.Dynamics.PeriodicPts.PeriodDoubling.Bifurcation
 import TauCeti.Topology.Algebra.Module.Determinant.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period doubling of orbit tori
 
-Let `φ` be an area-preserving map of a surface. A periodic orbit `γ` of `φ` with linearized return
-map `P` gives an orbit torus `S¹ × γ` in `S¹ × Y_φ`, with the four-twist signs
-`TauCeti.orbitTorusTwistSign P`: `+` on the two sign characters nontrivial on the circle `S¹`,
-`sgn det (1 - P)` on the trivial character and `sgn det (1 + P)` on the character `ι` nontrivial on
-`γ` only (`ι = prodIntAddMonoidHomEquiv (ZMod 2) (0, 1)` on `H₁(S¹ × γ; ℤ) = ℤ × ℤ`). Taubes's
-count of embedded tori is invariant under the bifurcations of a generic path. In a *period
-doubling* the sign of the character `ι` reverses and a torus in twice the class appears, and the
-count is unchanged when the new torus carries the signs of the double cover defined by `ι`
-(`TauCeti.configurationCount_insert_eq_insert_insert_of_eq_torusWeight_coverTwistSign`, which
+Let $`\varphi` be an area-preserving map of a surface. A periodic orbit $`\gamma` of $`\varphi` with
+linearized return map $`P` gives an orbit torus $`S^1 \times \gamma` in $`S^1 \times Y_{\varphi}`,
+with the four-twist signs {forward}`TauCeti.orbitTorusTwistSign` of $`P`: $`+` on the two sign
+characters nontrivial on the circle $`S^1`, $`\operatorname{sgn} \det (1 - P)` on the trivial
+character and $`\operatorname{sgn} \det (1 + P)` on the character $`\iota` nontrivial on $`\gamma`
+only ({forward_lean (ns := TauCeti)}`ι = prodIntAddMonoidHomEquiv (ZMod 2) (0, 1)` on
+$`H_1(S^1 \times \gamma; \mathbb{Z}) = \mathbb{Z} \times \mathbb{Z}`). Taubes's count of embedded
+tori is invariant under the bifurcations of a generic path. In a *period doubling* the sign of the
+character $`\iota` reverses and a torus in twice the class appears, and the count is unchanged when
+the new torus carries the signs of the double cover defined by $`\iota`
+({name}`TauCeti.configurationCount_insert_eq_insert_insert_of_eq_torusWeight_coverTwistSign`, which
 takes these signs as hypotheses). This file derives them for orbit tori from the fixed-point index
 of the plane return maps, assuming the finite-dimensional reduction that identifies the tori near
 the bifurcation with those fixed points (not formalized here): the weights of the tori are
 hypotheses, required to be the labels that the return maps prescribe.
 
-Along a homotopy `φ_τ` of plane maps undergoing a period doubling
-(`ContinuousMap.Homotopy.IsPeriodDoubling`), a fixed point `p₀` of `φ₀` with return map `P₀`
-becomes a fixed point `p₁` of `φ₁` with return map `P₁`, and an orbit `{q, φ₁ q}` of period two
-appears, with return map `Q = D₂ D₁` the derivative of `φ₁²` at `q`. The fixed-point index gives
-`sgn det (1 - P₁) = sgn det (1 - P₀)`, `sgn det (1 + P₁) = -sgn det (1 + P₀)` and
-`sgn det (1 - Q) = sgn det (1 - P₀²)`
-(`TauCeti.Dynamics.PeriodicPts.PeriodDoubling.Basic`). Therefore
+Along a homotopy $`\varphi_{\tau}` of plane maps undergoing a period doubling
+({name}`ContinuousMap.Homotopy.IsPeriodDoubling`), a fixed point $`p_0` of $`\varphi_0` with return
+map $`P_0` becomes a fixed point $`p_1` of $`\varphi_1` with return map $`P_1`, and an orbit
+$`\{q, \varphi_1(q)\}` of period two appears, with return map $`Q = D_2 D_1` the derivative of
+$`\varphi_1^2` at $`q`. The fixed-point index gives
+$`\operatorname{sgn} \det (1 - P_1) = \operatorname{sgn} \det (1 - P_0)`,
+$`\operatorname{sgn} \det (1 + P_1) = -\operatorname{sgn} \det (1 + P_0)` and
+$`\operatorname{sgn} \det (1 - Q) = \operatorname{sgn} \det (1 - P_0^2)`
+({module}`TauCeti.Dynamics.PeriodicPts.PeriodDoubling.Basic`). Therefore
 
-* the signs of the torus of `p₁` are those of the torus of `p₀` with the sign of `ι` reversed
-  (`TauCeti.orbitTorusTwistSign_eq_update_neg`);
-* the new torus of `{q, φ₁ q}` has the weight of the double cover of the torus of `p₀` defined by
-  `ι`, as soon as `0 ≤ det (1 + Q)` (`TauCeti.torusWeight_coverTwistSign_ker_orbitTorusTwistSign`).
-  The untwisted sign of that double cover is `sgn det (1 - P₀²)`, and its twist index is `0`,
-  because the sign characters of the double cover that are restrictions are nontrivial on `S¹`.
-  The condition on `det (1 + Q)` is not implied by the index of the second iterates. It is
-  implied by the index of the fourth iterates, which counts the four-fold covers of the torus of
-  `p₀`, when the fixed points of `φ_τ⁴` in `U` form a compact set and, at `τ = 0` and `τ = 1`, no
-  orbit of period four passes through `U`; for instance when no orbit of period four passes
-  through `U` along the homotopy (`ContinuousMap.Homotopy.IsPeriodDoubling.det_one_add_comp_pos`).
-  For a smooth family it also holds close to the bifurcation for another reason (see below):
-  there `Q` is close to `P²` for a return map `P` with eigenvalue `-1`, and
-  `det (1 + P²) = 2 + 2 (det P)² > 0` (`Matrix.det_one_add_sq_of_det_one_add_eq_zero`).
+* the signs of the torus of $`p_1` are those of the torus of $`p_0` with the sign of $`\iota`
+  reversed ({forward}`TauCeti.orbitTorusTwistSign_eq_update_neg`);
+* the new torus of $`\{q, \varphi_1(q)\}` has the weight of the double cover of the torus of $`p_0`
+  defined by $`\iota`, as soon as $`0 \le \det (1 + Q)`
+  ({forward}`TauCeti.torusWeight_coverTwistSign_ker_orbitTorusTwistSign`). The untwisted sign of
+  that double cover is $`\operatorname{sgn} \det (1 - P_0^2)`, and its twist index is $`0`, because
+  the sign characters of the double cover that are restrictions are nontrivial on $`S^1`. The
+  condition on $`\det (1 + Q)` is not implied by the index of the second iterates. It is implied by
+  the index of the fourth iterates, which counts the four-fold covers of the torus of $`p_0`, when
+  the fixed points of $`\varphi_{\tau}^4` in $`U` form a compact set and, at $`\tau = 0` and
+  $`\tau = 1`, no orbit of period four passes through $`U`; for instance when no orbit of period
+  four passes through $`U` along the homotopy
+  ({name}`ContinuousMap.Homotopy.IsPeriodDoubling.det_one_add_comp_pos`). For a smooth family it
+  also holds close to the bifurcation for another reason (see below): there $`Q` is close to $`P^2`
+  for a return map $`P` with eigenvalue $`-1`, and $`\det (1 + P^2) = 2 + 2 (\det P)^2 > 0`
+  ({name}`Matrix.det_one_add_sq_of_det_one_add_eq_zero`).
 
-Together, the weighted count is unchanged when the torus of `p₀` is replaced by the tori of `p₁` and
-of `{q, φ₁ q}`, all with the labels that their return maps prescribe, under these conditions on
-the fourth iterates (`TauCeti.configurationCount_insert_eq_insert_insert_of_isPeriodDoubling`).
-The sign bookkeeping is the statement about return maps
-`TauCeti.configurationCount_insert_eq_insert_insert_of_sign_det`.
+Together, the weighted count is unchanged when the torus of $`p_0` is replaced by the tori of $`p_1`
+and of $`\{q, \varphi_1(q)\}`, all with the labels that their return maps prescribe, under these
+conditions on the fourth iterates
+({forward}`TauCeti.configurationCount_insert_eq_insert_insert_of_isPeriodDoubling`). The sign
+bookkeeping is the statement about return maps
+{forward}`TauCeti.configurationCount_insert_eq_insert_insert_of_sign_det`.
 
-For instance an elliptic fixed point, of local series `1 / (1 - t)`, becomes negative hyperbolic,
-of series `1 + t`, and sheds an elliptic orbit of period two, of series `1 / (1 - t²)`. Read
+For instance an elliptic fixed point, of local series $`1 / (1 - t)`, becomes negative hyperbolic,
+of series $`1 + t`, and sheds an elliptic orbit of period two, of series $`1 / (1 - t^2)`. Read
 backwards, the same statement covers an orbit of period two dying into a fixed point.
 
-**Flips of a smooth family.** For a family `φ s` of plane maps, jointly `C³`, with a branch of
-fixed points `p s` undergoing a flip at `t` in the sense of
-`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`, all of these conditions follow
-from the derivatives of the family, with no hypothesis on the fourth iterates
-(`TauCeti.exists_mem_nhds_eventually_configurationCount_insert_eq_insert_insert_of_flip`): for
-parameters `s₀` and `s₁` near `t` on the two sides of the flip, the signs of
-`det (1 ∓ D(φ s)_{p s})` and of `det (1 - Q)` come from the Jacobian signs of the flip
-(`TauCeti.exists_mem_nhds_eventually_sign_det_periodDoubling`), and `det (1 + Q) > 0` because the
-born orbit stays close to `p t` (`TauCeti.eventually_det_one_add_fderiv_comp_fderiv_pos`). So the
-count is the same with the torus of `p s₀` as with the tori of `p s₁` and of the born orbit.
+*Flips of a smooth family.* For a family $`\varphi s` of plane maps, jointly $`C^3`, with a branch
+of fixed points $`p(s)` undergoing a flip at $`t` in the sense of
+{name}`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`, all of these conditions
+follow from the derivatives of the family, with no hypothesis on the fourth iterates
+({forward}`TauCeti.exists_mem_nhds_eventually_configurationCount_insert_eq_insert_insert_of_flip`):
+for parameters $`s_0` and $`s_1` near $`t` on the two sides of the flip, the signs of
+$`\det (1 \mp D(\varphi s)_{p s})` and of $`\det (1 - Q)` come from the Jacobian signs of the flip
+({name}`TauCeti.exists_mem_nhds_eventually_sign_det_periodDoubling`), and $`\det (1 + Q) > 0`
+because the born orbit stays close to $`p(t)`
+({name}`TauCeti.eventually_det_one_add_fderiv_comp_fderiv_pos`). So the count is the same with the
+torus of $`p s_0` as with the tori of $`p s_1` and of the born orbit.
 
-As in `TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight`, the labels here are those that
-the signs of `det (1 ∓ P)` prescribe; that these are the determinant signs of the twisted normal
-operators of the orbit tori is a separate comparison.
+As in {module}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight`, the labels here are
+those that the signs of $`\det (1 \mp P)` prescribe; that these are the determinant signs of the
+twisted normal operators of the orbit tori is a separate comparison.
 
 ## Main results
 
-* `TauCeti.orbitTorusTwistSign_eq_update_neg`: the signs of a torus whose return map passes
-  through the eigenvalue `-1`.
-* `TauCeti.torusWeight_coverTwistSign_ker_orbitTorusTwistSign`: the weight of the double cover of
-  an orbit torus defined by the character nontrivial on the orbit only.
-* `TauCeti.configurationCount_insert_eq_insert_insert_of_sign_det`: invariance of the count when
-  the return maps have the signs of a period doubling.
-* `TauCeti.configurationCount_insert_eq_insert_insert_of_isPeriodDoubling`: invariance of the
-  count under the period doubling of an orbit torus.
-* `TauCeti.exists_mem_nhds_eventually_configurationCount_insert_eq_insert_insert_of_flip`:
+* {forward}`TauCeti.orbitTorusTwistSign_eq_update_neg`: the signs of a torus whose return map passes
+  through the eigenvalue $`-1`.
+* {forward}`TauCeti.torusWeight_coverTwistSign_ker_orbitTorusTwistSign`: the weight of the double
+  cover of an orbit torus defined by the character nontrivial on the orbit only.
+* {forward}`TauCeti.configurationCount_insert_eq_insert_insert_of_sign_det`: invariance of the count
+  when the return maps have the signs of a period doubling.
+* {forward}`TauCeti.configurationCount_insert_eq_insert_insert_of_isPeriodDoubling`: invariance of
+  the count under the period doubling of an orbit torus.
+* {forward}`TauCeti.exists_mem_nhds_eventually_configurationCount_insert_eq_insert_insert_of_flip`:
   invariance of the count across a flip of a smooth family of return maps.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127--158.
 * J. Guckenheimer and P. Holmes, *Nonlinear Oscillations, Dynamical Systems, and Bifurcations of
   Vector Fields*, Applied Mathematical Sciences 42, Springer, 1983, Section 3.5 (the flip
@@ -112,10 +123,11 @@ section Signs
 
 variable {R : Type*} [CommRing R] [LinearOrder R] {P P₀ P₁ Q : Matrix (Fin 2) (Fin 2) R}
 
-/-- **The signs of an orbit torus whose return map passes through the eigenvalue `-1`.** If
-`sgn det (1 - P₁) = sgn det (1 - P₀)` and `sgn det (1 + P₁) = -sgn det (1 + P₀)`, then the signs
-that `P₁` prescribes are those of `P₀` with the sign of the character `ι` nontrivial on the orbit
-only reversed. -/
+/-- *The signs of an orbit torus whose return map passes through the eigenvalue $`-1`.* If
+$`\operatorname{sgn} \det (1 - P_1) = \operatorname{sgn} \det (1 - P_0)` and
+$`\operatorname{sgn} \det (1 + P_1) = -\operatorname{sgn} \det (1 + P_0)`, then the signs that
+{lean}`P₁` prescribes are those of {lean}`P₀` with the sign of the character $`\iota` nontrivial on
+the orbit only reversed. -/
 theorem orbitTorusTwistSign_eq_update_neg [DecidableEq (ℤ × ℤ →+ ZMod 2)]
     (h₁ : SignType.sign (1 - P₁).det = SignType.sign (1 - P₀).det)
     (h₂ : SignType.sign (1 + P₁).det = -SignType.sign (1 + P₀).det) :
@@ -126,11 +138,12 @@ theorem orbitTorusTwistSign_eq_update_neg [DecidableEq (ℤ × ℤ →+ ZMod 2)]
     orbitTorusTwistSign_prodIntAddMonoidHomEquiv_zero_one, ← orbitTorusTwistSign_zero,
     Function.update_eq_self]
 
-/-- **The weight of the double cover of an orbit torus along the orbit.** Let `ι` be the sign
-character of `S¹ × γ` nontrivial on the orbit `γ` only. If `sgn det (1 - Q) = sgn det (1 - P²)`
-and `0 ≤ det (1 + Q)`, then the torus with the signs that `Q` prescribes has the weight of the
-double cover defined by `ι` of the torus with the signs that `P` prescribes: both have untwisted
-sign `sgn det (1 - P²)` and twist index `0`. -/
+/-- *The weight of the double cover of an orbit torus along the orbit.* Let $`\iota` be the sign
+character of $`S^1 \times \gamma` nontrivial on the orbit $`\gamma` only. If
+$`\operatorname{sgn} \det (1 - Q) = \operatorname{sgn} \det (1 - P^2)` and {lean}`0 ≤ det (1 + Q)`,
+then the torus with the signs that {lean}`Q` prescribes has the weight of the double cover defined
+by $`\iota` of the torus with the signs that {lean}`P` prescribes: both have untwisted sign
+$`\operatorname{sgn} \det (1 - P^2)` and twist index $`0`. -/
 theorem torusWeight_coverTwistSign_ker_orbitTorusTwistSign [IsStrictOrderedRing R]
     (hQ : SignType.sign (1 - Q).det = SignType.sign (1 - P ^ 2).det) (hQ' : 0 ≤ (1 + Q).det) :
     torusWeight (decide (coverTwistSign (prodIntAddMonoidHomEquiv (ZMod 2) (0, 1)).ker
@@ -162,14 +175,17 @@ end Signs
 variable {ι G : Type*} [AddCommGroup G] {r : ι → ι → Prop} {cls : ι → G} {w : ι → ℕ → ℤ}
   {s : Set ι} {A : G} {ω : G →+ ℝ}
 
-/-- **Period doubling of an orbit torus, in terms of the return maps.** Let `P₀`, `P₁` and `Q` be
-`2 × 2` return maps with `det (1 - P₀) ≠ 0` and `det (1 + P₀) ≠ 0`, such that
-`sgn det (1 - P₁) = sgn det (1 - P₀)` and `sgn det (1 + P₁) = -sgn det (1 + P₀)`, while
-`sgn det (1 - Q) = sgn det (1 - P₀²)` and `det (1 + Q) ≥ 0`. Let `c`, `c'` and `d` be tori outside
-`s` weighted by the labels that `P₀`, `P₁` and `Q` prescribe: `c'` of the class of `c` and `d` of
-twice that class, compatible with each other and with the same compatibility with the candidates of
-`s` as `c`. If the candidates have positive area `ω`, with finitely many of area at most `ω A`,
-then replacing `c` by `c'` and `d` does not change the count in class `A`. -/
+/-- *Period doubling of an orbit torus, in terms of the return maps.* Let {lean}`P₀`, {lean}`P₁` and
+{lean}`Q` be $`2 \times 2` return maps with {lean}`det (1 - P₀) ≠ 0` and {lean}`det (1 + P₀) ≠ 0`,
+such that $`\operatorname{sgn} \det (1 - P_1) = \operatorname{sgn} \det (1 - P_0)` and
+$`\operatorname{sgn} \det (1 + P_1) = -\operatorname{sgn} \det (1 + P_0)`, while
+$`\operatorname{sgn} \det (1 - Q) = \operatorname{sgn} \det (1 - P_0^2)` and
+{lean}`det (1 + Q) ≥ 0`. Let {lean}`c`, {lean}`c'` and {lean}`d` be tori outside {lean}`s` weighted
+by the labels that {lean}`P₀`, {lean}`P₁` and {lean}`Q` prescribe: {lean}`c'` of the class of
+{lean}`c` and {lean}`d` of twice that class, compatible with each other and with the same
+compatibility with the candidates of {lean}`s` as {lean}`c`. If the candidates have positive area
+{lean}`ω`, with finitely many of area at most {lean}`ω A`, then replacing {lean}`c` by {lean}`c'`
+and {lean}`d` does not change the count in class {lean}`A`. -/
 theorem configurationCount_insert_eq_insert_insert_of_sign_det {R : Type*} [CommRing R]
     [LinearOrder R] [IsStrictOrderedRing R] {P₀ P₁ Q : Matrix (Fin 2) (Fin 2) R}
     (hsub : (1 - P₀).det ≠ 0) (hadd : (1 + P₀).det ≠ 0)
@@ -200,9 +216,9 @@ theorem configurationCount_insert_eq_insert_insert_of_sign_det {R : Type*} [Comm
   · rw [hwd]
     exact (torusWeight_coverTwistSign_ker_orbitTorusTwistSign hQ hQ').symm
 
-/-- `TauCeti.configurationCount_insert_eq_insert_insert_of_sign_det` for return maps of the plane
-given as continuous linear maps `P₀`, `P₁` and `Q = D₂ ∘L D₁`, with weights read through their
-matrices. -/
+/-- {name}`TauCeti.configurationCount_insert_eq_insert_insert_of_sign_det` for return maps of the
+plane given as continuous linear maps {lean}`P₀`, {lean}`P₁` and $`Q =` {lean}`D₂ ∘L D₁`, with
+weights read through their matrices. -/
 private theorem configurationCount_insert_eq_insert_insert_of_sign_det_clm
     {P₀ P₁ D₁ D₂ : (Fin 2 → ℝ) →L[ℝ] Fin 2 → ℝ}
     (hsub : (1 - P₀).det ≠ 0) (hadd : (1 + P₀).det ≠ 0)
@@ -239,19 +255,22 @@ private theorem configurationCount_insert_eq_insert_insert_of_sign_det_clm
   exact configurationCount_insert_eq_insert_insert_of_sign_det hsub hadd h₁ h₂ hQ hQ' hc hc' hd hr
     hcls' hclsd hcomp' hcompd hwc hwc' hwd hpos hfin
 
-/-- **Period doubling of an orbit torus leaves the count unchanged.** Let `φ_τ` be a homotopy of
-maps of the plane undergoing a period doubling on `U` (`ContinuousMap.Homotopy.IsPeriodDoubling`),
-from the fixed point `p₀` of `φ₀`, with derivative `P₀`, to the fixed point `p₁` of `φ₁`, with
-derivative `P₁`, and the orbit `{q, φ₁ q}` of period two of `φ₁`, with derivatives `D₁` at `q`
-and `D₂` at `φ₁ q`, all nondegenerate as fixed points of the fourth iterates, and suppose that the
-points `(τ, z)` of `[0, 1] × U` with `φ_τ⁴ z = z` form a compact set, every point of `U` fixed by
-`φ₀⁴` is fixed by `φ₀²`, and every point of `U` fixed by `φ₁⁴` is fixed by `φ₁²`, as holds for
-instance when no orbit of period four passes through `U` along the homotopy. Let `c`, `c'` and
-`d` be tori outside `s` weighted by the labels that the return maps `P₀`, `P₁` and `D₂ D₁`
-prescribe: `c'` of the class of `c` and `d` of twice that class, compatible with each other and with
-the same compatibility with the candidates of `s` as `c`. If the candidates have positive area `ω`,
-with finitely many of area at most `ω A`, then replacing `c` by `c'` and `d` does not change the
-count in class `A`. -/
+/-- *Period doubling of an orbit torus leaves the count unchanged.* Let $`\varphi_{\tau}` be a
+homotopy of maps of the plane undergoing a period doubling on {lean}`U`
+({name}`ContinuousMap.Homotopy.IsPeriodDoubling`), from the fixed point {lean}`p₀` of {lean}`φ₀`,
+with derivative {lean}`P₀`, to the fixed point {lean}`p₁` of {lean}`φ₁`, with derivative {lean}`P₁`,
+and the orbit $`\{q, \varphi_1(q)\}` of period two of {lean}`φ₁`, with derivatives {lean}`D₁` at
+{lean}`q` and {lean}`D₂` at {lean}`φ₁ q`, all nondegenerate as fixed points of the fourth iterates,
+and suppose that the points $`(\tau, z)` of $`[0, 1] \times U` with $`\varphi_{\tau}^4 z = z` form a
+compact set, every point of {lean}`U` fixed by $`\varphi_0^4` is fixed by $`\varphi_0^2`, and every
+point of {lean}`U` fixed by $`\varphi_1^4` is fixed by $`\varphi_1^2`, as holds for instance when no
+orbit of period four passes through {lean}`U` along the homotopy. Let {lean}`c`, {lean}`c'` and
+{lean}`d` be tori outside {lean}`s` weighted by the labels that the return maps {lean}`P₀`,
+{lean}`P₁` and $`D_2 D_1` prescribe: {lean}`c'` of the class of {lean}`c` and {lean}`d` of twice
+that class, compatible with each other and with the same compatibility with the candidates of
+{lean}`s` as {lean}`c`. If the candidates have positive area {lean}`ω`, with finitely many of area
+at most {lean}`ω A`, then replacing {lean}`c` by {lean}`c'` and {lean}`d` does not change the count
+in class {lean}`A`. -/
 theorem configurationCount_insert_eq_insert_insert_of_isPeriodDoubling
     {φ₀ φ₁ : C(Fin 2 → ℝ, Fin 2 → ℝ)} {Φ : φ₀.Homotopy φ₁} {U : Opens (Fin 2 → ℝ)}
     {p₀ p₁ q : Fin 2 → ℝ} (hΦ : Φ.IsPeriodDoubling U p₀ p₁ q)
@@ -303,28 +322,31 @@ theorem configurationCount_insert_eq_insert_insert_of_isPeriodDoubling
     hr hcls' hclsd hcomp' hcompd hwc hwc' hwd hpos hfin
 
 
-/-- **A flip of the return maps leaves the count unchanged.** Let `φ s` be a family of maps of the
-plane, jointly `C³` near `(t, p t)`, with a `C³` branch of fixed points `φ s (p s) = p s`,
-undergoing a flip at `t` (`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`):
-`P = D(φ t)_{p t}` has `P - 1` bijective, the kernel of `P + 1` is the line through `v` and its
-range the kernel of `ψ`, `P a - a = D²(φ t)_{p t} (v, v)`, and
+/-- *A flip of the return maps leaves the count unchanged.* Let $`\varphi s` be a family of maps of
+the plane, jointly $`C^3` near {lean}`(t, p t)`, with a $`C^3` branch of fixed points
+{lean}`∀ s, φ s (p s) = p s`, undergoing a flip at {lean}`t`
+({name}`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`):
+$`P = D(\varphi t)_{p t}` has $`P - 1` bijective, the kernel of $`P + 1` is the line through
+{lean}`v` and its range the kernel of {lean}`ψ`, $`P a - a = D^2(\varphi t)_{p t} (v, v)`, and
 
-`κ = (ψ (D³(φ t)_{p t} (v, v, v)) - 3 ψ (D²(φ t)_{p t} (a, v))) · ψ (∂ₛ D(φ s)_{p s} v) ≠ 0`.
+$`\kappa = (\psi(D^3(\varphi t)_{p t}(v, v, v)) - 3 \psi(D^2(\varphi t)_{p t}(a, v))) \cdot \psi(\partial_s D(\varphi s)_{p s} v) \ne 0`.
 
-There is a neighbourhood `U` of `p t` such that, for `s₀` and `s₁` near `t` on the two sides of
-the flip, `κ (s₀ - t) > 0 > κ (s₁ - t)`, the only point of `U` fixed by `φ s₀ ∘ φ s₀` is `p s₀`,
-the points of `U` fixed by `φ s₁ ∘ φ s₁` are `p s₁` and an orbit `{q, φ s₁ q}` of period two, and
-the following holds. Let `c`, `c'` and `d` be tori outside `s` weighted by the labels that the
-return maps `D(φ s₀)_{p s₀}`, `D(φ s₁)_{p s₁}` and `D(φ s₁)_{φ s₁ q} ∘ D(φ s₁)_q` prescribe: `c'`
-of the class of `c` and `d` of twice that class, compatible with each other and with the same
-compatibility with the candidates of `s` as `c`. If the candidates have positive area `ω`, with
-finitely many of area at most `ω A`, then replacing `c` by `c'` and `d` does not change the count
-in class `A`.
+There is a neighbourhood $`U` of {lean}`p t` such that, for $`s_0` and $`s_1` near {lean}`t` on the
+two sides of the flip, $`\kappa (s_0 - t) > 0 > \kappa (s_1 - t)`, the only point of $`U` fixed by
+$`\varphi s_0 \circ \varphi s_0` is $`p s_0`, the points of $`U` fixed by
+$`\varphi s_1 \circ \varphi s_1` are $`p s_1` and an orbit $`\{q, (\varphi s_1)(q)\}` of period two,
+and the following holds. Let $`c`, $`c'` and $`d` be tori outside {lean}`s` weighted by the labels
+that the return maps $`D(\varphi s_0)_{p s_0}`, $`D(\varphi s_1)_{p s_1}` and
+$`D(\varphi s_1)_{\varphi s_1 q} \circ D(\varphi s_1)_q` prescribe: $`c'` of the class of $`c` and
+$`d` of twice that class, compatible with each other and with the same compatibility with the
+candidates of {lean}`s` as $`c`. If the candidates have positive area {lean}`ω`, with finitely many
+of area at most {lean}`ω A`, then replacing $`c` by $`c'` and $`d` does not change the count in
+class {lean}`A`.
 
-Unlike `TauCeti.configurationCount_insert_eq_insert_insert_of_isPeriodDoubling`, the hypotheses
-concern only the smooth family, its branch of fixed points and its derivatives at the flip point:
-no condition on the fourth iterates and no sign or nondegeneracy of the return maps at `s₀` and
-`s₁` is assumed. -/
+Unlike {name}`TauCeti.configurationCount_insert_eq_insert_insert_of_isPeriodDoubling`, the
+hypotheses concern only the smooth family, its branch of fixed points and its derivatives at the
+flip point: no condition on the fourth iterates and no sign or nondegeneracy of the return maps at
+$`s_0` and $`s_1` is assumed. -/
 theorem exists_mem_nhds_eventually_configurationCount_insert_eq_insert_insert_of_flip
     {φ : ℝ → (Fin 2 → ℝ) → Fin 2 → ℝ} {p : ℝ → Fin 2 → ℝ} {t : ℝ}
     (hφ : ContDiffAt ℝ 3 (Function.uncurry φ) (t, p t)) (hp : ContDiffAt ℝ 3 p t)

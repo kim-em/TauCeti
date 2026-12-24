@@ -10,76 +10,85 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Model
 public import TauCeti.Geometry.Symplectic.Manifold.ZeroCharge
 import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.RingTheory.Polynomial.Vieta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Positive intersections of `J_N`-holomorphic discs with the root multigraph
+# Positive intersections of $`J_N`-holomorphic discs with the root multigraph
 
-Let `b₁, …, b_m` be functions on an open set `U` of the base `ℂ`, with `b_j(y) = e_j(R(y))` for
-the multiset `R(y)` of the `m` roots of
+Let $`b_1, \ldots, b_m` be functions on an open set $`U` of the base $`\mathbb{C}`, with
+$`b_j(y) = e_j(R(y))` for the multiset $`R(y)` of the $`m` roots of
 
-`P_y(W) = ∏_{a ∈ R(y)} (W - a) = Wᵐ - b₁(y) W^(m-1) + ⋯ + (-1)ᵐ b_m(y)`,
+$`P_y(W) = \prod_{a \in R(y)} (W - a) = W^m - b_1(y) W^{m-1} + \cdots + (-1)^m b_m(y)`,
 
-and suppose that they solve the equation of the elementary symmetric functions of `m` solutions of
-the real Cauchy–Riemann operator `D_C = \bar∂ + ν W + μ \bar W`,
+and suppose that they solve the equation of the elementary symmetric functions of $`m` solutions of
+the real Cauchy–Riemann operator $`D_C = \bar\partial + \nu W + \mu \bar W`,
 
-`\bar∂ b_j + j ν b_j + (∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)) μ = 0`,  `1 ≤ j ≤ m`.
+$`\bar\partial b_j + j \nu b_j + \left(\sum_{w \in R} \bar w\, e_{j-1}(R \setminus w)\right) \mu = 0`,
+$`1 \le j \le m`.
 
-In Taubes's analysis of Seiberg–Witten solutions concentrating along a pseudoholomorphic curve
-`C`, these are the limits of the Newton coefficients of the normal moments of the curvature
-current, and the root multigraph `Z = {(y, w) : w ∈ R(y)}` in the normal model `ℂ × ℂ` with the
-almost complex structure `J_N = TauCeti.normalModelStructure` of `D_C` is the candidate limiting
-curve. Over `U`, its integers are the zero charges `ContinuousMap.zeroCharge` of the
-function `(y, w) ↦ P_y(w)` on `U × ℂ`, whose zero set is `Z ∩ (U × ℂ)`: the number of zeros of
-`P_y(w)` along a disc, counted with their topological multiplicities. This file proves that these
-integers are positive on `C¹` `J_N`-holomorphic discs meeting `Z` with compact preimage of `Z`,
-collisions of the roots included.
+In Taubes's analysis of Seiberg–Witten solutions concentrating along a pseudoholomorphic curve $`C`,
+these are the limits of the Newton coefficients of the normal moments of the curvature current, and
+the root multigraph $`Z = \{(y, w) : w \in R(y)\}` in the normal model
+$`\mathbb{C} \times \mathbb{C}` with the almost complex structure $`J_N` =
+{name}`TauCeti.normalModelStructure` of $`D_C` is the candidate limiting curve. Over $`U`, its
+integers are the zero charges {name}`ContinuousMap.zeroCharge` of the function
+$`(y, w) \mapsto P_y(w)` on $`U \times \mathbb{C}`, whose zero set is
+$`Z \cap (U \times \mathbb{C})`: the number of zeros of $`P_y(w)` along a disc, counted with their
+topological multiplicities. This file proves that these integers are positive on $`C^1`
+$`J_N`-holomorphic discs meeting $`Z` with compact preimage of $`Z`, collisions of the roots
+included.
 
-**The `\bar∂`-equation along a disc.** Let `u = (f, g)` be a `J_N`-holomorphic disc, so that `f` is
-holomorphic and `\bar∂ g + \bar f' (ν(f) g + μ(f) \bar g) = 0`. Then `Φ(z) = P_{f(z)}(g(z))`
-satisfies
+*The $`\bar\partial`-equation along a disc.* Let $`u = (f, g)` be a $`J_N`-holomorphic disc, so that
+$`f` is holomorphic and $`\bar\partial g + \bar f' (\nu(f) g + \mu(f) \bar g) = 0`. Then
+$`\Phi(z) = P_{f(z)}(g(z))` satisfies
 
-`\bar∂ Φ = -\bar f' (m ν(f) Φ + μ(f) ∑_{a ∈ R(f)} \overline{(g - a)} ∏_{c ∈ R(f) ∖ a} (g - c))`
+$`\bar\partial \Phi = -\bar f' \left(m \nu(f) \Phi + \mu(f) \sum_{a \in R(f)} \overline{(g - a)} \prod_{c \in R(f) \setminus a} (g - c)\right)`
 
-at every point where `f` lies over `U`
-(`TauCeti.conjWirtingerDeriv_prod_map_sub_apply_one_eq_of_isJHolomorphicAt`). This is the
-general `\bar∂`-equation of `y ↦ P_y(v(y))` (`TauCeti.conjWirtingerDeriv_pow_add_sum_eq`), read
-along `f` and combined with the normal equation of `g`. Where the roots are simple, each factor
-`g - a(f)` of `Φ` solves the same real-linear equation as `g`, because the roots solve `D_C`; but
-the identity is polynomial in the `b_j` and needs no simplicity, so it also holds over the
-collisions of the roots, where the root branches are not differentiable functions of the base.
-Each term of the sum has modulus `|Φ|`, so
+at every point where $`f` lies over $`U`
+({forward}`TauCeti.conjWirtingerDeriv_prod_map_sub_apply_one_eq_of_isJHolomorphicAt`). This is the
+general $`\bar\partial`-equation of $`y \mapsto P_y(v(y))`
+({name}`TauCeti.conjWirtingerDeriv_pow_add_sum_eq`), read along $`f` and combined with the normal
+equation of $`g`. Where the roots are simple, each factor $`g - a(f)` of $`\Phi` solves the same
+real-linear equation as $`g`, because the roots solve $`D_C`; but the identity is polynomial in the
+$`b_j` and needs no simplicity, so it also holds over the collisions of the roots, where the root
+branches are not differentiable functions of the base. Each term of the sum has modulus $`|\Phi|`,
+so
 
-`|\bar∂ Φ| ≤ m |f'| (‖ν(f)‖ + ‖μ(f)‖) |Φ|`
+$`|\bar\partial \Phi| \le m |f'| (\|\nu(f)\| + \|\mu(f)\|) |\Phi|`
 
-(`TauCeti.norm_conjWirtingerDeriv_prod_map_sub_apply_one_le_of_isJHolomorphicAt`).
+({forward}`TauCeti.norm_conjWirtingerDeriv_prod_map_sub_apply_one_le_of_isJHolomorphicAt`).
 
-**Positivity.** For a `C¹` disc this Cauchy–Riemann inequality, with a locally bounded coefficient,
-makes `Φ` a nonvanishing continuous function times a holomorphic one near each of its zeros, by the
-similarity principle, so every zero has positive local index
-(`ContinuousMap.zeroCharge_pos_of_norm_le`). Hence the zero charge of a `C¹` `J_N`-holomorphic disc
-meeting `Z`, with compact preimage of `Z`, is positive
-(`TauCeti.zeroCharge_pos_of_isJHolomorphicOn_normalModelStructure`): positivity of intersections
-of `J_N`-holomorphic discs with the root multigraph, with the multiplicities of its branches. The
-other laws of a positive cohomology assignment (`TauCeti.PositiveCohomologyAssignment`) hold for
-the zero charges of every continuous function (`ContinuousMap.zeroCharge_eq_of_homotopy`,
-`ContinuousMap.zeroCharge_comp`, `ContinuousMap.zeroCharge_eq_sum`). Its positivity law asks for
-positive integers on every pseudoholomorphic disc, while the disc is assumed `C¹` here, as for the
-positivity of intersections with an immersed disc (`TauCeti.zeroCharge_pos_of_cauchyRiemann`).
+*Positivity.* For a $`C^1` disc this Cauchy–Riemann inequality, with a locally bounded coefficient,
+makes $`\Phi` a nonvanishing continuous function times a holomorphic one near each of its zeros, by
+the similarity principle, so every zero has positive local index
+({name}`ContinuousMap.zeroCharge_pos_of_norm_le`). Hence the zero charge of a $`C^1`
+$`J_N`-holomorphic disc meeting $`Z`, with compact preimage of $`Z`, is positive
+({forward}`TauCeti.zeroCharge_pos_of_isJHolomorphicOn_normalModelStructure`): positivity of
+intersections of $`J_N`-holomorphic discs with the root multigraph, with the multiplicities of its
+branches. The other laws of a positive cohomology assignment
+({name}`TauCeti.PositiveCohomologyAssignment`) hold for the zero charges of every continuous
+function ({name}`ContinuousMap.zeroCharge_eq_of_homotopy`, {name}`ContinuousMap.zeroCharge_comp`,
+{name}`ContinuousMap.zeroCharge_eq_sum`). Its positivity law asks for positive integers on every
+pseudoholomorphic disc, while the disc is assumed $`C^1` here, as for the positivity of
+intersections with an immersed disc
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.IntersectionPositivity")}`TauCeti.zeroCharge_pos_of_cauchyRiemann`).
 
 ## Main results
 
-* `TauCeti.conjWirtingerDeriv_prod_map_sub_apply_one_eq_of_isJHolomorphicAt`: the
-  `\bar∂`-equation of the root polynomial along a `J_N`-holomorphic disc.
-* `TauCeti.norm_conjWirtingerDeriv_prod_map_sub_apply_one_le_of_isJHolomorphicAt`: the
+* {forward}`TauCeti.conjWirtingerDeriv_prod_map_sub_apply_one_eq_of_isJHolomorphicAt`: the
+  $`\bar\partial`-equation of the root polynomial along a $`J_N`-holomorphic disc.
+* {forward}`TauCeti.norm_conjWirtingerDeriv_prod_map_sub_apply_one_le_of_isJHolomorphicAt`: the
   Cauchy–Riemann inequality it implies.
-* `TauCeti.zeroCharge_pos_of_isJHolomorphicOn_normalModelStructure`: positivity of the zero
-  charges of `C¹` `J_N`-holomorphic discs meeting the root multigraph.
+* {forward}`TauCeti.zeroCharge_pos_of_isJHolomorphicOn_normalModelStructure`: positivity of the zero
+  charges of $`C^1` $`J_N`-holomorphic discs meeting the root multigraph.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 2.3 (the similarity principle) and Appendix E.2
   (positivity of intersections).
 -/
@@ -93,15 +102,16 @@ namespace TauCeti
 
 variable {U : Set ℂ} {m : ℕ} {b : ℕ → ℂ → ℂ} {R : ℂ → Multiset ℂ} {ν μ : ℂ → ℂ →L⋆[ℂ] ℂ}
 
-/-- **The `\bar∂`-equation of the root polynomial along a `J_N`-holomorphic disc.** Let
-`b₁, …, b_m` and the multisets `R(y)` of `m` points satisfy `b_j(y) = e_j(R(y))` on an open set
-`U`, and let the `b_j` be real differentiable at `y₀ = (u z).1 ∈ U` and solve there the equation
-of the elementary symmetric functions of `m` solutions of `D_C = \bar∂ + ν W + μ \bar W`. If the
-disc `u = (f, g)` is `J_N`-holomorphic at `z` for the structure `J_N` of `D_C`, then
-`Φ(t) = ∏_{a ∈ R(f(t))} (g(t) - a)` satisfies, at `z`,
+/-- *The $`\bar\partial`-equation of the root polynomial along a $`J_N`-holomorphic disc.* Let
+$`b_1, \ldots, b_m` and the multisets $`R(y)` of {lean}`m` points satisfy $`b_j(y) = e_j(R(y))` on
+an open set {lean}`U`, and let the $`b_j` be real differentiable at $`y_0` = {lean}`(u z).1` in
+{lean}`U` and solve there the equation of the elementary symmetric functions of {lean}`m` solutions
+of $`D_C = \bar\partial + \nu W + \mu \bar W`. If the disc $`u = (f, g)` is $`J_N`-holomorphic at
+{lean}`z` for the structure $`J_N` of $`D_C`, then $`\Phi(t) = \prod_{a \in R(f(t))} (g(t) - a)`
+satisfies, at {lean}`z`,
 
-`\bar∂ Φ(z) 1 = -\bar f'(z) (m ν(f z)(1) Φ(z) +
-  μ(f z)(1) ∑_{a ∈ R(f z)} \overline{(g(z) - a)} ∏_{c ∈ R(f z) ∖ a} (g(z) - c))`. -/
+$`\bar\partial \Phi(z)(1) = -\bar f'(z) \left(m\, \nu(f(z))(1)\, \Phi(z) + \mu(f(z))(1) \sum_{a \in R(f(z))} \overline{(g(z) - a)} \prod_{c \in R(f(z)) \setminus a} (g(z) - c)\right)`.
+-/
 theorem conjWirtingerDeriv_prod_map_sub_apply_one_eq_of_isJHolomorphicAt (hU : IsOpen U)
     (hR : ∀ y ∈ U, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
     {u : ℂ → ℂ × ℂ} {z : ℂ} (hz : (u z).1 ∈ U)
@@ -154,11 +164,11 @@ theorem conjWirtingerDeriv_prod_map_sub_apply_one_eq_of_isJHolomorphicAt (hU : I
   linear_combination
     ((R (f z)).map fun w ↦ ((R (f z)).erase w).map (fun c ↦ g z - c) |>.prod).sum * hJ
 
-/-- **The Cauchy–Riemann inequality of the root polynomial along a `J_N`-holomorphic disc.**
+/-- *The Cauchy–Riemann inequality of the root polynomial along a $`J_N`-holomorphic disc.*
 Under the hypotheses of
-`TauCeti.conjWirtingerDeriv_prod_map_sub_apply_one_eq_of_isJHolomorphicAt`,
-`Φ(t) = ∏_{a ∈ R(f(t))} (g(t) - a)` satisfies
-`‖\bar∂ Φ(z) 1‖ ≤ m ‖f'(z)‖ (‖ν(f z)‖ + ‖μ(f z)‖) ‖Φ(z)‖`. -/
+{name}`TauCeti.conjWirtingerDeriv_prod_map_sub_apply_one_eq_of_isJHolomorphicAt`,
+$`\Phi(t) = \prod_{a \in R(f(t))} (g(t) - a)` satisfies
+$`\|\bar\partial \Phi(z)(1)\| \le m \|f'(z)\| (\|\nu(f(z))\| + \|\mu(f(z))\|) \|\Phi(z)\|`. -/
 theorem norm_conjWirtingerDeriv_prod_map_sub_apply_one_le_of_isJHolomorphicAt (hU : IsOpen U)
     (hR : ∀ y ∈ U, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)
     {u : ℂ → ℂ × ℂ} {z : ℂ} (hz : (u z).1 ∈ U)
@@ -196,15 +206,18 @@ theorem norm_conjWirtingerDeriv_prod_map_sub_apply_one_le_of_isJHolomorphicAt (h
           gcongr
     _ = _ := by ring
 
-/-- **Positivity of intersections with the root multigraph.** Let `b₁, …, b_m` be `C¹` on an open
-set `U ⊆ ℂ`, with `b_j(y) = e_j(R(y))` for multisets `R(y)` of `m` points, solving the equation of
-the elementary symmetric functions of `m` solutions of `D_C = \bar∂ + ν W + μ \bar W` with
-continuous forms `ν`, `μ`. Let `u : ℂ → ℂ × ℂ` be `C¹` and `J_N`-holomorphic on the unit disc for
-the structure `J_N` of `D_C`, lying over `U`, and let `σ : 𝔻 → Y` be a disc and `F : Y → ℂ` a
-continuous function with `F(σ z) = ∏_{a ∈ R(f z)} (g z - a)`, where `u = (f, g)`; for instance
-`Y = U × ℂ`, `σ` the restriction of `u` to `𝔻` and `F(y, w) = P_y(w)`, whose zero set is the
-root multigraph over `U`, `{(y, w) : y ∈ U, w ∈ R(y)}`. If `σ⁻¹(F⁻¹(0))` is compact and
-nonempty, the zero charge of `σ` is positive. -/
+/-- *Positivity of intersections with the root multigraph.* Let $`b_1, \ldots, b_m` be $`C^1` on an
+open set $`U \subseteq \mathbb{C}`, with $`b_j(y) = e_j(R(y))` for multisets $`R(y)` of {lean}`m`
+points, solving the equation of the elementary symmetric functions of {lean}`m` solutions of
+$`D_C = \bar\partial + \nu W + \mu \bar W` with continuous forms {lean}`ν`, {lean}`μ`. Let
+$`u : \mathbb{C} \to \mathbb{C} \times \mathbb{C}` be $`C^1` and $`J_N`-holomorphic on the unit disc
+for the structure $`J_N` of $`D_C`, lying over {lean}`U`, and let $`\sigma : \mathbb{D} \to Y` be a
+disc and $`F : Y \to \mathbb{C}` a continuous function with
+$`F(\sigma z) = \prod_{a \in R(f z)} (g z - a)`, where $`u = (f, g)`; for instance
+$`Y = U \times \mathbb{C}`, {lean}`σ` the restriction of {lean}`u` to $`\mathbb{D}` and
+$`F(y, w) = P_y(w)`, whose zero set is the root multigraph over {lean}`U`,
+$`\{(y, w) : y \in U, w \in R(y)\}`. If $`\sigma^{-1}(F^{-1}(0))` is compact and nonempty, the zero
+charge of {lean}`σ` is positive. -/
 theorem zeroCharge_pos_of_isJHolomorphicOn_normalModelStructure {Y : Type*} [TopologicalSpace Y]
     {F : C(Y, ℂ)} {σ : C(𝔻, Y)} (hU : IsOpen U) (hb : ∀ j ∈ Icc 1 m, ContDiffOn ℝ 1 (b j) U)
     (hR : ∀ y ∈ U, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j)

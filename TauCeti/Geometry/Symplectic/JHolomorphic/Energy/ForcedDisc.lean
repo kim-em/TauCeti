@@ -14,68 +14,79 @@ import TauCeti.Geometry.Symplectic.Area.PuncturedDisc
 import TauCeti.Geometry.Symplectic.CompatibleMetric
 import TauCeti.Geometry.Symplectic.Duality
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a disc with a forcing term
 
-Let `ω` be a linear symplectic form on a finite-dimensional real vector space `V`, invariant under
-a linear complex structure `J`, with the associated form `|v|² = ω(v, J v)`, and let `u` be a map
-which is `C²` on the open disc `D = {‖z - z₀‖ < b}` of `ℂ = {s + i t}` and `C¹` up to its boundary
-circle. Its Cauchy–Riemann defect is `∂ₛu + J ∂ₜu`: the map is `J`-holomorphic when the defect
-vanishes, and it solves the forced equation `∂ₛu + J ∂ₜu = G` with forcing term `G`, for instance
-the inhomogeneous Cauchy–Riemann equation `∂ₛu + i ∂ₜu = ∇_w H(z, u)` on `ℂⁿ` for a Hamiltonian
-`H`.
+Let $`\omega` be a linear symplectic form on a finite-dimensional real vector space $`V`, invariant
+under a linear complex structure $`J`, with the associated form $`|v|^2 = \omega(v, J v)`, and let
+$`u` be a map which is $`C^2` on the open disc $`D = \{\|z - z_0\| < b\}` of
+$`\mathbb{C} = \{s + i t\}` and $`C^1` up to its boundary circle. Its Cauchy–Riemann defect is
+$`\partial_s u + J \partial_t u`: the map is $`J`-holomorphic when the defect vanishes, and it
+solves the forced equation $`\partial_s u + J \partial_t u = G` with forcing term $`G`, for instance
+the inhomogeneous Cauchy–Riemann equation $`\partial_s u + i \partial_t u = \nabla_w H(z, u)` on
+$`\mathbb{C}^n` for a Hamiltonian $`H`.
 
-Completing the square gives `|∂ₛu|² + |∂ₜu|² = 2 ω(∂ₛu, ∂ₜu) + |∂ₛu + J ∂ₜu|²` pointwise
-(`TauCeti.SymplecticForm.Invariant.associatedBilinForm_add_apply_self`), and Stokes' formula turns
-the symplectic area of `u` into the boundary period of the radial primitive `λ` of `ω`, `dλ = ω`.
-So the energy of the disc is
+Completing the square gives
+$`|\partial_s u|^2 + |\partial_t u|^2 = 2 \omega(\partial_s u, \partial_t u) + |\partial_s u + J \partial_t u|^2`
+pointwise ({name}`TauCeti.SymplecticForm.Invariant.associatedBilinForm_add_apply_self`), and Stokes'
+formula turns the symplectic area of $`u` into the boundary period of the radial primitive
+$`\lambda` of $`\omega`, $`d\lambda = \omega`. So the energy of the disc is
 
-`E(u) = (1/2) ∫_D |du|² = ∮_{∂D} u^* λ + (1/2) ∫_D |∂ₛu + J ∂ₜu|²`
+$`E(u) = \frac{1}{2} \int_D |du|^2 = \oint_{\partial D} u^* \lambda + \frac{1}{2} \int_D |\partial_s u + J \partial_t u|^2`
 
-(`TauCeti.SymplecticForm.integral_associatedBilinForm_fderiv_ball_eq`). The symplectic area is
-signed here: it can be negative for a solution of a forced equation. For a compatible pair the
-energy `TauCeti.SymplecticForm.stdComplexLineEnergy`, the integral of the nonnegative energy
-density, is this real integral (`TauCeti.SymplecticForm.stdComplexLineEnergy_ball_eq`). A forcing
-term with `|G|² ≤ C` on the disc therefore bounds the energy by the boundary period plus
-`π b² C / 2` (`TauCeti.SymplecticForm.stdComplexLineEnergy_ball_le`).
+({forward}`TauCeti.SymplecticForm.integral_associatedBilinForm_fderiv_ball_eq`). The symplectic area
+is signed here: it can be negative for a solution of a forced equation. For a compatible pair the
+energy {name}`TauCeti.SymplecticForm.stdComplexLineEnergy`, the integral of the nonnegative energy
+density, is this real integral ({forward}`TauCeti.SymplecticForm.stdComplexLineEnergy_ball_eq`). A
+forcing term with $`|G|^2 \le C` on the disc therefore bounds the energy by the boundary period plus
+$`\pi b^2 C / 2` ({forward}`TauCeti.SymplecticForm.stdComplexLineEnergy_ball_le`).
 
 The boundary period vanishes when the boundary of the disc lies on an isotropic submanifold and
-bounds there in homology. Let `i : N → V` be a smooth map with isotropic tangent images, such as a
-Lagrangian embedding, and let the boundary loop of `u` lift along `i` to a `C¹` curve `c` in `N`
-tracing a loop whose class in `H₁(N; ℤ)`, or only in real homology `H₁(N; ℝ)`, vanishes, for
-instance a null-homotopic loop. Then `i^* λ` is closed, its periods factor through these homology
-groups, and so the boundary period of `u` is zero
-(`TauCeti.SymplecticForm.pathIntegral_radialPrimitive_circleMap_eq_zero_of_loopClass_eq_zero`).
-For such a disc the energy is bounded by the forcing alone,
-`E(u) ≤ π b² C / 2` (`TauCeti.SymplecticForm.stdComplexLineEnergy_ball_le_of_loopClass_eq_zero`),
-and a holomorphic disc with such boundary, for a target structure tamed by `ω`, is constant
-(`TauCeti.SymplecticForm.exists_eqOn_const_of_loopClass_eq_zero`).
+bounds there in homology. Let $`i : N \to V` be a smooth map with isotropic tangent images, such as
+a Lagrangian embedding, and let the boundary loop of $`u` lift along $`i` to a $`C^1` curve $`c` in
+$`N` tracing a loop whose class in $`H_1(N; \mathbb{Z})`, or only in real homology
+$`H_1(N; \mathbb{R})`, vanishes, for instance a null-homotopic loop. Then $`i^* \lambda` is closed,
+its periods factor through these homology groups, and so the boundary period of $`u` is zero
+({forward}`TauCeti.SymplecticForm.pathIntegral_radialPrimitive_circleMap_eq_zero_of_loopClass_eq_zero`).
+For such a disc the energy is bounded by the forcing alone, $`E(u) \le \pi b^2 C / 2`
+({forward}`TauCeti.SymplecticForm.stdComplexLineEnergy_ball_le_of_loopClass_eq_zero`), and a
+holomorphic disc with such boundary, for a target structure tamed by $`\omega`, is constant
+({forward}`TauCeti.SymplecticForm.exists_eqOn_const_of_loopClass_eq_zero`).
 
-These are the energy estimates of Gromov's proof that a compact Lagrangian submanifold of `ℂⁿ`
-bounds a nonconstant holomorphic disc: the solutions of a forced equation whose boundary loops bound
-on the Lagrangian have energy bounded by the forcing, and at zero forcing they are constant.
+These are the energy estimates of Gromov's proof that a compact Lagrangian submanifold of
+$`\mathbb{C}^n` bounds a nonconstant holomorphic disc: the solutions of a forced equation whose
+boundary loops bound on the Lagrangian have energy bounded by the forcing, and at zero forcing they
+are constant.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `integral_associatedBilinForm_fderiv_ball_eq`: the energy identity
-  `(1/2) ∫_D |du|² = ∮_{∂D} u^* λ + (1/2) ∫_D |∂ₛu + J ∂ₜu|²`.
-* `stdComplexLineEnergy_ball_eq`: the same identity for the energy `stdComplexLineEnergy`.
-* `stdComplexLineEnergy_ball_le`: the energy bound for a bounded Cauchy–Riemann defect.
-* `pathIntegral_radialPrimitive_circleMap_eq_zero_of_loopClass_eq_zero`: the boundary period of a
-  disc vanishes when its boundary lifts to a loop on an isotropic submanifold bounding in `H₁`.
-* `stdComplexLineEnergy_ball_le_of_loopClass_eq_zero`: such a disc has energy at most
-  `π b² C / 2`.
-* `exists_eqOn_const_of_loopClass_eq_zero`: such a holomorphic disc is constant.
+* {forward (full := TauCeti.SymplecticForm.integral_associatedBilinForm_fderiv_ball_eq)}`integral_associatedBilinForm_fderiv_ball_eq`:
+  the energy identity
+  $`\frac{1}{2} \int_D |du|^2 = \oint_{\partial D} u^* \lambda + \frac{1}{2} \int_D |\partial_s u + J \partial_t u|^2`.
+* {forward (full := TauCeti.SymplecticForm.stdComplexLineEnergy_ball_eq)}`stdComplexLineEnergy_ball_eq`:
+  the same identity for the energy {name}`TauCeti.SymplecticForm.stdComplexLineEnergy`.
+* {forward (full := TauCeti.SymplecticForm.stdComplexLineEnergy_ball_le)}`stdComplexLineEnergy_ball_le`:
+  the energy bound for a bounded Cauchy–Riemann defect.
+* {forward (full := TauCeti.SymplecticForm.pathIntegral_radialPrimitive_circleMap_eq_zero_of_loopClass_eq_zero)}`pathIntegral_radialPrimitive_circleMap_eq_zero_of_loopClass_eq_zero`:
+  the boundary period of a disc vanishes when its boundary lifts to a loop on an isotropic
+  submanifold bounding in $`H_1`.
+* {forward (full := TauCeti.SymplecticForm.stdComplexLineEnergy_ball_le_of_loopClass_eq_zero)}`stdComplexLineEnergy_ball_le_of_loopClass_eq_zero`:
+  such a disc has energy at most $`\pi b^2 C / 2`.
+* {forward (full := TauCeti.SymplecticForm.exists_eqOn_const_of_loopClass_eq_zero)}`exists_eqOn_const_of_loopClass_eq_zero`:
+  such a holomorphic disc is constant.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. **82** (1985),
-  307–347 (compact Lagrangian submanifolds of `ℂⁿ` bound holomorphic discs).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, §2.2 (the energy identity).
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. *82* (1985),
+  307–347 (compact Lagrangian submanifolds of $`\mathbb{C}^n` bound holomorphic discs).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, §2.2 (the energy identity).
 -/
 
 public section
@@ -90,8 +101,8 @@ namespace SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {u : ℂ → V} {z₀ : ℂ} {b : ℝ}
 
-/-- The squared length `ω(L du, J L du)` of a continuous function `L` of the derivative of a map
-which is `C¹` on a closed disc is integrable on the open disc. -/
+/-- The squared length $`\omega(L du, J L du)` of a continuous function {lean}`L` of the derivative
+of a map which is $`C^1` on a closed disc is integrable on the open disc. -/
 private theorem integrableOn_associatedBilinForm_comp_fderiv_ball {L : (ℂ →L[ℝ] V) → V}
     (hL : Continuous L) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b)) :
     IntegrableOn (fun z ↦ ω.associatedBilinForm J (L (fderiv ℝ u z)) (L (fderiv ℝ u z)))
@@ -101,10 +112,11 @@ private theorem integrableOn_associatedBilinForm_comp_fderiv_ball {L : (ℂ →L
   simpa [associatedBilinForm_apply] using
     ω.continuous_apply_comp hL (J.toLinearMap.continuous_of_finiteDimensional.comp hL)
 
-/-- **The energy identity for a disc with a forcing term.** For a `J`-invariant `ω` and a map `u`
-which is `C²` on the open disc `D = {‖z - z₀‖ < b}` and `C¹` up to its boundary circle,
-`(1/2) ∫_D (|∂ₛu|² + |∂ₜu|²) = ∮_{∂D} u^* λ + (1/2) ∫_D |∂ₛu + J ∂ₜu|²`, where `|v|² = ω(v, J v)`
-and `λ` is the radial primitive of `ω`. -/
+/-- *The energy identity for a disc with a forcing term.* For a {lean}`J`-invariant {lean}`ω` and a
+map {lean}`u` which is $`C^2` on the open disc $`D = \{\|z - z_0\| < b\}` and $`C^1` up to its
+boundary circle,
+$`\frac{1}{2} \int_D (|\partial_s u|^2 + |\partial_t u|^2) = \oint_{\partial D} u^* \lambda + \frac{1}{2} \int_D |\partial_s u + J \partial_t u|^2`,
+where $`|v|^2 = \omega(v, J v)` and $`\lambda` is the radial primitive of {lean}`ω`. -/
 theorem integral_associatedBilinForm_fderiv_ball_eq (hinv : ω.Invariant J) (hb : 0 ≤ b)
     (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b)) :
     (∫ z in ball z₀ b, (ω.associatedBilinForm J (fderiv ℝ u z 1) (fderiv ℝ u z 1) +
@@ -124,12 +136,13 @@ theorem integral_associatedBilinForm_fderiv_ball_eq (hinv : ω.Invariant J) (hb 
     integral_add (harea.const_mul 2) hdefect, integral_const_mul]
   ring
 
-/-- **The energy of a disc with a forcing term.** For a compatible pair `(ω, J)` and a map `u`
-which is `C²` on the open disc `D = {‖z - z₀‖ < b}` and `C¹` up to its boundary circle, the energy
-of `u` on `D`, read in the real coordinates `ℝ × ℝ` of `ℂ`, is
-`∮_{∂D} u^* λ + (1/2) ∫_D |∂ₛu + J ∂ₜu|²`. Since the energy density is nonnegative and integrable,
-the energy is finite and equal to the real integral of
-`TauCeti.SymplecticForm.integral_associatedBilinForm_fderiv_ball_eq`. -/
+/-- *The energy of a disc with a forcing term.* For a compatible pair $`(\omega, J)` and a map
+{lean}`u` which is $`C^2` on the open disc $`D = \{\|z - z_0\| < b\}` and $`C^1` up to its boundary
+circle, the energy of {lean}`u` on $`D`, read in the real coordinates
+$`\mathbb{R} \times \mathbb{R}` of $`\mathbb{C}`, is
+$`\oint_{\partial D} u^* \lambda + \frac{1}{2} \int_D |\partial_s u + J \partial_t u|^2`. Since the
+energy density is nonnegative and integrable, the energy is finite and equal to the real integral of
+{name}`TauCeti.SymplecticForm.integral_associatedBilinForm_fderiv_ball_eq`. -/
 theorem stdComplexLineEnergy_ball_eq (hcompat : ω.Compatible J) (hb : 0 ≤ b)
     (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b)) :
     ω.stdComplexLineEnergy J
@@ -154,10 +167,10 @@ theorem stdComplexLineEnergy_ball_eq (hcompat : ω.Compatible J) (hb : 0 ≤ b)
     stdComplexLineEnergy_def]
   simp [stdComplexLineEnergyDensity_def]
 
-/-- **Bounded forcing bounds the energy.** For a compatible pair `(ω, J)` and a map `u` which is
-`C²` on the open disc `D = {‖z - z₀‖ < b}` and `C¹` up to its boundary circle, if the
-Cauchy–Riemann defect satisfies `|∂ₛu + J ∂ₜu|² ≤ C` on `D`, then the energy of `u` on `D` is at
-most `∮_{∂D} u^* λ + π b² C / 2`. -/
+/-- *Bounded forcing bounds the energy.* For a compatible pair $`(\omega, J)` and a map {lean}`u`
+which is $`C^2` on the open disc $`D = \{\|z - z_0\| < b\}` and $`C^1` up to its boundary circle, if
+the Cauchy–Riemann defect satisfies $`|\partial_s u + J \partial_t u|^2 \le C` on $`D`, then the
+energy of {lean}`u` on $`D` is at most $`\oint_{\partial D} u^* \lambda + \pi b^2 C / 2`. -/
 theorem stdComplexLineEnergy_ball_le (hcompat : ω.Compatible J)
     (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))
     {C : ℝ} (hC : ∀ z ∈ ball z₀ b, ω.associatedBilinForm J (fderiv ℝ u z 1 + J (fderiv ℝ u z I))
@@ -193,11 +206,12 @@ variable {σ : SymplecticForm V} {E' H' : Type*} {N : Type} [NormedAddCommGroup 
   [TopologicalSpace N] [ChartedSpace H' N] [T2Space N] [IsManifold I' ∞ N] {i : N → V} {c : ℝ → N}
   {R : Type} [Ring R] [Module R ℝ]
 
-/-- **Boundaries bounding on an isotropic submanifold have zero period.** Let `i : N → V` be a
-smooth map with isotropic tangent images, and let the boundary loop of a disc `u` lift along `i` to
-a `C¹` curve `c` in `N`, `u(z₀ + b e^{iθ}) = i(c(θ))` for `θ ∈ [-π, π]`, which traces a loop `γ`
-whose class in `H₁(N; R)` vanishes, for a coefficient ring `R` acting on `ℝ` such as `ℤ` or `ℝ`.
-Then the boundary period `∮ u^* λ` of the radial primitive vanishes. -/
+/-- *Boundaries bounding on an isotropic submanifold have zero period.* Let $`i : N \to V` be a
+smooth map with isotropic tangent images, and let the boundary loop of a disc {lean}`u` lift along
+{lean}`i` to a $`C^1` curve {lean}`c` in {lean}`N`, $`u(z_0 + b e^{i\theta}) = i(c(\theta))` for
+$`\theta \in [-\pi, \pi]`, which traces a loop {lean}`γ` whose class in $`H_1(N; R)` vanishes, for a
+coefficient ring {lean}`R` acting on $`\mathbb{R}` such as $`\mathbb{Z}` or $`\mathbb{R}`. Then the
+boundary period $`\oint u^* \lambda` of the radial primitive vanishes. -/
 theorem pathIntegral_radialPrimitive_circleMap_eq_zero_of_loopClass_eq_zero
     (hi : ContMDiff I' 𝓘(ℝ, V) ∞ i) (hiso : (isNondegenerate_constSmooth σ).IsIsotropicMap I' i)
     (hc : ContMDiff 𝓘(ℝ, ℝ) I' 1 c) (hbd : ∀ θ ∈ uIcc (-π) π, u (circleMap z₀ b θ) = i (c θ))
@@ -213,11 +227,12 @@ theorem pathIntegral_radialPrimitive_circleMap_eq_zero_of_loopClass_eq_zero
   rw [hγ t]
   ring_nf
 
-/-- **The energy of a disc bounding on an isotropic submanifold.** For a compatible pair
-`(σ, J)`, let `u` be `C²` on the open disc `D = {‖z - z₀‖ < b}` and `C¹` up to its boundary circle,
-with Cauchy–Riemann defect `|∂ₛu + J ∂ₜu|² ≤ C` on `D`. If the boundary loop of `u` lifts along a
-smooth isotropic map `i : N → V` to a `C¹` curve tracing a loop whose class in `H₁(N; R)` vanishes,
-for a coefficient ring `R` acting on `ℝ`, then the energy of `u` on `D` is at most `π b² C / 2`. -/
+/-- *The energy of a disc bounding on an isotropic submanifold.* For a compatible pair
+$`(\sigma, J)`, let {lean}`u` be $`C^2` on the open disc $`D = \{\|z - z_0\| < b\}` and $`C^1` up to
+its boundary circle, with Cauchy–Riemann defect $`|\partial_s u + J \partial_t u|^2 \le C` on $`D`.
+If the boundary loop of {lean}`u` lifts along a smooth isotropic map $`i : N \to V` to a $`C^1`
+curve tracing a loop whose class in $`H_1(N; R)` vanishes, for a coefficient ring {lean}`R` acting
+on $`\mathbb{R}`, then the energy of {lean}`u` on $`D` is at most $`\pi b^2 C / 2`. -/
 theorem stdComplexLineEnergy_ball_le_of_loopClass_eq_zero (hcompat : σ.Compatible J)
     (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))
     {C : ℝ} (hC : ∀ z ∈ ball z₀ b, σ.associatedBilinForm J (fderiv ℝ u z 1 + J (fderiv ℝ u z I))
@@ -234,12 +249,13 @@ theorem stdComplexLineEnergy_ball_le_of_loopClass_eq_zero (hcompat : σ.Compatib
   simpa [pathIntegral_radialPrimitive_circleMap_eq_zero_of_loopClass_eq_zero hi hiso hc hbd hγ h0]
     using stdComplexLineEnergy_ball_le hcompat hu hu₁ hC
 
-/-- **Holomorphic discs bounding on an isotropic submanifold are constant.** Let `u` be a
-holomorphic disc, `C²` on the open disc `‖z - z₀‖ < b` and `C¹` up to its boundary circle, whose
-target structure is tamed by `σ` along its image. If its boundary loop lifts along a smooth
-isotropic map `i : N → V` to a `C¹` curve tracing a loop whose class in `H₁(N; R)` vanishes, for a
-coefficient ring `R` acting on `ℝ` such as `ℤ` or `ℝ`, then `u` is constant on the closed disc. So
-the boundary loop of a nonconstant such disc is nonzero in real homology `H₁(N; ℝ)`. -/
+/-- *Holomorphic discs bounding on an isotropic submanifold are constant.* Let {lean}`u` be a
+holomorphic disc, $`C^2` on the open disc $`\|z - z_0\| < b` and $`C^1` up to its boundary circle,
+whose target structure is tamed by {lean}`σ` along its image. If its boundary loop lifts along a
+smooth isotropic map $`i : N \to V` to a $`C^1` curve tracing a loop whose class in $`H_1(N; R)`
+vanishes, for a coefficient ring {lean}`R` acting on $`\mathbb{R}` such as $`\mathbb{Z}` or
+$`\mathbb{R}`, then {lean}`u` is constant on the closed disc. So the boundary loop of a nonconstant
+such disc is nonzero in real homology $`H_1(N; \mathbb{R})`. -/
 theorem exists_eqOn_const_of_loopClass_eq_zero {J : V → AlmostComplexStructure V}
     (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))
     (hhol : ∀ z ∈ ball z₀ b,

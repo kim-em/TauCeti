@@ -15,53 +15,59 @@ import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Complex.Pompeiu.Holder.Operator
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized disc of a Hölder source
 
-Let `F` be a complex normed space and `T h(w) = π⁻¹ ∫ (w - z)⁻¹ h(z) dz` the Cauchy transform
-(`TauCeti.cauchyTransform`). For a first jet `ξ ∈ F` and a source `h : ℂ → F`, the
-**normalized disc**
+Let $`F` be a complex normed space and $`T h(w) = \pi^{-1} \int (w - z)^{-1} h(z) \, dz` the Cauchy
+transform ({name}`TauCeti.cauchyTransform`). For a first jet $`\xi \in F` and a source
+$`h : \mathbb{C} \to F`, the *normalized disc*
 
-`u_{ξ, h}(w) = w ξ + T h(w) - T h(0) - w ∂ₛ(T h)(0)`    (`TauCeti.NormalizedDisc.discMap`)
+$`u_{\xi, h}(w) = w \xi + T h(w) - T h(0) - w \partial_s(T h)(0)`
+({forward}`TauCeti.NormalizedDisc.discMap`)
 
-has centre `u(0) = 0` (`TauCeti.NormalizedDisc.discMap_zero`). Its subtracted terms are
-holomorphic, so wherever `T h` is differentiable, `\bar∂ u = \bar∂ T h`
-(`TauCeti.NormalizedDisc.conjWirtingerDeriv_discMap`); if `T h` is differentiable at `0`, the
-first jet is `∂ₛu(0) = ξ`, whatever the source. Pseudoholomorphic discs with a prescribed centre
-and first jet are sought in this form, the equation `\bar∂ u = K(u) ℓ(Du)` becoming a fixed-point
-equation for the source (`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Existence`). This file
-collects the linear theory of the normalized disc that the fixed-point argument uses.
+has centre $`u(0) = 0` ({forward}`TauCeti.NormalizedDisc.discMap_zero`). Its subtracted terms are
+holomorphic, so wherever $`T h` is differentiable, $`\bar\partial u = \bar\partial T h`
+({forward}`TauCeti.NormalizedDisc.conjWirtingerDeriv_discMap`); if $`T h` is differentiable at $`0`,
+the first jet is $`\partial_s u(0) = \xi`, whatever the source. Pseudoholomorphic discs with a
+prescribed centre and first jet are sought in this form, the equation
+$`\bar\partial u = K(u) \ell(Du)` becoming a fixed-point equation for the source
+({module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Existence`). This file collects the
+linear theory of the normalized disc that the fixed-point argument uses.
 
-The sources are the `1/2`-Hölder functions supported in the closed unit disc
-(`TauCeti.NormalizedDisc.Source`), a Banach space when `F` is complete. For `F` finite
-dimensional, the Cauchy transform of a source `f` is `C¹` with `\bar∂ T f = f`
-(`TauCeti.conjWirtingerDeriv_cauchyTransform_of_mem_supportedHolderSubmodule`), so
-`\bar∂ u_{ξ, f} = f` and `∂ₛu_{ξ, f}(0) = ξ`. The Cauchy transform also gains a derivative in
-Hölder norm: its derivative on the unit disc is a bounded operator
-`TauCeti.NormalizedDisc.derivOp` from sources to `1/2`-Hölder fields of real-linear maps. Hence,
-on the unit disc,
+The sources are the $`1/2`-Hölder functions supported in the closed unit disc
+({forward}`TauCeti.NormalizedDisc.Source`), a Banach space when $`F` is complete. For $`F` finite
+dimensional, the Cauchy transform of a source $`f` is $`C^1` with $`\bar\partial T f = f`
+({name}`TauCeti.conjWirtingerDeriv_cauchyTransform_of_mem_supportedHolderSubmodule`), so
+$`\bar\partial u_{\xi, f} = f` and $`\partial_s u_{\xi, f}(0) = \xi`. The Cauchy transform also
+gains a derivative in Hölder norm: its derivative on the unit disc is a bounded operator
+{forward}`TauCeti.NormalizedDisc.derivOp` from sources to $`1/2`-Hölder fields of real-linear maps.
+Hence, on the unit disc,
 
-* the derivative of `u_{ξ, f}` is bounded by `‖ξ‖ + 2 ‖D‖ ‖f‖`, where `D` is that operator
-  (`TauCeti.NormalizedDisc.norm_fderiv_discMap_le`), and so `u_{ξ, f}` is Lipschitz with this
-  constant (`TauCeti.NormalizedDisc.norm_discMap_sub_le`) and bounded by it
-  (`TauCeti.NormalizedDisc.norm_discMap_le_add`);
-* the discs of two sources, and their derivatives, differ by at most `2 ‖D‖ ‖f - g‖`
-  (`TauCeti.NormalizedDisc.norm_discMap_sub_discMap_le`,
-  `TauCeti.NormalizedDisc.norm_fderiv_discMap_sub_le`).
+* the derivative of $`u_{\xi, f}` is bounded by $`\|\xi\| + 2 \|D\| \|f\|`, where $`D` is that
+  operator ({forward}`TauCeti.NormalizedDisc.norm_fderiv_discMap_le`), and so $`u_{\xi, f}` is
+  Lipschitz with this constant ({forward}`TauCeti.NormalizedDisc.norm_discMap_sub_le`) and bounded
+  by it ({forward}`TauCeti.NormalizedDisc.norm_discMap_le_add`);
+* the discs of two sources, and their derivatives, differ by at most $`2 \|D\| \|f - g\|`
+  ({forward}`TauCeti.NormalizedDisc.norm_discMap_sub_discMap_le`,
+  {forward}`TauCeti.NormalizedDisc.norm_fderiv_discMap_sub_le`).
 
 The disc is jointly real linear in the first jet and the source
-(`TauCeti.NormalizedDisc.discMap_add`, `TauCeti.NormalizedDisc.discMap_smul`), and on the unit
-disc it is a bounded operator `(ξ, f) ↦ u_{ξ, f}` with values in the `1/2`-Hölder functions
-(`TauCeti.NormalizedDisc.discValueL`). Together with `derivOp`, this makes the disc and its
-derivative smooth functions of `(ξ, f)` in the Hölder norms, which is what turns smooth dependence
-of the source on parameters into smooth dependence of the disc.
+({forward}`TauCeti.NormalizedDisc.discMap_add`, {forward}`TauCeti.NormalizedDisc.discMap_smul`), and
+on the unit disc it is a bounded operator $`(\xi, f) \mapsto u_{\xi, f}` with values in the
+$`1/2`-Hölder functions ({forward}`TauCeti.NormalizedDisc.discValueL`). Together with
+{forward (full := TauCeti.NormalizedDisc.derivOp)}`derivOp`, this makes the disc and its derivative
+smooth functions of $`(\xi, f)` in the Hölder norms, which is what turns smooth dependence of the
+source on parameters into smooth dependence of the disc.
 
 ## References
 
 * A. Nijenhuis and W. B. Woolf, *Some integration problems in almost-complex and complex
   manifolds*, Ann. of Math. (2) 77 (1963), 424–489.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Appendix E.
 -/
 
@@ -86,8 +92,9 @@ section DiscMap
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- The disc `w ↦ w ξ + T h(w) - T h(0) - w ∂ₛ(T h)(0)` with source `h`. Its centre is `0`, and
-the subtracted terms are holomorphic, so its conjugate Wirtinger derivative is that of `T h`. -/
+/-- The disc $`w \mapsto w \xi + T h(w) - T h(0) - w \partial_s(T h)(0)` with source {lean}`h`. Its
+centre is $`0`, and the subtracted terms are holomorphic, so its conjugate Wirtinger derivative is
+that of $`T h`. -/
 def discMap (ξ : F) (h : ℂ → F) (w : ℂ) : F :=
   w • ξ + cauchyTransform h w - cauchyTransform h 0 - w • fderiv ℝ (cauchyTransform h) 0 1
 
@@ -100,7 +107,8 @@ theorem discMap_apply (ξ : F) (h : ℂ → F) (w : ℂ) :
 theorem discMap_zero (ξ : F) (h : ℂ → F) : discMap ξ h 0 = 0 := by
   simp [discMap]
 
-/-- Changing the first jet of the disc of a source from `ξ'` to `ξ` adds `w (ξ - ξ')`. -/
+/-- Changing the first jet of the disc of a source from {lean}`ξ'` to {lean}`ξ` adds
+$`w (\xi - \xi')`. -/
 theorem discMap_sub_discMap (ξ ξ' : F) (h : ℂ → F) (w : ℂ) :
     discMap ξ h w - discMap ξ' h w = w • (ξ - ξ') := by
   simp only [discMap, smul_sub]
@@ -114,8 +122,8 @@ theorem hasFDerivAt_discMap (ξ : F) {h : ℂ → F} {z : ℂ}
   ((((hasFDerivAt_id z).smul_const ξ).add hT.hasFDerivAt).sub_const _).sub
     ((hasFDerivAt_id z).smul_const _)
 
-/-- The terms of the disc other than `T h` are complex linear in `w`, so the disc has the
-conjugate Wirtinger derivative of `T h`. -/
+/-- The terms of the disc other than $`T h` are complex linear in $`w`, so the disc has the
+conjugate Wirtinger derivative of $`T h`. -/
 theorem conjWirtingerDeriv_discMap (ξ : F) {h : ℂ → F} {z : ℂ}
     (hT : DifferentiableAt ℝ (cauchyTransform h) z) :
     conjWirtingerDeriv (discMap ξ h) z 1 = conjWirtingerDeriv (cauchyTransform h) z 1 := by
@@ -127,7 +135,7 @@ theorem conjWirtingerDeriv_discMap (ξ : F) {h : ℂ → F} {z : ℂ}
   abel
 
 variable (F) in
-/-- The sources: `1/2`-Hölder functions supported in the unit disc. -/
+/-- The sources: $`1/2`-Hölder functions supported in the unit disc. -/
 abbrev Source := supportedHolderSubmodule (Y := F) (2⁻¹ : ℝ≥0) (closedBall (0 : ℂ) 1)
 
 end DiscMap
@@ -140,7 +148,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimension
 
 variable (F) in
 /-- The derivative of the Cauchy transform on the unit disc, as a bounded operator from sources
-to `1/2`-Hölder fields of real-linear maps. -/
+to $`1/2`-Hölder fields of real-linear maps. -/
 def derivOp : Source F →L[ℝ] HolderSpace (2⁻¹ : ℝ≥0) (closedBall (0 : ℂ) 1) (ℂ →L[ℝ] F) :=
   cauchyDerivativeCLM (inv_pos.2 two_pos) two_inv_lt_one zero_le_one zero_le_one
 
@@ -162,8 +170,8 @@ theorem fderiv_discMap (ξ : F) (f : Source F) {z : ℂ} (hz : z ∈ closedBall 
   rw [(hasFDerivAt_discMap ξ (differentiableAt_cauchyTransform f z)).fderiv,
     derivOp_apply, derivOp_apply, coe_center]
 
-/-- On the unit disc, changing the first jet of the disc of a source from `ξ'` to `ξ` adds the
-derivative `w ↦ w (ξ - ξ')` of the complex line to its derivative. -/
+/-- On the unit disc, changing the first jet of the disc of a source from {lean}`ξ'` to {lean}`ξ`
+adds the derivative $`w \mapsto w (\xi - \xi')` of the complex line to its derivative. -/
 theorem fderiv_discMap_sub_fderiv_discMap (ξ ξ' : F) (f : Source F) {z : ℂ}
     (hz : z ∈ closedBall (0 : ℂ) 1) :
     fderiv ℝ (discMap ξ ⇑f.val) z - fderiv ℝ (discMap ξ' ⇑f.val) z =
@@ -178,7 +186,7 @@ theorem differentiableAt_discMap (ξ : F) (f : Source F) (z : ℂ) :
     DifferentiableAt ℝ (discMap ξ ⇑f.val) z :=
   (hasFDerivAt_discMap ξ (differentiableAt_cauchyTransform f z)).differentiableAt
 
-/-- The disc of a source is `C¹`, since the Cauchy transform of a Hölder source is. -/
+/-- The disc of a source is $`C^1`, since the Cauchy transform of a Hölder source is. -/
 theorem contDiff_discMap (ξ : F) (f : Source F) : ContDiff ℝ 1 (discMap ξ ⇑f.val) := by
   have hTC := contDiff_cauchyTransform_of_mem_supportedHolderSubmodule (inv_pos.2 two_pos)
     two_inv_lt_one zero_le_one f.property
@@ -201,7 +209,7 @@ theorem norm_derivOp_sub_smulRight_le (f : Source F) (z : closedBall (0 : ℂ) 1
       ContinuousLinearMap.norm_id_smulRight_le (𝕜 := ℝ) (𝕜' := ℂ) (derivOp F f center 1),
       norm_derivOp_apply_one_le f center]
 
-/-- On the unit disc the derivative of the disc is bounded by `‖ξ‖ + 2 ‖D‖ ‖f‖`. -/
+/-- On the unit disc the derivative of the disc is bounded by $`\|\xi\| + 2 \|D\| \|f\|`. -/
 theorem norm_fderiv_discMap_le (ξ : F) (f : Source F) {z : ℂ}
     (hz : z ∈ closedBall (0 : ℂ) 1) :
     ‖fderiv ℝ (discMap ξ ⇑f.val) z‖ ≤ ‖ξ‖ + 2 * ‖derivOp F‖ * ‖f‖ := by
@@ -210,7 +218,7 @@ theorem norm_fderiv_discMap_le (ξ : F) (f : Source F) {z : ℂ}
     (norm_derivOp_sub_smulRight_le f ⟨z, hz⟩)
 
 /-- On the unit disc the derivatives of the discs of two sources differ by at most
-`2 ‖D‖ ‖f - g‖`. -/
+$`2 \|D\| \|f - g\|`. -/
 theorem norm_fderiv_discMap_sub_le (ξ : F) (f g : Source F) {z : ℂ}
     (hz : z ∈ closedBall (0 : ℂ) 1) :
     ‖fderiv ℝ (discMap ξ ⇑f.val) z - fderiv ℝ (discMap ξ ⇑g.val) z‖ ≤
@@ -226,7 +234,7 @@ theorem norm_fderiv_discMap_sub_le (ξ : F) (f g : Source F) {z : ℂ}
   rw [heq]
   exact norm_derivOp_sub_smulRight_le (f - g) ⟨z, hz⟩
 
-/-- The disc is `(‖ξ‖ + 2 ‖D‖ ‖f‖)`-Lipschitz on the unit disc. -/
+/-- The disc is $`(\|\xi\| + 2 \|D\| \|f\|)`-Lipschitz on the unit disc. -/
 theorem norm_discMap_sub_le (ξ : F) (f : Source F) {z w : ℂ}
     (hz : z ∈ closedBall (0 : ℂ) 1) (hw : w ∈ closedBall (0 : ℂ) 1) :
     ‖discMap ξ ⇑f.val z - discMap ξ ⇑f.val w‖ ≤ (‖ξ‖ + 2 * ‖derivOp F‖ * ‖f‖) * ‖z - w‖ :=
@@ -234,7 +242,8 @@ theorem norm_discMap_sub_le (ξ : F) (f : Source F) {z w : ℂ}
     (fun x _ ↦ differentiableAt_discMap ξ f x)
     (fun _ hx ↦ norm_fderiv_discMap_le ξ f hx) hw hz
 
-/-- On the unit disc the difference of the discs of two sources is `2 ‖D‖ ‖f - g‖`-Lipschitz. -/
+/-- On the unit disc the difference of the discs of two sources is $`2 \|D\| \|f - g\|`-Lipschitz.
+-/
 theorem norm_discMap_sub_discMap_sub_le (ξ : F) (f g : Source F) {z w : ℂ}
     (hz : z ∈ closedBall (0 : ℂ) 1) (hw : w ∈ closedBall (0 : ℂ) 1) :
     ‖(discMap ξ ⇑f.val z - discMap ξ ⇑g.val z) - (discMap ξ ⇑f.val w - discMap ξ ⇑g.val w)‖ ≤
@@ -246,7 +255,7 @@ theorem norm_discMap_sub_discMap_sub_le (ξ : F) (f g : Source F) {z w : ℂ}
   rw [fderiv_fun_sub (differentiableAt_discMap ξ f x) (differentiableAt_discMap ξ g x)]
   exact norm_fderiv_discMap_sub_le ξ f g hx
 
-/-- On the unit disc the discs of two sources differ by at most `2 ‖D‖ ‖f - g‖`. -/
+/-- On the unit disc the discs of two sources differ by at most $`2 \|D\| \|f - g\|`. -/
 theorem norm_discMap_sub_discMap_le (ξ : F) (f g : Source F) {z : ℂ}
     (hz : z ∈ closedBall (0 : ℂ) 1) :
     ‖discMap ξ ⇑f.val z - discMap ξ ⇑g.val z‖ ≤ 2 * ‖derivOp F‖ * ‖f - g‖ := by
@@ -255,14 +264,14 @@ theorem norm_discMap_sub_discMap_le (ξ : F) (f g : Source F) {z : ℂ}
   rw [mem_closedBall, dist_zero_right] at hz
   exact h.trans (mul_le_of_le_one_right (by positivity) hz)
 
-/-- On the unit disc the disc of a source is bounded by `‖ξ‖ + 2 ‖D‖ ‖f‖`. -/
+/-- On the unit disc the disc of a source is bounded by $`\|\xi\| + 2 \|D\| \|f\|`. -/
 theorem norm_discMap_le_add (ξ : F) (f : Source F) {z : ℂ}
     (hz : z ∈ closedBall (0 : ℂ) 1) : ‖discMap ξ ⇑f.val z‖ ≤ ‖ξ‖ + 2 * ‖derivOp F‖ * ‖f‖ := by
   have h := norm_discMap_sub_le ξ f hz center.property
   rw [coe_center, discMap_zero, sub_zero, sub_zero] at h
   exact h.trans (mul_le_of_le_one_right (by positivity) (mem_closedBall_zero_iff.1 hz))
 
-/-- A small source gives a disc of norm at most `2` on the unit disc. -/
+/-- A small source gives a disc of norm at most $`2` on the unit disc. -/
 theorem norm_discMap_le {ξ : F} (hξ : ‖ξ‖ ≤ 1) {f : Source F}
     (hf : 2 * ‖derivOp F‖ * ‖f‖ ≤ 1) {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) 1) :
     ‖discMap ξ ⇑f.val z‖ ≤ 2 :=
@@ -300,7 +309,7 @@ theorem discMap_smul (c : ℝ) (ξ : F) (f : Source F) (w : ℂ) :
   rw [hD, hT]
   simp only [Pi.smul_apply, smul_apply, smul_sub, smul_add, smul_comm c w]
 
-/-- The disc `u_{ξ, f}` of a source on the unit disc, as a `1/2`-Hölder function. -/
+/-- The disc $`u_{\xi, f}` of a source on the unit disc, as a $`1/2`-Hölder function. -/
 private def discValue (ξ : F) (f : Source F) : HolderSpace (2⁻¹ : ℝ≥0) (closedBall (0 : ℂ) 1) F :=
   HolderSpace.ofHolderOnWith (by norm_num) isBounded_closedBall
     ((HolderWith.restrict_iff (f := discMap ξ ⇑f.val)).mp
@@ -313,8 +322,8 @@ private theorem discValue_apply (ξ : F) (f : Source F) (z : closedBall (0 : ℂ
   rw [discValue, HolderSpace.ofHolderOnWith_apply]
 
 variable (F) in
-/-- The disc `u_{ξ, f}` of a source on the unit disc, as a bounded operator in the first jet and
-the source with values in the `1/2`-Hölder functions. -/
+/-- The disc $`u_{\xi, f}` of a source on the unit disc, as a bounded operator in the first jet and
+the source with values in the $`1/2`-Hölder functions. -/
 def discValueL : F × Source F →L[ℝ] HolderSpace (2⁻¹ : ℝ≥0) (closedBall (0 : ℂ) 1) F :=
   LinearMap.mkContinuous
     { toFun q := discValue q.1 q.2

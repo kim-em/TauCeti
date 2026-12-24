@@ -8,47 +8,51 @@ module
 public import TauCeti.Geometry.Symplectic.Lagrangian.Relation
 public import TauCeti.Geometry.Symplectic.Lagrangian.TwistedProd
 import TauCeti.Geometry.Manifold.MFDeriv.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of Lagrangian correspondences
 
-Let `f : L₁ → M₁ × M₂` be Lagrangian for `pr₁*σ₁ - pr₂*σ₂` and `g : L₂ → M₂ × M₃` Lagrangian for
-`pr₁*σ₂ - pr₂*σ₃`. Their geometric composite is the image of the fibre product
-`L₁ ×_{M₂} L₂ = {(x, y) | (f x).2 = (g y).1}` under `(x, y) ↦ ((f x).1, (g y).2)` in `M₁ × M₃`.
+Let $`f : L_1 \to M_1 \times M_2` be Lagrangian for $`pr_1\cdot\sigma_1 - pr_2\cdot\sigma_2` and
+$`g : L_2 \to M_2 \times M_3` Lagrangian for $`pr_1\cdot\sigma_2 - pr_2\cdot\sigma_3`. Their
+geometric composite is the image of the fibre product
+$`L_1 \times_{M_2} L_2 = \{(x, y) \mid f(x)_2 = g(y)_1\}` under $`(x, y) \mapsto (f(x)_1, g(y)_2)`
+in $`M_1 \times M_3`.
 
-The fibre product need not be a manifold, so the results here take a manifold `C` together
-with smooth maps `a : C → L₁` and `b : C → L₂` landing in the fibre product,
-`(f (a c)).2 = (g (b c)).1`, and study the composite map
-`h c = ((f (a c)).1, (g (b c)).2)`. The tangent hypothesis is that `(da, db)` maps `T_c C` onto
-the linear fibre product of tangent spaces: every pair `(u, w)` with `(df u).2 = (dg w).1` is
-`(da ξ, db ξ)` for some `ξ`. This is the tangent property of the manifold structure on a
-transverse or clean fibre product. The transverse case, on the actual fibre-product manifold, is
-in `TauCeti.Geometry.Symplectic.Lagrangian.Composition.Transverse`. Under the tangent hypothesis,
-the tangent image of `h` at `c` is the composite of the linear canonical relations `df(T L₁)` and
-`dg(T L₂)`
-(`Submodule.range_prod_eq_relComp_range`), which is Lagrangian by
-`TauCeti.SymplecticForm.IsLagrangian.relComp`. The matching condition on tangent vectors,
-`(df (da ξ)).2 = (dg (db ξ)).1`, is the derivative of the fibre-product condition
-(`MDifferentiableAt.mfderiv_snd_eq_mfderiv_fst_of_fiberProduct_comp`), and the differential of
-`h` reads off the outer coordinates of `df (da ξ)` and `dg (db ξ)`
-(`MDifferentiableAt.mfderiv_prodMk_fst_snd_comp_apply`). Hence
-`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.relComp`: the composite map is
-Lagrangian for `pr₁*σ₁ - pr₂*σ₃`, even when `h` has excess kernel and is not an immersion.
-Transversality removes the excess: if `f` and `g` are isotropic with injective differentials,
-`(da, db)` is injective at `c`, and the differentials of `x ↦ (f x).2` and `y ↦ (g y).1` span the
-tangent space of `M₂`, then `dh` is injective at `c`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicMap.injective_mfderiv_relComp`). The
-embedded case, where `h` is a Lagrangian correspondence `M₁ ⇝ M₃`, is in
-`TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Composition`.
+The fibre product need not be a manifold, so the results here take a manifold $`C` together with
+smooth maps $`a : C \to L_1` and $`b : C \to L_2` landing in the fibre product,
+$`f(a(c))_2 = g(b(c))_1`, and study the composite map $`h(c) = (f(a(c))_1, g(b(c))_2)`. The tangent
+hypothesis is that $`(da, db)` maps $`T_c C` onto the linear fibre product of tangent spaces: every
+pair $`(u, w)` with $`df(u)_2 = dg(w)_1` is $`(da \xi, db \xi)` for some $`\xi`. This is the tangent
+property of the manifold structure on a transverse or clean fibre product. The transverse case, on
+the actual fibre-product manifold, is in
+{module -checked}`TauCeti.Geometry.Symplectic.Lagrangian.Composition.Transverse`. Under the tangent
+hypothesis, the tangent image of $`h` at $`c` is the composite of the linear canonical relations
+$`df(T L_1)` and $`dg(T L_2)` ({name}`Submodule.range_prod_eq_relComp_range`), which is Lagrangian
+by {name}`TauCeti.SymplecticForm.IsLagrangian.relComp`. The matching condition on tangent vectors,
+$`df(da(\xi))_2 = dg(db(\xi))_1`, is the derivative of the fibre-product condition
+({name}`MDifferentiableAt.mfderiv_snd_eq_mfderiv_fst_of_fiberProduct_comp`), and the differential of
+$`h` reads off the outer coordinates of $`df(da(\xi))` and $`dg(db(\xi))`
+({name}`MDifferentiableAt.mfderiv_prodMk_fst_snd_comp_apply`). Hence
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.relComp`: the composite map is
+Lagrangian for $`pr_1\cdot\sigma_1 - pr_2\cdot\sigma_3`, even when $`h` has excess kernel and is not
+an immersion. Transversality removes the excess: if $`f` and $`g` are isotropic with injective
+differentials, $`(da, db)` is injective at $`c`, and the differentials of $`x \mapsto f(x)_2` and
+$`y \mapsto g(y)_1` span the tangent space of $`M_2`, then $`dh` is injective at $`c`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicMap.injective_mfderiv_relComp`). The
+embedded case, where $`h` is a Lagrangian correspondence $`M_1 \rightsquigarrow M_3`, is in
+{module -checked}`TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Composition`.
 
-The composite of the graphs of maps `φ : M₁ → M₂` and `ψ : M₂ → M₃` is the graph of `ψ ∘ φ`,
-presented by `C = M₁`, `a = id` and `b = φ`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianMap_graph_comp`).
+The composite of the graphs of maps $`\varphi : M_1 \to M_2` and $`\psi : M_2 \to M_3` is the graph
+of $`\psi \circ \varphi`, presented by $`C = M_1`, $`a = \operatorname{id}` and $`b = \varphi`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianMap_graph_comp`).
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public section
@@ -73,10 +77,10 @@ variable {E₁ H₁ M₁ E₂ H₂ M₂ E₃ H₃ M₃ : Type*}
   {σ₁ : SmoothTwoForm I₁ M₁} {σ₂ : SmoothTwoForm I₂ M₂} {σ₃ : SmoothTwoForm I₃ M₃}
   {hσ₁ : σ₁.IsNondegenerate} {hσ₂ : σ₂.IsNondegenerate} {hσ₃ : σ₃.IsNondegenerate}
 
-/-- Linear form of the composition theorem at tangent spaces of `M₂` at two points that are equal
-but not syntactically so. If `(S, T)` parametrizes the matching pairs for linear maps `A` and `B`
-whose ranges are canonical relations, then `z ↦ ((A (S z)).1, (B (T z)).2)` has range a
-canonical relation. -/
+/-- Linear form of the composition theorem at tangent spaces of {lean}`M₂` at two points that are
+equal but not syntactically so. If $`(S, T)` parametrizes the matching pairs for linear maps
+{lean}`A` and {lean}`B` whose ranges are canonical relations, then
+{lean}`fun z ↦ ((A (S z)).1, (B (T z)).2)` has range a canonical relation. -/
 private theorem isLagrangian_range_prod_of_eq {x₁ : M₁} {y y' : M₂} {x₃ : M₃} (hy : y = y')
     {X Y Z : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
     [AddCommGroup Z] [Module ℝ Z]
@@ -95,9 +99,9 @@ private theorem isLagrangian_range_prod_of_eq {x₁ : M₁} {y y' : M₂} {x₃ 
   exact hA.relComp hB
 
 omit [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E₂] [FiniteDimensional ℝ E₃] in
-/-- Linear form of the excess computation at tangent spaces of `M₂` at two points that are equal
-but not syntactically so. If the projections of the ranges of `A` and `B` span the middle factor,
-`A u = (0, v)` and `B w = (v, 0)`, then `v = 0`. -/
+/-- Linear form of the excess computation at tangent spaces of {lean}`M₂` at two points that are
+equal but not syntactically so. If the projections of the ranges of {lean}`A` and {lean}`B` span the
+middle factor, $`A(u) = (0, v)` and $`B(w) = (v, 0)`, then $`v = 0`. -/
 private theorem snd_eq_zero_of_isIsotropic_range {x₁ : M₁} {y y' : M₂} {x₃ : M₃} (hy : y = y')
     {X Y : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
     {A : X →ₗ[ℝ] TangentSpace I₁ x₁ × TangentSpace I₂ y}
@@ -122,11 +126,12 @@ variable {EL₁ HL₁ L₁ EL₂ HL₂ L₂ EC HC C : Type*}
   {KC : ModelWithCorners ℝ EC HC} [TopologicalSpace C] [ChartedSpace HC C]
   {f : L₁ → M₁ × M₂} {g : L₂ → M₂ × M₃} {a : C → L₁} {b : C → L₂}
 
-/-- **Composition of Lagrangian correspondences.** Let `f : L₁ → M₁ × M₂` and
-`g : L₂ → M₂ × M₃` be Lagrangian maps for the twisted products, and let `a : C → L₁`,
-`b : C → L₂` land in their fibre product, `(f (a c)).2 = (g (b c)).1`. If `(da, db)` maps each
-tangent space of `C` onto the pairs `(u, w)` with `(df u).2 = (dg w).1`, then the composite
-`c ↦ ((f (a c)).1, (g (b c)).2)` is a Lagrangian map for `pr₁*σ₁ - pr₂*σ₃`.
+/-- *Composition of Lagrangian correspondences.* Let $`f : L_1 \to M_1 \times M_2` and
+$`g : L_2 \to M_2 \times M_3` be Lagrangian maps for the twisted products, and let $`a : C \to L_1`,
+$`b : C \to L_2` land in their fibre product, $`f(a(c))_2 = g(b(c))_1`. If $`(da, db)` maps each
+tangent space of {lean}`C` onto the pairs $`(u, w)` with $`df(u)_2 = dg(w)_1`, then the composite
+{lean}`fun c ↦ ((f (a c)).1, (g (b c)).2)` is a Lagrangian map for
+$`pr_1\cdot\sigma_1 - pr_2\cdot\sigma_3`.
 
 The tangent hypothesis holds for transverse and for clean fibre products. No transversality or
 injectivity is needed for the conclusion: the composite may have excess kernel. -/
@@ -178,12 +183,13 @@ theorem IsLagrangianMap.relComp (hfL : (hσ₁.twistedProd hσ₂).IsLagrangianM
   · rwa [hA, hB] at h
 
 omit [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E₂] [FiniteDimensional ℝ E₃] in
-/-- **Composition without excess.** Let `f : L₁ → M₁ × M₂` and `g : L₂ → M₂ × M₃` be
-isotropic maps for the twisted products, and let `a : C → L₁`, `b : C → L₂` land in their fibre
-product, `(f (a c)).2 = (g (b c)).1`. Suppose that at `c` the differentials of `f`, `g` and
-`(a, b)` are injective, and the differentials of `x ↦ (f x).2` and `y ↦ (g y).1` together span
-the tangent space of `M₂`. Then the composite `c ↦ ((f (a c)).1, (g (b c)).2)` has injective
-differential at `c`. -/
+/-- *Composition without excess.* Let $`f : L_1 \to M_1 \times M_2` and
+$`g : L_2 \to M_2 \times M_3` be isotropic maps for the twisted products, and let $`a : C \to L_1`,
+$`b : C \to L_2` land in their fibre product, {lean}`(f (a c)).2 = (g (b c)).1`. Suppose that at
+{lean}`c` the differentials of {lean}`f`, {lean}`g` and $`(a, b)` are injective, and the
+differentials of $`x \mapsto f(x)_2` and $`y \mapsto g(y)_1` together span the tangent space of
+{lean}`M₂`. Then the composite {lean}`fun c ↦ ((f (a c)).1, (g (b c)).2)` has injective differential
+at {lean}`c`. -/
 theorem IsIsotropicMap.injective_mfderiv_relComp
     (hfL : (hσ₁.twistedProd hσ₂).IsIsotropicMap K₁ f)
     (hgL : (hσ₂.twistedProd hσ₃).IsIsotropicMap K₂ g) {c : C}
@@ -239,9 +245,10 @@ theorem IsIsotropicMap.injective_mfderiv_relComp
   · exact Prod.ext h₁.symm hv
   · exact Prod.ext (h₃ ▸ hv) h₂.symm
 
-/-- **Composition of graphs.** If the graphs of smooth maps `φ : M₁ → M₂` and `ψ : M₂ → M₃` are
-Lagrangian for the twisted products, so is the graph of `ψ ∘ φ`. This is the composite of the two
-graph correspondences, presented over `C = M₁` by `a = id` and `b = φ`. -/
+/-- *Composition of graphs.* If the graphs of smooth maps $`\varphi : M_1 \to M_2` and
+$`\psi : M_2 \to M_3` are Lagrangian for the twisted products, so is the graph of
+$`\psi \circ \varphi`. This is the composite of the two graph correspondences, presented over
+$`C = M_1` by $`a = \operatorname{id}` and $`b = \varphi`. -/
 theorem isLagrangianMap_graph_comp {φ : M₁ → M₂} {ψ : M₂ → M₃} (hφ : MDifferentiable I₁ I₂ φ)
     (hψ : MDifferentiable I₂ I₃ ψ)
     (h₁ : (hσ₁.twistedProd hσ₂).IsLagrangianMap I₁ (fun x ↦ (x, φ x)))

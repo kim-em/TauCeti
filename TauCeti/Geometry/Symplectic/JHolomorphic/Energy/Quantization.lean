@@ -9,57 +9,62 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.MeanValue
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.RCLike.OperatorNorm
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Energy quantization and energy concentration for `J`-holomorphic curves
+# Energy quantization and energy concentration for $`J`-holomorphic curves
 
-Let `J` be a `C²` almost complex structure, written as a matrix-valued function
-`J : V → (V →L[ℝ] V)` on an open set `W` of a real inner product space, and let `K ⊆ W` be compact.
-Curves are solutions `u : ℂ → V` of the Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu`, and their
-energy is the real-direction energy `∫ ‖∂ₛu‖²`, as in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.MeanValue`. The mean-value inequality there
-provides a threshold `δ > 0` such that a curve with energy less than `δ` on a disk of radius `r`
-satisfies `π r² ‖∂ₛu(z₀)‖² ≤ 8 ∫_{B_r(z₀)} ‖∂ₛu‖²` at the centre. This file draws the two
-consequences of this estimate that control bubbling in Gromov compactness.
+Let $`J` be a $`C^2` almost complex structure, written as a matrix-valued function
+$`J : V \to (V \to_{L[\mathbb{R}]} V)` on an open set $`W` of a real inner product
+space, and let $`K \subseteq W` be compact. Curves are solutions $`u : \mathbb{C} \to V` of the
+Cauchy--Riemann equation $`\partial_t u = J(u)\,\partial_s u`, and their energy is the
+real-direction energy $`\int \|\partial_s u\|^2`, as in
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.MeanValue`. The mean-value inequality there
+provides a threshold $`\delta > 0` such that a curve with energy less than $`\delta` on a disk of
+radius $`r` satisfies $`\pi r^2 \|\partial_s u(z_0)\|^2 \le 8 \int_{B_r(z_0)} \|\partial_s u\|^2` at
+the centre. This file draws the two consequences of this estimate that control bubbling in Gromov
+compactness.
 
-* **Energy quantization.** A `J`-holomorphic plane with image in `K` and energy less than `δ` is
-  constant: applying the mean-value inequality on disks of every radius `r` about a point bounds
-  `‖∂ₛu‖²` there by `8 δ / (π r²)`, which tends to zero. Equivalently, every nonconstant plane
-  has energy at least `δ`. A `J`-holomorphic sphere restricts to a plane with the same energy, so
-  the same threshold bounds the energy of nonconstant spheres from below.
-* **Energy concentration.** If the derivatives of a family of curves on a disk `B_r(z₀)` blow up
-  at points converging to `z₀`, then eventually every disk `B_ε(z₀)`, `0 < ε ≤ r`, carries energy
-  at least `δ`. Otherwise the mean-value inequality on the disk of radius `ε / 2` about the
-  blow-up point would bound the derivative there.
+* *Energy quantization.* A $`J`-holomorphic plane with image in $`K` and energy less than $`\delta`
+  is constant: applying the mean-value inequality on disks of every radius $`r` about a point bounds
+  $`\|\partial_s u\|^2` there by $`8 \delta / (\pi r^2)`, which tends to zero. Equivalently, every
+  nonconstant plane has energy at least $`\delta`. A $`J`-holomorphic sphere restricts to a plane
+  with the same energy, so the same threshold bounds the energy of nonconstant spheres from below.
+* *Energy concentration.* If the derivatives of a family of curves on a disk $`B_r(z_0)` blow up at
+  points converging to $`z_0`, then eventually every disk $`B_{\varepsilon}(z_0)`,
+  $`0 < \varepsilon \le r`, carries energy at least $`\delta`. Otherwise the mean-value inequality
+  on the disk of radius $`\varepsilon / 2` about the blow-up point would bound the derivative there.
 
-In the bubbling analysis the second statement bounds by `E / δ` the number of points at which a
-sequence of curves with energy at most `E` blows up, and the first gives every bubble energy at
-least `δ`. Neither the counting argument nor the rescaling that produces bubbles is carried out
-here.
+In the bubbling analysis the second statement bounds by $`E / \delta` the number of points at which
+a sequence of curves with energy at most $`E` blows up, and the first gives every bubble energy at
+least $`\delta`. Neither the counting argument nor the rescaling that produces bubbles is carried
+out here.
 
-Both statements hold with one threshold for a family of structures `J p`, jointly `C²` in `(p, x)`
-near `C × K` for a compact set `C` of parameters in a normed space, since the threshold of the
-mean-value inequality depends only on bounds for `J` and its first two derivatives. For
-concentration the curves of the family may be holomorphic for different structures `J pᵢ`, as for
-a sequence of curves along a converging sequence of structures. Bubbles of an inhomogeneous
-equation are holomorphic for the structure frozen at their bubbling point, which ranges over a
-compact window of the domain.
+Both statements hold with one threshold for a family of structures $`J(p)`, jointly $`C^2` in
+$`(p, x)` near $`C \times K` for a compact set $`C` of parameters in a normed space, since the
+threshold of the mean-value inequality depends only on bounds for $`J` and its first two
+derivatives. For concentration the curves of the family may be holomorphic for different structures
+$`J p_i`, as for a sequence of curves along a converging sequence of structures. Bubbles of an
+inhomogeneous equation are holomorphic for the structure frozen at their bubbling point, which
+ranges over a compact window of the domain.
 
 ## Main results
 
-* `TauCeti.exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne`: a nonconstant
-  `J`-holomorphic plane with image in `K` has energy at least `δ`.
-* `TauCeti.exists_pos_forall_eventually_le_setIntegral_norm_fderiv_one_sq_ball`: energy at least
-  `δ` concentrates near every point at which the derivatives of a family of `J`-holomorphic
-  curves blow up.
-* `TauCeti.exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne_parametric`,
-  `TauCeti.exists_pos_forall_eventually_le_setIntegral_norm_fderiv_one_sq_ball_parametric`: the
-  same with one threshold for a compact family of structures.
+* {forward}`TauCeti.exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne`: a nonconstant
+  $`J`-holomorphic plane with image in $`K` has energy at least $`\delta`.
+* {forward}`TauCeti.exists_pos_forall_eventually_le_setIntegral_norm_fderiv_one_sq_ball`: energy at
+  least $`\delta` concentrates near every point at which the derivatives of a family of
+  $`J`-holomorphic curves blow up.
+* {forward}`TauCeti.exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne_parametric`,
+  {forward}`TauCeti.exists_pos_forall_eventually_le_setIntegral_norm_fderiv_one_sq_ball_parametric`:
+  the same with one threshold for a compact family of structures.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.1 (the lower bound for the energy of
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.1 (the lower bound for the energy of
   nonconstant spheres), Section 4.2 (bubbling) and Section 4.6 (the points at which the
   derivatives blow up).
 -/
@@ -77,11 +82,12 @@ section Parametric
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-/-- **Energy quantization for a compact family of structures.** Let `J p` be structures depending
-on a parameter `p` in a normed space, jointly `C²` on an open set `W` containing `C × K` for compact
-sets `C` and `K`, with `J p (x)² = -1` on `C × K`. There is one threshold `δ > 0` for all `p ∈ C`:
-every nonconstant `C³` solution `u : ℂ → V` of `∂ₜu = J p (u) ∂ₛu` with image in `K` and integrable
-energy density has energy `∫ ‖∂ₛu‖² ≥ δ`. -/
+/-- *Energy quantization for a compact family of structures.* Let $`J(p)` be structures depending on
+a parameter $`p` in a normed space, jointly $`C^2` on an open set {lean}`W` containing $`C \times K`
+for compact sets {lean}`C` and {lean}`K`, with $`J p (x)^2 = -1` on $`C \times K`. There is one
+threshold $`\delta > 0` for all $`p \in C`: every nonconstant $`C^3` solution
+$`u : \mathbb{C} \to V` of $`\partial_t u = J(p)(u)\,\partial_s u` with image in {lean}`K` and
+integrable energy density has energy $`\int \|\partial_s u\|^2 \ge \delta`. -/
 theorem exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne_parametric
     {J : P → V → V →L[ℝ] V} {W : Set (P × V)} {C : Set P} (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (Function.uncurry J) W) (hC : IsCompact C) (hK : IsCompact K)
@@ -117,13 +123,15 @@ theorem exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne_parametric
     simpa [hzero x, hCR x] using (fderiv ℝ u x).norm_apply_le_norm_one_add_norm_I v
   exact hzw (is_const_of_fderiv_eq_zero (hu.differentiable (by norm_num)) hfderiv z w)
 
-/-- **Energy concentration for a compact family of structures.** Let `J p` be structures depending
-on a parameter `p` in a normed space, jointly `C²` on an open set `W` containing `C × K` for compact
-sets `C` and `K`, with `J p (x)² = -1` on `C × K`. There is a threshold `δ > 0` with the following
-property. Let `uᵢ` be a family of `C³` solutions of `∂ₜu = J pᵢ (u) ∂ₛu` on a disk `B_r(z₀)`, for
-parameters `pᵢ ∈ C`, with image in `K` and integrable energy density, and let `zᵢ → z₀` be points
-at which the differentials blow up, `‖duᵢ(zᵢ)‖ → ∞`. Then for every `0 < ε ≤ r`, eventually
-`∫_{B_ε(z₀)} ‖∂ₛuᵢ‖² ≥ δ`. -/
+/-- *Energy concentration for a compact family of structures.* Let $`J(p)` be structures depending
+on a parameter $`p` in a normed space, jointly $`C^2` on an open set {lean}`W` containing
+$`C \times K` for compact sets {lean}`C` and {lean}`K`, with $`J p (x)^2 = -1` on $`C \times K`.
+There is a threshold $`\delta > 0` with the following property. Let $`u_i` be a family of $`C^3`
+solutions of $`\partial_t u = J(p_i)(u)\,\partial_s u` on a disk $`B_r(z_0)`, for parameters
+$`p_i \in C`, with image in {lean}`K` and integrable energy density, and let $`z_i \to z_0` be
+points at which the differentials blow up, $`\|du_i(z_i)\| \to \infty`. Then for every
+$`0 < \varepsilon \le r`, eventually $`\int_{B_\varepsilon(z_0)} \|\partial_s u_i\|^2 \ge \delta`.
+-/
 theorem exists_pos_forall_eventually_le_setIntegral_norm_fderiv_one_sq_ball_parametric
     {J : P → V → V →L[ℝ] V} {W : Set (P × V)} {C : Set P} (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (Function.uncurry J) W) (hC : IsCompact C) (hK : IsCompact K)
@@ -174,10 +182,11 @@ theorem exists_pos_forall_eventually_le_setIntegral_norm_fderiv_one_sq_ball_para
 
 end Parametric
 
-/-- **Energy quantization for `J`-holomorphic planes.** Let `J` be `C²` on an open set `W`
-containing a compact set `K`, with `J(x)² = -1` on `K`. There is a threshold `δ > 0` such that
-every nonconstant `C³` solution `u : ℂ → V` of `∂ₜu = J(u) ∂ₛu` with image in `K` and integrable
-energy density has energy `∫ ‖∂ₛu‖² ≥ δ`. -/
+/-- *Energy quantization for {lean}`J`-holomorphic planes.* Let {lean}`J` be $`C^2` on an open set
+{lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`. There is a threshold
+$`\delta > 0` such that every nonconstant $`C^3` solution $`u : \mathbb{C} \to V` of
+$`\partial_t u = J(u)\,\partial_s u` with image in {lean}`K` and integrable energy density has
+energy $`\int \|\partial_s u\|^2 \ge \delta`. -/
 theorem exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) :
@@ -191,11 +200,13 @@ theorem exists_pos_forall_le_integral_norm_fderiv_one_sq_of_ne
     fun _ _ ↦ hJsq
   exact ⟨δ, hδ, h (mem_univ ())⟩
 
-/-- **Energy concentration at blow-up points.** Let `J` be `C²` on an open set `W` containing a
-compact set `K`, with `J(x)² = -1` on `K`. There is a threshold `δ > 0` with the following
-property. Let `uᵢ` be a family of `C³` solutions of `∂ₜu = J(u) ∂ₛu` on a disk `B_r(z₀)`, with
-image in `K` and integrable energy density, and let `zᵢ → z₀` be points at which the differentials
-blow up, `‖duᵢ(zᵢ)‖ → ∞`. Then for every `0 < ε ≤ r`, eventually `∫_{B_ε(z₀)} ‖∂ₛuᵢ‖² ≥ δ`. -/
+/-- *Energy concentration at blow-up points.* Let {lean}`J` be $`C^2` on an open set {lean}`W`
+containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`. There is a threshold
+$`\delta > 0` with the following property. Let $`u_i` be a family of $`C^3` solutions of
+$`\partial_t u = J(u)\,\partial_s u` on a disk $`B_r(z_0)`, with image in {lean}`K` and integrable
+energy density, and let $`z_i \to z_0` be points at which the differentials blow up,
+$`\|du_i(z_i)\| \to \infty`. Then for every $`0 < \varepsilon \le r`, eventually
+$`\int_{B_\varepsilon(z_0)} \|\partial_s u_i\|^2 \ge \delta`. -/
 theorem exists_pos_forall_eventually_le_setIntegral_norm_fderiv_one_sq_ball
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) :

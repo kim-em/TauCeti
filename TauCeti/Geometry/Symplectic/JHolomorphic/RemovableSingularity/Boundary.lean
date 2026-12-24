@@ -15,69 +15,82 @@ import TauCeti.Analysis.InnerProductSpace.Reflection
 import TauCeti.Analysis.Sobolev.WeakDeriv.Removable
 import TauCeti.MeasureTheory.Integral.NormRpow
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removal of a finite-energy boundary puncture
 
-Let `x₀` be a point of the real axis and let `u` be a `C³` solution of `∂ₜu = J(u) ∂ₛu` on the
-punctured closed half-disc `{0 ≤ im z} ∩ B_R(x₀) \ {x₀}`, with derivatives taken within the
-closed upper half-plane `H = {0 ≤ im z}`, mapping the real axis into a subspace `L` of `V` on which
-the symplectic form `ω` vanishes. Suppose that `u` has image in a compact set `K`, near which `J`
-is `C^ℓ`, `2 ≤ ℓ ≤ ∞`, with `J² = -1` on `K`; that `ω` uniformly tames `J` along `u`; that `J(p)`
-exchanges `L` and its orthogonal complement `Lᗮ` for `p ∈ L`; and that `u` has finite energy.
-Then `u` has a limit `q ∈ K ∩ L` at the puncture, and the filling `Function.update u x₀ q` is of
-class `C^ℓ` on the half-disc `{0 ≤ im z} ∩ B_R(x₀)`, up to the real axis and at the puncture
-included, and solves the Cauchy–Riemann equation at every point of it
-(`TauCeti.SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy`). This is the boundary
-case of the removal of singularities theorem of McDuff–Salamon, Section 4.5, in the flat model
-of a constant symplectic form and a linear Lagrangian boundary condition; it is the boundary
-counterpart of `TauCeti.SymplecticForm.exists_contDiffOn_update_of_finite_energy`. Curved
-Lagrangian boundary conditions and strip ends are not treated here.
+Let $`x_0` be a point of the real axis and let $`u` be a $`C^3` solution of
+$`\partial_t u = J(u) \partial_s u` on the punctured closed half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}`, with derivatives taken within the
+closed upper half-plane $`H = \{0 \le \operatorname{im} z\}`, mapping the real axis into a subspace
+$`L` of $`V` on which the symplectic form $`\omega` vanishes. Suppose that $`u` has image in a
+compact set $`K`, near which $`J` is $`C^{\mathcal{l}}`, $`2 \le \mathcal{l} \le \infty`, with
+$`J^2 = -1` on $`K`; that $`\omega` uniformly tames $`J` along $`u`; that $`J(p)` exchanges $`L` and
+its orthogonal complement $`L^\perp` for $`p \in L`; and that $`u` has finite energy. Then $`u` has
+a limit $`q \in K \cap L` at the puncture, and the filling of $`u` by $`q` at $`x_0` (via
+{name}`Function.update`) is of class $`C^{\mathcal{l}}` on the half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0)`, up to the real axis and at the
+puncture included, and solves the Cauchy–Riemann equation at every point of it
+({forward}`TauCeti.SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy`). This is the
+boundary case of the removal of singularities theorem of McDuff–Salamon, Section 4.5, in the flat
+model of a constant symplectic form and a linear Lagrangian boundary condition; it is the boundary
+counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth")}`TauCeti.SymplecticForm.exists_contDiffOn_update_of_finite_energy`.
+Curved Lagrangian boundary conditions and strip ends are not treated here.
 
-The two conditions on `J(p)` say that `L` is maximal totally real for `J(p)` and orthogonal to
-`J(p) L`. The first, `J(p) L ⊆ Lᗮ`, is the hypothesis of the boundary mean-value inequality behind
-the continuous filling `TauCeti.SymplecticForm.exists_continuousOn_update_inter_of_finite_energy`.
-Together with the second, `J(p) Lᗮ ⊆ L`, it says that `J(p)` anticommutes with the reflection
-in `L` (`Submodule.reflection_mul_eq_neg_mul_of_maps_orthogonal`), the form of a totally real
+The two conditions on $`J(p)` say that $`L` is maximal totally real for $`J(p)` and orthogonal to
+$`J(p) L`. The first, $`J(p) L \subseteq L^\perp`, is the hypothesis of the boundary mean-value
+inequality behind the continuous filling
+{name}`TauCeti.SymplecticForm.exists_continuousOn_update_inter_of_finite_energy`. Together with the
+second, $`J(p) L^\perp \subseteq L`, it says that $`J(p)` anticommutes with the reflection in $`L`
+({name}`Submodule.reflection_mul_eq_neg_mul_of_maps_orthogonal`), the form of a totally real
 boundary condition taken by elliptic regularity up to the boundary.
 
 The proof has three steps.
 
-* **Higher integrability.** The pointwise bound `‖du(z)‖ ≤ C |z - x₀| ^ (β - 1)`, `β > 0`, of
-  `TauCeti.SymplecticForm.exists_pos_norm_fderivWithin_le_rpow` puts `du` in `Lᵖ` on a smaller
-  half-disc for some `p > 2`
-  (`TauCeti.SymplecticForm.exists_pos_two_lt_memLp_fderivWithin_inter_of_finite_energy`).
-* **Weak solution.** The filling is continuous, its derivative within `H` is continuous off the
+* *Higher integrability.* The pointwise bound $`\|du(z)\| \le C |z - x_0|^{\beta - 1}`,
+  $`\beta > 0`, of {name}`TauCeti.SymplecticForm.exists_pos_norm_fderivWithin_le_rpow` puts $`du` in
+  $`L^p` on a smaller half-disc for some $`p > 2`
+  ({forward}`TauCeti.SymplecticForm.exists_pos_two_lt_memLp_fderivWithin_inter_of_finite_energy`).
+* *Weak solution.* The filling is continuous, its derivative within $`H` is continuous off the
   puncture, and the puncture lies on the boundary of the open half-disc, where the weak derivative
-  is taken. So the filling is a weak solution of `∂ₛu + J(u) ∂ₜu = 0` on the whole half-disc, in
-  the sense of `TauCeti.IsWeakCauchyRiemannOn`, with weak derivative locally in `Lᵖ` up to the
-  boundary (`TauCeti.SymplecticForm.exists_isWeakCauchyRiemannOn_update_inter_of_finite_energy`).
-* **Regularity.** Elliptic bootstrapping at a totally real boundary followed by Morrey's
-  embedding up to the axis (`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_halfPlane`), with the
-  reflection in `L` as the involution, makes the filling `C^ℓ` up to the boundary. The classical
+  is taken. So the filling is a weak solution of $`\partial_s u + J(u) \partial_t u = 0` on the
+  whole half-disc, in the sense of {name}`TauCeti.IsWeakCauchyRiemannOn`, with weak derivative
+  locally in $`L^p` up to the boundary
+  ({forward}`TauCeti.SymplecticForm.exists_isWeakCauchyRiemannOn_update_inter_of_finite_energy`).
+* *Regularity.* Elliptic bootstrapping at a totally real boundary followed by Morrey's embedding up
+  to the axis ({name}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_halfPlane`), with the reflection
+  in $`L` as the involution, makes the filling $`C^{\mathcal{l}}` up to the boundary. The classical
   equation at the puncture follows by continuity of both sides, since the punctured half-disc is
-  dense in the half-disc (`TauCeti.subset_closure_inter_setOf_im_nonneg_diff_singleton`).
+  dense in the half-disc ({name}`TauCeti.subset_closure_inter_setOf_im_nonneg_diff_singleton`).
 
 ## Main results
 
-* `TauCeti.integrableOn_norm_fderivWithin_sq_of_norm_le`: finite energy on a half-disc is carried
-  over to a map whose derivative along `∂ₛ` is pointwise bounded by that of a finite-energy map,
-  such as a solution read in a chart.
+* {forward}`TauCeti.integrableOn_norm_fderivWithin_sq_of_norm_le`: finite energy on a half-disc is
+  carried over to a map whose derivative along $`\partial_s` is pointwise bounded by that of a
+  finite-energy map, such as a solution read in a chart.
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_pos_two_lt_memLp_fderivWithin_inter_of_finite_energy`: the derivative within the
-  half-plane is in `Lᵖ`, for some `p > 2`, on a half-disc about the puncture.
-* `exists_isWeakCauchyRiemannOn_update_inter_of_finite_energy`: the filling is a weak solution of
-  the Cauchy–Riemann equation on the half-disc, with an exponent `p > 2`.
-* `exists_contDiffOn_update_inter_of_finite_energy`: the filling is a `C^ℓ` solution of the
-  Cauchy–Riemann equation on the half-disc, up to the boundary and at the puncture.
-* `contDiffOn_setOf_im_nonneg_inter`: a `C³` solution on `{0 ≤ im z} ∩ U`, `U` open, is `C^ℓ`
+* {forward (full := TauCeti.SymplecticForm.exists_pos_two_lt_memLp_fderivWithin_inter_of_finite_energy)}`exists_pos_two_lt_memLp_fderivWithin_inter_of_finite_energy`:
+  the derivative within the half-plane is in $`L^p`, for some $`p > 2`, on a half-disc about the
+  puncture.
+* {forward (full := TauCeti.SymplecticForm.exists_isWeakCauchyRiemannOn_update_inter_of_finite_energy)}`exists_isWeakCauchyRiemannOn_update_inter_of_finite_energy`:
+  the filling is a weak solution of the Cauchy–Riemann equation on the half-disc, with an exponent
+  $`p > 2`.
+* {forward (full := TauCeti.SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy)}`exists_contDiffOn_update_inter_of_finite_energy`:
+  the filling is a $`C^{\mathcal{l}}` solution of the Cauchy–Riemann equation on the half-disc, up
+  to the boundary and at the puncture.
+* {forward (full := TauCeti.SymplecticForm.contDiffOn_setOf_im_nonneg_inter)}`contDiffOn_setOf_im_nonneg_inter`:
+  a $`C^3` solution on $`\{0 \le \operatorname{im} z\} \cap U`, $`U` open, is $`C^{\mathcal{l}}`
   there, up to the real axis.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5 (removal of singularities, including boundary punctures with totally real boundary
   conditions) and Appendix B.4 (elliptic bootstrapping up to a totally real boundary).
 -/
@@ -89,9 +102,9 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti
 
-/-- **Comparing energies.** If the derivatives of `f` along `∂ₛ` are bounded by `C` times those
-of `g` on a punctured half-disc, and `f` is `C¹` there, then finite energy of `g` gives finite
-energy of `f`. -/
+/-- *Comparing energies.* If the derivatives of {lean}`f` along $`\partial_s` are bounded by
+{lean}`C` times those of {lean}`g` on a punctured half-disc, and {lean}`f` is $`C^1` there, then
+finite energy of {lean}`g` gives finite energy of {lean}`f`. -/
 theorem integrableOn_norm_fderivWithin_sq_of_norm_le {X Y : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] {f : ℂ → X} {g : ℂ → Y} {x₀ : ℂ}
     {R C : ℝ} (hf : ContDiffOn ℝ 1 f ({z | 0 ≤ z.im} ∩ (ball x₀ R \ {x₀})))
@@ -127,11 +140,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V}
   {u : ℂ → V} {J : V → V →L[ℝ] V} {R c : ℝ} {W K : Set V} {L : Submodule ℝ V} {x₀ : ℂ}
 
-/-- **Higher integrability at a boundary puncture.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_continuousOn_update_inter_of_finite_energy`, the derivative within
-the closed upper half-plane of a finite-energy pseudoholomorphic half-disc belongs to `Lᵖ`, for
-some `p > 2`, on a smaller half-disc about the puncture. The puncture is a null set, so no value of
-the derivative there is involved. -/
+/-- *Higher integrability at a boundary puncture.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_continuousOn_update_inter_of_finite_energy`, the derivative
+within the closed upper half-plane of a finite-energy pseudoholomorphic half-disc belongs to $`L^p`,
+for some $`p > 2`, on a smaller half-disc about the puncture. The puncture is a null set, so no
+value of the derivative there is involved. -/
 theorem exists_pos_two_lt_memLp_fderivWithin_inter_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (hR : 0 < R)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -189,11 +202,14 @@ theorem exists_pos_two_lt_memLp_fderivWithin_inter_of_finite_energy
   simpa only [norm_sub_rev x₀ z] using hpoint z hz
 
 open Classical in
-/-- **The filled boundary puncture is a weak solution.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_continuousOn_update_inter_of_finite_energy`, let `q ∈ K ∩ L` be the
-limit of `u` at the puncture. The filling `Function.update u x₀ q` solves the Cauchy–Riemann
-equation `∂ₛu + J(u) ∂ₜu = 0` weakly on the whole half-disc `{0 ≤ im z} ∩ B_R(x₀)`, with weak
-derivative locally in `Lᵖ` up to the boundary for some `p > 2`. -/
+/-- *The filled boundary puncture is a weak solution.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_continuousOn_update_inter_of_finite_energy`, let
+$`q \in K \cap L` be the limit of {lean}`u` at the puncture. The filling of {lean}`u` by $`q`
+at {lean}`x₀` (via {name}`Function.update`) solves the Cauchy–Riemann equation
+$`\partial_s u + J(u) \partial_t u = 0` weakly on the whole half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0)`, with weak derivative locally in $`L^p` up to the
+boundary for some $`p > 2`.
+-/
 theorem exists_isWeakCauchyRiemannOn_update_inter_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (hR : 0 < R)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -263,17 +279,20 @@ theorem exists_isWeakCauchyRiemannOn_update_inter_of_finite_energy
     simp
 
 open Classical in
-/-- **Removal of a finite-energy boundary puncture** (McDuff–Salamon, Section 4.5). Let `x₀` lie on
-the real axis, let `J` be `C^ℓ`, `2 ≤ ℓ ≤ ∞`, near a compact set `K` on which `J² = -1`, and let
-`u` be a `C³` solution of `∂ₜu = J(u) ∂ₛu` on the punctured closed half-disc
-`{0 ≤ im z} ∩ B_R(x₀) \ {x₀}`, with derivatives taken within the closed upper half-plane, mapping
-the real axis into a subspace `L` and the half-disc into `K`. Suppose that `ω` vanishes on `L` and
-uniformly tames `J` along `u`, that `J(p)` maps `L` into `Lᗮ` and `Lᗮ` into `L` for `p ∈ L` near
-`K`, and that `u` has finite energy. The fixed structure `J₀` identifies the given inner product
-with a symplectic metric. Then `u` has a limit `q ∈ K ∩ L` at `x₀` within the half-plane, and the
-filling `Function.update u x₀ q` is of class `C^ℓ` on the half-disc `{0 ≤ im z} ∩ B_R(x₀)`, with
-image in `K`, and solves the Cauchy–Riemann equation at every point of it, the puncture
-included. -/
+/-- *Removal of a finite-energy boundary puncture* (McDuff–Salamon, Section 4.5). Let {lean}`x₀` lie
+on the real axis, let {lean}`J` be $`C^{\mathcal{l}}`, $`2 \le \mathcal{l} \le \infty`, near a
+compact set {lean}`K` on which $`J^2 = -1`, and let {lean}`u` be a $`C^3` solution of
+$`\partial_t u = J(u) \partial_s u` on the punctured closed half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}`, with derivatives taken within the
+closed upper half-plane, mapping the real axis into a subspace {lean}`L` and the half-disc into
+{lean}`K`. Suppose that {lean}`ω` vanishes on {lean}`L` and uniformly tames {lean}`J` along
+{lean}`u`, that $`J(p)` maps {lean}`L` into {lean}`Lᗮ` and {lean}`Lᗮ` into {lean}`L` for $`p \in L`
+near {lean}`K`, and that {lean}`u` has finite energy. The fixed structure {lean}`J₀` identifies the
+given inner product with a symplectic metric. Then {lean}`u` has a limit $`q \in K \cap L` at
+{lean}`x₀` within the half-plane, and the filling of {lean}`u` by $`q` at {lean}`x₀` (via
+{name}`Function.update`) is of class $`C^{\mathcal{l}}` on the half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0)`, with image in {lean}`K`, and solves the
+Cauchy–Riemann equation at every point of it, the puncture included. -/
 theorem exists_contDiffOn_update_inter_of_finite_energy {ℓ : ℕ∞} (hℓ : 2 ≤ ℓ)
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (hR : 0 < R)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -348,14 +367,16 @@ theorem exists_contDiffOn_update_inter_of_finite_energy {ℓ : ℕ∞} (hℓ : 2
   · simpa only [inter_comm H] using
       subset_closure_inter_setOf_im_nonneg_diff_singleton isOpen_ball x₀
 
-/-- **Regularity up to the real axis.** Let `U` be open and let `u` be a `C³` solution of
-`∂ₜu = J(u) ∂ₛu` on `{0 ≤ im z} ∩ U`, with derivatives taken within the closed upper half-plane,
-under the boundary conditions of
-`TauCeti.SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy`. Then `u` is of class
-`C^ℓ` on `{0 ≤ im z} ∩ U`, up to the real axis. At an interior point this is elliptic regularity,
-`TauCeti.contDiffOn_of_fderiv_apply_I_eq`; at a point of the axis it is the boundary removal
-theorem at that point, which is not a singularity. No energy bound is assumed: the energy on a
-half-disc whose closure lies in `U` is finite, since `du` is continuous there. -/
+/-- *Regularity up to the real axis.* Let {lean}`U` be open and let {lean}`u` be a $`C^3` solution
+of $`\partial_t u = J(u) \partial_s u` on $`\{0 \le \operatorname{im} z\} \cap U`, with derivatives
+taken within the closed upper half-plane, under the boundary conditions of
+{name}`TauCeti.SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy`. Then {lean}`u` is of
+class $`C^{\mathcal{l}}` on $`\{0 \le \operatorname{im} z\} \cap U`, up to the real axis. At an
+interior point this is elliptic regularity, {name}`TauCeti.contDiffOn_of_fderiv_apply_I_eq`; at a
+point of the axis it is the boundary removal theorem at that point, which is not a singularity. No
+energy bound is assumed: the energy on a half-disc whose closure lies in {lean}`U` is finite, since
+$`du` is continuous there.
+-/
 theorem contDiffOn_setOf_im_nonneg_inter {U : Set ℂ} {ℓ : ℕ∞} (hℓ : 2 ≤ ℓ)
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (hU : IsOpen U)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ J W) (hK : IsCompact K) (hKW : K ⊆ W)

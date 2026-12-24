@@ -12,33 +12,36 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Manifold
 public import TauCeti.Geometry.Symplectic.Manifold.Flat
 import TauCeti.Geometry.Manifold.Immersion.Differential
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal bundle of a Lagrangian embedding is its cotangent bundle
 
-Let `f : M → N` be a smooth embedding of a finite-dimensional manifold into a finite-dimensional
-manifold with a nondegenerate two-form `σ`, whose tangent images `df_x(T_x M)` are Lagrangian. At
-each point `x` the normal space `T_(f x) N ⧸ df_x(T_x M)` is identified with the cotangent space
-`T_x^* M` by
+Let $`f : M \to N` be a smooth embedding of a finite-dimensional manifold into a finite-dimensional
+manifold with a nondegenerate two-form $`\sigma`, whose tangent images $`df_x(T_x M)` are
+Lagrangian. At each point $`x` the normal space $`T_{f x} N / df_x(T_x M)` is identified with the
+cotangent space $`T_x^* M` by
 
-`[v] ↦ σ_(f x)(df_x ·, v)`
+$`[v] \mapsto \sigma_{f x}(df_x \cdot, v)`
 
-(`TauCeti.SmoothEmbedding.normalSpaceEquivOfIsLagrangianMap`). The covector
-`σ_(f x)(df_x ·, v)` (`TauCeti.SmoothEmbedding.pairingCovector`) vanishes exactly when `v` is
-`σ`-orthogonal to the tangent image
-(`TauCeti.SmoothEmbedding.pairingCovector_eq_zero_iff_mem_orthogonal`), that is, when `v` lies in
-the tangent image, which is Lagrangian. So it descends to an injective map on the normal space,
-which is bijective because both spaces have the dimension of `M`.
+({forward}`TauCeti.SmoothEmbedding.normalSpaceEquivOfIsLagrangianMap`). The covector
+$`\sigma_{f x}(df_x \cdot, v)` ({forward}`TauCeti.SmoothEmbedding.pairingCovector`) vanishes exactly
+when $`v` is $`\sigma`-orthogonal to the tangent image
+({forward}`TauCeti.SmoothEmbedding.pairingCovector_eq_zero_iff_mem_orthogonal`), that is, when $`v`
+lies in the tangent image, which is Lagrangian. So it descends to an injective map on the normal
+space, which is bijective because both spaces have the dimension of $`M`.
 
-These fibrewise isomorphisms are smooth. For a `C^n` embedding the intrinsic normal bundle is a
-`C^m` vector bundle when `m + 1 ≤ n`, and for `m + 1 ≤ ∞` the induced map of total spaces into the
-cotangent bundle `T^* M` is `C^m`
-(`TauCeti.SmoothEmbedding.contMDiff_normalSpaceEquivOfIsLagrangianMap`).
-Since a smooth family of fibrewise linear equivalences has a smooth inverse, the normal bundle of a
-Lagrangian embedding is `C^m`-diffeomorphic to `T^* M` over the identity of `M`
-(`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfIsLagrangianMap`). Both identifications are
-instances of `Manifold.IsImmersion.normalSpaceEquivOfKer` and
-`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfKer` for the family of pairing covectors.
+These fibrewise isomorphisms are smooth. For a $`C^n` embedding the intrinsic normal bundle is a
+$`C^m` vector bundle when $`m + 1 \le n`, and for $`m + 1 \le \infty` the induced map of total
+spaces into the cotangent bundle $`T^* M` is $`C^m`
+({forward}`TauCeti.SmoothEmbedding.contMDiff_normalSpaceEquivOfIsLagrangianMap`). Since a smooth
+family of fibrewise linear equivalences has a smooth inverse, the normal bundle of a Lagrangian
+embedding is $`C^m`-diffeomorphic to $`T^* M` over the identity of $`M`
+({forward}`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfIsLagrangianMap`). Both identifications
+are instances of {name}`Manifold.IsImmersion.normalSpaceEquivOfKer` and
+{name}`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfKer` for the family of pairing covectors.
 
 Combined with a tubular neighbourhood, this identifies a neighbourhood of a Lagrangian submanifold
 with a neighbourhood of the zero section of its cotangent bundle. It is the linear input of
@@ -46,9 +49,9 @@ Weinstein's Lagrangian neighbourhood theorem.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 9.
-* A. Weinstein, *Symplectic manifolds and their Lagrangian submanifolds*, Advances in
+* A. Weinstein, _Symplectic manifolds and their Lagrangian submanifolds_, Advances in
   Mathematics 6 (1971), 329–346.
 -/
 
@@ -70,19 +73,20 @@ variable {E F P H G M N : Type*}
   {n m : ℕ∞ω} {σ : SmoothTwoForm J N} {hσ : σ.IsNondegenerate}
   (f : SmoothEmbedding I J n M N)
 
-/-- The covector `σ_(f x)(df_x ·, v)` at `x` obtained by pairing an ambient tangent vector `v` at
-`f x` with the tangent vectors of the embedded manifold, as a continuous linear function of `v`.
-It is `(-σ)(v, ·)` pulled back along `df_x`. -/
+/-- The covector $`\sigma_{f x}(df_x \cdot, v)` at {lean}`x` obtained by pairing an ambient tangent
+vector $`v` at {lean}`f x` with the tangent vectors of the embedded manifold, as a continuous linear
+function of $`v`. It is $`(-\sigma)(v, \cdot)` pulled back along $`df_x`. -/
 def pairingCovector (σ : SmoothTwoForm J N) (x : M) :
     TangentSpace J (f x) →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   ContinuousLinearMap.precomp ℝ (mfderiv I J f x) ∘L (-σ).flat (f x)
 
-/-- The pairing covector of `v` is the contraction `(-σ)(v, ·)` pulled back along `df_x`. -/
+/-- The pairing covector of {lean}`v` is the contraction $`(-\sigma)(v, \cdot)` pulled back along
+$`df_x`. -/
 theorem pairingCovector_apply (σ : SmoothTwoForm J N) (x : M) (v : TangentSpace J (f x)) :
     f.pairingCovector σ x v = (-σ).flat (f x) v ∘L mfderiv I J f x := by
   rfl
 
-/-- The pairing covector of `v` evaluates on `u` as `σ_(f x)(df_x u, v)`. -/
+/-- The pairing covector of {lean}`v` evaluates on {lean}`u` as $`\sigma_{f x}(df_x u, v)`. -/
 @[simp]
 theorem pairingCovector_apply_apply (σ : SmoothTwoForm J N) (x : M) (v : TangentSpace J (f x))
     (u : TangentSpace I x) :
@@ -90,8 +94,8 @@ theorem pairingCovector_apply_apply (σ : SmoothTwoForm J N) (x : M) (v : Tangen
   rw [pairingCovector_apply, ContinuousLinearMap.comp_apply, SmoothTwoForm.flat_apply,
     SmoothBundleForm.eval₂_neg, SmoothBundleForm.eval₂_swap, neg_neg]
 
-/-- The covector `σ(df ·, v)` vanishes exactly when `v` is `σ`-orthogonal to the tangent image.
-No nondegeneracy of `σ` is needed. -/
+/-- The covector $`\sigma(df \cdot, v)` vanishes exactly when {lean}`v` is {lean}`σ`-orthogonal to
+the tangent image. No nondegeneracy of {lean}`σ` is needed. -/
 theorem pairingCovector_eq_zero_iff_mem_orthogonal (σ : SmoothTwoForm J N) (hn : n ≠ 0) (x : M)
     (v : TangentSpace J (f x)) :
     f.pairingCovector σ x v = 0 ↔ v ∈ (σ.bilinFormAt (f x)).orthogonal
@@ -101,7 +105,8 @@ theorem pairingCovector_eq_zero_iff_mem_orthogonal (σ : SmoothTwoForm J N) (hn 
     simpa using congr($h u)
   · simpa using h _ ⟨u, rfl⟩
 
-/-- For an isotropic embedding, the covector `σ(df ·, v)` vanishes for `v` tangent to the image. -/
+/-- For an isotropic embedding, the covector $`\sigma(df \cdot, v)` vanishes for {lean}`v` tangent
+to the image. -/
 theorem pairingCovector_eq_zero_of_mem_tangentRange (hf : hσ.IsIsotropicMap I f) (hn : n ≠ 0)
     (x : M) {v : TangentSpace J (f x)} (hv : v ∈ f.isImmersion.tangentRange x hn) :
     f.pairingCovector σ x v = 0 :=
@@ -110,8 +115,8 @@ theorem pairingCovector_eq_zero_of_mem_tangentRange (hf : hσ.IsIsotropicMap I f
     exact SymplecticForm.isIsotropic_iff_le.1
       (SmoothTwoForm.IsNondegenerate.isIsotropicMap_iff_forall.1 hf x) hv
 
-/-- For a coisotropic embedding, the covector `σ(df ·, v)` vanishes only for `v` tangent to the
-image. -/
+/-- For a coisotropic embedding, the covector $`\sigma(df \cdot, v)` vanishes only for {lean}`v`
+tangent to the image. -/
 theorem mem_tangentRange_of_pairingCovector_eq_zero (hf : hσ.IsCoisotropicMap I f) (hn : n ≠ 0)
     (x : M) {v : TangentSpace J (f x)} (hv : f.pairingCovector σ x v = 0) :
     v ∈ f.isImmersion.tangentRange x hn := by
@@ -120,17 +125,18 @@ theorem mem_tangentRange_of_pairingCovector_eq_zero (hf : hσ.IsCoisotropicMap I
   exact SymplecticForm.isCoisotropic_iff_le.1
     (SmoothTwoForm.IsNondegenerate.isCoisotropicMap_iff.1 hf x) hv
 
-/-- For a Lagrangian embedding, the covector `σ(df ·, v)` vanishes exactly for `v` tangent to the
-image. -/
+/-- For a Lagrangian embedding, the covector $`\sigma(df \cdot, v)` vanishes exactly for {lean}`v`
+tangent to the image. -/
 theorem pairingCovector_eq_zero_iff_mem_tangentRange (hf : hσ.IsLagrangianMap I f) (hn : n ≠ 0)
     (x : M) (v : TangentSpace J (f x)) :
     f.pairingCovector σ x v = 0 ↔ v ∈ f.isImmersion.tangentRange x hn :=
   ⟨f.mem_tangentRange_of_pairingCovector_eq_zero hf.isCoisotropicMap hn x,
     f.pairingCovector_eq_zero_of_mem_tangentRange hf.isIsotropicMap hn x⟩
 
-/-- **The pairing covectors depend smoothly on the ambient tangent vector.** For a `C^n` embedding
-with `m + 1 ≤ n` and `m + 1 ≤ ∞`, the map `⟨x, v⟩ ↦ ⟨x, σ_(f x)(df_x ·, v)⟩` from the pullback
-of the ambient tangent bundle to the cotangent bundle `T^* M` is `C^m`. -/
+/-- *The pairing covectors depend smoothly on the ambient tangent vector.* For a $`C^n` embedding
+with $`m + 1 \le n` and $`m + 1 \le \infty`, the map
+$`\langle x, v\rangle \mapsto \langle x, \sigma_{f x}(df_x \cdot, v)\rangle` from the pullback of
+the ambient tangent bundle to the cotangent bundle $`T^* M` is $`C^m`. -/
 theorem contMDiff_pairingCovector [IsManifold I 1 M] (σ : SmoothTwoForm J N) (hm : m + 1 ≤ n)
     (hm' : m + 1 ≤ ∞) :
     ContMDiff (I.prod 𝓘(ℝ, F)) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) m
@@ -156,10 +162,11 @@ theorem contMDiff_pairingCovector [IsManifold I 1 M] (σ : SmoothTwoForm J N) (h
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The normal space of a Lagrangian embedding is its cotangent space.** For an embedding `f`
-into a finite-dimensional manifold with Lagrangian tangent images for a nondegenerate two-form `σ`,
-the normal class `[v]` of an ambient tangent vector `v` at `f x` corresponds to the covector
-`σ_(f x)(df_x ·, v)` at `x`. The source is finite-dimensional since `df_x` is injective. -/
+/-- *The normal space of a Lagrangian embedding is its cotangent space.* For an embedding {lean}`f`
+into a finite-dimensional manifold with Lagrangian tangent images for a nondegenerate two-form
+{lean}`σ`, the normal class $`[v]` of an ambient tangent vector $`v` at {lean}`f x` corresponds to
+the covector $`\sigma_{f x}(df_x \cdot, v)` at {lean}`x`. The source is finite-dimensional since
+$`df_x` is injective. -/
 def normalSpaceEquivOfIsLagrangianMap (hf : hσ.IsLagrangianMap I f) (hn : n ≠ 0) (x : M) :
     f.isImmersion.NormalSpace x hn ≃L[ℝ] (TangentSpace I x →L[ℝ] ℝ) :=
   haveI := f.isImmersion.finiteDimensional_tangentSpace x hn
@@ -171,8 +178,8 @@ def normalSpaceEquivOfIsLagrangianMap (hf : hσ.IsLagrangianMap I f) (hn : n ≠
       Subspace.dual_finrank_eq, finrank_tangentSpace, finrank_tangentSpace]
     omega
 
-/-- The normal class `[v]` of an ambient tangent vector at `f x` corresponds to the covector
-`σ_(f x)(df_x ·, v)`. -/
+/-- The normal class $`[v]` of an ambient tangent vector at {lean}`f x` corresponds to the covector
+$`\sigma_{f x}(df_x \cdot, v)`. -/
 @[simp]
 theorem normalSpaceEquivOfIsLagrangianMap_normalClass (hf : hσ.IsLagrangianMap I f) (hn : n ≠ 0)
     (x : M) (v : TangentSpace J (f x)) :
@@ -181,7 +188,7 @@ theorem normalSpaceEquivOfIsLagrangianMap_normalClass (hf : hσ.IsLagrangianMap 
   haveI := f.isImmersion.finiteDimensional_tangentSpace x hn
   f.isImmersion.normalSpaceEquivOfKer_normalClass x hn _ _ _ v
 
-/-- The covector `σ_(f x)(df_x ·, v)` corresponds to the normal class `[v]`. -/
+/-- The covector $`\sigma_{f x}(df_x \cdot, v)` corresponds to the normal class $`[v]`. -/
 @[simp]
 theorem normalSpaceEquivOfIsLagrangianMap_symm_pairingCovector (hf : hσ.IsLagrangianMap I f)
     (hn : n ≠ 0) (x : M) (v : TangentSpace J (f x)) :
@@ -191,8 +198,8 @@ theorem normalSpaceEquivOfIsLagrangianMap_symm_pairingCovector (hf : hσ.IsLagra
   f.isImmersion.normalSpaceEquivOfKer_symm_apply x hn _ _ _ v
 
 /-- The codimension of a Lagrangian embedding of a nonempty manifold into a finite-dimensional
-manifold is the dimension of its cotangent model fibre, so `E →L[ℝ] ℝ` is a model fibre for its
-normal bundle. The source model space is finite-dimensional since `f` is an immersion. -/
+manifold is the dimension of its cotangent model fibre, so {lean}`E →L[ℝ] ℝ` is a model fibre for
+its normal bundle. The source model space is finite-dimensional since {lean}`f` is an immersion. -/
 theorem finrank_continuousLinearMap_eq_sub_of_isLagrangianMap [Nonempty M]
     (hf : hσ.IsLagrangianMap I f) (hn : n ≠ 0) :
     finrank ℝ (E →L[ℝ] ℝ) = finrank ℝ F - finrank ℝ E := by
@@ -206,12 +213,12 @@ theorem finrank_continuousLinearMap_eq_sub_of_isLagrangianMap [Nonempty M]
 variable [FiniteDimensional ℝ E] [IsManifold I (m + 1) M]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- **The identification of the normal bundle of a Lagrangian embedding with its cotangent
-bundle is smooth.** For a `C^n` embedding between finite-dimensional manifolds with Lagrangian
-tangent images and `m + 1 ≤ n`, the map of total spaces from the intrinsic normal bundle, with
-model fibre `P` of the codimension, to the cotangent bundle `T^* M` induced by
-`normalSpaceEquivOfIsLagrangianMap` is `C^m`. The bound `m + 1 ≤ ∞` reflects that the form `σ` is
-smooth. -/
+/-- *The identification of the normal bundle of a Lagrangian embedding with its cotangent bundle is
+smooth.* For a $`C^n` embedding between finite-dimensional manifolds with Lagrangian tangent images
+and $`m + 1 \le n`, the map of total spaces from the intrinsic normal bundle, with model fibre
+{lean}`P` of the codimension, to the cotangent bundle $`T^* M` induced by
+{name}`normalSpaceEquivOfIsLagrangianMap` is $`C^m`. The bound $`m + 1 \le \infty` reflects that the
+form {lean}`σ` is smooth. -/
 theorem contMDiff_normalSpaceEquivOfIsLagrangianMap (hf : hσ.IsLagrangianMap I f) (hn : n ≠ 0)
     (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞) (hdim : finrank ℝ P = finrank ℝ F - finrank ℝ E) :
     haveI : IsManifold I 1 M := .of_le (n := m + 1) le_add_self
@@ -227,10 +234,10 @@ theorem contMDiff_normalSpaceEquivOfIsLagrangianMap (hf : hσ.IsLagrangianMap I 
     (fun x ↦ (f.normalSpaceEquivOfIsLagrangianMap hf hn x).toLinearEquiv.finrank_eq)
     (f.contMDiff_pairingCovector σ hm hm')
 
-/-- **The normal bundle of a Lagrangian embedding is diffeomorphic to its cotangent bundle.** For
-a `C^n` embedding between finite-dimensional manifolds with Lagrangian tangent images,
-`m + 1 ≤ n` and `m + 1 ≤ ∞`, the intrinsic normal bundle, with model fibre `P` of the
-codimension, is `C^m`-diffeomorphic to `T^* M` over the identity, by `[v] ↦ σ(df ·, v)` on each
+/-- *The normal bundle of a Lagrangian embedding is diffeomorphic to its cotangent bundle.* For a
+$`C^n` embedding between finite-dimensional manifolds with Lagrangian tangent images, $`m + 1 \le n`
+and $`m + 1 \le \infty`, the intrinsic normal bundle, with model fibre {lean}`P` of the codimension,
+is $`C^m`-diffeomorphic to $`T^* M` over the identity, by $`[v] \mapsto \sigma(df \cdot, v)` on each
 fibre. -/
 def normalBundleDiffeomorphOfIsLagrangianMap (hf : hσ.IsLagrangianMap I f) (hn : n ≠ 0)
     (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞) (hdim : finrank ℝ P = finrank ℝ F - finrank ℝ E) :
@@ -246,7 +253,7 @@ def normalBundleDiffeomorphOfIsLagrangianMap (hf : hσ.IsLagrangianMap I f) (hn 
     (fun x ↦ (f.normalSpaceEquivOfIsLagrangianMap hf hn x).toLinearEquiv.finrank_eq)
     (f.contMDiff_pairingCovector σ hm hm')
 
-/-- The diffeomorphism sends a normal vector at `x` to its covector at `x`. -/
+/-- The diffeomorphism sends a normal vector at $`x` to its covector at $`x`. -/
 @[simp]
 theorem normalBundleDiffeomorphOfIsLagrangianMap_apply (hf : hσ.IsLagrangianMap I f) (hn : n ≠ 0)
     (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞) (hdim : finrank ℝ P = finrank ℝ F - finrank ℝ E)
@@ -259,7 +266,8 @@ theorem normalBundleDiffeomorphOfIsLagrangianMap_apply (hf : hσ.IsLagrangianMap
   have : IsManifold J (m + 1) N := .of_le hm'
   exact f.normalBundleDiffeomorphOfKer_apply hn hm hdim _ _ _ _ p
 
-/-- The inverse diffeomorphism sends a covector at `x` to the corresponding normal vector at `x`. -/
+/-- The inverse diffeomorphism sends a covector at $`x` to the corresponding normal vector at $`x`.
+-/
 @[simp]
 theorem normalBundleDiffeomorphOfIsLagrangianMap_symm_apply (hf : hσ.IsLagrangianMap I f)
     (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞) (hdim : finrank ℝ P = finrank ℝ F - finrank ℝ E)

@@ -3933,3 +3933,10 @@
 2026-12-24 21:34:35 pause: avail 55 GB, swap free 35 GB, load 1025
 2026-12-24 22:05:58 chunk 154 done in 3330s: 500 files, chunk cost $43.89, escalated 74, errors 0; total 44551 files, $2861.66
 2026-12-24 22:05:59 chunk 155: 500 files from TauCeti/Geometry/Symplectic/Hamiltonian/MomentMap/LocalCone.lean to TauCeti/Geometry/Symplectic/Liouville/ClosedCharacteristic.lean
+2026-12-24 22:21:57 pause: avail 28 GB, swap free 33 GB, load 261
+2026-12-24 22:22:00 pause: avail 28 GB, swap free 32 GB, load 268
+2026-12-24 22:22:59 pause: avail 29 GB, swap free 34 GB, load 271
+2026-12-24 22:23:28 pause: avail 29 GB, swap free 37 GB, load 302
+2026-12-24 22:23:30 pause: avail 29 GB, swap free 37 GB, load 301
+2026-12-24 22:50:47 chunk 155 done in 2688s: 500 files, chunk cost $40.38, escalated 70, errors 0; total 45051 files, $2902.03
+2026-12-24 22:50:49 chunk 156: 500 files from TauCeti/Geometry/Symplectic/Liouville/Collar/AlmostExistence.lean to TauCeti/Geometry/Toric/Algebraic/Product.lean

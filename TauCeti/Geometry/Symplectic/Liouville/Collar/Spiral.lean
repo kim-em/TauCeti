@@ -15,60 +15,67 @@ public import TauCeti.Geometry.Symplectic.Liouville.Radial.Basic
 import Mathlib.Order.Monotone.Union
 import TauCeti.Geometry.Manifold.Flow.NormedSpace
 import TauCeti.Geometry.Symplectic.Liouville.ContactType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A spiral with no Liouville collar of uniform width
 
-A hypersurface `Y` transverse to the Liouville field `Z` of a primitive `α`, `ι_Z dα = α`, has a
-collar: the local flow map `Φ(t, y) = φₜ(y)` is a diffeomorphism from a neighbourhood
-`{(t, y) | |t| < ε y}` of `{0} × Y` onto a neighbourhood of `Y`
-(`TauCeti.exists_continuous_pos_injOn_flowOf_comp`). When `Y` is compact the width can be taken
-constant (`TauCeti.exists_pos_injOn_flowOf_comp`). This file shows that compactness cannot be
+A hypersurface $`Y` transverse to the Liouville field $`Z` of a primitive $`\alpha`, $`\iota_Z \, d\alpha = \alpha`,
+has a collar: the local flow map $`\Phi(t, y) = \varphi_t(y)` is a diffeomorphism from a
+neighbourhood $`\{(t, y) \mid |t| < \varepsilon(y)\}` of $`\{0\} \times Y` onto a neighbourhood of $`Y`
+({name}`TauCeti.exists_continuous_pos_injOn_flowOf_comp`). When $`Y` is compact the width can be taken
+constant ({name}`TauCeti.exists_pos_injOn_flowOf_comp`). This file shows that compactness cannot be
 dropped there, even for a closed embedded hypersurface and a complete Liouville field.
 
-In the plane `ℂ` with its radial primitive `λₓ(v) = σ(x, v) / 2` of a linear symplectic form `σ`,
-the Liouville field is `Z(u) = u / 2`, whose flow is the dilation `u ↦ e^(t/2) u`. Let
-`Y` be the **polar curve** `r = ρ(θ)`, the image of `θ ↦ ρ(θ) e^(iθ)` (`TauCeti.polarCurve`, whose
-basic analysis is in `TauCeti.Analysis.Complex.Circle.PolarCurve`).
+In the plane $`\mathbb{C}` with its radial primitive $`\lambda_x(v) = \sigma(x, v) / 2` of a linear symplectic
+form $`\sigma`, the Liouville field is $`Z(u) = u / 2`, whose flow is the dilation
+$`u \mapsto e^{t/2} u`. Let $`Y` be the *polar curve* $`r = \rho(\theta)`, the image of
+$`\theta \mapsto \rho(\theta) e^{i\theta}` ({name}`TauCeti.polarCurve`, whose basic analysis is in
+{module}`TauCeti.Analysis.Complex.Circle.PolarCurve`).
 
-* If `ρ` never vanishes, every nonzero multiple of the position field is transverse to the curve
-  (`TauCeti.isTransverseAlong_smul_polarCurve`), and for smooth `ρ` the curve is an immersion
-  (`TauCeti.injective_mfderiv_polarCurve`) on which `λ` restricts to a contact form
-  (`TauCeti.isContactForm_mpullback_polarCurve_radialPrimitive`).
-* If `ρ` is continuous, strictly increasing and positive, the curve is a topological embedding
-  (`TauCeti.isEmbedding_polarCurve`). If moreover `ρ → 0` as `θ → -∞` and `ρ → ∞` as `θ → ∞`,
-  its closure only adds the origin (`TauCeti.closure_range_polarCurve`): the curve is a closed
-  embedded curve in `ℂ ∖ {0}`.
-* If `ρ(θ + 2π) / ρ(θ) → 1` as `θ → ∞`, then on no strip `(-ε, ε) × ℝ` is the flow map
-  `(t, θ) ↦ e^(t/2) ρ(θ) e^(iθ)` injective (`TauCeti.not_injOn_flowOf_polarCurve`): the points
-  at angles `θ` and `θ + 2π` lie on one ray, and the flow joins them in the time
-  `2 log (ρ(θ + 2π) / ρ(θ))`, which tends to `0`.
+* If $`\rho` never vanishes, every nonzero multiple of the position field is transverse to the curve
+  ({forward}`TauCeti.isTransverseAlong_smul_polarCurve`), and for smooth $`\rho` the curve is an
+  immersion ({forward}`TauCeti.injective_mfderiv_polarCurve`) on which $`\lambda` restricts to a contact
+  form ({forward}`TauCeti.isContactForm_mpullback_polarCurve_radialPrimitive`).
+* If $`\rho` is continuous, strictly increasing and positive, the curve is a topological embedding
+  ({name}`TauCeti.isEmbedding_polarCurve`). If moreover $`\rho \to 0` as $`\theta \to -\infty` and
+  $`\rho \to \infty` as $`\theta \to \infty`, its closure only adds the origin
+  ({name}`TauCeti.closure_range_polarCurve`): the curve is a closed embedded curve in $`\mathbb{C} \setminus \{0\}`.
+* If $`\rho(\theta + 2\pi) / \rho(\theta) \to 1` as $`\theta \to \infty`, then on no strip
+  $`(-\varepsilon, \varepsilon) \times \mathbb{R}` is the flow map $`(t, \theta) \mapsto e^{t/2} \rho(\theta) e^{i\theta}`
+  injective ({forward}`TauCeti.not_injOn_flowOf_polarCurve`): the points at angles $`\theta` and
+  $`\theta + 2\pi` lie on one ray, and the flow joins them in the time
+  $`2 \log (\rho(\theta + 2\pi) / \rho(\theta))`, which tends to $`0`.
 
-The radius `TauCeti.spiralRadius` is a smooth, strictly increasing function with
-`spiralRadius θ = e^(θ - 2)` for `θ ≤ 2` and `spiralRadius θ = θ` for `θ ≥ 3`. It satisfies all
-these hypotheses (`TauCeti.strictMono_spiralRadius`, `TauCeti.tendsto_spiralRadius_atBot`,
-`TauCeti.tendsto_spiralRadius_atTop`, `TauCeti.tendsto_spiralRadius_add_two_pi_div`), so its
-spiral is a closed embedded curve in `ℂ ∖ {0}`, transverse to the complete Liouville field `u / 2`
-and of contact type. By `TauCeti.exists_continuous_pos_injOn_flowOf_comp` it has a Liouville
-collar of variable width, but by `TauCeti.not_injOn_flowOf_polarCurve` none of uniform width.
+The radius {forward}`TauCeti.spiralRadius` is a smooth, strictly increasing function with
+{forward_lean (ns := TauCeti)}`spiralRadius θ = e^(θ - 2)` for $`\theta \le 2` and
+{forward_lean (ns := TauCeti)}`spiralRadius θ = θ` for $`\theta \ge 3`. It satisfies all these
+hypotheses ({forward}`TauCeti.strictMono_spiralRadius`,
+{forward}`TauCeti.tendsto_spiralRadius_atBot`, {forward}`TauCeti.tendsto_spiralRadius_atTop`,
+{forward}`TauCeti.tendsto_spiralRadius_add_two_pi_div`), so its spiral is a closed embedded curve in
+$`\mathbb{C} \setminus \{0\}`, transverse to the complete Liouville field $`u / 2` and of contact type. By
+{name}`TauCeti.exists_continuous_pos_injOn_flowOf_comp` it has a Liouville collar of variable width, but
+by {forward}`TauCeti.not_injOn_flowOf_polarCurve` none of uniform width.
 
 ## Main definitions
 
-* `TauCeti.spiralRadius`: a smooth increasing radius, equal to `e^(θ - 2)` for `θ ≤ 2` and to `θ`
-  for `θ ≥ 3`.
+* {forward}`TauCeti.spiralRadius`: a smooth increasing radius, equal to $`e^{\theta - 2}` for
+  $`\theta \le 2` and to $`\theta` for $`\theta \ge 3`.
 
 ## Main results
 
-* `TauCeti.isTransverseAlong_smul_polarCurve`: transversality to the position field.
-* `TauCeti.isContactForm_mpullback_polarCurve_radialPrimitive`: the radial primitive restricts to a
-  contact form on the polar curve.
-* `TauCeti.injective_mfderiv_polarCurve`: a polar curve is an immersion.
-* `TauCeti.not_injOn_flowOf_polarCurve`: the flow map of `u / 2` out of the polar curve is
-  injective on no strip `(-ε, ε) × ℝ`.
+* {forward}`TauCeti.isTransverseAlong_smul_polarCurve`: transversality to the position field.
+* {forward}`TauCeti.isContactForm_mpullback_polarCurve_radialPrimitive`: the radial primitive
+  restricts to a contact form on the polar curve.
+* {forward}`TauCeti.injective_mfderiv_polarCurve`: a polar curve is an immersion.
+* {forward}`TauCeti.not_injOn_flowOf_polarCurve`: the flow map of $`u / 2` out of the polar curve is
+  injective on no strip $`(-\varepsilon, \varepsilon) \times \mathbb{R}`.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (hypersurfaces of contact type and their collars).
 -/
 
@@ -85,8 +92,9 @@ namespace TauCeti
 
 variable {ρ : ℝ → ℝ}
 
-/-- No multiple `u (ρ' + i ρ) e^(iθ)` of the velocity of a polar curve with `ρ(θ) ≠ 0` is a
-nonzero multiple `c ρ(θ) e^(iθ)` of its position: the angular components are `u ρ(θ)` and `0`. -/
+/-- No multiple $`u (\rho' + i \rho) e^{i\theta}` of the velocity of a polar curve with $`\rho(\theta) \ne 0` is
+a nonzero multiple $`c \rho(\theta) e^{i\theta}` of its position: the angular components are $`u \rho(\theta)` and
+$`0`. -/
 private theorem smul_velocity_ne_smul_polarCurve {c θ ρ' : ℝ} (hc : c ≠ 0) (hρ : ρ θ ≠ 0)
     (u : ℝ) : u • ((((ρ' : ℝ) : ℂ) + ((ρ θ : ℝ) : ℂ) * I) * exp ((θ : ℂ) * I)) ≠
       c • polarCurve ρ θ := by
@@ -105,10 +113,11 @@ private theorem smul_velocity_ne_smul_polarCurve {c θ ρ' : ℝ} (hc : c ≠ 0)
   subst hu
   simp_all
 
-/-- **The position field is transverse to a polar curve.** If the radius `ρ` never vanishes, then
-for every `c ≠ 0` the vector field `u ↦ c u` is transverse along the polar curve `r = ρ(θ)`: the
-velocity `(ρ' + i ρ) e^(iθ)` has a nonzero angular component. No differentiability of `ρ` is
-needed, since where the curve is not differentiable its differential vanishes. -/
+/-- *The position field is transverse to a polar curve.* If the radius {lean}`ρ` never vanishes,
+then for every $`c \ne 0` the vector field $`u \mapsto c u` is transverse along the polar curve
+$`r = \rho(\theta)`: the velocity $`(\rho' + i \rho) e^{i\theta}` has a nonzero angular component. No
+differentiability of {lean}`ρ` is needed, since where the curve is not differentiable its
+differential vanishes. -/
 theorem isTransverseAlong_smul_polarCurve {c : ℝ} (hc : c ≠ 0) (hρ : ∀ θ, ρ θ ≠ 0) :
     IsTransverseAlong (I := 𝓘(ℝ, ℂ)) 𝓘(ℝ) (fun x : ℂ ↦ c • x) (polarCurve ρ) := by
   refine isTransverseAlong_iff.2 fun θ ⟨v, hv⟩ ↦ ?_
@@ -122,7 +131,7 @@ theorem isTransverseAlong_smul_polarCurve {c : ℝ} (hc : c ≠ 0) (hρ : ∀ θ
     exact smul_ne_zero hc (polarCurve_apply ρ θ ▸ circleMap_ne_center (hρ θ))
       (hv : (0 : ℂ) = c • polarCurve ρ θ).symm
 
-/-- **A polar curve is an immersion** where its radius is differentiable and nonzero. -/
+/-- *A polar curve is an immersion* where its radius is differentiable and nonzero. -/
 theorem injective_mfderiv_polarCurve {θ : ℝ} (hd : DifferentiableAt ℝ ρ θ) (hρ : ρ θ ≠ 0) :
     Injective (mfderiv 𝓘(ℝ) 𝓘(ℝ, ℂ) (polarCurve ρ) θ) := by
   intro v w h
@@ -134,9 +143,9 @@ theorem injective_mfderiv_polarCurve {θ : ℝ} (hd : DifferentiableAt ℝ ρ θ
   refine smul_left_injective ℝ (mul_ne_zero (fun h0 ↦ hρ ?_) (exp_ne_zero _)) h'
   simpa using congrArg Complex.im h0
 
-/-- **A polar curve is of contact type.** For a smooth nowhere-vanishing radius `ρ` and a linear
-symplectic form `σ` on `ℂ`, the radial primitive `λₓ(v) = σ(x, v) / 2`, whose Liouville field is
-`u / 2`, restricts to a contact form on the polar curve `r = ρ(θ)`. -/
+/-- *A polar curve is of contact type.* For a smooth nowhere-vanishing radius {lean}`ρ` and a linear
+symplectic form {lean}`σ` on $`\mathbb{C}`, the radial primitive $`\lambda_x(v) = \sigma(x, v) / 2`, whose
+Liouville field is $`u / 2`, restricts to a contact form on the polar curve $`r = \rho(\theta)`. -/
 theorem isContactForm_mpullback_polarCurve_radialPrimitive (σ : SymplecticForm ℂ)
     (hc : ContDiff ℝ ∞ ρ) (hρ : ∀ θ, ρ θ ≠ 0) :
     (SmoothForm.mpullback (polarCurve ρ) (contDiff_polarCurve hc).contMDiff
@@ -150,11 +159,13 @@ theorem isContactForm_mpullback_polarCurve_radialPrimitive (σ : SymplecticForm 
     (fun θ ↦ injective_mfderiv_polarCurve ((hc.differentiable (by simp)) θ) (hρ θ)) ?_
   simp
 
-/-- **The flow out of a polar curve is injective on no strip.** Let the radius satisfy
-`ρ(θ + 2π) / ρ(θ) → 1` as `θ → ∞`, as the spiral `ρ(θ) = θ` does. Then for every `ε > 0` the flow
-map `(t, θ) ↦ φₜ(ρ(θ) e^(iθ)) = e^(t/2) ρ(θ) e^(iθ)` of the Liouville field `u / 2` is not
-injective on `(-ε, ε) × ℝ`: the flow joins the points at the angles `θ` and `θ + 2π` of the
-curve in the time `2 log (ρ(θ + 2π) / ρ(θ))`, which is eventually smaller than `ε`. -/
+/-- *The flow out of a polar curve is injective on no strip.* Let the radius satisfy
+$`\rho(\theta + 2\pi) / \rho(\theta) \to 1` as $`\theta \to \infty`, as the spiral
+$`\rho(\theta) = \theta` does. Then for every $`\varepsilon > 0` the flow map
+$`(t, \theta) \mapsto \varphi_t(\rho(\theta) e^{i\theta}) = e^{t/2} \rho(\theta) e^{i\theta}` of the Liouville field $`u / 2` is not injective on
+$`(-\varepsilon, \varepsilon) \times \mathbb{R}`: the flow joins the points at the angles $`\theta`
+and $`\theta + 2\pi` of the curve in the time $`2 \log (\rho(\theta + 2\pi) / \rho(\theta))`, which
+is eventually smaller than {lean}`ε`. -/
 theorem not_injOn_flowOf_polarCurve
     (hρ : Tendsto (fun θ ↦ ρ (θ + 2 * π) / ρ θ) atTop (𝓝 1)) {ε : ℝ} (hε : 0 < ε) :
     ¬ InjOn (fun q : ℝ × ℝ ↦
@@ -180,16 +191,17 @@ theorem not_injOn_flowOf_polarCurve
 
 /-! ### The spiral radius -/
 
-/-- A smooth increasing **spiral radius**: `e^(θ - 2)` for `θ ≤ 2`, blending through a smooth
-transition into `θ` for `θ ≥ 3`. -/
+/-- A smooth increasing *spiral radius*: $`e^{\theta - 2}` for $`\theta \le 2`, blending through a
+smooth transition into {lean}`θ` for $`\theta \ge 3`. -/
 def spiralRadius (θ : ℝ) : ℝ :=
   Real.exp (θ - 2) + Real.smoothTransition (θ - 2) * (θ - Real.exp (θ - 2))
 
-/-- Below `θ = 2` the spiral radius is `e^(θ - 2)`. -/
+/-- Below $`\theta = 2` the spiral radius is $`e^{\theta - 2}`. -/
 theorem spiralRadius_of_le_two {θ : ℝ} (h : θ ≤ 2) : spiralRadius θ = Real.exp (θ - 2) := by
   simp [spiralRadius, Real.smoothTransition.zero_of_nonpos (by linarith : θ - 2 ≤ 0)]
 
-/-- From `θ = 3` on the spiral radius is `θ`, so the spiral is the Archimedean spiral `r = θ`. -/
+/-- From $`\theta = 3` on the spiral radius is {lean}`θ`, so the spiral is the Archimedean spiral
+$`r = \theta`. -/
 theorem spiralRadius_of_three_le {θ : ℝ} (h : 3 ≤ θ) : spiralRadius θ = θ := by
   simp [spiralRadius, Real.smoothTransition.one_of_one_le (by linarith : 1 ≤ θ - 2)]
 
@@ -200,8 +212,8 @@ theorem contDiff_spiralRadius {n : ℕ∞} : ContDiff ℝ n spiralRadius := by
   exact he.add ((Real.smoothTransition.contDiff.comp (contDiff_id.sub contDiff_const)).mul
     (contDiff_id.sub he))
 
-/-- On `[2, 3]`, where the spiral radius blends `e^(θ - 2)` into `θ`, the first lies below the
-second. -/
+/-- On $`[2, 3]`, where the spiral radius blends $`e^{\theta - 2}` into {lean}`θ`, the first lies
+below the second. -/
 private theorem exp_sub_two_le_self {θ : ℝ} (h2 : 2 ≤ θ) (h3 : θ ≤ 3) : Real.exp (θ - 2) ≤ θ := by
   have h := Real.abs_exp_sub_one_sub_id_le (x := θ - 2) (by rw [abs_le]; constructor <;> linarith)
   nlinarith [(abs_le.1 h).2]
@@ -234,13 +246,13 @@ theorem strictMono_spiralRadius : StrictMono spiralRadius := by
       linarith
   nlinarith [mul_nonneg (sub_nonneg.2 hhab) (sub_nonneg.2 hea)]
 
-/-- The spiral radius tends to `0` as `θ → -∞`. -/
+/-- The spiral radius tends to $`0` as $`\theta \to -\infty`. -/
 theorem tendsto_spiralRadius_atBot : Tendsto spiralRadius atBot (𝓝 0) := by
   have h : Tendsto (fun θ : ℝ ↦ Real.exp (θ - 2)) atBot (𝓝 0) :=
     Real.tendsto_exp_atBot.comp (tendsto_atBot_add_const_right _ (-2) tendsto_id)
   exact h.congr' ((eventually_le_atBot 2).mono fun θ hθ ↦ (spiralRadius_of_le_two hθ).symm)
 
-/-- The spiral radius tends to `∞` as `θ → ∞`. -/
+/-- The spiral radius tends to $`\infty` as $`\theta \to \infty`. -/
 theorem tendsto_spiralRadius_atTop : Tendsto spiralRadius atTop atTop :=
   tendsto_id.congr' ((eventually_ge_atTop 3).mono fun _ hθ ↦ (spiralRadius_of_three_le hθ).symm)
 
@@ -250,7 +262,7 @@ theorem spiralRadius_pos (θ : ℝ) : 0 < spiralRadius θ :=
     (strictMono_spiralRadius (by linarith))
 
 /-- Consecutive turns of the spiral have asymptotically equal radii:
-`spiralRadius (θ + 2π) / spiralRadius θ → 1`. -/
+{lean}`Tendsto (fun θ ↦ spiralRadius (θ + 2 * π) / spiralRadius θ) atTop (𝓝 1)`. -/
 theorem tendsto_spiralRadius_add_two_pi_div :
     Tendsto (fun θ ↦ spiralRadius (θ + 2 * π) / spiralRadius θ) atTop (𝓝 1) := by
   have h : Tendsto (fun θ : ℝ ↦ 1 + 2 * π / θ) atTop (𝓝 1) := by

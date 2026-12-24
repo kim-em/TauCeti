@@ -16,81 +16,89 @@ public import TauCeti.RepresentationTheory.Continuous.Intertwining
 import TauCeti.RepresentationTheory.Coinvariants
 import TauCeti.RepresentationTheory.InvariantForm.Invariants
 import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors of symplectic representations
 
-Let a compact group `G` act continuously and linearly on a finite-dimensional real vector space
-`E`, preserving a symplectic form `ω`. The subspace `E^G` of vectors fixed by every element of `G`
-is then a **symplectic subspace**: `ω` restricts to it nondegenerately
-(`TauCeti.SymplecticForm.isSymplectic_invariants`). The same holds for the vectors fixed by any
-subgroup of `G` (`TauCeti.SymplecticForm.isSymplectic_invariants_comp_subtype`). Hence
-`E = E^G ⊕ (E^G)^ω`, and the symplectic complement `(E^G)^ω` carries the **normal representation**
-(`TauCeti.SymplecticForm.normalSubrepresentation`): a symplectic representation of `G` without
-nonzero fixed vectors (`TauCeti.SymplecticForm.IsSymplectic.invariants_normalSubrepresentation`).
+Let a compact group $`G` act continuously and linearly on a finite-dimensional real vector space
+$`E`, preserving a symplectic form $`\omega`. The subspace $`E^G` of vectors fixed by every element
+of $`G` is then a *symplectic subspace*: $`\omega` restricts to it nondegenerately
+({forward}`TauCeti.SymplecticForm.isSymplectic_invariants`). The same holds for the vectors fixed by
+any subgroup of $`G` ({forward}`TauCeti.SymplecticForm.isSymplectic_invariants_comp_subtype`). Hence
+$`E = E^G \oplus (E^G)^{\omega}`, and the symplectic complement $`(E^G)^{\omega}` carries the
+*normal representation* ({forward}`TauCeti.SymplecticForm.normalSubrepresentation`): a symplectic
+representation of $`G` without nonzero fixed vectors
+({forward}`TauCeti.SymplecticForm.IsSymplectic.invariants_normalSubrepresentation`).
 
 This is the linear model of the fixed locus of a compact group of symplectomorphisms: applied to the
 isotropy representation on a tangent space, it shows that the invariant tangent vectors at a fixed
 point form a symplectic subspace, with the normal representation acting on its symplectic
 complement.
 
-Compactness cannot be dropped: the shear `(q, p) ↦ (q + p, p)` of `ℝ²` is symplectic, and the line
-`p = 0` of its fixed vectors is isotropic. Compactness enters only through an invariant compatible
-complex structure `J` (`TauCeti.SymplecticForm.exists_compatible_forall_isComplexLinearMap`). The
-underlying statement holds for any representation by maps commuting with an almost complex
-structure `J` tamed by `ω`: its invariants are `J`-stable, and a `J`-stable subspace `L` is
-symplectic, because a vector `v ∈ L ∩ L^ω` has `ω (v, J v) = 0`
-(`TauCeti.SymplecticForm.Tames.isSymplectic_of_mem_invtSubmodule`,
-`TauCeti.SymplecticForm.Tames.isSymplectic_invariants`).
+Compactness cannot be dropped: the shear $`(q, p) \mapsto (q + p, p)` of $`\mathbb{R}^2` is
+symplectic, and the line $`p = 0` of its fixed vectors is isotropic. Compactness enters only through
+an invariant compatible complex structure $`J`
+({name}`TauCeti.SymplecticForm.exists_compatible_forall_isComplexLinearMap`). The underlying
+statement holds for any representation by maps commuting with an almost complex structure $`J` tamed
+by $`\omega`: its invariants are $`J`-stable, and a $`J`-stable subspace $`L` is symplectic, because
+a vector $`v \in L \cap L^{\omega}` has $`\omega(v, J v) = 0`
+({name}`TauCeti.SymplecticForm.Tames.isSymplectic_of_mem_invtSubmodule`,
+{forward}`TauCeti.SymplecticForm.Tames.isSymplectic_invariants`).
 
 Compactness can also be replaced by semisimplicity of the representation. The coinvariant kernel,
-spanned by the vectors `ρ g v - v`, is `ω`-orthogonal to `E^G`
-(`TauCeti.SymplecticForm.coinvariantsKer_le_orthogonal_invariants`), and a semisimple
+spanned by the vectors $`\rho g v - v`, is $`\omega`-orthogonal to $`E^G`
+({forward}`TauCeti.SymplecticForm.coinvariantsKer_le_orthogonal_invariants`), and a semisimple
 representation is spanned by its fixed vectors and its coinvariant kernel. So every stable subspace
-`W` splits as `W = W^G + (W ∩ (E^G)^ω)`
-(`TauCeti.SymplecticForm.inf_invariants_sup_inf_orthogonal_invariants_eq`), and `E^G` is symplectic
-(`TauCeti.SymplecticForm.isSymplectic_invariants_of_isSemisimpleRepresentation`, the symplectic case
-of `TauCeti.Representation.IsInvariantForm.separatingLeft_restrict_invariants`).
+$`W` splits as $`W = W^G + (W \cap (E^G)^{\omega})`
+({forward}`TauCeti.SymplecticForm.inf_invariants_sup_inf_orthogonal_invariants_eq`), and $`E^G` is
+symplectic ({forward}`TauCeti.SymplecticForm.isSymplectic_invariants_of_isSemisimpleRepresentation`,
+the symplectic case of
+{name}`TauCeti.Representation.IsInvariantForm.separatingLeft_restrict_invariants`).
 
 Compactness can instead be replaced by an invariant inner product. If an arbitrary group acts on a
-finite-dimensional real inner product space by linear isometries preserving `ω`, the polar
-normalization `TauCeti.SymplecticForm.polarComplexStructure` of `ω` is such a `J`, so the fixed
-vectors again form a symplectic subspace
-(`TauCeti.SymplecticForm.isSymplectic_invariants_of_inner`). The shear preserves no inner product.
+finite-dimensional real inner product space by linear isometries preserving $`\omega`, the polar
+normalization {name}`TauCeti.SymplecticForm.polarComplexStructure` of $`\omega` is such a $`J`, so
+the fixed vectors again form a symplectic subspace
+({forward}`TauCeti.SymplecticForm.isSymplectic_invariants_of_inner`). The shear preserves no inner
+product.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.normalSubrepresentation ω hρ`: the symplectic complement of the
-  invariants of a representation `ρ` preserving `ω`, as a subrepresentation of `ρ`.
+* {forward}`TauCeti.SymplecticForm.normalSubrepresentation` ω hρ: the symplectic complement of the
+  invariants of a representation $`\rho` preserving $`\omega`, as a subrepresentation of $`\rho`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.Tames.isSymplectic_invariants`: the invariants of a representation by
-  maps complex linear for an almost complex structure `J` tamed by `ω` form a symplectic subspace.
-* `TauCeti.SymplecticForm.isSymplectic_invariants_of_inner`: the fixed vectors of a
-  representation by linear isometries preserving `ω` form a symplectic subspace.
-* `TauCeti.SymplecticForm.inf_invariants_sup_inf_orthogonal_invariants_eq`: for a semisimple
-  representation preserving `ω`, a stable subspace is the sum of its fixed vectors and of its
-  vectors `ω`-orthogonal to all fixed vectors.
-* `TauCeti.SymplecticForm.isSymplectic_invariants_of_isSemisimpleRepresentation`: the fixed vectors
-  of a semisimple representation preserving `ω` form a symplectic subspace.
-* `TauCeti.SymplecticForm.apply_mem_orthogonal`: the symplectic complement of a subspace stable
-  under a group preserving `ω` is stable too.
-* `TauCeti.SymplecticForm.apply_mem_orthogonal_range`: in particular so is the symplectic
+* {forward}`TauCeti.SymplecticForm.Tames.isSymplectic_invariants`: the invariants of a
+  representation by maps complex linear for an almost complex structure $`J` tamed by $`\omega` form
+  a symplectic subspace.
+* {forward}`TauCeti.SymplecticForm.isSymplectic_invariants_of_inner`: the fixed vectors of a
+  representation by linear isometries preserving $`\omega` form a symplectic subspace.
+* {forward}`TauCeti.SymplecticForm.inf_invariants_sup_inf_orthogonal_invariants_eq`: for a
+  semisimple representation preserving $`\omega`, a stable subspace is the sum of its fixed vectors
+  and of its vectors $`\omega`-orthogonal to all fixed vectors.
+* {forward}`TauCeti.SymplecticForm.isSymplectic_invariants_of_isSemisimpleRepresentation`: the fixed
+  vectors of a semisimple representation preserving $`\omega` form a symplectic subspace.
+* {forward}`TauCeti.SymplecticForm.apply_mem_orthogonal`: the symplectic complement of a subspace
+  stable under a group preserving $`\omega` is stable too.
+* {forward}`TauCeti.SymplecticForm.apply_mem_orthogonal_range`: in particular so is the symplectic
   complement of the image of an equivariant linear map.
-* `TauCeti.SymplecticForm.IsSymplectic.invariants_normalSubrepresentation`: when the invariants
-  are symplectic, the normal representation has no nonzero fixed vector.
-* `TauCeti.SymplecticForm.isSymplectic_invariants`: the fixed vectors of a continuous symplectic
-  representation of a compact group form a symplectic subspace.
-* `TauCeti.SymplecticForm.isSymplectic_invariants_comp_subtype`: so do the fixed vectors of each of
-  its subgroups.
-* `TauCeti.SymplecticForm.isSymplectic_invariants_ofDistribMulAction`: the same for a continuous
-  linear action of a compact group given as a `DistribMulAction`.
+* {forward}`TauCeti.SymplecticForm.IsSymplectic.invariants_normalSubrepresentation`: when the
+  invariants are symplectic, the normal representation has no nonzero fixed vector.
+* {forward}`TauCeti.SymplecticForm.isSymplectic_invariants`: the fixed vectors of a continuous
+  symplectic representation of a compact group form a symplectic subspace.
+* {forward}`TauCeti.SymplecticForm.isSymplectic_invariants_comp_subtype`: so do the fixed vectors of
+  each of its subgroups.
+* {forward}`TauCeti.SymplecticForm.isSymplectic_invariants_ofDistribMulAction`: the same for a
+  continuous linear action of a compact group given as a {name}`DistribMulAction`.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15.
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513.
 -/
 
@@ -107,7 +115,7 @@ section Tames
 variable {J : AlmostComplexStructure V}
 
 /-- The vectors fixed by a representation of a group by maps complex linear for an almost complex
-structure tamed by `ω` form a symplectic subspace. -/
+structure tamed by {lean}`ω` form a symplectic subspace. -/
 theorem Tames.isSymplectic_invariants {G : Type*} [Group G] (hJ : ω.Tames J)
     {ρ : Representation ℝ G V} (hρ : ∀ g, IsComplexLinearMap J J (ρ g)) :
     ω.IsSymplectic ρ.invariants :=
@@ -122,14 +130,14 @@ section Isometric
 variable {E G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [Group G] {ω : SymplecticForm E} {ρ : Representation ℝ G E}
 
-/-- **The fixed vectors of a group of symplectic isometries form a symplectic subspace.** On a
+/-- *The fixed vectors of a group of symplectic isometries form a symplectic subspace.* On a
 finite-dimensional real inner product space, the vectors fixed by a representation by linear
-isometries preserving a symplectic form `ω` form a symplectic subspace. No compactness or
-topology on the group is needed: the polar normalization of `ω` with respect to the invariant
+isometries preserving a symplectic form {lean}`ω` form a symplectic subspace. No compactness or
+topology on the group is needed: the polar normalization of {lean}`ω` with respect to the invariant
 inner product commutes with every group element
-(`TauCeti.SymplecticForm.isComplexLinearMap_polarComplexStructure_of_inner`), so the fixed vectors
-form a subspace stable under it
-(`TauCeti.AlmostComplexStructure.invariants_mem_invtSubmodule`). -/
+({name}`TauCeti.SymplecticForm.isComplexLinearMap_polarComplexStructure_of_inner`), so the fixed
+vectors form a subspace stable under it
+({name}`TauCeti.AlmostComplexStructure.invariants_mem_invtSubmodule`). -/
 theorem isSymplectic_invariants_of_inner (hρ : ∀ g u v, inner ℝ (ρ g u) (ρ g v) = inner ℝ u v)
     (hω : ∀ g u v, ω (ρ g u) (ρ g v) = ω u v) : ω.IsSymplectic ρ.invariants :=
   Tames.isSymplectic_invariants ω.compatible_polarComplexStructure.tames fun g ↦
@@ -143,7 +151,7 @@ section Normal
 
 variable {G : Type*} [Group G] {ρ : Representation ℝ G V}
 
-/-- The symplectic complement of a subspace stable under a representation preserving `ω` is
+/-- The symplectic complement of a subspace stable under a representation preserving {lean}`ω` is
 stable under it as well. -/
 theorem apply_mem_orthogonal (hρ : ∀ g u v, ω (ρ g u) (ρ g v) = ω u v) {L : Submodule ℝ V}
     (hL : ∀ g, ∀ v ∈ L, ρ g v ∈ L) (g : G) {v : V} (hv : v ∈ ω.orthogonal L) :
@@ -154,7 +162,7 @@ theorem apply_mem_orthogonal (hρ : ∀ g u v, ω (ρ g u) (ρ g v) = ω u v) {L
   exact hv _ (hL g⁻¹ y hy)
 
 /-- The symplectic complement of the image of an equivariant linear map into a representation
-preserving `ω` is stable under the representation. -/
+preserving {lean}`ω` is stable under the representation. -/
 theorem apply_mem_orthogonal_range (hρ : ∀ g u v, ω (ρ g u) (ρ g v) = ω u v) {W : Type*}
     [AddCommGroup W] [Module ℝ W] {σ : Representation ℝ G W} {ι : W →ₗ[ℝ] V}
     (hισ : ∀ g w, ι (σ g w) = ρ g (ι w)) (g : G) {v : V}
@@ -162,12 +170,12 @@ theorem apply_mem_orthogonal_range (hρ : ∀ g u v, ω (ρ g u) (ρ g v) = ω u
   apply_mem_orthogonal hρ (by rintro g _ ⟨w, rfl⟩; exact ⟨σ g w, hισ g w⟩) g hv
 
 variable (ω) in
-/-- The **normal representation** of a representation `ρ` preserving `ω`: the restriction of `ρ`
-to the symplectic complement `(V^G)^ω` of its invariants. When `V` is finite-dimensional and the
-invariants form a symplectic subspace, as they do for a continuous representation of a compact
-group on a finite-dimensional space (`TauCeti.SymplecticForm.isSymplectic_invariants`),
-`V = V^G ⊕ (V^G)^ω` and this is the symplectic representation of `G` on the normal space to its
-fixed vectors. -/
+/-- The *normal representation* of a representation {lean}`ρ` preserving {lean}`ω`: the restriction
+of {lean}`ρ` to the symplectic complement $`(V^G)^{\omega}` of its invariants. When {lean}`V` is
+finite-dimensional and the invariants form a symplectic subspace, as they do for a continuous
+representation of a compact group on a finite-dimensional space
+({forward}`TauCeti.SymplecticForm.isSymplectic_invariants`), $`V = V^G \oplus (V^G)^{\omega}` and
+this is the symplectic representation of {lean}`G` on the normal space to its fixed vectors. -/
 noncomputable def normalSubrepresentation (hρ : ∀ g u v, ω (ρ g u) (ρ g v) = ω u v) :
     Subrepresentation ρ where
   toSubmodule := ω.orthogonal ρ.invariants
@@ -184,7 +192,7 @@ theorem mem_normalSubrepresentation_iff (hρ : ∀ g u v, ω (ρ g u) (ρ g v) =
     v ∈ ω.normalSubrepresentation hρ ↔ ∀ w ∈ ρ.invariants, ω w v = 0 :=
   mem_orthogonal_iff
 
-/-- When the invariants of `ρ` form a symplectic subspace, the normal representation has no
+/-- When the invariants of {lean}`ρ` form a symplectic subspace, the normal representation has no
 nonzero fixed vector. -/
 theorem IsSymplectic.invariants_normalSubrepresentation
     (hρ : ∀ g u v, ω (ρ g u) (ρ g v) = ω u v) (h : ω.IsSymplectic ρ.invariants) :
@@ -204,8 +212,8 @@ section Semisimple
 
 variable {G : Type*} [Group G] {ρ : Representation ℝ G V}
 
-/-- For a representation preserving `ω`, every vector `ρ g v - v` is `ω`-orthogonal to the fixed
-vectors: the coinvariant kernel lies in the symplectic complement of the invariants. -/
+/-- For a representation preserving {lean}`ω`, every vector $`\rho g v - v` is {lean}`ω`-orthogonal
+to the fixed vectors: the coinvariant kernel lies in the symplectic complement of the invariants. -/
 theorem coinvariantsKer_le_orthogonal_invariants (hρ : ∀ g u v, ω (ρ g u) (ρ g v) = ω u v) :
     Representation.Coinvariants.ker ρ ≤ ω.orthogonal ρ.invariants :=
   fun _ hz ↦ mem_orthogonal_iff.2 fun _ hu ↦
@@ -214,9 +222,9 @@ theorem coinvariantsKer_le_orthogonal_invariants (hρ : ∀ g u v, ω (ρ g u) (
 
 variable [ρ.IsSemisimpleRepresentation]
 
-/-- **A stable subspace splits along the fixed vectors.** For a semisimple representation `ρ`
-preserving `ω`, every stable subspace `W` is the sum of its fixed vectors and of its vectors
-`ω`-orthogonal to all fixed vectors: `W = W^G + (W ∩ (V^G)^ω)`. -/
+/-- *A stable subspace splits along the fixed vectors.* For a semisimple representation {lean}`ρ`
+preserving {lean}`ω`, every stable subspace {lean}`W` is the sum of its fixed vectors and of its
+vectors {lean}`ω`-orthogonal to all fixed vectors: $`W = W^G + (W \cap (V^G)^{\omega})`. -/
 theorem inf_invariants_sup_inf_orthogonal_invariants_eq (hρ : ∀ g u v, ω (ρ g u) (ρ g v) = ω u v)
     {W : Submodule ℝ V} (hW : ∀ g, ∀ w ∈ W, ρ g w ∈ W) :
     W ⊓ ρ.invariants ⊔ W ⊓ ω.orthogonal ρ.invariants = W := by
@@ -240,10 +248,10 @@ theorem inf_invariants_sup_inf_orthogonal_invariants_eq (hρ : ∀ g u v, ω (ρ
   exact (SW.coe_toRepresentation_apply g a).symm.trans
     (congrArg Subtype.val ((Representation.mem_invariants _ a).1 ha g))
 
-/-- **The fixed vectors of a semisimple symplectic representation form a symplectic subspace.**
-For a semisimple representation `ρ` of a group `G` preserving `ω`, the subspace `V^G` of fixed
-vectors is symplectic. Continuous representations of compact groups on finite-dimensional spaces
-are semisimple, the case of `TauCeti.SymplecticForm.isSymplectic_invariants`. -/
+/-- *The fixed vectors of a semisimple symplectic representation form a symplectic subspace.* For a
+semisimple representation {lean}`ρ` of a group {lean}`G` preserving {lean}`ω`, the subspace $`V^G`
+of fixed vectors is symplectic. Continuous representations of compact groups on finite-dimensional
+spaces are semisimple, the case of {forward}`TauCeti.SymplecticForm.isSymplectic_invariants`. -/
 theorem isSymplectic_invariants_of_isSemisimpleRepresentation
     (hρ : ∀ g u v, ω (ρ g u) (ρ g v) = ω u v) : ω.IsSymplectic ρ.invariants :=
   isSymplectic_iff_nondegenerate_restrict.2 <|
@@ -270,18 +278,19 @@ theorem isSymplectic_invariants_comp_subtype (hπ : Continuous π)
   obtain ⟨J, hJ, hπJ⟩ := ω.exists_compatible_forall_isComplexLinearMap π hπ hω
   exact Tames.isSymplectic_invariants hJ.tames fun g ↦ hπJ g
 
-/-- **The fixed vectors of a compact group of symplectic maps form a symplectic subspace.** For a
-continuous linear action of a compact group `G` on a finite-dimensional real vector space `E`
-preserving a symplectic form `ω`, the subspace `E^G` of fixed vectors is symplectic. -/
+/-- *The fixed vectors of a compact group of symplectic maps form a symplectic subspace.* For a
+continuous linear action of a compact group {lean}`G` on a finite-dimensional real vector space
+{lean}`E` preserving a symplectic form {lean}`ω`, the subspace $`E^G` of fixed vectors is
+symplectic. -/
 theorem isSymplectic_invariants (hπ : Continuous π) (hω : ∀ g u v, ω (π g u) (π g v) = ω u v) :
     ω.IsSymplectic π.toRepresentation.invariants := by
   obtain ⟨J, hJ, hπJ⟩ := ω.exists_compatible_forall_isComplexLinearMap π hπ hω
   exact Tames.isSymplectic_invariants hJ.tames hπJ
 
-/-- **The fixed vectors of a compact group of linear symplectic maps form a symplectic
-subspace**, for a continuous linear action given as a `DistribMulAction`: the subspace of vectors
-fixed by every element of a compact group `G` acting continuously and linearly on `E`, preserving
-`ω`, is symplectic. -/
+/-- *The fixed vectors of a compact group of linear symplectic maps form a symplectic subspace*, for
+a continuous linear action given as a {name}`DistribMulAction`: the subspace of vectors fixed by
+every element of a compact group {lean}`G` acting continuously and linearly on {lean}`E`, preserving
+{lean}`ω`, is symplectic. -/
 theorem isSymplectic_invariants_ofDistribMulAction [DistribMulAction G E] [SMulCommClass G ℝ E]
     [ContinuousSMul G E] (hω : ∀ (g : G) (u v : E), ω (g • u) (g • v) = ω u v) :
     ω.IsSymplectic (Representation.ofDistribMulAction ℝ G E).invariants := by

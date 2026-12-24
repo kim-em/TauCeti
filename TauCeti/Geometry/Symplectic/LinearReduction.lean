@@ -16,116 +16,128 @@ public import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
 
 import TauCeti.Algebra.Lie.SkewAdjoint
 import TauCeti.Geometry.Symplectic.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear symplectic reduction
 
-Let `ω` be a linear symplectic form on a real vector space `V` and `U` a subspace. The restriction
-of `ω` to `U` is in general degenerate: its kernel is `U ∩ U^ω`. Dividing it out gives the
-**reduced space** `U ⧸ (U ∩ U^ω)` (`TauCeti.SymplecticForm.ReducedSpace ω U`), on which `ω`
-descends to a symplectic form (`TauCeti.SymplecticForm.reduction ω U`),
-`ω_red([u], [v]) = ω(u, v)`. This is the pointwise linear algebra underlying symplectic reduction:
+Let $`\omega` be a linear symplectic form on a real vector space $`V` and $`U` a subspace. The
+restriction of $`\omega` to $`U` is in general degenerate: its kernel is $`U \cap U^{\omega}`.
+Dividing it out gives the *reduced space* $`U / (U \cap U^{\omega})`
+({forward}`TauCeti.SymplecticForm.ReducedSpace` ω U), on which $`\omega` descends to a symplectic
+form ({forward}`TauCeti.SymplecticForm.reduction` ω U),
+$`\omega_{\mathrm{red}}([u], [v]) = \omega(u, v)`. This is the pointwise linear algebra underlying
+symplectic reduction:
 
-* for a coisotropic `U` (a regular level of a moment map at a fixed value, say) the reduced space is
-  `U ⧸ U^ω`, of dimension `2 dim U - dim V`;
-* for an arbitrary `W`, the reduction of `U = W^ω` is the symplectic normal space
-  `W^ω ⧸ (W ∩ W^ω)` of the local normal form of Hamiltonian actions, where `W` is the tangent space
-  of an orbit; it has dimension `dim V - dim W - dim (W ∩ W^ω)`.
+* for a coisotropic $`U` (a regular level of a moment map at a fixed value, say) the reduced space
+  is $`U / U^{\omega}`, of dimension $`2 \dim U - \dim V`;
+* for an arbitrary $`W`, the reduction of $`U = W^{\omega}` is the symplectic normal space
+  $`W^{\omega} / (W \cap W^{\omega})` of the local normal form of Hamiltonian actions, where $`W` is
+  the tangent space of an orbit; it has dimension $`\dim V - \dim W - \dim (W \cap W^{\omega})`.
 
-The construction is functorial: a linear symplectomorphism carrying `U` onto `U'` induces a
+The construction is functorial: a linear symplectomorphism carrying $`U` onto $`U'` induces a
 symplectomorphism of reduced spaces, compatibly with identities and composition
-(`TauCeti.SymplecticForm.reducedSpaceCongr`). Hence a group acting by linear symplectomorphisms
-preserving `U` acts by symplectomorphisms on the reduced space
-(`TauCeti.SymplecticForm.reducedSpaceRepresentation`). Infinitesimally, endomorphisms that are
-skew-adjoint for `ω` and preserve `U` descend to skew-adjoint endomorphisms `[u] ↦ [A u]` of the
-reduced space (`TauCeti.SymplecticForm.reducedSpaceSkewAdjoint`).
+({forward}`TauCeti.SymplecticForm.reducedSpaceCongr`). Hence a group acting by linear
+symplectomorphisms preserving $`U` acts by symplectomorphisms on the reduced space
+({forward}`TauCeti.SymplecticForm.reducedSpaceRepresentation`). Infinitesimally, endomorphisms that
+are skew-adjoint for $`\omega` and preserve $`U` descend to skew-adjoint endomorphisms
+$`[u] \mapsto [A u]` of the reduced space
+({forward}`TauCeti.SymplecticForm.reducedSpaceSkewAdjoint`).
 
-For a semisimple representation preserving `ω` and `U`, the quotient map `U → U_red` has an
-equivariant linear right inverse (`TauCeti.SymplecticForm.exists_equivariant_lift_reducedSpace`):
-an equivariant projection onto the radical `U ∩ U^ω` splits it off. Even without
-semisimplicity, a representation acting on `U_red` by `[u] ↦ [g u]` preserves the reduced form
-(`TauCeti.SymplecticForm.isInvariantForm_reduction`). Any lift `s` of the reduced space of `U^ω`
-embeds it into `V` beside `U`
-(`TauCeti.SymplecticForm.injective_coprod_subtype_comp`), with coisotropic sum
-`U + s(U^ω ⧸ (U ∩ U^ω))` (`TauCeti.SymplecticForm.isCoisotropic_sup_range_subtype_comp`).
+For a semisimple representation preserving $`\omega` and $`U`, the quotient map
+$`U \to U_{\mathrm{red}}` has an equivariant linear right inverse
+({forward}`TauCeti.SymplecticForm.exists_equivariant_lift_reducedSpace`): an equivariant projection
+onto the radical $`U \cap U^{\omega}` splits it off. Even without semisimplicity, a representation
+acting on $`U_{\mathrm{red}}` by $`[u] \mapsto [g u]` preserves the reduced form
+({forward}`TauCeti.SymplecticForm.isInvariantForm_reduction`). Any lift $`s` of the reduced space of
+$`U^{\omega}` embeds it into $`V` beside $`U`
+({forward}`TauCeti.SymplecticForm.injective_coprod_subtype_comp`), with coisotropic sum
+$`U + s(U^{\omega} / (U \cap U^{\omega}))`
+({forward}`TauCeti.SymplecticForm.isCoisotropic_sup_range_subtype_comp`).
 
-For subspaces `U' ≤ U` such that the radical `U' ∩ U'^ω` is `ω`-orthogonal to `U`, the map
-`[u] ↦ [u]` from the reduced space of `U'` to that of `U`
-(`TauCeti.SymplecticForm.reducedSpaceMap`) preserves the reduced forms, hence is injective, and it
-is onto when `U ≤ U' + U^ω`. It compares the reduction of a subspace with that of a smaller one
-which meets every class modulo the radical.
+For subspaces $`U' \le U` such that the radical $`U' \cap U'^{\omega}` is $`\omega`-orthogonal to
+$`U`, the map $`[u] \mapsto [u]` from the reduced space of $`U'` to that of $`U`
+({forward}`TauCeti.SymplecticForm.reducedSpaceMap`) preserves the reduced forms, hence is injective,
+and it is onto when $`U \le U' + U^{\omega}`. It compares the reduction of a subspace with that of a
+smaller one which meets every class modulo the radical.
 
-Reduction also acts on subspaces: the image of `L ∩ U` in the reduced space is isotropic when `L`
-is, and for coisotropic `U` it is Lagrangian when `L` is
-(`TauCeti.SymplecticForm.IsLagrangian.reduction_map`). This is the linear form of the reduction of
-Lagrangian submanifolds by a coisotropic one.
+Reduction also acts on subspaces: the image of $`L \cap U` in the reduced space is isotropic when
+$`L` is, and for coisotropic $`U` it is Lagrangian when $`L` is
+({forward}`TauCeti.SymplecticForm.IsLagrangian.reduction_map`). This is the linear form of the
+reduction of Lagrangian submanifolds by a coisotropic one.
 
-The underlying construction, valid for any alternating real bilinear form `B`, is the symplectic
-form on `V ⧸ ker B` (`LinearMap.BilinForm.IsAlt.symplecticFormQuotKer`). A linear equivalence
-`e` with `B' (e v) (e w) = B v w` carries `ker B` onto `ker B'`
-(`LinearMap.BilinMap.map_ker_eq_ker`) and so induces `V ⧸ ker B ≃ W ⧸ ker B'`
-(`LinearMap.BilinMap.quotKerCongr`), a symplectomorphism for alternating forms
-(`LinearMap.BilinForm.IsAlt.isSymplectomorphism_quotKerCongr`).
+The underlying construction, valid for any alternating real bilinear form $`B`, is the symplectic
+form on $`V / \ker B` ({forward}`LinearMap.BilinForm.IsAlt.symplecticFormQuotKer`). A linear
+equivalence $`e` with $`B'(e(v), e(w)) = B(v, w)` carries $`\ker B` onto $`\ker B'`
+({name}`LinearMap.BilinMap.map_ker_eq_ker`) and so induces $`V / \ker B \simeq W / \ker B'`
+({name}`LinearMap.BilinMap.quotKerCongr`), a symplectomorphism for alternating forms
+({forward}`LinearMap.BilinForm.IsAlt.isSymplectomorphism_quotKerCongr`).
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsAlt.symplecticFormQuotKer`: an alternating form descends to a symplectic
-  form on the quotient by its kernel.
-* `TauCeti.SymplecticForm.ReducedSpace ω U`: the reduced space `U ⧸ (U ∩ U^ω)`.
-* `TauCeti.SymplecticForm.reduction ω U`: its symplectic form `[u], [v] ↦ ω(u, v)`.
-* `TauCeti.SymplecticForm.reducedSpaceTopEquiv ω`: the identification of `V` with the reduced
-  space of `⊤`, a symplectomorphism.
-* `TauCeti.SymplecticForm.reducedQuadraticForm ω U Q hQ`: the quadratic form `[u] ↦ Q u` on the
-  reduced space, for a quadratic form `Q` whose polar form vanishes on `(U ∩ U^ω) × U`.
-* `TauCeti.SymplecticForm.reducedSpaceEquivOfSlice`: the identification `a ↦ [j a]` of a
-  symplectic slice `j : V₀ → U` with the reduced space, a symplectomorphism
-  (`TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceEquivOfSlice`).
-* `TauCeti.SymplecticForm.reducedSpaceCongr`: the symplectomorphism of reduced spaces induced by a
-  linear symplectomorphism.
-* `TauCeti.SymplecticForm.reducedSpaceRepresentation`: the induced symplectic representation of a
-  group on a reduced space.
-* `TauCeti.SymplecticForm.reducedSpaceMap`: the map `[u] ↦ [u]` from the reduced space of `U'` to
-  that of `U ≥ U'`, when the radical of `U'` is `ω`-orthogonal to `U`.
-* `TauCeti.SymplecticForm.reducedSpaceSkewAdjoint`: the induced linear map into the skew-adjoint
-  endomorphisms of a reduced space, from a linear family of skew-adjoint endomorphisms preserving
-  `U`.
+* {forward}`LinearMap.BilinForm.IsAlt.symplecticFormQuotKer`: an alternating form descends to a
+  symplectic form on the quotient by its kernel.
+* {forward}`TauCeti.SymplecticForm.ReducedSpace` ω U: the reduced space $`U / (U \cap U^{\omega})`.
+* {forward}`TauCeti.SymplecticForm.reduction` ω U: its symplectic form
+  $`[u], [v] \mapsto \omega(u, v)`.
+* {forward}`TauCeti.SymplecticForm.reducedSpaceTopEquiv` ω: the identification of $`V` with the
+  reduced space of $`\top`, a symplectomorphism.
+* {forward}`TauCeti.SymplecticForm.reducedQuadraticForm` ω U Q hQ: the quadratic form
+  $`[u] \mapsto Q u` on the reduced space, for a quadratic form $`Q` whose polar form vanishes on
+  $`(U \cap U^{\omega}) \times U`.
+* {forward}`TauCeti.SymplecticForm.reducedSpaceEquivOfSlice`: the identification $`a \mapsto [j a]`
+  of a symplectic slice $`j : V_0 \to U` with the reduced space, a symplectomorphism
+  ({forward}`TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceEquivOfSlice`).
+* {forward}`TauCeti.SymplecticForm.reducedSpaceCongr`: the symplectomorphism of reduced spaces
+  induced by a linear symplectomorphism.
+* {forward}`TauCeti.SymplecticForm.reducedSpaceRepresentation`: the induced symplectic
+  representation of a group on a reduced space.
+* {forward}`TauCeti.SymplecticForm.reducedSpaceMap`: the map $`[u] \mapsto [u]` from the reduced
+  space of $`U'` to that of $`U \ge U'`, when the radical of $`U'` is $`\omega`-orthogonal to $`U`.
+* {forward}`TauCeti.SymplecticForm.reducedSpaceSkewAdjoint`: the induced linear map into the
+  skew-adjoint endomorphisms of a reduced space, from a linear family of skew-adjoint endomorphisms
+  preserving $`U`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.map_subtype_ker_restrict`: the kernel of the restriction of `ω` to `U`
-  is `U ∩ U^ω`.
-* `TauCeti.SymplecticForm.finrank_reducedSpace_add_finrank_inf`: `dim U_red + dim (U ∩ U^ω) =
-  dim U`, and `TauCeti.SymplecticForm.even_finrank_add_finrank_inf`: `dim U + dim (U ∩ U^ω)` is
-  even.
-* `TauCeti.SymplecticForm.IsCoisotropic.finrank_reducedSpace_add_finrank`: for coisotropic `U`,
-  `dim U_red + dim V = 2 dim U`.
-* `TauCeti.SymplecticForm.finrank_reducedSpace_orthogonal_add`: `dim (W^ω)_red + dim W +
-  dim (W ∩ W^ω) = dim V`.
-* `TauCeti.SymplecticForm.subsingleton_reducedSpace_iff`,
-  `TauCeti.SymplecticForm.isSymplectomorphism_quotEquivOfEqBot`: the reduced space is trivial
-  exactly for isotropic `U`, and is `U` itself with the restricted form for symplectic `U`.
-* `TauCeti.SymplecticForm.forall_polar_comp_eq_zero_iff`,
-  `TauCeti.SymplecticForm.reducedQuadraticForm_comp_reducedSpaceCongr`: a quadratic form `Q`
-  descends to a reduced space exactly when its pullback `Q ∘ e` does, and the induced map of
-  reduced spaces intertwines the two induced quadratic forms.
-* `TauCeti.SymplecticForm.exists_equivariant_lift_reducedSpace`: an equivariant lift of the
+* {forward}`TauCeti.SymplecticForm.map_subtype_ker_restrict`: the kernel of the restriction of
+  $`\omega` to $`U` is $`U \cap U^{\omega}`.
+* {forward}`TauCeti.SymplecticForm.finrank_reducedSpace_add_finrank_inf`:
+  $`\dim U_{\mathrm{red}} + \dim (U \cap U^{\omega}) = \dim U`, and
+  {forward}`TauCeti.SymplecticForm.even_finrank_add_finrank_inf`:
+  $`\dim U + \dim (U \cap U^{\omega})` is even.
+* {forward}`TauCeti.SymplecticForm.IsCoisotropic.finrank_reducedSpace_add_finrank`: for coisotropic
+  $`U`, $`\dim U_{\mathrm{red}} + \dim V = 2 \dim U`.
+* {forward}`TauCeti.SymplecticForm.finrank_reducedSpace_orthogonal_add`:
+  $`\dim (W^{\omega})_{\mathrm{red}} + \dim W + \dim (W \cap W^{\omega}) = \dim V`.
+* {forward}`TauCeti.SymplecticForm.subsingleton_reducedSpace_iff`,
+  {forward}`TauCeti.SymplecticForm.isSymplectomorphism_quotEquivOfEqBot`: the reduced space is
+  trivial exactly for isotropic $`U`, and is $`U` itself with the restricted form for symplectic
+  $`U`.
+* {forward}`TauCeti.SymplecticForm.forall_polar_comp_eq_zero_iff`,
+  {forward}`TauCeti.SymplecticForm.reducedQuadraticForm_comp_reducedSpaceCongr`: a quadratic form
+  $`Q` descends to a reduced space exactly when its pullback $`Q \circ e` does, and the induced map
+  of reduced spaces intertwines the two induced quadratic forms.
+* {forward}`TauCeti.SymplecticForm.exists_equivariant_lift_reducedSpace`: an equivariant lift of the
   reduced space for a semisimple representation.
-* `TauCeti.SymplecticForm.isInvariantForm_reduction`: an action induced on the reduced space
-  preserves the reduced form.
-* `TauCeti.SymplecticForm.injective_coprod_subtype_comp`,
-  `TauCeti.SymplecticForm.isCoisotropic_sup_range_subtype_comp`: for a lift `s` of the reduced
-  space of `U^ω`, `(w, v) ↦ ι w + s v` is injective for injective `ι` with image in `U`, and
-  `U + s(U^ω ⧸ (U ∩ U^ω))` is coisotropic.
-* `TauCeti.SymplecticForm.IsIsotropic.reduction_map`,
-  `TauCeti.SymplecticForm.IsLagrangian.reduction_map`: reduction of isotropic and Lagrangian
-  subspaces.
+* {forward}`TauCeti.SymplecticForm.isInvariantForm_reduction`: an action induced on the reduced
+  space preserves the reduced form.
+* {forward}`TauCeti.SymplecticForm.injective_coprod_subtype_comp`,
+  {forward}`TauCeti.SymplecticForm.isCoisotropic_sup_range_subtype_comp`: for a lift $`s` of the
+  reduced space of $`U^{\omega}`, $`(w, v) \mapsto \iota w + s v` is injective for injective
+  $`\iota` with image in $`U`, and $`U + s(U^{\omega} / (U \cap U^{\omega}))` is coisotropic.
+* {forward}`TauCeti.SymplecticForm.IsIsotropic.reduction_map`,
+  {forward}`TauCeti.SymplecticForm.IsLagrangian.reduction_map`: reduction of isotropic and
+  Lagrangian subspaces.
 
 ## References
 
-* Alan Weinstein, *Lectures on Symplectic Manifolds*, CBMS Regional Conference Series in
+* Alan Weinstein, _Lectures on Symplectic Manifolds_, CBMS Regional Conference Series in
   Mathematics 29, American Mathematical Society, 1977 (linear symplectic reduction and the
   reduction of Lagrangian subspaces by a coisotropic subspace).
-* Victor Guillemin and Shlomo Sternberg, *Symplectic Techniques in Physics*, Cambridge University
+* Victor Guillemin and Shlomo Sternberg, _Symplectic Techniques in Physics_, Cambridge University
   Press, 1984 (linear reduction; the symplectic normal space in the local normal form of
   Hamiltonian actions).
 -/
@@ -138,8 +150,8 @@ namespace LinearMap.BilinForm.IsAlt
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {B : LinearMap.BilinForm ℝ V}
 
-/-- An alternating real bilinear form `B` descends to a symplectic form `[v], [w] ↦ B v w` on the
-quotient of `V` by the kernel of `B`. -/
+/-- An alternating real bilinear form {lean}`B` descends to a symplectic form
+$`[v], [w] \mapsto B v w` on the quotient of {lean}`V` by the kernel of {lean}`B`. -/
 noncomputable def symplecticFormQuotKer (hB : B.IsAlt) :
     TauCeti.SymplecticForm (V ⧸ LinearMap.ker B) :=
   have hAlt : (hB.isRefl.liftQ₂ B (LinearMap.ker B) le_rfl).IsAlt := by
@@ -151,7 +163,7 @@ noncomputable def symplecticFormQuotKer (hB : B.IsAlt) :
     nondegenerate := (LinearMap.IsRefl.nondegenerate_iff_separatingLeft hAlt.isRefl).mpr
       hB.isRefl.separatingLeft_liftQ₂_ker }
 
-/-- The defining formula `[v], [w] ↦ B v w` of the symplectic form on `V ⧸ ker B`. -/
+/-- The defining formula $`[v], [w] \mapsto B v w` of the symplectic form on {lean}`V ⧸ ker B`. -/
 @[simp]
 theorem symplecticFormQuotKer_mk (hB : B.IsAlt) (v w : V) :
     hB.symplecticFormQuotKer (Submodule.Quotient.mk v) (Submodule.Quotient.mk w) = B v w :=
@@ -161,10 +173,10 @@ end LinearMap.BilinForm.IsAlt
 
 namespace LinearMap.BilinForm
 
-/-- **Form-preserving maps are symplectic on the quotients by the kernels.** For alternating real
-forms `B`, `B'` and a linear equivalence `e` with `B' (e v) (e w) = B v w`, the induced
-`V ⧸ ker B ≃ W ⧸ ker B'` is a linear symplectomorphism for the symplectic forms that `B` and `B'`
-induce on these quotients. -/
+/-- *Form-preserving maps are symplectic on the quotients by the kernels.* For alternating real
+forms {lean}`B`, {lean}`B'` and a linear equivalence {lean}`e` with $`B'(e(v), e(w)) = B(v, w)`, the
+induced {lean}`V ⧸ ker B ≃ W ⧸ ker B'` is a linear symplectomorphism for the symplectic forms that
+{lean}`B` and {lean}`B'` induce on these quotients. -/
 theorem IsAlt.isSymplectomorphism_quotKerCongr {V W : Type*} [AddCommGroup V] [Module ℝ V]
     [AddCommGroup W] [Module ℝ W] {B : LinearMap.BilinForm ℝ V} {B' : LinearMap.BilinForm ℝ W}
     (hB : B.IsAlt) (hB' : B'.IsAlt) (e : V ≃ₗ[ℝ] W) (he : ∀ v w, B' (e v) (e w) = B v w) :
@@ -188,67 +200,70 @@ section Basic
 
 variable (ω : SymplecticForm V) (U : Submodule ℝ V)
 
-/-- A vector of `U` lies in the kernel of the restriction of `ω` to `U` exactly when it lies in
-the symplectic complement `U^ω`. -/
+/-- A vector of {lean}`U` lies in the kernel of the restriction of {lean}`ω` to {lean}`U` exactly
+when it lies in the symplectic complement $`U^{\omega}`. -/
 theorem mem_ker_restrict_iff {u : U} :
     u ∈ LinearMap.ker (ω.toBilinForm.restrict U) ↔ (u : V) ∈ ω.orthogonal U := by
   rw [LinearMap.mem_ker, mem_orthogonal_iff']
   refine ⟨fun h y hy => ?_, fun h => LinearMap.ext fun y => h y y.property⟩
   simpa using LinearMap.congr_fun h ⟨y, hy⟩
 
-/-- The kernel of the restriction of `ω` to `U`, viewed in `V`, is `U ∩ U^ω`. -/
+/-- The kernel of the restriction of {lean}`ω` to {lean}`U`, viewed in {lean}`V`, is
+$`U \cap U^{\omega}`. -/
 theorem map_subtype_ker_restrict :
     (LinearMap.ker (ω.toBilinForm.restrict U)).map U.subtype = U ⊓ ω.orthogonal U := by
   ext v
   rw [LinearMap.BilinForm.mem_map_subtype_ker_restrict_iff, Submodule.mem_inf, mem_orthogonal_iff']
 
-/-- The **reduced space** `U ⧸ (U ∩ U^ω)` of a subspace `U` of a symplectic vector space: the
-quotient of `U` by the kernel of the restriction of `ω`. -/
+/-- The *reduced space* $`U / (U \cap U^{\omega})` of a subspace {lean}`U` of a symplectic vector
+space: the quotient of {lean}`U` by the kernel of the restriction of {lean}`ω`. -/
 abbrev ReducedSpace : Type _ :=
   U ⧸ LinearMap.ker (ω.toBilinForm.restrict U)
 
-/-- The **linear symplectic reduction** of `ω` along `U`: the symplectic form
-`[u], [v] ↦ ω(u, v)` on the reduced space `U ⧸ (U ∩ U^ω)`. -/
+/-- The *linear symplectic reduction* of {lean}`ω` along {lean}`U`: the symplectic form
+$`[u], [v] \mapsto \omega(u, v)` on the reduced space $`U / (U \cap U^{\omega})`. -/
 noncomputable def reduction : SymplecticForm (ω.ReducedSpace U) :=
   LinearMap.BilinForm.IsAlt.symplecticFormQuotKer (B := ω.toBilinForm.restrict U) <| by
     intro u
     exact ω.self_eq_zero u
 
-/-- The reduction of `ω` along `U` is the symplectic form induced on the quotient by the kernel
-by the (alternating) restriction of `ω` to `U`. -/
+/-- The reduction of {lean}`ω` along {lean}`U` is the symplectic form induced on the quotient by the
+kernel by the (alternating) restriction of {lean}`ω` to {lean}`U`. -/
 theorem reduction_eq_symplecticFormQuotKer (hB : (ω.toBilinForm.restrict U).IsAlt) :
     ω.reduction U = hB.symplecticFormQuotKer :=
   (rfl)
 
-/-- The defining formula `ω_red([u], [v]) = ω(u, v)` of the reduced symplectic form. -/
+/-- The defining formula $`\omega_{\mathrm{red}}([u], [v]) = \omega(u, v)` of the reduced symplectic
+form. -/
 @[simp]
 theorem reduction_mk (u v : U) :
     ω.reduction U (Submodule.Quotient.mk u) (Submodule.Quotient.mk v) = ω u v :=
   (rfl)
 
 variable {ω U} in
-/-- Two vectors of `U` have the same class in the reduced space exactly when they differ by an
-element of `U^ω`. -/
+/-- Two vectors of {lean}`U` have the same class in the reduced space exactly when they differ by an
+element of $`U^{\omega}`. -/
 theorem ReducedSpace.mk_eq_mk_iff {u v : U} :
     (Submodule.Quotient.mk u : ω.ReducedSpace U) = Submodule.Quotient.mk v ↔
       (u : V) - v ∈ ω.orthogonal U := by
   rw [Submodule.Quotient.eq, mem_ker_restrict_iff, Submodule.coe_sub]
 
 variable {ω U} in
-/-- A vector of `U` has zero class in the reduced space exactly when it lies in `U^ω`. -/
+/-- A vector of {lean}`U` has zero class in the reduced space exactly when it lies in $`U^{\omega}`.
+-/
 theorem ReducedSpace.mk_eq_zero_iff {u : U} :
     (Submodule.Quotient.mk u : ω.ReducedSpace U) = 0 ↔ (u : V) ∈ ω.orthogonal U := by
   rw [Submodule.Quotient.mk_eq_zero, mem_ker_restrict_iff]
 
-/-- The reduced space is trivial exactly when `U` is isotropic. -/
+/-- The reduced space is trivial exactly when {lean}`U` is isotropic. -/
 theorem subsingleton_reducedSpace_iff :
     Subsingleton (ω.ReducedSpace U) ↔ ω.IsIsotropic U := by
   rw [Submodule.Quotient.subsingleton_iff, Submodule.eq_top_iff', isIsotropic_iff_le]
   exact ⟨fun h u hu => (mem_ker_restrict_iff ω U).1 (h ⟨u, hu⟩),
     fun h u => (mem_ker_restrict_iff ω U).2 (h u.property)⟩
 
-/-- The kernel of the restriction of `ω` to `U` is trivial exactly when `U` is a symplectic
-subspace. -/
+/-- The kernel of the restriction of {lean}`ω` to {lean}`U` is trivial exactly when {lean}`U` is a
+symplectic subspace. -/
 theorem ker_restrict_eq_bot_iff :
     LinearMap.ker (ω.toBilinForm.restrict U) = ⊥ ↔ ω.IsSymplectic U := by
   rw [isSymplectic_iff_disjoint, Submodule.disjoint_def, Submodule.eq_bot_iff]
@@ -256,8 +271,9 @@ theorem ker_restrict_eq_bot_iff :
     fun h u hu => Subtype.ext <| h u u.property ((mem_ker_restrict_iff ω U).1 hu)⟩
   simpa using h ⟨v, hv⟩ ((mem_ker_restrict_iff ω U).2 hv')
 
-/-- For a symplectic subspace `U`, there is nothing to divide out: the identification of the
-reduced space with `U` is a symplectomorphism onto the restriction of `ω` to `U`. -/
+/-- For a symplectic subspace {lean}`U`, there is nothing to divide out: the identification of the
+reduced space with {lean}`U` is a symplectomorphism onto the restriction of {lean}`ω` to {lean}`U`.
+-/
 theorem isSymplectomorphism_quotEquivOfEqBot (h : ω.IsSymplectic U) :
     IsSymplectomorphism (ω.reduction U) (ω.restrict U h.nondegenerate_restrict)
       (Submodule.quotEquivOfEqBot _ ((ker_restrict_eq_bot_iff ω U).2 h)) := by
@@ -268,19 +284,21 @@ theorem isSymplectomorphism_quotEquivOfEqBot (h : ω.IsSymplectic U) :
   induction y using Submodule.Quotient.induction_on with
   | H v => simp
 
-/-- The reduced space of the whole space is `V` itself: the linear equivalence `v ↦ [v]`, a
-symplectomorphism by `TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceTopEquiv`. -/
+/-- The reduced space of the whole space is {lean}`V` itself: the linear equivalence
+$`v \mapsto [v]`, a symplectomorphism by
+{forward}`TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceTopEquiv`. -/
 noncomputable def reducedSpaceTopEquiv : V ≃ₗ[ℝ] ω.ReducedSpace (⊤ : Submodule ℝ V) :=
   Submodule.topEquiv.symm.trans
     (Submodule.quotEquivOfEqBot _ ((ker_restrict_eq_bot_iff ω ⊤).2 isSymplectic_top)).symm
 
-/-- The defining formula `v ↦ [v]` of the identification of `V` with the reduced space of `⊤`. -/
+/-- The defining formula $`v \mapsto [v]` of the identification of {lean}`V` with the reduced space
+of $`\top`. -/
 @[simp]
 theorem reducedSpaceTopEquiv_apply (v : V) :
     ω.reducedSpaceTopEquiv v = Submodule.Quotient.mk ⟨v, Submodule.mem_top⟩ :=
   (rfl)
 
-/-- The identification of `V` with the reduced space of `⊤` is a symplectomorphism. -/
+/-- The identification of {lean}`V` with the reduced space of $`\top` is a symplectomorphism. -/
 theorem isSymplectomorphism_reducedSpaceTopEquiv :
     IsSymplectomorphism ω (ω.reduction ⊤) ω.reducedSpaceTopEquiv := by
   rw [isSymplectomorphism_iff]
@@ -293,9 +311,9 @@ section QuadraticForm
 
 variable (ω : SymplecticForm V) (U : Submodule ℝ V)
 
-/-- The polar form of `Q` restricted to `U`, as a bilinear form on `U`, kills the kernel of the
-restriction of `ω` to `U` on either side when the polar form of `Q` vanishes on
-`(U ∩ U^ω) × U`. -/
+/-- The polar form of {lean}`Q` restricted to {lean}`U`, as a bilinear form on {lean}`U`, kills the
+kernel of the restriction of {lean}`ω` to {lean}`U` on either side when the polar form of {lean}`Q`
+vanishes on $`(U \cap U^{\omega}) \times U`. -/
 private theorem polar_comp_subtype_eq_zero {Q : QuadraticForm ℝ V}
     (hQ : ∀ w ∈ U ⊓ ω.orthogonal U, ∀ u ∈ U, QuadraticMap.polar Q w u = 0) {w : U}
     (hw : w ∈ LinearMap.ker (ω.toBilinForm.restrict U)) (u : U) :
@@ -303,8 +321,9 @@ private theorem polar_comp_subtype_eq_zero {Q : QuadraticForm ℝ V}
   rw [mem_ker_restrict_iff] at hw
   simpa [QuadraticMap.polar] using hQ w ⟨w.property, hw⟩ u u.property
 
-/-- The **quadratic form induced on the reduced space** `U ⧸ (U ∩ U^ω)` by a quadratic form `Q` on
-`V` whose polar form vanishes on `(U ∩ U^ω) × U`: the form `[u] ↦ Q u`. -/
+/-- The *quadratic form induced on the reduced space* $`U / (U \cap U^{\omega})` by a quadratic form
+{lean}`Q` on {lean}`V` whose polar form vanishes on $`(U \cap U^{\omega}) \times U`: the form
+$`[u] \mapsto Q u`. -/
 noncomputable def reducedQuadraticForm (Q : QuadraticForm ℝ V)
     (hQ : ∀ w ∈ U ⊓ ω.orthogonal U, ∀ u ∈ U, QuadraticMap.polar Q w u = 0) :
     QuadraticForm ℝ (ω.ReducedSpace U) :=
@@ -312,15 +331,17 @@ noncomputable def reducedQuadraticForm (Q : QuadraticForm ℝ V)
     rw [QuadraticMap.radical_eq_ker_polarBilin]
     exact LinearMap.ext fun u ↦ polar_comp_subtype_eq_zero ω U hQ hw u
 
-/-- The defining formula `Q_red [u] = Q u` of the induced quadratic form on the reduced space. -/
+/-- The defining formula $`Q_{\mathrm{red}}([u]) = Q(u)` of the induced quadratic form on the
+reduced space. -/
 @[simp]
 theorem reducedQuadraticForm_mk (Q : QuadraticForm ℝ V)
     (hQ : ∀ w ∈ U ⊓ ω.orthogonal U, ∀ u ∈ U, QuadraticMap.polar Q w u = 0) (u : U) :
     ω.reducedQuadraticForm U Q hQ (Submodule.Quotient.mk u) = Q u :=
   QuadraticMap.lift_mk _ u
 
-/-- The polar form of the induced quadratic form on the reduced space is the polar form of `Q` on
-representatives: `polar Q_red [u] [v] = polar Q u v`. -/
+/-- The polar form of the induced quadratic form on the reduced space is the polar form of {lean}`Q`
+on representatives:
+$`\operatorname{polar}(Q_{\mathrm{red}})([u], [v]) = \operatorname{polar}(Q)(u, v)`. -/
 @[simp]
 theorem polar_reducedQuadraticForm_mk (Q : QuadraticForm ℝ V)
     (hQ : ∀ w ∈ U ⊓ ω.orthogonal U, ∀ u ∈ U, QuadraticMap.polar Q w u = 0) (u v : U) :
@@ -328,7 +349,8 @@ theorem polar_reducedQuadraticForm_mk (Q : QuadraticForm ℝ V)
       (Submodule.Quotient.mk v) = QuadraticMap.polar Q u v :=
   QuadraticMap.polar_lift_mk _ _ u v
 
-/-- The induced quadratic form on the reduced space only depends on the values of `Q` on `U`. -/
+/-- The induced quadratic form on the reduced space only depends on the values of {lean}`Q` on
+{lean}`U`. -/
 theorem reducedQuadraticForm_congr {Q Q' : QuadraticForm ℝ V}
     (hQ : ∀ w ∈ U ⊓ ω.orthogonal U, ∀ u ∈ U, QuadraticMap.polar Q w u = 0)
     (hQ' : ∀ w ∈ U ⊓ ω.orthogonal U, ∀ u ∈ U, QuadraticMap.polar Q' w u = 0)
@@ -344,14 +366,15 @@ section Finrank
 
 variable (ω : SymplecticForm V) (U : Submodule ℝ V)
 
-/-- The dimension count of linear reduction: `dim (U ⧸ (U ∩ U^ω)) + dim (U ∩ U^ω) = dim U`. -/
+/-- The dimension count of linear reduction:
+$`\dim (U / (U \cap U^{\omega})) + \dim (U \cap U^{\omega}) = \dim U`. -/
 theorem finrank_reducedSpace_add_finrank_inf [FiniteDimensional ℝ U] :
     finrank ℝ (ω.ReducedSpace U) + finrank ℝ ↥(U ⊓ ω.orthogonal U) = finrank ℝ U := by
   rw [← map_subtype_ker_restrict, Submodule.finrank_map_subtype_eq,
     Submodule.finrank_quotient_add_finrank]
 
-/-- The restriction of a symplectic form to a subspace `U` has even rank: `dim U + dim (U ∩ U^ω)`
-is even. -/
+/-- The restriction of a symplectic form to a subspace {lean}`U` has even rank:
+$`\dim U + \dim (U \cap U^{\omega})` is even. -/
 theorem even_finrank_add_finrank_inf [FiniteDimensional ℝ U] :
     Even (finrank ℝ U + finrank ℝ ↥(U ⊓ ω.orthogonal U)) := by
   obtain ⟨k, hk⟩ := (ω.reduction U).even_finrank
@@ -359,8 +382,8 @@ theorem even_finrank_add_finrank_inf [FiniteDimensional ℝ U] :
   have := finrank_reducedSpace_add_finrank_inf ω U
   omega
 
-/-- The reduced space of a coisotropic subspace `U` is `U ⧸ U^ω`, of dimension
-`2 dim U - dim V`. -/
+/-- The reduced space of a coisotropic subspace {lean}`U` is $`U / U^{\omega}`, of dimension
+$`2 \dim U - \dim V`. -/
 theorem IsCoisotropic.finrank_reducedSpace_add_finrank [FiniteDimensional ℝ V]
     {ω : SymplecticForm V} {U : Submodule ℝ V} (h : ω.IsCoisotropic U) :
     finrank ℝ (ω.ReducedSpace U) + finrank ℝ V = 2 * finrank ℝ U := by
@@ -369,8 +392,9 @@ theorem IsCoisotropic.finrank_reducedSpace_add_finrank [FiniteDimensional ℝ V]
   have h₂ := ω.finrank_add_finrank_orthogonal U
   omega
 
-/-- The symplectic normal space `W^ω ⧸ (W ∩ W^ω)` of a subspace `W` has dimension
-`dim V - dim W - dim (W ∩ W^ω)`: the radical of `ω` on `W^ω` is again `W ∩ W^ω`. -/
+/-- The symplectic normal space $`W^{\omega} / (W \cap W^{\omega})` of a subspace {lean}`W` has
+dimension $`\dim V - \dim W - \dim (W \cap W^{\omega})`: the radical of {lean}`ω` on $`W^{\omega}`
+is again $`W \cap W^{\omega}`. -/
 theorem finrank_reducedSpace_orthogonal_add [FiniteDimensional ℝ V] (W : Submodule ℝ V) :
     finrank ℝ (ω.ReducedSpace (ω.orthogonal W)) + finrank ℝ W +
       finrank ℝ ↥(W ⊓ ω.orthogonal W) = finrank ℝ V := by
@@ -386,8 +410,9 @@ section Slice
 variable {V₀ : Type*} [AddCommGroup V₀] [Module ℝ V₀]
   {ω : SymplecticForm V} {U : Submodule ℝ V} {ω₀ : SymplecticForm V₀} {j : V₀ →ₗ[ℝ] V}
 
-/-- A linear map `j : V₀ → V` with image in `U` pulling `ω` back to a symplectic form `ω₀` is
-injective modulo `U ∩ U^ω`: the map `a ↦ [j a]` into the reduced space has trivial kernel. -/
+/-- A linear map $`j : V_0 \to V` with image in {lean}`U` pulling {lean}`ω` back to a symplectic
+form {lean}`ω₀` is injective modulo $`U \cap U^{\omega}`: the map $`a \mapsto [j a]` into the
+reduced space has trivial kernel. -/
 private theorem injective_mkQ_comp_codRestrict (hjU : ∀ a, j a ∈ U)
     (hjω : ∀ a b, ω (j a) (j b) = ω₀ a b) :
     Function.Injective ((LinearMap.ker (ω.toBilinForm.restrict U)).mkQ ∘ₗ j.codRestrict U hjU) := by
@@ -398,11 +423,12 @@ private theorem injective_mkQ_comp_codRestrict (hjU : ∀ a, j a ∈ U)
   exact ω₀.nondegenerate.1 a fun b ↦ (hjω a b).symm.trans (mem_orthogonal_iff'.1 ha _ (hjU b))
 
 variable (ω U ω₀ j) in
-/-- A **symplectic slice** of the reduced space of `U`: a linear map `j : V₀ → V` with image in
-`U` that pulls `ω` back to a symplectic form `ω₀`, from a space of the dimension of the reduced
-space `U ⧸ (U ∩ U^ω)`, induces the linear equivalence `a ↦ [j a]` onto it. It is a
-symplectomorphism (`TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceEquivOfSlice`), so the
-reduced space may be computed in the coordinates of `V₀`. -/
+/-- A *symplectic slice* of the reduced space of {lean}`U`: a linear map $`j : V_0 \to V` with image
+in {lean}`U` that pulls {lean}`ω` back to a symplectic form {lean}`ω₀`, from a space of the
+dimension of the reduced space $`U / (U \cap U^{\omega})`, induces the linear equivalence
+$`a \mapsto [j a]` onto it. It is a symplectomorphism
+({forward}`TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceEquivOfSlice`), so the reduced
+space may be computed in the coordinates of {lean}`V₀`. -/
 noncomputable def reducedSpaceEquivOfSlice [FiniteDimensional ℝ V₀] [FiniteDimensional ℝ U]
     (hjU : ∀ a, j a ∈ U) (hjω : ∀ a b, ω (j a) (j b) = ω₀ a b)
     (hd : finrank ℝ V₀ = finrank ℝ (ω.ReducedSpace U)) : V₀ ≃ₗ[ℝ] ω.ReducedSpace U :=
@@ -411,7 +437,7 @@ noncomputable def reducedSpaceEquivOfSlice [FiniteDimensional ℝ V₀] [FiniteD
       (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).1
         (injective_mkQ_comp_codRestrict hjU hjω)⟩
 
-/-- The symplectic slice sends `a` to the class of `j a` in the reduced space. -/
+/-- The symplectic slice sends {lean}`a` to the class of {lean}`j a` in the reduced space. -/
 @[simp]
 theorem reducedSpaceEquivOfSlice_apply [FiniteDimensional ℝ V₀] [FiniteDimensional ℝ U]
     (hjU : ∀ a, j a ∈ U) (hjω : ∀ a b, ω (j a) (j b) = ω₀ a b)
@@ -420,7 +446,7 @@ theorem reducedSpaceEquivOfSlice_apply [FiniteDimensional ℝ V₀] [FiniteDimen
   (rfl)
 
 /-- The identification of a symplectic slice with the reduced space is a symplectomorphism from
-`ω₀` to the reduced form. -/
+{lean}`ω₀` to the reduced form. -/
 theorem isSymplectomorphism_reducedSpaceEquivOfSlice [FiniteDimensional ℝ V₀]
     [FiniteDimensional ℝ U] (hjU : ∀ a, j a ∈ U) (hjω : ∀ a b, ω (j a) (j b) = ω₀ a b)
     (hd : finrank ℝ V₀ = finrank ℝ (ω.ReducedSpace U)) :
@@ -436,8 +462,8 @@ section Functoriality
 
 variable {ω : SymplecticForm V} {ω' : SymplecticForm V'} {ω'' : SymplecticForm V''}
 
-/-- A linear symplectomorphism `e` carrying `U` onto `U'` intertwines the restrictions of `ω` and
-`ω'` along the induced equivalence `U ≃ U'`. -/
+/-- A linear symplectomorphism {lean}`e` carrying {lean}`U` onto {lean}`U'` intertwines the
+restrictions of {lean}`ω` and {lean}`ω'` along the induced equivalence $`U \simeq U'`. -/
 private theorem restrict_apply_submoduleMap_trans_ofEq (e : V ≃ₗ[ℝ] V')
     (he : IsSymplectomorphism ω ω' e) {U : Submodule ℝ V} {U' : Submodule ℝ V'}
     (hU : U.map (e : V →ₗ[ℝ] V') = U') (u v : U) :
@@ -447,16 +473,16 @@ private theorem restrict_apply_submoduleMap_trans_ofEq (e : V ≃ₗ[ℝ] V')
   simpa using he.apply u v
 
 variable (ω ω') in
-/-- A linear symplectomorphism `e : V ≃ V'` carrying `U` onto `U'` induces the linear equivalence
-`[u] ↦ [e u]` of reduced spaces; it is a symplectomorphism
-(`TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceCongr`). -/
+/-- A linear symplectomorphism $`e : V \simeq V'` carrying {lean}`U` onto {lean}`U'` induces the
+linear equivalence $`[u] \mapsto [e u]` of reduced spaces; it is a symplectomorphism
+({forward}`TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceCongr`). -/
 noncomputable def reducedSpaceCongr (e : V ≃ₗ[ℝ] V') (he : IsSymplectomorphism ω ω' e)
     {U : Submodule ℝ V} {U' : Submodule ℝ V'} (hU : U.map (e : V →ₗ[ℝ] V') = U') :
     ω.ReducedSpace U ≃ₗ[ℝ] ω'.ReducedSpace U' :=
   LinearMap.BilinMap.quotKerCongr _ _ ((e.submoduleMap U).trans (LinearEquiv.ofEq _ _ hU))
     (restrict_apply_submoduleMap_trans_ofEq e he hU)
 
-/-- The induced map of reduced spaces is `[u] ↦ [e u]`. -/
+/-- The induced map of reduced spaces is $`[u] \mapsto [e u]`. -/
 @[simp]
 theorem reducedSpaceCongr_mk (e : V ≃ₗ[ℝ] V') (he : IsSymplectomorphism ω ω' e)
     {U : Submodule ℝ V} {U' : Submodule ℝ V'} (hU : U.map (e : V →ₗ[ℝ] V') = U') (u : U) :
@@ -475,9 +501,11 @@ theorem isSymplectomorphism_reducedSpaceCongr (e : V ≃ₗ[ℝ] V')
     reduction_eq_symplecticFormQuotKer ω' U' hB']
   exact hB.isSymplectomorphism_quotKerCongr hB' _ (restrict_apply_submoduleMap_trans_ofEq e he hU)
 
-/-- The descent condition of `TauCeti.SymplecticForm.reducedQuadraticForm` transfers along a linear
-symplectomorphism `e` carrying `U` onto `U'`: the pullback `Q ∘ e` vanishes on `(U ∩ U^ω) × U`
-exactly when `Q` vanishes on `(U' ∩ U'^ω') × U'`, since `e` carries `U ∩ U^ω` onto `U' ∩ U'^ω'`. -/
+/-- The descent condition of {name}`TauCeti.SymplecticForm.reducedQuadraticForm` transfers along a
+linear symplectomorphism {lean}`e` carrying {lean}`U` onto {lean}`U'`: the pullback $`Q \circ e`
+vanishes on $`(U \cap U^{\omega}) \times U` exactly when {lean}`Q` vanishes on
+$`(U' \cap U'^{\omega'}) \times U'`, since {lean}`e` carries $`U \cap U^{\omega}` onto
+$`U' \cap U'^{\omega'}`. -/
 theorem forall_polar_comp_eq_zero_iff (e : V ≃ₗ[ℝ] V') (he : IsSymplectomorphism ω ω' e)
     {U : Submodule ℝ V} {U' : Submodule ℝ V'} (hU : U.map (e : V →ₗ[ℝ] V') = U')
     (Q : QuadraticForm ℝ V') :
@@ -498,8 +526,8 @@ theorem forall_polar_comp_eq_zero_iff (e : V ≃ₗ[ℝ] V') (he : IsSymplectomo
     simpa [QuadraticMap.polar, map_add] using
       h _ (Submodule.mem_inf.2 ⟨(hmem w).2 hw.1, (horth w).2 hw.2⟩) _ ((hmem u).2 hu)
 
-/-- The map of reduced spaces induced by a linear symplectomorphism `e` carries the quadratic form
-induced by `Q` back to the quadratic form induced by its pullback `Q ∘ e`. -/
+/-- The map of reduced spaces induced by a linear symplectomorphism {lean}`e` carries the quadratic
+form induced by {lean}`Q` back to the quadratic form induced by its pullback $`Q \circ e`. -/
 theorem reducedQuadraticForm_comp_reducedSpaceCongr (e : V ≃ₗ[ℝ] V')
     (he : IsSymplectomorphism ω ω' e) {U : Submodule ℝ V} {U' : Submodule ℝ V'}
     (hU : U.map (e : V →ₗ[ℝ] V') = U') (Q : QuadraticForm ℝ V')
@@ -549,9 +577,10 @@ theorem reducedSpaceCongr_symm {e : V ≃ₗ[ℝ] V'} (he : IsSymplectomorphism 
     simp
 
 variable (ω) in
-/-- A group acting on `V` by linear symplectomorphisms that preserve `U` acts by
-symplectomorphisms on the reduced space `U ⧸ (U ∩ U^ω)`
-(`TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceRepresentation`), by `[u] ↦ [g u]`. -/
+/-- A group acting on {lean}`V` by linear symplectomorphisms that preserve {lean}`U` acts by
+symplectomorphisms on the reduced space $`U / (U \cap U^{\omega})`
+({forward}`TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceRepresentation`), by
+$`[u] \mapsto [g u]`. -/
 noncomputable def reducedSpaceRepresentation {G : Type*} [Group G] (ρ : G →* V ≃ₗ[ℝ] V)
     (hρ : ∀ g, IsSymplectomorphism ω ω (ρ g)) (U : Submodule ℝ V) (hU : ∀ g, ∀ u ∈ U, ρ g u ∈ U) :
     G →* ω.ReducedSpace U ≃ₗ[ℝ] ω.ReducedSpace U :=
@@ -569,7 +598,7 @@ noncomputable def reducedSpaceRepresentation {G : Type*} [Group G] (ρ : G →* 
       induction x using Submodule.Quotient.induction_on with
       | H u => simp }
 
-/-- The induced action on the reduced space is `[u] ↦ [g u]`. -/
+/-- The induced action on the reduced space is $`[u] \mapsto [g u]`. -/
 @[simp]
 theorem reducedSpaceRepresentation_apply_mk {G : Type*} [Group G] (ρ : G →* V ≃ₗ[ℝ] V)
     (hρ : ∀ g, IsSymplectomorphism ω ω (ρ g)) (U : Submodule ℝ V) (hU : ∀ g, ∀ u ∈ U, ρ g u ∈ U)
@@ -578,8 +607,8 @@ theorem reducedSpaceRepresentation_apply_mk {G : Type*} [Group G] (ρ : G →* V
       Submodule.Quotient.mk ⟨ρ g u, hU g u u.property⟩ :=
   reducedSpaceCongr_mk (ρ g) (hρ g) _ u
 
-/-- A group acting by linear symplectomorphisms preserving `U` acts by symplectomorphisms of the
-reduced space. -/
+/-- A group acting by linear symplectomorphisms preserving {lean}`U` acts by symplectomorphisms of
+the reduced space. -/
 theorem isSymplectomorphism_reducedSpaceRepresentation {G : Type*} [Group G]
     (ρ : G →* V ≃ₗ[ℝ] V) (hρ : ∀ g, IsSymplectomorphism ω ω (ρ g)) (U : Submodule ℝ V)
     (hU : ∀ g, ∀ u ∈ U, ρ g u ∈ U) (g : G) :
@@ -587,10 +616,11 @@ theorem isSymplectomorphism_reducedSpaceRepresentation {G : Type*} [Group G]
       (ω.reducedSpaceRepresentation ρ hρ U hU g) :=
   isSymplectomorphism_reducedSpaceCongr _ (hρ g) _
 
-/-- **An equivariant lift of the reduced space.** For a semisimple representation `πT` preserving
-`ω` and a subspace `U` it preserves, the reduced space `U ⧸ (U ∩ U^ω)` has a linear lift to `U`
-intertwining a representation `πV` induced on the reduced space with the action on `U`. It is
-`u ↦ u - P u` for an equivariant projection `P` onto the radical `U ∩ U^ω`. -/
+/-- *An equivariant lift of the reduced space.* For a semisimple representation {lean}`πT`
+preserving {lean}`ω` and a subspace {lean}`U` it preserves, the reduced space
+$`U / (U \cap U^{\omega})` has a linear lift to {lean}`U` intertwining a representation {lean}`πV`
+induced on the reduced space with the action on {lean}`U`. It is $`u \mapsto u - P u` for an
+equivariant projection $`P` onto the radical $`U \cap U^{\omega}`. -/
 theorem exists_equivariant_lift_reducedSpace {K : Type*} [Group K] {πT : Representation ℝ K V}
     [πT.IsSemisimpleRepresentation] (hπT : ∀ k u v, ω (πT k u) (πT k v) = ω u v)
     {U : Submodule ℝ V} (hU : ∀ k, ∀ u ∈ U, πT k u ∈ U)
@@ -623,9 +653,9 @@ theorem exists_equivariant_lift_reducedSpace {K : Type*} [Group K] {πT : Repres
         Submodule.subtype_apply, Submodule.coe_sub, map_sub] at h ⊢
       exact congrArg (fun t ↦ πT k u - t) h
 
-/-- **An induced action preserves the reduced form.** If `πT` preserves `ω` and `U`, a
-representation `πV` on the reduced space `U ⧸ (U ∩ U^ω)` acting by `[u] ↦ [πT k u]` preserves the
-reduced form. -/
+/-- *An induced action preserves the reduced form.* If {lean}`πT` preserves {lean}`ω` and {lean}`U`,
+a representation {lean}`πV` on the reduced space $`U / (U \cap U^{\omega})` acting by
+$`[u] \mapsto [\pi_T(k)(u)]` preserves the reduced form. -/
 theorem isInvariantForm_reduction {K : Type*} [Group K] {πT : Representation ℝ K V}
     (hπT : ∀ k u v, ω (πT k u) (πT k v) = ω u v) {U : Submodule ℝ V}
     (hU : ∀ k, ∀ u ∈ U, πT k u ∈ U) {πV : Representation ℝ K (ω.ReducedSpace U)}
@@ -646,12 +676,12 @@ section Map
 variable {ω : SymplecticForm V} {U U' : Submodule ℝ V}
 
 variable (ω) in
-/-- **Reduction along a smaller subspace.** For subspaces `U' ≤ U` such that the radical
-`U' ∩ U'^ω` of `U'` is `ω`-orthogonal to `U`, the map `[u] ↦ [u]` from the reduced space of `U'`
-to that of `U`. It preserves the reduced forms
-(`TauCeti.SymplecticForm.reduction_reducedSpaceMap`), so it is injective
-(`TauCeti.SymplecticForm.injective_reducedSpaceMap`), and it is onto when `U ≤ U' + U^ω`
-(`TauCeti.SymplecticForm.surjective_reducedSpaceMap`). -/
+/-- *Reduction along a smaller subspace.* For subspaces $`U' \le U` such that the radical
+$`U' \cap U'^{\omega}` of {lean}`U'` is {lean}`ω`-orthogonal to {lean}`U`, the map
+$`[u] \mapsto [u]` from the reduced space of {lean}`U'` to that of {lean}`U`. It preserves the
+reduced forms ({forward}`TauCeti.SymplecticForm.reduction_reducedSpaceMap`), so it is injective
+({forward}`TauCeti.SymplecticForm.injective_reducedSpaceMap`), and it is onto when
+$`U \le U' + U^{\omega}` ({forward}`TauCeti.SymplecticForm.surjective_reducedSpaceMap`). -/
 noncomputable def reducedSpaceMap (hle : U' ≤ U) (hrad : U' ⊓ ω.orthogonal U' ≤ ω.orthogonal U) :
     ω.ReducedSpace U' →ₗ[ℝ] ω.ReducedSpace U :=
   Submodule.mapQ _ _ (Submodule.inclusion hle) fun u hu ↦ by
@@ -665,7 +695,7 @@ theorem reducedSpaceMap_mk (hle : U' ≤ U) (hrad : U' ⊓ ω.orthogonal U' ≤ 
       Submodule.Quotient.mk (Submodule.inclusion hle u) :=
   (rfl)
 
-/-- The map `[u] ↦ [u]` of reduced spaces preserves the reduced forms. -/
+/-- The map $`[u] \mapsto [u]` of reduced spaces preserves the reduced forms. -/
 @[simp]
 theorem reduction_reducedSpaceMap (hle : U' ≤ U) (hrad : U' ⊓ ω.orthogonal U' ≤ ω.orthogonal U)
     (a b : ω.ReducedSpace U') :
@@ -675,8 +705,8 @@ theorem reduction_reducedSpaceMap (hle : U' ≤ U) (hrad : U' ⊓ ω.orthogonal 
   induction b using Submodule.Quotient.induction_on with | H v => ?_
   simp
 
-/-- The map `[u] ↦ [u]` of reduced spaces is injective: a vector of `U'` that is `ω`-orthogonal to
-`U` is `ω`-orthogonal to `U'`. -/
+/-- The map $`[u] \mapsto [u]` of reduced spaces is injective: a vector of {lean}`U'` that is
+{lean}`ω`-orthogonal to {lean}`U` is {lean}`ω`-orthogonal to {lean}`U'`. -/
 theorem injective_reducedSpaceMap (hle : U' ≤ U) (hrad : U' ⊓ ω.orthogonal U' ≤ ω.orthogonal U) :
     Function.Injective (ω.reducedSpaceMap hle hrad) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -685,8 +715,8 @@ theorem injective_reducedSpaceMap (hle : U' ≤ U) (hrad : U' ⊓ ω.orthogonal 
   rw [reducedSpaceMap_mk, ReducedSpace.mk_eq_zero_iff] at ha
   exact ReducedSpace.mk_eq_zero_iff.2 (ω.orthogonal_le hle ha)
 
-/-- The map `[u] ↦ [u]` of reduced spaces is onto when every vector of `U` is a vector of `U'` up
-to a vector of `U^ω`. -/
+/-- The map $`[u] \mapsto [u]` of reduced spaces is onto when every vector of {lean}`U` is a vector
+of {lean}`U'` up to a vector of $`U^{\omega}`. -/
 theorem surjective_reducedSpaceMap (hle : U' ≤ U) (hrad : U' ⊓ ω.orthogonal U' ≤ ω.orthogonal U)
     (h : U ≤ U' ⊔ ω.orthogonal U) : Function.Surjective (ω.reducedSpaceMap hle hrad) := by
   intro a
@@ -703,8 +733,9 @@ section SkewAdjoint
 
 variable (ω : SymplecticForm V) {L : Type*} [AddCommGroup L] [Module ℝ L]
 
-/-- A skew-adjoint endomorphism `A` of `(V, ω)` preserving `U` preserves `U ∩ U^ω`, the kernel of
-the restriction of `ω` to `U`: for `u ∈ U^ω` and `y ∈ U`, `ω(y, A u) = -ω(A y, u) = 0`. -/
+/-- A skew-adjoint endomorphism {lean}`A` of $`(V, \omega)` preserving {lean}`U` preserves
+$`U \cap U^{\omega}`, the kernel of the restriction of {lean}`ω` to {lean}`U`: for
+$`u \in U^{\omega}` and $`y \in U`, $`\omega(y, A u) = -\omega(A y, u) = 0`. -/
 private theorem ker_restrict_le_comap_restrict (A : skewAdjointLieSubalgebra ω.toBilinForm)
     {U : Submodule ℝ V} (hU : ∀ u ∈ U, (A : Module.End ℝ V) u ∈ U) :
     LinearMap.ker (ω.toBilinForm.restrict U) ≤
@@ -717,8 +748,8 @@ private theorem ker_restrict_le_comap_restrict (A : skewAdjointLieSubalgebra ω.
   rw [show ω.toBilinForm ((A : Module.End ℝ V) y) u = 0 from hu _ (hU y hy)] at h
   exact neg_eq_zero.1 h.symm
 
-/-- The endomorphism `[u] ↦ [A u]` of the reduced space induced by a skew-adjoint endomorphism `A`
-of `(V, ω)` preserving `U`. -/
+/-- The endomorphism $`[u] \mapsto [A u]` of the reduced space induced by a skew-adjoint
+endomorphism {lean}`A` of $`(V, \omega)` preserving {lean}`U`. -/
 private noncomputable def reducedSpaceEnd (A : skewAdjointLieSubalgebra ω.toBilinForm)
     (U : Submodule ℝ V) (hU : ∀ u ∈ U, (A : Module.End ℝ V) u ∈ U) :
     Module.End ℝ (ω.ReducedSpace U) :=
@@ -742,11 +773,11 @@ private theorem reducedSpaceEnd_mem (A : skewAdjointLieSubalgebra ω.toBilinForm
     rw [Pi.neg_apply, map_neg, reducedSpaceEnd_mk, reducedSpaceEnd_mk]
     exact skewAdjointLieSubalgebra.apply_left A u v
 
-/-- **Skew-adjoint endomorphisms descend to the reduced space.** A linear family
-`ρ : L → sp(V, ω)` of skew-adjoint endomorphisms which all preserve `U` induces the linear family
-`ξ ↦ ([u] ↦ [ρ ξ u])` of skew-adjoint endomorphisms of the reduced space `U ⧸ (U ∩ U^ω)` for the
-reduced form. It is the infinitesimal counterpart of
-`TauCeti.SymplecticForm.reducedSpaceRepresentation`. -/
+/-- *Skew-adjoint endomorphisms descend to the reduced space.* A linear family
+$`\rho : L \to sp(V, \omega)` of skew-adjoint endomorphisms which all preserve {lean}`U` induces the
+linear family $`\xi \mapsto ([u] \mapsto [\rho \xi u])` of skew-adjoint endomorphisms of the reduced
+space $`U / (U \cap U^{\omega})` for the reduced form. It is the infinitesimal counterpart of
+{name}`TauCeti.SymplecticForm.reducedSpaceRepresentation`. -/
 noncomputable def reducedSpaceSkewAdjoint (ρ : L →ₗ[ℝ] skewAdjointLieSubalgebra ω.toBilinForm)
     (U : Submodule ℝ V) (hU : ∀ ξ, ∀ u ∈ U, (ρ ξ : Module.End ℝ V) u ∈ U) :
     L →ₗ[ℝ] skewAdjointLieSubalgebra (ω.reduction U).toBilinForm where
@@ -768,7 +799,7 @@ noncomputable def reducedSpaceSkewAdjoint (ρ : L →ₗ[ℝ] skewAdjointLieSuba
       congr 1
       exact Subtype.ext (by simp)
 
-/-- The induced endomorphism of the reduced space is `[u] ↦ [ρ ξ u]`. -/
+/-- The induced endomorphism of the reduced space is $`[u] \mapsto [\rho \xi u]`. -/
 @[simp]
 theorem reducedSpaceSkewAdjoint_mk (ρ : L →ₗ[ℝ] skewAdjointLieSubalgebra ω.toBilinForm)
     (U : Submodule ℝ V) (hU : ∀ ξ, ∀ u ∈ U, (ρ ξ : Module.End ℝ V) u ∈ U) (ξ : L) (u : U) :
@@ -784,7 +815,8 @@ section Subspaces
 
 variable {ω : SymplecticForm V} {U L : Submodule ℝ V}
 
-/-- The image in the reduced space of `L ∩ U`, for an isotropic subspace `L`, is isotropic. -/
+/-- The image in the reduced space of $`L \cap U`, for an isotropic subspace {lean}`L`, is
+isotropic. -/
 theorem IsIsotropic.reduction_map (hL : ω.IsIsotropic L) :
     (ω.reduction U).IsIsotropic
       ((L.comap U.subtype).map (LinearMap.ker (ω.toBilinForm.restrict U)).mkQ) := by
@@ -792,8 +824,9 @@ theorem IsIsotropic.reduction_map (hL : ω.IsIsotropic L) :
   rintro _ ⟨u, hu, rfl⟩ _ ⟨v, hv, rfl⟩
   exact (isIsotropic_iff.1 hL) u hu v hv
 
-/-- **Reduction of Lagrangian subspaces.** For a coisotropic subspace `U` and a Lagrangian
-subspace `L`, the image of `L ∩ U` in the reduced space `U ⧸ U^ω` is Lagrangian. -/
+/-- *Reduction of Lagrangian subspaces.* For a coisotropic subspace {lean}`U` and a Lagrangian
+subspace {lean}`L`, the image of $`L \cap U` in the reduced space $`U / U^{\omega}` is Lagrangian.
+-/
 theorem IsLagrangian.reduction_map [FiniteDimensional ℝ V] (hL : ω.IsLagrangian L)
     (hU : ω.IsCoisotropic U) :
     (ω.reduction U).IsLagrangian
@@ -820,9 +853,10 @@ theorem IsLagrangian.reduction_map [FiniteDimensional ℝ V] (hL : ω.IsLagrangi
   have : l - (u : V) = -c := by rw [← hlc]; abel
   exact this ▸ (ω.orthogonal U).neg_mem hc
 
-/-- For an injective `ι : V' → V` with image in `U` and a lift `s` of the reduced space
-`V_U = U^ω ⧸ (U ∩ U^ω)` to `U^ω`, the map `V' × V_U → V`, `(w, v) ↦ ι w + s v` is injective: if
-`ι w + s v = 0`, then `s v` lies in `U^ω ∩ U`, so `v = 0`, and then `w = 0`. -/
+/-- For an injective $`\iota : V' \to V` with image in {lean}`U` and a lift {lean}`s` of the reduced
+space $`V_U = U^{\omega} / (U \cap U^{\omega})` to $`U^{\omega}`, the map $`V' \times V_U \to V`,
+$`(w, v) \mapsto \iota w + s v` is injective: if $`\iota w + s v = 0`, then $`s(v)` lies in
+$`U^{\omega} \cap U`, so $`v = 0`, and then $`w = 0`. -/
 theorem injective_coprod_subtype_comp [FiniteDimensional ℝ V] {ι : V' →ₗ[ℝ] V}
     (hι : Function.Injective ι) (hιU : LinearMap.range ι ≤ U)
     {s : ω.ReducedSpace (ω.orthogonal U) →ₗ[ℝ] ω.orthogonal U}
@@ -839,9 +873,9 @@ theorem injective_coprod_subtype_comp [FiniteDimensional ℝ V] {ι : V' →ₗ[
   rw [map_zero, Submodule.coe_zero, add_zero] at h
   exact Prod.ext (hι (h.trans (map_zero ι).symm)) rfl
 
-/-- For a lift `s` of the reduced space `U^ω ⧸ (U ∩ U^ω)` to `U^ω`, the sum of `U` and the image of
-`s` is coisotropic: a vector `ω`-orthogonal to it lies in `U^ω` with zero class in the reduced
-space, so in `(U^ω)^ω = U`. -/
+/-- For a lift {lean}`s` of the reduced space $`U^{\omega} / (U \cap U^{\omega})` to $`U^{\omega}`,
+the sum of {lean}`U` and the image of {lean}`s` is coisotropic: a vector {lean}`ω`-orthogonal to it
+lies in $`U^{\omega}` with zero class in the reduced space, so in $`(U^{\omega})^{\omega} = U`. -/
 theorem isCoisotropic_sup_range_subtype_comp [FiniteDimensional ℝ V]
     {s : ω.ReducedSpace (ω.orthogonal U) →ₗ[ℝ] ω.orthogonal U}
     (hs : ∀ v, Submodule.Quotient.mk (s v) = v) :

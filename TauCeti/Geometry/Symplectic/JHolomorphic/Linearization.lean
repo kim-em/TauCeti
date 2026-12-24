@@ -10,44 +10,47 @@ public import TauCeti.Analysis.Calculus.ParametricFDeriv
 public import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Symbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local-coordinate Cauchy–Riemann linearization
 
-The Cauchy–Riemann defect is `du ∘ j - J(u) ∘ du`. Its zero set recovers
-J-holomorphicity when the map is differentiable. We differentiate this actual nonlinear
-operator for a jointly twice continuously differentiable family of maps and a differentiable
-family of target endomorphisms. The parameter derivative includes both the
-variation of the map and the variation of the target almost complex structure. At a zero of
-the defect, the linearization for the half-normalized Cauchy–Riemann expression is obtained
-by postcomposing with half the target complex structure. If every map of the family solves the
-Cauchy–Riemann equation at the point, the linearization vanishes in the direction of the
-parameter derivative of the family
-(`cauchyRiemannLinearization_eq_zero_of_eventually_cauchyRiemannOperator_eq_zero`): variations
-through solutions lie in its kernel.
+The Cauchy–Riemann defect is $`du \circ j - J(u) \circ du`. Its zero set recovers J-holomorphicity
+when the map is differentiable. We differentiate this actual nonlinear operator for a jointly twice
+continuously differentiable family of maps and a differentiable family of target endomorphisms. The
+parameter derivative includes both the variation of the map and the variation of the target almost
+complex structure. At a zero of the defect, the linearization for the half-normalized Cauchy–Riemann
+expression is obtained by postcomposing with half the target complex structure. If every map of the
+family solves the Cauchy–Riemann equation at the point, the linearization vanishes in the direction
+of the parameter derivative of the family
+({forward (full := TauCeti.cauchyRiemannLinearization_eq_zero_of_eventually_cauchyRiemannOperator_eq_zero)}`cauchyRiemannLinearization_eq_zero_of_eventually_cauchyRiemannOperator_eq_zero`):
+variations through solutions lie in its kernel.
 
-These are local-coordinate formulas, without a Sobolev completion or a transversality
-assertion. The Leibniz rule identifies the first-order symbol, and the reparametrization
-formula proves that, for a `C²` curve J-holomorphic near the point, differentiable infinitesimal
-source reparametrizations have tangent-valued linearization. This holds also for a source
-structure `j` varying with the point, frozen at its value at the point in the linearization
-(`cauchyRiemannLinearization_fderiv_apply_of_varying`), as for a curve read in a chart of a
-Riemann surface. Consequently, at a curve with injective derivative, a direction tangent to the
-curve near the point has tangent-valued linearization there
-(`cauchyRiemannLinearization_apply_mem_range_of_eventually_mem_range`), so the normal class of
-the linearization only depends on the normal class of the direction.
-For square-minus-one structures, the defect equals twice the usual anti-complex-linear part
-composed with the source structure.
+These are local-coordinate formulas, without a Sobolev completion or a transversality assertion. The
+Leibniz rule identifies the first-order symbol, and the reparametrization formula proves that, for a
+$`C^2` curve J-holomorphic near the point, differentiable infinitesimal source reparametrizations
+have tangent-valued linearization. This holds also for a source structure $`j` varying with the
+point, frozen at its value at the point in the linearization
+({forward (full := TauCeti.cauchyRiemannLinearization_fderiv_apply_of_varying)}`cauchyRiemannLinearization_fderiv_apply_of_varying`),
+as for a curve read in a chart of a Riemann surface. Consequently, at a curve with injective
+derivative, a direction tangent to the curve near the point has tangent-valued linearization there
+({forward (full := TauCeti.cauchyRiemannLinearization_apply_mem_range_of_eventually_mem_range)}`cauchyRiemannLinearization_apply_mem_range_of_eventually_mem_range`),
+so the normal class of the linearization only depends on the normal class of the direction. For
+square-minus-one structures, the defect equals twice the usual anti-complex-linear part composed
+with the source structure.
 
-At a point where the defect vanishes, the linearization `D ξ` is anti-linear in the source
-direction when `j² = -1` and `J² = -1` near the image point: `D ξ (j v) = -J (D ξ v)`
-(`cauchyRiemannLinearization_comp_eq_neg_comp`). It is complex linear in `ξ` only up to a term
-of order zero: on the lift `y ↦ J (u y) (ξ y)` it equals `J (D ξ v)` plus the coordinate
-expression of the Nijenhuis tensor of `J` on `du v` and `ξ x`
-(`cauchyRiemannLinearization_clm_apply`).
-The geometric linearization follows McDuff–Salamon, *J-holomorphic Curves and Symplectic
-Topology*, Section 3.1. The exchange of map and parameter derivatives uses
-`TauCeti.hasFDerivAt_spatialFDeriv`, based on Mathlib's `ContDiffAt.isSymmSndFDerivAt`.
+At a point where the defect vanishes, the linearization $`D \xi` is anti-linear in the source
+direction when $`j^2 = -1` and $`J^2 = -1` near the image point: $`D \xi (j v) = -J (D \xi (v))`
+({forward (full := TauCeti.cauchyRiemannLinearization_comp_eq_neg_comp)}`cauchyRiemannLinearization_comp_eq_neg_comp`).
+It is complex linear in $`\xi` only up to a term of order zero: on the lift
+$`y \mapsto J(u(y))(\xi(y))` it equals $`J(D \xi (v))` plus the coordinate expression of the
+Nijenhuis tensor of $`J` on $`\operatorname{du}(v)` and $`\xi x`
+({forward (full := TauCeti.cauchyRiemannLinearization_clm_apply)}`cauchyRiemannLinearization_clm_apply`).
+The geometric linearization follows McDuff–Salamon, *J-holomorphic Curves and Symplectic Topology*,
+Section 3.1. The exchange of map and parameter derivatives uses
+{name}`TauCeti.hasFDerivAt_spatialFDeriv`, based on Mathlib's {name}`ContDiffAt.isSymmSndFDerivAt`.
 -/
 
 public section
@@ -113,7 +116,7 @@ theorem cauchyRiemannOperator_eq_zero_on_iff [FiniteDimensional ℝ U] [FiniteDi
   exact forall₂_congr fun x hx ↦
     cauchyRiemannOperator_eq_zero_iff j J u x ((hu x hx).differentiableAt (hs.mem_nhds hx))
 
-/-- The derivative of the Cauchy–Riemann defect in a map direction `ξ`, with the
+/-- The derivative of the Cauchy–Riemann defect in a map direction {lean}`ξ`, with the
 target endomorphism field fixed. -/
 noncomputable def cauchyRiemannLinearization (j : U →L[ℝ] U) (J : V → V →L[ℝ] V)
     (u ξ : U → V) (x : U) : U →L[ℝ] V :=
@@ -168,7 +171,8 @@ theorem cauchyRiemannLinearization_smul (j : U →L[ℝ] U) (J : V → V →L[�
   simp only [cauchyRiemannLinearization_apply, fderiv_const_smul_field c,
     _root_.smul_apply, Pi.smul_apply, map_smul, smul_sub]
 
-/-- The local-coordinate linearization at `x` only depends on the germ of the direction at `x`. -/
+/-- The local-coordinate linearization at {lean}`x` only depends on the germ of the direction at
+{lean}`x`. -/
 theorem _root_.Filter.EventuallyEq.cauchyRiemannLinearization_eq {j : U →L[ℝ] U}
     {J : V → V →L[ℝ] V} {u ξ η : U → V} {x : U} (h : ξ =ᶠ[𝓝 x] η) :
     cauchyRiemannLinearization j J u ξ x = cauchyRiemannLinearization j J u η x := by
@@ -228,8 +232,8 @@ theorem _root_.Filter.EventuallyEq.normalizedCauchyRiemannLinearization_eq
   rw [normalizedCauchyRiemannLinearization_def, normalizedCauchyRiemannLinearization_def,
     h.cauchyRiemannLinearization_eq]
 
-/-- The normalized linearization is `C^n` at a point where the map, the direction, and the
-structure near the image of the point are `C^(n+1)`. -/
+/-- The normalized linearization is $`C^n` at a point where the map, the direction, and the
+structure near the image of the point are $`C^{n+1}`. -/
 theorem _root_.ContDiffAt.contDiffAt_normalizedCauchyRiemannLinearization {n : WithTop ℕ∞}
     {j : U →L[ℝ] U} {J : V → V →L[ℝ] V} {u ξ : U → V} {x : U}
     (hu : ContDiffAt ℝ (n + 1) u x) (hξ : ContDiffAt ℝ (n + 1) ξ x)
@@ -248,8 +252,8 @@ theorem _root_.ContDiffAt.contDiffAt_normalizedCauchyRiemannLinearization {n : W
   simp only [normalizedCauchyRiemannLinearization_apply, cauchyRiemannLinearization_apply,
     smul_apply, sub_apply, ContinuousLinearMap.comp_apply, Function.comp_apply]
 
-/-- The coefficients of the coordinate linearization are `C^n` when the map, direction and
-target almost complex structure are `C^(n+1)` on their open domains. -/
+/-- The coefficients of the coordinate linearization are $`C^n` when the map, direction and
+target almost complex structure are $`C^{n+1}` on their open domains. -/
 theorem contDiffOn_normalizedCauchyRiemannLinearization {n : WithTop ℕ∞}
     (j : U →L[ℝ] U) {J : V → V →L[ℝ] V} {u ξ : U → V} {s : Set U} {t : Set V}
     (hs : IsOpen s) (ht : IsOpen t) (hu : Set.MapsTo u s t)
@@ -269,7 +273,7 @@ theorem _root_.ContDiffAt.continuousAt_normalizedCauchyRiemannLinearization
   (ContDiffAt.contDiffAt_normalizedCauchyRiemannLinearization (n := 0) (j := j)
     (by simpa using hu) (by simpa using hξ) (by simpa using hJ)).continuousAt
 
-/-- The nonlinear defect is differentiable along jointly `C²` map families and differentiable
+/-- The nonlinear defect is differentiable along jointly $`C^2` map families and differentiable
 endomorphism families. This is a derivative in the parameter normed space. -/
 theorem differentiableAt_cauchyRiemannOperator
     (j : U →L[ℝ] U) (J : P → V → V →L[ℝ] V) (u : P → U → V)
@@ -287,8 +291,8 @@ theorem differentiableAt_cauchyRiemannOperator
     (hdu.clm_comp (differentiableAt_const j)).sub (hJP.differentiableAt.clm_comp hdu)
 
 /-- Universal variation of the nonlinear Cauchy–Riemann operator. The direction field is
-the actual parameter derivative of `u`; equality of mixed derivatives follows from joint
-`C²` regularity rather than being an additional assumption. -/
+the actual parameter derivative of {lean}`u`; equality of mixed derivatives follows from joint
+$`C^2` regularity rather than being an additional assumption. -/
 theorem fderiv_cauchyRiemannOperator_apply
     (j : U →L[ℝ] U) (J : P → V → V →L[ℝ] V) (u : P → U → V)
     (p : P) (x : U) (hu : ContDiffAt ℝ 2 (Function.uncurry u) (p, x))
@@ -366,10 +370,10 @@ theorem fderiv_normalizedCauchyRiemannOperator_apply
   rw [h_eval, fderiv_cauchyRiemannOperator_apply j (fun _ : P ↦ J) u p x hu hJ_p]
   simp
 
-/-- **Variations through solutions lie in the kernel of the linearization.** If the maps `u q` of
-a jointly `C²` family solve the Cauchy–Riemann equation at `x` for every `q` near `p`, then the
-linearization at `u p` vanishes at `x` in the direction of the parameter derivative
-`y ↦ ∂_q u q y (h)` of the family, for every `h`. -/
+/-- *Variations through solutions lie in the kernel of the linearization.* If the maps $`u(q)` of a
+jointly $`C^2` family solve the Cauchy–Riemann equation at {lean}`x` for every $`q` near {lean}`p`,
+then the linearization at {lean}`u p` vanishes at {lean}`x` in the direction of the parameter
+derivative $`y \mapsto \partial_q u(q, y)(h)` of the family, for every {lean}`h`. -/
 theorem cauchyRiemannLinearization_eq_zero_of_eventually_cauchyRiemannOperator_eq_zero
     (j : U →L[ℝ] U) (J : V → V →L[ℝ] V) (u : P → U → V) (p : P) (x : U)
     (hu : ContDiffAt ℝ 2 (Function.uncurry u) (p, x)) (hJ : DifferentiableAt ℝ J (u p x))
@@ -383,8 +387,8 @@ theorem cauchyRiemannLinearization_eq_zero_of_eventually_cauchyRiemannOperator_e
   rw [hzero.fderiv_eq] at h0
   simpa using h0.symm
 
-/-- Differentiating the holomorphicity identity in a source direction, for a source structure `j`
-that varies with the point. -/
+/-- Differentiating the holomorphicity identity in a source direction, for a source structure
+{lean}`j` that varies with the point. -/
 private theorem fderiv_cauchyRiemannOperator_eq_zero
     (j : U → U →L[ℝ] U) (J : V → V →L[ℝ] V) (u : U → V) (x a v : U)
     (hu : ContDiffAt ℝ 2 u x) (hj : DifferentiableAt ℝ j x) (hJ : DifferentiableAt ℝ J (u x))
@@ -410,10 +414,10 @@ private theorem fderiv_cauchyRiemannOperator_eq_zero
   rw [sub_sub, sub_eq_zero, ← he]
   abel
 
-/-- The ambient linearization on an infinitesimal reparametrization, for a source structure `j`
-that varies with the point and is frozen at its value `j x` in the linearization: it is tangent,
-`D_u(du · a) = du · (da ∘ j x - j x ∘ da - (dj a))`. The target structure may vary arbitrarily off
-the curve. -/
+/-- The ambient linearization on an infinitesimal reparametrization, for a source structure
+{lean}`j` that varies with the point and is frozen at its value {lean}`j x` in the linearization: it
+is tangent, $`D_u(du \cdot a) = du \cdot (da \circ j x - j x \circ da - (dj a))`. The target
+structure may vary arbitrarily off the curve. -/
 theorem cauchyRiemannLinearization_fderiv_apply_of_varying
     (j : U → U →L[ℝ] U) (J : V → V →L[ℝ] V) (u : U → V) (a : U → U) (x v : U)
     (hu : ContDiffAt ℝ 2 u x) (ha : DifferentiableAt ℝ a x) (hj : DifferentiableAt ℝ j x)
@@ -435,7 +439,8 @@ theorem cauchyRiemannLinearization_fderiv_apply_of_varying
   abel
 
 /-- The ambient linearization on an infinitesimal reparametrization is tangent:
-`D_u(du · a) = du · (da ∘ j - j ∘ da)`. The target structure may vary arbitrarily off the curve. -/
+$`D_u(du \cdot a) = du \cdot (da \circ j - j \circ da)`. The target structure may vary arbitrarily
+off the curve. -/
 theorem cauchyRiemannLinearization_fderiv_apply
     (j : U →L[ℝ] U) (J : V → V →L[ℝ] V) (u : U → V) (a : U → U) (x v : U)
     (hu : ContDiffAt ℝ 2 u x) (ha : DifferentiableAt ℝ a x)
@@ -447,12 +452,13 @@ theorem cauchyRiemannLinearization_fderiv_apply
     cauchyRiemannLinearization_fderiv_apply_of_varying (fun _ ↦ j) J u a x v hu ha
       (differentiableAt_const j) hJ hhol
 
-/-- **Tangent directions have tangent linearization.** Let `u` be `C²` at `x` with injective
-derivative there, pseudoholomorphic near `x` for a source structure `j` that varies
-differentiably, and let `ξ` be a direction differentiable at `x` that is tangent to `u` near `x`,
-`ξ y ∈ range (du y)`. Then the linearization at `x`, with `j` frozen at `j x`, takes values in the
-tangent space `range (du x)`. So the normal class of the linearization only depends on the normal
-class of the direction near `x`. -/
+/-- *Tangent directions have tangent linearization.* Let {lean}`u` be $`C^2` at {lean}`x` with
+injective derivative there, pseudoholomorphic near {lean}`x` for a source structure {lean}`j` that
+varies differentiably, and let {lean}`ξ` be a direction differentiable at {lean}`x` that is tangent
+to {lean}`u` near {lean}`x`, $`\xi(y) \in \operatorname{range}(\operatorname{du}(y))`. Then the
+linearization at {lean}`x`, with {lean}`j` frozen at {lean}`j x`, takes values in the tangent space
+$`\operatorname{range}(\operatorname{du}(x))`. So the normal class of the linearization only depends
+on the normal class of the direction near {lean}`x`. -/
 theorem cauchyRiemannLinearization_apply_mem_range_of_eventually_mem_range
     [FiniteDimensional ℝ U] [FiniteDimensional ℝ V]
     (j : U → U →L[ℝ] U) (J : V → V →L[ℝ] V) {u ξ : U → V} {x : U} (v : U)
@@ -494,7 +500,7 @@ theorem cauchyRiemannLinearization_apply_mem_range_of_eventually_mem_range
   exact LinearMap.mem_range_self _ _
 
 /-- Leibniz rule for the ambient linearization. Its symbol is
-`ξ ↦ df(jv) ξ - df(v) J ξ`, with no integrability assumption on `J`. -/
+$`\xi \mapsto df(jv) \xi - df(v) J \xi`, with no integrability assumption on {lean}`J`. -/
 theorem cauchyRiemannLinearization_fun_smul
     (j : U →L[ℝ] U) (J : V → V →L[ℝ] V) (u ξ : U → V) (f : U → ℝ) (x v : U)
     (hf : DifferentiableAt ℝ f x) (hξ : DifferentiableAt ℝ ξ x) :
@@ -523,10 +529,10 @@ theorem cauchyRiemannLinearization_fun_smul_eq_smul_add_cauchyRiemannSymbol
     cauchyRiemannSymbol_apply, hjv, hJξ, add_sub_assoc] using
     cauchyRiemannLinearization_fun_smul j J u ξ f x v hf hξ
 
-/-- **Anti-linearity of the linearization.** At a point where the Cauchy–Riemann defect vanishes,
-for `j² = -1` and `J² = -1` near `u x`, the linearization satisfies `D ξ (j v) = -J (D ξ v)`.
-Its zeroth-order term cancels because each derivative of `J` anticommutes with `J`
-(`TauCeti.fderiv_apply_apply_eq_neg_of_eventually_sq`). -/
+/-- *Anti-linearity of the linearization.* At a point where the Cauchy–Riemann defect vanishes, for
+$`j^2 = -1` and $`J^2 = -1` near {lean}`u x`, the linearization satisfies
+$`D \xi (j v) = -J (D \xi (v))`. Its zeroth-order term cancels because each derivative of {lean}`J`
+anticommutes with {lean}`J` ({name}`TauCeti.fderiv_apply_apply_eq_neg_of_eventually_sq`). -/
 theorem cauchyRiemannLinearization_comp_eq_neg_comp
     {j : U →L[ℝ] U} {J : V → V →L[ℝ] V} {u : U → V} {x : U} (ξ : U → V)
     (hj : ∀ v, j (j v) = -v) (hJsq : ∀ᶠ y in 𝓝 (u x), ∀ w, J y (J y w) = -w)
@@ -539,12 +545,13 @@ theorem cauchyRiemannLinearization_comp_eq_neg_comp
     fderiv_apply_apply_eq_neg_of_eventually_sq hJsq, hJsq.self_of_nhds]
   abel
 
-/-- **The linearization on `J ξ`.** At a point where the Cauchy–Riemann defect vanishes, the
-linearization on the lift `y ↦ J (u y) (ξ y)` is `J (D ξ v)` plus a term of order zero in `ξ`:
-with `w = du v` and `J'` the derivative of `J` at `u x`,
-`D (J ξ) v = J (D ξ v) + J' (J w) ξ - J' (J ξ) w + J (J' ξ w) - J (J' w ξ)`.
-The correction is the coordinate expression of the Nijenhuis tensor `N_J (w, ξ x)`
-(`TauCeti.SmoothAlmostComplexStructure.nijenhuis_eq_fderiv`); no `J² = -1` is needed. -/
+/-- *The linearization on $`J \xi`.* At a point where the Cauchy–Riemann defect vanishes, the
+linearization on the lift $`y \mapsto J(u(y))(\xi(y))` is $`J(D \xi (v))` plus a term of order zero
+in {lean}`ξ`: with $`w = \operatorname{du}(v)` and $`J'` the derivative of {lean}`J` at {lean}`u x`,
+$`D(J \xi)(v) = J(D \xi (v)) + J'(J w)(\xi) - J'(J \xi)(w) + J(J'(\xi)(w)) - J(J'(w)(\xi))`. The
+correction is the coordinate expression of the Nijenhuis tensor $`N_J(w, \xi(x))`
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Nijenhuis")}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_eq_fderiv`);
+no $`J^2 = -1` is needed. -/
 theorem cauchyRiemannLinearization_clm_apply
     {j : U →L[ℝ] U} {J : V → V →L[ℝ] V} {u : U → V} {x : U} {ξ : U → V}
     (hu : DifferentiableAt ℝ u x) (hξ : DifferentiableAt ℝ ξ x)

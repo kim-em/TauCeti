@@ -12,80 +12,85 @@ import TauCeti.Analysis.InnerProductSpace.Comass
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Analysis.Normed.Operator.ContinuousLinearEquiv
 import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Taming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cone defects for the normal dilations and the normal linearization
 
-Let `C` be a pseudoholomorphic curve in an almost complex four-manifold, read in coordinates
-`(z, W) ∈ E × N` in which `C` is the zero section, and let `J` be the almost complex structure in
-these coordinates. In Taubes's analysis of Seiberg–Witten solutions concentrating along `C`, the
-currents are dilated in the normal direction by a small factor `a`, and the dilated currents are
-approximately positive for the normal dilation `δ_a^* J` (`TauCeti.normalDilation`). Their weak
-limits are positive for the normal linearization `J_N` of `J` along `C`
-(`TauCeti.normalLinearization`), and their mass is controlled by their pairing with a form taming
-`J_N`. Neither `δ_a^* J` nor `J_N` is in general orthogonal for the fixed metric of the chart.
+Let $`C` be a pseudoholomorphic curve in an almost complex four-manifold, read in coordinates
+$`(z, W) \in E \times N` in which $`C` is the zero section, and let $`J` be the almost complex
+structure in these coordinates. In Taubes's analysis of Seiberg–Witten solutions concentrating along
+$`C`, the currents are dilated in the normal direction by a small factor $`a`, and the dilated
+currents are approximately positive for the normal dilation $`\delta_a^* J`
+({name}`TauCeti.normalDilation`). Their weak limits are positive for the normal linearization $`J_N`
+of $`J` along $`C` ({name}`TauCeti.normalLinearization`), and their mass is controlled by their
+pairing with a form taming $`J_N`. Neither $`\delta_a^* J` nor $`J_N` is in general orthogonal for
+the fixed metric of the chart.
 
 This file compares the cone defects for the two structures. The tangent spaces of the chart are
-identified with a finite-dimensional real inner product space `V` by a continuous linear
-equivalence `e : V ≃L[ℝ] E × N`, the cone of positive `(1,1)` two-vectors of a structure on `V` is
-its cone of complex lines (`TauCeti.AlmostComplexStructure.complexLineCone`), and a field of
-two-vectors `ξ` over a measure space `X` sits over the points `φ x` of a compact set `K`. If
-`δ_a^* J (φ x)` and `J_N (φ x)` are almost complex structures `J_a x` and `J_N x` on `V` through
-`e`, then:
+identified with a finite-dimensional real inner product space $`V` by a continuous linear
+equivalence $`e` from $`V` onto $`E \times N`, the cone of positive $`(1,1)` two-vectors of a
+structure on $`V` is its cone of complex lines
+({name}`TauCeti.AlmostComplexStructure.complexLineCone`), and a field of two-vectors $`\xi` over a
+measure space $`X` sits over the points $`\varphi x` of a compact set $`K`. If
+$`\delta_a^* J(\varphi x)` and $`J_N(\varphi x)` are almost complex structures $`J_a x` and $`J_N x`
+on $`V` through $`e`, then:
 
-* **rate**: when `J` is `C²` near the relevant points of the zero section and the zero section is
-  `J`-holomorphic, `‖J_a x - J_N x‖ ≤ C |a|` for all small `a ≠ 0`, uniformly in `x`
-  (`TauCeti.exists_forall_norm_sub_le_mul_abs_of_normalDilation`), by the rate of
-  `TauCeti.exists_forall_norm_normalDilation_sub_normalLinearization_le_of_isOpen`;
-* **cone defects**: if a field of two-vectors `Ω x` tames `J_N x` with constant `c₀ > 0` and
-  `‖Ω x‖ ≤ B`, then for every field `ξ`
+* *rate*: when $`J` is $`C^2` near the relevant points of the zero section and the zero section is
+  $`J`-holomorphic, $`\|J_a x - J_N x\| \le C |a|` for all small $`a \ne 0`, uniformly in $`x`
+  ({forward}`TauCeti.exists_forall_norm_sub_le_mul_abs_of_normalDilation`), by the rate of
+  {name}`TauCeti.exists_forall_norm_normalDilation_sub_normalLinearization_le_of_isOpen`;
+* *cone defects*: if a field of two-vectors $`\Omega x` tames $`J_N x` with constant $`c_0 > 0` and
+  $`\|\Omega x\| \le B`, then for every field $`\xi`
 
-  `∫ dist(ξ, cone(J_N)) ≤ (1 + C |a|) ∫ dist(ξ, cone(J_a)) + C |a| ∫ ‖ξ‖`
+  $`\int \operatorname{dist}(\xi, \operatorname{cone}(J_N)) \le (1 + C |a|) \int \operatorname{dist}(\xi, \operatorname{cone}(J_a)) + C |a| \int \|\xi\|`
 
-  for all small `a ≠ 0` (`TauCeti.exists_eventually_integral_infDist_complexLineCone_le`);
-* **mass**: for all small `a ≠ 0` and every field `ξ`,
+  for all small $`a \ne 0`
+  ({forward}`TauCeti.exists_eventually_integral_infDist_complexLineCone_le`);
+* *mass*: for all small $`a \ne 0` and every field $`\xi`,
 
-  `(c₀ / 2) ∫ ‖ξ‖ ≤ K₀ ∫ ⟪Ω, ξ⟫ + C ∫ dist(ξ, cone(J_a))`
+  $`(c_0 / 2) \int \|\xi\| \le K_0 \int \langle \Omega, \xi \rangle + C \int \operatorname{dist}(\xi, \operatorname{cone}(J_a))`
 
-  with constants `K₀ ≥ 0` and `C` independent of `a` and `ξ`
-  (`TauCeti.`
-  `exists_eventually_div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`).
+  with constants $`K_0 \ge 0` and $`C` independent of $`a` and $`\xi` (the theorem
+  {forward (full := TauCeti.exists_eventually_div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist)}`exists_eventually_div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`).
 
-The constants are uniform in `a` and in `ξ`, so these apply to a family of dilated currents `ξ_a`
-depending on `a`: the cone defect for `J_N` of the dilated currents is `1 + O(a)` times their cone
-defect for `δ_a^* J` plus `O(a)` times their mass, and their mass is bounded by their pairing with
-the taming form plus their cone defect for `δ_a^* J`. The last two estimates use only the rate:
-they are the case `ε a = C |a|` of the estimates for any family of almost complex structures
-converging to a tamed one,
-`TauCeti.AlmostComplexStructure.`
-`eventually_integral_infDist_complexLineCone_le_add_mul_integral_norm` and
-`TauCeti.AlmostComplexStructure.`
-`eventually_div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`, which
-apply as well to other replacements with a rate tending to zero.
+The constants are uniform in $`a` and in $`\xi`, so these apply to a family of dilated currents
+$`\xi_a` depending on $`a`: the cone defect for $`J_N` of the dilated currents is $`1 + O(a)` times
+their cone defect for $`\delta_a^* J` plus $`O(a)` times their mass, and their mass is bounded by
+their pairing with the taming form plus their cone defect for $`\delta_a^* J`. The last two
+estimates use only the rate: they are the case $`\varepsilon a = C |a|` of the estimates for any
+family of almost complex structures converging to a tamed one, the theorem
+{name (full := TauCeti.AlmostComplexStructure.eventually_integral_infDist_complexLineCone_le_add_mul_integral_norm)}`eventually_integral_infDist_complexLineCone_le_add_mul_integral_norm`
+and the theorem
+{name (full := TauCeti.AlmostComplexStructure.eventually_div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist)}`eventually_div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist`,
+which apply as well to other replacements with a rate tending to zero.
 
-**Taming two-vectors.** The last two estimates take a field of two-vectors `Ω` taming `J_N` as
-input. Taming forms of `J_N` on a disc bundle are constructed as bilinear forms `k π^*ω + σ` on
-`E × N`, with `π` the projection to `E`, by
-`TauCeti.exists_forall_div_two_mul_norm_sq_le_normalLinearization`. Read at `φ x` through `e` and
-alternated, a bilinear form `b` gives the two-vector `Ω x` with
-`⟪Ω x, v ∧ w⟫ = b(e v, e w) - b(e w, e v)`, which tames `J_N x` with the constant of `b` up to the
-factor `(‖e⁻¹‖ + 1)⁻²` (`TauCeti.AlmostComplexStructure.mul_norm_sq_le_inner_alternatizeBilinCLM`).
-So a bounded family of bilinear forms taming `J_N` on `K` gives bounded two-vectors taming the
-structures `J_N x` with one positive constant
-(`TauCeti.exists_pos_forall_mul_norm_sq_le_inner_alternatizeBilinCLM_and_norm_le`), and for the
-forms `k π^*ω + σ` this holds for every large `k`
-(`TauCeti.eventually_exists_pos_forall_mul_norm_sq_le_inner_alternatizeBilinCLM_and_norm_le`).
-These are the hypotheses on `Ω` of the cone-defect and mass estimates above. For a normal line
-`N = ℂ`, the coupling form `K π^* ω + dλ`, read as a field of two-vectors on `V`, is such a taming
-field, and the mass estimate with it in place of the hypothesis is in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.MassBound`. Closedness of the forms, which makes
-the pairing `∫ ⟪Ω, ξ⟫` topological, is not treated here.
+*Taming two-vectors.* The last two estimates take a field of two-vectors $`\Omega` taming $`J_N` as
+input. Taming forms of $`J_N` on a disc bundle are constructed as bilinear forms
+$`k \pi^*\omega + \sigma` on $`E \times N`, with $`\pi` the projection to $`E`, by
+{name}`TauCeti.exists_forall_div_two_mul_norm_sq_le_normalLinearization`. Read at $`\varphi x`
+through $`e` and alternated, a bilinear form $`b` gives the two-vector $`\Omega x` with
+$`\langle \Omega x, v \wedge w \rangle = b(e v, e w) - b(e w, e v)`, which tames $`J_N x` with the
+constant of $`b` up to the factor $`(\|e^{-1}\| + 1)^{-2}`
+({name}`TauCeti.AlmostComplexStructure.mul_norm_sq_le_inner_alternatizeBilinCLM`). So a bounded
+family of bilinear forms taming $`J_N` on $`K` gives bounded two-vectors taming the structures
+$`J_N x` with one positive constant
+({forward}`TauCeti.exists_pos_forall_mul_norm_sq_le_inner_alternatizeBilinCLM_and_norm_le`), and for
+the forms $`k \pi^*\omega + \sigma` this holds for every large $`k`
+({forward}`TauCeti.eventually_exists_pos_forall_mul_norm_sq_le_inner_alternatizeBilinCLM_and_norm_le`).
+These are the hypotheses on $`\Omega` of the cone-defect and mass estimates above. For a normal line
+$`N = \mathbb{C}`, the coupling form $`K \pi^* \omega + d\lambda`, read as a field of two-vectors on
+$`V`, is such a taming field, and the mass estimate with it in place of the hypothesis is in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.MassBound`. Closedness of the
+forms, which makes the pairing $`\int \langle \Omega, \xi \rangle` topological, is not treated here.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *GR = SW: counting curves and connections*,
+* C. H. Taubes, _GR = SW: counting curves and connections_,
   J. Differential Geom. 52 (1999), 453–609.
 -/
 
@@ -104,12 +109,13 @@ variable {E N V X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAdd
 variable {J : E × N → E × N →L[ℝ] E × N} {U K : Set (E × N)} {e : V ≃L[ℝ] E × N}
   {φ : X → E × N} {Jₐ : ℝ → X → AlmostComplexStructure V} {J_N : X → AlmostComplexStructure V}
 
-/-- **The normal dilations converge to the normal linearization at rate `O(a)`, through a linear
-identification.** Let `J` be `C²` on an open set `U` with the zero section `J`-holomorphic where it
-meets `U`, let `K` be a compact set with `(z, 0) ∈ U` for `(z, W) ∈ K`, and let `φ x ∈ K`. If, for
-small `a ≠ 0`, the almost complex structures `Jₐ a x` and `J_N x` of `V` are `δ_a^* J (φ x)` and
-`J_N (φ x)` read through `e : V ≃L[ℝ] E × N`, then there is `C ≥ 0` with
-`‖Jₐ a x v - J_N x v‖ ≤ C |a| ‖v‖` for all small `a ≠ 0`, all `x` and all `v`. -/
+/-- *The normal dilations converge to the normal linearization at rate $`O(a)`, through a linear
+identification.* Let {lean}`J` be $`C^2` on an open set {lean}`U` with the zero section
+{lean}`J`-holomorphic where it meets {lean}`U`, let {lean}`K` be a compact set with $`(z, 0) \in U`
+for $`(z, W) \in K`, and let $`\varphi x \in K`. If, for small $`a \ne 0`, the almost complex
+structures $`J_a a x` and $`J_N x` of {lean}`V` are $`\delta_a^* J(\varphi x)` and $`J_N(\varphi x)`
+read through {lean}`e : V ≃L[ℝ] E × N`, then there is $`C \ge 0` with
+$`\|J_a a x v - J_N x v\| \le C |a| \|v\|` for all small $`a \ne 0`, all $`x` and all $`v`. -/
 theorem exists_forall_norm_sub_le_mul_abs_of_normalDilation (hU : IsOpen U)
     (hJ : ContDiffOn ℝ 2 J U) (hJ₀ : ∀ z, (z, 0) ∈ U → ∀ v, (J (z, 0) (v, 0)).2 = 0)
     (hK : IsCompact K) (hKU : ∀ p ∈ K, (p.1, 0) ∈ U) (hφ : ∀ x, φ x ∈ K)
@@ -135,13 +141,13 @@ section TamingTwoVector
 variable [FiniteDimensional ℝ V]
 
 open AlmostComplexStructure in
-/-- **Taming two-vectors from bilinear taming forms of the normal linearization.** Let `b p` be
-continuous bilinear forms on `E × N` which tame the normal linearization with constant `c > 0`,
-`b p (u, J_N p u) ≥ c ‖u‖²`, and are bounded by `M`, at every `p ∈ K`. Read at `φ x` through `e`
-and alternated, they give the two-vectors `Ω x` with
-`⟪Ω x, v ∧ w⟫ = b (φ x) (e v) (e w) - b (φ x) (e w) (e v)`. If `J_N x` is `J_N (φ x)` read through
-`e`, these tame the structures `J_N x` with one positive constant and are bounded, uniformly in
-`x`. -/
+/-- *Taming two-vectors from bilinear taming forms of the normal linearization.* Let $`b(p)` be
+continuous bilinear forms on $`E \times N` which tame the normal linearization with constant
+$`c > 0`, $`b(p)(u, J_N(p)(u)) \ge c \|u\|^2`, and are bounded by {lean}`M`, at every $`p \in K`.
+Read at $`\varphi x` through {lean}`e` and alternated, they give the two-vectors $`\Omega x` with
+$`\langle \Omega x, v \wedge w \rangle = b(\varphi x)(e v, e w) - b(\varphi x)(e w, e v)`. If
+$`J_N x` is $`J_N(\varphi x)` read through {lean}`e`, these tame the structures $`J_N x` with one
+positive constant and are bounded, uniformly in $`x`. -/
 theorem exists_pos_forall_mul_norm_sq_le_inner_alternatizeBilinCLM_and_norm_le
     (hφ : ∀ x, φ x ∈ K) (hJ_N : ∀ x v, e (J_N x v) = normalLinearization J (φ x) (e v))
     {b : E × N → E × N →L[ℝ] E × N →L[ℝ] ℝ} {c M : ℝ} (hc : 0 < c)
@@ -179,14 +185,16 @@ theorem exists_pos_forall_mul_norm_sq_le_inner_alternatizeBilinCLM_and_norm_le
     gcongr
     exact (ContinuousAlternatingMap.norm_alternatizeBilinCLM_apply_le f).trans (by gcongr)
 
-/-- **Taming two-vectors of the form `k π^*ω + σ` on a disc bundle.** Let `J` be `C¹` on an open
-set `U` containing `(z, 0)` for every `z` in a compact set `S`, and let every `φ x` lie in the disc
-bundle `{(z, W) | z ∈ S, ‖W‖ ≤ R}`. Let forms `ω z` on `E`, bounded by `A`, tame the structure
-`j(z)` of the zero section, and let bilinear forms `σ (z, W)` on `E × N`, bounded by `S'`, tame the
-normal block of `J(z, 0)` over the disc bundle, both with constant `m > 0`. Then, for all large
-`k`, the two-vectors `Ω x` of the alternatizations of `k π^*ω + σ` at `φ x`, read through `e`,
-tame the structures `J_N x` with one positive constant and are bounded, uniformly in `x`. Here
-`π` is the projection `E × N → E` and `J_N x` is `J_N (φ x)` read through `e`. -/
+/-- *Taming two-vectors of the form $`k \pi^*\omega + \sigma` on a disc bundle.* Let {lean}`J` be
+$`C^1` on an open set {lean}`U` containing $`(z, 0)` for every $`z` in a compact set {lean}`S`, and
+let every $`\varphi x` lie in the disc bundle $`\{(z, W) \mid z \in S, \|W\| \le R\}`. Let forms
+$`\omega z` on {lean}`E`, bounded by {lean}`A`, tame the structure $`j(z)` of the zero section, and
+let bilinear forms $`\sigma (z, W)` on $`E \times N`, bounded by {lean}`S'`, tame the normal block
+of $`J(z, 0)` over the disc bundle, both with constant $`m > 0`. Then, for all large $`k`, the
+two-vectors $`\Omega x` of the alternatizations of $`k \pi^*\omega + \sigma` at $`\varphi x`, read
+through {lean}`e`, tame the structures $`J_N x` with one positive constant and are bounded,
+uniformly in $`x`. Here $`\pi` is the projection $`E \times N \to E` and $`J_N x` is
+$`J_N(\varphi x)` read through {lean}`e`. -/
 theorem eventually_exists_pos_forall_mul_norm_sq_le_inner_alternatizeBilinCLM_and_norm_le
     (hU : IsOpen U) (hJ : ContDiffOn ℝ 1 J U) {S : Set E} {R m A S' : ℝ} (hS : IsCompact S)
     (hSU : ∀ z ∈ S, (z, 0) ∈ U) (hφ : ∀ x, (φ x).1 ∈ S ∧ ‖(φ x).2‖ ≤ R)
@@ -244,13 +252,14 @@ end TamingTwoVector
 
 variable [FiniteDimensional ℝ V] [MeasurableSpace X] {μ : Measure X}
 
-/-- **The cone defect for the normal linearization through that for the normal dilations.** Under
-the hypotheses of `TauCeti.exists_forall_norm_sub_le_mul_abs_of_normalDilation`, let two-vectors
-`Ω x` tame `J_N x` with constant `c₀ > 0`, `Ω x (v, J_N x v) ≥ c₀ ‖v‖²`, with `‖Ω x‖ ≤ B` and
-`B ≥ 0`. Then there is a constant `C` such that for all small `a ≠ 0` and every field `ξ` of
-two-vectors,
+/-- *The cone defect for the normal linearization through that for the normal dilations.* Under the
+hypotheses of {name}`TauCeti.exists_forall_norm_sub_le_mul_abs_of_normalDilation`, let two-vectors
+$`\Omega x` tame $`J_N x` with constant $`c_0 > 0`, $`\Omega x (v, J_N x v) \ge c_0 \|v\|^2`, with
+$`\|\Omega x\| \le B` and $`B \ge 0`. Then there is a constant $`C` such that for all small
+$`a \ne 0` and every field $`\xi` of two-vectors,
 
-`∫ dist(ξ, cone(J_N)) ≤ (1 + C |a|) ∫ dist(ξ, cone(Jₐ a)) + C |a| ∫ ‖ξ‖`. -/
+$`\int \operatorname{dist}(\xi, \operatorname{cone}(J_N)) \le (1 + C |a|) \int \operatorname{dist}(\xi, \operatorname{cone}(J_a a)) + C |a| \int \|\xi\|`.
+-/
 theorem exists_eventually_integral_infDist_complexLineCone_le (hU : IsOpen U)
     (hJ : ContDiffOn ℝ 2 J U) (hJ₀ : ∀ z, (z, 0) ∈ U → ∀ v, (J (z, 0) (v, 0)).2 = 0)
     (hK : IsCompact K) (hKU : ∀ p ∈ K, (p.1, 0) ∈ U) (hφ : ∀ x, φ x ∈ K)
@@ -274,16 +283,17 @@ theorem exists_eventually_integral_infDist_complexLineCone_le (hU : IsOpen U)
       (.of_forall fun a ↦ by positivity) hC
 
 open AlmostComplexStructure in
-/-- **Mass control by a taming form of the normal linearization and the cone defect for the normal
-dilations.** Under the hypotheses of `TauCeti.exists_forall_norm_sub_le_mul_abs_of_normalDilation`,
-let two-vectors `Ω x` tame `J_N x` with constant `c₀ > 0`, `Ω x (v, J_N x v) ≥ c₀ ‖v‖²`, with
-`‖Ω x‖ ≤ B` and `B ≥ 0`. Then there are constants `K₀ ≥ 0` and `C` such that for all small `a ≠ 0`
-and every field `ξ` of two-vectors,
+/-- *Mass control by a taming form of the normal linearization and the cone defect for the normal
+dilations.* Under the hypotheses of
+{name}`TauCeti.exists_forall_norm_sub_le_mul_abs_of_normalDilation`, let two-vectors $`\Omega x`
+tame $`J_N x` with constant $`c_0 > 0`, $`\Omega x (v, J_N x v) \ge c_0 \|v\|^2`, with
+$`\|\Omega x\| \le B` and $`B \ge 0`. Then there are constants $`K_0 \ge 0` and $`C` such that for
+all small $`a \ne 0` and every field $`\xi` of two-vectors,
 
-`(c₀ / 2) ∫ ‖ξ‖ ≤ K₀ ∫ ⟪Ω, ξ⟫ + C ∫ dist(ξ, cone(Jₐ a))`.
+$`(c_0 / 2) \int \|\xi\| \le K_0 \int \langle \Omega, \xi \rangle + C \int \operatorname{dist}(\xi, \operatorname{cone}(J_a a))`.
 
-The constant `K₀` bounds the operator norms of the structures `J_N x`, since the normal
-linearization is continuous, hence bounded, on the compact set `K`. -/
+The constant $`K_0` bounds the operator norms of the structures $`J_N x`, since the normal
+linearization is continuous, hence bounded, on the compact set {lean}`K`. -/
 theorem exists_eventually_div_two_mul_integral_norm_le_mul_integral_inner_add_mul_integral_infDist
     (hU : IsOpen U) (hJ : ContDiffOn ℝ 2 J U)
     (hJ₀ : ∀ z, (z, 0) ∈ U → ∀ v, (J (z, 0) (v, 0)).2 = 0) (hK : IsCompact K)

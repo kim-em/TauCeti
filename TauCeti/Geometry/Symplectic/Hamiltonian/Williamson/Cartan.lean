@@ -9,51 +9,59 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Regular
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Toral
 import TauCeti.Data.Fin.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Williamson normal forms span Cartan subalgebras
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space and `b` a Darboux basis with
-`m + 2f` planes. For a set `t` of planes among the first `m`, the Williamson blocks
-`TauCeti.SymplecticForm.williamsonBlocks b t` are the elliptic blocks `(xₖ² + yₖ²) / 2` (`k ∈ t`)
-and hyperbolic blocks `xₖ yₖ` (`k ∉ t`) on the first `m` planes, and the focus-focus pairs
-`x y + x' y'`, `x y' - x' y` on the last `2f` planes. Williamson's classification
-(`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks`) says that
-every nondegenerate family of quadratic forms, one whose Hamiltonian endomorphisms generate a
-Cartan subalgebra of `sp(V, ω)`, spans the same space as such blocks. This file proves the
-converse, so that the Williamson normal forms are exactly the Cartan subalgebras of `sp(V, ω)`.
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space and $`b` a Darboux basis
+with $`m + 2f` planes. For a set $`t` of planes among the first $`m`, the Williamson blocks
+{name}`TauCeti.SymplecticForm.williamsonBlocks` of $`b` and $`t` are the elliptic blocks
+$`(x_k^2 + y_k^2) / 2` ($`k \in t`) and hyperbolic blocks $`x_k y_k` ($`k \notin t`) on the first
+$`m` planes, and the focus-focus pairs $`x y + x' y'`, $`x y' - x' y` on the last $`2f` planes.
+Williamson's classification
+({name (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks)}`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks`)
+says that every nondegenerate family of quadratic forms, one whose Hamiltonian endomorphisms
+generate a Cartan subalgebra of $`sp(V, \omega)`, spans the same space as such blocks. This file
+proves the converse, so that the Williamson normal forms are exactly the Cartan subalgebras of
+$`sp(V, \omega)`.
 
-* **The blocks are semisimple.** The Hamiltonian endomorphism `A` of each block satisfies
-  `A³ = ± A`: on its own plane, or pair of planes, `A²` is `-1` for an elliptic block and for the
-  second focus-focus form, and `1` for a hyperbolic block and for the first focus-focus form, and
-  `A` kills the other planes. So `A` is semisimple (`TauCeti.isSemisimple_of_pow_three_eq_smul`).
-* **The blocks span their centralizer.** A quadratic form `R` Poisson-commuting with every block
-  is a linear combination of the blocks. Its polar form `B_R` makes each `A` skew. Since `A` kills
-  the planes outside its own and is invertible on them, `B_R` pairs distinct planes of the
-  elliptic and hyperbolic blocks, and distinct focus-focus pairs, trivially. On an elliptic plane
-  `B_R` is a multiple of `x² + y²`, on a hyperbolic one of `x y`; on the planes `(q, p)`,
-  `(q', p')` of a focus-focus pair the first form forces `B_R(q, q') = B_R(p, p') = 0`, and the
-  second form `B_R(q', p') = B_R(q, p)` and `B_R(q', p) = -B_R(q, p')`.
-* **Nondegeneracy.** Hence the Williamson blocks of a Darboux basis form a nondegenerate family
-  (`IsDarbouxBasis.isNondegenerateQuadraticFamily_williamsonBlocks`), by the criterion
-  `isNondegenerateQuadraticFamily_of_forall_quadraticPoissonBracket_eq_zero` for toral families.
-  With Williamson's theorem, a family is nondegenerate exactly when it spans the Williamson blocks
-  of some Darboux basis
-  (`isNondegenerateQuadraticFamily_iff_exists_isDarbouxBasis_span_eq_span_williamsonBlocks`), and a
-  Lie subalgebra of `sp(V, ω)` is a Cartan subalgebra exactly when it is the image of the span of
-  the Williamson blocks of some Darboux basis
-  (`isCartanSubalgebra_iff_exists_isDarbouxBasis_eq_map_span_williamsonBlocks`).
+* *The blocks are semisimple.* The Hamiltonian endomorphism $`A` of each block satisfies
+  $`A^3 = \pm A`: on its own plane, or pair of planes, $`A^2` is $`-1` for an elliptic block and for
+  the second focus-focus form, and $`1` for a hyperbolic block and for the first focus-focus form,
+  and $`A` kills the other planes. So $`A` is semisimple
+  ({name}`TauCeti.isSemisimple_of_pow_three_eq_smul`).
+* *The blocks span their centralizer.* A quadratic form $`R` Poisson-commuting with every block is a
+  linear combination of the blocks. Its polar form $`B_R` makes each $`A` skew. Since $`A` kills the
+  planes outside its own and is invertible on them, $`B_R` pairs distinct planes of the elliptic and
+  hyperbolic blocks, and distinct focus-focus pairs, trivially. On an elliptic plane $`B_R` is a
+  multiple of $`x^2 + y^2`, on a hyperbolic one of $`x y`; on the planes $`(q, p)`, $`(q', p')` of a
+  focus-focus pair the first form forces $`B_R(q, q') = B_R(p, p') = 0`, and the second form
+  $`B_R(q', p') = B_R(q, p)` and $`B_R(q', p) = -B_R(q, p')`.
+* *Nondegeneracy.* Hence the Williamson blocks of a Darboux basis form a nondegenerate family
+  ({forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_williamsonBlocks)}`IsDarbouxBasis.isNondegenerateQuadraticFamily_williamsonBlocks`),
+  by the criterion
+  {name (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_of_forall_quadraticPoissonBracket_eq_zero)}`isNondegenerateQuadraticFamily_of_forall_quadraticPoissonBracket_eq_zero`
+  for toral families. With Williamson's theorem, a family is nondegenerate exactly when it spans the
+  Williamson blocks of some Darboux basis
+  ({forward (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_iff_exists_isDarbouxBasis_span_eq_span_williamsonBlocks)}`isNondegenerateQuadraticFamily_iff_exists_isDarbouxBasis_span_eq_span_williamsonBlocks`),
+  and a Lie subalgebra of $`sp(V, \omega)` is a Cartan subalgebra exactly when it is the image of
+  the span of the Williamson blocks of some Darboux basis
+  ({forward (full := TauCeti.SymplecticForm.isCartanSubalgebra_iff_exists_isDarbouxBasis_eq_map_span_williamsonBlocks)}`isCartanSubalgebra_iff_exists_isDarbouxBasis_eq_map_span_williamsonBlocks`).
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SymplecticForm`.
+All declarations are in the namespace {name}`TauCeti.SymplecticForm`.
 
-* `IsDarbouxBasis.isNondegenerateQuadraticFamily_williamsonBlocks`: the Williamson blocks of a
-  Darboux basis form a nondegenerate family.
-* `isNondegenerateQuadraticFamily_iff_exists_isDarbouxBasis_span_eq_span_williamsonBlocks`: a
-  family is nondegenerate exactly when it spans the Williamson blocks of some Darboux basis.
-* `isCartanSubalgebra_iff_exists_isDarbouxBasis_eq_map_span_williamsonBlocks`: the Cartan
-  subalgebras of `sp(V, ω)` are exactly the images of the spans of Williamson blocks.
+* {forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_williamsonBlocks)}`IsDarbouxBasis.isNondegenerateQuadraticFamily_williamsonBlocks`:
+  the Williamson blocks of a Darboux basis form a nondegenerate family.
+* {forward (full := TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_iff_exists_isDarbouxBasis_span_eq_span_williamsonBlocks)}`isNondegenerateQuadraticFamily_iff_exists_isDarbouxBasis_span_eq_span_williamsonBlocks`:
+  a family is nondegenerate exactly when it spans the Williamson blocks of some Darboux basis.
+* {forward (full := TauCeti.SymplecticForm.isCartanSubalgebra_iff_exists_isDarbouxBasis_eq_map_span_williamsonBlocks)}`isCartanSubalgebra_iff_exists_isDarbouxBasis_eq_map_span_williamsonBlocks`:
+  the Cartan subalgebras of $`sp(V, \omega)` are exactly the images of the spans of Williamson
+  blocks.
 
 ## References
 
@@ -77,7 +85,8 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] {
 /-! ### The Hamiltonian endomorphisms of single blocks -/
 
 /-- In a Darboux basis, the Hamiltonian endomorphism of the focus-focus Williamson block
-`inr (j, i)` kills every plane outside the `j`-th focus-focus pair. -/
+{lean}`(Sum.inr (j, i) : Fin m ⊕ Fin f × Fin 2)` kills every plane outside the {lean}`j`-th
+focus-focus pair. -/
 private theorem IsDarbouxBasis.hamiltonianEnd_williamsonBlocks_inr_apply_of_ne
     (hb : ω.IsDarbouxBasis b) (j : Fin f) (i : Fin 2) {P : Fin (m + f * 2)}
     (hP : ∀ i', P ≠ Fin.natAdd m (finProdFinEquiv (j, i'))) (a : Fin 2) :
@@ -95,9 +104,9 @@ private theorem IsDarbouxBasis.hamiltonianEnd_williamsonBlocks_inr_apply_of_ne
       simp [hb.hamiltonianEnd_focusFocusBlocksAt_zero_apply he,
         hb.hamiltonianEnd_focusFocusBlocksAt_one_apply he, hj]
 
-/-- In a Darboux basis, the Hamiltonian endomorphism `A` of each Williamson block satisfies
-`A³ = c A` for some `c ≠ 0`: `c = -1` for an elliptic block and for the second form of a
-focus-focus pair, and `c = 1` for a hyperbolic block and for the first form of a focus-focus
+/-- In a Darboux basis, the Hamiltonian endomorphism $`A` of each Williamson block satisfies
+$`A^3 = c A` for some $`c \ne 0`: $`c = -1` for an elliptic block and for the second form of a
+focus-focus pair, and $`c = 1` for a hyperbolic block and for the first form of a focus-focus
 pair. -/
 private theorem IsDarbouxBasis.exists_hamiltonianEnd_williamsonBlocks_pow_three
     (hb : ω.IsDarbouxBasis b) (l : Fin m ⊕ Fin f × Fin 2) :
@@ -127,7 +136,8 @@ private theorem IsDarbouxBasis.exists_hamiltonianEnd_williamsonBlocks_pow_three
 
 /-- In a Darboux basis, the Hamiltonian endomorphism of each Williamson block is semisimple. Once
 the blocks are known to be nondegenerate this is a case of
-`IsNondegenerateQuadraticFamily.isSemisimple_hamiltonianEnd`; here it is a step towards that. -/
+{name}`IsNondegenerateQuadraticFamily.isSemisimple_hamiltonianEnd`; here it is a step towards that.
+-/
 private theorem IsDarbouxBasis.isSemisimple_hamiltonianEnd_williamsonBlocks
     (hb : ω.IsDarbouxBasis b) (l : Fin m ⊕ Fin f × Fin 2) :
     (ω.hamiltonianEnd (williamsonBlocks b t l)).IsSemisimple := by
@@ -140,7 +150,7 @@ section Centralizer
 
 variable {R : QuadraticForm ℝ V}
 
-/-- A form Poisson-commuting with the block on the plane `k < m` pairs that plane trivially with
+/-- A form Poisson-commuting with the block on the plane $`k < m` pairs that plane trivially with
 every other plane: the block's Hamiltonian endomorphism kills the other planes and is invertible on
 its own. -/
 private theorem IsDarbouxBasis.polar_castAdd_of_ne (hb : ω.IsDarbouxBasis b)
@@ -158,7 +168,7 @@ private theorem IsDarbouxBasis.polar_castAdd_of_ne (hb : ω.IsDarbouxBasis b)
     simp_all [hb.hamiltonianEnd_williamsonBlocks_inl_apply_fst,
       hb.hamiltonianEnd_williamsonBlocks_inl_apply_snd]
 
-/-- A form Poisson-commuting with the first form of the `j`-th focus-focus pair pairs the two
+/-- A form Poisson-commuting with the first form of the {lean}`j`-th focus-focus pair pairs the two
 planes of that pair trivially with every other plane. -/
 private theorem IsDarbouxBasis.polar_natAdd_of_ne (hb : ω.IsDarbouxBasis b) {j : Fin f}
     (hR : ω.quadraticPoissonBracket R (williamsonBlocks b t (.inr (j, 0))) = 0)
@@ -171,8 +181,8 @@ private theorem IsDarbouxBasis.polar_natAdd_of_ne (hb : ω.IsDarbouxBasis b) {j 
     hb.hamiltonianEnd_focusFocusBlocksAt_zero_apply he] at h
   fin_cases a <;> simpa using h
 
-/-- On the plane `k < m`, a form Poisson-commuting with the block of that plane has polar form a
-multiple of `x² + y²` if the block is elliptic, and of `x y` if it is hyperbolic. -/
+/-- On the plane $`k < m`, a form Poisson-commuting with the block of that plane has polar form a
+multiple of $`x^2 + y^2` if the block is elliptic, and of $`x y` if it is hyperbolic. -/
 private theorem IsDarbouxBasis.polar_castAdd (hb : ω.IsDarbouxBasis b)
     (hR : ω.quadraticPoissonBracket R (williamsonBlocks b t (.inl k)) = 0) :
     (k ∈ t → QuadraticMap.polar R (b (Fin.castAdd _ k, 0)) (b (Fin.castAdd _ k, 1)) = 0 ∧
@@ -192,9 +202,9 @@ private theorem IsDarbouxBasis.polar_castAdd (hb : ω.IsDarbouxBasis b)
       QuadraticMap.polar_neg_left, QuadraticMap.polar_neg_right, neg_neg] at h₀₀ h₀₁ h₁₁ <;>
     constructor <;> linarith
 
-/-- On the planes `(q, p)` and `(q', p')` of the `j`-th focus-focus pair, the polar form of a form
-Poisson-commuting with that pair vanishes on two `q`'s and on two `p`'s, and satisfies
-`B(q', p) = -B(q, p')` and `B(q', p') = B(q, p)`. -/
+/-- On the planes $`(q, p)` and $`(q', p')` of the {lean}`j`-th focus-focus pair, the polar form of
+a form Poisson-commuting with that pair vanishes on two $`q`'s and on two $`p`'s, and satisfies
+$`B(q', p) = -B(q, p')` and $`B(q', p') = B(q, p)`. -/
 private theorem IsDarbouxBasis.polar_natAdd (hb : ω.IsDarbouxBasis b) {j : Fin f}
     (hR₀ : ω.quadraticPoissonBracket R (williamsonBlocks b t (.inr (j, 0))) = 0)
     (hR₁ : ω.quadraticPoissonBracket R (williamsonBlocks b t (.inr (j, 1))) = 0) :
@@ -231,9 +241,9 @@ private theorem IsDarbouxBasis.polar_natAdd (hb : ω.IsDarbouxBasis b) {j : Fin 
     simpa [williamsonBlocks_inr, hb.hamiltonianEnd_focusFocusBlocksAt_one_apply he] using h
 
 variable (b t R) in
-/-- The coefficients of a form `R` Poisson-commuting with the Williamson blocks: `B_R(q, q)` on an
-elliptic plane, `B_R(q, p)` on a hyperbolic one, and `B_R(q, p)`, `B_R(q, p')` for the two forms of
-the focus-focus pair on the planes `(q, p)`, `(q', p')`. -/
+/-- The coefficients of a form {lean}`R` Poisson-commuting with the Williamson blocks: $`B_R(q, q)`
+on an elliptic plane, $`B_R(q, p)` on a hyperbolic one, and $`B_R(q, p)`, $`B_R(q, p')` for the two
+forms of the focus-focus pair on the planes $`(q, p)`, $`(q', p')`. -/
 private def williamsonCoeff : Fin m ⊕ Fin f × Fin 2 → ℝ :=
   Sum.elim
     (fun k ↦ if k ∈ t then QuadraticMap.polar R (b (Fin.castAdd _ k, 0)) (b (Fin.castAdd _ k, 0))
@@ -241,8 +251,9 @@ private def williamsonCoeff : Fin m ⊕ Fin f × Fin 2 → ℝ :=
     (fun l ↦ QuadraticMap.polar R (b (Fin.natAdd m (finProdFinEquiv (l.1, 0)), 0))
       (b (Fin.natAdd m (finProdFinEquiv (l.1, l.2)), 1)))
 
-/-- On the plane `k < m`, the Hamiltonian endomorphism of a form Poisson-commuting with the block
-of that plane agrees with that of `∑ₗ dₗ Bₗ`, `d` the coefficients `williamsonCoeff`. -/
+/-- On the plane $`k < m`, the Hamiltonian endomorphism of a form Poisson-commuting with the block
+of that plane agrees with that of $`\sum_l d_l B_l`, $`d` the coefficients {name}`williamsonCoeff`.
+-/
 private theorem IsDarbouxBasis.hamiltonianEnd_apply_castAdd (hb : ω.IsDarbouxBasis b)
     (hR : ω.quadraticPoissonBracket R (williamsonBlocks b t (.inl k)) = 0) (a : Fin 2) :
     ω.hamiltonianEnd R (b (Fin.castAdd _ k, a)) =
@@ -263,9 +274,9 @@ private theorem IsDarbouxBasis.hamiltonianEnd_apply_castAdd (hb : ω.IsDarbouxBa
     · rw [hb.polar_castAdd_of_ne hR hP]
       split_ifs <;> simp [hb.apply_fst, hb.apply_snd, hP]
 
-/-- On the planes of the `j`-th focus-focus pair, the Hamiltonian endomorphism of a form
-Poisson-commuting with that pair agrees with that of `∑ₗ dₗ Bₗ`, `d` the coefficients
-`williamsonCoeff`. -/
+/-- On the planes of the {lean}`j`-th focus-focus pair, the Hamiltonian endomorphism of a form
+Poisson-commuting with that pair agrees with that of $`\sum_l d_l B_l`, $`d` the coefficients
+{name}`williamsonCoeff`. -/
 private theorem IsDarbouxBasis.hamiltonianEnd_apply_natAdd (hb : ω.IsDarbouxBasis b) {j : Fin f}
     (hR₀ : ω.quadraticPoissonBracket R (williamsonBlocks b t (.inr (j, 0))) = 0)
     (hR₁ : ω.quadraticPoissonBracket R (williamsonBlocks b t (.inr (j, 1))) = 0) (i a : Fin 2) :
@@ -292,8 +303,8 @@ private theorem IsDarbouxBasis.hamiltonianEnd_apply_natAdd (hb : ω.IsDarbouxBas
 
 /-- In a Darboux basis, a quadratic form Poisson-commuting with every Williamson block is a linear
 combination of the blocks. Once the blocks are known to be nondegenerate this is a case of
-`IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero`; here it is a
-step towards that. -/
+{name}`IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero`; here it
+is a step towards that. -/
 private theorem IsDarbouxBasis.mem_span_williamsonBlocks_of_forall_quadraticPoissonBracket_eq_zero
     (hb : ω.IsDarbouxBasis b) (hR : ∀ l, ω.quadraticPoissonBracket R (williamsonBlocks b t l) = 0) :
     R ∈ Submodule.span ℝ (Set.range (williamsonBlocks b t)) := by
@@ -313,21 +324,22 @@ end Centralizer
 
 /-! ### Williamson normal forms are nondegenerate -/
 
-/-- **Williamson normal forms are nondegenerate.** In a Darboux basis with `m + 2f` planes, for any
-set `t` of elliptic planes among the first `m`, the Williamson blocks form a nondegenerate family:
-their Hamiltonian endomorphisms span a Cartan subalgebra of `sp(V, ω)`. -/
+/-- *Williamson normal forms are nondegenerate.* In a Darboux basis with $`m + 2f` planes, for any
+set {lean}`t` of elliptic planes among the first {lean}`m`, the Williamson blocks form a
+nondegenerate family: their Hamiltonian endomorphisms span a Cartan subalgebra of $`sp(V, \omega)`.
+-/
 theorem IsDarbouxBasis.isNondegenerateQuadraticFamily_williamsonBlocks (hb : ω.IsDarbouxBasis b)
     (t : Finset (Fin m)) : ω.IsNondegenerateQuadraticFamily (williamsonBlocks b t) :=
   isNondegenerateQuadraticFamily_of_forall_quadraticPoissonBracket_eq_zero
     hb.quadraticPoissonBracket_williamsonBlocks hb.isSemisimple_hamiltonianEnd_williamsonBlocks
     fun _ hR ↦ hb.mem_span_williamsonBlocks_of_forall_quadraticPoissonBracket_eq_zero hR
 
-/-- **Williamson's classification of nondegenerate families.** A family of quadratic forms on a
+/-- *Williamson's classification of nondegenerate families.* A family of quadratic forms on a
 finite-dimensional real symplectic vector space is nondegenerate, that is, its Hamiltonian
-endomorphisms generate a Cartan subalgebra of `sp(V, ω)`, exactly when it spans the same space as
-the Williamson blocks of some Darboux basis: elliptic blocks `(xₖ² + yₖ²) / 2`, hyperbolic blocks
-`xₖ yₖ` and focus-focus pairs `x y + x' y'`, `x y' - x' y` on disjoint symplectic coordinate
-planes. -/
+endomorphisms generate a Cartan subalgebra of $`sp(V, \omega)`, exactly when it spans the same space
+as the Williamson blocks of some Darboux basis: elliptic blocks $`(x_k^2 + y_k^2) / 2`, hyperbolic
+blocks $`x_k y_k` and focus-focus pairs $`x y + x' y'`, $`x y' - x' y` on disjoint symplectic
+coordinate planes. -/
 theorem isNondegenerateQuadraticFamily_iff_exists_isDarbouxBasis_span_eq_span_williamsonBlocks
     {ι : Type*} {Q : ι → QuadraticForm ℝ V} :
     ω.IsNondegenerateQuadraticFamily Q ↔
@@ -338,12 +350,13 @@ theorem isNondegenerateQuadraticFamily_iff_exists_isDarbouxBasis_span_eq_span_wi
     fun ⟨_, _, _, u, hb, hspan⟩ ↦ (isNondegenerateQuadraticFamily_iff_of_span_eq hspan).2
       (hb.isNondegenerateQuadraticFamily_williamsonBlocks u)⟩
 
-/-- **Williamson's classification of the Cartan subalgebras of `sp(V, ω)`.** A Lie subalgebra `H`
-of the symplectic Lie algebra of a finite-dimensional real symplectic vector space is a Cartan
-subalgebra exactly when, for some Darboux basis, it consists of the Hamiltonian endomorphisms of
-the linear combinations of the Williamson blocks: after a linear symplectic change of coordinates,
-`H` is spanned by elliptic generators `(xₖ² + yₖ²) / 2`, hyperbolic generators `xₖ yₖ` and
-focus-focus pairs `x y + x' y'`, `x y' - x' y` on disjoint symplectic coordinate planes. -/
+/-- *Williamson's classification of the Cartan subalgebras of $`sp(V, \omega)`.* A Lie subalgebra
+{lean}`H` of the symplectic Lie algebra of a finite-dimensional real symplectic vector space is a
+Cartan subalgebra exactly when, for some Darboux basis, it consists of the Hamiltonian endomorphisms
+of the linear combinations of the Williamson blocks: after a linear symplectic change of
+coordinates, {lean}`H` is spanned by elliptic generators $`(x_k^2 + y_k^2) / 2`, hyperbolic
+generators $`x_k y_k` and focus-focus pairs $`x y + x' y'`, $`x y' - x' y` on disjoint symplectic
+coordinate planes. -/
 theorem isCartanSubalgebra_iff_exists_isDarbouxBasis_eq_map_span_williamsonBlocks
     {H : LieSubalgebra ℝ (skewAdjointLieSubalgebra ω.toBilinForm)} :
     H.IsCartanSubalgebra ↔

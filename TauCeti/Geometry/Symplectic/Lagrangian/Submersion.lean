@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Basic
 public import TauCeti.Geometry.Manifold.Submersion.Descent
 
+set_option doc.verso true
+
 /-!
 # Lagrangian maps under submersive parametrization
 
@@ -22,7 +24,7 @@ manifold may have positive dimensional excess fibres, even when its reduced imag
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278.
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278.
 -/
 
 public section

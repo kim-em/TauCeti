@@ -7,49 +7,57 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson
 import TauCeti.Geometry.Symplectic.Lagrangian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Semidefinite members of a torus of compact elements of `sp(V, ω)`
+# Semidefinite members of a torus of compact elements of $`sp(V, \omega)`
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space with a compatible complex
-structure `J`, and let `A : 𝔥 → sp(V, ω)` be a linear map from a nonzero finite-dimensional real
-space `𝔥` whose values pairwise commute and are `J`-complex linear: the infinitesimal action of a
-torus on `V` by linear symplectomorphisms. In a common Darboux basis
-(`exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_apply_smul_elliptic` in the
-namespace `TauCeti.SymplecticForm`) every `A ξ` rotates the plane `span(qₖ, pₖ)` with angular
-frequency `αₖ(ξ)`, for linear weights `αₖ ∈ 𝔥*`, and its quadratic Hamiltonian is
-`v ↦ ½ ω(A ξ v, v) = ∑ₖ αₖ(ξ) Iₖ`, which is positive semidefinite when every `αₖ(ξ)` is nonnegative
-(`TauCeti.SymplecticForm.apply_apply_nonneg_of_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic`).
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space with a compatible complex
+structure $`J`, and let $`A : \mathfrak{h} \to sp(V, \omega)` be a linear map from a nonzero
+finite-dimensional real space $`\mathfrak{h}` whose values pairwise commute and are $`J`-complex
+linear: the infinitesimal action of a torus on $`V` by linear symplectomorphisms. In a common
+Darboux basis
+({name (full := TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_apply_smul_elliptic)}`exists_isDarbouxBasis_forall_hamiltonianEndEquiv_symm_eq_sum_apply_smul_elliptic`
+in the namespace {name}`TauCeti.SymplecticForm`) every $`A \xi` rotates the plane
+$`\operatorname{span}(q_k, p_k)` with angular frequency $`\alpha_k(\xi)`, for linear weights
+$`\alpha_k \in \mathfrak{h}^*`, and its quadratic Hamiltonian is
+$`v \mapsto \tfrac{1}{2} \omega(A \xi v, v) = \sum_k \alpha_k(\xi) I_k`, which is positive
+semidefinite when every $`\alpha_k(\xi)` is nonnegative
+({name}`TauCeti.SymplecticForm.apply_apply_nonneg_of_hamiltonianEndEquiv_symm_eq_sum_smul_elliptic`).
 
-This file proves that if the action fixes an isotropic subspace `W` pointwise and
-`dim V ≤ 2 (dim W + dim 𝔥)`, then some nonzero `ξ ∈ 𝔥` has a positive semidefinite quadratic
-Hamiltonian, `0 ≤ ω(A ξ v, v)` for every `v`
-(`TauCeti.SymplecticForm.exists_ne_zero_forall_apply_apply_nonneg`). If moreover `A` is
-injective, these semidefinite members span `𝔥`
-(`TauCeti.SymplecticForm.span_setOf_forall_apply_apply_nonneg`).
+This file proves that if the action fixes an isotropic subspace $`W` pointwise and
+$`\dim V \le 2 (\dim W + \dim \mathfrak{h})`, then some nonzero $`\xi \in \mathfrak{h}` has a
+positive semidefinite quadratic Hamiltonian, $`0 \le \omega(A \xi v, v)` for every $`v`
+({forward}`TauCeti.SymplecticForm.exists_ne_zero_forall_apply_apply_nonneg`). If moreover $`A` is
+injective, these semidefinite members span $`\mathfrak{h}`
+({forward}`TauCeti.SymplecticForm.span_setOf_forall_apply_apply_nonneg`).
 
-* **Few nonzero weights.** A vector `w` killed by every `A ξ` has no component in a plane with
-  nonzero weight `αₖ`: if `αₖ(ξ) ≠ 0`, then `qₖ` and `pₖ` are multiples of `A ξ pₖ` and `A ξ qₖ`, so
-  `ω(w, qₖ) = ω(w, pₖ) = 0` by skew-adjointness. Hence `W` together with the vectors `qₖ` of the
-  planes of nonzero weight spans an isotropic subspace in which `W` is a direct summand, and the
-  number of nonzero weights is at most `n - dim W ≤ dim 𝔥`, where `dim V = 2n`.
-* **The nonzero weights form a basis of `𝔥*`.** If `A` is not injective, a nonzero `ξ` with
-  `A ξ = 0` will do. Otherwise, if `αₖ(ξ) = 0` for every `k`, then `A ξ = 0`, so `ξ = 0`.
-  Thus `ξ ↦ (αₖ(ξ))ₖ`, over the nonzero weights, is injective; as there are at most
-  `dim 𝔥` of them it is bijective. The preimages of the standard basis vectors therefore form a
-  basis of `𝔥` whose members have all weights `0` or `1`, so their quadratic Hamiltonians are sums
-  of elliptic blocks `Iₖ` and are positive semidefinite. As `𝔥 ≠ 0`, one of them is nonzero.
+* *Few nonzero weights.* A vector $`w` killed by every $`A \xi` has no component in a plane with
+  nonzero weight $`\alpha_k`: if $`\alpha_k(\xi) \ne 0`, then $`q_k` and $`p_k` are multiples of
+  $`A \xi p_k` and $`A \xi q_k`, so $`\omega(w, q_k) = \omega(w, p_k) = 0` by skew-adjointness.
+  Hence $`W` together with the vectors $`q_k` of the planes of nonzero weight spans an isotropic
+  subspace in which $`W` is a direct summand, and the number of nonzero weights is at most
+  $`n - \dim W \le \dim \mathfrak{h}`, where $`\dim V = 2n`.
+* *The nonzero weights form a basis of $`\mathfrak{h}^*`.* If $`A` is not injective, a nonzero
+  $`\xi` with $`A \xi = 0` will do. Otherwise, if $`\alpha_k(\xi) = 0` for every $`k`, then
+  $`A \xi = 0`, so $`\xi = 0`. Thus $`\xi \mapsto (\alpha_k(\xi))_k`, over the nonzero weights, is
+  injective; as there are at most $`\dim \mathfrak{h}` of them it is bijective. The preimages of the
+  standard basis vectors therefore form a basis of $`\mathfrak{h}` whose members have all weights
+  $`0` or $`1`, so their quadratic Hamiltonians are sums of elliptic blocks $`I_k` and are positive
+  semidefinite. As $`\mathfrak{h} \ne 0`, one of them is nonzero.
 
 This is the linear algebra behind the fact that on a symplectic toric manifold a point with a
 nontrivial isotropy algebra is a local extremum of some component of the moment map: the isotropy
 algebra acts on the tangent space fixing the isotropic orbit tangent space, whose dimension is
-`dim G - dim 𝔤_x = ½ dim M - dim 𝔤_x`.
+$`\dim G - \dim \mathfrak{g}_x = \tfrac{1}{2} \dim M - \dim \mathfrak{g}_x`.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513, Section 2.
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
 -/
 
@@ -68,8 +76,9 @@ variable {𝔥 : Type*} [AddCommGroup 𝔥] [Module ℝ 𝔥] {A : 𝔥 →ₗ[�
   {n : ℕ} {b : Basis (Fin n × Fin 2) ℝ V} {α : Fin n → Module.Dual ℝ 𝔥}
 
 omit [FiniteDimensional ℝ V] in
-/-- A vector killed by every `A ξ` has no component in a plane of nonzero weight: if
-`αₖ(ξ) ≠ 0`, then `qₖ` and `pₖ` are multiples of `A ξ pₖ` and `A ξ qₖ`, and `ω(A ξ u, w) = 0`. -/
+/-- A vector killed by every $`A \xi` has no component in a plane of nonzero weight: if
+$`\alpha_k(\xi) \ne 0`, then $`q_k` and $`p_k` are multiples of $`A \xi p_k` and $`A \xi q_k`, and
+$`\omega(A \xi u, w) = 0`. -/
 private theorem repr_eq_zero_of_forall_apply_eq_zero (hb : ω.IsDarbouxBasis b)
     (hα : ∀ ξ k, A ξ (b (k, 0)) = -α k ξ • b (k, 1) ∧ A ξ (b (k, 1)) = α k ξ • b (k, 0))
     (hskew : ∀ ξ, A ξ ∈ skewAdjointLieSubalgebra ω.toBilinForm) {k : Fin n} (hk : α k ≠ 0)
@@ -84,9 +93,9 @@ private theorem repr_eq_zero_of_forall_apply_eq_zero (hb : ω.IsDarbouxBasis b)
   · simpa [(hα ξ k).1, hb.apply_snd, hξ] using hsk (b (k, 0))
   · simpa [(hα ξ k).2, hb.apply_fst, hξ] using hsk (b (k, 1))
 
-/-- **Few nonzero weights.** If `A` vanishes on an isotropic subspace `W`, then the number of
-planes of nonzero weight is at most `n - dim W`: `W` and the vectors `qₖ` of those planes span an
-isotropic subspace in which `W` is a direct summand. -/
+/-- *Few nonzero weights.* If {lean}`A` vanishes on an isotropic subspace {lean}`W`, then the number
+of planes of nonzero weight is at most $`n - \dim W`: {lean}`W` and the vectors $`q_k` of those
+planes span an isotropic subspace in which {lean}`W` is a direct summand. -/
 private theorem nat_card_add_finrank_le (hb : ω.IsDarbouxBasis b)
     (hα : ∀ ξ k, A ξ (b (k, 0)) = -α k ξ • b (k, 1) ∧ A ξ (b (k, 1)) = α k ξ • b (k, 0))
     (hskew : ∀ ξ, A ξ ∈ skewAdjointLieSubalgebra ω.toBilinForm)
@@ -145,11 +154,12 @@ private theorem nat_card_add_finrank_le (hb : ω.IsDarbouxBasis b)
 
 end Weights
 
-/-- **The semidefinite members of a faithful torus of compact elements of `sp(V, ω)` fixing a
-large isotropic subspace span it.** Let `A : 𝔥 → sp(V, ω)` be an injective linear map from a
-finite-dimensional space, with pairwise commuting values that are complex linear for a complex
-structure `J` compatible with `ω`. If every `A ξ` vanishes on an isotropic subspace `W` with
-`dim V ≤ 2 (dim W + dim 𝔥)`, then the `ξ` with `0 ≤ ω(A ξ v, v)` for every `v` span `𝔥`. -/
+/-- *The semidefinite members of a faithful torus of compact elements of $`sp(V, \omega)` fixing a
+large isotropic subspace span it.* Let $`A : \mathfrak{h} \to sp(V, \omega)` be an injective linear
+map from a finite-dimensional space, with pairwise commuting values that are complex linear for a
+complex structure {lean}`J` compatible with {lean}`ω`. If every $`A \xi` vanishes on an isotropic
+subspace {lean}`W` with $`\dim V \le 2 (\dim W + \dim \mathfrak{h})`, then the $`\xi` with
+$`0 \le \omega(A \xi v, v)` for every $`v` span {lean}`𝔥`. -/
 theorem span_setOf_forall_apply_apply_nonneg (hJ : ω.Compatible J)
     {𝔥 : Type*} [AddCommGroup 𝔥] [Module ℝ 𝔥] [FiniteDimensional ℝ 𝔥]
     {A : 𝔥 →ₗ[ℝ] Module.End ℝ V} (hA : Function.Injective A)
@@ -197,11 +207,12 @@ theorem span_setOf_forall_apply_apply_nonneg (hJ : ω.Compatible J)
     rw [Pi.single_apply]
     split_ifs <;> norm_num
 
-/-- **A torus of compact elements of `sp(V, ω)` fixing a large isotropic subspace has a
-semidefinite member.** Let `A : 𝔥 → sp(V, ω)` be a linear map from a nonzero finite-dimensional
-space, with pairwise commuting values that are complex linear for a complex
-structure `J` compatible with `ω`. If every `A ξ` vanishes on an isotropic subspace `W` with
-`dim V ≤ 2 (dim W + dim 𝔥)`, then there is `ξ ≠ 0` with `0 ≤ ω(A ξ v, v)` for every `v`. -/
+/-- *A torus of compact elements of $`sp(V, \omega)` fixing a large isotropic subspace has a
+semidefinite member.* Let $`A : \mathfrak{h} \to sp(V, \omega)` be a linear map from a nonzero
+finite-dimensional space, with pairwise commuting values that are complex linear for a complex
+structure {lean}`J` compatible with {lean}`ω`. If every $`A \xi` vanishes on an isotropic subspace
+{lean}`W` with $`\dim V \le 2 (\dim W + \dim \mathfrak{h})`, then there is $`\xi \ne 0` with
+$`0 \le \omega(A \xi v, v)` for every $`v`. -/
 theorem exists_ne_zero_forall_apply_apply_nonneg (hJ : ω.Compatible J)
     {𝔥 : Type*} [AddCommGroup 𝔥] [Module ℝ 𝔥] [FiniteDimensional ℝ 𝔥] [Nontrivial 𝔥]
     (A : 𝔥 →ₗ[ℝ] Module.End ℝ V) (hcomm : ∀ ξ η, Commute (A ξ) (A η))

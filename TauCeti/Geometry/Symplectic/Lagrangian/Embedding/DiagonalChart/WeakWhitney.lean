@@ -17,87 +17,95 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.ManifoldFamily
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Opens
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.FiberScaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weinstein chart of the diagonal on maps near the identity
 
-Let `M` be a compact manifold and let `φ : U ≃ V` be a chart from an open neighbourhood `U` of the
-diagonal of `M × M` to an open neighbourhood `V` of the zero section of `T*M`, sending each
-diagonal point `(x, x)` to the zero covector at `x`, such as the Weinstein chart of the diagonal of
-a compact symplectic manifold
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_diagonal`).
+Let $`M` be a compact manifold and let $`\varphi : U \simeq V` be a chart from an open neighbourhood
+$`U` of the diagonal of $`M \times M` to an open neighbourhood $`V` of the zero section of
+$`T\cdot M`, sending each diagonal point $`(x, x)` to the zero covector at $`x`, such as the
+Weinstein chart of the diagonal of a compact symplectic manifold
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_diagonal`).
 
-`TauCeti.Geometry.Symplectic.Lagrangian.Embedding.DiagonalChart` reads the graphs of the maps of a
-*smooth family* `k_p` through the identity as graphs of one-forms. This file does the same for all
-maps `k : M → M` close to the identity in the weak Whitney (`C^∞`) topology on
-`C^∞⟮I, M; I, M⟯`, with no family, and shows that the resulting chart and its inverse are
-continuous.
+{module}`TauCeti.Geometry.Symplectic.Lagrangian.Embedding.DiagonalChart` reads the graphs of the
+maps of a _smooth family_ $`k_p` through the identity as graphs of one-forms. This file does the
+same for all maps $`k : M \to M` close to the identity in the weak Whitney ($`C^{\infty}`) topology
+on $`C^{\infty}\langle I, M; I, M \rangle`, with no family, and shows that the resulting chart and
+its inverse are continuous.
 
-**The chart.** For a map `k` near the identity, the graph `{(x, k x)}` lies in `U`, and
-`x ↦ π(φ(x, k x))` is a diffeomorphism of `M`, with inverse `f`. The covectors
-`θ_k(y) = φ(f y, k (f y))` form the graph of a one-form `θ_k`, whose image under `φ⁻¹` is the graph
-of `k`:
+*The chart.* For a map $`k` near the identity, the graph $`\{(x, k(x))\}` lies in $`U`, and
+$`x \mapsto \pi(\varphi(x, k x))` is a diffeomorphism of $`M`, with inverse $`f`. The covectors
+$`\theta_k(y) = \varphi(f(y), k(f(y)))` form the graph of a one-form $`\theta_k`, whose image under
+$`\varphi^{-1}` is the graph of $`k`:
 
-`φ⁻¹(θ_k(y)) = (f y, k (f y))`
+$`\varphi^{-1}(\theta_k(y)) = (f(y), k(f(y)))`
 
-(`Diffeomorph.diagonalChart`, `Diffeomorph.eventually_exists_symm_diagonalChart_eq_graph`). The
-chart `k ↦ θ_k`, with values in the `C^∞` maps `M → T*M`, sends the identity to the zero section
-(`Diffeomorph.diagonalChart_id`) and is continuous at every map close enough to the identity
-(`Diffeomorph.eventually_continuousAt_diagonalChart`). The one-form is unique
-(`Diffeomorph.eq_of_symm_section_mem_graph`), and when `k` is a diffeomorphism and `φ` pulls
-`ω = -dλ` back to `pr₂^* σ - pr₁^* σ`, it is closed exactly when `k` preserves `σ`
-(`Diffeomorph.mpullback_eq_iff_isClosed_of_symm_section_eq_graph`).
+({forward}`Diffeomorph.diagonalChart`,
+{forward}`Diffeomorph.eventually_exists_symm_diagonalChart_eq_graph`). The chart
+$`k \mapsto \theta_k`, with values in the $`C^{\infty}` maps $`M \to T\cdot M`, sends the identity
+to the zero section ({forward}`Diffeomorph.diagonalChart_id`) and is continuous at every map close
+enough to the identity ({forward}`Diffeomorph.eventually_continuousAt_diagonalChart`). The one-form
+is unique ({name}`Diffeomorph.eq_of_symm_section_mem_graph`), and when $`k` is a diffeomorphism and
+$`\varphi` pulls $`\omega = -d\lambda` back to
+$`\operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma`, it is closed exactly when $`k`
+preserves $`\sigma` ({name}`Diffeomorph.mpullback_eq_iff_isClosed_of_symm_section_eq_graph`).
 
-**The inverse chart.** For a map `S : M → T*M` near the zero section, `S` has values in `V`, and
-both components `f₁, f₂` of `φ⁻¹ ∘ S` are diffeomorphisms. So the image of `S` under `φ⁻¹` is the
-graph `{(f₁ x, h (f₁ x))}` of the diffeomorphism `h = f₂ ∘ f₁⁻¹`
-(`Diffeomorph.diagonalChartSymm`, `Diffeomorph.eventually_exists_symm_eq_graph_diagonalChartSymm`).
-The inverse chart `S ↦ h`, with values in the diffeomorphisms with their weak Whitney topology,
-sends the zero section to the identity (`Diffeomorph.diagonalChartSymm_zero`) and is continuous at
-every map close enough to the zero section
-(`Diffeomorph.eventually_continuousAt_diagonalChartSymm`). The two charts are inverse to each other
-near the identity and near the zero section, among the maps lying over the identity of `M`
-(`Diffeomorph.eventually_diagonalChartSymm_diagonalChart`,
-`Diffeomorph.eventually_diagonalChart_diagonalChartSymm`).
+*The inverse chart.* For a map $`S : M \to T\cdot M` near the zero section, $`S` has values in $`V`,
+and both components $`f_1, f_2` of $`\varphi^{-1} \circ S` are diffeomorphisms. So the image of $`S`
+under $`\varphi^{-1}` is the graph $`\{(f_1(x), h(f_1(x)))\}` of the diffeomorphism
+$`h = f_2 \circ f_1^{-1}` ({forward}`Diffeomorph.diagonalChartSymm`,
+{forward}`Diffeomorph.eventually_exists_symm_eq_graph_diagonalChartSymm`). The inverse chart
+$`S \mapsto h`, with values in the diffeomorphisms with their weak Whitney topology, sends the zero
+section to the identity ({forward}`Diffeomorph.diagonalChartSymm_zero`) and is continuous at every
+map close enough to the zero section
+({forward}`Diffeomorph.eventually_continuousAt_diagonalChartSymm`). The two charts are inverse to
+each other near the identity and near the zero section, among the maps lying over the identity of
+$`M` ({forward}`Diffeomorph.eventually_diagonalChartSymm_diagonalChart`,
+{forward}`Diffeomorph.eventually_diagonalChart_diagonalChartSymm`).
 
 Both charts are built from continuous operations of the weak Whitney topologies: graphs, pairs and
-composites of maps, composition with `φ` or `φ⁻¹` on maps with values in their open domains
-(`ContMDiffMap.continuousAt_compOpens_manifoldWeakWhitney`), and inversion of diffeomorphisms
-(`Diffeomorph.continuous_symm`). Maps close to a diffeomorphism of the compact manifold `M` are
-diffeomorphisms (`Diffeomorph.isOpen_range_toContMDiffMap`), and the diffeomorphisms carry the
-topology induced from the maps, so a map near a diffeomorphism is read continuously as one
-(`ContMDiffMap.continuousOn_toDiffeomorph`).
+composites of maps, composition with $`\varphi` or $`\varphi^{-1}` on maps with values in their open
+domains ({name}`ContMDiffMap.continuousAt_compOpens_manifoldWeakWhitney`), and inversion of
+diffeomorphisms ({name}`Diffeomorph.continuous_symm`). Maps close to a diffeomorphism of the compact
+manifold $`M` are diffeomorphisms ({name}`Diffeomorph.isOpen_range_toContMDiffMap`), and the
+diffeomorphisms carry the topology induced from the maps, so a map near a diffeomorphism is read
+continuously as one ({name}`ContMDiffMap.continuousOn_toDiffeomorph`).
 
-**Consequences.** For every `C^∞` map `k` close to the identity, the graph of `k` is the image of
-the graph of a one-form lying in any prescribed neighbourhood of the zero section
-(`Diffeomorph.eventually_exists_smoothForm_symm_section_eq_graph_and_mem`). For a compact set `K`
-of scalars and a one-form `α` close to zero, the image of the graph of `s α` under `φ⁻¹` is the
-graph of a diffeomorphism for every `s ∈ K`
-(`Diffeomorph.eventually_forall_smul_exists_symm_section_eq_graph`).
+*Consequences.* For every $`C^{\infty}` map $`k` close to the identity, the graph of $`k` is the
+image of the graph of a one-form lying in any prescribed neighbourhood of the zero section
+({forward}`Diffeomorph.eventually_exists_smoothForm_symm_section_eq_graph_and_mem`). For a compact
+set $`K` of scalars and a one-form $`\alpha` close to zero, the image of the graph of $`s \alpha`
+under $`\varphi^{-1}` is the graph of a diffeomorphism for every $`s \in K`
+({forward}`Diffeomorph.eventually_forall_smul_exists_symm_section_eq_graph`).
 
-`TauCeti.Geometry.Symplectic.Lagrangian.Embedding.DiagonalChart.LocallyContractible` uses the two
-charts to show that the symplectomorphism group of a compact symplectic manifold is strongly
-locally contractible.
+{module -checked}`TauCeti.Geometry.Symplectic.Lagrangian.Embedding.DiagonalChart.LocallyContractible`
+uses the two charts to show that the symplectomorphism group of a compact symplectic manifold is
+strongly locally contractible.
 
 ## Main results
 
-* `Diffeomorph.eventually_continuousAt_diagonalChart`,
-  `Diffeomorph.eventually_continuousAt_diagonalChartSymm`: the chart and its inverse are continuous
-  near the identity and near the zero section.
-* `Diffeomorph.eventually_diagonalChartSymm_diagonalChart`,
-  `Diffeomorph.eventually_diagonalChart_diagonalChartSymm`: they are inverse to each other there.
-* `Diffeomorph.eventually_exists_smoothForm_symm_section_eq_graph_and_mem`: for `k` close to the
-  identity in the weak Whitney topology, the graph of `k` is the image under `φ⁻¹` of the graph of
-  a one-form whose graph lies in any prescribed weak Whitney neighbourhood of the zero section.
-* `Diffeomorph.eventually_forall_smul_exists_symm_section_eq_graph`: for a one-form `α` close to
-  the zero section in the weak Whitney topology and `s` in a compact set, the image of the graph of
-  `s α` under `φ⁻¹` is the graph of a diffeomorphism.
+* {forward}`Diffeomorph.eventually_continuousAt_diagonalChart`,
+  {forward}`Diffeomorph.eventually_continuousAt_diagonalChartSymm`: the chart and its inverse are
+  continuous near the identity and near the zero section.
+* {forward}`Diffeomorph.eventually_diagonalChartSymm_diagonalChart`,
+  {forward}`Diffeomorph.eventually_diagonalChart_diagonalChartSymm`: they are inverse to each other
+  there.
+* {forward}`Diffeomorph.eventually_exists_smoothForm_symm_section_eq_graph_and_mem`: for $`k` close
+  to the identity in the weak Whitney topology, the graph of $`k` is the image under $`\varphi^{-1}`
+  of the graph of a one-form whose graph lies in any prescribed weak Whitney neighbourhood of the
+  zero section.
+* {forward}`Diffeomorph.eventually_forall_smul_exists_symm_section_eq_graph`: for a one-form
+  $`\alpha` close to the zero section in the weak Whitney topology and $`s` in a compact set, the
+  image of the graph of $`s \alpha` under $`\varphi^{-1}` is the graph of a diffeomorphism.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Chapter 10 (the Weinstein chart of the diagonal and the flux homomorphism).
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1 (the weak topology).
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1 (the weak topology).
 -/
 
 public section
@@ -118,7 +126,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 variable (φ : U ≃ₘ⟮I.prod I, I.prod 𝓘(ℝ, E →L[ℝ] ℝ)⟯ V)
 
-/-- The image under `φ` of a point of `U`, as a `C^∞` map into `T*M`. -/
+/-- The image under {lean}`φ` of a point of {lean}`U`, as a $`C^{\infty}` map into $`T\cdot M`. -/
 private def imageMap : C^∞⟮I.prod I, U; I.prod 𝓘(ℝ, E →L[ℝ] ℝ), CotangentBundle I M⟯ :=
   ⟨fun u ↦ φ u, contMDiff_subtypeVal.comp φ.contMDiff⟩
 
@@ -127,7 +135,7 @@ private theorem imageMap_apply (u : U) : imageMap φ u = φ u :=
   (rfl)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- The diagonal `x ↦ (x, x)` has values in `U`. -/
+/-- The diagonal $`x \mapsto (x, x)` has values in {lean}`U`. -/
 private theorem diagonal_mem
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x) (x : M) :
@@ -136,7 +144,7 @@ private theorem diagonal_mem
   exact (hφ₀ x).1
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- `φ` sends the diagonal to the zero section, the graph of the zero one-form. -/
+/-- {lean}`φ` sends the diagonal to the zero section, the graph of the zero one-form. -/
 private theorem compOpens_imageMap_diagonal
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x) :
@@ -150,7 +158,8 @@ private theorem compOpens_imageMap_diagonal
 
 /-! ### Graphs of one-forms near the zero section -/
 
-/-- The image under `φ⁻¹` of a point of `V`, followed by a `C^∞` map `pr : M × M → M`. -/
+/-- The image under $`\varphi^{-1}` of a point of {lean}`V`, followed by a $`C^{\infty}` map
+$`pr : M \times M \to M`. -/
 private def symmImageMap (pr : C^∞⟮I.prod I, M × M; I, M⟯) :
     C^∞⟮I.prod 𝓘(ℝ, E →L[ℝ] ℝ), V; I, M⟯ :=
   pr.comp ⟨fun v ↦ φ.symm v, contMDiff_subtypeVal.comp φ.symm.contMDiff⟩
@@ -164,25 +173,26 @@ private theorem degreeOneEquiv_zero_toContMDiffMap :
       (0 : ContMDiffSection I (E →L[ℝ] ℝ) ∞ fun x : M ↦ TangentSpace I x →L[ℝ] ℝ).toContMDiffMap :=
   congrArg _ (map_zero _)
 
-/-- The projection to `M` of the image under `φ` of the graph `x ↦ (x, k x)` of `k`. -/
+/-- The projection to {lean}`M` of the image under {lean}`φ` of the graph $`x \mapsto (x, k x)` of
+{lean}`k`. -/
 private def projGraph (k : C^∞⟮I, M; I, M⟯) : C^∞⟮I, M; I, M⟯ :=
   ContMDiffMap.totalSpaceProj.comp ((imageMap φ).compOpens
     (SmoothForm.degreeOneEquiv (0 : SmoothForm I M ℝ 1)).toContMDiffMap
     (ContMDiffMap.id.prodMk k))
 
-/-- **The Weinstein chart of the diagonal on maps.** For a map `k : M → M` near the identity, the
-graph `y ↦ θ_y` of the one-form `θ` whose graph `φ⁻¹` carries onto the graph of `k`: its value at
-`y` is `φ(f y, k (f y))`, where `f` is the inverse of the diffeomorphism
-`x ↦ π(φ(x, k x))`. Only its values at maps near the identity are meaningful
-(`Diffeomorph.eventually_exists_symm_diagonalChart_eq_graph`). -/
+/-- *The Weinstein chart of the diagonal on maps.* For a map $`k : M \to M` near the identity, the
+graph $`y \mapsto \theta_y` of the one-form $`\theta` whose graph $`\varphi^{-1}` carries onto the
+graph of {lean}`k`: its value at $`y` is $`\varphi(f(y), k(f(y)))`, where $`f` is the inverse of the
+diffeomorphism $`x \mapsto \pi(\varphi(x, k x))`. Only its values at maps near the identity are
+meaningful ({forward}`Diffeomorph.eventually_exists_symm_diagonalChart_eq_graph`). -/
 def diagonalChart (k : C^∞⟮I, M; I, M⟯) :
     C^∞⟮I, M; I.prod 𝓘(ℝ, E →L[ℝ] ℝ), CotangentBundle I M⟯ :=
   (imageMap φ).compOpens (SmoothForm.degreeOneEquiv (0 : SmoothForm I M ℝ 1)).toContMDiffMap
     (((projGraph φ k).toDiffeomorph).symm.toContMDiffMap.prodMk
       (k.comp ((projGraph φ k).toDiffeomorph).symm.toContMDiffMap))
 
-/-- The maps near which `Diffeomorph.diagonalChart` is defined: their graphs lie in `U`, and the
-projection of the image of the graph under `φ` is a diffeomorphism. -/
+/-- The maps near which {name}`Diffeomorph.diagonalChart` is defined: their graphs lie in {lean}`U`,
+and the projection of the image of the graph under {lean}`φ` is a diffeomorphism. -/
 private def chartDomain : Set C^∞⟮I, M; I, M⟯ :=
   {k | ∀ x, (x, k x) ∈ U} ∩
     projGraph φ ⁻¹' range (toContMDiffMap : (M ≃ₘ⟮I, I⟯ M) → C^∞⟮I, M; I, M⟯)
@@ -208,8 +218,8 @@ private theorem isOpen_chartDomain : IsOpen (chartDomain φ) := by
     ContMDiffMap.id_apply, id_eq]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- On its domain, the chart is the image under `φ` of the points `(f y, k (f y))`, where `f` is
-the inverse of the projection of the image of the graph of `k`. -/
+/-- On its domain, the chart is the image under {lean}`φ` of the points $`(f(y), k(f(y)))`, where
+$`f` is the inverse of the projection of the image of the graph of {lean}`k`. -/
 private theorem diagonalChart_spec {k : C^∞⟮I, M; I, M⟯} (hk : k ∈ chartDomain φ) :
     ∃ (hU : ∀ y, (((projGraph φ k).toDiffeomorph).symm y,
         k (((projGraph φ k).toDiffeomorph).symm y)) ∈ U),
@@ -280,11 +290,12 @@ theorem diagonalChart_id
     ContMDiffMap.ext fun x ↦ by simp only [ContMDiffMap.comp_apply, ContMDiffMap.id_apply]
   rw [hid]
 
-/-- **The Weinstein chart of the diagonal is continuous near the identity.** Let `M` be compact and
-let `φ : U ≃ V` be a chart from an open neighbourhood of the diagonal of `M × M` to an open
-neighbourhood of the zero section of `T*M`, sending `(x, x)` to the zero covector at `x`. Then
-the chart `k ↦ θ_k` (`Diffeomorph.diagonalChart`), read in the weak Whitney topologies of the
-`C^∞` maps `M → M` and `M → T*M`, is continuous at every map close enough to the identity. -/
+/-- *The Weinstein chart of the diagonal is continuous near the identity.* Let {lean}`M` be compact
+and let $`\varphi : U \simeq V` be a chart from an open neighbourhood of the diagonal of
+$`M \times M` to an open neighbourhood of the zero section of $`T\cdot M`, sending $`(x, x)` to the
+zero covector at $`x`. Then the chart $`k \mapsto \theta_k` ({name}`Diffeomorph.diagonalChart`),
+read in the weak Whitney topologies of the $`C^{\infty}` maps $`M \to M` and $`M \to T\cdot M`, is
+continuous at every map close enough to the identity. -/
 theorem eventually_continuousAt_diagonalChart
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x) :
@@ -292,10 +303,11 @@ theorem eventually_continuousAt_diagonalChart
   filter_upwards [(isOpen_chartDomain φ).mem_nhds (φ.id_mem_chartDomain hφ₀)] with k hk
   exact (φ.continuousOn_diagonalChart k hk).continuousAt ((isOpen_chartDomain φ).mem_nhds hk)
 
-/-- **The chart reads maps near the identity as graphs of one-forms.** For every map `k` close
-enough to the identity, the value of `Diffeomorph.diagonalChart` at `k` lies over the identity of
-`M` and in `V`, and there is a diffeomorphism `f` of `M` with `φ⁻¹(θ_k(y)) = (f y, k (f y))`: the
-image under `φ⁻¹` of the graph of `θ_k` is the graph of `k`. -/
+/-- *The chart reads maps near the identity as graphs of one-forms.* For every map $`k` close enough
+to the identity, the value of {name}`Diffeomorph.diagonalChart` at $`k` lies over the identity of
+{lean}`M` and in {lean}`V`, and there is a diffeomorphism $`f` of {lean}`M` with
+$`\varphi^{-1}(\theta_k(y)) = (f(y), k(f(y)))`: the image under $`\varphi^{-1}` of the graph of
+$`\theta_k` is the graph of $`k`. -/
 theorem eventually_exists_symm_diagonalChart_eq_graph
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x) :
@@ -308,7 +320,8 @@ theorem eventually_exists_symm_diagonalChart_eq_graph
   · have hpt : (⟨_, hθ y ▸ (φ _).property⟩ : V) = φ ⟨_, hU y⟩ := Subtype.ext (hθ y)
     rw [hpt, φ.symm_apply_apply]
 
-/-- The image under `φ⁻¹`, followed by `pr : M × M → M`, of a map into `T*M` with values in `V`. -/
+/-- The image under $`\varphi^{-1}`, followed by $`pr : M \times M \to M`, of a map into $`T\cdot M`
+with values in {lean}`V`. -/
 private def symmComp (pr : C^∞⟮I.prod I, M × M; I, M⟯)
     (S : C^∞⟮I, M; I.prod 𝓘(ℝ, E →L[ℝ] ℝ), CotangentBundle I M⟯) : C^∞⟮I, M; I, M⟯ :=
   (symmImageMap φ pr).compOpens ContMDiffMap.id S
@@ -319,18 +332,18 @@ private theorem symmComp_apply (pr : C^∞⟮I.prod I, M × M; I, M⟯)
     symmComp φ pr S x = pr (φ.symm ⟨S x, hS x⟩) :=
   ContMDiffMap.compOpens_apply _ _ hS x
 
-/-- **The inverse of the Weinstein chart of the diagonal.** For a map `S : M → T*M` near the zero
-section, such as the graph of a small one-form, the diffeomorphism `h = f₂ ∘ f₁⁻¹` whose graph is
-the image of `S` under `φ⁻¹`, where `f₁` and `f₂` are the two components of `φ⁻¹ ∘ S`. Only its
-values at maps near the zero section are meaningful
-(`Diffeomorph.eventually_exists_symm_eq_graph_diagonalChartSymm`). -/
+/-- *The inverse of the Weinstein chart of the diagonal.* For a map $`S : M \to T\cdot M` near the
+zero section, such as the graph of a small one-form, the diffeomorphism $`h = f_2 \circ f_1^{-1}`
+whose graph is the image of {lean}`S` under $`\varphi^{-1}`, where $`f_1` and $`f_2` are the two
+components of $`\varphi^{-1} \circ S`. Only its values at maps near the zero section are meaningful
+({forward}`Diffeomorph.eventually_exists_symm_eq_graph_diagonalChartSymm`). -/
 def diagonalChartSymm (S : C^∞⟮I, M; I.prod 𝓘(ℝ, E →L[ℝ] ℝ), CotangentBundle I M⟯) :
     M ≃ₘ⟮I, I⟯ M :=
   ((symmComp φ ContMDiffMap.fst S).toDiffeomorph).symm.trans
     ((symmComp φ ContMDiffMap.snd S).toDiffeomorph)
 
-/-- The maps near which `Diffeomorph.diagonalChartSymm` is defined: they have values in `V`, and
-both components of their images under `φ⁻¹` are diffeomorphisms. -/
+/-- The maps near which {name}`Diffeomorph.diagonalChartSymm` is defined: they have values in
+{lean}`V`, and both components of their images under $`\varphi^{-1}` are diffeomorphisms. -/
 private def chartSymmDomain : Set C^∞⟮I, M; I.prod 𝓘(ℝ, E →L[ℝ] ℝ), CotangentBundle I M⟯ :=
   ({S | ∀ x, S x ∈ V} ∩ symmComp φ ContMDiffMap.fst ⁻¹'
       range (toContMDiffMap : (M ≃ₘ⟮I, I⟯ M) → C^∞⟮I, M; I, M⟯)) ∩
@@ -351,8 +364,8 @@ private theorem isOpen_chartSymmDomain : IsOpen (chartSymmDomain φ) := by
     ((continuousOn_symmComp φ _).isOpen_inter_preimage hV (isOpen_range_toContMDiffMap (by simp)))
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- On its domain, the inverse chart reads the image of `S` under `φ⁻¹` as the graph of a
-diffeomorphism, parametrized by the first component. -/
+/-- On its domain, the inverse chart reads the image of {lean}`S` under $`\varphi^{-1}` as the graph
+of a diffeomorphism, parametrized by the first component. -/
 private theorem diagonalChartSymm_spec
     {S : C^∞⟮I, M; I.prod 𝓘(ℝ, E →L[ℝ] ℝ), CotangentBundle I M⟯} (hS : S ∈ chartSymmDomain φ)
     (x : M) : (φ.symm ⟨S x, hS.1.1 x⟩ : M × M) =
@@ -364,7 +377,8 @@ private theorem diagonalChartSymm_spec
     ContMDiffMap.snd_apply]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- A point of `V` whose image under `φ⁻¹` is `u` is the image of `u` under `φ`. -/
+/-- A point of {lean}`V` whose image under $`\varphi^{-1}` is {lean}`u` is the image of {lean}`u`
+under {lean}`φ`. -/
 private theorem eq_apply_of_symm_eq {v : CotangentBundle I M} (hv : v ∈ V) {u : M × M}
     (hu : u ∈ U) (h : (φ.symm ⟨v, hv⟩ : M × M) = u) : v = φ ⟨u, hu⟩ := by
   have h' : φ.symm ⟨v, hv⟩ = ⟨u, hu⟩ := Subtype.ext h
@@ -382,8 +396,8 @@ private theorem continuousOn_diagonalChartSymm :
       fun _ hS ↦ hS.2.2))
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- The chart carries the zero section to the diagonal, so `φ⁻¹` followed by a map which is the
-identity on the diagonal is the identity on the zero section. -/
+/-- The chart carries the zero section to the diagonal, so $`\varphi^{-1}` followed by a map which
+is the identity on the diagonal is the identity on the zero section. -/
 private theorem symmComp_zero
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)
@@ -427,12 +441,12 @@ theorem diagonalChartSymm_zero
     (φ.symmComp_zero hφ₀ ContMDiffMap.snd fun _ ↦ rfl).2, ContMDiffMap.toDiffeomorph_id, symm_refl,
     refl_trans]
 
-/-- **The inverse of the Weinstein chart of the diagonal is continuous near the zero section.**
-Let `M` be compact and let `φ : U ≃ V` be a chart from an open neighbourhood of the diagonal of
-`M × M` to an open neighbourhood of the zero section of `T*M`, sending `(x, x)` to the zero
-covector at `x`. Then `Diffeomorph.diagonalChartSymm`, from the `C^∞` maps `M → T*M` to the
-diffeomorphisms of `M`, both with their weak Whitney topologies, is continuous at every map close
-enough to the zero section. -/
+/-- *The inverse of the Weinstein chart of the diagonal is continuous near the zero section.* Let
+{lean}`M` be compact and let $`\varphi : U \simeq V` be a chart from an open neighbourhood of the
+diagonal of $`M \times M` to an open neighbourhood of the zero section of $`T\cdot M`, sending
+$`(x, x)` to the zero covector at $`x`. Then {name}`Diffeomorph.diagonalChartSymm`, from the
+$`C^{\infty}` maps $`M \to T\cdot M` to the diffeomorphisms of {lean}`M`, both with their weak
+Whitney topologies, is continuous at every map close enough to the zero section. -/
 theorem eventually_continuousAt_diagonalChartSymm
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x) :
@@ -443,10 +457,11 @@ theorem eventually_continuousAt_diagonalChartSymm
   exact (φ.continuousOn_diagonalChartSymm S hS).continuousAt
     ((isOpen_chartSymmDomain φ).mem_nhds hS)
 
-/-- **The inverse chart reads maps near the zero section as graphs of diffeomorphisms.** For every
-map `S : M → T*M` close enough to the zero section, `S` has values in `V`, and there is a
-diffeomorphism `f` of `M` with `φ⁻¹(S x) = (f x, h (f x))` for
-`h = Diffeomorph.diagonalChartSymm φ S`: the image of `S` under `φ⁻¹` is the graph of `h`. -/
+/-- *The inverse chart reads maps near the zero section as graphs of diffeomorphisms.* For every map
+$`S : M \to T\cdot M` close enough to the zero section, $`S` has values in {lean}`V`, and there is a
+diffeomorphism $`f` of {lean}`M` with $`\varphi^{-1}(S(x)) = (f(x), h(f(x)))` for
+$`h = \operatorname{diagonalChartSymm}(\varphi, S)`: the image of $`S` under $`\varphi^{-1}` is the
+graph of $`h`. -/
 theorem eventually_exists_symm_eq_graph_diagonalChartSymm
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x) :
@@ -457,9 +472,9 @@ theorem eventually_exists_symm_eq_graph_diagonalChartSymm
   filter_upwards [(isOpen_chartSymmDomain φ).mem_nhds (φ.zero_mem_chartSymmDomain hφ₀)] with S hS
   exact ⟨hS.1.1, _, φ.diagonalChartSymm_spec hS⟩
 
-/-- **The inverse chart inverts the chart near the identity.** For every diffeomorphism `k` of `M`
-close enough to the identity, `Diffeomorph.diagonalChartSymm` recovers `k` from the graph
-`Diffeomorph.diagonalChart φ k` of its one-form. -/
+/-- *The inverse chart inverts the chart near the identity.* For every diffeomorphism $`k` of
+{lean}`M` close enough to the identity, {name}`Diffeomorph.diagonalChartSymm` recovers $`k` from the
+graph {name}`Diffeomorph.diagonalChart` applied to {lean}`φ` and $`k` of its one-form. -/
 theorem eventually_diagonalChartSymm_diagonalChart
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x) :
@@ -481,10 +496,10 @@ theorem eventually_diagonalChartSymm_diagonalChart
   rw [← h₁] at h₂
   exact h₂.symm
 
-/-- **The chart inverts the inverse chart near the zero section.** For every map `S : M → T*M`
-lying over the identity of `M` and close enough to the zero section, for instance the graph of a
-small one-form, the chart `Diffeomorph.diagonalChart` recovers `S` from the diffeomorphism
-`Diffeomorph.diagonalChartSymm φ S`. -/
+/-- *The chart inverts the inverse chart near the zero section.* For every map $`S : M \to T\cdot M`
+lying over the identity of {lean}`M` and close enough to the zero section, for instance the graph of
+a small one-form, the chart {name}`Diffeomorph.diagonalChart` recovers $`S` from the diffeomorphism
+{name}`Diffeomorph.diagonalChartSymm` applied to {lean}`φ` and $`S`. -/
 theorem eventually_diagonalChart_diagonalChartSymm
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x) :
@@ -523,10 +538,11 @@ theorem eventually_diagonalChart_diagonalChartSymm
 
 /-! ### Reading maps and one-forms through the chart -/
 
-/-- **The chart is the graph of a one-form near the identity.** For every map `k` close enough to
-the identity, the value of `Diffeomorph.diagonalChart` at `k` is the graph of a one-form `θ` with
-values in `V`, and there is a diffeomorphism `f` of `M` with `φ⁻¹(θ_x) = (f x, k (f x))`: the image
-of the graph of `θ` under `φ⁻¹` is the graph of `k`. -/
+/-- *The chart is the graph of a one-form near the identity.* For every map $`k` close enough to the
+identity, the value of {name}`Diffeomorph.diagonalChart` at $`k` is the graph of a one-form
+$`\theta` with values in {lean}`V`, and there is a diffeomorphism $`f` of {lean}`M` with
+$`\varphi^{-1}(\theta_x) = (f(x), k(f(x)))`: the image of the graph of $`\theta` under
+$`\varphi^{-1}` is the graph of $`k`. -/
 theorem eventually_exists_smoothForm_symm_section_eq_graph_and_eq_diagonalChart
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x) :
@@ -544,15 +560,17 @@ theorem eventually_exists_smoothForm_symm_section_eq_graph_and_eq_diagonalChart
   exact ⟨θ, hθV, f, hgraph, ContMDiffMap.ext fun x ↦ by
     rw [ContMDiffSection.toContMDiffMap_apply, hθ]⟩
 
-/-- **Maps near the identity are read in the Weinstein chart of the diagonal as small one-forms.**
-Let `M` be a compact boundaryless manifold and let `φ : U ≃ V` be a chart from an open
-neighbourhood of the diagonal of `M × M` to an open neighbourhood of the zero section of `T*M`,
-sending `(x, x)` to the zero covector at `x`. Let `N` be a neighbourhood of the zero section, the
-graph of the zero one-form, in the weak Whitney topology on the `C^∞` maps `M → T*M`. Then for
-every `C^∞` map `k : M → M` close enough to the identity in the weak Whitney topology there are a
-one-form `θ`, whose graph lies in `V` and, as a map `M → T*M`, in `N`, and a diffeomorphism `f` of
-`M` such that `φ⁻¹(θ_x) = (f x, k (f x))`: the image of the graph of `θ` is the whole graph of
-`k`. Each `θ` is determined by this property (`Diffeomorph.eq_of_symm_section_mem_graph`). -/
+/-- *Maps near the identity are read in the Weinstein chart of the diagonal as small one-forms.* Let
+{lean}`M` be a compact boundaryless manifold and let $`\varphi : U \simeq V` be a chart from an open
+neighbourhood of the diagonal of $`M \times M` to an open neighbourhood of the zero section of
+$`T\cdot M`, sending $`(x, x)` to the zero covector at $`x`. Let {lean}`N` be a neighbourhood of the
+zero section, the graph of the zero one-form, in the weak Whitney topology on the $`C^{\infty}` maps
+$`M \to T\cdot M`. Then for every $`C^{\infty}` map $`k : M \to M` close enough to the identity in
+the weak Whitney topology there are a one-form $`\theta`, whose graph lies in {lean}`V` and, as a
+map $`M \to T\cdot M`, in {lean}`N`, and a diffeomorphism $`f` of {lean}`M` such that
+$`\varphi^{-1}(\theta_x) = (f(x), k(f(x)))`: the image of the graph of $`\theta` is the whole graph
+of $`k`. Each $`\theta` is determined by this property
+({name}`Diffeomorph.eq_of_symm_section_mem_graph`). -/
 theorem eventually_exists_smoothForm_symm_section_eq_graph_and_mem
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)
@@ -571,14 +589,15 @@ theorem eventually_exists_smoothForm_symm_section_eq_graph_and_mem
     with k ⟨θ, hV, f, hgraph, hθ⟩ hkN
   exact ⟨θ, hV, f, hgraph, hθ ▸ hkN⟩
 
-/-- **Graphs of one-forms near the zero section are graphs of diffeomorphisms.** Let `M` be a
-compact manifold and let `φ : U ≃ V` be a chart from an open neighbourhood of the diagonal of
-`M × M` to an open neighbourhood of the zero section of `T*M`, sending `(x, x)` to the zero
-covector at `x`. Let `K` be a compact set of scalars. For every one-form `α` whose graph
-`x ↦ α_x`, as a `C^∞` map `M → T*M`, is close enough to the zero section in the weak Whitney
-topology, and for every `s ∈ K`, the graph of `s • α` lies in `V`, and there are diffeomorphisms
-`f` and `h` of `M` such that `φ⁻¹(s α_x) = (f x, h (f x))`: the image of the graph of `s • α` is
-the graph of `h`. -/
+/-- *Graphs of one-forms near the zero section are graphs of diffeomorphisms.* Let {lean}`M` be a
+compact manifold and let $`\varphi : U \simeq V` be a chart from an open neighbourhood of the
+diagonal of $`M \times M` to an open neighbourhood of the zero section of $`T\cdot M`, sending
+$`(x, x)` to the zero covector at $`x`. Let {lean}`K` be a compact set of scalars. For every
+one-form $`\alpha` whose graph $`x \mapsto \alpha_x`, as a $`C^{\infty}` map $`M \to T\cdot M`, is
+close enough to the zero section in the weak Whitney topology, and for every $`s \in K`, the graph
+of $`s \cdot \alpha` lies in {lean}`V`, and there are diffeomorphisms $`f` and $`h` of {lean}`M`
+such that $`\varphi^{-1}(s \alpha_x) = (f(x), h(f(x)))`: the image of the graph of $`s \cdot \alpha`
+is the graph of $`h`. -/
 theorem eventually_forall_smul_exists_symm_section_eq_graph
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)

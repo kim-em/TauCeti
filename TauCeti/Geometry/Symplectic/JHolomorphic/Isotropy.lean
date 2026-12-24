@@ -15,6 +15,9 @@ import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite isotropy of nonconstant pseudoholomorphic spheres with a special point
@@ -25,37 +28,38 @@ special points. A sphere with fewer than three special points is not a stable po
 Möbius transformations fixing its special points form a positive-dimensional group. A limit
 configuration is nevertheless stable when every such component is nonconstant, because a
 nonconstant map is fixed by only finitely many of these reparametrizations. This file proves that
-statement for spheres with a special point at `∞`.
+statement for spheres with a special point at $`\infty`.
 
-Write the sphere as `OnePoint ℂ` with the special point at `∞`. The Möbius transformations fixing
-`∞` are the complex affine automorphisms `z ↦ a z + b` of `ℂ`, the group `ℂ ≃ᵃ[ℂ] ℂ`, and a map
-of the sphere is a map `u : ℂ → X` with a limit `y` at infinity. Its *isotropy* is the set of
-affine automorphisms `f` with `u ∘ f = u`. A second special point at `0` cuts the isotropy down to
-the `f` with `f 0 = 0`, a subset, so the finiteness below holds for it too.
+Write the sphere as $`\operatorname{OnePoint}(\mathbb{C})` with the special point at $`\infty`. The
+Möbius transformations fixing $`\infty` are the complex affine automorphisms $`z \mapsto a z + b` of
+$`\mathbb{C}`, the group {lean}`ℂ ≃ᵃ[ℂ] ℂ`, and a map of the sphere is a map $`u : \mathbb{C} \to X`
+with a limit $`y` at infinity. Its _isotropy_ is the set of affine automorphisms $`f` with
+$`u \circ f = u`. A second special point at $`0` cuts the isotropy down to the $`f` with
+$`f(0) = 0`, a subset, so the finiteness below holds for it too.
 
-* **The topological statement** (`Continuous.finite_setOf_comp_eq_iff`, in
-  `TauCeti.Analysis.Complex.AffineIsotropy`). For a continuous map `u : ℂ → X` to a Hausdorff
-  space with a limit at infinity, the isotropy is finite exactly when `u` is not invariant under
-  all rotations `z ↦ z₀ + e^{iθ} (z - z₀)` about any centre `z₀`.
-* **Rotation-invariant pseudoholomorphic maps are constant**
-  (`MDifferentiable.apply_eq_of_forall_apply_add_exp_mul_I_mul_sub_eq`). This holds for a
-  differentiable map `u` from `ℂ` to a manifold `M` solving the Cauchy–Riemann equation
-  `∂ₜu = J(u) ∂ₛu` for pointwise complex structures `J(x)` on the tangent spaces of `M`, with no
-  regularity or taming assumed of `J`. Invariance kills the angular derivative `du(i (z - z₀))`
-  at every `z ≠ z₀`, the Cauchy–Riemann equation then kills the radial derivative, and invariance
-  under the point reflection about `z₀` kills `du` at `z₀`.
-* **Map stability** (`MDifferentiable.finite_setOf_comp_eq_iff_exists_ne`). Combining the two, a
-  pseudoholomorphic sphere with a special point at `∞` has finite isotropy exactly when it is
-  nonconstant. Constant spheres with one or two special points have infinite isotropy; they are
-  the components that stability excludes.
+* *The topological statement* ({name}`Continuous.finite_setOf_comp_eq_iff`, in
+  {module}`TauCeti.Analysis.Complex.AffineIsotropy`). For a continuous map $`u : \mathbb{C} \to X`
+  to a Hausdorff space with a limit at infinity, the isotropy is finite exactly when $`u` is not
+  invariant under all rotations $`z \mapsto z_0 + e^{i\theta} (z - z_0)` about any centre $`z_0`.
+* *Rotation-invariant pseudoholomorphic maps are constant*
+  ({forward}`MDifferentiable.apply_eq_of_forall_apply_add_exp_mul_I_mul_sub_eq`). This holds for a
+  differentiable map $`u` from $`\mathbb{C}` to a manifold $`M` solving the Cauchy–Riemann equation
+  $`\partial_t u = J(u) \partial_s u` for pointwise complex structures $`J(x)` on the tangent spaces
+  of $`M`, with no regularity or taming assumed of $`J`. Invariance kills the angular derivative
+  $`du(i (z - z_0))` at every $`z \ne z_0`, the Cauchy–Riemann equation then kills the radial
+  derivative, and invariance under the point reflection about $`z_0` kills $`du` at $`z_0`.
+* *Map stability* ({forward}`MDifferentiable.finite_setOf_comp_eq_iff_exists_ne`). Combining the
+  two, a pseudoholomorphic sphere with a special point at $`\infty` has finite isotropy exactly when
+  it is nonconstant. Constant spheres with one or two special points have infinite isotropy; they
+  are the components that stability excludes.
 
-The isotropy of a nonconstant sphere can be nontrivial: `z ↦ z²` is fixed by `z ↦ -z`. The
-argument needs no unique continuation, no somewhere injectivity and no energy bound, only
-continuity at `∞`, pointwise differentiability and the Cauchy–Riemann equation.
+The isotropy of a nonconstant sphere can be nontrivial: $`z \mapsto z^2` is fixed by
+$`z \mapsto -z`. The argument needs no unique continuation, no somewhere injectivity and no energy
+bound, only continuity at $`\infty`, pointwise differentiability and the Cauchy–Riemann equation.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 5.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 5.1,
   on stable maps, and Chapter 4, on bubbling.
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), Section 9.2, on the finiteness of the
@@ -77,8 +81,8 @@ namespace TauCeti
 
 /-! ### Rotation-invariant pseudoholomorphic maps -/
 
-/-- A map invariant under the rotations about `z₀` has zero differential at `z₀`: the rotation by
-`π` is the point reflection `z ↦ 2 z₀ - z`, so `du = -du` there. -/
+/-- A map invariant under the rotations about {lean}`z₀` has zero differential at {lean}`z₀`: the
+rotation by $`\pi` is the point reflection $`z \mapsto 2 z_0 - z`, so $`du = -du` there. -/
 private theorem mfderiv_eq_zero_of_forall_apply_rotation_eq (hu : MDifferentiable 𝓘(ℝ, ℂ) I u)
     {z₀ : ℂ} (hrot : ∀ (θ : ℝ) z, u (z₀ + Complex.exp (θ * Complex.I) * (z - z₀)) = u z) :
     mfderiv 𝓘(ℝ, ℂ) I u z₀ = 0 := by
@@ -102,8 +106,8 @@ private theorem mfderiv_eq_zero_of_forall_apply_rotation_eq (hu : MDifferentiabl
   rw [zero_apply]
   exact h2 _ hv'
 
-/-- Along a map invariant under the rotations about `z₀`, the angular derivative
-`du(i (x - z₀))` vanishes. -/
+/-- Along a map invariant under the rotations about {lean}`z₀`, the angular derivative
+$`du(i (x - z_0))` vanishes. -/
 private theorem mfderiv_I_mul_sub_eq_zero (hu : MDifferentiable 𝓘(ℝ, ℂ) I u) {z₀ : ℂ}
     (hrot : ∀ (θ : ℝ) z, u (z₀ + Complex.exp (θ * Complex.I) * (z - z₀)) = u z) (x : ℂ) :
     mfderiv 𝓘(ℝ, ℂ) I u x (Complex.I * (x - z₀)) = 0 := by
@@ -125,10 +129,10 @@ namespace MDifferentiable
 
 open TauCeti
 
-/-- **Rotation-invariant pseudoholomorphic maps are constant.** Let `u : ℂ → M` be a
-differentiable map to a manifold solving the Cauchy–Riemann equation `du(i) = J(u) du(1)` for
-pointwise complex structures `J` on the tangent spaces of `M`. If `u` is invariant under all
-rotations about a point `z₀`, then `u` is constant. -/
+/-- *Rotation-invariant pseudoholomorphic maps are constant.* Let $`u : \mathbb{C} \to M` be a
+differentiable map to a manifold solving the Cauchy–Riemann equation $`du(i) = J(u) du(1)` for
+pointwise complex structures {lean}`J` on the tangent spaces of {lean}`M`. If {lean}`u` is invariant
+under all rotations about a point {lean}`z₀`, then {lean}`u` is constant. -/
 theorem apply_eq_of_forall_apply_add_exp_mul_I_mul_sub_eq [IsManifold I 1 M]
     (hu : MDifferentiable 𝓘(ℝ, ℂ) I u)
     (hJ : ∀ z, mfderiv 𝓘(ℝ, ℂ) I u z Complex.I = J (u z) (mfderiv 𝓘(ℝ, ℂ) I u z (1 : ℂ)))
@@ -147,11 +151,12 @@ theorem apply_eq_of_forall_apply_add_exp_mul_I_mul_sub_eq [IsManifold I 1 M]
     rw [zero_apply]
     exact (LinearMap.congr_fun h0 v).trans (LinearMap.zero_apply v)
 
-/-- **Map stability of pseudoholomorphic spheres with a special point.** Let `u : ℂ → M` be a
-differentiable map to a Hausdorff manifold solving the Cauchy–Riemann equation
-`du(i) = J(u) du(1)` for pointwise complex structures `J`, with a limit at infinity, so that it is
-a pseudoholomorphic sphere with a special point at `∞`. Its isotropy, the set of complex affine
-automorphisms `f` of `ℂ` with `u ∘ f = u`, is finite exactly when `u` is nonconstant. -/
+/-- *Map stability of pseudoholomorphic spheres with a special point.* Let $`u : \mathbb{C} \to M`
+be a differentiable map to a Hausdorff manifold solving the Cauchy–Riemann equation
+$`du(i) = J(u) du(1)` for pointwise complex structures {lean}`J`, with a limit at infinity, so that
+it is a pseudoholomorphic sphere with a special point at $`\infty`. Its isotropy, the set of complex
+affine automorphisms $`f` of $`\mathbb{C}` with $`u \circ f = u`, is finite exactly when {lean}`u`
+is nonconstant. -/
 theorem finite_setOf_comp_eq_iff_exists_ne [IsManifold I 1 M] [T2Space M]
     (hu : MDifferentiable 𝓘(ℝ, ℂ) I u)
     (hJ : ∀ z, mfderiv 𝓘(ℝ, ℂ) I u z Complex.I = J (u z) (mfderiv 𝓘(ℝ, ℂ) I u z (1 : ℂ)))

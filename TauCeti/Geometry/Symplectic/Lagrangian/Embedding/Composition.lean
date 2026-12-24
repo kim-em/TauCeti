@@ -8,40 +8,46 @@ module
 public import TauCeti.Geometry.Symplectic.Lagrangian.Composition.Transverse
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Basic
 import TauCeti.Geometry.Manifold.Immersion.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of embedded Lagrangian correspondences
 
-Let `f : L₁ → M₁ × M₂` and `g : L₂ → M₂ × M₃` be Lagrangian maps for the twisted products, and let
-`a : C → L₁`, `b : C → L₂` present their fibre product as in
-`TauCeti.Geometry.Symplectic.Lagrangian.Composition.Basic`. When the composite map
-`h c = ((f (a c)).1, (g (b c)).2)` is a smooth embedding, it is a Lagrangian correspondence
-`M₁ ⇝ M₃`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.isLagrangianEmbedding_relComp`).
+Let $`f : L_1 \to M_1 \times M_2` and $`g : L_2 \to M_2 \times M_3` be Lagrangian maps for the
+twisted products, and let $`a : C \to L_1`, $`b : C \to L_2` present their fibre product as in
+{module}`TauCeti.Geometry.Symplectic.Lagrangian.Composition.Basic`. When the composite map
+$`h(c) = (\operatorname{pr}_1(f(a(c))), \operatorname{pr}_2(g(b(c))))` is a smooth embedding, it is
+a Lagrangian correspondence $`M_1 \rightsquigarrow M_3`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.isLagrangianEmbedding_relComp`).
 
-When `x ↦ (f x).2` and `y ↦ (g y).1` are transverse, the fibre product itself is a manifold
-(`TauCeti.transverseFiberProductChartedSpace`), and a transverse composite without excess that is
-a topological embedding is a Lagrangian correspondence `M₁ ⇝ M₃`
-(`IsLagrangianMap.isLagrangianEmbedding_relComp_transverseFiberProduct`, building on
-`TauCeti.Geometry.Symplectic.Lagrangian.Composition.Transverse`). For Lagrangian immersions
-transversality already removes the excess, so the transverse composite is a Lagrangian
+When $`x \mapsto \operatorname{pr}_2(f(x))` and $`y \mapsto \operatorname{pr}_1(g(y))` are
+transverse, the fibre product itself is a manifold
+({name}`TauCeti.transverseFiberProductChartedSpace`), and a transverse composite without excess that
+is a topological embedding is a Lagrangian correspondence $`M_1 \rightsquigarrow M_3`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.isLagrangianEmbedding_relComp_transverseFiberProduct)}`IsLagrangianMap.isLagrangianEmbedding_relComp_transverseFiberProduct`,
+building on {module}`TauCeti.Geometry.Symplectic.Lagrangian.Composition.Transverse`). For Lagrangian
+immersions transversality already removes the excess, so the transverse composite is a Lagrangian
 correspondence exactly when it is a topological embedding
-(`IsLagrangianImmersion.isLagrangianEmbedding_relComp_transverseFiberProduct_iff`). The
-composite need not be injective, even for embedded `f` and `g`, so the embedding hypothesis is
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianImmersion.isLagrangianEmbedding_relComp_transverseFiberProduct_iff)}`IsLagrangianImmersion.isLagrangianEmbedding_relComp_transverseFiberProduct_iff`).
+The composite need not be injective, even for embedded $`f` and $`g`, so the embedding hypothesis is
 kept separate.
 
-The graphs of smooth maps `φ : M₁ → M₂` and `ψ : M₂ → M₃` always compose transversally, and their
-transverse composite is a smooth embedding onto the graph of `ψ ∘ φ`
-(`TauCeti.isSmoothEmbedding_relComp_graph_transverseFiberProduct`, `TauCeti.range_relComp_graph`).
-So when both graphs are Lagrangian, for instance for symplectomorphisms
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianMap_graph_iff`), the composite of the two graph
-correspondences is a Lagrangian correspondence `M₁ ⇝ M₃`, parametrizing the graph of `ψ ∘ φ`
-(`isLagrangianEmbedding_relComp_graph_transverseFiberProduct`).
+The graphs of smooth maps $`\varphi : M_1 \to M_2` and $`\psi : M_2 \to M_3` always compose
+transversally, and their transverse composite is a smooth embedding onto the graph of
+$`\psi \circ \varphi` ({name}`TauCeti.isSmoothEmbedding_relComp_graph_transverseFiberProduct`,
+{name}`TauCeti.range_relComp_graph`). So when both graphs are Lagrangian, for instance for
+symplectomorphisms
+({name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Graph")}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianMap_graph_iff`),
+the composite of the two graph correspondences is a Lagrangian correspondence
+$`M_1 \rightsquigarrow M_3`, parametrizing the graph of $`\psi \circ \varphi`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianEmbedding_relComp_graph_transverseFiberProduct)}`isLagrangianEmbedding_relComp_graph_transverseFiberProduct`).
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public section
@@ -75,9 +81,9 @@ variable {EL₁ HL₁ L₁ EL₂ HL₂ L₂ EC HC C : Type*}
   {KC : ModelWithCorners ℝ EC HC} [TopologicalSpace C] [ChartedSpace HC C]
   {f : L₁ → M₁ × M₂} {g : L₂ → M₂ × M₃} {a : C → L₁} {b : C → L₂}
 
-/-- **Composition of Lagrangian correspondences, embedded case.** Under the hypotheses of
-`IsLagrangianMap.relComp`, if the composite `c ↦ ((f (a c)).1, (g (b c)).2)` is moreover a smooth
-embedding, it is a Lagrangian correspondence `M₁ ⇝ M₃`. -/
+/-- *Composition of Lagrangian correspondences, embedded case.* Under the hypotheses of
+{name}`IsLagrangianMap.relComp`, if the composite {lean}`fun c ↦ ((f (a c)).1, (g (b c)).2)` is
+moreover a smooth embedding, it is a Lagrangian correspondence $`M_1 \rightsquigarrow M_3`. -/
 theorem IsLagrangianMap.isLagrangianEmbedding_relComp
     (hfL : (hσ₁.twistedProd hσ₂).IsLagrangianMap K₁ f)
     (hgL : (hσ₂.twistedProd hσ₃).IsLagrangianMap K₂ g) (hf : MDifferentiable K₁ (I₁.prod I₂) f)
@@ -109,12 +115,14 @@ variable (hf : ContMDiff K₁ (I₁.prod I₂) ∞ f) (hg : ContMDiff K₂ (I₂
 
 include hf hg htrans
 
-/-- **Embedded transverse composition of Lagrangian correspondences.** Let `f : L₁ → M₁ × M₂` and
-`g : L₂ → M₂ × M₃` be smooth Lagrangian maps for the twisted products, such that `x ↦ (f x).2`
-and `y ↦ (g y).1` are transverse, and suppose the composition has no excess: every tangent pair
-`(u, w)` with `(df u).2 = (dg w).1`, `(df u).1 = 0` and `(dg w).2 = 0` is zero. If the composite
-`(x, y) ↦ ((f x).1, (g y).2)` on the fibre product `L₁ ×_{M₂} L₂` is a topological embedding, it
-is a Lagrangian correspondence `M₁ ⇝ M₃`. -/
+/-- *Embedded transverse composition of Lagrangian correspondences.* Let
+$`f : L_1 \to M_1 \times M_2` and $`g : L_2 \to M_2 \times M_3` be smooth Lagrangian maps for the
+twisted products, such that $`x \mapsto \operatorname{pr}_2(f(x))` and
+$`y \mapsto \operatorname{pr}_1(g(y))` are transverse, and suppose the composition has no excess:
+every tangent pair $`(u, w)` with $`\operatorname{pr}_2(df(u)) = \operatorname{pr}_1(dg(w))`,
+$`\operatorname{pr}_1(df(u)) = 0` and $`\operatorname{pr}_2(dg(w)) = 0` is zero. If the composite
+{lean}`fun (x, y) ↦ ((f x).1, (g y).2)` on the fibre product $`L_1 \times_{M_2} L_2` is a
+topological embedding, it is a Lagrangian correspondence $`M_1 \rightsquigarrow M_3`. -/
 theorem IsLagrangianMap.isLagrangianEmbedding_relComp_transverseFiberProduct
     [I₁.Boundaryless] [I₃.Boundaryless] (hfL : (hσ₁.twistedProd hσ₂).IsLagrangianMap K₁ f)
     (hgL : (hσ₂.twistedProd hσ₃).IsLagrangianMap K₂ g)
@@ -136,10 +144,10 @@ theorem IsLagrangianMap.isLagrangianEmbedding_relComp_transverseFiberProduct
       hgL⟩
 
 omit hf hg in
-/-- **Transverse composition of Lagrangian correspondences, embedded case.** Under the hypotheses
-of `IsLagrangianImmersion.relComp_transverseFiberProduct`, the composite
-`(x, y) ↦ ((f x).1, (g y).2)` on the transverse fibre-product manifold is a Lagrangian
-correspondence `M₁ ⇝ M₃` exactly when it is a topological embedding. -/
+/-- *Transverse composition of Lagrangian correspondences, embedded case.* Under the hypotheses
+of {name}`IsLagrangianImmersion.relComp_transverseFiberProduct`, the composite
+{lean}`fun (x, y) ↦ ((f x).1, (g y).2)` on the transverse fibre-product manifold is a Lagrangian
+correspondence $`M_1 \rightsquigarrow M_3` exactly when it is a topological embedding. -/
 theorem IsLagrangianImmersion.isLagrangianEmbedding_relComp_transverseFiberProduct_iff
     [I₁.Boundaryless] [I₃.Boundaryless]
     (hfL : (hσ₁.twistedProd hσ₂).IsLagrangianImmersion K₁ f)
@@ -162,11 +170,12 @@ section Graph
 
 variable [I₁.Boundaryless] [I₂.Boundaryless] [I₃.Boundaryless] {φ : M₁ → M₂} {ψ : M₂ → M₃}
 
-/-- **Composition of graph correspondences.** Let `φ : M₁ → M₂` and `ψ : M₂ → M₃` be smooth maps
-whose graphs are Lagrangian for the twisted products, for instance symplectomorphisms. The graphs
-compose transversally (`TauCeti.graphTransverseFiberProductChartedSpace`), and on their
-transverse fibre product the composite `(x, y) ↦ (x, ψ y)` is a Lagrangian correspondence
-`M₁ ⇝ M₃`. Its image is the graph of `ψ ∘ φ` (`TauCeti.range_relComp_graph`). -/
+/-- *Composition of graph correspondences.* Let $`\varphi : M_1 \to M_2` and $`\psi : M_2 \to M_3`
+be smooth maps whose graphs are Lagrangian for the twisted products, for instance
+symplectomorphisms. The graphs compose transversally
+({name}`TauCeti.graphTransverseFiberProductChartedSpace`), and on their transverse fibre product the
+composite $`(x, y) \mapsto (x, \psi y)` is a Lagrangian correspondence $`M_1 \rightsquigarrow M_3`.
+Its image is the graph of $`\psi \circ \varphi` ({name}`TauCeti.range_relComp_graph`). -/
 theorem isLagrangianEmbedding_relComp_graph_transverseFiberProduct (hφ : ContMDiff I₁ I₂ ∞ φ)
     (hψ : ContMDiff I₂ I₃ ∞ ψ) (h₁ : (hσ₁.twistedProd hσ₂).IsLagrangianMap I₁ (fun x ↦ (x, φ x)))
     (h₂ : (hσ₂.twistedProd hσ₃).IsLagrangianMap I₂ (fun y ↦ (y, ψ y))) :

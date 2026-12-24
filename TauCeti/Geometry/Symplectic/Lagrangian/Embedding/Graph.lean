@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Basic
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Symplectic.Basic
 public import TauCeti.Geometry.Symplectic.Lagrangian.Graph
 
+set_option doc.verso true
+
 /-!
 # Embedded Lagrangian and symplectic graphs
 
@@ -18,14 +20,15 @@ nondegenerate forms exactly when the diffeomorphism preserves those forms. In pa
 the diagonal is a Lagrangian embedding. This realizes identity correspondences and graphs of
 canonical transformations as actual embedded submanifolds.
 
-The graph of a smooth map `f : M → N` is a symplectic submanifold embedding for the sum
-`pr₁*σ + pr₂*τ` of two nondegenerate forms exactly when `σ + f*τ` is nondegenerate. In
-particular every slice `x ↦ (x, c)` of `M × N` is a symplectic submanifold embedding.
+The graph of a smooth map $`f : M \to N` is a symplectic submanifold embedding for the sum
+$`pr_1\cdot\sigma + pr_2\cdot\tau` of two nondegenerate forms exactly when $`\sigma + f\cdot\tau` is
+nondegenerate. In particular every slice $`x \mapsto (x, c)` of $`M \times N` is a symplectic
+submanifold embedding.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Sections 3 and 5.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Sections 3 and 5.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public noncomputable section
@@ -60,8 +63,8 @@ theorem isLagrangianEmbedding_diagonal (hσ : σ.IsNondegenerate) :
   exact (isLagrangianEmbedding_iff_of_isSmoothEmbedding
     contMDiff_id.isSmoothEmbedding_graph).mpr hσ.isLagrangianMap_diagonal
 
-/-- The graph of a smooth map `f` is a symplectic submanifold embedding for the product form
-`pr₁*σ + pr₂*τ` exactly when `σ + f*τ` is nondegenerate. -/
+/-- The graph of a smooth map {lean}`f` is a symplectic submanifold embedding for the product form
+$`pr_1\cdot\sigma + pr_2\cdot\tau` exactly when $`\sigma + f\cdot\tau` is nondegenerate. -/
 theorem isSymplecticSubmanifoldEmbedding_graph_iff (hσ : σ.IsNondegenerate)
     (hτ : τ.IsNondegenerate) {f : M → N} (hf : ContMDiff I J ∞ f) :
     (hσ.prod hτ).IsSymplecticSubmanifoldEmbedding I (fun x ↦ (x, f x)) ↔
@@ -71,8 +74,8 @@ theorem isSymplecticSubmanifoldEmbedding_graph_iff (hσ : σ.IsNondegenerate)
     isNondegenerate_iff_separatingLeft]
   simp only [SmoothBundleForm.eval₂_add, SmoothForm.eval₂_mpullback]
 
-/-- Every slice `x ↦ (x, c)` of a product is a symplectic submanifold embedding for the product
-form. -/
+/-- Every slice $`x \mapsto (x, c)` of a product is a symplectic submanifold embedding for the
+product form. -/
 @[simp]
 theorem isSymplecticSubmanifoldEmbedding_prodMkLeft (hσ : σ.IsNondegenerate)
     (hτ : τ.IsNondegenerate) (c : N) :

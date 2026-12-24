@@ -7,42 +7,43 @@ module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Basic
 public import TauCeti.Geometry.Symplectic.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transporting constant-structure `J`-holomorphic maps along linear coordinate changes
+# Transporting constant-structure $`J`-holomorphic maps along linear coordinate changes
 
-This file records that the local constant-structure `J`-holomorphic predicate is invariant under
-continuous
-real-linear changes of source and target coordinates. If `f : V → W` is constant-structure
-`J`-holomorphic and
-`eV : V ≃L[ℝ] V'`, `eW : W ≃L[ℝ] W'`, then the transported map
-`v' ↦ eW (f (eV.symm v'))` is constant-structure `J`-holomorphic for the transported almost complex
-structures.
+This file records that the local constant-structure $`J`-holomorphic predicate is invariant under
+continuous real-linear changes of source and target coordinates. If $`f : V \to W` is
+constant-structure $`J`-holomorphic and $`eV`, a continuous $`\mathbb{R}`-linear equivalence from
+$`V` to $`V'`, $`eW`, a continuous $`\mathbb{R}`-linear equivalence from $`W` to $`W'`, then the
+transported map $`v' \mapsto eW(f(eV^{-1}(v')))` is constant-structure $`J`-holomorphic for the
+transported almost complex structures.
 
 These are linear coordinate-change lemmas for the flat constant-structure Cauchy--Riemann equation.
 The almost complex structures themselves are transported by the linear-algebra API in
-`TauCeti.Geometry.Symplectic.Transport`; this file adds the matching map-level calculus.
+{module}`TauCeti.Geometry.Symplectic.Transport`; this file adds the matching map-level calculus.
 
 ## Main declarations
 
-* `TauCeti.IsConstStructureJHolomorphicAt.transport`: pointwise transport of constant-structure
-`J`-holomorphicity.
-* `TauCeti.IsConstStructureJHolomorphicWithinAt.transport`: within-set transport along a source
-coordinate
-  change whose inverse maps the transported source set back into the original source set.
-* `TauCeti.IsConstStructureJHolomorphicOn.transport` and
-`TauCeti.IsConstStructureJHolomorphic.transport`: setwise and
+* {forward}`TauCeti.IsConstStructureJHolomorphicAt.transport`: pointwise transport of
+  constant-structure $`J`-holomorphicity.
+* {forward}`TauCeti.IsConstStructureJHolomorphicWithinAt.transport`: within-set transport along a
+  source coordinate change whose inverse maps the transported source set back into the original
+  source set.
+* {forward}`TauCeti.IsConstStructureJHolomorphicOn.transport` and
+{forward}`TauCeti.IsConstStructureJHolomorphic.transport`: setwise and
   global transport.
-* `TauCeti.isConstStructureJHolomorphicAt_transport_iff`,
-  `TauCeti.isConstStructureJHolomorphicWithinAt_transport_iff`,
-  `TauCeti.isConstStructureJHolomorphicOn_transport_iff`,
-  and `TauCeti.isConstStructureJHolomorphic_transport_iff`: transport equivalences, obtained by
-  applying the
-  forward statement in both directions.
+* {forward}`TauCeti.isConstStructureJHolomorphicAt_transport_iff`,
+  {forward}`TauCeti.isConstStructureJHolomorphicWithinAt_transport_iff`,
+  {forward}`TauCeti.isConstStructureJHolomorphicOn_transport_iff`, and
+  {forward}`TauCeti.isConstStructureJHolomorphic_transport_iff`: transport equivalences, obtained by
+  applying the forward statement in both directions.
 
-The convention follows McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
-Section 2.1: constant-structure `J`-holomorphicity is the Cauchy--Riemann equation
-`df ∘ J = J' ∘ df`, and coordinate changes conjugate both `J` and `df`.
+The convention follows McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
+Section 2.1: constant-structure $`J`-holomorphicity is the Cauchy--Riemann equation
+$`df \circ J = J' \circ df`, and coordinate changes conjugate both $`J` and $`df`.
 -/
 
 public section
@@ -60,7 +61,7 @@ section Transport
 
 variable {J : AlmostComplexStructure V} {J' : AlmostComplexStructure W}
 
-/-- Transport a pointwise constant-structure `J`-holomorphic map along continuous real-linear
+/-- Transport a pointwise constant-structure {lean}`J`-holomorphic map along continuous real-linear
 equivalences of the
 source and target coordinates. -/
 lemma IsConstStructureJHolomorphicAt.transport {f : V → W} {x : V}
@@ -87,7 +88,7 @@ lemma IsConstStructureJHolomorphicAt.transport {f : V → W} {x : V}
       (f := fun y : V' => f (eV.symm y)) (g := fun y : W => eW y) (x := eV x)
       htarget (hmiddle.comp hsource)
 
-/-- Transport a within-set constant-structure `J`-holomorphic map along continuous real-linear
+/-- Transport a within-set constant-structure {lean}`J`-holomorphic map along continuous real-linear
 equivalences of the
 source and target coordinates, for any target-domain set whose points map back into the
 original source set. -/
@@ -129,7 +130,7 @@ lemma IsConstStructureJHolomorphicWithinAt.transport {f : V → W} {s : Set V} {
       (f := fun y : V' => f (eV.symm y)) (g := fun y : W => eW y) (s := t)
       (t := Set.univ) (x := eV x) htarget hinner (fun _ _ => Set.mem_univ _)
 
-/-- Transport a setwise constant-structure `J`-holomorphic map along continuous real-linear
+/-- Transport a setwise constant-structure {lean}`J`-holomorphic map along continuous real-linear
 equivalences of the
 source and target coordinates, for any target-domain set whose points map back into the
 original source set. -/
@@ -143,7 +144,7 @@ lemma IsConstStructureJHolomorphicOn.transport {f : V → W} {s : Set V} {t : Se
     simpa [eV.apply_symm_apply y] using
       (hf.isConstStructureJHolomorphicWithinAt (hts hy)).transport eV eW hts
 
-/-- Transport a globally constant-structure `J`-holomorphic map along continuous real-linear
+/-- Transport a globally constant-structure {lean}`J`-holomorphic map along continuous real-linear
 equivalences of the
 source and target coordinates. -/
 lemma IsConstStructureJHolomorphic.transport {f : V → W} (hf : IsConstStructureJHolomorphic J J' f)
@@ -154,7 +155,7 @@ lemma IsConstStructureJHolomorphic.transport {f : V → W} (hf : IsConstStructur
     simpa [eV.apply_symm_apply y] using
       (hf.isConstStructureJHolomorphicAt (eV.symm y)).transport eV eW
 
-/-- Pointwise constant-structure `J`-holomorphicity is invariant under continuous real-linear
+/-- Pointwise constant-structure {lean}`J`-holomorphicity is invariant under continuous real-linear
 coordinate changes. -/
 @[simp]
 lemma isConstStructureJHolomorphicAt_transport_iff (f : V → W) (x : V)
@@ -166,7 +167,7 @@ lemma isConstStructureJHolomorphicAt_transport_iff (f : V → W) (x : V)
   simpa [AlmostComplexStructure.transport_symm_transport, eV.symm_apply_apply,
     eW.symm_apply_apply] using hback
 
-/-- Within-set constant-structure `J`-holomorphicity is invariant under continuous real-linear
+/-- Within-set constant-structure {lean}`J`-holomorphicity is invariant under continuous real-linear
 coordinate
 changes, with the source set sent to its image. -/
 @[simp]
@@ -187,7 +188,7 @@ lemma isConstStructureJHolomorphicWithinAt_transport_iff (f : V → W) (s : Set 
   · rintro y ⟨z, hz, rfl⟩
     simpa using hz
 
-/-- Setwise constant-structure `J`-holomorphicity is invariant under continuous real-linear
+/-- Setwise constant-structure {lean}`J`-holomorphicity is invariant under continuous real-linear
 coordinate changes,
 with the source set sent to its image. -/
 @[simp]
@@ -202,7 +203,7 @@ lemma isConstStructureJHolomorphicOn_transport_iff (f : V → W) (s : Set V)
   · rintro y ⟨z, hz, rfl⟩
     simpa using hz
 
-/-- Global constant-structure `J`-holomorphicity is invariant under continuous real-linear
+/-- Global constant-structure {lean}`J`-holomorphicity is invariant under continuous real-linear
 coordinate changes. -/
 @[simp]
 lemma isConstStructureJHolomorphic_transport_iff (f : V → W) (eV : V ≃L[ℝ] V') (eW : W ≃L[ℝ] W') :

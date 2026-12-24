@@ -12,44 +12,49 @@ import Mathlib.LinearAlgebra.Semisimple
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Splitting
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular elements of nondegenerate families and Williamson's classification
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space and `Q` a nondegenerate family of
-quadratic forms on it (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`): the Hamiltonian
-endomorphisms `A_{Q i}` generate a Cartan subalgebra `𝔥` of `sp(V, ω)`. This file shows that the
-span of `Q` contains a **regular element**: a form `P` such that `A_P²` has distinct nonzero real
-eigenvalues `μ ∈ s`, `A_P` has distinct eigenvalues `a + b i`, `a, b > 0`, in a set `t`, and
-`2 |s| + 4 |t| = dim V`
-(`IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_two_add_card_mul_four_eq_finrank`).
-Equivalently, all `2n` complex eigenvalues of `A_P` are distinct. With the classification of
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space and $`Q` a nondegenerate
+family of quadratic forms on it ({name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`): the
+Hamiltonian endomorphisms $`A_{Q i}` generate a Cartan subalgebra $`\mathfrak{h}` of
+$`sp(V, \omega)`. This file shows that the span of $`Q` contains a *regular element*: a form $`P`
+such that $`A_P^2` has distinct nonzero real eigenvalues $`\mu \in s`, $`A_P` has distinct
+eigenvalues $`a + b i`, $`a, b > 0`, in a set $`t`, and $`2 |s| + 4 |t| = \dim V`
+({forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_two_add_card_mul_four_eq_finrank)}`IsNondegenerateQuadraticFamily.exists_mem_span_card_mul_two_add_card_mul_four_eq_finrank`).
+Equivalently, all $`2n` complex eigenvalues of $`A_P` are distinct. With the classification of
 families admitting such an element
-(`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span`),
-this gives **Williamson's classification** of the Cartan subalgebras of `sp(V, ω)`: every
+({name (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span)}`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span`),
+this gives *Williamson's classification* of the Cartan subalgebras of $`sp(V, \omega)`: every
 nondegenerate family spans the same space as the elliptic, hyperbolic and focus-focus Williamson
 blocks of some Darboux basis
-(`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks`).
+({forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks)}`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks`).
 
-The proof is by induction on the dimension, entirely over `ℝ`.
+The proof is by induction on the dimension, entirely over $`\mathbb{R}`.
 
-* **Splitting.** If a symplectic subspace `L ≠ 0, V` is preserved by the family, the restrictions
-  of the family to `L` and `L^ω` are nondegenerate, so they have regular elements `P₁` and `P₂` by
-  induction. The form equal to `P₁` on `L` and to `c P₂` on `L^ω` lies in the span of the family,
-  and it is regular for every `c > 0` outside a finite set, which keeps the eigenvalues of the two
-  summands apart.
-* **The irreducible case.** Otherwise every `ω`-self-adjoint endomorphism `E` commuting with the
-  family has a symplectic generalized kernel preserved by the family, so it is injective or
-  nilpotent. Since the family spans its own centralizer in `sp(V, ω)`, whose elements are
-  semisimple, a nilpotent such `E` is zero: `A E` would be a nilpotent element of `𝔥` for an
-  injective `A ∈ 𝔥`. So these `E` form a commutative algebra in which every nonzero element is
-  invertible, and each is a real scalar or `a + b J` for a complex structure `J`, unique up to
-  sign. If all are real scalars, then `𝔥 = ℝ A` with `A² = μ ≠ 0`, and the plane spanned by `v`
-  and `A v` is symplectic and preserved by the family whenever `ω (A v) v ≠ 0`; so `V` is a plane.
-  Otherwise some `A₀ ∈ 𝔥` has `A₀² = (a + b J)²` with `a, b > 0`, the kernels of `A₀ ∓ (a + b J)`
-  are complementary isotropic subspaces, and vectors `v`, `u` in them with `ω v u ≠ 0` give a
-  symplectic subspace spanned by `v, J v, u, J u` preserved by `𝔥 = span (A₀, J A₀)`; so `V` has
-  dimension four and `A₀` is a regular focus-focus element.
+* *Splitting.* If a symplectic subspace $`L \ne 0, V` is preserved by the family, the restrictions
+  of the family to $`L` and $`L^{\omega}` are nondegenerate, so they have regular elements $`P_1`
+  and $`P_2` by induction. The form equal to $`P_1` on $`L` and to $`c P_2` on $`L^{\omega}` lies in
+  the span of the family, and it is regular for every $`c > 0` outside a finite set, which keeps the
+  eigenvalues of the two summands apart.
+* *The irreducible case.* Otherwise every $`\omega`-self-adjoint endomorphism $`E` commuting with
+  the family has a symplectic generalized kernel preserved by the family, so it is injective or
+  nilpotent. Since the family spans its own centralizer in $`sp(V, \omega)`, whose elements are
+  semisimple, a nilpotent such $`E` is zero: $`A E` would be a nilpotent element of $`\mathfrak{h}`
+  for an injective $`A \in \mathfrak{h}`. So these $`E` form a commutative algebra in which every
+  nonzero element is invertible, and each is a real scalar or $`a + b J` for a complex structure
+  $`J`, unique up to sign. If all are real scalars, then $`\mathfrak{h} = \mathbb{R} A` with
+  $`A^2 = \mu \ne 0`, and the plane spanned by $`v` and $`A v` is symplectic and preserved by the
+  family whenever $`\omega(A v, v) \ne 0`; so $`V` is a plane. Otherwise some
+  $`A_0 \in \mathfrak{h}` has $`A_0^2 = (a + b J)^2` with $`a, b > 0`, the kernels of
+  $`A_0 \mp (a + b J)` are complementary isotropic subspaces, and vectors $`v`, $`u` in them with
+  $`\omega v u \ne 0` give a symplectic subspace spanned by $`v, J v, u, J u` preserved by
+  $`\mathfrak{h} = \operatorname{span}(A_0, J(A_0))`; so $`V` has dimension four and $`A_0` is a
+  regular focus-focus element.
 
 ## References
 
@@ -73,13 +78,15 @@ namespace IsNondegenerateQuadraticFamily
 /-! ### Skew-adjoint and self-adjoint endomorphisms commuting with the family -/
 
 variable (ω Q) in
-/-- `X` lies in `sp(V, ω)` and commutes with the Hamiltonian endomorphisms of the family. For a
-nondegenerate family these are the Hamiltonian endomorphisms of the forms in its span. -/
+/-- {name}`X` lies in $`sp(V, \omega)` and commutes with the Hamiltonian endomorphisms of the
+family. For a nondegenerate family these are the Hamiltonian endomorphisms of the forms in its span.
+-/
 private def IsSkewCentral (X : Module.End ℝ V) : Prop :=
   X ∈ skewAdjointLieSubalgebra ω.toBilinForm ∧ ∀ i, Commute X (ω.hamiltonianEnd (Q i))
 
 variable (ω Q) in
-/-- `E` is `ω`-self-adjoint and commutes with the Hamiltonian endomorphisms of the family. -/
+/-- {lean}`E` is {lean}`ω`-self-adjoint and commutes with the Hamiltonian endomorphisms of the
+family. -/
 private def IsSymmCentral (E : Module.End ℝ V) : Prop :=
   LinearMap.IsAdjointPair ω.toBilinForm ω.toBilinForm E E ∧ ∀ i, Commute E (ω.hamiltonianEnd (Q i))
 
@@ -165,13 +172,13 @@ private theorem IsSymmCentral.aeval {E : Module.End ℝ V} (hE : IsSymmCentral �
 /-! ### Irreducible families -/
 
 variable (ω Q) in
-/-- A family is **irreducible** when no symplectic subspace other than `0` and `V` is preserved
+/-- A family is *irreducible* when no symplectic subspace other than $`0` and {lean}`V` is preserved
 by all its Hamiltonian endomorphisms. -/
 private def IsIrreducible : Prop :=
   ∀ L : Submodule ℝ V, ω.IsSymplectic L →
     (∀ i, L ∈ Module.End.invtSubmodule (ω.hamiltonianEnd (Q i))) → L = ⊥ ∨ L = ⊤
 
-/-- For an irreducible family, an `ω`-self-adjoint endomorphism commuting with the family is
+/-- For an irreducible family, an {lean}`ω`-self-adjoint endomorphism commuting with the family is
 injective or nilpotent: its generalized kernel is a symplectic subspace preserved by the
 family. -/
 private theorem IsSymmCentral.injective_or_isNilpotent (hirr : IsIrreducible ω Q)
@@ -189,8 +196,8 @@ private theorem IsSymmCentral.injective_or_isNilpotent (hirr : IsIrreducible ω 
     rw [← htop, Module.End.maxGenEigenspace_eq]
     simp
 
-/-- For an irreducible nondegenerate family, every nonzero element of `sp(V, ω)` commuting with
-the family is injective. -/
+/-- For an irreducible nondegenerate family, every nonzero element of $`sp(V, \omega)` commuting
+with the family is injective. -/
 private theorem IsSkewCentral.eq_zero_or_injective (h : ω.IsNondegenerateQuadraticFamily Q)
     (hirr : IsIrreducible ω Q) {X : Module.End ℝ V} (hX : IsSkewCentral ω Q X) :
     X = 0 ∨ Function.Injective X := by
@@ -200,7 +207,7 @@ private theorem IsSkewCentral.eq_zero_or_injective (h : ω.IsNondegenerateQuadra
       (hX.isSemisimple h))
     rw [pow_mul, sq, hn]
 
-/-- For an irreducible nondegenerate family with an injective element `A`, every self-adjoint
+/-- For an irreducible nondegenerate family with an injective element {lean}`A`, every self-adjoint
 endomorphism commuting with the family is zero or injective. -/
 private theorem IsSymmCentral.eq_zero_or_injective (h : ω.IsNondegenerateQuadraticFamily Q)
     (hirr : IsIrreducible ω Q) {A : Module.End ℝ V} (hA : IsSkewCentral ω Q A)
@@ -231,8 +238,10 @@ private theorem IsSymmCentral.commute_of_injective (h : ω.IsNondegenerateQuadra
   have h₂ (y : V) : E' (A y) = A (E' y) := LinearMap.congr_fun hAE'.eq y
   rwa [h₁, h₂] at this
 
-/-- A polynomial identity behind the complex structure attached to a nonreal root `z` of a real
-polynomial: `((X - re z) / im z)² + 1 = (X² - 2 re z X + |z|²) / (im z)²`. -/
+/-- A polynomial identity behind the complex structure attached to a nonreal root {lean}`z` of a
+real polynomial:
+$`\left(\frac{X - \operatorname{re} z}{\operatorname{im} z}\right)^2 + 1 = \frac{X^2 - 2 \operatorname{re} z \, X + |z|^2}{(\operatorname{im} z)^2}`.
+-/
 private theorem sq_add_one_eq_C_mul_quadratic {z : ℂ} (hz : z.im ≠ 0) :
     (C z.im⁻¹ * (X - C z.re)) * (C z.im⁻¹ * (X - C z.re)) + 1 =
       C (z.im⁻¹ ^ 2) * (X ^ 2 - C (2 * z.re) * X + C (‖z‖ ^ 2)) := by
@@ -241,11 +250,11 @@ private theorem sq_add_one_eq_C_mul_quadratic {z : ℂ} (hz : z.im ≠ 0) :
   simp only [map_add, map_mul, map_pow, C_ofNat]
   linear_combination (-(1 + C z.im⁻¹ * C z.im)) * hb
 
-/-- **Self-adjoint endomorphisms commuting with an irreducible family are complex scalars.** For an
+/-- *Self-adjoint endomorphisms commuting with an irreducible family are complex scalars.* For an
 irreducible nondegenerate family with an injective element, a self-adjoint endomorphism commuting
-with the family is a real scalar, or it is `a + b J` for a self-adjoint `J` commuting with the
-family with `J² = -1`: every polynomial in it is zero or injective, so its minimal polynomial has a
-single real root or a single pair of conjugate complex roots. -/
+with the family is a real scalar, or it is $`a + b J` for a self-adjoint $`J` commuting with the
+family with $`J^2 = -1`: every polynomial in it is zero or injective, so its minimal polynomial has
+a single real root or a single pair of conjugate complex roots. -/
 private theorem IsSymmCentral.eq_algebraMap_or_exists (h : ω.IsNondegenerateQuadraticFamily Q)
     (hirr : IsIrreducible ω Q) {A : Module.End ℝ V} (hA : IsSkewCentral ω Q A)
     (hAi : Function.Injective A) [Nontrivial V] {E : Module.End ℝ V} (hE : IsSymmCentral ω Q E) :
@@ -298,8 +307,8 @@ private theorem IsSymmCentral.eq_algebraMap_or_exists (h : ω.IsNondegenerateQua
       have := congrArg (Polynomial.aeval E) hX
       rwa [aeval_X, map_add, map_smul, aeval_C] at this
 
-/-- Two complex structures `J`, `J'` commuting with an irreducible nondegenerate family with an
-injective element agree up to sign: `(J J' - 1)(J J' + 1) = J² J'² - 1 = 0`. -/
+/-- Two complex structures {lean}`J`, {lean}`J'` commuting with an irreducible nondegenerate family
+with an injective element agree up to sign: $`(J J' - 1)(J J' + 1) = J^2 J'^2 - 1 = 0`. -/
 private theorem eq_or_eq_neg_of_mul_self_eq_neg_one (h : ω.IsNondegenerateQuadraticFamily Q)
     (hirr : IsIrreducible ω Q) {A : Module.End ℝ V} (hA : IsSkewCentral ω Q A)
     (hAi : Function.Injective A) {J J' : Module.End ℝ V} (hJ : IsSymmCentral ω Q J)
@@ -332,18 +341,19 @@ private theorem hasEigenvalue_sq_of_apply {A : Module.End ℝ V} {v : V} (hv : v
     (h : A (A v) = μ • v) : (A ^ 2).HasEigenvalue μ :=
   Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.2 (by rwa [sq]), hv⟩
 
-/-- The spectral condition on the Hamiltonian endomorphism `A = A_P` of a regular element `P` used
-by `IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span`:
-`A²` has distinct nonzero real eigenvalues `μ ∈ s`, `A` has distinct eigenvalues `z ∈ t` in the open
-first quadrant, and `2 |s| + 4 |t| = dim V`. -/
+/-- The spectral condition on the Hamiltonian endomorphism $`A = A_P` of a regular element $`P` used
+by
+{name}`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span`:
+$`A^2` has distinct nonzero real eigenvalues $`\mu \in s`, {lean}`A` has distinct eigenvalues
+$`z \in t` in the open first quadrant, and $`2 |s| + 4 |t| = \dim V`. -/
 private def HasRegularSpectrum (A : Module.End ℝ V) : Prop :=
   ∃ (s : Finset ℝ) (t : Finset ℂ), s.card * 2 + t.card * 4 = finrank ℝ V ∧ (0 : ℝ) ∉ s ∧
     (∀ μ ∈ s, (A ^ 2).HasEigenvalue μ) ∧ (∀ z ∈ t, 0 < z.re ∧ 0 < z.im) ∧
     ∀ z ∈ t, ∃ v w : V, v ≠ 0 ∧ A v = z.re • v - z.im • w ∧ A w = z.im • v + z.re • w
 
 omit [FiniteDimensional ℝ V] in
-/-- Let `A₀ ∈ sp(V, ω)` commute with a self-adjoint `K` with `K² = -1`. The vectors on which `A₀`
-acts as `a + b K`, for `(a, b) ≠ 0`, pair to zero under `ω`. -/
+/-- Let $`A_0 \in sp(V, \omega)` commute with a self-adjoint {lean}`K` with $`K^2 = -1`. The vectors
+on which {lean}`A₀` acts as $`a + b K`, for $`(a, b) \ne 0`, pair to zero under {lean}`ω`. -/
 private theorem apply_eq_zero_of_apply_eq_smul_add_smul {A₀ K : Module.End ℝ V}
     (hA₀ : A₀ ∈ skewAdjointLieSubalgebra ω.toBilinForm)
     (hK : LinearMap.IsAdjointPair ω.toBilinForm ω.toBilinForm K K) (hKK : ∀ v, K (K v) = -v)
@@ -367,7 +377,7 @@ private theorem apply_eq_zero_of_apply_eq_smul_add_smul {A₀ K : Module.End ℝ
   exact (mul_eq_zero.1 this).resolve_left hab
 
 omit [FiniteDimensional ℝ V] in
-/-- In the plane-pair configuration of the focus-focus case, a combination of `v, K v, u, K u`
+/-- In the plane-pair configuration of the focus-focus case, a combination of $`v, K v, u, K u`
 pairing to zero with all four vectors is trivial. -/
 private theorem eq_zero_of_apply_four {K : Module.End ℝ V} {v u : V}
     (hK : LinearMap.IsAdjointPair ω.toBilinForm ω.toBilinForm K K) (hKK : ∀ v, K (K v) = -v)
@@ -397,7 +407,7 @@ private theorem eq_zero_of_apply_four {K : Module.End ℝ V} {v u : V}
     (mul_eq_zero.1 hγ).resolve_left hp, (mul_eq_zero.1 hδ).resolve_left hp⟩
 
 omit [FiniteDimensional ℝ V] in
-/-- In the plane-pair configuration of the focus-focus case, `v, K v, u, K u` are linearly
+/-- In the plane-pair configuration of the focus-focus case, $`v, K v, u, K u` are linearly
 independent and span a symplectic subspace. -/
 private theorem linearIndependent_and_isSymplectic_span_range_four {K : Module.End ℝ V} {v u : V}
     (hK : LinearMap.IsAdjointPair ω.toBilinForm ω.toBilinForm K K) (hKK : ∀ v, K (K v) = -v)
@@ -423,11 +433,11 @@ private theorem linearIndependent_and_isSymplectic_span_range_four {K : Module.E
     (by rw [← ω.neg_eq, ← h₃, ho 3, neg_zero]) (ho 0) (ho 1)]
   simp
 
-/-- **The irreducible case with real scalars.** If every self-adjoint endomorphism commuting with
-an irreducible nondegenerate family is a real scalar, then `V` is a symplectic plane and every
-form `P` of the span with injective `A_P` is regular, with `A_P² = μ ≠ 0`: for `v` with
-`ω (A_P v) v ≠ 0`, the plane spanned by `v` and `A_P v` is symplectic and preserved by the family,
-whose Hamiltonian endomorphisms are multiples of `A_P`. -/
+/-- *The irreducible case with real scalars.* If every self-adjoint endomorphism commuting with an
+irreducible nondegenerate family is a real scalar, then {lean}`V` is a symplectic plane and every
+form {lean}`P` of the span with injective $`A_P` is regular, with $`A_P^2 = \mu \ne 0`: for $`v`
+with $`\omega(A_P v, v) \ne 0`, the plane spanned by $`v` and $`A_P v` is symplectic and preserved
+by the family, whose Hamiltonian endomorphisms are multiples of $`A_P`. -/
 private theorem hasRegularSpectrum_of_forall_eq_algebraMap (h : ω.IsNondegenerateQuadraticFamily Q)
     (hirr : IsIrreducible ω Q) [Nontrivial V] {P : QuadraticForm ℝ V}
     (hP : P ∈ Submodule.span ℝ (Set.range Q)) (hAi : Function.Injective (ω.hamiltonianEnd P))
@@ -485,9 +495,9 @@ private theorem hasRegularSpectrum_of_forall_eq_algebraMap (h : ω.IsNondegenera
   exact hasEigenvalue_sq_of_apply hv₀ (hAA v₀)
 
 omit [FiniteDimensional ℝ V] in
-/-- Let `A₀ ∈ sp(V, ω)` commute with a self-adjoint `K`, `K² = -1`, with
-`A₀² = (a + b K)² = a² - b² + 2 a b K` for `a, b > 0`. The vectors with `A₀ v = (a + b K) v`
-and those with `A₀ u = -(a + b K) u` meet only in `0`. -/
+/-- Let $`A_0 \in sp(V, \omega)` commute with a self-adjoint {lean}`K`, $`K^2 = -1`, with
+$`A_0^2 = (a + b K)^2 = a^2 - b^2 + 2 a b K` for $`a, b > 0`. The vectors with
+$`A_0 v = (a + b K) v` and those with $`A_0 u = -(a + b K) u` meet only in $`0`. -/
 private theorem eq_zero_of_apply_eq_smul_add_smul_of_apply_eq_neg {K : Module.End ℝ V}
     {A₀ : Module.End ℝ V} (hKK : ∀ v, K (K v) = -v) {a b : ℝ} (ha : 0 < a) {x : V}
     (h₁ : A₀ x = a • x + b • K x) (h₂ : A₀ x = (-a) • x + (-b) • K x) : x = 0 := by
@@ -503,10 +513,11 @@ private theorem eq_zero_of_apply_eq_smul_add_smul_of_apply_eq_neg {K : Module.En
     simp
   exact (smul_eq_zero.1 this).resolve_left (by positivity)
 
-/-- **The Lagrangian pair of a focus-focus element.** With `A₀`, `K`, `a`, `b` as in
-`eq_zero_of_apply_eq_smul_add_smul_of_apply_eq_neg`, the kernels of `A₀ - (a + b K)` and
-`A₀ + (a + b K)` are isotropic and span `V`, since their product is `A₀² - (a + b K)² = 0`. Hence
-there are `v ≠ 0` in the first and `u` in the second with `ω v u ≠ 0`. -/
+/-- *The Lagrangian pair of a focus-focus element.* With {lean}`A₀`, {lean}`K`, {lean}`a`, {lean}`b`
+as in {name}`eq_zero_of_apply_eq_smul_add_smul_of_apply_eq_neg`, the kernels of $`A_0 - (a + b K)`
+and $`A_0 + (a + b K)` are isotropic and span {lean}`V`, since their product is
+$`A_0^2 - (a + b K)^2 = 0`. Hence there are $`v \ne 0` in the first and $`u` in the second with
+$`\omega v u \ne 0`. -/
 private theorem exists_apply_eq_smul_add_smul_and_apply_eq_neg [Nontrivial V]
     {A₀ K : Module.End ℝ V} (hA₀ : A₀ ∈ skewAdjointLieSubalgebra ω.toBilinForm)
     (hK : LinearMap.IsAdjointPair ω.toBilinForm ω.toBilinForm K K) (hKK : ∀ v, K (K v) = -v)
@@ -563,10 +574,11 @@ private theorem exists_apply_eq_smul_add_smul_and_apply_eq_neg [Nontrivial V]
   beta_reduce at hvu hvy ⊢
   rw [map_add, hvy, hvu, add_zero]
 
-/-- If every self-adjoint endomorphism commuting with the family lies in `ℝ + ℝ K`, `K² = -1`,
-and `A₀² = x₀ + y₀ K` with `y₀ ≠ 0`, then every element `X` of `sp(V, ω)` commuting with the
-family is a combination of `A₀` and `K A₀`: `A₀ X` is self-adjoint, hence `α + β K`, and `x₀ + y₀ K`
-is invertible in `ℝ + ℝ K`. -/
+/-- If every self-adjoint endomorphism commuting with the family lies in
+$`\mathbb{R} + \mathbb{R} K`, $`K^2 = -1`, and $`A_0^2 = x_0 + y_0 K` with $`y_0 \ne 0`, then every
+element {name}`X` of $`sp(V, \omega)` commuting with the family is a combination of {lean}`A₀` and
+$`K A_0`: $`A_0 X` is self-adjoint, hence $`\alpha + \beta K`, and $`x_0 + y_0 K` is invertible in
+$`\mathbb{R} + \mathbb{R} K`. -/
 private theorem IsSkewCentral.exists_apply_eq_smul_add_smul
     (h : ω.IsNondegenerateQuadraticFamily Q) {A₀ K X : Module.End ℝ V}
     (hA₀ : IsSkewCentral ω Q A₀) (hKK : ∀ v, K (K v) = -v)
@@ -590,12 +602,12 @@ private theorem IsSkewCentral.exists_apply_eq_smul_add_smul
     linear_combination (norm := module) x₀ • e - y₀ • eK
   rw [mul_smul, mul_smul, ← smul_add, ← key, smul_smul, inv_mul_cancel₀ hc, one_smul]
 
-/-- **The irreducible case with a complex structure.** Let `A₀ = A_{P₀}` commute with a
-self-adjoint `K`, `K² = -1`, such that every Hamiltonian endomorphism of the family is a combination
-of `A₀` and `K A₀`. If `A₀ v = (a + b K) v` with `v ≠ 0` and `A₀ u = -(a + b K) u` with
-`ω v u ≠ 0`, for `a, b > 0`, then `v, K v, u, K u` span a symplectic subspace preserved by the
-family. For an irreducible family it is `V`, so `V` has dimension four and `P₀` is a regular
-focus-focus element, with eigenvalue `a + b i`. -/
+/-- *The irreducible case with a complex structure.* Let $`A_0 = A_{P_0}` commute with a
+self-adjoint {lean}`K`, $`K^2 = -1`, such that every Hamiltonian endomorphism of the family is a
+combination of $`A_0` and $`K A_0`. If $`A_0 v = (a + b K) v` with $`v \ne 0` and
+$`A_0 u = -(a + b K) u` with {lean}`ω v u ≠ 0`, for $`a, b > 0`, then $`v, K v, u, K u` span a
+symplectic subspace preserved by the family. For an irreducible family it is {lean}`V`, so {lean}`V`
+has dimension four and {lean}`P₀` is a regular focus-focus element, with eigenvalue $`a + b i`. -/
 private theorem hasRegularSpectrum_of_apply_eq_smul_add_smul (hirr : IsIrreducible ω Q)
     {P₀ : QuadraticForm ℝ V} {K : Module.End ℝ V}
     (hK : LinearMap.IsAdjointPair ω.toBilinForm ω.toBilinForm K K) (hKK : ∀ v, K (K v) = -v)
@@ -654,10 +666,11 @@ private theorem hasRegularSpectrum_of_apply_eq_smul_add_smul (hirr : IsIrreducib
   rw [map_neg, hKA, hv, map_add, map_smul, map_smul, hKK]
   module
 
-/-- If a self-adjoint `J` with `J² = -1` commutes with an irreducible nondegenerate family with an
-injective element `A`, then there is a self-adjoint `K` with `K² = -1` commuting with the family
-such that every self-adjoint endomorphism commuting with the family lies in `ℝ + ℝ K`, and some
-`A₀ ∈ {A, A + A J}` squares to `x₀ + y₁ K` with `y₁ > 0`. -/
+/-- If a self-adjoint {lean}`J` with $`J^2 = -1` commutes with an irreducible nondegenerate family
+with an injective element {lean}`A`, then there is a self-adjoint $`K` with $`K^2 = -1` commuting
+with the family such that every self-adjoint endomorphism commuting with the family lies in
+$`\mathbb{R} + \mathbb{R} K`, and some $`A_0 \in \{A, A + A J\}` squares to $`x_0 + y_1 K` with
+$`y_1 > 0`. -/
 private theorem exists_apply_apply_eq_smul_add_smul_of_mul_self_eq_neg_one
     (h : ω.IsNondegenerateQuadraticFamily Q) (hirr : IsIrreducible ω Q) [Nontrivial V]
     {A : Module.End ℝ V} (hA : IsSkewCentral ω Q A) (hAi : Function.Injective A)
@@ -700,10 +713,11 @@ private theorem exists_apply_apply_eq_smul_add_smul_of_mul_self_eq_neg_one
     exact ⟨a, -b, by simp⟩
   · exact ⟨A₀, J, hA₀, hJ, hJpt, hspanJ, x₀, y₀, hpos, hAA⟩
 
-/-- **The irreducible case with a complex structure.** If a self-adjoint `J` with `J² = -1`
-commutes with an irreducible nondegenerate family with an injective element `A`, then every
-self-adjoint endomorphism commuting with the family lies in `ℝ + ℝ J`, some `A₀ ∈ {A, A + A J}`
-squares to `x₀ + y₀ J` with `y₀ ≠ 0`, and the span contains a regular focus-focus element. -/
+/-- *The irreducible case with a complex structure.* If a self-adjoint {lean}`J` with $`J^2 = -1`
+commutes with an irreducible nondegenerate family with an injective element {lean}`A`, then every
+self-adjoint endomorphism commuting with the family lies in $`\mathbb{R} + \mathbb{R} J`, some
+$`A_0 \in \{A, A + A J\}` squares to $`x_0 + y_0 J` with $`y_0 \ne 0`, and the span contains a
+regular focus-focus element. -/
 private theorem exists_hasRegularSpectrum_of_mul_self_eq_neg_one
     (h : ω.IsNondegenerateQuadraticFamily Q) (hirr : IsIrreducible ω Q) [Nontrivial V]
     {A : Module.End ℝ V} (hA : IsSkewCentral ω Q A) (hAi : Function.Injective A)
@@ -729,9 +743,10 @@ private theorem exists_hasRegularSpectrum_of_mul_self_eq_neg_one
     (fun i ↦ IsSkewCentral.exists_apply_eq_smul_add_smul h hA₀ hKK hspanK hy₁.ne' hAAK
       (isSkewCentral_hamiltonianEnd h (Submodule.subset_span ⟨i, rfl⟩))) ha hb hv0 hv hu hvu⟩
 
-/-- **The irreducible case.** An irreducible nondegenerate family on a nonzero space has a regular
+/-- *The irreducible case.* An irreducible nondegenerate family on a nonzero space has a regular
 element in its span: either every self-adjoint endomorphism commuting with the family is a real
-scalar and `V` is a plane, or one of them is a complex structure and `V` has dimension four. -/
+scalar and {lean}`V` is a plane, or one of them is a complex structure and {lean}`V` has dimension
+four. -/
 private theorem exists_hasRegularSpectrum_of_isIrreducible (h : ω.IsNondegenerateQuadraticFamily Q)
     (hirr : IsIrreducible ω Q) [Nontrivial V] :
     ∃ P ∈ Submodule.span ℝ (Set.range Q), HasRegularSpectrum (ω.hamiltonianEnd P) := by
@@ -752,8 +767,8 @@ private theorem exists_hasRegularSpectrum_of_isIrreducible (h : ω.IsNondegenera
 
 /-! ### Gluing along invariant symplectic splittings -/
 
-/-- A positive scale `c` separating the spectral data of two summands: `c² s₂` avoids `s₁` and
-`c t₂` avoids `t₁`. -/
+/-- A positive scale $`c` separating the spectral data of two summands: $`c^2 s_2` avoids {lean}`s₁`
+and $`c t_2` avoids {lean}`t₁`. -/
 private theorem exists_pos_forall_mul_notMem (s₁ s₂ : Finset ℝ) (t₁ t₂ : Finset ℂ)
     (hs₂ : (0 : ℝ) ∉ s₂) (ht₂ : ∀ z ∈ t₂, 0 < z.re ∧ 0 < z.im) :
     ∃ c : ℝ, 0 < c ∧ (∀ μ ∈ s₂, c ^ 2 * μ ∉ s₁) ∧ ∀ z ∈ t₂, (c : ℂ) * z ∉ t₁ := by
@@ -771,9 +786,10 @@ private theorem exists_pos_forall_mul_notMem (s₁ s₂ : Finset ℝ) (t₁ t₂
     have hz0 : z ≠ 0 := fun h0 ↦ by simpa [h0] using (ht₂ z hz).1
     simp [mul_div_assoc, div_self hz0]
 
-/-- **Combining regular spectra.** Let `V = L ⊕ L'` and let `A₁`, `A₂` have regular spectra on `L`
-and `L'`. For some `c`, every endomorphism of `V` acting as `A₁` on `L` and as `c A₂` on `L'`
-has regular spectrum: `c` separates the eigenvalues of `A₁` from those of `c A₂`. -/
+/-- *Combining regular spectra.* Let $`V = L \oplus L'` and let {lean}`A₁`, {lean}`A₂` have regular
+spectra on {lean}`L` and {lean}`L'`. For some $`c`, every endomorphism of {lean}`V` acting as
+{lean}`A₁` on {lean}`L` and as $`c A_2` on {lean}`L'` has regular spectrum: $`c` separates the
+eigenvalues of {lean}`A₁` from those of $`c A_2`. -/
 private theorem exists_forall_hasRegularSpectrum {L L' : Submodule ℝ V} (hLL' : IsCompl L L')
     {A₁ : Module.End ℝ L} {A₂ : Module.End ℝ L'} (h₁ : HasRegularSpectrum A₁)
     (h₂ : HasRegularSpectrum A₂) :
@@ -824,18 +840,19 @@ private theorem exists_forall_hasRegularSpectrum {L L' : Submodule ℝ V} (hLL' 
       exact ⟨v, w, by simpa using hv, by rw [hA₂, h₁]; simp [smul_sub, smul_smul],
         by rw [hA₂, h₂]; simp [smul_add, smul_smul]⟩
 
-/-- If `A_R` preserves a symplectic subspace `L` to which `R` restricts as `P`, then `A_R` acts on
-`L` as the Hamiltonian endomorphism of `P` for the restricted symplectic form. -/
+/-- If $`A_R` preserves a symplectic subspace {lean}`L` to which {lean}`R` restricts as {lean}`P`,
+then $`A_R` acts on {lean}`L` as the Hamiltonian endomorphism of {lean}`P` for the restricted
+symplectic form. -/
 private theorem hamiltonianEnd_coe_of_comp_subtype_eq {L : Submodule ℝ V} (hL : ω.IsSymplectic L)
     {R : QuadraticForm ℝ V} (hRL : ∀ v ∈ L, ω.hamiltonianEnd R v ∈ L) {P : QuadraticForm ℝ L}
     (hRP : R.comp L.subtype = P) (a : L) :
     ω.hamiltonianEnd R a = ((ω.restrict L hL.nondegenerate_restrict).hamiltonianEnd P a : V) := by
   rw [← hRP, hamiltonianEnd_comp_subtype hL hRL, LinearMap.coe_restrict_apply]
 
-/-- **Gluing regular elements.** Let a symplectic subspace `L` be preserved by a nondegenerate
-family, and let `P₁` and `P₂` be regular elements of the restrictions of the family to `L` and to
-`L^ω`. For a scale `c > 0` separating their spectra, the form equal to `P₁` on `L` and to `c P₂` on
-`L^ω` is a regular element of the family. -/
+/-- *Gluing regular elements.* Let a symplectic subspace {lean}`L` be preserved by a nondegenerate
+family, and let {lean}`P₁` and {lean}`P₂` be regular elements of the restrictions of the family to
+{lean}`L` and to $`L^{\omega}`. For a scale $`c > 0` separating their spectra, the form equal to
+{lean}`P₁` on {lean}`L` and to $`c P_2` on $`L^{\omega}` is a regular element of the family. -/
 private theorem exists_hasRegularSpectrum_of_isSymplectic (h : ω.IsNondegenerateQuadraticFamily Q)
     {L : Submodule ℝ V} (hL : ω.IsSymplectic L)
     (hQL : ∀ i, L ∈ Module.End.invtSubmodule (ω.hamiltonianEnd (Q i)))
@@ -893,12 +910,12 @@ private theorem exists_hasRegularSpectrum_aux (n : ℕ) {W : Type*} [AddCommGrou
 
 /-! ### Williamson's classification -/
 
-/-- **Every nondegenerate family has a regular element.** The span of a nondegenerate family of
-quadratic forms on `(V, ω)` contains a form `P` such that the square of its Hamiltonian
-endomorphism has distinct nonzero real eigenvalues `μ ∈ s`, and the Hamiltonian endomorphism itself
-has distinct eigenvalues `z = a + bi`, `a, b > 0`, `z ∈ t`, each with an eigenvector `v + iw`
-(recorded as `v ≠ 0` and `w` with `A_P v = a v - b w`, `A_P w = b v + a w`), with
-`2 |s| + 4 |t| = dim V`. -/
+/-- *Every nondegenerate family has a regular element.* The span of a nondegenerate family of
+quadratic forms on $`(V, \omega)` contains a form $`P` such that the square of its Hamiltonian
+endomorphism has distinct nonzero real eigenvalues $`\mu \in s`, and the Hamiltonian endomorphism
+itself has distinct eigenvalues $`z = a + bi`, $`a, b > 0`, $`z \in t`, each with an eigenvector
+$`v + iw` (recorded as $`v \ne 0` and $`w` with $`A_P v = a v - b w`, $`A_P w = b v + a w`), with
+$`2 |s| + 4 |t| = \dim V`. -/
 theorem exists_mem_span_card_mul_two_add_card_mul_four_eq_finrank
     (h : ω.IsNondegenerateQuadraticFamily Q) :
     ∃ P ∈ Submodule.span ℝ (Set.range Q), ∃ (s : Finset ℝ) (t : Finset ℂ),
@@ -908,12 +925,13 @@ theorem exists_mem_span_card_mul_two_add_card_mul_four_eq_finrank
         ω.hamiltonianEnd P w = z.im • v + z.re • w :=
   exists_hasRegularSpectrum_aux _ ω Q rfl h
 
-/-- **Williamson's classification of nondegenerate families.** For every nondegenerate family `Q`
-of quadratic forms on a finite-dimensional real symplectic vector space, that is, a family whose
-Hamiltonian endomorphisms generate a Cartan subalgebra of `sp(V, ω)`, there are a Darboux basis
-with `m + 2f` planes and a set of elliptic planes among the first `m` whose Williamson blocks span
-the same space as `Q`: elliptic blocks `(xₖ² + yₖ²) / 2`, hyperbolic blocks `xₖ yₖ` and
-focus-focus pairs `x y + x' y'`, `x y' - x' y` on disjoint symplectic coordinate planes. -/
+/-- *Williamson's classification of nondegenerate families.* For every nondegenerate family
+{lean}`Q` of quadratic forms on a finite-dimensional real symplectic vector space, that is, a family
+whose Hamiltonian endomorphisms generate a Cartan subalgebra of $`sp(V, \omega)`, there are a
+Darboux basis with $`m + 2f` planes and a set of elliptic planes among the first $`m` whose
+Williamson blocks span the same space as {lean}`Q`: elliptic blocks $`(x_k^2 + y_k^2) / 2`,
+hyperbolic blocks $`x_k y_k` and focus-focus pairs $`x y + x' y'`, $`x y' - x' y` on disjoint
+symplectic coordinate planes. -/
 theorem exists_isDarbouxBasis_span_eq_span_williamsonBlocks
     (h : ω.IsNondegenerateQuadraticFamily Q) :
     ∃ (m f : ℕ) (b : Basis (Fin (m + f * 2) × Fin 2) ℝ V) (u : Finset (Fin m)),

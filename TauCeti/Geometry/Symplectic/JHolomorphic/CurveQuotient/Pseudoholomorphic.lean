@@ -13,44 +13,52 @@ import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Atlas
 import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Regularity
 import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simple curve underlying a closed pseudoholomorphic curve is pseudoholomorphic
 
-Let `S` be a compact connected Hausdorff Riemann surface, `N` a Hausdorff manifold with a smooth
-almost complex structure `J`, and `u : S → N` a nonconstant pseudoholomorphic map of class `C¹`,
-with the finite preimage `B = u⁻¹(u(Crit u))` of its critical values. In McDuff–Salamon's
-construction of the simple curve underlying `u` (Proposition 2.5.1), `u` factors as `u = v ∘ π`
-through the quotient map `π : S → S / Γ` by the closure `Γ` of the coincident-branch relation,
-with a continuous curve `v : S / Γ → N` (`TauCeti.CoincidentBranchQuotient.curve`), which is
-pseudoholomorphic on the regular part `(S / Γ) \ π(B)`
-(`TauCeti.CoincidentBranchQuotient.isPseudoholomorphicOn_curve`). This file shows that `v` is
-smooth (`TauCeti.CoincidentBranchQuotient.contMDiff_curve`) and pseudoholomorphic on the whole
-Riemann surface `S / Γ` (`TauCeti.CoincidentBranchQuotient.isPseudoholomorphic_curve`), the
-finitely many points of `π(B)` included.
+Let $`S` be a compact connected Hausdorff Riemann surface, $`N` a Hausdorff manifold with a smooth
+almost complex structure $`J`, and $`u : S \to N` a nonconstant pseudoholomorphic map of class
+$`C^1`, with the finite preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))` of its critical values. In
+McDuff–Salamon's construction of the simple curve underlying $`u` (Proposition 2.5.1), $`u` factors
+as $`u = v \circ \pi` through the quotient map $`\pi : S \to S / \Gamma` by the closure $`\Gamma` of
+the coincident-branch relation, with a continuous curve $`v : S / \Gamma \to N`
+({name}`TauCeti.CoincidentBranchQuotient.curve`), which is pseudoholomorphic on the regular part
+$`(S / \Gamma) \setminus \pi(B)`
+({name}`TauCeti.CoincidentBranchQuotient.isPseudoholomorphicOn_curve`). This file shows that $`v` is
+smooth ({forward}`TauCeti.CoincidentBranchQuotient.contMDiff_curve`) and pseudoholomorphic on the
+whole Riemann surface $`S / \Gamma`
+({forward}`TauCeti.CoincidentBranchQuotient.isPseudoholomorphic_curve`), the finitely many points of
+$`\pi(B)` included.
 
-The extension across a point `π z` of `π(B)` needs no energy estimate. Take the holomorphic charts
-`e` of `S / Γ` and `χ` of `S` centred at `π z` and `z` in which `π` reads as `t ↦ t ^ e_z`
-(`TauCeti.CoincidentBranchQuotient.exists_isHolomorphicChart_eq_pow`). For a chart `ψ` of `N`, the
-coordinate expression `w = ψ ∘ v ∘ e⁻¹` then satisfies `w (t ^ e_z) = (ψ ∘ u ∘ χ⁻¹) t`, a smooth
-function of `t`. Off `0` it solves the Cauchy–Riemann equation read in the charts, since `v` is
-pseudoholomorphic off `π(B)`, so it is a weak solution across `0` with the exponent
-`2 + 2 / e_z > 2` (`TauCeti.isWeakCauchyRiemannOn_ball_of_forall_add_pow_eq`). Hence `v` is weakly
-pseudoholomorphic near `π z` in the sense of `TauCeti.IsWeakPseudoholomorphicOn`, and elliptic
-regularity (`TauCeti.IsWeakPseudoholomorphicOn.contMDiffOn`) makes it smooth there.
+The extension across a point $`\pi z` of $`\pi(B)` needs no energy estimate. Take the holomorphic
+charts $`e` of $`S / \Gamma` and $`\chi` of $`S` centred at $`\pi z` and $`z` in which $`\pi` reads
+as $`t \mapsto t^e_z` ({name}`TauCeti.CoincidentBranchQuotient.exists_isHolomorphicChart_eq_pow`).
+For a chart $`\psi` of $`N`, the coordinate expression $`w = \psi \circ v \circ e^{-1}` then
+satisfies $`w (t^e_z) = (\psi \circ u \circ \chi^{-1}) t`, a smooth function of $`t`. Off $`0` it
+solves the Cauchy–Riemann equation read in the charts, since $`v` is pseudoholomorphic off
+$`\pi(B)`, so it is a weak solution across $`0` with the exponent $`2 + 2 / e_z > 2`
+({name}`TauCeti.isWeakCauchyRiemannOn_ball_of_forall_add_pow_eq`). Hence $`v` is weakly
+pseudoholomorphic near $`\pi z` in the sense of {name}`TauCeti.IsWeakPseudoholomorphicOn`, and
+elliptic regularity ({name}`TauCeti.IsWeakPseudoholomorphicOn.contMDiffOn`) makes it smooth there.
 
 ## Main results
 
-In the namespace `TauCeti.CoincidentBranchQuotient`:
+In the namespace {name}`TauCeti.CoincidentBranchQuotient`:
 
-* `contMDiff_curve`: the curve `v` with `u = v ∘ π` is smooth on `S / Γ`.
-* `isPseudoholomorphic_curve`: it is pseudoholomorphic on `S / Γ`.
+* {forward (full := TauCeti.CoincidentBranchQuotient.contMDiff_curve)}`contMDiff_curve`: the curve
+  $`v` with $`u = v \circ \pi` is smooth on $`S / \Gamma`.
+* {forward (full := TauCeti.CoincidentBranchQuotient.isPseudoholomorphic_curve)}`isPseudoholomorphic_curve`:
+  it is pseudoholomorphic on $`S / \Gamma`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012, Proposition 2.5.1 and its proof.
-* C. Wendl, *Lectures on holomorphic curves in symplectic and contact geometry*,
+* C. Wendl, _Lectures on holomorphic curves in symplectic and contact geometry_,
   arXiv:1011.1690, Proposition 4.3.
 -/
 
@@ -70,8 +78,8 @@ variable {S : Type*} [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
   {J : SmoothAlmostComplexStructure I N} {u : S → N}
 
-/-- **The curve is `C¹` where `π` is a local biholomorphism.** At the image of a point `z` with
-`e_z = 1`, the curve `v` is `u` composed with a holomorphic local inverse of `π`. -/
+/-- *The curve is $`C^1` where $`\pi` is a local biholomorphism.* At the image of a point {lean}`z`
+with $`e_z = 1`, the curve $`v` is {lean}`u` composed with a holomorphic local inverse of $`\pi`. -/
 private theorem contMDiffAt_curve_of_eq_one (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     {z : S} (hz : coincidentBranchMultiplicity I u z = 1) :
@@ -89,8 +97,8 @@ private theorem contMDiffAt_curve_of_eq_one (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u
   conv_lhs => rw [← hq]
   exact curve_mk hu.continuous _
 
-/-- **The curve is weakly pseudoholomorphic on the regular part**, for every exponent: there it is
-`C¹` and pseudoholomorphic. -/
+/-- *The curve is weakly pseudoholomorphic on the regular part*, for every exponent: there it is
+$`C^1` and pseudoholomorphic. -/
 private theorem isWeakPseudoholomorphicOn_curve_regularLocus (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     (p : ENNReal) :
@@ -110,12 +118,13 @@ private theorem isWeakPseudoholomorphicOn_curve_regularLocus (hu : ContMDiff �
     (isOpen_regularLocus hu₂ hJu hne) hc).2 (isPseudoholomorphicOn_curve hu hJu hne)
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [CompactSpace S] [PreconnectedSpace S] [T2Space S] [IsManifold I ∞ N] in
-/-- **The coordinate equation across the centre of a branch chart.** Let `φ` be a chart of
-`S / Γ` and `χ` a holomorphic chart of `S` centred at `z` with `φ (π w) = χ(w) ^ k` on the source of
-`χ`, and let `ψ` be a chart of `N` at `u z`. If the coordinate expression `ψ ∘ v ∘ φ⁻¹` solves a
-weak Cauchy–Riemann equation on a punctured disc `B(0, ε) \ {0}`, it solves it on a disc `B(0, r)`
-with the exponent `2 + 2 / k`: after the substitution `t ↦ t ^ k` it is the smooth map
-`ψ ∘ u ∘ χ⁻¹`. -/
+/-- *The coordinate equation across the centre of a branch chart.* Let {lean}`φ` be a chart of
+$`S / \Gamma` and {lean}`χ` a holomorphic chart of {lean}`S` centred at {lean}`z` with
+$`\varphi (\pi w) = \chi(w)^k` on the source of {lean}`χ`, and let {lean}`ψ` be a chart of {lean}`N`
+at {lean}`u z`. If the coordinate expression $`\psi \circ v \circ \varphi^{-1}` solves a weak
+Cauchy–Riemann equation on a punctured disc $`B(0, \varepsilon) \setminus \{0\}`, it solves it on a
+disc $`B(0, r)` with the exponent $`2 + 2 / k`: after the substitution $`t \mapsto t^k` it is the
+smooth map $`\psi \circ u \circ \chi^{-1}`. -/
 private theorem exists_ball_isWeakCauchyRiemannOn_chart (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) {z : S}
     {k : ℕ} (hk : k ≠ 0) {φ : OpenPartialHomeomorph (CoincidentBranchQuotient I u) ℂ}
     {χ : OpenPartialHomeomorph S ℂ} (hχ : χ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 S)
@@ -158,11 +167,12 @@ private theorem exists_ball_isWeakCauchyRiemannOn_chart (hu : ContMDiff 𝓘(ℝ
     (hU.mono hρ'O) (fun s hs ↦ hw s (hρ'O hs))
     (hoff.mono (sdiff_subset_sdiff_left (ball_subset_ball hρk)))⟩
 
-/-- **The coordinate equation in a branch chart.** Let `φ` be a holomorphic chart of `S / Γ` and
-`χ` a holomorphic chart of `S` centred at `z`, with `φ (π w) = χ(w) ^ k` on the source of `χ`, and
-let `t` be an open set whose points other than `π z` lie in the regular part. In every chart `ψ` of
-`N`, the coordinate expression of `v` solves the coordinate equation on the part of the target of
-`φ` over `t`, with the exponent `2 + 2 / k`. -/
+/-- *The coordinate equation in a branch chart.* Let {lean}`φ` be a holomorphic chart of
+$`S / \Gamma` and {lean}`χ` a holomorphic chart of {lean}`S` centred at {lean}`z`, with
+$`\varphi (\pi w) = \chi(w)^k` on the source of {lean}`χ`, and let {lean}`t` be an open set whose
+points other than $`\pi z` lie in the regular part. In every chart {lean}`ψ` of {lean}`N`, the
+coordinate expression of $`v` solves the coordinate equation on the part of the target of {lean}`φ`
+over {lean}`t`, with the exponent $`2 + 2 / k`. -/
 private theorem isWeakCauchyRiemannOn_chart_curve (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     {z : S} {k : ℕ} (hk : k ≠ 0) {φ : OpenPartialHomeomorph (CoincidentBranchQuotient I u) ℂ}
@@ -211,9 +221,9 @@ private theorem isWeakCauchyRiemannOn_chart_curve (hu : ContMDiff 𝓘(ℝ, ℂ)
     hε (hoff.mono (sdiff_subset_sdiff_left hεΩ))
   exact ⟨ball 0 r, mem_nhdsWithin_of_mem_nhds (ball_mem_nhds _ hr), h⟩
 
-/-- **The curve is weakly pseudoholomorphic near every point.** Every point `π z` of `S / Γ` has
-an open neighbourhood on which `v` is weakly pseudoholomorphic for the exponent `2 + 2 / e_z`:
-the branch chart at `π z`, deprived of the other points of `π(B)`. -/
+/-- *The curve is weakly pseudoholomorphic near every point.* Every point $`\pi z` of $`S / \Gamma`
+has an open neighbourhood on which $`v` is weakly pseudoholomorphic for the exponent $`2 + 2 / e_z`:
+the branch chart at $`\pi z`, deprived of the other points of $`\pi(B)`. -/
 private theorem exists_isWeakPseudoholomorphicOn_curve (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     (q : CoincidentBranchQuotient I u) :
@@ -252,11 +262,12 @@ private theorem exists_isWeakPseudoholomorphicOn_curve (hu : ContMDiff 𝓘(ℝ,
     (continuous_curve hu.continuous).continuousOn fun ψ hψ y hy _ ↦ ⟨φ, rfl, hy.1,
       isWeakCauchyRiemannOn_chart_curve hu hJu hne hk.ne' hφA hχ hzχ hχ0 hmaps hpow ht htR hψ⟩
 
-/-- **The simple curve is smooth.** Let `u` be a nonconstant `C¹` pseudoholomorphic map from a
-compact connected Hausdorff Riemann surface `S` into a Hausdorff almost complex manifold `N`. Then
-the curve `v : S / Γ → N` with `u = v ∘ π` is smooth on the Riemann surface `S / Γ`, with the atlas
-of branch charts `TauCeti.CoincidentBranchQuotient.chartedSpace`, including at the finitely many
-images of the preimage `B = u⁻¹(u(Crit u))` of the critical values of `u`. -/
+/-- *The simple curve is smooth.* Let {lean}`u` be a nonconstant $`C^1` pseudoholomorphic map from a
+compact connected Hausdorff Riemann surface {lean}`S` into a Hausdorff almost complex manifold
+{lean}`N`. Then the curve $`v : S / \Gamma \to N` with $`u = v \circ \pi` is smooth on the Riemann
+surface $`S / \Gamma`, with the atlas of branch charts
+{name}`TauCeti.CoincidentBranchQuotient.chartedSpace`, including at the finitely many images of the
+preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))` of the critical values of {lean}`u`. -/
 theorem contMDiff_curve (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
     letI := chartedSpace hu hJu hne
@@ -267,11 +278,12 @@ theorem contMDiff_curve (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
   obtain ⟨t, ht, hqt, p, hp, h⟩ := exists_isWeakPseudoholomorphicOn_curve hu hJu hne q
   exact (h.contMDiffOn ht hp).contMDiffAt (ht.mem_nhds hqt)
 
-/-- **The simple curve is pseudoholomorphic.** Let `u` be a nonconstant `C¹` pseudoholomorphic map
-from a compact connected Hausdorff Riemann surface `S` into a Hausdorff almost complex manifold
-`N`. Then the curve `v : S / Γ → N` with `u = v ∘ π` is pseudoholomorphic on the Riemann surface
-`S / Γ`, with the atlas of branch charts `TauCeti.CoincidentBranchQuotient.chartedSpace`, including
-at the finitely many images of the preimage `B = u⁻¹(u(Crit u))` of the critical values of `u`. -/
+/-- *The simple curve is pseudoholomorphic.* Let {lean}`u` be a nonconstant $`C^1` pseudoholomorphic
+map from a compact connected Hausdorff Riemann surface {lean}`S` into a Hausdorff almost complex
+manifold {lean}`N`. Then the curve $`v : S / \Gamma \to N` with $`u = v \circ \pi` is
+pseudoholomorphic on the Riemann surface $`S / \Gamma`, with the atlas of branch charts
+{name}`TauCeti.CoincidentBranchQuotient.chartedSpace`, including at the finitely many images of the
+preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))` of the critical values of {lean}`u`. -/
 theorem isPseudoholomorphic_curve (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
     letI := chartedSpace hu hJu hne

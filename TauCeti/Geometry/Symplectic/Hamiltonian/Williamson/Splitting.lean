@@ -12,72 +12,82 @@ import Mathlib.LinearAlgebra.Semisimple
 import TauCeti.LinearAlgebra.Eigenspace.Commute
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting nondegenerate quadratic families along symplectic decompositions
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space and `Q` a nondegenerate family of
-quadratic forms on it (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`): the Hamiltonian
-endomorphisms `A_{Q i}` generate a Cartan subalgebra `𝔥` of `sp(V, ω)`. Williamson's
-classification of such families proceeds by splitting `V` into `ω`-orthogonal symplectic summands
-preserved by `𝔥`, such as the sums of generalized eigenspaces of one element for its real,
-imaginary and complex eigenvalues, and classifying the family on each summand. This file supplies
-the splitting step: nondegeneracy, and the span of the family, decompose along any such summand.
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space and $`Q` a nondegenerate
+family of quadratic forms on it ({name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`): the
+Hamiltonian endomorphisms $`A_{Q i}` generate a Cartan subalgebra $`\mathfrak{h}` of
+$`sp(V, \omega)`. Williamson's classification of such families proceeds by splitting $`V` into
+$`\omega`-orthogonal symplectic summands preserved by $`\mathfrak{h}`, such as the sums of
+generalized eigenspaces of one element for its real, imaginary and complex eigenvalues, and
+classifying the family on each summand. This file supplies the splitting step: nondegeneracy, and
+the span of the family, decompose along any such summand.
 
-On a direct sum `(V₁ × V₂, ω₁ ⊕ ω₂)`, let `Q₁` and `Q₂` be families on the two summands and write
-`Q₁ ⊕ 0` and `0 ⊕ Q₂` for the two families extended by zero.
+On a direct sum $`(V_1 \times V_2, \omega_1 \oplus \omega_2)`, let $`Q_1` and $`Q_2` be families on
+the two summands and write $`Q_1 \oplus 0` and $`0 \oplus Q_2` for the two families extended by
+zero.
 
-* The family obtained by concatenating `Q₁ ⊕ 0` and `0 ⊕ Q₂` is nondegenerate exactly when `Q₁`
-  and `Q₂` both are (`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_sumElim_prod_iff`).
-  No compatibility between the two families is needed: a Cartan subalgebra of a symplectic Lie
-  algebra kills no nonzero vector
-  (`IsNondegenerateQuadraticFamily.eq_zero_of_forall_hamiltonianEnd_apply_eq_zero`),
-  so no off-diagonal endomorphism normalizes `𝔥₁ × 𝔥₂`.
-* A nondegenerate family of block-diagonal forms `Q₁ i ⊕ Q₂ i` has the same span as the
-  concatenation of `Q₁ ⊕ 0` and `0 ⊕ Q₂`
-  (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.span_range_prod_eq`): `Q₁ i ⊕ 0`
-  Poisson-commutes with the family, so it lies in its span. Hence the families `Q₁` and `Q₂` are
-  nondegenerate (`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_prod_iff`).
+* The family obtained by concatenating $`Q_1 \oplus 0` and $`0 \oplus Q_2` is nondegenerate exactly
+  when $`Q_1` and $`Q_2` both are
+  ({forward}`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_sumElim_prod_iff`). No
+  compatibility between the two families is needed: a Cartan subalgebra of a symplectic Lie algebra
+  kills no nonzero vector
+  ({forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.eq_zero_of_forall_hamiltonianEnd_apply_eq_zero)}`IsNondegenerateQuadraticFamily.eq_zero_of_forall_hamiltonianEnd_apply_eq_zero`),
+  so no off-diagonal endomorphism normalizes $`\mathfrak{h}_1 \times \mathfrak{h}_2`.
+* A nondegenerate family of block-diagonal forms $`Q_1 i \oplus Q_2 i` has the same span as the
+  concatenation of $`Q_1 \oplus 0` and $`0 \oplus Q_2`
+  ({forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.span_range_prod_eq`):
+  $`Q_1 i \oplus 0` Poisson-commutes with the family, so it lies in its span. Hence the families
+  $`Q_1` and $`Q_2` are nondegenerate
+  ({forward}`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_prod_iff`).
 
-Inside `V`, a symplectic subspace `L` preserved by every `A_{Q i}` splits `V = L ⊕ L^ω`, where
-`L^ω` is preserved too, and the restrictions of a nondegenerate family to `L` and `L^ω` are
-nondegenerate (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict`,
-`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict_orthogonal`). For a form `P` in
-the span of the family and an even polynomial `p`, the vectors killed by a power of `p(A_P)` form
-such a subspace (`IsNondegenerateQuadraticFamily.restrict_maxGenEigenspace_aeval`). The
-Hamiltonian endomorphism of the restriction of a form to such a subspace is the restriction of its
-Hamiltonian endomorphism (`TauCeti.SymplecticForm.hamiltonianEnd_comp_subtype`). Since `A_P` is
-semisimple, `p(A_P)` vanishes on that subspace
-(`Module.End.IsSemisimple.aeval_apply_eq_zero_of_mem_maxGenEigenspace`), and polynomials in `A_P`
-commute with the Hamiltonian endomorphisms of the family
-(`TauCeti.SymplecticForm.commute_aeval_hamiltonianEnd_of_mem_span`).
+Inside $`V`, a symplectic subspace $`L` preserved by every $`A_{Q i}` splits
+$`V = L \oplus L^{\omega}`, where $`L^{\omega}` is preserved too, and the restrictions of a
+nondegenerate family to $`L` and $`L^{\omega}` are nondegenerate
+({forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict`,
+{forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict_orthogonal`). For a form
+$`P` in the span of the family and an even polynomial $`p`, the vectors killed by a power of
+$`p(A_P)` form such a subspace
+({forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict_maxGenEigenspace_aeval)}`IsNondegenerateQuadraticFamily.restrict_maxGenEigenspace_aeval`).
+The Hamiltonian endomorphism of the restriction of a form to such a subspace is the restriction of
+its Hamiltonian endomorphism ({forward}`TauCeti.SymplecticForm.hamiltonianEnd_comp_subtype`). Since
+$`A_P` is semisimple, $`p(A_P)` vanishes on that subspace
+({name (scope := "TauCeti.LinearAlgebra.Eigenspace.Semisimple")}`Module.End.IsSemisimple.aeval_apply_eq_zero_of_mem_maxGenEigenspace`),
+and polynomials in $`A_P` commute with the Hamiltonian endomorphisms of the family
+({forward}`TauCeti.SymplecticForm.commute_aeval_hamiltonianEnd_of_mem_span`).
 
 On a product of two symplectic planes, any two nondegenerate forms on the planes, extended by zero,
 form a nondegenerate family
-(`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_prod_of_finrank_eq_two`).
+({forward}`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_prod_of_finrank_eq_two`).
 
 ## Main results
 
-* `IsNondegenerateQuadraticFamily.eq_zero_of_forall_hamiltonianEnd_apply_eq_zero`:
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.eq_zero_of_forall_hamiltonianEnd_apply_eq_zero)}`IsNondegenerateQuadraticFamily.eq_zero_of_forall_hamiltonianEnd_apply_eq_zero`:
   the Hamiltonian endomorphisms of a nondegenerate family have no common nonzero null vector.
-* `TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_sumElim_prod_iff`: direct sums of
+* {forward}`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_sumElim_prod_iff`: direct sums of
   families are nondegenerate exactly when both summands are.
-* `TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.span_range_prod_eq`,
-  `TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_prod_iff`: a nondegenerate family of
-  block-diagonal forms splits into nondegenerate families on the two summands.
-* `TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict`,
-  `TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict_orthogonal`: restrictions of a
-  nondegenerate family to an invariant symplectic subspace and its symplectic complement are
+* {forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.span_range_prod_eq`,
+  {forward}`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_prod_iff`: a nondegenerate family
+  of block-diagonal forms splits into nondegenerate families on the two summands.
+* {forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict`,
+  {forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict_orthogonal`: restrictions
+  of a nondegenerate family to an invariant symplectic subspace and its symplectic complement are
   nondegenerate.
-* `TauCeti.SymplecticForm.comp_prodEquivOfIsCompl_eq_prod`,
-  `TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.mem_span_range_iff_exists_prod`: along an
-  invariant symplectic splitting `V = L ⊕ L^ω`, every form of the family is the orthogonal sum of
-  its restrictions, and the span of the family is the sum of the spans of the restrictions.
-* `TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict_maxGenEigenspace_aeval`:
+* {forward}`TauCeti.SymplecticForm.comp_prodEquivOfIsCompl_eq_prod`,
+  {forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.mem_span_range_iff_exists_prod`:
+  along an invariant symplectic splitting $`V = L \oplus L^{\omega}`, every form of the family is
+  the orthogonal sum of its restrictions, and the span of the family is the sum of the spans of the
+  restrictions.
+* {forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.restrict_maxGenEigenspace_aeval`:
   restrictions of a nondegenerate family to the generalized eigenspaces cut out by even
   polynomials in one of its Hamiltonian endomorphisms are nondegenerate.
-* `TauCeti.SymplecticForm.commute_aeval_hamiltonianEnd_of_mem_span`: for `P` and `R` in the span
-  of a Poisson-commuting family, polynomials in `A_P` commute with `A_R`.
+* {forward}`TauCeti.SymplecticForm.commute_aeval_hamiltonianEnd_of_mem_span`: for $`P` and $`R` in
+  the span of a Poisson-commuting family, polynomials in $`A_P` commute with $`A_R`.
 
 ## References
 
@@ -98,8 +108,8 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] {
 
 /-! ### Common null vectors -/
 
-/-- **A nondegenerate family has no common null vector.** If every Hamiltonian endomorphism of a
-nondegenerate family kills `v`, then `v = 0`. -/
+/-- *A nondegenerate family has no common null vector.* If every Hamiltonian endomorphism of a
+nondegenerate family kills {lean}`v`, then $`v = 0`. -/
 theorem IsNondegenerateQuadraticFamily.eq_zero_of_forall_hamiltonianEnd_apply_eq_zero
     {Q : ι → QuadraticForm ℝ V} (h : ω.IsNondegenerateQuadraticFamily Q) {v : V}
     (hv : ∀ i, ω.hamiltonianEnd (Q i) v = 0) : v = 0 := by
@@ -142,8 +152,8 @@ variable {V₁ V₂ : Type*} [AddCommGroup V₁] [Module ℝ V₁] [FiniteDimens
   [AddCommGroup V₂] [Module ℝ V₂] [FiniteDimensional ℝ V₂]
   {ω₁ : SymplecticForm V₁} {ω₂ : SymplecticForm V₂}
 
-/-- A quadratic form on `V₁ × V₂` whose Poisson brackets with two nondegenerate families extended
-by zero lie in the span of these is a direct sum. -/
+/-- A quadratic form on $`V_1 \times V_2` whose Poisson brackets with two nondegenerate families
+extended by zero lie in the span of these is a direct sum. -/
 private theorem exists_eq_prod_of_forall_quadraticPoissonBracket_mem_span
     {Q₁ : ι → QuadraticForm ℝ V₁} {Q₂ : κ → QuadraticForm ℝ V₂}
     (h₁ : ω₁.IsNondegenerateQuadraticFamily Q₁) (h₂ : ω₂.IsNondegenerateQuadraticFamily Q₂)
@@ -184,9 +194,10 @@ private theorem exists_eq_prod_of_forall_quadraticPoissonBracket_mem_span
   obtain ⟨R₁, R₂, rfl, -, -⟩ := exists_eq_prod_of_hamiltonianEnd_eq_prodMap hA
   exact ⟨R₁, R₂, rfl⟩
 
-/-- **Direct sums of nondegenerate families.** For families `Q₁` and `Q₂` of quadratic forms on
-`V₁` and `V₂`, the two families extended by zero form a nondegenerate family on `V₁ × V₂` for the
-direct-sum symplectic form exactly when `Q₁` and `Q₂` are both nondegenerate. -/
+/-- *Direct sums of nondegenerate families.* For families {lean}`Q₁` and {lean}`Q₂` of quadratic
+forms on {lean}`V₁` and {lean}`V₂`, the two families extended by zero form a nondegenerate family on
+$`V_1 \times V_2` for the direct-sum symplectic form exactly when {lean}`Q₁` and {lean}`Q₂` are both
+nondegenerate. -/
 theorem isNondegenerateQuadraticFamily_sumElim_prod_iff {Q₁ : ι → QuadraticForm ℝ V₁}
     {Q₂ : κ → QuadraticForm ℝ V₂} :
     (ω₁.prod ω₂).IsNondegenerateQuadraticFamily
@@ -232,11 +243,11 @@ theorem isNondegenerateQuadraticFamily_sumElim_prod_iff {Q₁ : ι → Quadratic
         at this
       exact QuadraticMap.zero_prod_mem_span_range_sumElim_prod_iff.1 this
 
-/-- **Products of two symplectic planes.** If `Q₁` and `Q₂` are nondegenerate quadratic forms on
-symplectic planes `V₁` and `V₂`, then `Q₁ ⊕ 0` and `0 ⊕ Q₂` form a nondegenerate family on
-`V₁ × V₂` for the direct-sum symplectic form. These are the elliptic–elliptic,
-elliptic–hyperbolic and hyperbolic–hyperbolic types of Williamson's classification in dimension
-four. -/
+/-- *Products of two symplectic planes.* If {lean}`Q₁` and {lean}`Q₂` are nondegenerate quadratic
+forms on symplectic planes {lean}`V₁` and {lean}`V₂`, then $`Q_1 \oplus 0` and $`0 \oplus Q_2` form
+a nondegenerate family on $`V_1 \times V_2` for the direct-sum symplectic form. These are the
+elliptic–elliptic, elliptic–hyperbolic and hyperbolic–hyperbolic types of Williamson's
+classification in dimension four. -/
 theorem isNondegenerateQuadraticFamily_prod_of_finrank_eq_two (hV₁ : finrank ℝ V₁ = 2)
     (hV₂ : finrank ℝ V₂ = 2) {Q₁ : QuadraticForm ℝ V₁} {Q₂ : QuadraticForm ℝ V₂}
     (hQ₁ : Q₁.Nondegenerate) (hQ₂ : Q₂.Nondegenerate) :
@@ -248,10 +259,10 @@ theorem isNondegenerateQuadraticFamily_prod_of_finrank_eq_two (hV₁ : finrank �
   ext
   simp
 
-/-- **Splitting the span of a nondegenerate family of direct sums.** If the direct sums
-`Q₁ i ⊕ Q₂ i` form a nondegenerate family on `V₁ × V₂`, then the family has the same span as the
-two families `Q₁` and `Q₂` extended by zero: each `Q₁ i ⊕ 0` and each `0 ⊕ Q₂ i` lies in its
-span. -/
+/-- *Splitting the span of a nondegenerate family of direct sums.* If the direct sums
+$`Q_1 i \oplus Q_2 i` form a nondegenerate family on $`V_1 \times V_2`, then the family has the same
+span as the two families {lean}`Q₁` and {lean}`Q₂` extended by zero: each $`Q_1 i \oplus 0` and each
+$`0 \oplus Q_2 i` lies in its span. -/
 theorem IsNondegenerateQuadraticFamily.span_range_prod_eq {Q₁ : ι → QuadraticForm ℝ V₁}
     {Q₂ : ι → QuadraticForm ℝ V₂}
     (h : (ω₁.prod ω₂).IsNondegenerateQuadraticFamily fun i ↦ (Q₁ i).prod (Q₂ i)) :
@@ -278,11 +289,11 @@ theorem IsNondegenerateQuadraticFamily.span_range_prod_eq {Q₁ : ι → Quadrat
   · rintro _ ⟨i | i, rfl⟩
     exacts [hmem₁ i, hmem₂ i]
 
-/-- **Nondegenerate families of direct sums.** The direct sums `Q₁ i ⊕ Q₂ i` form a nondegenerate
-family on `V₁ × V₂` exactly when `Q₁` and `Q₂` are nondegenerate and the family has the same span
-as `Q₁` and `Q₂` extended by zero. The span condition is not automatic: on a product of two
-symplectic planes, the single form `Q ⊕ Q` for a positive definite `Q` spans a line in a Cartan
-subalgebra of dimension two. -/
+/-- *Nondegenerate families of direct sums.* The direct sums $`Q_1 i \oplus Q_2 i` form a
+nondegenerate family on $`V_1 \times V_2` exactly when {lean}`Q₁` and {lean}`Q₂` are nondegenerate
+and the family has the same span as {lean}`Q₁` and {lean}`Q₂` extended by zero. The span condition
+is not automatic: on a product of two symplectic planes, the single form $`Q \oplus Q` for a
+positive definite $`Q` spans a line in a Cartan subalgebra of dimension two. -/
 theorem isNondegenerateQuadraticFamily_prod_iff {Q₁ : ι → QuadraticForm ℝ V₁}
     {Q₂ : ι → QuadraticForm ℝ V₂} :
     (ω₁.prod ω₂).IsNondegenerateQuadraticFamily (fun i ↦ (Q₁ i).prod (Q₂ i)) ↔
@@ -306,10 +317,11 @@ section Restrict
 
 variable {Q : ι → QuadraticForm ℝ V} {L : Submodule ℝ V}
 
-/-- **A form preserved by a symplectic splitting is the sum of its restrictions.** If the
-Hamiltonian endomorphism of `R` preserves a symplectic subspace `L`, then along the isomorphism
-`L × L^ω ≃ V`, `(a, b) ↦ a + b`, the form `R` is the orthogonal sum of its restrictions to `L` and
-to `L^ω`: the cross term `polar R a b = ω (A_R a) b` vanishes since `A_R a ∈ L`. -/
+/-- *A form preserved by a symplectic splitting is the sum of its restrictions.* If the Hamiltonian
+endomorphism of {lean}`R` preserves a symplectic subspace {lean}`L`, then along the isomorphism
+$`L \times L^{\omega} \simeq V`, $`(a, b) \mapsto a + b`, the form {lean}`R` is the orthogonal sum
+of its restrictions to {lean}`L` and to $`L^{\omega}`: the cross term
+$`\operatorname{polar}(R, a, b) = \omega(A_R(a), b)` vanishes since $`A_R a \in L`. -/
 theorem comp_prodEquivOfIsCompl_eq_prod (hL : ω.IsSymplectic L) {R : QuadraticForm ℝ V}
     (hR : L ∈ Module.End.invtSubmodule (ω.hamiltonianEnd R)) :
     R.comp (Submodule.prodEquivOfIsCompl L (ω.orthogonal L) hL.isCompl :
@@ -324,9 +336,9 @@ theorem comp_prodEquivOfIsCompl_eq_prod (hL : ω.IsSymplectic L) {R : QuadraticF
     QuadraticMap.prod_apply, Submodule.subtype_apply]
   rw [QuadraticMap.map_add R, hab, add_zero]
 
-/-- Along `L × L^ω ≃ V`, a nondegenerate family preserving the symplectic subspace `L` becomes
-the family of orthogonal sums of its restrictions, which is therefore nondegenerate for the product
-of the restricted forms. -/
+/-- Along $`L \times L^{\omega} \simeq V`, a nondegenerate family preserving the symplectic subspace
+{lean}`L` becomes the family of orthogonal sums of its restrictions, which is therefore
+nondegenerate for the product of the restricted forms. -/
 private theorem IsNondegenerateQuadraticFamily.isNondegenerateQuadraticFamily_prod
     (h : ω.IsNondegenerateQuadraticFamily Q) (hL : ω.IsSymplectic L)
     (hQL : ∀ i, L ∈ Module.End.invtSubmodule (ω.hamiltonianEnd (Q i))) :
@@ -341,7 +353,7 @@ private theorem IsNondegenerateQuadraticFamily.isNondegenerateQuadraticFamily_pr
     (ω.isSymplectomorphism_prodEquivOfIsCompl hL.isCompl) Q).2 h
   rwa [hQe] at this
 
-/-- Restrictions of a nondegenerate family to an invariant symplectic subspace `L` and to its
+/-- Restrictions of a nondegenerate family to an invariant symplectic subspace {lean}`L` and to its
 symplectic complement are nondegenerate. -/
 private theorem IsNondegenerateQuadraticFamily.restrict_and_restrict_orthogonal
     (h : ω.IsNondegenerateQuadraticFamily Q) (hL : ω.IsSymplectic L)
@@ -355,11 +367,11 @@ private theorem IsNondegenerateQuadraticFamily.restrict_and_restrict_orthogonal
   ⟨(isNondegenerateQuadraticFamily_prod_iff.1 this).1,
     (isNondegenerateQuadraticFamily_prod_iff.1 this).2.1⟩
 
-/-- **Spans of a nondegenerate family along an invariant symplectic splitting.** If a symplectic
-subspace `L` is preserved by every Hamiltonian endomorphism of a nondegenerate family `Q`, a form
-`R` lies in the span of `Q` exactly when, along `L × L^ω ≃ V`, it is the orthogonal sum of a form
-in the span of the restrictions of `Q` to `L` and a form in the span of its restrictions to
-`L^ω`. -/
+/-- *Spans of a nondegenerate family along an invariant symplectic splitting.* If a symplectic
+subspace {lean}`L` is preserved by every Hamiltonian endomorphism of a nondegenerate family
+{lean}`Q`, a form {lean}`R` lies in the span of {lean}`Q` exactly when, along
+$`L \times L^{\omega} \simeq V`, it is the orthogonal sum of a form in the span of the restrictions
+of {lean}`Q` to {lean}`L` and a form in the span of its restrictions to $`L^{\omega}`. -/
 theorem IsNondegenerateQuadraticFamily.mem_span_range_iff_exists_prod
     (h : ω.IsNondegenerateQuadraticFamily Q) (hL : ω.IsSymplectic L)
     (hQL : ∀ i, L ∈ Module.End.invtSubmodule (ω.hamiltonianEnd (Q i))) {R : QuadraticForm ℝ V} :
@@ -374,9 +386,9 @@ theorem IsNondegenerateQuadraticFamily.mem_span_range_iff_exists_prod
     (isNondegenerateQuadraticFamily_prod_iff.1 (h.isNondegenerateQuadraticFamily_prod hL hQL)).2.2,
     QuadraticMap.mem_span_range_sumElim_prod_iff]
 
-/-- **Restricting a nondegenerate family to an invariant symplectic subspace.** If a symplectic
-subspace `L` is preserved by every Hamiltonian endomorphism of a nondegenerate family, the
-restrictions of the family to `L` form a nondegenerate family for the restricted symplectic
+/-- *Restricting a nondegenerate family to an invariant symplectic subspace.* If a symplectic
+subspace {lean}`L` is preserved by every Hamiltonian endomorphism of a nondegenerate family, the
+restrictions of the family to {lean}`L` form a nondegenerate family for the restricted symplectic
 form. -/
 theorem IsNondegenerateQuadraticFamily.restrict (h : ω.IsNondegenerateQuadraticFamily Q)
     (hL : ω.IsSymplectic L) (hQL : ∀ i, L ∈ Module.End.invtSubmodule (ω.hamiltonianEnd (Q i))) :
@@ -384,10 +396,10 @@ theorem IsNondegenerateQuadraticFamily.restrict (h : ω.IsNondegenerateQuadratic
       fun i ↦ (Q i).comp L.subtype :=
   (h.restrict_and_restrict_orthogonal hL hQL).1
 
-/-- **Restricting a nondegenerate family to the complement of an invariant symplectic subspace.**
-If a symplectic subspace `L` is preserved by every Hamiltonian endomorphism of a nondegenerate
-family, the restrictions of the family to the symplectic complement `L^ω` form a nondegenerate
-family for the restricted symplectic form. -/
+/-- *Restricting a nondegenerate family to the complement of an invariant symplectic subspace.* If a
+symplectic subspace {lean}`L` is preserved by every Hamiltonian endomorphism of a nondegenerate
+family, the restrictions of the family to the symplectic complement $`L^{\omega}` form a
+nondegenerate family for the restricted symplectic form. -/
 theorem IsNondegenerateQuadraticFamily.restrict_orthogonal
     (h : ω.IsNondegenerateQuadraticFamily Q) (hL : ω.IsSymplectic L)
     (hQL : ∀ i, L ∈ Module.End.invtSubmodule (ω.hamiltonianEnd (Q i))) :
@@ -396,12 +408,12 @@ theorem IsNondegenerateQuadraticFamily.restrict_orthogonal
       fun i ↦ (Q i).comp (ω.orthogonal L).subtype :=
   (h.restrict_and_restrict_orthogonal hL hQL).2
 
-/-- **Restricting a nondegenerate family to a generalized eigenspace.** Let `P` lie in the span of
-a nondegenerate family and let `p` be an even polynomial, `p(-X) = p`. The vectors killed by a
-power of `p(A_P)` form a symplectic subspace
-(`TauCeti.SymplecticForm.isSymplectic_maxGenEigenspace_aeval`), preserved by the family, and the
-restrictions of the family to it are nondegenerate. For `p = X² - a²`, `X² + b²` and
-`(X² - 2aX + a² + b²)(X² + 2aX + a² + b²)` this splits off the hyperbolic, elliptic and
+/-- *Restricting a nondegenerate family to a generalized eigenspace.* Let {lean}`P` lie in the span
+of a nondegenerate family and let {lean}`p` be an even polynomial, $`p(-X) = p`. The vectors killed
+by a power of $`p(A_P)` form a symplectic subspace
+({name}`TauCeti.SymplecticForm.isSymplectic_maxGenEigenspace_aeval`), preserved by the family, and
+the restrictions of the family to it are nondegenerate. For $`p = X^2 - a^2`, $`X^2 + b^2` and
+$`(X^2 - 2aX + a^2 + b^2)(X^2 + 2aX + a^2 + b^2)` this splits off the hyperbolic, elliptic and
 focus-focus parts of the family. -/
 theorem IsNondegenerateQuadraticFamily.restrict_maxGenEigenspace_aeval
     (h : ω.IsNondegenerateQuadraticFamily Q) {P : QuadraticForm ℝ V}
@@ -418,9 +430,9 @@ theorem IsNondegenerateQuadraticFamily.restrict_maxGenEigenspace_aeval
     ω.quadraticPoissonBracket_eq_zero_of_mem_span h.quadraticPoissonBracket_eq_zero
       (Submodule.subset_span ⟨i, rfl⟩) hP).symm
 
-/-- **Hamiltonian endomorphisms of restrictions.** If the Hamiltonian endomorphism of a quadratic
-form `R` preserves a symplectic subspace `L`, the Hamiltonian endomorphism of the restriction of
-`R` to `L`, for the restricted symplectic form, is the restriction of `A_R`. -/
+/-- *Hamiltonian endomorphisms of restrictions.* If the Hamiltonian endomorphism of a quadratic form
+{lean}`R` preserves a symplectic subspace {lean}`L`, the Hamiltonian endomorphism of the restriction
+of {lean}`R` to {lean}`L`, for the restricted symplectic form, is the restriction of $`A_R`. -/
 theorem hamiltonianEnd_comp_subtype (hL : ω.IsSymplectic L) {R : QuadraticForm ℝ V}
     (hR : ∀ v ∈ L, ω.hamiltonianEnd R v ∈ L) :
     (ω.restrict L hL.nondegenerate_restrict).hamiltonianEnd (R.comp L.subtype) =
@@ -428,8 +440,8 @@ theorem hamiltonianEnd_comp_subtype (hL : ω.IsSymplectic L) {R : QuadraticForm 
   ((ω.restrict L hL.nondegenerate_restrict).eq_hamiltonianEnd_iff.2 fun v w ↦ by
     simp [QuadraticMap.polar]).symm
 
-/-- For `P` and `R` in the span of a Poisson-commuting family, every polynomial in `A_P` commutes
-with `A_R`. -/
+/-- For {lean}`P` and {lean}`R` in the span of a Poisson-commuting family, every polynomial in
+$`A_P` commutes with $`A_R`. -/
 theorem commute_aeval_hamiltonianEnd_of_mem_span
     (hQ : ∀ i j, ω.quadraticPoissonBracket (Q i) (Q j) = 0) {P R : QuadraticForm ℝ V}
     (hP : P ∈ Submodule.span ℝ (Set.range Q)) (hR : R ∈ Submodule.span ℝ (Set.range Q))

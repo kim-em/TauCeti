@@ -8,20 +8,23 @@ module
 public import TauCeti.Geometry.Symplectic.Finrank
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+
 /-!
 # The real Cauchy–Riemann symbol
 
-For almost complex structures `j`, `J` and a real covector `λ`, the unnormalized real
-Cauchy–Riemann symbol sends `q` to `v ↦ λ(j v) q - λ(v) J q`. Its values are complex
-antilinear maps. Over a complex line it is bijective onto those maps whenever `λ ≠ 0`.
-This is the fiberwise ellipticity statement used for normal operators of pseudoholomorphic
-curves, and does not require the operator to be complex linear in its section argument.
+For almost complex structures $`j`, $`J` and a real covector $`\lambda`, the unnormalized real
+Cauchy–Riemann symbol sends $`q` to $`v \mapsto \lambda(j(v))\, q - \lambda(v)\, J(q)`. Its values
+are complex antilinear maps. Over a complex line it is bijective onto those maps whenever
+$`\lambda \ne 0`. This is the fiberwise ellipticity statement used for normal operators of
+pseudoholomorphic curves, and does not require the operator to be complex linear in its section
+argument.
 
-The normalization agrees with the defect `du ∘ j - J ∘ du`.
+The normalization agrees with the defect $`du \circ j - J \circ du`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1.
 -/
 
@@ -113,8 +116,8 @@ theorem leftInverse_cauchyRiemannSymbol_apply (j : AlmostComplexStructure U)
       ℓ v • (ℓ (j v) • J q - ℓ v • -q) = (ℓ (j v) ^ 2 + ℓ v ^ 2) • q := by module
   rw [heq, smul_smul, inv_mul_cancel₀ h, one_smul]
 
-/-- Evaluating the symbol at `v` is invertible whenever the covector is nonzero on the
-complex span of `v`. -/
+/-- Evaluating the symbol at {lean}`v` is invertible whenever the covector is nonzero on the
+complex span of {lean}`v`. -/
 theorem cauchyRiemannSymbol_apply_bijective (j : AlmostComplexStructure U)
     (J : AlmostComplexStructure V) (ℓ : U →ₗ[ℝ] ℝ) (v : U)
     (h : ℓ (j v) ^ 2 + ℓ v ^ 2 ≠ 0) :
@@ -132,7 +135,7 @@ theorem cauchyRiemannSymbol_apply_bijective (j : AlmostComplexStructure U)
         = (d⁻¹ * d) • q := by dsimp [d]; module
       _ = q := by rw [inv_mul_cancel₀ hd, one_smul]
 
-/-- On a complex line the symbol at every nonzero real covector maps `V` bijectively onto
+/-- On a complex line the symbol at every nonzero real covector maps {lean}`V` bijectively onto
 complex-antilinear maps. This is ellipticity, without a choice of normal frame. -/
 theorem cauchyRiemannSymbolAntilinear_bijective (j : AlmostComplexStructure U)
     (hU : Module.finrank ℝ U = 2) (J : AlmostComplexStructure V)
@@ -163,7 +166,7 @@ theorem cauchyRiemannSymbolAntilinear_bijective (j : AlmostComplexStructure U)
         hs.trans ((congrArg (fun q ↦ -J q) hq).trans hf.symm)
 
 /-- The elliptic real Cauchy–Riemann symbol on a complex line as a linear equivalence.
-Its inverse recovers the vector in `V` from a complex-antilinear map. -/
+Its inverse recovers the vector in {lean}`V` from a complex-antilinear map. -/
 noncomputable def cauchyRiemannSymbolEquiv (j : AlmostComplexStructure U)
     (hU : Module.finrank ℝ U = 2) (J : AlmostComplexStructure V)
     (ℓ : U →ₗ[ℝ] ℝ) (hℓ : ℓ ≠ 0) :
@@ -212,7 +215,7 @@ theorem cauchyRiemannSymbol_apply_cauchyRiemannSymbolEquiv_symm
     congrArg Subtype.val
       (cauchyRiemannSymbolAntilinear_apply_cauchyRiemannSymbolEquiv_symm j hU J ℓ hℓ f)
 
-/-- The inverse symbol recovers the vector in `V` from evaluation at any nonzero vector. -/
+/-- The inverse symbol recovers the vector in {lean}`V` from evaluation at any nonzero vector. -/
 theorem cauchyRiemannSymbolEquiv_symm_apply (j : AlmostComplexStructure U)
     (hU : Module.finrank ℝ U = 2) (J : AlmostComplexStructure V)
     (ℓ : U →ₗ[ℝ] ℝ) (hℓ : ℓ ≠ 0)

@@ -11,64 +11,74 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.Geometry.Symplectic.Area.PuncturedDisc
 import TauCeti.Geometry.Symplectic.Duality
 import TauCeti.Geometry.Symplectic.TameMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary periods of holomorphic discs and exact Lagrangians
 
-Let `ω` be a linear symplectic form on a finite-dimensional real vector space `V`, with its radial
-primitive `λₓ(v) = ω(x, v) / 2` (`TauCeti.SymplecticForm.radialPrimitive`), so that `dλ = ω`.
-For a disc `u`, `C²` on the open disc and `C¹` up to its boundary circle, Stokes' formula says
-that the symplectic area of `u` is the line integral of `λ` around the boundary loop of `u`
-(`TauCeti.SymplecticForm.integral_fderiv_apply_ball_eq_pathIntegral_radialPrimitive`, with the line
-integral of `λ` computed by `TauCeti.SymplecticForm.pathIntegral_radialPrimitive`):
+Let $`\omega` be a linear symplectic form on a finite-dimensional real vector space $`V`, with its
+radial primitive $`\lambda_x(v) = \omega(x, v) / 2`
+({name}`TauCeti.SymplecticForm.radialPrimitive`), so that $`d\lambda = \omega`. For a disc $`u`,
+$`C^2` on the open disc and $`C^1` up to its boundary circle, Stokes' formula says that the
+symplectic area of $`u` is the line integral of $`\lambda` around the boundary loop of $`u`
+({forward}`TauCeti.SymplecticForm.integral_fderiv_apply_ball_eq_pathIntegral_radialPrimitive`, with
+the line integral of $`\lambda` computed by
+{name}`TauCeti.SymplecticForm.pathIntegral_radialPrimitive`):
 
-`∫_D u^* ω = ∮_{∂D} u^* λ`.
+$`\int_D u^* \omega = \oint_{\partial D} u^* \lambda`.
 
-If `u` is holomorphic for an almost complex structure tamed by `ω`, its area density is
-nonnegative, and it vanishes identically only when `u` is constant. So the boundary action of a
+If $`u` is holomorphic for an almost complex structure tamed by $`\omega`, its area density is
+nonnegative, and it vanishes identically only when $`u` is constant. So the boundary action of a
 tame holomorphic disc is nonnegative, and it is zero exactly when the disc is constant
-(`TauCeti.SymplecticForm.pathIntegral_radialPrimitive_circleMap_nonneg`,
-`TauCeti.SymplecticForm.pathIntegral_radialPrimitive_circleMap_eq_zero_iff`).
+({forward}`TauCeti.SymplecticForm.pathIntegral_radialPrimitive_circleMap_nonneg`,
+{forward}`TauCeti.SymplecticForm.pathIntegral_radialPrimitive_circleMap_eq_zero_iff`).
 
-Now let the boundary of `u` lie on a submanifold, parametrized by a map `i : N → V`, and lift the
-boundary circle to a curve `c` in `N`, so that `u(z₀ + b e^{iθ}) = i(c(θ))` for `θ ∈ [-π, π]`.
-Then the boundary action is the integral of the pulled-back one-form `i^* λ` along `c`
-(`TauCeti.SymplecticForm.pathIntegral_mpullback_radialPrimitive_eq_integral`), and for a
+Now let the boundary of $`u` lie on a submanifold, parametrized by a map $`i : N \to V`, and lift
+the boundary circle to a curve $`c` in $`N`, so that $`u(z_0 + b e^{i\theta}) = i(c(\theta))` for
+$`\theta \in [-\pi, \pi]`. Then the boundary action is the integral of the pulled-back one-form
+$`i^* \lambda` along $`c`
+({forward}`TauCeti.SymplecticForm.pathIntegral_mpullback_radialPrimitive_eq_integral`), and for a
 nonconstant tame holomorphic disc this integral is positive
-(`TauCeti.SymplecticForm.pathIntegral_mpullback_radialPrimitive_pos`). When `c` is moreover a
-closed `C¹` loop, `c(-π) = c(π)`, and `i` is differentiable, this integral is a period of
-`i^* λ`, so `i^* λ` is not the differential of a `C¹` function on `N`. Equivalently, if
-`i^* λ = dh` for a `C¹` function `h` on `N`, for instance when `i` is an exact Lagrangian
-embedding, then every tame holomorphic disc whose boundary lifts along `i` to a closed `C¹` loop in
-`N` is constant
-(`TauCeti.SymplecticForm.exists_eqOn_const_of_mpullback_radialPrimitive_eq_mextDeriv`).
-This is the step by which Gromov's theorem, that a compact Lagrangian submanifold of `ℂⁿ` bounds a
-nonconstant holomorphic disc, shows that `ℂⁿ` contains no compact exact Lagrangian submanifold.
+({forward}`TauCeti.SymplecticForm.pathIntegral_mpullback_radialPrimitive_pos`). When $`c` is
+moreover a closed $`C^1` loop, $`c(-\pi) = c(\pi)`, and $`i` is differentiable, this integral is a
+period of $`i^* \lambda`, so $`i^* \lambda` is not the differential of a $`C^1` function on $`N`.
+Equivalently, if $`i^* \lambda = dh` for a $`C^1` function $`h` on $`N`, for instance when $`i` is
+an exact Lagrangian embedding, then every tame holomorphic disc whose boundary lifts along $`i` to a
+closed $`C^1` loop in $`N` is constant
+({forward}`TauCeti.SymplecticForm.exists_eqOn_const_of_mpullback_radialPrimitive_eq_mextDeriv`).
+This is the step by which Gromov's theorem, that a compact Lagrangian submanifold of $`\mathbb{C}^n`
+bounds a nonconstant holomorphic disc, shows that $`\mathbb{C}^n` contains no compact exact
+Lagrangian submanifold.
 
-For a disc of radius `r` in `ℂ` with its standard area form, the boundary period is its area
-`π r²` (`TauCeti.pathIntegral_radialPrimitive_stdComplexSymplecticForm_circleMap`).
+For a disc of radius $`r` in $`\mathbb{C}` with its standard area form, the boundary period is its
+area $`\pi r^2` ({name}`TauCeti.pathIntegral_radialPrimitive_stdComplexSymplecticForm_circleMap`).
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `integral_fderiv_apply_ball_eq_pathIntegral_radialPrimitive`: Stokes' formula
-  `∫_D u^* ω = ∮_{∂D} u^* λ`.
-* `pathIntegral_radialPrimitive_circleMap_nonneg`,
-  `pathIntegral_radialPrimitive_circleMap_eq_zero_iff`: the boundary action of a tame holomorphic
-  disc is nonnegative, and zero exactly for constant discs.
-* `pathIntegral_mpullback_radialPrimitive_eq_integral`,
-  `pathIntegral_mpullback_radialPrimitive_pos`: along a lift `c` of the boundary loop, the integral
-  of `i^* λ` is the area of the disc, positive for a nonconstant tame holomorphic disc.
-* `exists_eqOn_const_of_mpullback_radialPrimitive_eq_mextDeriv`: a tame holomorphic disc whose
-  boundary lifts along a map `i` with exact `i^* λ` to a closed `C¹` loop in `N` is constant.
+* {forward (full := TauCeti.SymplecticForm.integral_fderiv_apply_ball_eq_pathIntegral_radialPrimitive)}`integral_fderiv_apply_ball_eq_pathIntegral_radialPrimitive`:
+  Stokes' formula $`\int_D u^* \omega = \oint_{\partial D} u^* \lambda`.
+* {forward (full := TauCeti.SymplecticForm.pathIntegral_radialPrimitive_circleMap_nonneg)}`pathIntegral_radialPrimitive_circleMap_nonneg`,
+  {forward (full := TauCeti.SymplecticForm.pathIntegral_radialPrimitive_circleMap_eq_zero_iff)}`pathIntegral_radialPrimitive_circleMap_eq_zero_iff`:
+  the boundary action of a tame holomorphic disc is nonnegative, and zero exactly for constant
+  discs.
+* {forward (full := TauCeti.SymplecticForm.pathIntegral_mpullback_radialPrimitive_eq_integral)}`pathIntegral_mpullback_radialPrimitive_eq_integral`,
+  {forward (full := TauCeti.SymplecticForm.pathIntegral_mpullback_radialPrimitive_pos)}`pathIntegral_mpullback_radialPrimitive_pos`:
+  along a lift $`c` of the boundary loop, the integral of $`i^* \lambda` is the area of the disc,
+  positive for a nonconstant tame holomorphic disc.
+* {forward (full := TauCeti.SymplecticForm.exists_eqOn_const_of_mpullback_radialPrimitive_eq_mextDeriv)}`exists_eqOn_const_of_mpullback_radialPrimitive_eq_mextDeriv`:
+  a tame holomorphic disc whose boundary lifts along a map $`i` with exact $`i^* \lambda` to a
+  closed $`C^1` loop in $`N` is constant.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. **82** (1985),
-  307–347 (compact Lagrangian submanifolds of `ℂⁿ` and exactness).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, §4.1 (area and exactness).
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. *82* (1985),
+  307–347 (compact Lagrangian submanifolds of $`\mathbb{C}^n` and exactness).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, §4.1 (area and exactness).
 -/
 
 public section
@@ -82,9 +92,10 @@ namespace SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Stokes' formula for the radial primitive.** For a map `u` which is `C²` on the open disc
-`‖z - z₀‖ < b` and `C¹` up to its boundary circle, the symplectic area of `u` is the line integral
-of the radial primitive `λ` around the boundary loop `θ ↦ u(z₀ + b e^{iθ})`. -/
+/-- *Stokes' formula for the radial primitive.* For a map {lean}`u` which is $`C^2` on the open disc
+$`\|z - z_0\| < b` and $`C^1` up to its boundary circle, the symplectic area of {lean}`u` is the
+line integral of the radial primitive $`\lambda` around the boundary loop
+$`\theta \mapsto u(z_0 + b e^{i\theta})`. -/
 theorem integral_fderiv_apply_ball_eq_pathIntegral_radialPrimitive (ω : SymplecticForm V)
     {u : ℂ → V} (z₀ : ℂ) {b : ℝ} (hb : 0 ≤ b) (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z)
     (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b)) :
@@ -96,7 +107,7 @@ theorem integral_fderiv_apply_ball_eq_pathIntegral_radialPrimitive (ω : Symplec
 variable {ω : SymplecticForm V} {u : ℂ → V} {z₀ : ℂ} {b : ℝ}
   {J : V → AlmostComplexStructure V}
 
-/-- The boundary action of a holomorphic disc whose target structure is tamed by `ω` along its
+/-- The boundary action of a holomorphic disc whose target structure is tamed by {lean}`ω` along its
 image is nonnegative: it is the symplectic area of the disc. -/
 theorem pathIntegral_radialPrimitive_circleMap_nonneg (hb : 0 ≤ b)
     (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))
@@ -109,8 +120,8 @@ theorem pathIntegral_radialPrimitive_circleMap_nonneg (hb : 0 ≤ b)
   rw [(hhol z hz).fderiv_I_eq]
   exact (htame z hz).symplecticForm_apply_apply_self_nonneg (fderiv ℝ u z 1)
 
-/-- A holomorphic disc whose target structure is tamed by `ω` along its image has zero boundary
-action exactly when it is constant on the closed disc. -/
+/-- A holomorphic disc whose target structure is tamed by {lean}`ω` along its image has zero
+boundary action exactly when it is constant on the closed disc. -/
 theorem pathIntegral_radialPrimitive_circleMap_eq_zero_iff (hb : 0 ≤ b)
     (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))
     (hhol : ∀ z ∈ ball z₀ b,
@@ -144,9 +155,10 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolog
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   {i : N → V} {c : ℝ → N}
 
-/-- **The boundary period of a disc.** If the boundary loop `θ ↦ u(z₀ + b e^{iθ})` of a disc `u`
-lifts along `i : N → V` to a curve `c` in `N` over one turn `θ ∈ [-π, π]`, then the integral of
-`i^* λ` along `c` over that turn is the symplectic area of `u`. -/
+/-- *The boundary period of a disc.* If the boundary loop $`\theta \mapsto u(z_0 + b e^{i\theta})`
+of a disc {lean}`u` lifts along $`i : N \to V` to a curve {lean}`c` in {lean}`N` over one turn
+$`\theta \in [-\pi, \pi]`, then the integral of $`i^* \lambda` along {lean}`c` over that turn is the
+symplectic area of {lean}`u`. -/
 theorem pathIntegral_mpullback_radialPrimitive_eq_integral (hb : 0 ≤ b)
     (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))
     (hi : ∀ θ ∈ uIcc (-π) π, MDifferentiableAt I' 𝓘(ℝ, V) i (c θ))
@@ -158,12 +170,13 @@ theorem pathIntegral_mpullback_radialPrimitive_eq_integral (hb : 0 ≤ b)
     ω.integral_fderiv_apply_ball_eq_pathIntegral_radialPrimitive z₀ hb hu hu₁]
   exact pathIntegral_congr_of_eqOn_uIoo fun θ hθ ↦ (hbd θ (uIoo_subset_uIcc_self hθ)).symm
 
-/-- **Nonconstant holomorphic discs have positive boundary period.** If a nonconstant
-holomorphic disc, with target structure tamed by `ω` along its image, has its boundary loop
-lifted along `i : N → V` to a curve `c` in `N` over one turn `θ ∈ [-π, π]`, then the integral of
-`i^* λ` along `c` over that turn is positive. When `c` is moreover a closed `C¹` loop,
-`c(-π) = c(π)`, and `i` is differentiable, this rules out `i^* λ = dh` for a `C¹` function `h` on
-`N` (`TauCeti.SymplecticForm.exists_eqOn_const_of_mpullback_radialPrimitive_eq_mextDeriv`). -/
+/-- *Nonconstant holomorphic discs have positive boundary period.* If a nonconstant holomorphic
+disc, with target structure tamed by {lean}`ω` along its image, has its boundary loop lifted along
+$`i : N \to V` to a curve {lean}`c` in {lean}`N` over one turn $`\theta \in [-\pi, \pi]`, then the
+integral of $`i^* \lambda` along {lean}`c` over that turn is positive. When {lean}`c` is moreover a
+closed $`C^1` loop, $`c(-\pi) = c(\pi)`, and {lean}`i` is differentiable, this rules out
+$`i^* \lambda = dh` for a $`C^1` function $`h` on {lean}`N`
+({forward}`TauCeti.SymplecticForm.exists_eqOn_const_of_mpullback_radialPrimitive_eq_mextDeriv`). -/
 theorem pathIntegral_mpullback_radialPrimitive_pos
     (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))
     (hhol : ∀ z ∈ ball z₀ b,
@@ -184,12 +197,12 @@ theorem pathIntegral_mpullback_radialPrimitive_pos
     fun h ↦ hne ((pathIntegral_radialPrimitive_circleMap_eq_zero_iff hb.le hu hu₁ hhol htame).mp
       h.symm)
 
-/-- **Holomorphic discs with boundary on an exact Lagrangian are constant.** Let `i : N → V`
-pull the radial primitive back to the differential of a `C¹` function `h` on `N`, `i^* λ = dh`,
-for instance an exact Lagrangian map. If the boundary loop of a holomorphic disc,
-with target structure tamed by `ω` along its image, lifts along `i` over one turn
-`θ ∈ [-π, π]` to a `C¹` curve `c` in `N` with `c(-π) = c(π)`, then the disc is constant on the
-closed disc. -/
+/-- *Holomorphic discs with boundary on an exact Lagrangian are constant.* Let $`i : N \to V` pull
+the radial primitive back to the differential of a $`C^1` function {lean}`h` on {lean}`N`,
+$`i^* \lambda = dh`, for instance an exact Lagrangian map. If the boundary loop of a holomorphic
+disc, with target structure tamed by {lean}`ω` along its image, lifts along {lean}`i` over one turn
+$`\theta \in [-\pi, \pi]` to a $`C^1` curve {lean}`c` in {lean}`N` with $`c(-\pi) = c(\pi)`, then
+the disc is constant on the closed disc. -/
 theorem exists_eqOn_const_of_mpullback_radialPrimitive_eq_mextDeriv
     (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))
     (hhol : ∀ z ∈ ball z₀ b,

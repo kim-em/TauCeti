@@ -10,70 +10,76 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Coisotropic.Neigh
 import TauCeti.Geometry.Symplectic.Lagrangian.Presymplectic
 import TauCeti.Topology.FiberBundle.Countable
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gotay's normal form near a coisotropic submanifold
 
-Let `θ` be a symplectic form on a Hausdorff, second-countable manifold `M` and let `i : Q → M` be
-an embedding of a boundaryless manifold `Q`, compact or not, with coisotropic tangent images. The
-form `σ = i^* θ` induced on `Q` is closed, and its kernels have constant dimension `r`, the
-codimension of `Q` in `M`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicMap.finrank_ker_bilinFormAt_mpullback`).
-Gotay's coisotropic model of `(Q, σ)` is the total space of the annihilator bundle `D⁰ ≅ (ker σ)*`
-of a smooth complement `D` of the kernel distribution of `σ`, with the form `Ω = π^* σ + ι^* ω`
-(`TauCeti.CotangentBundle.coisotropicModelForm`), which is symplectic on a neighbourhood of the zero
-section (`TauCeti.CotangentBundle.exists_isCoisotropicEmbedding_coisotropicModelForm`).
+Let $`\theta` be a symplectic form on a Hausdorff, second-countable manifold $`M` and let
+$`i : Q \to M` be an embedding of a boundaryless manifold $`Q`, compact or not, with coisotropic
+tangent images. The form $`\sigma = i^* \theta` induced on $`Q` is closed, and its kernels have
+constant dimension $`r`, the codimension of $`Q` in $`M`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicMap.finrank_ker_bilinFormAt_mpullback`).
+Gotay's coisotropic model of $`(Q, \sigma)` is the total space of the annihilator bundle
+$`D^0 \cong (\ker \sigma)^*` of a smooth complement $`D` of the kernel distribution of $`\sigma`,
+with the form $`\Omega = \pi^* \sigma + \iota^* \omega`
+({name}`TauCeti.CotangentBundle.coisotropicModelForm`), which is symplectic on a neighbourhood of
+the zero section
+({name}`TauCeti.CotangentBundle.exists_isCoisotropicEmbedding_coisotropicModelForm`).
 
-This file proves **Gotay's coisotropic normal form**
-(`exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding`, in the namespace
-`TauCeti.SmoothTwoForm.IsSymplectic`): a neighbourhood of `i(Q)` in `(M, θ)` is symplectomorphic
-to a neighbourhood of the zero section of the model, by a map sending each point `i q` to the zero
-covector over `q`. So the germ of a symplectic manifold along a coisotropic submanifold
-depends only on the presymplectic form induced on the submanifold, and it is the germ of the
-model along its zero section. Every complement `D` and every neighbourhood of the zero section on
-which the model form is nondegenerate will do
-(`exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding_of_isCompl`).
+This file proves *Gotay's coisotropic normal form*
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding)}`exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`): a neighbourhood of $`i(Q)` in
+$`(M, \theta)` is symplectomorphic to a neighbourhood of the zero section of the model, by a map
+sending each point $`i(q)` to the zero covector over $`q`. So the germ of a symplectic manifold
+along a coisotropic submanifold depends only on the presymplectic form induced on the submanifold,
+and it is the germ of the model along its zero section. Every complement $`D` and every
+neighbourhood of the zero section on which the model form is nondegenerate will do
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding_of_isCompl)}`exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding_of_isCompl`).
 
-The same comparison applies to the zero sections of two models. The model is therefore
-**independent of the choices** made to build it: for a diffeomorphism `ψ : Q ≃ Q'` with
-`ψ^* σ' = σ`, and complements `D` of the kernels of `σ` and `D'` of those of `σ'`, the models of
-`(Q, σ)` built from `D` and of `(Q', σ')` built from `D'` are symplectomorphic near their zero
-sections, by a map sending the zero covector over `q` to the zero covector over `ψ q`
-(`TauCeti.CotangentBundle.exists_diffeomorph_opens_coisotropicModelForm_of_mpullback_eq`). In
-particular the germ of the model along its zero section does not depend on the complement `D`
-(`TauCeti.CotangentBundle.exists_diffeomorph_opens_coisotropicModelForm`), so it is an invariant
-of the presymplectic manifold `(Q, σ)`, the coisotropic model of the dual `(ker σ)*` of its kernel
-bundle.
+The same comparison applies to the zero sections of two models. The model is therefore *independent
+of the choices* made to build it: for a diffeomorphism $`\psi : Q \simeq Q'` with
+$`\psi^* \sigma' = \sigma`, and complements $`D` of the kernels of $`\sigma` and $`D'` of those of
+$`\sigma'`, the models of $`(Q, \sigma)` built from $`D` and of $`(Q', \sigma')` built from $`D'`
+are symplectomorphic near their zero sections, by a map sending the zero covector over $`q` to the
+zero covector over $`\psi q`
+({forward}`TauCeti.CotangentBundle.exists_diffeomorph_opens_coisotropicModelForm_of_mpullback_eq`).
+In particular the germ of the model along its zero section does not depend on the complement $`D`
+({forward}`TauCeti.CotangentBundle.exists_diffeomorph_opens_coisotropicModelForm`), so it is an
+invariant of the presymplectic manifold $`(Q, \sigma)`, the coisotropic model of the dual
+$`(\ker \sigma)^*` of its kernel bundle.
 
-The zero section of the model is itself a coisotropic embedding of `Q` pulling `Ω` back to `σ`, so
-the coisotropic embedding theorem
-(`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_of_isCoisotropicMap`) compares the germs of
-`θ` along `i(Q)` and of `Ω` along the zero section. The model is Hausdorff and second countable
-because `Q` is, being embedded in `M`. For a Lagrangian embedding `σ = 0`, the complementary
-distribution is `D = 0`, and the model is the whole cotangent bundle `T*Q` with its canonical form
-(`TauCeti.CotangentBundle.exists_diffeomorph_coisotropicModelForm_zero`), the model of Weinstein's
-Lagrangian neighbourhood theorem
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding`).
+The zero section of the model is itself a coisotropic embedding of $`Q` pulling $`\Omega` back to
+$`\sigma`, so the coisotropic embedding theorem
+({name}`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_of_isCoisotropicMap`) compares the germs of
+$`\theta` along $`i(Q)` and of $`\Omega` along the zero section. The model is Hausdorff and second
+countable because $`Q` is, being embedded in $`M`. For a Lagrangian embedding $`\sigma = 0`, the
+complementary distribution is $`D = 0`, and the model is the whole cotangent bundle $`T\cdot Q` with
+its canonical form ({name}`TauCeti.CotangentBundle.exists_diffeomorph_coisotropicModelForm_zero`),
+the model of Weinstein's Lagrangian neighbourhood theorem
+({name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Neighborhood")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding`).
 
 ## Main results
 
-* `exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding`: a coisotropic
-  embedding has a neighbourhood symplectomorphic to a neighbourhood of the zero
-  section of Gotay's coisotropic model of the induced form, each point of the submanifold going
-  to the zero covector over it.
-* `exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding_of_isCompl`: the same
-  for the model built from any complement of the kernels.
-* `TauCeti.CotangentBundle.exists_diffeomorph_opens_coisotropicModelForm_of_mpullback_eq`: the
-  models of two presymplectic manifolds related by a diffeomorphism are symplectomorphic near
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding)}`exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding`:
+  a coisotropic embedding has a neighbourhood symplectomorphic to a neighbourhood of the zero
+  section of Gotay's coisotropic model of the induced form, each point of the submanifold going to
+  the zero covector over it.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding_of_isCompl)}`exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding_of_isCompl`:
+  the same for the model built from any complement of the kernels.
+* {forward}`TauCeti.CotangentBundle.exists_diffeomorph_opens_coisotropicModelForm_of_mpullback_eq`:
+  the models of two presymplectic manifolds related by a diffeomorphism are symplectomorphic near
   their zero sections.
-* `TauCeti.CotangentBundle.exists_diffeomorph_opens_coisotropicModelForm`: the model is
+* {forward}`TauCeti.CotangentBundle.exists_diffeomorph_opens_coisotropicModelForm`: the model is
   independent of the complement of the kernels.
 
 ## References
 
-* M. J. Gotay, *On coisotropic imbeddings of presymplectic manifolds*, Proceedings of the
+* M. J. Gotay, _On coisotropic imbeddings of presymplectic manifolds_, Proceedings of the
   American Mathematical Society 84 (1982), 111–114.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 8.6.
 -/
 
@@ -104,15 +110,16 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimension
 
 local notation "Nᴰ" => TotalSpace W fun x ↦ CotangentBundle.annihilatorSpace I D x
 
-/-- **Gotay's coisotropic normal form, for a given complement.** Let `θ` be a symplectic form on a
-Hausdorff, second-countable boundaryless manifold `M`, and let `i : Q → M` be an embedding of a
-boundaryless manifold `Q` with coisotropic tangent images. Let `D` be any distribution on
-`Q` complementary to the kernels of the induced form `σ = i^* θ`, whose annihilator bundle
-`D⁰ ≅ (ker σ)*` carries a smooth vector bundle structure with smooth inclusion into `T*Q`, and let
-`U` be an open neighbourhood of the zero section of `D⁰` on which Gotay's coisotropic model form is
-nondegenerate, hence symplectic since `σ` is closed. Then a neighbourhood `U₀` of `i(Q)` in `M` is
-symplectomorphic to a neighbourhood `U₁ ⊆ U` of the zero section by a diffeomorphism
-`φ : U₀ → U₁` sending each `i q` to the zero covector over `q`. -/
+/-- *Gotay's coisotropic normal form, for a given complement.* Let {lean}`θ` be a symplectic form on
+a Hausdorff, second-countable boundaryless manifold {lean}`M`, and let $`i : Q \to M` be an
+embedding of a boundaryless manifold {lean}`Q` with coisotropic tangent images. Let {lean}`D` be any
+distribution on {lean}`Q` complementary to the kernels of the induced form $`\sigma = i^* \theta`,
+whose annihilator bundle $`D^0 \cong (\ker \sigma)^*` carries a smooth vector bundle structure with
+smooth inclusion into $`T\cdot Q`, and let {lean}`U` be an open neighbourhood of the zero section of
+$`D^0` on which Gotay's coisotropic model form is nondegenerate, hence symplectic since $`\sigma` is
+closed. Then a neighbourhood $`U_0` of $`i(Q)` in {lean}`M` is symplectomorphic to a neighbourhood
+$`U_1 \subseteq U` of the zero section by a diffeomorphism $`\varphi : U_0 \to U_1` sending each
+$`i(q)` to the zero covector over $`q`. -/
 theorem exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding_of_isCompl
     [I.Boundaryless] [J.Boundaryless] [T2Space M] [SecondCountableTopology M]
     {θ : SmoothTwoForm J M} (hθ : θ.IsSymplectic) {i : Q → M}
@@ -156,16 +163,17 @@ theorem exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding_
 
 end Complement
 
-/-- **Gotay's coisotropic normal form.** Let `θ` be a symplectic form on a Hausdorff,
-second-countable boundaryless manifold `M`, and let `i : Q → M` be an embedding of a
-boundaryless manifold `Q` with coisotropic tangent images, of codimension `r`, and let
-`k + r = dim Q`. Then there is a smooth distribution `D` of rank `k` on `Q` complementary to the
-kernels of the induced form `σ = i^* θ`, and an open neighbourhood `U` of the zero section of the
-annihilator bundle `D⁰ ≅ (ker σ)*` on which Gotay's coisotropic model form is symplectic, such
-that a neighbourhood `U₀` of `i(Q)` in `M` is symplectomorphic to a neighbourhood `U₁ ⊆ U` of the
-zero section by a diffeomorphism `φ : U₀ → U₁` sending each `i q` to the zero covector over `q`.
-Every such `D` and `U` will do
-(`exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding_of_isCompl`). -/
+/-- *Gotay's coisotropic normal form.* Let {lean}`θ` be a symplectic form on a Hausdorff,
+second-countable boundaryless manifold {lean}`M`, and let $`i : Q \to M` be an embedding of a
+boundaryless manifold {lean}`Q` with coisotropic tangent images, of codimension {lean}`r`, and let
+$`k + r = \dim Q`. Then there is a smooth distribution $`D` of rank {lean}`k` on {lean}`Q`
+complementary to the kernels of the induced form $`\sigma = i^* \theta`, and an open neighbourhood
+$`U` of the zero section of the annihilator bundle $`D^0 \cong (\ker \sigma)^*` on which Gotay's
+coisotropic model form is symplectic, such that a neighbourhood $`U_0` of $`i(Q)` in {lean}`M` is
+symplectomorphic to a neighbourhood $`U_1 \subseteq U` of the zero section by a diffeomorphism
+$`\varphi : U_0 \to U_1` sending each $`i(q)` to the zero covector over $`q`. Every such $`D` and
+$`U` will do
+({name}`exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding_of_isCompl`). -/
 theorem exists_diffeomorph_opens_coisotropicModelForm_of_isCoisotropicEmbedding
     [I.Boundaryless] [J.Boundaryless] [T2Space M] [SecondCountableTopology M]
     {θ : SmoothTwoForm J M} (hθ : θ.IsSymplectic) {i : Q → M}
@@ -233,14 +241,16 @@ variable {E H Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 local notation "Nᴰ" => TotalSpace W fun x ↦ annihilatorSpace I D x
 
-/-- **Gotay's coisotropic model depends only on the presymplectic manifold.** Let
-`ψ : Q ≃ Q'` be a diffeomorphism of Hausdorff second-countable boundaryless manifolds
-carrying a two-form `σ'` on `Q'` to `σ = ψ^* σ'` on `Q`. Let `D` and `D'` be distributions on `Q`
-and `Q'` complementary to the kernels of `σ` and of `σ'`, with smooth annihilator bundles, and let
-`U` and `U'` be open neighbourhoods of the zero sections of `D⁰` and `D'⁰` on which the coisotropic
-model forms of `σ` and `σ'` are symplectic. Then neighbourhoods `U₀ ⊆ U` and `U₁ ⊆ U'` of the zero
-sections are symplectomorphic by a diffeomorphism `φ : U₀ → U₁` sending the zero covector over
-each `q` to the zero covector over `ψ q`. -/
+/-- *Gotay's coisotropic model depends only on the presymplectic manifold.* Let
+$`\psi : Q \simeq Q'` be a diffeomorphism of Hausdorff second-countable boundaryless manifolds
+carrying a two-form {lean}`σ'` on {lean}`Q'` to $`\sigma = \psi^* \sigma'` on {lean}`Q`. Let
+{lean}`D` and {lean}`D'` be distributions on {lean}`Q` and {lean}`Q'` complementary to the kernels
+of {lean}`σ` and of {lean}`σ'`, with smooth annihilator bundles, and let {lean}`U` and {lean}`U'` be
+open neighbourhoods of the zero sections of $`D^0` and $`D'^0` on which the coisotropic model forms
+of {lean}`σ` and {lean}`σ'` are symplectic. Then neighbourhoods $`U_0 \subseteq U` and
+$`U_1 \subseteq U'` of the zero sections are symplectomorphic by a diffeomorphism
+$`\varphi : U_0 \to U_1` sending the zero covector over each $`q` to the zero covector over
+$`\psi q`. -/
 theorem exists_diffeomorph_opens_coisotropicModelForm_of_mpullback_eq [T2Space Q]
     [SecondCountableTopology Q] {Q' : Type*} [TopologicalSpace Q'] [ChartedSpace H Q']
     [IsManifold I ∞ Q'] {D' : Π x : Q', Submodule ℝ (TangentSpace I x)}
@@ -302,14 +312,14 @@ theorem exists_diffeomorph_opens_coisotropicModelForm_of_mpullback_eq [T2Space Q
       hz'.isCoisotropicMap) hpull
   exact ⟨U₀, U₁, φ, fun q ↦ (hφz q).imp fun _ h ↦ congrArg Subtype.val h, hφ⟩
 
-/-- **Gotay's coisotropic model is independent of the complement.** Let `σ` be a two-form on a
-Hausdorff second-countable boundaryless manifold `Q`, and let `D` and `D'` be two
-distributions complementary to the kernels of `σ`, with smooth annihilator bundles
-`D⁰ ≅ (ker σ)* ≅ D'⁰`. Let `U` and `U'` be open neighbourhoods of the zero sections of `D⁰` and
-`D'⁰` on which the two coisotropic model forms of `σ` are symplectic. Then neighbourhoods
-`U₀ ⊆ U` and `U₁ ⊆ U'` of the zero sections are symplectomorphic by a diffeomorphism
-`φ : U₀ → U₁` sending the zero covector over each `q` in `D⁰` to the zero covector over `q` in
-`D'⁰`. -/
+/-- *Gotay's coisotropic model is independent of the complement.* Let {lean}`σ` be a two-form on a
+Hausdorff second-countable boundaryless manifold {lean}`Q`, and let {lean}`D` and {lean}`D'` be two
+distributions complementary to the kernels of {lean}`σ`, with smooth annihilator bundles
+$`D^0 \cong (\ker \sigma)^* \cong D'^0`. Let {lean}`U` and {lean}`U'` be open neighbourhoods of the
+zero sections of $`D^0` and $`D'^0` on which the two coisotropic model forms of {lean}`σ` are
+symplectic. Then neighbourhoods $`U_0 \subseteq U` and $`U_1 \subseteq U'` of the zero sections are
+symplectomorphic by a diffeomorphism $`\varphi : U_0 \to U_1` sending the zero covector over each
+$`q` in $`D^0` to the zero covector over $`q` in $`D'^0`. -/
 theorem exists_diffeomorph_opens_coisotropicModelForm [T2Space Q]
     [SecondCountableTopology Q] {D' : Π x : Q, Submodule ℝ (TangentSpace I x)}
     [FiberBundle W' fun x ↦ annihilatorSpace I D' x]

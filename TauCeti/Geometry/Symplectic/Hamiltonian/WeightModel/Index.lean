@@ -31,8 +31,9 @@ data of the component $`\mu^{\xi}` off the weights:
 
 * the *Morse index* of $`\mu^{\xi}` at $`p` is $`2 \, \#\{k \mid \alpha_k(\xi) > 0\}`;
 * the *coindex*, the Morse index of $`-\mu^{\xi}`, is $`2 \, \#\{k \mid \alpha_k(\xi) < 0\}`;
-* the *nullity*, the dimension of the null space of the Hessian, is $`2 \, \#\{k \mid \alpha_k(\xi) = 0\}`. That null
-  space is the space of tangent vectors fixed by the closure $`T_{\xi}` of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}`
+* the *nullity*, the dimension of the null space of the Hessian, is
+  $`2 \, \#\{k \mid \alpha_k(\xi) = 0\}`. That null space is the space of tangent vectors fixed by
+  the closure $`T_{\xi}` of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}`
   ({name}`TauCeti.SmoothTwoForm.IsMomentMap.criticalHessian_apply_eq_zero_iff`), so the zero weights
   count the fixed tangent directions;
 * $`p` is a nondegenerate critical point of $`\mu^{\xi}` exactly when $`\alpha_k(\xi) \ne 0` for
@@ -294,8 +295,8 @@ rotation $`z_k \mapsto \chi_k(g) z_k`, such that for every $`\xi \in \mathfrak{g
 * the Morse index of $`-\mu^{\xi}` at {lean}`p`, the coindex, is twice the number of $`k` with
   $`\alpha_k(\xi) < 0`;
 * the space of tangent vectors at {lean}`p` fixed by the closure $`T_{\xi}` of
-  $`\{\exp(t \xi) \mid t \in \mathbb{R}\}`, the null space of the Hessian of $`\mu^{\xi}`, has dimension twice the
-  number of $`k` with $`\alpha_k(\xi) = 0`;
+  $`\{\exp(t \xi) \mid t \in \mathbb{R}\}`, the null space of the Hessian of $`\mu^{\xi}`, has
+  dimension twice the number of $`k` with $`\alpha_k(\xi) = 0`;
 * {lean}`p` is a nondegenerate critical point of $`\mu^{\xi}` exactly when $`\alpha_k(\xi) \ne 0`
   for every $`k`. -/
 theorem exists_weights_manifoldMorseIndex

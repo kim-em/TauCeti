@@ -18,64 +18,72 @@ import TauCeti.Analysis.InnerProductSpace.Trace.Free
 import TauCeti.Analysis.Normed.Module.ContinuousInverse
 import TauCeti.Analysis.Normed.Operator.FiniteDimensional
 import TauCeti.Analysis.ODE.DysonSeries.NormalizeDet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loops realizing a homotopy of symplectic paths
 
-Let `γ` be a closed orbit of the suspension flow of a surface diffeomorphism. In a unitary
-trivialization of the normal bundle of its orbit torus, the normal operator of the torus is
-governed by a loop `S` of symmetric real-linear maps of `ℂ`, of period `d`, through the linear
-equation `w' = i S(t) w` (`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.TwistSign`). Its
-propagator `Ψ(t)`, the left Dyson series of `t ↦ i S(t)`, is a path of determinant-one maps from
-`1`, and the twisted determinant signs of the torus are read off the return map `Ψ(d)`. The
+Let $`\gamma` be a closed orbit of the suspension flow of a surface diffeomorphism. In a unitary
+trivialization of the normal bundle of its orbit torus, the normal operator of the torus is governed
+by a loop $`S` of symmetric real-linear maps of $`\mathbb{C}`, of period $`d`, through the linear
+equation $`w' = i S(t) w`
+({module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.TwistSign`). Its propagator
+$`\Psi(t)`, the left Dyson series of $`t \mapsto i S(t)`, is a path of determinant-one maps from
+$`1`, and the twisted determinant signs of the torus are read off the return map $`\Psi(d)`. The
 Conley–Zehnder classification joins two nondegenerate paths of the same index by a continuous
-homotopy `F(s, t)` of paths from `1` whose endpoints stay nondegenerate
-(`TauCeti.GLSymplectic.exists_homotopy_of_conleyZehnderIndex_eq`). To propagate the twisted signs
-along such a homotopy, it has to be realized by loops: a continuous family of smooth periodic
-symmetric loops whose return maps are the endpoints `F(s, 1)`.
+homotopy $`F(s, t)` of paths from $`1` whose endpoints stay nondegenerate
+({name (scope := "TauCeti.Analysis.Matrix.SymplecticGroup.ConleyZehnder.Classification")}`TauCeti.GLSymplectic.exists_homotopy_of_conleyZehnderIndex_eq`).
+To propagate the twisted signs along such a homotopy, it has to be realized by loops: a continuous
+family of smooth periodic symmetric loops whose return maps are the endpoints $`F(s, 1)`.
 
 This file constructs that family
-(`TauCeti.exists_continuous_loops_dysonSeriesLeft_eq_of_continuous`). Let `X` be a compact
-pseudometric space and `F : X × [0, 1] → (ℂ →L[ℝ] ℂ)` continuous, with `det F(s, t) = 1` and
-`F(s, 0) = 1`. For every period `d > 0` and every `ε > 0` there is a loop `S s` for each `s ∈ X`,
-jointly continuous in `(s, t)`, smooth and `d`-periodic in `t`, with symmetric values, such that
-the propagator `Ψ_s` of `w' = i S_s(t) w` has return map exactly `Ψ_s(d) = F(s, 1)` and stays
-within `ε` of the reparametrized path, `‖Ψ_s(t) - F(s, t / d)‖ < ε` for `0 ≤ t ≤ d`.
+({forward}`TauCeti.exists_continuous_loops_dysonSeriesLeft_eq_of_continuous`). Let $`X` be a compact
+pseudometric space and $`F : X \times [0, 1] \to (\mathbb{C} \to_{L[\mathbb{R}]} \mathbb{C})`
+continuous, with $`\det F(s, t) = 1` and $`F(s, 0) = 1`. For every period $`d > 0` and every
+$`\varepsilon > 0` there is a loop $`S(s)` for
+each $`s \in X`, jointly continuous in $`(s, t)`, smooth and $`d`-periodic in $`t`, with symmetric
+values, such that the propagator $`\Psi_s` of $`w' = i S_s(t) w` has return map exactly
+$`\Psi_s(d) = F(s, 1)` and stays within $`\varepsilon` of the reparametrized path,
+$`\|\Psi_s(t) - F(s, t / d)\| < \varepsilon` for $`0 \le t \le d`.
 
-The construction, for a fine mesh `t_r = r d / N` of `[0, d]`:
+The construction, for a fine mesh $`t_r = r d / N` of $`[0, d]`:
 
-* **Smoothing.** Interpolate between the mesh values `F(s, r / N)` by a smooth step that is
-  constant near the ends of each mesh interval. The result `Γ_s(t)` is smooth in `t`, jointly
-  continuous with its `t`-derivative, equal to `1` for `t ≤ 0` and to `F(s, 1)` for `t ≥ d`, and
-  constant near every mesh point. On the mesh interval `[t_r, t_(r + 1)]` it lies on the segment
-  from `F(s, r / N)` to `F(s, (r + 1) / N)`, so it stays close to the compact set of values of `F`
-  by uniform continuity.
-* **Normalization.** Near the values of `F` the determinant is positive, and
-  `G_s = (det Γ_s)^(-1/2) Γ_s` (`ContinuousLinearMap.normalizeDet`) has determinant one and stays
-  close to `Γ_s`. By Jacobi's formula it solves `G' = Y G` for the trace-free part
-  `Y = Γ' Γ⁻¹ - (1 / 2) tr(Γ' Γ⁻¹) 1` of the logarithmic derivative (`TauCeti.traceFreePart`),
-  so `G_s` is the left Dyson series of `Y_s` (`TauCeti.dysonSeriesLeft_traceFreePart`).
-* **Periodization.** `Y_s` vanishes near `t ≤ 0` and `t ≥ d`, so its `d`-periodic extension
-  `t ↦ Y_s (toIcoMod hd 0 t)` from `[0, d)` (`TauCeti.contDiff_comp_toIcoMod`) is a smooth
-  `d`-periodic loop agreeing with `Y_s` on `[0, d]`. The loop `S_s = -i Y_s` has `i S_s = Y_s`,
-  and it is symmetric for the real inner product of `ℂ` because `Y_s` is trace-free: a
-  real-linear map `S` of `ℂ` is symmetric exactly when `i S` has trace zero
-  (`ContinuousLinearMap.isSymmetric_iff_trace_I_smul_comp_eq_zero`).
+* *Smoothing.* Interpolate between the mesh values $`F(s, r / N)` by a smooth step that is constant
+  near the ends of each mesh interval. The result $`\Gamma_s(t)` is smooth in $`t`, jointly
+  continuous with its $`t`-derivative, equal to $`1` for $`t \le 0` and to $`F(s, 1)` for
+  $`t \ge d`, and constant near every mesh point. On the mesh interval $`[t_r, t_{r + 1}]` it lies
+  on the segment from $`F(s, r / N)` to $`F(s, (r + 1) / N)`, so it stays close to the compact set
+  of values of $`F` by uniform continuity.
+* *Normalization.* Near the values of $`F` the determinant is positive, and
+  $`G_s = (\det \Gamma_s)^{-1/2} \Gamma_s` ({name}`ContinuousLinearMap.normalizeDet`) has
+  determinant one and stays close to $`\Gamma_s`. By Jacobi's formula it solves $`G' = Y G` for the
+  trace-free part $`Y = \Gamma' \Gamma^{-1} - (1 / 2) tr(\Gamma' \Gamma^{-1}) 1` of the logarithmic
+  derivative ({name}`TauCeti.traceFreePart`), so $`G_s` is the left Dyson series of $`Y_s`
+  ({name}`TauCeti.dysonSeriesLeft_traceFreePart`).
+* *Periodization.* $`Y_s` vanishes near $`t \le 0` and $`t \ge d`, so its $`d`-periodic extension
+  $`t \mapsto Y_s(\operatorname{toIcoMod}(hd, 0, t))` (via {name}`toIcoMod`) from $`[0, d)`
+  ({name}`TauCeti.contDiff_comp_toIcoMod`) is a smooth $`d`-periodic loop agreeing with $`Y_s` on
+  $`[0, d]`. The loop $`S_s = -i Y_s` has $`i S_s = Y_s`, and it is symmetric for the real inner
+  product of $`\mathbb{C}` because $`Y_s` is trace-free: a real-linear map $`S` of $`\mathbb{C}` is
+  symmetric exactly when $`i S` has trace zero
+  ({name}`ContinuousLinearMap.isSymmetric_iff_trace_I_smul_comp_eq_zero`).
 
-The family does not start at a prescribed loop: each loop `S s` is built from a smoothing of the
-path `F(s, ·)`, not from a given orbit-torus loop. Joining an actual orbit-torus loop to the
+The family does not start at a prescribed loop: each loop $`S(s)` is built from a smoothing of the
+path $`F(s, \cdot)`, not from a given orbit-torus loop. Joining an actual orbit-torus loop to the
 smoothing of its own propagator, through loops with the same return map, is a separate step.
 
 ## Main results
 
-* `TauCeti.exists_continuous_loops_dysonSeriesLeft_eq_of_continuous`: a continuous homotopy of
-  determinant-one paths from `1` is realized by a continuous family of smooth periodic symmetric
+* {forward}`TauCeti.exists_continuous_loops_dysonSeriesLeft_eq_of_continuous`: a continuous homotopy
+  of determinant-one paths from $`1` is realized by a continuous family of smooth periodic symmetric
   loops, with the endpoints of the paths as return maps and propagators uniformly close to the
   paths.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
 -/
 
@@ -90,7 +98,8 @@ namespace TauCeti
 
 /-! ### The smooth step -/
 
-/-- A smooth step from `0` to `1`, constant `0` on `y ≤ 1 / 3` and constant `1` on `y ≥ 2 / 3`. -/
+/-- A smooth step from $`0` to $`1`, constant $`0` on $`y \le 1 / 3` and constant $`1` on
+$`y \ge 2 / 3`. -/
 private def loopStep (y : ℝ) : ℝ :=
   Real.smoothTransition (3 * y - 1)
 
@@ -128,25 +137,25 @@ section Mesh
 
 variable {X : Type*} (F : X × unitInterval → ℂ →L[ℝ] ℂ) (N : ℕ) (d : ℝ)
 
-/-- The mesh point `r / N` of the unit interval, clamped to `[0, 1]`. -/
+/-- The mesh point $`r / N` of the unit interval, clamped to $`[0, 1]`. -/
 private def meshPoint (r : ℕ) : unitInterval :=
   projIcc 0 1 zero_le_one (r / N)
 
-/-- The increment of `F` over the `r`-th mesh interval. -/
+/-- The increment of {lean}`F` over the {lean}`r`-th mesh interval. -/
 private def meshIncr (s : X) (r : ℕ) : ℂ →L[ℝ] ℂ :=
   F (s, meshPoint N (r + 1)) - F (s, meshPoint N r)
 
-/-- The smoothed interpolation of `F (s, ·)` through its values at the mesh points, in the time
-`t ∈ [0, d]`: on the `r`-th mesh interval it moves from `F (s, r / N)` to `F (s, (r + 1) / N)`
+/-- The smoothed interpolation of $`F (s, \cdot)` through its values at the mesh points, in the time
+$`t \in [0, d]`: on the $`r`-th mesh interval it moves from $`F(s, r / N)` to $`F(s, (r + 1) / N)`
 along a smooth step. -/
 private def meshPath (s : X) (t : ℝ) : ℂ →L[ℝ] ℂ :=
   F (s, 0) + ∑ r ∈ Finset.range N, loopStep (N * t / d - r) • meshIncr F N s r
 
-/-- The time derivative of `meshPath`. -/
+/-- The time derivative of {name}`meshPath`. -/
 private def meshPathDeriv (s : X) (t : ℝ) : ℂ →L[ℝ] ℂ :=
   ∑ r ∈ Finset.range N, (deriv loopStep (N * t / d - r) * (N / d)) • meshIncr F N s r
 
-/-- The argument `N t / d - r` of the smooth step on the `r`-th mesh interval is smooth. -/
+/-- The argument $`N t / d - r` of the smooth step on the {lean}`r`-th mesh interval is smooth. -/
 private theorem contDiff_meshArg (r : ℕ) : ContDiff ℝ ∞ fun t : ℝ ↦ N * t / d - r :=
   ((contDiff_const.mul contDiff_id).div_const d).sub contDiff_const
 
@@ -175,8 +184,8 @@ private theorem sum_range_meshIncr (s : X) (j : ℕ) :
   simp only [meshIncr]
   rw [Finset.sum_range_sub (fun r ↦ F (s, meshPoint N r)), meshPoint_zero]
 
-/-- On the `j`-th mesh interval, `meshPath` moves along the segment from `F (s, j / N)` to
-`F (s, (j + 1) / N)`. -/
+/-- On the {lean}`j`-th mesh interval, {name}`meshPath` moves along the segment from $`F(s, j / N)`
+to $`F(s, (j + 1) / N)`. -/
 private theorem meshPath_eq_of_mem {s : X} {t : ℝ} {j : ℕ} (hj : j < N)
     (hx : N * t / d ∈ Icc (j : ℝ) (j + 1)) :
     meshPath F N d s t = F (s, meshPoint N j) + loopStep (N * t / d - j) • meshIncr F N s j := by
@@ -195,14 +204,14 @@ private theorem meshPath_eq_of_mem {s : X} {t : ℝ} {j : ℕ} (hj : j < N)
     hhigh, sum_range_meshIncr]
   abel
 
-/-- Before the first mesh interval, `meshPath` is `F (s, 0)`. -/
+/-- Before the first mesh interval, {name}`meshPath` is {lean}`F (s, 0)`. -/
 private theorem meshPath_of_le {s : X} {t : ℝ} (hx : N * t / d ≤ 1 / 3) :
     meshPath F N d s t = F (s, 0) := by
   rw [meshPath, Finset.sum_eq_zero fun r _ ↦ ?_, add_zero]
   rw [loopStep_of_le (by linarith [(Nat.cast_nonneg r : (0 : ℝ) ≤ r)])]
   exact zero_smul ℝ (meshIncr F N s r)
 
-/-- After the last mesh interval, `meshPath` is `F (s, 1)`. -/
+/-- After the last mesh interval, {name}`meshPath` is {lean}`F (s, 1)`. -/
 private theorem meshPath_of_ge (hN : 0 < N) {s : X} {t : ℝ} (hx : N - 1 / 3 ≤ N * t / d) :
     meshPath F N d s t = F (s, 1) := by
   rw [meshPath, Finset.sum_congr rfl fun r hr ↦ ?_, sum_range_meshIncr, meshPoint_self N hN]
@@ -224,8 +233,8 @@ private theorem meshPathDeriv_of_ge {s : X} {t : ℝ} (hx : N - 1 / 4 ≤ N * t 
   rw [deriv_loopStep_of_gt (by linarith), zero_mul]
   exact zero_smul ℝ (meshIncr F N s r)
 
-/-- The time derivative of `meshPath` vanishes within `d / (4 N)` of the ends of `[0, d]` and
-beyond them. -/
+/-- The time derivative of {name}`meshPath` vanishes within {lean}`d / (4 * N)` of the ends of
+$`[0, d]` and beyond them. -/
 private theorem meshPathDeriv_eq_zero (hN : 0 < N) (hd : 0 < d) {s : X} {t : ℝ}
     (ht : t ≤ d / (4 * N) ∨ d - d / (4 * N) ≤ t) : meshPathDeriv F N d s t = 0 := by
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
@@ -247,8 +256,8 @@ private theorem contDiff_meshPathDeriv (s : X) : ContDiff ℝ ∞ (meshPathDeriv
   ContDiff.sum fun r _ ↦
     ((contDiff_deriv_loopStep.comp (contDiff_meshArg N d r)).mul contDiff_const).smul contDiff_const
 
-/-- `meshPath` stays within one mesh increment of a mesh value of `F`, at a mesh point within
-`1 / N` of the reparametrized time `t / d` when `0 ≤ t ≤ d`. -/
+/-- {name}`meshPath` stays within one mesh increment of a mesh value of {lean}`F`, at a mesh point
+within $`1 / N` of the reparametrized time $`t / d` when $`0 \le t \le d`. -/
 private theorem exists_norm_meshPath_sub_le (hN : 0 < N) (hd : 0 < d) (s : X) (t : ℝ) :
     ∃ j < N, ‖meshPath F N d s t - F (s, meshPoint N j)‖ ≤ ‖meshIncr F N s j‖ ∧
       (t ∈ Icc 0 d → |t / d - j / N| ≤ 1 / N) := by
@@ -318,9 +327,9 @@ private theorem I_smul_id_comp_neg (A : ℂ →L[ℝ] ℂ) :
 
 variable {X : Type*} [PseudoMetricSpace X] [CompactSpace X]
 
-/-- For a fine enough mesh, the smoothed mesh path of `F` has positive determinant, and its
-normalization to determinant one stays within `ε` of the reparametrized path `F (s, t / d)` for
-`0 ≤ t ≤ d`. -/
+/-- For a fine enough mesh, the smoothed mesh path of {lean}`F` has positive determinant, and its
+normalization to determinant one stays within {lean}`ε` of the reparametrized path $`F(s, t / d)`
+for $`0 \le t \le d`. -/
 private theorem exists_meshPath_approx {F : X × unitInterval → ℂ →L[ℝ] ℂ} (hF : Continuous F)
     (hdet : ∀ z, (F z).det = 1) {d : ℝ} (hd : 0 < d) {ε : ℝ} (hε : 0 < ε) :
     ∃ M : ℕ, 0 < M ∧ ∀ s t, 0 < (meshPath F M d s t).det ∧ (t ∈ Icc 0 d →
@@ -370,12 +379,14 @@ private theorem exists_meshPath_approx {F : X × unitInterval → ℂ →L[ℝ] 
         · exact h₃.trans_le (min_le_right _ _)
     _ = ε := by ring
 
-/-- **Realizing a homotopy of determinant-one paths by loops.** Let `X` be a compact pseudometric
-space and `F : X × [0, 1] → (ℂ →L[ℝ] ℂ)` continuous, with `det F (s, t) = 1` and `F (s, 0) = 1`.
-For every period `d > 0` and every `ε > 0` there is a family of loops `S s : ℝ → (ℂ →L[ℝ] ℂ)`,
-jointly continuous in `(s, t)`, smooth and `d`-periodic in `t`, with values symmetric for the real
-inner product of `ℂ`, such that the propagator of `w' = i S_s(t) w` has return map `F (s, 1)` at
-time `d` and stays within `ε` of `F (s, t / d)` for `0 ≤ t ≤ d`. -/
+/-- *Realizing a homotopy of determinant-one paths by loops.* Let {lean}`X` be a compact
+pseudometric space and $`F : X \times [0, 1] \to (\mathbb{C} \to_{L[\mathbb{R}]} \mathbb{C})`
+continuous, with $`\det(F, (s, t)) = 1` and $`F(s, 0) = 1`. For every period $`d > 0` and every
+$`\varepsilon > 0` there is a family of loops
+$`S(s)` from $`\mathbb{R}` to the continuous real-linear maps of $`\mathbb{C}`, jointly continuous
+in $`(s, t)`, smooth and {lean}`d`-periodic in $`t`, with values symmetric for the real inner
+product of $`\mathbb{C}`, such that the propagator of $`w' = i S_s(t) w` has return map $`F(s, 1)`
+at time {lean}`d` and stays within {lean}`ε` of $`F(s, t / d)` for $`0 \le t \le d`. -/
 theorem exists_continuous_loops_dysonSeriesLeft_eq_of_continuous
     {F : X × unitInterval → ℂ →L[ℝ] ℂ} (hF : Continuous F) (hdet : ∀ z, (F z).det = 1)
     (h0 : ∀ s, F (s, 0) = 1) {d : ℝ} (hd : 0 < d) {ε : ℝ} (hε : 0 < ε) :

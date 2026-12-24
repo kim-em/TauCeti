@@ -15,58 +15,66 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the model normal operator of an orbit torus
 
-Let `γ` be a closed orbit of period `d` of the suspension flow of a surface diffeomorphism, and
-let `C = S¹ × γ` be the corresponding orbit torus in `S¹ × Y_φ`, with coordinates `s ∈ ℝ / ℓℤ`
-along the circle factor and `t ∈ ℝ / dℤ` along `γ` (in the geometric application `ℓ = 1`). In a
-unitary trivialization of its normal bundle the normal operator of `C` is independent of `s`:
+Let $`\gamma` be a closed orbit of period $`d` of the suspension flow of a surface diffeomorphism,
+and let $`C = S^1 \times \gamma` be the corresponding orbit torus in $`S^1 \times Y_{\varphi}`, with
+coordinates $`s \in \mathbb{R} / \mathcal{l}\mathbb{Z}` along the circle factor and
+$`t \in \mathbb{R} / d\mathbb{Z}` along $`\gamma` (in the geometric application $`\mathcal{l} = 1`).
+In a unitary trivialization of its normal bundle the normal operator of $`C` is independent of $`s`:
 
-`D u = ∂s u + A u`,  `A u = J₀ ∂t u + S(t) u`,
+$`D u = \partial s u + A u`,  $`A u = J_0 \partial t u + S(t) u`,
 
-with `J₀` an orthogonal complex structure on the fibre `V` and `S(t)` a `d`-periodic path of
-symmetric operators. The asymptotic operator `A` is formally self-adjoint, and the twisted
-versions of `D` act on maps `u : ℝ × ℝ → V` with `u (s + ℓ, t) = ε₁ u (s, t)` and
-`u (s, t + d) = ε₂ u (s, t)` for signs `ε₁, ε₂`, which are the four real sign characters of the
-torus. This file computes the kernels of these four operators.
+with $`J_0` an orthogonal complex structure on the fibre $`V` and $`S(t)` a $`d`-periodic path of
+symmetric operators. The asymptotic operator $`A` is formally self-adjoint, and the twisted versions
+of $`D` act on maps $`u : \mathbb{R} \times \mathbb{R} \to V` with
+$`u (s + \mathcal{l}, t) = \varepsilon_1 u (s, t)` and $`u (s, t + d) = \varepsilon_2 u (s, t)` for
+signs $`\varepsilon_1, \varepsilon_2`, which are the four real sign characters of the torus. This
+file computes the kernels of these four operators.
 
-The integrated form of `D* D = -∂s² + A²` is the energy identity
-(`TauCeti.setIntegral_norm_sq_orbitTorusOperator`): over the fundamental rectangle,
+The integrated form of $`D^* D = -\partial s^2 + A^2` is the energy identity
+({forward}`TauCeti.setIntegral_norm_sq_orbitTorusOperator`): over the fundamental rectangle,
 
-`∫ ‖D u‖² = ∫ (‖∂s u‖² + ‖A u‖²)`.
+$`\int \|D u\|^2 = \int (\|\partial s u\|^2 + \|A u\|^2)`.
 
-The cross term `2 ⟪∂s u, A u⟫` is a sum of an `s`-derivative and a `t`-derivative of quantities
-that are periodic because `ε₁² = ε₂² = 1`, so it integrates to zero. Consequently every kernel
-element is independent of `s`. For the two characters twisted along the circle factor
-(`ε₁ = -1`) this forces `u = 0`
-(`TauCeti.eq_zero_of_orbitTorusOperator_eq_zero_of_antiperiodic`). For the two characters
-untwisted along the circle factor (`ε₁ = 1`), a kernel element is a solution of the loop equation
-`w' = J₀ S(t) w`, hence `u (s, t) = Ψ(t) (u 0)` with `Ψ` the propagator of that equation, and its
-value at the origin lies in the `ε₂`-eigenspace of the return map `Ψ(d)`, nonzero exactly when
-`u` is. Conversely every such eigenvector produces a nonzero kernel element. In finite dimension
-the kernel is therefore nonzero exactly when `det (ε₂ - Ψ(d)) = 0`
-(`TauCeti.exists_ne_zero_orbitTorusOperator_eq_zero_iff_det_eq_zero`): the untwisted operator
-is degenerate exactly when `det (1 - Ψ(d)) = 0`, and the operator twisted along `γ` exactly when
-`det (1 + Ψ(d)) = 0`. In the geometric application `Ψ(d)` is the linearized return map of the
-orbit, written in the chosen trivialization.
+The cross term $`2 \langle \partial s u, A u \rangle` is a sum of an $`s`-derivative and a
+$`t`-derivative of quantities that are periodic because $`\varepsilon_1^2 = \varepsilon_2^2 = 1`, so
+it integrates to zero. Consequently every kernel element is independent of $`s`. For the two
+characters twisted along the circle factor ($`\varepsilon_1 = -1`) this forces $`u = 0`
+({forward}`TauCeti.eq_zero_of_orbitTorusOperator_eq_zero_of_antiperiodic`). For the two characters
+untwisted along the circle factor ($`\varepsilon_1 = 1`), a kernel element is a solution of the loop
+equation $`w' = J_0 S(t) w`, hence $`u (s, t) = \Psi(t) (u 0)` with $`\Psi` the propagator of that
+equation, and its value at the origin lies in the $`\varepsilon_2`-eigenspace of the return map
+$`\Psi(d)`, nonzero exactly when $`u` is. Conversely every such eigenvector produces a nonzero
+kernel element. In finite dimension the kernel is therefore nonzero exactly when
+$`\det (\varepsilon_2 - \Psi(d)) = 0`
+({forward}`TauCeti.exists_ne_zero_orbitTorusOperator_eq_zero_iff_det_eq_zero`): the untwisted
+operator is degenerate exactly when $`\det (1 - \Psi(d)) = 0`, and the operator twisted along
+$`\gamma` exactly when $`\det (1 + \Psi(d)) = 0`. In the geometric application $`\Psi(d)` is the
+linearized return map of the orbit, written in the chosen trivialization.
 
 The same analysis applies on every finite cover of the torus. Such a cover is the quotient of the
-plane by a sublattice spanned by `(k ℓ, 0)` and `(a ℓ, n d)`, with `k, n ≥ 1` and `a ∈ ℤ`, and its
-four real sign characters take the values `ε₁, ε₂ ∈ {±1}` on these generators. Passing to the
-rectangular sublattice spanned by `(k ℓ, 0)` and `(0, 2 k n d)`, kernel elements are again
-independent of `s`; they vanish unless `ε₁ = 1`, and are then given by the propagator with initial
-value in the `ε₂`-eigenspace of `Ψ(n d) = Ψ(d) ^ n`. Hence the twisted operator on the cover is
-degenerate exactly when `ε₁ = 1` and `det (ε₂ - Ψ(d) ^ n) = 0`
-(`TauCeti.exists_ne_zero_orbitTorusOperator_eq_zero_iff_eq_one_and_det_eq_zero`); only the degree
-`n` of the cover along `γ` enters. Since `1 - Ψ(d) ^ (2 n) = (1 - Ψ(d) ^ n) (1 + Ψ(d) ^ n)`, all
-four twisted operators on a cover of degree `n` along `γ` are nondegenerate exactly when
-`det (1 - Ψ(d) ^ (2 n)) ≠ 0`
-(`TauCeti.forall_eq_zero_of_orbitTorusOperator_eq_zero_iff_det_ne_zero`). So if no iterate
-`Ψ(d) ^ j` with `1 ≤ j ≤ 2 N` has eigenvalue `1`, every twisted operator on every cover of degree
-at most `N` along `γ` is nondegenerate: nondegeneracy of the return map through `2 N` controls
-both sign twists and all covers through `N`.
+plane by a sublattice spanned by $`(k \mathcal{l}, 0)` and $`(a \mathcal{l}, n d)`, with
+$`k, n \ge 1` and $`a \in \mathbb{Z}`, and its four real sign characters take the values
+$`\varepsilon_1, \varepsilon_2 \in \{\pm 1\}` on these generators. Passing to the rectangular
+sublattice spanned by $`(k \mathcal{l}, 0)` and $`(0, 2 k n d)`, kernel elements are again
+independent of $`s`; they vanish unless $`\varepsilon_1 = 1`, and are then given by the propagator
+with initial value in the $`\varepsilon_2`-eigenspace of $`\Psi(n d) = \Psi(d)^n`. Hence the twisted
+operator on the cover is degenerate exactly when $`\varepsilon_1 = 1` and
+$`\det (\varepsilon_2 - \Psi(d)^n) = 0`
+({forward}`TauCeti.exists_ne_zero_orbitTorusOperator_eq_zero_iff_eq_one_and_det_eq_zero`); only the
+degree $`n` of the cover along $`\gamma` enters. Since
+$`1 - \Psi(d)^{2 n} = (1 - \Psi(d)^n) (1 + \Psi(d)^n)`, all four twisted operators on a cover of
+degree $`n` along $`\gamma` are nondegenerate exactly when $`\det (1 - \Psi(d)^{2 n}) \ne 0`
+({forward}`TauCeti.forall_eq_zero_of_orbitTorusOperator_eq_zero_iff_det_ne_zero`). So if no iterate
+$`\Psi(d)^j` with $`1 \le j \le 2 N` has eigenvalue $`1`, every twisted operator on every cover of
+degree at most $`N` along $`\gamma` is nondegenerate: nondegeneracy of the return map through $`2 N`
+controls both sign twists and all covers through $`N`.
 
 These are statements about the model operator in a fixed trivialization. Identifying the normal
 operator of an actual orbit torus with this model, and the determinant signs of the four twisted
@@ -74,45 +82,48 @@ operators, are separate.
 
 ## Main results
 
-* `TauCeti.orbitTorusOperator`: the operator `D u = ∂s u + (J₀ ∂t u + S(t) u)`.
-* `TauCeti.orbitTorusAdjoint`: the formal adjoint `D† u = -∂s u + (J₀ ∂t u + S(t) u)`.
-* `TauCeti.setIntegral_inner_orbitTorusOperator_eq_setIntegral_inner_orbitTorusAdjoint`,
-  `TauCeti.orbitTorusOperator_comp_neg_fst` and `TauCeti.orbitTorusAdjoint_comp_neg_fst`: `D†` is
-  the formal adjoint of `D` on twisted maps, and the reflection `(s, t) ↦ (-s, t)` intertwines `D`
-  and `D†`.
-* `TauCeti.setIntegral_norm_sq_orbitTorusOperator`: the energy identity on the fundamental
+* {forward}`TauCeti.orbitTorusOperator`: the operator
+  $`D u = \partial s u + (J_0 \partial t u + S(t) u)`.
+* {forward}`TauCeti.orbitTorusAdjoint`: the formal adjoint
+  $`D^\dagger u = -\partial s u + (J_0 \partial t u + S(t) u)`.
+* {forward}`TauCeti.setIntegral_inner_orbitTorusOperator_eq_setIntegral_inner_orbitTorusAdjoint`,
+  {forward}`TauCeti.orbitTorusOperator_comp_neg_fst` and
+  {forward}`TauCeti.orbitTorusAdjoint_comp_neg_fst`: $`D^\dagger` is the formal adjoint of $`D` on
+  twisted maps, and the reflection $`(s, t) \mapsto (-s, t)` intertwines $`D` and $`D^\dagger`.
+* {forward}`TauCeti.setIntegral_norm_sq_orbitTorusOperator`: the energy identity on the fundamental
   rectangle.
-* `TauCeti.fderiv_apply_stdComplexLineReal_eq_zero_of_orbitTorusOperator_eq_zero`: kernel
-  elements are independent of `s`.
-* `TauCeti.eq_zero_of_orbitTorusOperator_eq_zero_of_antiperiodic`: the operators twisted along
-  the circle factor have no kernel.
-* `TauCeti.apply_eq_dysonSeriesLeft_apply_of_orbitTorusOperator_eq_zero`,
-  `TauCeti.dysonSeriesLeft_apply_eq_smul_of_orbitTorusOperator_eq_zero` and
-  `TauCeti.orbitTorusOperator_dysonSeriesLeft_apply_eq_zero`: the kernel of the operators
+* {forward}`TauCeti.fderiv_apply_stdComplexLineReal_eq_zero_of_orbitTorusOperator_eq_zero`: kernel
+  elements are independent of $`s`.
+* {forward}`TauCeti.eq_zero_of_orbitTorusOperator_eq_zero_of_antiperiodic`: the operators twisted
+  along the circle factor have no kernel.
+* {forward}`TauCeti.apply_eq_dysonSeriesLeft_apply_of_orbitTorusOperator_eq_zero`,
+  {forward}`TauCeti.dysonSeriesLeft_apply_eq_smul_of_orbitTorusOperator_eq_zero` and
+  {forward}`TauCeti.orbitTorusOperator_dysonSeriesLeft_apply_eq_zero`: the kernel of the operators
   untwisted along the circle factor is described by the propagator and the return map.
-* `TauCeti.exists_ne_zero_orbitTorusOperator_eq_zero_iff_det_eq_zero`: such a kernel is nonzero
-  exactly when `det (ε₂ - Ψ(d)) = 0`.
-* `TauCeti.periodic_snd_of_twists` and `TauCeti.eq_one_or_eq_zero_of_orbitTorusOperator_eq_zero`:
-  on a finite cover, twisted maps are periodic in `t`, and the operators twisted along the circle
-  factor have no kernel.
-* `TauCeti.apply_eq_dysonSeriesLeft_apply_of_orbitTorusOperator_eq_zero_of_twists` and
-  `TauCeti.dysonSeriesLeft_pow_apply_eq_smul_of_orbitTorusOperator_eq_zero`: the kernel of the
-  twisted operators on a finite cover, described by the propagator and the `n`-th power of the
+* {forward}`TauCeti.exists_ne_zero_orbitTorusOperator_eq_zero_iff_det_eq_zero`: such a kernel is
+  nonzero exactly when $`\det (\varepsilon_2 - \Psi(d)) = 0`.
+* {forward}`TauCeti.periodic_snd_of_twists` and
+  {forward}`TauCeti.eq_one_or_eq_zero_of_orbitTorusOperator_eq_zero`: on a finite cover, twisted
+  maps are periodic in $`t`, and the operators twisted along the circle factor have no kernel.
+* {forward}`TauCeti.apply_eq_dysonSeriesLeft_apply_of_orbitTorusOperator_eq_zero_of_twists` and
+  {forward}`TauCeti.dysonSeriesLeft_pow_apply_eq_smul_of_orbitTorusOperator_eq_zero`: the kernel of
+  the twisted operators on a finite cover, described by the propagator and the $`n`-th power of the
   return map.
-* `TauCeti.exists_ne_zero_orbitTorusOperator_eq_zero_iff_eq_one_and_det_eq_zero`: on a finite
-  cover the kernel is nonzero exactly when `ε₁ = 1` and `det (ε₂ - Ψ(d) ^ n) = 0`.
-* `TauCeti.forall_eq_zero_of_orbitTorusOperator_eq_zero_iff_det_ne_zero`: all four twisted
-  operators on a cover of degree `n` along `γ` are nondegenerate exactly when
-  `det (1 - Ψ(d) ^ (2 n)) ≠ 0`.
+* {forward}`TauCeti.exists_ne_zero_orbitTorusOperator_eq_zero_iff_eq_one_and_det_eq_zero`: on a
+  finite cover the kernel is nonzero exactly when $`\varepsilon_1 = 1` and
+  $`\det (\varepsilon_2 - \Psi(d)^n) = 0`.
+* {forward}`TauCeti.forall_eq_zero_of_orbitTorusOperator_eq_zero_iff_det_ne_zero`: all four twisted
+  operators on a cover of degree $`n` along $`\gamma` are nondegenerate exactly when
+  $`\det (1 - \Psi(d)^{2 n}) \ne 0`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* M. Hutchings and M. Sullivan, *The periodic Floer homology of a Dehn twist*,
+* M. Hutchings and M. Sullivan, _The periodic Floer homology of a Dehn twist_,
   Algebraic & Geometric Topology 5 (2005), 301--354.
-* D. Salamon, *Lectures on Floer homology*, in Symplectic Geometry and Topology,
-  IAS/Park City Math. Ser. 7 (1999), Section 2, for the operator `∂s + A` with `A` self-adjoint.
+* D. Salamon, _Lectures on Floer homology_, in Symplectic Geometry and Topology, IAS/Park City Math.
+  Ser. 7 (1999), Section 2, for the operator $`\partial s + A` with $`A` self-adjoint.
 -/
 
 public section
@@ -129,13 +140,14 @@ section Operator
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {J₀ : V →L[ℝ] V} {S : ℝ → V →L[ℝ] V} {u : ℝ × ℝ → V} {ε₁ ε₂ ℓ d : ℝ}
 
-/-- The model normal operator `D u = ∂s u + (J₀ ∂t u + S(t) u)` of an orbit torus, acting on maps
-`u : ℝ × ℝ → V` with `s` the first and `t` the second coordinate. Here `∂s u` and `∂t u` are the
-derivatives of `u` in the directions `(1, 0)` and `(0, 1)`. -/
+/-- The model normal operator $`D u = \partial s u + (J_0 \partial t u + S(t) u)` of an orbit torus,
+acting on maps $`u : \mathbb{R} \times \mathbb{R} \to V` with $`s` the first and $`t` the second
+coordinate. Here $`\partial s u` and $`\partial t u` are the derivatives of {lean}`u` in the
+directions $`(1, 0)` and $`(0, 1)`. -/
 def orbitTorusOperator (J₀ : V →L[ℝ] V) (S : ℝ → V →L[ℝ] V) (u : ℝ × ℝ → V) (z : ℝ × ℝ) : V :=
   fderiv ℝ u z stdComplexLineReal + (J₀ (fderiv ℝ u z stdComplexLineImag) + S z.2 (u z))
 
-/-- Unfolding `orbitTorusOperator` at a point. -/
+/-- Unfolding {name}`orbitTorusOperator` at a point. -/
 theorem orbitTorusOperator_apply (z : ℝ × ℝ) :
     orbitTorusOperator J₀ S u z =
       fderiv ℝ u z stdComplexLineReal + (J₀ (fderiv ℝ u z stdComplexLineImag) + S z.2 (u z)) :=
@@ -168,23 +180,26 @@ section Adjoint
 
 variable {v : ℝ × ℝ → V}
 
-/-- The formal adjoint `D† u = -∂s u + (J₀ ∂t u + S(t) u)` of the orbit-torus operator
-`TauCeti.orbitTorusOperator`, for `J₀` skew-adjoint and `S` symmetric
-(`TauCeti.setIntegral_inner_orbitTorusOperator_eq_setIntegral_inner_orbitTorusAdjoint`). -/
+/-- The formal adjoint $`D^\dagger u = -\partial s u + (J_0 \partial t u + S(t) u)` of the
+orbit-torus operator {name}`TauCeti.orbitTorusOperator`, for {lean}`J₀` skew-adjoint and {lean}`S`
+symmetric
+({forward}`TauCeti.setIntegral_inner_orbitTorusOperator_eq_setIntegral_inner_orbitTorusAdjoint`). -/
 def orbitTorusAdjoint (J₀ : V →L[ℝ] V) (S : ℝ → V →L[ℝ] V) (u : ℝ × ℝ → V) (z : ℝ × ℝ) : V :=
   -fderiv ℝ u z stdComplexLineReal + (J₀ (fderiv ℝ u z stdComplexLineImag) + S z.2 (u z))
 
-/-- Unfolding `orbitTorusAdjoint` at a point. -/
+/-- Unfolding {name}`orbitTorusAdjoint` at a point. -/
 theorem orbitTorusAdjoint_apply (z : ℝ × ℝ) :
     orbitTorusAdjoint J₀ S u z =
       -fderiv ℝ u z stdComplexLineReal + (J₀ (fderiv ℝ u z stdComplexLineImag) + S z.2 (u z)) :=
   (rfl)
 
-/-- **`D†` is the formal adjoint of `D`.** For `C¹` maps `u` and `v`, both twisted by the signs
-`ε₁` along `(ℓ, 0)` and `ε₂` along `(0, d)` with `ε₁ ^ 2 = ε₂ ^ 2 = 1`, and for `J₀`
-skew-adjoint and `S` symmetric, `∫ ⟪D u, v⟫ = ∫ ⟪u, D† v⟫` over the fundamental rectangle
-`[0, ℓ] × [0, d]`. The difference of the integrands is `∂s ⟪u, v⟫ - ∂t ⟪u, J₀ v⟫`, whose two
-potentials are periodic because the twists square to one. -/
+/-- *$`D^\dagger` is the formal adjoint of $`D`.* For $`C^1` maps {lean}`u` and {lean}`v`, both
+twisted by the signs {lean}`ε₁` along $`(\mathcal{l}, 0)` and {lean}`ε₂` along $`(0, d)` with
+$`\varepsilon_1^2 = \varepsilon_2^2 = 1`, and for {lean}`J₀` skew-adjoint and {lean}`S` symmetric,
+$`\int \langle D u, v \rangle = \int \langle u, D^\dagger v \rangle` over the fundamental rectangle
+$`[0, \mathcal{l}] \times [0, d]`. The difference of the integrands is
+$`\partial s \langle u, v \rangle - \partial t \langle u, J_0 v \rangle`, whose two potentials are
+periodic because the twists square to one. -/
 theorem setIntegral_inner_orbitTorusOperator_eq_setIntegral_inner_orbitTorusAdjoint
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
     (hScont : Continuous S) (hu : ContDiff ℝ 1 u) (hv : ContDiff ℝ 1 v) (hε₁ : ε₁ ^ 2 = 1)
@@ -242,15 +257,15 @@ theorem setIntegral_inner_orbitTorusOperator_eq_setIntegral_inner_orbitTorusAdjo
       (hφ₂.continuousOn.integrableOn_compact hR), hI₁, hI₂, sub_self, sub_eq_zero] at h
   exact h
 
-/-- **Reflection intertwines `D` and `D†`.** The operator `D` applied to the reflection
-`(s, t) ↦ u (-s, t)` is the reflection of `D† u`. -/
+/-- *Reflection intertwines $`D` and $`D^\dagger`.* The operator $`D` applied to the reflection
+$`(s, t) \mapsto u (-s, t)` is the reflection of $`D^\dagger u`. -/
 theorem orbitTorusOperator_comp_neg_fst (z : ℝ × ℝ) :
     orbitTorusOperator J₀ S (fun w => u (-w.1, w.2)) z = orbitTorusAdjoint J₀ S u (-z.1, z.2) := by
   simp only [orbitTorusOperator_apply, orbitTorusAdjoint_apply, stdComplexLineReal,
     stdComplexLineImag, fderiv_comp_neg_fst_apply_mk_zero, fderiv_comp_neg_fst_apply_zero_mk]
 
-/-- **Reflection intertwines `D†` and `D`.** The formal adjoint `D†` applied to the reflection
-`(s, t) ↦ u (-s, t)` is the reflection of `D u`. -/
+/-- *Reflection intertwines $`D^\dagger` and $`D`.* The formal adjoint $`D^\dagger` applied to the
+reflection $`(s, t) \mapsto u (-s, t)` is the reflection of $`D u`. -/
 theorem orbitTorusAdjoint_comp_neg_fst (z : ℝ × ℝ) :
     orbitTorusAdjoint J₀ S (fun w => u (-w.1, w.2)) z = orbitTorusOperator J₀ S u (-z.1, z.2) := by
   simpa using (orbitTorusOperator_comp_neg_fst (J₀ := J₀) (S := S)
@@ -277,7 +292,7 @@ theorem orbitTorusAdjoint_zero : orbitTorusAdjoint J₀ S (0 : ℝ × ℝ → V)
   funext z
   simp [orbitTorusAdjoint_apply]
 
-/-- Where the `s`-derivative of `u` vanishes, `D† u = D u`. -/
+/-- Where the $`s`-derivative of {lean}`u` vanishes, $`D^\dagger u = D u`. -/
 theorem orbitTorusAdjoint_eq_orbitTorusOperator {z : ℝ × ℝ}
     (h : fderiv ℝ u z stdComplexLineReal = 0) :
     orbitTorusAdjoint J₀ S u z = orbitTorusOperator J₀ S u z := by
@@ -285,8 +300,9 @@ theorem orbitTorusAdjoint_eq_orbitTorusOperator {z : ℝ × ℝ}
 
 end Adjoint
 
-/-- The first potential `φ₁` of the cross term `⟪∂s u, J₀ ∂t u + S(t) u⟫`: the `s`-derivative of
-`⟪u, S u⟫ + ⟪u, J₀ ∂t u⟫`. -/
+/-- The first potential $`\varphi_1` of the cross term
+$`\langle \partial s u, J_0 \partial t u + S(t) u \rangle`: the $`s`-derivative of
+$`\langle u, S u \rangle + \langle u, J_0 \partial t u \rangle`. -/
 private def crossTermPotential₁ (J₀ : V →L[ℝ] V) (S : ℝ → V →L[ℝ] V) (u : ℝ × ℝ → V)
     (z : ℝ × ℝ) : ℝ :=
   (⟪u z, S z.2 (fderiv ℝ u z stdComplexLineReal)⟫ +
@@ -294,14 +310,16 @@ private def crossTermPotential₁ (J₀ : V →L[ℝ] V) (S : ℝ → V →L[ℝ
     (⟪u z, J₀ (fderiv ℝ (fderiv ℝ u) z stdComplexLineReal stdComplexLineImag)⟫ +
       ⟪fderiv ℝ u z stdComplexLineReal, J₀ (fderiv ℝ u z stdComplexLineImag)⟫)
 
-/-- The second potential `φ₂` of the cross term `⟪∂s u, J₀ ∂t u + S(t) u⟫`: the `t`-derivative
-of `⟪u, J₀ ∂s u⟫`. -/
+/-- The second potential $`\varphi_2` of the cross term
+$`\langle \partial s u, J_0 \partial t u + S(t) u \rangle`: the $`t`-derivative of
+$`\langle u, J_0 \partial s u \rangle`. -/
 private def crossTermPotential₂ (J₀ : V →L[ℝ] V) (u : ℝ × ℝ → V) (z : ℝ × ℝ) : ℝ :=
   ⟪u z, J₀ (fderiv ℝ (fderiv ℝ u) z stdComplexLineImag stdComplexLineReal)⟫ +
     ⟪fderiv ℝ u z stdComplexLineImag, J₀ (fderiv ℝ u z stdComplexLineReal)⟫
 
-/-- Pointwise, the cross term `⟪∂s u, J₀ ∂t u + S(t) u⟫` is half of `φ₁ - φ₂`, by symmetry of `S`
-and of the second derivative and skew-adjointness of `J₀`. -/
+/-- Pointwise, the cross term $`\langle \partial s u, J_0 \partial t u + S(t) u \rangle` is half of
+$`\varphi_1 - \varphi_2`, by symmetry of {lean}`S` and of the second derivative and skew-adjointness
+of {lean}`J₀`. -/
 private theorem inner_fderiv_eq_half_sub
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
     (hu : ContDiff ℝ 2 u) (z : ℝ × ℝ) :
@@ -319,22 +337,23 @@ private theorem inner_fderiv_eq_half_sub
   simp only [crossTermPotential₁, crossTermPotential₂, inner_add_right, k₁, k₂, k₃]
   ring
 
-/-- The first potential `φ₁` of a `C²` map is continuous. -/
+/-- The first potential $`\varphi_1` of a $`C^2` map is continuous. -/
 private theorem continuous_crossTermPotential₁ (hScont : Continuous S) (hu : ContDiff ℝ 2 u) :
     Continuous (crossTermPotential₁ J₀ S u) := by
   have hdu : Continuous (fderiv ℝ u) := hu.continuous_fderiv (by norm_num)
   unfold crossTermPotential₁
   fun_prop
 
-/-- The second potential `φ₂` of a `C²` map is continuous. -/
+/-- The second potential $`\varphi_2` of a $`C^2` map is continuous. -/
 private theorem continuous_crossTermPotential₂ (hu : ContDiff ℝ 2 u) :
     Continuous (crossTermPotential₂ J₀ u) := by
   have hdu : Continuous (fderiv ℝ u) := hu.continuous_fderiv (by norm_num)
   unfold crossTermPotential₂
   fun_prop
 
-/-- The first potential `φ₁` integrates to zero over the fundamental rectangle: its primitive
-`⟪u, S u⟫ + ⟪u, J₀ ∂t u⟫` in `s` is `ℓ`-periodic in `s` because `ε₁ ^ 2 = 1`. -/
+/-- The first potential $`\varphi_1` integrates to zero over the fundamental rectangle: its
+primitive $`\langle u, S u \rangle + \langle u, J_0 \partial t u \rangle` in $`s` is
+{lean}`ℓ`-periodic in $`s` because $`\varepsilon_1^2 = 1`. -/
 private theorem setIntegral_crossTermPotential₁_eq_zero (hScont : Continuous S)
     (hu : ContDiff ℝ 2 u) (hε₁ : ε₁ ^ 2 = 1) (hs : ∀ s t, u (s + ℓ, t) = ε₁ • u (s, t)) :
     ∫ z in Icc (0 : ℝ) ℓ ×ˢ Icc 0 d, crossTermPotential₁ J₀ S u z = 0 := by
@@ -357,8 +376,9 @@ private theorem setIntegral_crossTermPotential₁_eq_zero (hScont : Continuous S
   simp only [h0, h0', map_smul, smul_apply, real_inner_smul_left, real_inner_smul_right]
   linear_combination (⟪u (0, t), S t (u (0, t))⟫ + ⟪u (0, t), J₀ (fderiv ℝ u (0, t) e₂)⟫) * hε₁
 
-/-- The second potential `φ₂` integrates to zero over the fundamental rectangle: its primitive
-`⟪u, J₀ ∂s u⟫` in `t` is `d`-periodic in `t` because `ε₂ ^ 2 = 1`. -/
+/-- The second potential $`\varphi_2` integrates to zero over the fundamental rectangle: its
+primitive $`\langle u, J_0 \partial s u \rangle` in $`t` is {lean}`d`-periodic in $`t` because
+$`\varepsilon_2^2 = 1`. -/
 private theorem setIntegral_crossTermPotential₂_eq_zero (hu : ContDiff ℝ 2 u)
     (hε₂ : ε₂ ^ 2 = 1) (ht : ∀ s t, u (s, t + d) = ε₂ • u (s, t)) :
     ∫ z in Icc (0 : ℝ) ℓ ×ˢ Icc 0 d, crossTermPotential₂ J₀ u z = 0 := by
@@ -380,9 +400,10 @@ private theorem setIntegral_crossTermPotential₂_eq_zero (hu : ContDiff ℝ 2 u
   simp only [h0, h0', map_smul, smul_apply, real_inner_smul_left, real_inner_smul_right]
   linear_combination ⟪u (s, 0), J₀ (fderiv ℝ u (s, 0) e₁)⟫ * hε₂
 
-/-- The cross term `⟪∂s u, J₀ ∂t u + S(t) u⟫` of `‖D u‖²` integrates to zero over the fundamental
-rectangle: it is half of `∂s ⟪u, S u + J₀ ∂t u⟫ - ∂t ⟪u, J₀ ∂s u⟫`, and both potentials are
-periodic because the twists square to one. -/
+/-- The cross term $`\langle \partial s u, J_0 \partial t u + S(t) u \rangle` of $`\|D u\|^2`
+integrates to zero over the fundamental rectangle: it is half of
+$`\partial s \langle u, S u + J_0 \partial t u \rangle - \partial t \langle u, J_0 \partial s u \rangle`,
+and both potentials are periodic because the twists square to one. -/
 private theorem setIntegral_inner_fderiv_eq_zero
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
     (hScont : Continuous S) (hu : ContDiff ℝ 2 u) (hε₁ : ε₁ ^ 2 = 1) (hε₂ : ε₂ ^ 2 = 1)
@@ -398,11 +419,12 @@ private theorem setIntegral_inner_fderiv_eq_zero
     setIntegral_crossTermPotential₁_eq_zero hScont hu hε₁ hs,
     setIntegral_crossTermPotential₂_eq_zero hu hε₂ ht, sub_self, zero_div]
 
-/-- **The energy identity for the orbit-torus operator.** For a `C²` map `u` which is twisted
-periodic with signs `ε₁` in `s` and `ε₂` in `t`, with `J₀` skew-adjoint and `S` symmetric, the
-`L²` norm of `D u = ∂s u + A u` over the fundamental rectangle `[0, ℓ] × [0, d]` splits as
-`‖∂s u‖² + ‖A u‖²`, where `A u = J₀ ∂t u + S(t) u`. This is the integrated form of
-`D* D = -∂s² + A²`. -/
+/-- *The energy identity for the orbit-torus operator.* For a $`C^2` map {lean}`u` which is twisted
+periodic with signs {lean}`ε₁` in $`s` and {lean}`ε₂` in $`t`, with {lean}`J₀` skew-adjoint and
+{lean}`S` symmetric, the $`L^2` norm of $`D u = \partial s u + A u` over the fundamental rectangle
+$`[0, \mathcal{l}] \times [0, d]` splits as $`\|\partial s u\|^2 + \|A u\|^2`, where
+$`A u = J_0 \partial t u + S(t) u`. This is the integrated form of $`D^* D = -\partial s^2 + A^2`.
+-/
 theorem setIntegral_norm_sq_orbitTorusOperator
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
     (hScont : Continuous S) (hu : ContDiff ℝ 2 u) (hε₁ : ε₁ ^ 2 = 1) (hε₂ : ε₂ ^ 2 = 1)
@@ -429,9 +451,9 @@ theorem setIntegral_norm_sq_orbitTorusOperator
     (h₂.continuousOn.integrableOn_compact hR), integral_const_mul,
     setIntegral_inner_fderiv_eq_zero hJ₀ hS hScont hu hε₁ hε₂ hs ht, mul_zero, add_zero]
 
-/-- **Elements of the kernel are independent of `s`.** If a twisted periodic `C²` map, with
-twists squaring to one, period `ℓ > 0` in `s` and period `d > 0` in `t`, solves `D u = 0`, then
-`∂s u = 0` everywhere. -/
+/-- *Elements of the kernel are independent of $`s`.* If a twisted periodic $`C^2` map, with twists
+squaring to one, period $`\mathcal{l} > 0` in $`s` and period $`d > 0` in $`t`, solves $`D u = 0`,
+then $`\partial s u = 0` everywhere. -/
 theorem fderiv_apply_stdComplexLineReal_eq_zero_of_orbitTorusOperator_eq_zero (hℓ : 0 < ℓ)
     (hd : 0 < d) (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
     (hScont : Continuous S) (hu : ContDiff ℝ 2 u) (hε₁ : ε₁ ^ 2 = 1) (hε₂ : ε₂ ^ 2 = 1)
@@ -475,9 +497,9 @@ theorem fderiv_apply_stdComplexLineReal_eq_zero_of_orbitTorusOperator_eq_zero (h
   have hz : g (s, t) = 0 := by rw [h₁, h₂, hg0]
   simpa [g] using hz
 
-/-- **Twisting along the circle factor kills the kernel.** A `C²` solution of `D u = 0` which is
-antiperiodic in `s` with period `ℓ > 0`, and twisted periodic in `t` with period `d > 0` and a
-sign `ε₂`, vanishes. -/
+/-- *Twisting along the circle factor kills the kernel.* A $`C^2` solution of $`D u = 0` which is
+antiperiodic in $`s` with period $`\mathcal{l} > 0`, and twisted periodic in $`t` with period
+$`d > 0` and a sign {lean}`ε₂`, vanishes. -/
 theorem eq_zero_of_orbitTorusOperator_eq_zero_of_antiperiodic (hℓ : 0 < ℓ) (hd : 0 < d)
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
     (hScont : Continuous S) (hu : ContDiff ℝ 2 u) (hε₂ : ε₂ ^ 2 = 1)
@@ -497,9 +519,10 @@ section Complete
 
 variable [CompleteSpace V]
 
-/-- **The kernel without circle twist is given by the propagator.** If `J₀² = -1`, a `C²`
-solution of `D u = 0` which is periodic in `s` with period `ℓ > 0` is `u (s, t) = Ψ(t) (u 0)`,
-where `Ψ = dysonSeriesLeft (J₀ ∘ S)` is the propagator of the loop equation `w' = J₀ S(t) w`. -/
+/-- *The kernel without circle twist is given by the propagator.* If $`J_0^2 = -1`, a $`C^2`
+solution of $`D u = 0` which is periodic in $`s` with period $`\mathcal{l} > 0` is
+$`u (s, t) = \Psi(t) (u 0)`, where $`\Psi = \operatorname{dysonSeriesLeft}(J_0 \circ S)` is the
+propagator of the loop equation $`w' = J_0 S(t) w`. -/
 theorem apply_eq_dysonSeriesLeft_apply_of_orbitTorusOperator_eq_zero (hℓ : 0 < ℓ) (hd : 0 < d)
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hJ₀sq : ∀ x, J₀ (J₀ x) = -x)
     (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫) (hScont : Continuous S) (hu : ContDiff ℝ 2 u)
@@ -524,9 +547,9 @@ theorem apply_eq_dysonSeriesLeft_apply_of_orbitTorusOperator_eq_zero (hℓ : 0 <
   rw [hc, eq_dysonSeriesLeft_apply (continuous_const.clm_comp hScont) hw t]
   rfl
 
-/-- **Return condition.** For a `C²` solution of `D u = 0` periodic in `s` and twisted by `ε₂`
-in `t`, the value `u 0` lies in the `ε₂`-eigenspace of the return map `Ψ(d)`, that is,
-`Ψ(d) (u 0) = ε₂ • u 0`. -/
+/-- *Return condition.* For a $`C^2` solution of $`D u = 0` periodic in $`s` and twisted by
+{lean}`ε₂` in $`t`, the value {lean}`u 0` lies in the {lean}`ε₂`-eigenspace of the return map
+$`\Psi(d)`, that is, $`\Psi(d) (u 0) = \varepsilon_2 \cdot u 0`. -/
 theorem dysonSeriesLeft_apply_eq_smul_of_orbitTorusOperator_eq_zero (hℓ : 0 < ℓ) (hd : 0 < d)
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hJ₀sq : ∀ x, J₀ (J₀ x) = -x)
     (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫) (hScont : Continuous S) (hu : ContDiff ℝ 2 u)
@@ -540,8 +563,8 @@ theorem dysonSeriesLeft_apply_eq_smul_of_orbitTorusOperator_eq_zero (hℓ : 0 < 
   rw [← h, h']
   rfl
 
-/-- The propagator `Ψ` of the loop equation `w' = J₀ S(t) w`, applied to a vector `v` and
-extended constantly in `s`, solves `D u = 0`. -/
+/-- The propagator $`\Psi` of the loop equation $`w' = J_0 S(t) w`, applied to a vector {lean}`v`
+and extended constantly in $`s`, solves $`D u = 0`. -/
 theorem orbitTorusOperator_dysonSeriesLeft_apply_eq_zero (hJ₀sq : ∀ x, J₀ (J₀ x) = -x)
     (hScont : Continuous S) (v : V) (z : ℝ × ℝ) :
     orbitTorusOperator J₀ S (fun z => dysonSeriesLeft (fun t => J₀ ∘L S t) z.2 v) z = 0 := by
@@ -552,8 +575,8 @@ theorem orbitTorusOperator_dysonSeriesLeft_apply_eq_zero (hJ₀sq : ∀ x, J₀ 
   rw [orbitTorusOperator_apply, hf.fderiv]
   simp [stdComplexLineReal, stdComplexLineImag, hJ₀sq]
 
-/-- For a `Cᵐ` path `S`, the propagator `Ψ` of the loop equation `w' = J₀ S(t) w`, applied to a
-vector `v` and extended constantly in `s`, is a `Cᵐ⁺¹` map. -/
+/-- For a $`C^m` path {lean}`S`, the propagator $`\Psi` of the loop equation $`w' = J_0 S(t) w`,
+applied to a vector {lean}`v` and extended constantly in $`s`, is a $`C^{m+1}` map. -/
 theorem contDiff_dysonSeriesLeft_apply_snd {m : ℕ} (hS : ContDiff ℝ m S) (v : V) :
     ContDiff ℝ (m + 1) fun z : ℝ × ℝ => dysonSeriesLeft (fun t => J₀ ∘L S t) z.2 v :=
   ((contDiff_dysonSeriesLeft ((contDiff_const (c := J₀)).clm_comp hS)).clm_apply
@@ -563,16 +586,20 @@ end Complete
 
 /-! ### Finite covers
 
-A finite cover of the torus `(ℝ / ℓℤ) × (ℝ / dℤ)` is the quotient of the plane by a sublattice of
-finite index in `ℓℤ × dℤ`. Every such sublattice has a basis `(k ℓ, 0)`, `(a ℓ, n d)` with
-`k, n ≥ 1` and `a ∈ ℤ` (its Hermite normal form), and a real sign character of the cover is
-determined by its values `ε₁, ε₂ ∈ {±1}` on these two generators. Since `S` is `d`-periodic, the
-model operator lifts to every cover, and its twisted versions act on maps `u` with
-`u (s + k ℓ, t) = ε₁ u (s, t)` and `u (s + a ℓ, t + n d) = ε₂ u (s, t)`. -/
+A finite cover of the torus
+$`(\mathbb{R} / \mathcal{l}\mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` is the quotient of the
+plane by a sublattice of finite index in $`\mathcal{l}\mathbb{Z} \times d\mathbb{Z}`. Every such
+sublattice has a basis $`(k \mathcal{l}, 0)`, $`(a \mathcal{l}, n d)` with $`k, n \ge 1` and
+$`a \in \mathbb{Z}` (its Hermite normal form), and a real sign character of the cover is determined
+by its values $`\varepsilon_1, \varepsilon_2 \in \{\pm 1\}` on these two generators. Since $`S` is
+$`d`-periodic, the model operator lifts to every cover, and its twisted versions act on maps $`u`
+with $`u (s + k \mathcal{l}, t) = \varepsilon_1 u (s, t)` and
+$`u (s + a \mathcal{l}, t + n d) = \varepsilon_2 u (s, t)`. -/
 
-/-- **Periodicity in `t` on a finite cover.** Let `k, n ∈ ℕ` and `a ∈ ℤ`. If `w` is twisted by a
-sign `ε₁` along `(k ℓ, 0)` and by a sign `ε₂` along `(a ℓ, n d)`, then `w` is periodic in `t` with
-period `2 k n d`, because `2 k (a ℓ, n d) - 2 a (k ℓ, 0) = (0, 2 k n d)`. -/
+/-- *Periodicity in $`t` on a finite cover.* Let $`k, n \in \mathbb{N}` and $`a \in \mathbb{Z}`. If
+{lean}`w` is twisted by a sign {lean}`ε₁` along $`(k \mathcal{l}, 0)` and by a sign {lean}`ε₂` along
+$`(a \mathcal{l}, n d)`, then {lean}`w` is periodic in $`t` with period $`2 k n d`, because
+$`2 k (a \mathcal{l}, n d) - 2 a (k \mathcal{l}, 0) = (0, 2 k n d)`. -/
 theorem periodic_snd_of_twists {M : Type*} [MulAction ℝ M] {w : ℝ × ℝ → M}
     (hε₁ : ε₁ ^ 2 = 1) (hε₂ : ε₂ ^ 2 = 1) {k n : ℕ} {a : ℤ}
     (hs : ∀ s t, w (s + k * ℓ, t) = ε₁ • w (s, t))
@@ -592,9 +619,10 @@ theorem periodic_snd_of_twists {M : Type*} [MulAction ℝ M] {w : ℝ × ℝ →
   have h := (h₂.zsmul (k : ℤ)).sub_period (h₁.zsmul a) (s, t)
   rwa [hv, Prod.mk_add_mk, add_zero] at h
 
-/-- **Twisting along the circle factor kills the kernel on a finite cover.** Let `k, n ≥ 1` and
-`a ∈ ℤ`. A `C²` solution of `D u = 0` which is twisted by the sign `ε₁` along `(k ℓ, 0)` and by the
-sign `ε₂` along `(a ℓ, n d)` either vanishes or has `ε₁ = 1`. -/
+/-- *Twisting along the circle factor kills the kernel on a finite cover.* Let $`k, n \ge 1` and
+$`a \in \mathbb{Z}`. A $`C^2` solution of $`D u = 0` which is twisted by the sign {lean}`ε₁` along
+$`(k \mathcal{l}, 0)` and by the sign {lean}`ε₂` along $`(a \mathcal{l}, n d)` either vanishes or
+has $`\varepsilon_1 = 1`. -/
 theorem eq_one_or_eq_zero_of_orbitTorusOperator_eq_zero (hℓ : 0 < ℓ) (hd : 0 < d)
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
     (hScont : Continuous S) (hu : ContDiff ℝ 2 u) (hε₁ : ε₁ ^ 2 = 1) (hε₂ : ε₂ ^ 2 = 1)
@@ -617,9 +645,10 @@ section Complete
 
 variable [CompleteSpace V]
 
-/-- **Kernel elements on a finite cover.** Let `k, n ≥ 1` and `a ∈ ℤ`. A `C²` solution of
-`D u = 0` which is twisted by the sign `ε₁` along `(k ℓ, 0)` and by the sign `ε₂` along
-`(a ℓ, n d)` is given by the propagator, `u (s, t) = Ψ(t) (u 0)`. -/
+/-- *Kernel elements on a finite cover.* Let $`k, n \ge 1` and $`a \in \mathbb{Z}`. A $`C^2`
+solution of $`D u = 0` which is twisted by the sign {lean}`ε₁` along $`(k \mathcal{l}, 0)` and by
+the sign {lean}`ε₂` along $`(a \mathcal{l}, n d)` is given by the propagator,
+$`u (s, t) = \Psi(t) (u 0)`. -/
 theorem apply_eq_dysonSeriesLeft_apply_of_orbitTorusOperator_eq_zero_of_twists
     (hℓ : 0 < ℓ) (hd : 0 < d) (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫)
     (hJ₀sq : ∀ x, J₀ (J₀ x) = -x) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
@@ -639,10 +668,10 @@ theorem apply_eq_dysonSeriesLeft_apply_of_orbitTorusOperator_eq_zero_of_twists
       (fun s t => by rw [one_smul]; exact periodic_snd_of_twists hε₁ hε₂ hs ht s t) hD z
   · simp [h]
 
-/-- **Return condition on a finite cover.** Let `k, n ≥ 1` and `a ∈ ℤ`. For a `C²` solution of
-`D u = 0` which is twisted by the sign `ε₁` along `(k ℓ, 0)` and by the sign `ε₂` along
-`(a ℓ, n d)`, the value `u 0` lies in the `ε₂`-eigenspace of `Ψ(d) ^ n`, the return map of the
-`n`-th iterate of the loop. -/
+/-- *Return condition on a finite cover.* Let $`k, n \ge 1` and $`a \in \mathbb{Z}`. For a $`C^2`
+solution of $`D u = 0` which is twisted by the sign {lean}`ε₁` along $`(k \mathcal{l}, 0)` and by
+the sign {lean}`ε₂` along $`(a \mathcal{l}, n d)`, the value {lean}`u 0` lies in the
+{lean}`ε₂`-eigenspace of $`\Psi(d)^n`, the return map of the {lean}`n`-th iterate of the loop. -/
 theorem dysonSeriesLeft_pow_apply_eq_smul_of_orbitTorusOperator_eq_zero (hℓ : 0 < ℓ) (hd : 0 < d)
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hJ₀sq : ∀ x, J₀ (J₀ x) = -x)
     (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫) (hScont : Continuous S)
@@ -663,13 +692,14 @@ theorem dysonSeriesLeft_pow_apply_eq_smul_of_orbitTorusOperator_eq_zero (hℓ : 
 
 end Complete
 
-/-- **Nondegeneracy on finite covers.** Let `V` be finite-dimensional, `J₀` an orthogonal complex
-structure, and `S` a `C¹` path of symmetric operators with period `d > 0`. On the cover of the
-torus `(ℝ / ℓℤ) × (ℝ / dℤ)` with deck group spanned by `(k ℓ, 0)` and `(a ℓ, n d)`, where
-`k, n ≥ 1`, the operator `D = ∂s + J₀ ∂t + S(t)` twisted by the signs `ε₁` and `ε₂` along these
-generators has a nonzero `C²` kernel element exactly when `ε₁ = 1` and `det (ε₂ - Ψ(d) ^ n) = 0`,
-where `Ψ(d)` is the return map of the loop equation `w' = J₀ S(t) w`. Only the degree `n` of the
-cover along `t` enters. -/
+/-- *Nondegeneracy on finite covers.* Let {lean}`V` be finite-dimensional, {lean}`J₀` an orthogonal
+complex structure, and {lean}`S` a $`C^1` path of symmetric operators with period $`d > 0`. On the
+cover of the torus $`(\mathbb{R} / \mathcal{l}\mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` with
+deck group spanned by $`(k \mathcal{l}, 0)` and $`(a \mathcal{l}, n d)`, where $`k, n \ge 1`, the
+operator $`D = \partial s + J_0 \partial t + S(t)` twisted by the signs {lean}`ε₁` and {lean}`ε₂`
+along these generators has a nonzero $`C^2` kernel element exactly when $`\varepsilon_1 = 1` and
+$`\det (\varepsilon_2 - \Psi(d)^n) = 0`, where $`\Psi(d)` is the return map of the loop equation
+$`w' = J_0 S(t) w`. Only the degree {lean}`n` of the cover along $`t` enters. -/
 theorem exists_ne_zero_orbitTorusOperator_eq_zero_iff_eq_one_and_det_eq_zero
     [FiniteDimensional ℝ V] (hℓ : 0 < ℓ) (hd : 0 < d) (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫)
     (hJ₀sq : ∀ x, J₀ (J₀ x) = -x) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫)
@@ -706,13 +736,14 @@ theorem exists_ne_zero_orbitTorusOperator_eq_zero_iff_eq_one_and_det_eq_zero
       orbitTorusOperator_dysonSeriesLeft_apply_eq_zero hJ₀sq hScont v⟩
     simpa [Ψ] using congrFun h (0, 0)
 
-/-- **Nondegeneracy of the untwisted circle direction.** Let `V` be finite-dimensional, `J₀` an
-orthogonal complex structure, and `S` a `C¹` path of symmetric operators with period `d > 0`.
-The operator `D = ∂s + J₀ ∂t + S(t)` has a nonzero `C²` kernel element which is periodic in `s`
-with period `ℓ > 0` and twisted by the sign `ε₂` in `t` exactly when `det (ε₂ - Ψ(d)) = 0`, where
-`Ψ(d)` is the return map of the loop equation `w' = J₀ S(t) w`. For `ε₂ = 1` this is
-`det (1 - Ψ(d)) = 0`, and for `ε₂ = -1` it is `det (-1 - Ψ(d)) = 0`, equivalently
-`det (1 + Ψ(d)) = 0`. -/
+/-- *Nondegeneracy of the untwisted circle direction.* Let {lean}`V` be finite-dimensional,
+{lean}`J₀` an orthogonal complex structure, and {lean}`S` a $`C^1` path of symmetric operators with
+period $`d > 0`. The operator $`D = \partial s + J_0 \partial t + S(t)` has a nonzero $`C^2` kernel
+element which is periodic in $`s` with period $`\mathcal{l} > 0` and twisted by the sign {lean}`ε₂`
+in $`t` exactly when $`\det (\varepsilon_2 - \Psi(d)) = 0`, where $`\Psi(d)` is the return map of
+the loop equation $`w' = J_0 S(t) w`. For $`\varepsilon_2 = 1` this is $`\det (1 - \Psi(d)) = 0`,
+and for $`\varepsilon_2 = -1` it is $`\det (-1 - \Psi(d)) = 0`, equivalently
+$`\det (1 + \Psi(d)) = 0`. -/
 theorem exists_ne_zero_orbitTorusOperator_eq_zero_iff_det_eq_zero [FiniteDimensional ℝ V]
     (hℓ : 0 < ℓ) (hd : 0 < d) (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫)
     (hJ₀sq : ∀ x, J₀ (J₀ x) = -x) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫) (hS1 : ContDiff ℝ 1 S)
@@ -724,14 +755,15 @@ theorem exists_ne_zero_orbitTorusOperator_eq_zero_iff_det_eq_zero [FiniteDimensi
   simpa using exists_ne_zero_orbitTorusOperator_eq_zero_iff_eq_one_and_det_eq_zero hℓ hd hJ₀
     hJ₀sq hS hS1 hper (one_pow 2) hε₂ one_pos one_pos 0
 
-/-- **Nondegeneracy on finite covers through twice the period.** Under the hypotheses of
-`exists_ne_zero_orbitTorusOperator_eq_zero_iff_eq_one_and_det_eq_zero`, the operators twisted by
-all four real sign characters of the cover with deck group spanned by `(k ℓ, 0)` and
-`(a ℓ, n d)` have no nonzero `C²` kernel element exactly when `det (1 - Ψ(d) ^ (2 n)) ≠ 0`,
-that is, when the `2 n`-th iterate of the return map has no eigenvalue `1`. Indeed
-`1 - Ψ(d) ^ (2 n) = (1 - Ψ(d) ^ n) (1 + Ψ(d) ^ n)` accounts for the twists `ε₂ = 1` and
-`ε₂ = -1`. Consequently, if no iterate `Ψ(d) ^ j` with `1 ≤ j ≤ 2 N` has eigenvalue `1`, then
-all twisted operators on all covers of degree at most `N` along `t` are nondegenerate. -/
+/-- *Nondegeneracy on finite covers through twice the period.* Under the hypotheses of
+{name}`exists_ne_zero_orbitTorusOperator_eq_zero_iff_eq_one_and_det_eq_zero`, the operators twisted
+by all four real sign characters of the cover with deck group spanned by $`(k \mathcal{l}, 0)` and
+$`(a \mathcal{l}, n d)` have no nonzero $`C^2` kernel element exactly when
+$`\det (1 - \Psi(d)^{2 n}) \ne 0`, that is, when the $`2 n`-th iterate of the return map has no
+eigenvalue $`1`. Indeed $`1 - \Psi(d)^{2 n} = (1 - \Psi(d)^n) (1 + \Psi(d)^n)` accounts for the
+twists $`\varepsilon_2 = 1` and $`\varepsilon_2 = -1`. Consequently, if no iterate $`\Psi(d)^j` with
+$`1 \le j \le 2 N` has eigenvalue $`1`, then all twisted operators on all covers of degree at most
+$`N` along $`t` are nondegenerate. -/
 theorem forall_eq_zero_of_orbitTorusOperator_eq_zero_iff_det_ne_zero [FiniteDimensional ℝ V]
     (hℓ : 0 < ℓ) (hd : 0 < d) (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫)
     (hJ₀sq : ∀ x, J₀ (J₀ x) = -x) (hS : ∀ t x y, ⟪S t x, y⟫ = ⟪x, S t y⟫) (hS1 : ContDiff ℝ 1 S)

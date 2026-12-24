@@ -13,69 +13,77 @@ import TauCeti.Analysis.RCLike.OperatorNorm
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-energy pseudoholomorphic planes in a symplectic vector space, and no bubbling
 
-Let `(V, ω)` be a symplectic vector space whose inner product is a compatible metric
-`⟪v, w⟫ = ω(v, J₀ w)`, and let `J : V → (V →L[ℝ] V)` be uniformly tamed by `ω`, with taming
-constant `c > 0`, and uniformly bounded, `‖J(u)‖ ≤ M`, along the image of a curve `u : ℂ → V`
-solving the Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu`. The symplectic form of `V` is exact, and
-the energy `E(r)` of `u` on the disc of radius `r` about a point obeys the power law
-`E(r) ≤ E(b) (r / b)^α`, with exponent `α = 2c / (1 + M)²` built from these two constants, for
-`r ≤ b` (`TauCeti.SymplecticForm.integral_norm_fderiv_one_sq_ball_le_rpow`), with no extension
-of `u` across the centre needed. This file draws the two consequences for the bubbling analysis of
-Gromov compactness.
+Let $`(V, \omega)` be a symplectic vector space whose inner product is a compatible metric
+$`\langle v, w \rangle = \omega(v, J_0 w)`, and let $`J`, a map from $`V` to the continuous
+$`\mathbb{R}`-linear maps from $`V` to $`V`, be uniformly tamed by $`\omega`, with taming constant
+$`c > 0`, and uniformly bounded, $`\|J(u)\| \le M`, along the image of a curve
+$`u : \mathbb{C} \to V` solving the Cauchy--Riemann equation $`\partial_t u = J(u) \partial_s u`.
+The symplectic form of $`V` is exact, and the energy $`E(r)` of $`u` on the disc of radius $`r`
+about a point obeys the power law $`E(r) \le E(b) (r / b)^{\alpha}`, with exponent
+$`\alpha = 2c / (1 + M)^2` built from these two constants, for $`r \le b`
+({name}`TauCeti.SymplecticForm.integral_norm_fderiv_one_sq_ball_le_rpow`), with no extension of $`u`
+across the centre needed. This file draws the two consequences for the bubbling analysis of Gromov
+compactness.
 
-* **Liouville theorem.** If `u` has finite energy on the plane punctured at one point, then
-  letting `b → ∞` in the power law gives `E(r) = 0` for every `r`, so `u` is constant
-  (`TauCeti.SymplecticForm.apply_eq_apply_of_integrable_of_ne`). Thus a symplectic vector space
-  contains no nonconstant finite-energy pseudoholomorphic cylinders (the plane punctured at the
-  origin). For maps on the whole plane, constancy is
-  `TauCeti.SymplecticForm.exists_eq_const_of_isJHolomorphicAt_of_integrable_norm_fderiv_sq`,
+* *Liouville theorem.* If $`u` has finite energy on the plane punctured at one point, then letting
+  $`b \to \infty` in the power law gives $`E(r) = 0` for every $`r`, so $`u` is constant
+  ({forward}`TauCeti.SymplecticForm.apply_eq_apply_of_integrable_of_ne`). Thus a symplectic vector
+  space contains no nonconstant finite-energy pseudoholomorphic cylinders (the plane punctured at
+  the origin). For maps on the whole plane, constancy is
+  {name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Rigidity")}`TauCeti.SymplecticForm.exists_eq_const_of_isJHolomorphicAt_of_integrable_norm_fderiv_sq`,
   proved there from the vanishing of the symplectic area.
-* **No bubbling.** If `ω` tames `J` uniformly on a set `K` on which `‖J‖ ≤ M`, the power law
-  makes the energy of small discs uniformly small among curves with image in `K` and bounded energy
-  (`TauCeti.SymplecticForm.exists_pos_lt_forall_setIntegral_norm_fderiv_one_sq_ball_lt`). For a
-  `C²` structure `J` on a neighbourhood of a compact `K`, the small-energy Lipschitz bound
-  `TauCeti.exists_pos_forall_lipschitzOnWith_of_small_energy` therefore applies on these discs,
-  and the derivative at the centre of a disc of radius `ρ` is bounded in terms of `ρ` and the
-  energy alone
-  (`TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_setIntegral_le`). For a sequence of
-  curves of bounded energy with image in `K` no energy concentrates at any point, and the
-  compactness theorem `TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`
-  holds with no bubbling points: a subsequence converges locally uniformly on the whole domain,
-  with derivatives bounded on its compact subsets
-  (`TauCeti.SymplecticForm.exists_tendstoLocallyUniformlyOn_subseq`).
+* *No bubbling.* If $`\omega` tames $`J` uniformly on a set $`K` on which $`\|J\| \le M`, the power
+  law makes the energy of small discs uniformly small among curves with image in $`K` and bounded
+  energy
+  ({forward}`TauCeti.SymplecticForm.exists_pos_lt_forall_setIntegral_norm_fderiv_one_sq_ball_lt`).
+  For a $`C^2` structure $`J` on a neighbourhood of a compact $`K`, the small-energy Lipschitz bound
+  {name}`TauCeti.exists_pos_forall_lipschitzOnWith_of_small_energy` therefore applies on these
+  discs, and the derivative at the centre of a disc of radius $`\rho` is bounded in terms of $`\rho`
+  and the energy alone
+  ({forward}`TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_setIntegral_le`). For a sequence
+  of curves of bounded energy with image in $`K` no energy concentrates at any point, and the
+  compactness theorem {name}`TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset`
+  holds with no bubbling points: a subsequence converges locally uniformly on the whole domain, with
+  derivatives bounded on its compact subsets
+  ({forward}`TauCeti.SymplecticForm.exists_tendstoLocallyUniformlyOn_subseq`).
 
-The bubbles of Floer solutions are pseudoholomorphic planes for the almost complex structure
-frozen at the bubbling point (`TauCeti.SymplecticForm.isComplexLinearMap_of_tendsto_rescale`), with
-image in the compact set containing the solutions. The Liouville theorems show that such a bubble
-is constant when the target is a symplectic vector space, or more generally when the image of the
-bubble lies in a compact subset of a Darboux chart.
+The bubbles of Floer solutions are pseudoholomorphic planes for the almost complex structure frozen
+at the bubbling point
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Basic")}`TauCeti.SymplecticForm.isComplexLinearMap_of_tendsto_rescale`),
+with image in the compact set containing the solutions. The Liouville theorems show that such a
+bubble is constant when the target is a symplectic vector space, or more generally when the image of
+the bubble lies in a compact subset of a Darboux chart.
 
-Finite energy in the Liouville theorems means that `‖du‖²` is integrable, as in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Decay`. Energy bounds elsewhere are bounds on the
-real-direction energy `∫ ‖∂ₛu‖²` of `TauCeti.Geometry.Symplectic.JHolomorphic.Energy.MeanValue`;
-the Cauchy--Riemann equation makes the two comparable.
+Finite energy in the Liouville theorems means that $`\|du\|^2` is integrable, as in
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Decay`. Energy bounds elsewhere are bounds
+on the real-direction energy $`\int \|\partial_s u\|^2` of
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.MeanValue`; the Cauchy--Riemann equation
+makes the two comparable.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.fderiv_eq_zero_of_integrable`: a finite-energy pseudoholomorphic map on
-  the plane punctured at a point has vanishing derivative.
-* `TauCeti.SymplecticForm.apply_eq_apply_of_integrable_of_ne`: such maps are constant off the
-  puncture.
-* `TauCeti.SymplecticForm.exists_pos_lt_forall_setIntegral_norm_fderiv_one_sq_ball_lt`: energy
-  does not concentrate at points.
-* `TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_setIntegral_le`: an a priori bound on the
-  derivative at the centre of a disc in terms of its radius and energy.
-* `TauCeti.SymplecticForm.exists_tendstoLocallyUniformlyOn_subseq`: Gromov compactness without
-  bubbling points.
+* {forward}`TauCeti.SymplecticForm.fderiv_eq_zero_of_integrable`: a finite-energy pseudoholomorphic
+  map on the plane punctured at a point has vanishing derivative.
+* {forward}`TauCeti.SymplecticForm.apply_eq_apply_of_integrable_of_ne`: such maps are constant off
+  the puncture.
+* {forward}`TauCeti.SymplecticForm.exists_pos_lt_forall_setIntegral_norm_fderiv_one_sq_ball_lt`:
+  energy does not concentrate at points.
+* {forward}`TauCeti.SymplecticForm.exists_forall_norm_fderiv_le_of_setIntegral_le`: an a priori
+  bound on the derivative at the centre of a disc in terms of its radius and energy.
+* {forward}`TauCeti.SymplecticForm.exists_tendstoLocallyUniformlyOn_subseq`: Gromov compactness
+  without bubbling points.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Sections 4.2 and 4.5 (bubbling and the energy decay at a
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Sections 4.2 and 4.5 (bubbling and the energy decay at a
   puncture) and Section 4.6 (the bubbling points of a sequence of curves).
 -/
 
@@ -90,10 +98,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] {ω : SymplecticForm V} {J₀ : AlmostComplexStructure V}
   {u : ℂ → V} {J : V → V →L[ℝ] V} {z₀ : ℂ} {c M : ℝ}
 
-/-- **Finite-energy planes have no energy on discs about the puncture.** If a finite-energy
-solution of `∂ₜu = J(u) ∂ₛu` on the plane punctured at `z₀` is uniformly tamed by `ω`, then its
-energy vanishes on every disc about `z₀`: letting the outer radius `b` tend to infinity in the
-power law `E(r) ≤ E(b) (r / b)^α` bounds `E(r)` by a multiple of `b^(-α) → 0`. -/
+/-- *Finite-energy planes have no energy on discs about the puncture.* If a finite-energy solution
+of $`\partial_t u = J(u) \partial_s u` on the plane punctured at {lean}`z₀` is uniformly tamed by
+{lean}`ω`, then its energy vanishes on every disc about {lean}`z₀`: letting the outer radius $`b`
+tend to infinity in the power law $`E(r) \le E(b) (r / b)^{\alpha}` bounds $`E(r)` by a multiple of
+$`b^{-\alpha} \to 0`. -/
 private theorem integral_norm_fderiv_one_sq_ball_eq_zero_of_integrable
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (hu : ContDiffOn ℝ 2 u {z₀}ᶜ)
     (hCR : ∀ z ≠ z₀, fderiv ℝ u z I = J (u z) (fderiv ℝ u z 1))
@@ -119,9 +128,10 @@ private theorem integral_norm_fderiv_one_sq_ball_eq_zero_of_integrable
   exact le_antisymm (Real.nonpos_of_forall_le_mul_div_rpow hr.le hα hbound)
     (setIntegral_nonneg measurableSet_ball fun _ _ ↦ sq_nonneg _)
 
-/-- **A finite-energy pseudoholomorphic punctured plane has vanishing derivative.** Let `u` be a
-`C²` solution of `∂ₜu = J(u) ∂ₛu` on the plane punctured at `z₀`, uniformly tamed by `ω` with
-`‖J(u)‖ ≤ M`, and of finite energy. Then `du = 0` away from `z₀`. -/
+/-- *A finite-energy pseudoholomorphic punctured plane has vanishing derivative.* Let {lean}`u` be a
+$`C^2` solution of $`\partial_t u = J(u) \partial_s u` on the plane punctured at {lean}`z₀`,
+uniformly tamed by {lean}`ω` with $`\|J(u)\| \le M`, and of finite energy. Then $`du = 0` away from
+{lean}`z₀`. -/
 theorem fderiv_eq_zero_of_integrable
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (hu : ContDiffOn ℝ 2 u {z₀}ᶜ)
     (hCR : ∀ z ≠ z₀, fderiv ℝ u z I = J (u z) (fderiv ℝ u z 1))
@@ -146,11 +156,12 @@ theorem fderiv_eq_zero_of_integrable
   refine norm_le_zero_iff.mp ?_
   simpa [h1] using (fderiv ℝ u z).norm_le_of_apply_I_eq (hCR z hz) (hJ z hz) le_rfl
 
-/-- **Liouville theorem for finite-energy pseudoholomorphic punctured planes.** A `C²` solution of
-`∂ₜu = J(u) ∂ₛu` of finite energy on the plane punctured at `z₀`, uniformly tamed by `ω` with
-`‖J(u)‖ ≤ M`, is constant off `z₀`. The plane punctured at the origin is the cylinder `ℝ × S¹`
-through `z ↦ e^z`, and the energy is conformally invariant, so this is also the statement for
-finite-energy pseudoholomorphic cylinders. -/
+/-- *Liouville theorem for finite-energy pseudoholomorphic punctured planes.* A $`C^2` solution of
+$`\partial_t u = J(u) \partial_s u` of finite energy on the plane punctured at {lean}`z₀`, uniformly
+tamed by {lean}`ω` with $`\|J(u)\| \le M`, is constant off {lean}`z₀`. The plane punctured at the
+origin is the cylinder $`\mathbb{R} \times S^1` through $`z \mapsto e^z`, and the energy is
+conformally invariant, so this is also the statement for finite-energy pseudoholomorphic cylinders.
+-/
 theorem apply_eq_apply_of_integrable_of_ne
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (hu : ContDiffOn ℝ 2 u {z₀}ᶜ)
     (hCR : ∀ z ≠ z₀, fderiv ℝ u z I = J (u z) (fderiv ℝ u z 1))
@@ -167,8 +178,9 @@ section NoBubbling
 
 variable {W K : Set V}
 
-/-- The power law `E(r) ≤ E(b) (r / b)^α` on discs about the centre of a disc `B_ρ(z)`, for a
-curve with image in a set on which `ω` tames `J` with constant `c` and `‖J‖ ≤ M`. -/
+/-- The power law $`E(r) \le E(b) (r / b)^{\alpha}` on discs about the centre of a disc
+$`B_{\rho}(z)`, for a curve with image in a set on which {lean}`ω` tames {lean}`J` with constant
+{lean}`c` and $`\|J\| \le M`. -/
 private theorem setIntegral_ball_le_rpow_of_mapsTo
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c)
     (htame : ∀ x ∈ K, ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J x v)) (hM : ∀ x ∈ K, ‖J x‖ ≤ M)
@@ -185,10 +197,11 @@ private theorem setIntegral_ball_le_rpow_of_mapsTo
     (integrableOn_norm_fderiv_sq_of_apply_I_eq measurableSet_ball hCR
       (fun y hy ↦ hM _ (huK hy)) hint) hr hrb hb
 
-/-- **No energy concentration.** Let `ω` tame `J` with constant `c > 0` on a set `K` on which
-`‖J‖ ≤ M`. For every radius `ρ > 0`, energy bound `E` and threshold `δ > 0` there is
-a radius `0 < r < ρ` such that every `C²` solution of `∂ₜu = J(u) ∂ₛu` on a disc `B_ρ(z)` with
-image in `K` and energy at most `E` on it has energy less than `δ` on `B_r(z)`. -/
+/-- *No energy concentration.* Let {lean}`ω` tame {lean}`J` with constant $`c > 0` on a set
+{lean}`K` on which $`\|J\| \le M`. For every radius $`\rho > 0`, energy bound {lean}`E` and
+threshold $`\delta > 0` there is a radius $`0 < r < \rho` such that every $`C^2` solution of
+$`\partial_t u = J(u) \partial_s u` on a disc $`B_{\rho}(z)` with image in {lean}`K` and energy at
+most {lean}`E` on it has energy less than {lean}`δ` on $`B_r(z)`. -/
 theorem exists_pos_lt_forall_setIntegral_norm_fderiv_one_sq_ball_lt
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hM : ∀ x ∈ K, ‖J x‖ ≤ M) (hc : 0 < c)
     (htame : ∀ x ∈ K, ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J x v)) {ρ : ℝ} (hρ : 0 < ρ) (E : ℝ) {δ : ℝ}
@@ -212,12 +225,13 @@ theorem exists_pos_lt_forall_setIntegral_norm_fderiv_one_sq_ball_lt
     (half_lt_self hρ)).trans (mul_le_mul_of_nonneg_right hball
       (Real.rpow_nonneg (by positivity) _))).trans_lt hrδ
 
-/-- **A priori derivative bound without bubbling.** Let `J` be `C²` on an open set `W` containing
-a compact set `K`, with `J(x)² = -1` on `K`, and let `ω` tame `J` on `K` with constant `c > 0`.
-For every radius `ρ > 0` and energy bound `E` there is a constant `C` such that every `C³`
-solution of `∂ₜu = J(u) ∂ₛu` on a disc `B_ρ(z)` with image in `K` and energy at most `E` on it
-satisfies `‖du(z)‖ ≤ C`. No smallness of the energy is assumed: in a symplectic vector space
-energy cannot concentrate at a point. -/
+/-- *A priori derivative bound without bubbling.* Let {lean}`J` be $`C^2` on an open set {lean}`W`
+containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and let {lean}`ω` tame
+{lean}`J` on {lean}`K` with constant $`c > 0`. For every radius $`\rho > 0` and energy bound
+{lean}`E` there is a constant $`C` such that every $`C^3` solution of
+$`\partial_t u = J(u) \partial_s u` on a disc $`B_{\rho}(z)` with image in {lean}`K` and energy at
+most {lean}`E` on it satisfies $`\|du(z)\| \le C`. No smallness of the energy is assumed: in a
+symplectic vector space energy cannot concentrate at a point. -/
 theorem exists_forall_norm_fderiv_le_of_setIntegral_le
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W)
     (hK : IsCompact K) (hKW : K ⊆ W) (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hc : 0 < c)
@@ -240,12 +254,13 @@ theorem exists_forall_norm_fderiv_le_of_setIntegral_le
     (hC z u (hu.mono hsub) (fun y hy ↦ hCR y (hsub hy)) (huK.mono_left hsub)
       (hint.mono_set hsub) (hsmall (hu.of_le (by norm_num)) hCR huK hint hE))
 
-/-- **Gromov compactness without bubbling in a symplectic vector space.** Let `J` be `C²` on an
-open set `W` containing a compact set `K`, with `J(x)² = -1` on `K`, and let `ω` tame `J` on `K`
-with constant `c > 0`. Every sequence of `C³` solutions of `∂ₜu = J(u) ∂ₛu` on an open set
-`Ω ⊆ ℂ` with image in `K` and energy at most `E` has a subsequence converging locally uniformly
-on all of `Ω`, with derivatives bounded on every compact subset of `Ω`: the set of bubbling
-points of `TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset` is empty. -/
+/-- *Gromov compactness without bubbling in a symplectic vector space.* Let {lean}`J` be $`C^2` on
+an open set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and let
+{lean}`ω` tame {lean}`J` on {lean}`K` with constant $`c > 0`. Every sequence of $`C^3` solutions of
+$`\partial_t u = J(u) \partial_s u` on an open set $`\Omega \subseteq \mathbb{C}` with image in
+{lean}`K` and energy at most {lean}`E` has a subsequence converging locally uniformly on all of
+{lean}`Ω`, with derivatives bounded on every compact subset of {lean}`Ω`: the set of bubbling points
+of {name}`TauCeti.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset` is empty. -/
 theorem exists_tendstoLocallyUniformlyOn_subseq
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W)
     (hK : IsCompact K) (hKW : K ⊆ W) (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hc : 0 < c)

@@ -11,31 +11,40 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Basic
 import TauCeti.Analysis.Calculus.Lojasiewicz.Comparison
 import TauCeti.Analysis.Calculus.Lojasiewicz.WeightMomentNormSq
 import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Łojasiewicz's inequality in a chart reading a map as the weight model
 
-Let `F` be a subspace of a finite-dimensional real normed space `𝔱`, let `βₖ ∈ F*`, `k ∈ ι`, be
-weights, and let `g : ℂ^ι → 𝔱*`, with `ℂ^ι = ℝ^ι × ℝ^ι`, be `C¹` near `0` and read on `F` as the
-weight model moment map near `0`: `g = g(0) + μ_β` on `F`. Suppose that the derivative of `g` at
-`0` is onto the covectors vanishing on `F`, and vanishes on the vectors whose coordinates of
-weight zero vanish. This is how a moment map of a torus reads in the weight chart of the stabilizer
-of a point (`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightChart_stabilizer`), and it is the
-hypothesis under which `TauCeti.exists_isConvexChart_of_comp_eq_weightMomentMap` builds convexity
-charts. This file proves that then, for every continuous linear map `T` from `𝔱*` to a real inner
-product space, the norm square `‖T ∘ g‖²` satisfies Łojasiewicz's gradient inequality with exponent
-`3 / 4` at `0` (`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv_of_comp_eq_weightMomentMap`).
+Let $`F` be a subspace of a finite-dimensional real normed space $`\mathfrak{t}`, let
+$`\beta_k \in F^*`, $`k \in \iota`, be weights, and let
+$`g : \mathbb{C}^{\iota} \to \mathfrak{t}^*`, with
+$`\mathbb{C}^{\iota} = \mathbb{R}^{\iota} \times \mathbb{R}^{\iota}`, be $`C^1` near $`0` and read
+on $`F` as the weight model moment map near $`0`: $`g = g(0) + \mu_{\beta}` on $`F`. Suppose that
+the derivative of $`g` at $`0` is onto the covectors vanishing on $`F`, and vanishes on the vectors
+whose coordinates of weight zero vanish. This is how a moment map of a torus reads in the weight
+chart of the stabilizer of a point
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Convexity")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightChart_stabilizer`),
+and it is the hypothesis under which
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Slice")}`TauCeti.exists_isConvexChart_of_comp_eq_weightMomentMap`
+builds convexity charts. This file proves that then, for every continuous linear map $`T` from
+$`\mathfrak{t}^*` to a real inner product space, the norm square $`\|T \circ g\|^2` satisfies
+Łojasiewicz's gradient inequality with exponent $`3 / 4` at $`0`
+({forward}`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv_of_comp_eq_weightMomentMap`).
 
-Near `0`, `‖T ∘ g‖² = p ∘ Φ` for the polynomial `p(a, z) = ‖T g(0) + a + ∑ |zₖ|² wₖ‖²` on
-`W × ℂ^s`, where `W` is a finite-dimensional subspace and `s` is the set of coordinates of nonzero
-weight, and a `C¹` map `Φ` whose derivative at `0` has a continuous right inverse
-(`TauCeti.exists_eventuallyEq_norm_sq_comp_of_comp_eq_weightMomentMap`). So the inequality for `p`
-(`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv`) passes to `p ∘ Φ`
-(`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv_of_eventuallyEq_comp`).
+Near $`0`, $`\|T \circ g\|^2 = p \circ \Phi` for the polynomial
+$`p(a, z) = \|T(g(0)) + a + \sum_k |z_k|^2 w_k\|^2` on $`W \times \mathbb{C}^s`, where $`W` is a
+finite-dimensional subspace and $`s` is the set of coordinates of nonzero weight, and a $`C^1` map
+$`\Phi` whose derivative at $`0` has a continuous right inverse
+({name}`TauCeti.exists_eventuallyEq_norm_sq_comp_of_comp_eq_weightMomentMap`). So the inequality for
+$`p` ({name}`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv`) passes to $`p \circ \Phi`
+({name}`TauCeti.exists_mul_abs_sub_rpow_le_norm_fderiv_of_eventuallyEq_comp`).
 
 ## References
 
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. (2) 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. (2) 51 (2005),
   117–127, arXiv:math/0410568 (Łojasiewicz's inequality for the norm square of a moment map,
   through the local normal form).
 -/
@@ -50,14 +59,16 @@ variable {ι : Type*} [Fintype ι] {𝔱 : Type*} [NormedAddCommGroup 𝔱] [Nor
   [FiniteDimensional ℝ 𝔱] {F : Submodule ℝ 𝔱} {β : ι → StrongDual ℝ F}
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- **Łojasiewicz's inequality in a chart reading a map as the weight model.** Let `F` be a
-subspace of a finite-dimensional real normed space `𝔱`, let `βₖ ∈ F*` be weights, and let
-`g : ℂ^ι → 𝔱*` be `C¹` at `0`, with `g = g(0) + μ_β` on `F` near `0`. Suppose that the derivative
-of `g` at `0` is onto the covectors vanishing on `F` and vanishes on the vectors whose coordinates
-of weight zero vanish. Then for every continuous linear map `T` from `𝔱*` to a real inner product
-space, `‖T ∘ g‖²` satisfies Łojasiewicz's gradient inequality with exponent `3 / 4` at `0`:
+/-- *Łojasiewicz's inequality in a chart reading a map as the weight model.* Let {lean}`F` be a
+subspace of a finite-dimensional real normed space {lean}`𝔱`, let $`\beta_k \in F^*` be weights, and
+let $`g : \mathbb{C}^{\iota} \to \mathfrak{t}^*` be $`C^1` at $`0`, with $`g = g(0) + \mu_{\beta}`
+on {lean}`F` near $`0`. Suppose that the derivative of {lean}`g` at $`0` is onto the covectors
+vanishing on {lean}`F` and vanishes on the vectors whose coordinates of weight zero vanish. Then for
+every continuous linear map {lean}`T` from $`\mathfrak{t}^*` to a real inner product space,
+$`\|T \circ g\|^2` satisfies Łojasiewicz's gradient inequality with exponent $`3 / 4` at $`0`:
 
-`c |‖T (g v)‖² - ‖T (g 0)‖²| ^ (3 / 4) ≤ ‖D(‖T ∘ g‖²)(v)‖` for `v` near `0`, for some `c > 0`. -/
+$`c \, \bigl|\|T(g(v))\|^2 - \|T(g(0))\|^2\bigr|^{3 / 4} \le \|D(\|T \circ g\|^2)(v)\|` for $`v`
+near $`0`, for some $`c > 0`. -/
 theorem exists_mul_abs_sub_rpow_le_norm_fderiv_of_comp_eq_weightMomentMap
     {g : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι → StrongDual ℝ 𝔱} (hg : ContDiffAt ℝ 1 g 0)
     (hgF : ∀ᶠ v in 𝓝 0, (g v - g 0).comp F.subtypeL = weightMomentMap β v)

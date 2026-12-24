@@ -14,6 +14,9 @@ import TauCeti.Analysis.Calculus.FDeriv.Inv
 import TauCeti.Analysis.Complex.Conformal.Area
 import TauCeti.Analysis.RCLike.OperatorNorm
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak differentiation of a filled pseudoholomorphic puncture
@@ -23,32 +26,36 @@ represented by the original classical differential. In particular there is no di
 supported at the missing point in the first derivative. The result concerns varying tame
 structures and does not require compatibility of that structure.
 
-The full differential is integrable across the puncture: the Cauchy--Riemann equation bounds
-it by a constant times the real-direction derivative, and finite energy gives integrability
-on the bounded disc. The continuous filling from
-`SymplecticForm.exists_continuousOn_update_of_finite_energy` then satisfies integration by
-parts across the exceptional point.
+The full differential is integrable across the puncture: the Cauchy--Riemann equation bounds it by a
+constant times the real-direction derivative, and finite energy gives integrability on the bounded
+disc. The continuous filling from
+{name (full := TauCeti.SymplecticForm.exists_continuousOn_update_of_finite_energy)}`SymplecticForm.exists_continuousOn_update_of_finite_energy`
+then satisfies integration by parts across the exceptional point.
 
 Together with the higher integrability of the differential
-(`SymplecticForm.exists_pos_forall_memLp_fderiv_of_finite_energy`), this makes the filling a weak
-solution of the Cauchy--Riemann equation `∂ₛu + J(u) ∂ₜu = 0` across the puncture, in the sense of
-`TauCeti.IsWeakCauchyRiemannOn`, with exponent `p > 2` on a smaller disc
-(`SymplecticForm.exists_isWeakCauchyRiemannOn_update_of_finite_energy`). The form `∂ₜu = J(u) ∂ₛu`
-of the classical equation is equivalent to it because `J² = -1` along the image. The same holds
-at the end of a finite-energy plane: the inverted map `w ↦ u w⁻¹`, filled at `0` with the limit of
-`u` at infinity, is such a weak solution near `0`
-(`SymplecticForm.exists_isWeakCauchyRiemannOn_update_comp_inv_of_finite_energy`). Both give a
-continuous `W^{1,p}` weak solution with `p > 2` for a `C²` structure `J`, the input of interior
-elliptic regularity for the nonlinear Cauchy--Riemann equation. That regularity theorem is not
-proved here but in `TauCeti.contDiffOn_of_isWeakCauchyRiemannOn`;
-`TauCeti.contDiffOn_ball_and_fderiv_apply_one_add_eq_of_isWeakCauchyRiemannOn` applies it
-across a puncture, and `TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth`
-uses that to complete the removal of singularities for the filling. The regularity it gives the
-filling is limited by that of `J`, so a smooth filling also needs a smooth `J`.
+({name (full := TauCeti.SymplecticForm.exists_pos_forall_memLp_fderiv_of_finite_energy)}`SymplecticForm.exists_pos_forall_memLp_fderiv_of_finite_energy`),
+this makes the filling a weak solution of the Cauchy--Riemann equation
+$`\partial_s u + J(u) \partial_t u = 0` across the puncture, in the sense of
+{name}`TauCeti.IsWeakCauchyRiemannOn`, with exponent $`p > 2` on a smaller disc
+({forward (full := TauCeti.SymplecticForm.exists_isWeakCauchyRiemannOn_update_of_finite_energy)}`SymplecticForm.exists_isWeakCauchyRiemannOn_update_of_finite_energy`).
+The form $`\partial_t u = J(u) \partial_s u` of the classical equation is equivalent to it because
+$`J^2 = -1` along the image. The same holds at the end of a finite-energy plane: the inverted map
+$`w \mapsto u w^{-1}`, filled at $`0` with the limit of $`u` at infinity, is such a weak solution
+near $`0`
+({forward (full := TauCeti.SymplecticForm.exists_isWeakCauchyRiemannOn_update_comp_inv_of_finite_energy)}`SymplecticForm.exists_isWeakCauchyRiemannOn_update_comp_inv_of_finite_energy`).
+Both give a continuous $`W^{1,p}` weak solution with $`p > 2` for a $`C^2` structure $`J`, the input
+of interior elliptic regularity for the nonlinear Cauchy--Riemann equation. That regularity theorem
+is not proved here but in
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.Weak.Bootstrap")}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn`;
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.Weak.Puncture")}`TauCeti.contDiffOn_ball_and_fderiv_apply_one_add_eq_of_isWeakCauchyRiemannOn`
+applies it across a puncture, and
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth` uses that to
+complete the removal of singularities for the filling. The regularity it gives the filling is
+limited by that of $`J`, so a smooth filling also needs a smooth $`J`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5 (removal of singularities).
 -/
 
@@ -116,10 +123,11 @@ theorem exists_hasWeakFDerivOn_update_of_finite_energy
   exact hdu.hasFDerivAt.congr_of_eventuallyEq heq
 
 open Classical in
-/-- **The filled puncture is a weak solution.** The continuous filling of a finite-energy
-pseudoholomorphic puncture solves the Cauchy--Riemann equation `∂ₛu + J(u) ∂ₜu = 0` weakly on a
-smaller disc around the puncture, with weak derivative in `Lᵖ` for some `p > 2`. The filling value
-`q` is the limit of `u` at the puncture, and the filling keeps the image in the compact set `K`. -/
+/-- *The filled puncture is a weak solution.* The continuous filling of a finite-energy
+pseudoholomorphic puncture solves the Cauchy--Riemann equation
+$`\partial_s u + J(u) \partial_t u = 0` weakly on a smaller disc around the puncture, with weak
+derivative in $`L^p` for some $`p > 2`. The filling value $`q` is the limit of {lean}`u` at the
+puncture, and the filling keeps the image in the compact set {lean}`K`. -/
 theorem exists_isWeakCauchyRiemannOn_update_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c) (hR : 0 < R)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -152,11 +160,11 @@ theorem exists_isWeakCauchyRiemannOn_update_of_finite_energy
   simp
 
 open Classical in
-/-- **The filled end of a plane is a weak solution.** For a finite-energy pseudoholomorphic curve
-on the exterior `‖z‖ > R` of a disc, with compact image, the inverted map `w ↦ u w⁻¹`, filled at
-`0` with the limit `q` of `u` at infinity, solves the Cauchy--Riemann equation
-`∂ₛv + J(v) ∂ₜv = 0` weakly on a disc around `0`, with weak derivative in `Lᵖ` for some `p > 2`.
-This is the chart of the Riemann sphere at the point at infinity of the plane. -/
+/-- *The filled end of a plane is a weak solution.* For a finite-energy pseudoholomorphic curve on
+the exterior $`\|z\| > R` of a disc, with compact image, the inverted map $`w \mapsto u w^{-1}`,
+filled at $`0` with the limit $`q` of {lean}`u` at infinity, solves the Cauchy--Riemann equation
+$`\partial_s v + J(v) \partial_t v = 0` weakly on a disc around $`0`, with weak derivative in $`L^p`
+for some $`p > 2`. This is the chart of the Riemann sphere at the point at infinity of the plane. -/
 theorem exists_isWeakCauchyRiemannOn_update_comp_inv_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)

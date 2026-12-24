@@ -8,13 +8,15 @@ module
 public import TauCeti.Geometry.Symplectic.Lagrangian.Manifold
 public import TauCeti.Geometry.Symplectic.Lagrangian.Normal.Basic
 
+set_option doc.verso true
+
 /-!
 # Normal covectors of Lagrangian immersions
 
-At a point of a Lagrangian immersion `f : N → M`, the quotient of the ambient
-tangent space by `range (df)` is canonically the continuous dual of the source
-tangent space. The identification is `[n] ↦ (v ↦ σ(df v, n))`; in particular it
-uses the sign appropriate to the canonical form `ω = -dλ` on a cotangent bundle.
+At a point of a Lagrangian immersion $`f : N \to M`, the quotient of the ambient
+tangent space by $`\operatorname{range}(df)` is canonically the continuous dual of the source
+tangent space. The identification is $`[n] \mapsto (v \mapsto \sigma(df v, n))`; in particular it
+uses the sign appropriate to the canonical form $`\omega = -d\lambda` on a cotangent bundle.
 For a map with Lagrangian tangent images, the differential need only be injective
 at the point in question. Thus it also applies to embeddings and does not impose
 compactness, closedness of the two-form, or a choice of transverse complement.
@@ -24,7 +26,7 @@ quotients is asserted here.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Section 8.1.
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Section 8.1.
 -/
 
 public noncomputable section
@@ -43,7 +45,7 @@ variable {E H M F G N : Type*}
   {σ : SmoothTwoForm I M} {hσ : σ.IsNondegenerate} {f : N → M}
 
 /-- The normal quotient at a Lagrangian tangent image with injective differential
-is canonically the cotangent space of the source, by `[n](v) = σ(df v, n)`. -/
+is canonically the cotangent space of the source, by $`[n](v) = \sigma(df v, n)`. -/
 def IsLagrangianMap.normalCotangentEquiv (h : hσ.IsLagrangianMap J f) (x : N)
     (hinj : Function.Injective (mfderiv J I f x)) :
     (TangentSpace I (f x) ⧸ LinearMap.range (mfderiv J I f x).toLinearMap) ≃L[ℝ]

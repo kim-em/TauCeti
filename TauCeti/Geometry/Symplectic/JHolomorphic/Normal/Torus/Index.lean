@@ -16,59 +16,69 @@ import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.HolomorphicOneForm.B
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Density
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import TauCeti.LinearAlgebra.Complex.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the normal operator of a torus
 
-Let `Λ` be a full lattice in `ℂ` and `C = ℂ ⧸ Λ` the torus. For smooth coefficients `ν μ : C → ℂ`,
-the realization `W^{1,p}(C, ℂ) → Lᵖ(C, Λ^{0,1})`, `1 < p < ∞`, of the real Cauchy–Riemann operator
-`∂bar + ν + μ conj` on the trivial line (`TauCeti.torusCauchyRiemannSobolevL`) has index `0`
-(`TauCeti.index_torusCauchyRiemannSobolevL_eq_zero`). This is the Riemann–Roch theorem for the
-trivial line over a torus: `index = χ(T²) + 2 c₁ = 0`. So the realization is invertible as soon as
-it is injective (`TauCeti.bijective_torusCauchyRiemannSobolevL_of_ker_eq_bot`); by
-`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_of_signTwisted` this is the case when the normal
-operator of an embedded square-zero torus has no nonzero solution twisted by the sign character.
+Let $`\Lambda` be a full lattice in $`\mathbb{C}` and $`C = \mathbb{C} / \Lambda` the torus. For
+smooth coefficients $`\nu \mu : C \to \mathbb{C}`, the realization
+$`W^{1,p}(C, \mathbb{C}) \to L^p(C, \Lambda^{0,1})`, $`1 < p < \infty`, of the real Cauchy–Riemann
+operator $`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` on the trivial line
+({name}`TauCeti.torusCauchyRiemannSobolevL`) has index $`0`
+({forward}`TauCeti.index_torusCauchyRiemannSobolevL_eq_zero`). This is the Riemann–Roch theorem for
+the trivial line over a torus: $`\operatorname{index} = \chi(T^2) + 2 c_1 = 0`. So the realization
+is invertible as soon as it is injective
+({forward}`TauCeti.bijective_torusCauchyRiemannSobolevL_of_ker_eq_bot`); by
+{name}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_of_signTwisted` this is the case when the
+normal operator of an embedded square-zero torus has no nonzero solution twisted by the sign
+character.
 
 ## The argument
 
-The index does not depend on the coefficients (`TauCeti.index_torusCauchyRiemannSobolevL_eq`), so
-it is the index of `∂bar + κ` for a constant `κ` chosen as follows. Take a `ℤ`-basis `ω₁, ω₂` of
-`Λ` and the real linear form `c` with `c ω₁ = 1/2` and `c ω₂ = 0`. The phase
-`e_c (z) = exp (2π i c z)` (`TauCeti.linearPhase`) changes sign along `ω₁` and is invariant along
-`ω₂`, and `∂bar e_c = κ e_c` with `κ = π i (c 1 + i c i)`. So multiplication by `e_c` carries the
-`Λ`-periodic functions onto the sections of the flat line over `C` with holonomy `-1` along `ω₁`
-and `1` along `ω₂`, and by the Leibniz rule
+The index does not depend on the coefficients ({name}`TauCeti.index_torusCauchyRiemannSobolevL_eq`),
+so it is the index of $`\partial\operatorname{bar} + \kappa` for a constant $`\kappa` chosen as
+follows. Take a $`\mathbb{Z}`-basis $`\omega_1, \omega_2` of $`\Lambda` and the real linear form
+$`c` with $`c \omega_1 = 1/2` and $`c \omega_2 = 0`. The phase $`e_c(z) = \exp(2\pi i c(z))`
+({name}`TauCeti.linearPhase`) changes sign along $`\omega_1` and is invariant along $`\omega_2`, and
+$`\partial\operatorname{bar}(e_c) = \kappa(e_c)` with $`\kappa = \pi i (c(1) + i c(i))`. So
+multiplication by $`e_c` carries the $`\Lambda`-periodic functions onto the sections of the flat
+line over $`C` with holonomy $`-1` along $`\omega_1` and $`1` along $`\omega_2`, and by the Leibniz
+rule
 
-`∂bar (e_c u) = e_c (∂bar u + κ u)`.
+$`\partial\operatorname{bar}(e_c(u)) = e_c(\partial\operatorname{bar}(u) + \kappa(u))`.
 
-On this nontrivial flat line `∂bar` is a bijection of the smooth sections
-(`TauCeti.bijective_flatLineConjWirtingerDerivₗ`, by Fourier series). Hence:
+On this nontrivial flat line $`\partial\operatorname{bar}` is a bijection of the smooth sections
+({name}`TauCeti.bijective_flatLineConjWirtingerDerivₗ`, by Fourier series). Hence:
 
-* the kernel of the realization of `∂bar + κ` is zero: its elements are smooth
-  (`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`), and `e_c u` is a
-  smooth section killed by `∂bar`;
-* every smooth `(0,1)`-form `g dzbar` is `(∂bar + κ) u` with `u = e_(-c) ∂bar⁻¹ (e_c g)` smooth and
-  periodic, so the range of the realization contains the smooth `(0,1)`-forms, which are dense
-  (`TauCeti.dense_ofContMDiffSection_zeroOneSobolevSections`); the range of a Fredholm operator is
-  closed, so the realization is onto.
+* the kernel of the realization of $`\partial\operatorname{bar} + \kappa` is zero: its elements are
+  smooth ({name}`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`), and
+  $`e_c u` is a smooth section killed by $`\partial\operatorname{bar}`;
+* every smooth $`(0,1)`-form $`g \, d\bar{z}` is $`(\partial\operatorname{bar} + \kappa)(u)` with
+  $`u = e_{-c} \, \partial\operatorname{bar}^{-1}(e_c g)` smooth and periodic, so the range of the
+  realization contains the smooth $`(0,1)`-forms, which are dense
+  ({name}`TauCeti.dense_ofContMDiffSection_zeroOneSobolevSections`); the range of a Fredholm
+  operator is closed, so the realization is onto.
 
-So the realization of `∂bar + κ` is bijective and has index `0`.
+So the realization of $`\partial\operatorname{bar} + \kappa` is bijective and has index $`0`.
 
 ## Main results
 
-* `TauCeti.index_torusCauchyRiemannSobolevL_eq_zero`: the normal operator of a torus on the
-  trivial line has index `0`.
-* `TauCeti.finrank_cokernel_torusCauchyRiemannSobolevL_zero`: with zero coefficients, the
-  cokernel has real dimension `2`.
-* `TauCeti.bijective_torusCauchyRiemannSobolevL_of_ker_eq_bot`: an injective realization is
+* {forward}`TauCeti.index_torusCauchyRiemannSobolevL_eq_zero`: the normal operator of a torus on the
+  trivial line has index $`0`.
+* {forward}`TauCeti.finrank_cokernel_torusCauchyRiemannSobolevL_zero`: with zero coefficients, the
+  cokernel has real dimension $`2`.
+* {forward}`TauCeti.bijective_torusCauchyRiemannSobolevL_of_ker_eq_bot`: an injective realization is
   bijective.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1 (the Riemann–Roch theorem, Theorem C.1.10).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
 -/
 
 public section
@@ -84,14 +94,15 @@ open SmoothAlmostComplexStructure ComplexConjugate
 
 variable {Λ : AddSubgroup ℂ} [DiscreteTopology Λ]
 
-/-! ### The phase frame of the flat line with holonomy `-1` along `ω₁` -/
+/-! ### The phase frame of the flat line with holonomy $`-1` along $`\omega_1` -/
 
 section Phase
 
 variable {ω₁ ω₂ : ℂ} {c : ℂ →L[ℝ] ℝ}
 
-/-- The phase changes sign along `ω₁` and is invariant along `ω₂`, as the holonomy
-`exp (2π i θ)` of the flat line with `θ = 1/2` along `ω₁` and `θ = 0` along `ω₂`. -/
+/-- The phase changes sign along {lean}`ω₁` and is invariant along {lean}`ω₂`, as the holonomy
+$`\exp(2\pi i \theta)` of the flat line with $`\theta = 1/2` along {lean}`ω₁` and $`\theta = 0`
+along {lean}`ω₂`. -/
 private theorem linearPhase_add_of_apply (hc₁ : c ω₁ = 1 / 2) (hc₂ : c ω₂ = 0) (z : ℂ) :
     linearPhase c (z + ω₁) = exp (2 * π * (1 / 2 : ℝ) * I) * linearPhase c z ∧
       linearPhase c (z + ω₂) = exp (2 * π * (0 : ℝ) * I) * linearPhase c z := by
@@ -103,8 +114,8 @@ private theorem linearPhase_add_of_apply (hc₁ : c ω₁ = 1 / 2) (hc₂ : c ω
   · rw [linearPhase_add, mul_comm, linearPhase_apply c, hc₂]
     simp
 
-/-- Multiplying a smooth function periodic along `ω₁` and `ω₂` by the phase gives a smooth section
-of the flat line with holonomy `-1` along `ω₁` and `1` along `ω₂`. -/
+/-- Multiplying a smooth function periodic along {lean}`ω₁` and {lean}`ω₂` by the phase gives a
+smooth section of the flat line with holonomy $`-1` along {lean}`ω₁` and $`1` along {lean}`ω₂`. -/
 private theorem linearPhase_mul_mem_flatLineSections (hc₁ : c ω₁ = 1 / 2) (hc₂ : c ω₂ = 0)
     {v : ℂ → ℂ} (hv : ContDiff ℝ ∞ v) (hv₁ : ∀ z, v (z + ω₁) = v z)
     (hv₂ : ∀ z, v (z + ω₂) = v z) :
@@ -116,7 +127,7 @@ private theorem linearPhase_mul_mem_flatLineSections (hc₁ : c ω₁ = 1 / 2) (
     simp
 
 /-- Conversely, removing the phase from a section of that flat line gives a function periodic
-along `ω₁` and `ω₂`. -/
+along {lean}`ω₁` and {lean}`ω₂`. -/
 private theorem linearPhase_neg_mul_add_eq (hc₁ : c ω₁ = 1 / 2) (hc₂ : c ω₂ = 0)
     {W : ℂ → ℂ} (hW : W ∈ flatLineSections ∞ ω₁ ω₂ (1 / 2) 0) (z : ℂ) :
     linearPhase (-c) (z + ω₁) * W (z + ω₁) = linearPhase (-c) z * W z ∧
@@ -141,9 +152,10 @@ end Phase
 
 /-! ### A basis of the lattice and its phase -/
 
-/-- A full lattice `Λ ⊆ ℂ` has a `ℤ`-basis `ω₁, ω₂`, linearly independent over `ℝ`
-(`Submodule.exists_periodPair_lattice_eq_of_isZLattice`), and a real linear form `c` with
-`c ω₁ = 1/2` and `c ω₂ = 0`. -/
+/-- A full lattice $`\Lambda \subseteq \mathbb{C}` has a $`\mathbb{Z}`-basis $`\omega_1, \omega_2`,
+linearly independent over $`\mathbb{R}`
+({name}`Submodule.exists_periodPair_lattice_eq_of_isZLattice`), and a real linear form $`c` with
+$`c \omega_1 = 1/2` and $`c \omega_2 = 0`. -/
 private theorem exists_basis_and_phase [IsZLattice ℝ Λ.toIntSubmodule] :
     ∃ ω₁ ω₂ : ℂ, ω₁ ∈ Λ ∧ ω₂ ∈ Λ ∧ (conj ω₁ * ω₂).im ≠ 0 ∧
       (∀ g ∈ Λ, ∃ a b : ℤ, g = a * ω₁ + b * ω₂) ∧
@@ -164,8 +176,9 @@ section Sobolev
 variable (A : FiniteBundleAtlas ℂ (ℂ ⧸ Λ) ℂ (Trivial (ℂ ⧸ Λ) ℂ)) {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {ω₁ ω₂ : ℂ} {c : ℂ →L[ℝ] ℝ}
 
-/-- **No kernel.** In the phase frame of the flat line with holonomy `-1` along `ω₁`, the
-realization of `∂bar + κ` with `κ = π i (c 1 + i c i)` is injective. -/
+/-- *No kernel.* In the phase frame of the flat line with holonomy $`-1` along {lean}`ω₁`, the
+realization of $`\partial\operatorname{bar} + \kappa` with $`\kappa = \pi i (c(1) + i c(i))` is
+injective. -/
 private theorem ker_torusCauchyRiemannSobolevL_phase_eq_bot (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hω₁ : ω₁ ∈ Λ) (hω₂ : ω₂ ∈ Λ) (hc₁ : c ω₁ = 1 / 2) (hc₂ : c ω₂ = 0) (hp : 1 < p) :
     (torusCauchyRiemannSobolevL A (ν := fun _ ↦ π * I * (c 1 + I * c I)) (μ := fun _ ↦ 0)
@@ -202,9 +215,10 @@ private theorem ker_torusCauchyRiemannSobolevL_phase_eq_bot (hω : (conj ω₁ *
   exact ContMDiffSection.ext fun x ↦ by rw [ContMDiffSection.coeFn_mk, ContMDiffSection.coe_zero]
 
 omit [DiscreteTopology Λ] in
-/-- **Solving `∂bar u + κ u = g` on periodic functions.** In the phase frame of the flat line with
-holonomy `-1` along `ω₁`, every smooth `Λ`-periodic `g` is `∂bar u + κ u` for a smooth
-`Λ`-periodic `u`, namely `u = e_(-c) ∂bar⁻¹ (e_c g)`. -/
+/-- *Solving $`\partial\operatorname{bar}(u) + \kappa(u) = g` on periodic functions.* In the phase
+frame of the flat line with holonomy $`-1` along {lean}`ω₁`, every smooth {lean}`Λ`-periodic
+{lean}`g` is $`\partial\operatorname{bar}(u) + \kappa(u)` for a smooth {lean}`Λ`-periodic $`u`,
+namely $`u = e_{-c} \, \partial\operatorname{bar}^{-1}(e_c g)`. -/
 private theorem exists_conjWirtingerDeriv_add_eq (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hΛ : ∀ g ∈ Λ, ∃ a b : ℤ, g = a * ω₁ + b * ω₂) (hc₁ : c ω₁ = 1 / 2) (hc₂ : c ω₂ = 0)
     {g : ℂ → ℂ} (hg : ContDiff ℝ ∞ g) (hg₁ : ∀ z, g (z + ω₁) = g z)
@@ -239,9 +253,10 @@ private theorem exists_conjWirtingerDeriv_add_eq (hω : (conj ω₁ * ω₂).im 
     rw [hWu₀, conjWirtingerDeriv_linearPhase_mul c ((hu₀.differentiable (by simp)) z)] at h
     exact mul_left_cancel₀ (linearPhase_ne_zero c z) h
 
-/-- **Smooth forms are in the range.** In the phase frame of the flat line with holonomy `-1`
-along `ω₁`, every smooth `(0,1)`-form `τ` is `(∂bar + κ) u` for a smooth function `u` on
-`ℂ ⧸ Λ`, so its Sobolev form is in the range of the realization. -/
+/-- *Smooth forms are in the range.* In the phase frame of the flat line with holonomy $`-1` along
+{lean}`ω₁`, every smooth $`(0,1)`-form {lean}`τ` is $`(\partial\operatorname{bar} + \kappa)(u)` for
+a smooth function $`u` on $`\mathbb{C} / \Lambda`, so its Sobolev form is in the range of the
+realization. -/
 private theorem exists_torusCauchyRiemannSobolevL_phase_eq (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hω₁ : ω₁ ∈ Λ) (hω₂ : ω₂ ∈ Λ) (hΛ : ∀ g ∈ Λ, ∃ a b : ℤ, g = a * ω₁ + b * ω₂)
     (hc₁ : c ω₁ = 1 / 2) (hc₂ : c ω₂ = 0)
@@ -286,8 +301,9 @@ private theorem exists_torusCauchyRiemannSobolevL_phase_eq (hω : (conj ω₁ * 
     rw [ContMDiffSection.coe_ofLE]
     exact hD x
 
-/-- **`∂bar + κ` is invertible.** In the phase frame of the flat line with holonomy `-1` along
-`ω₁`, the realization of `∂bar + κ` with `κ = π i (c 1 + i c i)` is bijective. -/
+/-- *$`\partial\operatorname{bar} + \kappa` is invertible.* In the phase frame of the flat line with
+holonomy $`-1` along {lean}`ω₁`, the realization of $`\partial\operatorname{bar} + \kappa` with
+$`\kappa = \pi i (c(1) + i c(i))` is bijective. -/
 private theorem bijective_torusCauchyRiemannSobolevL_phase (hω : (conj ω₁ * ω₂).im ≠ 0)
     (hω₁ : ω₁ ∈ Λ) (hω₂ : ω₂ ∈ Λ) (hΛ : ∀ g ∈ Λ, ∃ a b : ℤ, g = a * ω₁ + b * ω₂)
     (hc₁ : c ω₁ = 1 / 2) (hc₂ : c ω₂ = 0) (hp : 1 < p) (hp_top : p ≠ ⊤) :
@@ -322,10 +338,11 @@ variable [IsZLattice ℝ Λ.toIntSubmodule]
   (hν : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν) (hμ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ)
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The Riemann–Roch theorem for the trivial line over a torus.** For a full lattice `Λ ⊆ ℂ`,
-smooth coefficients `ν μ : ℂ ⧸ Λ → ℂ` and `1 < p < ∞`, the realization
-`W^{1,p}(ℂ ⧸ Λ, ℂ) → Lᵖ(ℂ ⧸ Λ, Λ^{0,1})` of the normal operator `∂bar + ν + μ conj` has
-index `0`. -/
+/-- *The Riemann–Roch theorem for the trivial line over a torus.* For a full lattice
+$`\Lambda \subseteq \mathbb{C}`, smooth coefficients
+$`\nu \mu : \mathbb{C} / \Lambda \to \mathbb{C}` and $`1 < p < \infty`, the realization
+$`W^{1,p}(\mathbb{C} / \Lambda, \mathbb{C}) \to L^p(\mathbb{C} / \Lambda, \Lambda^{0,1})` of the
+normal operator $`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` has index $`0`. -/
 theorem index_torusCauchyRiemannSobolevL_eq_zero (hp : 1 < p) (hp_top : p ≠ ⊤) :
     (torusCauchyRiemannSobolevL A hν hμ p).index = 0 := by
   obtain ⟨ω₁, ω₂, hω₁, hω₂, hω, hΛ, c, hc₁, hc₂⟩ := exists_basis_and_phase (Λ := Λ)
@@ -333,11 +350,12 @@ theorem index_torusCauchyRiemannSobolevL_eq_zero (hp : 1 < p) (hp_top : p ≠ �
   exact ContinuousLinearMap.index_eq_zero_of_bijective _
     (bijective_torusCauchyRiemannSobolevL_phase A hω hω₁ hω₂ hΛ hc₁ hc₂ hp hp_top)
 
-/-- **Injective realizations are invertible.** For a full lattice `Λ ⊆ ℂ`, smooth coefficients and
-`1 < p < ∞`, if the realization of the normal operator `∂bar + ν + μ conj` of the torus `ℂ ⧸ Λ` has
-zero kernel, for instance when the normal operator has no nonzero solution twisted by a sign
-character (`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_of_signTwisted`), then it is bijective,
-since its index is `0`. -/
+/-- *Injective realizations are invertible.* For a full lattice $`\Lambda \subseteq \mathbb{C}`,
+smooth coefficients and $`1 < p < \infty`, if the realization of the normal operator
+$`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` of the torus $`\mathbb{C} / \Lambda`
+has zero kernel, for instance when the normal operator has no nonzero solution twisted by a sign
+character ({name}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_of_signTwisted`), then it is
+bijective, since its index is $`0`. -/
 theorem bijective_torusCauchyRiemannSobolevL_of_ker_eq_bot (hp : 1 < p) (hp_top : p ≠ ⊤)
     (h : (torusCauchyRiemannSobolevL A hν hμ p).ker = ⊥) :
     Function.Bijective (torusCauchyRiemannSobolevL A hν hμ p) := by
@@ -345,9 +363,10 @@ theorem bijective_torusCauchyRiemannSobolevL_of_ker_eq_bot (hp : 1 < p) (hp_top 
   exact ContinuousLinearMap.bijective_of_injective_of_index_eq_zero _ (LinearMap.ker_eq_bot.1 h)
     (index_torusCauchyRiemannSobolevL_eq_zero A hν hμ hp hp_top)
 
-/-- For a full lattice `L ⊆ ℂ` and `1 < p < ∞`, the cokernel of the realization of `∂bar` on
-functions over `ℂ ⧸ L`, the normal operator with zero coefficients, has real dimension `2`, like
-its kernel (`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_zero`). -/
+/-- For a full lattice $`L \subseteq \mathbb{C}` and $`1 < p < \infty`, the cokernel of the
+realization of $`\partial\operatorname{bar}` on functions over $`\mathbb{C} / L`, the normal
+operator with zero coefficients, has real dimension $`2`, like its kernel
+({name}`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_zero`). -/
 theorem finrank_cokernel_torusCauchyRiemannSobolevL_zero {L : Submodule ℤ ℂ} [DiscreteTopology L]
     [IsZLattice ℝ L]
     (A : FiniteBundleAtlas ℂ (ℂ ⧸ L.toAddSubgroup) ℂ (Trivial (ℂ ⧸ L.toAddSubgroup) ℂ))

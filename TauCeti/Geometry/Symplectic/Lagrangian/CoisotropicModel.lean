@@ -7,54 +7,62 @@ module
 
 public import TauCeti.Geometry.Symplectic.WittExtension
 import TauCeti.LinearAlgebra.BilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear coisotropic embedding model
 
-Let `B` be an alternating bilinear form on a real vector space `W`, with kernel
-`K = ker B = {w | B(w, ·) = 0}`. Gotay's coisotropic embedding theorem realizes a presymplectic
-manifold `(Q, σ)` as a coisotropic submanifold of a neighbourhood of the zero section of the dual
-`(ker σ)*` of its kernel bundle. This file is its pointwise linear model.
+Let $`B` be an alternating bilinear form on a real vector space $`W`, with kernel
+$`K = \ker B = \{w \mid B(w, \cdot) = 0\}`. Gotay's coisotropic embedding theorem realizes a
+presymplectic manifold $`(Q, \sigma)` as a coisotropic submanifold of a neighbourhood of the zero
+section of the dual $`(\ker \sigma)^*` of its kernel bundle. This file is its pointwise linear
+model.
 
-Choose a projection `P : W → K`, that is a linear map with `P k = k` for `k ∈ K` (equivalently, a
-complement `ker P` of `K`). On `W × K*` the bilinear form
+Choose a projection $`P : W \to K`, that is a linear map with $`P(k) = k` for $`k \in K`
+(equivalently, a complement $`\ker P` of $`K`). On $`W \times K^*` the bilinear form
 
-`Ω((w, a), (w', a')) = B(w, w') + a'(P w) - a(P w')`
+$`\Omega((w, a), (w', a')) = B(w, w') + a'(P w) - a(P w')`
 
-(`LinearMap.BilinForm.IsAlt.coisotropicModel`) is symplectic. Restricted to the zero section
-`W × 0` it is `B`, and the zero section is coisotropic: its symplectic orthogonal is `K × 0`, the
-kernel of `B` (`LinearMap.BilinForm.IsAlt.orthogonal_range_inl_coisotropicModel`). For `B = 0`
-the kernel is all of `W`, `P` is the identity, and the formula is that of the canonical form
-`β(v) - α(w)` of the linear cotangent space `W × W*` (`TauCeti.cotangentSymplecticForm`).
+({forward}`LinearMap.BilinForm.IsAlt.coisotropicModel`) is symplectic. Restricted to the zero
+section $`W \times 0` it is $`B`, and the zero section is coisotropic: its symplectic orthogonal is
+$`K \times 0`, the kernel of $`B`
+({forward}`LinearMap.BilinForm.IsAlt.orthogonal_range_inl_coisotropicModel`). For $`B = 0` the
+kernel is all of $`W`, $`P` is the identity, and the formula is that of the canonical form
+$`\beta(v) - \alpha(w)` of the linear cotangent space $`W \times W^*`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Basic")}`TauCeti.cotangentSymplecticForm`).
 
-The model is universal. For a linear map `ι : W → V` into a symplectic vector space `(V, ω)`
-with `ω(ι w, ι w') = B(w, w')`, the kernel of `B` is the preimage under `ι` of the symplectic
-orthogonal of the image of `ι` (`TauCeti.SymplecticForm.ker_eq_comap_orthogonal_range`). When `ι`
-is injective with coisotropic image, `ι` therefore carries `K` onto that orthogonal, so the kernel
-of `B` has the codimension of the image: `dim K + dim W = dim V`
-(`TauCeti.SymplecticForm.finrank_ker_add_finrank_of_isCoisotropic`). By Witt's extension theorem,
-`ι` then extends to a linear symplectomorphism `W × K* ≃ V` from the model
-(`LinearMap.BilinForm.IsAlt.exists_isSymplectomorphism_coisotropicModel`). In particular the model
-does not depend on the projection `P` up to symplectomorphisms fixing the zero section
-(`LinearMap.BilinForm.IsAlt.exists_isSymplectomorphism_coisotropicModel_coisotropicModel`).
+The model is universal. For a linear map $`\iota : W \to V` into a symplectic vector space
+$`(V, \omega)` with $`\omega(\iota w, \iota w') = B(w, w')`, the kernel of $`B` is the preimage
+under $`\iota` of the symplectic orthogonal of the image of $`\iota`
+({name}`TauCeti.SymplecticForm.ker_eq_comap_orthogonal_range`). When $`\iota` is injective with
+coisotropic image, $`\iota` therefore carries $`K` onto that orthogonal, so the kernel of $`B` has
+the codimension of the image: $`\dim K + \dim W = \dim V`
+({name}`TauCeti.SymplecticForm.finrank_ker_add_finrank_of_isCoisotropic`). By Witt's extension
+theorem, $`\iota` then extends to a linear symplectomorphism $`W \times K^* \simeq V` from the model
+({forward}`LinearMap.BilinForm.IsAlt.exists_isSymplectomorphism_coisotropicModel`). In particular
+the model does not depend on the projection $`P` up to symplectomorphisms fixing the zero section
+({forward}`LinearMap.BilinForm.IsAlt.exists_isSymplectomorphism_coisotropicModel_coisotropicModel`).
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsAlt.coisotropicModel`: the symplectic form on `W × (ker B)*`.
+* {forward}`LinearMap.BilinForm.IsAlt.coisotropicModel`: the symplectic form on
+  $`W \times (\ker B)^*`.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsAlt.orthogonal_range_inl_coisotropicModel`,
-  `LinearMap.BilinForm.IsAlt.isCoisotropic_range_inl_coisotropicModel`: the zero section is
-  coisotropic, with orthogonal `ker B × 0`.
-* `LinearMap.BilinForm.IsAlt.exists_isSymplectomorphism_coisotropicModel`: uniqueness of
-  coisotropic embeddings inducing `B`.
+* {forward}`LinearMap.BilinForm.IsAlt.orthogonal_range_inl_coisotropicModel`,
+  {forward}`LinearMap.BilinForm.IsAlt.isCoisotropic_range_inl_coisotropicModel`: the zero section is
+  coisotropic, with orthogonal $`\ker B \times 0`.
+* {forward}`LinearMap.BilinForm.IsAlt.exists_isSymplectomorphism_coisotropicModel`: uniqueness of
+  coisotropic embeddings inducing $`B`.
 
 ## References
 
-* M. J. Gotay, *On coisotropic imbeddings of presymplectic manifolds*, Proceedings of the
+* M. J. Gotay, _On coisotropic imbeddings of presymplectic manifolds_, Proceedings of the
   American Mathematical Society 84 (1982), 111–114.
-* V. Guillemin and S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin and S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 39 (the coisotropic embedding theorem).
 -/
 
@@ -68,7 +76,7 @@ open TauCeti
 
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] {B : LinearMap.BilinForm ℝ W}
 
-/-- The bilinear form `((w, a), (w', a')) ↦ B(w, w') + a'(P w) - a(P w')` underlying the
+/-- The bilinear form $`((w, a), (w', a')) \mapsto B(w, w') + a'(P w) - a(P w')` underlying the
 coisotropic model. -/
 private def coisotropicModelBilinForm (P : W →ₗ[ℝ] LinearMap.ker B) :
     LinearMap.BilinForm ℝ (W × Module.Dual ℝ (LinearMap.ker B)) :=
@@ -105,12 +113,14 @@ private theorem coisotropicModelBilinForm_nondegenerate (hB : B.IsAlt)
   have hw0 : (⟨w, hw⟩ : LinearMap.ker B) = 0 := (hP ⟨w, hw⟩).symm.trans hPw
   exact Prod.ext (congrArg Subtype.val hw0) ha
 
-/-- **The linear coisotropic embedding model.** For an alternating form `B` on `W` and a
-projection `P` of `W` onto the kernel `K` of `B` (`P k = k` for `k ∈ K`), the symplectic form
+/-- *The linear coisotropic embedding model.* For an alternating form {lean}`B` on {lean}`W` and a
+projection {lean}`P` of {lean}`W` onto the kernel $`K` of {lean}`B` ($`P(k) = k` for $`k \in K`),
+the symplectic form
 
-`((w, a), (w', a')) ↦ B(w, w') + a'(P w) - a(P w')`
+$`((w, a), (w', a')) \mapsto B(w, w') + a'(P w) - a(P w')`
 
-on `W × K*`. It restricts to `B` on the zero section `W × 0`, which is coisotropic. -/
+on $`W \times K^*`. It restricts to {lean}`B` on the zero section $`W \times 0`, which is
+coisotropic. -/
 noncomputable def coisotropicModel (hB : B.IsAlt) (P : W →ₗ[ℝ] LinearMap.ker B)
     (hP : ∀ k : LinearMap.ker B, P k = k) :
     SymplecticForm (W × Module.Dual ℝ (LinearMap.ker B)) where
@@ -126,8 +136,8 @@ theorem coisotropicModel_apply (x y : W × Module.Dual ℝ (LinearMap.ker B)) :
     hB.coisotropicModel P hP x y = B x.1 y.1 + y.2 (P x.1) - x.2 (P y.1) :=
   (rfl)
 
-/-- The symplectic orthogonal of the zero section `W × 0` of the coisotropic model is `K × 0`,
-where `K` is the kernel of `B`. -/
+/-- The symplectic orthogonal of the zero section $`W \times 0` of the coisotropic model is
+$`K \times 0`, where $`K` is the kernel of {lean}`B`. -/
 theorem orthogonal_range_inl_coisotropicModel :
     (hB.coisotropicModel P hP).orthogonal (LinearMap.range (LinearMap.inl ℝ W _)) =
       (LinearMap.ker B).map (LinearMap.inl ℝ W _) := by
@@ -146,17 +156,18 @@ theorem orthogonal_range_inl_coisotropicModel :
   · rintro ⟨k, hk, rfl, rfl⟩ w'
     simpa using hB.isRefl.apply_eq_zero_of_mem_ker w' hk
 
-/-- The zero section `W × 0` of the coisotropic model is coisotropic. -/
+/-- The zero section $`W \times 0` of the coisotropic model is coisotropic. -/
 theorem isCoisotropic_range_inl_coisotropicModel :
     (hB.coisotropicModel P hP).IsCoisotropic (LinearMap.range (LinearMap.inl ℝ W _)) := by
   rw [SymplecticForm.isCoisotropic_iff_le, orthogonal_range_inl_coisotropicModel,
     LinearMap.range_eq_map]
   exact Submodule.map_mono le_top
 
-/-- **Uniqueness of the linear coisotropic embedding.** Let `ι : W → V` be an injective linear map
-into a finite-dimensional symplectic vector space `(V, ω)` with coisotropic image, pulling `ω`
-back to `B`. Then `ι` extends to a linear symplectomorphism from the coisotropic model `W × K*`
-onto `V`: its restriction to the zero section is `w ↦ ι w`. -/
+/-- *Uniqueness of the linear coisotropic embedding.* Let $`\iota : W \to V` be an injective linear
+map into a finite-dimensional symplectic vector space $`(V, \omega)` with coisotropic image, pulling
+{lean}`ω` back to {lean}`B`. Then {lean}`ι` extends to a linear symplectomorphism from the
+coisotropic model $`W \times K^*` onto {lean}`V`: its restriction to the zero section is
+$`w \mapsto \iota w`. -/
 theorem exists_isSymplectomorphism_coisotropicModel {V : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] (ω : SymplecticForm V) {ι : W →ₗ[ℝ] V} (hι : Function.Injective ι)
     (hω : ∀ w w', ω (ι w) (ι w') = B w w') (hC : ω.IsCoisotropic (LinearMap.range ι)) :
@@ -178,8 +189,8 @@ theorem exists_isSymplectomorphism_coisotropicModel {V : Type*} [AddCommGroup V]
   exact ⟨e, he, fun w ↦ hext ⟨(w, 0), w, rfl⟩⟩
 
 /-- The coisotropic model does not depend on the projection onto the kernel: for two projections
-`P` and `P'` there is a linear symplectomorphism between the two models fixing the zero section
-pointwise. -/
+{lean}`P` and {lean}`P'` there is a linear symplectomorphism between the two models fixing the zero
+section pointwise. -/
 theorem exists_isSymplectomorphism_coisotropicModel_coisotropicModel [FiniteDimensional ℝ W]
     {P' : W →ₗ[ℝ] LinearMap.ker B} (hP' : ∀ k : LinearMap.ker B, P' k = k) :
     ∃ e : (W × Module.Dual ℝ (LinearMap.ker B)) ≃ₗ[ℝ] (W × Module.Dual ℝ (LinearMap.ker B)),

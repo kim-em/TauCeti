@@ -9,77 +9,81 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Map
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Symplectic.Normal
 public import TauCeti.Topology.VectorBundle.Complex.Structure
 import TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure.Polar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic normal bundle as a smooth bundle of symplectic forms
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional manifold `N`, and let `f : M → N` be a
-smooth embedding of a symplectic submanifold. At each point `x` the intrinsic normal space
-`T_(f x) N / df_x (T_x M)` carries the normal symplectic form
-`TauCeti.SmoothEmbedding.symplecticNormalForm`, under which two normal classes pair as their
-symplectic representatives under `σ`. This file shows that these fibrewise forms make the
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional manifold $`N`, and let
+$`f : M \to N` be a smooth embedding of a symplectic submanifold. At each point $`x` the intrinsic
+normal space $`T_{f(x)} N / df_x(T_x M)` carries the normal symplectic form
+{name}`TauCeti.SmoothEmbedding.symplecticNormalForm`, under which two normal classes pair as their
+symplectic representatives under $`\sigma`. This file shows that these fibrewise forms make the
 intrinsic normal bundle a smooth symplectic vector bundle, and that they are natural.
 
-* **Smoothness.** The normal symplectic forms, read as continuous bilinear forms
-  (`TauCeti.SmoothEmbedding.symplecticNormalFlat`), form a `C^m` section of the bundle of
-  bilinear forms on the intrinsic normal bundle, for a `C^n` embedding with `m + 1 ≤ n`
-  (`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalFlat`). This is an instance of a general
-  fact (`TauCeti.SmoothTwoForm.contMDiff_precomp_comp_flat_comp`): pulling `σ` back to a smooth
-  vector bundle along fibrewise linear maps into `TN` that are `C^m` on total spaces gives a `C^m`
-  section of bilinear forms. Here the maps are the symplectic representatives, which are `C^m` by
-  `TauCeti.SmoothEmbedding.contMDiff_symplecticNormalRepresentative`. This is the symplectic
-  counterpart of the induced Riemannian metric on the normal bundle
-  (`TauCeti.SmoothEmbedding.normalContMDiffRiemannianMetric`).
-* **Compatible complex structures.** For a smooth embedding of a σ-compact Hausdorff manifold,
-  the normal bundle carries a smooth complex structure compatible with the normal symplectic forms
-  (`TauCeti.SmoothEmbedding.exists_compatible_symplecticNormalForm_contMDiff`): the polar
+* *Smoothness.* The normal symplectic forms, read as continuous bilinear forms
+  ({forward}`TauCeti.SmoothEmbedding.symplecticNormalFlat`), form a $`C^m` section of the bundle of
+  bilinear forms on the intrinsic normal bundle, for a $`C^n` embedding with $`m + 1 \le n`
+  ({forward}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalFlat`). This is an instance of a
+  general fact ({name}`TauCeti.SmoothTwoForm.contMDiff_precomp_comp_flat_comp`): pulling $`\sigma`
+  back to a smooth vector bundle along fibrewise linear maps into $`TN` that are $`C^m` on total
+  spaces gives a $`C^m` section of bilinear forms. Here the maps are the symplectic representatives,
+  which are $`C^m` by {name}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalRepresentative`. This
+  is the symplectic counterpart of the induced Riemannian metric on the normal bundle
+  ({name (scope := "TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Metric")}`TauCeti.SmoothEmbedding.normalContMDiffRiemannianMetric`).
+* *Compatible complex structures.* For a smooth embedding of a σ-compact Hausdorff manifold, the
+  normal bundle carries a smooth complex structure compatible with the normal symplectic forms
+  ({forward}`TauCeti.SmoothEmbedding.exists_compatible_symplecticNormalForm_contMDiff`): the polar
   normalization of the normal symplectic forms for a smooth normal metric
-  (`TauCeti.Bundle.exists_compatible_contMDiff`). It is the complex structure of the symplectic
-  vector bundle that models a neighbourhood of the submanifold.
-* **Naturality.** Let `v : N → N'` carry `σ` to a nondegenerate form `τ` at `f x`, and let it
-  restrict near `x` to a map `u` between symplectic submanifolds, `v ∘ f = g ∘ u`, whose
-  differential at `x` is surjective. Then `dv` carries symplectic representatives to symplectic
-  representatives
-  (`TauCeti.SmoothEmbedding.symplecticNormalRepresentative_normalMap`), and the induced normal map
-  `TauCeti.SmoothEmbedding.normalMap` is a linear symplectic map of the normal symplectic forms
-  (`TauCeti.SmoothEmbedding.symplecticNormalForm_normalMap`). Without surjectivity of `du` this
-  fails. The symplectic map `v(z) = (z / √2, z / √2)` from the plane `(ℝ², ω)` to `(ℝ⁴, ω ⊕ ω)`
-  sends the origin, a zero-dimensional symplectic submanifold, to the origin of the symplectic
-  plane `ℝ² × 0`. The normal map sends the class of `z` to the class of `(0, z / √2)`, so it
-  halves the normal symplectic forms.
+  ({name}`TauCeti.Bundle.exists_compatible_contMDiff`). It is the complex structure of the
+  symplectic vector bundle that models a neighbourhood of the submanifold.
+* *Naturality.* Let $`v : N \to N'` carry $`\sigma` to a nondegenerate form $`\tau` at $`f(x)`, and
+  let it restrict near $`x` to a map $`u` between symplectic submanifolds, $`v \circ f = g \circ u`,
+  whose differential at $`x` is surjective. Then $`dv` carries symplectic representatives to
+  symplectic representatives
+  ({forward}`TauCeti.SmoothEmbedding.symplecticNormalRepresentative_normalMap`), and the induced
+  normal map {name}`TauCeti.SmoothEmbedding.normalMap` is a linear symplectic map of the normal
+  symplectic forms ({forward}`TauCeti.SmoothEmbedding.symplecticNormalForm_normalMap`). Without
+  surjectivity of $`du` this fails. The symplectic map $`v(z) = (z / \sqrt{2}, z / \sqrt{2})` from
+  the plane $`(\mathbb{R}^2, \omega)` to $`(\mathbb{R}^4, \omega \oplus \omega)` sends the origin, a
+  zero-dimensional symplectic submanifold, to the origin of the symplectic plane
+  $`\mathbb{R}^2 \times 0`. The normal map sends the class of $`z` to the class of
+  $`(0, z / \sqrt{2})`, so it halves the normal symplectic forms.
 
 Together with the isotropy representation on the normal spaces of a fixed submanifold
-(`TauCeti.SmoothEmbedding.symplecticNormalForm_fixedNormalRepresentation`), these are the data on
-which the local normal forms along fixed components of symplectic group actions are built: a
-symplectic diffeomorphism restricting to a diffeomorphism between two fixed components induces
-normal maps preserving their normal symplectic forms. No compactness of `M` and no closedness of
-`σ` is used.
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Invariants.FixedLocus.Normal")}`TauCeti.SmoothEmbedding.symplecticNormalForm_fixedNormalRepresentation`),
+these are the data on which the local normal forms along fixed components of symplectic group
+actions are built: a symplectic diffeomorphism restricting to a diffeomorphism between two fixed
+components induces normal maps preserving their normal symplectic forms. No compactness of $`M` and
+no closedness of $`\sigma` is used.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.symplecticNormalFlat`: the normal symplectic form at a point, as a
-  continuous bilinear form on the normal space.
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalFlat`: the normal symplectic form at a point, as
+  a continuous bilinear form on the normal space.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.symplecticNormalFlat_apply`: it evaluates as the normal symplectic
-  form.
-* `TauCeti.SmoothEmbedding.contMDiff_symplecticNormalFlat`: it is a `C^m` section of the bundle
-  of bilinear forms on the intrinsic normal bundle.
-* `TauCeti.SmoothEmbedding.exists_compatible_symplecticNormalForm_contMDiff`: the normal bundle
-  carries a smooth complex structure compatible with the normal symplectic forms.
-* `TauCeti.SmoothEmbedding.symplecticNormalRepresentative_normalMap`: a symplectic map restricting
-  to a map of symplectic submanifolds with surjective differential carries symplectic
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalFlat_apply`: it evaluates as the normal
+  symplectic form.
+* {forward}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalFlat`: it is a $`C^m` section of the
+  bundle of bilinear forms on the intrinsic normal bundle.
+* {forward}`TauCeti.SmoothEmbedding.exists_compatible_symplecticNormalForm_contMDiff`: the normal
+  bundle carries a smooth complex structure compatible with the normal symplectic forms.
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalRepresentative_normalMap`: a symplectic map
+  restricting to a map of symplectic submanifolds with surjective differential carries symplectic
   representatives to symplectic representatives.
-* `TauCeti.SmoothEmbedding.symplecticNormalForm_normalMap`: its normal map preserves the normal
-  symplectic forms.
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalForm_normalMap`: its normal map preserves the
+  normal symplectic forms.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.6 (compatible complex structures on symplectic vector
   bundles) and Section 3.4 (the symplectic normal bundle).
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public noncomputable section
@@ -104,9 +108,9 @@ variable {E V H G M N : Type*}
 
 section Flat
 
-/-- The normal symplectic form of a symplectic submanifold embedding at `x`, as a continuous
+/-- The normal symplectic form of a symplectic submanifold embedding at {lean}`x`, as a continuous
 bilinear form on the normal space: it pairs two normal classes as their symplectic representatives
-under `σ`. -/
+under {lean}`σ`. -/
 def symplecticNormalFlat (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (x : M) (hn : n ≠ 0) :
     f.isImmersion.NormalSpace x hn →L[ℝ] f.isImmersion.NormalSpace x hn →L[ℝ] ℝ :=
@@ -130,10 +134,10 @@ section Smooth
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] {m : ℕ∞ω}
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- **The symplectic normal bundle is smooth.** For a `C^n` symplectic submanifold embedding with
-`m + 1 ≤ n` and `m + 1 ≤ ∞` (so `m` is finite or `∞`, not analytic), the normal symplectic forms
-are a `C^m` section of the bundle of bilinear forms on the intrinsic normal bundle. No
-compactness, boundarylessness or normal framing is required. -/
+/-- *The symplectic normal bundle is smooth.* For a $`C^n` symplectic submanifold embedding with
+$`m + 1 \le n` and $`m + 1 \le \infty` (so {lean}`m` is finite or $`\infty`, not analytic), the
+normal symplectic forms are a $`C^m` section of the bundle of bilinear forms on the intrinsic normal
+bundle. No compactness, boundarylessness or normal framing is required. -/
 theorem contMDiff_symplecticNormalFlat (f : SmoothEmbedding I J n M N)
     (h : hσ.HasSymplecticTangentImages I f) (hn : n ≠ 0) (hm : m + 1 ≤ n) (hm' : m + 1 ≤ ∞)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E) :
@@ -155,7 +159,7 @@ theorem contMDiff_symplecticNormalFlat (f : SmoothEmbedding I J n M N)
   exact σ.contMDiff_precomp_comp_flat_comp (fun x ↦ f.symplecticNormalRepresentative h x hn)
     (f.contMDiff_symplecticNormalRepresentative h hn hm hm' hdim)
 
-/-- **The symplectic normal bundle carries a smooth compatible complex structure.** For a smooth
+/-- *The symplectic normal bundle carries a smooth compatible complex structure.* For a smooth
 embedding of a σ-compact Hausdorff symplectic submanifold, the intrinsic normal bundle carries a
 continuous complex structure, compatible with the normal symplectic form on every normal space,
 which is a smooth section of the endomorphism bundle of the intrinsic normal bundle. -/
@@ -197,12 +201,12 @@ variable {E' V' H' G' M' N' : Type*}
   (hf : hσ.HasSymplecticTangentImages I f) (hg : hτ.HasSymplecticTangentImages I' g)
   {u : M → M'} {v : N → N'} {x : M}
 
-/-- **Symplectic maps carry symplectic representatives to symplectic representatives.** Let
-`v : N → N'` be differentiable at `f x`, with differential carrying `σ` to `τ` there, and let it
-restrict near `x` to a map `u` between symplectic submanifolds, `v ∘ f = g ∘ u`, whose
-differential at `x` is surjective. Then the symplectic representative of the image of a normal
-class `ν` under the normal map is the image under `dv` of the symplectic representative of
-`ν`. -/
+/-- *Symplectic maps carry symplectic representatives to symplectic representatives.* Let
+$`v : N \to N'` be differentiable at {lean}`f x`, with differential carrying {lean}`σ` to {lean}`τ`
+there, and let it restrict near {lean}`x` to a map {lean}`u` between symplectic submanifolds,
+$`v \circ f = g \circ u`, whose differential at {lean}`x` is surjective. Then the symplectic
+representative of the image of a normal class {lean}`ν` under the normal map is the image under
+$`dv` of the symplectic representative of {lean}`ν`. -/
 theorem symplecticNormalRepresentative_normalMap (hn : n ≠ 0) (hn' : n' ≠ 0)
     (h : v ∘ f =ᶠ[𝓝 x] g ∘ u) (hv : MDifferentiableAt J J' v (f x))
     (hvσ : ∀ a b, SmoothBundleForm.eval₂ τ (v (f x)) (mfderiv J J' v (f x) a)
@@ -226,11 +230,11 @@ theorem symplecticNormalRepresentative_normalMap (hn : n ≠ 0) (hn' : n' ≠ 0)
     rw [SmoothForm.eval₂_tangentSpaceCast τ hfx, hvσ, hw]
   · rw [← normalMap_normalClass, normalClass_symplecticNormalRepresentative]
 
-/-- **Naturality of the normal symplectic form.** Let `v : N → N'` be differentiable at `f x`,
-with differential carrying `σ` to `τ` there, and let it restrict near `x` to a map `u` between
-symplectic submanifolds, `v ∘ f = g ∘ u`, whose differential at `x` is surjective. Then the
-induced normal map is a linear symplectic map from the normal symplectic form of `f` at `x` to
-that of `g` at `u x`. -/
+/-- *Naturality of the normal symplectic form.* Let $`v : N \to N'` be differentiable at
+{lean}`f x`, with differential carrying {lean}`σ` to {lean}`τ` there, and let it restrict near
+{lean}`x` to a map {lean}`u` between symplectic submanifolds, $`v \circ f = g \circ u`, whose
+differential at {lean}`x` is surjective. Then the induced normal map is a linear symplectic map from
+the normal symplectic form of {lean}`f` at {lean}`x` to that of {lean}`g` at {lean}`u x`. -/
 theorem symplecticNormalForm_normalMap (hn : n ≠ 0) (hn' : n' ≠ 0)
     (h : v ∘ f =ᶠ[𝓝 x] g ∘ u) (hv : MDifferentiableAt J J' v (f x))
     (hvσ : ∀ a b, SmoothBundleForm.eval₂ τ (v (f x)) (mfderiv J J' v (f x) a)

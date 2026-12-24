@@ -15,6 +15,9 @@ import TauCeti.Geometry.Symplectic.Complex.Module.Conjugacy
 import TauCeti.Geometry.Symplectic.JHolomorphic.CriticalPoint
 import TauCeti.Geometry.Symplectic.JHolomorphic.Naturality
 import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic coordinates for the derivative of a pseudoholomorphic curve
@@ -23,25 +26,26 @@ The tangential identity makes both coordinate derivatives solve the map
 linearization. In a complex frame, this puts the derivative in the kernel
 of the complex-linear part, to which the smooth integrating factor applies.
 
-Factoring the resulting holomorphic coordinate expression at its zero gives the leading factor
-of the derivative: near every point `a` at which the derivative germ of a smooth pseudoholomorphic
-curve `u` is nonzero, the derivative is `du_z = F z ∘ (z - a) ^ k`, with `F` a smooth family of
-injective real-linear maps `ℂ → E`, each complex linear for `J (u z)`
-(`TauCeti.exists_fderiv_eq_comp_lsmul_sub_pow_of_cauchyRiemann`). By unique continuation, the
-derivative germ of a nonconstant smooth pseudoholomorphic curve on a connected open set is
+Factoring the resulting holomorphic coordinate expression at its zero gives the leading factor of
+the derivative: near every point $`a` at which the derivative germ of a smooth pseudoholomorphic
+curve $`u` is nonzero, the derivative is $`du_z = F z \circ (z - a)^k`, with $`F` a smooth family of
+injective real-linear maps $`\mathbb{C} \to E`, each complex linear for $`J(u(z))`
+({forward}`TauCeti.exists_fderiv_eq_comp_lsmul_sub_pow_of_cauchyRiemann`). By unique continuation,
+the derivative germ of a nonconstant smooth pseudoholomorphic curve on a connected open set is
 nonzero at every point
-(`TauCeti.not_eventually_fderiv_apply_one_eq_zero_of_nonconstant_cauchyRiemann`), so the
+({forward}`TauCeti.not_eventually_fderiv_apply_one_eq_zero_of_nonconstant_cauchyRiemann`), so the
 factorization exists near every point of such a curve
-(`TauCeti.exists_fderiv_eq_comp_lsmul_sub_pow_of_nonconstant_cauchyRiemann`). The exponent `k` is
-the order of `a` as a critical point, zero at regular points, and the range of `F z` is the
-tangent line of the curve at `z`, defined also at critical points. Both are determined by `du`
+({forward}`TauCeti.exists_fderiv_eq_comp_lsmul_sub_pow_of_nonconstant_cauchyRiemann`). The exponent
+$`k` is the order of $`a` as a critical point, zero at regular points, and the range of $`F(z)` is
+the tangent line of the curve at $`z`, defined also at critical points. Both are determined by $`du`
 and independent of the holomorphic coordinate, by the uniqueness statements of
-`TauCeti.Analysis.Normed.Operator.LeadingFactor` and `TauCeti.Analysis.Complex.LeadingFactor`.
+{module}`TauCeti.Analysis.Normed.Operator.LeadingFactor` and
+{module -checked}`TauCeti.Analysis.Complex.LeadingFactor`.
 
 The holomorphic coordinates live in a complex normed space. The leading factor and the unique
-continuation statement hold for a curve in any finite-dimensional real normed space `V`, such as
-the model space of an almost complex manifold: a real-linear isomorphism `ℂⁿ → V` carries the
-equation to one on `ℂⁿ`, and the factor back.
+continuation statement hold for a curve in any finite-dimensional real normed space $`V`, such as
+the model space of an almost complex manifold: a real-linear isomorphism $`\mathbb{C}^n \to V`
+carries the equation to one on $`\mathbb{C}^n`, and the factor back.
 
 ## References
 
@@ -73,7 +77,8 @@ private theorem normalizedLinearization_apply_one
   abel_nf
 
 omit [FiniteDimensional ℂ E] in
-/-- The Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu` of a pseudoholomorphic curve. -/
+/-- The Cauchy--Riemann equation $`\partial_t u = J(u) \partial_s u` of a pseudoholomorphic curve.
+-/
 private theorem fderiv_apply_I_eq_of_cauchyRiemannOperator_eq_zero {J : E → E →L[ℝ] E}
     {u : ℂ → E} {z : ℂ} (h : cauchyRiemannOperator j J u z = 0) :
     fderiv ℝ u z I = J (u z) (fderiv ℝ u z 1) := by
@@ -283,7 +288,7 @@ theorem exists_positiveOrder_holomorphicFactor_fderiv_of_cauchyRiemann
   apply (ContinuousLinearEquiv.unitsEquiv ℝ E (hTu a (mem_ball_self hr)).unit).injective
   simpa only [ContinuousLinearEquiv.unitsEquiv_apply, IsUnit.unit_spec, map_zero] using hA.symm
 
-/-- On a connected open set, the derivative germ of a nonconstant `C^1` pseudoholomorphic curve
+/-- On a connected open set, the derivative germ of a nonconstant $`C^1` pseudoholomorphic curve
 in a finite-dimensional real normed space does not vanish at any point, by unique continuation. -/
 theorem not_eventually_fderiv_apply_one_eq_zero_of_nonconstant_cauchyRiemann
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
@@ -381,14 +386,16 @@ private theorem exists_fderiv_eq_comp_lsmul_sub_pow_of_cauchyRiemann_complex
       rw [hd, (hball z hz).2.1]
     exact ContinuousLinearMap.eq_of_apply_one_eq_of_apply_I_eq (K := ℂ) hCR hFI h1
 
-/-- **The leading factor of the derivative of a pseudoholomorphic curve.** Near a point `a` at
-which the derivative germ of a smooth pseudoholomorphic curve `u` in a finite-dimensional real
-normed space `V` is nonzero, the derivative factors as `du_z = F z ∘ (z - a) ^ k`: multiplication
-by `(z - a) ^ k` followed by a smooth family `F` of injective real-linear maps `ℂ → V`, each complex
-linear for `J (u z)`. Thus `F z` spans the `J`-complex line `im du_z` off `a`, and also at `a`,
-where `du_a` may vanish; the exponent `k` is zero exactly when `a` is a regular point, and is the
-order of `a` as a critical point otherwise. Off `a`, the exponent and the leading value `F a` are
-determined by `du` (`ContinuousAt.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow`). -/
+/-- *The leading factor of the derivative of a pseudoholomorphic curve.* Near a point {lean}`a` at
+which the derivative germ of a smooth pseudoholomorphic curve {lean}`u` in a finite-dimensional real
+normed space {lean}`V` is nonzero, the derivative factors as $`du_z = F z \circ (z - a)^k`:
+multiplication by $`(z - a)^k` followed by a smooth family $`F` of injective real-linear maps
+$`\mathbb{C} \to V`, each complex linear for $`J(u(z))`. Thus $`F(z)` spans the {lean}`J`-complex
+line $`im du_z` off {lean}`a`, and also at {lean}`a`, where $`du_a` may vanish; the exponent $`k` is
+zero exactly when {lean}`a` is a regular point, and is the order of {lean}`a` as a critical point
+otherwise. Off {lean}`a`, the exponent and the leading value $`F(a)` are determined by $`du`
+({name (scope := "TauCeti.Analysis.Normed.Operator.LeadingFactor")}`ContinuousAt.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow`).
+-/
 theorem exists_fderiv_eq_comp_lsmul_sub_pow_of_cauchyRiemann
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     {Ω : Opens ℂ} {W : Set V} {u : ℂ → V} {J : V → V →L[ℝ] V}
@@ -449,10 +456,10 @@ theorem exists_fderiv_eq_comp_lsmul_sub_pow_of_cauchyRiemann
     simpa only [ContinuousLinearMap.comp_apply] using h
 
 /-- The derivative of a nonconstant smooth pseudoholomorphic curve on a connected open set, in a
-finite-dimensional real normed space `V`, factors near every point `a` as
-`du_z = F z ∘ (z - a) ^ k`, with `F` a smooth family of injective real-linear maps `ℂ → V`, each
-complex linear for `J (u z)`. The exponent `k` is zero at regular points and is the order of `a`
-as a critical point otherwise. -/
+finite-dimensional real normed space {lean}`V`, factors near every point {lean}`a` as
+$`du_z = F z \circ (z - a)^k`, with $`F` a smooth family of injective real-linear maps
+$`\mathbb{C} \to V`, each complex linear for $`J(u(z))`. The exponent $`k` is zero at regular points
+and is the order of {lean}`a` as a critical point otherwise. -/
 theorem exists_fderiv_eq_comp_lsmul_sub_pow_of_nonconstant_cauchyRiemann
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     {Ω : Opens ℂ} {W : Set V} {u : ℂ → V} {J : V → V →L[ℝ] V}

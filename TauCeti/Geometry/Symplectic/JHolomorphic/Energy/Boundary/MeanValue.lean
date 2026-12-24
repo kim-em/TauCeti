@@ -12,57 +12,66 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.FDeriv.Submodule
 import TauCeti.Analysis.Calculus.TangentCone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The boundary mean-value inequality for `J`-holomorphic half-discs
+# The boundary mean-value inequality for $`J`-holomorphic half-discs
 
-Let `V` be a real inner product space, `J : V → (V →L[ℝ] V)` an almost complex structure on `V`
-written as a matrix-valued function, and `L ⊆ V` a closed linear subspace. Consider a solution
-`u` of the Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu` on `{0 ≤ im z} ∩ ball x₀ r`, for `x₀` in
-the closed upper half-plane, regular up to the real axis, with the boundary condition `u(s) ∈ L`
-on the axis. Derivatives are taken within the closed upper half-plane, so `∂ₛu = du(1)` and
-`∂ₜu = du(i)` make sense on the axis.
+Let $`V` be a real inner product space, $`J` (a map from $`V` to the continuous $`\mathbb{R}`-linear
+maps from $`V` to $`V`) an almost complex structure on $`V` written as a matrix-valued function, and
+$`L \subseteq V` a closed linear subspace. Consider a solution $`u` of the Cauchy--Riemann equation
+$`\partial_t u = J(u)\, \partial_s u` on
+$`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(x_0, r)`, for $`x_0` in the closed upper
+half-plane, regular up to the real axis, with the boundary condition $`u(s) \in L` on the axis.
+Derivatives are taken within the closed upper half-plane, so $`\partial_s u = du(1)` and
+$`\partial_t u = du(i)` make sense on the axis.
 
-Suppose that along `L` the structure `J` maps `L` into its orthogonal complement:
-`⟪a, J(p) b⟫ = 0` for `p, a, b ∈ L`. In the boundary analysis of holomorphic curves with
-totally real boundary conditions this is arranged by a choice of metric for which `J T L` is
-orthogonal to `T L` and `L` is totally geodesic; here `L` is linear and the metric is the inner
-product of `V`. Then the energy density `w = ‖∂ₛu‖²` satisfies the Neumann condition
+Suppose that along $`L` the structure $`J` maps $`L` into its orthogonal complement:
+$`\langle a, J(p)\, b \rangle = 0` for $`p, a, b \in L`. In the boundary analysis of holomorphic
+curves with totally real boundary conditions this is arranged by a choice of metric for which
+$`J \, T L` is orthogonal to $`T L` and $`L` is totally geodesic; here $`L` is linear and the metric
+is the inner product of $`V`. Then the energy density $`w = \|\partial_s u\|^2` satisfies the
+Neumann condition
 
-`∂ₜ w = 0` on the real axis.
+$`\partial_t w = 0` on the real axis.
 
-Indeed `∂ₜ w = 2 ⟪∂ₛu, ∂ₛ∂ₜu⟫` by symmetry of the second derivative, and differentiating the
-Cauchy--Riemann equation along the axis gives `∂ₛ∂ₜu = dJ(u)[∂ₛu] ∂ₛu + J(u) ∂ₛ∂ₛu`. On the
-axis `u`, `∂ₛu` and `∂ₛ∂ₛu` lie in `L`. So the second term is orthogonal to `∂ₛu`, and so is the
-first, because the derivative of `J` along `L` inherits the orthogonality from `J`.
+Indeed $`\partial_t w = 2 \langle \partial_s u, \partial_s \partial_t u \rangle` by symmetry of the
+second derivative, and differentiating the Cauchy--Riemann equation along the axis gives
+$`\partial_s \partial_t u = dJ(u)[\partial_s u]\, \partial_s u + J(u)\, \partial_s \partial_s u`. On
+the axis $`u`, $`\partial_s u` and $`\partial_s \partial_s u` lie in $`L`. So the second term is
+orthogonal to $`\partial_s u`, and so is the first, because the derivative of $`J` along $`L`
+inherits the orthogonality from $`J`.
 
-Together with the interior differential inequality `Δ w ≥ -A w²`
-(`TauCeti.neg_mul_norm_fderiv_one_pow_four_le_laplacian`), the boundary mean-value inequality
-`TauCeti.pi_mul_sq_mul_le_sixteen_mul_setIntegral_inter_ball_of_neg_mul_sq_le_laplacian` then
-bounds `∂ₛu` at `x₀` by its energy on `{0 ≤ im z} ∩ ball x₀ r`, when that energy is small:
+Together with the interior differential inequality $`\Delta w \ge -A w^2`
+({name}`TauCeti.neg_mul_norm_fderiv_one_pow_four_le_laplacian`), the boundary mean-value inequality
+{name}`TauCeti.pi_mul_sq_mul_le_sixteen_mul_setIntegral_inter_ball_of_neg_mul_sq_le_laplacian` then
+bounds $`\partial_s u` at $`x_0` by its energy on
+$`\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(x_0, r)`, when that energy is small:
 
-`π r² ‖∂ₛu(x₀)‖² ≤ 16 ∫_{{0 ≤ im z} ∩ ball x₀ r} ‖∂ₛu‖²`.
+$`\pi r^2 \|\partial_s u(x_0)\|^2 \le 16 \int_{\{0 \le \operatorname{im} z\} \cap \operatorname{ball}(x_0, r)} \|\partial_s u\|^2`.
 
 This is the boundary counterpart of the interior estimate
-`TauCeti.pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`, with constants that do
-not depend on the position of `x₀` relative to the axis. As there, one smallness threshold works
-for all curves with image in a fixed compact set.
+{name}`TauCeti.pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`, with constants that
+do not depend on the position of $`x_0` relative to the axis. As there, one smallness threshold
+works for all curves with image in a fixed compact set.
 
 ## Main results
 
-* `TauCeti.fderivWithin_norm_fderivWithin_one_sq_apply_I_eq_zero`: the Neumann condition
-  `∂ₜ ‖∂ₛu‖² = 0` on the real axis.
-* `TauCeti.pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball`: the
-  boundary mean-value inequality for `J`-holomorphic half-discs, with explicit constants, at any
-  point `z` of the closed half-disc with `ball z ρ` inside the disc, which controls `∂ₛu` near the
-  edge and not only at its centre.
-* `exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball`:
+* {forward}`TauCeti.fderivWithin_norm_fderivWithin_one_sq_apply_I_eq_zero`: the Neumann condition
+  $`\partial_t \|\partial_s u\|^2 = 0` on the real axis.
+* {forward}`TauCeti.pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball`:
+  the boundary mean-value inequality for $`J`-holomorphic half-discs, with explicit constants, at
+  any point $`z` of the closed half-disc with $`\operatorname{ball}(z, \rho)` inside the disc, which
+  controls $`\partial_s u` near the edge and not only at its centre.
+* {forward (full := TauCeti.exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball)}`exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball`:
   the same with a smallness threshold that is uniform over curves with image in a compact set.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.3 (the mean-value inequality, and its boundary
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.3 (the mean-value inequality, and its boundary
   version for curves with totally real boundary conditions, proved by reflecting the energy
   density, which satisfies the Neumann condition for a metric adapted to the boundary).
 -/
@@ -76,9 +85,11 @@ open InnerProductSpace Laplacian Filter Topology Complex Metric MeasureTheory Re
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {u : ℂ → V} {J : V → V →L[ℝ] V} {L : Submodule ℝ V}
 
-/-- Differentiating the Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu` along the real axis gives
-`∂ₛ∂ₜu = dJ(u)[∂ₛu] ∂ₛu + J(u) ∂ₛ∂ₛu`. Here `D₁` and `D₂` are the first derivative of `u` within a
-set `S` containing a real segment through `x`, and its derivative at `x`. -/
+/-- Differentiating the Cauchy--Riemann equation $`\partial_t u = J(u)\, \partial_s u` along the
+real axis gives
+$`\partial_s \partial_t u = dJ(u)[\partial_s u]\, \partial_s u + J(u)\, \partial_s \partial_s u`.
+Here {lean}`D₁` and {lean}`D₂` are the first derivative of {lean}`u` within a set {lean}`S`
+containing a real segment through {lean}`x`, and its derivative at {lean}`x`. -/
 private theorem apply_one_I_eq_of_hasFDerivWithinAt {S : Set ℂ} {D₁ : ℂ → ℂ →L[ℝ] V}
     {D₂ : ℂ →L[ℝ] ℂ →L[ℝ] V} {x : ℂ} (hline : ∀ᶠ t : ℝ in 𝓝 0, x + t • (1 : ℂ) ∈ S)
     (hu : HasFDerivWithinAt u (D₁ x) S x) (hD₁ : HasFDerivWithinAt D₁ D₂ S x)
@@ -97,12 +108,14 @@ private theorem apply_one_I_eq_of_hasFDerivWithinAt {S : Set ℂ} {D₁ : ℂ �
     (f₁ := fun t : ℝ ↦ D₁ (x + t • (1 : ℂ)) I) (hline.mono fun t ht ↦ hCR _ ht)
   simpa using hlhs.unique hrhs
 
-/-- **The Neumann condition for the energy density.** Let `U` be open and let `u` be `C²` on
-`{0 ≤ im z} ∩ U`, up to the real axis, solve the Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu` there,
-and map the points of `U` on the axis into a closed subspace `L`. At a point `x` of `U` on the
-axis, if `J` is differentiable at `u x` and `J(q)` maps `L` into `Lᗮ` for `q ∈ L` near `u x`, then
-the energy density `‖∂ₛu‖²` has vanishing normal derivative: `∂ₜ ‖∂ₛu‖² = 0` at `x`. Derivatives
-are taken within the closed upper half-plane. -/
+/-- *The Neumann condition for the energy density.* Let {lean}`U` be open and let {lean}`u` be
+$`C^2` on $`\{0 \le \operatorname{im} z\} \cap U`, up to the real axis, solve the Cauchy--Riemann
+equation $`\partial_t u = J(u)\, \partial_s u` there, and map the points of {lean}`U` on the axis
+into a closed subspace {lean}`L`. At a point {lean}`x` of {lean}`U` on the axis, if {lean}`J` is
+differentiable at {lean}`u x` and $`J(q)` maps {lean}`L` into {lean}`Lᗮ` for $`q \in L` near
+{lean}`u x`, then the energy density $`\|\partial_s u\|^2` has vanishing normal derivative:
+$`\partial_t \|\partial_s u\|^2 = 0` at {lean}`x`. Derivatives are taken within the closed upper
+half-plane. -/
 theorem fderivWithin_norm_fderivWithin_one_sq_apply_I_eq_zero {U : Set ℂ} (hU : IsOpen U)
     (hL : IsClosed (L : Set V)) (hu : ContDiffOn ℝ 2 u ({z | 0 ≤ z.im} ∩ U))
     (hCR : ∀ y ∈ {z : ℂ | 0 ≤ z.im} ∩ U,
@@ -157,20 +170,25 @@ theorem fderivWithin_norm_fderivWithin_one_sq_apply_I_eq_zero {U : Set ℂ} (hU 
       (hJL.mono fun q hq ↦ hq _ hξ _ hξ) hξ
   simp [hsymm, hmix, inner_add_right, hJLx _ hξ _ hacc, hdJ]
 
-/-- **The boundary mean-value inequality for `J`-holomorphic half-discs.** Let `x₀` lie in the
-closed upper half-plane, and let `u : ℂ → V` be `C³` on `{0 ≤ im y} ∩ ball x₀ r`, up to the real
-axis, with `∂ₛu` continuous on `{0 ≤ im y} ∩ closedBall x₀ r`, solving the Cauchy--Riemann
-equation `∂ₜu = J(u) ∂ₛu` and mapping the points of the axis into a closed subspace `L`.
-Derivatives are taken within the closed upper half-plane. Suppose that `J` is `C²` along `u`,
-squares to `-1`, and `a`, `b`, `c` bound the norms of `J`, of its derivative and of its second
-derivative along `u`, and that at the boundary values `J(p)` maps `L` into `Lᗮ` for `p ∈ L`
-nearby. If the energy over `{0 ≤ im y} ∩ ball x₀ r` is small,
-`16 (4ac + 2b² + 8a²b²) ∫ ‖∂ₛu‖² < π`, then every point `z` of the closed upper half-plane and
-every disc `ball z ρ` inside `ball x₀ r` satisfy
+/-- *The boundary mean-value inequality for {lean}`J`-holomorphic half-discs.* Let {lean}`x₀` lie in
+the closed upper half-plane, and let $`u : \mathbb{C} \to V` be $`C^3` on
+$`\{0 \le \operatorname{im} y\} \cap \operatorname{ball}(x_0, r)`, up to the real axis, with
+$`\partial_s u` continuous on
+$`\{0 \le \operatorname{im} y\} \cap \operatorname{closedBall}(x_0, r)`, solving the Cauchy--Riemann
+equation $`\partial_t u = J(u)\, \partial_s u` and mapping the points of the axis into a closed
+subspace {lean}`L`. Derivatives are taken within the closed upper half-plane. Suppose that {lean}`J`
+is $`C^2` along {lean}`u`, squares to $`-1`, and {lean}`a`, {lean}`b`, {lean}`c` bound the norms of
+{lean}`J`, of its derivative and of its second derivative along {lean}`u`, and that at the boundary
+values $`J(p)` maps {lean}`L` into {lean}`Lᗮ` for $`p \in L` nearby. If the energy over
+$`\{0 \le \operatorname{im} y\} \cap \operatorname{ball}(x_0, r)` is small,
+$`16 (4ac + 2b^2 + 8a^2b^2) \int \|\partial_s u\|^2 < \pi`, then every point {lean}`z` of the closed
+upper half-plane and every disc {lean}`ball z ρ` inside {lean}`ball x₀ r` satisfy
 
-`π ρ² ‖∂ₛu(z)‖² ≤ 16 ∫_{{0 ≤ im y} ∩ ball x₀ r} ‖∂ₛu‖²`.
+$`\pi \rho^2 \|\partial_s u(z)\|^2 \le 16 \int_{\{0 \le \operatorname{im} y\} \cap \operatorname{ball}(x_0, r)} \|\partial_s u\|^2`.
 
-In particular `π r² ‖∂ₛu(x₀)‖² ≤ 16 ∫_{{0 ≤ im y} ∩ ball x₀ r} ‖∂ₛu‖²` at the centre. -/
+In particular
+$`\pi r^2 \|\partial_s u(x_0)\|^2 \le 16 \int_{\{0 \le \operatorname{im} y\} \cap \operatorname{ball}(x_0, r)} \|\partial_s u\|^2`
+at the centre. -/
 theorem pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball
     {x₀ z : ℂ} {r ρ a b c : ℝ} (hx₀ : 0 ≤ x₀.im) (hz : 0 ≤ z.im) (hρ : 0 ≤ ρ)
     (hzρ : ball z ρ ⊆ ball x₀ r) (hL : IsClosed (L : Set V))
@@ -227,16 +245,21 @@ theorem pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_
         simpa only [hHfd y hy.1] using hCR y ⟨(le_of_lt hy.1 : 0 ≤ y.im), hy.2⟩)
       (hJsq z hzS) (ha z hzS) (hb z hzS) (hc z hzS)
 
-/-- **The boundary mean-value inequality for `J`-holomorphic half-discs in a compact set.** Let
-`J` be `C²` on an open set `W` containing a compact set `K`, with `J(x)² = -1` on `K`, and let
-`L` be a closed subspace such that `J(p)` maps `L` into `Lᗮ` for every `p ∈ L ∩ W`. There is an
-energy threshold `δ > 0` such that every solution `u` of `∂ₜu = J(u) ∂ₛu` on
-`{0 ≤ im y} ∩ ball x₀ r`, for `x₀` in the closed upper half-plane, that is `C³` up to the real
-axis, has `∂ₛu` continuous on `{0 ≤ im y} ∩ closedBall x₀ r`, maps the points of the axis into
-`L` and `{0 ≤ im y} ∩ ball x₀ r` into `K`, and has energy `∫ ‖∂ₛu‖² < δ` over it, satisfies
-`π ρ² ‖∂ₛu(z)‖² ≤ 16 ∫_{{0 ≤ im y} ∩ ball x₀ r} ‖∂ₛu‖²` at every point `z` of the closed upper
-half-plane with `ball z ρ ⊆ ball x₀ r`, in particular at the centre `z = x₀` with `ρ = r`.
-Derivatives are taken within the closed upper half-plane. -/
+/-- *The boundary mean-value inequality for {lean}`J`-holomorphic half-discs in a compact set.* Let
+{lean}`J` be $`C^2` on an open set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1`
+on {lean}`K`, and let {lean}`L` be a closed subspace such that $`J(p)` maps {lean}`L` into
+{lean}`Lᗮ` for every $`p \in L \cap W`. There is an energy threshold $`\delta > 0` such that every
+solution $`u` of $`\partial_t u = J(u)\, \partial_s u` on
+$`\{0 \le \operatorname{im} y\} \cap \operatorname{ball}(x_0, r)`, for $`x_0` in the closed upper
+half-plane, that is $`C^3` up to the real axis, has $`\partial_s u` continuous on
+$`\{0 \le \operatorname{im} y\} \cap \operatorname{closedBall}(x_0, r)`, maps the points of the axis
+into {lean}`L` and $`\{0 \le \operatorname{im} y\} \cap \operatorname{ball}(x_0, r)` into {lean}`K`,
+and has energy $`\int \|\partial_s u\|^2 < \delta` over it, satisfies
+$`\pi \rho^2 \|\partial_s u(z)\|^2 \le 16 \int_{\{0 \le \operatorname{im} y\} \cap \operatorname{ball}(x_0, r)} \|\partial_s u\|^2`
+at every point $`z` of the closed upper half-plane with
+$`\operatorname{ball}(z, \rho) \subseteq \operatorname{ball}(x_0, r)`, in particular at the centre
+$`z = x_0` with $`\rho = r`. Derivatives are taken within the closed upper half-plane.
+-/
 theorem
     exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball
     {W K : Set V} (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)

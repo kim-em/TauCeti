@@ -13,61 +13,68 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Symplectic.Manifold.FixedPoint
 import TauCeti.Geometry.Symplectic.Manifold.Suspension.AlmostComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegeneracy of the orbit tori of a surface map up to a period cutoff
 
-Let `φ : M ≃ₘ⟮I, I⟯ M` be a diffeomorphism of a surface preserving a two-form `σ`, and let
-`K_((s, t), y)` be a *vertical family* of almost complex structures on the tangent spaces of `M`
+Let $`\varphi : M \to M` be a diffeomorphism of a surface preserving a two-form $`\sigma`, and let
+$`K_{(s, t), y}` be a _vertical family_ of almost complex structures on the tangent spaces of $`M`
 satisfying the seam identity
 
-`dφ⁻¹ ∘ K_((s, t), y) = K_((s, t + 1), φ⁻¹ y) ∘ dφ⁻¹`,
+$`d\varphi^{-1} \circ K_{(s, t), y} = K_{(s, t + 1), \varphi^{-1}(y)} \circ d\varphi^{-1}`,
 
 the data from which a block almost complex structure on the symplectic suspension
-`(ℝ / ℤ)_s × Y_φ` descends (`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`).
-A periodic point `x` of period `d` gives the orbit torus `S¹ × γ_x`. Along it, for a family not
-depending on `s` (such as `TauCeti.SmoothMappingTorus.seamFamily`), the normal operator in vertical
-directions is `D v = ∂s v + K(t) ∂t v` with `K(t) = K_((s₀, t), x)`
-(`TauCeti.orbitTorusVerticalOperator`, `TauCeti.hasDerivAt_cauchyRiemannOperator_vertical`), and
-the normal sections twisted by a real sign character are the maps `v : ℝ × ℝ → T_x M` with
-`v (s + k, t) = ε₁ v (s, t)` and `P ^ n v (s + a, t + n d) = ε₂ v (s, t)`, on the finite cover with
-deck group spanned by `(k, 0)` and `(a, n d)`. Here `P = dφ^d_x` is the linearized return map.
-The loop `t ↦ K_((s₀, t), x)` of endomorphisms of `T_x M`, which is the model space `E` by
-definition, is `TauCeti.verticalFamilyAt K s₀ x`.
+$`(\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` descends
+({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`). A periodic point $`x` of
+period $`d` gives the orbit torus $`S^1 \times \gamma_x`. Along it, for a family not depending on
+$`s` (such as
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.Seam.Family")}`TauCeti.SmoothMappingTorus.seamFamily`),
+the normal operator in vertical directions is $`D v = \partial s v + K(t) \partial t v` with
+$`K(t) = K_{(s_0, t), x}` ({name}`TauCeti.orbitTorusVerticalOperator`,
+{name}`TauCeti.hasDerivAt_cauchyRiemannOperator_vertical`), and the normal sections twisted by a
+real sign character are the maps $`v : \mathbb{R} \times \mathbb{R} \to T_x M` with
+$`v (s + k, t) = \varepsilon_1 v (s, t)` and $`P^n v(s + a, t + n d) = \varepsilon_2 v(s, t)`, on
+the finite cover with deck group spanned by $`(k, 0)` and $`(a, n d)`. Here $`P = d\varphi^d_x` is
+the linearized return map. The loop $`t \mapsto K_{(s_0, t), x}` of endomorphisms of $`T_x M`, which
+is the model space $`E` by definition, is {name}`TauCeti.verticalFamilyAt` K s₀ x.
 
 This file supplies the hypotheses of the kernel criteria of
-`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization` from these geometric data:
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization` from these geometric
+data:
 
-* at a periodic point of period `d` the seam identity becomes the seam identity of the return map,
-  `P ∘ K(t + d) = K(t) ∘ P`
-  (`TauCeti.SmoothMappingTorus.apply_apply_add_eq_apply_apply_of_hasMFDerivAt_iterate`);
-* the return map preserves `σ`, because every iterate of `φ` does
-  (`TauCeti.SmoothTwoForm.isIsometry_fixedPointDerivative`).
+* at a periodic point of period $`d` the seam identity becomes the seam identity of the return map,
+  $`P \circ K(t + d) = K(t) \circ P`
+  ({name}`TauCeti.SmoothMappingTorus.apply_apply_add_eq_apply_apply_of_hasMFDerivAt_iterate`);
+* the return map preserves $`\sigma`, because every iterate of $`\varphi` does
+  ({name}`TauCeti.SmoothTwoForm.isIsometry_fixedPointDerivative`).
 
 When the vertical family is smooth, as for
-`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`, the loop
-`TauCeti.verticalFamilyAt K s₀ x` is smooth by `TauCeti.contDiff_verticalFamilyAt`, which
-discharges the `C²` hypothesis below.
+{name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`, the loop
+{name}`TauCeti.verticalFamilyAt` K s₀ x is smooth by {forward}`TauCeti.contDiff_verticalFamilyAt`,
+which discharges the $`C^2` hypothesis below.
 
-The main theorem combines these with the dynamics of the return map. If `φ` is nondegenerate up to
-period `2 N` (no return map of a periodic orbit of period at most `2 N` has the eigenvalue `1`),
-then `det (1 - P ^ (2 n)) ≠ 0` for every periodic point of period `d` and every `n` with
-`d n ≤ N`, since the return map of the `2 n`-fold cover is `P ^ (2 n)`
-(`TauCeti.IsNondegenerateUpToPeriod.det_smul_one_sub_pow_ne_zero`). Hence all four twisted
-vertical operators on every cover of the orbit torus whose period along the orbit is at most `N`
-have no nonzero `C²` kernel element
-(`TauCeti.forall_eq_zero_of_orbitTorusVerticalOperator_eq_zero_of_isNondegenerateUpToPeriod`).
-The eigenvalue `-1` of `P ^ n`, which governs the sign character twisted along the orbit, is
-excluded by nondegeneracy of the `2 n`-fold cover; so nondegeneracy up to period `N` alone does not
-control the twisted operators on the covers of period `N`.
+The main theorem combines these with the dynamics of the return map. If $`\varphi` is nondegenerate
+up to period $`2 N` (no return map of a periodic orbit of period at most $`2 N` has the eigenvalue
+$`1`), then $`\det (1 - P^{2 n}) \ne 0` for every periodic point of period $`d` and every $`n` with
+$`d n \le N`, since the return map of the $`2 n`-fold cover is $`P^{2 n}`
+({name}`TauCeti.IsNondegenerateUpToPeriod.det_smul_one_sub_pow_ne_zero`). Hence all four twisted
+vertical operators on every cover of the orbit torus whose period along the orbit is at most $`N`
+have no nonzero $`C^2` kernel element
+({forward}`TauCeti.forall_eq_zero_of_orbitTorusVerticalOperator_eq_zero_of_isNondegenerateUpToPeriod`).
+The eigenvalue $`-1` of $`P^n`, which governs the sign character twisted along the orbit, is
+excluded by nondegeneracy of the $`2 n`-fold cover; so nondegeneracy up to period $`N` alone does
+not control the twisted operators on the covers of period $`N`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127--158.
-* M. Hutchings and M. Sullivan, *The periodic Floer homology of a Dehn twist*,
+* M. Hutchings and M. Sullivan, _The periodic Floer homology of a Dehn twist_,
   Algebraic & Geometric Topology 5 (2005), 301--354.
 -/
 
@@ -81,23 +88,25 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [FiniteDimensional ℝ E]
 
-/-- The vertical family `K` read at the circle coordinate `s` and the point `x`: the loop
-`t ↦ K_((s, t), x)` of endomorphisms of `T_x M`, which is the model space `E` by definition. -/
+/-- The vertical family {lean}`K` read at the circle coordinate {lean}`s` and the point {lean}`x`:
+the loop $`t \mapsto K_{(s, t), x}` of endomorphisms of $`T_x M`, which is the model space {lean}`E`
+by definition. -/
 noncomputable def verticalFamilyAt
     (K : ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace I p.2)) (s : ℝ) (x : M) (t : ℝ) :
     E →L[ℝ] E :=
   show E →L[ℝ] E from (K ((s, t), x)).toLinearMap.toContinuousLinearMap
 
-/-- The loop `TauCeti.verticalFamilyAt K s x` at time `t` acts as `K_((s, t), x)`. -/
+/-- The loop {lean}`TauCeti.verticalFamilyAt K s x` at time {lean}`t` acts as $`K_{(s, t), x}`. -/
 @[simp]
 theorem verticalFamilyAt_apply
     (K : ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace I p.2)) (s : ℝ) (x : M) (t : ℝ)
     (v : E) : verticalFamilyAt K s x t v = K ((s, t), x) v :=
   (rfl)
 
-/-- **The vertical family at a point is as smooth as the family.** If the vertical family `K` is a
-`C^n` section of the endomorphism bundle of `T M` along `(ℝ × ℝ) × M → M`, then the loop
-`TauCeti.verticalFamilyAt K s x` is `C^n`. -/
+/-- *The vertical family at a point is as smooth as the family.* If the vertical family {lean}`K` is
+a $`C^n` section of the endomorphism bundle of $`T M` along
+$`(\mathbb{R} \times \mathbb{R}) \times M \to M`, then the loop
+{lean}`TauCeti.verticalFamilyAt K s x` is $`C^n`. -/
 theorem contDiff_verticalFamilyAt [IsManifold I 1 M] {n : WithTop ℕ∞}
     {K : ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace I p.2)}
     (hK : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) n
@@ -111,14 +120,15 @@ theorem contDiff_verticalFamilyAt [IsManifold I 1 M] {n : WithTop ℕ∞}
 variable [IsManifold I ∞ M] {φ : M ≃ₘ⟮I, I⟯ M}
   {K : ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace I p.2)}
 
-/-- **The orbit tori of a surface map are nondegenerate through half the period cutoff.** Let
-`φ` be a diffeomorphism of a surface preserving a two-form `σ`, and let `K` be a vertical family
-satisfying the seam identity. Let `x` be a periodic point of period `d > 0`, with return map
-`P = dφ^d_x`, and suppose that along the orbit, at the circle coordinate `s₀`, the structures
-`K(t) = K_((s₀, t), x)` depend `C²` on `t` and that `σ_x` tames `K(0)`. If `φ`
-is nondegenerate up to period `2 N`, then for `n > 0` with `d n ≤ N`, `k > 0` and `a ∈ ℤ`, the
-vertical operator `∂s + K(t) ∂t`, twisted by any signs `ε₁` along `(k, 0)` and `ε₂` along
-`(a, n d)` through `P`, has no nonzero `C²` kernel element. -/
+/-- *The orbit tori of a surface map are nondegenerate through half the period cutoff.* Let
+{lean}`φ` be a diffeomorphism of a surface preserving a two-form {lean}`σ`, and let {lean}`K` be a
+vertical family satisfying the seam identity. Let {lean}`x` be a periodic point of period $`d > 0`,
+with return map $`P = d\varphi^d_x`, and suppose that along the orbit, at the circle coordinate
+{lean}`s₀`, the structures $`K(t) = K_{(s_0, t), x}` depend $`C^2` on $`t` and that $`\sigma_x`
+tames $`K(0)`. If {lean}`φ` is nondegenerate up to period $`2 N`, then for $`n > 0` with
+$`d n \le N`, $`k > 0` and $`a \in \mathbb{Z}`, the vertical operator
+$`\partial s + K(t) \partial t`, twisted by any signs {lean}`ε₁` along $`(k, 0)` and {lean}`ε₂`
+along $`(a, n d)` through {lean}`P`, has no nonzero $`C^2` kernel element. -/
 theorem forall_eq_zero_of_orbitTorusVerticalOperator_eq_zero_of_isNondegenerateUpToPeriod
     (hE : Module.finrank ℝ E = 2) {σ : SmoothTwoForm I M}
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ)

@@ -8,50 +8,75 @@ module
 public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 public import TauCeti.Geometry.Symplectic.Prod.Basic
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products, transports, and graphs of Lagrangian subspaces
 
 This file collects the linear symplectic constructions that produce isotropic, coisotropic, and
 Lagrangian subspaces out of existing ones. All three groups are pointwise linear algebra over the
-symplectic-form API in `TauCeti.Geometry.Symplectic.Lagrangian.Basic`.
+symplectic-form API in {module}`TauCeti.Geometry.Symplectic.Lagrangian.Basic`.
 
-* **Products.** The direct-sum symplectic form `ω₁.prod ω₂` on `V × W` has the product
-  orthogonal-complement formula `(L₁ × L₂)^(ω₁ ⊕ ω₂) = L₁^ω₁ × L₂^ω₂`, so isotropy, coisotropy,
-  and Lagrangian-ness of a product subspace are factorwise.
-* **Transports.** A linear equivalence `e : V ≃ₗ[ℝ] W` transports a symplectic form by pulling
-  arguments back along `e.symm`, sending a subspace to its image `L.map e.toLinearMap`. Symplectic
-  complements commute with transport, so all three boundary predicates are invariant under linear
-  coordinate changes.
-* **Graphs.** In the twisted product `(V × W, ω₁ ⊖ ω₂)` the graph `{(v, e v)}` of a real-linear
-  isomorphism `e : V ≃ W` is Lagrangian exactly when `e` is a symplectomorphism; the special case
-  `e = id` makes the diagonal of `(V × V, ω ⊖ ω)` Lagrangian. This is the linear model of the
-  Lagrangian-correspondence principle needed by Lagrangian Floer homology: the boundary
-  conditions of Floer strips between two Lagrangians are packaged as a single Lagrangian in the
-  twisted product, and the diagonal is the model boundary condition for the identity continuation.
-  In the direct-sum product `(V × W, ω₁ ⊕ ω₂)` the graph of a linear map `f` is instead a
-  symplectic subspace exactly when `(v, w) ↦ ω₁(v, w) + ω₂(f v, f w)` is nondegenerate.
+* *Products.* The direct-sum symplectic form {name}`TauCeti.SymplecticForm.prod` of ω₁ and ω₂
+  ($`\omega_1 \oplus \omega_2`) on $`V \times W` has the product orthogonal-complement formula
+  $`(L_1 \times L_2)^{\omega_1 \oplus \omega_2} = L_1^{\omega_1} \times L_2^{\omega_2}`, so
+  isotropy, coisotropy, and Lagrangian-ness of a product subspace are factorwise.
+* *Transports.* A linear equivalence $`e \colon V \simeq_{\mathbb{R}} W` transports a symplectic
+  form by pulling arguments back along {name}`LinearEquiv.symm` of $`e`, sending a subspace to its
+  image $`e(L)`. Symplectic complements commute with transport, so all three boundary predicates are
+  invariant under linear coordinate changes.
+* *Graphs.* In the twisted product $`(V \times W, \omega_1 \ominus \omega_2)` the graph
+  $`\{(v, e(v))\}` of a real-linear isomorphism $`e : V \simeq W` is Lagrangian exactly when $`e` is
+  a symplectomorphism; the special case $`e = \operatorname{id}` makes the diagonal of
+  $`(V \times V, \omega \ominus \omega)` Lagrangian. This is the linear model of the
+  Lagrangian-correspondence principle needed by Lagrangian Floer homology: the boundary conditions
+  of Floer strips between two Lagrangians are packaged as a single Lagrangian in the twisted
+  product, and the diagonal is the model boundary condition for the identity continuation. In the
+  direct-sum product $`(V \times W, \omega_1 \oplus \omega_2)` the graph of a linear map $`f` is
+  instead a symplectic subspace exactly when $`(v, w) \mapsto \omega_1(v, w) + \omega_2(f v, f w)`
+  is nondegenerate.
 
 ## Main declarations
 
-* `TauCeti.SymplecticForm.orthogonal_prod`, `isIsotropic_prod_iff`, `isCoisotropic_prod_iff`,
-  `isLagrangian_prod_iff`, `isSymplectic_prod_iff`, and the one-way `IsIsotropic.prod`,
-  `IsCoisotropic.prod`, `IsLagrangian.prod`, `IsSymplectic.prod`: the product API.
-* `TauCeti.SymplecticForm.orthogonal_map_transport`, `IsSymplectomorphism.map_orthogonal`,
-  `isIsotropic_map_transport_iff`,
-  `isCoisotropic_map_transport_iff`, `isLagrangian_map_transport_iff`,
-  `isSymplectic_map_transport_iff`, and the one-way `IsIsotropic.map_transport`,
-  `IsCoisotropic.map_transport`, `IsLagrangian.map_transport`, `IsSymplectic.map_transport`: the
-  transport API, with `IsSymplectomorphism.isIsotropic_map_iff` and
-  `IsSymplectomorphism.isLagrangian_map_iff` for a given linear symplectomorphism.
-* `TauCeti.SymplecticForm.isIsotropic_graph_iff`, `isIsotropic_linearEquiv_graph_iff`,
-  `IsSymplectomorphism.isLagrangian_graph`, `isLagrangian_graph_iff`, `isLagrangian_diagonal`,
-  and `isSymplectic_graph_iff`: the graph API.
+* {forward}`TauCeti.SymplecticForm.orthogonal_prod`,
+  {forward (full := TauCeti.SymplecticForm.isIsotropic_prod_iff)}`isIsotropic_prod_iff`,
+  {forward (full := TauCeti.SymplecticForm.isCoisotropic_prod_iff)}`isCoisotropic_prod_iff`,
+  {forward (full := TauCeti.SymplecticForm.isLagrangian_prod_iff)}`isLagrangian_prod_iff`,
+  {forward (full := TauCeti.SymplecticForm.isSymplectic_prod_iff)}`isSymplectic_prod_iff`, and the
+  one-way {forward (full := TauCeti.SymplecticForm.IsIsotropic.prod)}`IsIsotropic.prod`,
+  {forward (full := TauCeti.SymplecticForm.IsCoisotropic.prod)}`IsCoisotropic.prod`,
+  {forward (full := TauCeti.SymplecticForm.IsLagrangian.prod)}`IsLagrangian.prod`,
+  {forward (full := TauCeti.SymplecticForm.IsSymplectic.prod)}`IsSymplectic.prod`: the product API.
+* {forward}`TauCeti.SymplecticForm.orthogonal_map_transport`,
+  {forward (full := TauCeti.SymplecticForm.IsSymplectomorphism.map_orthogonal)}`IsSymplectomorphism.map_orthogonal`,
+  {forward (full := TauCeti.SymplecticForm.isIsotropic_map_transport_iff)}`isIsotropic_map_transport_iff`,
+  {forward (full := TauCeti.SymplecticForm.isCoisotropic_map_transport_iff)}`isCoisotropic_map_transport_iff`,
+  {forward (full := TauCeti.SymplecticForm.isLagrangian_map_transport_iff)}`isLagrangian_map_transport_iff`,
+  {forward (full := TauCeti.SymplecticForm.isSymplectic_map_transport_iff)}`isSymplectic_map_transport_iff`,
+  and the one-way
+  {forward (full := TauCeti.SymplecticForm.IsIsotropic.map_transport)}`IsIsotropic.map_transport`,
+  {forward (full := TauCeti.SymplecticForm.IsCoisotropic.map_transport)}`IsCoisotropic.map_transport`,
+  {forward (full := TauCeti.SymplecticForm.IsLagrangian.map_transport)}`IsLagrangian.map_transport`,
+  {forward (full := TauCeti.SymplecticForm.IsSymplectic.map_transport)}`IsSymplectic.map_transport`:
+  the transport API, with
+  {forward (full := TauCeti.SymplecticForm.IsSymplectomorphism.isIsotropic_map_iff)}`IsSymplectomorphism.isIsotropic_map_iff`
+  and
+  {forward (full := TauCeti.SymplecticForm.IsSymplectomorphism.isLagrangian_map_iff)}`IsSymplectomorphism.isLagrangian_map_iff`
+  for a given linear symplectomorphism.
+* {forward}`TauCeti.SymplecticForm.isIsotropic_graph_iff`,
+  {forward (full := TauCeti.SymplecticForm.isIsotropic_linearEquiv_graph_iff)}`isIsotropic_linearEquiv_graph_iff`,
+  {forward (full := TauCeti.SymplecticForm.IsSymplectomorphism.isLagrangian_graph)}`IsSymplectomorphism.isLagrangian_graph`,
+  {forward (full := TauCeti.SymplecticForm.isLagrangian_graph_iff)}`isLagrangian_graph_iff`,
+  {forward (full := TauCeti.SymplecticForm.isLagrangian_diagonal)}`isLagrangian_diagonal`, and
+  {forward (full := TauCeti.SymplecticForm.isSymplectic_graph_iff)}`isSymplectic_graph_iff`: the
+  graph API.
 
-The conventions follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
-Sections 2.1 and 2.3. The twisted product form `ω₁ ⊖ ω₂` itself lives with the rest of the
-product-form API in `TauCeti.Geometry.Symplectic.Prod.Basic`, and the graph is Mathlib's submodule
-`LinearMap.graph`.
+The conventions follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_, Sections 2.1
+and 2.3. The twisted product form $`\omega_1 \ominus \omega_2` itself lives with the rest of the
+product-form API in {module}`TauCeti.Geometry.Symplectic.Prod.Basic`, and the graph is Mathlib's
+submodule {name}`LinearMap.graph`.
 -/
 
 public section
@@ -294,8 +319,8 @@ variable {V W : Type*}
 variable [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
 variable {ω₁ : SymplecticForm V} {ω₂ : SymplecticForm W}
 
-/-- The graph of `f` is isotropic for the twisted product form iff `f` preserves the symplectic
-forms pointwise: `ω₂(f v, f w) = ω₁(v, w)`. -/
+/-- The graph of {lean}`f` is isotropic for the twisted product form iff {lean}`f` preserves the
+symplectic forms pointwise: $`\omega_2(f v, f w) = \omega_1(v, w)`. -/
 @[simp]
 lemma isIsotropic_graph_iff {f : V →ₗ[ℝ] W} :
     (twistedProd ω₁ ω₂).IsIsotropic f.graph ↔ ∀ v w, ω₂ (f v) (f w) = ω₁ v w := by
@@ -312,11 +337,12 @@ lemma isIsotropic_graph_iff {f : V →ₗ[ℝ] W} :
     rw [twistedProd_apply, hp, hq]
     linarith [h p.1 q.1]
 
-/-- The graph of `e` is isotropic for the twisted product form iff `e` is a symplectomorphism.
+/-- The graph of {lean}`e` is isotropic for the twisted product form iff {lean}`e` is a
+symplectomorphism.
 
-This is a plain bridging lemma, not a `simp` lemma: the general `isIsotropic_graph_iff` already
-puts graph isotropy into its own normal form, so marking this `@[simp]` too would leave two
-competing normal forms for `e.toLinearMap.graph`. -/
+This is a plain bridging lemma, not a {tactic}`simp` lemma: the general
+{name}`isIsotropic_graph_iff` already puts graph isotropy into its own normal form, so marking this
+{attr}`@[simp]` too would leave two competing normal forms for {lean}`e.toLinearMap.graph`. -/
 lemma isIsotropic_linearEquiv_graph_iff {e : V ≃ₗ[ℝ] W} :
     (twistedProd ω₁ ω₂).IsIsotropic e.toLinearMap.graph ↔ IsSymplectomorphism ω₁ ω₂ e := by
   rw [isIsotropic_graph_iff]
@@ -326,8 +352,8 @@ lemma isIsotropic_linearEquiv_graph_iff {e : V ≃ₗ[ℝ] W} :
   · intro h v w
     exact h.apply v w
 
-/-- The graph of a symplectomorphism `e : V ≃ₗ[ℝ] W` is a Lagrangian subspace of the twisted
-product `(V × W, ω₁ ⊖ ω₂)`. No finite-dimensionality is required. -/
+/-- The graph of a symplectomorphism {lean}`e : V ≃ₗ[ℝ] W` is a Lagrangian subspace of the twisted
+product $`(V \times W, \omega_1 \ominus \omega_2)`. No finite-dimensionality is required. -/
 lemma IsSymplectomorphism.isLagrangian_graph {e : V ≃ₗ[ℝ] W} (h : IsSymplectomorphism ω₁ ω₂ e) :
     (twistedProd ω₁ ω₂).IsLagrangian e.toLinearMap.graph := by
   rw [isLagrangian_iff]
@@ -357,16 +383,17 @@ lemma IsSymplectomorphism.isLagrangian_graph {e : V ≃ₗ[ℝ] W} (h : IsSymple
   rw [LinearMap.mem_graph_iff]
   simp [hx1]
 
-/-- The graph of `e` is Lagrangian for the twisted product form iff `e` is a symplectomorphism. -/
+/-- The graph of {lean}`e` is Lagrangian for the twisted product form iff {lean}`e` is a
+symplectomorphism. -/
 @[simp]
 lemma isLagrangian_graph_iff {e : V ≃ₗ[ℝ] W} :
     (twistedProd ω₁ ω₂).IsLagrangian e.toLinearMap.graph ↔ IsSymplectomorphism ω₁ ω₂ e :=
   ⟨fun h => isIsotropic_linearEquiv_graph_iff.1 h.isIsotropic,
     IsSymplectomorphism.isLagrangian_graph⟩
 
-/-- The graph of `f` is a symplectic subspace for the direct-sum form exactly when the form
-`(v, w) ↦ ω₁(v, w) + ω₂(f v, f w)` on `V` is nondegenerate: a vector pairing to zero with every
-vector under it is zero. -/
+/-- The graph of {lean}`f` is a symplectic subspace for the direct-sum form exactly when the form
+$`(v, w) \mapsto \omega_1(v, w) + \omega_2(f v, f w)` on {lean}`V` is nondegenerate: a vector
+pairing to zero with every vector under it is zero. -/
 lemma isSymplectic_graph_iff {f : V →ₗ[ℝ] W} :
     (ω₁.prod ω₂).IsSymplectic f.graph ↔ ∀ v, (∀ w, ω₁ v w + ω₂ (f v) (f w) = 0) → v = 0 := by
   rw [isSymplectic_iff_disjoint, Submodule.disjoint_def]
@@ -383,9 +410,9 @@ lemma isSymplectic_graph_iff {f : V →ₗ[ℝ] W} :
       simpa only [prod_apply, hx] using hw
     exact Prod.ext hx₁ (by rw [hx, hx₁, map_zero, Prod.snd_zero])
 
-/-- The diagonal of `(V × V, ω ⊖ ω)`, realized as the graph of the identity equivalence, is
-Lagrangian. This is the boundary condition modeled by the identity continuation in Lagrangian
-Floer homology. -/
+/-- The diagonal of $`(V \times V, \omega \ominus \omega)`, realized as the graph of the identity
+equivalence, is Lagrangian. This is the boundary condition modeled by the identity continuation in
+Lagrangian Floer homology. -/
 lemma isLagrangian_diagonal (ω : SymplecticForm V) :
     (twistedProd ω ω).IsLagrangian (LinearEquiv.refl ℝ V).toLinearMap.graph :=
   (IsSymplectomorphism.refl ω).isLagrangian_graph

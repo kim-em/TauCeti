@@ -6,36 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negating both almost complex structures
 
 This file records the elementary sign-change invariance of the pointwise Cauchy--Riemann equation. A
-real-linear map satisfies `F ∘ J = J' ∘ F` exactly when it satisfies the same equation after both
-almost complex structures are negated:
+real-linear map satisfies $`F \circ J = J' \circ F` exactly when it satisfies the same equation
+after both almost complex structures are negated:
 
-`F ∘ (-J) = (-J') ∘ F`.
+$`F \circ (-J) = (-J') \circ F`.
 
 The same invariance is packaged for the pointwise, within-set, setwise, and global
-constant-structure `J`-holomorphic predicates. These lemmas are useful bookkeeping before the local
+constant-structure $`J`-holomorphic predicates. These lemmas are useful bookkeeping before the local
 theory of
-constant-structure `J`-holomorphic curves starts reflecting domains or changing orientation
+constant-structure $`J`-holomorphic curves starts reflecting domains or changing orientation
 conventions: the
 analytic content stays in the Frechet derivative, while the simultaneous sign change is only
 linear algebra.
 
 ## Main declarations
 
-* `TauCeti.IsConstStructureJHolomorphicAt.neg_neg`,
-  `TauCeti.IsConstStructureJHolomorphicWithinAt.neg_neg`,
-  `TauCeti.IsConstStructureJHolomorphicOn.neg_neg`, and
-  `TauCeti.IsConstStructureJHolomorphic.neg_neg`: the four map-level forms.
-* `TauCeti.isConstStructureJHolomorphicAt_neg_neg_iff` and its within-set, setwise, and global
-analogues:
-  rewrite-friendly equivalences.
+* {forward}`TauCeti.IsConstStructureJHolomorphicAt.neg_neg`,
+  {forward}`TauCeti.IsConstStructureJHolomorphicWithinAt.neg_neg`,
+  {forward}`TauCeti.IsConstStructureJHolomorphicOn.neg_neg`, and
+  {forward}`TauCeti.IsConstStructureJHolomorphic.neg_neg`: the four map-level forms.
+* {forward}`TauCeti.isConstStructureJHolomorphicAt_neg_neg_iff` and its within-set, setwise, and
+  global analogues: rewrite-friendly equivalences.
 
-The convention follows McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
-Section 2.1: constant-structure `J`-holomorphicity is the equation `df ∘ J = J' ∘ df`.
+The convention follows McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
+Section 2.1: constant-structure $`J`-holomorphicity is the equation $`df \circ J = J' \circ df`.
 -/
 
 public section
@@ -54,8 +56,8 @@ variable {f : V → W} {s : Set V} {x : V}
 
 namespace IsConstStructureJHolomorphicAt
 
-/-- Pointwise constant-structure `J`-holomorphicity is unchanged after negating both almost complex
-structures. -/
+/-- Pointwise constant-structure {lean}`J`-holomorphicity is unchanged after negating both almost
+complex structures. -/
 lemma neg_neg (hf : IsConstStructureJHolomorphicAt J J' f x) :
     IsConstStructureJHolomorphicAt (-J) (-J') f x :=
   isConstStructureJHolomorphicAt_of_hasFDerivAt hf.hasFDerivAt
@@ -63,8 +65,8 @@ lemma neg_neg (hf : IsConstStructureJHolomorphicAt J J' f x) :
 
 end IsConstStructureJHolomorphicAt
 
-/-- Negating both almost complex structures leaves pointwise constant-structure `J`-holomorphicity
-unchanged. -/
+/-- Negating both almost complex structures leaves pointwise constant-structure
+{lean}`J`-holomorphicity unchanged. -/
 @[simp]
 lemma isConstStructureJHolomorphicAt_neg_neg_iff :
     IsConstStructureJHolomorphicAt (-J) (-J') f x ↔ IsConstStructureJHolomorphicAt J J' f x :=
@@ -74,8 +76,8 @@ lemma isConstStructureJHolomorphicAt_neg_neg_iff :
 
 namespace IsConstStructureJHolomorphicWithinAt
 
-/-- Within-set constant-structure `J`-holomorphicity is unchanged after negating both almost complex
-structures. -/
+/-- Within-set constant-structure {lean}`J`-holomorphicity is unchanged after negating both almost
+complex structures. -/
 lemma neg_neg (hf : IsConstStructureJHolomorphicWithinAt J J' f s x) :
     IsConstStructureJHolomorphicWithinAt (-J) (-J') f s x :=
   isConstStructureJHolomorphicWithinAt_of_hasFDerivWithinAt hf.hasFDerivWithinAt
@@ -83,8 +85,8 @@ lemma neg_neg (hf : IsConstStructureJHolomorphicWithinAt J J' f s x) :
 
 end IsConstStructureJHolomorphicWithinAt
 
-/-- Negating both almost complex structures leaves within-set constant-structure `J`-holomorphicity
-unchanged. -/
+/-- Negating both almost complex structures leaves within-set constant-structure
+{lean}`J`-holomorphicity unchanged. -/
 @[simp]
 lemma isConstStructureJHolomorphicWithinAt_neg_neg_iff :
     IsConstStructureJHolomorphicWithinAt (-J) (-J') f s x ↔
@@ -95,8 +97,8 @@ lemma isConstStructureJHolomorphicWithinAt_neg_neg_iff :
 
 namespace IsConstStructureJHolomorphicOn
 
-/-- Setwise constant-structure `J`-holomorphicity is unchanged after negating both almost complex
-structures. -/
+/-- Setwise constant-structure {lean}`J`-holomorphicity is unchanged after negating both almost
+complex structures. -/
 lemma neg_neg (hf : IsConstStructureJHolomorphicOn J J' f s) :
     IsConstStructureJHolomorphicOn (-J) (-J') f s :=
   isConstStructureJHolomorphicOn_of_forall fun _ hx =>
@@ -104,8 +106,8 @@ lemma neg_neg (hf : IsConstStructureJHolomorphicOn J J' f s) :
 
 end IsConstStructureJHolomorphicOn
 
-/-- Negating both almost complex structures leaves setwise constant-structure `J`-holomorphicity
-unchanged. -/
+/-- Negating both almost complex structures leaves setwise constant-structure
+{lean}`J`-holomorphicity unchanged. -/
 @[simp]
 lemma isConstStructureJHolomorphicOn_neg_neg_iff :
     IsConstStructureJHolomorphicOn (-J) (-J') f s ↔ IsConstStructureJHolomorphicOn J J' f s :=
@@ -116,8 +118,8 @@ lemma isConstStructureJHolomorphicOn_neg_neg_iff :
 
 namespace IsConstStructureJHolomorphic
 
-/-- Global constant-structure `J`-holomorphicity is unchanged after negating both almost complex
-structures. -/
+/-- Global constant-structure {lean}`J`-holomorphicity is unchanged after negating both almost
+complex structures. -/
 lemma neg_neg
     (hf : IsConstStructureJHolomorphic J J' f) : IsConstStructureJHolomorphic (-J) (-J') f :=
   isConstStructureJHolomorphic_of_forall fun x =>
@@ -125,8 +127,8 @@ lemma neg_neg
 
 end IsConstStructureJHolomorphic
 
-/-- Negating both almost complex structures leaves global constant-structure `J`-holomorphicity
-unchanged. -/
+/-- Negating both almost complex structures leaves global constant-structure
+{lean}`J`-holomorphicity unchanged. -/
 @[simp]
 lemma isConstStructureJHolomorphic_neg_neg_iff :
     IsConstStructureJHolomorphic (-J) (-J') f ↔ IsConstStructureJHolomorphic J J' f :=

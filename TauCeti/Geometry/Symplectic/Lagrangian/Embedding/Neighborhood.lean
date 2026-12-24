@@ -12,72 +12,79 @@ public import TauCeti.Geometry.Symplectic.Manifold.NeighborhoodGerm
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diagonal
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weinstein's Lagrangian neighbourhood theorem
 
-Let `σ` be a symplectic form on a Hausdorff, second-countable manifold `M` and let `i : Q → M` be
-an embedding of a boundaryless manifold `Q`, compact or not, with Lagrangian tangent images.
-**Weinstein's Lagrangian neighbourhood theorem**
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding`)
-says that a neighbourhood of `i(Q)` in `(M, σ)` is symplectomorphic to a neighbourhood of the zero
-section in the cotangent bundle `T*Q` with its canonical form `ω = -dλ`, by a map sending each
-point `i q` to the zero covector at `q`. So the germ of a symplectic manifold along a
-Lagrangian submanifold `Q` depends only on `Q`, and every such germ is the cotangent germ: near
-`i(Q)`, the pair `(M, i(Q))` looks like `(T*Q, 0_Q)`.
+Let $`\sigma` be a symplectic form on a Hausdorff, second-countable manifold $`M` and let
+$`i : Q \to M` be an embedding of a boundaryless manifold $`Q`, compact or not, with Lagrangian
+tangent images. *Weinstein's Lagrangian neighbourhood theorem*
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding`)
+says that a neighbourhood of $`i(Q)` in $`(M, \sigma)` is symplectomorphic to a neighbourhood of the
+zero section in the cotangent bundle $`T\cdot Q` with its canonical form $`\omega = -d\lambda`, by a
+map sending each point $`i(q)` to the zero covector at $`q`. So the germ of a symplectic manifold
+along a Lagrangian submanifold $`Q` depends only on $`Q`, and every such germ is the cotangent germ:
+near $`i(Q)`, the pair $`(M, i(Q))` looks like $`(T\cdot Q, 0_Q)`.
 
-Both `i` and the zero section `0_Q : Q → T*Q` are Lagrangian, so coisotropic, embeddings of `Q`,
-and both pull their ambient forms back to zero on `Q`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isIsotropicMap_iff_mpullback_eq_zero`). The coisotropic
-embedding theorem
-(`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_of_isCoisotropicMap`) therefore compares the
-germs of `σ` along `i(Q)` and of `ω` along the zero section. The zero section is a smooth embedding
-(`Bundle.isSmoothEmbedding_zeroSection`), and it is Lagrangian
-(`TauCeti.CotangentBundle.isLagrangianMap_zeroSection`); the total space `T*Q` is Hausdorff and
-second countable because `Q` is, being embedded in `M`.
+Both $`i` and the zero section $`0_Q : Q \to T\cdot Q` are Lagrangian, so coisotropic, embeddings of
+$`Q`, and both pull their ambient forms back to zero on $`Q`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.isIsotropicMap_iff_mpullback_eq_zero`). The
+coisotropic embedding theorem
+({name}`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_of_isCoisotropicMap`) therefore compares
+the germs of $`\sigma` along $`i(Q)` and of $`\omega` along the zero section. The zero section is a
+smooth embedding ({name}`Bundle.isSmoothEmbedding_zeroSection`), and it is Lagrangian
+({name}`TauCeti.CotangentBundle.isLagrangianMap_zeroSection`); the total space $`T\cdot Q` is
+Hausdorff and second countable because $`Q` is, being embedded in $`M`.
 
-The linear content of the theorem, the identification of the normal space
-`T_(i q) M ⧸ di_q(T_q Q)` with `T*_q Q` by `[v] ↦ σ(di_q ·, v)`, is
-`TauCeti.SmoothEmbedding.normalSpaceEquivOfIsLagrangianMap`. Every such chart realizes exactly
-this identification: if a map `Ψ` into `T*Q`, symplectic at `i q`, carries `i` to the zero section
-near `q`, then the vertical part of `dΨ(v)`, its fibre component in the canonical splitting
-`T_(0_q)(T*Q) ≅ T_q Q × T*_q Q` of `TauCeti.Bundle.zeroSectionTangentEquiv`, is `σ(di_q ·, v)`
-(`TauCeti.SmoothTwoForm.IsSymplecticMapOn.snd_zeroSectionTangentEquiv_mfderiv_apply`, and
-`Diffeomorph.snd_zeroSectionTangentEquiv_mfderiv_apply` for the charts of Weinstein's theorem).
-Indeed `ω` pairs `d0_q(w) = dΨ(di_q w)` with `dΨ(v)` to the vertical part of `dΨ(v)` at `w`
-(`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_zeroSection`), and to `σ(di_q w, v)`
-because `Ψ` is symplectic. No choice made in the construction of the chart affects it.
+The linear content of the theorem, the identification of the normal space $`T_{i q} M / di_q(T_q Q)`
+with $`T^*_q Q` by $`[v] \mapsto \sigma(di_q \cdot, v)`, is
+{name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Normal")}`TauCeti.SmoothEmbedding.normalSpaceEquivOfIsLagrangianMap`.
+Every such chart realizes exactly this identification: if a map $`\Psi` into $`T\cdot Q`, symplectic
+at $`i(q)`, carries $`i` to the zero section near $`q`, then the vertical part of $`d\Psi(v)`, its
+fibre component in the canonical splitting $`T_{0_q}(T^*Q) \cong T_q Q \times T^*_q Q` of
+{name}`TauCeti.Bundle.zeroSectionTangentEquiv`, is $`\sigma(di_q \cdot, v)`
+({forward}`TauCeti.SmoothTwoForm.IsSymplecticMapOn.snd_zeroSectionTangentEquiv_mfderiv_apply`, and
+{forward}`Diffeomorph.snd_zeroSectionTangentEquiv_mfderiv_apply` for the charts of Weinstein's
+theorem). Indeed $`\omega` pairs $`d0_q(w) = d\Psi(di_q w)` with $`d\Psi(v)` to the vertical part of
+$`d\Psi(v)` at $`w` ({name}`TauCeti.CotangentBundle.eval₂_symplecticForm_mfderiv_zeroSection`), and
+to $`\sigma(di_q w, v)` because $`\Psi` is symplectic. No choice made in the construction of the
+chart affects it.
 
-The diagonal of `M × M` is a Lagrangian embedding for `pr₂^* σ - pr₁^* σ`, the negative of the
-twisted product. On every symplectic manifold, compact or not, Weinstein's theorem therefore gives
-a neighbourhood of the diagonal symplectomorphic to a neighbourhood of the zero section of `T*M`,
-by a map sending `(x, x)` to the zero covector at `x`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_diagonal`). Its normal
-identification at `(x, x)` sends the tangent vector `(u, v)` to `σ(·, v - u)`, and its linear model
-at a point is `TauCeti.SymplecticForm.diagonalChart`. This is the chart in which the graphs of
-symplectomorphisms close to the identity are read as graphs of closed one-forms on `M`, and the
-order `v - u` is the sign convention of that reading. On a noncompact manifold the chart is
-defined on a neighbourhood of the whole diagonal.
+The diagonal of $`M \times M` is a Lagrangian embedding for
+$`\operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma`, the negative of the twisted product.
+On every symplectic manifold, compact or not, Weinstein's theorem therefore gives a neighbourhood of
+the diagonal symplectomorphic to a neighbourhood of the zero section of $`T\cdot M`, by a map
+sending $`(x, x)` to the zero covector at $`x`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_diagonal`). Its
+normal identification at $`(x, x)` sends the tangent vector $`(u, v)` to $`\sigma(\cdot, v - u)`,
+and its linear model at a point is
+{name (scope := "TauCeti.Geometry.Symplectic.Cotangent.DiagonalChart")}`TauCeti.SymplecticForm.diagonalChart`.
+This is the chart in which the graphs of symplectomorphisms close to the identity are read as graphs
+of closed one-forms on $`M`, and the order $`v - u` is the sign convention of that reading. On a
+noncompact manifold the chart is defined on a neighbourhood of the whole diagonal.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding`:
-  a Lagrangian embedding has a neighbourhood symplectomorphic to a neighbourhood of the
-  zero section of its cotangent bundle, each point of the submanifold going to its zero covector.
-* `TauCeti.SmoothTwoForm.IsSymplecticMapOn.snd_zeroSectionTangentEquiv_mfderiv_apply`,
-  `Diffeomorph.snd_zeroSectionTangentEquiv_mfderiv_apply`: the normal identification of such a
-  chart is `[v] ↦ σ(di ·, v)`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_diagonal`: the Weinstein
-  chart of the diagonal of a symplectic manifold, with normal identification
-  `(u, v) ↦ σ(·, v - u)`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding`:
+  a Lagrangian embedding has a neighbourhood symplectomorphic to a neighbourhood of the zero section
+  of its cotangent bundle, each point of the submanifold going to its zero covector.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplecticMapOn.snd_zeroSectionTangentEquiv_mfderiv_apply`,
+  {forward}`Diffeomorph.snd_zeroSectionTangentEquiv_mfderiv_apply`: the normal identification of
+  such a chart is $`[v] \mapsto \sigma(di \cdot, v)`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_diagonal`: the
+  Weinstein chart of the diagonal of a symplectic manifold, with normal identification
+  $`(u, v) \mapsto \sigma(\cdot, v - u)`.
 
 ## References
 
-* A. Weinstein, *Symplectic manifolds and their Lagrangian submanifolds*, Advances in
+* A. Weinstein, _Symplectic manifolds and their Lagrangian submanifolds_, Advances in
   Mathematics 6 (1971), 329–346.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorems 8.4 and 9.3.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Chapter 10 (the Weinstein chart of the diagonal and the flux homomorphism).
 * A. Banyaga, *Sur la structure du groupe des difféomorphismes qui préservent une forme
   symplectique*, Commentarii Mathematici Helvetici 53 (1978), 174–227, Section II.
@@ -100,12 +107,12 @@ variable {E F H G Q M : Type*}
   [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
   [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
 
-/-- **Weinstein's Lagrangian neighbourhood theorem.** Let `σ` be a symplectic form on a Hausdorff,
-second-countable boundaryless manifold `M`, and let `i : Q → M` be a Lagrangian embedding of a
-boundaryless manifold `Q`, compact or not. Then there are open neighbourhoods `U` of `i(Q)` in `M`
-and `V` of the zero section in the cotangent bundle `T*Q`, and a diffeomorphism `φ : U → V` pulling
-the canonical symplectic form `ω = -dλ` of `T*Q` back to `σ`, with `φ (i q)` the zero covector at
-`q` for every `q`. -/
+/-- *Weinstein's Lagrangian neighbourhood theorem.* Let {lean}`σ` be a symplectic form on a
+Hausdorff, second-countable boundaryless manifold {lean}`M`, and let $`i : Q \to M` be a Lagrangian
+embedding of a boundaryless manifold {lean}`Q`, compact or not. Then there are open neighbourhoods
+$`U` of $`i(Q)` in {lean}`M` and $`V` of the zero section in the cotangent bundle $`T\cdot Q`, and a
+diffeomorphism $`\varphi : U \to V` pulling the canonical symplectic form $`\omega = -d\lambda` of
+$`T\cdot Q` back to {lean}`σ`, with $`\varphi(i(q))` the zero covector at $`q` for every $`q`. -/
 theorem exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding [I.Boundaryless]
     [J.Boundaryless] [T2Space M] [SecondCountableTopology M]
     {σ : SmoothTwoForm J M} (hσ : σ.IsSymplectic) {i : Q → M}
@@ -153,11 +160,12 @@ variable {E F H G Q N : Type*}
   [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-/-- **The normal identification of a symplectic chart onto the zero section.** Let `Ψ` be a map
-from `(N, σ)` to the cotangent bundle `T*Q` with its canonical form, symplectic at `i q`, which
-near `q` carries `i : Q → N` to the zero section. Then the vertical part of `dΨ(n)`, for a tangent
-vector `n` of `N` at `i q`, is the covector `σ(di_q ·, n)`. So the normal identification of any
-such chart along `i` is `[n] ↦ σ(di ·, n)`, whatever chart is chosen. -/
+/-- *The normal identification of a symplectic chart onto the zero section.* Let {lean}`Ψ` be a map
+from $`(N, \sigma)` to the cotangent bundle $`T\cdot Q` with its canonical form, symplectic at
+{lean}`i q`, which near {lean}`q` carries $`i : Q \to N` to the zero section. Then the vertical part
+of $`d\Psi(n)`, for a tangent vector {lean}`n` of {lean}`N` at {lean}`i q`, is the covector
+$`\sigma(di_q \cdot, n)`. So the normal identification of any such chart along {lean}`i` is
+$`[n] \mapsto \sigma(di \cdot, n)`, whatever chart is chosen. -/
 theorem snd_zeroSectionTangentEquiv_mfderiv_apply {σ : SmoothTwoForm J N}
     {Ψ : N → CotangentBundle I Q} {s : Set N}
     (hΨ : σ.IsSymplecticMapOn (CotangentBundle.symplecticForm I Q) Ψ s) {i : Q → N} {q : Q}
@@ -209,12 +217,13 @@ variable {E F H G Q N : Type*}
   [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-/-- **The normal identification of a Weinstein chart.** Let `φ : U → V` be a diffeomorphism from an
-open subset of `(N, σ)` onto an open subset of `T*Q` pulling the canonical form back to `σ`, which
-sends each point `i q` of `U` to the zero covector at `q`, as the charts of Weinstein's theorem
-`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding`
-do. Then the vertical part of `dφ(n)`, for a tangent vector `n` at `i q`, is the covector
-`σ(di_q ·, n)`. -/
+/-- *The normal identification of a Weinstein chart.* Let $`\varphi : U \to V` be a diffeomorphism
+from an open subset of $`(N, \sigma)` onto an open subset of $`T\cdot Q` pulling the canonical form
+back to {lean}`σ`, which sends each point {lean}`i q` of {lean}`U` to the zero covector at
+{lean}`q`, as the charts of Weinstein's theorem
+{name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding`
+do. Then the vertical part of $`d\varphi(n)`, for a tangent vector {lean}`n` at {lean}`i q`, is the
+covector $`\sigma(di_q \cdot, n)`. -/
 theorem snd_zeroSectionTangentEquiv_mfderiv_apply {σ : SmoothTwoForm J N} {U : Opens N}
     {V : Opens (CotangentBundle I Q)} (φ : U ≃ₘ⟮J, I.prod 𝓘(ℝ, E →L[ℝ] ℝ)⟯ V)
     (hφ : SmoothForm.mpullback φ φ.contMDiff
@@ -260,13 +269,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **The Weinstein chart of the diagonal.** Let `σ` be a symplectic form on a Hausdorff
-second-countable boundaryless manifold `M`, compact or not, and give `M × M` the form
-`pr₂^* σ - pr₁^* σ`, the negative of the twisted product. Then a neighbourhood of the diagonal is
-symplectomorphic to a neighbourhood of the zero section of `T*M` with its canonical form `ω = -dλ`,
-by a map `φ` sending each diagonal point `(x, x)` to the zero covector at `x`. The normal
-identification of `φ` at `(x, x)` sends the tangent vector `(u, v)` to the covector `σ(·, v - u)`:
-this is the vertical part of `dφ(u, v)`. -/
+/-- *The Weinstein chart of the diagonal.* Let {lean}`σ` be a symplectic form on a Hausdorff
+second-countable boundaryless manifold {lean}`M`, compact or not, and give $`M \times M` the form
+$`\operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma`, the negative of the twisted product.
+Then a neighbourhood of the diagonal is symplectomorphic to a neighbourhood of the zero section of
+$`T\cdot M` with its canonical form $`\omega = -d\lambda`, by a map $`\varphi` sending each diagonal
+point $`(x, x)` to the zero covector at $`x`. The normal identification of $`\varphi` at $`(x, x)`
+sends the tangent vector $`(u, v)` to the covector $`\sigma(\cdot, v - u)`: this is the vertical
+part of $`d\varphi(u, v)`. -/
 theorem exists_diffeomorph_opens_cotangent_diagonal [T2Space M]
     [SecondCountableTopology M] {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic) :
     ∃ (U : Opens (M × M)) (V : Opens (CotangentBundle I M))

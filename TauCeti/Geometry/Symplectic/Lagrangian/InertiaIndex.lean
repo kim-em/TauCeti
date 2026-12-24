@@ -10,55 +10,71 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 public import TauCeti.Geometry.Symplectic.Prod.Basic
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
 import TauCeti.LinearAlgebra.QuadraticForm.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inertia index of three Lagrangian subspaces
 
-Let `(V, σ)` be a real symplectic vector space and `L₁, L₂, L₃` subspaces of `V`. The quadratic
-form
-`q(x₁, x₂, x₃) = σ(x₁, x₂) + σ(x₂, x₃) + σ(x₃, x₁)`
-on `L₁ × L₂ × L₃` is the *inertia form* of the triple, and its signature `sigPos q - sigNeg q` is
-the *inertia index* `τ(L₁, L₂, L₃)` of Kashiwara and Schapira, also called the Maslov index of a
-triple of Lagrangians. In microlocal sheaf theory it fixes the degree shift of a microstalk: for a
-sheaf whose microsupport is a smooth Lagrangian `Λ` near `p`, the microstalk at `p` computed with a
-test function `φ` is shifted by `½(τ(λ₀, T_pΛ, T_pΛ_φ) + n - dim(λ₀ ∩ T_pΛ))`, where `λ₀` is the
-tangent space of the cotangent fibre and `Λ_φ` the graph of `dφ`.
+Let $`(V, \sigma)` be a real symplectic vector space and $`L_1, L_2, L_3` subspaces of $`V`. The
+quadratic form $`q(x_1, x_2, x_3) = \sigma(x_1, x_2) + \sigma(x_2, x_3) + \sigma(x_3, x_1)` on
+$`L_1 \times L_2 \times L_3` is the _inertia form_ of the triple, and its signature
+$`\operatorname{sigPos}(q) - \operatorname{sigNeg}(q)` is the _inertia index_ $`\tau(L_1, L_2, L_3)`
+of Kashiwara and Schapira, also called the Maslov index of a triple of Lagrangians. In microlocal
+sheaf theory it fixes the degree shift of a microstalk: for a sheaf whose microsupport is a smooth
+Lagrangian $`\Lambda` near $`p`, the microstalk at $`p` computed with a test function $`\varphi` is
+shifted by
+$`\tfrac{1}{2}\left(\tau(\lambda_0, T_p\Lambda, T_p\Lambda_{\varphi}) + n - \dim(\lambda_0 \cap T_p\Lambda)\right)`,
+where $`\lambda_0` is the tangent space of the cotangent fibre and $`\Lambda_{\varphi}` the graph of
+$`d\varphi`.
 
-The cyclic order of the three terms of `q` is part of the definition: with `σ(x₁, x₃)` in place of
-`σ(x₃, x₁)` the index changes. The computed value
-`TauCeti.SymplecticForm.inertiaIndex_span_singleton_add_eq_neg_one` pins the sign.
+The cyclic order of the three terms of $`q` is part of the definition: with $`\sigma(x_1, x_3)` in
+place of $`\sigma(x_3, x_1)` the index changes. The computed value
+{forward}`TauCeti.SymplecticForm.inertiaIndex_span_singleton_add_eq_neg_one` pins the sign.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.inertiaForm σ L₁ L₂ L₃`: the quadratic form `q` above.
-* `TauCeti.SymplecticForm.inertiaIndex σ L₁ L₂ L₃`: its signature, an integer.
+* {forward_lean (ns := TauCeti.SymplecticForm)}`TauCeti.SymplecticForm.inertiaForm σ L₁ L₂ L₃`:
+  the quadratic form $`q` above.
+* {forward_lean (ns := TauCeti.SymplecticForm)}`TauCeti.SymplecticForm.inertiaIndex σ L₁ L₂ L₃`:
+  its signature, an integer.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.inertiaIndex_rotate`, `inertiaIndex_swap_left`,
-  `inertiaIndex_swap_right`, `inertiaIndex_swap_outer`: `τ` is invariant under cyclic permutations
-  and changes sign under transpositions of its entries.
-* `TauCeti.SymplecticForm.inertiaIndex_self_left`, `inertiaIndex_self_right`,
-  `inertiaIndex_self_outer`: `τ` vanishes when two entries agree.
-* `TauCeti.SymplecticForm.inertiaIndex_map`: `τ` is invariant under linear symplectomorphisms.
-* `TauCeti.SymplecticForm.inertiaIndex_prod`: `τ` is additive under direct sums.
-* `TauCeti.SymplecticForm.inertiaIndex_rescale_of_pos`, `inertiaIndex_rescale_of_neg`: `τ` is
-  unchanged when `σ` is multiplied by a positive scalar and changes sign when it is multiplied by
-  a negative one; in particular it changes sign with `σ`.
-* `TauCeti.SymplecticForm.mem_radical_inertiaForm_iff` and
-  `TauCeti.SymplecticForm.finrank_radical_inertiaForm`: for Lagrangian entries the radical of `q`
-  consists of the `(x₁, x₂, x₃)` with `x₃ - x₂ ∈ L₁`, `x₁ - x₃ ∈ L₂` and `x₂ - x₁ ∈ L₃`, and has
-  dimension `dim(L₂ ∩ L₃) + dim(L₃ ∩ L₁) + dim(L₁ ∩ L₂)`.
-* `TauCeti.SymplecticForm.inertiaIndex_modEq`: for Lagrangian subspaces of a symplectic space of
-  dimension `2n`, `τ(L₁, L₂, L₃) ≡ n + dim(L₁ ∩ L₂) + dim(L₂ ∩ L₃) + dim(L₃ ∩ L₁) (mod 2)`.
-* `TauCeti.SymplecticForm.inertiaIndex_span_singleton_add_eq_neg_one`: if `σ(e₀, e₁) = 1`, then
-  `τ(ℝe₀, ℝe₁, ℝ(e₀ + e₁)) = -1`.
+* {forward}`TauCeti.SymplecticForm.inertiaIndex_rotate`,
+  {forward (full := TauCeti.SymplecticForm.inertiaIndex_swap_left)}`inertiaIndex_swap_left`,
+  {forward (full := TauCeti.SymplecticForm.inertiaIndex_swap_right)}`inertiaIndex_swap_right`,
+  {forward (full := TauCeti.SymplecticForm.inertiaIndex_swap_outer)}`inertiaIndex_swap_outer`:
+  $`\tau` is invariant under cyclic permutations and changes sign under transpositions of its
+  entries.
+* {forward}`TauCeti.SymplecticForm.inertiaIndex_self_left`,
+  {forward (full := TauCeti.SymplecticForm.inertiaIndex_self_right)}`inertiaIndex_self_right`,
+  {forward (full := TauCeti.SymplecticForm.inertiaIndex_self_outer)}`inertiaIndex_self_outer`:
+  $`\tau` vanishes when two entries agree.
+* {forward}`TauCeti.SymplecticForm.inertiaIndex_map`: $`\tau` is invariant under linear
+  symplectomorphisms.
+* {forward}`TauCeti.SymplecticForm.inertiaIndex_prod`: $`\tau` is additive under direct sums.
+* {forward}`TauCeti.SymplecticForm.inertiaIndex_rescale_of_pos`,
+  {forward (full := TauCeti.SymplecticForm.inertiaIndex_rescale_of_neg)}`inertiaIndex_rescale_of_neg`:
+  $`\tau` is unchanged when $`\sigma` is multiplied by a positive scalar and changes sign when it is
+  multiplied by a negative one; in particular it changes sign with $`\sigma`.
+* {forward}`TauCeti.SymplecticForm.mem_radical_inertiaForm_iff` and
+  {forward}`TauCeti.SymplecticForm.finrank_radical_inertiaForm`: for Lagrangian entries the radical
+  of $`q` consists of the $`(x_1, x_2, x_3)` with $`x_3 - x_2 \in L_1`, $`x_1 - x_3 \in L_2` and
+  $`x_2 - x_1 \in L_3`, and has dimension
+  $`\dim(L_2 \cap L_3) + \dim(L_3 \cap L_1) + \dim(L_1 \cap L_2)`.
+* {forward}`TauCeti.SymplecticForm.inertiaIndex_modEq`: for Lagrangian subspaces of a symplectic
+  space of dimension $`2n`,
+  $`\tau(L_1, L_2, L_3) \equiv n + \dim(L_1 \cap L_2) + \dim(L_2 \cap L_3) + \dim(L_3 \cap L_1) \pmod 2`.
+* {forward}`TauCeti.SymplecticForm.inertiaIndex_span_singleton_add_eq_neg_one`: if
+  $`\sigma(e_0, e_1) = 1`, then $`\tau(\mathbb{R}e_0, \mathbb{R}e_1, \mathbb{R}(e_0 + e_1)) = -1`.
 
 ## References
 
-* M. Kashiwara, P. Schapira, *Sheaves on manifolds*, Grundlehren Math. Wiss. 292, Springer (1990),
+* M. Kashiwara, P. Schapira, _Sheaves on manifolds_, Grundlehren Math. Wiss. 292, Springer (1990),
   §A.3.
-* S. Guillermou, *Sheaves and symplectic geometry of cotangent bundles*, arXiv:1905.07341, §1.4,
+* S. Guillermou, _Sheaves and symplectic geometry of cotangent bundles_, arXiv:1905.07341, §1.4,
   (1.4.3).
 -/
 
@@ -76,9 +92,11 @@ section Def
 
 variable (σ : SymplecticForm V) (L₁ L₂ L₃ : Submodule ℝ V)
 
-/-- The **inertia form** of three subspaces `L₁, L₂, L₃` of a symplectic vector space: the
-quadratic form `q(x₁, x₂, x₃) = σ(x₁, x₂) + σ(x₂, x₃) + σ(x₃, x₁)` on `L₁ × L₂ × L₃`, the diagonal
-of the bilinear form `((x₁, x₂, x₃), (y₁, y₂, y₃)) ↦ σ(x₁, y₂) + σ(x₂, y₃) + σ(x₃, y₁)`. -/
+/-- The *inertia form* of three subspaces $`L_1, L_2, L_3` of a symplectic vector space: the
+quadratic form $`q(x_1, x_2, x_3) = \sigma(x_1, x_2) + \sigma(x_2, x_3) + \sigma(x_3, x_1)` on
+$`L_1 \times L_2 \times L_3`, the diagonal of the bilinear form
+$`((x_1, x_2, x_3), (y_1, y_2, y_3)) \mapsto \sigma(x_1, y_2) + \sigma(x_2, y_3) + \sigma(x_3, y_1)`.
+-/
 noncomputable def inertiaForm : QuadraticForm ℝ (L₁ × L₂ × L₃) :=
   LinearMap.BilinMap.toQuadraticMap
     (σ.toBilinForm.compl₁₂ (L₁.subtype ∘ₗ LinearMap.fst ℝ L₁ (L₂ × L₃))
@@ -95,9 +113,9 @@ theorem inertiaForm_apply (x : L₁ × L₂ × L₃) :
     σ.inertiaForm L₁ L₂ L₃ x = σ x.1 x.2.1 + σ x.2.1 x.2.2 + σ x.2.2 x.1 :=
   (rfl)
 
-/-- The **inertia index** `τ(L₁, L₂, L₃)` of three subspaces of a symplectic vector space: the
-signature `sigPos q - sigNeg q` of their inertia form `q`. It is the Kashiwara–Schapira index of a
-triple of Lagrangian subspaces. -/
+/-- The *inertia index* $`\tau(L_1, L_2, L_3)` of three subspaces of a symplectic vector space: the
+signature $`\operatorname{sigPos}(q) - \operatorname{sigNeg}(q)` of their inertia form $`q`. It is
+the Kashiwara–Schapira index of a triple of Lagrangian subspaces. -/
 noncomputable def inertiaIndex : ℤ :=
   (sigPos (σ.inertiaForm L₁ L₂ L₃) : ℤ) - sigNeg (σ.inertiaForm L₁ L₂ L₃)
 
@@ -107,7 +125,8 @@ theorem inertiaIndex_def :
   (rfl)
 
 /-- The polar form of the inertia form:
-`polar q x y = σ(x₃ - x₂, y₁) + σ(x₁ - x₃, y₂) + σ(x₂ - x₁, y₃)`. -/
+$`\operatorname{polar}(q, x, y) = \sigma(x_3 - x_2, y_1) + \sigma(x_1 - x_3, y_2) + \sigma(x_2 - x_1, y_3)`.
+-/
 theorem polar_inertiaForm (x y : L₁ × L₂ × L₃) :
     polar (σ.inertiaForm L₁ L₂ L₃) x y =
       σ ((x.2.2 : V) - x.2.1) y.1 + σ ((x.1 : V) - x.2.2) y.2.1 +
@@ -251,7 +270,7 @@ theorem inertiaIndex_rescale_of_pos {c : ℝ} (hc : 0 < c) :
     QuadraticForm.sigPos_smul_of_pos _ hc, QuadraticForm.sigNeg_smul_of_pos _ hc]
 
 /-- Multiplying the symplectic form by a negative scalar changes the sign of the inertia index.
-With `c = -1` this says that `τ` changes sign with `σ`. -/
+With $`c = -1` this says that $`\tau` changes sign with {lean}`σ`. -/
 theorem inertiaIndex_rescale_of_neg {c : ℝ} (hc : c < 0) :
     (σ.rescale c hc.ne).inertiaIndex L₁ L₂ L₃ = -σ.inertiaIndex L₁ L₂ L₃ := by
   rw [inertiaIndex_def, inertiaIndex_def, inertiaForm_rescale,
@@ -264,8 +283,8 @@ end Naturality
 
 section Parity
 
-/-- For Lagrangian `L₁, L₂, L₃`, a triple `(x₁, x₂, x₃)` lies in the radical of the inertia form
-exactly when `x₃ - x₂ ∈ L₁`, `x₁ - x₃ ∈ L₂` and `x₂ - x₁ ∈ L₃`. -/
+/-- For Lagrangian $`L_1, L_2, L_3`, a triple $`(x_1, x_2, x_3)` lies in the radical of the inertia
+form exactly when $`x_3 - x_2 \in L_1`, $`x_1 - x_3 \in L_2` and $`x_2 - x_1 \in L_3`. -/
 theorem mem_radical_inertiaForm_iff (h₁ : σ.IsLagrangian L₁) (h₂ : σ.IsLagrangian L₂)
     (h₃ : σ.IsLagrangian L₃) {x : L₁ × L₂ × L₃} :
     x ∈ (σ.inertiaForm L₁ L₂ L₃).radical ↔
@@ -287,9 +306,9 @@ theorem mem_radical_inertiaForm_iff (h₁ : σ.IsLagrangian L₁) (h₂ : σ.IsL
       h₂.symplecticForm_apply_eq_zero hb y.2.1.property,
       h₃.symplecticForm_apply_eq_zero hc y.2.2.property, add_zero]
 
-/-- The linear map `(a, b, c) ↦ (b + c, a + c, a + b)` from
-`(L₂ ∩ L₃) × (L₃ ∩ L₁) × (L₁ ∩ L₂)` to `L₁ × L₂ × L₃`, which parametrizes the radical of the
-inertia form of three Lagrangian subspaces. -/
+/-- The linear map $`(a, b, c) \mapsto (b + c, a + c, a + b)` from
+$`(L_2 \cap L_3) \times (L_3 \cap L_1) \times (L_1 \cap L_2)` to $`L_1 \times L_2 \times L_3`, which
+parametrizes the radical of the inertia form of three Lagrangian subspaces. -/
 private noncomputable def radicalParam (L₁ L₂ L₃ : Submodule ℝ V) :
     ↥(L₂ ⊓ L₃) × ↥(L₃ ⊓ L₁) × ↥(L₁ ⊓ L₂) →ₗ[ℝ] L₁ × L₂ × L₃ where
   toFun x := (⟨x.2.1 + x.2.2, L₁.add_mem (Submodule.mem_inf.mp x.2.1.property).2
@@ -303,7 +322,7 @@ private noncomputable def radicalParam (L₁ L₂ L₃ : Submodule ℝ V) :
   map_smul' c x := by
     ext <;> simp [smul_add]
 
-/-- The three components of `radicalParam`. -/
+/-- The three components of {name}`radicalParam`. -/
 private theorem radicalParam_apply (L₁ L₂ L₃ : Submodule ℝ V)
     (x : ↥(L₂ ⊓ L₃) × ↥(L₃ ⊓ L₁) × ↥(L₁ ⊓ L₂)) :
     (radicalParam L₁ L₂ L₃ x).1 = (x.2.1 : V) + x.2.2 ∧
@@ -311,7 +330,7 @@ private theorem radicalParam_apply (L₁ L₂ L₃ : Submodule ℝ V)
         (radicalParam L₁ L₂ L₃ x).2.2 = (x.1 : V) + x.2.1 :=
   ⟨rfl, rfl, rfl⟩
 
-/-- `radicalParam` is injective, since `2` is invertible in `ℝ`. -/
+/-- {name}`radicalParam` is injective, since $`2` is invertible in $`\mathbb{R}`. -/
 private theorem radicalParam_injective (L₁ L₂ L₃ : Submodule ℝ V) :
     Function.Injective (radicalParam L₁ L₂ L₃) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -328,8 +347,9 @@ private theorem radicalParam_injective (L₁ L₂ L₃ : Submodule ℝ V) :
   have hc : (x.2.2 : V) = 0 := by rw [ha', zero_add] at h₂; exact h₂.symm
   ext <;> simp [ha', hb, hc]
 
-/-- A triple `(x₁, x₂, x₃)` with `x₃ - x₂ ∈ L₁`, `x₁ - x₃ ∈ L₂` and `x₂ - x₁ ∈ L₃` is the image
-under `radicalParam` of `½(x₂ + x₃ - x₁, x₃ + x₁ - x₂, x₁ + x₂ - x₃)`. -/
+/-- A triple $`(x_1, x_2, x_3)` with $`x_3 - x_2 \in L_1`, $`x_1 - x_3 \in L_2` and
+$`x_2 - x_1 \in L_3` is the image under {name}`radicalParam` of
+$`\tfrac{1}{2}(x_2 + x_3 - x_1, x_3 + x_1 - x_2, x_1 + x_2 - x_3)`. -/
 private theorem mem_range_radicalParam {x : L₁ × L₂ × L₃} (ha : (x.2.2 : V) - x.2.1 ∈ L₁)
     (hb : (x.1 : V) - x.2.2 ∈ L₂) (hc : (x.2.1 : V) - x.1 ∈ L₃) :
     x ∈ LinearMap.range (radicalParam L₁ L₂ L₃) := by
@@ -364,7 +384,7 @@ private theorem mem_range_radicalParam {x : L₁ × L₂ × L₃} (ha : (x.2.2 :
   · simp only [(radicalParam_apply L₁ L₂ L₃ _).2.2]
     module
 
-/-- For Lagrangian `L₁, L₂, L₃`, the range of `radicalParam` is the radical of the inertia
+/-- For Lagrangian $`L_1, L_2, L_3`, the range of {name}`radicalParam` is the radical of the inertia
 form. -/
 private theorem range_radicalParam (h₁ : σ.IsLagrangian L₁) (h₂ : σ.IsLagrangian L₂)
     (h₃ : σ.IsLagrangian L₃) :
@@ -386,9 +406,10 @@ private theorem range_radicalParam (h₁ : σ.IsLagrangian L₁) (h₂ : σ.IsLa
       (Submodule.mem_inf.mp y.2.1.property).1 using 1
     abel
 
-/-- For Lagrangian `L₁, L₂, L₃`, the radical of the inertia form has dimension
-`dim(L₂ ∩ L₃) + dim(L₃ ∩ L₁) + dim(L₁ ∩ L₂)`: the map `(a, b, c) ↦ (b + c, a + c, a + b)` is an
-isomorphism from `(L₂ ∩ L₃) × (L₃ ∩ L₁) × (L₁ ∩ L₂)` onto it. -/
+/-- For Lagrangian $`L_1, L_2, L_3`, the radical of the inertia form has dimension
+$`\dim(L_2 \cap L_3) + \dim(L_3 \cap L_1) + \dim(L_1 \cap L_2)`: the map
+$`(a, b, c) \mapsto (b + c, a + c, a + b)` is an isomorphism from
+$`(L_2 \cap L_3) \times (L_3 \cap L_1) \times (L_1 \cap L_2)` onto it. -/
 theorem finrank_radical_inertiaForm [FiniteDimensional ℝ V] (h₁ : σ.IsLagrangian L₁)
     (h₂ : σ.IsLagrangian L₂) (h₃ : σ.IsLagrangian L₃) :
     finrank ℝ (σ.inertiaForm L₁ L₂ L₃).radical =
@@ -397,9 +418,10 @@ theorem finrank_radical_inertiaForm [FiniteDimensional ℝ V] (h₁ : σ.IsLagra
     finrank_prod, finrank_prod, add_assoc]
 
 variable (σ) in
-/-- **Parity of the inertia index.** For Lagrangian subspaces `L₁, L₂, L₃` of a real symplectic
-vector space of dimension `2n`,
-`τ(L₁, L₂, L₃) ≡ n + dim(L₁ ∩ L₂) + dim(L₂ ∩ L₃) + dim(L₃ ∩ L₁) (mod 2)`. -/
+/-- *Parity of the inertia index.* For Lagrangian subspaces $`L_1, L_2, L_3` of a real symplectic
+vector space of dimension $`2n`,
+$`\tau(L_1, L_2, L_3) \equiv n + \dim(L_1 \cap L_2) + \dim(L_2 \cap L_3) + \dim(L_3 \cap L_1) \pmod 2`.
+-/
 theorem inertiaIndex_modEq [FiniteDimensional ℝ V] {n : ℕ} (hn : finrank ℝ V = 2 * n)
     (h₁ : σ.IsLagrangian L₁) (h₂ : σ.IsLagrangian L₂) (h₃ : σ.IsLagrangian L₃) :
     σ.inertiaIndex L₁ L₂ L₃ ≡ n + finrank ℝ ↥(L₁ ⊓ L₂) + finrank ℝ ↥(L₂ ⊓ L₃) +
@@ -416,9 +438,10 @@ end Parity
 
 /-! ### A computed value -/
 
-/-- If `σ(e₀, e₁) = 1`, then `τ(ℝe₀, ℝe₁, ℝ(e₀ + e₁)) = -1`: on `a e₀`, `b e₁`, `c (e₀ + e₁)` the
-inertia form is `ab - bc - ca`, of signature `1 - 2`. This value fixes the sign convention of the
-inertia index. -/
+/-- If $`\sigma(e_0, e_1) = 1`, then
+$`\tau(\mathbb{R}e_0, \mathbb{R}e_1, \mathbb{R}(e_0 + e_1)) = -1`: on $`a e_0`, $`b e_1`,
+$`c (e_0 + e_1)` the inertia form is $`ab - bc - ca`, of signature $`1 - 2`. This value fixes the
+sign convention of the inertia index. -/
 theorem inertiaIndex_span_singleton_add_eq_neg_one {e₀ e₁ : V} (h : σ e₀ e₁ = 1) :
     σ.inertiaIndex (ℝ ∙ e₀) (ℝ ∙ e₁) (ℝ ∙ (e₀ + e₁)) = -1 := by
   have h' : σ e₁ e₀ = -1 := by rw [← σ.neg_eq, h]

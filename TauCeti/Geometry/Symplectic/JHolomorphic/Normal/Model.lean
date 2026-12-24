@@ -19,90 +19,102 @@ import TauCeti.Geometry.Symplectic.JHolomorphic.ComplexDifferentiable
 import TauCeti.Geometry.Symplectic.JHolomorphic.Prod.Skew
 import TauCeti.Analysis.InnerProductSpace.TwoDim
 import TauCeti.Geometry.Symplectic.CompatibleMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear normal model of a pseudoholomorphic curve and its taming form
 
-Let `C` be an embedded pseudoholomorphic curve in an almost complex four-manifold, with complex
-normal line `N_C` and real normal Cauchy–Riemann operator `D_C`. Over a holomorphic chart `z` of
-the base and in a unitary frame of `N_C` with fibre coordinate `w`, the operator reads
+Let $`C` be an embedded pseudoholomorphic curve in an almost complex four-manifold, with complex
+normal line $`N_C` and real normal Cauchy–Riemann operator $`D_C`. Over a holomorphic chart $`z` of
+the base and in a unitary frame of $`N_C` with fibre coordinate $`w`, the operator reads
 
-`D_C s = ∂bar s + ν s + μ conj s`
+$`D_C s = \bar\partial s + \nu s + \mu \operatorname{conj}(s)`
 
-for complex functions `ν` and `μ` on the base. These are the values on `1` of the `(0,1)`-form
-coefficients of `D_C` in `TauCeti.Analysis.Complex.Wirtinger.RootBranch`. Dilating the normal
-directions of the ambient almost complex structure about `C` produces, in the limit, an almost
-complex structure `J_N` on the total space of `N_C` whose holomorphic sections are the solutions
-of `D_C s = 0`. This file constructs `J_N` and a closed form taming it in these coordinates, on
-`ℂ × ℂ` with base coordinate `z` and fibre coordinate `w`. The convergence of the rescaled
-ambient structures to `J_N` is not treated here.
+for complex functions $`\nu` and $`\mu` on the base. These are the values on $`1` of the
+$`(0,1)`-form coefficients of $`D_C` in the Wirtinger root-branch module of the analysis library.
+Dilating the normal directions of the ambient almost complex structure about $`C` produces, in the
+limit, an almost complex structure $`J_N` on the total space of $`N_C` whose holomorphic sections
+are the solutions of $`D_C s = 0`. This file constructs $`J_N` and a closed form taming it in these
+coordinates, on $`\mathbb{C} \times \mathbb{C}` with base coordinate $`z` and fibre coordinate $`w`.
+The convergence of the rescaled ambient structures to $`J_N` is not treated here.
 
-## The structure `J_N`
+## The structure $`J_N`
 
-At `p = (z, w)`, put `c = ν(z) w + μ(z) conj w`. Then (`TauCeti.normalModelStructure`)
+At $`p = (z, w)`, put $`c = \nu(z) w + \mu(z) \operatorname{conj}(w)`. Then
+({forward}`TauCeti.normalModelStructure`)
 
-`J_N(p)(ξ, η) = (I ξ, I η + 2 I c conj ξ)`,
+$`J_N(p)(\xi, \eta) = (I \xi, I \eta + 2 I c \operatorname{conj}(\xi))`,
 
-the skew product (`TauCeti.AlmostComplexStructure.skewProd`) of multiplication by `I` on the base
-and on the fibre along the real-linear map `ξ ↦ -c conj ξ` (`TauCeti.normalModelStructure_def`).
-It is `C^n` wherever `ν` and `μ` are (`TauCeti.contDiffAt_normalModelStructure`,
-`TauCeti.contDiff_normalModelStructure`). Then:
+the skew product ({name}`TauCeti.AlmostComplexStructure.skewProd`) of multiplication by $`I` on the
+base and on the fibre along the real-linear map $`\xi \mapsto -c \operatorname{conj}(\xi)`
+({forward}`TauCeti.normalModelStructure_def`). It is $`C^n` wherever $`\nu` and $`\mu` are
+({forward}`TauCeti.contDiffAt_normalModelStructure`,
+{forward}`TauCeti.contDiff_normalModelStructure`). Then:
 
-* the projection to the base is `J_N`-holomorphic, and the fibres `{z₀} × ℂ` are
-  `J_N`-holomorphic discs with the standard structure
-  (`TauCeti.isJHolomorphicAt_fst_normalModelStructure`,
-  `TauCeti.isJHolomorphic_fst_normalModelStructure`,
-  `TauCeti.IsJHolomorphicAt.fst_of_normalModelStructure`,
-  `TauCeti.IsJHolomorphicAt.differentiableAt_fst_of_normalModelStructure`,
-  `TauCeti.isJHolomorphic_prodMk_right_normalModelStructure`); a map into a single fibre is
-  `J_N`-holomorphic exactly when it is holomorphic into `ℂ`
-  (`TauCeti.isJHolomorphicAt_prodMk_right_normalModelStructure_iff`,
-  `TauCeti.isJHolomorphic_prodMk_right_normalModelStructure_iff`);
-* a curve `t ↦ (f t, v t)` parametrized by a disc is `J_N`-holomorphic exactly when `f` is
-  holomorphic, `v` is differentiable and `∂bar v + conj f' (ν(f) v + μ(f) conj v) = 0`
-  (`TauCeti.isJHolomorphicAt_prodMk_normalModelStructure_iff`); in particular the graph of a
-  section `s` is `J_N`-holomorphic exactly when `s` is differentiable and
-  `∂bar s + ν s + μ conj s = 0` (`TauCeti.isJHolomorphicAt_graph_normalModelStructure_iff`,
-  `TauCeti.isJHolomorphic_graph_normalModelStructure_iff`), where
-  `∂bar s = TauCeti.conjWirtingerDeriv s z 1`;
-* since `c` is linear over `ℝ` in `w`, the fibrewise dilations `(z, w) ↦ (z, a w)`, `a ∈ ℝ`, are
-  `J_N`-holomorphic (`TauCeti.isJHolomorphicAt_prodMap_id_smul_normalModelStructure`,
-  `TauCeti.isJHolomorphic_prodMap_id_smul_normalModelStructure`).
+* the projection to the base is $`J_N`-holomorphic, and the fibres $`\{z_0\} \times \mathbb{C}` are
+  $`J_N`-holomorphic discs with the standard structure
+  ({forward}`TauCeti.isJHolomorphicAt_fst_normalModelStructure`,
+  {forward}`TauCeti.isJHolomorphic_fst_normalModelStructure`,
+  {forward}`TauCeti.IsJHolomorphicAt.fst_of_normalModelStructure`,
+  {forward}`TauCeti.IsJHolomorphicAt.differentiableAt_fst_of_normalModelStructure`,
+  {forward}`TauCeti.isJHolomorphic_prodMk_right_normalModelStructure`); a map into a single fibre is
+  $`J_N`-holomorphic exactly when it is holomorphic into $`\mathbb{C}`
+  ({forward}`TauCeti.isJHolomorphicAt_prodMk_right_normalModelStructure_iff`,
+  {forward}`TauCeti.isJHolomorphic_prodMk_right_normalModelStructure_iff`);
+* a curve $`t \mapsto (f t, v t)` parametrized by a disc is $`J_N`-holomorphic exactly when $`f` is
+  holomorphic, $`v` is differentiable and
+  $`\bar\partial v + \operatorname{conj}(f') (\nu(f) v + \mu(f) \operatorname{conj}(v)) = 0`
+  ({forward}`TauCeti.isJHolomorphicAt_prodMk_normalModelStructure_iff`); in particular the graph of
+  a section $`s` is $`J_N`-holomorphic exactly when $`s` is differentiable and
+  $`\bar\partial s + \nu s + \mu \operatorname{conj}(s) = 0`
+  ({forward}`TauCeti.isJHolomorphicAt_graph_normalModelStructure_iff`,
+  {forward}`TauCeti.isJHolomorphic_graph_normalModelStructure_iff`), where $`\bar\partial s` given
+  by {forward_lean}`TauCeti.conjWirtingerDeriv s z 1`;
+* since $`c` is linear over $`\mathbb{R}` in $`w`, the fibrewise dilations
+  $`(z, w) \mapsto (z, a w)`, $`a \in \mathbb{R}`, are $`J_N`-holomorphic
+  ({forward}`TauCeti.isJHolomorphicAt_prodMap_id_smul_normalModelStructure`,
+  {forward}`TauCeti.isJHolomorphic_prodMap_id_smul_normalModelStructure`).
 
 ## The taming form
 
-For a real connection one-form `A` on the base, the one-form (`TauCeti.normalModelPrimitive`)
+For a real connection one-form $`A` on the base, the one-form
+({forward}`TauCeti.normalModelPrimitive`)
 
-`λ(z, w)(ξ, η) = (ω(w, η) + |w|² A(z) ξ) / 2`,
+$`\lambda(z, w)(\xi, \eta) = (\omega(w, \eta) + |w|^2 A(z) \xi) / 2`,
 
-with `ω(u, v) = Im (conj u * v)` the standard area form, is `(ρ² / 2) (dθ + A)` in polar
-coordinates `w = ρ e^{iθ}`. For a two-form `ω₀` on the base, such as the area form of the curve
-in a holomorphic chart, and a constant `K`, the taming form is
-`Ω = K π^*ω₀ + dλ` (`TauCeti.normalModelForm`). It is closed
-(`TauCeti.extDeriv_normalModelForm_apply`, `TauCeti.extDeriv_normalModelForm`) and is given by
-(`TauCeti.normalModelForm_apply`)
+with $`\omega(u, v) = \operatorname{Im}(\operatorname{conj}(u) \cdot v)` the standard area form, is
+$`(\rho^2 / 2) (d\theta + A)` in polar coordinates $`w = \rho e^{i\theta}`. For a two-form
+$`\omega_0` on the base, such as the area form of the curve in a holomorphic chart, and a constant
+$`K`, the taming form is $`\Omega = K \pi^*\omega_0 + d\lambda`
+({forward}`TauCeti.normalModelForm`). It is closed
+({forward}`TauCeti.extDeriv_normalModelForm_apply`, {forward}`TauCeti.extDeriv_normalModelForm`) and
+is given by ({forward}`TauCeti.normalModelForm_apply`)
 
-`Ω(X, Y) = K ω₀(z)(ξ, ξ') + ω(η, η') + ⟪w, η⟫ A(z) ξ' - ⟪w, η'⟫ A(z) ξ + (|w|² / 2) dA(z)(ξ, ξ')`
+$`\Omega(X, Y) = K \omega_0(z)(\xi, \xi') + \omega(\eta, \eta') + \langle w, \eta \rangle A(z) \xi' - \langle w, \eta' \rangle A(z) \xi + (|w|^2 / 2) dA(z)(\xi, \xi')`
 
-for `X = (ξ, η)` and `Y = (ξ', η')`. It restricts to the area form on every fibre
-(`TauCeti.normalModelForm_apply_vertical`). The perturbation terms of `J_N` and of `Ω` relative to
-the split model are of size `|w|`, while the base term grows with `K`, so `Ω` tames `J_N` on
-bounded disc bundles once `K` is large: if `|w| ≤ R`, `|ν(z)| + |μ(z)| ≤ m`, `‖A(z)‖ ≤ a`,
-`‖dA(z)‖ ≤ b` and `K ω₀(z)(1, I) ≥ R² (3 (m + a)² + b) + δ`, then
+for $`X = (\xi, \eta)` and $`Y = (\xi', \eta')`. It restricts to the area form on every fibre
+({forward}`TauCeti.normalModelForm_apply_vertical`). The perturbation terms of $`J_N` and of
+$`\Omega` relative to the split model are of size $`|w|`, while the base term grows with $`K`, so
+$`\Omega` tames $`J_N` on bounded disc bundles once $`K` is large: if $`|w| \le R`,
+$`|\nu(z)| + |\mu(z)| \le m`, $`\|A(z)\| \le a`, $`\|dA(z)\| \le b` and
+$`K \omega_0(z)(1, I) \ge R^2 (3 (m + a)^2 + b) + \delta`, then
 
-`δ |ξ|² + |η|² / 2 ≤ Ω(X, J_N X)`
+$`\delta |\xi|^2 + |\eta|^2 / 2 \le \Omega(X, J_N X)`
 
-(`TauCeti.le_normalModelForm_apply_normalModelStructure`). Over a compact set of the base on which
-`ω₀` is positive, a single `K` therefore makes `Ω` tame `J_N` on the whole disc bundle of radius `R`
-(`TauCeti.exists_forall_normalModelForm_apply_normalModelStructure_pos`). Pairing currents with
-`Ω` is what bounds the mass of positive closed currents, in particular of `J_N`-holomorphic
-curves, in the normal bundle.
+({forward}`TauCeti.le_normalModelForm_apply_normalModelStructure`). Over a compact set of the base
+on which $`\omega_0` is positive, a single $`K` therefore makes $`\Omega` tame $`J_N` on the whole
+disc bundle of radius $`R`
+({forward}`TauCeti.exists_forall_normalModelForm_apply_normalModelStructure_pos`). Pairing currents
+with $`\Omega` is what bounds the mass of positive closed currents, in particular of
+$`J_N`-holomorphic curves, in the normal bundle.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Sections 2.2 and 8.1 (taming forms and skew products of almost complex structures).
 -/
 
@@ -114,21 +126,23 @@ namespace TauCeti
 open Complex ComplexConjugate
 open scoped InnerProductSpace
 
-/-- The real-linear map `ξ ↦ -(c conj ξ)`, the shear of the normal model. -/
+/-- The real-linear map $`\xi \mapsto -(c \operatorname{conj}(\xi))`, the shear of the normal model.
+-/
 private noncomputable def normalModelShear (c : ℂ) : ℂ →ₗ[ℝ] ℂ :=
   (-c) • Complex.conjAe.toLinearMap
 
-/-- The almost complex structure `J_N` on the total space `ℂ × ℂ` of a trivialized complex line
-over a planar base, determined by the real Cauchy–Riemann operator
-`D s = ∂bar s + ν s + μ conj s`. At `p = (z, w)` it is the skew product of the two standard
-structures along `ξ ↦ -(c conj ξ)`, `c = ν z w + μ z conj w`. -/
+/-- The almost complex structure $`J_N` on the total space $`\mathbb{C} \times \mathbb{C}` of a
+trivialized complex line over a planar base, determined by the real Cauchy–Riemann operator
+$`D s = \bar\partial s + \nu s + \mu \operatorname{conj}(s)`. At $`p = (z, w)` it is the skew
+product of the two standard structures along $`\xi \mapsto -(c \operatorname{conj}(\xi))`,
+$`c = \nu(z) w + \mu(z) \operatorname{conj}(w)`. -/
 noncomputable def normalModelStructure (ν μ : ℂ → ℂ) (p : ℂ × ℂ) :
     AlmostComplexStructure (ℂ × ℂ) :=
   (AlmostComplexStructure.ofComplexModule ℂ).skewProd (AlmostComplexStructure.ofComplexModule ℂ)
     (normalModelShear (ν p.1 * p.2 + μ p.1 * conj p.2))
 
-/-- `J_N` is the skew product of the two standard structures along the shear `ξ ↦ -(c conj ξ)`,
-`c = ν z w + μ z conj w`. -/
+/-- $`J_N` is the skew product of the two standard structures along the shear
+$`\xi \mapsto -(c \operatorname{conj}(\xi))`, $`c = \nu(z) w + \mu(z) \operatorname{conj}(w)`. -/
 theorem normalModelStructure_def (ν μ : ℂ → ℂ) (p : ℂ × ℂ) :
     normalModelStructure ν μ p =
       (AlmostComplexStructure.ofComplexModule ℂ).skewProd
@@ -148,8 +162,8 @@ theorem normalModelStructure_apply (ν μ : ℂ → ℂ) (p ξ : ℂ × ℂ) :
 
 variable {ν μ : ℂ → ℂ}
 
-/-- **Regularity of `J_N`.** As a family of continuous linear maps, `J_N` is `C^n` at `p` when the
-coefficients `ν` and `μ` are `C^n` at the base point `p.1`. -/
+/-- *Regularity of $`J_N`.* As a family of continuous linear maps, $`J_N` is $`C^n` at {lean}`p`
+when the coefficients {lean}`ν` and {lean}`μ` are $`C^n` at the base point {lean}`p.1`. -/
 theorem contDiffAt_normalModelStructure {n : WithTop ℕ∞} {p : ℂ × ℂ} (hν : ContDiffAt ℝ n ν p.1)
     (hμ : ContDiffAt ℝ n μ p.1) :
     ContDiffAt ℝ n
@@ -167,22 +181,22 @@ theorem contDiffAt_normalModelStructure {n : WithTop ℕ∞} {p : ℂ × ℂ} (h
   rw [h]
   exact contDiffAt_const.add ((contDiffAt_const.mul hc).smul contDiffAt_const)
 
-/-- **Regularity of `J_N`.** As a family of continuous linear maps, `J_N` is `C^n` when the
-coefficients `ν` and `μ` are. -/
+/-- *Regularity of $`J_N`.* As a family of continuous linear maps, $`J_N` is $`C^n` when the
+coefficients {lean}`ν` and {lean}`μ` are. -/
 theorem contDiff_normalModelStructure {n : WithTop ℕ∞} (hν : ContDiff ℝ n ν)
     (hμ : ContDiff ℝ n μ) :
     ContDiff ℝ n
       (fun q ↦ LinearMap.toContinuousLinearMap (normalModelStructure ν μ q).toLinearMap) :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_normalModelStructure hν.contDiffAt hμ.contDiffAt
 
-/-- **The projection to the base is holomorphic** at every point: `J_N` lies over the standard
+/-- *The projection to the base is holomorphic* at every point: $`J_N` lies over the standard
 structure of the base. -/
 theorem isJHolomorphicAt_fst_normalModelStructure (p : ℂ × ℂ) :
     IsJHolomorphicAt (normalModelStructure ν μ) (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ)
       Prod.fst p :=
   AlmostComplexStructure.isJHolomorphicAt_fst_skewProd (J₁ := fun _ ↦ _) p
 
-/-- **The projection to the base is holomorphic**: `J_N` lies over the standard structure of the
+/-- *The projection to the base is holomorphic*: $`J_N` lies over the standard structure of the
 base. -/
 theorem isJHolomorphic_fst_normalModelStructure :
     IsJHolomorphic (normalModelStructure ν μ) (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ)
@@ -191,37 +205,40 @@ theorem isJHolomorphic_fst_normalModelStructure :
 
 variable {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U] {J : U → AlmostComplexStructure U}
 
-/-- The base component of a map `J_N`-holomorphic at `y` is holomorphic at `y` into `ℂ` with its
-standard structure. -/
+/-- The base component of a map $`J_N`-holomorphic at {lean}`y` is holomorphic at {lean}`y` into
+$`\mathbb{C}` with its standard structure. -/
 theorem IsJHolomorphicAt.fst_of_normalModelStructure {f : U → ℂ × ℂ} {y : U}
     (hf : IsJHolomorphicAt J (normalModelStructure ν μ) f y) :
     IsJHolomorphicAt J (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ) (fun y ↦ (f y).1) y :=
   IsJHolomorphicAt.fst_of_skewProd (J₁ := fun _ ↦ _) hf
 
-/-- **Vertical maps.** A map `y ↦ (z₀, g y)` into the fibre over `z₀` is `J_N`-holomorphic at `y`
-exactly when `g` is holomorphic at `y` into `ℂ` with its standard structure. -/
+/-- *Vertical maps.* A map $`y \mapsto (z_0, g y)` into the fibre over {lean}`z₀` is
+$`J_N`-holomorphic at {lean}`y` exactly when {lean}`g` is holomorphic at {lean}`y` into
+$`\mathbb{C}` with its standard structure. -/
 theorem isJHolomorphicAt_prodMk_right_normalModelStructure_iff {g : U → ℂ} {z₀ : ℂ} {y : U} :
     IsJHolomorphicAt J (normalModelStructure ν μ) (fun y ↦ (z₀, g y)) y ↔
       IsJHolomorphicAt J (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ) g y :=
   AlmostComplexStructure.isJHolomorphicAt_prodMk_right_skewProd_iff
 
-/-- **Vertical maps, globally.** A map `y ↦ (z₀, g y)` into the fibre over `z₀` is
-`J_N`-holomorphic exactly when `g` is holomorphic into `ℂ` with its standard structure. -/
+/-- *Vertical maps, globally.* A map $`y \mapsto (z_0, g y)` into the fibre over {lean}`z₀` is
+$`J_N`-holomorphic exactly when {lean}`g` is holomorphic into $`\mathbb{C}` with its standard
+structure. -/
 theorem isJHolomorphic_prodMk_right_normalModelStructure_iff {g : U → ℂ} {z₀ : ℂ} :
     IsJHolomorphic J (normalModelStructure ν μ) (fun y ↦ (z₀, g y)) ↔
       IsJHolomorphic J (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ) g := by
   simp only [isJHolomorphic_iff, isJHolomorphicAt_prodMk_right_normalModelStructure_iff]
 
-/-- **The normal fibres are holomorphic discs**: `J_N` restricts to multiplication by `I` on the
-vertical tangent spaces, so every fibre `{z₀} × ℂ` is a `J_N`-holomorphic curve. -/
+/-- *The normal fibres are holomorphic discs*: $`J_N` restricts to multiplication by {name}`I` on
+the vertical tangent spaces, so every fibre $`\{z_0\} \times \mathbb{C}` is a $`J_N`-holomorphic
+curve. -/
 theorem isJHolomorphic_prodMk_right_normalModelStructure (z₀ : ℂ) :
     IsJHolomorphic (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ) (normalModelStructure ν μ)
       (fun w ↦ (z₀, w)) :=
   isJHolomorphic_prodMk_right_normalModelStructure_iff.2 (isJHolomorphic_id _)
 
-/-- **Invariance under normal dilations**, at every point. For every real `a`, the fibrewise
-dilation `(z, w) ↦ (z, a w)` is `J_N`-holomorphic at `p`, because `J_N` depends linearly on the
-normal coordinate. -/
+/-- *Invariance under normal dilations*, at every point. For every real {lean}`a`, the fibrewise
+dilation $`(z, w) \mapsto (z, a w)` is $`J_N`-holomorphic at {lean}`p`, because $`J_N` depends
+linearly on the normal coordinate. -/
 theorem isJHolomorphicAt_prodMap_id_smul_normalModelStructure (a : ℝ) (p : ℂ × ℂ) :
     IsJHolomorphicAt (normalModelStructure ν μ) (normalModelStructure ν μ)
       (Prod.map id (a • ·)) p := by
@@ -236,16 +253,16 @@ theorem isJHolomorphicAt_prodMap_id_smul_normalModelStructure (a : ℝ) (p : ℂ
       conj_ofReal, Prod.mk.injEq, true_and]
     ring
 
-/-- **Invariance under normal dilations.** For every real `a`, the fibrewise dilation
-`(z, w) ↦ (z, a w)` is `J_N`-holomorphic, because `J_N` depends linearly on the normal
+/-- *Invariance under normal dilations.* For every real {lean}`a`, the fibrewise dilation
+$`(z, w) \mapsto (z, a w)` is $`J_N`-holomorphic, because $`J_N` depends linearly on the normal
 coordinate. This scale invariance is the one expected of a limit of normal rescalings. -/
 theorem isJHolomorphic_prodMap_id_smul_normalModelStructure (a : ℝ) :
     IsJHolomorphic (normalModelStructure ν μ) (normalModelStructure ν μ)
       (Prod.map id (a • ·)) :=
   (isJHolomorphic_iff _ _ _).2 (isJHolomorphicAt_prodMap_id_smul_normalModelStructure a)
 
-/-- The projection to the base of a curve that is `J_N`-holomorphic at `y`, for the standard
-structure on the source, is complex differentiable at `y`. -/
+/-- The projection to the base of a curve that is $`J_N`-holomorphic at {lean}`y`, for the standard
+structure on the source, is complex differentiable at {lean}`y`. -/
 theorem IsJHolomorphicAt.differentiableAt_fst_of_normalModelStructure {u : ℂ → ℂ × ℂ} {y : ℂ}
     (hu : IsJHolomorphicAt (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ)
       (normalModelStructure ν μ) u y) :
@@ -253,16 +270,18 @@ theorem IsJHolomorphicAt.differentiableAt_fst_of_normalModelStructure {u : ℂ �
   isConstStructureJHolomorphicAt_ofComplexModule_iff.1
     ((isJHolomorphicAt_constStructure_iff _ _ _ _).1 hu.fst_of_normalModelStructure)
 
-/-- **Holomorphic curves in the normal model.** A curve `t ↦ (f t, v t)`, parametrized by an
-open set of `ℂ` with its standard structure, is `J_N`-holomorphic at `t` exactly when its base
-component `f` is holomorphic at `t`, its normal component `v` is differentiable at `t`, and `v`
-solves the normal Cauchy–Riemann equation pulled back by `f` there:
+/-- *Holomorphic curves in the normal model.* A curve $`t \mapsto (f t, v t)`, parametrized by an
+open set of $`\mathbb{C}` with its standard structure, is $`J_N`-holomorphic at {lean}`t` exactly
+when its base component {lean}`f` is holomorphic at {lean}`t`, its normal component {lean}`v` is
+differentiable at {lean}`t`, and {lean}`v` solves the normal Cauchy–Riemann equation pulled back by
+{lean}`f` there:
 
-`∂bar v + conj f' (ν(f) v + μ(f) conj v) = 0`.
+$`\bar\partial v + \operatorname{conj}(f') (\nu(f) v + \mu(f) \operatorname{conj}(v)) = 0`.
 
-At a critical point of `f` the equation reduces to `∂bar v = 0`. For `f` the identity this is the
-equation `∂bar s + ν s + μ conj s = 0` of a `J_N`-holomorphic section
-(`TauCeti.isJHolomorphicAt_graph_normalModelStructure_iff`). -/
+At a critical point of {lean}`f` the equation reduces to $`\partial\operatorname{bar}(v) = 0`. For
+{lean}`f` the identity this is the equation
+$`\bar\partial s + \nu s + \mu \operatorname{conj}(s) = 0` of a $`J_N`-holomorphic section
+({forward}`TauCeti.isJHolomorphicAt_graph_normalModelStructure_iff`). -/
 theorem isJHolomorphicAt_prodMk_normalModelStructure_iff {f v : ℂ → ℂ} {t : ℂ} :
     IsJHolomorphicAt (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ) (normalModelStructure ν μ)
         (fun t ↦ (f t, v t)) t ↔
@@ -305,9 +324,9 @@ theorem isJHolomorphicAt_prodMk_normalModelStructure_iff {f v : ℂ → ℂ} {t 
     exact isJHolomorphicAt_of_hasFDerivAt
       ((hf.restrictScalars ℝ).hasFDerivAt.prodMk hv.hasFDerivAt) ((key hf).2 heq)
 
-/-- **Holomorphic sections are the kernel of the normal operator.** A section `s` has
-`J_N`-holomorphic graph at `z` exactly when it is differentiable at `z` and solves the real
-Cauchy–Riemann equation `∂bar s + ν s + μ conj s = 0` there. -/
+/-- *Holomorphic sections are the kernel of the normal operator.* A section {lean}`s` has
+$`J_N`-holomorphic graph at {lean}`z` exactly when it is differentiable at {lean}`z` and solves the
+real Cauchy–Riemann equation $`\bar\partial s + \nu s + \mu \operatorname{conj}(s) = 0` there. -/
 theorem isJHolomorphicAt_graph_normalModelStructure_iff {s : ℂ → ℂ} {z : ℂ} :
     IsJHolomorphicAt (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ) (normalModelStructure ν μ)
         (fun z ↦ (z, s z)) z ↔
@@ -315,9 +334,9 @@ theorem isJHolomorphicAt_graph_normalModelStructure_iff {s : ℂ → ℂ} {z : �
   rw [isJHolomorphicAt_prodMk_normalModelStructure_iff (f := fun z ↦ z)]
   simp [add_assoc]
 
-/-- **`J_N`-holomorphic sections are the solutions of the normal operator.** The graph of `s` is
-`J_N`-holomorphic exactly when `s` is differentiable and solves `∂bar s + ν s + μ conj s = 0`
-everywhere. -/
+/-- *$`J_N`-holomorphic sections are the solutions of the normal operator.* The graph of {lean}`s`
+is $`J_N`-holomorphic exactly when {lean}`s` is differentiable and solves
+$`\bar\partial s + \nu s + \mu \operatorname{conj}(s) = 0` everywhere. -/
 theorem isJHolomorphic_graph_normalModelStructure_iff {s : ℂ → ℂ} :
     IsJHolomorphic (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ) (normalModelStructure ν μ)
         (fun z ↦ (z, s z)) ↔
@@ -327,8 +346,9 @@ theorem isJHolomorphic_graph_normalModelStructure_iff {s : ℂ → ℂ} :
 
 /-! ### The taming form -/
 
-/-- The constant-coefficient bilinear form `ω(w, η)` on `ℂ × ℂ`, the standard area form `ω` of the
-fibre. Its radial primitive is the fibre part of the primitive of the taming form. -/
+/-- The constant-coefficient bilinear form $`\omega(w, \eta)` on $`\mathbb{C} \times \mathbb{C}`,
+the standard area form $`\omega` of the fibre. Its radial primitive is the fibre part of the
+primitive of the taming form. -/
 private noncomputable def normalModelBilin : (ℂ × ℂ) →L[ℝ] (ℂ × ℂ) →L[ℝ] ℝ :=
   stdComplexSymplecticForm.toBilinForm.toContinuousBilinearMap.bilinearComp
     (ContinuousLinearMap.snd ℝ ℂ ℂ) (ContinuousLinearMap.snd ℝ ℂ ℂ)
@@ -337,19 +357,19 @@ private theorem normalModelBilin_apply (p u : ℂ × ℂ) :
     normalModelBilin p u = stdComplexSymplecticForm p.2 u.2 := by
   simp [normalModelBilin]
 
-/-- The connection part `(|w|² / 2) A(z) ξ` of the primitive of the taming form. -/
+/-- The connection part $`(|w|^2 / 2) A(z) \xi` of the primitive of the taming form. -/
 private noncomputable def normalModelConnection (A : ℂ → ℂ [⋀^Fin 1]→L[ℝ] ℝ) (p : ℂ × ℂ) :
     (ℂ × ℂ) [⋀^Fin 1]→L[ℝ] ℝ :=
   (‖p.2‖ ^ 2 / 2) •
     ContinuousAlternatingMap.compContinuousLinearMapCLM (ContinuousLinearMap.fst ℝ ℂ ℂ) (A p.1)
 
-/-- The connection one-form `λ` of the normal model, for a real connection one-form `A` on the
-base:
+/-- The connection one-form $`\lambda` of the normal model, for a real connection one-form {lean}`A`
+on the base:
 
-`λ(z, w)(ξ, η) = (ω(w, η) + |w|² A(z) ξ) / 2`,
+$`\lambda(z, w)(\xi, \eta) = (\omega(w, \eta) + |w|^2 A(z) \xi) / 2`,
 
-with `ω` the standard area form of `ℂ`. In polar coordinates `w = ρ e^{iθ}` on the fibre,
-`ω(w, dw) = ρ² dθ`, so this is `(ρ² / 2) (dθ + A)`. -/
+with $`\omega` the standard area form of $`\mathbb{C}`. In polar coordinates $`w = \rho e^{i\theta}`
+on the fibre, $`\omega(w, dw) = \rho^2 d\theta`, so this is $`(\rho^2 / 2) (d\theta + A)`. -/
 noncomputable def normalModelPrimitive (A : ℂ → ℂ [⋀^Fin 1]→L[ℝ] ℝ) :
     ℂ × ℂ → (ℂ × ℂ) [⋀^Fin 1]→L[ℝ] ℝ :=
   ContinuousLinearMap.liouvilleFormCLM normalModelBilin + normalModelConnection A
@@ -363,17 +383,17 @@ theorem normalModelPrimitive_apply (A : ℂ → ℂ [⋀^Fin 1]→L[ℝ] ℝ) (p
   simp [normalModelPrimitive, normalModelConnection, normalModelBilin_apply, Function.comp_def, hv]
   ring
 
-/-- The taming form `Ω = K π^*ω₀ + dλ` of the normal model, for a parameter `K`, a two-form `ω₀`
-on the base and a real connection one-form `A`: the base form scaled by `K`, plus the exterior
-derivative `d((ρ² / 2) (dθ + A))` of `normalModelPrimitive`, the area form of the fibres twisted
-by the connection `A`. -/
+/-- The taming form $`\Omega = K \pi^*\omega_0 + d\lambda` of the normal model, for a parameter
+{lean}`K`, a two-form {lean}`ω₀` on the base and a real connection one-form {lean}`A`: the base form
+scaled by {lean}`K`, plus the exterior derivative $`d((\rho^2 / 2) (d\theta + A))` of
+{name}`normalModelPrimitive`, the area form of the fibres twisted by the connection {lean}`A`. -/
 noncomputable def normalModelForm (K : ℝ) (ω₀ : ℂ → ℂ [⋀^Fin 2]→L[ℝ] ℝ)
     (A : ℂ → ℂ [⋀^Fin 1]→L[ℝ] ℝ) (p : ℂ × ℂ) : (ℂ × ℂ) [⋀^Fin 2]→L[ℝ] ℝ :=
   K • (ω₀ p.1).compContinuousLinearMap (ContinuousLinearMap.fst ℝ ℂ ℂ) +
     extDeriv (normalModelPrimitive A) p
 
-/-- The taming form is `K` times the pullback of the base form plus the exterior derivative of the
-connection one-form. -/
+/-- The taming form is {lean}`K` times the pullback of the base form plus the exterior derivative of
+the connection one-form. -/
 theorem normalModelForm_def (K : ℝ) (ω₀ : ℂ → ℂ [⋀^Fin 2]→L[ℝ] ℝ)
     (A : ℂ → ℂ [⋀^Fin 1]→L[ℝ] ℝ) :
     normalModelForm K ω₀ A =
@@ -406,8 +426,8 @@ theorem contDiff_normalModelPrimitive {n : WithTop ℕ∞} (hA : ContDiff ℝ n 
     ContDiff ℝ n (normalModelPrimitive A) :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_normalModelPrimitive hA.contDiffAt
 
-/-- The derivative of the coefficient `(|w|² / 2) A(z) ξ` of the connection part of the primitive
-in the direction `v`. -/
+/-- The derivative of the coefficient $`(|w|^2 / 2) A(z) \xi` of the connection part of the
+primitive in the direction {lean}`v`. -/
 private theorem fderiv_normalModelConnection_apply {p : ℂ × ℂ} (hA : DifferentiableAt ℝ A p.1)
     (u v : ℂ × ℂ) :
     fderiv ℝ (fun y ↦ normalModelConnection A y (fun _ ↦ u)) p v =
@@ -425,12 +445,12 @@ private theorem fderiv_normalModelConnection_apply {p : ℂ × ℂ} (hA : Differ
   simp
   ring
 
-/-- **The taming form in coordinates.** At `p = (z, w)`, for `A` differentiable at `z`,
+/-- *The taming form in coordinates.* At $`p = (z, w)`, for {lean}`A` differentiable at $`z`,
 
-`Ω(X, Y) = K ω₀(z)(ξ, ξ') + ω(η, η') + ⟪w, η⟫ A(z) ξ' - ⟪w, η'⟫ A(z) ξ + (|w|² / 2) dA(z)(ξ, ξ')`
+$`\Omega(X, Y) = K \omega_0(z)(\xi, \xi') + \omega(\eta, \eta') + \langle w, \eta \rangle A(z) \xi' - \langle w, \eta' \rangle A(z) \xi + (|w|^2 / 2) dA(z)(\xi, \xi')`
 
-for `X = (ξ, η)` and `Y = (ξ', η')`. On the vertical tangent spaces it is the fibre area form,
-and along the zero section it is `K π^*ω₀` plus the fibre area form. -/
+for $`X = (\xi, \eta)` and $`Y = (\xi', \eta')`. On the vertical tangent spaces it is the fibre area
+form, and along the zero section it is $`K \pi^*\omega_0` plus the fibre area form. -/
 theorem normalModelForm_apply {p : ℂ × ℂ} (hA : DifferentiableAt ℝ A p.1) (X Y : ℂ × ℂ) :
     normalModelForm K ω₀ A p ![X, Y] =
       K * ω₀ p.1 ![X.1, Y.1] + stdComplexSymplecticForm X.2 Y.2 +
@@ -455,8 +475,8 @@ theorem normalModelForm_apply {p : ℂ × ℂ} (hA : DifferentiableAt ℝ A p.1)
     Function.comp_def, hfst, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
-/-- **The taming form is closed** at every point over which the base form is differentiable and
-the connection is `C²`. -/
+/-- *The taming form is closed* at every point over which the base form is differentiable and
+the connection is $`C^2`. -/
 theorem extDeriv_normalModelForm_apply {p : ℂ × ℂ} (hω₀ : DifferentiableAt ℝ ω₀ p.1)
     (hA : ContDiffAt ℝ 2 A p.1) : extDeriv (normalModelForm K ω₀ A) p = 0 := by
   have hprim := contDiffAt_normalModelPrimitive hA
@@ -478,7 +498,7 @@ theorem extDeriv_normalModelForm_apply {p : ℂ × ℂ} (hω₀ : Differentiable
     extDeriv_extDeriv_apply hprim (by simp), add_zero]
   exact (extDeriv_smul_field K _).trans (by rw [hbase, smul_zero])
 
-/-- **The taming form is closed** for a differentiable base form and a `C²` connection. -/
+/-- *The taming form is closed* for a differentiable base form and a $`C^2` connection. -/
 theorem extDeriv_normalModelForm (hω₀ : Differentiable ℝ ω₀) (hA : ContDiff ℝ 2 A) :
     extDeriv (normalModelForm K ω₀ A) = 0 :=
   funext fun _ ↦ extDeriv_normalModelForm_apply (hω₀ _) hA.contDiffAt
@@ -494,10 +514,11 @@ theorem normalModelForm_apply_vertical {p : ℂ × ℂ} (hA : DifferentiableAt �
   rw [normalModelForm_apply hA]
   simp [h₀, h₁, h₂]
 
-/-- **The pointwise taming estimate.** At `p = (z, w)`, suppose `|ν(z)| + |μ(z)| ≤ m`,
-`‖A(z)‖ ≤ a` and `‖dA(z)‖ ≤ b`. Then for every tangent vector `X = (ξ, η)`
+/-- *The pointwise taming estimate.* At $`p = (z, w)`, suppose $`|\nu(z)| + |\mu(z)| \le m`,
+$`\|A(z)\| \le a` and $`\|dA(z)\| \le b`. Then for every tangent vector $`X = (\xi, \eta)`
 
-`K ω₀(z)(1, I) |ξ|² + |η|² - 2 |w| (m + a) |ξ| |η| - |w|² (2 m a + b / 2) |ξ|² ≤ Ω(X, J_N X)`. -/
+$`K \omega_0(z)(1, I) |\xi|^2 + |\eta|^2 - 2 |w| (m + a) |\xi| |\eta| - |w|^2 (2 m a + b / 2) |\xi|^2 \le \Omega(X, J_N X)`.
+-/
 private theorem sub_le_normalModelForm_apply_normalModelStructure {p : ℂ × ℂ}
     (hA : DifferentiableAt ℝ A p.1) {m a b : ℝ} (hm : ‖ν p.1‖ + ‖μ p.1‖ ≤ m)
     (ha : ‖A p.1‖ ≤ a) (hb : ‖extDeriv A p.1‖ ≤ b) (X : ℂ × ℂ) :
@@ -562,15 +583,16 @@ private theorem sub_le_normalModelForm_apply_normalModelStructure {p : ℂ × �
     mul_le_mul_of_nonneg_left hc
       (mul_nonneg (mul_nonneg (mul_nonneg zero_le_two hr) ha₀) (sq_nonneg x))]
 
-/-- **Quantitative taming on a disc bundle.** At `p = (z, w)` with `|w| ≤ R`, suppose
-`|ν(z)| + |μ(z)| ≤ m`, `‖A(z)‖ ≤ a` and `‖dA(z)‖ ≤ b`. If
-`K ω₀(z)(1, I) ≥ R² (3 (m + a)² + b) + δ`, then for every tangent vector `X = (ξ, η)`
+/-- *Quantitative taming on a disc bundle.* At $`p = (z, w)` with $`|w| \le R`, suppose
+$`|\nu(z)| + |\mu(z)| \le m`, $`\|A(z)\| \le a` and $`\|dA(z)\| \le b`. If
+$`K \omega_0(z)(1, I) \ge R^2 (3 (m + a)^2 + b) + \delta`, then for every tangent vector
+$`X = (\xi, \eta)`
 
-`δ |ξ|² + |η|² / 2 ≤ Ω(X, J_N X)`.
+$`\delta |\xi|^2 + |\eta|^2 / 2 \le \Omega(X, J_N X)`.
 
 The constants depend only on bounds for the coefficients of the normal operator, the connection
-and its curvature, so a single `K` serves a whole disc bundle over a region where these bounds
-hold and `ω₀` is bounded below. -/
+and its curvature, so a single {lean}`K` serves a whole disc bundle over a region where these bounds
+hold and {lean}`ω₀` is bounded below. -/
 theorem le_normalModelForm_apply_normalModelStructure {p : ℂ × ℂ}
     (hA : DifferentiableAt ℝ A p.1) {m a b R δ : ℝ} (hm : ‖ν p.1‖ + ‖μ p.1‖ ≤ m)
     (ha : ‖A p.1‖ ≤ a) (hb : ‖extDeriv A p.1‖ ≤ b) (hR : ‖p.2‖ ≤ R)
@@ -593,10 +615,11 @@ theorem le_normalModelForm_apply_normalModelStructure {p : ℂ × ℂ}
         gcongr
     _ ≤ _ := sub_le_normalModelForm_apply_normalModelStructure hA hm ha hb X
 
-/-- **The taming form tames `J_N` on every bounded disc bundle.** Over a compact set `S` of the
-base on which `ν`, `μ` and `ω₀` are continuous and `ω₀` is positive, for a connection `A` that is
-`C¹` at every point of `S`, and every radius `R`, there is `K₀` such that for all `K ≥ K₀` the form
-`Ω_K` tames `J_N` at every point `(z, w)` with `z ∈ S` and `|w| ≤ R`. -/
+/-- *The taming form tames $`J_N` on every bounded disc bundle.* Over a compact set {lean}`S` of the
+base on which {lean}`ν`, {lean}`μ` and {lean}`ω₀` are continuous and {lean}`ω₀` is positive, for a
+connection {lean}`A` that is $`C^1` at every point of {lean}`S`, and every radius {lean}`R`, there
+is $`K_0` such that for all $`K \ge K_0` the form $`\Omega_K` tames $`J_N` at every point $`(z, w)`
+with $`z \in S` and $`|w| \le R`. -/
 theorem exists_forall_normalModelForm_apply_normalModelStructure_pos {S : Set ℂ} (hS : IsCompact S)
     (hν : ContinuousOn ν S) (hμ : ContinuousOn μ S) (hω₀ : ContinuousOn ω₀ S)
     (hω₀_pos : ∀ z ∈ S, 0 < ω₀ z ![1, I]) (hA : ∀ z ∈ S, ContDiffAt ℝ 1 A z) (R : ℝ) :

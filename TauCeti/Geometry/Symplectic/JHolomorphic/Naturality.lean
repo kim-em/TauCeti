@@ -7,30 +7,33 @@ module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Linearization
 
+set_option doc.verso true
+
 /-!
 # Naturality of the Cauchy–Riemann linearization
 
 The local expression for the linearized Cauchy–Riemann operator transforms tensorially at a
-pseudoholomorphic map. If a `C²` target map `Φ` intertwines the target endomorphism fields `J`
-and `K` near `u x`, then its differential carries `D_u ξ` to
-`D_(Φ ∘ u) (dΦ ∘ ξ)` at a zero of the Cauchy–Riemann defect. This is the overlap identity
-needed to define the linearization independently of target coordinates.
+pseudoholomorphic map. If a $`C^2` target map $`\Phi` intertwines the target endomorphism fields
+$`J` and $`K` near $`u(x)`, then its differential carries $`D_u \xi` to
+$`D_{\Phi \circ u}(d\Phi \circ \xi)` at a zero of the Cauchy–Riemann defect. This is the overlap
+identity needed to define the linearization independently of target coordinates.
 
-We also retain the off-zero formula: the additional term is the second derivative of `Φ`
+We also retain the off-zero formula: the additional term is the second derivative of $`\Phi`
 applied to the variation and the nonlinear defect. Thus tensorial transformation holds at
-solutions without assuming that `J` is integrable or that the coordinate change is affine.
+solutions without assuming that $`J` is integrable or that the coordinate change is affine.
 The endomorphisms need not square to minus one for these chain-rule identities.
 
-Source maps need no correction term. If the differential of `ψ : U' → U` at `y` intertwines
-the source endomorphisms `j'` and `j`, as a holomorphic change of source coordinate does, then
-both the defect and the linearization of `u ∘ ψ`, on the variation `ξ ∘ ψ`, are those of `u` at
-`ψ y` composed with `dψ y`, whether or not `u` is pseudoholomorphic. This needs only first
-derivatives at the point, and `dψ y` need not be invertible: branched maps such as `z ↦ z ^ k`
-are included. When `dψ y` is surjective, the defects of `u ∘ ψ` and `u` vanish together.
+Source maps need no correction term. If the differential of $`\psi : U' \to U` at $`y` intertwines
+the source endomorphisms $`j'` and $`j`, as a holomorphic change of source coordinate does, then
+both the defect and the linearization of $`u \circ \psi`, on the variation $`\xi \circ \psi`, are
+those of $`u` at $`\psi y` composed with $`d\psi(y)`, whether or not $`u` is pseudoholomorphic. This
+needs only first derivatives at the point, and $`d\psi(y)` need not be invertible: branched maps
+such as $`z \mapsto z^k` are included. When $`d\psi(y)` is surjective, the defects of
+$`u \circ \psi` and $`u` vanish together.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 (linearization and its independence of coordinates at a holomorphic map).
 -/
 
@@ -65,7 +68,7 @@ theorem cauchyRiemannOperator_comp
     Function.comp_apply, map_sub]
   rw [h]
 
-/-- Under a `C²` target map intertwining `J` and `K` near the image, the linearization
+/-- Under a $`C^2` target map intertwining {lean}`J` and {lean}`K` near the image, the linearization
 transforms by the differential, with a second-derivative correction proportional to the
 nonlinear Cauchy–Riemann defect; evaluated form. -/
 theorem cauchyRiemannLinearization_comp_apply
@@ -108,7 +111,7 @@ theorem cauchyRiemannLinearization_comp_apply
   rw [hbase]
   linear_combination (norm := module) ht
 
-/-- Under a `C²` target map intertwining `J` and `K` near the image, the linearization
+/-- Under a $`C^2` target map intertwining {lean}`J` and {lean}`K` near the image, the linearization
 transforms by the differential, with a second-derivative correction proportional to the
 nonlinear Cauchy–Riemann defect. -/
 theorem cauchyRiemannLinearization_comp
@@ -127,7 +130,7 @@ theorem cauchyRiemannLinearization_comp
   rw [cauchyRiemannLinearization_comp_apply j J K u ξ Φ x v hu hξ hΦ hJ hK hJK, add_apply,
     comp_apply, comp_apply]
 
-/-- At a zero of the Cauchy–Riemann defect, the linearization is natural under a `C²`
+/-- At a zero of the Cauchy–Riemann defect, the linearization is natural under a $`C^2`
 target coordinate change. No integrability of the target structures is required. -/
 theorem cauchyRiemannLinearization_comp_of_cauchyRiemannOperator_eq_zero
     (j : U →L[ℝ] U) (J : V → V →L[ℝ] V) (K : W → W →L[ℝ] W)
@@ -144,9 +147,10 @@ theorem cauchyRiemannLinearization_comp_of_cauchyRiemannOperator_eq_zero
   rw [cauchyRiemannLinearization_comp j J K u ξ Φ x hu hξ hΦ hJ hK hJK, hhol, comp_zero,
     add_zero]
 
-/-- Let `dΦ` intertwine `J` and `K` near `u x`. At a vanishing defect, the normalized
-linearization of the transformed map `Φ ∘ u` in the transformed direction `y ↦ dΦ(u y)(ξ y)` is
-`dΦ(u x)` composed with the normalized linearization of `u` in the direction `ξ`. -/
+/-- Let $`d\Phi` intertwine {lean}`J` and {lean}`K` near {lean}`u x`. At a vanishing defect, the
+normalized linearization of the transformed map $`\Phi \circ u` in the transformed direction
+$`y \mapsto d\Phi(u(y))(\xi(y))` is $`d\Phi(u(x))` composed with the normalized linearization of
+{lean}`u` in the direction {lean}`ξ`. -/
 theorem normalizedCauchyRiemannLinearization_comp_of_cauchyRiemannOperator_eq_zero
     (j : U →L[ℝ] U) (J : V → V →L[ℝ] V) (K : W → W →L[ℝ] W)
     (u ξ : U → V) (Φ : V → W) (x : U)
@@ -171,9 +175,9 @@ section Source
 
 variable {U' : Type*} [NormedAddCommGroup U'] [NormedSpace ℝ U']
 
-/-- The nonlinear Cauchy–Riemann defect is natural under a source map whose differential
-intertwines the source endomorphisms: the defect of `u ∘ ψ` at `y` is the defect of `u` at
-`ψ y` composed with `dψ y`. -/
+/-- The nonlinear Cauchy–Riemann defect is natural under a source map whose differential intertwines
+the source endomorphisms: the defect of $`u \circ \psi` at {lean}`y` is the defect of {lean}`u` at
+{lean}`ψ y` composed with $`d\psi(y)`. -/
 theorem cauchyRiemannOperator_comp_right
     (j' : U' →L[ℝ] U') (j : U →L[ℝ] U) (J : V → V →L[ℝ] V) (u : U → V) (ψ : U' → U) (y : U')
     (hu : DifferentiableAt ℝ u (ψ y)) (hψ : DifferentiableAt ℝ ψ y)
@@ -187,7 +191,8 @@ theorem cauchyRiemannOperator_comp_right
     h]
 
 /-- Under a source map with surjective differential intertwining the source endomorphisms,
-`u ∘ ψ` has vanishing Cauchy–Riemann defect at `y` exactly when `u` does at `ψ y`. -/
+$`u \circ \psi` has vanishing Cauchy–Riemann defect at {lean}`y` exactly when {lean}`u` does at
+{lean}`ψ y`. -/
 theorem cauchyRiemannOperator_comp_right_eq_zero_iff
     (j' : U' →L[ℝ] U') (j : U →L[ℝ] U) (J : V → V →L[ℝ] V) (u : U → V) (ψ : U' → U) (y : U')
     (hu : DifferentiableAt ℝ u (ψ y)) (hψ : DifferentiableAt ℝ ψ y)
@@ -200,9 +205,10 @@ theorem cauchyRiemannOperator_comp_right_eq_zero_iff
   obtain ⟨w, rfl⟩ := h v
   simpa using congrArg (fun L : U' →L[ℝ] V ↦ L w) h0
 
-/-- The Cauchy–Riemann linearization is natural under a source map whose differential
-intertwines the source endomorphisms: the linearization of `u ∘ ψ` on `ξ ∘ ψ` at `y` is that
-of `u` on `ξ` at `ψ y` composed with `dψ y`. No holomorphicity of `u` is needed. -/
+/-- The Cauchy–Riemann linearization is natural under a source map whose differential intertwines
+the source endomorphisms: the linearization of $`u \circ \psi` on $`\xi \circ \psi` at {lean}`y` is
+that of {lean}`u` on {lean}`ξ` at {lean}`ψ y` composed with $`d\psi(y)`. No holomorphicity of
+{lean}`u` is needed. -/
 theorem cauchyRiemannLinearization_comp_right
     (j' : U' →L[ℝ] U') (j : U →L[ℝ] U) (J : V → V →L[ℝ] V) (u ξ : U → V) (ψ : U' → U)
     (y : U') (hu : DifferentiableAt ℝ u (ψ y)) (hξ : DifferentiableAt ℝ ξ (ψ y))

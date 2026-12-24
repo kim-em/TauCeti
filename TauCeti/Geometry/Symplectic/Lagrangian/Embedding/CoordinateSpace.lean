@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Geometry.Symplectic.Complex.CoordinateSpace
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real locus as a Lagrangian embedding
 
-For a finite index type `ι`, the real locus `ι → ℝ` in complex coordinate space `ι → ℂ` is a
-Lagrangian embedding for the standard symplectic form `ω₀ = Σ_j ds_j ∧ dt_j` and for each of its
-nonzero multiples `c ω₀`.
+For a finite index type $`\iota`, the real locus $`\iota \to \mathbb{R}` in complex coordinate space
+$`\iota \to \mathbb{C}` is a Lagrangian embedding for the standard symplectic form
+$`\omega_0 = \Sigma_j ds_j \land dt_j` and for each of its nonzero multiples $`c \omega_0`.
 
-`TauCeti.Geometry.Symplectic.Complex.CoordinateSpace` proves the linear statement, that the real
-subspace is Lagrangian for `ω₀`. This file lifts it to the manifold-level predicate
-`IsLagrangianEmbedding`, giving the flat coordinate model of an embedded Lagrangian submanifold.
-The nonzero rescalings are kept because the sign of `c` matters downstream: `c = 1` pairs with
-the complex structure `I`, which `ω₀` tames, while `c = -1` pairs with `-I`, which `-ω₀` tames,
-and both comparisons recover that the real locus is totally real.
+{module}`TauCeti.Geometry.Symplectic.Complex.CoordinateSpace` proves the linear statement, that the
+real subspace is Lagrangian for $`\omega_0`. This file lifts it to the manifold-level predicate
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding`, giving the flat coordinate
+model of an embedded Lagrangian submanifold. The nonzero rescalings are kept because the sign of
+$`c` matters downstream: $`c = 1` pairs with the complex structure $`I`, which $`\omega_0` tames,
+while $`c = -1` pairs with $`-I`, which $`-\omega_0` tames, and both comparisons recover that the
+real locus is totally real.
 
 ## Main results
 
-* `TauCeti.isLagrangianEmbedding_realLocus_rescale`: the real locus is a Lagrangian embedding for
-  every nonzero multiple `c ω₀`.
-* `TauCeti.isLagrangianEmbedding_realLocus`: the case `c = 1`.
+* {forward}`TauCeti.isLagrangianEmbedding_realLocus_rescale`: the real locus is a Lagrangian
+  embedding for every nonzero multiple $`c \omega_0`.
+* {forward}`TauCeti.isLagrangianEmbedding_realLocus`: the case $`c = 1`.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Sections 2.1 and 3.4.
 -/
 
@@ -43,7 +47,7 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι]
 
 /-- The real locus in complex coordinate space is a Lagrangian embedding for every nonzero
-multiple `c Σ_j ds_j ∧ dt_j` of the standard symplectic form. -/
+multiple $`c \Sigma_j ds_j \land dt_j` of the standard symplectic form. -/
 theorem isLagrangianEmbedding_realLocus_rescale (c : ℝ) (hc : c ≠ 0) :
     (SymplecticForm.isNondegenerate_constSmooth
         ((stdComplexPiSymplecticForm ι).rescale c hc)).IsLagrangianEmbedding
@@ -55,8 +59,9 @@ theorem isLagrangianEmbedding_realLocus_rescale (c : ℝ) (hc : c ≠ 0) :
       ((SymplecticForm.isLagrangian_rescale_iff _ _).2
         isLagrangian_stdComplexPiSymplecticForm_range_ofReal))
 
-/-- The real locus in complex coordinate space is a Lagrangian embedding for the standard
-symplectic form `Σ_j ds_j ∧ dt_j`: the case `c = 1` of `isLagrangianEmbedding_realLocus_rescale`. -/
+/-- The real locus in complex coordinate space is a Lagrangian embedding for the standard symplectic
+form $`\Sigma_j ds_j \land dt_j`: the case $`c = 1` of
+{name}`isLagrangianEmbedding_realLocus_rescale`. -/
 theorem isLagrangianEmbedding_realLocus :
     (SymplecticForm.isNondegenerate_constSmooth
         (stdComplexPiSymplecticForm ι)).IsLagrangianEmbedding

@@ -15,52 +15,59 @@ import TauCeti.Analysis.ODE.DysonSeries.SymmetricLoop
 import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joining loops with the same return map
 
 The normal operator of an orbit torus, in a unitary trivialization of its normal line identified
-with `ℂ`, is written through a loop `S` of symmetric real-linear maps of `ℂ`, periodic with the
-period `d` of the orbit: the propagator `Ψ = dysonSeriesLeft (i S)` of the loop equation
-`w' = i S(t) w` has as value `Ψ(d)` the linearized return map of the orbit, and the twisted
-determinant signs of the torus are constant along continuous families of such loops whose return
-maps stay nondegenerate (`TauCeti.torusTwistSign_eq_of_isPreconnected_of_continuous`).
+with $`\mathbb{C}`, is written through a loop $`S` of symmetric real-linear maps of $`\mathbb{C}`,
+periodic with the period $`d` of the orbit: the propagator
+$`\Psi = \operatorname{dysonSeriesLeft}(i(S))` of the loop equation $`w' = i S(t) w` has as value
+$`\Psi(d)` the linearized return map of the orbit, and the twisted determinant signs of the torus
+are constant along continuous families of such loops whose return maps stay nondegenerate
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.TwistSign")}`TauCeti.torusTwistSign_eq_of_isPreconnected_of_continuous`).
 
-This file shows that two such loops `S₀` and `S₁` with the same return map `P` are joined by a
-continuous family of loops of the same kind, all with return map `P`, as soon as their
-propagators `Ψ₀` and `Ψ₁` are close on one period, in the sense that for `0 ≤ t ≤ d` every map of
-the segment from `Ψ₀(t)` to `Ψ₁(t)` is invertible
-(`TauCeti.exists_loops_dysonSeriesLeft_eq_of_forall_isUnit`). Since the return map is `P` all
-along the family, every iterate of it that is nondegenerate for `S₀` stays nondegenerate along
+This file shows that two such loops $`S_0` and $`S_1` with the same return map $`P` are joined by a
+continuous family of loops of the same kind, all with return map $`P`, as soon as their propagators
+$`\Psi_0` and $`\Psi_1` are close on one period, in the sense that for $`0 \le t \le d` every map of
+the segment from $`\Psi_0(t)` to $`\Psi_1(t)` is invertible
+({forward}`TauCeti.exists_loops_dysonSeriesLeft_eq_of_forall_isUnit`). Since the return map is $`P`
+all along the family, every iterate of it that is nondegenerate for $`S_0` stays nondegenerate along
 the family, which is what the constancy of the twisted signs needs. For instance, a smooth loop
 whose propagator approximates a given path of symplectic matrices with the same endpoint can be
 joined in this way to a loop whose propagator is that path.
 
-Some closeness hypothesis is needed: the constant loops `0` and `(2π / d) id` both have return map
-`1`, but their propagators, the constant path and a full turn of rotations, are not homotopic
+Some closeness hypothesis is needed: the constant loops $`0` and $`(2\pi / d) id` both have return
+map $`1`, but their propagators, the constant path and a full turn of rotations, are not homotopic
 with fixed endpoints among maps of determinant one, so no such family joins them.
 
-**The construction.** Interpolate linearly, `M_τ(t) = Ψ₀(t) + τ (Ψ₁(t) - Ψ₀(t))`, and normalize
-the determinant, `Ψ_τ(t) = (det M_τ(t))^(-1/2) M_τ(t)`. The propagators of symmetric loops have
-determinant one (`TauCeti.det_dysonSeriesLeft_eq_one`) and satisfy `Ψᵢ(t + d) = Ψᵢ(t) P`, so
-`M_τ(t + d) = M_τ(t) P`, the determinant of `M_τ(t)` is `d`-periodic in `t`, and it is positive:
-on `[0, d]` it does not vanish along the segment and it is `1` at `τ = 0`. Hence
-`Ψ_τ(t + d) = Ψ_τ(t) P`, `Ψ_τ(0) = 1` and `det Ψ_τ = 1`. The inverse `Φ_τ = Ψ_τ⁻¹` is then a
-frame compatible with the seam, `P Φ_τ(t + d) = Φ_τ(t)`, and `S_τ` is its connection
-`S_τ = i Φ_τ⁻¹ Φ_τ'` (`TauCeti.frameConnection`). It is `d`-periodic
-(`TauCeti.frameConnection_periodic`), as smooth as the loops (`TauCeti.contDiff_frameConnection`),
-symmetric because `Φ_τ` has determinant one and so preserves the area form of `ℂ`
-(`TauCeti.isSymmetric_frameConnection`), and its propagator is `Φ_τ⁻¹ Φ_τ(0) = Ψ_τ`
-(`TauCeti.comp_dysonSeriesLeft_frameConnection`), with return map `Ψ_τ(d) = P`. At `τ = 0` and
-`τ = 1` the normalization does nothing, so `S_τ` has the propagator of `S₀` and of `S₁`, and a loop
-is determined by its propagator. The time derivative of `Φ_τ` is the partial derivative of the
-jointly smooth map `(τ, t) ↦ Φ_τ(t)`, which makes `S_τ(t)` continuous in `(τ, t)`.
+*The construction.* Interpolate linearly, $`M_{\tau}(t) = \Psi_0(t) + \tau (\Psi_1(t) - \Psi_0(t))`,
+and normalize the determinant, $`\Psi_{\tau}(t) = (\det M_{\tau}(t))^{-1/2} M_{\tau}(t)`. The
+propagators of symmetric loops have determinant one ({name}`TauCeti.det_dysonSeriesLeft_eq_one`) and
+satisfy $`\Psi_i(t + d) = \Psi_i(t) P`, so $`M_{\tau}(t + d) = M_{\tau}(t) P`, the determinant of
+$`M_{\tau}(t)` is $`d`-periodic in $`t`, and it is positive: on $`[0, d]` it does not vanish along
+the segment and it is $`1` at $`\tau = 0`. Hence $`\Psi_{\tau}(t + d) = \Psi_{\tau}(t) P`,
+$`\Psi_{\tau}(0) = 1` and $`\det \Psi_{\tau} = 1`. The inverse $`\Phi_{\tau} = \Psi_{\tau}^{-1}` is
+then a frame compatible with the seam, $`P \Phi_{\tau}(t + d) = \Phi_{\tau}(t)`, and $`S_{\tau}` is
+its connection $`S_{\tau} = i \Phi_{\tau}^{-1} \Phi_{\tau}'` ({name}`TauCeti.frameConnection`). It
+is $`d`-periodic ({name}`TauCeti.frameConnection_periodic`), as smooth as the loops
+({name}`TauCeti.contDiff_frameConnection`), symmetric because $`\Phi_{\tau}` has determinant one and
+so preserves the area form of $`\mathbb{C}` ({name}`TauCeti.isSymmetric_frameConnection`), and its
+propagator is $`\Phi_{\tau}^{-1} \Phi_{\tau}(0) = \Psi_{\tau}`
+({name}`TauCeti.comp_dysonSeriesLeft_frameConnection`), with return map $`\Psi_{\tau}(d) = P`. At
+$`\tau = 0` and $`\tau = 1` the normalization does nothing, so $`S_{\tau}` has the propagator of
+$`S_0` and of $`S_1`, and a loop is determined by its propagator. The time derivative of
+$`\Phi_{\tau}` is the partial derivative of the jointly smooth map
+$`(\tau, t) \mapsto \Phi_{\tau}(t)`, which makes $`S_{\tau}(t)` continuous in $`(\tau, t)`.
 
 ## Main results
 
-* `TauCeti.exists_loops_dysonSeriesLeft_eq_of_forall_isUnit`: two periodic loops of symmetric maps
-  with the same return map and nearby propagators are joined by a continuous family of periodic
-  loops of symmetric maps with that return map.
+* {forward}`TauCeti.exists_loops_dysonSeriesLeft_eq_of_forall_isUnit`: two periodic loops of
+  symmetric maps with the same return map and nearby propagators are joined by a continuous family
+  of periodic loops of symmetric maps with that return map.
 -/
 
 public section
@@ -79,20 +86,22 @@ namespace TauCeti
 
 section Interpolation
 
-/-- The propagator `Ψ = dysonSeriesLeft (i S)` of the loop equation `w' = i S(t) w`. -/
+/-- The propagator $`\Psi = \operatorname{dysonSeriesLeft}(i(S))` of the loop equation
+$`w' = i S(t) w`. -/
 private abbrev loopPropagator (S : ℝ → ℂ →L[ℝ] ℂ) : ℝ → ℂ →L[ℝ] ℂ :=
   dysonSeriesLeft fun t ↦ (I • ContinuousLinearMap.id ℝ ℂ) ∘L S t
 
-/-- The point `Ψ₀(t) + τ (Ψ₁(t) - Ψ₀(t))` of the segment between the propagators at `p = (τ, t)`. -/
+/-- The point $`\Psi_0(t) + \tau (\Psi_1(t) - \Psi_0(t))` of the segment between the propagators at
+$`p = (\tau, t)`. -/
 private def segmentPropagator (S₀ S₁ : ℝ → ℂ →L[ℝ] ℂ) (p : ℝ × ℝ) : ℂ →L[ℝ] ℂ :=
   loopPropagator S₀ p.2 + p.1 • (loopPropagator S₁ p.2 - loopPropagator S₀ p.2)
 
-/-- The segment normalized to determinant one, `(det M)^(-1/2) M`. -/
+/-- The segment normalized to determinant one, $`(\det M)^{-1/2} M`. -/
 private def normalizedSegment (S₀ S₁ : ℝ → ℂ →L[ℝ] ℂ) (p : ℝ × ℝ) : ℂ →L[ℝ] ℂ :=
   (segmentPropagator S₀ S₁ p).det ^ (-(1 / 2 : ℝ)) • segmentPropagator S₀ S₁ p
 
-/-- The inverse `Φ_τ(t) = Ψ_τ(t)⁻¹` of the normalized segment at `p = (τ, t)`: a frame whose
-connection is the interpolating loop. -/
+/-- The inverse $`\Phi_{\tau}(t) = \Psi_{\tau}(t)^{-1}` of the normalized segment at
+$`p = (\tau, t)`: a frame whose connection is the interpolating loop. -/
 private def segmentFrame (S₀ S₁ : ℝ → ℂ →L[ℝ] ℂ) (p : ℝ × ℝ) : ℂ →L[ℝ] ℂ :=
   (normalizedSegment S₀ S₁ p).inverse
 
@@ -116,7 +125,7 @@ private theorem segmentPropagator_add_of_periodic (hS₀ : Continuous S₀) (hS�
   simp [segmentPropagator, loopPropagator_add_of_periodic hS₀ hper₀,
     loopPropagator_add_of_periodic hS₁ hper₁, hret, mul_apply_eq_comp]
 
-/-- The determinant of the segment is `d`-periodic in time, since the return map has
+/-- The determinant of the segment is {lean}`d`-periodic in time, since the return map has
 determinant one. -/
 private theorem det_segmentPropagator_add_of_periodic (hS₀ : Continuous S₀) (hS₁ : Continuous S₁)
     (hper₀ : Periodic S₀ d) (hper₁ : Periodic S₁ d)
@@ -164,9 +173,9 @@ private theorem isOpen_setOf_det_segmentPropagator_pos (hS₀ : Continuous S₀)
     (hS₁ : Continuous S₁) : IsOpen {p | 0 < (segmentPropagator S₀ S₁ p).det} :=
   isOpen_lt continuous_const (continuous_det_segmentPropagator hS₀ hS₁)
 
-/-- **The segment stays in positive determinant.** If the segment between the propagators is
-invertible over one period, its determinant is positive at all times: it is `d`-periodic in `t`,
-and along `σ ∈ [0, τ]` it does not vanish and starts at `det Ψ₀ = 1`. -/
+/-- *The segment stays in positive determinant.* If the segment between the propagators is
+invertible over one period, its determinant is positive at all times: it is {lean}`d`-periodic in
+{lean}`t`, and along $`\sigma \in [0, \tau]` it does not vanish and starts at $`\det \Psi_0 = 1`. -/
 private theorem det_segmentPropagator_pos (hd : 0 < d) (hS₀ : Continuous S₀)
     (hS₁ : Continuous S₁) (hper₀ : Periodic S₀ d) (hper₁ : Periodic S₁ d)
     (hsym₀ : ∀ t v w, ⟪S₀ t v, w⟫ = ⟪v, S₀ t w⟫)
@@ -249,7 +258,8 @@ private theorem segmentFrame_time_zero (τ : ℝ) : segmentFrame S₀ S₁ (τ, 
   rw [segmentFrame, normalizedSegment_time_zero, ContinuousLinearMap.one_def,
     ContinuousLinearMap.inverse_id]
 
-/-- The frame is compatible with the seam of the orbit: `Ψ₀(d) Φ_τ(t + d) = Φ_τ(t)`. -/
+/-- The frame is compatible with the seam of the orbit:
+$`\Psi_0(d) \Phi_{\tau}(t + d) = \Phi_{\tau}(t)`. -/
 private theorem comp_segmentFrame_add_of_periodic (hS₀ : Continuous S₀) (hS₁ : Continuous S₁)
     (hper₀ : Periodic S₀ d) (hper₁ : Periodic S₁ d)
     (hsym₀ : ∀ t v w, ⟪S₀ t v, w⟫ = ⟪v, S₀ t w⟫)
@@ -270,7 +280,7 @@ private theorem contDiffOn_segmentFrame (hS₀ : ContDiff ℝ n S₀) (hS₁ : C
     ).contDiffWithinAt
 
 /-- Where the segment has positive determinant, the time derivative of the frame is its partial
-derivative in the direction `(0, 1)`. -/
+derivative in the direction $`(0, 1)`. -/
 private theorem hasDerivAt_segmentFrame (hS₀ : ContDiff ℝ n S₀) (hS₁ : ContDiff ℝ n S₁)
     {τ t : ℝ} (hp : 0 < (segmentPropagator S₀ S₁ (τ, t)).det) :
     HasDerivAt (fun s ↦ segmentFrame S₀ S₁ (τ, s))
@@ -281,8 +291,9 @@ private theorem hasDerivAt_segmentFrame (hS₀ : ContDiff ℝ n S₀) (hS₁ : C
       ).differentiableAt (by simp)
   exact hdiff.hasFDerivAt.comp_hasDerivAt t ((hasDerivAt_const t τ).prodMk (hasDerivAt_id t))
 
-/-- Where the segment has positive determinant, the connection `i Φ_τ⁻¹ Φ_τ'` of the frame is
-written through the partial derivative of the jointly smooth map `(τ, t) ↦ Φ_τ(t)`. -/
+/-- Where the segment has positive determinant, the connection $`i \Phi_{\tau}^{-1} \Phi_{\tau}'` of
+the frame is written through the partial derivative of the jointly smooth map
+$`(\tau, t) \mapsto \Phi_{\tau}(t)`. -/
 private theorem frameConnection_segmentFrame (hS₀ : ContDiff ℝ n S₀) (hS₁ : ContDiff ℝ n S₁)
     {τ t : ℝ} (hp : 0 < (segmentPropagator S₀ S₁ (τ, t)).det) :
     frameConnection (I • ContinuousLinearMap.id ℝ ℂ) (fun s ↦ segmentFrame S₀ S₁ (τ, s)) t =
@@ -315,7 +326,8 @@ private theorem contDiff_frameConnection_segmentFrame (hS₀ : ContDiff ℝ n S�
   contDiff_frameConnection (contDiff_segmentFrame_time hS₀ hS₁ hpos)
     fun t ↦ isInvertible_segmentFrame (hpos t)
 
-/-- The propagator of the connection of the frame `Φ_τ` is the normalized segment `Ψ_τ`. -/
+/-- The propagator of the connection of the frame $`\Phi_{\tau}` is the normalized segment
+$`\Psi_{\tau}`. -/
 private theorem dysonSeriesLeft_frameConnection_segmentFrame (hS₀ : ContDiff ℝ n S₀)
     (hS₁ : ContDiff ℝ n S₁) {τ : ℝ} (hpos : ∀ t, 0 < (segmentPropagator S₀ S₁ (τ, t)).det)
     (t : ℝ) :
@@ -336,8 +348,8 @@ private theorem dysonSeriesLeft_frameConnection_segmentFrame (hS₀ : ContDiff �
     _ = normalizedSegment S₀ S₁ (τ, t) := by
         rw [h, ContinuousLinearMap.one_def, ContinuousLinearMap.comp_id]
 
-/-- The connection of the frame `Φ_τ` is symmetric: `Φ_τ` has determinant one, so it preserves
-the area form of `ℂ`. -/
+/-- The connection of the frame $`\Phi_{\tau}` is symmetric: $`\Phi_{\tau}` has determinant one, so
+it preserves the area form of $`\mathbb{C}`. -/
 private theorem isSymmetric_frameConnection_segmentFrame (hS₀ : ContDiff ℝ n S₀)
     (hS₁ : ContDiff ℝ n S₁) {τ : ℝ} (hpos : ∀ t, 0 < (segmentPropagator S₀ S₁ (τ, t)).det)
     (t : ℝ) :
@@ -359,8 +371,9 @@ private theorem isSymmetric_frameConnection_segmentFrame (hS₀ : ContDiff ℝ n
   rw [hJ, hJ, Orientation.inner_rightAngleRotation_left,
     Orientation.inner_rightAngleRotation_right, neg_neg]
 
-/-- Where the normalized segment is the propagator of a loop `S`, the connection of the frame is
-`S`: a continuous path is determined by its propagator (`TauCeti.dysonSeriesLeft_inj`). -/
+/-- Where the normalized segment is the propagator of a loop {lean}`S`, the connection of the frame
+is {lean}`S`: a continuous path is determined by its propagator
+({name}`TauCeti.dysonSeriesLeft_inj`). -/
 private theorem frameConnection_segmentFrame_eq (hS₀ : ContDiff ℝ n S₀) (hS₁ : ContDiff ℝ n S₁)
     {τ : ℝ} (hpos : ∀ t, 0 < (segmentPropagator S₀ S₁ (τ, t)).det) (hS : Continuous S)
     (h : ∀ t, normalizedSegment S₀ S₁ (τ, t) = loopPropagator S t) :
@@ -374,8 +387,8 @@ private theorem frameConnection_segmentFrame_eq (hS₀ : ContDiff ℝ n S₀) (h
   refine ContinuousLinearMap.ext fun v ↦ ?_
   simpa [I_ne_zero] using congr($(congrFun hJ t) v)
 
-/-- For the period `0` every family of loops is periodic and has return map `1`, so the linear
-interpolation `S₀ + τ (S₁ - S₀)` joins `S₀` and `S₁`. -/
+/-- For the period $`0` every family of loops is periodic and has return map $`1`, so the linear
+interpolation $`S_0 + \tau (S_1 - S_0)` joins {lean}`S₀` and {lean}`S₁`. -/
 private theorem exists_loops_of_period_zero (hS₀ : ContDiff ℝ n S₀) (hS₁ : ContDiff ℝ n S₁)
     (hsym₀ : ∀ t v w, ⟪S₀ t v, w⟫ = ⟪v, S₀ t w⟫) (hsym₁ : ∀ t v w, ⟪S₁ t v, w⟫ = ⟪v, S₁ t w⟫) :
     ∃ S : unitInterval → ℝ → ℂ →L[ℝ] ℂ, Continuous (Function.uncurry S) ∧ S 0 = S₀ ∧
@@ -400,13 +413,14 @@ private theorem exists_loops_of_period_zero (hS₀ : ContDiff ℝ n S₀) (hS₁
       inner_smul_left, inner_smul_right, inner_sub_left, inner_sub_right, hsym₀, hsym₁,
       conj_trivial]
 
-/-- **Joining loops with the same return map.** Let `S₀` and `S₁` be `Cⁿ` loops of symmetric
-real-linear maps of `ℂ`, periodic with period `d ≥ 0`, whose propagators
-`Ψᵢ = dysonSeriesLeft (i Sᵢ)` have the same return map `Ψ₀(d) = Ψ₁(d)`, and suppose that for
-`0 ≤ t ≤ d` the segment from `Ψ₀(t)` to `Ψ₁(t)` consists of invertible maps, as happens when
-`Ψ₁` is close to `Ψ₀` on `[0, d]`. Then there is a family `S τ`, `τ ∈ [0, 1]`, continuous in
-`(τ, t)`, from `S 0 = S₀` to `S 1 = S₁`, of `Cⁿ` loops of symmetric maps, periodic with period
-`d`, all with the return map `Ψ₀(d)`. -/
+/-- *Joining loops with the same return map.* Let {lean}`S₀` and {lean}`S₁` be $`C^n` loops of
+symmetric real-linear maps of $`\mathbb{C}`, periodic with period $`d \ge 0`, whose propagators
+$`\Psi_i = \operatorname{dysonSeriesLeft}(i(S_i))` have the same return map
+$`\Psi_0(d) = \Psi_1(d)`, and suppose that for $`0 \le t \le d` the segment from $`\Psi_0(t)` to
+$`\Psi_1(t)` consists of invertible maps, as happens when $`\Psi_1` is close to $`\Psi_0` on
+$`[0, d]`. Then there is a family $`S \tau`, $`\tau \in [0, 1]`, continuous in $`(\tau, t)`, from
+$`S 0 = S_0` to $`S 1 = S_1`, of $`C^n` loops of symmetric maps, periodic with period {lean}`d`, all
+with the return map $`\Psi_0(d)`. -/
 theorem exists_loops_dysonSeriesLeft_eq_of_forall_isUnit {n : ℕ∞} {S₀ S₁ : ℝ → ℂ →L[ℝ] ℂ}
     {d : ℝ} (hS₀ : ContDiff ℝ n S₀) (hS₁ : ContDiff ℝ n S₁) (hd : 0 ≤ d)
     (hper₀ : Periodic S₀ d) (hper₁ : Periodic S₁ d)

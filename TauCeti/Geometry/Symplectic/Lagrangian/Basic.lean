@@ -10,74 +10,96 @@ public import TauCeti.Geometry.Symplectic.Standard.Compatible
 public import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.BilinearForm.TotallyIsotropic
 import TauCeti.LinearAlgebra.Dimension.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic, coisotropic, Lagrangian, and symplectic subspaces of a symplectic form
 
-A symplectic form `ω` on a real module gives every submodule `L` a *symplectic complement*
-`L^ω = {x | ∀ y ∈ L, ω(y, x) = 0}`, the orthogonal complement for the bilinear form `ω`. The three
-standard size conditions on `L` relative to its complement organize the whole subject:
+A symplectic form $`\omega` on a real module gives every submodule $`L` a _symplectic complement_
+$`L^{\omega} = \{x \mid \forall y \in L,\ \omega(y, x) = 0\}`, the orthogonal complement for the
+bilinear form $`\omega`. The three standard size conditions on $`L` relative to its complement
+organize the whole subject:
 
-* `L` is **isotropic** when `L ≤ L^ω`, equivalently `ω` vanishes on `L × L`;
-* `L` is **coisotropic** when `L^ω ≤ L`;
-* `L` is **Lagrangian** when `L^ω = L`, i.e. isotropic and coisotropic at once.
+* $`L` is *isotropic* when $`L \le L^{\omega}`, equivalently $`\omega` vanishes on $`L \times L`;
+* $`L` is *coisotropic* when $`L^{\omega} \le L`;
+* $`L` is *Lagrangian* when $`L^{\omega} = L`, i.e. isotropic and coisotropic at once.
 
-The opposite extreme is a **symplectic** subspace, `L ∩ L^ω = 0`, on which `ω` restricts
-nondegenerately; in finite dimension it splits off, `V = L ⊕ L^ω`.
+The opposite extreme is a *symplectic* subspace, $`L \cap L^{\omega} = 0`, on which $`\omega`
+restricts nondegenerately; in finite dimension it splits off, $`V = L \oplus L^{\omega}`.
 
 Lagrangian subspaces are the linear model for the boundary conditions of Lagrangian Floer homology
-and for the totally real tori in `Sym^g(Σ)`. *Totally real* and *Lagrangian* are kept as separate
-named hypotheses, so this file builds the Lagrangian notion on the symplectic form `ω` rather than
-on an almost complex structure. The two meet on the standard model `V × V`: its coordinate factors
-are simultaneously maximal totally real
-(`TauCeti.Submodule.isMaximalTotallyReal_prod_top_bot_product`) and Lagrangian
-(`isLagrangian_prod_top_bot` below).
+and for the totally real tori in $`\operatorname{Sym}^g(\Sigma)`. _Totally real_ and _Lagrangian_
+are kept as separate named hypotheses, so this file builds the Lagrangian notion on the symplectic
+form $`\omega` rather than on an almost complex structure. The two meet on the standard model
+$`V \times V`: its coordinate factors are simultaneously maximal totally real
+({name (scope := "TauCeti.Geometry.Symplectic.TotallyReal")}`TauCeti.Submodule.isMaximalTotallyReal_prod_top_bot_product`)
+and Lagrangian
+({forward (full := TauCeti.SymplecticForm.isLagrangian_prod_top_bot)}`isLagrangian_prod_top_bot`
+below).
 
 This is the pointwise linear-algebra layer, with no topology or smoothness bundled, built directly
 on Mathlib's bilinear-form orthogonal complement
-(`Mathlib/LinearAlgebra/BilinearForm/Orthogonal.lean`). Mathlib has the complement and its
+({module}`Mathlib.LinearAlgebra.BilinearForm.Orthogonal`). Mathlib has the complement and its
 dimension count but no isotropic/Lagrangian vocabulary, which this file supplies.
 
 ## Main declarations
 
-* `TauCeti.SymplecticForm.orthogonal`: the symplectic complement `L^ω`.
-* `TauCeti.SymplecticForm.IsIsotropic`, `IsCoisotropic`, `IsLagrangian`, `IsSymplectic`: the four
-  predicates on subspaces.
-* `TauCeti.SymplecticForm.isIsotropic_iff`: isotropy is the vanishing of `ω` on `L × L`, and
-  `isIsotropic_span_iff` tests it on spanning vectors.
-* `TauCeti.SymplecticForm.isLagrangian_iff`: Lagrangian is isotropic and coisotropic.
-* `TauCeti.SymplecticForm.isLagrangian_iff_maximal_isIsotropic`: Lagrangian subspaces are exactly
-  the maximal isotropic subspaces, in any dimension.
-* `TauCeti.SymplecticForm.isIsotropic_of_finrank_le_one`: a subspace of dimension at most one is
-  isotropic.
-* `TauCeti.SymplecticForm.isSymplectic_iff_nondegenerate_restrict`: a subspace is symplectic exactly
-  when `ω` restricts to it nondegenerately, and in finite dimension
-  `isSymplectic_iff_isCompl` identifies this with the splitting `V = L ⊕ L^ω`.
-* `TauCeti.SymplecticForm.Tames.isSymplectic_of_mem_invtSubmodule`: a subspace invariant under
-  an almost complex structure tamed by `ω` is symplectic.
-* `TauCeti.SymplecticForm.iSupIndep_of_pairwise_apply_eq_zero`: pairwise `ω`-orthogonal
-  symplectic subspaces are independent, so their dimensions add up to at most that of any subspace
-  containing them (`sum_finrank_le_finrank_of_pairwise_apply_eq_zero`,
-  `card_mul_le_finrank_of_pairwise_apply_eq_zero`).
-* `TauCeti.SymplecticForm.finrank_add_finrank_orthogonal`: `dim L + dim L^ω = dim V`.
-* `TauCeti.SymplecticForm.ker_eq_comap_orthogonal_range`: the kernel of the form `B` pulled back
-  along a linear map `ι` is the preimage of the symplectic orthogonal of the image of `ι`, and
-  `finrank_ker_add_finrank_of_isCoisotropic` gives `dim ker B + dim W = dim V` when `ι` is
-  injective with coisotropic image.
-* `TauCeti.SymplecticForm.IsLagrangian.two_mul_finrank`: a Lagrangian subspace is half-dimensional,
-  `2 · dim L = dim V`, and `IsIsotropic.isLagrangian_of_finrank` and
-  `IsCoisotropic.isLagrangian_of_finrank` are the converses for an isotropic or coisotropic subspace
-  of half the dimension. Isotropic subspaces have at most and coisotropic subspaces at least half
-  the dimension (`IsIsotropic.two_mul_finrank_le`, `IsCoisotropic.finrank_le_two_mul_finrank`).
-* `TauCeti.SymplecticForm.isCoisotropic_of_finrank_le_finrank_add_one`: a subspace of codimension
-  at most one is coisotropic, since its symplectic orthogonal has dimension at most one and every
-  such subspace is isotropic (`isIsotropic_of_finrank_le_one`).
-* `TauCeti.SymplecticForm.isLagrangian_bot_iff` and `isLagrangian_top_iff`: the zero subspace, or
-  the whole space, is Lagrangian exactly when the ambient space is zero.
-* `TauCeti.SymplecticForm.isLagrangian_prod_top_bot` and `isLagrangian_prod_bot_top`: the two
-  coordinate factors of the standard model `V × V` are Lagrangian.
+* {forward}`TauCeti.SymplecticForm.orthogonal`: the symplectic complement $`L^{\omega}`.
+* {forward}`TauCeti.SymplecticForm.IsIsotropic`,
+  {forward (full := TauCeti.SymplecticForm.IsCoisotropic)}`IsCoisotropic`,
+  {forward (full := TauCeti.SymplecticForm.IsLagrangian)}`IsLagrangian`,
+  {forward (full := TauCeti.SymplecticForm.IsSymplectic)}`IsSymplectic`: the four predicates on
+  subspaces.
+* {forward}`TauCeti.SymplecticForm.isIsotropic_iff`: isotropy is the vanishing of $`\omega` on
+  $`L \times L`, and
+  {forward (full := TauCeti.SymplecticForm.isIsotropic_span_iff)}`isIsotropic_span_iff` tests it on
+  spanning vectors.
+* {forward}`TauCeti.SymplecticForm.isLagrangian_iff`: Lagrangian is isotropic and coisotropic.
+* {forward}`TauCeti.SymplecticForm.isLagrangian_iff_maximal_isIsotropic`: Lagrangian subspaces are
+  exactly the maximal isotropic subspaces, in any dimension.
+* {forward}`TauCeti.SymplecticForm.isIsotropic_of_finrank_le_one`: a subspace of dimension at most
+  one is isotropic.
+* {forward}`TauCeti.SymplecticForm.isSymplectic_iff_nondegenerate_restrict`: a subspace is
+  symplectic exactly when $`\omega` restricts to it nondegenerately, and in finite dimension
+  {forward (full := TauCeti.SymplecticForm.isSymplectic_iff_isCompl)}`isSymplectic_iff_isCompl`
+  identifies this with the splitting $`V = L \oplus L^{\omega}`.
+* {forward}`TauCeti.SymplecticForm.Tames.isSymplectic_of_mem_invtSubmodule`: a subspace invariant
+  under an almost complex structure tamed by $`\omega` is symplectic.
+* {forward}`TauCeti.SymplecticForm.iSupIndep_of_pairwise_apply_eq_zero`: pairwise
+  $`\omega`-orthogonal symplectic subspaces are independent, so their dimensions add up to at most
+  that of any subspace containing them
+  ({forward (full := TauCeti.SymplecticForm.sum_finrank_le_finrank_of_pairwise_apply_eq_zero)}`sum_finrank_le_finrank_of_pairwise_apply_eq_zero`,
+  {forward (full := TauCeti.SymplecticForm.card_mul_le_finrank_of_pairwise_apply_eq_zero)}`card_mul_le_finrank_of_pairwise_apply_eq_zero`).
+* {forward}`TauCeti.SymplecticForm.finrank_add_finrank_orthogonal`:
+  $`\dim L + \dim L^{\omega} = \dim V`.
+* {forward}`TauCeti.SymplecticForm.ker_eq_comap_orthogonal_range`: the kernel of the form $`B`
+  pulled back along a linear map $`\iota` is the preimage of the symplectic orthogonal of the image
+  of $`\iota`, and
+  {forward (full := TauCeti.SymplecticForm.finrank_ker_add_finrank_of_isCoisotropic)}`finrank_ker_add_finrank_of_isCoisotropic`
+  gives $`\dim \ker B + \dim W = \dim V` when $`\iota` is injective with coisotropic image.
+* {forward}`TauCeti.SymplecticForm.IsLagrangian.two_mul_finrank`: a Lagrangian subspace is
+  half-dimensional, $`2 \cdot \dim L = \dim V`, and
+  {forward (full := TauCeti.SymplecticForm.IsIsotropic.isLagrangian_of_finrank)}`IsIsotropic.isLagrangian_of_finrank`
+  and
+  {forward (full := TauCeti.SymplecticForm.IsCoisotropic.isLagrangian_of_finrank)}`IsCoisotropic.isLagrangian_of_finrank`
+  are the converses for an isotropic or coisotropic subspace of half the dimension. Isotropic
+  subspaces have at most and coisotropic subspaces at least half the dimension
+  ({forward (full := TauCeti.SymplecticForm.IsIsotropic.two_mul_finrank_le)}`IsIsotropic.two_mul_finrank_le`,
+  {forward (full := TauCeti.SymplecticForm.IsCoisotropic.finrank_le_two_mul_finrank)}`IsCoisotropic.finrank_le_two_mul_finrank`).
+* {forward}`TauCeti.SymplecticForm.isCoisotropic_of_finrank_le_finrank_add_one`: a subspace of
+  codimension at most one is coisotropic, since its symplectic orthogonal has dimension at most one
+  and every such subspace is isotropic
+  ({forward (full := TauCeti.SymplecticForm.isIsotropic_of_finrank_le_one)}`isIsotropic_of_finrank_le_one`).
+* {forward}`TauCeti.SymplecticForm.isLagrangian_bot_iff` and
+  {forward (full := TauCeti.SymplecticForm.isLagrangian_top_iff)}`isLagrangian_top_iff`: the zero
+  subspace, or the whole space, is Lagrangian exactly when the ambient space is zero.
+* {forward}`TauCeti.SymplecticForm.isLagrangian_prod_top_bot` and
+  {forward (full := TauCeti.SymplecticForm.isLagrangian_prod_bot_top)}`isLagrangian_prod_bot_top`:
+  the two coordinate factors of the standard model $`V \times V` are Lagrangian.
 
-The conventions follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
+The conventions follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
 Section 2.3.
 -/
 
@@ -92,8 +114,9 @@ open Module
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 variable {ω : SymplecticForm V} {L L' : Submodule ℝ V}
 
-/-- The symplectic complement `L^ω = {x | ∀ y ∈ L, ω(y, x) = 0}` of a submodule `L`, namely the
-orthogonal complement of `L` for the bilinear form `ω`. -/
+/-- The symplectic complement $`L^{\omega} = \{x \mid \forall y \in L,\ \omega(y, x) = 0\}` of a
+submodule {lean}`L`, namely the orthogonal complement of {lean}`L` for the bilinear form {lean}`ω`.
+-/
 @[expose] def orthogonal (ω : SymplecticForm V) (L : Submodule ℝ V) : Submodule ℝ V :=
   ω.toBilinForm.orthogonal L
 
@@ -103,7 +126,7 @@ lemma orthogonal_def (ω : SymplecticForm V) (L : Submodule ℝ V) :
 @[simp]
 lemma mem_orthogonal_iff {x : V} : x ∈ ω.orthogonal L ↔ ∀ y ∈ L, ω y x = 0 := Iff.rfl
 
-/-- Membership in the symplectic complement, tested on the left argument of `ω`. -/
+/-- Membership in the symplectic complement, tested on the left argument of {lean}`ω`. -/
 lemma mem_orthogonal_iff' {x : V} : x ∈ ω.orthogonal L ↔ ∀ y ∈ L, ω x y = 0 := by
   refine ⟨fun h y hy => ?_, fun h y hy => ?_⟩
   · have := h y hy
@@ -115,8 +138,8 @@ lemma mem_orthogonal_iff' {x : V} : x ∈ ω.orthogonal L ↔ ∀ y ∈ L, ω x 
 lemma orthogonal_le (h : L ≤ L') : ω.orthogonal L' ≤ ω.orthogonal L :=
   ω.toBilinForm.orthogonal_le h
 
-/-- The complement of a sum is the intersection of the complements: a vector is `ω`-orthogonal
-to `L ⊔ L'` exactly when it is `ω`-orthogonal to `L` and to `L'`. -/
+/-- The complement of a sum is the intersection of the complements: a vector is {lean}`ω`-orthogonal
+to $`L \sqcup L'` exactly when it is {lean}`ω`-orthogonal to {lean}`L` and to {lean}`L'`. -/
 lemma orthogonal_sup (ω : SymplecticForm V) (L L' : Submodule ℝ V) :
     ω.orthogonal (L ⊔ L') = ω.orthogonal L ⊓ ω.orthogonal L' :=
   Submodule.orthogonalBilin_sup L L'
@@ -125,7 +148,7 @@ lemma orthogonal_sup (ω : SymplecticForm V) (L L' : Submodule ℝ V) :
 lemma le_orthogonal_orthogonal : L ≤ ω.orthogonal (ω.orthogonal L) :=
   ω.toBilinForm.le_orthogonal_orthogonal ω.isRefl
 
-/-- A submodule is isotropic if it is contained in its symplectic complement, equivalently `ω`
+/-- A submodule is isotropic if it is contained in its symplectic complement, equivalently {lean}`ω`
 vanishes on it. -/
 def IsIsotropic (ω : SymplecticForm V) (L : Submodule ℝ V) : Prop :=
   L ≤ ω.orthogonal L
@@ -138,11 +161,11 @@ def IsCoisotropic (ω : SymplecticForm V) (L : Submodule ℝ V) : Prop :=
 def IsLagrangian (ω : SymplecticForm V) (L : Submodule ℝ V) : Prop :=
   ω.orthogonal L = L
 
-/-- Isotropy as an order statement: `L` is contained in its symplectic complement. -/
+/-- Isotropy as an order statement: {lean}`L` is contained in its symplectic complement. -/
 lemma isIsotropic_iff_le : ω.IsIsotropic L ↔ L ≤ ω.orthogonal L :=
   Iff.rfl
 
-/-- Coisotropy as an order statement: the symplectic complement is contained in `L`. -/
+/-- Coisotropy as an order statement: the symplectic complement is contained in {lean}`L`. -/
 lemma isCoisotropic_iff_le : ω.IsCoisotropic L ↔ ω.orthogonal L ≤ L :=
   Iff.rfl
 
@@ -167,8 +190,8 @@ lemma mem_orthogonal_span_iff {s : Set V} {x : V} :
   -- Both sides say that the span, respectively `s`, lies in the kernel of `ω (·, x)`.
   (Submodule.span_le (p := LinearMap.ker (ω.toBilinForm.flip x)))
 
-/-- A subspace of dimension at most one is isotropic: on a line spanned by `u`,
-`ω(a u, b u) = a b ω(u, u) = 0`. -/
+/-- A subspace of dimension at most one is isotropic: on a line spanned by $`u`,
+$`\omega(a u, b u) = a b \omega(u, u) = 0`. -/
 lemma isIsotropic_of_finrank_le_one [Module.Finite ℝ L] (h : finrank ℝ L ≤ 1) :
     ω.IsIsotropic L := by
   obtain ⟨u, hu⟩ := finrank_le_one_iff.1 h
@@ -180,7 +203,7 @@ lemma isIsotropic_of_finrank_le_one [Module.Finite ℝ L] (h : finrank ℝ L ≤
   -- `ω(a u, b u) = a b ω(u, u)` vanishes by bilinearity and alternation.
   simp [hv', hw']
 
-/-- A span is isotropic exactly when `ω` vanishes on pairs of spanning vectors. -/
+/-- A span is isotropic exactly when {lean}`ω` vanishes on pairs of spanning vectors. -/
 lemma isIsotropic_span_iff {s : Set V} :
     ω.IsIsotropic (Submodule.span ℝ s) ↔ ∀ v ∈ s, ∀ w ∈ s, ω v w = 0 := by
   rw [isIsotropic_iff_le, Submodule.span_le]
@@ -223,7 +246,7 @@ lemma IsLagrangian.symplecticForm_apply_eq_zero (h : ω.IsLagrangian L) {v w : V
 lemma orthogonal_bot : ω.orthogonal ⊥ = ⊤ :=
   ω.toBilinForm.orthogonal_bot
 
-/-- The symplectic complement of the whole space is zero, by nondegeneracy of `ω`. -/
+/-- The symplectic complement of the whole space is zero, by nondegeneracy of {lean}`ω`. -/
 @[simp]
 lemma orthogonal_top : ω.orthogonal ⊤ = ⊥ :=
   ω.toBilinForm.orthogonal_top_eq_bot ω.nondegenerate
@@ -260,8 +283,8 @@ theorem isLagrangian_iff_maximal_isIsotropic : ω.IsLagrangian L ↔ Maximal ω.
   ⟨IsLagrangian.maximal_isIsotropic, fun h =>
     isLagrangian_iff.2 ⟨h.1, isCoisotropic_of_maximal_isIsotropic h⟩⟩
 
-/-- A submodule is **symplectic** if it meets its symplectic complement only in zero,
-equivalently (`isSymplectic_iff_nondegenerate_restrict`) `ω` restricts to it nondegenerately. -/
+/-- A submodule is *symplectic* if it meets its symplectic complement only in zero, equivalently
+({forward}`isSymplectic_iff_nondegenerate_restrict`) {lean}`ω` restricts to it nondegenerately. -/
 def IsSymplectic (ω : SymplecticForm V) (L : Submodule ℝ V) : Prop :=
   Disjoint L (ω.orthogonal L)
 
@@ -269,13 +292,14 @@ def IsSymplectic (ω : SymplecticForm V) (L : Submodule ℝ V) : Prop :=
 lemma isSymplectic_iff_disjoint : ω.IsSymplectic L ↔ Disjoint L (ω.orthogonal L) :=
   Iff.rfl
 
-/-- A subspace is symplectic exactly when `ω` restricts to it as a nondegenerate form, in any
+/-- A subspace is symplectic exactly when {lean}`ω` restricts to it as a nondegenerate form, in any
 dimension. -/
 lemma isSymplectic_iff_nondegenerate_restrict :
     ω.IsSymplectic L ↔ (ω.toBilinForm.restrict L).Nondegenerate :=
   (LinearMap.BilinForm.restrict_nondegenerate_iff_disjoint_orthogonal ω.isRefl).symm
 
-/-- The restriction of `ω` to a symplectic subspace is nondegenerate, so `ω.restrict L` applies. -/
+/-- The restriction of {lean}`ω` to a symplectic subspace is nondegenerate, so {lean}`ω` restricts
+to a symplectic form on {lean}`L`. -/
 lemma IsSymplectic.nondegenerate_restrict (h : ω.IsSymplectic L) :
     (ω.toBilinForm.restrict L).Nondegenerate :=
   isSymplectic_iff_nondegenerate_restrict.1 h
@@ -291,8 +315,8 @@ lemma isSymplectic_top : ω.IsSymplectic (⊤ : Submodule ℝ V) := by
   rw [isSymplectic_iff_disjoint, orthogonal_top]
   exact disjoint_bot_right
 
-/-- A subspace invariant under an almost complex structure `J` tamed by `ω` is symplectic: a
-nonzero vector `v` of it pairs positively with `J v`, which lies in it too. -/
+/-- A subspace invariant under an almost complex structure {lean}`J` tamed by {lean}`ω` is
+symplectic: a nonzero vector $`v` of it pairs positively with $`J(v)`, which lies in it too. -/
 lemma Tames.isSymplectic_of_mem_invtSubmodule {J : AlmostComplexStructure V} (hJ : ω.Tames J)
     (hL : L ∈ Module.End.invtSubmodule J.toLinearMap) : ω.IsSymplectic L := by
   rw [isSymplectic_iff_disjoint, Submodule.disjoint_def]
@@ -304,8 +328,8 @@ lemma Tames.isSymplectic_of_mem_invtSubmodule {J : AlmostComplexStructure V} (hJ
 lemma IsIsotropic.eq_bot_of_isSymplectic (h : ω.IsIsotropic L) (hs : ω.IsSymplectic L) : L = ⊥ :=
   disjoint_self.1 (hs.mono_right h)
 
-/-- **Pairwise orthogonal symplectic subspaces are independent.** If the symplectic subspaces
-`G j` are pairwise `ω`-orthogonal, each meets the sum of the others only in zero. -/
+/-- *Pairwise orthogonal symplectic subspaces are independent.* If the symplectic subspaces
+$`G(j)` are pairwise {lean}`ω`-orthogonal, each meets the sum of the others only in zero. -/
 theorem iSupIndep_of_pairwise_apply_eq_zero {ι : Type*} {G : ι → Submodule ℝ V}
     (hG : ∀ j, ω.IsSymplectic (G j))
     (horth : Pairwise fun j k ↦ ∀ v ∈ G j, ∀ w ∈ G k, ω v w = 0) : iSupIndep G := fun j ↦
@@ -364,8 +388,8 @@ section Pullback
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] {B : LinearMap.BilinForm ℝ W}
   {ι : W →ₗ[ℝ] V}
 
-/-- If `ι` pulls `ω` back to `B`, the kernel of `B` is the preimage under `ι` of the symplectic
-orthogonal of the image of `ι`. -/
+/-- If {lean}`ι` pulls {lean}`ω` back to {lean}`B`, the kernel of {lean}`B` is the preimage under
+{lean}`ι` of the symplectic orthogonal of the image of {lean}`ι`. -/
 theorem ker_eq_comap_orthogonal_range (ω : SymplecticForm V)
     (hω : ∀ w w', ω (ι w) (ι w') = B w w') :
     LinearMap.ker B = (ω.orthogonal (LinearMap.range ι)).comap ι := by
@@ -374,8 +398,8 @@ theorem ker_eq_comap_orthogonal_range (ω : SymplecticForm V)
     forall_exists_index, forall_apply_eq_imp_iff, hω]
   exact LinearMap.ext_iff
 
-/-- If `ι` pulls `ω` back to `B` and has coisotropic image, `ι` carries the kernel of `B` onto the
-symplectic orthogonal of its image. -/
+/-- If {lean}`ι` pulls {lean}`ω` back to {lean}`B` and has coisotropic image, {lean}`ι` carries the
+kernel of {lean}`B` onto the symplectic orthogonal of its image. -/
 theorem map_ker_eq_orthogonal_range (ω : SymplecticForm V)
     (hω : ∀ w w', ω (ι w) (ι w') = B w w') (hC : ω.IsCoisotropic (LinearMap.range ι)) :
     (LinearMap.ker B).map ι = ω.orthogonal (LinearMap.range ι) := by
@@ -388,7 +412,7 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ V]
 
-/-- The symplectic complement has complementary dimension: `dim L^ω = dim V - dim L`. -/
+/-- The symplectic complement has complementary dimension: $`\dim L^{\omega} = \dim V - \dim L`. -/
 lemma finrank_orthogonal (ω : SymplecticForm V) (L : Submodule ℝ V) :
     finrank ℝ (ω.orthogonal L) = finrank ℝ V - finrank ℝ L :=
   ω.toBilinForm.finrank_orthogonal ω.nondegenerate L
@@ -398,7 +422,7 @@ lemma orthogonal_orthogonal (ω : SymplecticForm V) (L : Submodule ℝ V) :
     ω.orthogonal (ω.orthogonal L) = L :=
   ω.toBilinForm.orthogonal_orthogonal ω.nondegenerate ω.isRefl L
 
-/-- **A subspace of codimension at most one is coisotropic.** Its symplectic orthogonal has
+/-- *A subspace of codimension at most one is coisotropic.* Its symplectic orthogonal has
 dimension at most one, so it is isotropic, and is therefore contained in its own symplectic
 orthogonal, which is the subspace itself. -/
 theorem isCoisotropic_of_finrank_le_finrank_add_one (hL : finrank ℝ V ≤ finrank ℝ L + 1) :
@@ -418,7 +442,7 @@ lemma IsIsotropic.two_mul_finrank_le (h : ω.IsIsotropic L) :
     2 * finrank ℝ L ≤ finrank ℝ V :=
   ω.toBilinForm.two_mul_finrank_le_finrank_of_le_orthogonal ω.nondegenerate h
 
-/-- A Lagrangian subspace is exactly half-dimensional: `2 · dim L = dim V`. -/
+/-- A Lagrangian subspace is exactly half-dimensional: $`2 \cdot \dim L = \dim V`. -/
 lemma IsLagrangian.two_mul_finrank (h : ω.IsLagrangian L) :
     2 * finrank ℝ L = finrank ℝ V := by
   have hf : finrank ℝ (ω.orthogonal L) = finrank ℝ L := by rw [h]
@@ -434,16 +458,16 @@ lemma IsIsotropic.isLagrangian_of_finrank (h : ω.IsIsotropic L)
   omega
 
 /-- The symplectic complement has complementary dimension, in additive form:
-`dim L + dim L^ω = dim V`. -/
+$`\dim L + \dim L^{\omega} = \dim V`. -/
 lemma finrank_add_finrank_orthogonal (ω : SymplecticForm V) (L : Submodule ℝ V) :
     finrank ℝ L + finrank ℝ (ω.orthogonal L) = finrank ℝ V := by
   rw [finrank_orthogonal]
   have := L.finrank_le
   omega
 
-/-- **The kernel of the form induced on a coisotropic subspace has its codimension.** If an
-injective `ι : W → V` pulls `ω` back to `B` and has coisotropic image, then
-`dim ker B + dim W = dim V`. -/
+/-- *The kernel of the form induced on a coisotropic subspace has its codimension.* If an
+injective $`\iota : W \to V` pulls {lean}`ω` back to {lean}`B` and has coisotropic image, then
+$`\dim \ker B + \dim W = \dim V`. -/
 theorem finrank_ker_add_finrank_of_isCoisotropic {W : Type*} [AddCommGroup W] [Module ℝ W]
     {B : LinearMap.BilinForm ℝ W} {ι : W →ₗ[ℝ] V} (ω : SymplecticForm V)
     (hι : Function.Injective ι) (hω : ∀ w w', ω (ι w) (ι w') = B w w')
@@ -468,7 +492,7 @@ lemma IsCoisotropic.isLagrangian_of_finrank (h : ω.IsCoisotropic L)
   omega
 
 /-- In finite dimension a subspace is symplectic exactly when it splits the space together with
-its symplectic complement, `V = L ⊕ L^ω`. -/
+its symplectic complement, $`V = L \oplus L^{\omega}`. -/
 lemma isSymplectic_iff_isCompl : ω.IsSymplectic L ↔ IsCompl L (ω.orthogonal L) :=
   (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint ω.isRefl).symm
 
@@ -485,8 +509,8 @@ lemma isSymplectic_orthogonal_iff : ω.IsSymplectic (ω.orthogonal L) ↔ ω.IsS
 lemma IsSymplectic.orthogonal (h : ω.IsSymplectic L) : ω.IsSymplectic (ω.orthogonal L) :=
   isSymplectic_orthogonal_iff.2 h
 
-/-- The dimensions of pairwise `ω`-orthogonal symplectic subspaces `G j` of `W` add up to at most
-the dimension of `W`. -/
+/-- The dimensions of pairwise {lean}`ω`-orthogonal symplectic subspaces $`G(j)` of {lean}`W` add up
+to at most the dimension of {lean}`W`. -/
 theorem sum_finrank_le_finrank_of_pairwise_apply_eq_zero {ι : Type*} [Fintype ι]
     {G : ι → Submodule ℝ V} (hG : ∀ j, ω.IsSymplectic (G j))
     (horth : Pairwise fun j k ↦ ∀ v ∈ G j, ∀ w ∈ G k, ω v w = 0) {W : Submodule ℝ V}
@@ -494,8 +518,8 @@ theorem sum_finrank_le_finrank_of_pairwise_apply_eq_zero {ι : Type*} [Fintype �
   rw [← finrank_iSup_eq_sum_finrank_of_iSupIndep (iSupIndep_of_pairwise_apply_eq_zero hG horth)]
   exact Submodule.finrank_mono (iSup_le hle)
 
-/-- If pairwise `ω`-orthogonal symplectic subspaces `G j` of `W` each have dimension at least `c`,
-then `W` has dimension at least `c` times their number. -/
+/-- If pairwise {lean}`ω`-orthogonal symplectic subspaces $`G(j)` of {lean}`W` each have dimension
+at least {lean}`c`, then {lean}`W` has dimension at least {lean}`c` times their number. -/
 theorem card_mul_le_finrank_of_pairwise_apply_eq_zero {ι : Type*} [Fintype ι]
     {G : ι → Submodule ℝ V} (hG : ∀ j, ω.IsSymplectic (G j))
     (horth : Pairwise fun j k ↦ ∀ v ∈ G j, ∀ w ∈ G k, ω v w = 0) {c : ℕ}
@@ -513,7 +537,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 open scoped InnerProductSpace
 
-/-- The first coordinate factor `V × {0}` is Lagrangian for the standard symplectic form. -/
+/-- The first coordinate factor $`V \times \{0\}` is Lagrangian for the standard symplectic form. -/
 lemma isLagrangian_prod_top_bot :
     (stdSymplecticForm (V := V)).IsLagrangian ((⊤ : Submodule ℝ V).prod ⊥) := by
   refine Submodule.ext fun x => ?_
@@ -526,7 +550,8 @@ lemma isLagrangian_prod_top_bot :
     have hx2 : x.2 = 0 := (Submodule.mem_bot ℝ).1 h.2
     simp [hy2, hx2]
 
-/-- The second coordinate factor `{0} × V` is Lagrangian for the standard symplectic form. -/
+/-- The second coordinate factor $`\{0\} \times V` is Lagrangian for the standard symplectic form.
+-/
 lemma isLagrangian_prod_bot_top :
     (stdSymplecticForm (V := V)).IsLagrangian ((⊥ : Submodule ℝ V).prod ⊤) := by
   refine Submodule.ext fun x => ?_

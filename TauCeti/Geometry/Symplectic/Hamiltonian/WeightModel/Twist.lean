@@ -13,94 +13,107 @@ import TauCeti.Analysis.Calculus.ContDiff.Even.Smooth
 import TauCeti.Analysis.Complex.BranchLogRoot
 import TauCeti.Analysis.Calculus.Hadamard.Basic
 import TauCeti.Topology.Algebra.Module.AddSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment twists of the weight model
 
-On `ℂ^ι = EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`, with the standard symplectic form `ω`, the
-rotation torus acts by `weightRotation θ` and has moment map the half squared radii
-`s(q, p) = ((q_i² + p_i²) / 2)_i` (`TauCeti.halfSqRadii`), up to sign and a choice of weights. This
-is the local model of a symplectic toric manifold near a fixed point. This file describes the
-smooth maps of `ℂ^ι` which commute with every rotation, preserve `s` and preserve `ω`: near every
-point they are *moment twists by gradients*
+On
+$`\mathbb{C}^{\iota} = \operatorname{EuclideanSpace}(\mathbb{R}, \iota) \times \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`,
+with the standard symplectic form $`\omega`, the rotation torus acts by
+$`\operatorname{weightRotation}(\theta)` and has moment map the half squared radii
+$`s(q, p) = ((q_i^2 + p_i^2) / 2)_i` ({name}`TauCeti.halfSqRadii`), up to sign and a choice of
+weights. This is the local model of a symplectic toric manifold near a fixed point. This file
+describes the smooth maps of $`\mathbb{C}^{\iota}` which commute with every rotation, preserve $`s`
+and preserve $`\omega`: near every point they are _moment twists by gradients_
 
-`Ψ x = weightRotation (k (s x)) x`, with `k = ∇F` for a smooth function `F` of `s`
+$`\Psi(x) = \operatorname{weightRotation}(k(s(x)), x)`, with $`k = \nabla F` for a smooth function
+$`F` of $`s`
 
-(`TauCeti.exists_hasFDerivAt_eq_weightRotation_halfSqRadii`). Over the interior of the moment
-polytope of a symplectic toric manifold, where the action is free, the analogous statement is
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eventually_eq_momentTwist`; the
-point here is that it also holds at the points with vanishing coordinates, whose stabilizers are
-nontrivial. This is the form in which automorphisms of a toric manifold near a fixed point are
-read in a weight chart (`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`), as needed
-to compare local isomorphisms of toric manifolds over neighbourhoods of the vertices of their
-moment polytopes.
+({forward}`TauCeti.exists_hasFDerivAt_eq_weightRotation_halfSqRadii`). Over the interior of the
+moment polytope of a symplectic toric manifold, where the action is free, the analogous statement is
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Twist")}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_hasFDerivAt_eventually_eq_momentTwist`;
+the point here is that it also holds at the points with vanishing coordinates, whose stabilizers are
+nontrivial. This is the form in which automorphisms of a toric manifold near a fixed point are read
+in a weight chart
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.NormalForm")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_weightModelChart`),
+as needed to compare local isomorphisms of toric manifolds over neighbourhoods of the vertices of
+their moment polytopes.
 
-**Rotations by angles depending on the radii.** For a map `θ : ℝ^ι → ℝ^ι` differentiable at `s x`,
-the map `Ψ y = weightRotation (θ (s y)) y` pulls `ω` back at `x` to
+*Rotations by angles depending on the radii.* For a map
+$`\theta : \mathbb{R}^{\iota} \to \mathbb{R}^{\iota}` differentiable at $`s(x)`, the map
+$`\Psi(y) = \operatorname{weightRotation}(\theta(s(y)), y)` pulls $`\omega` back at $`x` to
 
-`ω(v, w) + dθ(ds w) ⬝ ds v - dθ(ds v) ⬝ ds w`
+$`\omega(v, w) + d\theta(ds(w)) \cdot ds(v) - d\theta(ds(v)) \cdot ds(w)`
 
-(`TauCeti.stdSymplecticForm_fderiv_weightRotation_halfSqRadii`). So `Ψ` is symplectic exactly
-where `dθ` is symmetric on the image of `ds`, for instance when `θ` is a gradient
-(`TauCeti.stdSymplecticForm_fderiv_weightRotation_halfSqRadii_of_hasFDerivAt`).
+({forward}`TauCeti.stdSymplecticForm_fderiv_weightRotation_halfSqRadii`). So $`\Psi` is symplectic
+exactly where $`d\theta` is symmetric on the image of $`ds`, for instance when $`\theta` is a
+gradient ({forward}`TauCeti.stdSymplecticForm_fderiv_weightRotation_halfSqRadii_of_hasFDerivAt`).
 
-**Smooth invariant functions.** A smooth function on `ℂ^ι` invariant under all rotations is a
-smooth function of `s` (`TauCeti.exists_contDiff_eq_comp_halfSqRadii`), and the same holds near any
-value of `s` for a function given only on the preimage of an open set
-(`TauCeti.exists_contDiff_eventually_eq_comp_halfSqRadii`). This is Schwarz's theorem for the
-standard torus, `ContDiff.exists_contDiff_apply_norm_sq_eq`, read in the real coordinates of the
-weight model.
+*Smooth invariant functions.* A smooth function on $`\mathbb{C}^{\iota}` invariant under all
+rotations is a smooth function of $`s` ({forward}`TauCeti.exists_contDiff_eq_comp_halfSqRadii`), and
+the same holds near any value of $`s` for a function given only on the preimage of an open set
+({forward}`TauCeti.exists_contDiff_eventually_eq_comp_halfSqRadii`). This is Schwarz's theorem for
+the standard torus, {name}`ContDiff.exists_contDiff_apply_norm_sq_eq`, read in the real coordinates
+of the weight model.
 
-**The classification.** Let `Φ` be smooth, equivariant, `s`-preserving and symplectic over an open
-set `W` of values of `s`. Writing `z_i = q_i + i p_i`, each product `z_i(Φ x) conj z_i(x)` is a
-smooth invariant function, hence a smooth function `G_i(s x)`. It vanishes where `z_i(x) = 0`, so
-Hadamard division by the coordinate `c_i` on the closed orthant
-(`ContDiff.exists_eventually_eq_smul_of_eventually_eq_zero`) gives `G_i(c) = c_i H_i(c)` with
-`H_i` smooth, and `|H_i| = 2` since `Φ` preserves `|z_i|`. A smooth local phase
-(`TauCeti.exists_eventually_contDiffAt_eq_norm_mul_exp_ofReal_mul_I`) writes `H_i = 2 e^{i θ_i}`
-with `θ_i` smooth, and then `Φ x = weightRotation (θ (s x)) x`, also where `z_i(x) = 0`. By the
-pullback formula `dθ` is symmetric at the points where every coordinate is nonzero, so by
-continuity on the whole closed orthant near `s x₀`. The derivative of `θ` is thus only known to
-be symmetric on a closed region, not on an open set, and the Poincaré lemma relative to a
+*The classification.* Let $`\Phi` be smooth, equivariant, $`s`-preserving and symplectic over an
+open set $`W` of values of $`s`. Writing $`z_i = q_i + i p_i`, each product
+$`z_i(\Phi(x)) \overline{z_i(x)}` is a smooth invariant function, hence a smooth function
+$`G_i(s x)`. It vanishes where $`z_i(x) = 0`, so Hadamard division by the coordinate $`c_i` on the
+closed orthant ({name}`ContDiff.exists_eventually_eq_smul_of_eventually_eq_zero`) gives
+$`G_i(c) = c_i H_i(c)` with $`H_i` smooth, and $`|H_i| = 2` since $`\Phi` preserves $`|z_i|`. A
+smooth local phase ({name}`TauCeti.exists_eventually_contDiffAt_eq_norm_mul_exp_ofReal_mul_I`)
+writes $`H_i = 2 e^{i \theta_i}` with $`\theta_i` smooth, and then
+$`\Phi(x) = \operatorname{weightRotation}(\theta(s(x)), x)`, also where $`z_i(x) = 0`. By the
+pullback formula $`d\theta` is symmetric at the points where every coordinate is nonzero, so by
+continuity on the whole closed orthant near $`s x_0`. The derivative of $`\theta` is thus only known
+to be symmetric on a closed region, not on an open set, and the Poincaré lemma relative to a
 star-convex subset
-(`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm_of_subset`)
-gives a function `F`, smooth on a ball, with gradient `θ` on its part in the orthant. The gradient
-of `F` is then a smooth map `k` on the ball which agrees with `θ` on the orthant, where the values
-of `s` lie.
+({name}`StarConvex.exists_contDiffOn_forall_hasFDerivAt_of_fderiv_dotProduct_comm_of_subset`) gives
+a function $`F`, smooth on a ball, with gradient $`\theta` on its part in the orthant. The gradient
+of $`F` is then a smooth map $`k` on the ball which agrees with $`\theta` on the orthant, where the
+values of $`s` lie.
 
-**In moment-map coordinates.** For weights `α_i ∈ 𝔱*` such that `ξ ↦ (α_i(ξ))_i` maps `𝔱` onto
-`ℝ^ι`, the moment map of the action of `𝔱` is `μ = weightMomentMap α = -Σ_i s_i α_i`, and the
-covectors `b_j` dual to `α` read `s` off `μ`. So the classification applies to maps defined over
-the preimage of an open set of `𝔱*`, which commute with the action of `𝔱` and preserve `μ`: near
-every point `Φ x = weightRotation (α (k (μ x))) x` with `k : 𝔱* → 𝔱` the gradient of a smooth
-function (`TauCeti.exists_hasFDerivAt_eq_weightRotation_weightMomentMap`). The preimages under `μ`
-of the neighbourhoods of `0 ∈ 𝔱*` are small near `0 ∈ ℂ^ι`
-(`TauCeti.exists_isOpen_preimage_weightMomentMap_subset`), so this applies near the origin of a
-weight chart.
+*In moment-map coordinates.* For weights $`\alpha_i \in \mathfrak{t}^*` such that
+$`\xi \mapsto (\alpha_i(\xi))_i` maps $`\mathfrak{t}` onto $`\mathbb{R}^{\iota}`, the moment map of
+the action of $`\mathfrak{t}` is
+$`\mu = \operatorname{weightMomentMap}(\alpha) = -\Sigma_i(s_i, \alpha_i)`, and the covectors $`b_j`
+dual to $`\alpha` read $`s` off $`\mu`. So the classification applies to maps defined over the
+preimage of an open set of $`\mathfrak{t}^*`, which commute with the action of $`\mathfrak{t}` and
+preserve $`\mu`: near every point $`\Phi(x) = \operatorname{weightRotation}(\alpha(k(\mu(x))), x)`
+with $`k : \mathfrak{t}^* \to \mathfrak{t}` the gradient of a smooth function
+({forward}`TauCeti.exists_hasFDerivAt_eq_weightRotation_weightMomentMap`). The preimages under
+$`\mu` of the neighbourhoods of $`0 \in \mathfrak{t}^*` are small near $`0 \in \mathbb{C}^{\iota}`
+({name}`TauCeti.exists_isOpen_preimage_weightMomentMap_subset`), so this applies near the origin of
+a weight chart.
 
 ## Main results
 
-* `TauCeti.stdSymplecticForm_fderiv_weightRotation_halfSqRadii`: the pullback of `ω` by a rotation
-  by angles depending on the radii.
-* `TauCeti.stdSymplecticForm_fderiv_weightRotation_halfSqRadii_of_hasFDerivAt`: rotations by
-  gradients of functions of the radii are symplectic.
-* `TauCeti.exists_contDiff_eq_comp_halfSqRadii`: invariant smooth functions are smooth functions
-  of the half squared radii.
-* `TauCeti.exists_contDiffAt_eventually_eq_weightRotation_halfSqRadii`: equivariant smooth maps
-  preserving the half squared radii are, near every point, rotations by smooth angles.
-* `TauCeti.exists_hasFDerivAt_eq_weightRotation_halfSqRadii`: equivariant symplectomorphisms
-  preserving the half squared radii are, near every point, rotations by gradients.
-* `TauCeti.exists_hasFDerivAt_eq_weightRotation_weightMomentMap`: the same in the coordinates of
-  the moment map of linearly independent weights.
+* {forward}`TauCeti.stdSymplecticForm_fderiv_weightRotation_halfSqRadii`: the pullback of $`\omega`
+  by a rotation by angles depending on the radii.
+* {forward}`TauCeti.stdSymplecticForm_fderiv_weightRotation_halfSqRadii_of_hasFDerivAt`: rotations
+  by gradients of functions of the radii are symplectic.
+* {forward}`TauCeti.exists_contDiff_eq_comp_halfSqRadii`: invariant smooth functions are smooth
+  functions of the half squared radii.
+* {forward}`TauCeti.exists_contDiffAt_eventually_eq_weightRotation_halfSqRadii`: equivariant smooth
+  maps preserving the half squared radii are, near every point, rotations by smooth angles.
+* {forward}`TauCeti.exists_hasFDerivAt_eq_weightRotation_halfSqRadii`: equivariant
+  symplectomorphisms preserving the half squared radii are, near every point, rotations by
+  gradients.
+* {forward}`TauCeti.exists_hasFDerivAt_eq_weightRotation_weightMomentMap`: the same in the
+  coordinates of the moment map of linearly independent weights.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*, Bull. Soc.
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_, Bull. Soc.
   Math. France 116 (1988), 315–339.
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230 (automorphisms of the local models
   of toric manifolds as twists by gradients of smooth functions).
-* G. W. Schwarz, *Smooth functions invariant under the action of a compact Lie group*, Topology
+* G. W. Schwarz, _Smooth functions invariant under the action of a compact Lie group_, Topology
   14 (1975), 63–68.
 -/
 
@@ -122,17 +135,17 @@ section Twist
 
 variable {θ : (ι → ℝ) → ι → ℝ} {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
 
-/-- The map `y ↦ weightRotation (θ (halfSqRadii y)) y`, rotating each point by angles depending on
-its half squared radii, is differentiable at `x` when `θ` is differentiable at the half squared
-radii of `x`. -/
+/-- The map {lean}`fun y ↦ weightRotation (θ (halfSqRadii y)) y`, rotating each point by angles
+depending on its half squared radii, is differentiable at {lean}`x` when {lean}`θ` is differentiable
+at the half squared radii of {lean}`x`. -/
 theorem differentiableAt_weightRotation_halfSqRadii (hθ : DifferentiableAt ℝ θ (halfSqRadii x)) :
     DifferentiableAt ℝ (fun y ↦ weightRotation (θ (halfSqRadii y)) y) x :=
   (contDiff_weightRotation (n := 1).differentiable one_ne_zero _).comp x
     ((hθ.comp x (contDiff_halfSqRadii.differentiable one_ne_zero x)).prodMk differentiableAt_id)
 
-/-- The derivative of the rotation `y ↦ weightRotation (θ (halfSqRadii y)) y` by angles depending
-on the half squared radii `s`: it sends `v` to the rotated vector plus the infinitesimal rotation,
-at the rotated point, by the variation `dθ (ds v)` of the angles. -/
+/-- The derivative of the rotation {lean}`fun y ↦ weightRotation (θ (halfSqRadii y)) y` by angles
+depending on the half squared radii $`s`: it sends {lean}`v` to the rotated vector plus the
+infinitesimal rotation, at the rotated point, by the variation $`d\theta(ds(v))` of the angles. -/
 theorem fderiv_weightRotation_halfSqRadii_apply (hθ : DifferentiableAt ℝ θ (halfSqRadii x))
     (v : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     fderiv ℝ (fun y ↦ weightRotation (θ (halfSqRadii y)) y) x v =
@@ -151,13 +164,15 @@ theorem fderiv_weightRotation_halfSqRadii_apply (hθ : DifferentiableAt ℝ θ (
   simp only [h, ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply,
     ContinuousLinearMap.id_apply, fderiv_weightRotation_apply]
 
-/-- **The pullback of the standard form by a rotation depending on the radii.** For the half
-squared radii `s` and angles `θ` differentiable at `s x`, the map
-`Ψ y = weightRotation (θ (s y)) y` pulls the standard symplectic form back to
+/-- *The pullback of the standard form by a rotation depending on the radii.* For the half squared
+radii $`s` and angles {lean}`θ` differentiable at $`s(x)`, the map
+$`\Psi(y) = \operatorname{weightRotation}(\theta(s(y)), y)` pulls the standard symplectic form back
+to
 
-`ω(v, w) + dθ(ds w) ⬝ ds v - dθ(ds v) ⬝ ds w`
+$`\omega(v, w) + d\theta(ds(w)) \cdot ds(v) - d\theta(ds(v)) \cdot ds(w)`
 
-at `x`. So `Ψ` is symplectic at `x` exactly when `dθ` is symmetric on the image of `ds`. -/
+at {lean}`x`. So $`\Psi` is symplectic at {lean}`x` exactly when $`d\theta` is symmetric on the
+image of $`ds`. -/
 theorem stdSymplecticForm_fderiv_weightRotation_halfSqRadii
     (hθ : DifferentiableAt ℝ θ (halfSqRadii x)) (v w : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     stdSymplecticForm (fderiv ℝ (fun y ↦ weightRotation (θ (halfSqRadii y)) y) x v)
@@ -177,9 +192,10 @@ theorem stdSymplecticForm_fderiv_weightRotation_halfSqRadii
   linear_combination (v.1 i * w.2 i - v.2 i * w.1 i + b i * (x.1 i * v.1 i + x.2 i * v.2 i) -
     a i * (x.1 i * w.1 i + x.2 i * w.2 i)) * sin_sq_add_cos_sq (t i)
 
-/-- **Rotations by gradients of functions of the radii are symplectic.** If `k` is differentiable
-at the half squared radii `s x` of `x` and is the gradient of a function `F` near `s x`, then
-`y ↦ weightRotation (k (s y)) y` preserves the standard symplectic form at `x`. -/
+/-- *Rotations by gradients of functions of the radii are symplectic.* If {lean}`k` is
+differentiable at the half squared radii $`s(x)` of {lean}`x` and is the gradient of a function
+{lean}`F` near $`s(x)`, then $`y \mapsto \operatorname{weightRotation}(k(s(y)), y)` preserves the
+standard symplectic form at {lean}`x`. -/
 theorem stdSymplecticForm_fderiv_weightRotation_halfSqRadii_of_hasFDerivAt
     {k : (ι → ℝ) → ι → ℝ} {F : (ι → ℝ) → ℝ} (hk : DifferentiableAt ℝ k (halfSqRadii x))
     (hF : ∀ᶠ c in 𝓝 (halfSqRadii x), HasFDerivAt F (∑ j, k c j • (proj j : (ι → ℝ) →L[ℝ] ℝ)) c)
@@ -208,8 +224,9 @@ section Invariant
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Schwarz's theorem for the weight model.** A smooth function on `ℂ^ι` invariant under all
-rotations `weightRotation θ` is a smooth function of the half squared radii. -/
+/-- *Schwarz's theorem for the weight model.* A smooth function on $`\mathbb{C}^{\iota}` invariant
+under all rotations $`\operatorname{weightRotation}(\theta)` is a smooth function of the half
+squared radii. -/
 theorem exists_contDiff_eq_comp_halfSqRadii {f : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι → F}
     (hf : ContDiff ℝ ∞ f) (hinv : ∀ θ x, f (weightRotation θ x) = f x) :
     ∃ g : (ι → ℝ) → F, ContDiff ℝ ∞ g ∧ ∀ x, f x = g (halfSqRadii x) := by
@@ -237,10 +254,11 @@ theorem exists_contDiff_eq_comp_halfSqRadii {f : EuclideanSpace ℝ ι × Euclid
   rw [← h]
   simp_rw [← norm_complexEuclideanEquivRealProd_symm_apply_sq]
 
-/-- **Schwarz's theorem for the weight model, near a value of the radii.** Let `f` be smooth and
-invariant under the rotations on the preimage under the half squared radii of an open set `W`.
-Then near each point `c₀` of `W` there is a smooth function `g` on `ℝ^ι` with `f x = g (s x)`
-for every `x` whose half squared radii `s x` lie near `c₀`. -/
+/-- *Schwarz's theorem for the weight model, near a value of the radii.* Let {lean}`f` be smooth and
+invariant under the rotations on the preimage under the half squared radii of an open set {lean}`W`.
+Then near each point {lean}`c₀` of {lean}`W` there is a smooth function $`g` on
+$`\mathbb{R}^{\iota}` with $`f(x) = g(s(x))` for every $`x` whose half squared radii $`s(x)` lie
+near {lean}`c₀`. -/
 theorem exists_contDiff_eventually_eq_comp_halfSqRadii {W : Set (ι → ℝ)} (hW : IsOpen W)
     {f : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι → F} (hf : ContDiffOn ℝ ∞ f (halfSqRadii ⁻¹' W))
     (hinv : ∀ θ, ∀ x ∈ halfSqRadii ⁻¹' W, f (weightRotation θ x) = f x) {c₀ : ι → ℝ}
@@ -288,8 +306,8 @@ open ComplexConjugate
 variable {W : Set (ι → ℝ)}
   {Φ : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι → EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
 
-/-- For an equivariant smooth map, the products `z_i(Φ x) conj z_i(x)` are
-`c_i` times smooth functions `H_i` of the half squared radii `c = s x` near `c₀`. -/
+/-- For an equivariant smooth map, the products $`z_i(\Phi(x)) \overline{z_i(x)}` are
+$`c_i` times smooth functions $`H_i` of the half squared radii $`c = s(x)` near {lean}`c₀`. -/
 private theorem exists_eventually_complexCoordCLM_mul_conj_eq (hW : IsOpen W)
     (hΦ : ContDiffOn ℝ ∞ Φ (halfSqRadii ⁻¹' W))
     (hrot : ∀ θ, ∀ x ∈ halfSqRadii ⁻¹' W, Φ (weightRotation θ x) = weightRotation θ (Φ x))
@@ -328,9 +346,9 @@ private theorem exists_eventually_complexCoordCLM_mul_conj_eq (hW : IsOpen W)
   rw [h, hcH i (hxc ▸ halfSqRadii_nonneg x), Complex.real_smul]
 
 omit [Fintype ι] in
-/-- If `Φ` preserves the radii, the factors `H_i` in the product formula have modulus `2` at points
-of the orthant near `c₀` with `c_i > 0`. Continuity of the modulus at `c₀` extends the identity to
-`c₀` itself. -/
+/-- If {lean}`Φ` preserves the radii, the factors $`H_i` in the product formula have modulus $`2` at
+points of the orthant near {lean}`c₀` with $`c_i > 0`. Continuity of the modulus at {lean}`c₀`
+extends the identity to {lean}`c₀` itself. -/
 private theorem norm_eq_two_of_complexCoordCLM_mul_conj_eq {c₀ : ι → ℝ} (hc₀0 : 0 ≤ c₀)
     (hW : W ∈ 𝓝 c₀) (hrad : ∀ x ∈ halfSqRadii ⁻¹' W, halfSqRadii (Φ x) = halfSqRadii x)
     {H : ι → (ι → ℝ) → ℂ} (hΦH : ∀ᶠ c in 𝓝 c₀, ∀ x, halfSqRadii x = c →
@@ -361,12 +379,13 @@ private theorem norm_eq_two_of_complexCoordCLM_mul_conj_eq {c₀ : ι → ℝ} (
   · simpa using add_nonneg (hc₀0 j) ht0.le
   · simpa [hj] using hc₀0 j
 
-/-- **Equivariant maps preserving the radii are rotations by smooth angles.** Let `W ⊆ ℝ^ι` be
-open and let `Φ` be a smooth map, on the points of `ℂ^ι` whose half squared radii `s x` lie in
-`W`, which commutes with all rotations `weightRotation θ` and preserves the half squared radii.
-Then near every such point `x₀` there are angles `θ`, smooth near `s x₀`, such that
-`Φ x = weightRotation (θ (s x)) x` whenever `s x` is near `s x₀`. This holds also at the points
-with vanishing coordinates, and needs no symplectic hypothesis. -/
+/-- *Equivariant maps preserving the radii are rotations by smooth angles.* Let
+$`W \subseteq \mathbb{R}^{\iota}` be open and let {lean}`Φ` be a smooth map, on the points of
+$`\mathbb{C}^{\iota}` whose half squared radii $`s(x)` lie in {lean}`W`, which commutes with all
+rotations $`\operatorname{weightRotation}(\theta)` and preserves the half squared radii. Then near
+every such point {lean}`x₀` there are angles $`\theta`, smooth near $`s x_0`, such that
+$`\Phi(x) = \operatorname{weightRotation}(\theta(s(x)), x)` whenever $`s(x)` is near $`s x_0`. This
+holds also at the points with vanishing coordinates, and needs no symplectic hypothesis. -/
 theorem exists_contDiffAt_eventually_eq_weightRotation_halfSqRadii (hW : IsOpen W)
     (hΦ : ContDiffOn ℝ ∞ Φ (halfSqRadii ⁻¹' W))
     (hrot : ∀ θ, ∀ x ∈ halfSqRadii ⁻¹' W, Φ (weightRotation θ x) = weightRotation θ (Φ x))
@@ -406,9 +425,9 @@ theorem exists_contDiffAt_eventually_eq_weightRotation_halfSqRadii (hW : IsOpen 
     push_cast
     ring
 
-/-- If `Φ` is the rotation by smooth angles `θ (s x)` at the points `x` whose half squared radii
-`s x` lie in an open set `V`, and is symplectic there, then `dθ` is symmetric at every point of
-`V` in the closed orthant. -/
+/-- If {lean}`Φ` is the rotation by smooth angles $`\theta(s(x))` at the points $`x` whose half
+squared radii $`s(x)` lie in an open set {lean}`V`, and is symplectic there, then $`d\theta` is
+symmetric at every point of {lean}`V` in the closed orthant. -/
 private theorem fderiv_dotProduct_comm_of_eq_weightRotation {V : Set (ι → ℝ)} (hV : IsOpen V)
     {θ : (ι → ℝ) → ι → ℝ} (hθ : ContDiffOn ℝ ∞ θ V)
     (heq : ∀ x, halfSqRadii x ∈ V → Φ x = weightRotation (θ (halfSqRadii x)) x)
@@ -453,16 +472,18 @@ private theorem fderiv_dotProduct_comm_of_eq_weightRotation {V : Set (ι → ℝ
   filter_upwards [hV.mem_nhds hc] with c' hc' hcp
   exact sub_eq_zero.2 (hpos c' hc' hcp)
 
-/-- **Equivariant symplectomorphisms of the weight model are rotations by gradients.** Let
-`W ⊆ ℝ^ι` be open and let `Φ` be a smooth map, on the points of `ℂ^ι` whose half squared radii
-`s x` lie in `W`, which commutes with all rotations `weightRotation θ`, preserves the half squared
-radii and preserves the standard symplectic form. Then near every such point `x₀` there is a
-smooth function `F` of the half squared radii such that `Φ` rotates each point `x` by the
-gradient `k = ∇F` at `s x`: there are a convex open neighbourhood `V ⊆ W` of `s x₀` and a smooth
-map `k` on `V`, the gradient of `F` on `V`, with `Φ x = weightRotation (k (s x)) x` whenever
-`s x ∈ V`. This holds at every point, including the points with vanishing coordinates, whose
-stabilizers are nontrivial. Conversely every such rotation by a gradient is symplectic
-(`TauCeti.stdSymplecticForm_fderiv_weightRotation_halfSqRadii_of_hasFDerivAt`). -/
+/-- *Equivariant symplectomorphisms of the weight model are rotations by gradients.* Let
+$`W \subseteq \mathbb{R}^{\iota}` be open and let {lean}`Φ` be a smooth map, on the points of
+$`\mathbb{C}^{\iota}` whose half squared radii $`s(x)` lie in {lean}`W`, which commutes with all
+rotations $`\operatorname{weightRotation}(\theta)`, preserves the half squared radii and preserves
+the standard symplectic form. Then near every such point {lean}`x₀` there is a smooth function $`F`
+of the half squared radii such that {lean}`Φ` rotates each point $`x` by the gradient
+$`k = \nabla F` at $`s(x)`: there are a convex open neighbourhood $`V \subseteq W` of $`s x_0` and a
+smooth map $`k` on $`V`, the gradient of $`F` on $`V`, with
+$`\Phi(x) = \operatorname{weightRotation}(k(s(x)), x)` whenever $`s x \in V`. This holds at every
+point, including the points with vanishing coordinates, whose stabilizers are nontrivial. Conversely
+every such rotation by a gradient is symplectic
+({name}`TauCeti.stdSymplecticForm_fderiv_weightRotation_halfSqRadii_of_hasFDerivAt`). -/
 theorem exists_hasFDerivAt_eq_weightRotation_halfSqRadii (hW : IsOpen W)
     (hΦ : ContDiffOn ℝ ∞ Φ (halfSqRadii ⁻¹' W))
     (hrot : ∀ θ, ∀ x ∈ halfSqRadii ⁻¹' W, Φ (weightRotation θ x) = weightRotation θ (Φ x))
@@ -515,17 +536,20 @@ variable {𝔱 : Type*} [NormedAddCommGroup 𝔱] [NormedSpace ℝ 𝔱] {α : �
   {U : Set (StrongDual ℝ 𝔱)}
   {Φ : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι → EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
 
-/-- **Automorphisms of the weight model are rotations by gradients, in moment-map coordinates.**
-Let the weights `α_i ∈ 𝔱*` be linearly independent, in the form that `ξ ↦ (α_i(ξ))_i` maps `𝔱`
-onto `ℝ^ι`, and let `μ = weightMomentMap α` be the moment map of the action of `𝔱` on `ℂ^ι`. Let
-`Φ` be a smooth map, on the points of `ℂ^ι` whose moment value lies in an open set `U ⊆ 𝔱*`, which
-commutes with the action of every `ξ ∈ 𝔱`, preserves `μ` and preserves the standard symplectic
-form. Then near every such point `x₀` there are an open set `V ∋ μ x₀` and a smooth function `F`
-on `V` with differential `dF_c = (b ↦ b (k c))` for a smooth `k : 𝔱* → 𝔱`, such that
+/-- *Automorphisms of the weight model are rotations by gradients, in moment-map coordinates.* Let
+the weights $`\alpha_i \in \mathfrak{t}^*` be linearly independent, in the form that
+$`\xi \mapsto (\alpha_i(\xi))_i` maps {lean}`𝔱` onto $`\mathbb{R}^{\iota}`, and let
+$`\mu = \operatorname{weightMomentMap}(\alpha)` be the moment map of the action of {lean}`𝔱` on
+$`\mathbb{C}^{\iota}`. Let {lean}`Φ` be a smooth map, on the points of $`\mathbb{C}^{\iota}` whose
+moment value lies in an open set $`U \subseteq \mathfrak{t}^*`, which commutes with the action of
+every $`\xi \in \mathfrak{t}`, preserves $`\mu` and preserves the standard symplectic form. Then
+near every such point {lean}`x₀` there are an open set $`V \ni \mu x_0` and a smooth function $`F`
+on $`V` with differential $`dF_c = (b \mapsto b(k(c)))` for a smooth
+$`k : \mathfrak{t}^* \to \mathfrak{t}`, such that
 
-`Φ x = weightRotation (α (k (μ x))) x` whenever `μ x ∈ V`,
+$`\Phi(x) = \operatorname{weightRotation}(\alpha(k(\mu(x))), x)` whenever $`\mu x \in V`,
 
-that is, `Φ` moves `x` by the action of `k (μ x) = ∇F (μ x)`. -/
+that is, {lean}`Φ` moves $`x` by the action of $`k(\mu(x)) = \nabla F(\mu(x))`. -/
 theorem exists_hasFDerivAt_eq_weightRotation_weightMomentMap
     (hα : Function.Surjective (LinearMap.pi fun j ↦ (α j : 𝔱 →ₗ[ℝ] ℝ))) (hU : IsOpen U)
     (hΦ : ContDiffOn ℝ ∞ Φ (weightMomentMap α ⁻¹' U))

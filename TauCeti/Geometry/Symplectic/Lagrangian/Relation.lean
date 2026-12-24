@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Geometry.Symplectic.Lagrangian.Constructions
 public import TauCeti.LinearAlgebra.Submodule.Relation.FiberProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of linear Lagrangian relations
 
-A linear canonical relation from `(V, ω₁)` to `(W, ω₂)` is a Lagrangian subspace
-of `V × W` for `ω₁ ⊖ ω₂`. Composition is ordinary relational composition of
+A linear canonical relation from $`(V, \omega_1)` to $`(W, \omega_2)` is a Lagrangian subspace
+of $`V \times W` for $`\omega_1 \ominus \omega_2`. Composition is ordinary relational composition of
 submodules, with the intermediate vector eliminated. In finite dimension it is
 again Lagrangian, even when the matching intersection is not transverse and the
 projection is not injective. The diagonal and symplectic graphs are the identity
-and invertible examples from `TauCeti.Geometry.Symplectic.Lagrangian.Constructions`.
+and invertible examples from {module}`TauCeti.Geometry.Symplectic.Lagrangian.Constructions`.
 
 This is the tangent-space calculation for geometric composition of smooth
 Lagrangian correspondences. It does not supply smoothness or embeddedness of a
@@ -27,25 +30,25 @@ eliminates its characteristic directions. Orthogonal complementation exchanges
 intersection and sum, so no transversality or dimension-of-intersection assumption
 is needed in this linear calculation.
 
-Transversality instead controls the excess of the composition: the directions `w` with
-`(0, w) ∈ L` and `(w, 0) ∈ K`, which the composite map kills. For isotropic relations, if the
-projections of `L` and `K` to the middle factor span it, there is no nonzero excess direction
-(`TauCeti.SymplecticForm.IsIsotropic.relCompExcess_eq_bot_of_map_snd_sup_map_fst_eq_top`).
+Transversality instead controls the excess of the composition: the directions $`w` with
+$`(0, w) \in L` and $`(w, 0) \in K`, which the composite map kills. For isotropic relations, if the
+projections of $`L` and $`K` to the middle factor span it, there is no nonzero excess direction
+({forward}`TauCeti.SymplecticForm.IsIsotropic.relCompExcess_eq_bot_of_map_snd_sup_map_fst_eq_top`).
 For linear canonical relations the converse holds too
-(`TauCeti.SymplecticForm.IsLagrangian.map_snd_sup_map_fst_eq_top_iff`).
+({forward}`TauCeti.SymplecticForm.IsLagrangian.map_snd_sup_map_fst_eq_top_iff`).
 
 The matching-space quotient and its excess are defined for arbitrary linear relations in
-`TauCeti.LinearAlgebra.Submodule.Relation.FiberProduct`. For Lagrangian relations the excess is
-the symplectic orthogonal of the sum of the middle projections, in any dimension
-(`TauCeti.SymplecticForm.IsLagrangian.orthogonal_map_snd_sup_map_fst_eq_relCompExcess`). When
-`W` is finite-dimensional, the endpoint projection is therefore injective exactly when those
+{module}`TauCeti.LinearAlgebra.Submodule.Relation.FiberProduct`. For Lagrangian relations the excess
+is the symplectic orthogonal of the sum of the middle projections, in any dimension
+({forward}`TauCeti.SymplecticForm.IsLagrangian.orthogonal_map_snd_sup_map_fst_eq_relCompExcess`).
+When $`W` is finite-dimensional, the endpoint projection is therefore injective exactly when those
 projections span the middle space. In finite dimension the matching dimension is half the outer
 dimension plus the excess dimension; its quotient is the Lagrangian composite.
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278.
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public section
@@ -72,7 +75,7 @@ theorem IsIsotropic.relComp (hL : (ω₁.twistedProd ω₂).IsIsotropic L)
   linarith
 
 /-- The characteristic directions of the middle-coordinate matching condition used by
-`Submodule.relCompFiberProduct` have zero outer coordinates and equal middle coordinates. -/
+{name}`Submodule.relCompFiberProduct` have zero outer coordinates and equal middle coordinates. -/
 private lemma eq_of_forall_matching_twistedProd_eq_zero {z : (V × W) × (W × U)}
     (h : ∀ y : (V × W) × (W × U), y.1.2 = y.2.1 →
       ω₁ y.1.1 z.1.1 - ω₂ y.1.2 z.1.2 + (ω₂ y.2.1 z.2.1 - ω₃ y.2.2 z.2.2) = 0) :
@@ -161,10 +164,10 @@ theorem IsCoisotropic.orthogonal_map_snd_sup_map_fst_le_relCompExcess
       (Submodule.mem_sup_right (Submodule.mem_map_of_mem hz))
     simp [twistedProd_apply, this]
 
-/-- **Transverse composition has no excess.** If the projections of isotropic relations `L` and
-`K` to their common factor `W` span it, then the excess `L.relCompExcess K` is trivial: no nonzero
-`w` has `(0, w) ∈ L` and `(w, 0) ∈ K`. Such `w` are the excess directions of the composition:
-matching pairs that the composite map sends to zero. -/
+/-- *Transverse composition has no excess.* If the projections of isotropic relations {lean}`L` and
+{lean}`K` to their common factor {lean}`W` span it, then the excess {lean}`L.relCompExcess K` is
+trivial: no nonzero $`w` has $`(0, w) \in L` and $`(w, 0) \in K`. Such $`w` are the excess
+directions of the composition: matching pairs that the composite map sends to zero. -/
 theorem IsIsotropic.relCompExcess_eq_bot_of_map_snd_sup_map_fst_eq_top
     (hL : (ω₁.twistedProd ω₂).IsIsotropic L) (hK : (ω₂.twistedProd ω₃).IsIsotropic K)
     (htr : L.map (LinearMap.snd ℝ V W) ⊔ K.map (LinearMap.fst ℝ W U) = ⊤) :
@@ -174,9 +177,10 @@ theorem IsIsotropic.relCompExcess_eq_bot_of_map_snd_sup_map_fst_eq_top
   rw [htr] at hw
   exact ω₂.separatingRight w fun v ↦ mem_orthogonal_iff.mp hw v Submodule.mem_top
 
-/-- **Relations without excess compose transversally.** If `L` and `K` are coisotropic relations
-with trivial excess `L.relCompExcess K` (no nonzero `w` has `(0, w) ∈ L` and `(w, 0) ∈ K`), then
-the projections of `L` and `K` to their common finite-dimensional factor `W` span it. -/
+/-- *Relations without excess compose transversally.* If {lean}`L` and {lean}`K` are coisotropic
+relations with trivial excess {lean}`L.relCompExcess K` (no nonzero $`w` has $`(0, w) \in L` and
+$`(w, 0) \in K`), then the projections of {lean}`L` and {lean}`K` to their common finite-dimensional
+factor {lean}`W` span it. -/
 theorem IsCoisotropic.map_snd_sup_map_fst_eq_top [FiniteDimensional ℝ W]
     (hL : (ω₁.twistedProd ω₂).IsCoisotropic L) (hK : (ω₂.twistedProd ω₃).IsCoisotropic K)
     (h : L.relCompExcess K = ⊥) :
@@ -188,8 +192,8 @@ theorem IsCoisotropic.map_snd_sup_map_fst_eq_top [FiniteDimensional ℝ W]
   exact eq_bot_iff.mpr (h ▸ hL.orthogonal_map_snd_sup_map_fst_le_relCompExcess hK)
 
 /-- For linear canonical relations, transversality of the composition and absence of excess are
-equivalent: the projections of `L` and `K` to `W` span it exactly when the excess
-`L.relCompExcess K`, the set of `w` with `(0, w) ∈ L` and `(w, 0) ∈ K`, is trivial. -/
+equivalent: the projections of {lean}`L` and {lean}`K` to {lean}`W` span it exactly when the excess
+{lean}`L.relCompExcess K`, the set of $`w` with $`(0, w) \in L` and $`(w, 0) \in K`, is trivial. -/
 theorem IsLagrangian.map_snd_sup_map_fst_eq_top_iff [FiniteDimensional ℝ W]
     (hL : (ω₁.twistedProd ω₂).IsLagrangian L) (hK : (ω₂.twistedProd ω₃).IsLagrangian K) :
     L.map (LinearMap.snd ℝ V W) ⊔ K.map (LinearMap.fst ℝ W U) = ⊤ ↔ L.relCompExcess K = ⊥ :=

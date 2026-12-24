@@ -19,10 +19,11 @@ set_option doc.verso true
 # Constant vector fields on a torus are symplectic but not Hamiltonian
 
 For a finite family of positive periods $`p(i)`, let $`T^n = \prod_i \operatorname{AddCircle}(p(i))`
-be the torus, with coordinate time forms $`dt_j` ({lean}`TauCeti.torusTimeForm p j`), and let
-$`\sigma` be a two-form on $`T^n` with constant coefficients $`\beta` in the product charts, such as the area
-form $`A dt_0 \land dt_1` of the two-torus. For a real vector $`v`, the constant vector field $`v`
-({forward}`TauCeti.torusConstVectorField` applied to $`p` and $`v`) has the constant contraction
+be the torus, with coordinate time forms $`dt_j` ({forward_lean}`TauCeti.torusTimeForm p j`),
+and let $`\sigma` be a two-form on $`T^n` with constant coefficients $`\beta` in the product charts,
+such as the area form $`A dt_0 \land dt_1` of the two-torus. For a real vector $`v`, the constant
+vector field $`v` ({forward}`TauCeti.torusConstVectorField` applied to $`p` and $`v`) has the
+constant contraction
 
 $`\iota_v \sigma = \beta(v, \cdot) = \sum_j \beta(v, e_j)\, dt_j`
 

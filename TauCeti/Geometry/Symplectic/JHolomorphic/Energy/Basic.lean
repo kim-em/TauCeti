@@ -9,64 +9,71 @@ import TauCeti.Geometry.Symplectic.CompatibleMetric
 public import TauCeti.Geometry.Symplectic.Complex.Line
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Line
 public import TauCeti.Geometry.Symplectic.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise energy density for maps from the standard complex line
 
-This file records pointwise energy-density bookkeeping. For a compatible pair `(ω, J)`, the
-associated metric is `g(v, w) = ω(v, J w)`. If a real-linear map `F : ℝ × ℝ → V` is complex-linear,
-then the standard energy density `g(F ∂s, F ∂s) + g(F ∂t, F ∂t)` is twice the symplectic area
-density `ω(F ∂s, F ∂t)`.
+This file records pointwise energy-density bookkeeping. For a compatible pair $`(\omega, J)`, the
+associated metric is $`g(v, w) = \omega(v, J w)`. If a real-linear map
+$`F : \mathbb{R} \times \mathbb{R} \to V` is complex-linear, then the standard energy density
+$`g(F \partial s, F \partial s) + g(F \partial t, F \partial t)` is twice the symplectic area
+density $`\omega(F \partial s, F \partial t)`.
 
 Under a taming symplectic form the density is moreover nondegenerate: it is nonnegative for every
 real-linear map, vanishes exactly for the zero map, and is positive otherwise. The
 Frechet-derivative versions specialize this to pointwise and within-set constant-structure
-`J`-holomorphic maps.
+$`J`-holomorphic maps.
 
-For an *arbitrary* real-linear map the density obeys the **Wirtinger inequality**
-`2 ω(F ∂s, F ∂t) ≤ g(F ∂s, F ∂s) + g(F ∂t, F ∂t)`, the pointwise form of `E(u) ≥ ∫ u^*ω`: the
-difference is the Cauchy--Riemann defect square `g(F ∂s + J (F ∂t), F ∂s + J (F ∂t))`, which
-vanishes exactly when `F` is complex linear, so the inequality is an equality precisely for
-constant-structure `J`-holomorphic maps. This is the linear-algebra content behind
-"constant-structure `J`-holomorphic curves minimize
-energy in their homology class".
+For an _arbitrary_ real-linear map the density obeys the *Wirtinger inequality*
+$`2 \omega(F \partial s, F \partial t) \le g(F \partial s, F \partial s) + g(F \partial t, F \partial t)`,
+the pointwise form of $`E(u) \ge \int u^*\omega`: the difference is the Cauchy--Riemann defect
+square $`g(F \partial s + J (F \partial t), F \partial s + J (F \partial t))`, which vanishes
+exactly when $`F` is complex linear, so the inequality is an equality precisely for
+constant-structure $`J`-holomorphic maps. This is the linear-algebra content behind
+"constant-structure $`J`-holomorphic curves minimize energy in their homology class".
 
 The statements here are pointwise linear algebra and Frechet-derivative calculus. They are
 integrated over a measure space in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Integral`.
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Integral`.
 
 ## Main declarations
 
-* `TauCeti.SymplecticForm.stdComplexLineEnergyDensity`: the metric energy density of a
+* {forward}`TauCeti.SymplecticForm.stdComplexLineEnergyDensity`: the metric energy density of a
   real-linear map from the standard complex line.
-* `TauCeti.IsComplexLinearMap.stdComplexLineEnergyDensity_eq_two_mul_symplecticForm`:
+* {forward}`TauCeti.IsComplexLinearMap.stdComplexLineEnergyDensity_eq_two_mul_symplecticForm`:
   for a complex-linear map, energy density is twice symplectic area density.
-* `IsConstStructureJHolomorphicAt.fderiv_stdComplexLineEnergyDensity_eq_two_mul_symplecticForm`:
-  the corresponding Frechet-derivative statement for a pointwise constant-structure `J`-holomorphic
+* {forward (full := TauCeti.IsConstStructureJHolomorphicAt.fderiv_stdComplexLineEnergyDensity_eq_two_mul_symplecticForm)}`IsConstStructureJHolomorphicAt.fderiv_stdComplexLineEnergyDensity_eq_two_mul_symplecticForm`:
+  the corresponding Frechet-derivative statement for a pointwise constant-structure $`J`-holomorphic
   map.
-* `TauCeti.SymplecticForm.stdComplexLineEnergyDensity_pos` and
-  `TauCeti.SymplecticForm.stdComplexLineEnergyDensity_eq_zero_iff`: nondegeneracy of the density
-  under tameness, with
-  `TauCeti.IsConstStructureJHolomorphicAt.fderiv_stdComplexLineEnergyDensity_eq_zero_iff` and
-  `IsConstStructureJHolomorphicWithinAt.fderivWithin_stdComplexLineEnergyDensity_eq_zero_iff`
+* {forward}`TauCeti.SymplecticForm.stdComplexLineEnergyDensity_pos` and
+  {forward}`TauCeti.SymplecticForm.stdComplexLineEnergyDensity_eq_zero_iff`: nondegeneracy of the
+  density under tameness, with
+  {forward}`TauCeti.IsConstStructureJHolomorphicAt.fderiv_stdComplexLineEnergyDensity_eq_zero_iff`
+  and
+  {forward (full := TauCeti.IsConstStructureJHolomorphicWithinAt.fderivWithin_stdComplexLineEnergyDensity_eq_zero_iff)}`IsConstStructureJHolomorphicWithinAt.fderivWithin_stdComplexLineEnergyDensity_eq_zero_iff`
   the Frechet-derivative versions.
-* `TauCeti.SymplecticForm.prod_stdComplexLineEnergyDensity`: product-target energy density is
-  the sum of the factor energy densities.
-* `TauCeti.SymplecticForm.stdComplexLineEnergyDensity_sub_two_mul_symplecticForm`: the Wirtinger
-  identity `energyDensity F - 2 ω(F ∂s, F ∂t) = g(F ∂s + J (F ∂t), F ∂s + J (F ∂t))`.
-* `TauCeti.SymplecticForm.two_mul_symplecticForm_le_stdComplexLineEnergyDensity`: the Wirtinger
-  inequality `2 ω(F ∂s, F ∂t) ≤ energyDensity F` for a compatible pair, with the
-  Frechet-derivative corollaries
-  `TauCeti.SymplecticForm.two_mul_symplecticForm_fderiv_le_stdComplexLineEnergyDensity` and
-  `TauCeti.SymplecticForm.two_mul_symplecticForm_fderivWithin_le_stdComplexLineEnergyDensity`.
-* `TauCeti.SymplecticForm.stdComplexLineEnergyDensity_eq_two_mul_symplecticForm_iff`: equality
-  holds exactly for complex-linear (constant-structure `J`-holomorphic) maps.
-* `TauCeti.stdComplexSymplecticForm_stdComplexLineEnergyDensity`: the energy density of a
-  real-linear map `F` out of the standard complex line for the standard triple is
-  `|F ∂s|² + |F ∂t|²`.
+* {forward}`TauCeti.SymplecticForm.prod_stdComplexLineEnergyDensity`: product-target energy density
+  is the sum of the factor energy densities.
+* {forward}`TauCeti.SymplecticForm.stdComplexLineEnergyDensity_sub_two_mul_symplecticForm`: the
+  Wirtinger identity
+  $`\operatorname{energyDensity}(F) - 2 \omega(F \partial s, F \partial t) = g(F \partial s + J(F \partial t), F \partial s + J(F \partial t))`.
+* {forward}`TauCeti.SymplecticForm.two_mul_symplecticForm_le_stdComplexLineEnergyDensity`: the
+  Wirtinger inequality $`2 \omega(F \partial s, F \partial t) \le \operatorname{energyDensity}(F)`
+  for a compatible pair, with the Frechet-derivative corollaries
+  {forward}`TauCeti.SymplecticForm.two_mul_symplecticForm_fderiv_le_stdComplexLineEnergyDensity` and
+  {forward}`TauCeti.SymplecticForm.two_mul_symplecticForm_fderivWithin_le_stdComplexLineEnergyDensity`.
+* {forward}`TauCeti.SymplecticForm.stdComplexLineEnergyDensity_eq_two_mul_symplecticForm_iff`:
+  equality holds exactly for complex-linear (constant-structure $`J`-holomorphic) maps.
+* {forward}`TauCeti.stdComplexSymplecticForm_stdComplexLineEnergyDensity`: the energy density of a
+  real-linear map $`F` out of the standard complex line for the standard triple is
+  $`|F \partial s|^2 + |F \partial t|^2`.
 
-The convention follows McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
-Section 2.1: for a compatible pair, `g(·, ·) = ω(·, J ·)` and `du(∂t) = J du(∂s)`.
+The convention follows McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_, Section 2.1:
+for a compatible pair, $`g(\cdot, \cdot) = \omega(\cdot, J \cdot)` and
+$`du(\partial t) = J du(\partial s)`.
 -/
 
 public section
@@ -81,8 +88,9 @@ variable {ω : SymplecticForm V}
 
 /-- The pointwise metric energy density of a real-linear map from the standard complex line.
 
-For a compatible pair `(ω, J)`, this is
-`g(F ∂s, F ∂s) + g(F ∂t, F ∂t)`, where `g(v,w) = ω(v, J w)`. -/
+For a compatible pair $`(\omega, J)`, this is
+$`g(F \partial s, F \partial s) + g(F \partial t, F \partial t)`, where $`g(v,w) = \omega(v, J w)`.
+-/
 def stdComplexLineEnergyDensity (ω : SymplecticForm V) (J : AlmostComplexStructure V)
     (F : (ℝ × ℝ) →ₗ[ℝ] V) : ℝ :=
   ω.associatedBilinForm J (F stdComplexLineReal) (F stdComplexLineReal) +
@@ -106,8 +114,8 @@ lemma stdComplexLineEnergyDensity_def (ω : SymplecticForm V) (J : AlmostComplex
 attribute [irreducible] stdComplexLineEnergyDensity
 
 /-- The zero real-linear map has zero standard complex-line energy density.  No hypothesis
-relating `ω` and `J` is needed, unlike in
-`TauCeti.SymplecticForm.stdComplexLineEnergyDensity_eq_zero_iff`. -/
+relating {lean}`ω` and {lean}`J` is needed, unlike in
+{forward}`TauCeti.SymplecticForm.stdComplexLineEnergyDensity_eq_zero_iff`. -/
 @[simp]
 lemma stdComplexLineEnergyDensity_zero (ω : SymplecticForm V) (J : AlmostComplexStructure V) :
     ω.stdComplexLineEnergyDensity J 0 = 0 := by
@@ -269,8 +277,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 variable {J : AlmostComplexStructure V} {ω : SymplecticForm V}
 variable {f : ℝ × ℝ → V} {x : ℝ × ℝ}
 
-/-- For a pointwise constant-structure `J`-holomorphic map from the standard complex line, the
-associated-bilinear-form diagonal of the `∂t` derivative equals that of the `∂s` derivative. -/
+/-- For a pointwise constant-structure {lean}`J`-holomorphic map from the standard complex line, the
+associated-bilinear-form diagonal of the $`\partial t` derivative equals that of the $`\partial s`
+derivative. -/
 lemma associatedBilinForm_fderiv_stdComplexLineImag_self_eq
     (hf : IsConstStructureJHolomorphicAt (AlmostComplexStructure.product ℝ) J f x) :
     ω.associatedBilinForm J (fderiv ℝ f x stdComplexLineImag)
@@ -279,8 +288,9 @@ lemma associatedBilinForm_fderiv_stdComplexLineImag_self_eq
         (fderiv ℝ f x stdComplexLineReal) :=
   hf.fderiv_isComplexLinear.associatedBilinForm_apply_stdComplexLineImag_self_eq
 
-/-- For a pointwise constant-structure `J`-holomorphic map from the standard complex line, the `∂s`
-associated-bilinear-form diagonal is the symplectic area density `ω(∂s u, ∂t u)`. -/
+/-- For a pointwise constant-structure {lean}`J`-holomorphic map from the standard complex line, the
+$`\partial s` associated-bilinear-form diagonal is the symplectic area density
+$`\omega(\partial s u, \partial t u)`. -/
 lemma associatedBilinForm_fderiv_stdComplexLineReal_self_eq_symplecticForm
     (hf : IsConstStructureJHolomorphicAt (AlmostComplexStructure.product ℝ) J f x) :
     ω.associatedBilinForm J (fderiv ℝ f x stdComplexLineReal)
@@ -288,7 +298,7 @@ lemma associatedBilinForm_fderiv_stdComplexLineReal_self_eq_symplecticForm
       ω (fderiv ℝ f x stdComplexLineReal) (fderiv ℝ f x stdComplexLineImag) :=
   hf.fderiv_isComplexLinear.associatedBilinForm_apply_stdComplexLineReal_self_eq_symplecticForm
 
-/-- For a pointwise constant-structure `J`-holomorphic map from the standard complex line, the
+/-- For a pointwise constant-structure {lean}`J`-holomorphic map from the standard complex line, the
 derivative's
 standard energy density is twice its symplectic area density. -/
 lemma fderiv_stdComplexLineEnergyDensity_eq_two_mul_symplecticForm
@@ -330,9 +340,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 variable {J : AlmostComplexStructure V} {ω : SymplecticForm V}
 variable {f : ℝ × ℝ → V} {s : Set (ℝ × ℝ)} {x : ℝ × ℝ}
 
-/-- For a within-set constant-structure `J`-holomorphic map from the standard complex line, the
-associated-bilinear-form diagonal of the `∂t` derivative equals that of the `∂s` derivative,
-provided derivatives within the set are unique. -/
+/-- For a within-set constant-structure {lean}`J`-holomorphic map from the standard complex line,
+the associated-bilinear-form diagonal of the $`\partial t` derivative equals that of the
+$`\partial s` derivative, provided derivatives within the set are unique. -/
 lemma associatedBilinForm_fderivWithin_stdComplexLineImag_self_eq
     (hf : IsConstStructureJHolomorphicWithinAt (AlmostComplexStructure.product ℝ) J f s x)
     (hs : UniqueDiffWithinAt ℝ s x) :
@@ -342,9 +352,9 @@ lemma associatedBilinForm_fderivWithin_stdComplexLineImag_self_eq
         (fderivWithin ℝ f s x stdComplexLineReal) :=
   (hf.fderivWithin_isComplexLinear hs).associatedBilinForm_apply_stdComplexLineImag_self_eq
 
-/-- For a within-set constant-structure `J`-holomorphic map from the standard complex line, the `∂s`
-associated-bilinear-form diagonal is the symplectic area density `ω(∂s u, ∂t u)`,
-provided derivatives within the set are unique. -/
+/-- For a within-set constant-structure {lean}`J`-holomorphic map from the standard complex line,
+the $`\partial s` associated-bilinear-form diagonal is the symplectic area density
+$`\omega(\partial s u, \partial t u)`, provided derivatives within the set are unique. -/
 lemma associatedBilinForm_fderivWithin_stdComplexLineReal_self_eq_symplecticForm
     (hf : IsConstStructureJHolomorphicWithinAt (AlmostComplexStructure.product ℝ) J f s x)
     (hs : UniqueDiffWithinAt ℝ s x) :
@@ -356,10 +366,9 @@ lemma associatedBilinForm_fderivWithin_stdComplexLineReal_self_eq_symplecticForm
     have hlin := hf.fderivWithin_isComplexLinear hs
     exact hlin.associatedBilinForm_apply_stdComplexLineReal_self_eq_symplecticForm
 
-/-- For a within-set constant-structure `J`-holomorphic map from the standard complex line, the
-derivative's
-standard energy density is twice its symplectic area density, provided derivatives within the
-set are unique. -/
+/-- For a within-set constant-structure {lean}`J`-holomorphic map from the standard complex line,
+the derivative's standard energy density is twice its symplectic area density, provided derivatives
+within the set are unique. -/
 lemma fderivWithin_stdComplexLineEnergyDensity_eq_two_mul_symplecticForm
     (hf : IsConstStructureJHolomorphicWithinAt (AlmostComplexStructure.product ℝ) J f s x)
     (hs : UniqueDiffWithinAt ℝ s x) :
@@ -402,9 +411,10 @@ namespace SymplecticForm
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 variable {J : AlmostComplexStructure V} {ω : SymplecticForm V}
 
-/-- The Wirtinger identity out of the standard complex line: the standard energy density minus
-twice the symplectic area density is the Cauchy--Riemann defect square
-`g(F ∂s + J (F ∂t), F ∂s + J (F ∂t))`. Needs only `J`-invariance of `ω`. -/
+/-- The Wirtinger identity out of the standard complex line: the standard energy density minus twice
+the symplectic area density is the Cauchy--Riemann defect square
+$`g(F \partial s + J (F \partial t), F \partial s + J (F \partial t))`. Needs only
+{lean}`J`-invariance of {lean}`ω`. -/
 lemma stdComplexLineEnergyDensity_sub_two_mul_symplecticForm (hinv : ω.Invariant J)
     (F : (ℝ × ℝ) →ₗ[ℝ] V) :
     ω.stdComplexLineEnergyDensity J F -
@@ -414,9 +424,9 @@ lemma stdComplexLineEnergyDensity_sub_two_mul_symplecticForm (hinv : ω.Invarian
   rw [stdComplexLineEnergyDensity_def]
   linarith [hinv.associatedBilinForm_add_apply_self (F stdComplexLineReal) (F stdComplexLineImag)]
 
-/-- **Wirtinger inequality.** For a compatible pair `(ω, J)` and any real-linear map out of the
+/-- *Wirtinger inequality.* For a compatible pair $`(\omega, J)` and any real-linear map out of the
 standard complex line, twice the symplectic area density of the ordered coordinate pair is at
-most the standard energy density: the local form of `E(u) ≥ ∫ u^*ω`. -/
+most the standard energy density: the local form of $`E(u) \ge \int u^*\omega`. -/
 lemma two_mul_symplecticForm_le_stdComplexLineEnergyDensity (hcompat : ω.Compatible J)
     (F : (ℝ × ℝ) →ₗ[ℝ] V) :
     2 * ω (F stdComplexLineReal) (F stdComplexLineImag) ≤
@@ -428,9 +438,8 @@ lemma two_mul_symplecticForm_le_stdComplexLineEnergyDensity (hcompat : ω.Compat
   linarith
 
 /-- The Wirtinger inequality is an equality exactly when the map is complex linear, that is,
-constant-structure `J`-holomorphic out of the standard complex line: the energy density then equals
-twice the
-symplectic area density. -/
+constant-structure {lean}`J`-holomorphic out of the standard complex line: the energy density then
+equals twice the symplectic area density. -/
 lemma stdComplexLineEnergyDensity_eq_two_mul_symplecticForm_iff (hcompat : ω.Compatible J)
     (F : (ℝ × ℝ) →ₗ[ℝ] V) :
     ω.stdComplexLineEnergyDensity J F =
@@ -476,8 +485,8 @@ end Fderiv
 
 end SymplecticForm
 
-/-- For the standard triple on `ℂ`, the energy density of a real-linear map `F` out of the
-standard complex line is `|F ∂s|² + |F ∂t|²`. -/
+/-- For the standard triple on $`\mathbb{C}`, the energy density of a real-linear map {lean}`F` out
+of the standard complex line is $`|F \partial s|^2 + |F \partial t|^2`. -/
 @[simp]
 lemma stdComplexSymplecticForm_stdComplexLineEnergyDensity (F : (ℝ × ℝ) →ₗ[ℝ] ℂ) :
     stdComplexSymplecticForm.stdComplexLineEnergyDensity

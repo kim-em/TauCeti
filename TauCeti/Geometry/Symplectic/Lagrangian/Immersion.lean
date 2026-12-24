@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 public import TauCeti.Geometry.Symplectic.Lagrangian.Opens
 
+set_option doc.verso true
+
 /-!
 # Transport and localization of Lagrangian immersions
 
@@ -22,8 +24,8 @@ or the source to be nonempty.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Section 3.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Section 3.
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public noncomputable section

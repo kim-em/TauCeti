@@ -8,60 +8,68 @@ module
 public import TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.Basic
 import TauCeti.Geometry.Manifold.Complex.Chart
 import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient by coincident branches off the critical values
 
-Let `S` be a compact connected Hausdorff Riemann surface, `N` a Hausdorff manifold with a smooth
-almost complex structure `J`, and `u : S → N` a nonconstant pseudoholomorphic map of class `C²`,
-with the finite preimage `B = u⁻¹(u(Crit u))` of its critical values. In McDuff–Salamon's
-construction of the simple curve underlying `u` (Proposition 2.5.1), `u` factors as `u = v ∘ π`
-through the quotient map `π : S → S / Γ` by the closure `Γ` of the coincident-branch relation
-(`TauCeti.CoincidentBranchQuotient`). This file studies `π` off `B`, where it is a local
-homeomorphism with holomorphic deck transformations; these facts feed the Riemann surface
-structure on `S / Γ` (`TauCeti.CoincidentBranchQuotient.chartedSpace`).
+Let $`S` be a compact connected Hausdorff Riemann surface, $`N` a Hausdorff manifold with a smooth
+almost complex structure $`J`, and $`u : S \to N` a nonconstant pseudoholomorphic map of class
+$`C^2`, with the finite preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))` of its critical values. In
+McDuff–Salamon's construction of the simple curve underlying $`u` (Proposition 2.5.1), $`u` factors
+as $`u = v \circ \pi` through the quotient map $`\pi : S \to S / \Gamma` by the closure $`\Gamma` of
+the coincident-branch relation ({name}`TauCeti.CoincidentBranchQuotient`). This file studies $`\pi`
+off $`B`, where it is a local homeomorphism with holomorphic deck transformations; these facts feed
+the Riemann surface structure on $`S / \Gamma`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.RiemannSurface")}`TauCeti.CoincidentBranchQuotient.chartedSpace`).
 
-* **The deck transformations of `π` off `B` are holomorphic.** If `z ∉ B` and `π z = π w`, the
-  branch of `u` at `z` factors holomorphically through its branch at `w`
-  (`TauCeti.CoincidentBranchQuotient.mk_eq_mk_iff_of_notMem`): `u = u ∘ φ` near `z` for a map
-  `φ`, holomorphic near `z`, with `φ z = w`. This `φ` relates every point `y` near `z` to `φ y`, so
-  `π ∘ φ = π` near `z`
-  (`TauCeti.CoincidentBranchQuotient.exists_mdifferentiableAt_mk_comp_eventuallyEq`).
-* **Holomorphy along the fibres.** For a map `f` on `S / Γ` into a Riemann surface, holomorphy of
-  `f ∘ π` on an open set `D ⊆ S` extends to the saturation `π⁻¹(π(D))`: off `B` along the deck
-  transformations, and at the finitely many points of `B` by the removable singularity theorem,
-  since `f ∘ π` is continuous there and holomorphic on a punctured neighbourhood
-  (`TauCeti.CoincidentBranchQuotient.mdifferentiableAt_comp_mk_of_image_mem_nhds`).
-* **The regular parts.** `π` restricts to a surjective local homeomorphism `π°` from the regular
-  part `TauCeti.CoincidentBranchQuotient.regularSource` of `S` onto the regular part
-  `TauCeti.CoincidentBranchQuotient.regularLocus` of `S / Γ`
-  (`TauCeti.CoincidentBranchQuotient.isLocalHomeomorph_regularMk`).
+* *The deck transformations of $`\pi` off $`B` are holomorphic.* If $`z \notin B` and
+  $`\pi z = \pi w`, the branch of $`u` at $`z` factors holomorphically through its branch at $`w`
+  ({name}`TauCeti.CoincidentBranchQuotient.mk_eq_mk_iff_of_notMem`): $`u = u \circ \varphi` near
+  $`z` for a map $`\varphi`, holomorphic near $`z`, with $`\varphi z = w`. This $`\varphi` relates
+  every point $`y` near $`z` to $`\varphi y`, so $`\pi \circ \varphi = \pi` near $`z`
+  ({forward}`TauCeti.CoincidentBranchQuotient.exists_mdifferentiableAt_mk_comp_eventuallyEq`).
+* *Holomorphy along the fibres.* For a map $`f` on $`S / \Gamma` into a Riemann surface, holomorphy
+  of $`f \circ \pi` on an open set $`D \subseteq S` extends to the saturation $`\pi^{-1}(\pi(D))`:
+  off $`B` along the deck transformations, and at the finitely many points of $`B` by the removable
+  singularity theorem, since $`f \circ \pi` is continuous there and holomorphic on a punctured
+  neighbourhood
+  ({forward}`TauCeti.CoincidentBranchQuotient.mdifferentiableAt_comp_mk_of_image_mem_nhds`).
+* *The regular parts.* $`\pi` restricts to a surjective local homeomorphism $`\pi^\circ` from the
+  regular part {forward}`TauCeti.CoincidentBranchQuotient.regularSource` of $`S` onto the regular
+  part {forward}`TauCeti.CoincidentBranchQuotient.regularLocus` of $`S / \Gamma`
+  ({forward}`TauCeti.CoincidentBranchQuotient.isLocalHomeomorph_regularMk`).
 
-The regular part of `S` is defined as the complement of the closure of `B`, an open set with no
-hypothesis on `u`; when `B` is finite it is `S \ B`
-(`TauCeti.CoincidentBranchQuotient.coe_regularSource`), and the regular part of `S / Γ` is then
-`(S / Γ) \ π(B)` (`TauCeti.CoincidentBranchQuotient.regularLocus_eq_compl_image`).
+The regular part of $`S` is defined as the complement of the closure of $`B`, an open set with no
+hypothesis on $`u`; when $`B` is finite it is $`S \setminus B`
+({forward}`TauCeti.CoincidentBranchQuotient.coe_regularSource`), and the regular part of
+$`S / \Gamma` is then $`(S / \Gamma) \setminus \pi(B)`
+({forward}`TauCeti.CoincidentBranchQuotient.regularLocus_eq_compl_image`).
 
 ## Main definitions
 
-* `TauCeti.CoincidentBranchQuotient.regularSource`: the open set `S \ B`.
-* `TauCeti.CoincidentBranchQuotient.regularLocus`: the regular part `(S / Γ) \ π(B)`.
-* `TauCeti.CoincidentBranchQuotient.regularMk`: the restriction `π° : S \ B → (S / Γ) \ π(B)`
-  of `π`.
+* {forward}`TauCeti.CoincidentBranchQuotient.regularSource`: the open set $`S \setminus B`.
+* {forward}`TauCeti.CoincidentBranchQuotient.regularLocus`: the regular part
+  $`(S / \Gamma) \setminus \pi(B)`.
+* {forward}`TauCeti.CoincidentBranchQuotient.regularMk`: the restriction
+  $`\pi^\circ : S \setminus B \to (S / \Gamma) \setminus \pi(B)` of $`\pi`.
 
 ## Main results
 
-* `TauCeti.CoincidentBranchQuotient.exists_mdifferentiableAt_mk_comp_eventuallyEq`: the local deck
-  transformations of `π` off `B` are holomorphic.
-* `TauCeti.CoincidentBranchQuotient.mdifferentiableAt_comp_mk_of_image_mem_nhds`: holomorphy of a
-  pullback along `π` spreads over the fibres.
-* `TauCeti.CoincidentBranchQuotient.isLocalHomeomorph_regularMk`: `π°` is a local homeomorphism.
+* {forward}`TauCeti.CoincidentBranchQuotient.exists_mdifferentiableAt_mk_comp_eventuallyEq`: the
+  local deck transformations of $`\pi` off $`B` are holomorphic.
+* {forward}`TauCeti.CoincidentBranchQuotient.mdifferentiableAt_comp_mk_of_image_mem_nhds`:
+  holomorphy of a pullback along $`\pi` spreads over the fibres.
+* {forward}`TauCeti.CoincidentBranchQuotient.isLocalHomeomorph_regularMk`: $`\pi^\circ` is a local
+  homeomorphism.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Proposition 2.5.1 and its proof.
-* C. Wendl, *Lectures on holomorphic curves in symplectic and contact geometry*, arXiv:1011.1690,
+* C. Wendl, _Lectures on holomorphic curves in symplectic and contact geometry_, arXiv:1011.1690,
   Proposition 4.3.
 -/
 
@@ -82,12 +90,13 @@ variable {S : Type*} [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(
 
 namespace CoincidentBranchQuotient
 
-/-! ### The deck transformations of `π` off the critical values -/
+/-! ### The deck transformations of $`\pi` off the critical values -/
 
-/-- **The local deck transformations of `π` off the critical values are holomorphic.** Let `u` be
-a nonconstant `C²` pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a
-Hausdorff almost complex manifold. If `z ∉ B = u⁻¹(u(Crit u))` and `π z = π w`, there is a map
-`φ`, holomorphic near `z`, with `φ z = w` and `π ∘ φ = π` near `z`. -/
+/-- *The local deck transformations of $`\pi` off the critical values are holomorphic.* Let
+{lean}`u` be a nonconstant $`C^2` pseudoholomorphic map from a compact connected Hausdorff Riemann
+surface into a Hausdorff almost complex manifold. If
+$`z \notin B = u^{-1}(u(\operatorname{Crit}(u)))` and $`\pi z = \pi w`, there is a map $`\varphi`,
+holomorphic near {lean}`z`, with $`\varphi z = w` and $`\pi \circ \varphi = \pi` near {lean}`z`. -/
 theorem exists_mdifferentiableAt_mk_comp_eventuallyEq [CompactSpace S] [PreconnectedSpace S]
     [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
@@ -105,15 +114,15 @@ theorem exists_mdifferentiableAt_mk_comp_eventuallyEq [CompactSpace S] [Preconne
     (mem_coincidentBranchClosure_of_germFactorsThrough hyB
       (germFactorsThrough_iff.2 ⟨φ, rfl, hyd, hyu⟩))).symm
 
-/-! ### Holomorphy along the fibres of `π` -/
+/-! ### Holomorphy along the fibres of $`\pi` -/
 
 section Fibre
 
 variable [CompactSpace S] [PreconnectedSpace S] [T2Space S] [T2Space N]
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace ℂ Y]
 
-/-- Off `B`, holomorphy of a pullback along `π` passes from one point of a fibre to another along
-a holomorphic local deck transformation. -/
+/-- Off $`B`, holomorphy of a pullback along $`\pi` passes from one point of a fibre to another
+along a holomorphic local deck transformation. -/
 private theorem mdifferentiableAt_comp_mk_of_notMem (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     {f : CoincidentBranchQuotient I u → Y} {D : Set S}
@@ -129,14 +138,15 @@ private theorem mdifferentiableAt_comp_mk_of_notMem (hu : ContMDiff 𝓘(ℝ, �
   simp only [Function.comp_apply] at hy ⊢
   rw [hy]
 
-/-- **Holomorphy of a pullback along `π` spreads over the fibres.** If `f ∘ π` is holomorphic at
-every point of a set `D ⊆ S` whose image `π(D)` is a neighbourhood of `π z`, then `f ∘ π` is
-holomorphic at `z`; for an open set `D`, holomorphy of `f ∘ π` on `D` thus extends to the
-saturation `π⁻¹(π(D))`. Off `B` this follows from the holomorphic local deck transformations of
-`π`. At a point `z ∈ B`, some `w ∈ D` lies in the fibre of `z`, so `f` is continuous at `π z = π w`
-because `π` is an open quotient map, and `f ∘ π` is then continuous at `z`. It is holomorphic on a
-punctured neighbourhood of `z`, which avoids the finite set `B`, so it is holomorphic at `z` by the
-removable singularity theorem. -/
+/-- *Holomorphy of a pullback along $`\pi` spreads over the fibres.* If $`f \circ \pi` is
+holomorphic at every point of a set $`D \subseteq S` whose image $`\pi(D)` is a neighbourhood of
+$`\pi z`, then $`f \circ \pi` is holomorphic at {lean}`z`; for an open set {lean}`D`, holomorphy of
+$`f \circ \pi` on {lean}`D` thus extends to the saturation $`\pi^{-1}(\pi(D))`. Off $`B` this
+follows from the holomorphic local deck transformations of $`\pi`. At a point $`z \in B`, some
+$`w \in D` lies in the fibre of {lean}`z`, so {lean}`f` is continuous at $`\pi z = \pi w` because
+$`\pi` is an open quotient map, and $`f \circ \pi` is then continuous at {lean}`z`. It is
+holomorphic on a punctured neighbourhood of {lean}`z`, which avoids the finite set $`B`, so it is
+holomorphic at {lean}`z` by the removable singularity theorem. -/
 theorem mdifferentiableAt_comp_mk_of_image_mem_nhds [IsManifold 𝓘(ℂ) 1 Y]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) {f : CoincidentBranchQuotient I u → Y} {D : Set S}
@@ -156,12 +166,13 @@ theorem mdifferentiableAt_comp_mk_of_image_mem_nhds [IsManifold 𝓘(ℂ) 1 Y]
 
 end Fibre
 
-/-! ### The regular parts of `S` and of `S / Γ` -/
+/-! ### The regular parts of $`S` and of $`S / \Gamma` -/
 
 variable (I u) in
-/-- **The regular part of `S`**: the complement of the closure of `B = u⁻¹(u(Crit u))`, as an open
-set of `S`. When `B` is finite, as for a nonconstant pseudoholomorphic map from a compact connected
-Riemann surface, this is `S \ B` (`TauCeti.CoincidentBranchQuotient.coe_regularSource`). -/
+/-- *The regular part of {lean}`S`*: the complement of the closure of
+$`B = u^{-1}(u(\operatorname{Crit}(u)))`, as an open set of {lean}`S`. When $`B` is finite, as for a
+nonconstant pseudoholomorphic map from a compact connected Riemann surface, this is $`S \setminus B`
+({forward}`TauCeti.CoincidentBranchQuotient.coe_regularSource`). -/
 def regularSource : Opens S :=
   ⟨(closure (criticalValuePreimage I u))ᶜ, isClosed_closure.isOpen_compl⟩
 
@@ -171,14 +182,15 @@ theorem mem_regularSource {z : S} :
   Iff.rfl
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- The points of the regular part of `S` lie outside `B = u⁻¹(u(Crit u))`. -/
+/-- The points of the regular part of {lean}`S` lie outside
+$`B = u^{-1}(u(\operatorname{Crit}(u)))`. -/
 theorem notMem_criticalValuePreimage_of_mem_regularSource {z : S} (hz : z ∈ regularSource I u) :
     z ∉ criticalValuePreimage I u :=
   fun h ↦ hz (subset_closure h)
 
-/-- **The regular part of `S` is `S \ B`**, for a nonconstant `C¹` pseudoholomorphic map from a
-compact connected Hausdorff Riemann surface into a Hausdorff almost complex manifold, since `B` is
-then finite. -/
+/-- *The regular part of {lean}`S` is $`S \setminus B`*, for a nonconstant $`C^1` pseudoholomorphic
+map from a compact connected Hausdorff Riemann surface into a Hausdorff almost complex manifold,
+since $`B` is then finite. -/
 theorem coe_regularSource [CompactSpace S] [PreconnectedSpace S] [T2Space S]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
@@ -189,10 +201,10 @@ theorem coe_regularSource [CompactSpace S] [PreconnectedSpace S] [T2Space S]
   exact Iff.rfl
 
 variable (I u) in
-/-- **The regular part of `S / Γ`**: the image under `π` of the regular part of `S`. For a
-nonconstant `C²` pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a
-Hausdorff almost complex manifold this is the complement of the finite set `π(B)`
-(`TauCeti.CoincidentBranchQuotient.regularLocus_eq_compl_image`). -/
+/-- *The regular part of $`S / \Gamma`*: the image under $`\pi` of the regular part of {lean}`S`.
+For a nonconstant $`C^2` pseudoholomorphic map from a compact connected Hausdorff Riemann surface
+into a Hausdorff almost complex manifold this is the complement of the finite set $`\pi(B)`
+({forward}`TauCeti.CoincidentBranchQuotient.regularLocus_eq_compl_image`). -/
 def regularLocus : Set (CoincidentBranchQuotient I u) :=
   mk I u '' regularSource I u
 
@@ -207,8 +219,9 @@ theorem mk_mem_regularLocus {z : S} (hz : z ∈ regularSource I u) :
     mk I u z ∈ regularLocus I u :=
   mem_image_of_mem _ hz
 
-/-- **The regular part of `S / Γ` is `(S / Γ) \ π(B)`**, for a nonconstant `C¹` pseudoholomorphic
-map from a compact connected Hausdorff Riemann surface into a Hausdorff almost complex manifold. -/
+/-- *The regular part of $`S / \Gamma` is $`(S / \Gamma) \setminus \pi(B)`*, for a nonconstant
+$`C^1` pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a Hausdorff
+almost complex manifold. -/
 theorem regularLocus_eq_compl_image [CompactSpace S] [PreconnectedSpace S] [T2Space S] [T2Space N]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
@@ -219,8 +232,8 @@ theorem regularLocus_eq_compl_image [CompactSpace S] [PreconnectedSpace S] [T2Sp
   conv_lhs => rw [← preimage_image_mk_criticalValuePreimage hu.continuous]
   rw [image_compl_preimage, mk_surjective.range_eq, compl_eq_univ_sdiff]
 
-/-- **The regular part of `S / Γ` is open**, for a nonconstant `C²` pseudoholomorphic map from a
-compact connected Hausdorff Riemann surface into a Hausdorff almost complex manifold: `π` is an
+/-- *The regular part of $`S / \Gamma` is open*, for a nonconstant $`C^2` pseudoholomorphic map from
+a compact connected Hausdorff Riemann surface into a Hausdorff almost complex manifold: $`\pi` is an
 open map. -/
 theorem isOpen_regularLocus [CompactSpace S] [PreconnectedSpace S] [T2Space S] [T2Space N]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -228,7 +241,8 @@ theorem isOpen_regularLocus [CompactSpace S] [PreconnectedSpace S] [T2Space S] [
   isOpenMap_mk hu hJu hne _ (regularSource I u).isOpen
 
 variable (I u) in
-/-- **The restriction `π° : S \ B → (S / Γ) \ π(B)` of the quotient map** to the regular parts. -/
+/-- *The restriction $`\pi^\circ : S \setminus B \to (S / \Gamma) \setminus \pi(B)` of the quotient
+map* to the regular parts. -/
 def regularMk (z : regularSource I u) : regularLocus I u :=
   ⟨mk I u z, mk_mem_regularLocus z.property⟩
 
@@ -247,8 +261,8 @@ omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [Is
 theorem continuous_regularMk : Continuous (regularMk I u) :=
   (continuous_mk.comp continuous_subtypeVal).subtype_mk _
 
-/-- **`π°` is a local homeomorphism**, for a nonconstant `C²` pseudoholomorphic map from a compact
-connected Hausdorff Riemann surface into a Hausdorff almost complex manifold. -/
+/-- *$`\pi^\circ` is a local homeomorphism*, for a nonconstant $`C^2` pseudoholomorphic map from a
+compact connected Hausdorff Riemann surface into a Hausdorff almost complex manifold. -/
 theorem isLocalHomeomorph_regularMk [CompactSpace S] [PreconnectedSpace S] [T2Space S]
     [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :

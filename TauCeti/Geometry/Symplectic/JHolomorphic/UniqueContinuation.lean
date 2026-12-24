@@ -18,105 +18,115 @@ import TauCeti.Analysis.Sobolev.Local.HalfPlane
 import TauCeti.Topology.Codiscrete
 import TauCeti.Geometry.Symplectic.Complex.Module.Conjugacy
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unique continuation and isolated point preimages of J-holomorphic curves
 
-Let `E` be a finite-dimensional real normed space, `J : E → E →L[ℝ] E` a field of
-endomorphisms, and `u : ℂ → E` a map of class `C¹` on an open set `Ω ⊆ ℂ` solving the
-Cauchy–Riemann equation `∂ₜu = J(u) ∂ₛu` on `Ω` in the coordinate `z = s + i t`. This file
-shows that the preimages of points under `u` behave like the zeros of a holomorphic function
-(McDuff–Salamon, Lemma 2.4.1, the part about point preimages). For the preimage of a point `x₀`
-only the identity `J(x₀)² = -1` at that point and a Lipschitz bound for `J` near that point are
-used (for instance, `J` of class `C¹` near `x₀`), and the theorems assume nothing more about `J`:
+Let $`E` be a finite-dimensional real normed space, $`J`, a map from $`E` to the continuous
+$`\mathbb{R}`-linear maps from $`E` to $`E`, a field of endomorphisms, and $`u : \mathbb{C} \to E` a
+map of class $`C^1` on an open set $`\Omega \subseteq \mathbb{C}` solving the Cauchy–Riemann
+equation $`\partial_t u = J(u)\,\partial_s u` on $`\Omega` in the coordinate $`z = s + i t`. This
+file shows that the preimages of points under $`u` behave like the zeros of a holomorphic function
+(McDuff–Salamon, Lemma 2.4.1, the part about point preimages). For the preimage of a point $`x_0`
+only the identity $`J(x_0)^2 = -1` at that point and a Lipschitz bound for $`J` near that point are
+used (for instance, $`J` of class $`C^1` near $`x_0`), and the theorems assume nothing more about
+$`J`:
 
-* **unique continuation**: if `Ω` is connected and `u` equals `x₀` near one point of `Ω`, or agrees
-  with `x₀` to infinite order there, then `u ≡ x₀` on `Ω`
-  (`TauCeti.eqOn_const_of_cauchyRiemann_of_eventually_eq`,
-  `TauCeti.eqOn_const_of_cauchyRiemann_of_forall_isBigO`);
-* **isolated preimages**: otherwise the preimage `u⁻¹(x₀)` is a discrete subset of `Ω`
-  (`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann`), so it meets every compact subset of
-  `Ω` in finitely many points (`TauCeti.finite_inter_preimage_singleton_of_cauchyRiemann`);
-* **local multiplicity**: each point `z₀` of `u⁻¹(x₀)` has a finite positive order `m`, with
-  `‖u z - x₀‖ ≍ ‖z - z₀‖ ^ m` near `z₀`
-  (`TauCeti.exists_isTheta_pow_of_cauchyRiemann`).
+* *unique continuation*: if $`\Omega` is connected and $`u` equals $`x_0` near one point of
+  $`\Omega`, or agrees with $`x_0` to infinite order there, then $`u \equiv x_0` on $`\Omega`
+  ({forward}`TauCeti.eqOn_const_of_cauchyRiemann_of_eventually_eq`,
+  {forward}`TauCeti.eqOn_const_of_cauchyRiemann_of_forall_isBigO`);
+* *isolated preimages*: otherwise the preimage $`u^{-1}(x_0)` is a discrete subset of $`\Omega`
+  ({forward}`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann`), so it meets every compact
+  subset of $`\Omega` in finitely many points
+  ({forward}`TauCeti.finite_inter_preimage_singleton_of_cauchyRiemann`);
+* *local multiplicity*: each point $`z_0` of $`u^{-1}(x_0)` has a finite positive order $`m`, with
+  $`\|u(z) - x_0\| \asymp \|z - z_0\|^m` near $`z_0`
+  ({forward}`TauCeti.exists_isTheta_pow_of_cauchyRiemann`).
 
-The proof freezes the complex structure at the value `x₀ = u z₀`. Since `J(x₀)² = -1`, a real-linear
-isomorphism `Ψ : ℂⁿ → E` turns `J(x₀)` into multiplication by `i`
-(`ContinuousLinearMap.exists_continuousLinearEquiv_euclideanSpace_comp_eq_comp_I_smul`), and
-`η = Ψ⁻¹ (u - x₀)` satisfies
+The proof freezes the complex structure at the value $`x_0 = u z_0`. Since $`J(x_0)^2 = -1`, a
+real-linear isomorphism $`\Psi : \mathbb{C}^n \to E` turns $`J(x_0)` into multiplication by $`i`
+({name}`ContinuousLinearMap.exists_continuousLinearEquiv_euclideanSpace_comp_eq_comp_I_smul`), and
+$`\eta = \Psi^{-1} (u - x_0)` satisfies
 
-`∂ₛη + i ∂ₜη = Ψ⁻¹ (J(x₀) (J(u) - J(x₀)) ∂ₛu)`.
+$`\partial_s \eta + i\,\partial_t \eta = \Psi^{-1}(J(x_0)(J(u) - J(x_0))\,\partial_s u)`.
 
-As `J` is Lipschitz near `x₀`, the right-hand side is bounded by a multiple of `‖∂ₛu‖ ‖η‖`, so
-it equals `-C η` for a rank-one coefficient `C` which is measurable and locally bounded.
-Carleman's similarity principle for the constant structure `i`, in its form for this differential
-inequality (`TauCeti.hasSimilarityFactorizationAt_of_norm_le`), then factors `η` near each of its
-zeros, and the zero structure of such factorizations
-(`TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation`) gives the results above. No
+As $`J` is Lipschitz near $`x_0`, the right-hand side is bounded by a multiple of
+$`\|\partial_s u\|\,\|\eta\|`, so it equals $`-C \eta` for a rank-one coefficient $`C` which is
+measurable and locally bounded. Carleman's similarity principle for the constant structure $`i`, in
+its form for this differential inequality ({name}`TauCeti.hasSimilarityFactorizationAt_of_norm_le`),
+then factors $`\eta` near each of its zeros, and the zero structure of such factorizations
+({module}`TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation`) gives the results above. No
 variable-structure similarity principle is needed for point preimages: the term
-`(J(u) - J(x₀)) ∂ₛu` vanishes to first order in `u - x₀`. The corresponding statement for the
-critical points of `u`, where the differentiated equation has a genuinely varying structure, is
-not proved here.
+$`(J(u) - J(x_0))\,\partial_s u` vanishes to first order in $`u - x_0`. The corresponding statement
+for the critical points of $`u`, where the differentiated equation has a genuinely varying
+structure, is not proved here.
 
-**Totally real boundary values.** The same statements hold up to the boundary for a half-disc
-with totally real boundary values: `u` of class `C¹` up to the real axis on the closed upper part
-`Ω ∩ {0 ≤ im}` of an open set, solving `∂ₜu = J(u) ∂ₛu` off the axis, with
-`u x ∈ x₀ + L` on `Ω ∩ ℝ` for a subspace `L` that is maximal totally real for `J(x₀)`. This is the
-local model of a pseudoholomorphic strip or disc with boundary on a totally real submanifold, in
-coordinates flattening the submanifold near `x₀`. Here the frame `Ψ` is chosen to carry also `ℝⁿ`
-onto `L`
-(`TauCeti.IsMaximalTotallyReal.exists_continuousLinearEquiv_pi_comp_eq_comp_I_smul_and_mem_iff`),
-so that `η = Ψ⁻¹ (u - x₀)` is real on the axis, and the frozen equation becomes the differential
-inequality `‖bar∂η‖ ≤ g ‖η‖` with `g` locally bounded up to the axis. The boundary similarity
-principle in that form
-(`TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.DifferentialInequality`), proved by
-reflection across the axis, gives unique continuation, isolated preimages and positive orders up
-to the boundary, also at the points `z₀` of the axis where `u z₀ = x₀`. The reflection needs a
-conjugation-invariant domain, so `Ω` is first replaced by `{z | re z + i |im z| ∈ Ω}`, which has
-the same closed upper part.
+*Totally real boundary values.* The same statements hold up to the boundary for a half-disc with
+totally real boundary values: $`u` of class $`C^1` up to the real axis on the closed upper part
+$`\Omega \cap \{0 \le \operatorname{im}\}` of an open set, solving
+$`\partial_t u = J(u)\,\partial_s u` off the axis, with $`u x \in x_0 + L` on
+$`\Omega \cap \mathbb{R}` for a subspace $`L` that is maximal totally real for $`J(x_0)`. This is
+the local model of a pseudoholomorphic strip or disc with boundary on a totally real submanifold, in
+coordinates flattening the submanifold near $`x_0`. Here the frame $`\Psi` is chosen to carry also
+$`\mathbb{R}^n` onto $`L`
+({name}`TauCeti.IsMaximalTotallyReal.exists_continuousLinearEquiv_pi_comp_eq_comp_I_smul_and_mem_iff`),
+so that $`\eta = \Psi^{-1} (u - x_0)` is real on the axis, and the frozen equation becomes the
+differential inequality $`\|\bar\partial \eta\| \le g\,\|\eta\|` with $`g` locally bounded up to the
+axis. The boundary similarity principle in that form
+({module}`TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.DifferentialInequality`), proved by
+reflection across the axis, gives unique continuation, isolated preimages and positive orders up to
+the boundary, also at the points $`z_0` of the axis where $`u z_0 = x_0`. The reflection needs a
+conjugation-invariant domain, so $`\Omega` is first replaced by
+$`\{z \mid \operatorname{re} z + i\,|\operatorname{im} z| \in \Omega\}`, which has the same closed
+upper part.
 
-**Boundary values fixed by a reflection.** The critical-point theorems of
-`TauCeti.Geometry.Symplectic.JHolomorphic.CriticalPoint` state the totally real boundary condition
-differently: `u` solves `∂ₜu = A ∂ₛu` off the axis for a `C¹` field `A(z)` of complex structures
-up to the axis, and a real-linear automorphism `R` fixes the boundary values `u(s)` and
-anticommutes with `A(s)` on `Ω ∩ ℝ`. In this form the preimage of every value `x₀` is still
-discrete in `Ω ∩ {0 ≤ im}` unless `u ≡ x₀`
-(`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`), whether or not `x₀`
-is a boundary value. If `R x₀ = x₀`, then `u - x₀` also satisfies the boundary condition and solves
-the linear equation `∂ₛξ + A ∂ₜξ = 0`, so the similarity principle for a variable structure up to
-a totally real boundary (`TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.VariableStructure`)
-applies to it. If `R x₀ ≠ x₀`, then `u` does not take the value `x₀` on the axis, and the interior
-similarity principle for a variable structure applies to `u - x₀` on the connected components of
-`Ω ∩ {0 < im}`.
+*Boundary values fixed by a reflection.* The critical-point theorems of
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.CriticalPoint` state the totally real
+boundary condition differently: $`u` solves $`\partial_t u = A\,\partial_s u` off the axis for a
+$`C^1` field $`A(z)` of complex structures up to the axis, and a real-linear automorphism $`R` fixes
+the boundary values $`u(s)` and anticommutes with $`A(s)` on $`\Omega \cap \mathbb{R}`. In this form
+the preimage of every value $`x_0` is still discrete in $`\Omega \cap \{0 \le \operatorname{im}\}`
+unless $`u \equiv x_0`
+({forward}`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`), whether or not
+$`x_0` is a boundary value. If $`R x_0 = x_0`, then $`u - x_0` also satisfies the boundary condition
+and solves the linear equation $`\partial_s \xi + A\,\partial_t \xi = 0`, so the similarity
+principle for a variable structure up to a totally real boundary
+({module}`TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.VariableStructure`) applies to it. If
+$`R x_0 \ne x_0`, then $`u` does not take the value $`x_0` on the axis, and the interior similarity
+principle for a variable structure applies to $`u - x_0` on the connected components of
+$`\Omega \cap \{0 < \operatorname{im}\}`.
 
 ## Main results
 
-* `TauCeti.eqOn_const_of_cauchyRiemann_of_eventually_eq`: a solution equal to `x₀` near one point
-  of a connected domain equals `x₀` on the domain.
-* `TauCeti.eqOn_const_of_cauchyRiemann_of_forall_isBigO`: a solution agreeing with `x₀` to
-  infinite order at one point of a connected domain equals `x₀` on the domain.
-* `TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann`: a solution not identically equal to
-  `x₀` on a connected domain takes the value `x₀` on a discrete set.
-* `TauCeti.finite_inter_preimage_singleton_of_cauchyRiemann`: such a solution takes the value `x₀`
-  at finitely many points of each compact subset of the domain.
-* `TauCeti.exists_isTheta_pow_of_cauchyRiemann`: at each such point it has a positive order of
-  contact with `x₀`.
-* `TauCeti.eqOn_const_of_cauchyRiemann_of_isMaximalTotallyReal_of_eqOn` and
-  `TauCeti.eqOn_const_of_cauchyRiemann_of_isMaximalTotallyReal_of_forall_isBigO`: unique
+* {forward}`TauCeti.eqOn_const_of_cauchyRiemann_of_eventually_eq`: a solution equal to $`x_0` near
+  one point of a connected domain equals $`x_0` on the domain.
+* {forward}`TauCeti.eqOn_const_of_cauchyRiemann_of_forall_isBigO`: a solution agreeing with $`x_0`
+  to infinite order at one point of a connected domain equals $`x_0` on the domain.
+* {forward}`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann`: a solution not identically
+  equal to $`x_0` on a connected domain takes the value $`x_0` on a discrete set.
+* {forward}`TauCeti.finite_inter_preimage_singleton_of_cauchyRiemann`: such a solution takes the
+  value $`x_0` at finitely many points of each compact subset of the domain.
+* {forward}`TauCeti.exists_isTheta_pow_of_cauchyRiemann`: at each such point it has a positive order
+  of contact with $`x_0`.
+* {forward}`TauCeti.eqOn_const_of_cauchyRiemann_of_isMaximalTotallyReal_of_eqOn` and
+  {forward}`TauCeti.eqOn_const_of_cauchyRiemann_of_isMaximalTotallyReal_of_forall_isBigO`: unique
   continuation up to a totally real boundary.
-* `TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_of_isMaximalTotallyReal` and
-  `TauCeti.finite_inter_preimage_singleton_of_cauchyRiemann_of_isMaximalTotallyReal`: isolated, and
-  locally finitely many, preimages up to a totally real boundary.
-* `TauCeti.exists_isTheta_pow_of_cauchyRiemann_of_isMaximalTotallyReal`: positive orders of
+* {forward}`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_of_isMaximalTotallyReal` and
+  {forward}`TauCeti.finite_inter_preimage_singleton_of_cauchyRiemann_of_isMaximalTotallyReal`:
+  isolated, and locally finitely many, preimages up to a totally real boundary.
+* {forward}`TauCeti.exists_isTheta_pow_of_cauchyRiemann_of_isMaximalTotallyReal`: positive orders of
   contact up to a totally real boundary.
-* `TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg` and
-  `TauCeti.finite_inter_preimage_singleton_of_cauchyRiemann_inter_im_nonneg`: isolated, and
+* {forward}`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg` and
+  {forward}`TauCeti.finite_inter_preimage_singleton_of_cauchyRiemann_inter_im_nonneg`: isolated, and
   locally finitely many, preimages of any value for boundary values fixed by a reflection.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Lemma 2.4.1 and its proof via the similarity principle, Theorem 2.3.5, and Section 2.3 for its
   boundary version with totally real boundary conditions.
 -/
@@ -136,9 +146,10 @@ section Frozen
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {Ψ : V ≃L[ℝ] E}
 
 omit [FiniteDimensional ℝ E] in
-/-- **The frozen equation at one point.** If `D` satisfies `D i = J(y) D 1`, then in the frame
-`Ψ` the operator `∂ₛ + i ∂ₜ` with the frozen structure `J(x₀)` sees only the difference
-`J(y) - J(x₀)`: `Ψ⁻¹ D 1 + i Ψ⁻¹ D i = Ψ⁻¹ (J(x₀) (J(y) - J(x₀)) D 1)`. -/
+/-- *The frozen equation at one point.* If {lean}`D` satisfies $`D(i) = J(y)\,D(1)`, then in the
+frame {lean}`Ψ` the operator $`\partial_s + i\,\partial_t` with the frozen structure $`J(x_0)` sees
+only the difference $`J(y) - J(x_0)`:
+$`\Psi^{-1} D 1 + i \Psi^{-1} D i = \Psi^{-1} (J(x_0) (J(y) - J(x_0)) D 1)`. -/
 private theorem symm_apply_one_add_I_smul_symm_apply_I
     (hΨ : J x₀ ∘L (Ψ : V →L[ℝ] E) =
       (Ψ : V →L[ℝ] E) ∘L (I • ContinuousLinearMap.id ℝ V))
@@ -150,8 +161,8 @@ private theorem symm_apply_one_add_I_smul_symm_apply_I
   abel
 
 omit [FiniteDimensional ℝ E] in
-/-- **The size of the frozen error term.** If `‖J(y) - J(x₀)‖ ≤ K ‖y - x₀‖`, the error term of
-the frozen equation is bounded by a multiple of `‖v‖ ‖Ψ⁻¹ (y - x₀)‖`. -/
+/-- *The size of the frozen error term.* If $`\|J(y) - J(x_0)\| \le K \|y - x_0\|`, the error term
+of the frozen equation is bounded by a multiple of $`\|v\| \|\Psi^{-1} (y - x_0)\|`. -/
 private theorem norm_symm_apply_le {K : ℝ≥0} {y : E} (hy : ‖J y - J x₀‖ ≤ K * ‖y - x₀‖)
     (v : E) :
     ‖Ψ.symm (J x₀ ((J y - J x₀) v))‖ ≤
@@ -173,9 +184,9 @@ private theorem norm_symm_apply_le {K : ℝ≥0} {y : E} (hy : ‖J y - J x₀�
 end Frozen
 
 omit [FiniteDimensional ℝ E] in
-/-- **Localization near a point preimage.** If `J` is Lipschitz near `x₀ = u z₀`, then on some
-disc about `z₀` inside `Ω` the difference `J(u) - J(x₀)` is bounded by a multiple of
-`u - x₀`. -/
+/-- *Localization near a point preimage.* If {lean}`J` is Lipschitz near {lean}`x₀ = u z₀`, then on
+some disc about {lean}`z₀` inside {lean}`Ω` the difference $`J(u) - J(x_0)` is bounded by a multiple
+of $`u - x_0`. -/
 private theorem exists_ball_norm_sub_le (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hΩ : IsOpen Ω) (hu : ContinuousOn u Ω) (hz₀ : z₀ ∈ Ω) (hu₀ : u z₀ = x₀) :
     ∃ K : ℝ≥0, ∃ r > 0, ball z₀ r ⊆ Ω ∧
@@ -188,10 +199,11 @@ private theorem exists_ball_norm_sub_le (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, Lipsch
     lipschitzOnWith_iff_dist_le_mul.1 hK _ (hrB hz).2 _ (mem_of_mem_nhds ht)
 
 omit [FiniteDimensional ℝ E] in
-/-- **The frozen equation.** Let `Ψ : ℂⁿ → E` turn the structure `J(x₀)` at the value
-`x₀ = u z₀` into multiplication by `i`. Then `η = Ψ⁻¹ (u - x₀)` solves a linear Cauchy–Riemann
-equation `∂ₛη + i ∂ₜη + C η = 0` near `z₀` for a measurable, locally bounded coefficient `C`, so it
-has a similarity factorization at `z₀`. -/
+/-- *The frozen equation.* Let $`\Psi : \mathbb{C}^n \to E` turn the structure $`J(x_0)` at the
+value {lean}`x₀ = u z₀` into multiplication by $`i`. Then $`\eta = \Psi^{-1} (u - x_0)` solves a
+linear Cauchy–Riemann equation $`\partial_s \eta + i\,\partial_t \eta + C\eta = 0` near {lean}`z₀`
+for a measurable, locally bounded coefficient $`C`, so it has a similarity factorization at
+{lean}`z₀`. -/
 private theorem hasSimilarityFactorizationAt_symm_sub {n : ℕ}
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t) (Ψ : EuclideanSpace ℂ (Fin n) ≃L[ℝ] E)
     (hΨ : J x₀ ∘L (Ψ : EuclideanSpace ℂ (Fin n) →L[ℝ] E) =
@@ -224,8 +236,8 @@ private theorem hasSimilarityFactorizationAt_symm_sub {n : ℕ}
       (hCR z (hBΩ hz))]
     exact norm_symm_apply_le (hJd z hz) _
 
-/-- A frame `Ψ` turning `J(x₀)` into `i` makes `η = Ψ⁻¹ (u - x₀)` continuous on `Ω`, with a
-similarity factorization at each of its zeros in `Ω`. -/
+/-- A frame $`\Psi` turning $`J(x_0)` into $`i` makes $`\eta = \Psi^{-1} (u - x_0)` continuous on
+{lean}`Ω`, with a similarity factorization at each of its zeros in {lean}`Ω`. -/
 private theorem exists_hasSimilarityFactorizationAt
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hJ₀ : J x₀ ∘L J x₀ = -ContinuousLinearMap.id ℝ E) (hΩ : IsOpen Ω) (hu : ContDiffOn ℝ 1 u Ω)
@@ -241,15 +253,16 @@ private theorem exists_hasSimilarityFactorizationAt
   simpa [sub_eq_zero] using h0
 
 omit [FiniteDimensional ℝ E] in
-/-- `Ψ⁻¹ (y - x₀)` vanishes exactly when `y = x₀`. -/
+/-- $`\Psi^{-1} (y - x_0)` vanishes exactly when $`y = x_0`. -/
 private theorem symm_sub_eq_zero_iff {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     (Ψ : V ≃L[ℝ] E) (y : E) :
     Ψ.symm (y - x₀) = 0 ↔ y = x₀ := by
   simp [sub_eq_zero]
 
-/-- **Unique continuation for J-holomorphic curves.** A `C¹` solution of the Cauchy–Riemann
-equation `∂ₜu = J(u) ∂ₛu` on a connected open set `Ω`, for a field `J` Lipschitz near `x₀` with
-`J(x₀)² = -1`, that equals `x₀` near one point of `Ω` equals `x₀` on `Ω`. -/
+/-- *Unique continuation for J-holomorphic curves.* A $`C^1` solution of the Cauchy–Riemann equation
+$`\partial_t u = J(u)\,\partial_s u` on a connected open set {lean}`Ω`, for a field {lean}`J`
+Lipschitz near {lean}`x₀` with $`J(x_0)^2 = -1`, that equals {lean}`x₀` near one point of {lean}`Ω`
+equals {lean}`x₀` on {lean}`Ω`. -/
 theorem eqOn_const_of_cauchyRiemann_of_eventually_eq
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hJ₀ : J x₀ ∘L J x₀ = -ContinuousLinearMap.id ℝ E) (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
@@ -262,10 +275,10 @@ theorem eqOn_const_of_cauchyRiemann_of_eventually_eq
     (eqOn_zero_of_hasSimilarityFactorizationAt_of_eventually_eq_zero hΩ hΩc hc hfac hz₀
       (h₀.mono fun w hw ↦ (symm_sub_eq_zero_iff Ψ _).2 hw) hz)
 
-/-- **Unique continuation from infinite-order contact.** A `C¹` solution of the Cauchy–Riemann
-equation `∂ₜu = J(u) ∂ₛu` on a connected open set `Ω`, for a field `J` Lipschitz near `x₀` with
-`J(x₀)² = -1`, with `u z - x₀ = O(‖z - z₀‖ⁿ)` at a point `z₀ ∈ Ω` for every `n`, is constant
-equal to `x₀` on `Ω`. -/
+/-- *Unique continuation from infinite-order contact.* A $`C^1` solution of the Cauchy–Riemann
+equation $`\partial_t u = J(u)\,\partial_s u` on a connected open set {lean}`Ω`, for a field
+{lean}`J` Lipschitz near {lean}`x₀` with $`J(x_0)^2 = -1`, with $`u(z) - x_0 = O(\|z - z_0\|^n)` at
+a point $`z_0 \in \Omega` for every $`n`, is constant equal to {lean}`x₀` on {lean}`Ω`. -/
 theorem eqOn_const_of_cauchyRiemann_of_forall_isBigO
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hJ₀ : J x₀ ∘L J x₀ = -ContinuousLinearMap.id ℝ E) (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
@@ -278,10 +291,10 @@ theorem eqOn_const_of_cauchyRiemann_of_forall_isBigO
   exact (symm_sub_eq_zero_iff Ψ _).1 (eqOn_zero_of_hasSimilarityFactorizationAt_of_forall_isBigO
     hΩ hΩc hc hfac hz₀ (fun k ↦ (Ψ.symm.isBigO_comp _ _).trans (h₀ k)) hz)
 
-/-- **Isolated point preimages of J-holomorphic curves.** A `C¹` solution of the Cauchy–Riemann
-equation `∂ₜu = J(u) ∂ₛu` on a connected open set `Ω`, for a field `J` Lipschitz near `x₀` with
-`J(x₀)² = -1`, that is not identically equal to `x₀` on `Ω` takes the value `x₀` on a discrete
-subset of `Ω`. -/
+/-- *Isolated point preimages of J-holomorphic curves.* A $`C^1` solution of the Cauchy–Riemann
+equation $`\partial_t u = J(u)\,\partial_s u` on a connected open set {lean}`Ω`, for a field
+{lean}`J` Lipschitz near {lean}`x₀` with $`J(x_0)^2 = -1`, that is not identically equal to
+{lean}`x₀` on {lean}`Ω` takes the value {lean}`x₀` on a discrete subset of {lean}`Ω`. -/
 theorem setOf_ne_mem_codiscreteWithin_of_cauchyRiemann
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hJ₀ : J x₀ ∘L J x₀ = -ContinuousLinearMap.id ℝ E) (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
@@ -297,10 +310,10 @@ theorem setOf_ne_mem_codiscreteWithin_of_cauchyRiemann
   exact setOf_ne_zero_mem_codiscreteWithin_of_hasSimilarityFactorizationAt hΩ hΩc hc hfac
     ⟨z, hz, mt (symm_sub_eq_zero_iff Ψ _).1 hzne⟩
 
-/-- **Finite point preimages on compact sets.** A `C¹` solution of the Cauchy–Riemann equation
-`∂ₜu = J(u) ∂ₛu` on a connected open set `Ω`, for a field `J` Lipschitz near `x₀` with
-`J(x₀)² = -1`, that is not identically equal to `x₀` on `Ω` takes the value `x₀` at finitely many
-points of each compact subset of `Ω`. -/
+/-- *Finite point preimages on compact sets.* A $`C^1` solution of the Cauchy–Riemann equation
+$`\partial_t u = J(u)\,\partial_s u` on a connected open set {lean}`Ω`, for a field {lean}`J`
+Lipschitz near {lean}`x₀` with $`J(x_0)^2 = -1`, that is not identically equal to {lean}`x₀` on
+{lean}`Ω` takes the value {lean}`x₀` at finitely many points of each compact subset of {lean}`Ω`. -/
 theorem finite_inter_preimage_singleton_of_cauchyRiemann
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hJ₀ : J x₀ ∘L J x₀ = -ContinuousLinearMap.id ℝ E) (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
@@ -313,10 +326,11 @@ theorem finite_inter_preimage_singleton_of_cauchyRiemann
   ext z
   simp
 
-/-- **The order of a point preimage.** For a `C¹` solution of the Cauchy–Riemann equation
-`∂ₜu = J(u) ∂ₛu` on a connected open set `Ω`, for a field `J` Lipschitz near `x₀` with
-`J(x₀)² = -1`, that is not identically equal to `x₀` on `Ω`, each point `z₀ ∈ Ω` with `u z₀ = x₀`
-has a positive order `m`: `‖u z - x₀‖ ≍ ‖z - z₀‖ ^ m` near `z₀`. -/
+/-- *The order of a point preimage.* For a $`C^1` solution of the Cauchy–Riemann equation
+$`\partial_t u = J(u)\,\partial_s u` on a connected open set {lean}`Ω`, for a field {lean}`J`
+Lipschitz near {lean}`x₀` with $`J(x_0)^2 = -1`, that is not identically equal to {lean}`x₀` on
+{lean}`Ω`, each point $`z_0 \in \Omega` with {lean}`u z₀ = x₀` has a positive order $`m`:
+$`\|u(z) - x_0\| \asymp \|z - z_0\|^m` near {lean}`z₀`. -/
 theorem exists_isTheta_pow_of_cauchyRiemann
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hJ₀ : J x₀ ∘L J x₀ = -ContinuousLinearMap.id ℝ E) (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
@@ -335,8 +349,8 @@ section TotallyRealBoundary
 variable {L : Submodule ℝ E}
 
 omit [FiniteDimensional ℝ E] in
-/-- Off the real axis, the conjugate Wirtinger derivative of `η = Ψ⁻¹ (u - x₀)` is
-`½ (Ψ⁻¹ ∂ₛu + i Ψ⁻¹ ∂ₜu)`. -/
+/-- Off the real axis, the conjugate Wirtinger derivative of $`\eta = \Psi^{-1} (u - x_0)` is
+$`\tfrac{1}{2}(\Psi^{-1}\partial_s u + i\,\Psi^{-1}\partial_t u)`. -/
 private theorem conjWirtingerDeriv_symm_sub {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     (Ψ : V ≃L[ℝ] E) {z : ℂ} (hu : DifferentiableAt ℝ u z) :
     conjWirtingerDeriv (fun w ↦ Ψ.symm (u w - x₀)) z 1 =
@@ -347,8 +361,8 @@ private theorem conjWirtingerDeriv_symm_sub {V : Type*} [NormedAddCommGroup V] [
   simp
 
 omit [FiniteDimensional ℝ E] in
-/-- Off the real axis, the conjugate Wirtinger derivative of `η = Ψ⁻¹ (u - x₀)` is bounded by
-`‖Ψ⁻¹‖ ‖du‖`. -/
+/-- Off the real axis, the conjugate Wirtinger derivative of $`\eta = \Psi^{-1} (u - x_0)` is
+bounded by $`\|\Psi^{-1}\| \|du\|`. -/
 private theorem norm_conjWirtingerDeriv_symm_sub_le {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] (Ψ : V ≃L[ℝ] E) {z : ℂ} (hu : DifferentiableAt ℝ u z) :
     ‖conjWirtingerDeriv (fun w ↦ Ψ.symm (u w - x₀)) z 1‖ ≤
@@ -365,7 +379,8 @@ private theorem norm_conjWirtingerDeriv_symm_sub_le {V : Type*} [NormedAddCommGr
     _ ≤ _ := by linarith [hv 1 norm_one, hv I Complex.norm_I]
 
 omit [FiniteDimensional ℝ E] in
-/-- A map `C¹` up to the real axis on `Ω ∩ {0 ≤ im}` is differentiable off the axis. -/
+/-- A map $`C^1` up to the real axis on $`\Omega \cap \{0 \le \operatorname{im}\}` is differentiable
+off the axis. -/
 private theorem differentiableAt_of_mem_inter_setOf_lt_im (hΩ : IsOpen Ω)
     (hu : ContDiffOn ℝ 1 u (Ω ∩ {z | 0 ≤ z.im})) {z : ℂ} (hz : z ∈ Ω ∩ {z | 0 < z.im}) :
     DifferentiableAt ℝ u z :=
@@ -373,10 +388,11 @@ private theorem differentiableAt_of_mem_inter_setOf_lt_im (hΩ : IsOpen Ω)
     ).differentiableAt_one
 
 omit [FiniteDimensional ℝ E] in
-/-- **Local bounds for the frozen coefficient.** Let `η = Ψ⁻¹ (u - x₀)` for a frame `Ψ` turning
-`J(x₀)` into `i`, and `G` its conjugate Wirtinger derivative. Near each point of
-`Ω ∩ {0 ≤ im}` the quotient `‖G‖ / ‖η‖` is bounded off the real axis: near a zero of `η` because
-`J` is Lipschitz near `x₀`, elsewhere because `η` stays away from zero. -/
+/-- *Local bounds for the frozen coefficient.* Let $`\eta = \Psi^{-1} (u - x_0)` for a frame
+{lean}`Ψ` turning $`J(x_0)` into $`i`, and $`G` its conjugate Wirtinger derivative. Near each point
+of $`\Omega \cap \{0 \le \operatorname{im}\}` the quotient $`\|G\| / \|\eta\|` is bounded off the
+real axis: near a zero of $`\eta` because {lean}`J` is Lipschitz near {lean}`x₀`, elsewhere because
+$`\eta` stays away from zero. -/
 private theorem exists_eventually_norm_conjWirtingerDeriv_div_le {n : ℕ}
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t) (Ψ : (Fin n → ℂ) ≃L[ℝ] E)
     (hΨ : J x₀ ∘L (Ψ : (Fin n → ℂ) →L[ℝ] E) =
@@ -428,12 +444,13 @@ private theorem exists_eventually_norm_conjWirtingerDeriv_div_le {n : ℕ}
     exact div_le_div₀ (by positivity)
       ((norm_conjWirtingerDeriv_symm_sub_le Ψ hwd).trans (by gcongr)) (by positivity) hwη.le
 
-/-- **The frozen equation up to a totally real boundary.** Let `u` be `C¹` up to the real axis on
-`Ω ∩ {0 ≤ im}`, solving `∂ₜu = J(u) ∂ₛu` off the axis, with boundary values in `x₀ + L` for a
-subspace `L` that is maximal totally real for `J(x₀)`. In a frame `Ψ : ℂⁿ → E` turning `J(x₀)`
-into `i` and `ℝⁿ` into `L`, the map `η = Ψ⁻¹ (u - x₀)` is continuous up to the axis, real on it,
-and its conjugate Wirtinger derivative `G` satisfies `‖G‖ ≤ g ‖η‖` almost everywhere on
-`Ω ∩ {0 ≤ im}` for a function `g` locally bounded up to the axis. -/
+/-- *The frozen equation up to a totally real boundary.* Let {lean}`u` be $`C^1` up to the real axis
+on $`\Omega \cap \{0 \le \operatorname{im}\}`, solving $`\partial_t u = J(u)\,\partial_s u` off the
+axis, with boundary values in $`x_0 + L` for a subspace {lean}`L` that is maximal totally real for
+$`J(x_0)`. In a frame $`\Psi : \mathbb{C}^n \to E` turning $`J(x_0)` into $`i` and $`\mathbb{R}^n`
+into {lean}`L`, the map $`\eta = \Psi^{-1} (u - x_0)` is continuous up to the axis, real on it, and
+its conjugate Wirtinger derivative $`G` satisfies $`\|G\| \le g \|\eta\|` almost everywhere on
+$`\Omega \cap \{0 \le \operatorname{im}\}` for a function $`g` locally bounded up to the axis. -/
 private theorem exists_frame_realBoundary (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hJ₀ : J x₀ ∘L J x₀ = -ContinuousLinearMap.id ℝ E)
     (hL : IsMaximalTotallyReal (J x₀ : E →ₗ[ℝ] E) L) (hΩ : IsOpen Ω)
@@ -499,9 +516,9 @@ private theorem exists_frame_realBoundary (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, Lips
     · rw [div_mul_cancel₀ _ (norm_ne_zero_iff.2 hη0)]
 
 omit [FiniteDimensional ℝ E] in
-/-- **A conjugation-invariant domain with the same upper part.** The equation and the boundary
-condition pass from `Ω` to the conjugation-invariant open set `Ω'` with the same closed upper part
-given by `TauCeti.exists_isOpen_mapsTo_conj_inter_setOf_im_nonneg_eq`. -/
+/-- *A conjugation-invariant domain with the same upper part.* The equation and the boundary
+condition pass from {lean}`Ω` to the conjugation-invariant open set $`\Omega'` with the same closed
+upper part given by {name}`TauCeti.exists_isOpen_mapsTo_conj_inter_setOf_im_nonneg_eq`. -/
 private theorem exists_mapsTo_conj_realBoundary (hΩ : IsOpen Ω)
     (hCR : ∀ z ∈ Ω, 0 < z.im → fderiv ℝ u z I = J (u z) (fderiv ℝ u z 1))
     (hbd : ∀ x : ℝ, (x : ℂ) ∈ Ω → u x - x₀ ∈ L) :
@@ -515,12 +532,14 @@ private theorem exists_mapsTo_conj_realBoundary (hΩ : IsOpen Ω)
   exact ⟨Ω', hΩ', hΩs, heq, fun z hz h ↦ hCR z (hsub hz h.le) h,
     fun x hx ↦ hbd x (hsub hx (by simp))⟩
 
-/-- **Unique continuation up to a totally real boundary.** Let `Ω` be an open set
-with `Ω ∩ {0 ≤ im}` connected, and `u` a map of class `C¹` up to the real axis on
-`Ω ∩ {0 ≤ im}` solving the Cauchy–Riemann equation `∂ₜu = J(u) ∂ₛu` off the axis, for a field `J`
-Lipschitz near `x₀` with `J(x₀)² = -1`, with boundary values `u x ∈ x₀ + L` on `Ω ∩ ℝ` for a
-subspace `L` maximal totally real for `J(x₀)`. If `u` equals `x₀` on a nonempty open subset of
-`Ω ∩ {0 ≤ im}`, it equals `x₀` on `Ω ∩ {0 ≤ im}`. -/
+/-- *Unique continuation up to a totally real boundary.* Let {lean}`Ω` be an open set with
+$`\Omega \cap \{0 \le \operatorname{im}\}` connected, and {lean}`u` a map of class $`C^1` up to the
+real axis on $`\Omega \cap \{0 \le \operatorname{im}\}` solving the Cauchy–Riemann equation
+$`\partial_t u = J(u)\,\partial_s u` off the axis, for a field {lean}`J` Lipschitz near {lean}`x₀`
+with $`J(x_0)^2 = -1`, with boundary values $`u x \in x_0 + L` on $`\Omega \cap \mathbb{R}` for a
+subspace {lean}`L` maximal totally real for $`J(x_0)`. If {lean}`u` equals {lean}`x₀` on a nonempty
+open subset of $`\Omega \cap \{0 \le \operatorname{im}\}`, it equals {lean}`x₀` on
+$`\Omega \cap \{0 \le \operatorname{im}\}`. -/
 theorem eqOn_const_of_cauchyRiemann_of_isMaximalTotallyReal_of_eqOn
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hJ₀ : J x₀ ∘L J x₀ = -ContinuousLinearMap.id ℝ E)
@@ -540,13 +559,15 @@ theorem eqOn_const_of_cauchyRiemann_of_isMaximalTotallyReal_of_eqOn
       (by norm_num) hΩs hΩc hg hc hr hw hle hU hUne hUΩ
       (fun w hw ↦ (symm_sub_eq_zero_iff Ψ _).2 (h₀ hw)) hz)
 
-/-- **Unique continuation from infinite-order contact, up to a totally real boundary.** Let `Ω`
-be an open set with `Ω ∩ {0 ≤ im}` connected, and `u` a map of class `C¹` up
-to the real axis on `Ω ∩ {0 ≤ im}` solving the Cauchy–Riemann equation `∂ₜu = J(u) ∂ₛu` off the
-axis, for a field `J` Lipschitz near `x₀` with `J(x₀)² = -1`, with boundary values `u x ∈ x₀ + L`
-on `Ω ∩ ℝ` for a subspace `L` maximal totally real for `J(x₀)`. If `u z - x₀ = O(‖z - z₀‖ⁿ)`
-within `{0 ≤ im}` for every `n`, at a point `z₀ ∈ Ω ∩ {0 ≤ im}` possibly on the axis, then `u`
-equals `x₀` on `Ω ∩ {0 ≤ im}`. -/
+/-- *Unique continuation from infinite-order contact, up to a totally real boundary.* Let {lean}`Ω`
+be an open set with $`\Omega \cap \{0 \le \operatorname{im}\}` connected, and {lean}`u` a map of
+class $`C^1` up to the real axis on $`\Omega \cap \{0 \le \operatorname{im}\}` solving the
+Cauchy–Riemann equation $`\partial_t u = J(u)\,\partial_s u` off the axis, for a field {lean}`J`
+Lipschitz near {lean}`x₀` with $`J(x_0)^2 = -1`, with boundary values $`u x \in x_0 + L` on
+$`\Omega \cap \mathbb{R}` for a subspace {lean}`L` maximal totally real for $`J(x_0)`. If
+$`u(z) - x_0 = O(\|z - z_0\|^n)` within $`\{0 \le \operatorname{im}\}` for every $`n`, at a point
+$`z_0 \in \Omega \cap \{0 \le \operatorname{im}\}` possibly on the axis, then {lean}`u` equals
+{lean}`x₀` on $`\Omega \cap \{0 \le \operatorname{im}\}`. -/
 theorem eqOn_const_of_cauchyRiemann_of_isMaximalTotallyReal_of_forall_isBigO
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hJ₀ : J x₀ ∘L J x₀ = -ContinuousLinearMap.id ℝ E)
@@ -566,12 +587,14 @@ theorem eqOn_const_of_cauchyRiemann_of_isMaximalTotallyReal_of_forall_isBigO
       (Ω := ⟨Ω', hΩ'⟩) (by norm_num) hΩs hΩc hg hc hr hw hle hz₀
       (fun k ↦ (Ψ.symm.isBigO_comp _ _).trans (h₀ k)) hz)
 
-/-- **Isolated boundary point preimages.** Let `Ω` be an open set with
-`Ω ∩ {0 ≤ im}` connected, and `u` a map of class `C¹` up to the real axis on `Ω ∩ {0 ≤ im}` solving
-the Cauchy–Riemann equation `∂ₜu = J(u) ∂ₛu` off the axis, for a field `J` Lipschitz near `x₀` with
-`J(x₀)² = -1`, with boundary values `u x ∈ x₀ + L` on `Ω ∩ ℝ` for a subspace `L` maximal totally
-real for `J(x₀)`. If `u` is not identically `x₀` on `Ω ∩ {0 ≤ im}`, it takes the value `x₀` on a
-discrete subset of `Ω ∩ {0 ≤ im}`, also near the real axis. -/
+/-- *Isolated boundary point preimages.* Let {lean}`Ω` be an open set with
+$`\Omega \cap \{0 \le \operatorname{im}\}` connected, and {lean}`u` a map of class $`C^1` up to the
+real axis on $`\Omega \cap \{0 \le \operatorname{im}\}` solving the Cauchy–Riemann equation
+$`\partial_t u = J(u)\,\partial_s u` off the axis, for a field {lean}`J` Lipschitz near {lean}`x₀`
+with $`J(x_0)^2 = -1`, with boundary values $`u x \in x_0 + L` on $`\Omega \cap \mathbb{R}` for a
+subspace {lean}`L` maximal totally real for $`J(x_0)`. If {lean}`u` is not identically {lean}`x₀` on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, it takes the value {lean}`x₀` on a discrete subset of
+$`\Omega \cap \{0 \le \operatorname{im}\}`, also near the real axis. -/
 theorem setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_of_isMaximalTotallyReal
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hJ₀ : J x₀ ∘L J x₀ = -ContinuousLinearMap.id ℝ E)
@@ -593,13 +616,14 @@ theorem setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_of_isMaximalTotallyReal
     (Ω := ⟨Ω', hΩ'⟩) (by norm_num) hΩs hΩc hg hc hr hw hle
     ⟨z, hz, mt (symm_sub_eq_zero_iff Ψ _).1 hzne⟩
 
-/-- **Finite boundary point preimages on compact sets.** Let `Ω` be an open set
-with `Ω ∩ {0 ≤ im}` connected, and `u` a map of class `C¹` up to the real axis on
-`Ω ∩ {0 ≤ im}` solving the Cauchy–Riemann equation `∂ₜu = J(u) ∂ₛu` off the axis, for a field `J`
-Lipschitz near `x₀` with `J(x₀)² = -1`, with boundary values `u x ∈ x₀ + L` on `Ω ∩ ℝ` for a
-subspace `L` maximal totally real for `J(x₀)`. If `u` is not identically `x₀` on
-`Ω ∩ {0 ≤ im}`, it takes the value `x₀` at finitely many points of each compact subset of
-`Ω ∩ {0 ≤ im}`, which may meet the real axis. -/
+/-- *Finite boundary point preimages on compact sets.* Let {lean}`Ω` be an open set with
+$`\Omega \cap \{0 \le \operatorname{im}\}` connected, and {lean}`u` a map of class $`C^1` up to the
+real axis on $`\Omega \cap \{0 \le \operatorname{im}\}` solving the Cauchy–Riemann equation
+$`\partial_t u = J(u)\,\partial_s u` off the axis, for a field {lean}`J` Lipschitz near {lean}`x₀`
+with $`J(x_0)^2 = -1`, with boundary values $`u x \in x_0 + L` on $`\Omega \cap \mathbb{R}` for a
+subspace {lean}`L` maximal totally real for $`J(x_0)`. If {lean}`u` is not identically {lean}`x₀` on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, it takes the value {lean}`x₀` at finitely many points of
+each compact subset of $`\Omega \cap \{0 \le \operatorname{im}\}`, which may meet the real axis. -/
 theorem finite_inter_preimage_singleton_of_cauchyRiemann_of_isMaximalTotallyReal
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hJ₀ : J x₀ ∘L J x₀ = -ContinuousLinearMap.id ℝ E)
@@ -617,13 +641,16 @@ theorem finite_inter_preimage_singleton_of_cauchyRiemann_of_isMaximalTotallyReal
   ext z
   simp
 
-/-- **The order of a boundary point preimage.** Let `Ω` be an open set with
-`Ω ∩ {0 ≤ im}` connected, and `u` a map of class `C¹` up to the real axis on `Ω ∩ {0 ≤ im}` solving
-the Cauchy–Riemann equation `∂ₜu = J(u) ∂ₛu` off the axis, for a field `J` Lipschitz near `x₀` with
-`J(x₀)² = -1`, with boundary values `u x ∈ x₀ + L` on `Ω ∩ ℝ` for a subspace `L` maximal totally
-real for `J(x₀)`, and not identically `x₀` on `Ω ∩ {0 ≤ im}`. Each point `z₀ ∈ Ω ∩ {0 ≤ im}` with
-`u z₀ = x₀`, possibly on the axis, has a positive order `m`: `‖u z - x₀‖ ≍ ‖z - z₀‖ ^ m` for `z`
-near `z₀` in `{0 ≤ im}`. -/
+/-- *The order of a boundary point preimage.* Let {lean}`Ω` be an open set with
+$`\Omega \cap \{0 \le \operatorname{im}\}` connected, and {lean}`u` a map of class $`C^1` up to the
+real axis on $`\Omega \cap \{0 \le \operatorname{im}\}` solving the Cauchy–Riemann equation
+$`\partial_t u = J(u)\,\partial_s u` off the axis, for a field {lean}`J` Lipschitz near {lean}`x₀`
+with $`J(x_0)^2 = -1`, with boundary values $`u x \in x_0 + L` on $`\Omega \cap \mathbb{R}` for a
+subspace {lean}`L` maximal totally real for $`J(x_0)`, and not identically {lean}`x₀` on
+$`\Omega \cap \{0 \le \operatorname{im}\}`. Each point
+$`z_0 \in \Omega \cap \{0 \le \operatorname{im}\}` with {lean}`u z₀ = x₀`, possibly on the axis, has
+a positive order $`m`: $`\|u(z) - x_0\| \asymp \|z - z_0\|^m` for $`z` near {lean}`z₀` in
+$`\{0 \le \operatorname{im}\}`. -/
 theorem exists_isTheta_pow_of_cauchyRiemann_of_isMaximalTotallyReal
     (hJ : ∃ K, ∃ t ∈ 𝓝 x₀, LipschitzOnWith K J t)
     (hJ₀ : J x₀ ∘L J x₀ = -ContinuousLinearMap.id ℝ E)
@@ -655,8 +682,9 @@ section Reflection
 variable {A : ℂ → E →L[ℝ] E} {R : E ≃L[ℝ] E}
 
 omit [FiniteDimensional ℝ E] in
-/-- A solution of `∂ₜu = A ∂ₛu` with `A² = -1` solves `∂ₛu + A ∂ₜu = 0`, the linear
-Cauchy–Riemann equation with structure `A` and no zeroth-order term. -/
+/-- A solution of $`\partial_t u = A\,\partial_s u` with $`A^2 = -1` solves
+$`\partial_s u + A\,\partial_t u = 0`, the linear Cauchy–Riemann equation with structure {lean}`A`
+and no zeroth-order term. -/
 private theorem fderiv_apply_one_add_apply_fderiv_apply_I_eq_zero {z : ℂ}
     (hAA : A z ∘L A z = -ContinuousLinearMap.id ℝ E)
     (hCR : fderiv ℝ u z I = A z (fderiv ℝ u z 1)) :
@@ -664,10 +692,11 @@ private theorem fderiv_apply_one_add_apply_fderiv_apply_I_eq_zero {z : ℂ}
   rw [hCR, ← ContinuousLinearMap.comp_apply, hAA]
   simp
 
-/-- The boundary case of `TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`
-for a value `x₀` fixed by `R`: then `u - x₀` satisfies the boundary condition, and is a solution
-of the linear equation `∂ₛξ + A ∂ₜξ = 0` to which the similarity principle up to a totally real
-boundary applies. -/
+/-- The boundary case of
+{forward}`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg` for a value
+{lean}`x₀` fixed by {lean}`R`: then $`u - x_0` satisfies the boundary condition, and is a solution
+of the linear equation $`\partial_s \xi + A\,\partial_t \xi = 0` to which the similarity principle
+up to a totally real boundary applies. -/
 private theorem setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg_of_apply_eq
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im}))
     (hA : ContDiffOn ℝ 1 A (Ω ∩ {z | 0 ≤ z.im}))
@@ -697,11 +726,13 @@ private theorem setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg_o
       (fun x hx ↦ by simp [hbd x (hsub hx (by simp)), hx₀])
       (hne.imp fun _ ↦ .imp_right sub_ne_zero.2)) fun z hz ↦ sub_ne_zero.1 hz
 
-/-- The interior case of `TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`
-for a value `x₀` not fixed by `R`: then `u` does not take the value `x₀` on the axis, and the
-interior similarity principle applies to `u - x₀` on the connected component of
-`Ω ∩ {0 < im}` containing a given point of `u⁻¹(x₀)`. That component is relatively closed in
-`Ω ∩ {0 ≤ im}` wherever `u = x₀` on it, so `u - x₀` does not vanish identically on it. -/
+/-- The interior case of
+{forward}`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg` for a value
+{lean}`x₀` not fixed by {lean}`R`: then {lean}`u` does not take the value {lean}`x₀` on the axis,
+and the interior similarity principle applies to $`u - x_0` on the connected component of
+$`\Omega \cap \{0 < \operatorname{im}\}` containing a given point of $`u^{-1}(x_0)`. That component
+is relatively closed in $`\Omega \cap \{0 \le \operatorname{im}\}` wherever $`u = x_0` on it, so
+$`u - x_0` does not vanish identically on it. -/
 private theorem setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg_of_apply_ne
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im}))
     (hA : ContDiffOn ℝ 1 A (Ω ∩ {z | 0 ≤ z.im}))
@@ -761,14 +792,18 @@ private theorem setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg_o
   filter_upwards [TauCeti.inter_mem_nhdsNE_of_mem_codiscreteWithin (hCo.mem_nhds hzC) h]
     with w hw using fun _ ↦ sub_ne_zero.1 hw.2
 
-/-- **Isolated point preimages, with boundary values fixed by a reflection.** Let `R` be a
-real-linear automorphism of a finite-dimensional real normed space `E`, such as complex
-conjugation on `ℂⁿ`. Let `Ω` be open with `Ω ∩ {0 ≤ im}` preconnected, and `u` a map of class `C¹`
-up to the real axis on `Ω ∩ {0 ≤ im}`, solving `∂ₜu = A ∂ₛu` off the axis, for a field `A` of
-class `C¹` up to the axis with `A(z)² = -1`. Assume that `R` fixes the boundary values `u(s)` and
-anticommutes with `A(s)` on `Ω ∩ ℝ`. If `u` is not identically equal to `x₀` on `Ω ∩ {0 ≤ im}`, it
-takes the value `x₀` on a discrete subset of `Ω ∩ {0 ≤ im}`, also near the real axis. The value
-`x₀` is arbitrary: it need not be a boundary value of `u`, nor fixed by `R`. -/
+/-- *Isolated point preimages, with boundary values fixed by a reflection.* Let {lean}`R` be a
+real-linear automorphism of a finite-dimensional real normed space {lean}`E`, such as complex
+conjugation on $`\mathbb{C}^n`. Let {lean}`Ω` be open with
+$`\Omega \cap \{0 \le \operatorname{im}\}` preconnected, and {lean}`u` a map of class $`C^1` up to
+the real axis on $`\Omega \cap \{0 \le \operatorname{im}\}`, solving
+$`\partial_t u = A\,\partial_s u` off the axis, for a field {lean}`A` of class $`C^1` up to the axis
+with $`A(z)^2 = -1`. Assume that {lean}`R` fixes the boundary values $`u(s)` and anticommutes with
+$`A(s)` on $`\Omega \cap \mathbb{R}`. If {lean}`u` is not identically equal to {lean}`x₀` on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, it takes the value {lean}`x₀` on a discrete subset of
+$`\Omega \cap \{0 \le \operatorname{im}\}`, also near the real axis. The value {lean}`x₀` is
+arbitrary: it need not be a boundary value of {lean}`u`, nor fixed by {lean}`R`.
+-/
 theorem setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im}))
     (hA : ContDiffOn ℝ 1 A (Ω ∩ {z | 0 ≤ z.im}))
@@ -784,11 +819,12 @@ theorem setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg
   · exact setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg_of_apply_ne hΩ hΩc hA
       hAA hu hCR hbd hx₀ hne
 
-/-- **Finite point preimages on compact sets, with boundary values fixed by a reflection.** Let
-`Ω`, `u`, `A` and `R` be as in
-`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`, with `u` not
-identically equal to `x₀` on `Ω ∩ {0 ≤ im}`. Then `u` takes the value `x₀` at finitely many
-points of each compact subset of `Ω ∩ {0 ≤ im}`, which may meet the real axis. -/
+/-- *Finite point preimages on compact sets, with boundary values fixed by a reflection.* Let
+{lean}`Ω`, {lean}`u`, {lean}`A` and {lean}`R` be as in
+{name}`TauCeti.setOf_ne_mem_codiscreteWithin_of_cauchyRiemann_inter_im_nonneg`, with {lean}`u` not
+identically equal to {lean}`x₀` on $`\Omega \cap \{0 \le \operatorname{im}\}`. Then {lean}`u` takes
+the value {lean}`x₀` at finitely many points of each compact subset of
+$`\Omega \cap \{0 \le \operatorname{im}\}`, which may meet the real axis. -/
 theorem finite_inter_preimage_singleton_of_cauchyRiemann_inter_im_nonneg
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im}))
     (hA : ContDiffOn ℝ 1 A (Ω ∩ {z | 0 ≤ z.im}))

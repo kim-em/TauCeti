@@ -15,71 +15,80 @@ import TauCeti.Analysis.Hofer
 import TauCeti.Geometry.Manifold.Complex.ClosedUpperHalfPlane
 import TauCeti.Topology.Sequences.Basic
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bubbles at the boundary: rescaling gives a plane or a half-plane
 
-Let `J` be a smooth almost complex structure, written as a matrix-valued function
-`J : V → (V →L[ℝ] V)` on an open set `W` of a finite-dimensional real inner product space, let
-`K ⊆ W` be compact with `J(x)² = -1` on `K`, and let `L ⊆ V` be a subspace of half the dimension of
-`V` such that `J(p)` maps `L` into `Lᗮ` for `p ∈ L ∩ W`. Consider solutions `uₙ` of the
-Cauchy–Riemann equation `∂ₜu = J(u) ∂ₛu` on `{0 ≤ im z} ∩ U`, `U ⊆ ℂ` open, `C¹` up to the real
-axis, mapping the real points of `U` into `L` and `{0 ≤ im z} ∩ U` into `K`. Derivatives are taken
-within the closed upper half-plane.
+Let $`J` be a smooth almost complex structure, written as a matrix-valued function
+$`J \colon V \to (V \to_{L[\mathbb{R}]} V)` (continuous $`\mathbb{R}`-linear maps) on an open
+set $`W` of a finite-dimensional real inner product space, let
+$`K \subseteq W` be compact with $`J(x)^2 = -1` on $`K`, and let $`L \subseteq V` be a subspace of
+half the dimension of $`V` such that $`J(p)` maps $`L` into $`L^\perp` for $`p \in L \cap W`.
+Consider solutions $`u_n` of the Cauchy–Riemann equation $`\partial_t u = J(u)\, \partial_s u` on
+$`\{0 \le \operatorname{im} z\} \cap U`, $`U \subseteq \mathbb{C}` open, $`C^1` up to the real axis,
+mapping the real points of $`U` into $`L` and $`\{0 \le \operatorname{im} z\} \cap U` into $`K`.
+Derivatives are taken within the closed upper half-plane.
 
-If the derivatives blow up, `‖duₙ(zₙ)‖ → ∞` at points `zₙ → z₀ ∈ U` of the closed upper half-plane,
-rescaling produces a bubble
-(`TauCeti.exists_plane_or_halfPlane_of_tendsto_norm_fderivWithin`). There are a subsequence,
-centres `cₙ → z₀` and scales `εₙ → 0` such that the rescaled maps `w ↦ u_{φ n}(cₙ + εₙ w)` converge
-with all their derivatives to a map `v` of one of two kinds:
+If the derivatives blow up, $`\|du_n(z_n)\| \to \infty` at points $`z_n \to z_0 \in U` of the closed
+upper half-plane, rescaling produces a bubble
+({forward}`TauCeti.exists_plane_or_halfPlane_of_tendsto_norm_fderivWithin`). There are a
+subsequence, centres $`c_n \to z_0` and scales $`\varepsilon_n \to 0` such that the rescaled maps
+$`w \mapsto u_{\varphi n}(c_n + \varepsilon_n w)` converge with all their derivatives to a map $`v`
+of one of two kinds:
 
-* **a plane**: `v` is smooth on `ℂ`, `J`-holomorphic, with values in `K`. This happens when the
-  centres are far from the real axis at the scale of the rescaling, `im cₙ / εₙ → ∞`, so that the
-  rescaled domains exhaust the plane;
-* **a half-plane**: the centres are real, `z₀` lies on the real axis, and `v` is smooth on the
-  closed upper half-plane up to the real axis, `J`-holomorphic there, with values in `K` and
-  boundary values in `L`.
+* *a plane*: $`v` is smooth on $`\mathbb{C}`, $`J`-holomorphic, with values in $`K`. This happens
+  when the centres are far from the real axis at the scale of the rescaling,
+  $`im c_n / \varepsilon_n \to \infty`, so that the rescaled domains exhaust the plane;
+* *a half-plane*: the centres are real, $`z_0` lies on the real axis, and $`v` is smooth on the
+  closed upper half-plane up to the real axis, $`J`-holomorphic there, with values in $`K` and
+  boundary values in $`L`.
 
-In both cases `‖dv‖ = 1` at some point, so the bubble is not constant, and `‖dv‖ ≤ 2` everywhere.
-The convergence is locally uniform on `ℂ` in the first case and on the closed upper half-plane,
-up to the real axis, in the second.
+In both cases $`\|dv\| = 1` at some point, so the bubble is not constant, and $`\|dv\| \le 2`
+everywhere. The convergence is locally uniform on $`\mathbb{C}` in the first case and on the closed
+upper half-plane, up to the real axis, in the second.
 
 ## The argument
 
 The centres and scales are chosen by Hofer's lemma within the closed upper half-plane
-(`TauCeti.exists_tendsto_mul_rescale_le_of_isComplete`), applied to `‖duₙ‖`: the rescaled maps have
-derivative of norm one at the origin and at most two on rescaled balls of radii `Rₙ → ∞`. Along a
-subsequence the heights `im cₙ / εₙ` either tend to infinity or converge.
+({name}`TauCeti.exists_tendsto_mul_rescale_le_of_isComplete`), applied to $`\|du_n\|`: the rescaled
+maps have derivative of norm one at the origin and at most two on rescaled balls of radii
+$`R_n \to \infty`. Along a subsequence the heights $`im c_n / \varepsilon_n` either tend to infinity
+or converge.
 
-In the second case the maps are recentred at the real points `re cₙ`, so that their domains are the
-closed upper half-plane itself, with the point of normalized derivative at `i (im cₙ / εₙ)`. A
-rescaling `w ↦ a + ε w` with `0 ≤ im a` and `ε > 0` maps the closed upper half-plane into itself,
-so a rescaled solution is again a solution, with boundary values in `L` when `a` is real. The
-rescaled maps have derivatives at most `2` on growing half-discs, so Arzelà–Ascoli
-(`TauCeti.exists_subseq_tendsto_of_norm_fderivWithin_le`, parametrizing the closed upper
-half-plane by the plane through `closedUpperHalfPlaneModel.symm`) gives a pointwise limit `v`.
-On each bounded half-disc, smooth compactness up to the boundary for a convergent sequence
-(`TauCeti.contDiffOn_and_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_tendsto`) shows
-that all derivatives converge, and the half-discs exhaust the closed upper half-plane.
+In the second case the maps are recentred at the real points $`re c_n`, so that their domains are
+the closed upper half-plane itself, with the point of normalized derivative at
+$`i(im c_n / \varepsilon_n)`. A rescaling $`w \mapsto a + \varepsilon w` with $`0 \le im a` and
+$`\varepsilon > 0` maps the closed upper half-plane into itself, so a rescaled solution is again a
+solution, with boundary values in $`L` when $`a` is real. The rescaled maps have derivatives at most
+$`2` on growing half-discs, so Arzelà–Ascoli
+({name}`TauCeti.exists_subseq_tendsto_of_norm_fderivWithin_le`, parametrizing the closed upper
+half-plane by the plane through {forward_lean (ns := TauCeti)}`closedUpperHalfPlaneModel.symm`)
+gives a pointwise limit $`v`. On each bounded half-disc, smooth compactness up to the boundary for a
+convergent sequence
+({name}`TauCeti.contDiffOn_and_forall_tendstoLocallyUniformlyOn_iteratedFDerivWithin_of_tendsto`)
+shows that all derivatives converge, and the half-discs exhaust the closed upper half-plane.
 
-In the first case the rescaled maps are defined on discs `‖w‖ < im cₙ / εₙ` about the origin, which
-exhaust the plane. Translating a disc about the origin to one about a point high in the upper
-half-plane, away from the real axis, the same smooth compactness theorem applies to it, with no
-boundary condition.
+In the first case the rescaled maps are defined on discs $`\|w\| < im c_n / \varepsilon_n` about the
+origin, which exhaust the plane. Translating a disc about the origin to one about a point high in
+the upper half-plane, away from the real axis, the same smooth compactness theorem applies to it,
+with no boundary condition.
 
 The energy of the bubble, and the removal of its singularity at infinity that turns it into a
 sphere or a disc, are not treated here.
 
 ## Main results
 
-* `TauCeti.exists_plane_or_halfPlane_of_tendsto_norm_fderivWithin`: where the derivatives of
-  `J`-holomorphic half-discs with boundary on `L` blow up, rescaling gives a nonconstant
-  `J`-holomorphic plane, or a nonconstant `J`-holomorphic half-plane with boundary on `L`.
+* {forward}`TauCeti.exists_plane_or_halfPlane_of_tendsto_norm_fderivWithin`: where the derivatives
+  of $`J`-holomorphic half-discs with boundary on $`L` blow up, rescaling gives a nonconstant
+  $`J`-holomorphic plane, or a nonconstant $`J`-holomorphic half-plane with boundary on $`L`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.2 (rescaling where the derivatives blow up),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.2 (rescaling where the derivatives blow up),
   Section 4.6 (bubbling, including discs at the boundary) and Appendix B.4.
 * H. Hofer, *Pseudoholomorphic curves in symplectizations with applications to the Weinstein
   conjecture in dimension three*, Invent. Math. 114 (1993), 515–563, for the choice of the
@@ -98,22 +107,22 @@ variable {J : V → V →L[ℝ] V} {W K : Set V} {L : Submodule ℝ V}
 
 /-! ### Rescaling within the closed upper half-plane -/
 
-/-- The imaginary part of `a + ε w` for real `ε`. -/
+/-- The imaginary part of $`a + \varepsilon w` for real {lean}`ε`. -/
 private theorem im_add_smul (a w : ℂ) (ε : ℝ) : (a + ε • w).im = a.im + ε * w.im := by
   simp
 
-/-- A rescaling `w ↦ a + ε w` about a point `a` of the closed upper half-plane by `ε ≥ 0` maps the
-closed upper half-plane into itself. -/
+/-- A rescaling $`w \mapsto a + \varepsilon w` about a point {lean}`a` of the closed upper
+half-plane by $`\varepsilon \ge 0` maps the closed upper half-plane into itself. -/
 private theorem mapsTo_add_smul_setOfPred_le_im {a : ℂ} {ε : ℝ} (ha : 0 ≤ a.im) (hε : 0 ≤ ε) :
     MapsTo (fun w : ℂ ↦ a + ε • w) {z | 0 ≤ z.im} {z | 0 ≤ z.im} := fun z hz ↦ by
   simp only [mem_ofPred_eq, im_add_smul] at hz ⊢
   positivity
 
 omit [FiniteDimensional ℝ V] in
-/-- A solution rescaled about a point `a` of the closed upper half-plane by `ε > 0` is a solution
-on every set `Ω ∩ {0 ≤ im}` that the rescaling maps into the domain `U`, with boundary values in
-`L` when `a` is real or `Ω` misses the real axis, and with derivatives `ε` times those of the
-original solution. -/
+/-- A solution rescaled about a point {lean}`a` of the closed upper half-plane by $`\varepsilon > 0`
+is a solution on every set $`\Omega \cap \{0 \le \operatorname{im}\}` that the rescaling maps into
+the domain {lean}`U`, with boundary values in {lean}`L` when {lean}`a` is real or {lean}`Ω` misses
+the real axis, and with derivatives {lean}`ε` times those of the original solution. -/
 private theorem rescale_isSolution {U : Set ℂ} (hU : IsOpen U) {u : ℂ → V}
     (hu : ContDiffOn ℝ 1 u ({z | 0 ≤ z.im} ∩ U))
     (hCR : ∀ y ∈ {z : ℂ | 0 ≤ z.im} ∩ U, fderivWithin ℝ u {z | 0 ≤ z.im} y I =
@@ -148,10 +157,10 @@ private theorem rescale_isSolution {U : Set ℂ} (hU : IsOpen U) {u : ℂ → V}
 /-! ### Pointwise limits of rescaled maps -/
 
 omit [FiniteDimensional ℝ V] in
-/-- **Arzelà–Ascoli for half-discs.** Maps that are eventually `C¹` up to the real axis on the
-half-discs `ball 0 ρₙ ∩ {0 ≤ im}`, with values there in a compact set and derivatives within the
-closed upper half-plane of norm at most `2`, where `ρₙ → ∞`, have a subsequence converging
-pointwise on the closed upper half-plane. -/
+/-- *Arzelà–Ascoli for half-discs.* Maps that are eventually $`C^1` up to the real axis on the
+half-discs $`\operatorname{ball}(0, \rho_n) \cap \{0 \le \operatorname{im}\}`, with values there in
+a compact set and derivatives within the closed upper half-plane of norm at most $`2`, where
+$`\rho_n \to \infty`, have a subsequence converging pointwise on the closed upper half-plane. -/
 private theorem exists_subseq_tendsto_of_norm_fderivWithin_le_two (hK : IsCompact K)
     {v : ℕ → ℂ → V} {ρ : ℕ → ℝ} (hρ : Tendsto ρ atTop atTop)
     (h : ∀ᶠ n in atTop, ContDiffOn ℝ 1 (v n) (ball 0 (ρ n) ∩ {z | 0 ≤ z.im}) ∧
@@ -178,12 +187,14 @@ private theorem exists_subseq_tendsto_of_norm_fderivWithin_le_two (hK : IsCompac
 /-! ### The half-plane bubble -/
 
 omit [FiniteDimensional ℝ V] in
-/-- Rescaling about real points. Let `cₙ` be points of the closed upper half-plane and `εₙ > 0`
-scales with heights `im cₙ / εₙ` eventually at most `B`, such that eventually `εₙ ‖duₙ(cₙ)‖ = 1`,
-and `y ∈ U` with `εₙ ‖duₙ(y)‖ ≤ 2` at the points `y` of the closed upper half-plane with
-`‖y - cₙ‖ ≤ εₙ Rₙ`, where `Rₙ → ∞`. Then eventually the maps `w ↦ uₙ(re cₙ + εₙ w)` have
-derivative of norm one at `i (im cₙ / εₙ)`, and are solutions with boundary values in `L` and
-derivatives at most `2` on every half-disc about the origin of radius at most `Rₙ - B`. -/
+/-- Rescaling about real points. Let $`c_n` be points of the closed upper half-plane and
+$`\varepsilon_n > 0` scales with heights $`im c_n / \varepsilon_n` eventually at most {lean}`B`,
+such that eventually $`\varepsilon_n \|du_n(c_n)\| = 1`, and $`y \in U` with
+$`\varepsilon_n \|du_n(y)\| \le 2` at the points $`y` of the closed upper half-plane with
+$`\|y - c_n\| \le \varepsilon_n R_n`, where $`R_n \to \infty`. Then eventually the maps
+$`w \mapsto u_n(re c_n + \varepsilon_n w)` have derivative of norm one at
+$`i(im c_n / \varepsilon_n)`, and are solutions with boundary values in {lean}`L` and derivatives at
+most $`2` on every half-disc about the origin of radius at most $`R_n - B`. -/
 private theorem eventually_rescale_re_isSolution {U : Set ℂ} (hU : IsOpen U) {u : ℕ → ℂ → V}
     (hu : ∀ n, ContDiffOn ℝ 1 (u n) ({z | 0 ≤ z.im} ∩ U))
     (hCR : ∀ n, ∀ y ∈ {z : ℂ | 0 ≤ z.im} ∩ U, fderivWithin ℝ (u n) {z | 0 ≤ z.im} y I =
@@ -240,13 +251,15 @@ private theorem eventually_rescale_re_isSolution {U : Set ℂ} (hU : IsOpen U) {
       (fun w hw ↦ (hgood w hw.2 (hin w hw)).1) (fun _ _ _ ↦ by simp [a])
       fun w hw ↦ (hgood w hw.2 (hin w hw)).2
 
-/-- **The half-plane bubble.** Let `cₙ` be points of the closed upper half-plane and `εₙ > 0`
-scales whose heights `im cₙ / εₙ` converge to `h₀`, such that eventually `εₙ ‖duₙ(cₙ)‖ = 1`, and
-`y ∈ U` with `εₙ ‖duₙ(y)‖ ≤ 2` at the points `y` of the closed upper half-plane with
-`‖y - cₙ‖ ≤ εₙ Rₙ`, where `Rₙ → ∞`. Then a subsequence of the maps `w ↦ uₙ(re cₙ + εₙ w)`,
-rescaled about the real points `re cₙ`, converges with all its derivatives, locally uniformly on the
-closed upper half-plane, to a smooth `J`-holomorphic half-plane `v` with boundary values in `L`,
-values in `K`, `‖dv(i h₀)‖ = 1` and `‖dv‖ ≤ 2`. -/
+/-- *The half-plane bubble.* Let $`c_n` be points of the closed upper half-plane and
+$`\varepsilon_n > 0` scales whose heights $`im c_n / \varepsilon_n` converge to {lean}`h₀`, such
+that eventually $`\varepsilon_n \|du_n(c_n)\| = 1`, and $`y \in U` with
+$`\varepsilon_n \|du_n(y)\| \le 2` at the points $`y` of the closed upper half-plane with
+$`\|y - c_n\| \le \varepsilon_n R_n`, where $`R_n \to \infty`. Then a subsequence of the maps
+$`w \mapsto u_n(re c_n + \varepsilon_n w)`, rescaled about the real points $`re c_n`, converges with
+all its derivatives, locally uniformly on the closed upper half-plane, to a smooth
+{lean}`J`-holomorphic half-plane $`v` with boundary values in {lean}`L`, values in {lean}`K`,
+$`\|dv(i h_0)\| = 1` and $`\|dv\| \le 2`. -/
 private theorem exists_halfPlane_bubble (hW : IsOpen W) (hJ : ContDiffOn ℝ ∞ J W)
     (hK : IsCompact K) (hKW : K ⊆ W) (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v)
     (hLV : finrank ℝ V = 2 * finrank ℝ L)
@@ -329,12 +342,14 @@ private theorem exists_halfPlane_bubble (hW : IsOpen W) (hJ : ContDiffOn ℝ ∞
 /-! ### The plane bubble -/
 
 omit [FiniteDimensional ℝ V] in
-/-- Rescaling far from the real axis. Let `cₙ` be points of the closed upper half-plane and
-`εₙ > 0` scales with heights `hₙ = im cₙ / εₙ → ∞`, such that eventually `εₙ ‖duₙ(cₙ)‖ = 1`, and
-`y ∈ U` with `εₙ ‖duₙ(y)‖ ≤ 2` at the points `y` of the closed upper half-plane with
-`‖y - cₙ‖ ≤ εₙ Rₙ`. Then eventually the maps `vₙ(w) = uₙ(cₙ + εₙ w)` have derivative of norm one at
-the origin, and are differentiable with derivatives at most `2` and values in `K` on the disc of
-radius `min Rₙ hₙ` about the origin. -/
+/-- Rescaling far from the real axis. Let $`c_n` be points of the closed upper half-plane and
+$`\varepsilon_n > 0` scales with heights $`h_n = im c_n / \varepsilon_n \to \infty`, such that
+eventually $`\varepsilon_n \|du_n(c_n)\| = 1`, and $`y \in U` with
+$`\varepsilon_n \|du_n(y)\| \le 2` at the points $`y` of the closed upper half-plane with
+$`\|y - c_n\| \le \varepsilon_n R_n`. Then eventually the maps
+$`v_n(w) = u_n(c_n + \varepsilon_n w)` have derivative of norm one at the origin, and are
+differentiable with derivatives at most $`2` and values in {lean}`K` on the disc of radius
+$`\min R_n h_n` about the origin. -/
 private theorem eventually_rescale_differentiableAt {U : Set ℂ} (hU : IsOpen U)
     {u : ℕ → ℂ → V} (hu : ∀ n, ContDiffOn ℝ 1 (u n) ({z | 0 ≤ z.im} ∩ U))
     (huK : ∀ n, MapsTo (u n) ({z | 0 ≤ z.im} ∩ U) K)
@@ -370,9 +385,10 @@ private theorem eventually_rescale_differentiableAt {U : Set ℂ} (hU : IsOpen U
 
 omit [FiniteDimensional ℝ V] in
 /-- Translated rescalings far from the real axis. Under the hypotheses of
-`eventually_rescale_differentiableAt`, eventually the maps `w ↦ uₙ(cₙ + εₙ (w - b))` translated by
-`b = i (m + 1)` are solutions with derivatives at most `2` on the disc of radius `m` about `b`,
-whenever `m + 1 ≤ min Rₙ hₙ`. This disc lies above the line `im = 1`. -/
+{name}`eventually_rescale_differentiableAt`, eventually the maps
+$`w \mapsto u_n(c_n + \varepsilon_n (w - b))` translated by $`b = i(m + 1)` are solutions with
+derivatives at most $`2` on the disc of radius $`m` about $`b`, whenever $`m + 1 \le \min R_n h_n`.
+This disc lies above the line $`\operatorname{im} = 1`. -/
 private theorem eventually_rescale_sub_isSolution {U : Set ℂ} (hU : IsOpen U)
     {u : ℕ → ℂ → V} (hu : ∀ n, ContDiffOn ℝ 1 (u n) ({z | 0 ≤ z.im} ∩ U))
     (hCR : ∀ n, ∀ y ∈ {z : ℂ | 0 ≤ z.im} ∩ U, fderivWithin ℝ (u n) {z | 0 ≤ z.im} y I =
@@ -430,9 +446,9 @@ private theorem eventually_rescale_sub_isSolution {U : Set ℂ} (hU : IsOpen U)
   linarith [neg_le_abs (-(m + 1))]
 
 omit [FiniteDimensional ℝ V] in
-/-- **Arzelà–Ascoli for discs.** Maps that are eventually differentiable on the discs `ball 0 ρₙ`,
-with derivatives of norm at most `2` and values in a compact set there, where `ρₙ → ∞`, have a
-subsequence converging pointwise on the plane. -/
+/-- *Arzelà–Ascoli for discs.* Maps that are eventually differentiable on the discs
+{forward_lean}`ball 0 ρₙ`, with derivatives of norm at most $`2` and values in a compact set there,
+where $`\rho_n \to \infty`, have a subsequence converging pointwise on the plane. -/
 private theorem exists_subseq_tendsto_of_norm_fderiv_le_two (hK : IsCompact K) {v : ℕ → ℂ → V}
     {ρ : ℕ → ℝ} (hρ : Tendsto ρ atTop atTop)
     (h : ∀ᶠ n in atTop, ∀ w : ℂ, ‖w‖ < ρ n →
@@ -447,11 +463,12 @@ private theorem exists_subseq_tendsto_of_norm_fderiv_le_two (hK : IsCompact K) {
     fun w hw ↦ (hn w (mem_ball_zero_iff.1 hw)).2.2,
     fun w hw ↦ (hn w (mem_ball_zero_iff.1 hw)).2.1⟩
 
-/-- **Smooth convergence on translated discs.** Let the maps `vₙ` converge pointwise on the plane to
-`g`, and for every `m` let the translates `w ↦ vₙ(w - b)` by `b = i (m + 1)` eventually be
-solutions with derivatives at most `2` on the disc of radius `m` about `b`, which lies in the open
-upper half-plane. Then `g` is smooth and `J`-holomorphic with values in `K`, and the derivatives of
-every order of the `vₙ` converge to those of `g`, locally uniformly on the plane. -/
+/-- *Smooth convergence on translated discs.* Let the maps $`v_n` converge pointwise on the plane to
+{lean}`g`, and for every $`m` let the translates $`w \mapsto v_n(w - b)` by $`b = i(m + 1)`
+eventually be solutions with derivatives at most $`2` on the disc of radius $`m` about $`b`, which
+lies in the open upper half-plane. Then {lean}`g` is smooth and {lean}`J`-holomorphic with values in
+{lean}`K`, and the derivatives of every order of the $`v_n` converge to those of {lean}`g`, locally
+uniformly on the plane. -/
 private theorem contDiff_and_tendstoLocallyUniformly_of_translate (hW : IsOpen W)
     (hJ : ContDiffOn ℝ ∞ J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hLV : finrank ℝ V = 2 * finrank ℝ L)
@@ -521,12 +538,13 @@ private theorem contDiff_and_tendstoLocallyUniformly_of_translate (hW : IsOpen W
     have h1 := hgCR m (x + b m) ⟨hx, hbH m hx⟩
     rwa [fderivWithin_of_mem_nhds hHx, fderiv_comp_sub, add_sub_cancel_right] at h1
 
-/-- **The plane bubble.** Let `cₙ` be points of the closed upper half-plane and `εₙ > 0` scales
-whose heights `im cₙ / εₙ` tend to infinity, such that eventually `εₙ ‖duₙ(cₙ)‖ = 1`, and `y ∈ U`
-with `εₙ ‖duₙ(y)‖ ≤ 2` at the points `y` of the closed upper half-plane with `‖y - cₙ‖ ≤ εₙ Rₙ`,
-where `Rₙ → ∞`. Then a subsequence of the maps `w ↦ uₙ(cₙ + εₙ w)` converges with all its
-derivatives, locally uniformly on the plane, to a smooth `J`-holomorphic plane `v` with values in
-`K`, `‖dv(0)‖ = 1` and `‖dv‖ ≤ 2`. -/
+/-- *The plane bubble.* Let $`c_n` be points of the closed upper half-plane and $`\varepsilon_n > 0`
+scales whose heights $`im c_n / \varepsilon_n` tend to infinity, such that eventually
+$`\varepsilon_n \|du_n(c_n)\| = 1`, and $`y \in U` with $`\varepsilon_n \|du_n(y)\| \le 2` at the
+points $`y` of the closed upper half-plane with $`\|y - c_n\| \le \varepsilon_n R_n`, where
+$`R_n \to \infty`. Then a subsequence of the maps $`w \mapsto u_n(c_n + \varepsilon_n w)` converges
+with all its derivatives, locally uniformly on the plane, to a smooth {lean}`J`-holomorphic plane
+$`v` with values in {lean}`K`, $`\|dv(0)\| = 1` and $`\|dv\| \le 2`. -/
 private theorem exists_plane_bubble (hW : IsOpen W) (hJ : ContDiffOn ℝ ∞ J W)
     (hK : IsCompact K) (hKW : K ⊆ W) (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v)
     (hLV : finrank ℝ V = 2 * finrank ℝ L)
@@ -576,10 +594,12 @@ private theorem exists_plane_bubble (hW : IsOpen W) (hJ : ContDiffOn ℝ ∞ J W
 /-! ### Bubbling at the boundary -/
 
 omit [FiniteDimensional ℝ V] in
-/-- Hofer's rescaling for solutions on `{0 ≤ im} ∩ U` whose derivatives blow up at points
-`zₙ → z₀ ∈ U` of the closed upper half-plane: there are centres `cₙ → z₀` in the closed upper
-half-plane, scales `εₙ → 0` and radii `Rₙ → ∞` such that eventually `εₙ ‖duₙ(cₙ)‖ = 1`, and `y ∈ U`
-with `εₙ ‖duₙ(y)‖ ≤ 2` at the points `y` of the closed upper half-plane with `‖y - cₙ‖ ≤ εₙ Rₙ`. -/
+/-- Hofer's rescaling for solutions on $`\{0 \le \operatorname{im}\} \cap U` whose derivatives blow
+up at points $`z_n \to z_0 \in U` of the closed upper half-plane: there are centres $`c_n \to z_0`
+in the closed upper half-plane, scales $`\varepsilon_n \to 0` and radii $`R_n \to \infty` such that
+eventually $`\varepsilon_n \|du_n(c_n)\| = 1`, and $`y \in U` with
+$`\varepsilon_n \|du_n(y)\| \le 2` at the points $`y` of the closed upper half-plane with
+$`\|y - c_n\| \le \varepsilon_n R_n`. -/
 private theorem exists_rescale_of_tendsto_norm_fderivWithin {U : Set ℂ} (hU : IsOpen U)
     {u : ℕ → ℂ → V} (hu : ∀ n, ContDiffOn ℝ 1 (u n) ({z | 0 ≤ z.im} ∩ U))
     {z : ℕ → ℂ} {z₀ : ℂ} (hz : ∀ n, 0 ≤ (z n).im) (hz₀ : z₀ ∈ U)
@@ -615,22 +635,25 @@ private theorem exists_rescale_of_tendsto_norm_fderivWithin {U : Set ℂ} (hU : 
   rw [mem_ball]
   linarith [dist_triangle y (c n) z₀, dist_eq_norm y (c n)]
 
-/-- **Bubbling up to the boundary: a plane or a half-plane.** Let `J` be smooth on an open set `W`
-containing a compact set `K`, with `J(x)² = -1` on `K`, and let `L` be a subspace of half the
-dimension of `V` such that `J(p)` maps `L` into `Lᗮ` for every `p ∈ L ∩ W`. Let `uₙ` be solutions
-of `∂ₜu = J(u) ∂ₛu` on `{0 ≤ im z} ∩ U`, `U ⊆ ℂ` open, `C¹` up to the real axis, mapping the real
-points of `U` into `L` and `{0 ≤ im z} ∩ U` into `K`, whose derivatives within the closed upper
-half-plane blow up at points `zₙ` of the closed upper half-plane tending to `z₀ ∈ U`. Then there
-are a subsequence `φ`, centres `cₙ → z₀`, scales `εₙ > 0` with `εₙ → 0`, and a map `v` such that
+/-- *Bubbling up to the boundary: a plane or a half-plane.* Let {lean}`J` be smooth on an open set
+{lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and let {lean}`L` be
+a subspace of half the dimension of {lean}`V` such that $`J(p)` maps {lean}`L` into {lean}`Lᗮ` for
+every $`p \in L \cap W`. Let $`u_n` be solutions of $`\partial_t u = J(u)\, \partial_s u` on
+$`\{0 \le \operatorname{im} z\} \cap U`, $`U \subseteq \mathbb{C}` open, $`C^1` up to the real axis,
+mapping the real points of {lean}`U` into {lean}`L` and $`\{0 \le \operatorname{im} z\} \cap U` into
+{lean}`K`, whose derivatives within the closed upper half-plane blow up at points $`z_n` of the
+closed upper half-plane tending to $`z_0 \in U`. Then there are a subsequence $`\varphi`, centres
+$`c_n \to z_0`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0`, and a map $`v` such that
 one of the following holds.
 
-* **A plane bubble.** The heights `im cₙ / εₙ` tend to infinity, and the rescaled maps
-  `w ↦ u_{φ n}(cₙ + εₙ w)` converge with all their derivatives, locally uniformly on `ℂ`, to `v`,
-  which is smooth, `J`-holomorphic, with values in `K`, `‖dv(0)‖ = 1` and `‖dv‖ ≤ 2`.
-* **A half-plane bubble.** The point `z₀` and the centres `cₙ` are real, and the rescaled maps
+* *A plane bubble.* The heights $`im c_n / \varepsilon_n` tend to infinity, and the rescaled maps
+  $`w \mapsto u_{\varphi n}(c_n + \varepsilon_n w)` converge with all their derivatives, locally
+  uniformly on $`\mathbb{C}`, to $`v`, which is smooth, {lean}`J`-holomorphic, with values in
+  {lean}`K`, $`\|dv(0)\| = 1` and $`\|dv\| \le 2`.
+* *A half-plane bubble.* The point {lean}`z₀` and the centres $`c_n` are real, and the rescaled maps
   converge with all their derivatives, locally uniformly on the closed upper half-plane up to the
-  real axis, to `v`, which is smooth there, `J`-holomorphic, with values in `K`, boundary values
-  in `L`, `‖dv(w₀)‖ = 1` at some point `w₀` and `‖dv‖ ≤ 2`.
+  real axis, to $`v`, which is smooth there, {lean}`J`-holomorphic, with values in {lean}`K`,
+  boundary values in {lean}`L`, $`\|dv(w_0)\| = 1` at some point $`w_0` and $`\|dv\| \le 2`.
 
 Derivatives on the closed upper half-plane are taken within it. In both cases the bubble is not
 constant. -/

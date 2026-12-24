@@ -7,18 +7,23 @@ module
 
 public import TauCeti.Geometry.Symplectic.Lagrangian.Manifold
 public import TauCeti.Geometry.Symplectic.Manifold.TwistedProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrangian maps into twisted products
 
-A map `f : L → M × N` is Lagrangian for the twisted product `pr₁*σ - pr₂*τ` exactly when, at
-each point, its tangent image read in `T M × T N` through the canonical identification
-`Manifold.tangentSpaceProdEquiv` is Lagrangian for the linear twisted product of the tangent
-fibre forms (`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianMap_twistedProd_iff_forall`).
-Isotropic maps have the same description
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isIsotropicMap_twistedProd_iff_forall`).
-This is the form in which linear results about canonical relations, such as Lagrangian graphs
-and compositions, apply to Lagrangian correspondences.
+A map $`f : L \to M \times N` is Lagrangian for the twisted product
+$`pr_1\cdot\sigma - pr_2\cdot\tau` exactly when, at each point, its tangent image read in
+$`T M \times T N` through the canonical identification
+{name (full := TauCeti.Manifold.tangentSpaceProdEquiv)}`Manifold.tangentSpaceProdEquiv` is
+Lagrangian for the linear twisted product of the tangent fibre forms
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianMap_twistedProd_iff_forall`). Isotropic
+maps have the same description
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isIsotropicMap_twistedProd_iff_forall`). This is
+the form in which linear results about canonical relations, such as Lagrangian graphs and
+compositions, apply to Lagrangian correspondences.
 -/
 
 public section

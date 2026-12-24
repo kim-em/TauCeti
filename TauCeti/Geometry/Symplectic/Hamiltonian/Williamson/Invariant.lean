@@ -6,41 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Mixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Williamson type is an invariant
 
-Let `V` be a real vector space with a basis `b` indexed as a Darboux basis with `m + 2f` planes and
-let `t` be a set of planes among the first `m`. The Williamson blocks
-`TauCeti.SymplecticForm.williamsonBlocks b t` are `|t|` elliptic blocks `(xₖ² + yₖ²) / 2`,
-`m - |t|` hyperbolic blocks `xₖ yₖ` and `f` focus-focus pairs `x y + x' y'`, `x y' - x' y`.
-Williamson's classification puts every nondegenerate family of quadratic forms on a symplectic
-vector space, up to its span, into this normal form, under the hypothesis that the span contains a
-regular element
-(`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span`,
-in the namespace `TauCeti.SymplecticForm`). This file proves that the **Williamson type**
-`(k_e, k_h, k_f) = (|t|, m - |t|, f)` of a normal form is determined by its span alone
-(`TauCeti.SymplecticForm.eq_and_eq_and_card_eq_of_span_range_williamsonBlocks_eq`): two normal
-forms with the same span have the same numbers of elliptic, hyperbolic and focus-focus blocks. So
-the type is an invariant of the span of a nondegenerate family.
+Let $`V` be a real vector space with a basis $`b` indexed as a Darboux basis with $`m + 2f` planes
+and let $`t` be a set of planes among the first $`m`. The Williamson blocks
+{name}`TauCeti.SymplecticForm.williamsonBlocks` of $`b` and $`t` are $`|t|` elliptic blocks
+$`(x_k^2 + y_k^2) / 2`, $`m - |t|` hyperbolic blocks $`x_k y_k` and $`f` focus-focus pairs
+$`x y + x' y'`, $`x y' - x' y`. Williamson's classification puts every nondegenerate family of
+quadratic forms on a symplectic vector space, up to its span, into this normal form, under the
+hypothesis that the span contains a regular element
+({name (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span)}`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span`,
+in the namespace {name}`TauCeti.SymplecticForm`). This file proves that the *Williamson type*
+$`(k_e, k_h, k_f) = (|t|, m - |t|, f)` of a normal form is determined by its span alone
+({forward}`TauCeti.SymplecticForm.eq_and_eq_and_card_eq_of_span_range_williamsonBlocks_eq`): two
+normal forms with the same span have the same numbers of elliptic, hyperbolic and focus-focus
+blocks. So the type is an invariant of the span of a nondegenerate family.
 
 The Williamson blocks are linearly independent
-(`TauCeti.SymplecticForm.linearIndependent_williamsonBlocks`), and two subspaces of their span `S`
-are described without reference to the basis:
+({forward}`TauCeti.SymplecticForm.linearIndependent_williamsonBlocks`), and two subspaces of their
+span $`S` are described without reference to the basis:
 
-* the forms in `S` whose polar bilinear form has rank at most two span the subspace of the
-  elliptic and hyperbolic blocks
-  (`span_setOf_mem_span_range_williamsonBlocks_and_finrank_range_polarBilin_le_two`), of
-  dimension `m`. Each elliptic or hyperbolic block has rank two, while the polar form of a form
-  with a nonzero focus-focus component `a (x y + x' y') + c (x y' - x' y)` is injective on the
-  four coordinates of that pair;
-* the positive semidefinite forms in `S` span the subspace of the elliptic blocks
-  (`span_setOf_mem_span_range_williamsonBlocks_and_nonneg`), of dimension `|t|`: a hyperbolic
-  block or a focus-focus component takes negative values on its own coordinates.
+* the forms in $`S` whose polar bilinear form has rank at most two span the subspace of the elliptic
+  and hyperbolic blocks
+  ({forward (full := TauCeti.SymplecticForm.span_setOf_mem_span_range_williamsonBlocks_and_finrank_range_polarBilin_le_two)}`span_setOf_mem_span_range_williamsonBlocks_and_finrank_range_polarBilin_le_two`),
+  of dimension $`m`. Each elliptic or hyperbolic block has rank two, while the polar form of a form
+  with a nonzero focus-focus component $`a (x y + x' y') + c (x y' - x' y)` is injective on the four
+  coordinates of that pair;
+* the positive semidefinite forms in $`S` span the subspace of the elliptic blocks
+  ({forward (full := TauCeti.SymplecticForm.span_setOf_mem_span_range_williamsonBlocks_and_nonneg)}`span_setOf_mem_span_range_williamsonBlocks_and_nonneg`),
+  of dimension $`|t|`: a hyperbolic block or a focus-focus component takes negative values on its
+  own coordinates.
 
-Both are in the namespace `TauCeti.SymplecticForm`.
+Both are in the namespace {name}`TauCeti.SymplecticForm`.
 
-The dimension of `S` alone only gives `k_e + k_h + 2 k_f`. Neither description uses the symplectic
+The dimension of $`S` alone only gives $`k_e + k_h + 2 k_f`. Neither description uses the symplectic
 form, so the bases need not be Darboux bases.
 
 ## References
@@ -66,8 +70,8 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] {m f : ℕ}
 /-! ### Values of combinations of Williamson blocks -/
 
 variable (b) in
-/-- The vectors of the coordinate block of the `j`-th focus-focus pair: the linear map sending
-`y` to `∑_{i, c} y (i, c) b (m + 2j + i, c)`. -/
+/-- The vectors of the coordinate block of the {lean}`j`-th focus-focus pair: the linear map sending
+$`y` to $`\sum_{i, c} y (i, c) b (m + 2j + i, c)`. -/
 private def focusFocusInclusion (j : Fin f) : (Fin 2 × Fin 2 → ℝ) →ₗ[ℝ] V :=
   Fintype.linearCombination ℝ fun ic : Fin 2 × Fin 2 ↦
     b (Fin.natAdd m (finProdFinEquiv (j, ic.1)), ic.2)
@@ -79,7 +83,7 @@ private theorem repr_focusFocusInclusion_castAdd (j : Fin f) (y : Fin 2 × Fin 2
     (c : Fin 2) : b.repr (focusFocusInclusion b j y) (Fin.castAdd _ k, c) = 0 := by
   simp [focusFocusInclusion, Fintype.linearCombination_apply]
 
-/-- The coordinates of the vectors of the coordinate block of the focus-focus pair `j`. -/
+/-- The coordinates of the vectors of the coordinate block of the focus-focus pair {lean}`j`. -/
 @[simp]
 private theorem repr_focusFocusInclusion_natAdd (j j' : Fin f) (y : Fin 2 × Fin 2 → ℝ)
     (i c : Fin 2) :
@@ -89,8 +93,8 @@ private theorem repr_focusFocusInclusion_natAdd (j j' : Fin f) (y : Fin 2 × Fin
     Fin.sum_univ_two]
   by_cases h : j = j' <;> fin_cases i <;> fin_cases c <;> simp [h]
 
-/-- A combination of Williamson blocks on the plane of an elliptic or hyperbolic block `k` is the
-multiple of that block. -/
+/-- A combination of Williamson blocks on the plane of an elliptic or hyperbolic block {lean}`k` is
+the multiple of that block. -/
 private theorem sum_smul_williamsonBlocks_apply_castAdd (c : Fin m ⊕ Fin f × Fin 2 → ℝ)
     (k : Fin m) (x y : ℝ) :
     (∑ i, c i • williamsonBlocks b t i)
@@ -101,8 +105,8 @@ private theorem sum_smul_williamsonBlocks_apply_castAdd (c : Fin m ⊕ Fin f × 
     Finset.sum_eq_single k (fun j _ hj ↦ by simp [Ne.symm hj]) (by simp)]
   simp [Fintype.sum_prod_type, Fin.natAdd_ne_castAdd]
 
-/-- A combination of Williamson blocks on the coordinate block of the focus-focus pair `j` is the
-corresponding combination of that pair. -/
+/-- A combination of Williamson blocks on the coordinate block of the focus-focus pair {lean}`j` is
+the corresponding combination of that pair. -/
 private theorem sum_smul_williamsonBlocks_apply_focusFocusInclusion
     (c : Fin m ⊕ Fin f × Fin 2 → ℝ) (j : Fin f) (y : Fin 2 × Fin 2 → ℝ) :
     (∑ i, c i • williamsonBlocks b t i) (focusFocusInclusion b j y) =
@@ -114,7 +118,7 @@ private theorem sum_smul_williamsonBlocks_apply_focusFocusInclusion
   simp
 
 /-- The polar form of a combination of Williamson blocks on the coordinate block of the
-focus-focus pair `j`. -/
+focus-focus pair {lean}`j`. -/
 private theorem polarBilin_sum_smul_williamsonBlocks_focusFocusInclusion
     (c : Fin m ⊕ Fin f × Fin 2 → ℝ) (j : Fin f) (y y' : Fin 2 × Fin 2 → ℝ) :
     (∑ i, c i • williamsonBlocks b t i).polarBilin (focusFocusInclusion b j y)
@@ -130,7 +134,7 @@ private theorem polarBilin_sum_smul_williamsonBlocks_focusFocusInclusion
   simp only [Pi.add_apply]
   ring
 
-/-- **The Williamson blocks are linearly independent.** -/
+/-- *The Williamson blocks are linearly independent.* -/
 theorem linearIndependent_williamsonBlocks : LinearIndependent ℝ (williamsonBlocks b t) := by
   refine Fintype.linearIndependent_iff.2 fun c hc ↦ ?_
   have hc' (x : V) : (∑ i, c i • williamsonBlocks b t i) x = 0 := by
@@ -213,7 +217,7 @@ private theorem four_le_finrank_range_polarBilin_sum_smul_williamsonBlocks
     _ ≤ finrank ℝ (LinearMap.range L) :=
         Submodule.finrank_mono (LinearMap.range_comp_le_range _ _)
 
-/-- **Forms of rank at most two span the elliptic and hyperbolic blocks.** In the span of the
+/-- *Forms of rank at most two span the elliptic and hyperbolic blocks.* In the span of the
 Williamson blocks, the forms whose polar form has rank at most two span the subspace of the
 elliptic and hyperbolic blocks. -/
 theorem span_setOf_mem_span_range_williamsonBlocks_and_finrank_range_polarBilin_le_two :
@@ -235,7 +239,7 @@ theorem span_setOf_mem_span_range_williamsonBlocks_and_finrank_range_polarBilin_
   exact Submodule.sum_mem _ fun k _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨k, rfl⟩)
 
 /-- In the span of the Williamson blocks, the forms whose polar form has rank at most two span a
-subspace of dimension `m`, that of the elliptic and hyperbolic blocks. -/
+subspace of dimension {lean}`m`, that of the elliptic and hyperbolic blocks. -/
 theorem finrank_span_setOf_mem_span_range_williamsonBlocks_and_finrank_range_polarBilin_le_two :
     finrank ℝ (Submodule.span ℝ {P | P ∈ Submodule.span ℝ (Set.range (williamsonBlocks b t)) ∧
         finrank ℝ (LinearMap.range P.polarBilin) ≤ 2}) = m := by
@@ -245,7 +249,7 @@ theorem finrank_span_setOf_mem_span_range_williamsonBlocks_and_finrank_range_pol
 
 /-! ### The elliptic blocks: positive semidefinite forms -/
 
-/-- **Positive semidefinite forms span the elliptic blocks.** In the span of the Williamson
+/-- *Positive semidefinite forms span the elliptic blocks.* In the span of the Williamson
 blocks, the positive semidefinite forms span the subspace of the elliptic blocks. -/
 theorem span_setOf_mem_span_range_williamsonBlocks_and_nonneg :
     Submodule.span ℝ {P | P ∈ Submodule.span ℝ (Set.range (williamsonBlocks b t)) ∧
@@ -279,7 +283,7 @@ theorem span_setOf_mem_span_range_williamsonBlocks_and_nonneg :
   · simp [hh k hk]
 
 /-- In the span of the Williamson blocks, the positive semidefinite forms span a subspace of
-dimension `|t|`, that of the elliptic blocks. -/
+dimension $`|t|`, that of the elliptic blocks. -/
 theorem finrank_span_setOf_mem_span_range_williamsonBlocks_and_nonneg :
     finrank ℝ (Submodule.span ℝ {P | P ∈ Submodule.span ℝ (Set.range (williamsonBlocks b t)) ∧
         ∀ x, 0 ≤ P x}) = t.card := by
@@ -289,10 +293,10 @@ theorem finrank_span_setOf_mem_span_range_williamsonBlocks_and_nonneg :
 
 /-! ### Invariance of the Williamson type -/
 
-/-- **The Williamson type is an invariant.** If the Williamson blocks of two bases `b` and `b'`,
-with `m + 2f` and `m' + 2f'` planes and elliptic planes `t` and `t'`, span the same space of
-quadratic forms, then the two normal forms have the same numbers of elliptic, hyperbolic and
-focus-focus blocks: `m = m'`, `f = f'` and `|t| = |t'|`. -/
+/-- *The Williamson type is an invariant.* If the Williamson blocks of two bases {lean}`b` and
+{lean}`b'`, with $`m + 2f` and $`m' + 2f'` planes and elliptic planes {lean}`t` and {lean}`t'`, span
+the same space of quadratic forms, then the two normal forms have the same numbers of elliptic,
+hyperbolic and focus-focus blocks: $`m = m'`, $`f = f'` and $`|t| = |t'|`. -/
 theorem eq_and_eq_and_card_eq_of_span_range_williamsonBlocks_eq {m' f' : ℕ}
     {b' : Basis (Fin (m' + f' * 2) × Fin 2) ℝ V} {t' : Finset (Fin m')}
     (h : Submodule.span ℝ (Set.range (williamsonBlocks b t)) =

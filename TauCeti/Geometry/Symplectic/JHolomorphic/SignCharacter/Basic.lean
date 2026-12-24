@@ -16,54 +16,60 @@ import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.LinearAlgebra.FreeModule.Int
 import TauCeti.LinearAlgebra.PerfectPairing.Determinant
 import TauCeti.LinearAlgebra.PerfectPairing.ModN
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twist index of a square-zero torus
 
-In Taubes's count of embedded pseudoholomorphic curves in a symplectic four-manifold, a
-square-zero torus `C` enters with a label `(σ, i)` read off from its normal operator twisted by
-the real flat sign lines of `C`. These lines are the homomorphisms `χ : Λ → ℤ/2` from the lattice
-`Λ = H₁(C; ℤ)`, the *sign characters* of `C`, with `χ = 0` the trivial line. Given the
-determinant sign `s χ` of the normal operator twisted by each `χ`, the label has `σ = s 0`, and
-`i` is the number of nonzero sign characters with negative sign (`TauCeti.twistIndex`).
+In Taubes's count of embedded pseudoholomorphic curves in a symplectic four-manifold, a square-zero
+torus $`C` enters with a label $`(\sigma, i)` read off from its normal operator twisted by the real
+flat sign lines of $`C`. These lines are the homomorphisms $`\chi : \Lambda \to \mathbb{Z}/2` from
+the lattice $`\Lambda = H_1(C; \mathbb{Z})`, the _sign characters_ of $`C`, with $`\chi = 0` the
+trivial line. Given the determinant sign $`s \chi` of the normal operator twisted by each $`\chi`,
+the label has $`\sigma = s 0`, and $`i` is the number of nonzero sign characters with negative sign
+({forward}`TauCeti.twistIndex`).
 
 This file proves the twist-index facts below.
 
-* **Comparing twist indices.** A map of sign characters that is a bijection between the nonzero
-  sign characters of sign `-1` for two assignments of signs shows that their twist indices agree
-  (`TauCeti.twistIndex_eq_of_bijOn`). In particular the twist index does not depend on the sign
-  `s 0` of the trivial sign character (`TauCeti.twistIndex_update_zero`).
-* **Change of trivialization.** An isomorphism `Λ ≃ Λ'` of lattices transports sign characters and
-  preserves the twist index (`TauCeti.twistIndex_comp_addMonoidHomCongrLeft`). Reversing the
-  orientation of `C` acts on `Λ` by `-1`, which fixes every sign character since `-1 = 1` in
-  `ℤ/2`.
-* **The product of the signs.** When the nonzero sign characters have nonzero signs, the product
-  of all the signs is `s 0 * (-1) ^ i` (`TauCeti.finprod_eq_mul_neg_one_pow_twistIndex`).
-* **The twist index of a torus.** A torus has `H₁ ≅ ℤ²`, so for any nonzero `ι` and any `χ` other
-  than `0` and `ι` its sign characters are `0`, `ι`, `χ` and `χ + ι`; this enumeration is proved in
-  `TauCeti.LinearAlgebra.FreeModule.Int`. The twist index is therefore
-  `[s ι < 0] + [s χ < 0] + [s (χ + ι) < 0]` (`TauCeti.twistIndex_eq_of_finrank_eq_two`) and is at
-  most `3` (`TauCeti.twistIndex_le_three`). As an element of `Fin 4` it is the label
-  `TauCeti.twistLabel`.
-* **Classes modulo two.** For a lattice of rank two, reducing the determinant pairing of a basis,
-  which for a positive basis of `H₁` of a torus is the intersection pairing, modulo two identifies
-  `Λ / 2Λ = H₁(C; ℤ / 2)` with the sign characters (`TauCeti.intersectionCharacterEquiv`). The
-  identification does not depend on the basis nor on the orientation
-  (`TauCeti.intersectionCharacterEquiv_mkQ_apply`), and it re-indexes the twist index by the
-  nonzero classes (`TauCeti.twistIndex_eq_natCard_modN`).
+* *Comparing twist indices.* A map of sign characters that is a bijection between the nonzero sign
+  characters of sign $`-1` for two assignments of signs shows that their twist indices agree
+  ({forward}`TauCeti.twistIndex_eq_of_bijOn`). In particular the twist index does not depend on the
+  sign $`s(0)` of the trivial sign character ({forward}`TauCeti.twistIndex_update_zero`).
+* *Change of trivialization.* An isomorphism $`\Lambda \simeq \Lambda'` of lattices transports sign
+  characters and preserves the twist index
+  ({forward}`TauCeti.twistIndex_comp_addMonoidHomCongrLeft`). Reversing the orientation of $`C` acts
+  on $`\Lambda` by $`-1`, which fixes every sign character since $`-1 = 1` in $`\mathbb{Z}/2`.
+* *The product of the signs.* When the nonzero sign characters have nonzero signs, the product of
+  all the signs is $`s(0) \cdot (-1)^i` ({forward}`TauCeti.finprod_eq_mul_neg_one_pow_twistIndex`).
+* *The twist index of a torus.* A torus has $`H_1 \cong \mathbb{Z}^2`, so for any nonzero $`\iota`
+  and any $`\chi` other than $`0` and $`\iota` its sign characters are $`0`, $`\iota`, $`\chi` and
+  $`\chi + \iota`; this enumeration is proved in {module}`TauCeti.LinearAlgebra.FreeModule.Int`. The
+  twist index is therefore $`[s \iota < 0] + [s \chi < 0] + [s (\chi + \iota) < 0]`
+  ({forward}`TauCeti.twistIndex_eq_of_finrank_eq_two`) and is at most $`3`
+  ({forward}`TauCeti.twistIndex_le_three`). As an element of {lean}`Fin 4` it is the label
+  {forward}`TauCeti.twistLabel`.
+* *Classes modulo two.* For a lattice of rank two, reducing the determinant pairing of a basis,
+  which for a positive basis of $`H_1` of a torus is the intersection pairing, modulo two identifies
+  $`\Lambda / 2\Lambda = H_1(C; \mathbb{Z} / 2)` with the sign characters
+  ({forward}`TauCeti.intersectionCharacterEquiv`). The identification does not depend on the basis
+  nor on the orientation ({forward}`TauCeti.intersectionCharacterEquiv_mkQ_apply`), and it
+  re-indexes the twist index by the nonzero classes ({forward}`TauCeti.twistIndex_eq_natCard_modN`).
 
-How sign characters pull back to finite covers of `C`, in particular to the double cover defined by
-a nonzero sign character, is described in `TauCeti.GroupTheory.Index.DomRestrict`; the signs and
-the labels of the covers are in
-`TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover`.
+How sign characters pull back to finite covers of $`C`, in particular to the double cover defined by
+a nonzero sign character, is described in {module -checked}`TauCeti.GroupTheory.Index.DomRestrict`;
+the signs and the labels of the covers are in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover`.
 
-The signs `s χ` are inputs: their construction as oriented determinant signs of the twisted normal
-operators is separate. The local series attached to the label are `TauCeti.torusWeightSeries`.
+The signs $`s \chi` are inputs: their construction as oriented determinant signs of the twisted
+normal operators is separate. The local series attached to the label are
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.TorusWeight")}`TauCeti.torusWeightSeries`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
 -/
 
 public section
@@ -74,10 +80,11 @@ namespace TauCeti
 
 variable {Λ Λ' : Type*} [AddCommGroup Λ] [AddCommGroup Λ']
 
-/-- The **twist index** of an assignment `s` of signs to the sign characters `χ : Λ → ℤ/2`: the
-number of nonzero sign characters `χ` with `s χ = -1`. For `Λ = H₁(C; ℤ)` of a square-zero torus
-`C` and `s χ` the determinant sign of its normal operator twisted by `χ`, this is the index `i` of
-the label `(σ, i)` of `C` in Taubes's weighted count. -/
+/-- The *twist index* of an assignment {lean}`s` of signs to the sign characters
+$`\chi : \Lambda \to \mathbb{Z}/2`: the number of nonzero sign characters $`\chi` with
+$`s \chi = -1`. For $`\Lambda = H_1(C; \mathbb{Z})` of a square-zero torus $`C` and $`s \chi` the
+determinant sign of its normal operator twisted by $`\chi`, this is the index $`i` of the label
+$`(\sigma, i)` of $`C` in Taubes's weighted count. -/
 noncomputable def twistIndex (s : (Λ →+ ZMod 2) → SignType) : ℕ :=
   Nat.card {χ : Λ →+ ZMod 2 // χ ≠ 0 ∧ s χ = -1}
 
@@ -85,14 +92,14 @@ theorem twistIndex_def (s : (Λ →+ ZMod 2) → SignType) :
     twistIndex s = Nat.card {χ : Λ →+ ZMod 2 // χ ≠ 0 ∧ s χ = -1} := (rfl)
 
 /-- Two assignments of signs have the same twist index if a map of sign characters restricts to a
-bijection between their nonzero sign characters of sign `-1`. -/
+bijection between their nonzero sign characters of sign $`-1`. -/
 theorem twistIndex_eq_of_bijOn {s : (Λ →+ ZMod 2) → SignType} {t : (Λ' →+ ZMod 2) → SignType}
     {f : (Λ →+ ZMod 2) → Λ' →+ ZMod 2}
     (hf : Set.BijOn f {χ | χ ≠ 0 ∧ s χ = -1} {φ | φ ≠ 0 ∧ t φ = -1}) :
     twistIndex s = twistIndex t :=
   Nat.card_congr hf.equiv
 
-/-- The twist index ignores the sign of the trivial sign character: changing `s 0` does not
+/-- The twist index ignores the sign of the trivial sign character: changing {lean}`s 0` does not
 change it. -/
 @[simp]
 theorem twistIndex_update_zero [DecidableEq (Λ →+ ZMod 2)] (s : (Λ →+ ZMod 2) → SignType)
@@ -101,8 +108,8 @@ theorem twistIndex_update_zero [DecidableEq (Λ →+ ZMod 2)] (s : (Λ →+ ZMod
     Set.ext fun χ ↦ and_congr_right fun hχ ↦ by rw [Function.update_of_ne hχ]
   exact twistIndex_eq_of_bijOn (f := id) (by rw [hset]; exact Set.bijOn_id _)
 
-/-- **Change of trivialization.** Transporting the sign characters along an isomorphism of
-lattices `e : Λ ≃ Λ'` does not change the twist index. -/
+/-- *Change of trivialization.* Transporting the sign characters along an isomorphism of
+lattices $`e : \Lambda \simeq \Lambda'` does not change the twist index. -/
 @[simp]
 theorem twistIndex_comp_addMonoidHomCongrLeft (e : Λ ≃+ Λ') (s : (Λ' →+ ZMod 2) → SignType) :
     twistIndex (s ∘ e.addMonoidHomCongrLeft) = twistIndex s := by
@@ -111,9 +118,10 @@ theorem twistIndex_comp_addMonoidHomCongrLeft (e : Λ ≃+ Λ') (s : (Λ' →+ Z
     simp only [Function.comp_apply, ne_eq, AddEquiv.toEquiv_eq_coe, EquivLike.coe_coe,
       EmbeddingLike.map_eq_zero_iff])
 
-/-- **The twist index of a torus.** On a lattice of rank two, if `ι` is a nonzero sign character
-and `χ` is neither `0` nor `ι`, the three nonzero sign characters are `ι`, `χ` and `χ + ι`, so
-the twist index counts the negative signs among `s ι`, `s χ` and `s (χ + ι)`. -/
+/-- *The twist index of a torus.* On a lattice of rank two, if {lean}`ι` is a nonzero sign character
+and {lean}`χ` is neither $`0` nor {lean}`ι`, the three nonzero sign characters are {lean}`ι`,
+{lean}`χ` and $`\chi + \iota`, so the twist index counts the negative signs among {lean}`s ι`,
+{lean}`s χ` and {lean}`s (χ + ι)`. -/
 theorem twistIndex_eq_of_finrank_eq_two [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
     (h : finrank ℤ Λ = 2) {ι χ : Λ →+ ZMod 2} (hι : ι ≠ 0) (hχ₀ : χ ≠ 0) (hχι : χ ≠ ι)
     (s : (Λ →+ ZMod 2) → SignType) :
@@ -126,9 +134,10 @@ theorem twistIndex_eq_of_finrank_eq_two [Module.Free ℤ Λ] [Module.Finite ℤ 
     univ_addMonoidHom_zmod_two_eq_of_finrank_eq_two h hι hχ₀ hχι]
   simp_all [-Finset.sum_boole, Finset.sum_insert, eq_comm (a := (0 : Λ →+ ZMod 2)), add_assoc]
 
-/-- **The product of all the signs.** If there are finitely many sign characters and the nonzero
-ones have nonzero signs, the product of the signs of all sign characters is `s 0 * (-1) ^ i`, for
-`i = TauCeti.twistIndex s` the number of negative signs among the nonzero sign characters. -/
+/-- *The product of all the signs.* If there are finitely many sign characters and the nonzero ones
+have nonzero signs, the product of the signs of all sign characters is $`s(0) \cdot (-1)^i`, for
+$`i` = {lean}`TauCeti.twistIndex s` the number of negative signs among the nonzero sign characters.
+-/
 theorem finprod_eq_mul_neg_one_pow_twistIndex [Finite (Λ →+ ZMod 2)]
     {s : (Λ →+ ZMod 2) → SignType} (hs : ∀ χ ≠ 0, s χ ≠ 0) :
     ∏ᶠ χ, s χ = s 0 * (-1) ^ twistIndex s := by
@@ -144,8 +153,8 @@ theorem finprod_eq_mul_neg_one_pow_twistIndex [Finite (Λ →+ ZMod 2)]
       Finset.filter_ne', Finset.erase_inter, Finset.filter_erase]
   rw [finprod_eq_prod_of_fintype, ← Finset.mul_prod_erase _ _ (Finset.mem_univ 0), hprod]
 
-/-- A lattice of rank two has twist index at most `3`, so the label `(σ, i)` of a torus has
-`i ∈ {0, 1, 2, 3}`. -/
+/-- A lattice of rank two has twist index at most $`3`, so the label $`(\sigma, i)` of a torus has
+$`i \in \{0, 1, 2, 3\}`. -/
 theorem twistIndex_le_three [Module.Free ℤ Λ] [Module.Finite ℤ Λ] (h : finrank ℤ Λ = 2)
     (s : (Λ →+ ZMod 2) → SignType) : twistIndex s ≤ 3 := by
   classical
@@ -157,9 +166,10 @@ theorem twistIndex_le_three [Module.Free ℤ Λ] [Module.Finite ℤ Λ] (h : fin
       rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ,
         ← Nat.card_eq_fintype_card, natCard_addMonoidHom_zmod_two_of_finrank_eq_two h]
 
-/-- The **twist label** `i ∈ Fin 4` of a torus: the twist index of the signs `s` on the sign
-characters of a lattice of rank two, which is at most `3` by `TauCeti.twistIndex_le_three`. This
-is the index of the local series `TauCeti.torusWeightSeries σ i` attached to the torus. -/
+/-- The *twist label* $`i` in {lean}`Fin 4` of a torus: the twist index of the signs {lean}`s` on
+the sign characters of a lattice of rank two, which is at most $`3` by
+{name}`TauCeti.twistIndex_le_three`. This is the index of the local series
+$`\operatorname{torusWeightSeries}(\sigma, i)` attached to the torus. -/
 noncomputable def twistLabel [Module.Free ℤ Λ] [Module.Finite ℤ Λ] (h : finrank ℤ Λ = 2)
     (s : (Λ →+ ZMod 2) → SignType) : Fin 4 :=
   ⟨twistIndex s, Nat.lt_succ_of_le (twistIndex_le_three h s)⟩
@@ -180,18 +190,21 @@ section Intersection
 
 variable [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
 
-/-- The **identification of classes modulo two with sign characters** of a lattice `Λ` of rank
-two, such as `H₁(C; ℤ)` of a torus `C`: the class of `x` in `Λ / 2Λ = H₁(C; ℤ / 2)` goes to the
-sign character `y ↦ det_b [x, y] mod 2`, for any basis `b` of `Λ`
-(`TauCeti.intersectionCharacterEquiv_mkQ_apply`). For the torus `ℝ² / Λ` the determinant in a
-positive basis is the intersection pairing of `H₁`, so this is the intersection pairing with `x`
-modulo two. It is a bijection because the determinant pairing of `b` is perfect. -/
+/-- The *identification of classes modulo two with sign characters* of a lattice {lean}`Λ` of rank
+two, such as $`H_1(C; \mathbb{Z})` of a torus $`C`: the class of $`x` in
+$`\Lambda / 2\Lambda = H_1(C; \mathbb{Z} / 2)` goes to the sign character
+$`y \mapsto \det_b [x, y] \bmod 2`, for any basis $`b` of {lean}`Λ`
+({forward}`TauCeti.intersectionCharacterEquiv_mkQ_apply`). For the torus $`\mathbb{R}^2 / \Lambda`
+the determinant in a positive basis is the intersection pairing of $`H_1`, so this is the
+intersection pairing with $`x` modulo two. It is a bijection because the determinant pairing of $`b`
+is perfect. -/
 noncomputable def intersectionCharacterEquiv (h : finrank ℤ Λ = 2) : ModN Λ 2 ≃+ (Λ →+ ZMod 2) :=
   ModN.pairingEquiv 2 (finBasisOfFinrankEq ℤ Λ h).det.toMultilinearMap.toBilinMap
     (LinearMap.IsPerfPair.bijective_left _)
 
-/-- The sign character of the class of `x` takes the value `det_b [x, y] mod 2` at `y`, for every
-basis `b` of `Λ`: the identification does not depend on the basis, nor on the orientation. -/
+/-- The sign character of the class of {lean}`x` takes the value $`\det_b [x, y] \bmod 2` at
+{lean}`y`, for every basis {lean}`b` of {lean}`Λ`: the identification does not depend on the basis,
+nor on the orientation. -/
 theorem intersectionCharacterEquiv_mkQ_apply (h : finrank ℤ Λ = 2) (b : Basis (Fin 2) ℤ Λ)
     (x y : Λ) : intersectionCharacterEquiv h (ModN.mkQ 2 x) y = (b.det ![x, y] : ZMod 2) := by
   let b₀ := finBasisOfFinrankEq ℤ Λ h
@@ -207,7 +220,8 @@ theorem intersectionCharacterEquiv_mkQ_apply_self (h : finrank ℤ Λ = 2) (x : 
   simp [intersectionCharacterEquiv,
     (AlternatingMap.isAlt_toBilinMap (finBasisOfFinrankEq ℤ Λ h).det).self_eq_zero x]
 
-/-- The identification is symmetric: the character of `x` at `y` is the character of `y` at `x`.
+/-- The identification is symmetric: the character of {lean}`x` at {lean}`y` is the character of
+{lean}`y` at {lean}`x`.
 -/
 theorem intersectionCharacterEquiv_mkQ_apply_comm (h : finrank ℤ Λ = 2) (x y : Λ) :
     intersectionCharacterEquiv h (ModN.mkQ 2 x) y =
@@ -216,17 +230,17 @@ theorem intersectionCharacterEquiv_mkQ_apply_comm (h : finrank ℤ Λ = 2) (x y 
     ← (AlternatingMap.isAlt_toBilinMap (finBasisOfFinrankEq ℤ Λ h).det).neg x y,
     ZMod.neg_eq_self_mod_two]
 
-/-- On `ℤ × ℤ` the class of `x` goes to the sign character `y ↦ x₁ y₂ - x₂ y₁ mod 2`. For the
-`H₁` of an orbit torus, with the circle factor first and the orbit second, the class of the circle
-goes to the character nontrivial on the orbit only, and the class of the orbit to the character
-nontrivial on the circle only. -/
+/-- On $`\mathbb{Z} \times \mathbb{Z}` the class of {lean}`x` goes to the sign character
+$`y \mapsto x_1 y_2 - x_2 y_1 \bmod 2`. For the $`H_1` of an orbit torus, with the circle factor
+first and the orbit second, the class of the circle goes to the character nontrivial on the orbit
+only, and the class of the orbit to the character nontrivial on the circle only. -/
 theorem intersectionCharacterEquiv_mkQ_apply_prod (h : finrank ℤ (ℤ × ℤ) = 2) (x y : ℤ × ℤ) :
     intersectionCharacterEquiv h (ModN.mkQ 2 x) y = ((x.1 * y.2 - x.2 * y.1 : ℤ) : ZMod 2) := by
   rw [intersectionCharacterEquiv_mkQ_apply h (Basis.finTwoProd ℤ), Basis.det_finTwoProd_apply]
 
-/-- **The twist index indexed by classes.** The twist index of signs `s` on the sign characters
-of a lattice of rank two counts the nonzero classes of `Λ / 2Λ = H₁(C; ℤ / 2)` whose intersection
-character has a negative sign. -/
+/-- *The twist index indexed by classes.* The twist index of signs {lean}`s` on the sign characters
+of a lattice of rank two counts the nonzero classes of
+$`\Lambda / 2\Lambda = H_1(C; \mathbb{Z} / 2)` whose intersection character has a negative sign. -/
 theorem twistIndex_eq_natCard_modN (h : finrank ℤ Λ = 2) (s : (Λ →+ ZMod 2) → SignType) :
     twistIndex s =
       Nat.card {x : ModN Λ 2 // x ≠ 0 ∧ s (intersectionCharacterEquiv h x) = -1} := by

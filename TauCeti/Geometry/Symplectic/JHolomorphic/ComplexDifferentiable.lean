@@ -10,25 +10,29 @@ public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Basic
 import TauCeti.Topology.Algebra.Module.ComplexSmulI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complex-differentiable maps are `J`-holomorphic
+# Complex-differentiable maps are $`J`-holomorphic
 
-A complex normed space `V` carries the almost complex structure `v ↦ i v`
-(`TauCeti.AlmostComplexStructure.ofComplexModule`). A map between complex normed spaces that is
-complex differentiable at a point has a complex-linear derivative there, so it is
-constant-structure `J`-holomorphic for these structures
-(`DifferentiableAt.isConstStructureJHolomorphicAt_ofComplexModule`), and likewise within a set
-(`DifferentiableWithinAt.isConstStructureJHolomorphicWithinAt_ofComplexModule`,
-`DifferentiableOn.isConstStructureJHolomorphicOn_ofComplexModule`). This supplies holomorphic
-reparametrizations of discs, such as affine maps of `ℂ`, as `J`-holomorphic maps.
+A complex normed space $`V` carries the almost complex structure $`v \mapsto i v`
+({name}`TauCeti.AlmostComplexStructure.ofComplexModule`). A map between complex normed spaces that
+is complex differentiable at a point has a complex-linear derivative there, so it is
+constant-structure $`J`-holomorphic for these structures
+({forward}`DifferentiableAt.isConstStructureJHolomorphicAt_ofComplexModule`), and likewise within a
+set ({forward}`DifferentiableWithinAt.isConstStructureJHolomorphicWithinAt_ofComplexModule`,
+{forward}`DifferentiableOn.isConstStructureJHolomorphicOn_ofComplexModule`). This supplies
+holomorphic reparametrizations of discs, such as affine maps of $`\mathbb{C}`, as $`J`-holomorphic
+maps.
 
-Conversely, a real-linear map commuting with multiplication by `i` is the real restriction of a
-complex-linear map (`ContinuousLinearMap.complexOfMapISmul`), so for these structures
-constant-structure `J`-holomorphicity is complex differentiability
-(`TauCeti.isConstStructureJHolomorphicAt_ofComplexModule_iff`,
-`TauCeti.isConstStructureJHolomorphicWithinAt_ofComplexModule_iff`,
-`TauCeti.isConstStructureJHolomorphicOn_ofComplexModule_iff`). This turns `J`-holomorphic
+Conversely, a real-linear map commuting with multiplication by $`i` is the real restriction of a
+complex-linear map ({name}`ContinuousLinearMap.complexOfMapISmul`), so for these structures
+constant-structure $`J`-holomorphicity is complex differentiability
+({forward}`TauCeti.isConstStructureJHolomorphicAt_ofComplexModule_iff`,
+{forward}`TauCeti.isConstStructureJHolomorphicWithinAt_ofComplexModule_iff`,
+{forward}`TauCeti.isConstStructureJHolomorphicOn_ofComplexModule_iff`). This turns $`J`-holomorphic
 functions on discs into holomorphic functions, to which complex analysis applies.
 -/
 
@@ -39,15 +43,16 @@ open TauCeti
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {f : V → W} {s : Set V} {x : V}
 
-/-- The real restriction of a complex-linear map is complex linear for the structures `v ↦ i v`. -/
+/-- The real restriction of a complex-linear map is complex linear for the structures
+$`v \mapsto i v`. -/
 theorem ContinuousLinearMap.isComplexLinearMap_ofComplexModule_restrictScalars (L : V →L[ℂ] W) :
     IsComplexLinearMap (AlmostComplexStructure.ofComplexModule V)
       (AlmostComplexStructure.ofComplexModule W) (L.restrictScalars ℝ).toLinearMap :=
   (isComplexLinearMap_iff_apply _ _ _).2 fun v ↦ by
     simp [AlmostComplexStructure.ofComplexModule_apply]
 
-/-- A map that is complex differentiable at `x` is constant-structure `J`-holomorphic there for the
-structures `v ↦ i v`. -/
+/-- A map that is complex differentiable at {lean}`x` is constant-structure $`J`-holomorphic there
+for the structures $`v \mapsto i v`. -/
 theorem DifferentiableAt.isConstStructureJHolomorphicAt_ofComplexModule
     (hf : DifferentiableAt ℂ f x) :
     IsConstStructureJHolomorphicAt (AlmostComplexStructure.ofComplexModule V)
@@ -55,8 +60,8 @@ theorem DifferentiableAt.isConstStructureJHolomorphicAt_ofComplexModule
   isConstStructureJHolomorphicAt_of_hasFDerivAt (hf.hasFDerivAt.restrictScalars ℝ)
     (fderiv ℂ f x).isComplexLinearMap_ofComplexModule_restrictScalars
 
-/-- A map that is complex differentiable within `s` at `x` is constant-structure `J`-holomorphic
-within `s` there for the structures `v ↦ i v`. -/
+/-- A map that is complex differentiable within {lean}`s` at {lean}`x` is constant-structure
+$`J`-holomorphic within {lean}`s` there for the structures $`v \mapsto i v`. -/
 theorem DifferentiableWithinAt.isConstStructureJHolomorphicWithinAt_ofComplexModule
     (hf : DifferentiableWithinAt ℂ f s x) :
     IsConstStructureJHolomorphicWithinAt (AlmostComplexStructure.ofComplexModule V)
@@ -65,8 +70,8 @@ theorem DifferentiableWithinAt.isConstStructureJHolomorphicWithinAt_ofComplexMod
     (hf.hasFDerivWithinAt.restrictScalars ℝ)
     (fderivWithin ℂ f s x).isComplexLinearMap_ofComplexModule_restrictScalars
 
-/-- A map that is complex differentiable on `s` is constant-structure `J`-holomorphic on `s` for the
-structures `v ↦ i v`. -/
+/-- A map that is complex differentiable on {lean}`s` is constant-structure $`J`-holomorphic on
+{lean}`s` for the structures $`v \mapsto i v`. -/
 theorem DifferentiableOn.isConstStructureJHolomorphicOn_ofComplexModule
     (hf : DifferentiableOn ℂ f s) :
     IsConstStructureJHolomorphicOn (AlmostComplexStructure.ofComplexModule V)
@@ -76,8 +81,8 @@ theorem DifferentiableOn.isConstStructureJHolomorphicOn_ofComplexModule
 
 namespace TauCeti
 
-/-- For the structures `v ↦ i v`, a map is constant-structure `J`-holomorphic at `x` exactly when it
-is complex differentiable at `x`. -/
+/-- For the structures $`v \mapsto i v`, a map is constant-structure $`J`-holomorphic at {lean}`x`
+exactly when it is complex differentiable at {lean}`x`. -/
 theorem isConstStructureJHolomorphicAt_ofComplexModule_iff :
     IsConstStructureJHolomorphicAt (AlmostComplexStructure.ofComplexModule V)
       (AlmostComplexStructure.ofComplexModule W) f x ↔ DifferentiableAt ℂ f x := by
@@ -89,8 +94,8 @@ theorem isConstStructureJHolomorphicAt_ofComplexModule_iff :
   exact (hasFDerivAt_of_restrictScalars ℝ hL
     (L.restrictScalars_complexOfMapISmul hI)).differentiableAt
 
-/-- For the structures `v ↦ i v`, a map is constant-structure `J`-holomorphic within `s` at `x`
-exactly when it is complex differentiable within `s` at `x`. -/
+/-- For the structures $`v \mapsto i v`, a map is constant-structure $`J`-holomorphic within
+{lean}`s` at {lean}`x` exactly when it is complex differentiable within {lean}`s` at {lean}`x`. -/
 theorem isConstStructureJHolomorphicWithinAt_ofComplexModule_iff :
     IsConstStructureJHolomorphicWithinAt (AlmostComplexStructure.ofComplexModule V)
       (AlmostComplexStructure.ofComplexModule W) f s x ↔ DifferentiableWithinAt ℂ f s x := by
@@ -102,8 +107,8 @@ theorem isConstStructureJHolomorphicWithinAt_ofComplexModule_iff :
       (isComplexLinearMap_iff_apply _ _ _).1 hlin
   exact (hL.of_restrictScalars ℝ (L.restrictScalars_complexOfMapISmul hI)).differentiableWithinAt
 
-/-- For the structures `v ↦ i v`, a map is constant-structure `J`-holomorphic on `s` exactly when it
-is complex differentiable on `s`. -/
+/-- For the structures $`v \mapsto i v`, a map is constant-structure $`J`-holomorphic on {lean}`s`
+exactly when it is complex differentiable on {lean}`s`. -/
 theorem isConstStructureJHolomorphicOn_ofComplexModule_iff :
     IsConstStructureJHolomorphicOn (AlmostComplexStructure.ofComplexModule V)
       (AlmostComplexStructure.ofComplexModule W) f s ↔ DifferentiableOn ℂ f s :=

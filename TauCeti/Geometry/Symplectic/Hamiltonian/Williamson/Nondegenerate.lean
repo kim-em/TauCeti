@@ -10,45 +10,54 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Hyperbolic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.NondegenerateRankZero
 import TauCeti.Algebra.Order.Ring.Square
 import TauCeti.Algebra.Polynomial.RingDivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic–hyperbolic Williamson normal forms are nondegenerate
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space with a Darboux basis
-`b = (q₁, p₁, …, qₙ, pₙ)` and dual coordinates `(x₁, y₁, …, xₙ, yₙ)`. Williamson's normal forms
-without focus-focus blocks put an elliptic block `Iₖ = (xₖ² + yₖ²) / 2`
-(`TauCeti.SymplecticForm.elliptic`) or a hyperbolic block `Hₖ = xₖ yₖ`
-(`TauCeti.SymplecticForm.hyperbolic`) on each plane `span(qₖ, pₖ)`. For a finite set `s` of
-planes, `TauCeti.SymplecticForm.ellipticHyperbolic b s` is the family with `Iₖ` for `k ∈ s` and
-`Hₖ` for `k ∉ s`. These forms pairwise Poisson-commute
-(`IsDarbouxBasis.quadraticPoissonBracket_ellipticHyperbolic`), and this file proves that they form
-a nondegenerate family
-(`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_ellipticHyperbolic`): their
-Hamiltonian endomorphisms span a Cartan subalgebra of `sp(V, ω)`. For `s = univ` these are the
-elliptic blocks (`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_elliptic`),
-for `s = ∅` the hyperbolic blocks
-(`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_hyperbolic`), in every
-dimension. With the focus-focus block
-(`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_focusFocus`) these make up
-the normal forms of Williamson's classification of nondegenerate rank-zero singularities of
-integrable systems.
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space with a Darboux basis
+$`b = (q_1, p_1, \ldots, q_n, p_n)` and dual coordinates $`(x_1, y_1, \ldots, x_n, y_n)`.
+Williamson's normal forms without focus-focus blocks put an elliptic block
+$`I_k = (x_k^2 + y_k^2) / 2` ({name}`TauCeti.SymplecticForm.elliptic`) or a hyperbolic block
+$`H_k = x_k y_k` ({name}`TauCeti.SymplecticForm.hyperbolic`) on each plane
+$`\operatorname{span}(q_k, p_k)`. For a finite set $`s` of planes,
+{name}`TauCeti.SymplecticForm.ellipticHyperbolic` applied to $`b` and $`s` is the family with $`I_k`
+for $`k \in s` and $`H_k` for $`k \notin s`. These forms pairwise Poisson-commute
+({forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.quadraticPoissonBracket_ellipticHyperbolic)}`IsDarbouxBasis.quadraticPoissonBracket_ellipticHyperbolic`),
+and this file proves that they form a nondegenerate family
+({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_ellipticHyperbolic`):
+their Hamiltonian endomorphisms span a Cartan subalgebra of $`sp(V, \omega)`. For
+$`s = \operatorname{univ}` these are the elliptic blocks
+({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_elliptic`), for
+$`s = \emptyset` the hyperbolic blocks
+({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_hyperbolic`), in
+every dimension. With the focus-focus block
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.FocusFocus")}`TauCeti.SymplecticForm.IsDarbouxBasis.isNondegenerateQuadraticFamily_focusFocus`)
+these make up the normal forms of Williamson's classification of nondegenerate rank-zero
+singularities of integrable systems.
 
-The certificate is a regular element. For any coefficients `c₁, …, cₙ`, the Hamiltonian
-endomorphism `A_P` of `P = ∑ₖ cₖ Bₖ`, `Bₖ` the `k`-th block, acts on the plane `span(qₖ, pₖ)`
-with square `μₖ = -cₖ²` for `k ∈ s` and `μₖ = cₖ²` for `k ∉ s`. It is semisimple, killed by the
-squarefree polynomial `(∏ₜ (X² - t)) X` over the nonzero values `t` of the `μₖ`
-(`IsDarbouxBasis.isSemisimple_hamiltonianEnd_sum_smul_ellipticHyperbolic`). If the `cₖ` are
-nonzero and the squares of the coefficients of blocks of the same type are distinct, then the `μₖ`
-are pairwise distinct (`TauCeti.injective_ite_neg_sq`), and every quadratic form
-Poisson-commuting with `P` is a combination of the blocks
-(`IsDarbouxBasis.mem_span_ellipticHyperbolic_of_quadraticPoissonBracket_eq_zero`; for the
-hyperbolic blocks alone, `IsDarbouxBasis.mem_span_hyperbolic_of_quadraticPoissonBracket_eq_zero`).
-Indeed, if `R` Poisson-commutes with `P` then `polar R (A_P u) v = -polar R u (A_P v)`
-(`TauCeti.SymplecticForm.polar_hamiltonianEnd_apply_of_quadraticPoissonBracket_eq_zero`). Applied
-twice this shows that the polar form of `R` pairs distinct planes trivially. On an elliptic plane it
-then is a multiple of `xₖ² + yₖ²`, and on a hyperbolic plane a multiple of `xₖ yₖ`. Moreover, a
-form whose Hamiltonian endomorphism acts on each plane as that of `cₖ Bₖ` is `P` itself
-(`IsDarbouxBasis.eq_sum_smul_ellipticHyperbolic_of_hamiltonianEnd_apply`).
+The certificate is a regular element. For any coefficients $`c_1, \ldots, c_n`, the Hamiltonian
+endomorphism $`A_P` of $`P = \sum_k c_k B_k`, $`B_k` the $`k`-th block, acts on the plane
+$`\operatorname{span}(q_k, p_k)` with square $`\mu_k = -c_k^2` for $`k \in s` and $`\mu_k = c_k^2`
+for $`k \notin s`. It is semisimple, killed by the squarefree polynomial
+$`\left(\prod_t (X^2 - t)\right) X` over the nonzero values $`t` of the $`\mu_k`
+({forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.isSemisimple_hamiltonianEnd_sum_smul_ellipticHyperbolic)}`IsDarbouxBasis.isSemisimple_hamiltonianEnd_sum_smul_ellipticHyperbolic`).
+If the $`c_k` are nonzero and the squares of the coefficients of blocks of the same type are
+distinct, then the $`\mu_k` are pairwise distinct ({name}`TauCeti.injective_ite_neg_sq`), and every
+quadratic form Poisson-commuting with $`P` is a combination of the blocks
+({forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.mem_span_ellipticHyperbolic_of_quadraticPoissonBracket_eq_zero)}`IsDarbouxBasis.mem_span_ellipticHyperbolic_of_quadraticPoissonBracket_eq_zero`;
+for the hyperbolic blocks alone,
+{forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.mem_span_hyperbolic_of_quadraticPoissonBracket_eq_zero)}`IsDarbouxBasis.mem_span_hyperbolic_of_quadraticPoissonBracket_eq_zero`).
+Indeed, if $`R` Poisson-commutes with $`P` then
+$`\operatorname{polar}(R, A_P(u), v) = -\operatorname{polar}(R, u, A_P(v))`
+({name}`TauCeti.SymplecticForm.polar_hamiltonianEnd_apply_of_quadraticPoissonBracket_eq_zero`).
+Applied twice this shows that the polar form of $`R` pairs distinct planes trivially. On an elliptic
+plane it then is a multiple of $`x_k^2 + y_k^2`, and on a hyperbolic plane a multiple of $`x_k y_k`.
+Moreover, a form whose Hamiltonian endomorphism acts on each plane as that of $`c_k B_k` is $`P`
+itself
+({forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.eq_sum_smul_ellipticHyperbolic_of_hamiltonianEnd_apply)}`IsDarbouxBasis.eq_sum_smul_ellipticHyperbolic_of_hamiltonianEnd_apply`).
 
 ## References
 
@@ -69,9 +78,10 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {n : ℕ} {b : Basis (Fin n × Fin 2) ℝ V}
 
 variable (b) in
-/-- The **elliptic–hyperbolic blocks** of a basis `(q₁, p₁, …, qₙ, pₙ)` of `V`, indexed as a
-Darboux basis, for a set `s` of planes: the elliptic block `Iₖ = (xₖ² + yₖ²) / 2` for `k ∈ s` and
-the hyperbolic block `Hₖ = xₖ yₖ` for `k ∉ s`. -/
+/-- The *elliptic–hyperbolic blocks* of a basis $`(q_1, p_1, \ldots, q_n, p_n)` of {lean}`V`,
+indexed as a Darboux basis, for a set {lean}`s` of planes: the elliptic block
+$`I_k = (x_k^2 + y_k^2) / 2` for $`k \in s` and the hyperbolic block $`H_k = x_k y_k` for
+$`k \notin s`. -/
 def ellipticHyperbolic (s : Finset (Fin n)) (k : Fin n) : QuadraticForm ℝ V :=
   if k ∈ s then elliptic b k else hyperbolic b k
 
@@ -97,9 +107,9 @@ theorem ellipticHyperbolic_univ : ellipticHyperbolic b Finset.univ = elliptic b 
 
 variable [FiniteDimensional ℝ V] {ω : SymplecticForm V} (s : Finset (Fin n))
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of the `k`-th elliptic–hyperbolic block sends
-`qₖ` to `-pₖ` if the block is elliptic and to `qₖ` if it is hyperbolic, and the other `qⱼ` to
-`0`. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of the {lean}`k`-th elliptic–hyperbolic block
+sends $`q_k` to $`-p_k` if the block is elliptic and to $`q_k` if it is hyperbolic, and the other
+$`q_j` to $`0`. -/
 theorem IsDarbouxBasis.hamiltonianEnd_ellipticHyperbolic_apply_fst (hb : ω.IsDarbouxBasis b)
     (k j : Fin n) :
     ω.hamiltonianEnd (ellipticHyperbolic b s k) (b (j, 0)) =
@@ -108,9 +118,9 @@ theorem IsDarbouxBasis.hamiltonianEnd_ellipticHyperbolic_apply_fst (hb : ω.IsDa
   · simp [hk, hb.hamiltonianEnd_elliptic_apply_fst]
   · simp [hk, hb.hamiltonianEnd_hyperbolic_apply_fst]
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of the `k`-th elliptic–hyperbolic block sends
-`pₖ` to `qₖ` if the block is elliptic and to `-pₖ` if it is hyperbolic, and the other `pⱼ` to
-`0`. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of the {lean}`k`-th elliptic–hyperbolic block
+sends $`p_k` to $`q_k` if the block is elliptic and to $`-p_k` if it is hyperbolic, and the other
+$`p_j` to $`0`. -/
 theorem IsDarbouxBasis.hamiltonianEnd_ellipticHyperbolic_apply_snd (hb : ω.IsDarbouxBasis b)
     (k j : Fin n) :
     ω.hamiltonianEnd (ellipticHyperbolic b s k) (b (j, 1)) =
@@ -136,8 +146,9 @@ section Regular
 
 variable {c : Fin n → ℝ}
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of `∑ₖ cₖ Bₖ`, `Bₖ` the elliptic–hyperbolic
-blocks, sends `qⱼ` to `-cⱼ pⱼ` on an elliptic plane and to `cⱼ qⱼ` on a hyperbolic plane. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of $`\sum_k c_k B_k`, $`B_k` the
+elliptic–hyperbolic blocks, sends $`q_j` to $`-c_j p_j` on an elliptic plane and to $`c_j q_j` on a
+hyperbolic plane. -/
 theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_ellipticHyperbolic_apply_fst
     (hb : ω.IsDarbouxBasis b) (c : Fin n → ℝ) (j : Fin n) :
     ω.hamiltonianEnd (∑ k, c k • ellipticHyperbolic b s k) (b (j, 0)) =
@@ -145,8 +156,9 @@ theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_ellipticHyperbolic_apply_fst
   split_ifs with hj <;>
     simp [map_sum, LinearMap.sum_apply, hb.hamiltonianEnd_ellipticHyperbolic_apply_fst, hj]
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of `∑ₖ cₖ Bₖ`, `Bₖ` the elliptic–hyperbolic
-blocks, sends `pⱼ` to `cⱼ qⱼ` on an elliptic plane and to `-cⱼ pⱼ` on a hyperbolic plane. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of $`\sum_k c_k B_k`, $`B_k` the
+elliptic–hyperbolic blocks, sends $`p_j` to $`c_j q_j` on an elliptic plane and to $`-c_j p_j` on a
+hyperbolic plane. -/
 theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_ellipticHyperbolic_apply_snd
     (hb : ω.IsDarbouxBasis b) (c : Fin n → ℝ) (j : Fin n) :
     ω.hamiltonianEnd (∑ k, c k • ellipticHyperbolic b s k) (b (j, 1)) =
@@ -155,8 +167,8 @@ theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_ellipticHyperbolic_apply_snd
     simp [map_sum, LinearMap.sum_apply, hb.hamiltonianEnd_ellipticHyperbolic_apply_snd, hj]
 
 /-- A quadratic form whose Hamiltonian endomorphism acts, in a Darboux basis, on each plane
-`span(qₖ, pₖ)` as that of `cₖ Bₖ`, `Bₖ` the `k`-th elliptic–hyperbolic block, is the combination
-`∑ₖ cₖ Bₖ`. -/
+$`\operatorname{span}(q_k, p_k)` as that of $`c_k B_k`, $`B_k` the $`k`-th elliptic–hyperbolic
+block, is the combination $`\sum_k c_k B_k`. -/
 theorem IsDarbouxBasis.eq_sum_smul_ellipticHyperbolic_of_hamiltonianEnd_apply
     (hb : ω.IsDarbouxBasis b) {R : QuadraticForm ℝ V}
     (hR : ∀ k, ω.hamiltonianEnd R (b (k, 0)) =
@@ -168,22 +180,22 @@ theorem IsDarbouxBasis.eq_sum_smul_ellipticHyperbolic_of_hamiltonianEnd_apply
   · rw [(hR k).1, hb.hamiltonianEnd_sum_smul_ellipticHyperbolic_apply_fst]
   · rw [(hR k).2, hb.hamiltonianEnd_sum_smul_ellipticHyperbolic_apply_snd]
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of `∑ₖ cₖ Hₖ`, `Hₖ` the hyperbolic blocks,
-sends `qⱼ` to `cⱼ qⱼ`. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of $`\sum_k c_k H_k`, $`H_k` the hyperbolic
+blocks, sends $`q_j` to $`c_j q_j`. -/
 theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_hyperbolic_apply_fst (hb : ω.IsDarbouxBasis b)
     (c : Fin n → ℝ) (j : Fin n) :
     ω.hamiltonianEnd (∑ k, c k • hyperbolic b k) (b (j, 0)) = c j • b (j, 0) := by
   simpa using hb.hamiltonianEnd_sum_smul_ellipticHyperbolic_apply_fst ∅ c j
 
-/-- In a Darboux basis, the Hamiltonian endomorphism of `∑ₖ cₖ Hₖ`, `Hₖ` the hyperbolic blocks,
-sends `pⱼ` to `-cⱼ pⱼ`. -/
+/-- In a Darboux basis, the Hamiltonian endomorphism of $`\sum_k c_k H_k`, $`H_k` the hyperbolic
+blocks, sends $`p_j` to $`-c_j p_j`. -/
 theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_hyperbolic_apply_snd (hb : ω.IsDarbouxBasis b)
     (c : Fin n → ℝ) (j : Fin n) :
     ω.hamiltonianEnd (∑ k, c k • hyperbolic b k) (b (j, 1)) = -c j • b (j, 1) := by
   simpa using hb.hamiltonianEnd_sum_smul_ellipticHyperbolic_apply_snd ∅ c j
 
-/-- The square of the Hamiltonian endomorphism of `∑ₖ cₖ Bₖ` is `-cₖ²` on an elliptic plane
-`span(qₖ, pₖ)` and `cₖ²` on a hyperbolic one. -/
+/-- The square of the Hamiltonian endomorphism of $`\sum_k c_k B_k` is $`-c_k^2` on an elliptic
+plane $`\operatorname{span}(q_k, p_k)` and $`c_k^2` on a hyperbolic one. -/
 private theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_ellipticHyperbolic_apply_apply
     (hb : ω.IsDarbouxBasis b) (c : Fin n → ℝ) (i : Fin n × Fin 2) :
     ω.hamiltonianEnd (∑ k, c k • ellipticHyperbolic b s k)
@@ -198,9 +210,10 @@ private theorem IsDarbouxBasis.hamiltonianEnd_sum_smul_ellipticHyperbolic_apply_
       neg_smul, smul_smul, hj, ↓reduceIte, neg_neg] <;>
     module
 
-/-- The Hamiltonian endomorphism of `∑ₖ cₖ Bₖ`, `Bₖ` the elliptic–hyperbolic blocks, is
-semisimple: it is killed by the squarefree polynomial `(∏ₜ (X² - t)) X`, the product running over
-the nonzero values `t` of `-cₖ²` on elliptic planes and of `cₖ²` on hyperbolic planes. -/
+/-- The Hamiltonian endomorphism of $`\sum_k c_k B_k`, $`B_k` the elliptic–hyperbolic blocks, is
+semisimple: it is killed by the squarefree polynomial $`\left(\prod_t (X^2 - t)\right) X`, the
+product running over the nonzero values $`t` of $`-c_k^2` on elliptic planes and of $`c_k^2` on
+hyperbolic planes. -/
 theorem IsDarbouxBasis.isSemisimple_hamiltonianEnd_sum_smul_ellipticHyperbolic
     (hb : ω.IsDarbouxBasis b) :
     (ω.hamiltonianEnd (∑ k, c k • ellipticHyperbolic b s k)).IsSemisimple := by
@@ -240,7 +253,7 @@ theorem IsDarbouxBasis.isSemisimple_hamiltonianEnd_sum_smul_ellipticHyperbolic
         one_apply_eq_self, sub_self]
     rw [hi, map_zero]
 
-/-- A quadratic form `R` Poisson-commuting with a regular combination `∑ₖ cₖ Bₖ` of the
+/-- A quadratic form {lean}`R` Poisson-commuting with a regular combination $`\sum_k c_k B_k` of the
 elliptic–hyperbolic blocks pairs distinct planes trivially, and on each plane its polar form is
 that of a multiple of the block. -/
 private theorem IsDarbouxBasis.polar_apply_of_quadraticPoissonBracket_eq_zero
@@ -303,10 +316,10 @@ private theorem IsDarbouxBasis.polar_apply_of_quadraticPoissonBracket_eq_zero
     rw [(mul_eq_zero.1 h).resolve_left (sub_ne_zero.2 this)]
     simp [hlk]
 
-/-- **The commutant of a regular elliptic–hyperbolic element.** If the coefficients `cₖ` are
-nonzero and coefficients of blocks of the same type have distinct squares, every quadratic form
-Poisson-commuting with `∑ₖ cₖ Bₖ`, `Bₖ` the elliptic–hyperbolic blocks, is a linear combination of
-the blocks. -/
+/-- *The commutant of a regular elliptic–hyperbolic element.* If the coefficients $`c_k` are nonzero
+and coefficients of blocks of the same type have distinct squares, every quadratic form
+Poisson-commuting with $`\sum_k c_k B_k`, $`B_k` the elliptic–hyperbolic blocks, is a linear
+combination of the blocks. -/
 theorem IsDarbouxBasis.mem_span_ellipticHyperbolic_of_quadraticPoissonBracket_eq_zero
     (hb : ω.IsDarbouxBasis b) (hc : Pairwise fun k l ↦ (k ∈ s ↔ l ∈ s) → c k ^ 2 ≠ c l ^ 2)
     (hc0 : ∀ k, c k ≠ 0) {R : QuadraticForm ℝ V}
@@ -340,9 +353,9 @@ theorem IsDarbouxBasis.mem_span_ellipticHyperbolic_of_quadraticPoissonBracket_eq
   exact Submodule.sum_mem _ fun k _ ↦
     Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_range_self k))
 
-/-- **The commutant of a regular hyperbolic element.** If the coefficients `cₖ` are nonzero with
-distinct squares, every quadratic form Poisson-commuting with `∑ₖ cₖ Hₖ`, `Hₖ` the hyperbolic
-blocks, is a linear combination of the `Hₖ`. -/
+/-- *The commutant of a regular hyperbolic element.* If the coefficients $`c_k` are nonzero with
+distinct squares, every quadratic form Poisson-commuting with $`\sum_k c_k H_k`, $`H_k` the
+hyperbolic blocks, is a linear combination of the $`H_k`. -/
 theorem IsDarbouxBasis.mem_span_hyperbolic_of_quadraticPoissonBracket_eq_zero
     (hb : ω.IsDarbouxBasis b) (hc : Pairwise fun k l ↦ c k ^ 2 ≠ c l ^ 2) (hc0 : ∀ k, c k ≠ 0)
     {R : QuadraticForm ℝ V} (hR : ω.quadraticPoissonBracket R (∑ k, c k • hyperbolic b k) = 0) :
@@ -352,10 +365,10 @@ theorem IsDarbouxBasis.mem_span_hyperbolic_of_quadraticPoissonBracket_eq_zero
 
 end Regular
 
-/-- **The elliptic–hyperbolic blocks are nondegenerate.** In a Darboux basis, for any set `s` of
-planes, the elliptic blocks `Iₖ = (xₖ² + yₖ²) / 2` for `k ∈ s` together with the hyperbolic blocks
-`Hₖ = xₖ yₖ` for `k ∉ s` form a nondegenerate family: their Hamiltonian endomorphisms span a
-Cartan subalgebra of `sp(V, ω)`. -/
+/-- *The elliptic–hyperbolic blocks are nondegenerate.* In a Darboux basis, for any set {lean}`s` of
+planes, the elliptic blocks $`I_k = (x_k^2 + y_k^2) / 2` for $`k \in s` together with the hyperbolic
+blocks $`H_k = x_k y_k` for $`k \notin s` form a nondegenerate family: their Hamiltonian
+endomorphisms span a Cartan subalgebra of $`sp(V, \omega)`. -/
 theorem IsDarbouxBasis.isNondegenerateQuadraticFamily_ellipticHyperbolic
     (hb : ω.IsDarbouxBasis b) : ω.IsNondegenerateQuadraticFamily (ellipticHyperbolic b s) := by
   have hc : Pairwise fun k l : Fin n ↦ ((k : ℝ) + 1) ^ 2 ≠ ((l : ℝ) + 1) ^ 2 := fun k l hkl h ↦
@@ -369,16 +382,16 @@ theorem IsDarbouxBasis.isNondegenerateQuadraticFamily_ellipticHyperbolic
     fun R hR ↦ hb.mem_span_ellipticHyperbolic_of_quadraticPoissonBracket_eq_zero s
       (fun _ _ hkl _ ↦ hc hkl) hc0 hR
 
-/-- **The hyperbolic blocks are nondegenerate.** In a Darboux basis, the hyperbolic blocks
-`Hₖ = xₖ yₖ` form a nondegenerate family: their Hamiltonian endomorphisms span a Cartan
-subalgebra of `sp(V, ω)`. -/
+/-- *The hyperbolic blocks are nondegenerate.* In a Darboux basis, the hyperbolic blocks
+$`H_k = x_k y_k` form a nondegenerate family: their Hamiltonian endomorphisms span a Cartan
+subalgebra of $`sp(V, \omega)`. -/
 theorem IsDarbouxBasis.isNondegenerateQuadraticFamily_hyperbolic (hb : ω.IsDarbouxBasis b) :
     ω.IsNondegenerateQuadraticFamily (hyperbolic b) := by
   simpa using hb.isNondegenerateQuadraticFamily_ellipticHyperbolic ∅
 
-/-- **The elliptic blocks are nondegenerate.** In a Darboux basis, the elliptic blocks
-`Iₖ = (xₖ² + yₖ²) / 2` form a nondegenerate family: their Hamiltonian endomorphisms span a
-Cartan subalgebra of `sp(V, ω)`. -/
+/-- *The elliptic blocks are nondegenerate.* In a Darboux basis, the elliptic blocks
+$`I_k = (x_k^2 + y_k^2) / 2` form a nondegenerate family: their Hamiltonian endomorphisms span a
+Cartan subalgebra of $`sp(V, \omega)`. -/
 theorem IsDarbouxBasis.isNondegenerateQuadraticFamily_elliptic (hb : ω.IsDarbouxBasis b) :
     ω.IsNondegenerateQuadraticFamily (elliptic b) := by
   simpa using hb.isNondegenerateQuadraticFamily_ellipticHyperbolic Finset.univ

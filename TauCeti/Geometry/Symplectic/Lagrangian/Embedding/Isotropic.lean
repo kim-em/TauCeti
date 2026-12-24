@@ -6,39 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic and coisotropic embeddings
 
-Let `σ` be a fiberwise nondegenerate smooth two-form on `M`. An **isotropic embedding**
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicEmbedding`) is a smooth embedding `f : N → M`
-whose tangent images `df_x(T_x N)` are isotropic subspaces of `(T_(f x) M, σ_(f x))`, and a
-**coisotropic embedding** (`TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicEmbedding`) is one
-whose tangent images are coisotropic. They parametrize the isotropic and coisotropic embedded
-submanifolds of `M`, beside the Lagrangian embeddings of
-`TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Basic`: an embedding is Lagrangian exactly when
-it is both isotropic and coisotropic. Unlike an isotropic or coisotropic map, such an embedding is a
-homeomorphism onto its image, so its image has no self-intersections.
+Let $`\sigma` be a fiberwise nondegenerate smooth two-form on $`M`. An *isotropic embedding*
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicEmbedding`) is a smooth embedding
+$`f : N \to M` whose tangent images $`df_x(T_x N)` are isotropic subspaces of
+$`(T_{f x} M, \sigma_{f x})`, and a *coisotropic embedding*
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicEmbedding`) is one whose tangent
+images are coisotropic. They parametrize the isotropic and coisotropic embedded submanifolds of
+$`M`, beside the Lagrangian embeddings of
+{module}`TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Basic`: an embedding is Lagrangian exactly
+when it is both isotropic and coisotropic. Unlike an isotropic or coisotropic map, such an embedding
+is a homeomorphism onto its image, so its image has no self-intersections.
 
 The tangent-image conditions are the existing map predicates
-`TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicMap` and `IsCoisotropicMap`, so the API here
-specializes theirs to embeddings:
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicMap` and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicMap)}`IsCoisotropicMap`, so the
+API here specializes theirs to embeddings:
 
-* in finite dimension, a nonempty isotropic embedding has `2 dim N ≤ dim M` and a nonempty
-  coisotropic embedding has `dim M ≤ 2 dim N`; an isotropic embedding with `2 dim N = dim M` is
-  Lagrangian;
+* in finite dimension, a nonempty isotropic embedding has $`2 \dim N \le \dim M` and a nonempty
+  coisotropic embedding has $`\dim M \le 2 \dim N`; an isotropic embedding with $`2 \dim N = \dim M`
+  is Lagrangian;
 * both notions are independent of the parametrization, transported by symplectomorphisms and
   preserved by products;
 * restricting the source to an open subset preserves them, and a map into an open submanifold is
   an isotropic or coisotropic embedding for the restricted form exactly when its composition with
   the inclusion is one;
-* nonzero constant rescaling of `σ` preserves and reflects them.
+* nonzero constant rescaling of $`\sigma` preserves and reflects them.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 3 and 7.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.4.
 -/
 
@@ -128,7 +133,7 @@ section Dimension
 variable [FiniteDimensional ℝ E]
 
 /-- An isotropic embedding of a nonempty manifold has at most half the ambient dimension:
-`2 dim N ≤ dim M`. -/
+$`2 \dim N \le \dim M`. -/
 theorem IsIsotropicEmbedding.two_mul_finrank_le [Nonempty N] (h : hσ.IsIsotropicEmbedding J f) :
     2 * finrank ℝ F ≤ finrank ℝ E :=
   h.isIsotropicMap.two_mul_finrank_le
@@ -136,9 +141,9 @@ theorem IsIsotropicEmbedding.two_mul_finrank_le [Nonempty N] (h : hσ.IsIsotropi
 
 omit [FiniteDimensional ℝ E] in
 /-- A coisotropic embedding of a nonempty manifold has at least half the ambient dimension:
-`dim M ≤ 2 dim N`. When the ambient model space is infinite-dimensional, `finrank ℝ E` is `0`
-and the inequality holds by the junk value; otherwise the injective differential makes the model
-space of the source finite-dimensional. -/
+$`\dim M \le 2 \dim N`. When the ambient model space is infinite-dimensional, {lean}`finrank ℝ E` is
+$`0` and the inequality holds by the junk value; otherwise the injective differential makes the
+model space of the source finite-dimensional. -/
 theorem IsCoisotropicEmbedding.finrank_le_two_mul_finrank [Nonempty N]
     (h : hσ.IsCoisotropicEmbedding J f) : finrank ℝ E ≤ 2 * finrank ℝ F := by
   by_cases hE : FiniteDimensional ℝ E

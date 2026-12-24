@@ -14,72 +14,82 @@ import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.DbarKernel
 import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.FiniteCover
 import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Index
 import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant signs of the normal operator of a torus on its covers of odd degree
 
-Let `C = ℂ ⧸ Λ` be a torus, for a full lattice `Λ`, and `D = ∂bar + ν + μ conj` the normal
-Cauchy–Riemann operator of an embedded pseudoholomorphic torus in a `Λ`-periodic unitary frame of
-its normal line. In Taubes's count of pseudoholomorphic curves a square-zero torus may occur with
-multiplicity, and its contribution is read off the twisted determinant signs
-(`TauCeti.torusTwistSign`) of the normal operators of its finite unbranched covers. A subgroup
-`Λ' ⊆ Λ` of finite index defines the cover `C' = ℂ ⧸ Λ'`, whose normal operator is `D` pulled back.
-When the index is odd, restriction of sign characters `Λ → ℤ/2` to `Λ'` is a bijection, and the
-signs that the splitting of the flat bundles along the cover prescribes are `s'(χ|Λ') = s(χ)`
-(`TauCeti.coverTwistSign_domRestrict_of_odd_index`). This file proves that the determinant signs
-satisfy this law.
+Let $`C = \mathbb{C} / \Lambda` be a torus, for a full lattice $`\Lambda`, and
+$`D = \bar\partial + \nu + \mu \operatorname{conj}` the normal Cauchy–Riemann operator of an
+embedded pseudoholomorphic torus in a $`\Lambda`-periodic unitary frame of its normal line. In
+Taubes's count of pseudoholomorphic curves a square-zero torus may occur with multiplicity, and its
+contribution is read off the twisted determinant signs ({name}`TauCeti.torusTwistSign`) of the
+normal operators of its finite unbranched covers. A subgroup $`\Lambda' \subseteq \Lambda` of finite
+index defines the cover $`C' = \mathbb{C} / \Lambda'`, whose normal operator is $`D` pulled back.
+When the index is odd, restriction of sign characters $`\Lambda \to \mathbb{Z}/2` to $`\Lambda'` is
+a bijection, and the signs that the splitting of the flat bundles along the cover prescribes are
+$`s'(\chi|\Lambda') = s(\chi)`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign_domRestrict_of_odd_index`).
+This file proves that the determinant signs satisfy this law.
 
-* **Covers of odd degree.** For `Λ'` of odd index in `Λ`, coefficients `ν'`, `μ'` pulled back from
-  `ν`, `μ` and `1 < p < ∞`, if the realization of `∂bar + ν' + μ' conj` on `C'` is bijective, its
-  determinant sign is that of `D` on `C`
-  (`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_odd_relIndex`).
-* **Twisted signs.** For a sign character `χ` of `Λ` whose restriction to `Λ'` is a nondegenerate
-  twist of `C'`, `s'(χ|Λ') = s(χ)` (`TauCeti.torusTwistSign_comp_inclusion_of_odd_relIndex`): in
-  the phase frame of a lift of `χ`, the twisted operator of `C'` is pulled back from the twisted
-  operator of `C`. The kernel-level counterpart is
-  `TauCeti.finrank_ker_torusCauchyRiemannSobolevL_modEq_of_injective`.
+* *Covers of odd degree.* For $`\Lambda'` of odd index in $`\Lambda`, coefficients $`\nu'`, $`\mu'`
+  pulled back from $`\nu`, $`\mu` and $`1 < p < \infty`, if the realization of
+  $`\bar\partial + \nu' + \mu' \operatorname{conj}` on $`C'` is bijective, its determinant sign is
+  that of $`D` on $`C`
+  ({forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_odd_relIndex`).
+* *Twisted signs.* For a sign character $`\chi` of $`\Lambda` whose restriction to $`\Lambda'` is a
+  nondegenerate twist of $`C'`, $`s'(\chi|\Lambda') = s(\chi)`
+  ({forward}`TauCeti.torusTwistSign_comp_inclusion_of_odd_relIndex`): in the phase frame of a lift
+  of $`\chi`, the twisted operator of $`C'` is pulled back from the twisted operator of $`C`. The
+  kernel-level counterpart is
+  {name}`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_modEq_of_injective`.
 
-**Cyclic covers.** Suppose first that the fibres of `C' → C` are the orbits of the translation by
-the class `a` of a lattice vector, with `n • a = 0` for an odd `n`. The deck translation `σ` acts on
-the Sobolev sections and `(0,1)`-forms of `C'` with `σ ^ n = 1`
-(`TauCeti.SobolevSection.compDiffeomorphL_constVAdd_nsmul`, `TauCeti.torusZeroOneTranslateL_nsmul`),
-commuting with multiplication by `i`, with `∂bar` and with the operator `B` of `C'`. Its cyclic
-reflection `τ = 2 e(σ) - 1` (`TauCeti.cyclicReflectionPoly`) is an involution whose `1`-eigenspace
-consists of the vectors fixed by `σ`
-(`TauCeti.eigenspace_aeval_cyclicReflectionPoly_one_eq_eigenspace`), the pullbacks from `C`; on its
-`-1`-eigenspace `f(σ)` (`TauCeti.cyclicComplexStructurePoly`) is a complex structure commuting with
-both operators. Read from the complex-linear reference `∂bar`
-(`TauCeti.torusCanonicalDetLineOrientation_eq_canonicalDetLineOrientation_zero`), the determinant
-sign of `B` is then that of its restriction to the pullbacks
-(`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_restrictEigenspace_one`),
-provided `∂bar` and `B` are bijective on the `-1`-eigenspaces. For `B` this follows from its
-bijectivity. For `∂bar` it holds because its kernel and cokernel have real dimension two on both
-tori and its restriction to the pullbacks is conjugate to `∂bar` on `C`
-(`ContinuousLinearMap.bijective_restrictEigenspace_neg_one_of_comp_eq`). Through the pullbacks the
-restriction of `B` is the operator of `C`
-(`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_one_eq`).
+*Cyclic covers.* Suppose first that the fibres of $`C' \to C` are the orbits of the translation by
+the class $`a` of a lattice vector, with $`n \cdot a = 0` for an odd $`n`. The deck translation
+$`\sigma` acts on the Sobolev sections and $`(0,1)`-forms of $`C'` with $`\sigma^n = 1`
+({name}`TauCeti.SobolevSection.compDiffeomorphL_constVAdd_nsmul`,
+{name}`TauCeti.torusZeroOneTranslateL_nsmul`), commuting with multiplication by $`i`, with
+$`\bar\partial` and with the operator $`B` of $`C'`. Its cyclic reflection $`\tau = 2 e(\sigma) - 1`
+({name}`TauCeti.cyclicReflectionPoly`) is an involution whose $`1`-eigenspace consists of the
+vectors fixed by $`\sigma`
+({name}`TauCeti.eigenspace_aeval_cyclicReflectionPoly_one_eq_eigenspace`), the pullbacks from $`C`;
+on its $`-1`-eigenspace $`f(\sigma)` ({name}`TauCeti.cyclicComplexStructurePoly`) is a complex
+structure commuting with both operators. Read from the complex-linear reference $`\bar\partial`
+({name}`TauCeti.torusCanonicalDetLineOrientation_eq_canonicalDetLineOrientation_zero`), the
+determinant sign of $`B` is then that of its restriction to the pullbacks
+({name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_restrictEigenspace_one`),
+provided $`\bar\partial` and $`B` are bijective on the $`-1`-eigenspaces. For $`B` this follows from
+its bijectivity. For $`\bar\partial` it holds because its kernel and cokernel have real dimension
+two on both tori and its restriction to the pullbacks is conjugate to $`\bar\partial` on $`C`
+({name}`ContinuousLinearMap.bijective_restrictEigenspace_neg_one_of_comp_eq`). Through the pullbacks
+the restriction of $`B` is the operator of $`C`
+({name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_one_eq`).
 
-**General covers of odd degree.** With a basis `ω₁, ω₂` of `Λ`, the cover factors as
-`ℂ ⧸ Λ' → ℂ ⧸ (Λ' + ℤ ω₁) → ℂ ⧸ Λ`, two cyclic covers whose deck translations are the classes of
-`ω₁` and `ω₂`, of order dividing the odd index. Nondegeneracy descends from `C'` to the intermediate
-torus (`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_of_le`).
+*General covers of odd degree.* With a basis $`\omega_1, \omega_2` of $`\Lambda`, the cover factors
+as
+$`\mathbb{C} / \Lambda' \to \mathbb{C} / (\Lambda' + \mathbb{Z} \omega_1) \to \mathbb{C} / \Lambda`,
+two cyclic covers whose deck translations are the classes of $`\omega_1` and $`\omega_2`, of order
+dividing the odd index. Nondegeneracy descends from $`C'` to the intermediate torus
+({name}`TauCeti.ker_torusCauchyRiemannSobolevL_eq_bot_of_le`).
 
 The nondegeneracy of the operator of the cover is a hypothesis: at a degenerate twist the
-determinant sign of the cover is `0`.
+determinant sign of the cover is $`0`.
 
 ## Main results
 
-* `TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_odd_relIndex`: the determinant sign of
-  the pulled-back operator on a cover of odd degree is that of the operator on the torus.
-* `TauCeti.torusTwistSign_comp_inclusion_of_odd_relIndex`: the twisted determinant signs of a cover
-  of odd degree at restricted characters, `s'(χ|Λ') = s(χ)`.
+* {forward}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_of_odd_relIndex`: the determinant
+  sign of the pulled-back operator on a cover of odd degree is that of the operator on the torus.
+* {forward}`TauCeti.torusTwistSign_comp_inclusion_of_odd_relIndex`: the twisted determinant signs of
+  a cover of odd degree at restricted characters, $`s'(\chi|\Lambda') = s(\chi)`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (orientations of determinant lines through
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (orientations of determinant lines through
   the complex-linear part).
 -/
 
@@ -101,7 +111,7 @@ variable {Λ Λ' : AddSubgroup ℂ} [DiscreteTopology Λ] [DiscreteTopology Λ']
 
 /-! ### Cyclic covers -/
 
-/-- Continuity of scalar multiplication on the Sobolev `(0,1)`-forms of a torus, found once here.
+/-- Continuity of scalar multiplication on the Sobolev $`(0,1)`-forms of a torus, found once here.
 Searching for it from scratch takes most of the default synthesis budget, so without this shortcut
 the algebra structure of their continuous endomorphisms, used to evaluate polynomials at a deck
 translation, would not be found in a statement. -/
@@ -110,8 +120,9 @@ local instance (Λ : AddSubgroup ℂ) [DiscreteTopology Λ]
     ContinuousConstSMul ℝ (zeroOneSobolevSections A volume p k) :=
   inferInstance
 
-/-- On a cover of a torus by a torus, translation by a deck transformation `a` of order dividing
-`n` is an endomorphism of order dividing `n` of the Sobolev sections and of the `(0,1)`-forms. -/
+/-- On a cover of a torus by a torus, translation by a deck transformation {lean}`a` of order
+dividing {lean}`n` is an endomorphism of order dividing {lean}`n` of the Sobolev sections and of the
+$`(0,1)`-forms. -/
 private theorem pow_compDiffeomorphL_constVAdd_eq_one {a : ℂ ⧸ Λ'} {n : ℕ} (hna : n • a = 0) :
     SobolevSection.compDiffeomorphL A' A' (Diffeomorph.constVAdd 𝓘(ℝ, ℂ) ∞ a) volume p 1 ^ n = 1 ∧
       torusZeroOneTranslateL A' p 0 a ^ n = 1 := by
@@ -121,9 +132,10 @@ private theorem pow_compDiffeomorphL_constVAdd_eq_one {a : ℂ ⧸ Λ'} {n : ℕ
   exact ⟨rfl, rfl⟩
 
 omit [Fact (1 ≤ p)] in
-/-- The kernel and the cokernel of `∂bar` on a torus `ℂ ⧸ Λ`, for a full lattice given as an
-additive subgroup, have real dimension two (`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_zero`,
-`TauCeti.finrank_cokernel_torusCauchyRiemannSobolevL_zero`). -/
+/-- The kernel and the cokernel of $`\bar\partial` on a torus $`\mathbb{C} / \Lambda`, for a full
+lattice given as an additive subgroup, have real dimension two
+({name}`TauCeti.finrank_ker_torusCauchyRiemannSobolevL_zero`,
+{name}`TauCeti.finrank_cokernel_torusCauchyRiemannSobolevL_zero`). -/
 private theorem finrank_ker_dbar_eq_two_and_finrank_coker_dbar_eq_two [Fact (1 ≤ p)]
     (Λ : AddSubgroup ℂ) [DiscreteTopology Λ] [IsZLattice ℝ Λ.toIntSubmodule]
     (A : FiniteBundleAtlas ℂ (ℂ ⧸ Λ) ℂ (Trivial (ℂ ⧸ Λ) ℂ)) (hp : 1 < p) (hp_top : p ≠ ⊤) :
@@ -141,12 +153,14 @@ private theorem finrank_ker_dbar_eq_two_and_finrank_coker_dbar_eq_two [Fact (1 �
   exact ⟨finrank_ker_torusCauchyRiemannSobolevL_zero A hp,
     finrank_cokernel_torusCauchyRiemannSobolevL_zero A hp hp_top⟩
 
-/-- **`∂bar` off the pullbacks.** Let `τE`, `τF` be involutions of the Sobolev sections and
-`(0,1)`-forms on `ℂ ⧸ Λ'`, commuting with `∂bar`, whose `1`-eigenspaces are the pullbacks from
-`ℂ ⧸ Λ`, for full lattices `Λ' ≤ Λ`. Then the realization of `∂bar` on `ℂ ⧸ Λ'` is bijective on
-the `-1`-eigenspaces: its kernel and cokernel have real dimension two on `ℂ ⧸ Λ'` and on `ℂ ⧸ Λ`,
-and its restriction to the `1`-eigenspaces is conjugate, through the pullbacks, to `∂bar` on
-`ℂ ⧸ Λ` (`ContinuousLinearMap.bijective_restrictEigenspace_neg_one_of_comp_eq`). -/
+/-- *$`\bar\partial` off the pullbacks.* Let {lean}`τE`, {lean}`τF` be involutions of the Sobolev
+sections and $`(0,1)`-forms on $`\mathbb{C} / \Lambda'`, commuting with $`\bar\partial`, whose
+$`1`-eigenspaces are the pullbacks from $`\mathbb{C} / \Lambda`, for full lattices
+$`\Lambda' \le \Lambda`. Then the realization of $`\bar\partial` on $`\mathbb{C} / \Lambda'` is
+bijective on the $`-1`-eigenspaces: its kernel and cokernel have real dimension two on
+$`\mathbb{C} / \Lambda'` and on $`\mathbb{C} / \Lambda`, and its restriction to the $`1`-eigenspaces
+is conjugate, through the pullbacks, to $`\bar\partial` on $`\mathbb{C} / \Lambda`
+({name}`ContinuousLinearMap.bijective_restrictEigenspace_neg_one_of_comp_eq`). -/
 private theorem bijective_restrictEigenspace_neg_one_dbar [IsZLattice ℝ Λ.toIntSubmodule]
     [IsZLattice ℝ Λ'.toIntSubmodule] (hΛ : Λ' ≤ Λ)
     {τE : SobolevSection A' volume p 1 →L[ℝ] SobolevSection A' volume p 1}
@@ -185,13 +199,16 @@ private theorem bijective_restrictEigenspace_neg_one_dbar [IsZLattice ℝ Λ.toI
     (torusZeroOneCoverL_injective hΛ A A' p 0) hE hF hDP (hk.trans hk₀.symm) (hc.trans hc₀.symm)
 
 include hν hμ in
-/-- **The invariant part on a cover.** Let `τE`, `τF` be involutions of the Sobolev sections and
-`(0,1)`-forms on `ℂ ⧸ Λ'`, commuting with multiplication by `i`, with `∂bar` and with the
-realization of `∂bar + ν' + μ' conj`, whose `1`-eigenspaces are the pullbacks from `ℂ ⧸ Λ`, and let
-`ν'`, `μ'` be pulled back from `ν`, `μ`. Then the determinant sign of the restriction to the
-`1`-eigenspaces, read from `∂bar`, is the determinant sign of `∂bar + ν + μ conj` on `ℂ ⧸ Λ`: the
-pullbacks identify the two operators
-(`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_one_eq`). -/
+/-- *The invariant part on a cover.* Let {lean}`τE`, {lean}`τF` be involutions of the Sobolev
+sections and $`(0,1)`-forms on $`\mathbb{C} / \Lambda'`, commuting with multiplication by $`i`, with
+$`\bar\partial` and with the realization of $`\bar\partial + \nu' + \mu' \operatorname{conj}`, whose
+$`1`-eigenspaces are the pullbacks from $`\mathbb{C} / \Lambda`, and let {lean}`ν'`, {lean}`μ'` be
+pulled back from {lean}`ν`, {lean}`μ`. Then the determinant sign of the restriction to the
+$`1`-eigenspaces, read from $`\bar\partial`, is the determinant sign of
+$`\bar\partial + \nu + \mu \operatorname{conj}` on $`\mathbb{C} / \Lambda`: the pullbacks identify
+the two operators
+({name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_restrictEigenspace_one_eq`).
+-/
 private theorem detLineSign_restrictEigenspace_one_eq_detLineSign (hΛ : Λ' ≤ Λ)
     {τE : SobolevSection A' volume p 1 →L[ℝ] SobolevSection A' volume p 1}
     {τF : zeroOneSobolevSections A' volume p 0 →L[ℝ] zeroOneSobolevSections A' volume p 0}
@@ -250,13 +267,16 @@ private theorem detLineSign_restrictEigenspace_one_eq_detLineSign (hΛ : Λ' ≤
     (torusCauchyRiemannSobolevL_comp_compLocalDiffeomorphL_quotientMapOfLE hΛ hν hμ hν' hμ' hqν hqμ
       hp_top)
 
-/-- **The sign on a cover through its invariant part.** Let `σE`, `σF` be endomorphisms of odd
-order dividing `n` of the Sobolev sections and `(0,1)`-forms on `ℂ ⧸ Λ'` commuting with `∂bar`
-and with the realization `B` of `∂bar + ν' + μ' conj`, and let their cyclic reflections `τE`,
-`τF` (`TauCeti.cyclicReflectionPoly`) be involutions commuting with multiplication by `i`, with
-`∂bar` and with `B`. If `∂bar` and `B` are bijective on the `-1`-eigenspaces, the determinant
-sign of `B` is that of its restriction to the `1`-eigenspaces, read from `∂bar`
-(`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_restrictEigenspace_one`). -/
+/-- *The sign on a cover through its invariant part.* Let {lean}`σE`, {lean}`σF` be endomorphisms of
+odd order dividing {lean}`n` of the Sobolev sections and $`(0,1)`-forms on $`\mathbb{C} / \Lambda'`
+commuting with $`\bar\partial` and with the realization $`B` of
+$`\bar\partial + \nu' + \mu' \operatorname{conj}`, and let their cyclic reflections {lean}`τE`,
+{lean}`τF` ({name}`TauCeti.cyclicReflectionPoly`) be involutions commuting with multiplication by
+$`i`, with $`\bar\partial` and with $`B`. If $`\bar\partial` and $`B` are bijective on the
+$`-1`-eigenspaces, the determinant sign of $`B` is that of its restriction to the $`1`-eigenspaces,
+read from $`\bar\partial`
+({name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_restrictEigenspace_one`).
+-/
 private theorem detLineSign_torusCanonicalDetLineOrientation_eq_restrictEigenspace_one
     {σE τE : SobolevSection A' volume p 1 →L[ℝ] SobolevSection A' volume p 1}
     {σF τF : zeroOneSobolevSections A' volume p 0 →L[ℝ] zeroOneSobolevSections A' volume p 0}
@@ -307,14 +327,17 @@ private theorem detLineSign_torusCanonicalDetLineOrientation_eq_restrictEigenspa
     (comp_aeval_eq_aeval_comp hAσ _) (comp_aeval_eq_aeval_comp hBσ _) hAc hBc
 
 include hν hμ in
-/-- **The determinant sign on an odd cyclic cover.** Let `ℂ ⧸ Λ' → ℂ ⧸ Λ` be a cover of tori whose
-fibres are the orbits of the translation by `a`, of odd order dividing `n`, and let the
-coefficients `ν'`, `μ'` on `ℂ ⧸ Λ'` be pulled back from `ν`, `μ` on `ℂ ⧸ Λ`. If the realization of
-`∂bar + ν' + μ' conj` on the cover is bijective, its determinant sign is that of
-`∂bar + ν + μ conj` on `ℂ ⧸ Λ`. Read from `∂bar`, the sign on the cover is that of its restriction
-to the vectors fixed by the deck translation
-(`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_restrictEigenspace_one`),
-which the pullbacks identify with the operator on `ℂ ⧸ Λ`. -/
+/-- *The determinant sign on an odd cyclic cover.* Let
+$`\mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` be a cover of tori whose fibres are the orbits of
+the translation by {lean}`a`, of odd order dividing {lean}`n`, and let the coefficients {lean}`ν'`,
+{lean}`μ'` on $`\mathbb{C} / \Lambda'` be pulled back from {lean}`ν`, {lean}`μ` on
+$`\mathbb{C} / \Lambda`. If the realization of $`\bar\partial + \nu' + \mu' \operatorname{conj}` on
+the cover is bijective, its determinant sign is that of
+$`\bar\partial + \nu + \mu \operatorname{conj}` on $`\mathbb{C} / \Lambda`. Read from
+$`\bar\partial`, the sign on the cover is that of its restriction to the vectors fixed by the deck
+translation
+({name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_restrictEigenspace_one`),
+which the pullbacks identify with the operator on $`\mathbb{C} / \Lambda`. -/
 private theorem detLineSign_torusCanonicalDetLineOrientation_eq_of_cyclic
     [IsZLattice ℝ Λ.toIntSubmodule] [IsZLattice ℝ Λ'.toIntSubmodule] (hΛ : Λ' ≤ Λ)
     {a : ℂ ⧸ Λ'} (hqa : AddSubgroup.quotientMapOfLE hΛ a = 0)
@@ -367,10 +390,11 @@ private theorem detLineSign_torusCanonicalDetLineOrientation_eq_of_cyclic
       hBτ hE hF hqν hqμ hp hp_top)
 
 include hν hμ in
-/-- **The determinant sign on an odd cyclic cover, from the lattices.** If `Λ` is generated by
-`Λ' ⊆ Λ` and a vector `v`, with `N • v ∈ Λ'` for an odd `N`, the cover `ℂ ⧸ Λ' → ℂ ⧸ Λ` is cyclic,
-with deck translation the class of `v`, and a bijective pulled-back operator on `ℂ ⧸ Λ'` has the
-determinant sign of the operator on `ℂ ⧸ Λ`. -/
+/-- *The determinant sign on an odd cyclic cover, from the lattices.* If {lean}`Λ` is generated by
+$`\Lambda' \subseteq \Lambda` and a vector {lean}`v`, with $`N \cdot v \in \Lambda'` for an odd
+{lean}`N`, the cover $`\mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` is cyclic, with deck
+translation the class of {lean}`v`, and a bijective pulled-back operator on $`\mathbb{C} / \Lambda'`
+has the determinant sign of the operator on $`\mathbb{C} / \Lambda`. -/
 private theorem detLineSign_torusCanonicalDetLineOrientation_eq_of_odd_nsmul_mem
     [IsZLattice ℝ Λ.toIntSubmodule] [IsZLattice ℝ Λ'.toIntSubmodule] (hΛ : Λ' ≤ Λ) {v : ℂ}
     (hv : v ∈ Λ) (hgen : ∀ g ∈ Λ, ∃ j : ℤ, g - j • v ∈ Λ') {N : ℕ} (hN : Odd N) (hNv : N • v ∈ Λ')
@@ -386,11 +410,13 @@ private theorem detLineSign_torusCanonicalDetLineOrientation_eq_of_odd_nsmul_mem
     hp_top hb
 
 include hν hμ in
-/-- **The determinant sign on a cover of odd degree.** Let `Λ' ⊆ Λ` be a subgroup of odd index in a
-full lattice, so that `ℂ ⧸ Λ'` is a cover of the torus `ℂ ⧸ Λ` of odd degree, and let the
-coefficients `ν'`, `μ'` on `ℂ ⧸ Λ'` be pulled back from `ν`, `μ` on `ℂ ⧸ Λ`. For `1 < p < ∞`, if the
-realization of `∂bar + ν' + μ' conj` on the cover is bijective, its determinant sign is that of
-`∂bar + ν + μ conj` on `ℂ ⧸ Λ`. -/
+/-- *The determinant sign on a cover of odd degree.* Let $`\Lambda' \subseteq \Lambda` be a subgroup
+of odd index in a full lattice, so that $`\mathbb{C} / \Lambda'` is a cover of the torus
+$`\mathbb{C} / \Lambda` of odd degree, and let the coefficients {lean}`ν'`, {lean}`μ'` on
+$`\mathbb{C} / \Lambda'` be pulled back from {lean}`ν`, {lean}`μ` on $`\mathbb{C} / \Lambda`. For
+$`1 < p < \infty`, if the realization of $`\bar\partial + \nu' + \mu' \operatorname{conj}` on the
+cover is bijective, its determinant sign is that of $`\bar\partial + \nu + \mu \operatorname{conj}`
+on $`\mathbb{C} / \Lambda`. -/
 theorem detLineSign_torusCanonicalDetLineOrientation_of_odd_relIndex
     [IsZLattice ℝ Λ.toIntSubmodule] (hΛ : Λ' ≤ Λ) (hodd : Odd (Λ'.relIndex Λ))
     (hν'_eq : ∀ z : ℂ, ν' z = ν z) (hμ'_eq : ∀ z : ℂ, μ' z = μ z) (hp : 1 < p) (hp_top : p ≠ ⊤)
@@ -445,18 +471,23 @@ theorem detLineSign_torusCanonicalDetLineOrientation_of_odd_relIndex
     hgen₂ hodd (hΛ'₁ (hNmem _ hω₂)) hν₁_eq hμ₁_eq hp hp_top hb₁
 
 include hν hμ in
-/-- **The twisted determinant signs of a cover of odd degree.** Let `Λ' ⊆ Λ` be a subgroup of odd
-index in a full lattice, so that `ℂ ⧸ Λ'` is a cover of the torus `ℂ ⧸ Λ` of odd degree, and let the
-coefficients `ν'`, `μ'` on `ℂ ⧸ Λ'` be pulled back from `ν`, `μ` on `ℂ ⧸ Λ`. For `1 < p < ∞` and a
-sign character `χ` of `Λ` whose restriction to `Λ'` is a nondegenerate twist of the cover, the
-twisted determinant sign of the cover at the restriction of `χ` is the twisted determinant sign of
-the torus at `χ` (`TauCeti.torusTwistSign`):
+/-- *The twisted determinant signs of a cover of odd degree.* Let $`\Lambda' \subseteq \Lambda` be a
+subgroup of odd index in a full lattice, so that $`\mathbb{C} / \Lambda'` is a cover of the torus
+$`\mathbb{C} / \Lambda` of odd degree, and let the coefficients {lean}`ν'`, {lean}`μ'` on
+$`\mathbb{C} / \Lambda'` be pulled back from {lean}`ν`, {lean}`μ` on $`\mathbb{C} / \Lambda`. For
+$`1 < p < \infty` and a sign character {lean}`χ` of {lean}`Λ` whose restriction to {lean}`Λ'` is a
+nondegenerate twist of the cover, the twisted determinant sign of the cover at the restriction of
+{lean}`χ` is the twisted determinant sign of the torus at {lean}`χ`
+({name}`TauCeti.torusTwistSign`):
 
-`s'(χ|Λ') = s(χ)`.
+$`s'(\chi|\Lambda') = s(\chi)`.
 
-On a cover of odd degree every sign character of `Λ'` is the restriction of exactly one sign
-character of `Λ`, and this is the sign that `TauCeti.coverTwistSign` prescribes to it
-(`TauCeti.coverTwistSign_domRestrict_of_odd_index`). -/
+On a cover of odd degree every sign character of {lean}`Λ'` is the restriction of exactly one sign
+character of {lean}`Λ`, and this is the sign that
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign`
+prescribes to it
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.SignCharacter.Cover")}`TauCeti.coverTwistSign_domRestrict_of_odd_index`).
+-/
 theorem torusTwistSign_comp_inclusion_of_odd_relIndex [IsZLattice ℝ Λ.toIntSubmodule]
     [IsZLattice ℝ Λ'.toIntSubmodule] (hΛ : Λ' ≤ Λ) (hodd : Odd (Λ'.relIndex Λ))
     (hν'_eq : ∀ z : ℂ, ν' z = ν z) (hμ'_eq : ∀ z : ℂ, μ' z = μ z) (hp : 1 < p) (hp_top : p ≠ ⊤)

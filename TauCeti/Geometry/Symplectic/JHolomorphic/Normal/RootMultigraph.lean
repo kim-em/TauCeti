@@ -11,63 +11,70 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Model
 public import TauCeti.MeasureTheory.Measure.Hausdorff
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import TauCeti.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Newton coefficient root multigraph is a `J_N`-holomorphic curve of locally finite area
+# The Newton coefficient root multigraph is a $`J_N`-holomorphic curve of locally finite area
 
-Let `b₁, …, b_m` be `C¹` functions on an open set `U` of the base `ℂ`, with `b_j(y) = e_j(R(y))`
-for the multiset `R(y)` of the `m` roots of
+Let $`b_1, \ldots, b_m` be $`C^1` functions on an open set $`U` of the base $`\mathbb{C}`, with
+$`b_j(y) = e_j(R(y))` for the multiset $`R(y)` of the $`m` roots of
 
-`P_y(W) = Wᵐ - b₁(y) W^(m-1) + ⋯ + (-1)ᵐ b_m(y)`,
+$`P_y(W) = W^m - b_1(y) W^{m-1} + \cdots + (-1)^m b_m(y)`,
 
-and suppose that they solve the equation of the elementary symmetric functions of `m` solutions of
-the real Cauchy–Riemann operator `D_C = \bar∂ + ν W + μ \bar W`,
+and suppose that they solve the equation of the elementary symmetric functions of $`m` solutions of
+the real Cauchy–Riemann operator $`D_C = \bar\partial + \nu W + \mu \bar W`,
 
-`\bar∂ b_j + j ν b_j + (∑_{w ∈ R} \bar w e_{j-1}(R ∖ w)) μ = 0`,  `1 ≤ j ≤ m`.
+$`\bar\partial b_j + j \nu b_j + \left(\sum_{w \in R} \bar w \, e_{j-1}(R \setminus w)\right) \mu = 0`,
+$`1 \le j \le m`.
 
-In Taubes's analysis of Seiberg–Witten solutions concentrating along a pseudoholomorphic curve
-`C`, the `b_j` are the limits of the Newton coefficients of the normal moments of the curvature
-current, and the root multigraph `{(y, w) : w ∈ R(y)}` in the normal bundle is the candidate for
-the limiting curve. This file shows that it is a curve for the almost complex structure
-`J_N = TauCeti.normalModelStructure` of the linear normal model, whose holomorphic sections are
-the solutions of `D_C`, normalizes it by `J_N`-holomorphic discs across the collisions of its
+In Taubes's analysis of Seiberg–Witten solutions concentrating along a pseudoholomorphic curve $`C`,
+the $`b_j` are the limits of the Newton coefficients of the normal moments of the curvature current,
+and the root multigraph $`\{(y, w) : w \in R(y)\}` in the normal bundle is the candidate for the
+limiting curve. This file shows that it is a curve for the almost complex structure $`J_N` =
+{name}`TauCeti.normalModelStructure` of the linear normal model, whose holomorphic sections are the
+solutions of $`D_C`, normalizes it by $`J_N`-holomorphic discs across the collisions of its
 branches, with multiplicities, and shows that it has locally finite area.
 
-* **Branches as discs.** For the substitution `y = x + tᵏ`, a branch `t ↦ (x + tᵏ, v(t))` is
-  `J_N`-holomorphic at `t` exactly when `v` is differentiable at `t` and solves the pulled-back
-  equation `\bar∂v + \overline{k t^(k-1)} (v ν(x + tᵏ) + \bar v μ(x + tᵏ)) = 0` there
-  (`TauCeti.isJHolomorphicAt_add_pow_normalModelStructure_iff`). This is the equation that the
-  branches of the root multigraph at a collision solve.
-* **Normalization at a collision.** If the roots have the same number of distinct values at every
-  point of a punctured disc about `x` and the forms `ν`, `μ` are Hölder continuous, then near `x`
-  the root multigraph is the union of the images of finitely many `J_N`-holomorphic discs
-  `t ↦ (x + t^(kₐ), vₐ(t))`, `C¹` and injective, meeting one another only over `x`, with sheet
-  numbers `kₐ` and multiplicities `Nₐ`, `∑ Nₐ kₐ = m`: `R(x + s)` lists the values of the disc `a`
-  over `s` each `Nₐ` times. When the roots are simple at `x`, every `kₐ` and `Nₐ` is one
-  (`TauCeti.exists_eq_sum_map_nthRoots_isJHolomorphicOn`).
-* **The whole multigraph.** On a connected open set `U` the roots have the largest number of
-  distinct values over `U` off a discrete set, so the root multigraph has such a normalization by
-  `J_N`-holomorphic discs at every point of `U`, repeated roots included, as along a multiply
-  covered component (`TauCeti.exists_eq_sum_map_nthRoots_isJHolomorphicOn_of_isPreconnected`).
-* **Locally finite area.** Over a small disc about each point of `U` the root multigraph lies in
-  finitely many images of closed discs under these `C¹` normalizing discs, which are Lipschitz
-  there. So it has finite two-dimensional Hausdorff measure over every compact subset of `U`
-  (`TauCeti.hausdorffMeasure_setOf_mem_lt_top_of_isPreconnected`) and in a neighbourhood of every
-  point lying over `U`, collisions included
-  (`TauCeti.exists_mem_nhds_hausdorffMeasure_inter_lt_top_of_isPreconnected`). This is the
+* *Branches as discs.* For the substitution $`y = x + t^k`, a branch $`t \mapsto (x + t^k, v(t))` is
+  $`J_N`-holomorphic at $`t` exactly when $`v` is differentiable at $`t` and solves the pulled-back
+  equation
+  $`\bar\partial v + \overline{k t^{k-1}} \left(v \, \nu(x + t^k) + \bar v \, \mu(x + t^k)\right) = 0`
+  there ({forward}`TauCeti.isJHolomorphicAt_add_pow_normalModelStructure_iff`). This is the equation
+  that the branches of the root multigraph at a collision solve.
+* *Normalization at a collision.* If the roots have the same number of distinct values at every
+  point of a punctured disc about $`x` and the forms $`\nu`, $`\mu` are Hölder continuous, then near
+  $`x` the root multigraph is the union of the images of finitely many $`J_N`-holomorphic discs
+  $`t \mapsto (x + t^{k_a}, v_a(t))`, $`C^1` and injective, meeting one another only over $`x`, with
+  sheet numbers $`k_a` and multiplicities $`N_a`, $`\sum N_a k_a = m`: $`R(x + s)` lists the values
+  of the disc $`a` over $`s` each $`N_a` times. When the roots are simple at $`x`, every $`k_a` and
+  $`N_a` is one ({forward}`TauCeti.exists_eq_sum_map_nthRoots_isJHolomorphicOn`).
+* *The whole multigraph.* On a connected open set $`U` the roots have the largest number of distinct
+  values over $`U` off a discrete set, so the root multigraph has such a normalization by
+  $`J_N`-holomorphic discs at every point of $`U`, repeated roots included, as along a multiply
+  covered component
+  ({forward}`TauCeti.exists_eq_sum_map_nthRoots_isJHolomorphicOn_of_isPreconnected`).
+* *Locally finite area.* Over a small disc about each point of $`U` the root multigraph lies in
+  finitely many images of closed discs under these $`C^1` normalizing discs, which are Lipschitz
+  there. So it has finite two-dimensional Hausdorff measure over every compact subset of $`U`
+  ({forward}`TauCeti.hausdorffMeasure_setOf_mem_lt_top_of_isPreconnected`) and in a neighbourhood of
+  every point lying over $`U`, collisions included
+  ({forward}`TauCeti.exists_mem_nhds_hausdorffMeasure_inter_lt_top_of_isPreconnected`). This is the
   locally-finite-area hypothesis under which such a set is reconstructed as a pseudoholomorphic
   curve.
 
 The analytic content is the regularity of the root branches across a collision
-(`TauCeti.exists_eq_sum_map_nthRoots_contDiffOn`) and the isolation of collisions
-(`TauCeti.setOf_card_toFinset_eq_mem_codiscreteWithin`); the link with `J_N` is the
-characterization of `J_N`-holomorphic curves `t ↦ (f t, v t)` with holomorphic base component
-(`TauCeti.isJHolomorphicAt_prodMk_normalModelStructure_iff`). Here the `(0,1)`-forms `ν`, `μ` of
-`D_C` enter `J_N` through their values `ν(y) 1`, `μ(y) 1` on the unit vector of the base.
+({name}`TauCeti.exists_eq_sum_map_nthRoots_contDiffOn`) and the isolation of collisions
+({name}`TauCeti.setOf_card_toFinset_eq_mem_codiscreteWithin`); the link with $`J_N` is the
+characterization of $`J_N`-holomorphic curves $`t \mapsto (f t, v t)` with holomorphic base
+component ({name}`TauCeti.isJHolomorphicAt_prodMk_normalModelStructure_iff`). Here the
+$`(0,1)`-forms $`\nu`, $`\mu` of $`D_C` enter $`J_N` through their values $`\nu(y) 1`, $`\mu(y) 1`
+on the unit vector of the base.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -80,14 +87,14 @@ namespace TauCeti
 
 variable {m d : ℕ} {b : ℕ → ℂ → ℂ} {R : ℂ → Multiset ℂ} {ν μ : ℂ → ℂ →L⋆[ℂ] ℂ} {x : ℂ}
 
-/-- **Branches of the root multigraph are `J_N`-holomorphic discs.** For the substitution
-`y = x + tᵏ` of the base, the curve `t ↦ (x + tᵏ, v(t))` in the normal model is
-`J_N`-holomorphic at `t` exactly when `v` is differentiable at `t` and solves the pulled-back
-normal equation
+/-- *Branches of the root multigraph are $`J_N`-holomorphic discs.* For the substitution
+$`y = x + t^k` of the base, the curve $`t \mapsto (x + t^k, v(t))` in the normal model is
+$`J_N`-holomorphic at {lean}`t` exactly when {lean}`v` is differentiable at {lean}`t` and solves the
+pulled-back normal equation
 
-`\bar∂v + \overline{k t^(k-1)} (v ν(x + tᵏ) + \bar v μ(x + tᵏ)) = 0`
+$`\bar\partial v + \overline{k t^{k-1}} \left(v \, \nu(x + t^k) + \bar v \, \mu(x + t^k)\right) = 0`
 
-there, where `J_N` is built from the values of the `(0,1)`-forms `ν`, `μ` on `1`. -/
+there, where $`J_N` is built from the values of the $`(0,1)`-forms {lean}`ν`, {lean}`μ` on $`1`. -/
 theorem isJHolomorphicAt_add_pow_normalModelStructure_iff {v : ℂ → ℂ} {k : ℕ} {t : ℂ} :
     IsJHolomorphicAt (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ)
         (normalModelStructure (ν · 1) (μ · 1)) (fun t ↦ (x + t ^ k, v t)) t ↔
@@ -106,24 +113,25 @@ theorem isJHolomorphicAt_add_pow_normalModelStructure_iff {v : ℂ → ℂ} {k :
     simp only [add_apply, smul_apply, smul_eq_mul, zero_apply] at h₁
     linear_combination h₁
 
-/-- **Normalization of the root multigraph at a collision by `J_N`-holomorphic discs.** Let
-`b₁, …, b_m` be `C¹` on the disc `ball x r`, `r > 0`, with `b_j(y) = e_j(R(y))` for multisets
-`R(y)` of `m` points having the same number `d` of distinct points for every `y ≠ x`, and let them
-solve the equation of the elementary symmetric functions of `m` solutions of
-`D_C = \bar∂ + ν W + μ \bar W`, with forms `ν`, `μ` that are `α`-Hölder on the compact subsets of
-the disc for some `α > 0`. Then near `x` the root multigraph `{(y, w) : w ∈ R(y)}` is the union of
-the images of finitely many discs `uₐ(t) = (x + t^(kₐ), vₐ(t))`, `t ∈ ball 0 δ`, with sheet numbers
-`kₐ ≥ 1` summing to `d` and multiplicities `Nₐ ≥ 1`, `∑ Nₐ kₐ = m`:
+/-- *Normalization of the root multigraph at a collision by $`J_N`-holomorphic discs.* Let
+$`b_1, \ldots, b_m` be $`C^1` on the disc {lean}`ball x r`, $`r > 0`, with $`b_j(y) = e_j(R(y))` for
+multisets $`R(y)` of {lean}`m` points having the same number {lean}`d` of distinct points for every
+$`y \ne x`, and let them solve the equation of the elementary symmetric functions of {lean}`m`
+solutions of $`D_C = \bar\partial + \nu W + \mu \bar W`, with forms {lean}`ν`, {lean}`μ` that are
+{lean}`α`-Hölder on the compact subsets of the disc for some $`\alpha > 0`. Then near {lean}`x` the
+root multigraph $`\{(y, w) : w \in R(y)\}` is the union of the images of finitely many discs
+$`u_a(t) = (x + t^{k_a}, v_a(t))`, {forward_lean}`t ∈ ball 0 δ`, with sheet numbers $`k_a \ge 1`
+summing to {lean}`d` and multiplicities $`N_a \ge 1`, $`\sum N_a k_a = m`:
 
-* for `s` in a disc `ball 0 ε`, `R(x + s)` is, with multiplicity, `Nₐ` times the multiset of the
-  values `vₐ(t)` at the `kₐ`-th roots `t` of `s`, summed over the branches `a`, and these roots lie
-  in `ball 0 δ`;
-* each `uₐ` is injective on `ball 0 δ`, distinct discs meet only over `x`, and `uₐ` lies over
-  `ball x r`;
-* each `vₐ` is `C¹` and each `uₐ` is `J_N`-holomorphic on `ball 0 δ`, for the structure `J_N` of
-  `D_C`;
-* if the roots are simple at `x`, every `kₐ` and every `Nₐ` is one, so that each disc
-  `t ↦ (x + t, vₐ(t))` is a graph over `ball x δ`. -/
+* for $`s` in a disc {forward_lean}`ball 0 ε`, $`R(x + s)` is, with multiplicity, $`N_a` times the
+  multiset of the values $`v_a(t)` at the $`k_a`-th roots $`t` of $`s`, summed over the branches
+  $`a`, and these roots lie in {forward_lean}`ball 0 δ`;
+* each $`u_a` is injective on {forward_lean}`ball 0 δ`, distinct discs meet only over {lean}`x`, and
+  $`u_a` lies over {lean}`ball x r`;
+* each $`v_a` is $`C^1` and each $`u_a` is $`J_N`-holomorphic on {forward_lean}`ball 0 δ`, for the
+  structure $`J_N` of $`D_C`;
+* if the roots are simple at {lean}`x`, every $`k_a` and every $`N_a` is one, so that each disc
+  $`t \mapsto (x + t, v_a(t))` is a graph over $`\operatorname{ball}(x, \delta)`. -/
 theorem exists_eq_sum_map_nthRoots_isJHolomorphicOn {r : ℝ} (hr : 0 < r)
     (hb : ∀ j ∈ Finset.Icc 1 m, ContDiffOn ℝ 1 (b j) (ball x r))
     (hR : ∀ y ∈ ball x r, Multiset.card (R y) = m ∧ ∀ j ∈ Finset.Icc 1 m, b j y = (R y).esymm j)
@@ -173,16 +181,17 @@ theorem exists_eq_sum_map_nthRoots_isJHolomorphicOn {r : ℝ} (hr : 0 < r)
     have hN1 := (Nat.le_mul_of_pos_right (N a) (hk a)).trans h1
     exact ⟨le_antisymm hk1 (hk a), le_antisymm hN1 (hN a)⟩
 
-/-- **The root multigraph is a `J_N`-holomorphic curve.** Let `b₁, …, b_m` be `C¹` on a connected
-open set `U ⊆ ℂ`, with `b_j(y) = e_j(R(y))` for multisets `R(y)` of `m` points, solving the
-equation of the elementary symmetric functions of `m` solutions of `D_C = \bar∂ + ν W + μ \bar W`
-with forms `ν`, `μ` that are `α`-Hölder on the compact subsets of `U`, `α > 0`. Then at every point
-`x ∈ U` the root multigraph `{(y, w) : y ∈ U, w ∈ R(y)}` is normalized by finitely many injective
-`C¹` discs `t ↦ (x + t^(kₐ), vₐ(t))` lying over `U`, `J_N`-holomorphic for the structure `J_N` of
-`D_C`, meeting one another only over `x`, with sheet numbers `kₐ ≥ 1` and multiplicities `Nₐ ≥ 1`,
-`∑ Nₐ kₐ = m`, all equal to one where the roots are simple, as in
-`TauCeti.exists_eq_sum_map_nthRoots_isJHolomorphicOn`. Repeated roots are allowed: along a
-multiply covered component the roots coincide on an open set and the multiplicities `Nₐ` record
+/-- *The root multigraph is a $`J_N`-holomorphic curve.* Let $`b_1, \ldots, b_m` be $`C^1` on a
+connected open set $`U \subseteq \mathbb{C}`, with $`b_j(y) = e_j(R(y))` for multisets $`R(y)` of
+{lean}`m` points, solving the equation of the elementary symmetric functions of {lean}`m` solutions
+of $`D_C = \bar\partial + \nu W + \mu \bar W` with forms {lean}`ν`, {lean}`μ` that are
+{lean}`α`-Hölder on the compact subsets of {lean}`U`, $`\alpha > 0`. Then at every point $`x \in U`
+the root multigraph $`\{(y, w) : y \in U, w \in R(y)\}` is normalized by finitely many injective
+$`C^1` discs $`t \mapsto (x + t^{k_a}, v_a(t))` lying over {lean}`U`, $`J_N`-holomorphic for the
+structure $`J_N` of $`D_C`, meeting one another only over {lean}`x`, with sheet numbers $`k_a \ge 1`
+and multiplicities $`N_a \ge 1`, $`\sum N_a k_a = m`, all equal to one where the roots are simple,
+as in {name}`TauCeti.exists_eq_sum_map_nthRoots_isJHolomorphicOn`. Repeated roots are allowed: along
+a multiply covered component the roots coincide on an open set and the multiplicities $`N_a` record
 it. -/
 theorem exists_eq_sum_map_nthRoots_isJHolomorphicOn_of_isPreconnected {U : Set ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U) (hb : ∀ j ∈ Finset.Icc 1 m, ContDiffOn ℝ 1 (b j) U)
@@ -233,9 +242,9 @@ theorem exists_eq_sum_map_nthRoots_isJHolomorphicOn_of_isPreconnected {U : Set �
   exact ⟨ι, inferInstance, k, N, v, ε, hε, δ, hδ, hk, hN, hsum, hroots, hnth, hinj, hdisj,
     fun a ↦ (hmaps a).mono_right hrU, hvc, hJ, hone⟩
 
-/-- Over a small disc about each point of `U`, the root multigraph lies in finitely many images of
-closed discs under the `C¹` normalizing discs, so it has finite two-dimensional Hausdorff
-measure there. -/
+/-- Over a small disc about each point of {lean}`U`, the root multigraph lies in finitely many
+images of closed discs under the $`C^1` normalizing discs, so it has finite two-dimensional
+Hausdorff measure there. -/
 private theorem exists_hausdorffMeasure_setOf_mem_ball_lt_top {U : Set ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U) (hb : ∀ j ∈ Finset.Icc 1 m, ContDiffOn ℝ 1 (b j) U)
     (hR : ∀ y ∈ U, Multiset.card (R y) = m ∧ ∀ j ∈ Finset.Icc 1 m, b j y = (R y).esymm j)
@@ -279,10 +288,10 @@ private theorem exists_hausdorffMeasure_setOf_mem_ball_lt_top {U : Set ℂ}
     (isCompact_closedBall _ _)
   simpa [Complex.finrank_real_complex] using hK.hausdorffMeasure_image_lt_top isBounded_closedBall
 
-/-- **The root multigraph has finite area over compact sets.** Under the hypotheses of
-`TauCeti.exists_eq_sum_map_nthRoots_isJHolomorphicOn_of_isPreconnected`, the part
-`{(y, w) : y ∈ K, w ∈ R(y)}` of the root multigraph over a compact subset `K` of `U` has finite
-two-dimensional Hausdorff measure, collisions of the branches included. -/
+/-- *The root multigraph has finite area over compact sets.* Under the hypotheses of
+{name}`TauCeti.exists_eq_sum_map_nthRoots_isJHolomorphicOn_of_isPreconnected`, the part
+$`\{(y, w) : y \in K, w \in R(y)\}` of the root multigraph over a compact subset {lean}`K` of
+{lean}`U` has finite two-dimensional Hausdorff measure, collisions of the branches included. -/
 theorem hausdorffMeasure_setOf_mem_lt_top_of_isPreconnected {U K : Set ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U) (hb : ∀ j ∈ Finset.Icc 1 m, ContDiffOn ℝ 1 (b j) U)
     (hR : ∀ y ∈ U, Multiset.card (R y) = m ∧ ∀ j ∈ Finset.Icc 1 m, b j y = (R y).esymm j)
@@ -305,10 +314,10 @@ theorem hausdorffMeasure_setOf_mem_lt_top_of_isPreconnected {U K : Set ℂ}
   exact (measure_mono hsub).trans_lt ((measure_biUnion_finset_le _ _).trans_lt
     (ENNReal.sum_lt_top.2 fun x hx ↦ hfin x (htK x hx)))
 
-/-- **The root multigraph has locally finite area.** Under the hypotheses of
-`TauCeti.exists_eq_sum_map_nthRoots_isJHolomorphicOn_of_isPreconnected`, every point `p` of
-`ℂ × ℂ` lying over `U` has a neighbourhood `V` in which the root multigraph
-`{(y, w) : y ∈ U, w ∈ R(y)}` has finite two-dimensional Hausdorff measure. -/
+/-- *The root multigraph has locally finite area.* Under the hypotheses of
+{name}`TauCeti.exists_eq_sum_map_nthRoots_isJHolomorphicOn_of_isPreconnected`, every point {lean}`p`
+of $`\mathbb{C} \times \mathbb{C}` lying over {lean}`U` has a neighbourhood $`V` in which the root
+multigraph $`\{(y, w) : y \in U, w \in R(y)\}` has finite two-dimensional Hausdorff measure. -/
 theorem exists_mem_nhds_hausdorffMeasure_inter_lt_top_of_isPreconnected {U : Set ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U) (hb : ∀ j ∈ Finset.Icc 1 m, ContDiffOn ℝ 1 (b j) U)
     (hR : ∀ y ∈ U, Multiset.card (R y) = m ∧ ∀ j ∈ Finset.Icc 1 m, b j y = (R y).esymm j)

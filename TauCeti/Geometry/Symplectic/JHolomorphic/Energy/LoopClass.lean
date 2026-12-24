@@ -12,60 +12,68 @@ import TauCeti.Geometry.Manifold.DeRham.NormedSpace
 import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.ForcedDisc
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import Mathlib.MeasureTheory.Integral.CircleIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary loop of a holomorphic disc on an isotropic submanifold
 
-Let `σ` be a linear symplectic form on a finite-dimensional real vector space `V`, with its radial
-primitive `λ` (`TauCeti.SymplecticForm.radialPrimitive`), and let `i : N → V` be a smooth isotropic
-map, such as a Lagrangian embedding, so that `i^* λ` is a closed one-form on `N`. Let `u` be a
-nonconstant holomorphic disc, for an almost complex structure tamed by `σ`, whose boundary loop lies
-on `i(N)` and lifts along `i` to a `C¹` loop `γ` in `N`. The period of `i^* λ` along `γ` is the
-symplectic area of `u`, which is positive
-(`TauCeti.SymplecticForm.pathClassIntegral_mpullback_radialPrimitive_pos`). So the de Rham class of
-`i^* λ` in `H¹_dR(N)` is nonzero, since exact forms have no periods
-(`TauCeti.SymplecticForm.mk_mpullback_radialPrimitive_ne_zero`), and the class of `γ` in real
-homology `H₁(N; ℝ)` is nonzero, since periods vanish on loops vanishing there
-(`TauCeti.SymplecticForm.exists_eqOn_const_of_loopClass_eq_zero`).
+Let $`\sigma` be a linear symplectic form on a finite-dimensional real vector space $`V`, with its
+radial primitive $`\lambda` ({name}`TauCeti.SymplecticForm.radialPrimitive`), and let $`i : N \to V`
+be a smooth isotropic map, such as a Lagrangian embedding, so that $`i^* \lambda` is a closed
+one-form on $`N`. Let $`u` be a nonconstant holomorphic disc, for an almost complex structure tamed
+by $`\sigma`, whose boundary loop lies on $`i(N)` and lifts along $`i` to a $`C^1` loop $`\gamma` in
+$`N`. The period of $`i^* \lambda` along $`\gamma` is the symplectic area of $`u`, which is positive
+({forward}`TauCeti.SymplecticForm.pathClassIntegral_mpullback_radialPrimitive_pos`). So the de Rham
+class of $`i^* \lambda` in $`H^1_{dR}(N)` is nonzero, since exact forms have no periods
+({forward}`TauCeti.SymplecticForm.mk_mpullback_radialPrimitive_ne_zero`), and the class of $`\gamma`
+in real homology $`H_1(N; \mathbb{R})` is nonzero, since periods vanish on loops vanishing there
+({name}`TauCeti.SymplecticForm.exists_eqOn_const_of_loopClass_eq_zero`).
 
-When `i` is a smooth embedding the lift exists: the boundary loop lies on `i(N)`, so it is `i`
-composed with a curve in `N`, which is `C¹` because smoothness of a map into `N` can be tested after
-composing with a smooth embedding (`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`). A compact
-manifold injectively immersed in `V`, such as a compact Lagrangian submanifold of `ℂⁿ`, is
-smoothly embedded (`Manifold.IsImmersion.isSmoothEmbedding_of_isProperMap`). So a smoothly embedded
-isotropic submanifold bounding a nonconstant holomorphic disc carries a loop with nonzero real
-homology class (`TauCeti.SymplecticForm.exists_loopClass_ne_zero_of_mem_range`), and its form
-`i^* λ` is not exact
-(`TauCeti.SymplecticForm.mk_mpullback_radialPrimitive_ne_zero_of_mem_range`).
-This does not depend on the primitive of `σ`: if `i^* α` is exact for one smooth one-form `α` with
-`dα = σ`, every holomorphic disc with boundary on `i(N)` is constant
-(`TauCeti.SymplecticForm.exists_eqOn_const_of_mpullback_mem_exactForms`), since any two primitives
-of `σ` differ by an exact form on `V` (`TauCeti.mpullback_mem_exactForms_iff_of_mextDerivₗ_eq`).
-Combined with Gromov's theorem that a compact Lagrangian submanifold of `ℂⁿ` bounds a nonconstant
-holomorphic disc, these statements show that such a submanifold has nonzero first real homology and
-is not exact, so that `ℂⁿ` contains no compact exact Lagrangian submanifold.
+When $`i` is a smooth embedding the lift exists: the boundary loop lies on $`i(N)`, so it is $`i`
+composed with a curve in $`N`, which is $`C^1` because smoothness of a map into $`N` can be tested
+after composing with a smooth embedding ({name}`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`). A
+compact manifold injectively immersed in $`V`, such as a compact Lagrangian submanifold of
+$`\mathbb{C}^n`, is smoothly embedded
+({name}`Manifold.IsImmersion.isSmoothEmbedding_of_isProperMap`). So a smoothly embedded isotropic
+submanifold bounding a nonconstant holomorphic disc carries a loop with nonzero real homology class
+({forward}`TauCeti.SymplecticForm.exists_loopClass_ne_zero_of_mem_range`), and its form
+$`i^* \lambda` is not exact
+({forward}`TauCeti.SymplecticForm.mk_mpullback_radialPrimitive_ne_zero_of_mem_range`). This does not
+depend on the primitive of $`\sigma`: if $`i^* \alpha` is exact for one smooth one-form $`\alpha`
+with $`d\alpha = \sigma`, every holomorphic disc with boundary on $`i(N)` is constant
+({forward}`TauCeti.SymplecticForm.exists_eqOn_const_of_mpullback_mem_exactForms`), since any two
+primitives of $`\sigma` differ by an exact form on $`V`
+({name}`TauCeti.mpullback_mem_exactForms_iff_of_mextDerivₗ_eq`). Combined with Gromov's theorem that
+a compact Lagrangian submanifold of $`\mathbb{C}^n` bounds a nonconstant holomorphic disc, these
+statements show that such a submanifold has nonzero first real homology and is not exact, so that
+$`\mathbb{C}^n` contains no compact exact Lagrangian submanifold.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `pathClassIntegral_mpullback_radialPrimitive_pos`: along the lifted boundary loop the period of
-  `i^* λ` is positive.
-* `mk_mpullback_radialPrimitive_ne_zero`: the de Rham class of `i^* λ` is nonzero.
-* `exists_loopClass_ne_zero_of_mem_range`: a smoothly embedded isotropic submanifold containing
-  the boundary of a nonconstant holomorphic disc carries a loop, lifting the boundary loop, with
-  positive period and nonzero class in real homology.
-* `mk_mpullback_radialPrimitive_ne_zero_of_mem_range`: for such a submanifold the de Rham class
-  of `i^* λ` is nonzero.
-* `exists_eqOn_const_of_mpullback_mem_exactForms`: a holomorphic disc with boundary on a smoothly
-  embedded submanifold which is exact for some primitive of `σ` is constant.
+* {forward (full := TauCeti.SymplecticForm.pathClassIntegral_mpullback_radialPrimitive_pos)}`pathClassIntegral_mpullback_radialPrimitive_pos`:
+  along the lifted boundary loop the period of $`i^* \lambda` is positive.
+* {forward (full := TauCeti.SymplecticForm.mk_mpullback_radialPrimitive_ne_zero)}`mk_mpullback_radialPrimitive_ne_zero`:
+  the de Rham class of $`i^* \lambda` is nonzero.
+* {forward (full := TauCeti.SymplecticForm.exists_loopClass_ne_zero_of_mem_range)}`exists_loopClass_ne_zero_of_mem_range`:
+  a smoothly embedded isotropic submanifold containing the boundary of a nonconstant holomorphic
+  disc carries a loop, lifting the boundary loop, with positive period and nonzero class in real
+  homology.
+* {forward (full := TauCeti.SymplecticForm.mk_mpullback_radialPrimitive_ne_zero_of_mem_range)}`mk_mpullback_radialPrimitive_ne_zero_of_mem_range`:
+  for such a submanifold the de Rham class of $`i^* \lambda` is nonzero.
+* {forward (full := TauCeti.SymplecticForm.exists_eqOn_const_of_mpullback_mem_exactForms)}`exists_eqOn_const_of_mpullback_mem_exactForms`:
+  a holomorphic disc with boundary on a smoothly embedded submanifold which is exact for some
+  primitive of $`\sigma` is constant.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. **82** (1985),
-  307–347 (compact Lagrangian submanifolds of `ℂⁿ` and exactness).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, §4.1 (area and exactness).
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. *82* (1985),
+  307–347 (compact Lagrangian submanifolds of $`\mathbb{C}^n` and exactness).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, §4.1 (area and exactness).
 -/
 
 public section
@@ -89,12 +97,13 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   [T2Space N] [IsManifold I' ∞ N] {i : N → V} {c : ℝ → N}
 
-/-- **The boundary loop of a nonconstant holomorphic disc has positive period.** Let `u` be a
-nonconstant holomorphic disc, `C²` on the open disc `‖z - z₀‖ < b` and `C¹` up to its boundary
-circle, whose target structure is tamed by `σ` along its image. If its boundary loop lifts along a
-smooth isotropic map `i : N → V` to a `C¹` curve `c`, `u(z₀ + b e^{iθ}) = i(c(θ))` for
-`θ ∈ [-π, π]`, which traces a loop `γ`, then the period of the closed form `i^* λ` along `γ` is
-positive: it is the symplectic area of `u`. -/
+/-- *The boundary loop of a nonconstant holomorphic disc has positive period.* Let {lean}`u` be a
+nonconstant holomorphic disc, $`C^2` on the open disc $`\|z - z_0\| < b` and $`C^1` up to its
+boundary circle, whose target structure is tamed by {lean}`σ` along its image. If its boundary loop
+lifts along a smooth isotropic map $`i : N \to V` to a $`C^1` curve {lean}`c`,
+$`u(z_0 + b e^{i\theta}) = i(c(\theta))` for $`\theta \in [-\pi, \pi]`, which traces a loop
+{lean}`γ`, then the period of the closed form $`i^* \lambda` along {lean}`γ` is positive: it is the
+symplectic area of {lean}`u`. -/
 theorem pathClassIntegral_mpullback_radialPrimitive_pos
     (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))
     (hhol : ∀ z ∈ ball z₀ b,
@@ -113,10 +122,10 @@ theorem pathClassIntegral_mpullback_radialPrimitive_pos
     (fun θ _ ↦ (hi (c θ)).mdifferentiableAt (by simp))
     (fun θ _ ↦ (hc θ).mdifferentiableAt one_ne_zero) hbd hne
 
-/-- **The form `i^* λ` is not exact.** Under the hypotheses of
-`TauCeti.SymplecticForm.pathClassIntegral_mpullback_radialPrimitive_pos`, the de Rham class of the
-closed form `i^* λ` in `H¹_dR(N)` is nonzero, since its period along the lifted boundary loop is
-positive while exact forms have no periods. -/
+/-- *The form $`i^* \lambda` is not exact.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.pathClassIntegral_mpullback_radialPrimitive_pos`, the de Rham class of
+the closed form $`i^* \lambda` in $`H^1_{dR}(N)` is nonzero, since its period along the lifted
+boundary loop is positive while exact forms have no periods. -/
 theorem mk_mpullback_radialPrimitive_ne_zero (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z)
     (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))
     (hhol : ∀ z ∈ ball z₀ b,
@@ -148,9 +157,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   [T2Space N] [IsManifold I' ∞ N] {i : N → V}
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ E'] [T2Space N] [IsManifold I' ∞ N] in
-/-- The boundary loop of a disc, nonconstant on its closed disc and `C¹` up to its boundary
-circle, whose boundary lies on a smoothly embedded submanifold `i : N → V`, lifts along `i` to a
-`C¹` curve `c` in `N`, which traces the loop `t ↦ c (2π t - π)` over one turn. -/
+/-- The boundary loop of a disc, nonconstant on its closed disc and $`C^1` up to its boundary
+circle, whose boundary lies on a smoothly embedded submanifold $`i : N \to V`, lifts along {lean}`i`
+to a $`C^1` curve $`c` in {lean}`N`, which traces the loop $`t \mapsto c(2\pi t - \pi)` over one
+turn. -/
 private theorem exists_contMDiff_lift_circleMap (hne : ¬∃ x, EqOn u (fun _ ↦ x) (closedBall z₀ b))
     (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b)) (hi : IsSmoothEmbedding I' 𝓘(ℝ, V) ∞ i)
     (hbd : ∀ θ, u (circleMap z₀ b θ) ∈ range i) :
@@ -173,12 +183,13 @@ private theorem exists_contMDiff_lift_circleMap (hne : ¬∃ x, EqOn u (fun _ �
   exact ⟨c, hcd, hlift, Path.ofLine (f := fun t ↦ c (2 * π * t - π))
     (hcd.continuous.comp (by fun_prop)).continuousOn (by simp) hloop, fun t ↦ by simp [Path.ofLine]⟩
 
-/-- **An isotropic submanifold bounding a nonconstant holomorphic disc carries a loop that is
-nonzero in real homology.** Let `i : N → V` be a smoothly embedded isotropic submanifold, such as a
-compact Lagrangian submanifold of `ℂⁿ`, and let `u` be a nonconstant holomorphic disc, `C²` on the
-open disc `‖z - z₀‖ < b` and `C¹` up to its boundary circle, with target structure tamed by `σ`
-along its image and boundary loop on `i(N)`. Then the boundary loop lifts to a loop `γ` in `N` on
-which `i^* λ` has positive period, and whose class in `H₁(N; ℝ)` is nonzero. -/
+/-- *An isotropic submanifold bounding a nonconstant holomorphic disc carries a loop that is nonzero
+in real homology.* Let $`i : N \to V` be a smoothly embedded isotropic submanifold, such as a
+compact Lagrangian submanifold of $`\mathbb{C}^n`, and let {lean}`u` be a nonconstant holomorphic
+disc, $`C^2` on the open disc $`\|z - z_0\| < b` and $`C^1` up to its boundary circle, with target
+structure tamed by {lean}`σ` along its image and boundary loop on $`i(N)`. Then the boundary loop
+lifts to a loop $`\gamma` in {lean}`N` on which $`i^* \lambda` has positive period, and whose class
+in $`H_1(N; \mathbb{R})` is nonzero. -/
 theorem exists_loopClass_ne_zero_of_mem_range (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z)
     (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))
     (hhol : ∀ z ∈ ball z₀ b,
@@ -198,9 +209,9 @@ theorem exists_loopClass_ne_zero_of_mem_range (hu : ∀ z ∈ ball z₀ b, ContD
     fun h0 ↦ hne (exists_eqOn_const_of_loopClass_eq_zero hu hu₁ hhol htame hi.contMDiff hiso hc
       (fun θ _ ↦ hlift θ) hγ h0)⟩
 
-/-- **An isotropic submanifold bounding a nonconstant holomorphic disc is not exact.** Under the
-hypotheses of `TauCeti.SymplecticForm.exists_loopClass_ne_zero_of_mem_range`, the de Rham class
-of the closed form `i^* λ` in `H¹_dR(N)` is nonzero. -/
+/-- *An isotropic submanifold bounding a nonconstant holomorphic disc is not exact.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.exists_loopClass_ne_zero_of_mem_range`, the de Rham
+class of the closed form $`i^* \lambda` in $`H^1_{dR}(N)` is nonzero. -/
 theorem mk_mpullback_radialPrimitive_ne_zero_of_mem_range
     (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z) (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))
     (hhol : ∀ z ∈ ball z₀ b,
@@ -216,13 +227,15 @@ theorem mk_mpullback_radialPrimitive_ne_zero_of_mem_range
   exact mk_mpullback_radialPrimitive_ne_zero hu hu₁ hhol htame hne hi.contMDiff hiso hc
     (fun θ _ ↦ hlift θ) hγ
 
-/-- **Holomorphic discs with boundary on an exact submanifold are constant.** Let `i : N → V` be a
-smoothly embedded submanifold which is exact for some primitive of `σ`: there is a smooth one-form
-`α` on `V` with `dα = σ` for which the closed form `i^* α` is exact, such as `α = λ` for an exact
-Lagrangian submanifold. Then every holomorphic disc, `C²` on the open disc `‖z - z₀‖ < b` and `C¹`
-up to its boundary circle, with target structure tamed by `σ` along its image and boundary loop on
-`i(N)`, is constant on the closed disc. The choice of primitive does not matter, since two
-primitives of `σ` differ by an exact form on `V`. -/
+/-- *Holomorphic discs with boundary on an exact submanifold are constant.* Let $`i : N \to V` be a
+smoothly embedded submanifold which is exact for some primitive of {lean}`σ`: there is a smooth
+one-form {lean}`α` on {lean}`V` with $`d\alpha = \sigma` for which the closed form $`i^* \alpha` is
+exact, such as $`\alpha = \lambda` for an exact Lagrangian submanifold. Then every holomorphic disc,
+$`C^2` on the open disc $`\|z - z_0\| < b` and $`C^1` up to its boundary circle, with target
+structure tamed by {lean}`σ` along its image and boundary loop on $`i(N)`, is constant on the closed
+disc. The choice of primitive does not matter, since two primitives of {lean}`σ` differ by an exact
+form on {lean}`V`.
+-/
 theorem exists_eqOn_const_of_mpullback_mem_exactForms {α : SmoothForm 𝓘(ℝ, V) V ℝ 1}
     (hα : mextDerivₗ 𝓘(ℝ, V) 1 α = σ.constSmooth) (hu : ∀ z ∈ ball z₀ b, ContDiffAt ℝ 2 u z)
     (hu₁ : ContDiffOn ℝ 1 u (closedBall z₀ b))

@@ -7,50 +7,57 @@ module
 
 public import TauCeti.Geometry.Symplectic.Liouville.Collar.Domain
 import TauCeti.Geometry.Manifold.Flow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radial function on the boundary collar of a Liouville domain
 
-Let `W ⊆ M` be a Liouville domain (`TauCeti.IsLiouvilleDomain`) for the form `ω` with primitive
-`α`, `dα = ω`, and Liouville field `Z`, `ι_Z ω = α`, and let `ι : S → M` parametrize part of its
-boundary by a compact manifold. The boundary collar
-(`TauCeti.IsLiouvilleDomain.exists_pos_partialDiffeomorph_mpullback_eq_symplectization`) is the
-local flow map `Φ(t, s) = φₜ(ι s)` of `Z`, a diffeomorphism from `(-ε, ε) × S` onto an open
-neighbourhood `U` of `ι(S)`. Its radial coordinate `ρ = eᵗ ∘ Φ⁻¹` is a radial function of `Z` on
-`U` (`TauCeti.IsLiouvilleDomain.exists_collarRadialFunction`):
+Let $`W \subseteq M` be a Liouville domain ({name}`TauCeti.IsLiouvilleDomain`) for the form
+$`\omega` with primitive $`\alpha`, $`d\alpha = \omega`, and Liouville field $`Z`, $`\iota_Z \omega = \alpha`,
+and let $`\iota : S \to M` parametrize part of its boundary by a compact manifold. The boundary
+collar
+({name}`TauCeti.IsLiouvilleDomain.exists_pos_partialDiffeomorph_mpullback_eq_symplectization`) is
+the local flow map $`\Phi(t, s) = \varphi_t(\iota s)` of $`Z`, a diffeomorphism from
+$`(-\varepsilon, \varepsilon) \times S` onto an open neighbourhood $`U` of $`\iota(S)`. Its radial
+coordinate $`\rho = e^t \circ \Phi^{-1}` is a radial function of $`Z` on $`U`
+({forward}`TauCeti.IsLiouvilleDomain.exists_collarRadialFunction`):
 
-* `ρ` is smooth on `U` and `dρ(Z) = ρ` there, since `ρ(φ_u x) = eᵘ ρ(x)` for small `u`;
-* `ρ = 1` on `ι(S)`, and a point of `U` lies in `W` exactly when `ρ ≤ 1`, in the interior of `W`
-  exactly when `ρ < 1`;
-* `ρ` takes its values in `(e^{-ε}, e^ε)`, and each level `{ρ = c}` of `U` is compact, the image
-  of `{log c} × S`, as is each band `{c ≤ ρ ≤ d}` of `U` with `e^{-ε} < c` and `d < e^ε`, the
-  image of `[log c, log d] × S`.
+* $`\rho` is smooth on $`U` and $`d\rho(Z) = \rho` there, since $`\rho(\varphi_u x) = e^u \rho(x)` for
+  small $`u`;
+* $`\rho = 1` on $`\iota(S)`, and a point of $`U` lies in $`W` exactly when $`\rho \le 1`, in the
+  interior of $`W` exactly when $`\rho < 1`;
+* $`\rho` takes its values in $`(e^{-\varepsilon}, e^{\varepsilon})`, and each level $`\{\rho = c\}` of
+  $`U` is compact, the image of $`\{\log c\} \times S`, as is each band $`\{c \le \rho \le d\}` of $`U` with
+  $`e^{-\varepsilon} < c` and $`d < e^{\varepsilon}`, the image of $`[\log c, \log d] \times S`.
 
 So the results on Hamiltonians that are functions of a radial function, in
-`TauCeti.Geometry.Symplectic.Liouville.RadialFunction`, apply on `U`, on both sides of the
-boundary. For a Hamiltonian that is a function `φ ∘ ρ` on `U`, its orbits meeting `U` stay on the
-compact, hence closed, levels of `ρ`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.mem_and_apply_eq_of_isMIntegralCurve`), and an orbit on
-the level `c` has action `c φ'(c) - φ(c)`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve`).
-This is the computation behind the Viterbo transfer map `SH_*(W) → SH_*(V)` of a Liouville
-subdomain `V ⊆ W`: it is defined through Hamiltonians on the completion of `W` that are functions
-of the radial coordinate of a collar of `∂V` inside `W`, rising steeply across the collar, whose
-`1`-periodic orbits on the collar are separated by these actions. Unlike the radial coordinate of
-the cylindrical end of a completion (`TauCeti.liouvilleRadialCoordinate`), this one is defined
-near a boundary that may lie inside a larger symplectic manifold, and the Liouville field need not
-be complete.
+{module -checked}`TauCeti.Geometry.Symplectic.Liouville.RadialFunction`, apply on $`U`, on both
+sides of the boundary. For a Hamiltonian that is a function $`\varphi \circ \rho` on $`U`, its
+orbits meeting $`U` stay on the compact, hence closed, levels of $`\rho`
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.RadialFunction")}`TauCeti.SmoothTwoForm.IsNondegenerate.mem_and_apply_eq_of_isMIntegralCurve`), and an orbit on the
+level $`c` has action $`c \varphi'(c) - \varphi(c)`
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.RadialFunction")}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve`). This is
+the computation behind the Viterbo transfer map $`SH_*(W) \to SH_*(V)` of a Liouville subdomain
+$`V \subseteq W`: it is defined through Hamiltonians on the completion of $`W` that are functions of
+the radial coordinate of a collar of $`\partial V` inside $`W`, rising steeply across the collar,
+whose $`1`-periodic orbits on the collar are separated by these actions. Unlike the radial
+coordinate of the cylindrical end of a completion ({name}`TauCeti.liouvilleRadialCoordinate`), this
+one is defined near a boundary that may lie inside a larger symplectic manifold, and the Liouville
+field need not be complete.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleDomain.exists_collarRadialFunction`: the radial coordinate of the boundary
-  collar of a Liouville domain is a radial function of the Liouville field, with compact levels.
+* {forward}`TauCeti.IsLiouvilleDomain.exists_collarRadialFunction`: the radial coordinate of the
+  boundary collar of a Liouville domain is a radial function of the Liouville field, with compact
+  levels.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Sections 3 and 7(7a).
-* C. Viterbo, *Functors and computations in Floer homology with applications. I*, Geom. Funct.
+* C. Viterbo, _Functors and computations in Floer homology with applications. I_, Geom. Funct.
   Anal. 9 (1999), 985–1033, Section 1.
 -/
 
@@ -79,7 +86,7 @@ variable {Φ : PartialDiffeomorph (𝓘(ℝ).prod J) I (ℝ × S) M (⊤ : ℕ�
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I (⊤ : ℕ∞) M]
   [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J (⊤ : ℕ∞) S] in
-/-- The radial coordinate `eᵗ ∘ Φ⁻¹` of a collar is smooth on its image. -/
+/-- The radial coordinate $`e^t \circ \Phi^{-1}` of a collar is smooth on its image. -/
 private theorem contMDiffOn_collarRadial :
     ContMDiffOn I 𝓘(ℝ) (⊤ : ℕ∞) (fun x ↦ Real.exp (Φ.symm x).1) Φ.target :=
   (Real.contDiff_exp.contMDiff.comp contMDiff_fst).comp_contMDiffOn Φ.symm.contMDiffOn
@@ -90,16 +97,17 @@ variable (hs : Φ.source = Ioo (-ε) ε ×ˢ univ) (hΦ : ⇑Φ = fun q : ℝ ×
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I (⊤ : ℕ∞) M]
   [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J (⊤ : ℕ∞) S] in
 include hs in
-/-- A point lies in the source `(-ε, ε) × S` of a collar exactly when its time lies in
-`(-ε, ε)`. -/
+/-- A point lies in the source $`(-\varepsilon, \varepsilon) \times S` of a collar exactly when its
+time lies in $`(-\varepsilon, \varepsilon)`. -/
 private theorem mem_source_iff_of_collar {p : ℝ × S} : p ∈ Φ.source ↔ p.1 ∈ Ioo (-ε) ε := by
   simp [hs]
 
 omit [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J (⊤ : ℕ∞) S] in
 include hs hΦ hD hv in
-/-- The radial coordinate `ρ = eᵗ ∘ Φ⁻¹` of a collar `Φ(t, s) = φₜ(ι s)` of the field `Z`, along
-whose trajectories `Φ` is defined, is a radial function of `Z`, `dρ(Z) = ρ`, since
-`ρ(φ_u x) = eᵘ ρ(x)` for small `u`. -/
+/-- The radial coordinate $`\rho = e^t \circ \Phi^{-1}` of a collar
+$`\Phi(t, s) = \varphi_t(\iota s)` of the field {lean}`Z`, along whose trajectories {lean}`Φ` is
+defined, is a radial function of {lean}`Z`, $`d\rho(Z) = \rho`, since $`\rho(\varphi_u x) = e^u \rho(x)`
+for small $`u`. -/
 private theorem mvfderiv_collarRadial_apply :
     ∀ x ∈ Φ.target,
       mvfderiv I (fun x ↦ Real.exp (Φ.symm x).1) x (Z x) = Real.exp (Φ.symm x).1 := by
@@ -122,9 +130,9 @@ private theorem mvfderiv_collarRadial_apply :
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I (⊤ : ℕ∞) M]
   [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J (⊤ : ℕ∞) S] in
 include hs in
-/-- The bands `{c ≤ ρ ≤ d}` of the radial coordinate `eᵗ ∘ Φ⁻¹` of a collar on `(-ε, ε) × S`, for
-compact `S` and `e^{-ε} < c`, `d < e^ε`, are compact: such a band is the image of
-`[log c, log d] × S`. -/
+/-- The bands $`\{c \le \rho \le d\}` of the radial coordinate $`e^t \circ \Phi^{-1}` of a collar on
+$`(-\varepsilon, \varepsilon) \times S`, for compact {lean}`S` and $`e^{-\varepsilon} < c`,
+$`d < e^{\varepsilon}`, are compact: such a band is the image of $`[\log c, \log d] \times S`. -/
 private theorem isCompact_collarRadial_band [CompactSpace S] {c d : ℝ} (hc : Real.exp (-ε) < c)
     (hd : d < Real.exp ε) :
     IsCompact {x | x ∈ Φ.target ∧ Real.exp (Φ.symm x).1 ∈ Icc c d} := by
@@ -153,8 +161,9 @@ private theorem isCompact_collarRadial_band [CompactSpace S] {c d : ℝ} (hc : R
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I (⊤ : ℕ∞) M]
   [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J (⊤ : ℕ∞) S] in
 include hs in
-/-- The levels of the radial coordinate `eᵗ ∘ Φ⁻¹` of a collar on `(-ε, ε) × S`, for compact `S`,
-are compact: the level `c` is the band from `c` to `c`, or empty. -/
+/-- The levels of the radial coordinate $`e^t \circ \Phi^{-1}` of a collar on
+$`(-\varepsilon, \varepsilon) \times S`, for compact {lean}`S`, are compact: the level {lean}`c` is
+the band from {lean}`c` to {lean}`c`, or empty. -/
 private theorem isCompact_collarRadial_level [CompactSpace S] (c : ℝ) :
     IsCompact {x | x ∈ Φ.target ∧ Real.exp (Φ.symm x).1 = c} := by
   by_cases hc : c ∈ Ioo (Real.exp (-ε)) (Real.exp ε)
@@ -168,20 +177,22 @@ private theorem isCompact_collarRadial_level [CompactSpace S] (c : ℝ) :
 
 end FlowCollar
 
-/-- **The radial function of the boundary collar of a Liouville domain.** Let `W` be a Liouville
-domain for the form `ω` with primitive `α` and Liouville field `Z`, `ι_Z ω = α`, and let
-`ι : S → M` be a smooth injective immersion into the boundary of `W` of a nonempty compact
-boundaryless manifold of one dimension less. Then for some `ε > 0` there are an open neighbourhood
-`U` of `ι(S)` and a function `ρ`, smooth on `U`, such that
+/-- *The radial function of the boundary collar of a Liouville domain.* Let {lean}`W` be a Liouville
+domain for the form {lean}`ω` with primitive {lean}`α` and Liouville field {lean}`Z`,
+$`\iota_Z \omega = \alpha`, and let $`\iota : S \to M` be a smooth injective immersion into the
+boundary of {lean}`W` of a nonempty compact boundaryless manifold of one dimension less. Then for
+some $`\varepsilon > 0` there are an open neighbourhood $`U` of $`\iota(S)` and a function $`\rho`,
+smooth on $`U`, such that
 
-* `dρ(Z) = ρ` on `U`, and `ρ = 1` on `ι(S)`;
-* a point of `U` lies in `W` exactly when `ρ ≤ 1`, and in the interior of `W` exactly when
-  `ρ < 1`;
-* `ρ` maps `U` onto `(e^{-ε}, e^ε)`, and the part `{x ∈ U | ρ x = c}` of each of its levels is
-  compact, as is each band `{x ∈ U | c ≤ ρ x ≤ d}` with `e^{-ε} < c` and `d < e^ε`.
+* $`d\rho(Z) = \rho` on $`U`, and $`\rho = 1` on $`\iota(S)`;
+* a point of $`U` lies in {lean}`W` exactly when $`\rho \le 1`, and in the interior of {lean}`W`
+  exactly when $`\rho < 1`;
+* $`\rho` maps $`U` onto $`(e^{-\varepsilon}, e^{\varepsilon})`, and the part $`\{x \in U \mid \rho(x) = c\}` of
+  each of its levels is compact, as is each band {lean}`{x ∈ U | c ≤ ρ x ∧ ρ x ≤ d}` with
+  $`e^{-\varepsilon} < c` and $`d < e^{\varepsilon}`.
 
-It is `eᵗ ∘ Φ⁻¹` for the collar `Φ(t, s) = φₜ(ι s)` of
-`TauCeti.IsLiouvilleDomain.exists_pos_partialDiffeomorph_mpullback_eq_symplectization`. -/
+It is $`e^t \circ \Phi^{-1}` for the collar $`\Phi(t, s) = \varphi_t(\iota s)` of
+{name}`TauCeti.IsLiouvilleDomain.exists_pos_partialDiffeomorph_mpullback_eq_symplectization`. -/
 theorem exists_collarRadialFunction [Nonempty S] [CompactSpace S]
     (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hι : ContMDiff J I (⊤ : ℕ∞) ι)

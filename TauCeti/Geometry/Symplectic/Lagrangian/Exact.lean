@@ -10,65 +10,71 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 public import TauCeti.Geometry.Symplectic.Lagrangian.Manifold
 public import TauCeti.Geometry.Symplectic.Liouville.Radial.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact Lagrangian maps
 
-Let `σ` be a nondegenerate two-form on `M` with a chosen primitive one-form `θ`, `σ = -dθ`, so
-that `(M, σ, θ)` is an exact symplectic manifold. A Lagrangian map `f : N → M` is **exact**, with
-primitive `h : N → ℝ`, when `h` is smooth and `f^*θ = dh`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap`). The primitive is part of the
-data: in Floer theory it is the function from which actions of intersection points are computed.
-The predicate applies to embedded and immersed Lagrangians alike, through any parametrization.
+Let $`\sigma` be a nondegenerate two-form on $`M` with a chosen primitive one-form $`\theta`,
+$`\sigma = -d\theta`, so that $`(M, \sigma, \theta)` is an exact symplectic manifold. A Lagrangian
+map $`f : N \to M` is *exact*, with primitive $`h : N \to \mathbb{R}`, when $`h` is smooth and
+$`f^*\theta = dh` ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap`). The
+primitive is part of the data: in Floer theory it is the function from which actions of intersection
+points are computed. The predicate applies to embedded and immersed Lagrangians alike, through any
+parametrization.
 
 The main facts are:
 
-* **Exactness forces isotropy.** If `σ = -dθ` and `f^*θ = dh` for a smooth `f`, then
-  `f^*σ = -d(dh) = 0`, so `f` is isotropic. Hence a smooth map with injective differentials
-  from a manifold of half the dimension is an exact Lagrangian map exactly when `f^*θ` is the
+* *Exactness forces isotropy.* If $`\sigma = -d\theta` and $`f^*\theta = dh` for a smooth $`f`, then
+  $`f^*\sigma = -d(dh) = 0`, so $`f` is isotropic. Hence a smooth map with injective differentials
+  from a manifold of half the dimension is an exact Lagrangian map exactly when $`f^*\theta` is the
   differential of a smooth function
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isExactLagrangianMap_iff_of_finrank`).
-* **Uniqueness of primitives.** Two primitives of the same exact Lagrangian map differ by a
-  locally constant function, and every such modification is again a primitive
-  (`IsExactLagrangianMap.isExactLagrangianMap_iff_isLocallyConstant_sub`). On a preconnected
-  source they differ by a constant.
-* **Change of primitive.** Replacing `θ` by `θ + dg` keeps `f` exact, with primitive
-  `h + g ∘ f`.
-* **Transport by exact symplectomorphisms.** A diffeomorphism `ψ : M → M₂` with `ψ^*σ₂ = σ` and
-  `ψ^*θ₂ = θ + dg` carries exact Lagrangian maps `f` with primitive `h` to exact Lagrangian maps
-  `ψ ∘ f` with primitive `h + g ∘ f`, and conversely.
-* **Isotropic maps into a symplectic vector space.** The radial primitive `λ` of a linear
-  symplectic form `σ` on `V` satisfies `dλ = σ`, so the pullback of `λ` along a smooth map
-  `f : M → V` has exterior derivative the pullback of `σ`. Hence `λ` pulls back to a closed
-  one-form along every isotropic map, for instance along a Lagrangian immersion. Its periods along
-  closed curves in `M` are then the symplectic areas of the discs these curves bound in `V`, which
-  is how they measure the area of holomorphic discs with Lagrangian boundary.
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isExactLagrangianMap_iff_of_finrank`).
+* *Uniqueness of primitives.* Two primitives of the same exact Lagrangian map differ by a locally
+  constant function, and every such modification is again a primitive
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap.isExactLagrangianMap_iff_isLocallyConstant_sub)}`IsExactLagrangianMap.isExactLagrangianMap_iff_isLocallyConstant_sub`).
+  On a preconnected source they differ by a constant.
+* *Change of primitive.* Replacing $`\theta` by $`\theta + dg` keeps $`f` exact, with primitive
+  $`h + g \circ f`.
+* *Transport by exact symplectomorphisms.* A diffeomorphism $`\psi : M \to M_2` with
+  $`\psi^*\sigma_2 = \sigma` and $`\psi^*\theta_2 = \theta + dg` carries exact Lagrangian maps $`f`
+  with primitive $`h` to exact Lagrangian maps $`\psi \circ f` with primitive $`h + g \circ f`, and
+  conversely.
+* *Isotropic maps into a symplectic vector space.* The radial primitive $`\lambda` of a linear
+  symplectic form $`\sigma` on $`V` satisfies $`d\lambda = \sigma`, so the pullback of $`\lambda`
+  along a smooth map $`f : M \to V` has exterior derivative the pullback of $`\sigma`. Hence
+  $`\lambda` pulls back to a closed one-form along every isotropic map, for instance along a
+  Lagrangian immersion. Its periods along closed curves in $`M` are then the symplectic areas of the
+  discs these curves bound in $`V`, which is how they measure the area of holomorphic discs with
+  Lagrangian boundary.
 
 The cotangent examples, the zero section and the graphs of exact one-forms, are in
-`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Graph`.
+{module -checked}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Graph`.
 
 ## Main declarations
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap`: exact Lagrangian maps with a
-  specified primitive.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isIsotropicMap_of_mpullback_eq_mextDeriv`: exactness
-  forces isotropy.
-* `IsExactLagrangianMap.isExactLagrangianMap_iff_isLocallyConstant_sub`,
-  `IsExactLagrangianMap.exists_eq_add_const`: uniqueness of primitives, in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isExactLagrangianMap_add_mextDeriv_iff`: change of
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap`: exact Lagrangian maps with
+  a specified primitive.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isIsotropicMap_of_mpullback_eq_mextDeriv`:
+  exactness forces isotropy.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap.isExactLagrangianMap_iff_isLocallyConstant_sub)}`IsExactLagrangianMap.isExactLagrangianMap_iff_isLocallyConstant_sub`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsExactLagrangianMap.exists_eq_add_const)}`IsExactLagrangianMap.exists_eq_add_const`:
+  uniqueness of primitives, in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isExactLagrangianMap_add_mextDeriv_iff`: change of
   primitive one-form.
-* `Diffeomorph.isExactLagrangianMap_comp_iff`: transport by exact symplectomorphisms.
-* `TauCeti.SymplecticForm.isClosed_mpullback_radialPrimitive`: an isotropic map pulls the radial
-  primitive back to a closed form.
-* `TauCeti.SymplecticForm.isSmoothForm_mpullback_radialPrimitive_and_mextDeriv_eq_zero`: the same
-  for the underlying form, as a smooth one-form with zero exterior derivative.
+* {forward}`Diffeomorph.isExactLagrangianMap_comp_iff`: transport by exact symplectomorphisms.
+* {forward}`TauCeti.SymplecticForm.isClosed_mpullback_radialPrimitive`: an isotropic map pulls the
+  radial primitive back to a closed form.
+* {forward}`TauCeti.SymplecticForm.isSmoothForm_mpullback_radialPrimitive_and_mextDeriv_eq_zero`:
+  the same for the underlying form, as a smooth one-form with zero exterior derivative.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Sections 3.4 and 9.2.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, Zurich Lectures in Advanced
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, Zurich Lectures in Advanced
   Mathematics, EMS, 2008, Section 7a.
 -/
 
@@ -94,11 +100,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {h h' : N → ℝ}
 
 variable (J hσ) in
-/-- A map `f : N → M` is an **exact Lagrangian map** for the nondegenerate two-form `σ` and the
-one-form `θ`, with **primitive** `h : N → ℝ`, when it is a Lagrangian map, `h` is smooth, and
-`f` pulls `θ` back to `dh`. It is meant for a primitive `θ` of `σ`, `σ = -dθ`; for such a `θ`
-the isotropy of `f` follows from `f^*θ = dh`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isIsotropicMap_of_mpullback_eq_mextDeriv`). -/
+/-- A map $`f : N \to M` is an *exact Lagrangian map* for the nondegenerate two-form {lean}`σ` and
+the one-form {lean}`θ`, with *primitive* $`h : N \to \mathbb{R}`, when it is a Lagrangian map,
+{lean}`h` is smooth, and {lean}`f` pulls {lean}`θ` back to $`dh`. It is meant for a primitive
+{lean}`θ` of {lean}`σ`, $`\sigma = -d\theta`; for such a {lean}`θ` the isotropy of {lean}`f` follows
+from $`f^*\theta = dh`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isIsotropicMap_of_mpullback_eq_mextDeriv`). -/
 structure IsExactLagrangianMap (θ : SmoothForm I M ℝ 1) (f : N → M) (h : N → ℝ) : Prop where
   /-- An exact Lagrangian map is a Lagrangian map. -/
   isLagrangianMap : hσ.IsLagrangianMap J f
@@ -107,8 +114,8 @@ structure IsExactLagrangianMap (θ : SmoothForm I M ℝ 1) (f : N → M) (h : N 
   /-- An exact Lagrangian map pulls the one-form back to the differential of its primitive. -/
   mpullback_eq : mpullback J I f θ.val = mextDeriv (RoughForm.ofFunction J h)
 
-/-- An exact Lagrangian map is a Lagrangian map with a smooth primitive `h` of the pulled-back
-one-form, `f^*θ = dh`. -/
+/-- An exact Lagrangian map is a Lagrangian map with a smooth primitive {lean}`h` of the pulled-back
+one-form, $`f^*\theta = dh`. -/
 theorem isExactLagrangianMap_iff :
     hσ.IsExactLagrangianMap J θ f h ↔ hσ.IsLagrangianMap J f ∧ ContMDiff J 𝓘(ℝ) ∞ h ∧
       mpullback J I f θ.val = mextDeriv (RoughForm.ofFunction J h) :=
@@ -121,8 +128,9 @@ section Isotropy
 
 variable [IsManifold J ∞ N]
 
-/-- **Exact maps are isotropic.** If `σ = -dθ` and a smooth map `f` pulls `θ` back to the
-differential of a `C²` function `h`, then `f^*σ = -d(dh) = 0`, so `f` is isotropic for `σ`. -/
+/-- *Exact maps are isotropic.* If $`\sigma = -d\theta` and a smooth map {lean}`f` pulls {lean}`θ`
+back to the differential of a $`C^2` function {lean}`h`, then $`f^*\sigma = -d(dh) = 0`, so
+{lean}`f` is isotropic for {lean}`σ`. -/
 theorem isIsotropicMap_of_mpullback_eq_mextDeriv (hθ : σ = -mextDerivₗ I 1 θ)
     (hf : ContMDiff J I ∞ f) (hh : ContMDiff J 𝓘(ℝ) 2 h)
     (hfh : mpullback J I f θ.val = mextDeriv (RoughForm.ofFunction J h)) :
@@ -135,9 +143,9 @@ theorem isIsotropicMap_of_mpullback_eq_mextDeriv (hθ : σ = -mextDerivₗ I 1 �
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Exact Lagrangian maps from half-dimensional manifolds.** For a primitive `θ` of `σ`, a
-smooth map with injective differentials from a manifold of half the dimension is an exact
-Lagrangian map with primitive `h` exactly when `h` is smooth and `f^*θ = dh`. -/
+/-- *Exact Lagrangian maps from half-dimensional manifolds.* For a primitive {lean}`θ` of {lean}`σ`,
+a smooth map with injective differentials from a manifold of half the dimension is an exact
+Lagrangian map with primitive {lean}`h` exactly when {lean}`h` is smooth and $`f^*\theta = dh`. -/
 theorem isExactLagrangianMap_iff_of_finrank (hθ : σ = -mextDerivₗ I 1 θ)
     (hf : ContMDiff J I ∞ f) (hinj : ∀ x, Function.Injective (mfderiv J I f x))
     (hdim : 2 * finrank ℝ E' = finrank ℝ E) :
@@ -155,8 +163,9 @@ namespace IsExactLagrangianMap
 
 variable [IsManifold J 1 N]
 
-/-- **Primitives are unique up to locally constant functions.** Given an exact Lagrangian map with
-primitive `h`, a function `h'` is another primitive exactly when `h' - h` is locally constant. -/
+/-- *Primitives are unique up to locally constant functions.* Given an exact Lagrangian map with
+primitive {lean}`h`, a function {lean}`h'` is another primitive exactly when $`h' - h` is locally
+constant. -/
 theorem isExactLagrangianMap_iff_isLocallyConstant_sub (hL : hσ.IsExactLagrangianMap J θ f h) :
     hσ.IsExactLagrangianMap J θ f h' ↔ IsLocallyConstant (h' - h) := by
   have hhd : MDifferentiable J 𝓘(ℝ) h := hL.contMDiff_primitive.mdifferentiable (by simp)
@@ -184,7 +193,7 @@ theorem add_const (hL : hσ.IsExactLagrangianMap J θ f h) (c : ℝ) :
     exact funext fun x ↦ (mextDeriv_ofFunction_eq_of_eventuallyEq_add_const
       (Filter.Eventually.of_forall fun _ ↦ rfl)).symm⟩
 
-/-- **Primitives differ by a constant on a connected source.** Two primitives of the same exact
+/-- *Primitives differ by a constant on a connected source.* Two primitives of the same exact
 Lagrangian map from a preconnected manifold differ by a constant. -/
 theorem exists_eq_add_const [PreconnectedSpace N] (hL : hσ.IsExactLagrangianMap J θ f h)
     (hL' : hσ.IsExactLagrangianMap J θ f h') : ∃ c : ℝ, h' = fun x ↦ h x + c := by
@@ -198,9 +207,10 @@ end IsExactLagrangianMap
 
 /-! ### Change of primitive one-form -/
 
-/-- **Changing the primitive one-form by an exact form.** If `θ' = θ + dg` for a smooth function
-`g` on `M`, then a smooth map `f` is an exact Lagrangian map for `θ'` with primitive `h + g ∘ f`
-exactly when it is one for `θ` with primitive `h`. -/
+/-- *Changing the primitive one-form by an exact form.* If $`\theta' = \theta + dg` for a smooth
+function {lean}`g` on {lean}`M`, then a smooth map {lean}`f` is an exact Lagrangian map for
+{lean}`θ'` with primitive $`h + g \circ f` exactly when it is one for {lean}`θ` with primitive
+{lean}`h`. -/
 theorem isExactLagrangianMap_add_mextDeriv_iff (hf : ContMDiff J I ∞ f)
     {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) ∞ g)
     (hθ' : θ'.val = θ.val + mextDeriv (RoughForm.ofFunction I g)) :
@@ -228,8 +238,9 @@ variable {E₂ H₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [T
   [IsManifold I₂ ∞ M₂] {σ₂ : SmoothTwoForm I₂ M₂} {hσ₂ : σ₂.IsNondegenerate}
   {θ₂ : SmoothForm I₂ M₂ ℝ 1}
 
-/-- A symplectomorphism `ψ` with `ψ^*σ₂ = σ` carries exact Lagrangian maps for `θ` to exact
-Lagrangian maps for `θ₂`, with the same primitive, when it pulls `θ₂` back to `θ`. -/
+/-- A symplectomorphism {lean}`ψ` with $`\psi^*\sigma_2 = \sigma` carries exact Lagrangian maps for
+{lean}`θ` to exact Lagrangian maps for {lean}`θ₂`, with the same primitive, when it pulls {lean}`θ₂`
+back to {lean}`θ`. -/
 theorem _root_.Diffeomorph.isExactLagrangianMap_comp_iff_of_mpullback_eq (ψ : M ≃ₘ⟮I, I₂⟯ M₂)
     (hψ : SmoothForm.mpullback ψ ψ.contMDiff σ₂ = σ)
     (hψθ : SmoothForm.mpullback ψ ψ.contMDiff θ₂ = θ) :
@@ -241,10 +252,11 @@ theorem _root_.Diffeomorph.isExactLagrangianMap_comp_iff_of_mpullback_eq (ψ : M
   rw [isExactLagrangianMap_iff, isExactLagrangianMap_iff,
     isLagrangianMap_diffeomorph_comp_iff (hσ := hσ) ψ hψ, hpull]
 
-/-- **Transport by exact symplectomorphisms.** Let `ψ : M → M₂` be a diffeomorphism with
-`ψ^*σ₂ = σ` and `ψ^*θ₂ = θ + dg` for a smooth function `g` on `M`. Then `ψ ∘ f` is an exact
-Lagrangian map for `θ₂` with primitive `h + g ∘ f` exactly when `f` is an exact Lagrangian map for
-`θ` with primitive `h`. -/
+/-- *Transport by exact symplectomorphisms.* Let $`\psi : M \to M_2` be a diffeomorphism with
+$`\psi^*\sigma_2 = \sigma` and $`\psi^*\theta_2 = \theta + dg` for a smooth function {lean}`g` on
+{lean}`M`. Then $`\psi \circ f` is an exact Lagrangian map for {lean}`θ₂` with primitive
+$`h + g \circ f` exactly when {lean}`f` is an exact Lagrangian map for {lean}`θ` with primitive
+{lean}`h`. -/
 theorem _root_.Diffeomorph.isExactLagrangianMap_comp_iff (ψ : M ≃ₘ⟮I, I₂⟯ M₂)
     (hψ : SmoothForm.mpullback ψ ψ.contMDiff σ₂ = σ) {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) ∞ g)
     (hψθ : mpullback I I₂ ψ θ₂.val = θ.val + mextDeriv (RoughForm.ofFunction I g))
@@ -270,8 +282,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Isotropic maps pull the radial primitive back to closed forms.** Along a smooth map `f`
-whose tangent images are isotropic for `σ`, `d(f^* λ) = f^* σ = 0`. -/
+/-- *Isotropic maps pull the radial primitive back to closed forms.* Along a smooth map {lean}`f`
+whose tangent images are isotropic for {lean}`σ`, $`d(f^* \lambda) = f^* \sigma = 0`. -/
 theorem SymplecticForm.isClosed_mpullback_radialPrimitive (σ : SymplecticForm V) {f : M → V}
     (hf : ContMDiff I 𝓘(ℝ, V) ∞ f) (h : (isNondegenerate_constSmooth σ).IsIsotropicMap I f) :
     (SmoothForm.mpullback f hf σ.radialPrimitive).IsClosed := by
@@ -284,9 +296,9 @@ theorem SymplecticForm.isClosed_mpullback_radialPrimitive (σ : SymplecticForm V
     (SmoothTwoForm.IsNondegenerate.isIsotropicMap_iff_mpullback_eq_zero hf).1 h]
   exact ZeroMemClass.coe_zero _
 
-/-- **Isotropic maps pull the radial primitive back to smooth closed forms.** Along a smooth map
-`f` whose tangent images are isotropic for `σ`, the underlying form of `f^* λ` is a smooth one-form
-with `d(f^* λ) = 0`, as the period lemmas take it. -/
+/-- *Isotropic maps pull the radial primitive back to smooth closed forms.* Along a smooth map
+{lean}`f` whose tangent images are isotropic for {lean}`σ`, the underlying form of $`f^* \lambda` is
+a smooth one-form with $`d(f^* \lambda) = 0`, as the period lemmas take it. -/
 theorem SymplecticForm.isSmoothForm_mpullback_radialPrimitive_and_mextDeriv_eq_zero
     (σ : SymplecticForm V) {f : M → V} (hf : ContMDiff I 𝓘(ℝ, V) ∞ f)
     (h : (isNondegenerate_constSmooth σ).IsIsotropicMap I f) :

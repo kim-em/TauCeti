@@ -15,95 +15,101 @@ import TauCeti.Geometry.Manifold.MFDeriv.Coordinates
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Coordinates
 import TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann
 import TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal Cauchy–Riemann operator of an embedded pseudoholomorphic curve
 
-Let `f : M → X` be an embedding of a manifold with an almost complex structure `j`, for instance a
-Riemann surface, into a manifold with an almost complex structure `J`, and suppose that `f` is
-pseudoholomorphic, `df ∘ j = J ∘ df`. Its normal bundle `N_x = T_{f x} X ⧸ range (df_x)` carries
-the complex structure `J_N [w] = [J w]`, which makes it a complex vector bundle
-(`TauCeti.SmoothEmbedding.normalComplexStructure`). For an embedded pseudoholomorphic curve `C`
-in an almost complex four-manifold this is the complex normal line `N_C`. This file constructs the
-normal Cauchy–Riemann operator `D_N` of `f` on the sections of this complex bundle
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) and proves that it is a real
-Cauchy–Riemann operator in the sense of McDuff–Salamon, Definition C.1.5
-(`TauCeti.SmoothEmbedding.isRealCauchyRiemannOperator_normalCauchyRiemannOperator`): its values
-are `(0,1)`-forms, it is additive, and it satisfies the Leibniz rule
-`D_N (g • ν) = g • D_N ν + (∂bar g) ⊗ ν` for real functions `g`. The target `J` need not be
-integrable.
+Let $`f : M \to X` be an embedding of a manifold with an almost complex structure $`j`, for instance
+a Riemann surface, into a manifold with an almost complex structure $`J`, and suppose that $`f` is
+pseudoholomorphic, $`df \circ j = J \circ df`. Its normal bundle
+$`N_x = T_{f(x)} X / \operatorname{range}(df_x)` carries the complex structure $`J_N [w] = [J w]`,
+which makes it a complex vector bundle ({name}`TauCeti.SmoothEmbedding.normalComplexStructure`). For
+an embedded pseudoholomorphic curve $`C` in an almost complex four-manifold this is the complex
+normal line $`N_C`. This file constructs the normal Cauchy–Riemann operator $`D_N` of $`f` on the
+sections of this complex bundle ({forward}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) and
+proves that it is a real Cauchy–Riemann operator in the sense of McDuff–Salamon, Definition C.1.5
+({forward}`TauCeti.SmoothEmbedding.isRealCauchyRiemannOperator_normalCauchyRiemannOperator`): its
+values are $`(0,1)`-forms, it is additive, and it satisfies the Leibniz rule
+$`D_N(g \cdot \nu) = g \cdot D_N(\nu) + (\partial\operatorname{bar}(g)) \otimes \nu` for real
+functions $`g`. The target $`J` need not be integrable.
 
-**The construction.** The operator is the linearization of the Cauchy–Riemann equation of `f`,
-projected to the normal bundle. Fix a Riemannian metric on `X`. At a point `x`, a normal section `ν`
-is lifted to the ambient tangent vectors orthogonal to the curve
-(`TauCeti.SmoothEmbedding.normalRepresentative`), and the lift is read in the charts at `x` and at
-`f x` (`TauCeti.SmoothEmbedding.normalChartLift`). With `u` the map `f` and `J'` the structure `J`
-read in these charts, the linearization of the Cauchy–Riemann defect `du ∘ j - J'(u) ∘ du` in the
-direction `ξ` of this lift is (`TauCeti.cauchyRiemannLinearization`)
+*The construction.* The operator is the linearization of the Cauchy–Riemann equation of $`f`,
+projected to the normal bundle. Fix a Riemannian metric on $`X`. At a point $`x`, a normal section
+$`\nu` is lifted to the ambient tangent vectors orthogonal to the curve
+({name}`TauCeti.SmoothEmbedding.normalRepresentative`), and the lift is read in the charts at $`x`
+and at $`f(x)` ({forward}`TauCeti.SmoothEmbedding.normalChartLift`). With $`u` the map $`f` and
+$`J'` the structure $`J` read in these charts, the linearization of the Cauchy–Riemann defect
+$`du \circ j - J'(u) \circ du` in the direction $`\xi` of this lift is
+({name}`TauCeti.cauchyRiemannLinearization`)
 
-`L ξ = dξ ∘ j_x - J'(u) ∘ dξ - (dJ'(u) ξ) ∘ du`,
+$`L(\xi) = d\xi \circ j_x - J'(u) \circ d\xi - (dJ'(u)(\xi)) \circ du`,
 
-with the source structure frozen at its value `j_x` at the chart centre
-(`TauCeti.SmoothEmbedding.normalChartLinearization`). This uses the unnormalized defect, whose
-linearization satisfies `L (j v) = -J (L v)` at the chart centre
-(`TauCeti.SmoothEmbedding.isComplexAntilinear_normalChartLinearization`) and the Leibniz rule
-`L (g ξ) = g L ξ + dg (j v) ξ - dg v J ξ`
-(`TauCeti.SmoothEmbedding.normalChartLinearization_smul_apply`). The normal operator is the
-normal class of `L`, normalized by `J_N / 2`:
+with the source structure frozen at its value $`j_x` at the chart centre
+({forward}`TauCeti.SmoothEmbedding.normalChartLinearization`). This uses the unnormalized defect,
+whose linearization satisfies $`L(j(v)) = -J(L(v))` at the chart centre
+({forward}`TauCeti.SmoothEmbedding.isComplexAntilinear_normalChartLinearization`) and the Leibniz
+rule $`L(g \xi) = g L(\xi) + dg(j(v)) \xi - dg(v) J \xi`
+({forward}`TauCeti.SmoothEmbedding.normalChartLinearization_smul_apply`). The normal operator is the
+normal class of $`L`, normalized by $`J_N / 2`:
 
-`D_N ν x = (1 / 2) J_N [L ξ]`
+$`D_N \nu x = (1 / 2) J_N [L \xi]`
 
-(`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_apply`). With this
-normalization the Leibniz remainder `(1 / 2) J_N (dg (j v) [ξ] - dg v J_N [ξ])` is exactly
-`(∂bar g) ⊗ ν = (1 / 2) (dg v ν + dg (j v) i ν)`, as McDuff–Salamon's axioms ask.
+({forward}`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_apply`). With this
+normalization the Leibniz remainder $`(1 / 2) J_N(dg(j(v))[\xi] - dg(v) J_N[\xi])` is exactly
+$`(\partial\operatorname{bar}(g)) \otimes \nu = (1 / 2)(dg(v, \nu) + dg(j(v), i, \nu))`, as
+McDuff–Salamon's axioms ask.
 
-**Differentiability.** A section of the complex normal bundle that is differentiable at `x` in its
+*Differentiability.* A section of the complex normal bundle that is differentiable at $`x` in its
 complex charts is differentiable as a section of the real normal bundle
-(`TauCeti.Bundle.ContinuousComplexStructure.mdifferentiableAt_section_fiberEquiv`), because
-`J_N` is smooth; its orthogonal lift is then differentiable, so its chart lift is differentiable at
-the chart centre (`TauCeti.SmoothEmbedding.differentiableAt_normalChartLift`). This is where the
-embedding is assumed `C²` and the metric `C¹`.
+({name}`TauCeti.Bundle.ContinuousComplexStructure.mdifferentiableAt_section_fiberEquiv`), because
+$`J_N` is smooth; its orthogonal lift is then differentiable, so its chart lift is differentiable at
+the chart centre ({forward}`TauCeti.SmoothEmbedding.differentiableAt_normalChartLift`). This is
+where the embedding is assumed $`C^2` and the metric $`C^1`.
 
-**The choice of lift.** The lift fixes the ambient metric, but the operator does not depend on
-it. Let `ξ` be any vector field along `u`, differentiable at the chart centre, that lifts `ν` near
-`x`. Near the centre, `ξ` and the chart lift differ by a vector in the range of `du`, so their
-difference is `du · a` for a vector field `a` differentiable at the centre, by a differentiable
-family of left inverses of `du` (`DifferentiableAt.exists_differentiableAt_eventually_eq_apply`).
-Near the centre `u` solves the Cauchy–Riemann equation for the source structure `j` read in the
-chart at `x` (`TauCeti.eventually_cauchyRiemannOperator_writtenInExtChartAt_eq_zero`), so
-`L (du · a)` is tangent, `du (da ∘ j_x - j_x ∘ da - ∂_a j)`
-(`TauCeti.cauchyRiemannLinearization_fderiv_apply_of_varying`). Hence `[L ξ] = [L ν]`
-(`TauCeti.SmoothEmbedding.normalClass_cauchyRiemannLinearization_eq_of_lift`),
-and the operators built from two `C¹` metrics agree on sections differentiable at the point
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_congr_riemannianBundle`).
+*The choice of lift.* The lift fixes the ambient metric, but the operator does not depend on it. Let
+$`\xi` be any vector field along $`u`, differentiable at the chart centre, that lifts $`\nu` near
+$`x`. Near the centre, $`\xi` and the chart lift differ by a vector in the range of $`du`, so their
+difference is $`du \cdot a` for a vector field $`a` differentiable at the centre, by a
+differentiable family of left inverses of $`du`
+({name}`DifferentiableAt.exists_differentiableAt_eventually_eq_apply`). Near the centre $`u` solves
+the Cauchy–Riemann equation for the source structure $`j` read in the chart at $`x`
+({name}`TauCeti.eventually_cauchyRiemannOperator_writtenInExtChartAt_eq_zero`), so $`L (du \cdot a)`
+is tangent, $`du(da \circ j_x - j_x \circ da - \partial_a j)`
+({name}`TauCeti.cauchyRiemannLinearization_fderiv_apply_of_varying`). Hence $`[L \xi] = [L \nu]`
+({forward}`TauCeti.SmoothEmbedding.normalClass_cauchyRiemannLinearization_eq_of_lift`), and the
+operators built from two $`C^1` metrics agree on sections differentiable at the point
+({forward}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_congr_riemannianBundle`).
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.normalChartLift`: the orthogonal lift of a normal section, read in the
-  charts at `x` and `f x`.
-* `TauCeti.SmoothEmbedding.normalChartLinearization`: the Cauchy–Riemann linearization of `f` at
-  the chart centre, in the direction of the chart lift.
-* `TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`: the normal Cauchy–Riemann operator, on
-  sections of the complex normal bundle.
+* {forward}`TauCeti.SmoothEmbedding.normalChartLift`: the orthogonal lift of a normal section, read
+  in the charts at $`x` and $`f(x)`.
+* {forward}`TauCeti.SmoothEmbedding.normalChartLinearization`: the Cauchy–Riemann linearization of
+  $`f` at the chart centre, in the direction of the chart lift.
+* {forward}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`: the normal Cauchy–Riemann
+  operator, on sections of the complex normal bundle.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.isRealCauchyRiemannOperator_normalCauchyRiemannOperator`: the normal
-  Cauchy–Riemann operator of a `C²` pseudoholomorphic embedding is a real Cauchy–Riemann operator
-  on its complex normal bundle.
-* `TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_congr_riemannianBundle`: at a point near
-  which `f` is pseudoholomorphic, its value on a section differentiable there does not depend on
-  the metric used to lift normal sections.
-* `TauCeti.SmoothEmbedding.normalClass_cauchyRiemannLinearization_eq_of_lift`:
+* {forward}`TauCeti.SmoothEmbedding.isRealCauchyRiemannOperator_normalCauchyRiemannOperator`: the
+  normal Cauchy–Riemann operator of a $`C^2` pseudoholomorphic embedding is a real Cauchy–Riemann
+  operator on its complex normal bundle.
+* {forward}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_congr_riemannianBundle`: at a point
+  near which $`f` is pseudoholomorphic, its value on a section differentiable there does not depend
+  on the metric used to lift normal sections.
+* {forward}`TauCeti.SmoothEmbedding.normalClass_cauchyRiemannLinearization_eq_of_lift`:
   the normal class of the linearization in the direction of any differentiable lift of a normal
   section is that of the chart linearization.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 (the linearized operator and the normal bundle of an embedded curve) and
   Appendix C.1 (real linear Cauchy–Riemann operators).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893 (the normal operator of an embedded curve).
 -/
 
@@ -132,10 +138,10 @@ section ChartLift
 
 variable (f : SmoothEmbedding I I' n M X) (hn : n ≠ 0)
 
-/-- The **chart lift** of a normal section `ν` at `x`: the orthogonal representative of `ν` at the
-point `y` with chart coordinate `z` in the chart at `x`, read in the trivialization of the tangent
-bundle of `X` at `f x`. Near the chart centre it is a vector field along the coordinate expression
-of `f`, lifting `ν`. -/
+/-- The *chart lift* of a normal section {lean}`ν` at {lean}`x`: the orthogonal representative of
+{lean}`ν` at the point $`y` with chart coordinate {lean}`z` in the chart at {lean}`x`, read in the
+trivialization of the tangent bundle of {lean}`X` at {lean}`f x`. Near the chart centre it is a
+vector field along the coordinate expression of {lean}`f`, lifting {lean}`ν`. -/
 def normalChartLift (ν : Π x, f.isImmersion.NormalSpace x hn) (x : M) (z : E) : V :=
   (trivializationAt V (TangentSpace I') (f x)
     ⟨f ((extChartAt I x).symm z),
@@ -143,9 +149,9 @@ def normalChartLift (ν : Π x, f.isImmersion.NormalSpace x hn) (x : M) (z : E) 
 
 variable {f hn}
 
-/-- The defining formula of the chart lift: at the point with chart coordinate `z` in the chart at
-`x`, it is the orthogonal representative of `ν` there, read in the trivialization of the tangent
-bundle of `X` at `f x`. -/
+/-- The defining formula of the chart lift: at the point with chart coordinate {lean}`z` in the
+chart at {lean}`x`, it is the orthogonal representative of {lean}`ν` there, read in the
+trivialization of the tangent bundle of {lean}`X` at {lean}`f x`. -/
 theorem normalChartLift_apply (ν : Π x, f.isImmersion.NormalSpace x hn) (x : M) (z : E) :
     f.normalChartLift hn ν x z =
       (trivializationAt V (TangentSpace I') (f x)
@@ -176,9 +182,9 @@ theorem normalChartLift_extChartAt (ν : Π x, f.isImmersion.NormalSpace x hn) (
   -- The tangent trivialization at `f x`, read at `f x`, is the identity coordinate change.
   exact tangentCoordChange_self (I := I') (mem_extChartAt_source (f x))
 
-/-- The chart lift lifts the normal section: at a chart point `z` whose point `y` is mapped into
-the chart at `f x`, the tangent vector at `f y` with coordinates the chart lift at `z` has normal
-class `ν y`. -/
+/-- The chart lift lifts the normal section: at a chart point {lean}`z` whose point $`y` is mapped
+into the chart at {lean}`f x`, the tangent vector at $`f(y)` with coordinates the chart lift at
+{lean}`z` has normal class $`\nu y`. -/
 theorem normalClass_trivializationAt_symm_normalChartLift (ν : Π x, f.isImmersion.NormalSpace x hn)
     {x : M} {z : E} (hz : f ((extChartAt I x).symm z) ∈ (chartAt H' (f x)).source) :
     f.isImmersion.normalClass ((extChartAt I x).symm z) hn
@@ -193,8 +199,8 @@ theorem normalClass_trivializationAt_symm_normalChartLift (ν : Π x, f.isImmers
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ P] [IsManifold I ∞ M]
 
-/-- For a `C²` embedding and a `C¹` metric, the chart lift of a normal section that is
-differentiable at `x` is differentiable at the chart centre. -/
+/-- For a $`C^2` embedding and a $`C^1` metric, the chart lift of a normal section that is
+differentiable at {lean}`x` is differentiable at the chart centre. -/
 theorem differentiableAt_normalChartLift [I.Boundaryless]
     [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)]
     (h2 : 2 ≤ n) (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E)
@@ -216,11 +222,11 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ P] [IsManifold I ∞ M
   (f : SmoothEmbedding I I' n M X) (hn : n ≠ 0)
   (j : SmoothAlmostComplexStructure I M) (J : SmoothAlmostComplexStructure I' X)
 
-/-- The **chart linearization** of `f` at `x` in the direction of a normal section `ν`: the
-linearization `dξ ∘ j_x - J'(u) ∘ dξ - (dJ'(u) ξ) ∘ du` of the Cauchy–Riemann defect of the
-coordinate expression `u` of `f`, at the chart centre, in the direction of the chart lift `ξ` of
-`ν`. Here `J'` is `J` read in the chart at `f x` and `j_x` is the value of `j` at `x`, read in the
-chart at `x`. -/
+/-- The *chart linearization* of {lean}`f` at {lean}`x` in the direction of a normal section
+{lean}`ν`: the linearization $`d\xi \circ j_x - J'(u) \circ d\xi - (dJ'(u)(\xi)) \circ du` of the
+Cauchy–Riemann defect of the coordinate expression $`u` of {lean}`f`, at the chart centre, in the
+direction of the chart lift $`\xi` of {lean}`ν`. Here $`J'` is {lean}`J` read in the chart at
+{lean}`f x` and $`j_x` is the value of {lean}`j` at {lean}`x`, read in the chart at {lean}`x`. -/
 def normalChartLinearization (ν : Π x, f.isImmersion.NormalSpace x hn) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I' (f x) :=
   cauchyRiemannLinearization (U := E) (V := V) (j.inChart x (extChartAt I x x)) (J.inChart (f x))
@@ -229,7 +235,8 @@ def normalChartLinearization (ν : Π x, f.isImmersion.NormalSpace x hn) (x : M)
 variable {f hn j J} in
 omit [FiniteDimensional ℝ E] in
 /-- The defining formula of the chart linearization: the Cauchy–Riemann linearization of the
-coordinate expression of `f` at the chart centre, in the direction of the chart lift of `ν`. -/
+coordinate expression of {lean}`f` at the chart centre, in the direction of the chart lift of
+{lean}`ν`. -/
 theorem normalChartLinearization_def (ν : Π x, f.isImmersion.NormalSpace x hn) (x : M) :
     f.normalChartLinearization hn j J ν x =
       cauchyRiemannLinearization (U := E) (V := V) (j.inChart x (extChartAt I x x))
@@ -241,12 +248,13 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimension
   [Fact (finrank ℝ P = 2 * finrank ℂ G)]
 
 variable (P) in
-/-- The **normal Cauchy–Riemann operator** of an embedding whose tangent spaces are `J`-invariant,
-on the sections of its complex normal bundle: at `x` it sends `ν` to `(1 / 2) J_N [L ξ]`, the
-normal class of the chart linearization in the direction of the lift of `ν`, multiplied by
-`J_N / 2` (`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_apply`). For a
+/-- The *normal Cauchy–Riemann operator* of an embedding whose tangent spaces are
+{lean}`J`-invariant, on the sections of its complex normal bundle: at {lean}`x` it sends $`\nu` to
+$`(1 / 2) J_N [L \xi]`, the normal class of the chart linearization in the direction of the lift of
+$`\nu`, multiplied by $`J_N / 2`
+({forward}`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_apply`). For a
 pseudoholomorphic embedding it is a real Cauchy–Riemann operator
-(`TauCeti.SmoothEmbedding.isRealCauchyRiemannOperator_normalCauchyRiemannOperator`). -/
+({forward}`TauCeti.SmoothEmbedding.isRealCauchyRiemannOperator_normalCauchyRiemannOperator`). -/
 def normalCauchyRiemannOperator
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E)
     (hJ : ∀ x, MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)
@@ -265,8 +273,9 @@ def normalCauchyRiemannOperator
 
 variable {f hn j J}
 
-/-- The defining formula of the normal Cauchy–Riemann operator: `D_N ν x v` is
-`(1 / 2) J_N [L v]`, with `L` the chart linearization in the direction of the lift of `ν`. -/
+/-- The defining formula of the normal Cauchy–Riemann operator: $`D_N \nu x v` is
+$`(1 / 2) J_N [L v]`, with $`L` the chart linearization in the direction of the lift of {lean}`ν`.
+-/
 theorem fiberEquiv_normalCauchyRiemannOperator_apply
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E)
     (hJ : ∀ x, MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)
@@ -290,7 +299,7 @@ variable [I.Boundaryless] [I'.Boundaryless]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ P] in
 /-- At a pseudoholomorphic point, the chart linearization is complex antilinear: it anticommutes
-`j_x` on the source with `J_{f x}` on the ambient tangent space, `L (j v) = -J (L v)`. -/
+$`j_x` on the source with $`J_{f x}` on the ambient tangent space, $`L(j(v)) = -J(L(v))`. -/
 theorem isComplexAntilinear_normalChartLinearization {x : M}
     (hfx : IsPseudoholomorphicAt j J f x) (ν : Π x, f.isImmersion.NormalSpace x hn) :
     IsComplexAntilinear (j.toEndomorphism x).toLinearMap (J.toEndomorphism (f x)).toLinearMap
@@ -317,8 +326,8 @@ theorem normalChartLinearization_add {x : M} {ν ν' : Π x, f.isImmersion.Norma
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ P] [I'.Boundaryless] in
 /-- The Leibniz rule of the chart linearization: multiplying a normal section by a real function
-`g` adds `dg (j v) w - dg v J w`, where `w` is the orthogonal representative of the section at
-`x`. -/
+{lean}`g` adds $`\operatorname{dg}(j(v), w) - \operatorname{dg}(v, J, w)`, where $`w` is the
+orthogonal representative of the section at {lean}`x`. -/
 theorem normalChartLinearization_smul_apply {x : M} {g : M → ℝ}
     {ν : Π x, f.isImmersion.NormalSpace x hn} (hg : MDifferentiableAt I 𝓘(ℝ) g x)
     (hν : DifferentiableAt ℝ (f.normalChartLift hn ν x) (extChartAt I x x))
@@ -343,8 +352,8 @@ variable [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)]
 
 omit [RiemannianBundle (fun y : X ↦ TangentSpace I' y)] [I.Boundaryless]
   [I'.Boundaryless] [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)] in
-/-- A section of the complex normal bundle that is differentiable at `x` is differentiable at `x`
-as a section of the real normal bundle. -/
+/-- A section of the complex normal bundle that is differentiable at {lean}`x` is differentiable at
+{lean}`x` as a section of the real normal bundle. -/
 theorem mdifferentiableAt_section_fiberEquiv (h2 : 2 ≤ n)
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E)
     (hJ : ∀ x, MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)
@@ -366,8 +375,8 @@ theorem mdifferentiableAt_section_fiberEquiv (h2 : 2 ≤ n)
   exact (f.normalComplexStructure hn J hdim hJ).mdifferentiableAt_section_fiberEquiv G hJN hν
 
 omit [I'.Boundaryless] in
-/-- A section of the complex normal bundle that is differentiable at `x` has a chart lift that is
-differentiable at the chart centre. -/
+/-- A section of the complex normal bundle that is differentiable at {lean}`x` has a chart lift that
+is differentiable at the chart centre. -/
 private theorem differentiableAt_normalChartLift_fiberEquiv (h2 : 2 ≤ n)
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E)
     (hJ : ∀ x, MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)
@@ -386,10 +395,11 @@ private theorem differentiableAt_normalChartLift_fiberEquiv (h2 : 2 ≤ n)
   differentiableAt_normalChartLift h2 hdim (mdifferentiableAt_section_fiberEquiv h2 hdim hJ hν)
 
 variable (P G) in
-/-- **The normal Cauchy–Riemann operator is a real Cauchy–Riemann operator.** For a `C²`
-pseudoholomorphic embedding `f` and a `C¹` metric on the target, the normal Cauchy–Riemann operator
-of `f` takes values in `(0,1)`-forms, is additive on sections differentiable at a point, and
-satisfies the Leibniz rule `D_N (g • ν) = g • D_N ν + (∂bar g) ⊗ ν`. -/
+/-- *The normal Cauchy–Riemann operator is a real Cauchy–Riemann operator.* For a $`C^2`
+pseudoholomorphic embedding {lean}`f` and a $`C^1` metric on the target, the normal Cauchy–Riemann
+operator of {lean}`f` takes values in $`(0,1)`-forms, is additive on sections differentiable at a
+point, and satisfies the Leibniz rule
+$`D_N(g \cdot \nu) = g \cdot D_N(\nu) + (\partial\operatorname{bar}(g)) \otimes \nu`. -/
 theorem isRealCauchyRiemannOperator_normalCauchyRiemannOperator (h2 : 2 ≤ n)
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E) (hf : IsPseudoholomorphic j J f) :
     letI := f.normalSpaceFiberBundle hn hdim
@@ -444,9 +454,9 @@ theorem isRealCauchyRiemannOperator_normalCauchyRiemannOperator (h2 : 2 ≤ n)
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ E] [FiniteDimensional ℝ P]
   [RiemannianBundle (fun y : X ↦ TangentSpace I' y)] [I.Boundaryless] [I'.Boundaryless]
   [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)] in
-/-- A vector tangent to `f` at a point `y` of the chart at `x`, read in the trivialization of the
-tangent bundle of `X` at `f x`, lies in the range of the derivative of the coordinate expression
-of `f` at the chart image of `y`. -/
+/-- A vector tangent to {lean}`f` at a point {lean}`y` of the chart at {lean}`x`, read in the
+trivialization of the tangent bundle of {lean}`X` at {lean}`f x`, lies in the range of the
+derivative of the coordinate expression of {lean}`f` at the chart image of {lean}`y`. -/
 private theorem trivializationAt_mem_range_fderiv_writtenInExtChartAt {x y : M}
     (hy : y ∈ (extChartAt I x).source) (hfy : f y ∈ (extChartAt I' (f x)).source)
     (hd : DifferentiableAt ℝ (writtenInExtChartAt I I' x f) (extChartAt I x y))
@@ -463,8 +473,8 @@ omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ P]
   [RiemannianBundle (fun y : X ↦ TangentSpace I' y)]
   [I'.Boundaryless] [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)] in
 /-- Near the chart centre, the chart lifts of a normal section for two metrics differ by a vector
-tangent to `f`: their difference lies in the range of the derivative of the coordinate expression
-of `f`. -/
+tangent to {lean}`f`: their difference lies in the range of the derivative of the coordinate
+expression of {lean}`f`. -/
 private theorem eventually_normalChartLift_sub_mem_range (h2 : 2 ≤ n)
     (g g' : RiemannianBundle (fun y : X ↦ TangentSpace I' y))
     (ν : Π x, f.isImmersion.NormalSpace x hn) (x : M) :
@@ -492,11 +502,12 @@ private theorem eventually_normalChartLift_sub_mem_range (h2 : 2 ≤ n)
 
 omit [RiemannianBundle (fun y : X ↦ TangentSpace I' y)]
   [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)] in
-/-- **The chart linearization does not depend on the metric modulo tangent vectors.** For a `C²`
-embedding pseudoholomorphic near `x` and two `C¹` metrics on the target, the chart linearizations in
-the directions of the two orthogonal lifts of a normal section differentiable at `x` have the same
-normal class: the lifts differ by a vector field tangent to `f`, on which the linearization is
-tangent (`TauCeti.cauchyRiemannLinearization_apply_mem_range_of_eventually_mem_range`). -/
+/-- *The chart linearization does not depend on the metric modulo tangent vectors.* For a $`C^2`
+embedding pseudoholomorphic near {lean}`x` and two $`C^1` metrics on the target, the chart
+linearizations in the directions of the two orthogonal lifts of a normal section differentiable at
+{lean}`x` have the same normal class: the lifts differ by a vector field tangent to {lean}`f`, on
+which the linearization is tangent
+({name}`TauCeti.cauchyRiemannLinearization_apply_mem_range_of_eventually_mem_range`). -/
 theorem normalClass_normalChartLinearization_congr_riemannianBundle (h2 : 2 ≤ n)
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E) {x : M}
     (hf : ∀ᶠ y in 𝓝 x, IsPseudoholomorphicAt j J f y)
@@ -551,12 +562,12 @@ theorem normalClass_normalChartLinearization_congr_riemannianBundle (h2 : 2 ≤ 
 
 omit [RiemannianBundle (fun y : X ↦ TangentSpace I' y)]
   [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)] in
-/-- **The normal Cauchy–Riemann operator does not depend on the metric.** For a `C²` embedding
-`f` pseudoholomorphic near `x`, the normal Cauchy–Riemann operators built from any two `C¹`
-metrics on the target take the same value at `x` on every section of the complex normal bundle
-differentiable at `x`.
-The metric only chooses the orthogonal lift of a normal section, and two lifts differ by a vector
-field tangent to `f` (`normalClass_normalChartLinearization_congr_riemannianBundle`). -/
+/-- *The normal Cauchy–Riemann operator does not depend on the metric.* For a $`C^2` embedding
+{lean}`f` pseudoholomorphic near {lean}`x`, the normal Cauchy–Riemann operators built from any two
+$`C^1` metrics on the target take the same value at {lean}`x` on every section of the complex normal
+bundle differentiable at {lean}`x`. The metric only chooses the orthogonal lift of a normal section,
+and two lifts differ by a vector field tangent to {lean}`f`
+({name}`normalClass_normalChartLinearization_congr_riemannianBundle`). -/
 theorem normalCauchyRiemannOperator_congr_riemannianBundle (h2 : 2 ≤ n)
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E) {x : M}
     (hf : ∀ᶠ y in 𝓝 x, IsPseudoholomorphicAt j J f y)
@@ -586,9 +597,9 @@ theorem normalCauchyRiemannOperator_congr_riemannianBundle (h2 : 2 ≤ n)
 
 omit [FiniteDimensional ℝ E] [I'.Boundaryless]
   [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)] in
-/-- Near the chart centre, a vector field `ξ` along the coordinate expression of `f` that lifts
-the normal section `ν` differs from the chart lift of `ν` by a vector in the range of the derivative
-of the coordinate expression. -/
+/-- Near the chart centre, a vector field {lean}`ξ` along the coordinate expression of {lean}`f`
+that lifts the normal section {lean}`ν` differs from the chart lift of {lean}`ν` by a vector in the
+range of the derivative of the coordinate expression. -/
 private theorem eventually_sub_normalChartLift_mem_range
     {ν : Π x, f.isImmersion.NormalSpace x hn} {x : M} {ξ : E → V}
     (hlift : ∀ᶠ z in 𝓝 (extChartAt I x x),
@@ -632,13 +643,14 @@ private theorem eventually_sub_normalChartLift_mem_range
   rw [Pi.sub_apply, hξz, hℓz, ← map_sub]
   exact hw
 
-/-- **The normal linearization does not depend on the lift.** Let `f` be a `C²` embedding,
-pseudoholomorphic near `x`, and `ξ` a vector field along its coordinate expression `u` in the
-charts at `x` and `f x`, differentiable at the chart centre, that lifts the normal section `ν` near
-`x`: at each chart point `z` near the centre, the tangent vector at `f y`, `y = φ⁻¹ z`, with
-coordinates `ξ z` in the trivialization at `f x` has normal class `ν y`. Then the linearization of
-the Cauchy–Riemann defect of `u` in the direction `ξ`, at the chart centre, has the same normal
-class as the chart linearization of `ν`, which uses the orthogonal lift. -/
+/-- *The normal linearization does not depend on the lift.* Let {lean}`f` be a $`C^2` embedding,
+pseudoholomorphic near {lean}`x`, and {lean}`ξ` a vector field along its coordinate expression $`u`
+in the charts at {lean}`x` and {lean}`f x`, differentiable at the chart centre, that lifts the
+normal section {lean}`ν` near {lean}`x`: at each chart point $`z` near the centre, the tangent
+vector at $`f(y)`, $`y = \varphi^{-1} z`, with coordinates $`\xi z` in the trivialization at
+{lean}`f x` has normal class $`\nu y`. Then the linearization of the Cauchy–Riemann defect of $`u`
+in the direction {lean}`ξ`, at the chart centre, has the same normal class as the chart
+linearization of {lean}`ν`, which uses the orthogonal lift. -/
 theorem normalClass_cauchyRiemannLinearization_eq_of_lift
     (h2 : 2 ≤ n) (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E) {x : M}
     (hf : ∀ᶠ y in 𝓝 x, IsPseudoholomorphicAt j J f y) {ν : Π x, f.isImmersion.NormalSpace x hn}

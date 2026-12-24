@@ -8,73 +8,81 @@ module
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Rescaling
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A tube foliated by pseudoholomorphic normal discs
 
-Near an embedded pseudoholomorphic curve `C` in an almost complex four-manifold, Taubes reads the
-Seiberg–Witten fields in normal coordinates given by a map `Φ(z, w)` from a disc bundle over `C`
-whose restriction to each normal disc `w ↦ Φ(z, w)` is a `J`-holomorphic disc through `z`. This
-file shows that the rotation-equivariant families of `J`-holomorphic discs of
-`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Rescaling` assemble into such a map on a tube of
-uniform size, and that this map is an embedding of the tube.
+Near an embedded pseudoholomorphic curve $`C` in an almost complex four-manifold, Taubes reads the
+Seiberg–Witten fields in normal coordinates given by a map $`\Phi(z, w)` from a disc bundle over
+$`C` whose restriction to each normal disc $`w \mapsto \Phi(z, w)` is a $`J`-holomorphic disc
+through $`z`. This file shows that the rotation-equivariant families of $`J`-holomorphic discs of
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Rescaling` assemble into such a map on a tube
+of uniform size, and that this map is an embedding of the tube.
 
-The setting is a chart: a real normed space `F` with a complex structure, a real-linear map
-`ι : E →L[ℝ] F` parametrizing a piece of the curve, and a direction `ξ₀ ∈ F` transverse to it, in
-the sense that the linear model `L (p, w) = ι p + w ξ₀` is `K`-antilipschitz on `E × ℂ`. Let `J p`
-be the structure read in coordinates centred at the point `ι p`, of class `C²` jointly in `p` and
-the point, and standard at the centre. The discs `u_{p, ξ}` through the centre with first jet `ξ`
-depend Lipschitz continuously on `p`, uniformly over a common disc of radius `ε`
-(`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add`), and
-are within any prescribed `κ` of the complex lines `w ↦ w ξ` in `C¹`. Consider the tube map
+The setting is a chart: a real normed space $`F` with a complex structure, a real-linear map
+$`\iota`, from $`E` to $`F`, parametrizing a piece of the curve, and a direction $`\xi_0 \in F`
+transverse to it, in the sense that the linear model $`L (p, w) = \iota p + w \xi_0` is
+$`K`-antilipschitz on $`E \times \mathbb{C}`. Let $`J p` be the structure read in coordinates
+centred at the point $`\iota p`, of class $`C^2` jointly in $`p` and the point, and standard at the
+centre. The discs $`u_{p, \xi}` through the centre with first jet $`\xi` depend Lipschitz
+continuously on $`p`, uniformly over a common disc of radius $`\varepsilon`
+({name}`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add`),
+and are within any prescribed $`\kappa` of the complex lines $`w \mapsto w \xi` in $`C^1`. Consider
+the tube map
 
-`Φ (p, w) = ι p + u_{p, ξ₀}(w)`.
+$`\Phi (p, w) = \iota p + u_{p, \xi_0}(w)`.
 
-It differs from the linear model `L` by `g (p, w) = u_{p, ξ₀}(w) - w ξ₀`, and on the tube
-`‖p - p₀‖ ≤ δ`, `|w| < ε` this difference is Lipschitz with a small constant:
+It differs from the linear model $`L` by $`g (p, w) = u_{p, \xi_0}(w) - w \xi_0`, and on the tube
+$`\|p - p_0\| \le \delta`, $`|w| < \varepsilon` this difference is Lipschitz with a small constant:
 
-* in the normal variable, `‖Dg‖ ≤ κ` by the closeness of each disc to its complex line;
-* in the base point, the discs `u_{p, ξ₀}` and `u_{p', ξ₀}` agree at `0` and their derivatives
-  differ by at most `C ‖p - p'‖`, so their values at `w` differ by at most `C ‖p - p'‖ |w|`, which
-  is small once the tube radius `ε` is small compared with `1 / C`.
+* in the normal variable, $`\|Dg\| \le \kappa` by the closeness of each disc to its complex line;
+* in the base point, the discs $`u_{p, \xi_0}` and $`u_{p', \xi_0}` agree at $`0` and their
+  derivatives differ by at most $`C \|p - p'\|`, so their values at $`w` differ by at most
+  $`C \|p - p'\| |w|`, which is small once the tube radius $`\varepsilon` is small compared with
+  $`1 / C`.
 
-Choosing `κ = 1 / (4 K)` and `C ε ≤ 1 / (4 K)` makes `g` a `1 / (2 K)`-Lipschitz perturbation of the
-`K`-antilipschitz map `L`, so `Φ` is `2 K`-antilipschitz on the tube, and Lipschitz
-(`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_antilipschitzWith_add`).
+Choosing $`\kappa = 1 / (4 K)` and $`C \varepsilon \le 1 / (4 K)` makes $`g` a
+$`1 / (2 K)`-Lipschitz perturbation of the $`K`-antilipschitz map $`L`, so $`\Phi` is
+$`2 K`-antilipschitz on the tube, and Lipschitz
+({forward}`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_antilipschitzWith_add`).
 In particular distinct normal discs of the family are disjoint on the tube and each meets the piece
-`ι (closedBall p₀ δ)` of the curve only at its centre.
+$`\iota(\operatorname{closedBall}(p_0, \delta))` of the curve only at its centre.
 
-When the structures are of class `C^(n+2)` with `n ≥ 1`, the space `E` of base points is finite
-dimensional and `‖ξ₀‖ < 1`, the discs `u_{p, ξ}(w)` are jointly `C¹` in `(p, ξ, w)`
-(`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add`), so
-the tube map `Φ` is `C¹` on the open tube `‖p - p₀‖ < δ`, `|w| < ε`.
+When the structures are of class $`C^{n+2}` with $`n \ge 1`, the space $`E` of base points is finite
+dimensional and $`\|\xi_0\| < 1`, the discs $`u_{p, \xi}(w)` are jointly $`C^1` in $`(p, \xi, w)`
+({name}`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_mul_add`),
+so the tube map $`\Phi` is $`C^1` on the open tube $`\|p - p_0\| < \delta`, $`|w| < \varepsilon`.
 
-For the structure `J` of the chart itself, written in coordinates centred at `ι p` by translation,
-`J p x = J (ι p + x)`, the slices `w ↦ Φ (p, w)` are `J`-holomorphic discs through `ι p` with
-first jet `ξ₀`, and the restriction of `Φ` to the tube is a topological embedding. When the real
-dimensions of `E × ℂ` and `F` agree, as for a curve in a four-manifold with `E = ℂ` and `F = ℂ²`,
-invariance of domain shows that `Φ` maps the open tube onto an open subset of `F`: the normal discs
-fill a neighbourhood of the piece `ι (ball p₀ δ)` of the curve
-(`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_isOpen_image`).
+For the structure $`J` of the chart itself, written in coordinates centred at $`\iota p` by
+translation, $`J p x = J (\iota p + x)`, the slices $`w \mapsto \Phi (p, w)` are $`J`-holomorphic
+discs through $`\iota p` with first jet $`\xi_0`, and the restriction of $`\Phi` to the tube is a
+topological embedding. When the real dimensions of $`E \times \mathbb{C}` and $`F` agree, as for a
+curve in a four-manifold with $`E = \mathbb{C}` and $`F = \mathbb{C}^2`, invariance of domain shows
+that $`\Phi` maps the open tube onto an open subset of $`F`: the normal discs fill a neighbourhood
+of the piece $`\iota(\operatorname{ball}(p_0, \delta))` of the curve
+({forward}`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_isOpen_image`).
 
 ## Main results
 
-* `TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_antilipschitzWith_add`:
-  for a family of structures `J p` centred at the points `ι p`, the tube map
-  `(p, w) ↦ ι p + u_{p, ξ₀}(w)` built from rotation-equivariant families of `J p`-holomorphic
-  discs is antilipschitz and Lipschitz on a tube of uniform size, and `C¹` on the open tube when
-  the structures are `C³`, the base is finite dimensional and `‖ξ₀‖ < 1`.
-* `TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_isOpen_image`: for a
-  structure `J` on `F`, standard along the image of `ι`, the tube is foliated by `J`-holomorphic
-  discs through the points `ι p`, the tube map is a topological embedding, and its image is open
-  when `E × ℂ` and `F` have the same real dimension; for a `C³` structure, a finite-dimensional
-  `E` and `‖ξ₀‖ < 1` the tube map is `C¹` on the open tube.
+* {forward}`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_antilipschitzWith_add`:
+  for a family of structures $`J p` centred at the points $`\iota p`, the tube map
+  $`(p, w) \mapsto \iota p + u_{p, \xi_0}(w)` built from rotation-equivariant families of
+  $`J p`-holomorphic discs is antilipschitz and Lipschitz on a tube of uniform size, and $`C^1` on
+  the open tube when the structures are $`C^3`, the base is finite dimensional and $`\|\xi_0\| < 1`.
+* {forward}`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_isOpen_image`: for a
+  structure $`J` on $`F`, standard along the image of $`\iota`, the tube is foliated by
+  $`J`-holomorphic discs through the points $`\iota p`, the tube map is a topological embedding, and
+  its image is open when $`E \times \mathbb{C}` and $`F` have the same real dimension; for a $`C^3`
+  structure, a finite-dimensional $`E` and $`\|\xi_0\| < 1` the tube map is $`C^1` on the open tube.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Appendix E.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -88,9 +96,10 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Let `u` and `v` be `C¹` on the ball of radius `ε` with `u 0 = v 0 = 0`, let `Du` be within `κ`
-of the derivative of `w ↦ w ξ` there and `Du - Dv` be at most `c` there. Then on that ball the
-differences `u w - w ξ` and `v w' - w' ξ` differ by at most `κ |w - w'| + c |w'|`. -/
+/-- Let {lean}`u` and {lean}`v` be $`C^1` on the ball of radius {lean}`ε` with {lean}`u 0 = 0` and
+{lean}`v 0 = 0`, let $`Du` be within {lean}`κ` of the derivative of $`w \mapsto w \xi` there and
+$`Du - Dv` be at most {lean}`c` there. Then on that ball the differences $`u w - w \xi` and
+$`v w' - w' \xi` differ by at most $`\kappa |w - w'| + c |w'|`. -/
 private theorem norm_sub_smul_sub_sub_sub_smul_le {u v : ℂ → F} {ξ : F} {ε κ c : ℝ}
     (hu : ContDiffOn ℝ 1 u (ball 0 ε)) (hv : ContDiffOn ℝ 1 v (ball 0 ε)) (hu0 : u 0 = 0)
     (hv0 : v 0 = 0)
@@ -121,9 +130,10 @@ private theorem norm_sub_smul_sub_sub_sub_smul_le {u v : ℂ → F} {ξ : F} {ε
     _ ≤ κ * ‖w - w'‖ + c * ‖w'‖ := (norm_add_le _ _).trans (add_le_add h₁ h₂)
 
 omit [NormedSpace ℝ E] in
-/-- On the tube `‖p - p₀‖ ≤ δ`, `|w| < ε`, let the discs `u p` be `C¹` with `u p 0 = 0`, with
-derivatives within `κ ≤ M` of the derivative of `w ↦ w ξ` and differing by at most `C ‖p - p'‖`
-between base points, where `C ε ≤ M`. Then `(p, w) ↦ u p w - w ξ` is `2 M`-Lipschitz on the tube. -/
+/-- On the tube $`\|p - p_0\| \le \delta`, $`|w| < \varepsilon`, let the discs $`u p` be $`C^1` with
+$`u p 0 = 0`, with derivatives within $`\kappa \le M` of the derivative of $`w \mapsto w \xi` and
+differing by at most $`C \|p - p'\|` between base points, where $`C \varepsilon \le M`. Then
+$`(p, w) \mapsto u p w - w \xi` is $`2 M`-Lipschitz on the tube. -/
 private theorem lipschitzWith_domRestrict_sub_smul {u : E → ℂ → F} {ξ : F} {p₀ : E} {δ ε κ C : ℝ}
     {M : ℝ≥0} (hu : ∀ p ∈ closedBall p₀ δ, ContDiffOn ℝ 1 (u p) (ball 0 ε) ∧ u p 0 = 0)
     (hκ : ∀ p ∈ closedBall p₀ δ, ∀ z ∈ ball (0 : ℂ) ε,
@@ -152,20 +162,22 @@ private theorem lipschitzWith_domRestrict_sub_smul {u : E → ℂ → F} {ξ : F
         push_cast
         ring
 
-/-- **A tube foliated by `J`-holomorphic normal discs is embedded.** Let `J p : F → (F →L[ℝ] F)`
-be a family of structures depending on a parameter `p` in a real normed space `E`, jointly of class
-`C^(n+2)` near `(p₀, 0)` for some `n : ℕ`, with `J p 0 v = i v` for `p` near `p₀` and
-`(J p x)² = -1` near `(p₀, 0)`, as
-for an almost complex structure written, at the point `ι p` of a curve, in coordinates centred
-there.
-Let `ξ₀ ∈ F` with `‖ξ₀‖ ≤ 1` be a direction transverse to `ι`, in the sense that the linear model
-`L (p, w) = ι p + w ξ₀` is `K`-antilipschitz on `E × ℂ`. Then there are `δ, ε > 0` and
-rotation-equivariant discs `u_{p, ξ}`, for `‖p - p₀‖ ≤ δ` and `‖ξ‖ ≤ 1`, all on the disc of radius
-`ε`, each `C¹` there with `u_{p, ξ}(0) = 0`, `∂ₛu_{p, ξ}(0) = ξ` and
-`∂ₛu_{p, ξ} + J p (u_{p, ξ}) ∂ₜu_{p, ξ} = 0`, such that on the tube `‖p - p₀‖ ≤ δ`, `|w| < ε` the
-map `(p, w) ↦ ι p + u_{p, ξ₀}(w)` is `2 K`-antilipschitz, and Lipschitz with constant
-`‖L‖ + 1 / (2 K)`. When `n ≥ 1`, `E` is finite dimensional and `‖ξ₀‖ < 1`, this map is moreover
-`C¹` on the open tube `‖p - p₀‖ < δ`, `|w| < ε`. -/
+/-- *A tube foliated by {lean}`J`-holomorphic normal discs is embedded.* Let
+{lean}`fun p => (J p : F → (F →L[ℝ] F))` be a family of structures depending on a parameter $`p` in
+a real normed space {lean}`E`, jointly of class $`C^{n+2}` near $`(p_0, 0)` for some
+$`n : \mathbb{N}`, with $`J p 0 v = i v` for $`p` near {lean}`p₀` and $`(J p x)^2 = -1` near
+$`(p_0, 0)`, as for an almost complex structure written, at the point $`\iota p` of a curve, in
+coordinates centred there. Let $`\xi_0 \in F` with $`\|\xi_0\| \le 1` be a direction transverse to
+{lean}`ι`, in the sense that the linear model $`L (p, w) = \iota p + w \xi_0` is
+{lean}`K`-antilipschitz on $`E \times \mathbb{C}`. Then there are $`\delta, \varepsilon > 0` and
+rotation-equivariant discs $`u_{p, \xi}`, for $`\|p - p_0\| \le \delta` and $`\|\xi\| \le 1`, all on
+the disc of radius $`\varepsilon`, each $`C^1` there with $`u_{p, \xi}(0) = 0`,
+$`\partial_s u_{p, \xi}(0) = \xi` and
+$`\partial_s u_{p, \xi} + J p (u_{p, \xi}) \partial_t u_{p, \xi} = 0`, such that on the tube
+$`\|p - p_0\| \le \delta`, $`|w| < \varepsilon` the map $`(p, w) \mapsto \iota p + u_{p, \xi_0}(w)`
+is $`2 K`-antilipschitz, and Lipschitz with constant $`\|L\| + 1 / (2 K)`. When $`n \ge 1`,
+{lean}`E` is finite dimensional and $`\|\xi_0\| < 1`, this map is moreover $`C^1` on the open tube
+$`\|p - p_0\| < \delta`, $`|w| < \varepsilon`. -/
 theorem exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_antilipschitzWith_add
     [FiniteDimensional ℂ F] {J : E → F → F →L[ℝ] F} {p₀ : E} {n : ℕ}
     (hJ : ContDiffAt ℝ (n + 2) (uncurry J) (p₀, 0)) (hJ0 : ∀ᶠ p in 𝓝 p₀, ∀ v, J p 0 v = I • v)
@@ -236,18 +248,22 @@ theorem exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_antilipschit
       (hsmooth hn hE).2.comp (contDiff_fst.prodMk contDiff_const |>.prodMk contDiff_snd).contDiffOn
         fun q hq ↦ ⟨⟨hq.1, mem_ball_zero_iff.2 hξ₁⟩, hε'ε hq.2⟩
 
-/-- **A tube foliated by `J`-holomorphic discs through a flat curve.** Let `J : F → (F →L[ℝ] F)` be
-a field of real endomorphisms of a complex normed space, of class `C^(n+2)` near `ι p₀` for some
-`n : ℕ`, with `J(x)² = -1` near `ι p₀`, and standard along the image of the real-linear map
-`ι : E →L[ℝ] F`: `J (ι p) v = i v` for `p` near `p₀`. Let `ξ₀ ∈ F` with `‖ξ₀‖ ≤ 1` be such that
-`L (p, w) = ι p + w ξ₀` is `K`-antilipschitz. Then there are `δ, ε > 0` and a map `Φ : E → ℂ → F`
-such that, for `‖p - p₀‖ ≤ δ`, the slice `w ↦ Φ p w` is a `C¹` `J`-holomorphic disc on the disc of
-radius `ε`, `∂ₛΦ p + J(Φ p) ∂ₜΦ p = 0`, through `Φ p 0 = ι p` with first jet `∂ₛΦ p 0 = ξ₀`, and
-on the tube `‖p - p₀‖ ≤ δ`, `|w| < ε` the map `(p, w) ↦ Φ p w` is `2 K`-antilipschitz, hence a
-topological embedding. When `E × ℂ` and `F` have the same finite real dimension, it maps the open
-tube `‖p - p₀‖ < δ`, `|w| < ε` onto an open subset of `F`, a neighbourhood of `ι (ball p₀ δ)`.
-When `J` is of class `C^(n+2)` with `n ≥ 1`, `E` is finite dimensional and `‖ξ₀‖ < 1`, the map
-`(p, w) ↦ Φ p w` is `C¹` on that open tube. -/
+/-- *A tube foliated by {lean}`J`-holomorphic discs through a flat curve.* Let
+{lean}`J : F → (F →L[ℝ] F)` be a field of real endomorphisms of a complex normed space, of class
+$`C^{n+2}` near {lean}`ι p₀` for some $`n : \mathbb{N}`, with $`J(x)^2 = -1` near {lean}`ι p₀`, and
+standard along the image of the real-linear map {lean}`ι : E →L[ℝ] F`: $`J (\iota p) v = i v` for
+$`p` near {lean}`p₀`. Let $`\xi_0 \in F` with $`\|\xi_0\| \le 1` be such that
+$`L (p, w) = \iota p + w \xi_0` is {lean}`K`-antilipschitz. Then there are
+$`\delta, \varepsilon > 0` and a map $`\Phi : E \to \mathbb{C} \to F` such that, for
+$`\|p - p_0\| \le \delta`, the slice $`w \mapsto \Phi p w` is a $`C^1` {lean}`J`-holomorphic disc on
+the disc of radius $`\varepsilon`, $`\partial_s \Phi p + J(\Phi p) \partial_t \Phi p = 0`, through
+$`\Phi p 0 = \iota p` with first jet $`\partial_s \Phi p 0 = \xi_0`, and on the tube
+$`\|p - p_0\| \le \delta`, $`|w| < \varepsilon` the map $`(p, w) \mapsto \Phi p w` is
+$`2 K`-antilipschitz, hence a topological embedding. When $`E \times \mathbb{C}` and {lean}`F` have
+the same finite real dimension, it maps the open tube $`\|p - p_0\| < \delta`, $`|w| < \varepsilon`
+onto an open subset of {lean}`F`, a neighbourhood of $`\iota(\operatorname{ball}(p_0, \delta))`.
+When {lean}`J` is of class $`C^{n+2}` with $`n \ge 1`, {lean}`E` is finite dimensional and
+$`\|\xi_0\| < 1`, the map $`(p, w) \mapsto \Phi p w` is $`C^1` on that open tube. -/
 theorem exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_isOpen_image
     [FiniteDimensional ℂ F] {J : F → F →L[ℝ] F} {ι : E →L[ℝ] F} {p₀ : E} {n : ℕ}
     (hJ : ContDiffAt ℝ (n + 2) J (ι p₀)) (hJι : ∀ᶠ p in 𝓝 p₀, ∀ v, J (ι p) v = I • v)

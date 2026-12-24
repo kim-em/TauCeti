@@ -10,39 +10,46 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.BoundaryPuncture
 import TauCeti.Analysis.Calculus.FDeriv.Puncture
 import TauCeti.Analysis.RCLike.OperatorNorm
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise power bounds at a boundary puncture
 
-Let `x₀` be a point of the real axis and let `u` solve `∂ₜu = J(u) ∂ₛu` on the punctured closed
-half-disc `{0 ≤ im z} ∩ B_R(x₀) \ {x₀}`, with derivatives taken within the closed upper
-half-plane, mapping the real axis into a subspace `L`. Suppose that `u` has finite energy and image
-in a compact set `K`, near which `J` is `C²` with `J² = -1` and `J(p)` maps `L` into `Lᗮ` for
-`p ∈ L`; that a constant symplectic form `ω`, compatible with the inner product through a fixed
-structure `J₀`, vanishes on `L` and tames `J` along `u` with constant `c > 0`; and that
-`‖J(u)‖ ≤ M`. Then the full derivative of `u` within the half-plane has a power bound
+Let $`x_0` be a point of the real axis and let $`u` solve $`\partial_t u = J(u)\, \partial_s u` on
+the punctured closed half-disc $`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}`,
+with derivatives taken within the closed upper half-plane, mapping the real axis into a subspace
+$`L`. Suppose that $`u` has finite energy and image in a compact set $`K`, near which $`J` is $`C^2`
+with $`J^2 = -1` and $`J(p)` maps $`L` into $`L^\perp` for $`p \in L`; that a constant symplectic
+form $`\omega`, compatible with the inner product through a fixed structure $`J_0`, vanishes on $`L`
+and tames $`J` along $`u` with constant $`c > 0`; and that $`\|J(u)\| \le M`. Then the full
+derivative of $`u` within the half-plane has a power bound
 
-`‖du(z)‖ ≤ C |z - x₀| ^ (c / (1 + M)² - 1)`
+$`\|du(z)\| \le C |z - x_0|^{c / (1 + M)^2 - 1}`
 
-near the puncture, with an exponent strictly greater than `-1`
-(`TauCeti.SymplecticForm.exists_pos_norm_fderivWithin_le_rpow`). Consequently the speed of `u`
-along every radius into the half-disc is integrable up to the puncture
-(`TauCeti.SymplecticForm.exists_pos_integrableOn_deriv_radial_inter`), which supplies the
-finite radial length needed to extend `u` continuously over the puncture.
+near the puncture, with an exponent strictly greater than $`-1`
+({forward}`TauCeti.SymplecticForm.exists_pos_norm_fderivWithin_le_rpow`). Consequently the speed of
+$`u` along every radius into the half-disc is integrable up to the puncture
+({forward}`TauCeti.SymplecticForm.exists_pos_integrableOn_deriv_radial_inter`), which supplies the
+finite radial length needed to extend $`u` continuously over the puncture.
 
-The bound combines the power decay `E(r) ≤ A r^(2c / (1 + M)²)` of the energy of the half-disc
-of radius `r` (`TauCeti.SymplecticForm.integral_norm_fderivWithin_one_sq_inter_ball_le_rpow`)
-with the small-energy mean-value bound `d² ‖∂ₛu(z)‖² ≤ (512 / π) E(2d)` at a point `z` at distance
-`d` from the puncture (`TauCeti.exists_pos_sq_norm_fderivWithin_one_le_energy`), and the
-Cauchy--Riemann equation, which bounds `du` by `(1 + M) ‖∂ₛu‖`. These are the boundary
-counterparts of `TauCeti.SymplecticForm.exists_pos_norm_fderiv_le_rpow` and
-`TauCeti.SymplecticForm.exists_pos_integrableOn_deriv_radial` at an interior puncture, and share
-with them the real-variable step `Real.exists_pos_le_sqrt_mul_rpow_sub_one_of_le_mul_rpow` and
-the radial-length step `TauCeti.integrableOn_deriv_radial_of_norm_fderivWithin_le_rpow`.
+The bound combines the power decay $`E(r) \le A r^{2c / (1 + M)^2}` of the energy of the half-disc
+of radius $`r` ({name}`TauCeti.SymplecticForm.integral_norm_fderivWithin_one_sq_inter_ball_le_rpow`)
+with the small-energy mean-value bound $`d^2 \|\partial_s u(z)\|^2 \le (512 / \pi) E(2d)` at a point
+$`z` at distance $`d` from the puncture
+({name}`TauCeti.exists_pos_sq_norm_fderivWithin_one_le_energy`), and the Cauchy--Riemann equation,
+which bounds $`du` by $`(1 + M) \|\partial_s u\|`. These are the boundary counterparts of
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Energy.PointwiseDecay")}`TauCeti.SymplecticForm.exists_pos_norm_fderiv_le_rpow`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Energy.PointwiseDecay")}`TauCeti.SymplecticForm.exists_pos_integrableOn_deriv_radial`
+at an interior puncture, and share with them the real-variable step
+{name}`Real.exists_pos_le_sqrt_mul_rpow_sub_one_of_le_mul_rpow` and the radial-length step
+{name}`TauCeti.integrableOn_deriv_radial_of_norm_fderivWithin_le_rpow`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5 (removal of singularities, including boundary punctures with totally real boundary
   conditions).
 -/
@@ -85,16 +92,16 @@ private theorem exists_energy_power_bound_inter_ball
   simpa only [b, α, E, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using h
 
 omit [FiniteDimensional ℝ V] in
-/-- The point `x₀ + R / 2` lies on the real edge of the punctured half-disc, so a bound `M` on the
-norm of the target structure there is nonnegative. -/
+/-- The point $`x_0 + R / 2` lies on the real edge of the punctured half-disc, so a bound {lean}`M`
+on the norm of the target structure there is nonnegative. -/
 private theorem nonneg_of_forall_norm_le (hx₀ : x₀.im = 0) (hR : 0 < R)
     (hbound : ∀ z ∈ {z : ℂ | 0 ≤ z.im} ∩ (ball x₀ R \ {x₀}), ‖J (u z)‖ ≤ M) : 0 ≤ M :=
   (norm_nonneg _).trans (hbound (x₀ + ((R / 2 : ℝ) : ℂ))
     ⟨by simp [hx₀], by simpa [dist_eq_norm, abs_of_pos hR] using half_lt_self hR,
       by simpa using (half_pos hR).ne'⟩)
 
-/-- The power bound for the derivative in the real direction `∂ₛu`, from the power decay of the
-energy and the small-energy mean-value inequality. -/
+/-- The power bound for the derivative in the real direction $`\partial_s u`, from the power decay
+of the energy and the small-energy mean-value inequality. -/
 private theorem exists_pos_norm_fderivWithin_one_le_rpow
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (hR : 0 < R)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -134,10 +141,10 @@ private theorem exists_pos_norm_fderivWithin_one_le_rpow
   exact hreal _ (hmean z
     ⟨hz.1, by simpa only [mem_ball, dist_eq_norm] using hdε.trans hεR, hz.2.2⟩ hsmallE)
 
-/-- **Pointwise decay of the derivative at a boundary puncture.** The derivative within the closed
+/-- *Pointwise decay of the derivative at a boundary puncture.* The derivative within the closed
 upper half-plane of a finite-energy pseudoholomorphic half-disc with Lagrangian boundary values,
-as in the module docstring, has a power bound `‖du(z)‖ ≤ C |z - x₀| ^ (c / (1 + M)² - 1)` near
-the puncture, with exponent strictly greater than `-1`. Both the radius and the bound are uniform
+as in the module docstring, has a power bound $`\|du(z)\| \le C |z - x_0|^{c / (1 + M)^2 - 1}` near
+the puncture, with exponent strictly greater than $`-1`. Both the radius and the bound are uniform
 in the direction of approach. The value of the curve at the puncture is unrestricted. -/
 theorem exists_pos_norm_fderivWithin_le_rpow
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (hR : 0 < R)
@@ -171,12 +178,12 @@ theorem exists_pos_norm_fderivWithin_le_rpow
     _ ≤ (1 + M) * (√B + 1) * ‖z - x₀‖ ^ (c / (1 + M) ^ 2 - 1) := by
       nlinarith [Real.rpow_pos_of_pos hd (c / (1 + M) ^ 2 - 1)]
 
-/-- **Finite radial length at a boundary puncture.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_pos_norm_fderivWithin_le_rpow`, a finite-energy pseudoholomorphic
-half-disc with Lagrangian boundary values has integrable velocity along every radius into the
-closed upper half-plane sufficiently close to the puncture, including the two radii along the real
-axis. The radius is uniform over all such unit directions; no continuous extension at the missing
-endpoint is assumed. -/
+/-- *Finite radial length at a boundary puncture.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_pos_norm_fderivWithin_le_rpow`, a finite-energy
+pseudoholomorphic half-disc with Lagrangian boundary values has integrable velocity along every
+radius into the closed upper half-plane sufficiently close to the puncture, including the two radii
+along the real axis. The radius is uniform over all such unit directions; no continuous extension at
+the missing endpoint is assumed. -/
 theorem exists_pos_integrableOn_deriv_radial_inter
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c) (hR : 0 < R)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)

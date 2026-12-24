@@ -9,14 +9,17 @@ public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Basic
 import TauCeti.Geometry.Symplectic.JHolomorphic.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # J-holomorphic maps for varying almost complex structures
 
 This file defines J-holomorphic maps between real normed spaces equipped with point-dependent almost
-complex structures. At `x`, the Cauchy--Riemann equation is `dfₓ ∘ J(x) = J'(f(x)) ∘ dfₓ`; in
-particular, the target structure is evaluated at the image point. This is the local-coordinate model
-for J-holomorphic curves.
+complex structures. At $`x`, the Cauchy--Riemann equation is
+$`df_x \circ J(x) = J'(f(x)) \circ df_x`; in particular, the target structure is evaluated at the
+image point. This is the local-coordinate model for J-holomorphic curves.
 
 The almost complex structures remain unbundled functions. No regularity is imposed on them by the
 definition: continuity or smoothness belongs among the separate hypotheses of analytic results that
@@ -24,21 +27,26 @@ need it. The constant-structure API is recovered by specializing both functions 
 
 ## Main declarations
 
-* `TauCeti.IsJHolomorphicAt`: J-holomorphicity at a point for varying structures.
-* `TauCeti.IsJHolomorphicWithinAt`: the corresponding within-set predicate.
-* `TauCeti.IsJHolomorphicOn` and `TauCeti.IsJHolomorphic`: setwise and global predicates.
-* `TauCeti.IsJHolomorphicAt.comp`: composition of J-holomorphic maps.
-* `TauCeti.isJHolomorphicAt_iff_fderiv_one_add_apply_fderiv_I_eq_zero`: a curve `u : ℂ → V`
-  differentiable at `z` is J-holomorphic there for the standard structure of `ℂ` exactly when it
-  solves the Cauchy--Riemann equation `∂ₛu + J(u) ∂ₜu = 0` at `z`.
+* {forward}`TauCeti.IsJHolomorphicAt`: J-holomorphicity at a point for varying structures.
+* {forward}`TauCeti.IsJHolomorphicWithinAt`: the corresponding within-set predicate.
+* {forward}`TauCeti.IsJHolomorphicOn` and {forward}`TauCeti.IsJHolomorphic`: setwise and global
+  predicates.
+* {forward}`TauCeti.IsJHolomorphicAt.comp`: composition of J-holomorphic maps.
+* {forward}`TauCeti.isJHolomorphicAt_iff_fderiv_one_add_apply_fderiv_I_eq_zero`: a curve
+  $`u : \mathbb{C} \to V` differentiable at $`z` is J-holomorphic there for the standard structure
+  of $`\mathbb{C}` exactly when it solves the Cauchy--Riemann equation
+  $`\partial_s u + J(u)\, \partial_t u = 0` at $`z`.
 
 The within-set predicate carries the same two structural lemmas as the constant-structure one:
-`IsJHolomorphicWithinAt.mono` shrinks the set and `isJHolomorphicWithinAt_univ` identifies the
-`Set.univ` case with `IsJHolomorphicAt`. `IsJHolomorphicOn.mono` and `isJHolomorphicOn_univ`
-follow from them pointwise, and `IsOpen.isJHolomorphicOn_iff` reduces the setwise predicate on an
-open set to the pointwise one.
+{forward (full := TauCeti.IsJHolomorphicWithinAt.mono)}`IsJHolomorphicWithinAt.mono` shrinks the set
+and {forward (full := TauCeti.isJHolomorphicWithinAt_univ)}`isJHolomorphicWithinAt_univ` identifies
+the {name}`Set.univ` case with {forward (full := TauCeti.IsJHolomorphicAt)}`IsJHolomorphicAt`.
+{forward (full := TauCeti.IsJHolomorphicOn.mono)}`IsJHolomorphicOn.mono` and
+{forward (full := TauCeti.isJHolomorphicOn_univ)}`isJHolomorphicOn_univ` follow from them pointwise,
+and {forward}`IsOpen.isJHolomorphicOn_iff` reduces the setwise predicate on an open set to the
+pointwise one.
 
-The convention follows McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
+The convention follows McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
 Section 2.1.
 -/
 
@@ -421,22 +429,23 @@ lemma IsJHolomorphic.comp {J : U → AlmostComplexStructure U}
     (hf : IsJHolomorphic J J' f) : IsJHolomorphic J J'' (g ∘ f) :=
   fun x ↦ (hg (f x)).comp (hf x)
 
-/-! ### Curves from `ℂ` -/
+/-! ### Curves from $`\mathbb{C}` -/
 
 section Curve
 
 variable {J : V → AlmostComplexStructure V} {u : ℂ → V} {z : ℂ}
 
-/-- A curve that is `J`-holomorphic at `z` for the standard complex structure of `ℂ` satisfies
-the Cauchy--Riemann equation in the form `∂ₜu = J(u) ∂ₛu`. -/
+/-- A curve that is {lean}`J`-holomorphic at {lean}`z` for the standard complex structure of
+$`\mathbb{C}` satisfies the Cauchy--Riemann equation in the form
+$`\partial_t u = J(u)\, \partial_s u`. -/
 theorem IsJHolomorphicAt.fderiv_I_eq
     (h : IsJHolomorphicAt (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ) J u z) :
     fderiv ℝ u z Complex.I = J (u z) (fderiv ℝ u z 1) := by
   simpa [AlmostComplexStructure.ofComplexModule_apply] using h.fderiv_apply_commute (v := 1)
 
-/-- A curve `u : ℂ → V` differentiable at `z` is `J`-holomorphic there for the standard structure
-of `ℂ = {s + i t}` exactly when it solves the Cauchy--Riemann equation `∂ₛu + J(u) ∂ₜu = 0`
-at `z`. -/
+/-- A curve $`u : \mathbb{C} \to V` differentiable at {lean}`z` is {lean}`J`-holomorphic there for
+the standard structure of $`\mathbb{C} = \{s + i t\}` exactly when it solves the Cauchy--Riemann
+equation $`\partial_s u + J(u)\, \partial_t u = 0` at {lean}`z`. -/
 theorem isJHolomorphicAt_iff_fderiv_one_add_apply_fderiv_I_eq_zero
     (hu : DifferentiableAt ℝ u z) :
     IsJHolomorphicAt (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ) J u z ↔

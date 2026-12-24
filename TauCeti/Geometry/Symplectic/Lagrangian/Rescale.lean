@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Exact
 public import TauCeti.Geometry.Symplectic.Lagrangian.SymplecticTangent
 public import TauCeti.Geometry.Symplectic.Manifold.Rescale
 
+set_option doc.verso true
+
 /-!
 # Lagrangian maps under constant rescaling
 
@@ -17,12 +19,12 @@ symplectic tangent images unchanged. It therefore preserves Lagrangian immersion
 smooth immersion and dimension condition. These facts apply to embedded submanifolds through any
 smooth embedding parametrizing them.
 
-For an exact Lagrangian map with `f*θ = dh`, scaling the ambient primitive to `c • θ` scales its
-specified primitive function to `c • h`. Both implications hold for every nonzero real `c`;
-positivity is unnecessary. The ambient identity `σ = -dθ` scales in the same way, as recorded in
-`TauCeti.Geometry.Symplectic.Manifold.Rescale`.
+For an exact Lagrangian map with $`f\cdot\theta = dh`, scaling the ambient primitive to
+$`c \cdot \theta` scales its specified primitive function to $`c \cdot h`. Both implications hold
+for every nonzero real $`c`; positivity is unnecessary. The ambient identity $`\sigma = -d\theta`
+scales in the same way, as recorded in {module}`TauCeti.Geometry.Symplectic.Manifold.Rescale`.
 
-The conventions follow McDuff--Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+The conventions follow McDuff--Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public section

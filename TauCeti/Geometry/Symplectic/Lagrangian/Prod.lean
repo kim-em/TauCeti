@@ -8,40 +8,48 @@ module
 public import TauCeti.Geometry.Manifold.MFDeriv.Graph
 public import TauCeti.Geometry.Symplectic.Lagrangian.SymplecticTangent
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of isotropic, coisotropic and Lagrangian maps and of symplectic tangent images
 
-Let `σ₁` and `σ₂` be nondegenerate two-forms on `M₁` and `M₂`, and give `M₁ × M₂` the product form
-`pr₁*σ₁ + pr₂*σ₂` (`TauCeti.SmoothTwoForm.prod`). For maps `f₁ : N₁ → M₁` and `f₂ : N₂ → M₂`, the
-tangent image of the product map `f₁ × f₂` at `(x₁, x₂)` is the product of the tangent images of
-`f₁` at `x₁` and of `f₂` at `x₂`, and the tangent-space form of the product is the direct sum of
-those of the factors. The linear product formulas of
-`TauCeti.Geometry.Symplectic.Lagrangian.Constructions` then show that `f₁ × f₂` is isotropic,
-coisotropic or Lagrangian, or has symplectic tangent images, exactly when both factors do. This
-needs the factors to be differentiable, since the tangent image of a map is taken with `mfderiv`,
-and the sources to be nonempty for the converse: a product with an empty source has empty source
-and satisfies every predicate vacuously. In particular a product of Lagrangian immersions is a
-Lagrangian immersion.
+Let $`\sigma_1` and $`\sigma_2` be nondegenerate two-forms on $`M_1` and $`M_2`, and give
+$`M_1 \times M_2` the product form $`pr_1\cdot\sigma_1 + pr_2\cdot\sigma_2`
+({name}`TauCeti.SmoothTwoForm.prod`). For maps $`f_1 : N_1 \to M_1` and $`f_2 : N_2 \to M_2`, the
+tangent image of the product map $`f_1 \times f_2` at $`(x_1, x_2)` is the product of the tangent
+images of $`f_1` at $`x_1` and of $`f_2` at $`x_2`, and the tangent-space form of the product is the
+direct sum of those of the factors. The linear product formulas of
+{module}`TauCeti.Geometry.Symplectic.Lagrangian.Constructions` then show that $`f_1 \times f_2` is
+isotropic, coisotropic or Lagrangian, or has symplectic tangent images, exactly when both factors
+do. This needs the factors to be differentiable, since the tangent image of a map is taken with
+{name}`mfderiv`, and the sources to be nonempty for the converse: a product with an empty source has
+empty source and satisfies every predicate vacuously. In particular a product of Lagrangian
+immersions is a Lagrangian immersion.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isIsotropicMap_prodMap_iff`,
-  `isCoisotropicMap_prodMap_iff`, `isLagrangianMap_prodMap_iff`: a product of differentiable maps
-  from nonempty manifolds is isotropic, coisotropic or Lagrangian exactly when both factors are.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.hasSymplecticTangentImages_prodMap_iff`: likewise for
-  symplectic tangent images.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicMap.prodMap`, `IsCoisotropicMap.prodMap`,
-  `IsLagrangianMap.prodMap`, `HasSymplecticTangentImages.prodMap`: the forward directions, which
-  need no nonempty sources.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianImmersion.prodMap`: a product of Lagrangian
-  immersions is a Lagrangian immersion.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isIsotropicMap_prodMap_iff`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isCoisotropicMap_prodMap_iff)}`isCoisotropicMap_prodMap_iff`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isLagrangianMap_prodMap_iff)}`isLagrangianMap_prodMap_iff`:
+  a product of differentiable maps from nonempty manifolds is isotropic, coisotropic or Lagrangian
+  exactly when both factors are.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hasSymplecticTangentImages_prodMap_iff`: likewise
+  for symplectic tangent images.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsIsotropicMap.prodMap`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsCoisotropicMap.prodMap)}`IsCoisotropicMap.prodMap`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap.prodMap)}`IsLagrangianMap.prodMap`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.HasSymplecticTangentImages.prodMap)}`HasSymplecticTangentImages.prodMap`:
+  the forward directions, which need no nonempty sources.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianImmersion.prodMap`: a product of
+  Lagrangian immersions is a Lagrangian immersion.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 3.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.4.
 -/
 

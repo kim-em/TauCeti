@@ -11,50 +11,58 @@ import Mathlib.Analysis.Complex.Conformal
 import TauCeti.Analysis.Calculus.FDeriv.PullbackEnd
 import TauCeti.Analysis.Complex.CauchyRiemann.NearlyHolomorphic
 import TauCeti.Geometry.Symplectic.Complex.Module.Conjugacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Accumulating coincidences of pseudoholomorphic discs factor locally
 
-Let `J : V → (V →L[ℝ] V)` be an almost complex structure of class `C²` on a finite-dimensional
-real normed space, written in coordinates, and let `u₀, u₁ : ℂ → V` be `J`-holomorphic discs,
-`∂ₛu + J(u) ∂ₜu = 0`, with `u₀ 0 = u₁ 0` and `du₀(0) ≠ 0`. If there are exact coincidences
-`u₀ (z_ν) = u₁ (ζ_ν)` with `z_ν, ζ_ν → 0` and `ζ_ν ≠ 0`, then near `0` the second disc factors
-through the first: `u₁ = u₀ ∘ φ` for a holomorphic `φ` with `φ 0 = 0`
-(`TauCeti.exists_eqOn_comp_of_cauchyRiemann`). This is McDuff–Salamon's Lemma 2.4.3, the local
-input to the factorization of a curve through a simple one. The second disc may be critical at
-`0`: `u₀ (z) = (z, 0)` and `u₁ (ζ) = (ζ², 0)` factor through `φ (ζ) = ζ²`.
+Let $`J`, a map assigning to each point of $`V` a continuous $`\mathbb{R}`-linear map from $`V` to
+$`V`, be an almost complex structure of class $`C^2` on a finite-dimensional real normed space,
+written in coordinates, and let $`u_0, u_1 : \mathbb{C} \to V` be $`J`-holomorphic discs,
+$`\partial_s u + J(u)\, \partial_t u = 0`, with $`u_0 0 = u_1 0` and $`du_0(0) \ne 0`. If there are
+exact coincidences $`u_0 (z_{\nu}) = u_1 (\zeta_{\nu})` with $`z_{\nu}, \zeta_{\nu} \to 0` and
+$`\zeta_{\nu} \ne 0`, then near $`0` the second disc factors through the first:
+$`u_1 = u_0 \circ \varphi` for a holomorphic $`\varphi` with $`\varphi 0 = 0`
+({forward}`TauCeti.exists_eqOn_comp_of_cauchyRiemann`). This is McDuff–Salamon's Lemma 2.4.3, the
+local input to the factorization of a curve through a simple one. The second disc may be critical at
+$`0`: $`u_0 (z) = (z, 0)` and $`u_1 (\zeta) = (\zeta^2, 0)` factor through
+$`\varphi (\zeta) = \zeta^2`.
 
-The proof works in the coordinates adapted to `u₀` of
-`TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le`, in which `u₀` is the zero
-section `a ↦ (a, 0)` and the structure read in the chart differs from `i` by at most a constant
-times the normal coordinate.
+The proof works in the coordinates adapted to $`u_0` of
+{name}`TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le`, in which $`u_0` is the zero
+section $`a \mapsto (a, 0)` and the structure read in the chart differs from $`i` by at most a
+constant times the normal coordinate.
 
-* **A complex normal frame.** The structure `J(u₀ 0)` makes `V` a complex vector space in which
-  `du₀(0)` spans a complex line; a complex frame of its orthogonal complement, read in a frame
-  `ℂᵐ → V` turning `J(u₀ 0)` into `i`, is the frame `W` the adapted chart needs
-  (`TauCeti.exists_euclideanSpace_bijective_coprod`, in
-  `TauCeti/Geometry/Symplectic/Complex/Module/Conjugacy.lean`).
-* **The normal component vanishes.** In the chart, `u₁` becomes `(a, b)` and `b` satisfies
-  `‖∂ₛb + i ∂ₜb‖ ≤ C ‖b‖ ‖∂ₜ(a, b)‖` (`TauCeti.norm_snd_add_I_smul_snd_le`). So `b` solves the
-  linear equation `∂ₛb + i ∂ₜb + C' b = 0` for the bounded rank-one coefficient
-  `C' = -(∂ₛb + i ∂ₜb) b* / ‖b‖²`, and by Carleman's similarity principle its zeros are isolated
-  unless it vanishes identically. The coincidences are zeros of `b` accumulating at `0`, so
-  `b = 0` near `0` (`TauCeti.eqOn_zero_of_frequently_eq_zero_of_norm_add_I_smul_le`, in
-  `TauCeti/Analysis/Complex/CauchyRiemann/NearlyHolomorphic.lean`).
-* **The tangential component is holomorphic.** The equation transported into the chart
-  (`OpenPartialHomeomorph.fderiv_symm_comp_add_pullbackEnd_eq_zero`) holds for the structure
-  read in the chart, which is `i` on the zero section. So `(a, 0)` solves the Cauchy–Riemann
-  equation for `i`, its component `a` is holomorphic, and `u₁ = u₀ ∘ a`.
+* *A complex normal frame.* The structure $`J(u_0 0)` makes $`V` a complex vector space in which
+  $`du_0(0)` spans a complex line; a complex frame of its orthogonal complement, read in a frame
+  $`\mathbb{C}^m \to V` turning $`J(u_0 0)` into $`i`, is the frame $`W` the adapted chart needs
+  ({name}`TauCeti.exists_euclideanSpace_bijective_coprod`, in
+  {module}`TauCeti.Geometry.Symplectic.Complex.Module.Conjugacy`).
+* *The normal component vanishes.* In the chart, $`u_1` becomes $`(a, b)` and $`b` satisfies
+  $`\|\partial_s b + i\, \partial_t b\| \le C \|b\| \|\partial_t(a, b)\|`
+  ({name}`TauCeti.norm_snd_add_I_smul_snd_le`). So $`b` solves the linear equation
+  $`\partial_s b + i\, \partial_t b + C' b = 0` for the bounded rank-one coefficient
+  $`C' = -(\partial_s b + i\, \partial_t b) b^* / \|b\|^2`, and by Carleman's similarity principle
+  its zeros are isolated unless it vanishes identically. The coincidences are zeros of $`b`
+  accumulating at $`0`, so $`b = 0` near $`0`
+  ({name}`TauCeti.eqOn_zero_of_frequently_eq_zero_of_norm_add_I_smul_le`, in
+  {module}`TauCeti.Analysis.Complex.CauchyRiemann.NearlyHolomorphic`).
+* *The tangential component is holomorphic.* The equation transported into the chart
+  ({name}`OpenPartialHomeomorph.fderiv_symm_comp_add_pullbackEnd_eq_zero`) holds for the structure
+  read in the chart, which is $`i` on the zero section. So $`(a, 0)` solves the Cauchy–Riemann
+  equation for $`i`, its component $`a` is holomorphic, and $`u_1 = u_0 \circ a`.
 
 No Micallef–White normal form is used.
 
 ## Main results
 
-* `TauCeti.exists_eqOn_comp_of_cauchyRiemann`: McDuff–Salamon's Lemma 2.4.3.
+* {forward}`TauCeti.exists_eqOn_comp_of_cauchyRiemann`: McDuff–Salamon's Lemma 2.4.3.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 2.4, Lemma 2.4.3 and its proof.
 -/
 
@@ -71,10 +79,11 @@ section Normal
 
 variable {N : Type*} [NormedAddCommGroup N] [InnerProductSpace ℂ N] [FiniteDimensional ℂ N]
 
-/-- **The normal component of a disc in adapted coordinates.** In coordinates `ℂ × N`, let `v` be
-a `C¹` solution of `∂ₛv + A(v) ∂ₜv = 0` on a connected open set `Ω`, for a structure `A` within
-`C ‖p.2‖` of `i` along `v`. If the zeros of the normal component `(v ·).2` accumulate at a point of
-`Ω`, the normal component vanishes on `Ω`. -/
+/-- *The normal component of a disc in adapted coordinates.* In coordinates $`\mathbb{C} \times N`,
+let {lean}`v` be a $`C^1` solution of $`\partial_s v + A(v)\, \partial_t v = 0` on a connected open
+set {lean}`Ω`, for a structure {lean}`A` within {lean}`fun p : ℂ × N => C * ‖p.2‖` of $`i` along
+{lean}`v`. If the zeros of the normal component {lean}`fun w => (v w).2` accumulate at a point of
+{lean}`Ω`, the normal component vanishes on {lean}`Ω`. -/
 private theorem eqOn_zero_snd_of_cauchyRiemann {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) {v : ℂ → ℂ × N} {A : ℂ × N → ℂ × N →L[ℝ] ℂ × N} {C : ℝ}
     (hv : ContDiffOn ℝ 1 v Ω) (hCR : ∀ w ∈ Ω, fderiv ℝ v w 1 + A (v w) (fderiv ℝ v w I) = 0)
@@ -95,12 +104,14 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {J : V → V →
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Accumulating coincidences factor** (McDuff–Salamon, Lemma 2.4.3). Let `J` be of class `C²`
-on an open set `Ω ⊆ V`, let `u₀` be of class `C²` on an open `U₀ ∋ 0` with values in `Ω` and
-`u₁` of class `C¹` on an open `U₁ ∋ 0`, both solving `∂ₛu + J(u) ∂ₜu = 0`, with `J(u₀)² = -1`.
-Suppose `du₀(0) ≠ 0` and `u₀ (z ν) = u₁ (ζ ν)` for sequences `z ν, ζ ν → 0` with `ζ ν ≠ 0`.
-Then near `0` the disc `u₁` is `u₀ ∘ φ` for a holomorphic `φ` with `φ 0 = 0`, taking values in
-`U₀`. The map `φ` may be critical at `0`. -/
+/-- *Accumulating coincidences factor* (McDuff–Salamon, Lemma 2.4.3). Let {lean}`J` be of class
+$`C^2` on an open set $`\Omega \subseteq V`, let {lean}`u₀` be of class $`C^2` on an open
+$`U_0 \ni 0` with values in {lean}`Ω` and {lean}`u₁` of class $`C^1` on an open $`U_1 \ni 0`, both
+solving $`\partial_s u + J(u)\, \partial_t u = 0`, with $`J(u_0)^2 = -1`. Suppose $`du_0(0) \ne 0`
+and {lean}`∀ ν, u₀ (z ν) = u₁ (ζ ν)` for sequences $`z \nu, \zeta \nu \to 0` with
+$`\zeta \nu \ne 0`. Then near $`0` the disc {lean}`u₁` is $`u_0 \circ \varphi` for a holomorphic
+$`\varphi` with $`\varphi 0 = 0`, taking values in {lean}`U₀`. The map $`\varphi` may be critical at
+$`0`. -/
 theorem exists_eqOn_comp_of_cauchyRiemann {Ω : Set V} {U₀ U₁ : Set ℂ} {u₀ u₁ : ℂ → V}
     (hΩ : IsOpen Ω) (hU₀ : IsOpen U₀) (hU₁ : IsOpen U₁) (h0₀ : 0 ∈ U₀) (h0₁ : 0 ∈ U₁)
     (hJ : ContDiffOn ℝ 2 J Ω) (hu₀ : ContDiffOn ℝ 2 u₀ U₀) (hu₀Ω : MapsTo u₀ U₀ Ω)

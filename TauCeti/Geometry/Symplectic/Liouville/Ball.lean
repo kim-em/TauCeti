@@ -9,53 +9,59 @@ public import TauCeti.Geometry.Manifold.Flow.NormedSpace
 public import TauCeti.Geometry.Symplectic.Liouville.LinearAtInfinity
 public import TauCeti.Geometry.Symplectic.Liouville.Radial.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed ball of a symplectic vector space as a Liouville domain
 
-Let `ω` be a linear symplectic form on a finite-dimensional real inner product space `E`, regarded
-as the constant symplectic form `TauCeti.SymplecticForm.constSmooth ω` on `E`, with its radial
-primitive `λₓ(v) = ω(x, v) / 2` (`TauCeti.SymplecticForm.radialPrimitive`) and Liouville field
-`Z(x) = x / 2`. No compatibility between `ω` and the inner product is needed.
+Let $`\omega` be a linear symplectic form on a finite-dimensional real inner product space $`E`,
+regarded as the constant symplectic form {name}`TauCeti.SymplecticForm.constSmooth` of ω on $`E`,
+with its radial primitive $`\lambda_x(v) = \omega(x, v) / 2`
+({name}`TauCeti.SymplecticForm.radialPrimitive`) and Liouville field $`Z(x) = x / 2`. No
+compatibility between $`\omega` and the inner product is needed.
 
-The Liouville field points strictly out of every closed ball `B = closedBall 0 r`, `r > 0`, along
-its boundary sphere, the level `‖x‖² = r²`: the derivative of `‖x‖²` along `Z` is `‖x‖²`. So `B` is
-a Liouville domain (`TauCeti.SymplecticForm.isLiouvilleDomain_closedBall`). The flow of `Z` is the
-dilation `x ↦ e^(t/2) • x` (`TauCeti.flowOf_dilation`), which is defined for all time and shrinks
-every point into `B`, so `E` is the completion of `B`
-(`TauCeti.SymplecticForm.isLiouvilleCompletion_closedBall`).
+The Liouville field points strictly out of every closed ball $`B = \operatorname{closedBall}(0, r)`,
+$`r > 0`, along its boundary sphere, the level $`\|x\|^2 = r^2`: the derivative of $`\|x\|^2` along
+$`Z` is $`\|x\|^2`. So $`B` is a Liouville domain
+({forward}`TauCeti.SymplecticForm.isLiouvilleDomain_closedBall`). The flow of $`Z` is the dilation
+$`x \mapsto e^{t/2} \cdot x` ({name}`TauCeti.flowOf_dilation`), which is defined for all time and
+shrinks every point into $`B`, so $`E` is the completion of $`B`
+({forward}`TauCeti.SymplecticForm.isLiouvilleCompletion_closedBall`).
 
-The point `x` with `‖x‖ > r` is reached from the boundary point `(r / ‖x‖) • x` by flowing for the
-time `2 log (‖x‖ / r)`, so the radial coordinate of the cylindrical end is
-`ρ(x) = ‖x‖² / r²` there, and `1` on `B`
-(`TauCeti.liouvilleRadialCoordinate_closedBall`). For the unit ball it is `‖x‖²` outside the
-ball.
-In particular the quadratic Hamiltonian `a ‖x‖²` is linear at infinity, with slope `a r²`
-(`TauCeti.isLinearAtInfinity_mul_norm_sq`). These are the Hamiltonians whose direct
-limit over the slope defines the symplectic homology of the ball.
+The point $`x` with $`\|x\| > r` is reached from the boundary point $`(r / \|x\|) \cdot x` by
+flowing for the time $`2 \log (\|x\| / r)`, so the radial coordinate of the cylindrical end is
+$`\rho(x) = \|x\|^2 / r^2` there, and $`1` on $`B`
+({forward}`TauCeti.liouvilleRadialCoordinate_closedBall`). For the unit ball it is $`\|x\|^2`
+outside the ball. In particular the quadratic Hamiltonian $`a \|x\|^2` is linear at infinity, with
+slope $`a r^2` ({forward}`TauCeti.isLinearAtInfinity_mul_norm_sq`). These are the Hamiltonians whose
+direct limit over the slope defines the symplectic homology of the ball.
 
-For `E = ℝ²ⁿ` with coordinates `(q, p)` and `ω = Σⱼ dqⱼ ∧ dpⱼ`, the primitive is
-`λ = ½ Σⱼ (qⱼ dpⱼ - pⱼ dqⱼ)` and `B` is the standard ball `D²ⁿ`. The opposite primitive
-`½ Σⱼ (pⱼ dqⱼ - qⱼ dpⱼ)`, whose differential is `-ω`, is the primitive of no Liouville domain for
-`ω` (`TauCeti.SymplecticForm.not_isLiouvilleDomain_neg_radialPrimitive`).
+For $`E = \mathbb{R}^{2n}` with coordinates $`(q, p)` and $`\omega = \Sigma_j dq_j \land dp_j`, the
+primitive is $`\lambda = \frac{1}{2} \Sigma_j (q_j dp_j - p_j dq_j)` and $`B` is the standard ball
+$`D^{2n}`. The opposite primitive $`\frac{1}{2} \Sigma_j (p_j dq_j - q_j dp_j)`, whose differential
+is $`-\omega`, is the primitive of no Liouville domain for $`\omega`
+({forward}`TauCeti.SymplecticForm.not_isLiouvilleDomain_neg_radialPrimitive`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.isLiouvilleDomain_closedBall`: a closed ball of positive radius is a
-  Liouville domain for the constant form and its radial primitive.
-* `TauCeti.SymplecticForm.isLiouvilleCompletion_closedBall`: the vector space is its completion.
-* `TauCeti.SymplecticForm.not_isLiouvilleDomain_neg_radialPrimitive`: the opposite primitive
-  `-λ` is the primitive of no Liouville domain.
-* `TauCeti.liouvilleRadialCoordinate_closedBall`: the radial coordinate is
-  `max 1 (‖x‖² / r²)`.
-* `TauCeti.isLinearAtInfinity_mul_norm_sq`: `a ‖x‖²` is linear at infinity with
-  slope `a r²`.
+* {forward}`TauCeti.SymplecticForm.isLiouvilleDomain_closedBall`: a closed ball of positive radius
+  is a Liouville domain for the constant form and its radial primitive.
+* {forward}`TauCeti.SymplecticForm.isLiouvilleCompletion_closedBall`: the vector space is its
+  completion.
+* {forward}`TauCeti.SymplecticForm.not_isLiouvilleDomain_neg_radialPrimitive`: the opposite
+  primitive $`-\lambda` is the primitive of no Liouville domain.
+* {forward}`TauCeti.liouvilleRadialCoordinate_closedBall`: the radial coordinate is
+  $`\max(1, \|x\|^2 / r^2)`.
+* {forward}`TauCeti.isLinearAtInfinity_mul_norm_sq`: $`a \|x\|^2` is linear at infinity with
+  slope $`a r^2`.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (the radial Liouville vector field of a symplectic vector space).
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (Liouville domains, their completions and Hamiltonians linear at infinity).
 -/
 
@@ -72,8 +78,8 @@ section RadialCoordinate
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {r : ℝ}
 
-/-- The backward flow of the field `x / 2` carries `x` into the closed ball of radius `r > 0` at a
-time `t ≥ 0` exactly when `t ≥ 2 log (‖x‖ / r)`. -/
+/-- The backward flow of the field $`x / 2` carries {lean}`x` into the closed ball of radius
+$`r > 0` at a time $`t \ge 0` exactly when $`t \ge 2 \log (\|x\| / r)`. -/
 private theorem flowOf_neg_two_inv_smul_mem_closedBall_iff (hr : 0 < r) (x : E) {t : ℝ}
     (ht : 0 ≤ t) :
     flowOf (I := 𝓘(ℝ, E)) (fun y : E ↦ (2⁻¹ : ℝ) • y) (-t) x ∈ closedBall (0 : E) r ↔
@@ -87,16 +93,16 @@ private theorem flowOf_neg_two_inv_smul_mem_closedBall_iff (hr : 0 < r) (x : E) 
       Real.log_exp, Real.log_div hx.ne' hr.ne']
     constructor <;> intro h <;> linarith
 
-/-- The backward flow of the field `x / 2` carries every point into the closed ball of radius
-`r > 0`. -/
+/-- The backward flow of the field $`x / 2` carries every point into the closed ball of radius
+$`r > 0`. -/
 private theorem exists_flowOf_two_inv_smul_mem_closedBall (hr : 0 < r) (x : E) :
     ∃ t, flowOf (I := 𝓘(ℝ, E)) (fun y : E ↦ (2⁻¹ : ℝ) • y) t x ∈ closedBall (0 : E) r :=
   ⟨_, (flowOf_neg_two_inv_smul_mem_closedBall_iff hr x (le_max_left 0 _)).2 (le_max_right _ _)⟩
 
-/-- **The radial coordinate of the dilation field over a closed ball.** For the field `x / 2`,
-the Liouville field of the radial primitive of a linear symplectic form, and the closed ball of
-radius `r > 0`, the radial coordinate is `1` on the ball and `‖x‖² / r²` outside it. For the unit
-ball it is `‖x‖²` outside the ball. -/
+/-- *The radial coordinate of the dilation field over a closed ball.* For the field $`x / 2`, the
+Liouville field of the radial primitive of a linear symplectic form, and the closed ball of radius
+$`r > 0`, the radial coordinate is $`1` on the ball and $`\|x\|^2 / r^2` outside it. For the unit
+ball it is $`\|x\|^2` outside the ball. -/
 theorem liouvilleRadialCoordinate_closedBall (hr : 0 < r) (x : E) :
     liouvilleRadialCoordinate (I := 𝓘(ℝ, E)) (fun y : E ↦ (2⁻¹ : ℝ) • y) (closedBall (0 : E) r)
       x = max 1 (‖x‖ ^ 2 / r ^ 2) := by
@@ -114,9 +120,10 @@ theorem liouvilleRadialCoordinate_closedBall (hr : 0 < r) (x : E) :
     simp
   · rw [← Nat.cast_two, ← Real.log_pow, Real.exp_log (by positivity), div_pow]
 
-/-- **Quadratic Hamiltonians are linear at infinity.** Over the closed ball of radius `r > 0` in a
-finite-dimensional real normed space, with the field `x / 2`, the Hamiltonian `a ‖x‖²` is linear at
-infinity with slope `a r²`: outside the ball it is `a r²` times the radial coordinate. -/
+/-- *Quadratic Hamiltonians are linear at infinity.* Over the closed ball of radius $`r > 0` in a
+finite-dimensional real normed space, with the field $`x / 2`, the Hamiltonian $`a \|x\|^2` is
+linear at infinity with slope $`a r^2`: outside the ball it is $`a r^2` times the radial coordinate.
+-/
 theorem isLinearAtInfinity_mul_norm_sq [ProperSpace E] (hr : 0 < r) (a : ℝ) :
     IsLinearAtInfinity (I := 𝓘(ℝ, E)) (fun y : E ↦ (2⁻¹ : ℝ) • y) (closedBall (0 : E) r)
       (fun x ↦ a * ‖x‖ ^ 2) (a * r ^ 2) := by
@@ -133,7 +140,7 @@ namespace SymplecticForm
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {r : ℝ}
 
-/-- The derivative of `‖x‖²` along the Liouville field `Z(x) = x / 2` is `‖x‖²`. -/
+/-- The derivative of $`\|x\|^2` along the Liouville field $`Z(x) = x / 2` is $`\|x\|^2`. -/
 private theorem mvfderiv_norm_sq_two_inv_smul (x : E) :
     mvfderiv 𝓘(ℝ, E) (fun y : E ↦ ‖y‖ ^ 2) x ((2⁻¹ : ℝ) • x) = ‖x‖ ^ 2 := by
   refine (mvfderiv_eq_fderiv_apply _ x _).trans ?_
@@ -141,11 +148,11 @@ private theorem mvfderiv_norm_sq_two_inv_smul (x : E) :
 
 variable [FiniteDimensional ℝ E] (ω : SymplecticForm E)
 
-/-- **A closed ball of a symplectic vector space is a Liouville domain.** For a linear symplectic
-form `ω` on a finite-dimensional real inner product space and `r > 0`, the closed ball of radius
-`r` is a Liouville domain for the constant form `ω` with its radial primitive
-`λₓ(v) = ω(x, v) / 2`: the Liouville field `x / 2` points strictly outwards along the sphere
-`‖x‖² = r²`. -/
+/-- *A closed ball of a symplectic vector space is a Liouville domain.* For a linear symplectic form
+{lean}`ω` on a finite-dimensional real inner product space and $`r > 0`, the closed ball of radius
+{lean}`r` is a Liouville domain for the constant form {lean}`ω` with its radial primitive
+$`\lambda_x(v) = \omega(x, v) / 2`: the Liouville field $`x / 2` points strictly outwards along the
+sphere $`\|x\|^2 = r^2`. -/
 theorem isLiouvilleDomain_closedBall (hr : 0 < r) :
     IsLiouvilleDomain ω.constSmooth ω.radialPrimitive (closedBall (0 : E) r) where
   isNondegenerate := ω.isNondegenerate_constSmooth
@@ -161,9 +168,9 @@ theorem isLiouvilleDomain_closedBall (hr : 0 < r) :
       rw [mvfderiv_norm_sq_two_inv_smul, hx]
       exact pow_pos hr 2
 
-/-- **A symplectic vector space is the completion of each of its closed balls.** The flow
-`x ↦ e^(t/2) • x` of the Liouville field `x / 2` of the radial primitive is defined for all time,
-and carries every point into the closed ball of radius `r > 0`. -/
+/-- *A symplectic vector space is the completion of each of its closed balls.* The flow
+$`x \mapsto e^{t/2} \cdot x` of the Liouville field $`x / 2` of the radial primitive is defined for
+all time, and carries every point into the closed ball of radius $`r > 0`. -/
 theorem isLiouvilleCompletion_closedBall (hr : 0 < r) :
     IsLiouvilleCompletion ω.constSmooth ω.radialPrimitive (closedBall (0 : E) r) where
   toIsLiouvilleDomain := ω.isLiouvilleDomain_closedBall hr
@@ -178,11 +185,13 @@ namespace SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [Nontrivial V] (ω : SymplecticForm V)
 
-/-- **The opposite radial primitive is excluded.** On a nonzero symplectic vector space, no set is
-a Liouville domain for the constant form `ω` with the primitive `-λ`, `λₓ(v) = ω(x, v) / 2`: its
-differential is `-ω`. For `ω = Σⱼ dqⱼ ∧ dpⱼ` this primitive is `½ Σⱼ (pⱼ dqⱼ - qⱼ dpⱼ)`, so the
-standard ball `D²ⁿ` is a Liouville domain for `½ Σⱼ (qⱼ dpⱼ - pⱼ dqⱼ)` but not for its negative
-`½ Σⱼ (pⱼ dqⱼ - qⱼ dpⱼ)`. -/
+/-- *The opposite radial primitive is excluded.* On a nonzero symplectic vector space, no set is a
+Liouville domain for the constant form {lean}`ω` with the primitive $`-\lambda`,
+$`\lambda_x(v) = \omega(x, v) / 2`: its differential is $`-\omega`. For
+$`\omega = \Sigma_j dq_j \land dp_j` this primitive is
+$`\frac{1}{2} \Sigma_j (p_j dq_j - q_j dp_j)`, so the standard ball $`D^{2n}` is a Liouville domain
+for $`\frac{1}{2} \Sigma_j (q_j dp_j - p_j dq_j)` but not for its negative
+$`\frac{1}{2} \Sigma_j (p_j dq_j - q_j dp_j)`. -/
 theorem not_isLiouvilleDomain_neg_radialPrimitive (W : Set V) :
     ¬ IsLiouvilleDomain ω.constSmooth (-ω.radialPrimitive) W :=
   not_isLiouvilleDomain_neg_of_mextDeriv_eq ω.mextDeriv_radialPrimitive W

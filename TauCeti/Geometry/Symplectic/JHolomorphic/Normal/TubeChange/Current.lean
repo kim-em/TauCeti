@@ -7,57 +7,64 @@ module
 
 public import TauCeti.Analysis.Distribution.Flat.LipschitzPushforward
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.TubeChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the tube around a curve: transport of currents and supports
 
-Near an embedded curve, Taubes reads the curvature of a Seiberg–Witten field as a current in
-dilated normal coordinates `(z, W) ∈ E × N` of a tube: if `F` is the tubular map, the current is
-pulled back along `Φ_a(z, W) = F(z, a W)`. A second tube `F'` with the same zero section gives the
-coordinate change `g = F'⁻¹ ∘ F`, and in the dilated coordinates the change is the normal dilation
-`g_a = δ_a⁻¹ ∘ g ∘ δ_a` of `g` (`TauCeti.normalDilationMap g a`). So a current `T` read in the
-dilated coordinates of the first tube is the current `(g_a)_# T` in those of the second.
+Near an embedded curve, Taubes reads the curvature of a Seiberg–Witten field as a current in dilated
+normal coordinates $`(z, W) \in E \times N` of a tube: if $`F` is the tubular map, the current is
+pulled back along $`\Phi_a(z, W) = F(z, a W)`. A second tube $`F'` with the same zero section gives
+the coordinate change $`g = F'^{-1} \circ F`, and in the dilated coordinates the change is the
+normal dilation $`g_a = \delta_a^{-1} \circ g \circ \delta_a` of $`g`
+($`\operatorname{normalDilationMap}(g, a)`). So a current $`T` read in the dilated coordinates of
+the first tube is the current $`(g_a)_\# T` in those of the second.
 
-When the two tubes are **first-jet identical** along the curve, `g(z, 0) = (z, 0)` and
-`dg(z, 0) = id`, the maps `g_a` converge to the identity in `C¹` on compact sets as `a → 0`
-(`TauCeti.tendstoUniformlyOn_iteratedFDeriv_normalDilationMap_of_isOpen_of_firstJet_eq_id`). This
-file shows that the currents and their supports are then transported with an error that vanishes
-as `a → 0`, uniformly over normal currents supported in a fixed compact set `K`:
+When the two tubes are *first-jet identical* along the curve, $`g(z, 0) = (z, 0)` and
+$`\operatorname{dg}(z, 0) = \operatorname{id}`, the maps $`g_a` converge to the identity in $`C^1`
+on compact sets as $`a \to 0`
+({name}`TauCeti.tendstoUniformlyOn_iteratedFDeriv_normalDilationMap_of_isOpen_of_firstJet_eq_id`).
+This file shows that the currents and their supports are then transported with an error that
+vanishes as $`a \to 0`, uniformly over normal currents supported in a fixed compact set $`K`:
 
-* for every `ε > 0`, once `a ≠ 0` is small enough, every normal `(k + 1)`-current `T` supported in
-  `K` satisfies, for every test form `ω`,
-  `|(g_a)_# T (ω) - T (ω)| ≤ ε (2 ^ (k + 1) M(T) sup ‖dω‖ + 2 ^ k M(∂T) sup ‖ω‖)`
-  (`TauCeti.eventually_norm_lipschitzPushforward_normalDilationMap_sub_le`, with the degree-zero
-  version `TauCeti.eventually_norm_lipschitzPushforward_normalDilationMap_sub_le_finZero`);
-* hence, along currents `T i` supported in `K` with bounded masses and boundary masses and
-  parameters `a i → 0`, the differences `(g_(a i))_# (T i) - T i` tend to zero weakly
-  (`TauCeti.tendsto_lipschitzPushforward_normalDilationMap_sub`), and the currents read in the two
-  tubes have the same weak limits
-  (`TauCeti.tendsto_lipschitzPushforward_normalDilationMap_iff`); in degree zero only the masses
-  need to be bounded (`TauCeti.tendsto_lipschitzPushforward_normalDilationMap_sub_finZero` and
-  `TauCeti.tendsto_lipschitzPushforward_normalDilationMap_iff_finZero`);
-* for every `δ > 0`, once `a ≠ 0` is small enough, the support of `(g_a)_# T` lies within distance
-  `δ` of the support of `T`, for every normal current `T` supported in `K`
-  (`TauCeti.eventually_dsupport_lipschitzPushforward_normalDilationMap_subset_thickening`).
+* for every $`\varepsilon > 0`, once $`a \ne 0` is small enough, every normal $`(k + 1)`-current
+  $`T` supported in $`K` satisfies, for every test form $`\omega`,
+  $`|(g_a)_\# T(\omega) - T(\omega)| \le \varepsilon (2^{k + 1} M(T) \sup \|d\omega\| + 2^k M(\partial T) \sup \|\omega\|)`
+  ({forward}`TauCeti.eventually_norm_lipschitzPushforward_normalDilationMap_sub_le`, with the
+  degree-zero version
+  {forward}`TauCeti.eventually_norm_lipschitzPushforward_normalDilationMap_sub_le_finZero`);
+* hence, along currents $`T i` supported in $`K` with bounded masses and boundary masses and
+  parameters $`a i \to 0`, the differences $`(g_{a i})_\# (T i) - T i` tend to zero weakly
+  ({forward}`TauCeti.tendsto_lipschitzPushforward_normalDilationMap_sub`), and the currents read in
+  the two tubes have the same weak limits
+  ({forward}`TauCeti.tendsto_lipschitzPushforward_normalDilationMap_iff`); in degree zero only the
+  masses need to be bounded
+  ({forward}`TauCeti.tendsto_lipschitzPushforward_normalDilationMap_sub_finZero` and
+  {forward}`TauCeti.tendsto_lipschitzPushforward_normalDilationMap_iff_finZero`);
+* for every $`\delta > 0`, once $`a \ne 0` is small enough, the support of $`(g_a)_\# T` lies within
+  distance $`\delta` of the support of $`T`, for every normal current $`T` supported in $`K`
+  ({forward}`TauCeti.eventually_dsupport_lipschitzPushforward_normalDilationMap_subset_thickening`).
 
-Here `T (ω)` is read as the pushforward `id_# T` along the identity, a current on the same open
-set `Ω'` of `E × N` as `(g_a)_# T`. So for currents supported in `K` with bounded masses and
-boundary masses, the weak limits on each test form are the same in the dilated coordinates of both
-tubes, and the support of `(g_a)_# T` lies in an arbitrarily small thickening of the support of
-`T`.
+Here $`T (\omega)` is read as the pushforward $`\operatorname{id}_\# T` along the identity, a
+current on the same open set $`\Omega'` of $`E \times N` as $`(g_a)_\# T`. So for currents supported
+in $`K` with bounded masses and boundary masses, the weak limits on each test form are the same in
+the dilated coordinates of both tubes, and the support of $`(g_a)_\# T` lies in an arbitrarily small
+thickening of the support of $`T`.
 
 The estimates are the homotopy estimate for pushforwards of normal currents
-(`Distribution.norm_lipschitzPushforward_sub_le`), applied to `g_a` and the identity: on `K` the
-distance `‖g_a - id‖` tends to zero
-(`TauCeti.tendstoUniformlyOn_normalDilationMap_of_isOpen_of_firstJet_eq_id`), and the derivative
-of `g_a` is eventually bounded by `2`.
+({name}`Distribution.norm_lipschitzPushforward_sub_le`), applied to $`g_a` and the identity: on $`K`
+the distance $`\|g_a - id\|` tends to zero
+({name}`TauCeti.tendstoUniformlyOn_normalDilationMap_of_isOpen_of_firstJet_eq_id`), and the
+derivative of $`g_a` is eventually bounded by $`2`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.9 (the homotopy formula and its estimate).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* H. Federer, _Geometric Measure Theory_, §4.1.9 (the homotopy formula and its estimate).
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *GR = SW: counting curves and connections*,
+* C. H. Taubes, _GR = SW: counting curves and connections_,
   J. Differential Geom. 52 (1999), 453–609.
 -/
 
@@ -83,8 +90,8 @@ variable (hΩ : IsOpen Ω) (hg₀ : ∀ z, (z, 0) ∈ Ω → g (z, 0) = (z, 0))
 include hΩ hg₀ hg₁ hK hKΩ
 
 omit [FiniteDimensional ℝ E] in
-/-- For a first-jet identical change of tube `g`, the normal dilations `g_a` are eventually
-uniformly `ε`-close to the identity on `K`. -/
+/-- For a first-jet identical change of tube {lean}`g`, the normal dilations $`g_a` are eventually
+uniformly {lean}`ε`-close to the identity on {lean}`K`. -/
 private theorem eventually_forall_dist_normalDilationMap_lt (hg : ContDiffOn ℝ 1 g Ω) {ε : ℝ}
     (hε : 0 < ε) :
     ∀ᶠ a in 𝓝[≠] (0 : ℝ), ∀ p ∈ K, dist (normalDilationMap g a p) p < ε := by
@@ -95,8 +102,8 @@ private theorem eventually_forall_dist_normalDilationMap_lt (hg : ContDiffOn ℝ
   exact ha p hp
 
 omit [FiniteDimensional ℝ E] in
-/-- For a first-jet identical change of tube `g` of class `C²`, the derivatives of the normal
-dilations `g_a` are eventually bounded by `2` on `K`. -/
+/-- For a first-jet identical change of tube {lean}`g` of class $`C^2`, the derivatives of the
+normal dilations $`g_a` are eventually bounded by $`2` on {lean}`K`. -/
 private theorem eventually_forall_norm_fderiv_normalDilationMap_le
     (hg : ContDiffOn ℝ 2 g Ω) :
     ∀ᶠ a in 𝓝[≠] (0 : ℝ), ∀ p ∈ K, ‖fderiv ℝ (normalDilationMap g a) p‖ ≤ 2 := by
@@ -115,15 +122,16 @@ private theorem eventually_forall_norm_fderiv_normalDilationMap_le
 
 /-! ### Transport of currents -/
 
-/-- **Transport of currents under a first-jet identical change of tube.** Let `g` be smooth on an
-open set `Ω`, with `g(z, 0) = (z, 0)` and `dg(z, 0) (0, ξ) = (0, ξ)` whenever `(z, 0) ∈ Ω`, and let
-`K` be a compact set with `(z, 0) ∈ Ω` for `(z, W) ∈ K`. For every `ε > 0`, once `a ≠ 0` is small
-enough, every normal `(k + 1)`-current `T` with support in `K` is moved by the normal dilation
-`g_a` by at most `ε` times its masses:
+/-- *Transport of currents under a first-jet identical change of tube.* Let {lean}`g` be smooth on
+an open set {lean}`Ω`, with $`g(z, 0) = (z, 0)` and $`dg(z, 0) (0, \xi) = (0, \xi)` whenever
+$`(z, 0) \in \Omega`, and let {lean}`K` be a compact set with $`(z, 0) \in \Omega` for
+$`(z, W) \in K`. For every $`\varepsilon > 0`, once $`a \ne 0` is small enough, every normal
+$`(k + 1)`-current $`T` with support in {lean}`K` is moved by the normal dilation $`g_a` by at most
+{lean}`ε` times its masses:
 
-`|(g_a)_# T (ω) - T (ω)| ≤ ε (2 ^ (k + 1) M(T) sup ‖dω‖ + 2 ^ k M(∂T) sup ‖ω‖)`,
+$`|(g_a)_\# T(\omega) - T(\omega)| \le \varepsilon (2^{k + 1} M(T) \sup \|d\omega\| + 2^k M(\partial T) \sup \|\omega\|)`,
 
-where `T (ω)` is read as the pushforward along the identity. -/
+where $`T (\omega)` is read as the pushforward along the identity. -/
 theorem eventually_norm_lipschitzPushforward_normalDilationMap_sub_le
     (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ a in 𝓝[≠] (0 : ℝ), ∀ T : 𝓓(Ω₀, (E × N) [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] ℝ, IsNormal T →
@@ -147,10 +155,11 @@ theorem eventually_norm_lipschitzPushforward_normalDilationMap_sub_le
     (fun x hx ↦ by simpa using hderiv x (hTK hx)) ω
   simpa using h
 
-/-- **Transport of currents of degree zero under a first-jet identical change of tube.** Under the
-hypotheses of `TauCeti.eventually_norm_lipschitzPushforward_normalDilationMap_sub_le`, for every
-`ε > 0`, once `a ≠ 0` is small enough, every current `T` of finite mass and degree zero with
-support in `K` satisfies `|(g_a)_# T (ω) - T (ω)| ≤ ε M(T) sup ‖dω‖`. -/
+/-- *Transport of currents of degree zero under a first-jet identical change of tube.* Under the
+hypotheses of {name}`TauCeti.eventually_norm_lipschitzPushforward_normalDilationMap_sub_le`, for
+every $`\varepsilon > 0`, once $`a \ne 0` is small enough, every current $`T` of finite mass and
+degree zero with support in {lean}`K` satisfies
+$`|(g_a)_\# T(\omega) - T(\omega)| \le \varepsilon M(T) \sup \|d\omega\|`. -/
 theorem eventually_norm_lipschitzPushforward_normalDilationMap_sub_le_finZero
     (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ a in 𝓝[≠] (0 : ℝ), ∀ T : 𝓓(Ω₀, (E × N) [⋀^Fin 0]→L[ℝ] F) →L[ℝ] ℝ, IsNormal T →
@@ -168,10 +177,10 @@ theorem eventually_norm_lipschitzPushforward_normalDilationMap_sub_le_finZero
     contDiffOn_id hU (ε := ε)
     (fun x hx ↦ by simpa [dist_eq_norm] using (hdist x (hTK hx)).le) ω
 
-/-- **Weak transport of currents under a first-jet identical change of tube.** Under the
-hypotheses of `TauCeti.eventually_norm_lipschitzPushforward_normalDilationMap_sub_le`, let
-`a i → 0` with `a i ≠ 0`, and let `T i` be normal `(k + 1)`-currents with support in `K` whose
-masses and boundary masses are bounded by `M`. Then `(g_(a i))_# (T i) - T i` tends to zero on
+/-- *Weak transport of currents under a first-jet identical change of tube.* Under the hypotheses of
+{name}`TauCeti.eventually_norm_lipschitzPushforward_normalDilationMap_sub_le`, let $`a i \to 0` with
+$`a i \ne 0`, and let $`T i` be normal $`(k + 1)`-currents with support in {lean}`K` whose masses
+and boundary masses are bounded by {lean}`M`. Then $`(g_{a i})_\# (T i) - T i` tends to zero on
 every test form. -/
 theorem tendsto_lipschitzPushforward_normalDilationMap_sub (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω)
     {ι : Type*} {l : Filter ι} {a : ι → ℝ} (ha : Tendsto a l (𝓝[≠] 0))
@@ -199,10 +208,11 @@ theorem tendsto_lipschitzPushforward_normalDilationMap_sub (hg : ContDiffOn ℝ 
     rw [Real.norm_of_nonneg (by positivity)]
     gcongr
 
-/-- **Weak transport of currents of degree zero under a first-jet identical change of tube.**
-Under the hypotheses of `TauCeti.eventually_norm_lipschitzPushforward_normalDilationMap_sub_le`,
-let `a i → 0` with `a i ≠ 0`, and let `T i` be currents of degree zero with support in `K` whose
-masses are bounded by `M`. Then `(g_(a i))_# (T i) - T i` tends to zero on every test form. -/
+/-- *Weak transport of currents of degree zero under a first-jet identical change of tube.* Under
+the hypotheses of {name}`TauCeti.eventually_norm_lipschitzPushforward_normalDilationMap_sub_le`, let
+$`a i \to 0` with $`a i \ne 0`, and let $`T i` be currents of degree zero with support in {lean}`K`
+whose masses are bounded by {lean}`M`. Then $`(g_{a i})_\# (T i) - T i` tends to zero on every test
+form. -/
 theorem tendsto_lipschitzPushforward_normalDilationMap_sub_finZero
     (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω) {ι : Type*} {l : Filter ι} {a : ι → ℝ}
     (ha : Tendsto a l (𝓝[≠] 0)) {T : ι → 𝓓(Ω₀, (E × N) [⋀^Fin 0]→L[ℝ] F) →L[ℝ] ℝ}
@@ -227,9 +237,9 @@ theorem tendsto_lipschitzPushforward_normalDilationMap_sub_finZero
     rw [Real.norm_of_nonneg (by positivity)]
     gcongr
 
-/-- **The currents read in two first-jet identical tubes have the same weak limits.** Under the
-hypotheses of `TauCeti.tendsto_lipschitzPushforward_normalDilationMap_sub`, the values
-`(g_(a i))_# (T i) (ω)` converge to `c` if and only if the values `T i (ω)` do. -/
+/-- *The currents read in two first-jet identical tubes have the same weak limits.* Under the
+hypotheses of {name}`TauCeti.tendsto_lipschitzPushforward_normalDilationMap_sub`, the values
+$`(g_{a i})_\# (T i)(\omega)` converge to {lean}`c` if and only if the values $`T i (\omega)` do. -/
 theorem tendsto_lipschitzPushforward_normalDilationMap_iff (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω)
     {ι : Type*} {l : Filter ι} {a : ι → ℝ} (ha : Tendsto a l (𝓝[≠] 0))
     {T : ι → 𝓓(Ω₀, (E × N) [⋀^Fin (k + 1)]→L[ℝ] F) →L[ℝ] ℝ}
@@ -241,10 +251,10 @@ theorem tendsto_lipschitzPushforward_normalDilationMap_iff (hg : ContDiffOn ℝ 
   have hsub := tendsto_lipschitzPushforward_normalDilationMap_sub hΩ hg₀ hg₁ hK hKΩ hg ha hT hM ω
   ⟨fun h ↦ by simpa using h.sub hsub, fun h ↦ by simpa using h.add hsub⟩
 
-/-- **The currents of degree zero read in two first-jet identical tubes have the same weak
-limits.** Under the hypotheses of
-`TauCeti.tendsto_lipschitzPushforward_normalDilationMap_sub_finZero`, the values
-`(g_(a i))_# (T i) (ω)` converge to `c` if and only if the values `T i (ω)` do. -/
+/-- *The currents of degree zero read in two first-jet identical tubes have the same weak
+limits.* Under the hypotheses of
+{name}`TauCeti.tendsto_lipschitzPushforward_normalDilationMap_sub_finZero`, the values
+$`(g_{a i})_\# (T i)(\omega)` converge to {lean}`c` if and only if the values $`T i (\omega)` do. -/
 theorem tendsto_lipschitzPushforward_normalDilationMap_iff_finZero
     (hg : ContDiffOn ℝ (⊤ : ℕ∞) g Ω) {ι : Type*} {l : Filter ι} {a : ι → ℝ}
     (ha : Tendsto a l (𝓝[≠] 0)) {T : ι → 𝓓(Ω₀, (E × N) [⋀^Fin 0]→L[ℝ] F) →L[ℝ] ℝ}
@@ -258,11 +268,12 @@ theorem tendsto_lipschitzPushforward_normalDilationMap_iff_finZero
 
 /-! ### Transport of supports -/
 
-/-- **Transport of supports under a first-jet identical change of tube.** Let `g` be `C¹` on an
-open set `Ω`, with `g(z, 0) = (z, 0)` and `dg(z, 0) (0, ξ) = (0, ξ)` whenever `(z, 0) ∈ Ω`, and let
-`K` be a compact set with `(z, 0) ∈ Ω` for `(z, W) ∈ K`. For every `δ > 0`, once `a ≠ 0` is small
-enough, the support of the pushforward `(g_a)_# T` of every normal current `T` with support in `K`
-lies within distance `δ` of the support of `T`. -/
+/-- *Transport of supports under a first-jet identical change of tube.* Let {lean}`g` be $`C^1` on
+an open set {lean}`Ω`, with $`g(z, 0) = (z, 0)` and $`dg(z, 0) (0, \xi) = (0, \xi)` whenever
+$`(z, 0) \in \Omega`, and let {lean}`K` be a compact set with $`(z, 0) \in \Omega` for
+$`(z, W) \in K`. For every $`\delta > 0`, once $`a \ne 0` is small enough, the support of the
+pushforward $`(g_a)_\# T` of every normal current $`T` with support in {lean}`K` lies within
+distance {lean}`δ` of the support of $`T`. -/
 theorem eventually_dsupport_lipschitzPushforward_normalDilationMap_subset_thickening
     (hg : ContDiffOn ℝ 1 g Ω) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ a in 𝓝[≠] (0 : ℝ), ∀ T : 𝓓(Ω₀, (E × N) [⋀^Fin k]→L[ℝ] F) →L[ℝ] ℝ, IsNormal T →

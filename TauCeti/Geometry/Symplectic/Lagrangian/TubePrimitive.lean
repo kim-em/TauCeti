@@ -10,69 +10,78 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.NearestPoint
 import TauCeti.Analysis.Calculus.DifferentialForm.Gradient
 import TauCeti.Geometry.Manifold.TubularNeighborhood.NormalFrame
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tube primitive of a totally real submanifold
 
-Let `L` be a submanifold of a real inner product space `V`, let `p` be a retraction of a
-neighbourhood of `L` onto `L` whose displacement `q - p q` is normal to `L` at `p q`, such as the
-nearest-point retraction, and let `J` be a field of endomorphisms of `V`. The one-form
+Let $`L` be a submanifold of a real inner product space $`V`, let $`p` be a retraction of a
+neighbourhood of $`L` onto $`L` whose displacement $`q - p(q)` is normal to $`L` at $`p(q)`, such as
+the nearest-point retraction, and let $`J` be a field of endomorphisms of $`V`. The one-form
 
-`β_q(ζ) = ⟪J(p q) (q - p q), dp_q ζ⟫`
+$`\beta_q(\zeta) = \langle J(p(q))(q - p(q)), dp_q \zeta \rangle`
 
-(`TauCeti.tubePrimitive`) is McDuff and Salamon's primitive `β_(y, ν)(ζ) = -g(J⁻¹ ν, dπ ζ)` on the
-normal tube `y + ν` around `L`, for `J² = -1`. It is the curved version of the linear model
-`TauCeti.IsMaximalTotallyReal.normalPrimitive`: it vanishes along `L`, it is bounded by the
-distance to `L`, and when `L` is totally real for `J` and orthogonal to its image `J T L`, as a
-Lagrangian submanifold of `ℂⁿ` is for `J = i`, its exterior derivative tames `J` near `L`. These
-are the properties used to remove boundary punctures of holomorphic curves with boundary on a
-curved totally real submanifold: Stokes' formula with `β` bounds the energy of a half-disc near
-the puncture by the square of the length of its boundary arc, since `β` vanishes on `T L` and is
-small near `L`.
+({forward}`TauCeti.tubePrimitive`) is McDuff and Salamon's primitive
+$`\beta_{(y, \nu)}(\zeta) = -g(J^{-1} \nu, d\pi \zeta)` on the normal tube $`y + \nu` around $`L`,
+for $`J^2 = -1`. It is the curved version of the linear model
+{name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.NormalPrimitive.Basic")}`TauCeti.IsMaximalTotallyReal.normalPrimitive`:
+it vanishes along $`L`, it is bounded by the distance to $`L`, and when $`L` is totally real for
+$`J` and orthogonal to its image $`J T L`, as a Lagrangian submanifold of $`\mathbb{C}^n` is for
+$`J = i`, its exterior derivative tames $`J` near $`L`. These are the properties used to remove
+boundary punctures of holomorphic curves with boundary on a curved totally real submanifold: Stokes'
+formula with $`\beta` bounds the energy of a half-disc near the puncture by the square of the length
+of its boundary arc, since $`\beta` vanishes on $`T L` and is small near $`L`.
 
-The computation rests on one observation. At a point `y` of `L` every term of the derivative of
-`β` which differentiates `J ∘ p` or `dp` is multiplied by the displacement `y - p y = 0`, so
+The computation rests on one observation. At a point $`y` of $`L` every term of the derivative of
+$`\beta` which differentiates $`J \circ p` or $`dp` is multiplied by the displacement
+$`y - p(y) = 0`, so
 
-`dβ_y(v, w) = ⟪J y (v - dp_y v), dp_y w⟫ - ⟪J y (w - dp_y w), dp_y v⟫`
+$`d\beta_y(v, w) = \langle J(y)(v - dp_y v), dp_y w \rangle - \langle J(y)(w - dp_y w), dp_y v \rangle`
 
-(`TauCeti.extDeriv_tubePrimitive_apply_pair_of_isFixedPt`). When `dp_y` is the orthogonal
-projection onto the tangent space `T = Nᗮ` and `J y` exchanges `T` and the normal space `N`, this
-gives
-`dβ_y(v, J y v) = ‖J y (P_N v)‖² + ‖P_T v‖²`, which is positive for `v ≠ 0`
-(`TauCeti.extDeriv_tubePrimitive_apply_map_self`). For a retraction with normal displacement the
-derivative `dp_y` is that projection
-(`TauCeti.hasFDerivAt_comp_of_eventually_sub_mem_normalSubspace`), so `dβ` tames `J` along `L`
-(`TauCeti.extDeriv_tubePrimitive_comp_apply_map_self_pos`). For a compact `C³` embedded
-submanifold and the nearest-point retraction, positivity on the compact set `L` spreads to a
-uniform bound `c ‖v‖² ≤ dβ_q(v, J q v)` on a thickening of `L`, and the bound
-`‖β_q‖ ≤ ‖J(p q)‖ ‖q - p q‖ ‖dp_q‖` becomes `‖β_q‖ ≤ C dist(q, L)`
-(`TauCeti.exists_tubePrimitive_comp_nearestPoint`).
+({forward}`TauCeti.extDeriv_tubePrimitive_apply_pair_of_isFixedPt`). When $`dp_y` is the orthogonal
+projection onto the tangent space $`T = N^\perp` and $`J(y)` exchanges $`T` and the normal space
+$`N`, this gives $`d\beta_y(v, J(y) v) = \|J(y)(P_N v)\|^2 + \|P_T v\|^2`, which is positive for
+$`v \ne 0` ({forward}`TauCeti.extDeriv_tubePrimitive_apply_map_self`). For a retraction with normal
+displacement the derivative $`dp_y` is that projection
+({name}`TauCeti.hasFDerivAt_comp_of_eventually_sub_mem_normalSubspace`), so $`d\beta` tames $`J`
+along $`L` ({forward}`TauCeti.extDeriv_tubePrimitive_comp_apply_map_self_pos`). For a compact $`C^3`
+embedded submanifold and the nearest-point retraction, positivity on the compact set $`L` spreads to
+a uniform bound $`c \|v\|^2 \le d\beta_q(v, J(q) v)` on a thickening of $`L`, and the bound
+$`\|\beta_q\| \le \|J(p q)\| \|q - p q\| \|dp_q\|` becomes
+$`\|\beta_q\| \le C \operatorname{dist}(q, L)`
+({forward}`TauCeti.exists_tubePrimitive_comp_nearestPoint`).
 
 ## Main definitions
 
-* `TauCeti.tubePrimitive`: the one-form `β_q(ζ) = ⟪J(p q) (q - p q), dp_q ζ⟫`.
+* {forward}`TauCeti.tubePrimitive`: the one-form
+  $`\beta_q(\zeta) = \langle J(p(q))(q - p(q)), dp_q \zeta \rangle`.
 
 ## Main results
 
-* `TauCeti.tubePrimitive_eq_zero_of_isFixedPt`: `β` vanishes at the fixed points of `p`.
-* `TauCeti.norm_tubePrimitive_le`: `‖β_q‖ ≤ ‖J(p q)‖ ‖q - p q‖ ‖dp_q‖`.
-* `TauCeti.contDiffOn_tubePrimitive`: `β` is `C^n` where `p` is `C^(n + 1)` and `J ∘ p` is `C^n`.
-* `TauCeti.extDeriv_tubePrimitive_apply_pair_of_isFixedPt`: the exterior derivative of `β` at a
-  fixed point of `p`.
-* `TauCeti.extDeriv_tubePrimitive_apply_map_self` and
-  `TauCeti.extDeriv_tubePrimitive_apply_map_self_pos`: `dβ_y(v, J y v)` when `dp_y` is an
-  orthogonal projection exchanged with its complement by `J y`, and its positivity.
-* `TauCeti.extDeriv_tubePrimitive_comp_apply_map_self_pos`: for a retraction with normal
-  displacement onto a submanifold that is totally real for `J` and orthogonal to its image, `dβ`
-  tames `J` along the submanifold.
-* `TauCeti.exists_tubePrimitive_comp_nearestPoint`: for a compact embedded submanifold and its
-  nearest-point retraction, `β` is `C¹` near the submanifold, vanishes along it, is bounded by a
-  multiple of the distance to it, and `dβ` tames `J` with a uniform constant on a thickening.
+* {forward}`TauCeti.tubePrimitive_eq_zero_of_isFixedPt`: $`\beta` vanishes at the fixed points of
+  $`p`.
+* {forward}`TauCeti.norm_tubePrimitive_le`: $`\|\beta_q\| \le \|J(p q)\| \|q - p q\| \|dp_q\|`.
+* {forward}`TauCeti.contDiffOn_tubePrimitive`: $`\beta` is $`C^n` where $`p` is $`C^{n + 1}` and
+  $`J \circ p` is $`C^n`.
+* {forward}`TauCeti.extDeriv_tubePrimitive_apply_pair_of_isFixedPt`: the exterior derivative of
+  $`\beta` at a fixed point of $`p`.
+* {forward}`TauCeti.extDeriv_tubePrimitive_apply_map_self` and
+  {forward}`TauCeti.extDeriv_tubePrimitive_apply_map_self_pos`: $`d\beta_y(v, J(y) v)` when $`dp_y`
+  is an orthogonal projection exchanged with its complement by $`J(y)`, and its positivity.
+* {forward}`TauCeti.extDeriv_tubePrimitive_comp_apply_map_self_pos`: for a retraction with normal
+  displacement onto a submanifold that is totally real for $`J` and orthogonal to its image,
+  $`d\beta` tames $`J` along the submanifold.
+* {forward}`TauCeti.exists_tubePrimitive_comp_nearestPoint`: for a compact embedded submanifold and
+  its nearest-point retraction, $`\beta` is $`C^1` near the submanifold, vanishes along it, is
+  bounded by a multiple of the distance to it, and $`d\beta` tames $`J` with a uniform constant on a
+  thickening.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52** (2012), Section 4.5 (the primitive on a tube around a totally
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52* (2012), Section 4.5 (the primitive on a tube around a totally
   real submanifold, in the removal of boundary singularities).
 -/
 
@@ -91,15 +100,16 @@ section Retraction
 
 variable {J : V → V →L[ℝ] V} {p : V → V}
 
-/-- The covector field `q ↦ ⟪J(p q) (q - p q), dp_q ·⟫` of the tube primitive. -/
+/-- The covector field $`q \mapsto \langle J(p(q))(q - p(q)), dp_q \cdot \rangle` of the tube
+primitive. -/
 private def tubeCovector (J : V → V →L[ℝ] V) (p : V → V) (q : V) : V →L[ℝ] ℝ :=
   (innerSL ℝ (J (p q) (q - p q))).comp (fderiv ℝ p q)
 
-/-- The **tube primitive** `β_q(ζ) = ⟪J(p q) (q - p q), dp_q ζ⟫` of a map `p : V → V`, as a
-differential one-form on `V`. For the nearest-point retraction `p` onto a submanifold `L`, whose
-displacement `q - p q` is normal to `L` at `p q`, this is McDuff and Salamon's primitive
-`β_(y, ν)(ζ) = -g(J⁻¹ ν, dπ ζ)` on the normal tube `y + ν` around `L`, written with `J` in place
-of `-J⁻¹`. -/
+/-- The *tube primitive* $`\beta_q(\zeta) = \langle J(p(q))(q - p(q)), dp_q \zeta \rangle` of a map
+$`p : V \to V`, as a differential one-form on {lean}`V`. For the nearest-point retraction {lean}`p`
+onto a submanifold $`L`, whose displacement {lean}`q - p q` is normal to $`L` at {lean}`p q`, this
+is McDuff and Salamon's primitive $`\beta_{(y, \nu)}(\zeta) = -g(J^{-1} \nu, d\pi \zeta)` on the
+normal tube $`y + \nu` around $`L`, written with {lean}`J` in place of $`-J^{-1}`. -/
 def tubePrimitive (J : V → V →L[ℝ] V) (p : V → V) (q : V) : V [⋀^Fin 1]→L[ℝ] ℝ :=
   ofSubsingletonLIE (0 : Fin 1) (tubeCovector J p q)
 
@@ -107,21 +117,22 @@ private theorem tubePrimitive_eq_ofSubsingletonLIE (J : V → V →L[ℝ] V) (p 
     tubePrimitive J p = fun q ↦ ofSubsingletonLIE (0 : Fin 1) (tubeCovector J p q) :=
   (rfl)
 
-/-- Evaluation of the tube primitive: `β_q(ζ) = ⟪J(p q) (q - p q), dp_q ζ⟫`. -/
+/-- Evaluation of the tube primitive:
+$`\beta_q(\zeta) = \langle J(p(q))(q - p(q)), dp_q \zeta \rangle`. -/
 @[simp]
 theorem tubePrimitive_apply (J : V → V →L[ℝ] V) (p : V → V) (q : V) (v : Fin 1 → V) :
     tubePrimitive J p q v = ⟪J (p q) (q - p q), fderiv ℝ p q (v 0)⟫_ℝ := by
   simp [tubePrimitive, tubeCovector, inner_sub_left]
 
-/-- The tube primitive vanishes at the fixed points of `p`, in particular along the submanifold
-onto which `p` retracts. -/
+/-- The tube primitive vanishes at the fixed points of {lean}`p`, in particular along the
+submanifold onto which {lean}`p` retracts. -/
 theorem tubePrimitive_eq_zero_of_isFixedPt {q : V} (hq : IsFixedPt p q) :
     tubePrimitive J p q = 0 := by
   ext v
   simp [hq.eq]
 
-/-- The tube primitive at `q` is bounded by the displacement `q - p q`:
-`‖β_q‖ ≤ ‖J(p q)‖ ‖q - p q‖ ‖dp_q‖`. -/
+/-- The tube primitive at {lean}`q` is bounded by the displacement {lean}`q - p q`:
+$`\|\beta_q\| \le \|J(p q)\| \|q - p q\| \|dp_q\|`. -/
 theorem norm_tubePrimitive_le (J : V → V →L[ℝ] V) (p : V → V) (q : V) :
     ‖tubePrimitive J p q‖ ≤ ‖J (p q)‖ * ‖q - p q‖ * ‖fderiv ℝ p q‖ := by
   rw [tubePrimitive, LinearIsometryEquiv.norm_map, tubeCovector]
@@ -137,7 +148,7 @@ private theorem contDiffOn_tubeCovector {n : WithTop ℕ∞} {U : Set V} (hU : I
     (hJ.clm_apply (contDiffOn_id.sub (hp.of_le le_self_add)))).clm_comp
     (hp.fderiv_of_isOpen hU le_rfl)
 
-/-- The tube primitive of a `C^(n + 1)` map `p` is `C^n` where `J ∘ p` is `C^n`. -/
+/-- The tube primitive of a $`C^{n + 1}` map {lean}`p` is $`C^n` where $`J \circ p` is $`C^n`. -/
 theorem contDiffOn_tubePrimitive {n : WithTop ℕ∞} {U : Set V} (hU : IsOpen U)
     (hp : ContDiffOn ℝ (n + 1) p U) (hJ : ContDiffOn ℝ n (fun q ↦ J (p q)) U) :
     ContDiffOn ℝ n (tubePrimitive J p) U := by
@@ -145,8 +156,9 @@ theorem contDiffOn_tubePrimitive {n : WithTop ℕ∞} {U : Set V} (hU : IsOpen U
   exact (ofSubsingletonLIE (𝕜 := ℝ) (E := V) (F := ℝ) (0 : Fin 1)).contDiff.comp_contDiffOn
     (contDiffOn_tubeCovector hU hp hJ)
 
-/-- At a fixed point `y` of `p` the derivative of the covector field of the tube primitive is
-`(v, w) ↦ ⟪J y (v - dp_y v), dp_y w⟫`: every other term carries the displacement `y - p y = 0`. -/
+/-- At a fixed point {lean}`y` of {lean}`p` the derivative of the covector field of the tube
+primitive is $`(v, w) \mapsto \langle J(y)(v - dp_y v), dp_y w \rangle`: every other term carries
+the displacement {lean}`y - p y = 0`. -/
 private theorem differentiableAt_tubeCovector_and_fderiv_apply {y : V} (hy : IsFixedPt p y)
     (hp : ContDiffAt ℝ 2 p y) (hJ : DifferentiableAt ℝ (fun q ↦ J (p q)) y) :
     DifferentiableAt ℝ (tubeCovector J p) y ∧ ∀ v w,
@@ -166,9 +178,10 @@ private theorem differentiableAt_tubeCovector_and_fderiv_apply {y : V} (hy : IsF
   -- The displacement `y - p y` vanishes, killing every term but one.
   simp [hy.eq, inner_sub_left, hinner]
 
-/-- **The exterior derivative of the tube primitive at a fixed point.** At a fixed point `y` of a
-`C²` map `p`, the exterior derivative of the tube primitive is
-`dβ_y(v, w) = ⟪J y (v - dp_y v), dp_y w⟫ - ⟪J y (w - dp_y w), dp_y v⟫`. -/
+/-- *The exterior derivative of the tube primitive at a fixed point.* At a fixed point {lean}`y` of
+a $`C^2` map {lean}`p`, the exterior derivative of the tube primitive is
+$`d\beta_y(v, w) = \langle J(y)(v - dp_y v), dp_y w \rangle - \langle J(y)(w - dp_y w), dp_y v \rangle`.
+-/
 theorem extDeriv_tubePrimitive_apply_pair_of_isFixedPt {y : V} (hy : IsFixedPt p y)
     (hp : ContDiffAt ℝ 2 p y) (hJ : DifferentiableAt ℝ (fun q ↦ J (p q)) y) (v w : V) :
     extDeriv (tubePrimitive J p) y ![v, w] =
@@ -179,11 +192,13 @@ theorem extDeriv_tubePrimitive_apply_pair_of_isFixedPt {y : V} (hy : IsFixedPt p
 
 variable {N : Submodule ℝ V} [N.HasOrthogonalProjection]
 
-/-- **The tube primitive on a complex line, at a fixed point.** Let `y` be a fixed point of a `C²`
-map `p` whose derivative at `y` is the orthogonal projection onto `Nᗮ`, and let `J y` be a complex
-structure exchanging `N` and `Nᗮ`, as when `Nᗮ` is the tangent space of a submanifold, `N` its
-normal space, and the submanifold is totally real for `J y` and orthogonal to its image. Then
-`dβ_y(v, J y v) = ‖J y (P_N v)‖² + ‖P_(Nᗮ) v‖²`. -/
+/-- *The tube primitive on a complex line, at a fixed point.* Let {lean}`y` be a fixed point of a
+$`C^2` map {lean}`p` whose derivative at {lean}`y` is the orthogonal projection onto {lean}`Nᗮ`, and
+let {lean}`J y` be a complex structure exchanging {lean}`N` and {lean}`Nᗮ`, as when {lean}`Nᗮ` is
+the tangent space of a submanifold, {lean}`N` its normal space, and the submanifold is totally real
+for {lean}`J y` and orthogonal to its image. Then
+$`d\beta_y(v, J(y) v) = \|J(y)(P_N v)\|^2 + \|P_{N^\perp} v\|^2`.
+-/
 theorem extDeriv_tubePrimitive_apply_map_self {y : V} (hy : IsFixedPt p y)
     (hp : ContDiffAt ℝ 2 p y) (hJ : DifferentiableAt ℝ (fun q ↦ J (p q)) y)
     (hdp : fderiv ℝ p y = Nᗮ.starProjection)
@@ -207,9 +222,9 @@ theorem extDeriv_tubePrimitive_apply_map_self {y : V} (hy : IsFixedPt p y)
   simp only [map_add, hPa, hPb, add_zero, add_sub_cancel_right, add_sub_cancel_left, hJsq,
     inner_neg_left, sub_neg_eq_add, real_inner_self_eq_norm_sq]
 
-/-- **The exterior derivative of the tube primitive tames `J` along the submanifold.** Under the
-hypotheses of `TauCeti.extDeriv_tubePrimitive_apply_map_self`, `dβ_y(v, J y v) > 0` for every
-nonzero `v`. -/
+/-- *The exterior derivative of the tube primitive tames {lean}`J` along the submanifold.* Under the
+hypotheses of {name}`TauCeti.extDeriv_tubePrimitive_apply_map_self`, $`d\beta_y(v, J(y) v) > 0` for
+every nonzero {lean}`v`. -/
 theorem extDeriv_tubePrimitive_apply_map_self_pos {y : V} (hy : IsFixedPt p y)
     (hp : ContDiffAt ℝ 2 p y) (hJ : DifferentiableAt ℝ (fun q ↦ J (p q)) y)
     (hdp : fderiv ℝ p y = Nᗮ.starProjection) (hJN : ∀ v ∈ N, J y v ∈ Nᗮ)
@@ -229,9 +244,10 @@ theorem extDeriv_tubePrimitive_apply_map_self_pos {y : V} (hy : IsFixedPt p y)
   exact hv (by rw [← N.starProjection_add_starProjection_orthogonal v, h₂, h₃, add_zero])
 
 variable [FiniteDimensional ℝ V] in
-/-- **Uniform taming near a compact set.** If `p` is `C²`, `J ∘ p` is `C¹` and `J` is continuous
-on an open set `U`, and `dβ` tames `J` at every point of a compact set `K ⊆ U`, then on some closed
-thickening of `K` inside `U` one constant `c > 0` gives `c ‖v‖² ≤ dβ_q(v, J q v)`. -/
+/-- *Uniform taming near a compact set.* If {lean}`p` is $`C^2`, $`J \circ p` is $`C^1` and
+{lean}`J` is continuous on an open set {lean}`U`, and $`d\beta` tames {lean}`J` at every point of a
+compact set $`K \subseteq U`, then on some closed thickening of {lean}`K` inside {lean}`U` one
+constant $`c > 0` gives $`c \|v\|^2 \le d\beta_q(v, J(q) v)`. -/
 private theorem exists_pos_forall_mul_norm_sq_le_extDeriv_tubePrimitive {K U : Set V}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) (hp : ContDiffOn ℝ 2 p U)
     (hJp : ContDiffOn ℝ 1 (fun q ↦ J (p q)) U) (hJ : ContinuousOn J U)
@@ -270,11 +286,12 @@ variable [FiniteDimensional ℝ V] {E : Type*} [NormedAddCommGroup E] [NormedSpa
   {J : V → V →L[ℝ] V}
 
 omit [FiniteDimensional ℝ V] in
-/-- **`dβ` tames `J` along the submanifold.** Let `r` be a `C²` retraction, near `f x`, onto an
-immersed `C²` submanifold `f`, whose displacement `q - f (r q)` is normal at `r q`, and let
-`J (f x)` be a complex structure exchanging the normal space `normalSubspace I f x` and the
-tangent space `(normalSubspace I f x)ᗮ`. Then the tube primitive `β` of `f ∘ r` satisfies
-`dβ_(f x)(v, J (f x) v) > 0` for every nonzero `v`. -/
+/-- *$`d\beta` tames {lean}`J` along the submanifold.* Let {lean}`r` be a $`C^2` retraction, near
+{lean}`f x`, onto an immersed $`C^2` submanifold {lean}`f`, whose displacement $`q - f(r(q))` is
+normal at $`r(q)`, and let {lean}`J (f x)` be a complex structure exchanging the normal space
+{lean}`normalSubspace I f x` and the tangent space {lean}`(normalSubspace I f x)ᗮ`. Then the tube
+primitive $`\beta` of $`f \circ r` satisfies $`d\beta_{f(x)}(v, J(f(x)) v) > 0` for every nonzero
+{lean}`v`. -/
 theorem extDeriv_tubePrimitive_comp_apply_map_self_pos [IsManifold I 2 M] {r : V → M} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, V) 2 f x) (himm : Injective (mfderiv I 𝓘(ℝ, V) f x))
     (hr : ContMDiffAt 𝓘(ℝ, V) I 2 r (f x)) (hrx : r (f x) = x)
@@ -293,18 +310,21 @@ theorem extDeriv_tubePrimitive_comp_apply_map_self_pos [IsManifold I 2 M] {r : V
   exact extDeriv_tubePrimitive_apply_map_self_pos hpx hp
     ((hpx.eq ▸ hJ).comp (f x) (hp.differentiableAt two_ne_zero)) hdp hJN hJT hJsq hv
 
-/-- **The tube primitive of a compact totally real submanifold.** Let `f : M → V` be a compact
-`C³` embedded submanifold of a finite-dimensional inner product space, and let `J` be a `C¹` field
-of endomorphisms near it which at each point `f x` is a complex structure exchanging the tangent
-space `(normalSubspace I f x)ᗮ` and the normal space `normalSubspace I f x`: the submanifold is
-totally real for `J` and orthogonal to its image, as a Lagrangian submanifold of `ℂⁿ` is for
-`J = i`. Let `r` be the nearest-point retraction onto `M`. Then on a thickening of the image the
-tube primitive `β_q(ζ) = ⟪J(f (r q)) (q - f (r q)), d(f ∘ r)_q ζ⟫`
+/-- *The tube primitive of a compact totally real submanifold.* Let $`f : M \to V` be a compact
+$`C^3` embedded submanifold of a finite-dimensional inner product space, and let {lean}`J` be a
+$`C^1` field of endomorphisms near it which at each point $`f(x)` is a complex structure exchanging
+the tangent space $`\operatorname{normalSubspace}(I, f, x)^\perp` and the normal space
+$`\operatorname{normalSubspace}(I, f, x)`: the submanifold is totally real for {lean}`J` and
+orthogonal to its image, as a Lagrangian submanifold of $`\mathbb{C}^n` is for $`J = i`. Let $`r` be
+the nearest-point retraction onto {lean}`M`. Then on a thickening of the image the tube primitive
+$`\beta_q(\zeta) = \langle J(f(r(q)))(q - f(r(q))), d(f \circ r)_q \zeta \rangle`
 
-* is `C¹`;
+* is $`C^1`;
 * vanishes along the submanifold;
-* is bounded by a multiple of the distance to the submanifold, `‖β_q‖ ≤ C dist(q, f(M))`;
-* has exterior derivative taming `J` uniformly: `c ‖v‖² ≤ dβ_q(v, J q v)` for one `c > 0`. -/
+* is bounded by a multiple of the distance to the submanifold,
+  $`\|\beta_q\| \le C \operatorname{dist}(q, f(M))`;
+* has exterior derivative taming {lean}`J` uniformly: $`c \|v\|^2 \le d\beta_q(v, J(q) v)` for one
+  $`c > 0`. -/
 theorem exists_tubePrimitive_comp_nearestPoint [Nonempty M] [CompactSpace M] [IsManifold I 3 M]
     (hf : ContMDiff I 𝓘(ℝ, V) 3 f) (himm : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) f x))
     (hinj : Injective f) {W : Set V} (hW : IsOpen W) (hfW : range f ⊆ W)

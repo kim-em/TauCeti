@@ -15,57 +15,61 @@ import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duality
 import TauCeti.Analysis.Complex.RiemannSurface.Ramification
 import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 import TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.Pseudoholomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple spheres and the degree of the coincident-branch quotient
 
-Let `S` be a compact connected Hausdorff Riemann surface, `N` a Hausdorff manifold with a smooth
-almost complex structure `J`, and `u : S → N` a nonconstant pseudoholomorphic map of class `C¹`.
-In McDuff–Salamon's construction of the simple curve underlying `u` (Proposition 2.5.1), `u`
-factors as `u = v ∘ π` through the quotient map `π : S → S / Γ` by the closure `Γ` of the
-coincident-branch relation, a finite holomorphic map of some degree `d ≥ 1`
-(`TauCeti.CoincidentBranchQuotient.finiteHolomorphicMap`,
-`TauCeti.CoincidentBranchQuotient.degree_mk`), and `d = 1` exactly when `u` is somewhere
-injective (`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_iff_degree_mk_eq_one`, in
-`TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.Normalization`). This file identifies
-`S / Γ` with the Riemann sphere when `S` is a sphere, so that for spheres both conditions are also
-equivalent to simplicity in the sense of `TauCeti.IsSimpleSphere`: `u` factors through no
-holomorphic self-map of the sphere of degree greater than one.
+Let $`S` be a compact connected Hausdorff Riemann surface, $`N` a Hausdorff manifold with a smooth
+almost complex structure $`J`, and $`u : S \to N` a nonconstant pseudoholomorphic map of class
+$`C^1`. In McDuff–Salamon's construction of the simple curve underlying $`u` (Proposition 2.5.1),
+$`u` factors as $`u = v \circ \pi` through the quotient map $`\pi : S \to S / \Gamma` by the closure
+$`\Gamma` of the coincident-branch relation, a finite holomorphic map of some degree $`d \ge 1`
+({name}`TauCeti.CoincidentBranchQuotient.finiteHolomorphicMap`,
+{name}`TauCeti.CoincidentBranchQuotient.degree_mk`), and $`d = 1` exactly when $`u` is somewhere
+injective ({name}`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_iff_degree_mk_eq_one`, in
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.CurveQuotient.Normalization`). This file
+identifies $`S / \Gamma` with the Riemann sphere when $`S` is a sphere, so that for spheres both
+conditions are also equivalent to simplicity in the sense of {name}`TauCeti.IsSimpleSphere`: $`u`
+factors through no holomorphic self-map of the sphere of degree greater than one.
 
-* **The genus.** The genus of `S / Γ` is at most that of `S`
-  (`TauCeti.CoincidentBranchQuotient.genus_le`), by the Riemann–Hurwitz formula for `π`. So if `S`
-  has genus zero, `S / Γ` is biholomorphic to the Riemann sphere
-  (`TauCeti.CoincidentBranchQuotient.nonempty_diffeomorph_onePoint_of_genus_eq_zero`).
-* **Spheres.** For a sphere `u : OnePoint ℂ → N`, transporting `π` through a biholomorphism
-  `S / Γ ≃ OnePoint ℂ` gives a factorization `u = v ∘ φ` through a holomorphic self-map `φ` of the
-  sphere of degree `d` whose fibres are those of `π`, with a smooth pseudoholomorphic sphere `v`
-  (`TauCeti.CoincidentBranchQuotient.exists_finiteHolomorphicMap_comp_eq`). Hence `u` is a simple
-  sphere exactly when `d = 1`
-  (`TauCeti.CoincidentBranchQuotient.isSimpleSphere_iff_degree_mk_eq_one`), exactly when `u` is
-  somewhere injective (`TauCeti.isSimpleSphere_iff_isSomewhereInjective`), exactly when no two
-  distinct points carry coincident branches
-  (`TauCeti.isSimpleSphere_iff_forall_germFactorsThrough_imp_eq`). The noninjective points of a
-  simple sphere form a countable set
-  (`TauCeti.IsSimpleSphere.countable_setOf_not_isInjectivePoint`).
-* **The factor is simple.** The factor `v` is itself a simple sphere, and `φ` has local
-  multiplicity `e_z` at `z` and degree the number of coincident branches at a point off `B`
-  (`TauCeti.exists_finiteHolomorphicMap_eq_comp_and_isSimpleSphere`). This is the sphere case of
-  the normalization of a closed curve: the curve on `S² / Γ` is somewhere injective
-  (`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_curve`), and so is its reading `v`
+* *The genus.* The genus of $`S / \Gamma` is at most that of $`S`
+  ({forward}`TauCeti.CoincidentBranchQuotient.genus_le`), by the Riemann–Hurwitz formula for $`\pi`.
+  So if $`S` has genus zero, $`S / \Gamma` is biholomorphic to the Riemann sphere
+  ({forward}`TauCeti.CoincidentBranchQuotient.nonempty_diffeomorph_onePoint_of_genus_eq_zero`).
+* *Spheres.* For a sphere $`u : \operatorname{OnePoint}(\mathbb{C}) \to N`, transporting $`\pi`
+  through a biholomorphism $`S / \Gamma \simeq \operatorname{OnePoint}(\mathbb{C})` gives a
+  factorization $`u = v \circ \varphi` through a holomorphic self-map $`\varphi` of the sphere of
+  degree $`d` whose fibres are those of $`\pi`, with a smooth pseudoholomorphic sphere $`v`
+  ({forward}`TauCeti.CoincidentBranchQuotient.exists_finiteHolomorphicMap_comp_eq`). Hence $`u` is a
+  simple sphere exactly when $`d = 1`
+  ({forward}`TauCeti.CoincidentBranchQuotient.isSimpleSphere_iff_degree_mk_eq_one`), exactly when
+  $`u` is somewhere injective ({forward}`TauCeti.isSimpleSphere_iff_isSomewhereInjective`), exactly
+  when no two distinct points carry coincident branches
+  ({forward}`TauCeti.isSimpleSphere_iff_forall_germFactorsThrough_imp_eq`). The noninjective points
+  of a simple sphere form a countable set
+  ({forward}`TauCeti.IsSimpleSphere.countable_setOf_not_isInjectivePoint`).
+* *The factor is simple.* The factor $`v` is itself a simple sphere, and $`\varphi` has local
+  multiplicity $`e_z` at $`z` and degree the number of coincident branches at a point off $`B`
+  ({forward}`TauCeti.exists_finiteHolomorphicMap_eq_comp_and_isSimpleSphere`). This is the sphere
+  case of the normalization of a closed curve: the curve on $`S^2 / \Gamma` is somewhere injective
+  ({name}`TauCeti.CoincidentBranchQuotient.isSomewhereInjective_curve`), and so is its reading $`v`
   through a biholomorphism with the sphere, which is therefore simple
-  (`TauCeti.IsSomewhereInjective.isSimpleSphere`).
+  ({name}`TauCeti.IsSomewhereInjective.isSimpleSphere`).
 
-The factor `v` is simple in the sense of `TauCeti.IsSimpleSphere`, which asks no regularity, and
-it is moreover smooth and pseudoholomorphic on the whole sphere: it is the curve on `S² / Γ`
-(`TauCeti.CoincidentBranchQuotient.contMDiff_curve`,
-`TauCeti.CoincidentBranchQuotient.isPseudoholomorphic_curve`) read through a biholomorphism
-`S² ≃ S² / Γ`.
+The factor $`v` is simple in the sense of {name}`TauCeti.IsSimpleSphere`, which asks no regularity,
+and it is moreover smooth and pseudoholomorphic on the whole sphere: it is the curve on
+$`S^2 / \Gamma` ({name}`TauCeti.CoincidentBranchQuotient.contMDiff_curve`,
+{name}`TauCeti.CoincidentBranchQuotient.isPseudoholomorphic_curve`) read through a biholomorphism
+$`S^2 \simeq S^2 / \Gamma`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012, Proposition 2.5.1 and its proof.
-* C. Wendl, *Lectures on holomorphic curves in symplectic and contact geometry*,
+* C. Wendl, _Lectures on holomorphic curves in symplectic and contact geometry_,
   arXiv:1011.1690, Definitions 4.4 and 4.5 and Proposition 4.3.
 -/
 
@@ -90,10 +94,11 @@ variable {S : Type*} [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(
 
 /-! ### The genus of the quotient -/
 
-/-- **The quotient by the coincident branches has genus at most that of the source.** For a
-nonconstant `C¹` pseudoholomorphic map `u` from a compact connected Hausdorff Riemann surface `S`
-into a Hausdorff almost complex manifold, the Riemann surface `S / Γ`, with the atlas of branch
-charts `TauCeti.CoincidentBranchQuotient.chartedSpace`, has genus at most the genus of `S`. -/
+/-- *The quotient by the coincident branches has genus at most that of the source.* For a
+nonconstant $`C^1` pseudoholomorphic map {lean}`u` from a compact connected Hausdorff Riemann
+surface {lean}`S` into a Hausdorff almost complex manifold, the Riemann surface $`S / \Gamma`, with
+the atlas of branch charts {name}`TauCeti.CoincidentBranchQuotient.chartedSpace`, has genus at most
+the genus of {lean}`S`. -/
 theorem genus_le (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
     letI := chartedSpace hu hJu hne
@@ -109,11 +114,11 @@ theorem genus_le (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
 
 end General
 
-/-- **The quotient of a curve of genus zero by its coincident branches is the sphere.** For a
-nonconstant `C¹` pseudoholomorphic map `u` from a compact connected Hausdorff Riemann surface `S`
-of genus zero into a Hausdorff almost complex manifold, the Riemann surface `S / Γ`, with the atlas
-of branch charts `TauCeti.CoincidentBranchQuotient.chartedSpace`, is biholomorphic to the Riemann
-sphere. -/
+/-- *The quotient of a curve of genus zero by its coincident branches is the sphere.* For a
+nonconstant $`C^1` pseudoholomorphic map {lean}`u` from a compact connected Hausdorff Riemann
+surface {lean}`S` of genus zero into a Hausdorff almost complex manifold, the Riemann surface
+$`S / \Gamma`, with the atlas of branch charts
+{name}`TauCeti.CoincidentBranchQuotient.chartedSpace`, is biholomorphic to the Riemann sphere. -/
 theorem nonempty_diffeomorph_onePoint_of_genus_eq_zero {S : Type} [TopologicalSpace S]
     [ChartedSpace ℂ S] [IsManifold 𝓘(ℂ) ∞ S] [CompactSpace S] [PreconnectedSpace S] [T2Space S]
     {u : S → N} (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
@@ -136,10 +141,10 @@ section Sphere
 
 variable {u : OnePoint ℂ → N}
 
-/-- **The quotient of a sphere by its coincident branches is the sphere.** For a nonconstant `C¹`
-pseudoholomorphic map `u` of the Riemann sphere into a Hausdorff almost complex manifold, the
-Riemann surface `S² / Γ`, with the atlas of branch charts
-`TauCeti.CoincidentBranchQuotient.chartedSpace`, is biholomorphic to the Riemann sphere. -/
+/-- *The quotient of a sphere by its coincident branches is the sphere.* For a nonconstant $`C^1`
+pseudoholomorphic map {lean}`u` of the Riemann sphere into a Hausdorff almost complex manifold, the
+Riemann surface $`S^2 / \Gamma`, with the atlas of branch charts
+{name}`TauCeti.CoincidentBranchQuotient.chartedSpace`, is biholomorphic to the Riemann sphere. -/
 theorem nonempty_diffeomorph_onePoint (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ (OnePoint ℂ)) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
@@ -147,7 +152,7 @@ theorem nonempty_diffeomorph_onePoint (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     Nonempty (CoincidentBranchQuotient I u ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ OnePoint ℂ) :=
   nonempty_diffeomorph_onePoint_of_genus_eq_zero hu hJu hne genus_onePoint_complex
 
-/-- The curve `v` on `S² / Γ`, read through a biholomorphism with the sphere, is smooth. -/
+/-- The curve $`v` on $`S^2 / \Gamma`, read through a biholomorphism with the sphere, is smooth. -/
 private theorem contMDiff_curve_comp_symm (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ (OnePoint ℂ)) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
@@ -159,7 +164,7 @@ private theorem contMDiff_curve_comp_symm (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
   exact (contMDiff_curve hu hJu hne).comp (by
     simpa only [modelWithCornersSelf_restrictScalars] using ψ.symm.contMDiff.restrictScalars ℝ)
 
-/-- The curve `v` on `S² / Γ`, read through a biholomorphism with the sphere, is
+/-- The curve $`v` on $`S^2 / \Gamma`, read through a biholomorphism with the sphere, is
 pseudoholomorphic. -/
 private theorem isPseudoholomorphic_curve_comp_symm (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ (OnePoint ℂ)) J u)
@@ -173,11 +178,12 @@ private theorem isPseudoholomorphic_curve_comp_symm (hu : ContMDiff 𝓘(ℝ, �
   exact (isPseudoholomorphic_curve hu hJu hne).comp
     (isPseudoholomorphic_ofComplexManifold_iff.2 (ψ.symm.mdifferentiable (by simp)))
 
-/-- **A pseudoholomorphic sphere covers a sphere with degree `d`.** A nonconstant `C¹`
-pseudoholomorphic map `u` of the Riemann sphere into a Hausdorff almost complex manifold factors as
-`u = v ∘ φ` through a holomorphic self-map `φ` of the sphere whose fibres are the fibres of the
-quotient map `π : S² → S² / Γ` by the closure of the coincident-branch relation of `u`, and whose
-degree is the degree `d` of `π`, with a smooth pseudoholomorphic `v`. -/
+/-- *A pseudoholomorphic sphere covers a sphere with degree $`d`.* A nonconstant $`C^1`
+pseudoholomorphic map {lean}`u` of the Riemann sphere into a Hausdorff almost complex manifold
+factors as $`u = v \circ \varphi` through a holomorphic self-map $`\varphi` of the sphere whose
+fibres are the fibres of the quotient map $`\pi : S^2 \to S^2 / \Gamma` by the closure of the
+coincident-branch relation of {lean}`u`, and whose degree is the degree $`d` of $`\pi`, with a
+smooth pseudoholomorphic $`v`. -/
 theorem exists_finiteHolomorphicMap_comp_eq (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ (OnePoint ℂ)) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
@@ -204,12 +210,12 @@ theorem exists_finiteHolomorphicMap_comp_eq (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u
   · simp [Ψ]
   · rw [degree_comp, hΨ, one_mul, coe_finiteHolomorphicMap]
 
-/-- **A pseudoholomorphic sphere is simple exactly when its quotient map has degree one.** A
-nonconstant `C¹` pseudoholomorphic map `u` of the Riemann sphere into a Hausdorff almost complex
-manifold factors through no holomorphic self-map of the sphere of degree greater than one if and
-only if the quotient map `π : S² → S² / Γ` by the closure of its coincident-branch relation, a
-finite holomorphic map for the atlas of branch charts
-`TauCeti.CoincidentBranchQuotient.chartedSpace`, has degree one. -/
+/-- *A pseudoholomorphic sphere is simple exactly when its quotient map has degree one.* A
+nonconstant $`C^1` pseudoholomorphic map {lean}`u` of the Riemann sphere into a Hausdorff almost
+complex manifold factors through no holomorphic self-map of the sphere of degree greater than one if
+and only if the quotient map $`\pi : S^2 \to S^2 / \Gamma` by the closure of its coincident-branch
+relation, a finite holomorphic map for the atlas of branch charts
+{name}`TauCeti.CoincidentBranchQuotient.chartedSpace`, has degree one. -/
 theorem isSimpleSphere_iff_degree_mk_eq_one (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ (OnePoint ℂ)) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
@@ -233,20 +239,22 @@ variable {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
   {J : SmoothAlmostComplexStructure I N} {u : OnePoint ℂ → N}
 
-/-- **A pseudoholomorphic sphere factors through a simple sphere.** Let `u` be a nonconstant `C¹`
-pseudoholomorphic map from the Riemann sphere into a Hausdorff almost complex manifold, with the
-preimage `B = u⁻¹(u(Crit u))` of its critical values. Then `u = v ∘ φ` for a finite holomorphic
-map `φ` of the sphere to itself and a smooth pseudoholomorphic simple sphere `v`, where
+/-- *A pseudoholomorphic sphere factors through a simple sphere.* Let {lean}`u` be a nonconstant
+$`C^1` pseudoholomorphic map from the Riemann sphere into a Hausdorff almost complex manifold, with
+the preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))` of its critical values. Then
+$`u = v \circ \varphi` for a finite holomorphic map $`\varphi` of the sphere to itself and a smooth
+pseudoholomorphic simple sphere $`v`, where
 
-* two points have the same image under `φ` exactly when they are related by the closure `Γ` of the
-  coincident-branch relation of `u`;
-* the local multiplicity of `φ` at `z` is the local multiplicity `e_z` of the coincident-branch
-  relation (`TauCeti.coincidentBranchMultiplicity`);
-* the degree of `φ` is the number of points whose branch the branch of `u` at a point `z ∉ B`
-  factors holomorphically through.
+* two points have the same image under $`\varphi` exactly when they are related by the closure
+  $`\Gamma` of the coincident-branch relation of {lean}`u`;
+* the local multiplicity of $`\varphi` at $`z` is the local multiplicity $`e_z` of the
+  coincident-branch relation ({name}`TauCeti.coincidentBranchMultiplicity`);
+* the degree of $`\varphi` is the number of points whose branch the branch of {lean}`u` at a point
+  $`z \notin B` factors holomorphically through.
 
-The map `φ` is the quotient map `S² → S² / Γ` followed by a biholomorphism of the quotient with the
-sphere (`TauCeti.CoincidentBranchQuotient.nonempty_diffeomorph_onePoint`). -/
+The map $`\varphi` is the quotient map $`S^2 \to S^2 / \Gamma` followed by a biholomorphism of the
+quotient with the sphere ({name}`TauCeti.CoincidentBranchQuotient.nonempty_diffeomorph_onePoint`).
+-/
 theorem exists_finiteHolomorphicMap_eq_comp_and_isSimpleSphere (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ (OnePoint ℂ)) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
@@ -287,10 +295,11 @@ theorem exists_finiteHolomorphicMap_eq_comp_and_isSimpleSphere (hu : ContMDiff �
       hπ]
     exact degree_mk_eq_ncard_setOf_germFactorsThrough hu hJu hne hz
 
-/-- **A pseudoholomorphic sphere is simple exactly when it is somewhere injective.** A `C¹`
-pseudoholomorphic map `u` of the Riemann sphere into a Hausdorff almost complex manifold factors
-through no holomorphic self-map of the sphere of degree greater than one if and only if it has an
-injective point, a point `z` at which `du` is injective and with `u⁻¹(u z) = {z}`. -/
+/-- *A pseudoholomorphic sphere is simple exactly when it is somewhere injective.* A $`C^1`
+pseudoholomorphic map {lean}`u` of the Riemann sphere into a Hausdorff almost complex manifold
+factors through no holomorphic self-map of the sphere of degree greater than one if and only if it
+has an injective point, a point $`z` at which $`du` is injective and with $`u^{-1}(u(z)) = \{z\}`.
+-/
 theorem isSimpleSphere_iff_isSomewhereInjective (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ (OnePoint ℂ)) J u) :
     IsSimpleSphere u ↔ IsSomewhereInjective 𝓘(ℝ, ℂ) I u :=
@@ -298,20 +307,19 @@ theorem isSimpleSphere_iff_isSomewhereInjective (hu : ContMDiff 𝓘(ℝ, ℂ) I
       ((isSimpleSphere_iff_degree_mk_eq_one hu hJu h.nonconstant).1 h),
     fun h ↦ h.isSimpleSphere hu⟩
 
-/-- **A pseudoholomorphic sphere is simple exactly when it has no coincident branches.** A `C¹`
-pseudoholomorphic map `u` from the Riemann sphere into a Hausdorff almost complex manifold is a
-simple sphere if and only if the branch of `u` at a point factors holomorphically through the
-branch of `u` at no other point. -/
+/-- *A pseudoholomorphic sphere is simple exactly when it has no coincident branches.* A $`C^1`
+pseudoholomorphic map {lean}`u` from the Riemann sphere into a Hausdorff almost complex manifold is
+a simple sphere if and only if the branch of {lean}`u` at a point factors holomorphically through
+the branch of {lean}`u` at no other point. -/
 theorem isSimpleSphere_iff_forall_germFactorsThrough_imp_eq (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ (OnePoint ℂ)) J u) :
     IsSimpleSphere u ↔ ∀ z ζ, GermFactorsThrough u z u ζ → ζ = z :=
   (isSimpleSphere_iff_isSomewhereInjective hu hJu).trans
     (isSomewhereInjective_iff_forall_germFactorsThrough_imp_eq (hJu.contMDiff_two hu) hJu)
 
-/-- **A simple sphere has countably many noninjective points.** For a simple `C¹`
-pseudoholomorphic map `u` from the Riemann sphere into a Hausdorff almost complex manifold, the
-points at which `du` vanishes or which share their value with another point form a countable
-set. -/
+/-- *A simple sphere has countably many noninjective points.* For a simple $`C^1` pseudoholomorphic
+map {lean}`u` from the Riemann sphere into a Hausdorff almost complex manifold, the points at which
+$`du` vanishes or which share their value with another point form a countable set. -/
 theorem IsSimpleSphere.countable_setOf_not_isInjectivePoint (h : IsSimpleSphere u)
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ (OnePoint ℂ)) J u) :

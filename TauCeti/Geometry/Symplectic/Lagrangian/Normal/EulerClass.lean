@@ -17,66 +17,70 @@ import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ContMDiff
 import TauCeti.Topology.VectorBundle.Hom
 import TauCeti.Topology.VectorBundle.Orientation.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal Euler number of a Lagrangian submanifold
 
-Let `f : M → N` be an embedding of a `k`-manifold `M` into a `2k`-manifold `N` with a two-form `σ`
-taming an almost complex structure `J`, for instance a symplectic manifold with a compatible `J`,
-and suppose that `f` is Lagrangian. At each point `x` the structure `J` identifies the tangent space
-of `M` with the normal space `N_x = T_{f x} N ⧸ df_x(T_x M)` of the embedding by
+Let $`f : M \to N` be an embedding of a $`k`-manifold $`M` into a $`2k`-manifold $`N` with a
+two-form $`\sigma` taming an almost complex structure $`J`, for instance a symplectic manifold with
+a compatible $`J`, and suppose that $`f` is Lagrangian. At each point $`x` the structure $`J`
+identifies the tangent space of $`M` with the normal space $`N_x = T_{f x} N / df_x(T_x M)` of the
+embedding by
 
-`v ↦ [J df_x v]`
+$`v \mapsto [J df_x v]`
 
-(`TauCeti.IsMaximalTotallyRealMap.tangentEquivNormalSpace`), since `J` carries the
-Lagrangian tangent image to a complement of itself. These fibrewise isomorphisms are continuous on
-total spaces (`TauCeti.SmoothEmbedding.continuous_tangentEquivNormalSpaceOfIsLagrangianMap`), so
-they form an isomorphism of vector bundles `TM ≅ ν`.
+({name}`TauCeti.IsMaximalTotallyRealMap.tangentEquivNormalSpace`), since $`J` carries the Lagrangian
+tangent image to a complement of itself. These fibrewise isomorphisms are continuous on total spaces
+({forward}`TauCeti.SmoothEmbedding.continuous_tangentEquivNormalSpaceOfIsLagrangianMap`), so they
+form an isomorphism of vector bundles $`TM \cong \nu`.
 
-An orientation `o` of `M` and the symplectic orientations of the tangent spaces of `N` induce an
-orientation of each normal space: the one which, preceded by `o`, gives the symplectic orientation
-(`Orientation.cokerOfExact`). By the linear computation
-`TauCeti.SymplecticForm.Tames.cokerOfExact_orientation` it is `(-1) ^ k.choose 2` times the image of
-`o` under the identification above. So these normal orientations vary continuously: they form an
-orientation of the normal bundle
-(`TauCeti.SmoothEmbedding.lagrangianNormalOrientation`,
-`TauCeti.SmoothEmbedding.lagrangianNormalOrientation_apply`), and its Euler class is
-`(-1) ^ k.choose 2` times the Euler class of `TM`
-(`TauCeti.SmoothEmbedding.eulerClass_lagrangianNormalOrientation`). When `M` is compact and
-boundaryless, evaluating on the fundamental class and using `e(TM)[M] = χ(M)` gives the **normal
-Euler number of a Lagrangian submanifold**
+An orientation $`o` of $`M` and the symplectic orientations of the tangent spaces of $`N` induce an
+orientation of each normal space: the one which, preceded by $`o`, gives the symplectic orientation
+({name}`Orientation.cokerOfExact`). By the linear computation
+{name}`TauCeti.SymplecticForm.Tames.cokerOfExact_orientation` it is $`(-1)^{\binom{k}{2}}` times the
+image of $`o` under the identification above. So these normal orientations vary continuously: they
+form an orientation of the normal bundle
+({forward}`TauCeti.SmoothEmbedding.lagrangianNormalOrientation`,
+{forward}`TauCeti.SmoothEmbedding.lagrangianNormalOrientation_apply`), and its Euler class is
+$`(-1)^{\binom{k}{2}}` times the Euler class of $`TM`
+({forward}`TauCeti.SmoothEmbedding.eulerClass_lagrangianNormalOrientation`). When $`M` is compact
+and boundaryless, evaluating on the fundamental class and using $`e(TM)[M] = \chi(M)` gives the
+*normal Euler number of a Lagrangian submanifold*
 
-`e(ν)[M] = (-1) ^ k.choose 2 χ(M)`
+$`e(\nu)[M] = (-1)^{\binom{k}{2}} \chi(M)`
 
-(`TauCeti.SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation`).
-For a Lagrangian surface in a symplectic four-manifold the sign is `-1`, so `e(ν)[M] = -χ(M)`
-(`SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation_of_finrank_eq_two`):
-`J` reverses the normal orientation. For an embedded Lagrangian sphere it is `-2`
-(`SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation_sphere`).
-This is the self-intersection number `-2` of a Lagrangian sphere; identifying the normal Euler
+({forward}`TauCeti.SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation`).
+For a Lagrangian surface in a symplectic four-manifold the sign is $`-1`, so $`e(\nu)[M] = -\chi(M)`
+({forward (full := TauCeti.SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation_of_finrank_eq_two)}`SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation_of_finrank_eq_two`):
+$`J` reverses the normal orientation. For an embedded Lagrangian sphere it is $`-2`
+({forward (full := TauCeti.SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation_sphere)}`SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation_sphere`).
+This is the self-intersection number $`-2` of a Lagrangian sphere; identifying the normal Euler
 number with the homological self-intersection needs a tubular neighbourhood and is not done here.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.lagrangianNormalOrientation`: the orientation of the normal
-  bundle induced by an orientation of `M` and the symplectic orientation of `N`.
+* {forward}`TauCeti.SmoothEmbedding.lagrangianNormalOrientation`: the orientation of the normal
+  bundle induced by an orientation of $`M` and the symplectic orientation of $`N`.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.lagrangianNormalOrientation_apply`: its fibres are the induced
-  orientations `Orientation.cokerOfExact`.
-* `TauCeti.SmoothEmbedding.eulerClass_lagrangianNormalOrientation`: for `M` of dimension
-  `k + 1`, `e(ν) = (-1) ^ (k + 1).choose 2 e(TM)`.
-* `TauCeti.SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation`:
-  `e(ν)[M] = (-1) ^ (k + 1).choose 2 χ(M)` for compact `M` of dimension `k + 1`.
-* `SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation_sphere`: an
-  embedded Lagrangian sphere in a symplectic four-manifold has normal Euler number `-2`.
+* {forward}`TauCeti.SmoothEmbedding.lagrangianNormalOrientation_apply`: its fibres are the induced
+  orientations {name}`Orientation.cokerOfExact`.
+* {forward}`TauCeti.SmoothEmbedding.eulerClass_lagrangianNormalOrientation`: for $`M` of dimension
+  $`k + 1`, $`e(\nu) = (-1)^{\binom{k+1}{2}} e(TM)`.
+* {forward}`TauCeti.SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation`:
+  $`e(\nu)[M] = (-1)^{\binom{k+1}{2}} \chi(M)` for compact $`M` of dimension $`k + 1`.
+* {forward (full := TauCeti.SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation_sphere)}`SmoothEmbedding.evalFundamentalClass_eulerClass_lagrangianNormalOrientation_sphere`:
+  an embedded Lagrangian sphere in a symplectic four-manifold has normal Euler number $`-2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix E (the self-intersection of a Lagrangian sphere).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix E (the self-intersection of a Lagrangian sphere).
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), Corollary 11.12 (the Euler number of the tangent bundle).
 -/
 
@@ -107,10 +111,10 @@ include hJ hf
 
 variable {k : ℕ} (hk : finrank ℝ V = k + k)
 
-/-- **The induced normal orientation of a Lagrangian embedding.** The orientation of the normal
-space `N_x` induced by an orientation `o` of `T_x M` of dimension `k` and the symplectic orientation
-of `T_{f x} N` is `(-1) ^ k.choose 2` times the image of `o` under the identification
-`v ↦ [J df_x v]`. -/
+/-- *The induced normal orientation of a Lagrangian embedding.* The orientation of the normal space
+$`N_x` induced by an orientation {lean}`o` of $`T_x M` of dimension {lean}`k` and the symplectic
+orientation of $`T_{f x} N` is {lean}`(-1) ^ k.choose 2` times the image of {lean}`o` under the
+identification $`v \mapsto [J df_x v]`. -/
 theorem cokerOfExact_eq_units_smul_map_tangentEquivNormalSpaceOfIsLagrangianMap (x : M)
     (o : Orientation ℝ (TangentSpace I x) (Fin k)) (hE : finrank ℝ E = k) :
     Orientation.cokerOfExact (f.isImmersion.mfderiv_injective hn x)
@@ -165,9 +169,9 @@ variable {E V P H G M N : Type*}
 include hJ hf
 
 omit [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] in
-/-- **The identification of the tangent and normal bundles is continuous.** The map
-`v ↦ [J df v]` from the tangent bundle of a Lagrangian embedding to its normal bundle, with the
-quotient topology of the normal bundle, is continuous. -/
+/-- *The identification of the tangent and normal bundles is continuous.* The map
+$`v \mapsto [J df v]` from the tangent bundle of a Lagrangian embedding to its normal bundle, with
+the quotient topology of the normal bundle, is continuous. -/
 theorem continuous_tangentEquivNormalSpaceOfIsLagrangianMap :
     Continuous fun v : TangentBundle I M ↦
       TotalSpace.mk' P (E := fun x ↦ f.isImmersion.NormalSpace x hn) v.proj
@@ -197,9 +201,10 @@ variable (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E) {k : ℕ} (hE : 
   (hk : finrank ℝ V = k + k) (oM : Manifold.Orientation I M (Fin k))
 
 /-- The orientation of the normal bundle of a Lagrangian embedding transported from an orientation
-`oM` of `M` along the identification `v ↦ [J df v]` of the tangent and normal bundles. It differs
-from the induced normal orientation `TauCeti.SmoothEmbedding.lagrangianNormalOrientation` by the
-sign `(-1) ^ k.choose 2`. -/
+{lean}`oM` of {lean}`M` along the identification $`v \mapsto [J df v]` of the tangent and normal
+bundles. It differs from the induced normal orientation
+{forward}`TauCeti.SmoothEmbedding.lagrangianNormalOrientation` by the sign
+{lean}`(-1) ^ k.choose 2`. -/
 def normalOrientationOfIsLagrangianMap :
     letI := f.normalSpaceFiberBundle hn hdim
     letI := f.normalSpaceVectorBundle hn hdim
@@ -211,8 +216,8 @@ def normalOrientationOfIsLagrangianMap :
     (by rw [Fintype.card_fin, hdim, hk, hE, Nat.add_sub_cancel])
     (continuous_bundle_symm _ (f.continuous_tangentEquivNormalSpaceOfIsLagrangianMap hn hJ hf))
 
-/-- The transported normal orientation at `x` is the image of the orientation of `T_x M` under
-`v ↦ [J df_x v]`. -/
+/-- The transported normal orientation at {lean}`x` is the image of the orientation of $`T_x M`
+under $`v \mapsto [J df_x v]`. -/
 @[simp]
 theorem normalOrientationOfIsLagrangianMap_apply (x : M) :
     letI := f.normalSpaceFiberBundle hn hdim
@@ -230,12 +235,13 @@ theorem normalOrientationOfIsLagrangianMap_apply (x : M) :
   -- `rfl` closes it by structure eta.
   rfl
 
-/-- **The induced normal orientation of a Lagrangian embedding.** For an orientation `oM` of a
-`k`-manifold `M` and a Lagrangian embedding into a `2k`-manifold with a two-form `σ` taming an
-almost complex structure `J`, the orientation of the normal bundle which, preceded by `oM`, gives
-the symplectic orientation of `σ` at every point
-(`TauCeti.SmoothEmbedding.lagrangianNormalOrientation_apply`). It is `(-1) ^ k.choose 2` times the
-image of `oM` under the identification `v ↦ [J df v]`; its fibres do not depend on `J`. -/
+/-- *The induced normal orientation of a Lagrangian embedding.* For an orientation {lean}`oM` of a
+{lean}`k`-manifold {lean}`M` and a Lagrangian embedding into a $`2k`-manifold with a two-form
+{lean}`σ` taming an almost complex structure {lean}`J`, the orientation of the normal bundle which,
+preceded by {lean}`oM`, gives the symplectic orientation of {lean}`σ` at every point
+({forward}`TauCeti.SmoothEmbedding.lagrangianNormalOrientation_apply`). It is
+{lean}`(-1) ^ k.choose 2` times the image of {lean}`oM` under the identification
+$`v \mapsto [J df v]`; its fibres do not depend on {lean}`J`. -/
 def lagrangianNormalOrientation :
     letI := f.normalSpaceFiberBundle hn hdim
     letI := f.normalSpaceVectorBundle hn hdim
@@ -245,9 +251,9 @@ def lagrangianNormalOrientation :
   if Even (k.choose 2) then f.normalOrientationOfIsLagrangianMap hn hJ hf hdim hE hk oM
   else -f.normalOrientationOfIsLagrangianMap hn hJ hf hdim hE hk oM
 
-/-- **The fibres of the induced normal orientation.** At each point `x`, the induced normal
-orientation of a Lagrangian embedding is the orientation of `N_x` which, preceded by the
-orientation of `T_x M`, gives the symplectic orientation of `T_{f x} N`. -/
+/-- *The fibres of the induced normal orientation.* At each point {lean}`x`, the induced normal
+orientation of a Lagrangian embedding is the orientation of $`N_x` which, preceded by the
+orientation of $`T_x M`, gives the symplectic orientation of $`T_{f x} N`. -/
 @[simp]
 theorem lagrangianNormalOrientation_apply (x : M) :
     letI := f.normalSpaceFiberBundle hn hdim
@@ -289,10 +295,10 @@ variable {E V P : Type u} {H G N : Type*} {M : Type u}
 
 include hJ hf
 
-/-- **The normal Euler class of a Lagrangian embedding.** For a Lagrangian embedding of an
-oriented `(k + 1)`-manifold `M` into a `2(k + 1)`-manifold with a two-form taming an almost
+/-- *The normal Euler class of a Lagrangian embedding.* For a Lagrangian embedding of an
+oriented $`(k + 1)`-manifold {lean}`M` into a $`2(k + 1)`-manifold with a two-form taming an almost
 complex structure, the Euler class of the normal bundle with its induced orientation is
-`(-1) ^ (k + 1).choose 2` times the Euler class of the tangent bundle of `M`. -/
+{lean}`(-1) ^ (k + 1).choose 2` times the Euler class of the tangent bundle of {lean}`M`. -/
 theorem eulerClass_lagrangianNormalOrientation :
     letI := f.normalSpaceFiberBundle hn hdim
     letI := f.normalSpaceVectorBundle hn hdim
@@ -337,11 +343,12 @@ variable {X V P G N : Type} {M : Type}
 
 include hJ hf
 
-/-- **The normal Euler number of a Lagrangian submanifold.** Let `M` be a compact boundaryless
-manifold of dimension `k + 1`, oriented by `oM`, and `f` a Lagrangian embedding of `M` into a
-`2(k + 1)`-manifold with a two-form taming an almost complex structure. The Euler class of the
-normal bundle of `f`, with the orientation induced by `oM` and the symplectic orientation,
-evaluates on the fundamental class of `M` to `(-1) ^ (k + 1).choose 2 χ(M)`. -/
+/-- *The normal Euler number of a Lagrangian submanifold.* Let {lean}`M` be a compact boundaryless
+manifold of dimension $`k + 1`, oriented by {lean}`oM`, and {lean}`f` a Lagrangian embedding of
+{lean}`M` into a $`2(k + 1)`-manifold with a two-form taming an almost complex structure. The Euler
+class of the normal bundle of {lean}`f`, with the orientation induced by {lean}`oM` and the
+symplectic orientation, evaluates on the fundamental class of {lean}`M` to
+$`(-1)^{\binom{k+1}{2}} \chi(M)`. -/
 theorem evalFundamentalClass_eulerClass_lagrangianNormalOrientation {k : ℕ}
     (hX : finrank ℝ X = k + 1) (hk : finrank ℝ V = k + 1 + (k + 1))
     (oM : Manifold.Orientation 𝓘(ℝ, X) M (Fin (k + 1))) :
@@ -358,11 +365,11 @@ theorem evalFundamentalClass_eulerClass_lagrangianNormalOrientation {k : ℕ}
   rw [f.eulerClass_lagrangianNormalOrientation hn hJ hf hdim hX hk oM, map_zsmul,
     ULift.smul_down, smul_eq_mul, Manifold.Orientation.evalFundamentalClass_eulerClass_eq_eulerChar]
 
-/-- **A Lagrangian surface has normal Euler number `-χ`.** For a Lagrangian embedding of a compact
-oriented surface `M` into a four-manifold with a two-form taming an almost complex structure, the
-Euler class of the normal bundle, with the orientation induced by the orientation of `M` and the
-symplectic orientation, evaluates on the fundamental class of `M` to `-χ(M)`: the identification
-`v ↦ [J df v]` of the tangent and normal bundles reverses the orientations. -/
+/-- *A Lagrangian surface has normal Euler number $`-\chi`.* For a Lagrangian embedding of a compact
+oriented surface {lean}`M` into a four-manifold with a two-form taming an almost complex structure,
+the Euler class of the normal bundle, with the orientation induced by the orientation of {lean}`M`
+and the symplectic orientation, evaluates on the fundamental class of {lean}`M` to $`-\chi(M)`: the
+identification $`v \mapsto [J df v]` of the tangent and normal bundles reverses the orientations. -/
 theorem evalFundamentalClass_eulerClass_lagrangianNormalOrientation_of_finrank_eq_two
     (hX : finrank ℝ X = 2) (hk : finrank ℝ V = 2 + 2)
     (oM : Manifold.Orientation 𝓘(ℝ, X) M (Fin 2)) :
@@ -392,10 +399,10 @@ variable {V P G N : Type}
 
 include hJ hf
 
-/-- **An embedded Lagrangian sphere has normal Euler number `-2`.** For a Lagrangian embedding of
+/-- *An embedded Lagrangian sphere has normal Euler number $`-2`.* For a Lagrangian embedding of
 the two-sphere, with either orientation, into a four-manifold with a two-form taming an almost
 complex structure, the Euler class of the normal bundle with its induced orientation evaluates on
-the fundamental class of the sphere to `-2`. -/
+the fundamental class of the sphere to $`-2`. -/
 theorem evalFundamentalClass_eulerClass_lagrangianNormalOrientation_sphere
     (hk : finrank ℝ V = 2 + 2)
     (oM : Manifold.Orientation (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (Fin 2)) :

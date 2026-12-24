@@ -14,122 +14,138 @@ import TauCeti.Analysis.Complex.Inner
 import TauCeti.Analysis.Complex.Wirtinger.FlatTorus.Inverse
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Trivial
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.SmoothCokernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant signs of hyperbolic and constant orbit tori
 
-In Taubes's count of pseudoholomorphic curves in `S¹ × Y_φ`, an orbit torus with return map `P`
-carries the label read from the determinant signs of its twisted normal operators. In the torus
-model these signs vanish exactly where the signs `sgn det (1 ∓ P)` prescribed by the return map do
-(`TauCeti.torusTwistSign_eq_zero_iff_orbitTorusTwistSign_eq_zero`), and they are the prescribed
-signs for every loop joined to a complex-linear loop by a segment along which the prescribed signs
-never vanish (`TauCeti.torusTwistSign_eq_orbitTorusTwistSign_of_complexLinear`,
-`TauCeti.torusTwistSign_eq_orbitTorusTwistSign_of_forall_ne_zero`). That argument never produces
-the untwisted sign `sgn det (1 - P) = -1` of a positive hyperbolic orbit torus, nor the sign
-`sgn det (1 + P) = -1` along the orbit of a negative hyperbolic one: along a segment from a
-complex-linear loop, where the sign is `+`, it would have to vanish.
+In Taubes's count of pseudoholomorphic curves in $`S^1 \times Y_{\varphi}`, an orbit torus with
+return map $`P` carries the label read from the determinant signs of its twisted normal operators.
+In the torus model these signs vanish exactly where the signs $`\operatorname{sgn} \det (1 \mp P)`
+prescribed by the return map do
+({name}`TauCeti.torusTwistSign_eq_zero_iff_orbitTorusTwistSign_eq_zero`), and they are the
+prescribed signs for every loop joined to a complex-linear loop by a segment along which the
+prescribed signs never vanish
+({name}`TauCeti.torusTwistSign_eq_orbitTorusTwistSign_of_complexLinear`,
+{name}`TauCeti.torusTwistSign_eq_orbitTorusTwistSign_of_forall_ne_zero`). That argument never
+produces the untwisted sign $`\operatorname{sgn} \det (1 - P) = -1` of a positive hyperbolic orbit
+torus, nor the sign $`\operatorname{sgn} \det (1 + P) = -1` along the orbit of a negative hyperbolic
+one: along a segment from a complex-linear loop, where the sign is $`+`, it would have to vanish.
 
 This file computes these signs for a family of hyperbolic models and, from the first, for every
-constant loop. On the orbit torus `ℂ ⧸ Λ` with periods `ℓ` and `d i`, let `0 < a < b` with
-`a d < π`, and consider the normal operator `∂bar + a + b conj`, the orbit-torus operator of the
-constant loop `S(t) w = 2 (a w + b conj w)`, whose return map is positive hyperbolic. Its untwisted
-determinant sign is `-1` (`TauCeti.torusTwistSign_zero_const_eq_neg_one`), the sign
-`sgn det (1 - P)` that its return map prescribes.
+constant loop. On the orbit torus $`\mathbb{C} / \Lambda` with periods $`\mathcal{l}` and $`d i`,
+let $`0 < a < b` with $`a d < \pi`, and consider the normal operator
+$`\bar\partial + a + b \operatorname{conj}`, the orbit-torus operator of the constant loop
+$`S(t) w = 2 (a w + b \operatorname{conj}(w))`, whose return map is positive hyperbolic. Its
+untwisted determinant sign is $`-1` ({forward}`TauCeti.torusTwistSign_zero_const_eq_neg_one`), the
+sign $`\operatorname{sgn} \det (1 - P)` that its return map prescribes.
 
-The canonical orientation is the complex orientation of `D₀ = ∂bar + a` transported along the
-segment `D_τ = ∂bar + a + τ b conj`, `0 ≤ τ ≤ 1`.
+The canonical orientation is the complex orientation of $`D_0 = \bar\partial + a` transported along
+the segment $`D_{\tau} = \bar\partial + a + \tau b \operatorname{conj}`, $`0 \le \tau \le 1`.
 
-* **Return maps of constant loops.** The loop `w ↦ 2 (a w + c conj w)` has a return map `P` with
-  `det (1 - P) = 2 - 2 cos (2 √(a² - c²) d)` when `c² < a²`, positive below the first resonance
-  `2 √(a² - c²) d < 2π`, and `det (1 - P) = 2 - 2 cosh (2 √(c² - a²) d) < 0` when `a² < c²`. So
-  `D_τ` is invertible for every `τ ≠ a / b`.
-* **The kernel at the crossing.** At `τ = a / b` the operator is `∂bar + a + a conj`, the
-  orbit-torus operator of the loop `w ↦ 4 a Re w`, with propagator `x + y i ↦ x + (y + 4 a t x) i`.
+* *Return maps of constant loops.* The loop $`w \mapsto 2 (a w + c \operatorname{conj}(w))` has a
+  return map $`P` with $`\det (1 - P) = 2 - 2 \cos (2 \sqrt{a^2 - c^2} d)` when $`c^2 < a^2`,
+  positive below the first resonance $`2 \sqrt{a^2 - c^2} d < 2\pi`, and
+  $`\det (1 - P) = 2 - 2 \cosh (2 \sqrt{c^2 - a^2} d) < 0` when $`a^2 < c^2`. So $`D_{\tau}` is
+  invertible for every $`\tau \ne a / b`.
+* *The kernel at the crossing.* At $`\tau = a / b` the operator is
+  $`\bar\partial + a + a \operatorname{conj}`, the orbit-torus operator of the loop
+  $`w \mapsto 4 a \operatorname{Re} w`, with propagator $`x + y i \mapsto x + (y + 4 a t x) i`.
   Kernel elements are smooth
-  (`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`) and given by this
-  propagator (`TauCeti.apply_eq_dysonSeriesLeft_apply_of_orbitTorusOperator_eq_zero`), so the
-  kernel is spanned by the constant section `i`.
-* **The crossing is regular.** The crossing direction `D₁ - D₀` sends `i` to the constant form
-  `-b i dzbar`. A Sobolev preimage under `D_(a/b)` would be a smooth `u` on the torus
-  (`TauCeti.IsRealCauchyRiemannOperator.smoothZeroOneSectionsToSobolev_mem_range_sobolevL_iff`)
-  with `∂bar u + a u + a conj u = -b i`, whose imaginary part is `Im ∂bar u = -b`. Over a period
-  cell `∂bar u` integrates to `0`
-  (`TauCeti.setIntegral_conjWirtingerDeriv_mul_conj_eq_neg_setIntegral_mul_conj_wirtingerDeriv`),
-  so `b = 0`. Since the index is `0`, the crossing map is bijective
-  (`ContinuousLinearMap.parameterToCoker_bijective_of_forall_eq_smul`).
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`) and given by
+  this propagator ({name}`TauCeti.apply_eq_dysonSeriesLeft_apply_of_orbitTorusOperator_eq_zero`), so
+  the kernel is spanned by the constant section $`i`.
+* *The crossing is regular.* The crossing direction $`D_1 - D_0` sends $`i` to the constant form
+  $`-b i \, d\bar{z}`. A Sobolev preimage under $`D_{a/b}` would be a smooth $`u` on the torus
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.smoothZeroOneSectionsToSobolev_mem_range_sobolevL_iff`)
+  with $`\bar\partial u + a u + a \operatorname{conj}(u) = -b i`, whose imaginary part is
+  $`\operatorname{Im} \partial\operatorname{bar}(u) = -b`. Over a period cell
+  $`\partial\operatorname{bar}(u)` integrates to $`0`
+  ({name}`TauCeti.setIntegral_conjWirtingerDeriv_mul_conj_eq_neg_setIntegral_mul_conj_wirtingerDeriv`),
+  so $`b = 0`. Since the index is $`0`, the crossing map is bijective
+  ({name}`ContinuousLinearMap.parameterToCoker_bijective_of_forall_eq_smul`).
 
-So the sign changes once, by `(-1) ^ 1`, from the sign `+` of the invertible complex-linear
-operator `D₀` (`TauCeti.IsComplexLinearMap.`
-`detLineSign_canonicalDetLineOrientation_of_parameterToCoker_bijective`).
+So the sign changes once, by $`(-1)^1`, from the sign $`+` of the invertible complex-linear operator
+$`D_0` ({name}`TauCeti.IsComplexLinearMap`
+{name (full := TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_parameterToCoker_bijective)}`detLineSign_canonicalDetLineOrientation_of_parameterToCoker_bijective`).
 
-**The other twists.** Below the half resonance `2 a d < π`, every twisted sign of the model is the
-sign that its return map prescribes, so its label is `(-, 0)`. The two characters nontrivial on
-the circle have sign `+` for every orbit torus. For the character twisted along the orbit only,
-the segment `D_τ` stays nondegenerate: the constant loop `w ↦ 2 (a w + c conj w)` has
-`det (1 + P) = 2 + 2 cos (2 √(a² - c²) d) > 0` when `c² < a²`, since
-`2 √(a² - c²) d ≤ 2 a d < π`, and `det (1 + P) ≥ 4` otherwise.
+*The other twists.* Below the half resonance $`2 a d < \pi`, every twisted sign of the model is the
+sign that its return map prescribes, so its label is $`(-, 0)`. The two characters nontrivial on the
+circle have sign $`+` for every orbit torus. For the character twisted along the orbit only, the
+segment $`D_{\tau}` stays nondegenerate: the constant loop
+$`w \mapsto 2 (a w + c \operatorname{conj}(w))` has
+$`\det (1 + P) = 2 + 2 \cos (2 \sqrt{a^2 - c^2} d) > 0` when $`c^2 < a^2`, since
+$`2 \sqrt{a^2 - c^2} d \le 2 a d < \pi`, and $`\det (1 + P) \ge 4` otherwise.
 
-**Every constant loop.** For all real `a` and `c`, every twisted sign of `∂bar + a + c conj` is the
-sign prescribed by the return map of the constant loop `S(t) = 2 (a + c conj)`,
-`TauCeti.orbitTorusConstLoop` (`TauCeti.torusTwistSign_const_eq_orbitTorusTwistSign`). The return
-map of a constant loop only depends on `a² - c²`: `det (1 - P) = 2 - 2 cos (2 √(a² - c²) d)` when
-`c² < a²`, so elliptic loops of every rotation number occur, with resonances at which the twisted
-operators degenerate. Where the prescribed sign vanishes, so does the twisted sign
-(`TauCeti.torusTwistSign_eq_zero_iff_orbitTorusTwistSign_eq_zero`). Otherwise:
+*Every constant loop.* For all real $`a` and $`c`, every twisted sign of
+$`\bar\partial + a + c \operatorname{conj}` is the sign prescribed by the return map of the constant
+loop $`S(t) = 2 (a + c \operatorname{conj})`, {forward}`TauCeti.orbitTorusConstLoop`
+({forward}`TauCeti.torusTwistSign_const_eq_orbitTorusTwistSign`). The return map of a constant loop
+only depends on $`a^2 - c^2`: $`\det (1 - P) = 2 - 2 \cos (2 \sqrt{a^2 - c^2} d)` when $`c^2 < a^2`,
+so elliptic loops of every rotation number occur, with resonances at which the twisted operators
+degenerate. Where the prescribed sign vanishes, so does the twisted sign
+({name}`TauCeti.torusTwistSign_eq_zero_iff_orbitTorusTwistSign_eq_zero`). Otherwise:
 
-* an elliptic loop, `c² < a²`, lies on the branch `a'² - c'² = a² - c²` of a hyperbola through the
-  complex-linear loop `(± √(a² - c²), 0)`. The prescribed signs are constant on this branch, which
-  is a connected set of nondegenerate loops, so the identification of the complex-linear loop
-  propagates along it (`TauCeti.torusTwistSign_eq_orbitTorusTwistSign_of_isPreconnected`). A
-  single segment to a complex-linear loop would in general cross a resonance;
-* a hyperbolic or parabolic loop with `0 < c`, `|a| ≤ c`, is joined to the positive hyperbolic
-  model `(a₀, 2 c)` with `a₀ = min c (π / (4 d))` by a segment of hyperbolic loops;
-* for `c < 0` the constant `i` changes the trivialization from `∂bar + a - c conj` to
-  `∂bar + a + c conj` (`TauCeti.torusTwistSign_eq_of_forall_eq_neg`), and the return maps of `c`
-  and `-c` prescribe the same signs.
+* an elliptic loop, $`c^2 < a^2`, lies on the branch $`a'^2 - c'^2 = a^2 - c^2` of a hyperbola
+  through the complex-linear loop $`(\pm \sqrt{a^2 - c^2}, 0)`. The prescribed signs are constant on
+  this branch, which is a connected set of nondegenerate loops, so the identification of the
+  complex-linear loop propagates along it
+  ({name}`TauCeti.torusTwistSign_eq_orbitTorusTwistSign_of_isPreconnected`). A single segment to a
+  complex-linear loop would in general cross a resonance;
+* a hyperbolic or parabolic loop with $`0 < c`, $`|a| \le c`, is joined to the positive hyperbolic
+  model $`(a_0, 2 c)` with $`a_0 = \min c (\pi / (4 d))` by a segment of hyperbolic loops;
+* for $`c < 0` the constant $`i` changes the trivialization from
+  $`\bar\partial + a - c \operatorname{conj}` to $`\bar\partial + a + c \operatorname{conj}`
+  ({name}`TauCeti.torusTwistSign_eq_of_forall_eq_neg`), and the return maps of $`c` and $`-c`
+  prescribe the same signs.
 
-**Models in rotating frames.** For an integer `k`, read in the frame rotating by `e^(k π i t / d)`,
-the constant loop becomes `S_k(t) w = 2 ((a + k π / (2 d)) w + b e^(2 k π i t / d) conj w)`
-(`TauCeti.orbitTorusRotatingLoop`), with
-normal operator `∂bar + (a + k π / (2 d)) + μ conj`, `μ(z) = b e^(2 k π i Im z / d)`. The
-propagator of `S_k` is the propagator of the constant loop followed by the rotation, which is
-`(-1) ^ k` at `t = d`, so the return map of `S_k` is `(-1) ^ k P`: positive hyperbolic for even `k`
-and negative hyperbolic for odd `k`. The rotation exchanges the operator of `S_k` twisted by `χ`
-with the operator of the constant loop twisted by `χ + k ι`, where `ι` is the sign character
-nontrivial on the orbit only (`TauCeti.torusTwistSign_eq_torusTwistSign_add_zsmul`), and the
-signs that `(-1) ^ k P` prescribes are exchanged in the same way. Hence, since every constant loop
-is identified, every twisted sign of `S_k` is the sign prescribed by its return map
-(`TauCeti.torusTwistSign_const_mul_phase_eq_orbitTorusTwistSign`): its label is `(-, 0)` for even
-`k` and `(+, 1)`, the label of negative hyperbolic orbit tori, for odd `k`. For odd `k` the sign
-twisted along the orbit is the untwisted sign `-1` of the constant model, already for `a d < π`
-(`TauCeti.torusTwistSign_const_mul_phase_eq_neg_one`). The Conley–Zehnder index of the path of
-return maps of `S_k` grows with `k`, and it is constant along segments of loops whose prescribed
-signs never vanish, so each `k` gives a model that such segments from the other models do not
-reach.
+*Models in rotating frames.* For an integer $`k`, read in the frame rotating by
+$`e^{k \pi i t / d}`, the constant loop becomes
+$`S_k(t) w = 2 ((a + k \pi / (2 d)) w + b e^{2 k \pi i t / d} \operatorname{conj}(w))`
+({forward}`TauCeti.orbitTorusRotatingLoop`), with normal operator
+$`\bar\partial + (a + k \pi / (2 d)) + \mu \operatorname{conj}`,
+$`\mu(z) = b e^{2 k \pi i \operatorname{Im} z / d}`. The propagator of $`S_k` is the propagator of
+the constant loop followed by the rotation, which is $`(-1)^k` at $`t = d`, so the return map of
+$`S_k` is $`(-1)^k P`: positive hyperbolic for even $`k` and negative hyperbolic for odd $`k`. The
+rotation exchanges the operator of $`S_k` twisted by $`\chi` with the operator of the constant loop
+twisted by $`\chi + k \iota`, where $`\iota` is the sign character nontrivial on the orbit only
+({name}`TauCeti.torusTwistSign_eq_torusTwistSign_add_zsmul`), and the signs that $`(-1)^k P`
+prescribes are exchanged in the same way. Hence, since every constant loop is identified, every
+twisted sign of $`S_k` is the sign prescribed by its return map
+({forward}`TauCeti.torusTwistSign_const_mul_phase_eq_orbitTorusTwistSign`): its label is $`(-, 0)`
+for even $`k` and $`(+, 1)`, the label of negative hyperbolic orbit tori, for odd $`k`. For odd $`k`
+the sign twisted along the orbit is the untwisted sign $`-1` of the constant model, already for
+$`a d < \pi` ({forward}`TauCeti.torusTwistSign_const_mul_phase_eq_neg_one`). The Conley–Zehnder
+index of the path of return maps of $`S_k` grows with $`k`, and it is constant along segments of
+loops whose prescribed signs never vanish, so each $`k` gives a model that such segments from the
+other models do not reach.
 
 ## Main results
 
-* `TauCeti.torusTwistSign_zero_const_eq_neg_one`: the untwisted determinant sign of
-  `∂bar + a + b conj` on the orbit torus with periods `ℓ` and `d i` is `-1` for `0 < a < b`,
-  `a d < π`.
-* `TauCeti.torusTwistSign_const_eq_orbitTorusTwistSign`: for all real `a` and `c`, every twisted
-  sign of `∂bar + a + c conj` is the sign prescribed by the return map of the constant loop
-  `2 (a + c conj)`.
-* `TauCeti.torusTwistSign_const_mul_phase_eq_orbitTorusTwistSign`: for every integer `k`, every
-  twisted sign of the constant loop `S_k` read in the frame rotating by `e^(k π i t / d)` is the
-  sign prescribed by its return map `(-1) ^ k P`; for `0 < a < b` the label is `(-, 0)` for even
-  `k` and `(+, 1)` for odd `k`.
-* `TauCeti.torusTwistSign_const_mul_phase_eq_neg_one`: for odd `k`, the sign of the negative
-  hyperbolic model `∂bar + (a + k π / (2 d)) + b e^(2 k π i Im z / d) conj` twisted along the orbit
-  is `-1`.
+* {forward}`TauCeti.torusTwistSign_zero_const_eq_neg_one`: the untwisted determinant sign of
+  $`\bar\partial + a + b \operatorname{conj}` on the orbit torus with periods $`\mathcal{l}` and
+  $`d i` is $`-1` for $`0 < a < b`, $`a d < \pi`.
+* {forward}`TauCeti.torusTwistSign_const_eq_orbitTorusTwistSign`: for all real $`a` and $`c`, every
+  twisted sign of $`\bar\partial + a + c \operatorname{conj}` is the sign prescribed by the return
+  map of the constant loop $`2 (a + c \operatorname{conj})`.
+* {forward}`TauCeti.torusTwistSign_const_mul_phase_eq_orbitTorusTwistSign`: for every integer $`k`,
+  every twisted sign of the constant loop $`S_k` read in the frame rotating by $`e^{k \pi i t / d}`
+  is the sign prescribed by its return map $`(-1)^k P`; for $`0 < a < b` the label is $`(-, 0)` for
+  even $`k` and $`(+, 1)` for odd $`k`.
+* {forward}`TauCeti.torusTwistSign_const_mul_phase_eq_neg_one`: for odd $`k`, the sign of the
+  negative hyperbolic model
+  $`\bar\partial + (a + k \pi / (2 d)) + b e^{2 k \pi i \operatorname{Im} z / d} \operatorname{conj}`
+  twisted along the orbit is $`-1`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
-  127--158, Lemma 3.2 (the signs of `det (1 ∓ P)` of the orbit tori).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc. 27
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
+  127--158, Lemma 3.2 (the signs of $`\det (1 \mp P)` of the orbit tori).
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. 27
   (1995), 1–33, §4 (regular crossings).
 -/
 
@@ -146,7 +162,8 @@ namespace TauCeti
 
 section ConstantLoop
 
-/-- The constant loop `w ↦ 2 (a w + c conj w)` of symmetric real-linear maps of `ℂ`. -/
+/-- The constant loop $`w \mapsto 2 (a w + c \operatorname{conj}(w))` of symmetric real-linear maps
+of $`\mathbb{C}`. -/
 def orbitTorusConstLoop (a c : ℝ) : ℂ →L[ℝ] ℂ :=
   (2 * a) • ContinuousLinearMap.id ℝ ℂ + (2 * c) • (Complex.conjCLE : ℂ →L[ℝ] ℂ)
 
@@ -175,8 +192,9 @@ theorem continuous_orbitTorusConstLoop :
   unfold orbitTorusConstLoop
   fun_prop
 
-/-- The return map of the constant loop `w ↦ 2 (a w + c conj w)` at time `d`: the matrix in the
-basis `(1, i)` of the propagator of `w' = i (2 (a w + c conj w))` at time `d`. -/
+/-- The return map of the constant loop $`w \mapsto 2 (a w + c \operatorname{conj}(w))` at time
+{lean}`d`: the matrix in the basis $`(1, i)` of the propagator of
+$`w' = i (2 (a w + c \operatorname{conj}(w)))` at time {lean}`d`. -/
 private def constLoopReturn (a c d : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   LinearMap.toMatrix basisOneI basisOneI
     ((dysonSeriesLeft (fun _ ↦ (I • ContinuousLinearMap.id ℝ ℂ) ∘L orbitTorusConstLoop a c) d :
@@ -188,9 +206,12 @@ private theorem constLoopReturn_def (a c d : ℝ) :
         ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) :=
   rfl
 
-/-- **The propagator of a constant loop.** Let `C` and `Sn` solve `C' = -δ Sn`, `Sn' = C` with
-`C 0 = 1`, `Sn 0 = 0`, where `δ = 4 (a² - c²)`. The propagator of `w' = i (2 (a w + c conj w))`
-sends `1` to `C + i 2 (a + c) Sn` and `i` to `-2 (a - c) Sn + i C`. -/
+/-- *The propagator of a constant loop.* Let {lean}`C` and {lean}`Sn` solve
+$`C' = -\delta \operatorname{Sn}`, $`\operatorname{Sn}' = C` with {lean}`C 0 = 1`, {lean}`Sn 0 = 0`,
+where $`\delta = 4 (a^2 - c^2)`. The propagator of $`w' = i (2 (a w + c \operatorname{conj}(w)))`
+sends $`1` to $`C + i 2 (a + c) \operatorname{Sn}` and $`i` to
+$`-2 (a - c) \operatorname{Sn} + i C`.
+-/
 private theorem dysonSeriesLeft_orbitTorusConstLoop_apply {a c δ : ℝ} (hδ : δ = 4 * (a ^ 2 - c ^ 2))
     {C Sn : ℝ → ℝ} (hC : ∀ t, HasDerivAt C (-δ * Sn t) t) (hSn : ∀ t, HasDerivAt Sn (C t) t)
     (hC0 : C 0 = 1) (hSn0 : Sn 0 = 0) (t : ℝ) :
@@ -228,10 +249,12 @@ private theorem dysonSeriesLeft_orbitTorusConstLoop_apply {a c δ : ℝ} (hδ : 
     push_cast
     linear_combination (2 * ((a : ℂ) - c) * (C s : ℂ)) * Complex.I_sq
 
-/-- **The return map of a constant loop.** Under the hypotheses of
-`dysonSeriesLeft_orbitTorusConstLoop_apply`, the matrix `P` of the propagator at time `d` in the
-basis `(1, i)` has `det (1 + s P) = (1 + s C d)² + s² δ (Sn d)²`. For `s = -1` and `s = 1` this
-gives `det (1 - P) = (1 - C d)² + δ (Sn d)²` and `det (1 + P) = (1 + C d)² + δ (Sn d)²`. -/
+/-- *The return map of a constant loop.* Under the hypotheses of
+{name}`dysonSeriesLeft_orbitTorusConstLoop_apply`, the matrix $`P` of the propagator at time
+{lean}`d` in the basis $`(1, i)` has
+$`\det (1 + s P) = (1 + s C(d))^2 + s^2 \delta \operatorname{Sn}(d)^2`. For $`s = -1` and $`s = 1`
+this gives $`\det (1 - P) = (1 - C(d))^2 + \delta \operatorname{Sn}(d)^2` and
+$`\det (1 + P) = (1 + C(d))^2 + \delta \operatorname{Sn}(d)^2`. -/
 private theorem det_one_add_smul_constLoopReturn {a c δ : ℝ}
     (hδ : δ = 4 * (a ^ 2 - c ^ 2)) {C Sn : ℝ → ℝ} (hC : ∀ t, HasDerivAt C (-δ * Sn t) t)
     (hSn : ∀ t, HasDerivAt Sn (C t) t) (hC0 : C 0 = 1) (hSn0 : Sn 0 = 0) (s d : ℝ) :
@@ -247,9 +270,9 @@ private theorem det_one_add_smul_constLoopReturn {a c δ : ℝ}
   rw [hδ]
   ring
 
-/-- **The return map of an elliptic constant loop.** If `c² < a²`, put `r = 2 √(a² - c²)`. The
-return map `P` of the constant loop at time `d` has `det (1 + s P) = (1 + s cos (r d))² +
-s² sin² (r d)`. -/
+/-- *The return map of an elliptic constant loop.* If $`c^2 < a^2`, put $`r = 2 \sqrt{a^2 - c^2}`.
+The return map $`P` of the constant loop at time {lean}`d` has
+$`\det (1 + s P) = (1 + s \cos (r d))^2 + s^2 \sin^2 (r d)`. -/
 private theorem det_one_add_smul_constLoopReturn_eq_cos {a c : ℝ}
     (hca : c ^ 2 < a ^ 2) (s d : ℝ) :
     (1 + s • constLoopReturn a c d).det =
@@ -272,9 +295,9 @@ private theorem det_one_add_smul_constLoopReturn_eq_cos {a c : ℝ}
   · convert (((hasDerivAt_id' t).const_mul r).sin).div_const r using 1
     field_simp
 
-/-- **The return map of a hyperbolic constant loop.** If `a² < c²`, put `q = 2 √(c² - a²)`. The
-return map `P` of the constant loop at time `d` has `det (1 + s P) = (1 + s cosh (q d))² -
-s² sinh² (q d)`. -/
+/-- *The return map of a hyperbolic constant loop.* If $`a^2 < c^2`, put $`q = 2 \sqrt{c^2 - a^2}`.
+The return map $`P` of the constant loop at time {lean}`d` has
+$`\det (1 + s P) = (1 + s \cosh (q d))^2 - s^2 \sinh^2 (q d)`. -/
 private theorem det_one_add_smul_constLoopReturn_eq_cosh {a c : ℝ}
     (hca : a ^ 2 < c ^ 2) (s d : ℝ) :
     (1 + s • constLoopReturn a c d).det =
@@ -298,8 +321,8 @@ private theorem det_one_add_smul_constLoopReturn_eq_cosh {a c : ℝ}
   · convert (((hasDerivAt_id' t).const_mul q).sinh).div_const q using 1
     field_simp
 
-/-- **The return map of a parabolic constant loop.** If `c² = a²`, the return map `P` of the
-constant loop at time `d` has `det (1 + s P) = (1 + s)²`. -/
+/-- *The return map of a parabolic constant loop.* If $`c^2 = a^2`, the return map $`P` of the
+constant loop at time {lean}`d` has $`\det (1 + s P) = (1 + s)^2`. -/
 private theorem det_one_add_smul_constLoopReturn_eq_of_sq_eq {a c : ℝ}
     (hca : c ^ 2 = a ^ 2) (s d : ℝ) :
     (1 + s • constLoopReturn a c d).det = (1 + s) ^ 2 := by
@@ -309,7 +332,8 @@ private theorem det_one_add_smul_constLoopReturn_eq_of_sq_eq {a c : ℝ}
     (fun t ↦ hasDerivAt_id' t) rfl rfl s d]
   ring
 
-/-- A real-linear map `w ↦ 2 (α w + β conj w)` with `α` real is symmetric. -/
+/-- A real-linear map $`w \mapsto 2 (\alpha w + \beta \operatorname{conj}(w))` with {lean}`α` real
+is symmetric. -/
 private theorem inner_two_mul_ofReal_mul_add_mul_conj (α : ℝ) (β x y : ℂ) :
     ⟪2 * ((α : ℂ) * x + β * conj x), y⟫ = ⟪x, 2 * ((α : ℂ) * y + β * conj y)⟫ := by
   simp only [Complex.inner, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
@@ -318,15 +342,15 @@ private theorem inner_two_mul_ofReal_mul_add_mul_conj (α : ℝ) (β x y : ℂ) 
   norm_num
   ring
 
-/-- The constant loop is symmetric for the real inner product of `ℂ`. -/
+/-- The constant loop is symmetric for the real inner product of $`\mathbb{C}`. -/
 theorem inner_orbitTorusConstLoop (a c : ℝ) (x y : ℂ) :
     ⟪orbitTorusConstLoop a c x, y⟫ = ⟪x, orbitTorusConstLoop a c y⟫ := by
   rw [orbitTorusConstLoop_apply, orbitTorusConstLoop_apply]
   exact inner_two_mul_ofReal_mul_add_mul_conj a c x y
 
-/-- **An elliptic constant loop is nondegenerate below the first resonance.** If `c² < a²` and
-`2 √(a² - c²) d < 2π`, the return map `P` of the constant loop at time `d > 0` has
-`det (1 - P) > 0`. -/
+/-- *An elliptic constant loop is nondegenerate below the first resonance.* If $`c^2 < a^2` and
+$`2 \sqrt{a^2 - c^2} d < 2\pi`, the return map $`P` of the constant loop at time $`d > 0` has
+$`\det (1 - P) > 0`. -/
 private theorem det_one_sub_constLoopReturn_pos {a c d : ℝ}
     (hca : c ^ 2 < a ^ 2) (hd : 0 < d) (hω : 2 * √(a ^ 2 - c ^ 2) * d < 2 * Real.pi) :
     0 < (1 - constLoopReturn a c d).det := by
@@ -343,8 +367,8 @@ private theorem det_one_sub_constLoopReturn_pos {a c d : ℝ}
   have hle := Real.cos_le_one (2 * √(a ^ 2 - c ^ 2) * d)
   nlinarith [Real.sin_sq_add_cos_sq (2 * √(a ^ 2 - c ^ 2) * d), lt_of_le_of_ne hle hcos]
 
-/-- **A hyperbolic constant loop is degenerate with the sign `-1`.** If `a² < c²`, the return
-map `P` of the constant loop at time `d > 0` has `det (1 - P) < 0`. -/
+/-- *A hyperbolic constant loop is degenerate with the sign $`-1`.* If $`a^2 < c^2`, the return
+map $`P` of the constant loop at time $`d > 0` has $`\det (1 - P) < 0`. -/
 private theorem det_one_sub_constLoopReturn_neg {a c d : ℝ}
     (hca : a ^ 2 < c ^ 2) (hd : 0 < d) :
     (1 - constLoopReturn a c d).det < 0 := by
@@ -358,8 +382,9 @@ private theorem det_one_sub_constLoopReturn_neg {a c d : ℝ}
   have hcosh := Real.one_lt_cosh.2 (mul_pos hq0 hd).ne'
   nlinarith [Real.cosh_sq (2 * √(c ^ 2 - a ^ 2) * d)]
 
-/-- **The propagator of the parabolic constant loop** `w ↦ 2 a (w + conj w) = 4 a Re w`: it
-sends `z` to `z + 4 a t (Re z) i`. -/
+/-- *The propagator of the parabolic constant loop*
+$`w \mapsto 2 a (w + \operatorname{conj}(w)) = 4 a \operatorname{Re} w`: it sends {lean}`z` to
+$`z + 4 a t (\operatorname{Re} z) i`. -/
 private theorem dysonSeriesLeft_orbitTorusConstLoop_self_apply (a t : ℝ) (z : ℂ) :
     dysonSeriesLeft (fun _ ↦ (I • ContinuousLinearMap.id ℝ ℂ) ∘L orbitTorusConstLoop a a) t z =
       z + I * (4 * a * t * z.re : ℝ) := by
@@ -373,9 +398,9 @@ private theorem dysonSeriesLeft_orbitTorusConstLoop_self_apply (a t : ℝ) (z : 
   apply Complex.ext <;> simp
   ring
 
-/-- **An elliptic constant loop below the half resonance is nondegenerate along the orbit
-twist.** If `c² < a²` and `2 √(a² - c²) d < π`, the return map `P` of the constant loop at time
-`d > 0` has `det (1 + P) = 2 + 2 cos (2 √(a² - c²) d) > 0`. -/
+/-- *An elliptic constant loop below the half resonance is nondegenerate along the orbit twist.* If
+$`c^2 < a^2` and $`2 \sqrt{a^2 - c^2} d < \pi`, the return map $`P` of the constant loop at time
+$`d > 0` has $`\det (1 + P) = 2 + 2 \cos (2 \sqrt{a^2 - c^2} d) > 0`. -/
 private theorem det_one_add_constLoopReturn_pos_of_sq_lt {a c d : ℝ}
     (hca : c ^ 2 < a ^ 2) (hd : 0 < d) (hω : 2 * √(a ^ 2 - c ^ 2) * d < Real.pi) :
     0 < (1 + constLoopReturn a c d).det := by
@@ -391,8 +416,9 @@ private theorem det_one_add_constLoopReturn_pos_of_sq_lt {a c d : ℝ}
   rw [show 2 * (x / 2) = x by ring] at h2
   nlinarith [Real.sin_sq_add_cos_sq x, sq_pos_of_pos hcos]
 
-/-- **A hyperbolic constant loop is nondegenerate along the orbit twist.** If `a² < c²`, the
-return map `P` of the constant loop at time `d` has `det (1 + P) = 2 + 2 cosh (2 √(c² - a²) d) > 0`.
+/-- *A hyperbolic constant loop is nondegenerate along the orbit twist.* If $`a^2 < c^2`, the return
+map $`P` of the constant loop at time {lean}`d` has
+$`\det (1 + P) = 2 + 2 \cosh (2 \sqrt{c^2 - a^2} d) > 0`.
 -/
 private theorem det_one_add_constLoopReturn_pos_of_sq_lt_sq {a c : ℝ}
     (hca : a ^ 2 < c ^ 2) (d : ℝ) :
@@ -403,10 +429,11 @@ private theorem det_one_add_constLoopReturn_pos_of_sq_lt_sq {a c : ℝ}
   rw [h]
   nlinarith [Real.cosh_sq (2 * √(c ^ 2 - a ^ 2) * d), Real.cosh_pos (2 * √(c ^ 2 - a ^ 2) * d)]
 
-/-- **A constant loop below the half resonance is nondegenerate along the orbit twist.** If
-`0 ≤ a` and `2 a d < π`, the return map `P` of the constant loop `w ↦ 2 (a w + c conj w)` at time
-`d > 0` has `det (1 + P) > 0`, whatever `c`: it is `2 + 2 cos (2 √(a² - c²) d)` when `c² < a²`,
-`4` when `c² = a²` and `2 + 2 cosh (2 √(c² - a²) d)` when `a² < c²`. -/
+/-- *A constant loop below the half resonance is nondegenerate along the orbit twist.* If $`0 \le a`
+and $`2 a d < \pi`, the return map $`P` of the constant loop
+$`w \mapsto 2 (a w + c \operatorname{conj}(w))` at time $`d > 0` has $`\det (1 + P) > 0`, whatever
+{lean}`c`: it is $`2 + 2 \cos (2 \sqrt{a^2 - c^2} d)` when $`c^2 < a^2`, $`4` when $`c^2 = a^2` and
+$`2 + 2 \cosh (2 \sqrt{c^2 - a^2} d)` when $`a^2 < c^2`. -/
 private theorem det_one_add_constLoopReturn_pos {a c d : ℝ} (ha : 0 ≤ a)
     (hd : 0 < d) (had : 2 * a * d < Real.pi) :
     0 < (1 + constLoopReturn a c d).det := by
@@ -422,9 +449,9 @@ private theorem det_one_add_constLoopReturn_pos {a c d : ℝ} (ha : 0 ≤ a)
     norm_num
   · exact det_one_add_constLoopReturn_pos_of_sq_lt_sq hca d
 
-/-- **The prescribed signs of a hyperbolic constant loop are nonzero.** If `a² < c²`, the return
-map `P` of the constant loop at time `d > 0` has `det (1 - P) < 0` and `det (1 + P) > 0`, so every
-sign it prescribes is nonzero. -/
+/-- *The prescribed signs of a hyperbolic constant loop are nonzero.* If $`a^2 < c^2`, the return
+map $`P` of the constant loop at time $`d > 0` has $`\det (1 - P) < 0` and $`\det (1 + P) > 0`, so
+every sign it prescribes is nonzero. -/
 private theorem orbitTorusTwistSign_constLoopReturn_ne_zero {a c d : ℝ} (hca : a ^ 2 < c ^ 2)
     (hd : 0 < d) (χ : ℤ × ℤ →+ ZMod 2) :
     orbitTorusTwistSign (constLoopReturn a c d) χ ≠ 0 := by
@@ -434,11 +461,11 @@ private theorem orbitTorusTwistSign_constLoopReturn_ne_zero {a c d : ℝ} (hca :
   · exact sign_ne_zero.2 (det_one_add_constLoopReturn_pos_of_sq_lt_sq hca d).ne'
   · exact one_ne_zero
 
-/-- **The return map of a constant loop only sees `a² - c²`.** Two constant loops with the same
-`a² - c²` have return maps with the same `det (1 + s P)`: it is
-`(1 + s cos (r d))² + s² sin² (r d)` with `r = 2 √(a² - c²)` when `c² < a²`,
-`(1 + s cosh (q d))² - s² sinh² (q d)` with `q = 2 √(c² - a²)` when `a² < c²`, and `(1 + s)²`
-when `a² = c²`. -/
+/-- *The return map of a constant loop only sees $`a^2 - c^2`.* Two constant loops with the same
+$`a^2 - c^2` have return maps with the same $`\det(1 + s(P))`: it is
+$`(1 + s \cos (r d))^2 + s^2 \sin^2 (r d)` with $`r = 2 \sqrt{a^2 - c^2}` when $`c^2 < a^2`,
+$`(1 + s \cosh (q d))^2 - s^2 \sinh^2 (q d)` with $`q = 2 \sqrt{c^2 - a^2}` when $`a^2 < c^2`, and
+$`(1 + s)^2` when $`a^2 = c^2`. -/
 private theorem det_one_add_smul_constLoopReturn_eq_of_sq_sub_sq_eq
     {a c a' c' : ℝ} (h : a' ^ 2 - c' ^ 2 = a ^ 2 - c ^ 2) (s d : ℝ) :
     (1 + s • constLoopReturn a' c' d).det =
@@ -452,7 +479,7 @@ private theorem det_one_add_smul_constLoopReturn_eq_of_sq_sub_sq_eq
       det_one_add_smul_constLoopReturn_eq_cosh hca,
       show c' ^ 2 - a' ^ 2 = c ^ 2 - a ^ 2 by linarith]
 
-/-- Two constant loops with the same `a² - c²` prescribe the same signs. -/
+/-- Two constant loops with the same $`a^2 - c^2` prescribe the same signs. -/
 private theorem orbitTorusTwistSign_constLoopReturn_eq_of_sq_sub_sq_eq {a c a' c' : ℝ}
     (h : a' ^ 2 - c' ^ 2 = a ^ 2 - c ^ 2) (d : ℝ) :
     orbitTorusTwistSign (constLoopReturn a' c' d) =
@@ -463,9 +490,9 @@ private theorem orbitTorusTwistSign_constLoopReturn_eq_of_sq_sub_sq_eq {a c a' c
   rw [one_smul, one_smul] at h₂
   exact orbitTorusTwistSign_eq_of_sign_det_eq (by rw [h₁]) (by rw [h₂])
 
-/-- **The prescribed signs are open conditions on constant loops.** The constant loops
-`w ↦ 2 (a w + c conj w)` whose return map at time `d` prescribes a nonzero sign for `χ` form an
-open set of coefficients `(a, c)`. -/
+/-- *The prescribed signs are open conditions on constant loops.* The constant loops
+$`w \mapsto 2 (a w + c \operatorname{conj}(w))` whose return map at time {lean}`d` prescribes a
+nonzero sign for {lean}`χ` form an open set of coefficients $`(a, c)`. -/
 private theorem isOpen_setOf_orbitTorusTwistSign_constLoopReturn_ne_zero (d : ℝ)
     (χ : ℤ × ℤ →+ ZMod 2) :
     IsOpen {x : ℝ × ℝ | orbitTorusTwistSign (constLoopReturn x.1 x.2 d) χ ≠ 0} := by
@@ -482,8 +509,9 @@ end ConstantLoop
 
 section RotatingLoop
 
-/-- The loop `w ↦ 2 ((a + k π / (2 d)) w + c e^(2 k π i t / d) conj w)`: the constant loop
-`w ↦ 2 (a w + c conj w)` read in the frame rotating by `e^(k π i t / d)`. -/
+/-- The loop $`w \mapsto 2 ((a + k \pi / (2 d)) w + c e^{2 k \pi i t / d} \operatorname{conj}(w))`:
+the constant loop $`w \mapsto 2 (a w + c \operatorname{conj}(w))` read in the frame rotating by
+$`e^{k \pi i t / d}`. -/
 def orbitTorusRotatingLoop (k : ℤ) (a c d t : ℝ) : ℂ →L[ℝ] ℂ :=
   (2 * a + k * Real.pi / d) • ContinuousLinearMap.id ℝ ℂ +
     (2 * c * cexp (2 * k * Real.pi * I * t / d)) • (Complex.conjCLE : ℂ →L[ℝ] ℂ)
@@ -503,15 +531,16 @@ theorem continuous_orbitTorusRotatingLoop (k : ℤ) (a c d : ℝ) :
     fun_prop
   exact continuous_const.add (hf.smul continuous_const)
 
-/-- The rotating loop is symmetric for the real inner product of `ℂ`. -/
+/-- The rotating loop is symmetric for the real inner product of $`\mathbb{C}`. -/
 theorem inner_orbitTorusRotatingLoop (k : ℤ) (a c d t : ℝ) (x y : ℂ) :
     ⟪orbitTorusRotatingLoop k a c d t x, y⟫ = ⟪x, orbitTorusRotatingLoop k a c d t y⟫ := by
   rw [orbitTorusRotatingLoop_apply, orbitTorusRotatingLoop_apply]
   exact inner_two_mul_ofReal_mul_add_mul_conj _ _ x y
 
-/-- The rotating loop is the constant loop `2 (a + c conj)` read in the frame rotating by
-`e^(k π i t / d)`:
-`S_k(t) (e^(k π i t / d) v) = e^(k π i t / d) (2 (a v + c conj v) + (k π / d) v)`. -/
+/-- The rotating loop is the constant loop $`2 (a + c \operatorname{conj})` read in the frame
+rotating by $`e^{k \pi i t / d}`:
+$`S_k(t) (e^{k \pi i t / d} v) = e^{k \pi i t / d} (2 (a v + c \operatorname{conj}(v)) + (k \pi / d) v)`.
+-/
 theorem orbitTorusRotatingLoop_apply_cexp_mul {d : ℝ} (hd : d ≠ 0) (k : ℤ) (a c t : ℝ) (v : ℂ) :
     orbitTorusRotatingLoop k a c d t (cexp ((k * Real.pi / d : ℝ) * t * I) * v) =
       cexp ((k * Real.pi / d : ℝ) * t * I) *
@@ -529,12 +558,14 @@ section Plane
 
 variable {Λ : AddSubgroup ℂ} {ℓ d : ℝ} {e : ℤ × ℤ ≃+ Λ}
 
-/-- **The periodic solutions at the crossing are imaginary constants.** Let `a > 0` and let `u` be a
-`C²`, `Λ`-periodic solution of `∂bar u + a u + a conj u = 0` on the plane, where `Λ` has the basis
-`ℓ`, `d i`. In the coordinates `(s, t)` this is the orbit-torus operator of the loop `w ↦ 4 a Re w`
-(`TauCeti.orbitTorusOperator_comp_equivRealProdCLM_symm_apply`), so `u` is given by its propagator
-`Ψ(t) (x + y i) = x + (y + 4 a t x) i`, and the return condition `Ψ(d) (u 0) = u 0` forces
-`Re u 0 = 0`: `u` is the constant `(Im u 0) i`. -/
+/-- *The periodic solutions at the crossing are imaginary constants.* Let $`a > 0` and let {lean}`u`
+be a $`C^2`, {lean}`Λ`-periodic solution of $`\bar\partial u + a u + a \operatorname{conj}(u) = 0`
+on the plane, where {lean}`Λ` has the basis {lean}`ℓ`, $`d i`. In the coordinates $`(s, t)` this is
+the orbit-torus operator of the loop $`w \mapsto 4 a \operatorname{Re} w`
+({name}`TauCeti.orbitTorusOperator_comp_equivRealProdCLM_symm_apply`), so {lean}`u` is given by its
+propagator $`\Psi(t) (x + y i) = x + (y + 4 a t x) i`, and the return condition
+$`\Psi(d) (u 0) = u 0` forces $`\operatorname{Re}(u, 0) = 0`: {lean}`u` is the constant
+$`(\operatorname{Im} u(0)) i`. -/
 private theorem eq_im_mul_I_of_conjWirtingerDeriv_add_eq_zero {a : ℝ} (ha : 0 < a) (hℓ : 0 < ℓ)
     (hd : 0 < d) (he₁ : (e (1, 0) : ℂ) = ℓ) (he₂ : (e (0, 1) : ℂ) = d * I) {u : ℂ → ℂ}
     (hu : ContDiff ℝ 2 u) (hper : ∀ (g : Λ) (z : ℂ), u (z + g) = u z)
@@ -585,12 +616,14 @@ private theorem eq_im_mul_I_of_conjWirtingerDeriv_add_eq_zero {a : ℝ} (ha : 0 
   conv_lhs => rw [← Complex.re_add_im (u 0), hx]
   simp
 
-/-- **No periodic solution of the crossing equation with an imaginary constant forcing.** Let `u`
-be a `C¹`, `Λ`-periodic map on the plane, where `Λ` has the basis `ℓ > 0`, `d i`, `d > 0`, with
-`∂bar u + a u + a conj u = -b i`. The imaginary part of this equation reads `Im ∂bar u = -b`, while
-`∂bar u` integrates to `0` over a period cell
-(`TauCeti.setIntegral_conjWirtingerDeriv_mul_conj_eq_neg_setIntegral_mul_conj_wirtingerDeriv`); so
-`b = 0`. -/
+/-- *No periodic solution of the crossing equation with an imaginary constant forcing.* Let
+{lean}`u` be a $`C^1`, {lean}`Λ`-periodic map on the plane, where {lean}`Λ` has the basis
+$`\mathcal{l} > 0`, $`d i`, $`d > 0`, with
+$`\bar\partial u + a u + a \operatorname{conj}(u) = -b i`. The imaginary part of this equation reads
+$`\operatorname{Im} \partial\operatorname{bar}(u) = -b`, while $`\partial\operatorname{bar}(u)`
+integrates to $`0` over a period cell
+({name}`TauCeti.setIntegral_conjWirtingerDeriv_mul_conj_eq_neg_setIntegral_mul_conj_wirtingerDeriv`);
+so $`b = 0`. -/
 private theorem eq_zero_of_conjWirtingerDeriv_add_eq_neg_mul_I {a b : ℝ} (hℓ : 0 < ℓ)
     (hd : 0 < d) (he₁ : (e (1, 0) : ℂ) = ℓ) (he₂ : (e (0, 1) : ℂ) = d * I) {u : ℂ → ℂ}
     (hu : ContDiff ℝ 1 u) (hper : ∀ (g : Λ) (z : ℂ), u (z + g) = u z)
@@ -635,7 +668,8 @@ variable {Λ : AddSubgroup ℂ} [DiscreteTopology Λ] [IsZLattice ℝ Λ.toIntSu
   {ℓ d : ℝ} {e : ℤ × ℤ ≃+ Λ}
 
 omit [IsZLattice ℝ Λ.toIntSubmodule] in
-/-- The segment from `∂bar + a` to `∂bar + a + b conj` at `τ` is `∂bar + a + τ b conj`. -/
+/-- The segment from $`\bar\partial + a` to $`\bar\partial + a + b \operatorname{conj}` at {lean}`τ`
+is $`\bar\partial + a + \tau b \operatorname{conj}`. -/
 private theorem torusCauchyRiemannSobolevL_const_add_smul_sub (a b τ : ℝ) :
     torusCauchyRiemannSobolevL A (ν := fun _ ↦ (a : ℂ)) (μ := fun _ ↦ 0) contMDiff_const
         contMDiff_const p +
@@ -648,9 +682,10 @@ private theorem torusCauchyRiemannSobolevL_const_add_smul_sub (a b τ : ℝ) :
   rw [← torusCauchyRiemannSobolevL_ofReal_mul A contMDiff_const contMDiff_const p τ]
   exact torusCauchyRiemannSobolevL_congr A _ _ p _ _ rfl (funext fun _ ↦ by push_cast; ring)
 
-/-- **Nondegenerate constant loops give invertible operators.** On the orbit torus with periods
-`ℓ` and `d i`, the realization of `∂bar + a + c conj` is bijective when the return map `P` of the
-constant loop `w ↦ 2 (a w + c conj w)` has `det (1 - P) ≠ 0`. -/
+/-- *Nondegenerate constant loops give invertible operators.* On the orbit torus with periods
+{lean}`ℓ` and $`d i`, the realization of $`\bar\partial + a + c \operatorname{conj}` is bijective
+when the return map $`P` of the constant loop $`w \mapsto 2 (a w + c \operatorname{conj}(w))` has
+$`\det (1 - P) \ne 0`. -/
 private theorem bijective_torusCauchyRiemannSobolevL_const {a c : ℝ} (hp : 1 < p)
     (hp_top : p ≠ ⊤) (hℓ : 0 < ℓ) (hd : 0 < d) (he₁ : (e (1, 0) : ℂ) = ℓ)
     (he₂ : (e (0, 1) : ℂ) = d * I)
@@ -669,18 +704,19 @@ private theorem bijective_torusCauchyRiemannSobolevL_const {a c : ℝ} (hp : 1 <
   exact hdet (h.1 hb)
 
 variable (p) in
-/-- The Sobolev section of the constant section `i`. -/
+/-- The Sobolev section of the constant section $`i`. -/
 private def sobolevConstI : SobolevSection A volume p 1 :=
   SobolevSection.ofContMDiffSection A volume p 1
     ⟨ContMDiffSection.trivialConst 𝓘(ℝ, ℂ) (ℂ ⧸ Λ) ∞ I,
       (ContMDiffSection.trivialConst 𝓘(ℝ, ℂ) (ℂ ⧸ Λ) ∞ I).contMDiff.of_le (by simp)⟩
 
 omit [IsZLattice ℝ Λ.toIntSubmodule] in
-/-- **The kernel at the crossing.** On the orbit torus with periods `ℓ` and `d i`, every element of
-the kernel of the realization of `∂bar + a + a conj`, `a > 0`, is a real multiple of the constant
-section `i`. Its smooth representative `u` is, in the coordinates `(s, t)`, given by the propagator
-`Ψ(t) (x + y i) = x + (y + 4 a t x) i` of the loop `w ↦ 4 a Re w`, and its return condition
-`Ψ(d) (u 0) = u 0` forces `Re u 0 = 0`. -/
+/-- *The kernel at the crossing.* On the orbit torus with periods {lean}`ℓ` and $`d i`, every
+element of the kernel of the realization of $`\bar\partial + a + a \operatorname{conj}`, $`a > 0`,
+is a real multiple of the constant section $`i`. Its smooth representative $`u` is, in the
+coordinates $`(s, t)`, given by the propagator $`\Psi(t) (x + y i) = x + (y + 4 a t x) i` of the
+loop $`w \mapsto 4 a \operatorname{Re} w`, and its return condition $`\Psi(d) (u 0) = u 0` forces
+$`\operatorname{Re}(u, 0) = 0`. -/
 private theorem exists_eq_smul_sobolevConstI_of_mem_ker {a : ℝ} (ha : 0 < a) (hp : 1 < p)
     (hℓ : 0 < ℓ) (hd : 0 < d) (he₁ : (e (1, 0) : ℂ) = ℓ) (he₂ : (e (0, 1) : ℂ) = d * I)
     {w : SobolevSection A volume p 1}
@@ -710,7 +746,8 @@ private theorem exists_eq_smul_sobolevConstI_of_mem_ker {a : ℝ} (ha : 0 < a) (
   exact hconst z
 
 omit [IsZLattice ℝ Λ.toIntSubmodule] in
-/-- The constant section `i` lies in the kernel of the realization of `∂bar + a + a conj`. -/
+/-- The constant section $`i` lies in the kernel of the realization of
+$`\bar\partial + a + a \operatorname{conj}`. -/
 private theorem sobolevConstI_mem_ker (a : ℝ) (hp : 1 < p) :
     sobolevConstI A p ∈ (torusCauchyRiemannSobolevL A (ν := fun _ ↦ (a : ℂ))
       (μ := fun _ ↦ (a : ℂ)) contMDiff_const contMDiff_const p).ker := by
@@ -724,7 +761,7 @@ private theorem sobolevConstI_mem_ker (a : ℝ) (hp : 1 < p) :
   exact (torusCauchyRiemannOperator_const _ _ _ x v).trans (by rw [Complex.conj_I]; ring)
 
 omit [IsZLattice ℝ Λ.toIntSubmodule] in
-/-- The Sobolev section of the constant `i` is not zero. -/
+/-- The Sobolev section of the constant $`i` is not zero. -/
 private theorem sobolevConstI_ne_zero : sobolevConstI A p ≠ 0 := fun h ↦ by
   rw [sobolevConstI, ← map_zero (SobolevSection.ofContMDiffSection A volume p 1)] at h
   have h0 := congrArg (fun σ : Cₛ^((1 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, ℂ); ℂ, Trivial (ℂ ⧸ Λ) ℂ⟯ ↦
@@ -732,7 +769,7 @@ private theorem sobolevConstI_ne_zero : sobolevConstI A p ≠ 0 := fun h ↦ by
   simp at h0
 
 omit [IsZLattice ℝ Λ.toIntSubmodule] in
-/-- **The kernel at the crossing is one-dimensional**, spanned by the constant section `i`. -/
+/-- *The kernel at the crossing is one-dimensional*, spanned by the constant section $`i`. -/
 private theorem finrank_ker_torusCauchyRiemannSobolevL_const_self {a : ℝ} (ha : 0 < a)
     (hp : 1 < p) (hℓ : 0 < ℓ) (hd : 0 < d) (he₁ : (e (1, 0) : ℂ) = ℓ)
     (he₂ : (e (0, 1) : ℂ) = d * I) :
@@ -750,14 +787,17 @@ private theorem finrank_ker_torusCauchyRiemannSobolevL_const_self {a : ℝ} (ha 
   rw [hker, finrank_span_singleton (sobolevConstI_ne_zero A)]
 
 omit [IsZLattice ℝ Λ.toIntSubmodule] in
-/-- **The crossing direction leaves the range.** On the orbit torus with periods `ℓ` and `d i`, the
-difference of the realizations of `∂bar + a + b conj` and `∂bar + a`, `b ≠ 0`, applied to the
-constant section `i`, is the constant form `-b i dzbar`, which is not in the range of the
-realization of `∂bar + a + a conj`. By regularity of Sobolev preimages of smooth forms, a preimage
-would be a smooth `u` on the torus with `∂bar u + a u + a conj u = -b i`. In the coordinates
-`(s, t)` the imaginary part of this equation reads `∂s Im u + ∂t Re u = -2 b`, and integrating it
-over a period rectangle gives `0` by the divergence theorem and periodicity, while the right side
-integrates to `-2 b ℓ d ≠ 0`. -/
+/-- *The crossing direction leaves the range.* On the orbit torus with periods {lean}`ℓ` and $`d i`,
+the difference of the realizations of $`\bar\partial + a + b \operatorname{conj}` and
+$`\bar\partial + a`, $`b \ne 0`, applied to the constant section $`i`, is the constant form
+$`-b i \, d\bar{z}`, which is not in the range of the realization of
+$`\bar\partial + a + a \operatorname{conj}`. By regularity of Sobolev preimages of smooth forms, a
+preimage would be a smooth $`u` on the torus with
+$`\bar\partial u + a u + a \operatorname{conj}(u) = -b i`. In the coordinates $`(s, t)` the
+imaginary part of this equation reads
+$`\partial s \operatorname{Im} u + \partial t \operatorname{Re} u = -2 b`, and integrating it over a
+period rectangle gives $`0` by the divergence theorem and periodicity, while the right side
+integrates to $`-2 b \mathcal{l} d \ne 0`. -/
 private theorem sub_apply_sobolevConstI_notMem_range {a b : ℝ} (hb : b ≠ 0) (hp : 1 < p)
     (hℓ : 0 < ℓ) (hd : 0 < d) (he₁ : (e (1, 0) : ℂ) = ℓ) (he₂ : (e (0, 1) : ℂ) = d * I) :
     (torusCauchyRiemannSobolevL A (ν := fun _ ↦ (a : ℂ)) (μ := fun _ ↦ (b : ℂ)) contMDiff_const
@@ -799,11 +839,12 @@ private theorem sub_apply_sobolevConstI_notMem_range {a b : ℝ} (hb : b ≠ 0) 
   exact hb (eq_zero_of_conjWirtingerDeriv_add_eq_neg_mul_I hℓ hd he₁ he₂ (hu.of_le (by simp))
     (fun g z ↦ congrArg s' (QuotientAddGroup.mk_add_of_mem z g.property)) heq)
 
-/-- **The untwisted determinant sign of a positive hyperbolic orbit torus is `-1`.** Let `ℂ ⧸ Λ`
-be the orbit torus with periods `ℓ > 0` and `d i`, `d > 0`, given by a basis `e` of `Λ`, and let
-`0 < a < b` with `a d < π`. The normal operator `∂bar + a + b conj` is the orbit-torus operator of
-the constant loop `S(t) w = 2 (a w + b conj w)`, whose return map is positive hyperbolic. Its
-determinant sign, the untwisted sign `σ` of Taubes's label, is `-1`. -/
+/-- *The untwisted determinant sign of a positive hyperbolic orbit torus is $`-1`.* Let
+$`\mathbb{C} / \Lambda` be the orbit torus with periods $`\mathcal{l} > 0` and $`d i`, $`d > 0`,
+given by a basis {lean}`e` of {lean}`Λ`, and let $`0 < a < b` with $`a d < \pi`. The normal operator
+$`\bar\partial + a + b \operatorname{conj}` is the orbit-torus operator of the constant loop
+$`S(t) w = 2 (a w + b \operatorname{conj}(w))`, whose return map is positive hyperbolic. Its
+determinant sign, the untwisted sign $`\sigma` of Taubes's label, is $`-1`. -/
 theorem torusTwistSign_zero_const_eq_neg_one {a b : ℝ} (ha : 0 < a) (hab : a < b) (hp : 1 < p)
     (hp_top : p ≠ ⊤) (hℓ : 0 < ℓ) (hd : 0 < d) (had : a * d < Real.pi)
     (he₁ : (e (1, 0) : ℂ) = ℓ) (he₂ : (e (0, 1) : ℂ) = d * I) :
@@ -839,8 +880,8 @@ theorem torusTwistSign_zero_const_eq_neg_one {a b : ℝ} (ha : 0 < a) (hab : a <
     exact (det_one_sub_constLoopReturn_neg (a := a) (c := τ * b)
       (sq_lt_sq' (by linarith only [ha, h₁]) h₁) hd).ne
 
-/-- The untwisted sign of the positive hyperbolic model is `sgn det (1 - P) = -1`, the sign
-prescribed by its return map `P`. -/
+/-- The untwisted sign of the positive hyperbolic model is $`\operatorname{sgn} \det (1 - P) = -1`,
+the sign prescribed by its return map $`P`. -/
 private theorem torusTwistSign_zero_const_eq_orbitTorusTwistSign {a b : ℝ} (ha : 0 < a)
     (hab : a < b) (hp : 1 < p) (hp_top : p ≠ ⊤) (hℓ : 0 < ℓ) (hd : 0 < d) (had : a * d < Real.pi)
     (he₁ : (e (1, 0) : ℂ) = ℓ) (he₂ : (e (0, 1) : ℂ) = d * I) {S : ℝ → ℂ →L[ℝ] ℂ}
@@ -862,15 +903,17 @@ private theorem torusTwistSign_zero_const_eq_orbitTorusTwistSign {a b : ℝ} (ha
 /-! ### Every twisted sign of the hyperbolic models -/
 
 omit [DiscreteTopology Λ] [IsZLattice ℝ Λ.toIntSubmodule] in
-/-- The orbit torus with periods `ℓ` and `d i` is its own cover, with `k = n = 1` and no skew. -/
+/-- The orbit torus with periods {lean}`ℓ` and $`d i` is its own cover, with $`k = n = 1` and no
+skew. -/
 private theorem coe_addEquiv_eq_cover (he₁ : (e (1, 0) : ℂ) = ℓ) (he₂ : (e (0, 1) : ℂ) = d * I) :
     (e (1, 0) : ℂ) = ((1 : ℕ) : ℂ) * ℓ ∧
       (e (0, 1) : ℂ) = ((0 : ℤ) : ℂ) * ℓ + ((1 : ℕ) : ℂ) * d * I :=
   ⟨by rw [he₁]; simp, by rw [he₂]; simp⟩
 
-/-- **Every twisted sign of the positive hyperbolic model is the sign of its return map.** For
-`0 < a < b` with `2 a d < π`, every twisted sign of `∂bar + a + b conj` is the sign prescribed by
-the return map `P` of the constant loop `S(t) = 2 (a + b conj)`: the label is `(-, 0)`. -/
+/-- *Every twisted sign of the positive hyperbolic model is the sign of its return map.* For
+$`0 < a < b` with $`2 a d < \pi`, every twisted sign of $`\bar\partial + a + b \operatorname{conj}`
+is the sign prescribed by the return map $`P` of the constant loop
+$`S(t) = 2 (a + b \operatorname{conj})`: the label is $`(-, 0)`. -/
 private theorem torusTwistSign_const_eq_orbitTorusTwistSign_of_lt {a b : ℝ} (ha : 0 < a)
     (hab : a < b) (hp : 1 < p) (hp_top : p ≠ ⊤) (hℓ : 0 < ℓ) (hd : 0 < d)
     (had : 2 * a * d < Real.pi) (he₁ : (e (1, 0) : ℂ) = ℓ) (he₂ : (e (0, 1) : ℂ) = d * I)
@@ -926,9 +969,9 @@ private theorem torusTwistSign_const_eq_orbitTorusTwistSign_of_lt {a b : ℝ} (h
 
 /-! ### Every constant loop -/
 
-/-- **A branch of a hyperbola.** If `c² < a²`, the curve `y ↦ (sgn a √(a² - c² + y²), y)` is a
-continuous branch of the hyperbola `a'² - c'² = a² - c²` through `(a, c)` that meets the axis
-`c' = 0` at `y = 0`. -/
+/-- *A branch of a hyperbola.* If $`c^2 < a^2`, the curve
+$`y \mapsto (\operatorname{sgn} a \sqrt{a^2 - c^2 + y^2}, y)` is a continuous branch of the
+hyperbola $`a'^2 - c'^2 = a^2 - c^2` through $`(a, c)` that meets the axis $`c' = 0` at $`y = 0`. -/
 private theorem exists_continuous_sq_sub_sq_eq {a c : ℝ} (hca : c ^ 2 < a ^ 2) :
     ∃ f : ℝ → ℝ × ℝ, Continuous f ∧ (∀ y, (f y).1 ^ 2 - (f y).2 ^ 2 = a ^ 2 - c ^ 2) ∧
       (f 0).2 = 0 ∧ f c = (a, c) := by
@@ -944,10 +987,11 @@ private theorem exists_continuous_sq_sub_sq_eq {a c : ℝ} (hca : c ^ 2 < a ^ 2)
     ring
   · simp only [sub_add_cancel, Real.sqrt_sq_eq_abs, div_mul_cancel₀ a (abs_ne_zero.2 ha)]
 
-/-- **Elliptic constant loops.** If `c² < a²`, every nonzero sign prescribed by the return map of
-the constant loop `S(t) = 2 (a + c conj)` is the twisted determinant sign of `∂bar + a + c conj`.
-The constant loops with the same `a² - c²` form a branch of a hyperbola through `(a, c)` and the
-complex-linear loop `(± √(a² - c²), 0)`, and their return maps prescribe the same signs. -/
+/-- *Elliptic constant loops.* If $`c^2 < a^2`, every nonzero sign prescribed by the return map of
+the constant loop $`S(t) = 2 (a + c \operatorname{conj})` is the twisted determinant sign of
+$`\bar\partial + a + c \operatorname{conj}`. The constant loops with the same $`a^2 - c^2` form a
+branch of a hyperbola through $`(a, c)` and the complex-linear loop $`(\pm \sqrt{a^2 - c^2}, 0)`,
+and their return maps prescribe the same signs. -/
 private theorem torusTwistSign_const_eq_orbitTorusTwistSign_of_sq_lt {a c : ℝ}
     (hca : c ^ 2 < a ^ 2) (hp : 1 < p) (hp_top : p ≠ ⊤) (hℓ : 0 < ℓ) (hd : 0 < d)
     (he₁ : (e (1, 0) : ℂ) = ℓ) (he₂ : (e (0, 1) : ℂ) = d * I) (χ : Λ →+ ZMod 2)
@@ -990,10 +1034,11 @@ private theorem torusTwistSign_const_eq_orbitTorusTwistSign_of_sq_lt {a c : ℝ}
   rw [pow_one] at key
   exact key
 
-/-- **Hyperbolic and parabolic constant loops.** If `|a| ≤ c`, every nonzero sign prescribed by the
-return map of the constant loop `S(t) = 2 (a + c conj)` is the twisted determinant sign of
-`∂bar + a + c conj`. The segment from the positive hyperbolic model `(a₀, 2 c)`, with
-`a₀ = min c (π / (4 d))`, to `(a, c)` consists of hyperbolic loops except at its end. -/
+/-- *Hyperbolic and parabolic constant loops.* If $`|a| \le c`, every nonzero sign prescribed by the
+return map of the constant loop $`S(t) = 2 (a + c \operatorname{conj})` is the twisted determinant
+sign of $`\bar\partial + a + c \operatorname{conj}`. The segment from the positive hyperbolic model
+$`(a_0, 2 c)`, with $`a_0 = \min c (\pi / (4 d))`, to $`(a, c)` consists of hyperbolic loops except
+at its end. -/
 private theorem torusTwistSign_const_eq_orbitTorusTwistSign_of_abs_le {a c : ℝ} (hac : |a| ≤ c)
     (hc : 0 < c) (hp : 1 < p) (hp_top : p ≠ ⊤) (hℓ : 0 < ℓ) (hd : 0 < d)
     (he₁ : (e (1, 0) : ℂ) = ℓ) (he₂ : (e (0, 1) : ℂ) = d * I) (χ : Λ →+ ZMod 2)
@@ -1038,13 +1083,14 @@ private theorem torusTwistSign_const_eq_orbitTorusTwistSign_of_abs_le {a c : ℝ
   rw [pow_one] at key
   exact key
 
-/-- **Every twisted sign of an orbit torus with a constant loop is the sign of its return map.** Let
-`ℂ ⧸ Λ` be the orbit torus with periods `ℓ > 0` and `d i`, `d > 0`, given by a basis `e` of `Λ`,
-and let `a`, `c` be real. For every sign character `χ`, the determinant sign of
-`∂bar + a + c conj` twisted by `χ` is the sign `TauCeti.orbitTorusTwistSign P (χ ∘ e)` prescribed
-by the return map `P` of the constant loop `S(t) = 2 (a + c conj)`: both vanish at the degenerate
-loops, and otherwise the label of the orbit torus, elliptic of any rotation number or positive
-hyperbolic, is the label its return map prescribes. -/
+/-- *Every twisted sign of an orbit torus with a constant loop is the sign of its return map.* Let
+$`\mathbb{C} / \Lambda` be the orbit torus with periods $`\mathcal{l} > 0` and $`d i`, $`d > 0`,
+given by a basis {lean}`e` of {lean}`Λ`, and let {lean}`a`, {lean}`c` be real. For every sign
+character {lean}`χ`, the determinant sign of $`\bar\partial + a + c \operatorname{conj}` twisted by
+{lean}`χ` is the sign $`\operatorname{orbitTorusTwistSign}(P, \chi \circ e)` prescribed by the
+return map $`P` of the constant loop $`S(t) = 2 (a + c \operatorname{conj})`: both vanish at the
+degenerate loops, and otherwise the label of the orbit torus, elliptic of any rotation number or
+positive hyperbolic, is the label its return map prescribes. -/
 theorem torusTwistSign_const_eq_orbitTorusTwistSign {a c : ℝ} (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hℓ : 0 < ℓ) (hd : 0 < d) (he₁ : (e (1, 0) : ℂ) = ℓ) (he₂ : (e (0, 1) : ℂ) = d * I)
     {S : ℝ → ℂ →L[ℝ] ℂ} (hS : ∀ t w, S t w = 2 * ((a : ℂ) * w + (c : ℂ) * conj w))
@@ -1094,21 +1140,24 @@ theorem torusTwistSign_const_eq_orbitTorusTwistSign {a c : ℝ} (hp : 1 < p) (hp
   · exact torusTwistSign_const_eq_orbitTorusTwistSign_of_abs_le A (abs_le_of_sq_le_sq hca hc.le) hc
       hp hp_top hℓ hd he₁ he₂ χ h₀
 
-/-- **Every twisted sign of a constant loop in a rotating frame is the sign of its return map.**
-Let `ℂ ⧸ Λ` be the orbit torus with periods `ℓ > 0` and `d i`, `d > 0`, given by a basis `e` of
-`Λ`, let `a`, `b` be real, and let `k` be an integer. Consider the loop
+/-- *Every twisted sign of a constant loop in a rotating frame is the sign of its return map.* Let
+$`\mathbb{C} / \Lambda` be the orbit torus with periods $`\mathcal{l} > 0` and $`d i`, $`d > 0`,
+given by a basis {lean}`e` of {lean}`Λ`, let {lean}`a`, {lean}`b` be real, and let {lean}`k` be an
+integer. Consider the loop
 
-`S(t) w = 2 ((a + k π / (2 d)) w + b e^(2 k π i t / d) conj w)`,
+$`S(t) w = 2 ((a + k \pi / (2 d)) w + b e^{2 k \pi i t / d} \operatorname{conj}(w))`,
 
-the constant loop `2 (a + b conj)` read in the frame rotating by `e^(k π i t / d)`, and its normal
-operator `∂bar + (a + k π / (2 d)) + μ conj` with `μ(z) = b e^(2 k π i Im z / d)`. Its return map
-is `(-1) ^ k P`, for the return map `P` of the constant loop. For every sign character `χ`, the
-determinant sign of the operator twisted by `χ` is the sign
-`TauCeti.orbitTorusTwistSign ((-1) ^ k P) (χ ∘ e)` prescribed by its return map. For
-`0 < a < b`, when `P` is positive hyperbolic, the label is `(-, 0)` for even `k`, a positive
-hyperbolic orbit torus, and `(+, 1)` for odd `k`, a negative hyperbolic one. For `k = 0` this is
-`TauCeti.torusTwistSign_const_eq_orbitTorusTwistSign`, from which the general case follows by
-`TauCeti.torusTwistSign_eq_orbitTorusTwistSign_of_rotate`. -/
+the constant loop $`2 (a + b \operatorname{conj})` read in the frame rotating by
+$`e^{k \pi i t / d}`, and its normal operator
+$`\bar\partial + (a + k \pi / (2 d)) + \mu \operatorname{conj}` with
+$`\mu(z) = b e^{2 k \pi i \operatorname{Im} z / d}`. Its return map is $`(-1)^k P`, for the return
+map $`P` of the constant loop. For every sign character {lean}`χ`, the determinant sign of the
+operator twisted by {lean}`χ` is the sign
+$`\operatorname{orbitTorusTwistSign}((-1)^k P, \chi \circ e)` prescribed by its return map. For
+$`0 < a < b`, when $`P` is positive hyperbolic, the label is $`(-, 0)` for even {lean}`k`, a
+positive hyperbolic orbit torus, and $`(+, 1)` for odd {lean}`k`, a negative hyperbolic one. For
+$`k = 0` this is {name}`TauCeti.torusTwistSign_const_eq_orbitTorusTwistSign`, from which the general
+case follows by {name}`TauCeti.torusTwistSign_eq_orbitTorusTwistSign_of_rotate`. -/
 theorem torusTwistSign_const_mul_phase_eq_orbitTorusTwistSign (k : ℤ) {a b : ℝ} (hp : 1 < p)
     (hp_top : p ≠ ⊤) (hℓ : 0 < ℓ) (hd : 0 < d) (he₁ : (e (1, 0) : ℂ) = ℓ)
     (he₂ : (e (0, 1) : ℂ) = d * I) {μ : ℂ ⧸ Λ → ℂ} (hμ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ)
@@ -1138,15 +1187,17 @@ theorem torusTwistSign_const_mul_phase_eq_orbitTorusTwistSign (k : ℤ) {a b : �
         (fun _ w ↦ orbitTorusConstLoop_apply a b w) _)
   rwa [pow_one] at h
 
-/-- **The determinant sign of a negative hyperbolic orbit torus twisted along the orbit is `-1`.**
-Let `ℂ ⧸ Λ` be the orbit torus with periods `ℓ > 0` and `d i`, `d > 0`, given by a basis `e` of
-`Λ`, let `0 < a < b` with `a d < π`, and let `k` be odd. The normal operator
-`∂bar + (a + k π / (2 d)) + μ conj` with `μ(z) = b e^(2 k π i Im z / d)` is the orbit-torus
-operator of the loop `S(t) w = 2 ((a + k π / (2 d)) w + b e^(2 k π i t / d) conj w)`, whose return
-map is negative hyperbolic (`TauCeti.torusTwistSign_const_mul_phase_eq_orbitTorusTwistSign`).
-Twisted by a sign character `χ` trivial on the circle `e (1, 0)` and nontrivial on the orbit
-`e (0, 1)`, its determinant sign is `-1`: in the rotating frame it is the untwisted sign of
-`∂bar + a + b conj` (`TauCeti.torusTwistSign_zero_const_eq_neg_one`). -/
+/-- *The determinant sign of a negative hyperbolic orbit torus twisted along the orbit is $`-1`.*
+Let $`\mathbb{C} / \Lambda` be the orbit torus with periods $`\mathcal{l} > 0` and $`d i`, $`d > 0`,
+given by a basis {lean}`e` of {lean}`Λ`, let $`0 < a < b` with $`a d < \pi`, and let {lean}`k` be
+odd. The normal operator $`\bar\partial + (a + k \pi / (2 d)) + \mu \operatorname{conj}` with
+$`\mu(z) = b e^{2 k \pi i \operatorname{Im} z / d}` is the orbit-torus operator of the loop
+$`S(t) w = 2 ((a + k \pi / (2 d)) w + b e^{2 k \pi i t / d} \operatorname{conj}(w))`, whose return
+map is negative hyperbolic ({name}`TauCeti.torusTwistSign_const_mul_phase_eq_orbitTorusTwistSign`).
+Twisted by a sign character {lean}`χ` trivial on the circle {lean}`e (1, 0)` and nontrivial on the
+orbit {lean}`e (0, 1)`, its determinant sign is $`-1`: in the rotating frame it is the untwisted
+sign of $`\bar\partial + a + b \operatorname{conj}`
+({name}`TauCeti.torusTwistSign_zero_const_eq_neg_one`). -/
 theorem torusTwistSign_const_mul_phase_eq_neg_one {k : ℤ} (hk : Odd k) {a b : ℝ} (ha : 0 < a)
     (hab : a < b) (hp : 1 < p) (hp_top : p ≠ ⊤) (hℓ : 0 < ℓ) (hd : 0 < d)
     (had : a * d < Real.pi) (he₁ : (e (1, 0) : ℂ) = ℓ) (he₂ : (e (0, 1) : ℂ) = d * I)

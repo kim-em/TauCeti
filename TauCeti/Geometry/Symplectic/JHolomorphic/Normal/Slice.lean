@@ -10,80 +10,89 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.Slice
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Basic
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal operator of a horizontal slice of a block almost complex structure
 
-Let `B` and `M` be boundaryless manifolds with finite-dimensional models `E` and `F`, `j` a smooth
-almost complex structure on `B`, and `K` a smooth family of almost complex structures `K (b, x)` on
-the tangent spaces `T_x M`. The block structure on `B × M`
-(`TauCeti.SmoothAlmostComplexStructure.prodFamily`) acts by `(a, y) ↦ (j a, K y)`. This is the form
-of the almost complex structures of a symplectic suspension read in its covering `(ℝ × ℝ) × M`
-(`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`), and of product structures such as
-those on `T² × S²`.
+Let $`B` and $`M` be boundaryless manifolds with finite-dimensional models $`E` and $`F`, $`j` a
+smooth almost complex structure on $`B`, and $`K` a smooth family of almost complex structures
+$`K(b, x)` on the tangent spaces $`T_x M`. The block structure on $`B \times M`
+({name}`TauCeti.SmoothAlmostComplexStructure.prodFamily`) acts by $`(a, y) \mapsto (j a, K y)`. This
+is the form of the almost complex structures of a symplectic suspension read in its covering
+$`(\mathbb{R} \times \mathbb{R}) \times M`
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.AlmostComplex")}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`),
+and of product structures such as those on $`T^2 \times S^2`.
 
-For `c ∈ M`, the horizontal slice `b ↦ (b, c)` (`TauCeti.SmoothEmbedding.prodMkLeft`) is a smooth
-embedding (`TauCeti.isSmoothEmbedding_prodMkLeft`), and this file shows it is pseudoholomorphic from
-`j` to the block structure (`TauCeti.SmoothEmbedding.isPseudoholomorphicAt_prodMkLeft`). Its
-differential sends `w` to the horizontal vector `(w, 0)`
-(`TauCeti.SmoothEmbedding.mfderiv_prodMkLeft_apply`), so a normal class at `b` is determined by the
-vertical component of any of its representatives
-(`TauCeti.SmoothEmbedding.normalClass_prodMkLeft_eq_iff`): the normal bundle of the slice is the
-trivial bundle with fibre `T_c M`, and a normal section `ν` is `ν y = [(0, v y)]` for a vertical
-function `v : B → F`. These general facts about slices are in
-`TauCeti.Geometry.Manifold.SmoothEmbedding.Slice`.
+For $`c \in M`, the horizontal slice $`b \mapsto (b, c)`
+({name}`TauCeti.SmoothEmbedding.prodMkLeft`) is a smooth embedding
+({name}`TauCeti.isSmoothEmbedding_prodMkLeft`), and this file shows it is pseudoholomorphic from
+$`j` to the block structure ({forward}`TauCeti.SmoothEmbedding.isPseudoholomorphicAt_prodMkLeft`).
+Its differential sends $`w` to the horizontal vector $`(w, 0)`
+({name}`TauCeti.SmoothEmbedding.mfderiv_prodMkLeft_apply`), so a normal class at $`b` is determined
+by the vertical component of any of its representatives
+({name}`TauCeti.SmoothEmbedding.normalClass_prodMkLeft_eq_iff`): the normal bundle of the slice is
+the trivial bundle with fibre $`T_c M`, and a normal section $`\nu` is $`\nu y = [(0, v y)]` for a
+vertical function $`v : B \to F`. These general facts about slices are in
+{module}`TauCeti.Geometry.Manifold.SmoothEmbedding.Slice`.
 
-This file computes the normal Cauchy–Riemann operator `D_N` of the slice
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) on such a section. With `dv` the derivative
-of `v` at `b` (`mvfderiv`),
+This file computes the normal Cauchy–Riemann operator $`D_N` of the slice
+({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) on such a section. With $`dv` the
+derivative of $`v` at $`b` ({name}`mvfderiv`),
 
-`D_N ν b w = ½ [(0, dv w + K (dv (j w)))]`
+$`D_N \nu(b)(w) = \tfrac{1}{2} [(0, dv(w) + K(dv(j(w))))]`
 
-(`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply`): the
-Cauchy–Riemann operator of `v` for the complex structures `K (b, c)` of the fixed vector space
-`T_c M`, which may vary with `b`. So `D_N ν` vanishes at `b` exactly when `dv ∘ j = K ∘ dv` there
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff`). For `B = ℝ × ℝ` with
-the structure sending `∂_s` to `∂_t` and `w = ∂_s`, the formula reads `½ (∂_s v + K ∂_t v)`. When
-moreover `K ((s, t), c)` depends only on `t`, this is half the vertical operator
-`TauCeti.orbitTorusVerticalOperator` of an orbit torus in the suspension cover, through which the
-kernel and determinant computations for orbit tori are stated. That identity, and the kernels of
-the twisted normal operators of orbit tori it gives, are in
-`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Slice`.
+({forward}`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply`): the
+Cauchy–Riemann operator of $`v` for the complex structures $`K(b, c)` of the fixed vector space
+$`T_c M`, which may vary with $`b`. So $`D_N \nu` vanishes at $`b` exactly when
+$`dv \circ j = K \circ dv` there
+({forward}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff`). For
+$`B = \mathbb{R} \times \mathbb{R}` with the structure sending $`\partial_s` to $`\partial_t` and
+$`w = \partial_s`, the formula reads $`\tfrac{1}{2} (\partial_s v + K \partial_t v)`. When moreover
+$`K((s, t), c)` depends only on $`t`, this is half the vertical operator
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization")}`TauCeti.orbitTorusVerticalOperator`
+of an orbit torus in the suspension cover, through which the kernel and determinant computations for
+orbit tori are stated. That identity, and the kernels of the twisted normal operators of orbit tori
+it gives, are in {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Slice`.
 
-**The computation.** `D_N ν` is `½ J_N` applied to the normal class of the Cauchy–Riemann
-linearization of the slice read in charts, in the direction of the chart lift of `ν`
-(`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_apply`). In the product charts at
-`b` and `(b, c)`:
+*The computation.* $`D_N \nu` is $`\tfrac{1}{2} J_N` applied to the normal class of the
+Cauchy–Riemann linearization of the slice read in charts, in the direction of the chart lift of
+$`\nu` ({name}`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_apply`). In the
+product charts at $`b` and $`(b, c)`:
 
-* the slice reads `e ↦ (e, φ c)`, so its differential is `w ↦ (w, 0)`;
-* the vertical part of the chart lift of `ν` is `v` read in the chart at `b`, because the tangent
-  trivialization of `M` at `c` is the identity at `c`;
+* the slice reads $`e \mapsto (e, \varphi c)`, so its differential is $`w \mapsto (w, 0)`;
+* the vertical part of the chart lift of $`\nu` is $`v` read in the chart at $`b`, because the
+  tangent trivialization of $`M` at $`c` is the identity at $`c`;
 * the block structure read in the product chart sends horizontal vectors to horizontal vectors, so
   the term of the linearization that differentiates the structure is horizontal and has no normal
   class.
 
-What remains is the vertical part `dv (j w) - K (dv w)` of the linearization
-(`TauCeti.SmoothEmbedding.normalClass_normalChartLinearization_prodMkLeft`), which `½ J_N` turns
-into `½ (dv w + K (dv (j w)))` since `K² = -1`. No integrability of `j` or of `K` is used.
+What remains is the vertical part $`\operatorname{dv}(j(w)) - K(\operatorname{dv}(w))` of the
+linearization ({forward}`TauCeti.SmoothEmbedding.normalClass_normalChartLinearization_prodMkLeft`),
+which $`\tfrac{1}{2} J_N` turns into $`\tfrac{1}{2} (dv(w) + K(dv(j(w))))` since $`K^2 = -1`. No
+integrability of $`j` or of $`K` is used.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.isPseudoholomorphicAt_prodMkLeft`: slices are pseudoholomorphic for a
-  block structure.
-* `TauCeti.SmoothEmbedding.normalClass_normalChartLinearization_prodMkLeft`: the chart
-  linearization of a slice has the normal class of `(0, dv (j w)) - (0, K (dv w))`.
-* `TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply`: the normal
-  operator of a slice is `½ (dv + K ∘ dv ∘ j)` on the vertical part.
-* `TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff`: its kernel at a
-  point consists of the vertical parts with `dv ∘ j = K ∘ dv` there.
+* {forward}`TauCeti.SmoothEmbedding.isPseudoholomorphicAt_prodMkLeft`: slices are pseudoholomorphic
+  for a block structure.
+* {forward}`TauCeti.SmoothEmbedding.normalClass_normalChartLinearization_prodMkLeft`: the chart
+  linearization of a slice has the normal class of
+  $`(0, \operatorname{dv}(j(w))) - (0, K(\operatorname{dv}(w)))`.
+* {forward}`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply`: the
+  normal operator of a slice is $`\tfrac{1}{2} (dv + K \circ dv \circ j)` on the vertical part.
+* {forward}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff`: its kernel
+  at a point consists of the vertical parts with $`dv \circ j = K \circ dv` there.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127–158, Section 3.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 (the normal bundle and the normal operator of an embedded curve).
 -/
 
@@ -114,8 +123,8 @@ variable (j : SmoothAlmostComplexStructure I B)
       (E := fun x : M ↦ TangentSpace I' x →L[ℝ] TangentSpace I' x)
       p.2 (K p).toLinearMap.toContinuousLinearMap))
 
-/-- **Horizontal slices are pseudoholomorphic** for a block structure: the slice through `c` is
-pseudoholomorphic from `j` to the block structure with horizontal block `j`. -/
+/-- *Horizontal slices are pseudoholomorphic* for a block structure: the slice through {lean}`c` is
+pseudoholomorphic from {lean}`j` to the block structure with horizontal block {lean}`j`. -/
 theorem isPseudoholomorphicAt_prodMkLeft (c : M) (b : B) :
     IsPseudoholomorphicAt j (SmoothAlmostComplexStructure.prodFamily j K hK)
       (prodMkLeft I I' c) b := by
@@ -135,8 +144,9 @@ section Chart
 
 variable [RiemannianBundle (fun y : B × M ↦ TangentSpace (I.prod I') y)]
 
-/-- Near the chart centre, the vertical component of the chart lift of a normal section of the
-slice through `c` is any vertical function `v` whose classes `[(0, v y)]` are the section. -/
+/-- Near the chart centre, the vertical component of the chart lift of a normal section of the slice
+through {lean}`c` is any vertical function {lean}`v` whose classes $`[(0, v(y))]` are the section.
+-/
 private theorem eventually_snd_normalChartLift_prodMkLeft {c : M}
     {ν : Π b, (prodMkLeft I I' c).isImmersion.NormalSpace b hn} {b : B} {v : B → F}
     (hv : ∀ᶠ y in 𝓝 b,
@@ -178,11 +188,11 @@ private theorem eventually_snd_normalChartLift_prodMkLeft {c : M}
   rw [normalChartLift_apply, prodMkLeft_apply, prodMkLeft_apply]
   exact (key r).trans hr
 
-/-- **The chart linearization of a horizontal slice.** Let `ν` be a normal section of the slice
-`b ↦ (b, c)` of `B × M` that is differentiable at `b`, and `v : B → F` a vertical function with
-`ν y = [(0, v y)]` near `b`. Then the chart linearization of the slice for a block structure with
-horizontal block `j` and vertical family `K` has, at `b`, the normal class of
-`(0, dv (j w)) - (0, K (dv w))`. -/
+/-- *The chart linearization of a horizontal slice.* Let {lean}`ν` be a normal section of the slice
+$`b \mapsto (b, c)` of $`B \times M` that is differentiable at {lean}`b`, and $`v : B \to F` a
+vertical function with $`\nu y = [(0, v y)]` near {lean}`b`. Then the chart linearization of the
+slice for a block structure with horizontal block {lean}`j` and vertical family {lean}`K` has, at
+{lean}`b`, the normal class of $`(0, \operatorname{dv}(j(w))) - (0, K(\operatorname{dv}(w)))`. -/
 theorem normalClass_normalChartLinearization_prodMkLeft
     [IsContMDiffRiemannianBundle (I.prod I') 1 (E × F) (fun y : B × M ↦ TangentSpace (I.prod I') y)]
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -273,10 +283,12 @@ variable [RiemannianBundle (fun y : B × M ↦ TangentSpace (I.prod I') y)]
 local notation "JN" c => SmoothEmbedding.normalComplexStructure (prodMkLeft I I' (B := B) c) hn
   (SmoothAlmostComplexStructure.prodFamily j K hK) hdim (mapsTo_tangentRange_prodMkLeft hn j K hK c)
 
-/-- **The normal operator of a horizontal slice.** For a block structure on `B × M` with
-horizontal block `j` and vertical family `K`, the normal Cauchy–Riemann operator of the slice
-`b ↦ (b, c)` is `½ (dv + K ∘ dv ∘ j)` on the vertical part `v` of a normal section:
-if `ν y = [(0, v y)]` near `b`, then `D_N ν b w = ½ [(0, dv w + K (dv (j w)))]`. -/
+/-- *The normal operator of a horizontal slice.* For a block structure on $`B \times M` with
+horizontal block {lean}`j` and vertical family {lean}`K`, the normal Cauchy–Riemann operator of the
+slice $`b \mapsto (b, c)` is $`\tfrac{1}{2} (dv + K \circ dv \circ j)` on the vertical part
+{lean}`v` of a normal section: if $`\nu y = [(0, v y)]` near {lean}`b`, then
+$`D_N \nu(b)(w) = \tfrac{1}{2} [(0, dv(w) + K(dv(j(w))))]`.
+-/
 theorem fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply {c : M}
     {ν : letI := (prodMkLeft I I' (B := B) c).normalSpaceFiberBundle hn hdim
       letI := (prodMkLeft I I' (B := B) c).normalSpaceVectorBundle hn hdim
@@ -318,10 +330,10 @@ theorem fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply {c : M}
     mvfderiv I v b w + Kl (mvfderiv I v b (j b w))
   rw [map_sub, hK₂, sub_neg_eq_add, add_comm]
 
-/-- **The kernel of the normal operator of a horizontal slice.** In the setting of
-`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply`, the normal
-operator vanishes at `b` exactly when the vertical part `v` is `K`-holomorphic at `b`:
-`dv (j w) = K (dv w)` for every tangent vector `w`. -/
+/-- *The kernel of the normal operator of a horizontal slice.* In the setting of
+{name}`TauCeti.SmoothEmbedding.fiberEquiv_normalCauchyRiemannOperator_prodMkLeft_apply`, the normal
+operator vanishes at {lean}`b` exactly when the vertical part {lean}`v` is {lean}`K`-holomorphic at
+{lean}`b`: $`\operatorname{dv}(j(w)) = K(\operatorname{dv}(w))` for every tangent vector $`w`. -/
 theorem normalCauchyRiemannOperator_prodMkLeft_eq_zero_iff {c : M}
     {ν : letI := (prodMkLeft I I' (B := B) c).normalSpaceFiberBundle hn hdim
       letI := (prodMkLeft I I' (B := B) c).normalSpaceVectorBundle hn hdim

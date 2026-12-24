@@ -11,64 +11,74 @@ import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.Complex.Conformal.Area
 import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
 import TauCeti.Analysis.Complex.UpperHalfPlane.Holomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removal of the singularity at the end of a half-plane
 
-Let `u` be a `C³` solution of `∂ₜu = J(u) ∂ₛu` on the part `{0 ≤ im z} ∩ {‖z‖ > R}` of the closed
-upper half-plane `H = {0 ≤ im z}` outside a disc, with derivatives taken within `H`, mapping the
-real axis into a subspace `L` of `V` on which the symplectic form `ω` vanishes. Suppose that `u` has
-image in a compact set `K`, near which `J` is `C^ℓ`, `2 ≤ ℓ ≤ ∞`, with `J² = -1` on `K`; that `ω`
-uniformly tames `J` along `u`; that `J(p)` exchanges `L` and its orthogonal complement `Lᗮ` for
-`p ∈ L`; and that `u` has finite energy. Then `u` has a limit `q ∈ K ∩ L` at infinity within `H`,
-and the map `w ↦ u (-w⁻¹)`, filled with `q` at `0`, is of class `C^ℓ` on the half-disc
-`{0 ≤ im w} ∩ B(0, R⁻¹)`, up to the real axis and at `0` included, and solves the Cauchy–Riemann
-equation there
-(`TauCeti.SymplecticForm.exists_contDiffOn_update_comp_neg_inv_inter_of_finite_energy`).
+Let $`u` be a $`C^3` solution of $`\partial_t u = J(u)\, \partial_s u` on the part
+$`\{0 \le \operatorname{im} z\} \cap \{\|z\| > R\}` of the closed upper half-plane
+$`H = \{0 \le \operatorname{im} z\}` outside a disc, with derivatives taken within $`H`, mapping the
+real axis into a subspace $`L` of $`V` on which the symplectic form $`\omega` vanishes. Suppose that
+$`u` has image in a compact set $`K`, near which $`J` is $`C^{\mathcal{l}}`,
+$`2 \le \mathcal{l} \le \infty`, with $`J^2 = -1` on $`K`; that $`\omega` uniformly tames $`J` along
+$`u`; that $`J(p)` exchanges $`L` and its orthogonal complement $`L^\perp` for $`p \in L`; and that
+$`u` has finite energy. Then $`u` has a limit $`q \in K \cap L` at infinity within $`H`, and the map
+$`w \mapsto u (-w^{-1})`, filled with $`q` at $`0`, is of class $`C^{\mathcal{l}}` on the half-disc
+$`\{0 \le \operatorname{im} w\} \cap B(0, R^{-1})`, up to the real axis and at $`0` included, and
+solves the Cauchy–Riemann equation there
+({forward}`TauCeti.SymplecticForm.exists_contDiffOn_update_comp_neg_inv_inter_of_finite_energy`).
 
 This is the half-plane counterpart of the removal of the singularity at the end of a plane,
-`TauCeti.SymplecticForm.exists_contDiffOn_update_comp_inv_of_finite_energy`. The coordinate at
-infinity is `w = -z⁻¹` rather than `z⁻¹`: the map `w ↦ -w⁻¹` is holomorphic, is its own inverse
-and preserves both the closed upper half-plane (`TauCeti.im_neg_inv_nonneg`) and the real
-axis, so the end at infinity of a half-plane becomes a boundary puncture at `0`. The inverted
-map satisfies the hypotheses of the removal of a finite-energy boundary puncture,
-`TauCeti.SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy`
-(`TauCeti.SymplecticForm.contDiffOn_comp_neg_inv_and_integrableOn_of_finite_energy`):
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth")}`TauCeti.SymplecticForm.exists_contDiffOn_update_comp_inv_of_finite_energy`.
+The coordinate at infinity is $`w = -z^{-1}` rather than $`z^{-1}`: the map $`w \mapsto -w^{-1}` is
+holomorphic, is its own inverse and preserves both the closed upper half-plane
+({name}`TauCeti.im_neg_inv_nonneg`) and the real axis, so the end at infinity of a half-plane
+becomes a boundary puncture at $`0`. The inverted map satisfies the hypotheses of the removal of a
+finite-energy boundary puncture,
+{name}`TauCeti.SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy`
+({forward}`TauCeti.SymplecticForm.contDiffOn_comp_neg_inv_and_integrableOn_of_finite_energy`):
 
-* it is `C³` and solves the Cauchy–Riemann equation with derivatives within `H`, since the
-  derivative of `w ↦ -w⁻¹` is multiplication by `(w ^ 2)⁻¹`, which commutes with `I`
-  (`TauCeti.fderivWithin_comp_neg_inv_apply_I_eq`);
-* its energy is finite: the Cauchy–Riemann equation bounds `‖du‖` by `(1 + M) ‖∂ₛu‖` with `M` a
-  bound for `J` on `K`, and the change of variables `z = -w⁻¹` multiplies the area by
-  `‖w‖⁻⁴`, the square of the factor `‖w‖⁻²` by which it scales derivatives
-  (`TauCeti.integrableOn_norm_fderivWithin_comp_neg_inv_apply_one_sq`).
+* it is $`C^3` and solves the Cauchy–Riemann equation with derivatives within $`H`, since the
+  derivative of $`w \mapsto -w^{-1}` is multiplication by $`(w^2)^{-1}`, which commutes with $`I`
+  ({name}`TauCeti.fderivWithin_comp_neg_inv_apply_I_eq`);
+* its energy is finite: the Cauchy–Riemann equation bounds $`\|du\|` by $`(1 + M) \|\partial_s u\|`
+  with $`M` a bound for $`J` on $`K`, and the change of variables $`z = -w^{-1}` multiplies the area
+  by $`\|w\|^{-4}`, the square of the factor $`\|w\|^{-2}` by which it scales derivatives
+  ({name}`TauCeti.integrableOn_norm_fderivWithin_comp_neg_inv_apply_one_sq`).
 
-Composing with the Cayley transform `ζ ↦ I (1 + ζ) / (1 - ζ)`, which maps the closed unit disc
-minus `1` onto the closed upper half-plane, this identifies the end of a finite-energy half-plane
-with a boundary point of a disc, just as the inversion identifies the end of a finite-energy plane
-with a point of a sphere (`TauCeti.SymplecticForm.exists_contMDiff_onePoint_elim_of_finite_energy`):
+Composing with the Cayley transform $`\zeta \mapsto I (1 + \zeta) / (1 - \zeta)`, which maps the
+closed unit disc minus $`1` onto the closed upper half-plane, this identifies the end of a
+finite-energy half-plane with a boundary point of a disc, just as the inversion identifies the end
+of a finite-energy plane with a point of a sphere
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth")}`TauCeti.SymplecticForm.exists_contMDiff_onePoint_elim_of_finite_energy`):
 a finite-energy solution on the whole closed upper half-plane, read on the closed unit disc through
-the Cayley transform and sent at `1` to its limit at infinity, is of class `C^ℓ` on the closed disc
-(`TauCeti.SymplecticForm.exists_contDiffOn_closedBall_update_of_finite_energy`). Near `1` the
-Cayley transform followed by `z ↦ -z⁻¹` is `ζ ↦ I (1 - ζ) / (1 + ζ)`, which sends `1` to `0`, so
-there the map is the filled end of the theorem above; away from `1` it is `u` itself, which is
-`C^ℓ` up to the real axis by the removal theorem at points of the axis that are not punctures
-(`TauCeti.SymplecticForm.contDiffOn_setOf_im_nonneg_inter`).
+the Cayley transform and sent at $`1` to its limit at infinity, is of class $`C^{\mathcal{l}}` on
+the closed disc
+({forward}`TauCeti.SymplecticForm.exists_contDiffOn_closedBall_update_of_finite_energy`). Near $`1`
+the Cayley transform followed by $`z \mapsto -z^{-1}` is
+$`\zeta \mapsto I (1 - \zeta) / (1 + \zeta)`, which sends $`1` to $`0`, so there the map is the
+filled end of the theorem above; away from $`1` it is $`u` itself, which is $`C^{\mathcal{l}}` up to
+the real axis by the removal theorem at points of the axis that are not punctures
+({name}`TauCeti.SymplecticForm.contDiffOn_setOf_im_nonneg_inter`).
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `contDiffOn_comp_neg_inv_and_integrableOn_of_finite_energy`: the inverted end of a
-  finite-energy half-plane is a finite-energy boundary puncture.
-* `exists_contDiffOn_update_comp_neg_inv_inter_of_finite_energy`: the end at infinity of a
-  finite-energy half-plane is removable, in the coordinate `w = -z⁻¹`.
-* `exists_contDiffOn_closedBall_update_of_finite_energy`: a finite-energy half-plane extends to a
-  `C^ℓ` map of the closed unit disc through the Cayley transform.
+* {forward (full := TauCeti.SymplecticForm.contDiffOn_comp_neg_inv_and_integrableOn_of_finite_energy)}`contDiffOn_comp_neg_inv_and_integrableOn_of_finite_energy`:
+  the inverted end of a finite-energy half-plane is a finite-energy boundary puncture.
+* {forward (full := TauCeti.SymplecticForm.exists_contDiffOn_update_comp_neg_inv_inter_of_finite_energy)}`exists_contDiffOn_update_comp_neg_inv_inter_of_finite_energy`:
+  the end at infinity of a finite-energy half-plane is removable, in the coordinate $`w = -z^{-1}`.
+* {forward (full := TauCeti.SymplecticForm.exists_contDiffOn_closedBall_update_of_finite_energy)}`exists_contDiffOn_closedBall_update_of_finite_energy`:
+  a finite-energy half-plane extends to a $`C^{\mathcal{l}}` map of the closed unit disc through the
+  Cayley transform.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5 (removal of singularities, including boundary punctures with totally real boundary
   conditions).
 -/
@@ -85,16 +95,18 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {u : ℂ → V} {J : V → V →L[ℝ] V} {R c : ℝ} {W K : Set V} {L : Submodule ℝ V}
 
 omit [FiniteDimensional ℝ V] in
-/-- **The inverted end of a half-plane is a finite-energy boundary puncture.** Let `u` be a `C³`
-solution of `∂ₜu = J(u) ∂ₛu` on `{0 ≤ im z} ∩ {‖z‖ > R}`, with derivatives within the closed
-upper half-plane, mapping the real axis into `L` and the whole set into a compact set `K` on which
-`J` is continuous and `J² = -1`, tamed by `ω` with constant `c`, and of finite energy. Then the
-map `w ↦ u (-w⁻¹)` satisfies the same hypotheses on the punctured half-disc
-`{0 ≤ im w} ∩ B(0, R⁻¹) \ {0}`: it is `C³`, solves the Cauchy–Riemann equation with derivatives
-within the closed upper half-plane, maps the real axis into `L` and the punctured half-disc into
-`K`, is tamed by `ω` with the same constant, and has finite energy on the half-disc. These are the
-hypotheses of `TauCeti.SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy` at the
-puncture `0`. -/
+/-- *The inverted end of a half-plane is a finite-energy boundary puncture.* Let {lean}`u` be a
+$`C^3` solution of $`\partial_t u = J(u)\, \partial_s u` on
+$`\{0 \le \operatorname{im} z\} \cap \{\|z\| > R\}`, with derivatives within the closed upper
+half-plane, mapping the real axis into {lean}`L` and the whole set into a compact set {lean}`K` on
+which {lean}`J` is continuous and $`J^2 = -1`, tamed by {lean}`ω` with constant {lean}`c`, and of
+finite energy. Then the map $`w \mapsto u (-w^{-1})` satisfies the same hypotheses on the punctured
+half-disc $`\{0 \le \operatorname{im} w\} \cap B(0, R^{-1}) \setminus \{0\}`: it is $`C^3`, solves
+the Cauchy–Riemann equation with derivatives within the closed upper half-plane, maps the real axis
+into {lean}`L` and the punctured half-disc into {lean}`K`, is tamed by {lean}`ω` with the same
+constant, and has finite energy on the half-disc. These are the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_contDiffOn_update_inter_of_finite_energy` at the puncture $`0`.
+-/
 theorem contDiffOn_comp_neg_inv_and_integrableOn_of_finite_energy
     (hJ : ContinuousOn J K) (hK : IsCompact K) (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v)
     (hu : ContDiffOn ℝ 3 u ({z | 0 ≤ z.im} ∩ (closedBall 0 R)ᶜ))
@@ -129,17 +141,20 @@ theorem contDiffOn_comp_neg_inv_and_integrableOn_of_finite_energy
   · exact huL _ (hDS ⟨(hw0.symm.le : 0 ≤ w.im), hw⟩).2 (by simp [Complex.inv_im, hw0])
 
 open Classical in
-/-- **Removal of the singularity at the end of a half-plane.** Let `J` be `C^ℓ`, `2 ≤ ℓ ≤ ∞`,
-near a compact set `K` on which `J² = -1`, and let `u` be a `C³` solution of `∂ₜu = J(u) ∂ₛu` on
-the part `{0 ≤ im z} ∩ {‖z‖ > R}` of the closed upper half-plane outside a disc, with derivatives
-within the closed upper half-plane, mapping the real axis into a subspace `L` and the whole set
-into `K`. Suppose that `ω` vanishes on `L` and uniformly tames `J` along `u`, that `J(p)` maps `L`
-into `Lᗮ` and `Lᗮ` into `L` for `p ∈ L` near `K`, and that `u` has finite energy. The fixed
-structure `J₀` identifies the given inner product with a symplectic metric. Then `u` has a limit
-`q ∈ K ∩ L` at infinity within the closed upper half-plane, and the map `w ↦ u (-w⁻¹)`, filled with
-`q` at `0`, is of class `C^ℓ` on the half-disc `{0 ≤ im w} ∩ B(0, R⁻¹)`, with image in `K`, and
-solves the Cauchy–Riemann equation at every point of it, `0` included. For `R ≤ 0` the half-disc
-is empty. -/
+/-- *Removal of the singularity at the end of a half-plane.* Let {lean}`J` be $`C^{\mathcal{l}}`,
+$`2 \le \mathcal{l} \le \infty`, near a compact set {lean}`K` on which $`J^2 = -1`, and let
+{lean}`u` be a $`C^3` solution of $`\partial_t u = J(u)\, \partial_s u` on the part
+$`\{0 \le \operatorname{im} z\} \cap \{\|z\| > R\}` of the closed upper half-plane outside a disc,
+with derivatives within the closed upper half-plane, mapping the real axis into a subspace {lean}`L`
+and the whole set into {lean}`K`. Suppose that {lean}`ω` vanishes on {lean}`L` and uniformly tames
+{lean}`J` along {lean}`u`, that $`J(p)` maps {lean}`L` into {lean}`Lᗮ` and {lean}`Lᗮ` into {lean}`L`
+for $`p \in L` near {lean}`K`, and that {lean}`u` has finite energy. The fixed structure {lean}`J₀`
+identifies the given inner product with a symplectic metric. Then {lean}`u` has a limit
+$`q \in K \cap L` at infinity within the closed upper half-plane, and the map
+$`w \mapsto u (-w^{-1})`, filled with $`q` at $`0`, is of class $`C^{\mathcal{l}}` on the half-disc
+$`\{0 \le \operatorname{im} w\} \cap B(0, R^{-1})`, with image in {lean}`K`, and solves the
+Cauchy–Riemann equation at every point of it, $`0` included. For $`R \le 0` the half-disc is empty.
+-/
 theorem exists_contDiffOn_update_comp_neg_inv_inter_of_finite_energy {ℓ : ℕ∞} (hℓ : 2 ≤ ℓ)
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -189,14 +204,16 @@ theorem exists_contDiffOn_update_comp_neg_inv_inter_of_finite_energy {ℓ : ℕ�
   simp
 
 open Classical in
-/-- **A finite-energy half-plane extends to a disc.** Let `J` be `C^ℓ`, `2 ≤ ℓ ≤ ∞`, near a
-compact set `K` on which `J² = -1`, and let `u` be a `C³` solution of `∂ₜu = J(u) ∂ₛu` on the
-whole closed upper half-plane, with derivatives within it, mapping the real axis into a subspace
-`L` and the half-plane into `K`, under the hypotheses of
-`TauCeti.SymplecticForm.exists_contDiffOn_update_comp_neg_inv_inter_of_finite_energy`. Read `u`
-on the closed unit disc through the Cayley transform `ζ ↦ I (1 + ζ) / (1 - ζ)`, which maps the
-closed disc with `1` removed onto the closed upper half-plane. Then there is `q ∈ K ∩ L` such that
-sending `1` to `q` gives a map of class `C^ℓ` on the closed unit disc, up to its boundary circle. -/
+/-- *A finite-energy half-plane extends to a disc.* Let {lean}`J` be $`C^{\mathcal{l}}`,
+$`2 \le \mathcal{l} \le \infty`, near a compact set {lean}`K` on which $`J^2 = -1`, and let
+{lean}`u` be a $`C^3` solution of $`\partial_t u = J(u)\, \partial_s u` on the whole closed upper
+half-plane, with derivatives within it, mapping the real axis into a subspace {lean}`L` and the
+half-plane into {lean}`K`, under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_contDiffOn_update_comp_neg_inv_inter_of_finite_energy`. Read
+{lean}`u` on the closed unit disc through the Cayley transform
+$`\zeta \mapsto I (1 + \zeta) / (1 - \zeta)`, which maps the closed disc with $`1` removed onto the
+closed upper half-plane. Then there is $`q \in K \cap L` such that sending $`1` to $`q` gives a map
+of class $`C^{\mathcal{l}}` on the closed unit disc, up to its boundary circle. -/
 theorem exists_contDiffOn_closedBall_update_of_finite_energy {ℓ : ℕ∞} (hℓ : 2 ≤ ℓ)
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hc : 0 < c)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ J W) (hK : IsCompact K) (hKW : K ⊆ W)

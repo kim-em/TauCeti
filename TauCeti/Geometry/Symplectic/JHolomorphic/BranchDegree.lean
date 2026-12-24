@@ -14,129 +14,148 @@ import TauCeti.Topology.Covering.Proper
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.Connected
 import TauCeti.Geometry.Manifold.MFDeriv.LocalInjectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coincident branches of a closed pseudoholomorphic curve
 
-Let `S` be a compact connected Hausdorff Riemann surface, `N` a Hausdorff manifold with a smooth
-almost complex structure `J`, and `u : S → N` a nonconstant pseudoholomorphic map of class `C²`.
-Its critical values have the finite preimage `B = u⁻¹(u(Crit u))`
-(`TauCeti.criticalValuePreimage`, `TauCeti.finite_criticalValuePreimage`). On `S \ B` the
-relation `Γ₀`, under which `z` and `ζ` are related when the branches of `u` at `z` and at `ζ` differ
-by a holomorphic change of source coordinate (`TauCeti.RiemannSurface.GermFactorsThrough u z u ζ`),
-is a closed equivalence relation (`TauCeti.equivalence_germFactorsThrough`,
-`TauCeti.isClosed_setOf_germFactorsThrough`). This file shows that its classes all have the same
-finite number `d ≥ 1` of elements (`TauCeti.exists_pos_forall_ncard_setOf_germFactorsThrough_eq`).
-This `d` is the degree of the branched cover `S → S/Γ` through which `u` factors in the
-construction of the simple curve underlying `u` (McDuff–Salamon, Proposition 2.5.1), and `u` is a
-multiple cover exactly when `d > 1`.
+Let $`S` be a compact connected Hausdorff Riemann surface, $`N` a Hausdorff manifold with a smooth
+almost complex structure $`J`, and $`u : S \to N` a nonconstant pseudoholomorphic map of class
+$`C^2`. Its critical values have the finite preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))`
+({name}`TauCeti.criticalValuePreimage`, {name}`TauCeti.finite_criticalValuePreimage`). On
+$`S \setminus B` the relation $`\Gamma_0`, under which $`z` and $`\zeta` are related when the
+branches of $`u` at $`z` and at $`\zeta` differ by a holomorphic change of source coordinate
+({name}`TauCeti.RiemannSurface.GermFactorsThrough` applied to u, z, u, ζ), is a closed equivalence
+relation ({name}`TauCeti.equivalence_germFactorsThrough`,
+{name}`TauCeti.isClosed_setOf_germFactorsThrough`). This file shows that its classes all have the
+same finite number $`d \ge 1` of elements
+({forward}`TauCeti.exists_pos_forall_ncard_setOf_germFactorsThrough_eq`). This $`d` is the degree of
+the branched cover $`S \to S/\Gamma` through which $`u` factors in the construction of the simple
+curve underlying $`u` (McDuff–Salamon, Proposition 2.5.1), and $`u` is a multiple cover exactly when
+$`d > 1`.
 
-The count is locally constant because `Γ₀` is locally trivial over every point `z₀` whose fibre
-`u⁻¹(u z₀)` consists of immersed points and whose class is finite
-(`TauCeti.exists_eventually_setOf_germFactorsThrough_eq_image`). Let `C` be the class of `z₀`. For
-each `ζ ∈ C` the branch of `u` at `z₀` factors as `u = u ∘ ψ_ζ` near `z₀`, with `ψ_ζ z₀ = ζ`. Then
-for `z` near `z₀` the class of `z` is exactly `{ψ_ζ z | ζ ∈ C}`, and these points are distinct:
+The count is locally constant because $`\Gamma_0` is locally trivial over every point $`z_0` whose
+fibre $`u^{-1}(u z_0)` consists of immersed points and whose class is finite
+({forward}`TauCeti.exists_eventually_setOf_germFactorsThrough_eq_image`). Let $`C` be the class of
+$`z_0`. For each $`\zeta \in C` the branch of $`u` at $`z_0` factors as $`u = u \circ \psi_{\zeta}`
+near $`z_0`, with $`\psi_{\zeta} z_0 = \zeta`. Then for $`z` near $`z_0` the class of $`z` is
+exactly $`\{\psi_{\zeta}(z) \mid \zeta \in C\}`, and these points are distinct:
 
-* **the points `ψ_ζ z` are related to `z`**, through the same factorization `u = u ∘ ψ_ζ`, and lie
-  in pairwise disjoint neighbourhoods `V_ζ` of the points `ζ`;
-* **no other point is related to `z`**. Near each `ζ ∈ C` the map `u` is immersed, hence injective
-  on `V_ζ` (`ContMDiffAt.exists_mem_nhds_injOn`,
-  `TauCeti.IsPseudoholomorphicAt.injective_mfderiv_iff_ne_zero`), so `ψ_ζ z` is the only point of
-  `V_ζ` with the value `u z`. Outside the `V_ζ` the compact set `K = S \ ⋃ V_ζ` contains no
-  point related to `z₀`: such a point would lie in `C`. Since the relation is closed at immersed
-  points (`TauCeti.germFactorsThrough_of_mem_closure`), and points with another value stay
-  unrelated, the tube lemma keeps `K` free of points related to `z` for all `z` near `z₀`
-  (`TauCeti.eventually_forall_not_germFactorsThrough_of_isCompact`).
+* *the points $`\psi_{\zeta} z` are related to $`z`*, through the same factorization
+  $`u = u \circ \psi_{\zeta}`, and lie in pairwise disjoint neighbourhoods $`V_{\zeta}` of the
+  points $`\zeta`;
+* *no other point is related to $`z`*. Near each $`\zeta \in C` the map $`u` is immersed, hence
+  injective on $`V_{\zeta}` ({name}`ContMDiffAt.exists_mem_nhds_injOn`,
+  {name}`TauCeti.IsPseudoholomorphicAt.injective_mfderiv_iff_ne_zero`), so $`\psi_{\zeta} z` is the
+  only point of $`V_{\zeta}` with the value $`u(z)`. Outside the $`V_{\zeta}` the compact set
+  $`K = S \setminus \bigcup V_{\zeta}` contains no point related to $`z_0`: such a point would lie
+  in $`C`. Since the relation is closed at immersed points
+  ({name}`TauCeti.germFactorsThrough_of_mem_closure`), and points with another value stay unrelated,
+  the tube lemma keeps $`K` free of points related to $`z` for all $`z` near $`z_0`
+  ({forward}`TauCeti.eventually_forall_not_germFactorsThrough_of_isCompact`).
 
-Since `S \ B` is connected (`TauCeti.isConnected_compl_of_finite_of_one_lt_rank`), the locally
-constant count is constant there.
+Since $`S \setminus B` is connected ({name}`TauCeti.isConnected_compl_of_finite_of_one_lt_rank`),
+the locally constant count is constant there.
 
-The relation is moreover a covering of `S \ B`. As a subset `Γ₀` of `(S \ B) × (S \ B)`
-(`TauCeti.coincidentBranches`), its first projection `(z, ζ) ↦ z` is a proper covering map with
-finite fibres (`TauCeti.isCoveringMap_fst_coincidentBranches`) for every `C²` pseudoholomorphic map
-from a compact Hausdorff Riemann surface, connected or not; when `S` is connected and `u`
-nonconstant, its fibres all have `d` points. This is the covering from which the quotient
-`S / Γ` of McDuff–Salamon's construction is built.
+The relation is moreover a covering of $`S \setminus B`. As a subset $`\Gamma_0` of
+$`(S \setminus B) \times (S \setminus B)` ({forward}`TauCeti.coincidentBranches`), its first
+projection $`(z, \zeta) \mapsto z` is a proper covering map with finite fibres
+({forward}`TauCeti.isCoveringMap_fst_coincidentBranches`) for every $`C^2` pseudoholomorphic map
+from a compact Hausdorff Riemann surface, connected or not; when $`S` is connected and $`u`
+nonconstant, its fibres all have $`d` points. This is the covering from which the quotient
+$`S / \Gamma` of McDuff–Salamon's construction is built.
 
-* **Properness.** `Γ₀` is closed in `(S \ B) × S`, by closedness of the relation at immersed points
-  (`TauCeti.germFactorsThrough_of_mem_closure`), and the projection `(S \ B) × S → S \ B` is
-  proper because `S` is compact.
-* **Local homeomorphism.** At a pair `(z₀, ζ₀)` of `Γ₀`, a holomorphic factorization `u = u ∘ φ`
-  near `z₀` with `φ z₀ = ζ₀` gives the local inverse `z ↦ (z, φ z)`, and `u` is injective near the
-  immersed point `ζ₀`, so `(z, φ z)` is the only pair over `z` near `(z₀, ζ₀)`.
+* *Properness.* $`\Gamma_0` is closed in $`(S \setminus B) \times S`, by closedness of the relation
+  at immersed points ({name}`TauCeti.germFactorsThrough_of_mem_closure`), and the projection
+  $`(S \setminus B) \times S \to S \setminus B` is proper because $`S` is compact.
+* *Local homeomorphism.* At a pair $`(z_0, \zeta_0)` of $`\Gamma_0`, a holomorphic factorization
+  $`u = u \circ \varphi` near $`z_0` with $`\varphi z_0 = \zeta_0` gives the local inverse
+  $`z \mapsto (z, \varphi z)`, and $`u` is injective near the immersed point $`\zeta_0`, so
+  $`(z, \varphi z)` is the only pair over $`z` near $`(z_0, \zeta_0)`.
 
 A proper local homeomorphism with Hausdorff domain is a covering map
-(`IsLocalHomeomorph.isCoveringMap_of_isProperMap`), and a proper covering map has finite fibres
-(`IsCoveringMap.isProperMap_iff_finite_fiber`).
+({name}`IsLocalHomeomorph.isCoveringMap_of_isProperMap`), and a proper covering map has finite
+fibres ({name}`IsCoveringMap.isProperMap_iff_finite_fiber`).
 
-The quotient `S / Γ` of McDuff–Salamon's construction is taken by the closure `Γ` of `Γ₀` in
-`S × S` (`TauCeti.coincidentBranchClosure`), which also relates the points of the finite set `B`.
-When `S` is compact, connected and Hausdorff and `u` is nonconstant, `Γ` is an equivalence relation
-on `S` (`TauCeti.equivalence_coincidentBranchClosure`) with finite classes, `B` is a union of
-classes, and off `B` the relation `Γ` is `Γ₀`. Reflexivity holds since `B` is finite, so every
-point is a limit of points of `S \ B`. Transitivity at a point `b ∈ B` rests on the fact that `Γ`
-propagates to nearby points: if `a` is related to `b`, then every point near `b` outside `B` has a
-coincident branch near `a`
-(`TauCeti.eventually_exists_germFactorsThrough_of_mem_coincidentBranchClosure`).
-Indeed, choose a closed neighbourhood `T` of `a` meeting the fibre `u⁻¹(u b)` only at `a`, and a
-connected punctured neighbourhood `P` of `b` avoiding `B` whose fibres stay in `interior T ∪ Tᶜ`.
-The points of `P` with a coincident branch in `interior T` form an open subset of `P`, by
-continuation of factorizations, and a closed one, since points unrelated to the compact set `T`
-stay unrelated to it. This subset is not empty, as `(a, b)` is a limit of pairs of `Γ₀`, so it is
-all of `P`.
+The quotient $`S / \Gamma` of McDuff–Salamon's construction is taken by the closure $`\Gamma` of
+$`\Gamma_0` in $`S \times S` ({forward}`TauCeti.coincidentBranchClosure`), which also relates the
+points of the finite set $`B`. When $`S` is compact, connected and Hausdorff and $`u` is
+nonconstant, $`\Gamma` is an equivalence relation on $`S`
+({forward}`TauCeti.equivalence_coincidentBranchClosure`) with finite classes, $`B` is a union of
+classes, and off $`B` the relation $`\Gamma` is $`\Gamma_0`. Reflexivity holds since $`B` is finite,
+so every point is a limit of points of $`S \setminus B`. Transitivity at a point $`b \in B` rests on
+the fact that $`\Gamma` propagates to nearby points: if $`a` is related to $`b`, then every point
+near $`b` outside $`B` has a coincident branch near $`a`
+({forward}`TauCeti.eventually_exists_germFactorsThrough_of_mem_coincidentBranchClosure`). Indeed,
+choose a closed neighbourhood $`T` of $`a` meeting the fibre $`u^{-1}(u b)` only at $`a`, and a
+connected punctured neighbourhood $`P` of $`b` avoiding $`B` whose fibres stay in
+$`\operatorname{interior}(T) \cup T^c`. The points of $`P` with a coincident branch in
+$`\operatorname{interior}(T)` form an open subset of $`P`, by continuation of factorizations, and a
+closed one, since points unrelated to the compact set $`T` stay unrelated to it. This subset is not
+empty, as $`(a, b)` is a limit of pairs of $`\Gamma_0`, so it is all of $`P`.
 
-A similar argument counts partners. The number of partners near `z` of a point `w ∉ B` near `z` is
-eventually a constant `e_z`, the local multiplicity (`TauCeti.coincidentBranchMultiplicity`). It is
-positive, and equal to `1` off `B`. Over each class of `Γ` the multiplicities add up to `d`
-(`TauCeti.finsum_mem_coincidentBranchMultiplicity_eq`): the partners of a point `w ∉ B` near `z` lie
-near the points of the class of `z`, and near each such point `ζ` they number `e_ζ`, since `w` has
-the partners of a point near `ζ`. In McDuff–Salamon's construction of the quotient `S / Γ`, these
-are the local degrees of the branched cover `S → S / Γ` of degree `d`, which this file does not
-construct.
+A similar argument counts partners. The number of partners near $`z` of a point $`w \notin B` near
+$`z` is eventually a constant $`e_z`, the local multiplicity
+({forward}`TauCeti.coincidentBranchMultiplicity`). It is positive, and equal to $`1` off $`B`. Over
+each class of $`\Gamma` the multiplicities add up to $`d`
+({forward}`TauCeti.finsum_mem_coincidentBranchMultiplicity_eq`): the partners of a point
+$`w \notin B` near $`z` lie near the points of the class of $`z`, and near each such point $`\zeta`
+they number $`e_{\zeta}`, since $`w` has the partners of a point near $`\zeta`. In McDuff–Salamon's
+construction of the quotient $`S / \Gamma`, these are the local degrees of the branched cover
+$`S \to S / \Gamma` of degree $`d`, which this file does not construct.
 
 ## Main definitions
 
-* `TauCeti.coincidentBranches`: the coincident-branch relation `Γ₀ ⊆ (S \ B) × (S \ B)`.
-* `TauCeti.coincidentBranchClosure`: its closure `Γ` in `S × S`.
-* `TauCeti.coincidentBranchMultiplicity`: the local multiplicities `e_z`.
+* {forward}`TauCeti.coincidentBranches`: the coincident-branch relation
+  $`\Gamma_0 \subseteq (S \setminus B) \times (S \setminus B)`.
+* {forward}`TauCeti.coincidentBranchClosure`: its closure $`\Gamma` in $`S \times S`.
+* {forward}`TauCeti.coincidentBranchMultiplicity`: the local multiplicities $`e_z`.
 
 ## Main results
 
-* `TauCeti.eventually_forall_not_germFactorsThrough_of_isCompact`: points of a compact set that
-  are not related to `z₀` are not related to any point near `z₀`.
-* `TauCeti.exists_eventually_setOf_germFactorsThrough_eq_image`: the coincident-branch relation is
-  locally trivial over a point whose fibre is immersed and whose class is finite.
-* `TauCeti.eventually_ncard_setOf_germFactorsThrough_eq`: the number of coincident branches is
-  locally constant there.
-* `TauCeti.exists_pos_forall_ncard_setOf_germFactorsThrough_eq`: off the preimage of the critical
-  values, every class of the coincident-branch relation has the same number `d ≥ 1` of elements.
-* `TauCeti.equivalence_coincidentBranches`, `TauCeti.isClosed_coincidentBranches`: `Γ₀` is a
-  closed equivalence relation on `S \ B`.
-* `TauCeti.isProperMap_fst_coincidentBranches`, `TauCeti.isLocalHomeomorph_fst_coincidentBranches`:
-  the first projection of `Γ₀` is proper and a local homeomorphism.
-* `TauCeti.isCoveringMap_fst_coincidentBranches`, `TauCeti.finite_preimage_fst_coincidentBranches`:
-  the first projection of `Γ₀` is a covering map with finite fibres.
-* `TauCeti.exists_pos_forall_ncard_preimage_fst_coincidentBranches`: when `S` is connected and `u`
-  nonconstant, all its fibres have the same number `d ≥ 1` of points.
-* `TauCeti.mem_coincidentBranchClosure_iff_of_notMem`: off `B` the closure `Γ` is `Γ₀`.
-* `TauCeti.mem_criticalValuePreimage_iff_of_mem_coincidentBranchClosure`: `B` is invariant under
-  `Γ`.
-* `TauCeti.eventually_exists_germFactorsThrough_of_mem_coincidentBranchClosure`: `Γ` propagates to
-  the points near `b` outside `B`.
-* `TauCeti.equivalence_coincidentBranchClosure`: `Γ` is an equivalence relation on `S`.
-* `TauCeti.finite_setOf_mem_coincidentBranchClosure`: the classes of `Γ` are finite.
-* `TauCeti.exists_mem_nhds_forall_eventually_ncard_eq_coincidentBranchMultiplicity`: `e_z` is the
-  number of partners near `z` of the points off `B` near `z`.
-* `TauCeti.coincidentBranchMultiplicity_pos`,
-  `TauCeti.coincidentBranchMultiplicity_eq_one_of_notMem`: the local multiplicities are positive,
-  and equal to `1` off `B`.
-* `TauCeti.finsum_mem_coincidentBranchMultiplicity_eq`: over each class of `Γ` they add up to `d`.
+* {forward}`TauCeti.eventually_forall_not_germFactorsThrough_of_isCompact`: points of a compact set
+  that are not related to $`z_0` are not related to any point near $`z_0`.
+* {forward}`TauCeti.exists_eventually_setOf_germFactorsThrough_eq_image`: the coincident-branch
+  relation is locally trivial over a point whose fibre is immersed and whose class is finite.
+* {forward}`TauCeti.eventually_ncard_setOf_germFactorsThrough_eq`: the number of coincident branches
+  is locally constant there.
+* {forward}`TauCeti.exists_pos_forall_ncard_setOf_germFactorsThrough_eq`: off the preimage of the
+  critical values, every class of the coincident-branch relation has the same number $`d \ge 1` of
+  elements.
+* {forward}`TauCeti.equivalence_coincidentBranches`, {forward}`TauCeti.isClosed_coincidentBranches`:
+  $`\Gamma_0` is a closed equivalence relation on $`S \setminus B`.
+* {forward}`TauCeti.isProperMap_fst_coincidentBranches`,
+  {forward}`TauCeti.isLocalHomeomorph_fst_coincidentBranches`: the first projection of $`\Gamma_0`
+  is proper and a local homeomorphism.
+* {forward}`TauCeti.isCoveringMap_fst_coincidentBranches`,
+  {forward}`TauCeti.finite_preimage_fst_coincidentBranches`: the first projection of $`\Gamma_0` is
+  a covering map with finite fibres.
+* {forward}`TauCeti.exists_pos_forall_ncard_preimage_fst_coincidentBranches`: when $`S` is connected
+  and $`u` nonconstant, all its fibres have the same number $`d \ge 1` of points.
+* {forward}`TauCeti.mem_coincidentBranchClosure_iff_of_notMem`: off $`B` the closure $`\Gamma` is
+  $`\Gamma_0`.
+* {forward}`TauCeti.mem_criticalValuePreimage_iff_of_mem_coincidentBranchClosure`: $`B` is invariant
+  under $`\Gamma`.
+* {forward}`TauCeti.eventually_exists_germFactorsThrough_of_mem_coincidentBranchClosure`: $`\Gamma`
+  propagates to the points near $`b` outside $`B`.
+* {forward}`TauCeti.equivalence_coincidentBranchClosure`: $`\Gamma` is an equivalence relation on
+  $`S`.
+* {forward}`TauCeti.finite_setOf_mem_coincidentBranchClosure`: the classes of $`\Gamma` are finite.
+* {forward}`TauCeti.exists_mem_nhds_forall_eventually_ncard_eq_coincidentBranchMultiplicity`: $`e_z`
+  is the number of partners near $`z` of the points off $`B` near $`z`.
+* {forward}`TauCeti.coincidentBranchMultiplicity_pos`,
+  {forward}`TauCeti.coincidentBranchMultiplicity_eq_one_of_notMem`: the local multiplicities are
+  positive, and equal to $`1` off $`B`.
+* {forward}`TauCeti.finsum_mem_coincidentBranchMultiplicity_eq`: over each class of $`\Gamma` they
+  add up to $`d`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Proposition 2.5.1 and its proof.
-* C. Wendl, *Lectures on holomorphic curves in symplectic and contact geometry*, arXiv:1011.1690,
+* C. Wendl, _Lectures on holomorphic curves in symplectic and contact geometry_, arXiv:1011.1690,
   Proposition 4.3.
 -/
 
@@ -157,12 +176,13 @@ variable {S : Type*} [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(
 
 /-! ### The number of coincident branches -/
 
-/-- **Unrelated points stay unrelated, uniformly on compact sets.** Let `u₀ : S → N` of class `C²`
-and `u₁ : S' → N` of class `C¹` be pseudoholomorphic maps from Riemann surfaces into a Hausdorff
-almost complex manifold, `z₀` a point of `S'` and `K ⊆ S` a compact set such that the branch of
-`u₁` at `z₀` factors holomorphically through the branch of `u₀` at no point of `K`. If `u₀` is
-immersed at the points of `K` where it takes the value `u₁ z₀`, then for every `z` near `z₀` the
-branch of `u₁` at `z` factors through the branch of `u₀` at no point of `K`. -/
+/-- *Unrelated points stay unrelated, uniformly on compact sets.* Let $`u_0 : S \to N` of class
+$`C^2` and $`u_1 : S' \to N` of class $`C^1` be pseudoholomorphic maps from Riemann surfaces into a
+Hausdorff almost complex manifold, {lean}`z₀` a point of {lean}`S'` and $`K \subseteq S` a compact
+set such that the branch of {lean}`u₁` at {lean}`z₀` factors holomorphically through the branch of
+{lean}`u₀` at no point of {lean}`K`. If {lean}`u₀` is immersed at the points of {lean}`K` where it
+takes the value {lean}`u₁ z₀`, then for every $`z` near {lean}`z₀` the branch of {lean}`u₁` at $`z`
+factors through the branch of {lean}`u₀` at no point of {lean}`K`. -/
 theorem eventually_forall_not_germFactorsThrough_of_isCompact [T2Space N]
     {S' : Type*} [TopologicalSpace S'] [ChartedSpace ℂ S'] [IsManifold 𝓘(ℂ) ∞ S']
     {u₀ : S → N} {u₁ : S' → N} (hu₀ : ContMDiff 𝓘(ℝ, ℂ) I 2 u₀)
@@ -184,13 +204,14 @@ theorem eventually_forall_not_germFactorsThrough_of_isCompact [T2Space N]
       (hu₀.continuous.comp continuous_snd)).mem_nhds (Ne.symm hyu)] with p hp hrel
     exact hp hrel.apply_eq
 
-/-- **The coincident-branch relation is locally trivial.** Let `u : S → N` be a `C²`
+/-- *The coincident-branch relation is locally trivial.* Let $`u : S \to N` be a $`C^2`
 pseudoholomorphic map from a compact Hausdorff Riemann surface into a Hausdorff almost complex
-manifold, and let `z₀` be a point whose fibre `u⁻¹(u z₀)` consists of immersed points. Let `C` be
-the set of points `ζ` such that the branch of `u` at `z₀` factors holomorphically through the
-branch of `u` at `ζ`, and suppose that `C` is finite. Then there are maps `ψ ζ`, holomorphic at
-`z₀` with `ψ ζ z₀ = ζ` for `ζ ∈ C`, such that for every `z` near `z₀` the points through whose
-branch the branch of `u` at `z` factors are exactly the points `ψ ζ z`, `ζ ∈ C`, and these are
+manifold, and let {lean}`z₀` be a point whose fibre $`u^{-1}(u z_0)` consists of immersed points.
+Let $`C` be the set of points $`\zeta` such that the branch of {lean}`u` at {lean}`z₀` factors
+holomorphically through the branch of {lean}`u` at $`\zeta`, and suppose that $`C` is finite. Then
+there are maps $`\psi \zeta`, holomorphic at {lean}`z₀` with $`\psi \zeta z_0 = \zeta` for
+$`\zeta \in C`, such that for every $`z` near {lean}`z₀` the points through whose branch the branch
+of {lean}`u` at $`z` factors are exactly the points $`\psi \zeta z`, $`\zeta \in C`, and these are
 distinct. -/
 theorem exists_eventually_setOf_germFactorsThrough_eq_image [CompactSpace S] [T2Space S]
     [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
@@ -245,11 +266,12 @@ theorem exists_eventually_setOf_germFactorsThrough_eq_image [CompactSpace S] [T2
     have h' : ψ ζ₁ z = ψ ζ₂ z := h
     exact Set.disjoint_left.1 (hVd h₁ h₂ hne) (hlowz ζ₁ h₁).1 (h' ▸ (hlowz ζ₂ h₂).1)
 
-/-- **The number of coincident branches is locally constant.** Let `u : S → N` be a `C²`
+/-- *The number of coincident branches is locally constant.* Let $`u : S \to N` be a $`C^2`
 pseudoholomorphic map from a compact Hausdorff Riemann surface into a Hausdorff almost complex
-manifold, and let `z₀` be a point whose fibre `u⁻¹(u z₀)` consists of immersed points and which
-is related to finitely many points. Then for `z` near `z₀` there are as many points through whose
-branch the branch of `u` at `z` factors holomorphically as there are for `z₀`. -/
+manifold, and let {lean}`z₀` be a point whose fibre $`u^{-1}(u z_0)` consists of immersed points and
+which is related to finitely many points. Then for $`z` near {lean}`z₀` there are as many points
+through whose branch the branch of {lean}`u` at $`z` factors holomorphically as there are for
+{lean}`z₀`. -/
 theorem eventually_ncard_setOf_germFactorsThrough_eq [CompactSpace S] [T2Space S] [T2Space N]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     {z₀ : S} (hfin : {ζ | GermFactorsThrough u z₀ u ζ}.Finite)
@@ -260,20 +282,21 @@ theorem eventually_ncard_setOf_germFactorsThrough_eq [CompactSpace S] [T2Space S
   filter_upwards [h] with z ⟨hz, hinj⟩
   rw [hz, hinj.ncard_image]
 
-/-- For a nonconstant `C¹` pseudoholomorphic map from a compact connected Riemann surface, the
-branch of `u` at `w` factors holomorphically through the branches of `u` at finitely many points:
-they lie in the fibre of `u w`. -/
+/-- For a nonconstant $`C^1` pseudoholomorphic map from a compact connected Riemann surface, the
+branch of {lean}`u` at {lean}`w` factors holomorphically through the branches of {lean}`u` at
+finitely many points: they lie in the fibre of {lean}`u w`. -/
 private theorem finite_setOf_germFactorsThrough [CompactSpace S] [PreconnectedSpace S]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) (w : S) : {y | GermFactorsThrough u w u y}.Finite :=
   (finite_preimage_singleton_of_isPseudoholomorphic hu hJu hne (u w)).subset fun _ hy ↦
     (GermFactorsThrough.apply_eq hy).symm
 
-/-- **Coincident branches have constant multiplicity off the critical values.** Let `u : S → N` be
-a nonconstant `C²` pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a
-Hausdorff almost complex manifold, and `B = u⁻¹(u(Crit u))` the preimage of its critical values.
-There is a `d ≥ 1` such that for every `z ∉ B` there are exactly `d` points `ζ` such that the
-branch of `u` at `z` factors holomorphically through the branch of `u` at `ζ`. -/
+/-- *Coincident branches have constant multiplicity off the critical values.* Let $`u : S \to N` be
+a nonconstant $`C^2` pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a
+Hausdorff almost complex manifold, and $`B = u^{-1}(u(\operatorname{Crit}(u)))` the preimage of its
+critical values. There is a $`d \ge 1` such that for every $`z \notin B` there are exactly $`d`
+points $`\zeta` such that the branch of {lean}`u` at $`z` factors holomorphically through the branch
+of {lean}`u` at $`\zeta`. -/
 theorem exists_pos_forall_ncard_setOf_germFactorsThrough_eq [CompactSpace S] [ConnectedSpace S]
     [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
@@ -304,11 +327,12 @@ theorem exists_pos_forall_ncard_setOf_germFactorsThrough_eq [CompactSpace S] [Co
 /-! ### The coincident-branch relation as a covering -/
 
 variable (I) in
-/-- **The coincident-branch relation** `Γ₀` of a map `u : S → N` from a Riemann surface, on the
-complement `S \ B` of the preimage `B = u⁻¹(u(Crit u))` of its critical values: the pairs
-`(z, ζ)` such that the branch of `u` at `z` factors holomorphically through the branch of `u` at
-`ζ`. For a pseudoholomorphic `u` of class `C²` it is a closed equivalence relation
-(`TauCeti.equivalence_coincidentBranches`, `TauCeti.isClosed_coincidentBranches`). -/
+/-- *The coincident-branch relation* $`\Gamma_0` of a map $`u : S \to N` from a Riemann surface, on
+the complement $`S \setminus B` of the preimage $`B = u^{-1}(u(\operatorname{Crit}(u)))` of its
+critical values: the pairs $`(z, \zeta)` such that the branch of {lean}`u` at $`z` factors
+holomorphically through the branch of {lean}`u` at $`\zeta`. For a pseudoholomorphic {lean}`u` of
+class $`C^2` it is a closed equivalence relation ({forward}`TauCeti.equivalence_coincidentBranches`,
+{forward}`TauCeti.isClosed_coincidentBranches`). -/
 def coincidentBranches (u : S → N) :
     Set (↥(criticalValuePreimage I u)ᶜ × ↥(criticalValuePreimage I u)ᶜ) :=
   {p | GermFactorsThrough u (p.1 : S) u (p.2 : S)}
@@ -320,8 +344,8 @@ theorem mem_coincidentBranches
     p ∈ coincidentBranches I u ↔ GermFactorsThrough u (p.1 : S) u (p.2 : S) :=
   Iff.rfl
 
-/-- **The coincident-branch relation is an equivalence relation** on the complement of the
-preimage of the critical values of a `C²` pseudoholomorphic map from a Riemann surface. -/
+/-- *The coincident-branch relation is an equivalence relation* on the complement of the
+preimage of the critical values of a $`C^2` pseudoholomorphic map from a Riemann surface. -/
 theorem equivalence_coincidentBranches (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) :
     Equivalence fun z ζ : ↥(criticalValuePreimage I u)ᶜ ↦ (z, ζ) ∈ coincidentBranches I u :=
@@ -329,8 +353,9 @@ theorem equivalence_coincidentBranches (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     fun {z _} h ↦ h.symm_of_notMem_criticalValuePreimage hu hJu z.prop,
     fun h₁ h₂ ↦ h₁.trans h₂⟩
 
-/-- The pairs `(z, ζ)` with `z ∉ u⁻¹(u(Crit u))` such that the branch of `u` at `z` factors
-holomorphically through the branch of `u` at `ζ` form a closed subset of `(S \ B) × S`. -/
+/-- The pairs $`(z, \zeta)` with $`z \notin u^{-1}(u(\operatorname{Crit}(u)))` such that the branch
+of {lean}`u` at $`z` factors holomorphically through the branch of {lean}`u` at $`\zeta` form a
+closed subset of $`(S \setminus B) \times S`. -/
 private theorem isClosed_setOf_germFactorsThrough_compl_criticalValuePreimage [T2Space N]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) :
     IsClosed {p : ↥(criticalValuePreimage I u)ᶜ × S | GermFactorsThrough u (p.1 : S) u p.2} := by
@@ -348,17 +373,18 @@ private theorem isClosed_setOf_germFactorsThrough_compl_criticalValuePreimage [T
   exact map_mem_closure (f := fun q : ↥(criticalValuePreimage I u)ᶜ × S ↦ (q.2, (q.1 : S)))
     (continuous_snd.prodMk (continuous_subtypeVal.comp continuous_fst)) hp fun _ hq ↦ hq
 
-/-- **The coincident-branch relation is closed** in `(S \ B) × (S \ B)`, for a `C²`
-pseudoholomorphic map into a Hausdorff almost complex manifold. -/
+/-- *The coincident-branch relation is closed* in $`(S \setminus B) \times (S \setminus B)`, for a
+$`C^2` pseudoholomorphic map into a Hausdorff almost complex manifold. -/
 theorem isClosed_coincidentBranches [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) :
     IsClosed (coincidentBranches I u) :=
   (isClosed_setOf_germFactorsThrough_compl_criticalValuePreimage hu hJu).preimage
     (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
 
-/-- **The first projection of the coincident-branch relation is proper.** For a `C²`
-pseudoholomorphic map `u` from a compact Riemann surface into a Hausdorff almost complex manifold,
-the projection `(z, ζ) ↦ z` from the coincident-branch relation `Γ₀` onto `S \ B` is a proper map.
+/-- *The first projection of the coincident-branch relation is proper.* For a $`C^2`
+pseudoholomorphic map {lean}`u` from a compact Riemann surface into a Hausdorff almost complex
+manifold, the projection $`(z, \zeta) \mapsto z` from the coincident-branch relation $`\Gamma_0`
+onto $`S \setminus B` is a proper map.
 -/
 theorem isProperMap_fst_coincidentBranches [CompactSpace S] [T2Space N]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) :
@@ -375,10 +401,10 @@ theorem isProperMap_fst_coincidentBranches [CompactSpace S] [T2Space N]
     hι.isProperMap
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- A coincidence `(z₀, ζ₀)` of branches of a `C¹` pseudoholomorphic map, immersed at `ζ₀`, has a
-local section: a map `φ` and open neighbourhoods `W` of `z₀` and `V` of `ζ₀` such that `u` is
-injective on `V`, and on `W` the map `φ` is continuous, takes values in `V` and relates each point
-`y` to `φ y`. -/
+/-- A coincidence $`(z_0, \zeta_0)` of branches of a $`C^1` pseudoholomorphic map, immersed at
+{lean}`ζ₀`, has a local section: a map $`\varphi` and open neighbourhoods $`W` of {lean}`z₀` and
+$`V` of {lean}`ζ₀` such that {lean}`u` is injective on $`V`, and on $`W` the map $`\varphi` is
+continuous, takes values in $`V` and relates each point $`y` to $`\varphi y`. -/
 private theorem exists_isOpen_forall_germFactorsThrough (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) {z₀ ζ₀ : S}
     (hp : GermFactorsThrough u z₀ u ζ₀) (hζ₀ : mfderiv 𝓘(ℝ, ℂ) I u ζ₀ ≠ 0) :
@@ -400,10 +426,10 @@ private theorem exists_isOpen_forall_germFactorsThrough (hu : ContMDiff 𝓘(ℝ
     htinj.mono interior_subset, hWsub⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **The first projection of the coincident-branch relation is a local homeomorphism.** For a
-`C¹` pseudoholomorphic map `u` from a Riemann surface into an almost complex manifold, the
-projection `(z, ζ) ↦ z` from the coincident-branch relation `Γ₀` onto `S \ B` is a local
-homeomorphism. -/
+/-- *The first projection of the coincident-branch relation is a local homeomorphism.* For a $`C^1`
+pseudoholomorphic map {lean}`u` from a Riemann surface into an almost complex manifold, the
+projection $`(z, \zeta) \mapsto z` from the coincident-branch relation $`\Gamma_0` onto
+$`S \setminus B` is a local homeomorphism. -/
 theorem isLocalHomeomorph_fst_coincidentBranches (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) :
     IsLocalHomeomorph fun p : coincidentBranches I u ↦ p.val.1 := by
@@ -454,23 +480,23 @@ theorem isLocalHomeomorph_fst_coincidentBranches (hu : ContMDiff 𝓘(ℝ, ℂ) 
     continuousOn_invFun := fun z hz ↦ (hsecc hz).continuousWithinAt }, ?_, rfl⟩
   exact ⟨hz₀W, hζ₀V⟩
 
-/-- **The coincident-branch relation is a finite covering.** For a `C²` pseudoholomorphic map `u`
-from a compact Hausdorff Riemann surface into a Hausdorff almost complex manifold, the projection
-`(z, ζ) ↦ z` from the coincident-branch relation `Γ₀` onto the complement `S \ B` of the preimage
-of the critical values is a covering map. It is proper
-(`TauCeti.isProperMap_fst_coincidentBranches`) with finite fibres
-(`TauCeti.finite_preimage_fst_coincidentBranches`), and when `S` is connected and `u` nonconstant
-all its fibres have the same number `d ≥ 1` of points
-(`TauCeti.exists_pos_forall_ncard_preimage_fst_coincidentBranches`). -/
+/-- *The coincident-branch relation is a finite covering.* For a $`C^2` pseudoholomorphic map
+{lean}`u` from a compact Hausdorff Riemann surface into a Hausdorff almost complex manifold, the
+projection $`(z, \zeta) \mapsto z` from the coincident-branch relation $`\Gamma_0` onto the
+complement $`S \setminus B` of the preimage of the critical values is a covering map. It is proper
+({name}`TauCeti.isProperMap_fst_coincidentBranches`) with finite fibres
+({forward}`TauCeti.finite_preimage_fst_coincidentBranches`), and when {lean}`S` is connected and
+{lean}`u` nonconstant all its fibres have the same number $`d \ge 1` of points
+({forward}`TauCeti.exists_pos_forall_ncard_preimage_fst_coincidentBranches`). -/
 theorem isCoveringMap_fst_coincidentBranches [CompactSpace S] [T2Space S] [T2Space N]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) :
     IsCoveringMap fun p : coincidentBranches I u ↦ p.val.1 :=
   (isLocalHomeomorph_fst_coincidentBranches (hu.of_le one_le_two) hJu).isCoveringMap_of_isProperMap
     (isProperMap_fst_coincidentBranches hu hJu)
 
-/-- **The coincident-branch relation has finite fibres.** For a `C²` pseudoholomorphic map from a
+/-- *The coincident-branch relation has finite fibres.* For a $`C^2` pseudoholomorphic map from a
 compact Hausdorff Riemann surface into a Hausdorff almost complex manifold, every fibre of the
-first projection of the coincident-branch relation `Γ₀` onto `S \ B` is finite. -/
+first projection of the coincident-branch relation $`\Gamma_0` onto $`S \setminus B` is finite. -/
 theorem finite_preimage_fst_coincidentBranches [CompactSpace S] [T2Space S] [T2Space N]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (z : ↥(criticalValuePreimage I u)ᶜ) :
@@ -479,9 +505,9 @@ theorem finite_preimage_fst_coincidentBranches [CompactSpace S] [T2Space S] [T2S
     (isProperMap_fst_coincidentBranches hu hJu) z
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- The fibre over `z` of the first projection of the coincident-branch relation has as many
-points as there are points `ζ` such that the branch of `u` at `z` factors holomorphically through
-the branch of `u` at `ζ`. -/
+/-- The fibre over {lean}`z` of the first projection of the coincident-branch relation has as many
+points as there are points $`\zeta` such that the branch of {lean}`u` at {lean}`z` factors
+holomorphically through the branch of {lean}`u` at $`\zeta`. -/
 theorem ncard_preimage_fst_coincidentBranches (z : ↥(criticalValuePreimage I u)ᶜ) :
     ((fun p : coincidentBranches I u ↦ p.val.1) ⁻¹' {z}).ncard =
       {ζ | GermFactorsThrough u z u ζ}.ncard := by
@@ -498,10 +524,10 @@ theorem ncard_preimage_fst_coincidentBranches (z : ↥(criticalValuePreimage I u
   rw [mem_preimage, mem_singleton_iff] at hp hq
   exact Subtype.ext (Prod.ext (hp.trans hq.symm) (Subtype.ext h))
 
-/-- **The coincident-branch covering has constant degree.** For a nonconstant `C²`
-pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a Hausdorff almost
-complex manifold, all the fibres of the first projection of the coincident-branch relation `Γ₀`
-onto `S \ B` have the same number `d ≥ 1` of points. -/
+/-- *The coincident-branch covering has constant degree.* For a nonconstant $`C^2` pseudoholomorphic
+map from a compact connected Hausdorff Riemann surface into a Hausdorff almost complex manifold, all
+the fibres of the first projection of the coincident-branch relation $`\Gamma_0` onto
+$`S \setminus B` have the same number $`d \ge 1` of points. -/
 theorem exists_pos_forall_ncard_preimage_fst_coincidentBranches [CompactSpace S]
     [ConnectedSpace S] [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
@@ -513,28 +539,29 @@ theorem exists_pos_forall_ncard_preimage_fst_coincidentBranches [CompactSpace S]
 /-! ### The closure of the coincident-branch relation -/
 
 variable (I) in
-/-- **The closure `Γ` of the coincident-branch relation** of a map `u : S → N` from a Riemann
-surface: the closure in `S × S` of the pairs `(z, ζ)` with `z` outside the preimage
-`B = u⁻¹(u(Crit u))` of the critical values such that the branch of `u` at `z` factors
-holomorphically through the branch of `u` at `ζ`. These pairs are the coincident-branch relation
-`Γ₀` (`TauCeti.coincidentBranches`) seen in `S × S`
-(`TauCeti.coincidentBranchClosure_eq_closure_image`). For a nonconstant `C²` pseudoholomorphic
-map from a compact connected Hausdorff Riemann surface into a Hausdorff almost complex manifold,
-`Γ` is an equivalence relation on `S` (`TauCeti.equivalence_coincidentBranchClosure`) with finite
-classes, which agrees with `Γ₀` off `B`. -/
+/-- *The closure $`\Gamma` of the coincident-branch relation* of a map $`u : S \to N` from a Riemann
+surface: the closure in $`S \times S` of the pairs $`(z, \zeta)` with $`z` outside the preimage
+$`B = u^{-1}(u(\operatorname{Crit}(u)))` of the critical values such that the branch of {lean}`u` at
+$`z` factors holomorphically through the branch of {lean}`u` at $`\zeta`. These pairs are the
+coincident-branch relation $`\Gamma_0` ({name}`TauCeti.coincidentBranches`) seen in $`S \times S`
+({forward}`TauCeti.coincidentBranchClosure_eq_closure_image`). For a nonconstant $`C^2`
+pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a Hausdorff almost
+complex manifold, $`\Gamma` is an equivalence relation on {lean}`S`
+({forward}`TauCeti.equivalence_coincidentBranchClosure`) with finite classes, which agrees with
+$`\Gamma_0` off $`B`. -/
 def coincidentBranchClosure (u : S → N) : Set (S × S) :=
   closure {p | p.1 ∉ criticalValuePreimage I u ∧ GermFactorsThrough u p.1 u p.2}
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- Unfold `TauCeti.coincidentBranchClosure`. -/
+/-- Unfold {name}`TauCeti.coincidentBranchClosure`. -/
 theorem coincidentBranchClosure_def :
     coincidentBranchClosure I u =
       closure {p | p.1 ∉ criticalValuePreimage I u ∧ GermFactorsThrough u p.1 u p.2} :=
   (rfl)
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- The closure `Γ` of the coincident-branch relation is the closure in `S × S` of the
-coincident-branch relation `Γ₀ ⊆ (S \ B) × (S \ B)`. -/
+/-- The closure $`\Gamma` of the coincident-branch relation is the closure in $`S \times S` of the
+coincident-branch relation $`\Gamma_0 \subseteq (S \setminus B) \times (S \setminus B)`. -/
 theorem coincidentBranchClosure_eq_closure_image :
     coincidentBranchClosure I u = closure ((fun p : ↥(criticalValuePreimage I u)ᶜ ×
       ↥(criticalValuePreimage I u)ᶜ ↦ ((p.1 : S), (p.2 : S))) '' coincidentBranches I u) := by
@@ -544,21 +571,21 @@ theorem coincidentBranchClosure_eq_closure_image :
     exact ⟨q.1.prop, hq⟩
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- The closure `Γ` of the coincident-branch relation is closed. -/
+/-- The closure $`\Gamma` of the coincident-branch relation is closed. -/
 theorem isClosed_coincidentBranchClosure : IsClosed (coincidentBranchClosure I u) :=
   isClosed_closure
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- Coincident branches at a point outside `B = u⁻¹(u(Crit u))` are related by the closure `Γ`
-of the coincident-branch relation. -/
+/-- Coincident branches at a point outside $`B = u^{-1}(u(\operatorname{Crit}(u)))` are related by
+the closure $`\Gamma` of the coincident-branch relation. -/
 theorem mem_coincidentBranchClosure_of_germFactorsThrough {z ζ : S}
     (hz : z ∉ criticalValuePreimage I u) (h : GermFactorsThrough u z u ζ) :
     (z, ζ) ∈ coincidentBranchClosure I u :=
   subset_closure ⟨hz, h⟩
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- Points related by the closure `Γ` of the coincident-branch relation of a continuous map into a
-Hausdorff space have the same image. -/
+/-- Points related by the closure $`\Gamma` of the coincident-branch relation of a continuous map
+into a Hausdorff space have the same image. -/
 theorem apply_eq_of_mem_coincidentBranchClosure [T2Space N] (hu : Continuous u) {p : S × S}
     (hp : p ∈ coincidentBranchClosure I u) : u p.1 = u p.2 :=
   closure_minimal (s := {q : S × S | q.1 ∉ criticalValuePreimage I u ∧
@@ -567,17 +594,20 @@ theorem apply_eq_of_mem_coincidentBranchClosure [T2Space N] (hu : Continuous u) 
     (isClosed_eq (hu.comp continuous_fst) (hu.comp continuous_snd)) hp
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] in
-/-- **The preimage of the critical values is invariant under `Γ`.** A point related by the
-closure `Γ` of the coincident-branch relation to a point of `B = u⁻¹(u(Crit u))` lies in `B`. -/
+/-- *The preimage of the critical values is invariant under $`\Gamma`.* A point related by the
+closure $`\Gamma` of the coincident-branch relation to a point of
+$`B = u^{-1}(u(\operatorname{Crit}(u)))` lies in $`B`.
+-/
 theorem mem_criticalValuePreimage_iff_of_mem_coincidentBranchClosure [T2Space N]
     (hu : Continuous u) {p : S × S} (hp : p ∈ coincidentBranchClosure I u) :
     p.1 ∈ criticalValuePreimage I u ↔ p.2 ∈ criticalValuePreimage I u :=
   mem_criticalValuePreimage_iff_of_apply_eq (apply_eq_of_mem_coincidentBranchClosure hu hp)
 
-/-- **Off the critical values, `Γ` is the coincident-branch relation.** For a `C²`
-pseudoholomorphic map into a Hausdorff almost complex manifold and a point `z` outside
-`B = u⁻¹(u(Crit u))`, the pair `(z, ζ)` lies in the closure `Γ` of the coincident-branch relation
-exactly when the branch of `u` at `z` factors holomorphically through the branch of `u` at `ζ`. -/
+/-- *Off the critical values, $`\Gamma` is the coincident-branch relation.* For a $`C^2`
+pseudoholomorphic map into a Hausdorff almost complex manifold and a point {lean}`z` outside
+$`B = u^{-1}(u(\operatorname{Crit}(u)))`, the pair $`(z, \zeta)` lies in the closure $`\Gamma` of
+the coincident-branch relation exactly when the branch of {lean}`u` at {lean}`z` factors
+holomorphically through the branch of {lean}`u` at {lean}`ζ`. -/
 theorem mem_coincidentBranchClosure_iff_of_notMem [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) {z ζ : S}
     (hz : z ∉ criticalValuePreimage I u) :
@@ -590,9 +620,11 @@ theorem mem_coincidentBranchClosure_iff_of_notMem [T2Space N] (hu : ContMDiff �
     (map_mem_closure (f := Prod.swap) continuous_swap h fun _ hq ↦ hq.2)
     (mfderiv_ne_zero_of_notMem_criticalValuePreimage hζ)
 
-/-- **`Γ` is reflexive.** For a nonconstant `C¹` pseudoholomorphic map from a compact connected
-Riemann surface, every point `z` is related to itself by the closure `Γ` of the coincident-branch
-relation, being a limit of points outside the finite set `B = u⁻¹(u(Crit u))`. -/
+/-- *$`\Gamma` is reflexive.* For a nonconstant $`C^1` pseudoholomorphic map from a compact
+connected Riemann surface, every point {lean}`z` is related to itself by the closure $`\Gamma` of
+the coincident-branch relation, being a limit of points outside the finite set
+$`B = u^{-1}(u(\operatorname{Crit}(u)))`.
+-/
 theorem mem_coincidentBranchClosure_self [CompactSpace S] [PreconnectedSpace S]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) (z : S) : (z, z) ∈ coincidentBranchClosure I u := by
@@ -604,17 +636,18 @@ theorem mem_coincidentBranchClosure_self [CompactSpace S] [PreconnectedSpace S]
   exact map_mem_closure (f := fun y ↦ (y, y)) (continuous_id.prodMk continuous_id) hz
     fun y hy ↦ ⟨hy, .refl u y⟩
 
-/-- **`Γ` is symmetric.** For a `C²` pseudoholomorphic map, the closure `Γ` of the
-coincident-branch relation is invariant under `(z, ζ) ↦ (ζ, z)`. -/
+/-- *$`\Gamma` is symmetric.* For a $`C^2` pseudoholomorphic map, the closure $`\Gamma` of the
+coincident-branch relation is invariant under $`(z, \zeta) \mapsto (\zeta, z)`. -/
 theorem swap_mem_coincidentBranchClosure (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) {p : S × S}
     (hp : p ∈ coincidentBranchClosure I u) : p.swap ∈ coincidentBranchClosure I u :=
   map_mem_closure (f := Prod.swap) continuous_swap hp fun _ hq ↦
     ⟨hq.2.notMem_criticalValuePreimage hq.1, hq.2.symm_of_notMem_criticalValuePreimage hu hJu hq.1⟩
 
-/-- For a nonconstant pseudoholomorphic map `u` from a compact connected Riemann surface and
-points `a`, `b`, every neighbourhood of `a` contains a closed neighbourhood `T` of `a` such that
-`u⁻¹(u z) ⊆ interior T ∪ Tᶜ` for all `z` near `b`. -/
+/-- For a nonconstant pseudoholomorphic map {lean}`u` from a compact connected Riemann surface and
+points {lean}`a`, {lean}`b`, every neighbourhood of {lean}`a` contains a closed neighbourhood $`T`
+of {lean}`a` such that $`u^{-1}(u(z)) \subseteq \operatorname{interior}(T) \cup T^c` for all $`z`
+near {lean}`b`. -/
 private theorem exists_isClosed_mem_nhds_eventually_preimage_subset [CompactSpace S]
     [PreconnectedSpace S] [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
@@ -634,9 +667,10 @@ private theorem exists_isClosed_mem_nhds_eventually_preimage_subset [CompactSpac
     (hu.continuous.isClosedMap.eventually_nhds_fiber (p := (· ∈ interior T ∪ Tᶜ)) (u b)
       fun y hy ↦ (isOpen_interior.union hTc.isOpen_compl).mem_nhds (hFT hy))⟩
 
-/-- Let `T` be a closed subset of a compact Riemann surface and `z` a point outside
-`B = u⁻¹(u(Crit u))` whose fibre lies in `interior T ∪ Tᶜ`. If the branch of `u` at `z` factors
-through its branch at no point of `interior T`, the same holds at every point near `z`. -/
+/-- Let {lean}`T` be a closed subset of a compact Riemann surface and {lean}`z` a point outside
+$`B = u^{-1}(u(\operatorname{Crit}(u)))` whose fibre lies in {lean}`interior T ∪ Tᶜ`. If the branch
+of {lean}`u` at {lean}`z` factors through its branch at no point of {lean}`interior T`, the same
+holds at every point near {lean}`z`. -/
 private theorem eventually_not_exists_germFactorsThrough_of_preimage_subset [CompactSpace S]
     [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) {T : Set S} (hTc : IsClosed T) {z : S}
@@ -652,11 +686,12 @@ private theorem eventually_not_exists_germFactorsThrough_of_preimage_subset [Com
       ((mem_criticalValuePreimage_iff_of_apply_eq hy).not.2 hzB)] with y hy ⟨ζ, hζ, hyζ⟩
   exact hy ζ (interior_subset hζ) hyζ
 
-/-- **The relation `Γ` propagates to nearby points.** Let `u` be a nonconstant `C²`
+/-- *The relation $`\Gamma` propagates to nearby points.* Let {lean}`u` be a nonconstant $`C^2`
 pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a Hausdorff almost
-complex manifold, and let `a` and `b` be related by the closure `Γ` of the coincident-branch
-relation. For every neighbourhood `W` of `a`, the branch of `u` at every point `z` near `b` outside
-`B = u⁻¹(u(Crit u))` factors holomorphically through its branch at some point of `W`. -/
+complex manifold, and let {lean}`a` and {lean}`b` be related by the closure $`\Gamma` of the
+coincident-branch relation. For every neighbourhood {lean}`W` of {lean}`a`, the branch of {lean}`u`
+at every point $`z` near {lean}`b` outside $`B = u^{-1}(u(\operatorname{Crit}(u)))` factors
+holomorphically through its branch at some point of {lean}`W`. -/
 theorem eventually_exists_germFactorsThrough_of_mem_coincidentBranchClosure [CompactSpace S]
     [PreconnectedSpace S] [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
@@ -705,9 +740,9 @@ theorem eventually_exists_germFactorsThrough_of_mem_coincidentBranchClosure [Com
   obtain ⟨ζ, hζ, hzζ⟩ := interior_subset (hPR (hP z hzV hzB))
   exact ⟨ζ, hTW (interior_subset hζ), hzζ⟩
 
-/-- **`Γ` is transitive.** For a nonconstant `C²` pseudoholomorphic map `u` from a compact connected
-Hausdorff Riemann surface into a Hausdorff almost complex manifold, the closure `Γ` of the
-coincident-branch relation is transitive. -/
+/-- *$`\Gamma` is transitive.* For a nonconstant $`C^2` pseudoholomorphic map {lean}`u` from a
+compact connected Hausdorff Riemann surface into a Hausdorff almost complex manifold, the closure
+$`\Gamma` of the coincident-branch relation is transitive. -/
 theorem mem_coincidentBranchClosure_trans [CompactSpace S] [PreconnectedSpace S] [T2Space S]
     [T2Space N]
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -722,14 +757,14 @@ theorem mem_coincidentBranchClosure_trans [CompactSpace S] [PreconnectedSpace S]
   exact ⟨(α, γ), hWt ⟨hα, hγ⟩, hβα.notMem_criticalValuePreimage hβB,
     (hβα.symm_of_notMem_criticalValuePreimage hu hJu hβB).trans hβγ⟩
 
-/-- **The closure of the coincident-branch relation is an equivalence relation.** For a
-nonconstant `C²` pseudoholomorphic map `u` from a compact connected Hausdorff Riemann surface into
-a Hausdorff almost complex manifold, the closure `Γ` in `S × S` of the coincident-branch relation
-is an equivalence relation on `S`. Its classes are finite
-(`TauCeti.finite_setOf_mem_coincidentBranchClosure`), the preimage `B = u⁻¹(u(Crit u))` of the
-critical values is a union of classes
-(`TauCeti.mem_criticalValuePreimage_iff_of_mem_coincidentBranchClosure`), and off `B` it is the
-coincident-branch relation (`TauCeti.mem_coincidentBranchClosure_iff_of_notMem`). -/
+/-- *The closure of the coincident-branch relation is an equivalence relation.* For a nonconstant
+$`C^2` pseudoholomorphic map {lean}`u` from a compact connected Hausdorff Riemann surface into a
+Hausdorff almost complex manifold, the closure $`\Gamma` in $`S \times S` of the coincident-branch
+relation is an equivalence relation on {lean}`S`. Its classes are finite
+({forward}`TauCeti.finite_setOf_mem_coincidentBranchClosure`), the preimage
+$`B = u^{-1}(u(\operatorname{Crit}(u)))` of the critical values is a union of classes
+({name}`TauCeti.mem_criticalValuePreimage_iff_of_mem_coincidentBranchClosure`), and off $`B` it is
+the coincident-branch relation ({name}`TauCeti.mem_coincidentBranchClosure_iff_of_notMem`). -/
 theorem equivalence_coincidentBranchClosure [CompactSpace S] [PreconnectedSpace S] [T2Space S]
     [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
@@ -738,10 +773,10 @@ theorem equivalence_coincidentBranchClosure [CompactSpace S] [PreconnectedSpace 
     fun h ↦ swap_mem_coincidentBranchClosure hu hJu h,
     mem_coincidentBranchClosure_trans hu hJu hne⟩
 
-/-- **The classes of `Γ` are finite.** For a nonconstant `C¹` pseudoholomorphic map from a compact
-connected Riemann surface into a Hausdorff almost complex manifold, each point is related to
-finitely many points by the closure `Γ` of the coincident-branch relation, since related points
-have the same image. -/
+/-- *The classes of $`\Gamma` are finite.* For a nonconstant $`C^1` pseudoholomorphic map from a
+compact connected Riemann surface into a Hausdorff almost complex manifold, each point is related to
+finitely many points by the closure $`\Gamma` of the coincident-branch relation, since related
+points have the same image. -/
 theorem finite_setOf_mem_coincidentBranchClosure [CompactSpace S] [PreconnectedSpace S]
     [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) (z : S) :
@@ -749,8 +784,8 @@ theorem finite_setOf_mem_coincidentBranchClosure [CompactSpace S] [PreconnectedS
   (finite_preimage_singleton_of_isPseudoholomorphic hu hJu hne (u z)).subset fun _ hζ ↦
     (apply_eq_of_mem_coincidentBranchClosure hu.continuous hζ).symm
 
-/-- For a nonconstant `C¹` pseudoholomorphic map from a compact connected Riemann surface, a
-property holding near `z` holds at some point outside `u⁻¹(u(Crit u))`. -/
+/-- For a nonconstant $`C^1` pseudoholomorphic map from a compact connected Riemann surface, a
+property holding near {lean}`z` holds at some point outside $`u^{-1}(u(\operatorname{Crit}(u)))`. -/
 private theorem exists_notMem_criticalValuePreimage_of_eventually [CompactSpace S]
     [PreconnectedSpace S] (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) {z : S}
@@ -760,9 +795,10 @@ private theorem exists_notMem_criticalValuePreimage_of_eventually [CompactSpace 
   obtain ⟨w, hw, hwB⟩ := ((h.filter_mono nhdsWithin_le_nhds).and hB).exists
   exact ⟨w, hwB, hw⟩
 
-/-- For a nonconstant `C¹` pseudoholomorphic map from a compact connected Riemann surface, every
-neighbourhood of `ζ` contains an open neighbourhood `D` of `ζ` such that `D \ u⁻¹(u(Crit u))` is
-preconnected: a connected open neighbourhood, from which a finite set is removed. -/
+/-- For a nonconstant $`C^1` pseudoholomorphic map from a compact connected Riemann surface, every
+neighbourhood of {lean}`ζ` contains an open neighbourhood $`D` of {lean}`ζ` such that
+$`D \setminus u^{-1}(u(\operatorname{Crit}(u)))` is preconnected: a connected open neighbourhood,
+from which a finite set is removed. -/
 private theorem exists_isOpen_isPreconnected_sdiff_criticalValuePreimage [CompactSpace S]
     [PreconnectedSpace S] (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
@@ -776,11 +812,12 @@ private theorem exists_isOpen_isPreconnected_sdiff_criticalValuePreimage [Compac
     (by rw [Complex.rank_real_complex]; exact Nat.one_lt_ofNat) hDo hDc.isPreconnected
     hB.isClosed hB.isDiscrete⟩
 
-/-- For a nonconstant `C¹` pseudoholomorphic map from a compact connected Hausdorff Riemann
-surface and points `ζ`, `ξ` with the same value, every neighbourhood of `ξ` contains an open
-neighbourhood `W'` of `ξ` whose closure meets the fibre `u⁻¹(u ξ)` only at `ξ`, and `ζ` has an open
-neighbourhood `D` with `D \ u⁻¹(u(Crit u))` preconnected on which `u` takes no value that it takes
-on the frontier of `W'`. -/
+/-- For a nonconstant $`C^1` pseudoholomorphic map from a compact connected Hausdorff Riemann
+surface and points {lean}`ζ`, {lean}`ξ` with the same value, every neighbourhood of {lean}`ξ`
+contains an open neighbourhood $`W'` of {lean}`ξ` whose closure meets the fibre $`u^{-1}(u \xi)`
+only at {lean}`ξ`, and {lean}`ζ` has an open neighbourhood $`D` with
+$`D \setminus u^{-1}(u(\operatorname{Crit}(u)))` preconnected on which {lean}`u` takes no value that
+it takes on the frontier of $`W'`. -/
 private theorem exists_isOpen_isPreconnected_sdiff_forall_notMem_image_frontier [CompactSpace S]
     [PreconnectedSpace S] [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
@@ -797,12 +834,13 @@ private theorem exists_isOpen_isPreconnected_sdiff_forall_notMem_image_frontier 
       ((isClosed_frontier.isCompact.image hu.continuous).isClosed.isOpen_compl.mem_nhds huK))
   exact ⟨W', hW'W, hW'o, hξW', hW'F, D, hDo, hζD, hs, fun _ hw ↦ hDO hw⟩
 
-/-- **Properties of the partners propagate along `Γ`.** Let `u` be a nonconstant `C²`
+/-- *Properties of the partners propagate along $`\Gamma`.* Let {lean}`u` be a nonconstant $`C^2`
 pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a Hausdorff almost
-complex manifold, and `(z, ζ)` a pair of `Γ`. If the set of partners of every point
-`w' ∉ u⁻¹(u(Crit u))` near `ζ` has a property `P`, so has the set of partners of every point
-`w ∉ u⁻¹(u(Crit u))` near `z`: such a `w` has a partner `w'` near `ζ`, and related points off
-`u⁻¹(u(Crit u))` have the same partners. -/
+complex manifold, and $`(z, \zeta)` a pair of $`\Gamma`. If the set of partners of every point
+$`w' \notin u^{-1}(u(\operatorname{Crit}(u)))` near {lean}`ζ` has a property {lean}`P`, so has the
+set of partners of every point $`w \notin u^{-1}(u(\operatorname{Crit}(u)))` near {lean}`z`: such a
+$`w` has a partner $`w'` near {lean}`ζ`, and related points off $`u^{-1}(u(\operatorname{Crit}(u)))`
+have the same partners. -/
 private theorem eventually_of_mem_coincidentBranchClosure [CompactSpace S] [PreconnectedSpace S]
     [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
@@ -819,10 +857,11 @@ private theorem eventually_of_mem_coincidentBranchClosure [CompactSpace S] [Prec
 
 /-! ### Local multiplicities -/
 
-/-- Let `w` lie outside `u⁻¹(u(Crit u))`, and suppose no coincident partner of `w` lies on the
-frontier of `V`. For each partner `ζ` there is a map `ψ ζ` holomorphic at `w` with `ψ ζ w = ζ`.
-For `w'` near `w`, evaluation of these maps at `w'` bijects the partners of `w` in `V` with
-the partners of `w'` in `V`. -/
+/-- Let {lean}`w` lie outside $`u^{-1}(u(\operatorname{Crit}(u)))`, and suppose no coincident
+partner of {lean}`w` lies on the frontier of {lean}`V`. For each partner $`\zeta` there is a map
+$`\psi \zeta` holomorphic at {lean}`w` with $`\psi \zeta w = \zeta`. For $`w'` near {lean}`w`,
+evaluation of these maps at $`w'` bijects the partners of {lean}`w` in {lean}`V` with the partners
+of $`w'` in {lean}`V`. -/
 theorem exists_eventually_inter_setOf_germFactorsThrough_eq_image [CompactSpace S]
     [PreconnectedSpace S] [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -862,10 +901,11 @@ theorem exists_eventually_inter_setOf_germFactorsThrough_eq_image [CompactSpace 
       exact ⟨(hw'V ζ hζ).2 hζV, ζ, hζ, rfl⟩
   exact ⟨himage, hinj.mono inter_subset_left⟩
 
-/-- The number of points of an open set `V` through whose branch the branch of `u` at `w` factors
-holomorphically is locally constant at a point `w ∉ u⁻¹(u(Crit u))` none of whose partners lies on
-the frontier of `V`: by the local triviality of `Γ₀`, the partners of nearby points stay inside or
-outside `V` with the partners of `w`. -/
+/-- The number of points of an open set {lean}`V` through whose branch the branch of {lean}`u` at
+{lean}`w` factors holomorphically is locally constant at a point
+$`w \notin u^{-1}(u(\operatorname{Crit}(u)))` none of whose partners lies on the frontier of
+{lean}`V`: by the local triviality of $`\Gamma_0`, the partners of nearby points stay inside or
+outside {lean}`V` with the partners of {lean}`w`. -/
 private theorem eventually_ncard_inter_setOf_germFactorsThrough_eq [CompactSpace S]
     [PreconnectedSpace S] [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
@@ -878,8 +918,9 @@ private theorem eventually_ncard_inter_setOf_germFactorsThrough_eq [CompactSpace
   filter_upwards [hev] with w' ⟨heq, hinj⟩
   rw [heq, hinj.ncard_image, inter_comm]
 
-/-- A neighbourhood `V` of `z` and a number `n` such that for every smaller neighbourhood `V'` of
-`z`, every point `w ∉ u⁻¹(u(Crit u))` near `z` has exactly `n` partners in `V'`. -/
+/-- A neighbourhood $`V` of {lean}`z` and a number $`n` such that for every smaller neighbourhood
+$`V'` of {lean}`z`, every point $`w \notin u^{-1}(u(\operatorname{Crit}(u)))` near {lean}`z` has
+exactly $`n` partners in $`V'`. -/
 private theorem exists_mem_nhds_forall_eventually_ncard_eq [CompactSpace S] [PreconnectedSpace S]
     [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) (z : S) :
@@ -917,26 +958,30 @@ private theorem exists_mem_nhds_forall_eventually_ncard_eq [CompactSpace S] [Pre
   exact hs.constant hcont ⟨hwD, hwB⟩ ⟨hw₀D, hw₀B⟩
 
 variable (I) in
-/-- **The local multiplicity `e_z` of the coincident-branch relation** of a map `u : S → N` at a
-point `z`: the number of points near `z` through whose branch the branch of `u` at a point
-`w ∉ u⁻¹(u(Crit u))` near `z` factors holomorphically. For a nonconstant `C²` pseudoholomorphic map
-from a compact connected Hausdorff Riemann surface into a Hausdorff almost complex manifold, this
-number is the same for all small neighbourhoods of `z` and all such `w` near `z`
-(`TauCeti.exists_mem_nhds_forall_eventually_ncard_eq_coincidentBranchMultiplicity`). It is
-positive (`TauCeti.coincidentBranchMultiplicity_pos`), it is `1` off `u⁻¹(u(Crit u))`
-(`TauCeti.coincidentBranchMultiplicity_eq_one_of_notMem`), and over each class of the closure `Γ`
-of the coincident-branch relation it sums to the number `d` of coincident branches
-(`TauCeti.finsum_mem_coincidentBranchMultiplicity_eq`). In McDuff–Salamon's construction of the
-quotient `S / Γ`, it is the local degree at `z` of the branched cover `S → S / Γ`. -/
+/-- *The local multiplicity $`e_z` of the coincident-branch relation* of a map $`u : S \to N` at a
+point {lean}`z`: the number of points near {lean}`z` through whose branch the branch of {lean}`u` at
+a point $`w \notin u^{-1}(u(\operatorname{Crit}(u)))` near {lean}`z` factors holomorphically. For a
+nonconstant $`C^2` pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a
+Hausdorff almost complex manifold, this number is the same for all small neighbourhoods of {lean}`z`
+and all such $`w` near {lean}`z`
+({forward}`TauCeti.exists_mem_nhds_forall_eventually_ncard_eq_coincidentBranchMultiplicity`). It is
+positive ({forward}`TauCeti.coincidentBranchMultiplicity_pos`), it is $`1` off
+$`u^{-1}(u(\operatorname{Crit}(u)))`
+({forward}`TauCeti.coincidentBranchMultiplicity_eq_one_of_notMem`), and over each class of the
+closure $`\Gamma` of the coincident-branch relation it sums to the number $`d` of coincident
+branches ({forward}`TauCeti.finsum_mem_coincidentBranchMultiplicity_eq`). In McDuff–Salamon's
+construction of the quotient $`S / \Gamma`, it is the local degree at {lean}`z` of the branched
+cover $`S \to S / \Gamma`. -/
 noncomputable def coincidentBranchMultiplicity (u : S → N) (z : S) : ℕ :=
   sInf {n | ∃ V ∈ 𝓝 z, ∀ᶠ w in 𝓝 z, w ∉ criticalValuePreimage I u →
     (V ∩ {y | GermFactorsThrough u w u y}).ncard ≤ n}
 
-/-- **The local multiplicity counts the partners nearby.** For a nonconstant `C²`
-pseudoholomorphic map `u` from a compact connected Hausdorff Riemann surface into a Hausdorff
-almost complex manifold, every point `z` has a neighbourhood `V` such that for every neighbourhood
-`V' ⊆ V` of `z`, every point `w ∉ u⁻¹(u(Crit u))` near `z` has exactly `e_z` points in `V'` through
-whose branch the branch of `u` at `w` factors holomorphically. -/
+/-- *The local multiplicity counts the partners nearby.* For a nonconstant $`C^2` pseudoholomorphic
+map {lean}`u` from a compact connected Hausdorff Riemann surface into a Hausdorff almost complex
+manifold, every point {lean}`z` has a neighbourhood $`V` such that for every neighbourhood
+$`V' \subseteq V` of {lean}`z`, every point $`w \notin u^{-1}(u(\operatorname{Crit}(u)))` near
+{lean}`z` has exactly $`e_z` points in $`V'` through whose branch the branch of {lean}`u` at $`w`
+factors holomorphically. -/
 theorem exists_mem_nhds_forall_eventually_ncard_eq_coincidentBranchMultiplicity [CompactSpace S]
     [PreconnectedSpace S] [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) (z : S) :
@@ -958,9 +1003,9 @@ theorem exists_mem_nhds_forall_eventually_ncard_eq_coincidentBranchMultiplicity 
       _ ≤ m := hw₂ hwB
   exact hn ▸ ⟨V, hV, h⟩
 
-/-- **The local multiplicities are positive**, for a nonconstant `C²` pseudoholomorphic map from a
+/-- *The local multiplicities are positive*, for a nonconstant $`C^2` pseudoholomorphic map from a
 compact connected Hausdorff Riemann surface into a Hausdorff almost complex manifold: each point
-`w ∉ u⁻¹(u(Crit u))` near `z` is its own partner. -/
+$`w \notin u^{-1}(u(\operatorname{Crit}(u)))` near {lean}`z` is its own partner. -/
 theorem coincidentBranchMultiplicity_pos [CompactSpace S] [PreconnectedSpace S] [T2Space S]
     [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) (z : S) :
@@ -973,10 +1018,10 @@ theorem coincidentBranchMultiplicity_pos [CompactSpace S] [PreconnectedSpace S] 
   exact (ncard_pos ((finite_setOf_germFactorsThrough (hu.of_le one_le_two) hJu hne
     w).inter_of_right _)).2 ⟨w, hwV, .refl u w⟩
 
-/-- **The local multiplicity is `1` off the preimage of the critical values**, for a nonconstant
-`C²` pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a Hausdorff
-almost complex manifold: near an immersed point `u` is injective, so a point near `z` is its only
-partner near `z`. -/
+/-- *The local multiplicity is $`1` off the preimage of the critical values*, for a nonconstant
+$`C^2` pseudoholomorphic map from a compact connected Hausdorff Riemann surface into a Hausdorff
+almost complex manifold: near an immersed point {lean}`u` is injective, so a point near {lean}`z` is
+its only partner near {lean}`z`. -/
 theorem coincidentBranchMultiplicity_eq_one_of_notMem [CompactSpace S] [PreconnectedSpace S]
     [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) {z : S}
@@ -991,13 +1036,14 @@ theorem coincidentBranchMultiplicity_eq_one_of_notMem [CompactSpace S] [Preconne
     (singleton_subset_iff.2 ⟨⟨mem_of_mem_nhds hV, mem_of_mem_nhds ht⟩, .refl u z⟩)⟩
   exact htinj hyt (mem_of_mem_nhds ht) hy.apply_eq.symm
 
-/-- **The local multiplicities over a class of `Γ` add up to the number of coincident branches.**
-Let `u` be a nonconstant `C²` pseudoholomorphic map from a compact connected Hausdorff Riemann
-surface into a Hausdorff almost complex manifold, such that the branch of `u` at every point
-`w ∉ u⁻¹(u(Crit u))` factors holomorphically through the branches of `u` at exactly `d` points (as
-`TauCeti.exists_pos_forall_ncard_setOf_germFactorsThrough_eq` provides). Then for every point `z`,
-the local multiplicities `e_ζ` of the points `ζ` related to `z` by the closure `Γ` of the
-coincident-branch relation add up to `d`. -/
+/-- *The local multiplicities over a class of $`\Gamma` add up to the number of coincident
+branches.* Let {lean}`u` be a nonconstant $`C^2` pseudoholomorphic map from a compact connected
+Hausdorff Riemann surface into a Hausdorff almost complex manifold, such that the branch of
+{lean}`u` at every point $`w \notin u^{-1}(u(\operatorname{Crit}(u)))` factors holomorphically
+through the branches of {lean}`u` at exactly {lean}`d` points (as
+{name}`TauCeti.exists_pos_forall_ncard_setOf_germFactorsThrough_eq` provides). Then for every point
+{lean}`z`, the local multiplicities $`e_{\zeta}` of the points $`\zeta` related to {lean}`z` by the
+closure $`\Gamma` of the coincident-branch relation add up to {lean}`d`. -/
 theorem finsum_mem_coincidentBranchMultiplicity_eq [CompactSpace S] [PreconnectedSpace S]
     [T2Space S] [T2Space N] (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) {d : ℕ}

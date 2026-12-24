@@ -23,101 +23,117 @@ import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chart
 import TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import TauCeti.Topology.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized tangent bundle and critical point orders of a pseudoholomorphic curve
 
-Let `u : S → N` be a nonconstant smooth pseudoholomorphic curve from a connected Riemann surface
-to a manifold with a smooth almost complex structure `J`. At a regular point `x` the image of
-`du_x` is a `J`-complex line in `T_{u x} N`. At a critical point `du_x = 0`, but in holomorphic
-coordinates `z` centred at `x` the derivative factors as `du_z = F z ∘ z ^ k` with `F z` injective
-(`TauCeti.exists_fderiv_eq_comp_lsmul_sub_pow_of_nonconstant_cauchyRiemann`), and the range of
-the leading value `F 0` is still a `J`-complex line. These lines form the *generalized tangent
-bundle* `T_u`, a smooth complex line subbundle of `u*TN` which agrees with `im du` off the critical
-points (Wendl, §3.3; Ivashkovich–Shevchishin, §1).
+Let $`u : S \to N` be a nonconstant smooth pseudoholomorphic curve from a connected Riemann surface
+to a manifold with a smooth almost complex structure $`J`. At a regular point $`x` the image of
+$`du_x` is a $`J`-complex line in $`T_{u x} N`. At a critical point $`du_x = 0`, but in holomorphic
+coordinates $`z` centred at $`x` the derivative factors as $`du_z = F z \circ z^k` with $`F(z)`
+injective ({name}`TauCeti.exists_fderiv_eq_comp_lsmul_sub_pow_of_nonconstant_cauchyRiemann`), and
+the range of the leading value $`F(0)` is still a $`J`-complex line. These lines form the
+*generalized tangent bundle* $`T_u`, a smooth complex line subbundle of $`u^{*}TN` which agrees with
+$`\operatorname{im} du` off the critical points (Wendl, §3.3; Ivashkovich–Shevchishin, §1).
 
-The fibre `TauCeti.generalizedTangentSpace I u x` is the leading range
-(`TauCeti.leadingRange`) at the chart image of `x` of the derivative of the coordinate expression
-of `u` in the preferred charts at `x` and `u x`. Every factorization of the derivative through a
-power of `z - φ x`, with continuous leading factor nonzero at `φ x`, has the same leading value, so
-this range does not depend on the factorization used to compute it.
+The fibre {forward}`TauCeti.generalizedTangentSpace` applied to $`I`, $`u` and $`x` is the leading
+range ({name}`TauCeti.leadingRange`) at the chart image of $`x` of the derivative of the coordinate
+expression of $`u` in the preferred charts at $`x` and $`u(x)`. Every factorization of the
+derivative through a power of $`z - \varphi x`, with continuous leading factor nonzero at
+$`\varphi x`, has the same leading value, so this range does not depend on the factorization used to
+compute it.
 
-At a regular point the fibre is the range of `du_x`
-(`TauCeti.generalizedTangentSpace_eq_range_mfderiv`). Near any point `x₀`, the factor `F` of the
-derivative in the charts at `x₀` and `u x₀` gives the fibres at all nearby points: at `x₀` by
-definition, and at the other points, which are regular, because `F z` and `du` there have the same
-range read in the chart at `u x₀`. The sections with coordinates `F z 1` and `F z i` in the
-trivialization of the tangent bundle at `u x₀` are therefore a smooth local frame. So the fibres
-are `J`-invariant planes (`TauCeti.toEndomorphism_apply_mem_generalizedTangentSpace`,
-`TauCeti.finrank_generalizedTangentSpace`) with smooth local frames of size two
-(`TauCeti.hasLocalContMDiffSubbundleFrames_generalizedTangentSpace`). By
-`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle` they form a smooth vector bundle,
-a subbundle of the pullback `u *ᵖ TangentSpace I` of the tangent bundle.
+At a regular point the fibre is the range of $`du_x`
+({forward}`TauCeti.generalizedTangentSpace_eq_range_mfderiv`). Near any point $`x_0`, the factor
+$`F` of the derivative in the charts at $`x_0` and $`u x_0` gives the fibres at all nearby points:
+at $`x_0` by definition, and at the other points, which are regular, because $`F(z)` and $`du` there
+have the same range read in the chart at $`u x_0`. The sections with coordinates $`F(z)(1)` and
+$`F(z)(i)` in the trivialization of the tangent bundle at $`u x_0` are therefore a smooth local
+frame. So the fibres are $`J`-invariant planes
+({forward}`TauCeti.toEndomorphism_apply_mem_generalizedTangentSpace`,
+{forward}`TauCeti.finrank_generalizedTangentSpace`) with smooth local frames of size two
+({forward}`TauCeti.hasLocalContMDiffSubbundleFrames_generalizedTangentSpace`). By
+{name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle` they form a smooth vector
+bundle, a subbundle of the pullback $`u^{*} \operatorname{TangentSpace}(I)` of the tangent bundle.
 
-The exponent `k` of the same factorization is the *order* `ord(du; x)` of `x` as a critical point
-(`TauCeti.criticalPointOrder I u x`), the leading order (`TauCeti.leadingOrder`) of the derivative
-in the preferred charts. It is `0` at the regular points and positive at the critical points
-(`TauCeti.criticalPointOrder_pos_iff`), so it vanishes exactly where `du` is injective
-(`TauCeti.criticalPointOrder_eq_zero_iff`). On a compact connected Riemann surface the critical
-points are finitely many, and their orders add up to the total order
-`Z(du) = Σ_x ord(du; x)` (`TauCeti.totalCriticalPointOrder I u`), which vanishes exactly when `u`
-is an immersion (`TauCeti.totalCriticalPointOrder_eq_zero_iff`). In holomorphic coordinates, for a
-holomorphic map `f : ℂ → W`, the leading order of `df` at `a` is the classical order of vanishing
-of `f'` at `a` (`TauCeti.leadingOrder_fderiv_eq_analyticOrderNatAt_deriv`). These are the integers
-in the degree
-`χ(Σ) + Z(du)` of `T_u` and in the index `D(u) - 2 Z(du)` of the normal Cauchy–Riemann operator
-(Wendl, §3.3).
+The exponent $`k` of the same factorization is the _order_ $`\operatorname{ord}(du; x)` of $`x` as a
+critical point ({forward}`TauCeti.criticalPointOrder` applied to $`I`, $`u` and $`x`), the leading
+order ({name}`TauCeti.leadingOrder`) of the derivative in the preferred charts. It is $`0` at the
+regular points and positive at the critical points ({forward}`TauCeti.criticalPointOrder_pos_iff`),
+so it vanishes exactly where $`du` is injective ({forward}`TauCeti.criticalPointOrder_eq_zero_iff`).
+On a compact connected Riemann surface the critical points are finitely many, and their orders add
+up to the total order $`Z(du) = \sum_x \operatorname{ord}(du; x)`
+({forward}`TauCeti.totalCriticalPointOrder` applied to $`I` and $`u`), which vanishes exactly when
+$`u` is an immersion ({forward}`TauCeti.totalCriticalPointOrder_eq_zero_iff`). In holomorphic
+coordinates, for a holomorphic map $`f : \mathbb{C} \to W`, the leading order of $`df` at $`a` is
+the classical order of vanishing of $`f'` at $`a`
+({name}`TauCeti.leadingOrder_fderiv_eq_analyticOrderNatAt_deriv`). These are the integers in the
+degree $`\chi(\Sigma) + Z(du)` of $`T_u` and in the index $`D(u) - 2 Z(du)` of the normal
+Cauchy–Riemann operator (Wendl, §3.3).
 
-Composing `u` with a map of Riemann surfaces `φ`, holomorphic near `x`, with local multiplicity `e`
-at `x`, gives `ord(d(u ∘ φ); x) = (e - 1) + e * ord(du; φ x)`
-(`TauCeti.criticalPointOrder_comp`): in local coordinates `φ` reads `w ↦ a + w ^ e h w` and its
-derivative vanishes to order `e - 1`. In particular the order and the total order are invariant
-under biholomorphisms of the source (`TauCeti.criticalPointOrder_comp_diffeomorph`,
-`TauCeti.totalCriticalPointOrder_comp_diffeomorph`).
+Composing $`u` with a map of Riemann surfaces $`\varphi`, holomorphic near $`x`, with local
+multiplicity $`e` at $`x`, gives
+$`\operatorname{ord}(d(u \circ \varphi); x) = (e - 1) + e \cdot \operatorname{ord}(du; \varphi(x))`
+({forward}`TauCeti.criticalPointOrder_comp`): in local coordinates $`\varphi` reads
+$`w \mapsto a + w^e h w` and its derivative vanishes to order $`e - 1`. In particular the order and
+the total order are invariant under biholomorphisms of the source
+({forward}`TauCeti.criticalPointOrder_comp_diffeomorph`,
+{forward}`TauCeti.totalCriticalPointOrder_comp_diffeomorph`).
 
 ## Main definitions
 
-* `TauCeti.generalizedTangentSpace I u x`: the fibre of the generalized tangent bundle at `x`.
-* `TauCeti.criticalPointOrder I u x`: the order `ord(du; x)` of `x` as a critical point of `u`.
-* `TauCeti.totalCriticalPointOrder I u`: the total order `Z(du)` of the critical points of `u`.
-* `TauCeti.generalizedTangentSubbundle I u x`: the same fibre, as a subspace of the fibre of the
-  pullback `u *ᵖ TangentSpace I`, the form carrying the subbundle structure.
-* `TauCeti.generalizedTangentFrame u x₀ F`: the local frame with coordinates `F z 1` and `F z i`
-  given by a leading factor `F`.
+* {forward}`TauCeti.generalizedTangentSpace` applied to $`I`, $`u` and $`x`: the fibre of the
+  generalized tangent bundle at $`x`.
+* {forward}`TauCeti.criticalPointOrder` applied to $`I`, $`u` and $`x`: the order
+  $`\operatorname{ord}(du; x)` of $`x` as a critical point of $`u`.
+* {forward}`TauCeti.totalCriticalPointOrder` applied to $`I` and $`u`: the total order $`Z(du)` of
+  the critical points of $`u`.
+* {forward}`TauCeti.generalizedTangentSubbundle` applied to $`I`, $`u` and $`x`: the same fibre, as
+  a subspace of the fibre of the pullback $`u^{*} \operatorname{TangentSpace}(I)`, the form carrying
+  the subbundle structure.
+* {forward}`TauCeti.generalizedTangentFrame` applied to $`u`, $`x_0` and $`F`: the local frame
+  with coordinates $`F(z)(1)` and $`F(z)(i)` given by a leading factor $`F`.
 
 ## Main results
 
-* `TauCeti.generalizedTangentSpace_eq_range_mfderiv`: at a regular point it is the range of the
-  derivative.
-* `TauCeti.leadingRange_eq_range_of_fderiv_eq`,
-  `TauCeti.mem_generalizedTangentSpace_iff_of_fderiv_eq`: at any point it is the range of the
-  leading value of a factorization of the derivative in charts.
-* `TauCeti.mem_generalizedTangentSpace_iff_trivializationAt`: near a point with such a
+* {forward}`TauCeti.generalizedTangentSpace_eq_range_mfderiv`: at a regular point it is the range of
+  the derivative.
+* {forward}`TauCeti.leadingRange_eq_range_of_fderiv_eq`,
+  {forward}`TauCeti.mem_generalizedTangentSpace_iff_of_fderiv_eq`: at any point it is the range of
+  the leading value of a factorization of the derivative in charts.
+* {forward}`TauCeti.mem_generalizedTangentSpace_iff_trivializationAt`: near a point with such a
   factorization, the generalized tangent spaces, read in the trivialization of the tangent bundle,
   are the ranges of its factor.
-* `TauCeti.exists_fderiv_writtenInExtChartAt_eq_comp_lsmul_sub_pow`: such a factorization exists
-  for a nonconstant smooth pseudoholomorphic curve on a connected Riemann surface.
-* `TauCeti.toEndomorphism_apply_mem_generalizedTangentSpace`,
-  `TauCeti.finrank_generalizedTangentSpace`: each fibre is a `J`-invariant real plane, a complex
-  line.
-* `TauCeti.isSubbundleFrameOn_generalizedTangentFrame`,
-  `TauCeti.hasLocalContMDiffSubbundleFrames_generalizedTangentSpace`: the leading factor frames are
-  smooth local frames of size two in the pullback of the tangent bundle.
-* `TauCeti.criticalPointOrder_eq_of_fderiv_eq`,
-  `TauCeti.criticalPointOrder_eq_of_fderiv_eq_of_ball`: the order of a point is the exponent of a
-  factorization of the derivative in charts.
-* `TauCeti.criticalPointOrder_eq_zero_of_mfderiv_ne_zero`,
-  `TauCeti.criticalPointOrder_eq_zero_of_eventuallyConst`: regular points, and points near which
-  the curve is constant, have order zero.
-* `TauCeti.criticalPointOrder_pos_iff`, `TauCeti.criticalPointOrder_eq_zero_iff`: the points of
-  positive order are the critical points, and the points of order zero are the immersed points.
-* `TauCeti.finite_support_criticalPointOrder`: on a compact surface finitely many points have
-  positive order.
-* `TauCeti.totalCriticalPointOrder_eq_zero_iff`: `Z(du) = 0` exactly when `u` is an immersion.
-* `TauCeti.criticalPointOrder_comp`: the order of a critical point of a composite `u ∘ φ` with a
-  holomorphic map of local multiplicity `e` is `(e - 1) + e * ord(du; φ x)`.
-* `TauCeti.criticalPointOrder_comp_diffeomorph`, `TauCeti.totalCriticalPointOrder_comp_diffeomorph`:
-  naturality under biholomorphisms of the source.
+* {forward}`TauCeti.exists_fderiv_writtenInExtChartAt_eq_comp_lsmul_sub_pow`: such a factorization
+  exists for a nonconstant smooth pseudoholomorphic curve on a connected Riemann surface.
+* {forward}`TauCeti.toEndomorphism_apply_mem_generalizedTangentSpace`,
+  {forward}`TauCeti.finrank_generalizedTangentSpace`: each fibre is a $`J`-invariant real plane, a
+  complex line.
+* {forward}`TauCeti.isSubbundleFrameOn_generalizedTangentFrame`,
+  {forward}`TauCeti.hasLocalContMDiffSubbundleFrames_generalizedTangentSpace`: the leading factor
+  frames are smooth local frames of size two in the pullback of the tangent bundle.
+* {forward}`TauCeti.criticalPointOrder_eq_of_fderiv_eq`,
+  {forward}`TauCeti.criticalPointOrder_eq_of_fderiv_eq_of_ball`: the order of a point is the
+  exponent of a factorization of the derivative in charts.
+* {forward}`TauCeti.criticalPointOrder_eq_zero_of_mfderiv_ne_zero`,
+  {forward}`TauCeti.criticalPointOrder_eq_zero_of_eventuallyConst`: regular points, and points near
+  which the curve is constant, have order zero.
+* {forward}`TauCeti.criticalPointOrder_pos_iff`, {forward}`TauCeti.criticalPointOrder_eq_zero_iff`:
+  the points of positive order are the critical points, and the points of order zero are the
+  immersed points.
+* {forward}`TauCeti.finite_support_criticalPointOrder`: on a compact surface finitely many points
+  have positive order.
+* {forward}`TauCeti.totalCriticalPointOrder_eq_zero_iff`: $`Z(du) = 0` exactly when $`u` is an
+  immersion.
+* {forward}`TauCeti.criticalPointOrder_comp`: the order of a critical point of a composite
+  $`u \circ \varphi` with a holomorphic map of local multiplicity $`e` is
+  $`(e - 1) + e \cdot \operatorname{ord}(du; \varphi(x))`.
+* {forward}`TauCeti.criticalPointOrder_comp_diffeomorph`,
+  {forward}`TauCeti.totalCriticalPointOrder_comp_diffeomorph`: naturality under biholomorphisms of
+  the source.
 
 ## References
 
@@ -141,24 +157,26 @@ variable {S : Type*} [TopologicalSpace S] [ChartedSpace ℂ S]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace N] [ChartedSpace H N]
 
 variable (I) in
-/-- The fibre at `x` of the **generalized tangent bundle** of a curve `u : S → N` on a Riemann
-surface: the leading range at the chart image of `x` of the derivative of the coordinate expression
-of `u` in the preferred charts at `x` and `u x` (`TauCeti.generalizedTangentSpace_def`). At a
-regular point of a `C¹` curve it is the image of `du_x`
-(`TauCeti.generalizedTangentSpace_eq_range_mfderiv`). At a critical point of a nonconstant smooth
-pseudoholomorphic curve on a connected Riemann surface it is the range of the leading value of the
-derivative (`TauCeti.mem_generalizedTangentSpace_iff_of_fderiv_eq`). Where the derivative has no
-leading factorization, for example everywhere along a constant curve, the fibre is `⊥`
-(`TauCeti.leadingRange_eq_bot`). -/
+/-- The fibre at {lean}`x` of the *generalized tangent bundle* of a curve $`u : S \to N` on a
+Riemann surface: the leading range at the chart image of {lean}`x` of the derivative of the
+coordinate expression of {lean}`u` in the preferred charts at {lean}`x` and {lean}`u x`
+({forward}`TauCeti.generalizedTangentSpace_def`). At a regular point of a $`C^1` curve it is the
+image of $`du_x` ({forward}`TauCeti.generalizedTangentSpace_eq_range_mfderiv`). At a critical point
+of a nonconstant smooth pseudoholomorphic curve on a connected Riemann surface it is the range of
+the leading value of the derivative
+({forward}`TauCeti.mem_generalizedTangentSpace_iff_of_fderiv_eq`). Where the derivative has no
+leading factorization, for example everywhere along a constant curve, the fibre is
+{lean}`(⊥ : Submodule ℝ (TangentSpace I (u x)))` ({name}`TauCeti.leadingRange_eq_bot`). -/
 def generalizedTangentSpace (u : S → N) (x : S) : Submodule ℝ (TangentSpace I (u x)) :=
   (leadingRange (fderiv ℝ (writtenInExtChartAt 𝓘(ℝ, ℂ) I x u)) (extChartAt 𝓘(ℝ, ℂ) x x) :
     Submodule ℝ E)
 
 variable (I) in
-/-- The generalized tangent space at `x` is the leading range at the chart image of `x` of the
-derivative of the coordinate expression of `u` in the preferred charts at `x` and `u x`. The
-tangent space `TangentSpace I (u x)` is the model space `E` by definition, so this equation of
-submodules of `E` is the unfolding of `TauCeti.generalizedTangentSpace`. -/
+/-- The generalized tangent space at {lean}`x` is the leading range at the chart image of {lean}`x`
+of the derivative of the coordinate expression of {lean}`u` in the preferred charts at {lean}`x` and
+{lean}`u x`. The tangent space {lean}`TangentSpace I (u x)` is the model space {lean}`E` by
+definition, so this equation of submodules of {lean}`E` is the unfolding of
+{name}`TauCeti.generalizedTangentSpace`. -/
 theorem generalizedTangentSpace_def (u : S → N) (x : S) :
     generalizedTangentSpace I u x =
       (leadingRange (fderiv ℝ (writtenInExtChartAt 𝓘(ℝ, ℂ) I x u)) (extChartAt 𝓘(ℝ, ℂ) x x) :
@@ -166,24 +184,24 @@ theorem generalizedTangentSpace_def (u : S → N) (x : S) :
   (rfl)
 
 variable (I) in
-/-- The fibres of the generalized tangent bundle of `u`, as subspaces of the fibres of the pullback
-`u *ᵖ TangentSpace I` of the tangent bundle: the form in which they are a subbundle, with the
-topology `TauCeti.subbundleTopology` and the local frames of
-`TauCeti.hasLocalContMDiffSubbundleFrames_generalizedTangentSpace`. -/
+/-- The fibres of the generalized tangent bundle of {lean}`u`, as subspaces of the fibres of the
+pullback $`u^{*} \operatorname{TangentSpace}(I)` of the tangent bundle: the form in which they are a
+subbundle, with the topology {name}`TauCeti.subbundleTopology` and the local frames of
+{forward}`TauCeti.hasLocalContMDiffSubbundleFrames_generalizedTangentSpace`. -/
 abbrev generalizedTangentSubbundle (u : S → N) (x : S) :
     Submodule ℝ ((u *ᵖ (TangentSpace I)) x) :=
   generalizedTangentSpace I u x
 
-/-- Membership form of `TauCeti.generalizedTangentSpace_def`: a tangent vector at `u x`, which is a
-vector of the model space `E`, lies in the generalized tangent space exactly when it lies in the
-leading range. -/
+/-- Membership form of {name}`TauCeti.generalizedTangentSpace_def`: a tangent vector at {lean}`u x`,
+which is a vector of the model space {lean}`E`, lies in the generalized tangent space exactly when
+it lies in the leading range. -/
 theorem mem_generalizedTangentSpace_iff_mem_leadingRange {u : S → N} {x : S}
     (w : TangentSpace I (u x)) :
     w ∈ generalizedTangentSpace I u x ↔
       w ∈ leadingRange (fderiv ℝ (writtenInExtChartAt 𝓘(ℝ, ℂ) I x u)) (extChartAt 𝓘(ℝ, ℂ) x x) :=
   Iff.rfl
 
-/-- **The generalized tangent space at a regular point.** At a point where a `C¹` curve has
+/-- *The generalized tangent space at a regular point.* At a point where a $`C^1` curve has
 nonzero derivative, the generalized tangent space is the range of the derivative. -/
 theorem generalizedTangentSpace_eq_range_mfderiv {u : S → N} {x : S}
     (hu : ContMDiffAt 𝓘(ℝ, ℂ) I 1 u x) (hx : mfderiv 𝓘(ℝ, ℂ) I u x ≠ 0) :
@@ -198,31 +216,32 @@ theorem generalizedTangentSpace_eq_range_mfderiv {u : S → N} {x : S}
   rfl
 
 variable (I) in
-/-- The **order of `x` as a critical point** of a curve `u : S → N` on a Riemann surface,
-`ord(du; x)`: the leading order at the chart image of `x` of the derivative of the coordinate
-expression of `u` in the preferred charts at `x` and `u x` (`TauCeti.criticalPointOrder_def`).
-It is the exponent `k` of any factorization `dg_z = F z ∘ (z - a) ^ k` of that derivative off
-`a`, with `F` continuous and nonzero at the chart image `a` of `x`
-(`TauCeti.criticalPointOrder_eq_of_fderiv_eq`). It is `0` at a regular point of a `C¹` curve
-(`TauCeti.criticalPointOrder_eq_zero_of_mfderiv_ne_zero`), and positive exactly at the critical
-points of a nonconstant smooth pseudoholomorphic curve on a connected Riemann surface
-(`TauCeti.criticalPointOrder_pos_iff`). Where the derivative has no leading factorization, for
-example along a locally constant curve, it is `0`
-(`TauCeti.criticalPointOrder_eq_zero_of_eventuallyConst`). -/
+/-- The *order of {lean}`x` as a critical point* of a curve $`u : S \to N` on a Riemann surface,
+$`\operatorname{ord}(du; x)`: the leading order at the chart image of {lean}`x` of the derivative of
+the coordinate expression of {lean}`u` in the preferred charts at {lean}`x` and {lean}`u x`
+({forward}`TauCeti.criticalPointOrder_def`). It is the exponent $`k` of any factorization
+$`dg_z = F z \circ (z - a)^k` of that derivative off $`a`, with $`F` continuous and nonzero at the
+chart image $`a` of {lean}`x` ({forward}`TauCeti.criticalPointOrder_eq_of_fderiv_eq`). It is $`0` at
+a regular point of a $`C^1` curve
+({forward}`TauCeti.criticalPointOrder_eq_zero_of_mfderiv_ne_zero`), and positive exactly at the
+critical points of a nonconstant smooth pseudoholomorphic curve on a connected Riemann surface
+({forward}`TauCeti.criticalPointOrder_pos_iff`). Where the derivative has no leading factorization,
+for example along a locally constant curve, it is $`0`
+({forward}`TauCeti.criticalPointOrder_eq_zero_of_eventuallyConst`). -/
 def criticalPointOrder (u : S → N) (x : S) : ℕ :=
   leadingOrder (fderiv ℝ (writtenInExtChartAt 𝓘(ℝ, ℂ) I x u)) (extChartAt 𝓘(ℝ, ℂ) x x)
 
 variable (I) in
-/-- The order of `x` as a critical point is the leading order at the chart image of `x` of the
-derivative of the coordinate expression of `u` in the preferred charts at `x` and `u x`. This is
-the unfolding of `TauCeti.criticalPointOrder`. -/
+/-- The order of {lean}`x` as a critical point is the leading order at the chart image of {lean}`x`
+of the derivative of the coordinate expression of {lean}`u` in the preferred charts at {lean}`x` and
+{lean}`u x`. This is the unfolding of {name}`TauCeti.criticalPointOrder`. -/
 theorem criticalPointOrder_def (u : S → N) (x : S) :
     criticalPointOrder I u x =
       leadingOrder (fderiv ℝ (writtenInExtChartAt 𝓘(ℝ, ℂ) I x u)) (extChartAt 𝓘(ℝ, ℂ) x x) :=
   (rfl)
 
-/-- **A regular point has order zero.** At a point where a `C¹` curve has nonzero derivative, its
-order as a critical point is `0`. -/
+/-- *A regular point has order zero.* At a point where a $`C^1` curve has nonzero derivative, its
+order as a critical point is $`0`. -/
 theorem criticalPointOrder_eq_zero_of_mfderiv_ne_zero {u : S → N} {x : S}
     (hu : ContMDiffAt 𝓘(ℝ, ℂ) I 1 u x) (hx : mfderiv 𝓘(ℝ, ℂ) I u x ≠ 0) :
     criticalPointOrder I u x = 0 := by
@@ -230,8 +249,9 @@ theorem criticalPointOrder_eq_zero_of_mfderiv_ne_zero {u : S → N} {x : S}
   exact leadingOrder_eq_zero (hu.contDiffAt_writtenInExtChartAt.continuousAt_fderiv one_ne_zero)
     (by rwa [hd])
 
-/-- **A locally constant curve has order zero.** A curve constant near `x` has order `0` at `x`:
-its derivative vanishes near `x`, and the zero family has no leading factorization. -/
+/-- *A locally constant curve has order zero.* A curve constant near {lean}`x` has order $`0` at
+{lean}`x`: its derivative vanishes near {lean}`x`, and the zero family has no leading factorization.
+-/
 theorem criticalPointOrder_eq_zero_of_eventuallyConst {u : S → N} {x : S}
     (hu : EventuallyConst u (𝓝 x)) : criticalPointOrder I u x = 0 := by
   -- The coordinate expression of `u` is constant near the chart image of `x`.
@@ -252,9 +272,10 @@ section Factor
 
 variable {u : S → N} {x₀ : S} {k : ℕ} {r : ℝ} {F : ℂ → ℂ →L[ℝ] E}
 
-/-- At the centre `x₀`, the generalized tangent space is the range of the leading value of any
-factorization `dg_z = F z ∘ (z - a) ^ k` of the derivative of the coordinate expression `g` of `u`
-on a ball about the chart image `a` of `x₀`, with `F` continuous and injective there. -/
+/-- At the centre {lean}`x₀`, the generalized tangent space is the range of the leading value of any
+factorization $`dg_z = F z \circ (z - a)^k` of the derivative of the coordinate expression $`g` of
+{lean}`u` on a ball about the chart image $`a` of {lean}`x₀`, with {lean}`F` continuous and
+injective there. -/
 theorem leadingRange_eq_range_of_fderiv_eq (hr : 0 < r)
     (hF : ContinuousOn F (ball (extChartAt 𝓘(ℝ, ℂ) x₀ x₀) r))
     (hinj : ∀ z ∈ ball (extChartAt 𝓘(ℝ, ℂ) x₀ x₀) r, Injective (F z))
@@ -268,9 +289,9 @@ theorem leadingRange_eq_range_of_fderiv_eq (hr : 0 < r)
     (ne_zero_of_injective (hinj _ hmem))
     (eventually_of_mem (nhdsWithin_le_nhds (ball_mem_nhds _ hr)) hfac)
 
-/-- Membership form of `TauCeti.leadingRange_eq_range_of_fderiv_eq`: at the centre `x₀`, a tangent
-vector at `u x₀` lies in the generalized tangent space exactly when it lies in the range of the
-leading value of the factorization. -/
+/-- Membership form of {name}`TauCeti.leadingRange_eq_range_of_fderiv_eq`: at the centre {lean}`x₀`,
+a tangent vector at {lean}`u x₀` lies in the generalized tangent space exactly when it lies in the
+range of the leading value of the factorization. -/
 theorem mem_generalizedTangentSpace_iff_of_fderiv_eq (hr : 0 < r)
     (hF : ContinuousOn F (ball (extChartAt 𝓘(ℝ, ℂ) x₀ x₀) r))
     (hinj : ∀ z ∈ ball (extChartAt 𝓘(ℝ, ℂ) x₀ x₀) r, Injective (F z))
@@ -282,9 +303,10 @@ theorem mem_generalizedTangentSpace_iff_of_fderiv_eq (hr : 0 < r)
   rw [mem_generalizedTangentSpace_iff_mem_leadingRange,
     leadingRange_eq_range_of_fderiv_eq hr hF hinj hfac]
 
-/-- At the centre `x₀`, the order of `x₀` as a critical point is the exponent `k` of any
-factorization `dg_z = F z ∘ (z - a) ^ k`, off the chart image `a` of `x₀`, of the derivative of the
-coordinate expression `g` of `u`, with `F` continuous and nonzero at `a`. -/
+/-- At the centre {lean}`x₀`, the order of {lean}`x₀` as a critical point is the exponent {lean}`k`
+of any factorization $`dg_z = F z \circ (z - a)^k`, off the chart image $`a` of {lean}`x₀`, of the
+derivative of the coordinate expression $`g` of {lean}`u`, with {lean}`F` continuous and nonzero at
+$`a`. -/
 theorem criticalPointOrder_eq_of_fderiv_eq (hF : ContinuousAt F (extChartAt 𝓘(ℝ, ℂ) x₀ x₀))
     (hF₀ : F (extChartAt 𝓘(ℝ, ℂ) x₀ x₀) ≠ 0)
     (hfac : ∀ᶠ z in 𝓝[≠] extChartAt 𝓘(ℝ, ℂ) x₀ x₀,
@@ -293,10 +315,10 @@ theorem criticalPointOrder_eq_of_fderiv_eq (hF : ContinuousAt F (extChartAt 𝓘
     criticalPointOrder I u x₀ = k :=
   leadingOrder_eq hF hF₀ hfac
 
-/-- Ball form of `TauCeti.criticalPointOrder_eq_of_fderiv_eq`: at the centre `x₀`, the order of
-`x₀` as a critical point is the exponent `k` of any factorization `dg_z = F z ∘ (z - a) ^ k` of the
-derivative of the coordinate expression `g` of `u` on a ball about the chart image `a` of `x₀`,
-with `F` continuous and injective there. -/
+/-- Ball form of {name}`TauCeti.criticalPointOrder_eq_of_fderiv_eq`: at the centre {lean}`x₀`, the
+order of {lean}`x₀` as a critical point is the exponent {lean}`k` of any factorization
+$`dg_z = F z \circ (z - a)^k` of the derivative of the coordinate expression $`g` of {lean}`u` on a
+ball about the chart image $`a` of {lean}`x₀`, with {lean}`F` continuous and injective there. -/
 theorem criticalPointOrder_eq_of_fderiv_eq_of_ball (hr : 0 < r)
     (hF : ContinuousOn F (ball (extChartAt 𝓘(ℝ, ℂ) x₀ x₀) r))
     (hinj : ∀ z ∈ ball (extChartAt 𝓘(ℝ, ℂ) x₀ x₀) r, Injective (F z))
@@ -310,13 +332,13 @@ theorem criticalPointOrder_eq_of_fderiv_eq_of_ball (hr : 0 < r)
 
 variable [IsManifold 𝓘(ℝ, ℂ) 1 S] [IsManifold I 1 N]
 
-/-- **The generalized tangent space read in a chart.** Let the derivative of the coordinate
-expression `g` of a `C¹` curve `u` in the preferred charts at `x₀` and `u x₀` factor as
-`dg_z = F z ∘ (z - a) ^ k` on a ball about the chart image `a` of `x₀` mapped into the target chart,
-with `F` continuous and injective there. Then at every point `x` of the chart with chart image in
-the ball, a tangent vector lies in the generalized tangent space exactly when its coordinates in
-the trivialization of the tangent bundle at `u x₀` lie in the range of `F` at the chart image of
-`x`. -/
+/-- *The generalized tangent space read in a chart.* Let the derivative of the coordinate expression
+$`g` of a $`C^1` curve {lean}`u` in the preferred charts at {lean}`x₀` and {lean}`u x₀` factor as
+$`dg_z = F z \circ (z - a)^k` on a ball about the chart image $`a` of {lean}`x₀` mapped into the
+target chart, with {lean}`F` continuous and injective there. Then at every point {lean}`x` of the
+chart with chart image in the ball, a tangent vector lies in the generalized tangent space exactly
+when its coordinates in the trivialization of the tangent bundle at {lean}`u x₀` lie in the range of
+{lean}`F` at the chart image of {lean}`x`. -/
 theorem mem_generalizedTangentSpace_iff_trivializationAt (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u)
     (hr : 0 < r)
     (hs : ∀ z ∈ ball (extChartAt 𝓘(ℝ, ℂ) x₀ x₀) r,
@@ -385,20 +407,22 @@ section LeadingFactorFrame
 variable [IsManifold 𝓘(ℂ) ∞ S] [IsManifold I ∞ N] (u : C^∞⟮𝓘(ℝ, ℂ), S; I, N⟯) {x₀ : S} {k : ℕ}
   {r : ℝ} {F : ℂ → ℂ →L[ℝ] E}
 
-/-- The family of vectors of the pullback `u *ᵖ TangentSpace I` with coordinates `F z 1` and
-`F z i`, `z` the chart image of the point in the chart at `x₀`, in the trivialization of the tangent
-bundle at `u x₀`. When `F` is a leading factor of the derivative of `u` in the charts at `x₀` and
-`u x₀`, this is a smooth local frame of the generalized tangent bundle
-(`TauCeti.isSubbundleFrameOn_generalizedTangentFrame`); when `F` is moreover complex linear for
-`J`, the frame is adapted to `J` (`TauCeti.apply_generalizedTangentFrame_zero`). -/
+/-- The family of vectors of the pullback $`u^{*} \operatorname{TangentSpace}(I)` with coordinates
+$`F(z)(1)` and $`F(z)(i)`, $`z` the chart image of the point in the chart at {lean}`x₀`, in the
+trivialization of the tangent bundle at {lean}`u x₀`. When {lean}`F` is a leading factor of the
+derivative of {lean}`u` in the charts at {lean}`x₀` and {lean}`u x₀`, this is a smooth local frame
+of the generalized tangent bundle ({forward}`TauCeti.isSubbundleFrameOn_generalizedTangentFrame`);
+when {lean}`F` is moreover complex linear for $`J`, the frame is adapted to $`J`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.GeneralizedTangent.EulerNumber")}`TauCeti.apply_generalizedTangentFrame_zero`).
+-/
 def generalizedTangentFrame (x₀ : S) (F : ℂ → ℂ →L[ℝ] E) (i : Fin 2) (x : S) :
     ((u : S → N) *ᵖ (TangentSpace I)) x :=
   (trivializationAt E (TangentSpace I) (u x₀)).symm (u x)
     (F (extChartAt 𝓘(ℝ, ℂ) x₀ x) (Complex.basisOneI i))
 
 omit [IsManifold 𝓘(ℂ) ∞ S] in
-/-- The leading factor frame is read off the trivialization of the tangent bundle at `u x₀`. This
-is the unfolding of `TauCeti.generalizedTangentFrame`. -/
+/-- The leading factor frame is read off the trivialization of the tangent bundle at {lean}`u x₀`.
+This is the unfolding of {name}`TauCeti.generalizedTangentFrame`. -/
 theorem generalizedTangentFrame_apply (x₀ : S) (F : ℂ → ℂ →L[ℝ] E) (i : Fin 2) (x : S) :
     generalizedTangentFrame u x₀ F i x = (trivializationAt E (TangentSpace I) (u x₀)).symm (u x)
       (F (extChartAt 𝓘(ℝ, ℂ) x₀ x) (Complex.basisOneI i)) :=
@@ -407,8 +431,9 @@ theorem generalizedTangentFrame_apply (x₀ : S) (F : ℂ → ℂ →L[ℝ] E) (
 variable {u}
 
 omit [IsManifold 𝓘(ℂ) ∞ S] [IsManifold I ∞ N] in
-/-- If `u` maps the points of the chart at `x₀` with chart image in a ball about the chart image of
-`x₀` into the chart at `u x₀`, then it maps each such point `x` into the chart at `u x₀`. -/
+/-- If {lean}`u` maps the points of the chart at {lean}`x₀` with chart image in a ball about the
+chart image of {lean}`x₀` into the chart at {lean}`u x₀`, then it maps each such point {lean}`x`
+into the chart at {lean}`u x₀`. -/
 theorem apply_mem_extChartAt_source_of_mem_ball
     (hs : ∀ z ∈ ball (extChartAt 𝓘(ℝ, ℂ) x₀ x₀) r,
       u ((extChartAt 𝓘(ℝ, ℂ) x₀).symm z) ∈ (extChartAt I (u x₀)).source)
@@ -419,8 +444,8 @@ theorem apply_mem_extChartAt_source_of_mem_ball
   rwa [(extChartAt 𝓘(ℝ, ℂ) x₀).left_inv hx.1] at h
 
 omit [IsManifold 𝓘(ℂ) ∞ S] in
-/-- The form of `TauCeti.apply_mem_extChartAt_source_of_mem_ball` for the base set of the
-trivialization of the tangent bundle at `u x₀`. -/
+/-- The form of {name}`TauCeti.apply_mem_extChartAt_source_of_mem_ball` for the base set of the
+trivialization of the tangent bundle at {lean}`u x₀`. -/
 theorem apply_mem_trivializationAt_baseSet_of_mem_ball
     (hs : ∀ z ∈ ball (extChartAt 𝓘(ℝ, ℂ) x₀ x₀) r,
       u ((extChartAt 𝓘(ℝ, ℂ) x₀).symm z) ∈ (extChartAt I (u x₀)).source)
@@ -430,12 +455,12 @@ theorem apply_mem_trivializationAt_baseSet_of_mem_ball
   rw [TangentBundle.trivializationAt_baseSet, ← extChartAt_source I]
   exact apply_mem_extChartAt_source_of_mem_ball hs hx
 
-/-- **The leading factor frame of the generalized tangent bundle.** Let the derivative of the
-coordinate expression of a smooth curve `u` in the preferred charts at `x₀` and `u x₀` factor as
-`dg_z = F z ∘ (z - a) ^ k` on a ball of radius `r` about the chart image `a` of `x₀` mapped into
-the target chart, with `F` smooth and injective there. Then the vectors with coordinates `F z 1`
-and `F z i` form a smooth local frame of the generalized tangent bundle over the points of the chart
-with chart image in the ball. -/
+/-- *The leading factor frame of the generalized tangent bundle.* Let the derivative of the
+coordinate expression of a smooth curve {lean}`u` in the preferred charts at {lean}`x₀` and
+{lean}`u x₀` factor as $`dg_z = F z \circ (z - a)^k` on a ball of radius {lean}`r` about the chart
+image $`a` of {lean}`x₀` mapped into the target chart, with {lean}`F` smooth and injective there.
+Then the vectors with coordinates $`F(z)(1)` and $`F(z)(i)` form a smooth local frame of the
+generalized tangent bundle over the points of the chart with chart image in the ball. -/
 theorem isSubbundleFrameOn_generalizedTangentFrame (hr : 0 < r)
     (hs : ∀ z ∈ ball (extChartAt 𝓘(ℝ, ℂ) x₀ x₀) r,
       u ((extChartAt 𝓘(ℝ, ℂ) x₀).symm z) ∈ (extChartAt I (u x₀)).source)
@@ -491,11 +516,11 @@ section Curve
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℂ) ∞ S] [I.Boundaryless] [IsManifold I ∞ N]
   [PreconnectedSpace S] {J : SmoothAlmostComplexStructure I N} {u : S → N}
 
-/-- **The leading factor of a pseudoholomorphic curve in charts.** The derivative of a nonconstant
+/-- *The leading factor of a pseudoholomorphic curve in charts.* The derivative of a nonconstant
 smooth pseudoholomorphic curve on a connected Riemann surface factors in the preferred charts at
-`x₀` and `u x₀`: on a ball about the chart image `a` of `x₀`, mapped by the coordinate expression
-`g` into the target chart, `dg_z = F z ∘ (z - a) ^ k` with `F z` injective and complex linear for
-the structure read in the chart. -/
+{lean}`x₀` and {lean}`u x₀`: on a ball about the chart image $`a` of {lean}`x₀`, mapped by the
+coordinate expression $`g` into the target chart, $`dg_z = F z \circ (z - a)^k` with $`F(z)`
+injective and complex linear for the structure read in the chart. -/
 theorem exists_fderiv_writtenInExtChartAt_eq_comp_lsmul_sub_pow
     (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) (x₀ : S) :
@@ -535,7 +560,7 @@ theorem exists_fderiv_writtenInExtChartAt_eq_comp_lsmul_sub_pow
         by rwa [writtenInExtChartAt_apply_extChartAt (mem_extChartAt_source x₀)]⟩
   exact ⟨k, r, hr, fun w hw ↦ hBs w (hsub hw), F, hF, hinj, hJF, hfac⟩
 
-/-- **The generalized tangent space is a complex line.** The almost complex structure maps each
+/-- *The generalized tangent space is a complex line.* The almost complex structure maps each
 fibre of the generalized tangent bundle of a nonconstant smooth pseudoholomorphic curve on a
 connected Riemann surface into itself. -/
 theorem toEndomorphism_apply_mem_generalizedTangentSpace (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
@@ -553,7 +578,7 @@ theorem toEndomorphism_apply_mem_generalizedTangentSpace (hu : ContMDiff 𝓘(�
   simp only [ContinuousLinearMap.comp_apply, lsmul_apply, smul_eq_mul] at h
   exact h.symm
 
-/-- **The generalized tangent space is a plane.** Each fibre of the generalized tangent bundle of
+/-- *The generalized tangent space is a plane.* Each fibre of the generalized tangent bundle of
 a nonconstant smooth pseudoholomorphic curve on a connected Riemann surface has real dimension
 two. -/
 theorem finrank_generalizedTangentSpace (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
@@ -566,9 +591,10 @@ theorem finrank_generalizedTangentSpace (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
   exact (LinearMap.finrank_range_of_inj (hinj _ (mem_ball_self hr))).trans
     Complex.finrank_real_complex
 
-/-- **The generalized tangent bundle is a smooth subbundle.** The generalized tangent spaces of a
-nonconstant smooth pseudoholomorphic curve `u` on a connected Riemann surface have smooth local
-frames of size two in the pullback `u *ᵖ TangentSpace I` of the tangent bundle. -/
+/-- *The generalized tangent bundle is a smooth subbundle.* The generalized tangent spaces of a
+nonconstant smooth pseudoholomorphic curve {lean}`u` on a connected Riemann surface have smooth
+local frames of size two in the pullback $`u^{*} \operatorname{TangentSpace}(I)` of the tangent
+bundle. -/
 theorem hasLocalContMDiffSubbundleFrames_generalizedTangentSpace
     (u : C^∞⟮𝓘(ℝ, ℂ), S; I, N⟯) (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u)
     (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
@@ -586,7 +612,7 @@ theorem hasLocalContMDiffSubbundleFrames_generalizedTangentSpace
 
 /-! ### The order of a critical point -/
 
-/-- **The critical points are the points of positive order.** A point of a nonconstant smooth
+/-- *The critical points are the points of positive order.* A point of a nonconstant smooth
 pseudoholomorphic curve on a connected Riemann surface has positive order as a critical point
 exactly when the derivative of the curve vanishes there. -/
 theorem criticalPointOrder_pos_iff (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
@@ -607,8 +633,8 @@ theorem criticalPointOrder_pos_iff (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
     sub_self]
   exact hk
 
-/-- **The points of order zero are the immersed points.** A point of a nonconstant smooth
-pseudoholomorphic curve on a connected Riemann surface has order `0` as a critical point exactly
+/-- *The points of order zero are the immersed points.* A point of a nonconstant smooth
+pseudoholomorphic curve on a connected Riemann surface has order $`0` as a critical point exactly
 when the derivative of the curve is injective there. -/
 theorem criticalPointOrder_eq_zero_iff (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
@@ -639,11 +665,11 @@ variable {S' : Type*} [TopologicalSpace S'] [ChartedSpace ℂ S'] [IsManifold �
 
 open RiemannSurface
 
-/-- **The order of a critical point of a composite.** Let `u` be a nonconstant smooth
-pseudoholomorphic curve on a connected Riemann surface `S`, and `φ : S' → S` a map of Riemann
-surfaces, holomorphic near `x`, with local multiplicity `e` at `x`. Then `x` has order
-`(e - 1) + e * ord(du; φ x)` as a critical point of `u ∘ φ`. If `φ` is constant near `x`, then
-`e = 0` and both sides vanish. -/
+/-- *The order of a critical point of a composite.* Let {lean}`u` be a nonconstant smooth
+pseudoholomorphic curve on a connected Riemann surface {lean}`S`, and $`\varphi : S' \to S` a map of
+Riemann surfaces, holomorphic near {lean}`x`, with local multiplicity $`e` at {lean}`x`. Then
+{lean}`x` has order $`(e - 1) + e \cdot \operatorname{ord}(du; \varphi(x))` as a critical point of
+$`u \circ \varphi`. If {lean}`φ` is constant near {lean}`x`, then $`e = 0` and both sides vanish. -/
 theorem criticalPointOrder_comp (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     {φ : S' → S} {x : S'} (hφ : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) φ y) :
@@ -689,9 +715,9 @@ theorem criticalPointOrder_comp (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
     leadingOrder_congr (heq.fderiv.filter_mono nhdsWithin_le_nhds),
     leadingOrder_fderiv_comp_of_analyticOrderAt hg hFc hF₀ he he₀]
 
-/-- **Invariance of the order under reparametrization.** Composing a nonconstant smooth
+/-- *Invariance of the order under reparametrization.* Composing a nonconstant smooth
 pseudoholomorphic curve on a connected Riemann surface with a map of Riemann surfaces that is
-holomorphic near `x` and has local multiplicity one at `x` does not change the order. -/
+holomorphic near {lean}`x` and has local multiplicity one at {lean}`x` does not change the order. -/
 theorem criticalPointOrder_comp_of_localMultiplicity_eq_one (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     {φ : S' → S} {x : S'} (hφ : ∀ᶠ y in 𝓝 x, MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) φ y)
@@ -699,9 +725,10 @@ theorem criticalPointOrder_comp_of_localMultiplicity_eq_one (hu : ContMDiff 𝓘
     criticalPointOrder I (u ∘ φ) x = criticalPointOrder I u (φ x) := by
   rw [criticalPointOrder_comp hu hJu hne hφ, hφ₁, Nat.sub_self, zero_add, one_mul]
 
-/-- **Naturality of the order under biholomorphisms.** For a nonconstant smooth pseudoholomorphic
-curve `u` on a connected Riemann surface `S` and a biholomorphism `ψ : S' → S`, a point `x` has the
-same order as a critical point of `u ∘ ψ` as `ψ x` has for `u`. -/
+/-- *Naturality of the order under biholomorphisms.* For a nonconstant smooth pseudoholomorphic
+curve {lean}`u` on a connected Riemann surface {lean}`S` and a biholomorphism $`\psi : S' \to S`, a
+point {lean}`x` has the same order as a critical point of $`u \circ \psi` as {lean}`ψ x` has for
+{lean}`u`. -/
 theorem criticalPointOrder_comp_diffeomorph (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
     (ψ : S' ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ S) (x : S') :
@@ -713,16 +740,17 @@ theorem criticalPointOrder_comp_diffeomorph (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞
 end Curve
 
 variable (I) in
-/-- The **total order of the critical points** of a curve `u : S → N` on a Riemann surface,
-`Z(du) = Σ_x ord(du; x)`. For a nonconstant smooth pseudoholomorphic curve on a compact connected
-Riemann surface the sum is finite (`TauCeti.finite_support_criticalPointOrder`), and it vanishes
-exactly when the curve is an immersion (`TauCeti.totalCriticalPointOrder_eq_zero_iff`). -/
+/-- The *total order of the critical points* of a curve $`u : S \to N` on a Riemann surface,
+$`Z(du) = \sum_x \operatorname{ord}(du; x)`. For a nonconstant smooth pseudoholomorphic curve on a
+compact connected Riemann surface the sum is finite
+({name}`TauCeti.finite_support_criticalPointOrder`), and it vanishes exactly when the curve is an
+immersion ({forward}`TauCeti.totalCriticalPointOrder_eq_zero_iff`). -/
 def totalCriticalPointOrder (u : S → N) : ℕ :=
   ∑ᶠ x, criticalPointOrder I u x
 
 variable (I) in
 /-- The total order of the critical points is the sum of the orders of all points. This is the
-unfolding of `TauCeti.totalCriticalPointOrder`. -/
+unfolding of {name}`TauCeti.totalCriticalPointOrder`. -/
 theorem totalCriticalPointOrder_def (u : S → N) :
     totalCriticalPointOrder I u = ∑ᶠ x, criticalPointOrder I u x :=
   (rfl)
@@ -739,8 +767,8 @@ theorem criticalPointOrder_le_totalCriticalPointOrder (hu : ContMDiff 𝓘(ℝ, 
     (x : S) : criticalPointOrder I u x ≤ totalCriticalPointOrder I u :=
   single_le_finsum x (finite_support_criticalPointOrder hu hJu hne) fun _ ↦ Nat.zero_le _
 
-/-- **The total order vanishes exactly for immersions.** A nonconstant smooth pseudoholomorphic
-curve on a compact connected Riemann surface has total critical order `Z(du) = 0` exactly when its
+/-- *The total order vanishes exactly for immersions.* A nonconstant smooth pseudoholomorphic
+curve on a compact connected Riemann surface has total critical order $`Z(du) = 0` exactly when its
 derivative is injective at every point. -/
 theorem totalCriticalPointOrder_eq_zero_iff (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
@@ -751,7 +779,7 @@ theorem totalCriticalPointOrder_eq_zero_iff (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞
   rw [totalCriticalPointOrder_def, finsum_congr h, finsum_zero]
 
 omit [CompactSpace S] in
-/-- **Naturality of the total order under biholomorphisms.** Reparametrizing a nonconstant smooth
+/-- *Naturality of the total order under biholomorphisms.* Reparametrizing a nonconstant smooth
 pseudoholomorphic curve on a connected Riemann surface by a biholomorphism does not change the
 total order of its critical points. -/
 theorem totalCriticalPointOrder_comp_diffeomorph {S' : Type*} [TopologicalSpace S']

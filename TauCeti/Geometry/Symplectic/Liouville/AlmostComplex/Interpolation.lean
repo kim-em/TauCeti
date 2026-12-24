@@ -8,55 +8,60 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Continuation.AlmostComplex.Manifold
 public import TauCeti.Geometry.Symplectic.Liouville.AlmostComplex
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Covector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolating almost complex structures of contact type
 
-Let `M` be a completion of a Liouville domain `W ⊆ M` for the form `ω` with primitive `α`, let `Z`
-be its Liouville field, and let `r = TauCeti.liouvilleRadialCoordinate Z W` be the radial
-coordinate of the cylindrical end. An almost complex structure `J` is of **contact type** on
-`{r > R}` when `dr ∘ J = -α` there. Floer strips and cylinders, and the continuation strips and
-cylinders between them, stay in `{r ≤ R}` when their almost complex structures are of contact type
-and tame on `{r > R}`, at every point of the domain
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_strip_boundary_of_le_ends`,
-`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends`). This file shows
-that the interpolations by which continuation data are built keep this condition.
+Let $`M` be a completion of a Liouville domain $`W \subseteq M` for the form $`\omega` with
+primitive $`\alpha`, let $`Z` be its Liouville field, and let
+$`r = \operatorname{liouvilleRadialCoordinate}(Z, W)` be the radial coordinate of the cylindrical
+end. An almost complex structure $`J` is of *contact type* on $`\{r > R\}` when
+$`dr \circ J = -\alpha` there. Floer strips and cylinders, and the continuation strips and cylinders
+between them, stay in $`\{r \le R\}` when their almost complex structures are of contact type and
+tame on $`\{r > R\}`, at every point of the domain
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.NoEscape")}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_strip_boundary_of_le_ends`,
+{name (scope := "TauCeti.Geometry.Symplectic.Liouville.FloerNoEscape")}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends`).
+This file shows that the interpolations by which continuation data are built keep this condition.
 
-At a point `x` of the end, a structure `J` is of contact type exactly when
-`dr_x ∘ J_x = dr_x ∘ J₀ x` for one `J₀` of contact type. Relative to a compatible `J₀`, this is
-the linear condition `dr_x ∘ C = 0` on the Cayley coordinate `C` of `J`
-(`TauCeti.AlmostComplexStructure.comp_cayley_eq_zero_iff`), which survives the Cayley segments and
-contractions (`TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Covector`). Hence:
+At a point $`x` of the end, a structure $`J` is of contact type exactly when
+$`dr_x \circ J_x = dr_x \circ J_0 x` for one $`J_0` of contact type. Relative to a compatible
+$`J_0`, this is the linear condition $`dr_x \circ C = 0` on the Cayley coordinate $`C` of $`J`
+({name}`TauCeti.AlmostComplexStructure.comp_cayley_eq_zero_iff`), which survives the Cayley segments
+and contractions ({module}`TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Covector`).
+Hence:
 
-* **Continuation homotopies.** If the end families `J₁ t` and `J₂ t` and the base structure `J₀`
-  are of contact type on `{r > R}`, so is the continuation homotopy
-  `TauCeti.SmoothTwoForm.Compatible.continuationAlmostComplex` at every `(s, t)`
-  (`TauCeti.SmoothTwoForm.Compatible.mvfderiv_continuationAlmostComplex_apply_eq_neg`). It
+* *Continuation homotopies.* If the end families $`J_1 t` and $`J_2 t` and the base structure $`J_0`
+  are of contact type on $`\{r > R\}`, so is the continuation homotopy
+  {name}`TauCeti.SmoothTwoForm.Compatible.continuationAlmostComplex` at every $`(s, t)`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.mvfderiv_continuationAlmostComplex_apply_eq_neg`). It
   therefore satisfies the contact-type hypothesis of the no-escape theorems uniformly in the
-  domain, and equals the prescribed end structures for `s ≤ 0` and `s ≥ 1`.
-* **Contractibility.** On a σ-compact completion and for `R > 1`, the smooth `ω`-compatible
-  structures of contact type on `{r > R}` form a contractible space, for the `C^∞` topology of any
-  covering frame system of `End(TM)`
-  (in the namespace `TauCeti.IsLiouvilleCompletion`,
-  `contractibleSpace_compatible_mvfderiv_apply_eq_neg_frameTopology`). It is nonempty by
-  `TauCeti.IsLiouvilleCompletion.exists_compatible_mvfderiv_apply_eq_neg`, and the Cayley
-  contraction onto any of its members stays in it.
+  domain, and equals the prescribed end structures for $`s \le 0` and $`s \ge 1`.
+* *Contractibility.* On a σ-compact completion and for $`R > 1`, the smooth $`\omega`-compatible
+  structures of contact type on $`\{r > R\}` form a contractible space, for the $`C^{\infty}`
+  topology of any covering frame system of $`\operatorname{End}(TM)` (in the namespace
+  {name}`TauCeti.IsLiouvilleCompletion`,
+  {forward (full := TauCeti.IsLiouvilleCompletion.contractibleSpace_compatible_mvfderiv_apply_eq_neg_frameTopology)}`contractibleSpace_compatible_mvfderiv_apply_eq_neg_frameTopology`).
+  It is nonempty by {name}`TauCeti.IsLiouvilleCompletion.exists_compatible_mvfderiv_apply_eq_neg`,
+  and the Cayley contraction onto any of its members stays in it.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.Compatible.mvfderiv_continuationAlmostComplex_apply_eq_neg`: the
+* {forward}`TauCeti.SmoothTwoForm.Compatible.mvfderiv_continuationAlmostComplex_apply_eq_neg`: the
   continuation homotopy between structures of contact type, based at a structure of contact type,
   is of contact type.
-* `TauCeti.IsLiouvilleCompletion.contractibleSpace_compatible_mvfderiv_apply_eq_neg_frameTopology`:
-  the compatible structures of contact type on `{r > R}` form a contractible space.
+* {forward}`TauCeti.IsLiouvilleCompletion.contractibleSpace_compatible_mvfderiv_apply_eq_neg_frameTopology`:
+  the compatible structures of contact type on $`\{r > R\}` form a contractible space.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (almost complex structures of contact type on Liouville completions).
-* M. Abouzaid and P. Seidel, *An open string analogue of Viterbo functoriality*, Geom. Topol.
-  **14** (2010), 627--718; arXiv:0712.3177v2, Section 7.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* M. Abouzaid and P. Seidel, _An open string analogue of Viterbo functoriality_, Geom. Topol.
+  *14* (2010), 627--718; arXiv:0712.3177v2, Section 7.
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Proposition 2.5.13 (the Cayley chart on tame and compatible complex
   structures).
 -/
@@ -80,10 +85,10 @@ namespace SmoothTwoForm.Compatible
 variable {σ : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M}
   {J₁ J₂ : ℝ → SmoothAlmostComplexStructure I M}
 
-/-- **Continuation homotopies of structures of contact type are of contact type.** Let `J₀` be
-`σ`-compatible and `J₁ t`, `J₂ t` be `σ`-tame. If `J₀` and every `J₁ t` and `J₂ t` are of contact
-type on `{r > R}`, that is `dr ∘ J = -α` there, then so is the continuation homotopy at every
-`z = (s, t)`. -/
+/-- *Continuation homotopies of structures of contact type are of contact type.* Let {lean}`J₀` be
+{lean}`σ`-compatible and $`J_1 t`, $`J_2 t` be {lean}`σ`-tame. If {lean}`J₀` and every $`J_1 t` and
+$`J_2 t` are of contact type on $`\{r > R\}`, that is $`dr \circ J = -\alpha` there, then so is the
+continuation homotopy at every $`z = (s, t)`. -/
 theorem mvfderiv_continuationAlmostComplex_apply_eq_neg (h₀ : σ.Compatible J₀)
     (hJ₁ : ∀ t, σ.Tames (J₁ t)) (hJ₂ : ∀ t, σ.Tames (J₂ t))
     (h₀c : ∀ x, R < liouvilleRadialCoordinate Z W x → ∀ v,
@@ -112,10 +117,10 @@ variable [I.Boundaryless] [T2Space M] {ω : SmoothTwoForm I M} {ι : Type*}
   [∀ i, MemTrivializationAtlas (e i)]
   (U : ι → TopologicalSpace.Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
-/-- **The compatible structures of contact type form a contractible space.** On a σ-compact
-completion of a Liouville domain and for `R > 1`, the smooth `ω`-compatible almost complex
-structures of contact type on `{r > R}`, that is with `dr ∘ J = -α` there, form a contractible
-space, for the `C^∞` topology of any covering frame system of `End(TM)`. -/
+/-- *The compatible structures of contact type form a contractible space.* On a σ-compact completion
+of a Liouville domain and for $`R > 1`, the smooth {lean}`ω`-compatible almost complex structures of
+contact type on $`\{r > R\}`, that is with $`dr \circ J = -\alpha` there, form a contractible space,
+for the $`C^{\infty}` topology of any covering frame system of $`\operatorname{End}(TM)`. -/
 theorem contractibleSpace_compatible_mvfderiv_apply_eq_neg_frameTopology [SigmaCompactSpace M]
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 < R)
     (hcover : ∀ x, ∃ i, x ∈ U i) :

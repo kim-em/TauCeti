@@ -10,83 +10,93 @@ public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Convex.Strict.Extreme
 import TauCeti.Algebra.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits and fixed points of the weight model
 
-This file continues `TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Basic`, which defines the
-weight model of a torus action at a fixed point: the rotation `TauCeti.weightRotation`, its
-generator `TauCeti.weightGenerator`, and the moment map
-`μ(q, p) = -½ Σ_i (q_i² + p_i²) α_i` of the weights `α : ι → StrongDual ℝ 𝔱`.
+This file continues {module}`TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Basic`, which
+defines the weight model of a torus action at a fixed point: the rotation
+{name}`TauCeti.weightRotation`, its generator {name}`TauCeti.weightGenerator`, and the moment map
+$`\mu(q, p) = -\frac{1}{2} \sum_i (q_i^2 + p_i^2) \alpha_i` of the weights
+$`\alpha : \iota \to \operatorname{StrongDual}(\mathbb{R}, \mathfrak{t})`.
 
-The image of the derivative of `μ` at `z` is the span of the weights `α_i` with `z_i ≠ 0`, and the
-orbit through `z` has dimension the rank of these weights.
+The image of the derivative of $`\mu` at $`z` is the span of the weights $`\alpha_i` with
+$`z_i \ne 0`, and the orbit through $`z` has dimension the rank of these weights.
 
-Globally, the rotation by `θ` is the identity exactly when every `θ_i` lies in `2πℤ`, the full
-torus `(ℝ / 2πℤ)^ι` moves `z` to `w` exactly when `|z_i| = |w_i|` for every `i`, and a point is
-fixed by all of `𝔱` exactly when it vanishes along the nonzero weights. When the weights are
-linearly independent:
+Globally, the rotation by $`\theta` is the identity exactly when every $`\theta_i` lies in
+$`2\pi\mathbb{Z}`, the full torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` moves $`z` to $`w`
+exactly when $`|z_i| = |w_i|` for every $`i`, and a point is fixed by all of $`\mathfrak{t}` exactly
+when it vanishes along the nonzero weights. When the weights are linearly independent:
 
-* the moment map determines the moduli `|z_i|`, so every nonempty fibre of `μ` is a single orbit
-  of `𝔱`;
-* the only fixed point is the origin, the only point mapped to the apex `0` of the moment cone;
+* the moment map determines the moduli $`|z_i|`, so every nonempty fibre of $`\mu` is a single orbit
+  of $`\mathfrak{t}`;
+* the only fixed point is the origin, the only point mapped to the apex $`0` of the moment cone;
 * the apex is an extreme point of the moment image, and, when there is at least one weight, it is
   not an interior point of it.
 
-Some such hypothesis is needed for the apex to be a vertex: finitely many dependent weights can
-span a cone containing a line, so that `0` is not an extreme point of the image, or even all of
-`𝔱*`, so that `0` is an interior point. This happens for the effective circle action on `ℂ²` with
-the weights `1` and `-1`, whose moment image is the whole line
-(`TauCeti.range_weightMomentMap_id_neg_id`). So the image of a fixed point of an effective torus
-action may be interior to the moment image when there are more weights than the dimension of the
-torus.
+Some such hypothesis is needed for the apex to be a vertex: finitely many dependent weights can span
+a cone containing a line, so that $`0` is not an extreme point of the image, or even all of
+$`\mathfrak{t}^*`, so that $`0` is an interior point. This happens for the effective circle action
+on $`\mathbb{C}^2` with the weights $`1` and $`-1`, whose moment image is the whole line
+({forward}`TauCeti.range_weightMomentMap_id_neg_id`). So the image of a fixed point of an effective
+torus action may be interior to the moment image when there are more weights than the dimension of
+the torus.
 
 ## Main definitions
 
-* `TauCeti.torusRotation θ`: the rotation `z_i ↦ exp(-i θ_i) z_i` by angles `θ ∈ (ℝ / 2πℤ)^ι`,
-  the weight-model rotation by `-t` for any representative `t` of `θ`.
-* `TauCeti.weightInfinitesimalAction α z`: the infinitesimal action `ξ ↦ ξ_M(z)` at `z`.
+* {forward_lean}`TauCeti.torusRotation θ`: the rotation $`z_i \mapsto \exp(-i \theta_i) z_i` by
+  angles $`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`, the weight-model rotation by $`-t`
+  for any representative $`t` of $`\theta`.
+* {forward_lean}`TauCeti.weightInfinitesimalAction α z`: the infinitesimal action
+  $`\xi \mapsto \xi_M(z)` at $`z`.
 
 ## Main results
 
-* `TauCeti.weightRotation_arg_mul`: rotations by the arguments of unit complex numbers compose by
-  multiplication.
-* `TauCeti.range_fderiv_weightMomentMap`: the image of `dμ_z` is the span of the weights `α_i`
-  with `z_i ≠ 0`.
-* `TauCeti.finrank_range_weightInfinitesimalAction`: the orbit through `z` has dimension the rank
-  of the weights `α_i` with `z_i ≠ 0`.
-* `TauCeti.weightRotation_eq_id_iff`: the kernel of the rotation action; in particular the
-  rotation by the arguments of `e^{i θ_j}` is the rotation by `θ`
-  (`TauCeti.weightRotation_arg_circleExp`).
-* `TauCeti.exists_weightRotation_apply_eq_iff`: the orbits of the full rotation torus, which
-  preserve the squared radius `‖q‖² + ‖p‖²` (`TauCeti.norm_fst_sq_add_norm_snd_sq_weightRotation`).
-* `TauCeti.torusRotation_add`, `TauCeti.torusRotation_apply_eq_self_iff`,
-  `TauCeti.continuous_torusRotation`: `(ℝ / 2πℤ)^ι` acts continuously on `ℂ^ι` by rotations, and
-  `θ` fixes `z` exactly when `θ_i = 0` for every `i` with `z_i ≠ 0`; coordinatewise,
-  `TauCeti.torusRotation_apply_eq_self_iff_apply`.
-* `TauCeti.stdSymplecticForm_torusRotation`: these rotations are symplectic.
-* `TauCeti.weightMomentMap_torusRotation`: `μ` is invariant under these rotations.
-* `TauCeti.forall_weightRotation_apply_eq_self_iff`: the fixed points of the action of `𝔱`.
-* `TauCeti.weightMomentMap_eq_weightMomentMap_iff_exists_weightRotation`: for linearly independent
-  weights, the nonempty fibres of the moment map are orbits of `𝔱`.
-* `TauCeti.forall_weightRotation_apply_eq_self_iff_weightMomentMap_eq_zero`,
-  `TauCeti.zero_mem_extremePoints_range_weightMomentMap`: for linearly independent weights, the
-  fixed points are the preimage of the apex, which is an extreme point of the image.
-* `TauCeti.zero_notMem_interior_range_weightMomentMap`: for a nonempty family of linearly
+* {forward}`TauCeti.weightRotation_arg_mul`: rotations by the arguments of unit complex numbers
+  compose by multiplication.
+* {forward}`TauCeti.range_fderiv_weightMomentMap`: the image of $`d\mu_z` is the span of the weights
+  $`\alpha_i` with $`z_i \ne 0`.
+* {forward}`TauCeti.finrank_range_weightInfinitesimalAction`: the orbit through $`z` has dimension
+  the rank of the weights $`\alpha_i` with $`z_i \ne 0`.
+* {forward}`TauCeti.weightRotation_eq_id_iff`: the kernel of the rotation action; in particular the
+  rotation by the arguments of $`e^{i \theta_j}` is the rotation by $`\theta`
+  ({forward}`TauCeti.weightRotation_arg_circleExp`).
+* {forward}`TauCeti.exists_weightRotation_apply_eq_iff`: the orbits of the full rotation torus,
+  which preserve the squared radius $`\|q\|^2 + \|p\|^2`
+  ({forward}`TauCeti.norm_fst_sq_add_norm_snd_sq_weightRotation`).
+* {forward}`TauCeti.torusRotation_add`, {forward}`TauCeti.torusRotation_apply_eq_self_iff`,
+  {forward}`TauCeti.continuous_torusRotation`: $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` acts
+  continuously on $`\mathbb{C}^{\iota}` by rotations, and $`\theta` fixes $`z` exactly when
+  $`\theta_i = 0` for every $`i` with $`z_i \ne 0`; coordinatewise,
+  {forward}`TauCeti.torusRotation_apply_eq_self_iff_apply`.
+* {forward}`TauCeti.stdSymplecticForm_torusRotation`: these rotations are symplectic.
+* {forward}`TauCeti.weightMomentMap_torusRotation`: $`\mu` is invariant under these rotations.
+* {forward}`TauCeti.forall_weightRotation_apply_eq_self_iff`: the fixed points of the action of
+  $`\mathfrak{t}`.
+* {forward}`TauCeti.weightMomentMap_eq_weightMomentMap_iff_exists_weightRotation`: for linearly
+  independent weights, the nonempty fibres of the moment map are orbits of $`\mathfrak{t}`.
+* {forward}`TauCeti.forall_weightRotation_apply_eq_self_iff_weightMomentMap_eq_zero`,
+  {forward}`TauCeti.zero_mem_extremePoints_range_weightMomentMap`: for linearly independent weights,
+  the fixed points are the preimage of the apex, which is an extreme point of the image.
+* {forward}`TauCeti.zero_notMem_interior_range_weightMomentMap`: for a nonempty family of linearly
   independent weights, the apex is not an interior point of the image.
-* `TauCeti.weightMomentMap_eq_zero_iff_of_pos`: if one `ξ` makes every weight positive, the zero
-  level is the origin; for instance for the weights `1` and `1`
-  (`TauCeti.weightMomentMap_id_id_eq_zero_iff`).
-* `TauCeti.weightRotation_id_neg_id_eq_id_iff`, `TauCeti.range_weightMomentMap_id_neg_id`,
-  `TauCeti.zero_mem_interior_range_weightMomentMap_id_neg_id`: the effective circle action on
-  `ℂ²` with weights `1` and `-1` has the whole line as moment image, with the apex in its
-  interior.
+* {forward}`TauCeti.weightMomentMap_eq_zero_iff_of_pos`: if one $`\xi` makes every weight positive,
+  the zero level is the origin; for instance for the weights $`1` and $`1`
+  ({forward}`TauCeti.weightMomentMap_id_id_eq_zero_iff`).
+* {forward}`TauCeti.weightRotation_id_neg_id_eq_id_iff`,
+  {forward}`TauCeti.range_weightMomentMap_id_neg_id`,
+  {forward}`TauCeti.zero_mem_interior_range_weightMomentMap_id_neg_id`: the effective circle action
+  on $`\mathbb{C}^2` with weights $`1` and $`-1` has the whole line as moment image, with the apex
+  in its interior.
 
 ## References
 
-* Victor Guillemin and Shlomo Sternberg, *Convexity properties of the moment mapping*, Invent.
+* Victor Guillemin and Shlomo Sternberg, _Convexity properties of the moment mapping_, Invent.
   Math. 67 (1982), Section 2.
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Math. 1764, Springer
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Math. 1764, Springer
   (2001), Sections 22 and 27–29.
 -/
 
@@ -104,8 +114,8 @@ section InfinitesimalAction
 
 variable [Fintype ι] {𝔱 : Type*} [NormedAddCommGroup 𝔱] [NormedSpace ℝ 𝔱]
 
-/-- **The image of the derivative of the moment map.** At `z`, the derivative of `μ` has image the
-span of the weights `α_i` for which the coordinate `z_i = q_i + i p_i` is nonzero. -/
+/-- *The image of the derivative of the moment map.* At $`z`, the derivative of $`\mu` has image the
+span of the weights $`\alpha_i` for which the coordinate $`z_i = q_i + i p_i` is nonzero. -/
 theorem range_fderiv_weightMomentMap (α : ι → StrongDual ℝ 𝔱)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     LinearMap.range (fderiv ℝ (weightMomentMap α) x).toLinearMap =
@@ -140,9 +150,9 @@ theorem range_fderiv_weightMomentMap (α : ι → StrongDual ℝ 𝔱)
     field_simp
     ring
 
-/-- The infinitesimal action `ξ ↦ ξ_M(z)` of `𝔱` at the point `z` of the weight model: the
-generator of the rotation by the angles `α_i(ξ)`, evaluated at `z`. Its range is the tangent space
-at `z` of the orbit through `z`. -/
+/-- The infinitesimal action $`\xi \mapsto \xi_M(z)` of {lean}`𝔱` at the point $`z` of the weight
+model: the generator of the rotation by the angles $`\alpha_i(\xi)`, evaluated at $`z`. Its range is
+the tangent space at $`z` of the orbit through $`z`. -/
 def weightInfinitesimalAction (α : ι → StrongDual ℝ 𝔱)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     𝔱 →ₗ[ℝ] EuclideanSpace ℝ ι × EuclideanSpace ℝ ι where
@@ -156,15 +166,15 @@ theorem weightInfinitesimalAction_apply (α : ι → StrongDual ℝ 𝔱)
     weightInfinitesimalAction α x ξ = weightGenerator (fun i ↦ α i ξ) x :=
   (rfl)
 
-/-- The isotropy Lie algebra of `z`: `ξ` generates a vector field vanishing at `z` exactly when
-`α_i(ξ) = 0` for every coordinate `z_i = q_i + i p_i` that is nonzero. -/
+/-- The isotropy Lie algebra of $`z`: {lean}`ξ` generates a vector field vanishing at $`z` exactly
+when $`\alpha_i(\xi) = 0` for every coordinate $`z_i = q_i + i p_i` that is nonzero. -/
 theorem mem_ker_weightInfinitesimalAction_iff (α : ι → StrongDual ℝ 𝔱)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) (ξ : 𝔱) :
     ξ ∈ LinearMap.ker (weightInfinitesimalAction α x) ↔
       ∀ i, (x.1 i ≠ 0 ∨ x.2 i ≠ 0) → α i ξ = 0 := by
   rw [LinearMap.mem_ker, weightInfinitesimalAction_apply, weightGenerator_apply_eq_zero_iff]
 
-/-- The moment map equation `ω(ξ_M(z), v) = dμ_z(v)(ξ)` of the weight model. -/
+/-- The moment map equation $`\omega(\xi_M(z), v) = d\mu_z(v)(\xi)` of the weight model. -/
 theorem stdSymplecticForm_weightInfinitesimalAction (α : ι → StrongDual ℝ 𝔱)
     (x v : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) (ξ : 𝔱) :
     stdSymplecticForm (weightInfinitesimalAction α x ξ) v =
@@ -180,8 +190,8 @@ theorem stdSymplecticForm_weightInfinitesimalAction (α : ι → StrongDual ℝ 
   rw [← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- **Orbit rank in the weight model.** The orbit through `z` has dimension the rank of the
-weights `α_i` for which the coordinate `z_i = q_i + i p_i` is nonzero. -/
+/-- *Orbit rank in the weight model.* The orbit through $`z` has dimension the rank of the
+weights $`\alpha_i` for which the coordinate $`z_i = q_i + i p_i` is nonzero. -/
 theorem finrank_range_weightInfinitesimalAction (α : ι → StrongDual ℝ 𝔱)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     Module.finrank ℝ (LinearMap.range (weightInfinitesimalAction α x)) =
@@ -206,8 +216,8 @@ theorem finrank_range_weightInfinitesimalAction (α : ι → StrongDual ℝ 𝔱
 
 /-! ### Orbits of the rotation torus -/
 
-/-- **The kernel of the rotation action.** The rotation by the angles `θ` is the identity of
-`ℂ^ι` exactly when every `θ_j` lies in `2πℤ`. -/
+/-- *The kernel of the rotation action.* The rotation by the angles {lean}`θ` is the identity of
+$`\mathbb{C}^{\iota}` exactly when every $`\theta_j` lies in $`2\pi\mathbb{Z}`. -/
 theorem weightRotation_eq_id_iff (θ : ι → ℝ) :
     weightRotation θ = ContinuousLinearMap.id ℝ _ ↔ ∀ j, ∃ k : ℤ, k * (2 * π) = θ j := by
   refine ⟨fun h j ↦ ?_, fun h ↦ ContinuousLinearMap.ext fun x ↦
@@ -216,8 +226,8 @@ theorem weightRotation_eq_id_iff (θ : ι → ℝ) :
     rw [h, ContinuousLinearMap.id_apply]
   exact (weightRotation_apply_eq_self_iff θ _).1 hx j (Or.inl (by simp))
 
-/-- The rotation by the arguments of the unit complex numbers `e^{i θ_j}` is the rotation by the
-angles `θ`: rotations only depend on their angles modulo `2π`. -/
+/-- The rotation by the arguments of the unit complex numbers $`e^{i \theta_j}` is the rotation by
+the angles {lean}`θ`: rotations only depend on their angles modulo $`2\pi`. -/
 theorem weightRotation_arg_circleExp (θ : ι → ℝ) :
     weightRotation (fun j ↦ Complex.arg (Circle.exp (θ j))) = weightRotation θ := by
   have h (j : ι) : ∃ k : ℤ, k * (2 * π) = Complex.arg (Circle.exp (θ j)) - θ j := by
@@ -226,9 +236,9 @@ theorem weightRotation_arg_circleExp (θ : ι → ℝ) :
   rw [← sub_add_cancel (fun j ↦ Complex.arg (Circle.exp (θ j))) θ, weightRotation_add,
     (weightRotation_eq_id_iff (_ - θ)).2 h, ContinuousLinearMap.id_comp]
 
-/-- **Stabilizers of the rotation by unit complex numbers.** The rotation `z_j ↦ u_j z_j` by unit
-complex numbers `u_j` fixes `z` exactly when `u_j = 1` for every coordinate `z_j = q_j + i p_j`
-that is nonzero. -/
+/-- *Stabilizers of the rotation by unit complex numbers.* The rotation $`z_j \mapsto u_j z_j` by
+unit complex numbers $`u_j` fixes $`z` exactly when $`u_j = 1` for every coordinate
+$`z_j = q_j + i p_j` that is nonzero. -/
 theorem weightRotation_arg_apply_eq_self_iff (u : ι → Circle)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     weightRotation (fun j ↦ Complex.arg (u j : ℂ)) x = x ↔
@@ -238,17 +248,18 @@ theorem weightRotation_arg_apply_eq_self_iff (u : ι → Circle)
   conv_rhs => rw [← Circle.exp_arg (u j), Circle.exp_eq_one]
   exact exists_congr fun k ↦ eq_comm
 
-/-- The rotation by the arguments of unit complex numbers `u_j` multiplies the coordinate
-`z_j = q_j + i p_j` by `u_j`: in real coordinates it sends `(q, p)` to
-`(Re u_j q_j - Im u_j p_j, Im u_j q_j + Re u_j p_j)_j`. -/
+/-- The rotation by the arguments of unit complex numbers $`u_j` multiplies the coordinate
+$`z_j = q_j + i p_j` by $`u_j`: in real coordinates it sends $`(q, p)` to
+$`(\operatorname{Re} u_j q_j - \operatorname{Im} u_j p_j, \operatorname{Im} u_j q_j + \operatorname{Re} u_j p_j)_j`.
+-/
 theorem weightRotation_arg_apply (u : ι → Circle) (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     weightRotation (fun j ↦ Complex.arg (u j : ℂ)) x =
       (WithLp.toLp 2 fun j ↦ (u j : ℂ).re * x.1 j - (u j : ℂ).im * x.2 j,
         WithLp.toLp 2 fun j ↦ (u j : ℂ).im * x.1 j + (u j : ℂ).re * x.2 j) := by
   ext j <;> simp [Complex.cos_arg (u j).coe_ne_zero, Complex.sin_arg]
 
-/-- **Rotations by unit complex numbers compose by multiplication**: multiplying the coordinates by
-`u_j v_j` is multiplying them by `v_j`, then by `u_j`. -/
+/-- *Rotations by unit complex numbers compose by multiplication*: multiplying the coordinates by
+$`u_j v_j` is multiplying them by $`v_j`, then by $`u_j`. -/
 theorem weightRotation_arg_mul (u v : ι → Circle) :
     weightRotation (fun j ↦ Complex.arg ((u j * v j : Circle) : ℂ)) =
       (weightRotation fun j ↦ Complex.arg (u j : ℂ)).comp
@@ -260,8 +271,8 @@ theorem weightRotation_arg_mul (u v : ι → Circle) :
     simp only [Circle.coe_mul, Complex.mul_re, Complex.mul_im]
     ring
 
-/-- **Orbits of the rotation torus.** Some rotation of `ℂ^ι` carries `z` to `w` exactly when
-`|z_j| = |w_j|` for every `j`. -/
+/-- *Orbits of the rotation torus.* Some rotation of $`\mathbb{C}^{\iota}` carries $`z` to $`w`
+exactly when $`|z_j| = |w_j|` for every $`j`. -/
 theorem exists_weightRotation_apply_eq_iff (x y : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     (∃ θ, weightRotation θ x = y) ↔ ∀ j, x.1 j ^ 2 + x.2 j ^ 2 = y.1 j ^ 2 + y.2 j ^ 2 := by
   constructor
@@ -293,7 +304,7 @@ theorem exists_weightRotation_apply_eq_iff (x y : EuclideanSpace ℝ ι × Eucli
     choose θ hθ using hrot
     exact ⟨θ, by ext j <;> simp [hθ]⟩
 
-/-- Rotations preserve the squared radius `‖q‖² + ‖p‖²` of `ℂ^ι`. -/
+/-- Rotations preserve the squared radius $`\|q\|^2 + \|p\|^2` of $`\mathbb{C}^{\iota}`. -/
 @[simp]
 theorem norm_fst_sq_add_norm_snd_sq_weightRotation (θ : ι → ℝ)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
@@ -302,8 +313,9 @@ theorem norm_fst_sq_add_norm_snd_sq_weightRotation (θ : ι → ℝ)
   simp only [EuclideanSpace.real_norm_sq_eq]
   rw [← Finset.sum_add_distrib, ← Finset.sum_congr rfl fun j _ ↦ h j, Finset.sum_add_distrib]
 
-/-- **Fixed points of the weight action.** A point of `ℂ^ι` is fixed by the action of every
-`ξ ∈ 𝔱` exactly when its coordinates `z_j` vanish along the nonzero weights `α_j`. -/
+/-- *Fixed points of the weight action.* A point of $`\mathbb{C}^{\iota}` is fixed by the action of
+every $`\xi \in \mathfrak{t}` exactly when its coordinates $`z_j` vanish along the nonzero weights
+$`\alpha_j`. -/
 theorem forall_weightRotation_apply_eq_self_iff (α : ι → StrongDual ℝ 𝔱)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     (∀ ξ, weightRotation (fun j ↦ α j ξ) x = x) ↔ ∀ j, α j ≠ 0 → x.1 j = 0 ∧ x.2 j = 0 := by
@@ -328,8 +340,8 @@ theorem forall_weightRotation_apply_eq_self_iff (α : ι → StrongDual ℝ 𝔱
 
 /-! ### Linearly independent weights -/
 
-/-- For linearly independent weights, the moment map determines the moduli `|z_j|`: two points of
-`ℂ^ι` have the same moment image exactly when `|z_j| = |w_j|` for every `j`. -/
+/-- For linearly independent weights, the moment map determines the moduli $`|z_j|`: two points of
+$`\mathbb{C}^{\iota}` have the same moment image exactly when $`|z_j| = |w_j|` for every $`j`. -/
 theorem weightMomentMap_eq_weightMomentMap_iff {α : ι → StrongDual ℝ 𝔱}
     (hα : LinearIndependent ℝ α) (x y : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     weightMomentMap α x = weightMomentMap α y ↔
@@ -342,9 +354,9 @@ theorem weightMomentMap_eq_weightMomentMap_iff {α : ι → StrongDual ℝ 𝔱}
     linarith [Fintype.linearIndependent_iff.1 hα _ hsum j]
   · simp only [weightMomentMap_def, h]
 
-/-- **Nonempty fibres of the moment map are orbits.** For linearly independent weights, two
-points of `ℂ^ι` have the same moment image exactly when the action of some `ξ ∈ 𝔱` carries one to
-the other. -/
+/-- *Nonempty fibres of the moment map are orbits.* For linearly independent weights, two points of
+$`\mathbb{C}^{\iota}` have the same moment image exactly when the action of some
+$`\xi \in \mathfrak{t}` carries one to the other. -/
 theorem weightMomentMap_eq_weightMomentMap_iff_exists_weightRotation {α : ι → StrongDual ℝ 𝔱}
     (hα : LinearIndependent ℝ α) (x y : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     weightMomentMap α x = weightMomentMap α y ↔ ∃ ξ, weightRotation (fun j ↦ α j ξ) x = y := by
@@ -366,8 +378,8 @@ theorem weightMomentMap_eq_weightMomentMap_iff_exists_weightRotation {α : ι �
   obtain ⟨ξ, hξ⟩ := hθ
   exact ⟨ξ, by rw [← hξ]; rfl⟩
 
-/-- For linearly independent weights, the origin is the only point of `ℂ^ι` mapped to the apex
-`0` of the moment cone. -/
+/-- For linearly independent weights, the origin is the only point of $`\mathbb{C}^{\iota}` mapped
+to the apex $`0` of the moment cone. -/
 @[simp]
 theorem weightMomentMap_eq_zero_iff {α : ι → StrongDual ℝ 𝔱} (hα : LinearIndependent ℝ α)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) : weightMomentMap α x = 0 ↔ x = 0 := by
@@ -377,9 +389,9 @@ theorem weightMomentMap_eq_zero_iff {α : ι → StrongDual ℝ 𝔱} (hα : Lin
   refine ⟨fun h ↦ ⟨fun j ↦ ?_, fun j ↦ ?_⟩, fun h j ↦ by simp [h.1 j, h.2 j]⟩ <;>
     nlinarith [h j, sq_nonneg (x.1 j), sq_nonneg (x.2 j)]
 
-/-- If some `ξ ∈ 𝔱` makes every weight positive, the origin is the only point of `ℂ^ι` mapped
-to `0`: evaluated at `ξ`, the moment map is `-½ Σ_j α_j(ξ) |z_j|²`, a negatively weighted sum of
-the `|z_j|²`. -/
+/-- If some $`\xi \in \mathfrak{t}` makes every weight positive, the origin is the only point of
+$`\mathbb{C}^{\iota}` mapped to $`0`: evaluated at {lean}`ξ`, the moment map is
+$`-\frac{1}{2} \sum_j \alpha_j(\xi) |z_j|^2`, a negatively weighted sum of the $`|z_j|^2`. -/
 theorem weightMomentMap_eq_zero_iff_of_pos {α : ι → StrongDual ℝ 𝔱} {ξ : 𝔱}
     (hξ : ∀ j, 0 < α j ξ) (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     weightMomentMap α x = 0 ↔ x = 0 := by
@@ -398,9 +410,9 @@ theorem weightMomentMap_eq_zero_iff_of_pos {α : ι → StrongDual ℝ 𝔱} {ξ
   · exact pow_eq_zero_iff two_ne_zero |>.1
       ((add_eq_zero_iff_of_nonneg (sq_nonneg _) (sq_nonneg _)).1 (hx j)).2
 
-/-- **Fixed points lie over the apex.** For linearly independent weights, a point of `ℂ^ι` is
-fixed by the whole action of `𝔱` exactly when its moment image is the apex `0` of the moment
-cone, and then it is the origin. -/
+/-- *Fixed points lie over the apex.* For linearly independent weights, a point of
+$`\mathbb{C}^{\iota}` is fixed by the whole action of {lean}`𝔱` exactly when its moment image is the
+apex $`0` of the moment cone, and then it is the origin. -/
 theorem forall_weightRotation_apply_eq_self_iff_weightMomentMap_eq_zero
     {α : ι → StrongDual ℝ 𝔱} (hα : LinearIndependent ℝ α)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
@@ -410,7 +422,7 @@ theorem forall_weightRotation_apply_eq_self_iff_weightMomentMap_eq_zero
     PiLp.ext_iff, Prod.fst_zero, Prod.snd_zero, PiLp.zero_apply]
   exact ⟨fun h ↦ ⟨fun j ↦ (h j).1, fun j ↦ (h j).2⟩, fun h j ↦ ⟨h.1 j, h.2 j⟩⟩
 
-/-- **The apex is a vertex.** For linearly independent weights, the apex `0` of the moment cone
+/-- *The apex is a vertex.* For linearly independent weights, the apex $`0` of the moment cone
 is an extreme point of the image of the moment map. -/
 theorem zero_mem_extremePoints_range_weightMomentMap {α : ι → StrongDual ℝ 𝔱}
     (hα : LinearIndependent ℝ α) :
@@ -431,10 +443,10 @@ theorem zero_mem_extremePoints_range_weightMomentMap {α : ι → StrongDual ℝ
   rw [← weightMomentMap_zero α, weightMomentMap_eq_weightMomentMap_iff hα]
   simpa using hx
 
-/-- **The apex is not an interior point.** For a nonempty family of linearly independent weights,
-the apex `0` of the moment cone is not an interior point of the image of the moment map. So the
+/-- *The apex is not an interior point.* For a nonempty family of linearly independent weights,
+the apex $`0` of the moment cone is not an interior point of the image of the moment map. So the
 image of the fixed point lies on the boundary of the moment image; this fails for dependent
-weights (`TauCeti.zero_mem_interior_range_weightMomentMap_id_neg_id`). -/
+weights ({forward}`TauCeti.zero_mem_interior_range_weightMomentMap_id_neg_id`). -/
 theorem zero_notMem_interior_range_weightMomentMap [Nonempty ι] {α : ι → StrongDual ℝ 𝔱}
     (hα : LinearIndependent ℝ α) :
     (0 : StrongDual ℝ 𝔱) ∉ interior (Set.range (weightMomentMap α)) := by
@@ -445,9 +457,9 @@ theorem zero_notMem_interior_range_weightMomentMap [Nonempty ι] {α : ι → St
 
 /-! ### An apex in the interior of the moment image -/
 
-/-- The circle `ℝ / 2πℤ` acts on `ℂ²` with the weights `1` and `-1`, that is by
-`(z₁, z₂) ↦ (e^{iξ} z₁, e^{-iξ} z₂)`, and this action is effective: `ξ ∈ ℝ` acts trivially
-exactly when `ξ ∈ 2πℤ`. -/
+/-- The circle $`\mathbb{R} / 2\pi\mathbb{Z}` acts on $`\mathbb{C}^2` with the weights $`1` and
+$`-1`, that is by $`(z_1, z_2) \mapsto (e^{i\xi} z_1, e^{-i\xi} z_2)`, and this action is effective:
+$`\xi \in \mathbb{R}` acts trivially exactly when $`\xi \in 2\pi\mathbb{Z}`. -/
 theorem weightRotation_id_neg_id_eq_id_iff (ξ : ℝ) :
     weightRotation (fun j ↦ ![ContinuousLinearMap.id ℝ ℝ, -ContinuousLinearMap.id ℝ ℝ] j ξ) =
       ContinuousLinearMap.id ℝ _ ↔ ∃ k : ℤ, k * (2 * π) = ξ := by
@@ -455,8 +467,8 @@ theorem weightRotation_id_neg_id_eq_id_iff (ξ : ℝ) :
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, ContinuousLinearMap.id_apply, neg_apply]
   refine ⟨fun h ↦ h.1, fun ⟨k, hk⟩ ↦ ⟨⟨k, hk⟩, ⟨-k, by push_cast; linear_combination -hk⟩⟩⟩
 
-/-- The moment map of the circle action with the weights `1` and `-1` is
-`ξ ↦ -½ ξ (|z₀|² - |z₁|²)`. -/
+/-- The moment map of the circle action with the weights $`1` and $`-1` is
+$`\xi \mapsto -\frac{1}{2} \xi (|z_0|^2 - |z_1|^2)`. -/
 theorem weightMomentMap_id_neg_id_apply (x : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))
     (ξ : ℝ) :
     weightMomentMap ![ContinuousLinearMap.id ℝ ℝ, -ContinuousLinearMap.id ℝ ℝ] x ξ =
@@ -465,9 +477,10 @@ theorem weightMomentMap_id_neg_id_apply (x : EuclideanSpace ℝ (Fin 2) × Eucli
     Matrix.cons_val_fin_one, ContinuousLinearMap.id_apply, neg_apply]
   ring
 
-/-- **The apex can be interior beyond complexity zero.** For the effective circle action on `ℂ²`
-with the weights `1` and `-1` (`TauCeti.weightRotation_id_neg_id_eq_id_iff`), the image of the
-moment map is the whole dual line. -/
+/-- *The apex can be interior beyond complexity zero.* For the effective circle action on
+$`\mathbb{C}^2` with the weights $`1` and $`-1`
+({name}`TauCeti.weightRotation_id_neg_id_eq_id_iff`), the image of the moment map is the whole dual
+line. -/
 theorem range_weightMomentMap_id_neg_id :
     Set.range (weightMomentMap ![ContinuousLinearMap.id ℝ ℝ, -ContinuousLinearMap.id ℝ ℝ]) =
       Set.univ := by
@@ -479,29 +492,29 @@ theorem range_weightMomentMap_id_neg_id :
     Matrix.cons_val_fin_one, PiLp.zero_apply, Real.sq_sqrt']
   linear_combination (1 / 2) * max_zero_sub_max_neg_zero_eq_self (2 * ν 1)
 
-/-- **The apex can be interior beyond complexity zero.** For the effective circle action on `ℂ²`
-with the weights `1` and `-1`, the image `0` of the fixed point `0` is an interior point of the
-moment image. So the linear independence of the weights in
-`TauCeti.zero_notMem_interior_range_weightMomentMap` cannot be replaced by effectiveness of the
-action. -/
+/-- *The apex can be interior beyond complexity zero.* For the effective circle action on
+$`\mathbb{C}^2` with the weights $`1` and $`-1`, the image $`0` of the fixed point $`0` is an
+interior point of the moment image. So the linear independence of the weights in
+{name}`TauCeti.zero_notMem_interior_range_weightMomentMap` cannot be replaced by effectiveness of
+the action. -/
 theorem zero_mem_interior_range_weightMomentMap_id_neg_id :
     (0 : StrongDual ℝ ℝ) ∈ interior
       (Set.range (weightMomentMap ![ContinuousLinearMap.id ℝ ℝ, -ContinuousLinearMap.id ℝ ℝ])) := by
   rw [range_weightMomentMap_id_neg_id, interior_univ]
   exact Set.mem_univ _
 
-/-- For the circle action on `ℂ²` with the weights `1` and `1`, the zero level of the moment map is
-the origin: `|z₀|² + |z₁|²` vanishes only at the fixed point, so `0` is the maximum of
-`μ = -½ (|z₀|² + |z₁|²)`, attained only there. -/
+/-- For the circle action on $`\mathbb{C}^2` with the weights $`1` and $`1`, the zero level of the
+moment map is the origin: $`|z_0|^2 + |z_1|^2` vanishes only at the fixed point, so $`0` is the
+maximum of $`\mu = -\frac{1}{2} (|z_0|^2 + |z_1|^2)`, attained only there. -/
 theorem weightMomentMap_id_id_eq_zero_iff
     {x : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)} :
     weightMomentMap ![ContinuousLinearMap.id ℝ ℝ, ContinuousLinearMap.id ℝ ℝ] x = 0 ↔ x = 0 :=
   weightMomentMap_eq_zero_iff_of_pos (ξ := 1) (fun j ↦ by fin_cases j <;> simp) x
 
-/-! ### Rotations by multiples of `2π` -/
+/-! ### Rotations by multiples of $`2\pi` -/
 
-/-- The action of `2π v` fixes `z` exactly when the weights along the nonzero coordinates of `z`
-take integer values at `v`. -/
+/-- The action of $`2\pi v` fixes $`z` exactly when the weights along the nonzero coordinates of
+$`z` take integer values at {lean}`v`. -/
 theorem weightRotation_two_pi_smul_apply_eq_self_iff (α : ι → StrongDual ℝ 𝔱) (v : 𝔱)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     weightRotation (fun j ↦ α j ((2 * π) • v)) x = x ↔
@@ -512,15 +525,16 @@ theorem weightRotation_two_pi_smul_apply_eq_self_iff (α : ι → StrongDual ℝ
 
 end InfinitesimalAction
 
-/-! ### The rotation torus `(ℝ / 2πℤ)^ι` -/
+/-! ### The rotation torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` -/
 
 section TorusRotation
 
 variable [Fintype ι] {𝔱 : Type*} [NormedAddCommGroup 𝔱] [NormedSpace ℝ 𝔱]
 
-/-- The rotation `z_j ↦ exp(-i θ_j) z_j` of `ℂ^ι` by angles `θ ∈ (ℝ / 2πℤ)^ι`, in the real
-coordinates `z_j = q_j + i p_j`. On representatives it is `TauCeti.weightRotation (-θ)`
-(`TauCeti.torusRotation_coe`). -/
+/-- The rotation $`z_j \mapsto \exp(-i \theta_j) z_j` of $`\mathbb{C}^{\iota}` by angles
+$`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`, in the real coordinates $`z_j = q_j + i p_j`.
+On representatives it is $`\operatorname{weightRotation}(-\theta)`
+({forward}`TauCeti.torusRotation_coe`). -/
 def torusRotation (θ : ι → AddCircle (2 * π)) :
     (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) →L[ℝ] EuclideanSpace ℝ ι × EuclideanSpace ℝ ι :=
   LinearMap.toContinuousLinearMap
@@ -531,23 +545,26 @@ def torusRotation (θ : ι → AddCircle (2 * π)) :
       map_add' := fun x y ↦ by ext j <;> simp <;> ring
       map_smul' := fun a x ↦ by ext j <;> simp <;> ring }
 
-/-- The first coordinates of the rotation by `θ ∈ (ℝ / 2πℤ)^ι`. This is not a simp lemma, so that
-simp keeps `TauCeti.torusRotation_apply_normSq` available. -/
+/-- The first coordinates of the rotation by $`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`.
+This is not a simp lemma, so that simp keeps {forward}`TauCeti.torusRotation_apply_normSq`
+available. -/
 theorem torusRotation_apply_fst (θ : ι → AddCircle (2 * π))
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) (j : ι) :
     (torusRotation θ x).1 j = cos_periodic.lift (θ j) * x.1 j + sin_periodic.lift (θ j) * x.2 j :=
   (rfl)
 
-/-- The second coordinates of the rotation by `θ ∈ (ℝ / 2πℤ)^ι`. This is not a simp lemma, so that
-simp keeps `TauCeti.torusRotation_apply_normSq` available. -/
+/-- The second coordinates of the rotation by $`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`.
+This is not a simp lemma, so that simp keeps {forward}`TauCeti.torusRotation_apply_normSq`
+available. -/
 theorem torusRotation_apply_snd (θ : ι → AddCircle (2 * π))
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) (j : ι) :
     (torusRotation θ x).2 j =
       -(sin_periodic.lift (θ j) * x.1 j) + cos_periodic.lift (θ j) * x.2 j :=
   (rfl)
 
-/-- On representatives `t : ι → ℝ` of the angles, the rotation of `ℂ^ι` by `t` modulo `2π` is
-`z_j ↦ exp(-i t_j) z_j`, the weight-model rotation by `-t`. -/
+/-- On representatives $`t : \iota \to \mathbb{R}` of the angles, the rotation of
+$`\mathbb{C}^{\iota}` by {lean}`t` modulo $`2\pi` is $`z_j \mapsto \exp(-i t_j) z_j`, the
+weight-model rotation by $`-t`. -/
 @[simp]
 theorem torusRotation_coe (t : ι → ℝ) :
     torusRotation (fun j ↦ (t j : AddCircle (2 * π))) = weightRotation (-t) := by
@@ -566,14 +583,15 @@ theorem torusRotation_add (θ θ' : ι → AddCircle (2 * π)) :
   rw [torusRotation_coe, torusRotation_coe, ← weightRotation_add, ← neg_add, ← torusRotation_coe]
   simp only [Pi.add_def, Pi.add_apply, QuotientAddGroup.mk_add]
 
-/-- Rotations by angles in `(ℝ / 2πℤ)^ι` preserve the standard symplectic form. -/
+/-- Rotations by angles in $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` preserve the standard symplectic
+form. -/
 theorem stdSymplecticForm_torusRotation (θ : ι → AddCircle (2 * π))
     (x y : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     stdSymplecticForm (torusRotation θ x) (torusRotation θ y) = stdSymplecticForm x y := by
   obtain ⟨t, rfl⟩ := AddCircle.exists_pi_coe_eq θ
   rw [torusRotation_coe, stdSymplecticForm_weightRotation]
 
-/-- The rotation `z_j ↦ exp(-i θ_j) z_j` preserves each modulus `|z_j|`. -/
+/-- The rotation $`z_j \mapsto \exp(-i \theta_j) z_j` preserves each modulus $`|z_j|`. -/
 @[simp]
 theorem torusRotation_apply_normSq (θ : ι → AddCircle (2 * π))
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) (j : ι) :
@@ -582,15 +600,17 @@ theorem torusRotation_apply_normSq (θ : ι → AddCircle (2 * π))
   rw [torusRotation_coe]
   exact ((exists_weightRotation_apply_eq_iff x _).1 ⟨-t, rfl⟩ j).symm
 
-/-- The rotation `z_j ↦ exp(-i θ_j) z_j` preserves the moment map of the weight model. -/
+/-- The rotation $`z_j \mapsto \exp(-i \theta_j) z_j` preserves the moment map of the weight model.
+-/
 @[simp]
 theorem weightMomentMap_torusRotation (α : ι → StrongDual ℝ 𝔱) (θ : ι → AddCircle (2 * π))
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     weightMomentMap α (torusRotation θ x) = weightMomentMap α x := by
   simp only [weightMomentMap_def, torusRotation_apply_normSq]
 
-/-- **Stabilizers of the rotation torus, coordinatewise.** The rotation by `θ ∈ (ℝ / 2πℤ)^ι` fixes
-the coordinate `z_j` of `z ∈ ℂ^ι` exactly when `z_j = 0` or `θ_j = 0`. -/
+/-- *Stabilizers of the rotation torus, coordinatewise.* The rotation by
+$`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` fixes the coordinate $`z_j` of
+$`z \in \mathbb{C}^{\iota}` exactly when $`z_j = 0` or $`\theta_j = 0`. -/
 theorem torusRotation_apply_eq_self_iff_apply (θ : ι → AddCircle (2 * π))
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) (j : ι) :
     (torusRotation θ x).1 j = x.1 j ∧ (torusRotation θ x).2 j = x.2 j ↔
@@ -607,8 +627,9 @@ theorem torusRotation_apply_eq_self_iff_apply (θ : ι → AddCircle (2 * π))
     push_cast
     linarith
 
-/-- **Stabilizers of the rotation torus.** The rotation by `θ ∈ (ℝ / 2πℤ)^ι` fixes `z ∈ ℂ^ι`
-exactly when `θ_j = 0` for every coordinate `z_j` that is nonzero. -/
+/-- *Stabilizers of the rotation torus.* The rotation by
+$`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` fixes $`z \in \mathbb{C}^{\iota}` exactly when
+$`\theta_j = 0` for every coordinate $`z_j` that is nonzero. -/
 theorem torusRotation_apply_eq_self_iff (θ : ι → AddCircle (2 * π))
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     torusRotation θ x = x ↔ ∀ j, (x.1 j ≠ 0 ∨ x.2 j ≠ 0) → θ j = 0 := by

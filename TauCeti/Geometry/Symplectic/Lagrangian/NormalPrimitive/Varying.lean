@@ -12,66 +12,73 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.NormalPrimitive.Basic
 
 import TauCeti.Analysis.Normed.Module.Quotient
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal primitive of a totally real subspace for a varying almost complex structure
 
-Let `V = L ⊕ F` be a splitting of a real normed space into topological complements, with
-projection `P` onto `L` along `F`, let `J : V → (V →L[ℝ] V)` be a field of endomorphisms and
-`G : V → (V →L[ℝ] V →L[ℝ] ℝ)` a field of bilinear forms. The **normal primitive** is the covector
-field
+Let $`V = L \oplus F` be a splitting of a real normed space into topological complements, with
+projection $`P` onto $`L` along $`F`, let $`J`, a map assigning to each point of $`V` a continuous
+$`\mathbb{R}`-linear map from $`V` to $`V`, be a field of endomorphisms and $`G`, a map assigning to
+each point of $`V` a continuous $`\mathbb{R}`-bilinear map from $`V \times V` to $`\mathbb{R}`, a
+field of bilinear forms. The *normal primitive* is the covector field
 
-`β_x(ζ) = G(P x)(P (J(P x) (x - P x)), P ζ)`,
+$`\beta_x(\zeta) = G(P x)(P (J(P x) (x - P x)), P \zeta)`,
 
-the pairing, for the form `G` at the foot `P x` of `x`, of `J ν` with the tangential part `P ζ`
-of `ζ`, where `ν = x - P x` is the normal component of `x`. Along `L`, where `J(y)` swaps `L` and
-`F` and squares to `-1`, this is `β_x(ζ) = -G(J⁻¹ ν, P ζ)`.
+the pairing, for the form $`G` at the foot $`P x` of $`x`, of $`J \nu` with the tangential part
+$`P \zeta` of $`\zeta`, where $`\nu = x - P x` is the normal component of $`x`. Along $`L`, where
+$`J(y)` swaps $`L` and $`F` and squares to $`-1`, this is
+$`\beta_x(\zeta) = -G(J^{-1} \nu, P \zeta)`.
 
-This is the primitive which McDuff and Salamon put on a tube `y + ν` around a totally real
-submanifold `L`, read in coordinates where `L` is linear and the normal fibre at `y` is
-`J(y) T_y L`: there `F` is the fibre direction, `G(y)` is the metric of `L` at `y`, and the
-conditions that `J(y)` maps `L` into `F` and `F` into `L` hold along `L`. The constant model, with
-`J` and `G` constant, is `TauCeti.IsMaximalTotallyReal.normalPrimitive`
-(`TauCeti.Geometry.Symplectic.Lagrangian.NormalPrimitive.Basic`), with which the normal primitive
-agrees for constant `J` and `G` and `F = J L`
-(`Submodule.IsTopCompl.normalPrimitive_const_apply`); there `dβ` is a constant symplectic form
-taming `J`. For a varying `J` the form `dβ` is no longer constant, and it tames `J`
-only near `L`:
+This is the primitive which McDuff and Salamon put on a tube $`y + \nu` around a totally real
+submanifold $`L`, read in coordinates where $`L` is linear and the normal fibre at $`y` is
+$`J(y) T_y L`: there $`F` is the fibre direction, $`G(y)` is the metric of $`L` at $`y`, and the
+conditions that $`J(y)` maps $`L` into $`F` and $`F` into $`L` hold along $`L`. The constant model,
+with $`J` and $`G` constant, is {name}`TauCeti.IsMaximalTotallyReal.normalPrimitive`
+({module}`TauCeti.Geometry.Symplectic.Lagrangian.NormalPrimitive.Basic`), with which the normal
+primitive agrees for constant $`J` and $`G` and $`F = J L`
+({forward}`Submodule.IsTopCompl.normalPrimitive_const_apply`); there $`d\beta` is a constant
+symplectic form taming $`J`. For a varying $`J` the form $`d\beta` is no longer constant, and it
+tames $`J` only near $`L`:
 
-* **Vanishing along `L`.** `β_x = 0` for `x ∈ L`
-  (`Submodule.IsTopCompl.normalPrimitive_of_mem`), and `β_x` vanishes on `F`
-  (`Submodule.IsTopCompl.normalPrimitive_apply_of_mem_right`).
-* **The distance bound.** `‖β_x‖ ≤ ‖G(P x)‖ ‖J(P x)‖ ‖P‖² ‖x - P x‖`
-  (`Submodule.IsTopCompl.norm_normalPrimitive_le`), and `‖x - P x‖` is at most a constant times
-  the distance from `x` to `L`, since the projection `x ↦ x - P x` vanishes on `L`
-  (`Submodule.norm_apply_le_norm_mul_norm_quotientMk` and `Submodule.norm_mkQL_apply`, in
-  `TauCeti.Analysis.Normed.Module.Quotient`).
-  So if `J` and `G` are continuous on a compact set `K`, then `‖β_x‖ ≤ C dist(x, L)` whenever
-  `P x ∈ K` (`Submodule.IsTopCompl.exists_forall_norm_normalPrimitive_le_mul_infDist`).
-* **The derivative along `L`.** At `y ∈ L` the normal component vanishes, so only its own
-  derivative survives: `dβ_y(v)(ζ) = G(y)(P (J(y) (v - P v)), P ζ)`
-  (`Submodule.IsTopCompl.fderiv_normalPrimitive_apply_of_mem`), and the exterior derivative is
-  `dβ_y(v, w) = G(y)(P (J(y) (v - P v)), P w) - G(y)(P (J(y) (w - P w)), P v)`
-  (`Submodule.IsTopCompl.extDeriv_normalPrimitiveForm_of_mem`).
-* **Taming along `L`.** If `J(y)` maps `L` into `F` and `F` into `L`, `J(y)² = -1`, and `G(y)` is
-  positive definite on `L`, then
-  `dβ_y(v, J(y) v) = G(y)(J(y) ν, J(y) ν) + G(y)(P v, P v) > 0` for `v ≠ 0`, with `ν = v - P v`
-  (`Submodule.IsTopCompl.extDeriv_normalPrimitiveForm_apply_self_of_mem`,
-  `Submodule.IsTopCompl.extDeriv_normalPrimitiveForm_pos_of_mem`).
-* **Taming near a compact core.** In finite dimension, if `J` and `G` are `C¹` near a compact
-  subset `K` of `L` on which these conditions hold, then `dβ` tames `J` on a uniform
-  neighbourhood of `K`: there is `δ > 0` with `dβ_x(v, J(x) v) > 0` for `v ≠ 0` whenever `x` lies
-  within `δ` of `K` (`Submodule.IsTopCompl.exists_pos_forall_extDeriv_normalPrimitiveForm_pos`).
-  The proof is continuity of `dβ` and `J`, openness of the taming condition and compactness of
-  `K`.
+* *Vanishing along $`L`.* $`\beta_x = 0` for $`x \in L`
+  ({forward}`Submodule.IsTopCompl.normalPrimitive_of_mem`), and $`\beta_x` vanishes on $`F`
+  ({forward}`Submodule.IsTopCompl.normalPrimitive_apply_of_mem_right`).
+* *The distance bound.* $`\|\beta_x\| \le \|G(P x)\| \, \|J(P x)\| \, \|P\|^2 \, \|x - P x\|`
+  ({forward}`Submodule.IsTopCompl.norm_normalPrimitive_le`), and $`\|x - P x\|` is at most a
+  constant times the distance from $`x` to $`L`, since the projection $`x \mapsto x - P x` vanishes
+  on $`L` ({name}`Submodule.norm_apply_le_norm_mul_norm_quotientMk` and
+  {name}`Submodule.norm_mkQL_apply`, in {module}`TauCeti.Analysis.Normed.Module.Quotient`). So if
+  $`J` and $`G` are continuous on a compact set $`K`, then
+  $`\|\beta_x\| \le C \operatorname{dist}(x, L)` whenever $`P x \in K`
+  ({forward}`Submodule.IsTopCompl.exists_forall_norm_normalPrimitive_le_mul_infDist`).
+* *The derivative along $`L`.* At $`y \in L` the normal component vanishes, so only its own
+  derivative survives: $`d\beta_y(v)(\zeta) = G(y)(P (J(y) (v - P v)), P \zeta)`
+  ({forward}`Submodule.IsTopCompl.fderiv_normalPrimitive_apply_of_mem`), and the exterior derivative
+  is $`d\beta_y(v, w) = G(y)(P (J(y) (v - P v)), P w) - G(y)(P (J(y) (w - P w)), P v)`
+  ({forward}`Submodule.IsTopCompl.extDeriv_normalPrimitiveForm_of_mem`).
+* *Taming along $`L`.* If $`J(y)` maps $`L` into $`F` and $`F` into $`L`, $`J(y)^2 = -1`, and
+  $`G(y)` is positive definite on $`L`, then
+  $`d\beta_y(v, J(y) v) = G(y)(J(y) \nu, J(y) \nu) + G(y)(P v, P v) > 0` for $`v \ne 0`, with
+  $`\nu = v - P v` ({forward}`Submodule.IsTopCompl.extDeriv_normalPrimitiveForm_apply_self_of_mem`,
+  {forward}`Submodule.IsTopCompl.extDeriv_normalPrimitiveForm_pos_of_mem`).
+* *Taming near a compact core.* In finite dimension, if $`J` and $`G` are $`C^1` near a compact
+  subset $`K` of $`L` on which these conditions hold, then $`d\beta` tames $`J` on a uniform
+  neighbourhood of $`K`: there is $`\delta > 0` with $`d\beta_x(v, J(x) v) > 0` for $`v \ne 0`
+  whenever $`x` lies within $`\delta` of $`K`
+  ({forward}`Submodule.IsTopCompl.exists_pos_forall_extDeriv_normalPrimitiveForm_pos`). The proof is
+  continuity of $`d\beta` and $`J`, openness of the taming condition and compactness of $`K`.
 
-In the model `L = ℝ ⊆ ℂ = V`, `F = i ℝ`, `J = i` and `G` the Euclidean product, `β = -y dx`,
-`dβ = dx ∧ dy` and `|β| = |y|` is the distance to `L`.
+In the model $`L = \mathbb{R} \subseteq \mathbb{C} = V`, $`F = i \mathbb{R}`, $`J = i` and $`G` the
+Euclidean product, $`\beta = -y dx`, $`d\beta = dx \wedge dy` and $`|\beta| = |y|` is the distance
+to $`L`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52** (2012), Section 4.5 (the primitive on a tube around a totally
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52* (2012), Section 4.5 (the primitive on a tube around a totally
   real submanifold, in the removal of boundary singularities).
 -/
 
@@ -86,11 +93,12 @@ namespace Submodule.IsTopCompl
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {L F : Submodule ℝ V}
   (h : L.IsTopCompl F) (J : V → V →L[ℝ] V) (G : V → V →L[ℝ] V →L[ℝ] ℝ)
 
-/-- The **normal primitive** `β_x(ζ) = G(P x)(P (J(P x) (x - P x)), P ζ)` of the splitting
-`V = L ⊕ F`, for a field `J` of endomorphisms and a field `G` of bilinear forms, where `P` is the
-projection onto `L` along `F`. It vanishes along `L`, is bounded by the distance to `L`, and its
-exterior derivative tames `J` near `L` when, along `L`, `J` swaps `L` and `F` and squares to `-1`
-and `G` is positive definite on `L`. -/
+/-- The *normal primitive* $`\beta_x(\zeta) = G(P x)(P (J(P x) (x - P x)), P \zeta)` of the
+splitting $`V = L \oplus F`, for a field {lean}`J` of endomorphisms and a field {lean}`G` of
+bilinear forms, where $`P` is the projection onto {lean}`L` along {lean}`F`. It vanishes along
+{lean}`L`, is bounded by the distance to {lean}`L`, and its exterior derivative tames {lean}`J` near
+{lean}`L` when, along {lean}`L`, {lean}`J` swaps {lean}`L` and {lean}`F` and squares to $`-1` and
+{lean}`G` is positive definite on {lean}`L`. -/
 def normalPrimitive (x : V) : V →L[ℝ] ℝ :=
   (G (L.projectionL F h x)
     (L.projectionL F h (J (L.projectionL F h x) (x - L.projectionL F h x)))).comp
@@ -105,18 +113,19 @@ theorem normalPrimitive_apply (x ζ : V) :
         (L.projectionL F h ζ) :=
   (rfl)
 
-/-- The normal primitive vanishes along `L`. -/
+/-- The normal primitive vanishes along {lean}`L`. -/
 theorem normalPrimitive_of_mem {x : V} (hx : x ∈ L) : h.normalPrimitive J G x = 0 := by
   ext ζ
   simp [(projectionL_eq_self_iff h x).2 hx]
 
-/-- The normal primitive vanishes on the normal directions `F`. -/
+/-- The normal primitive vanishes on the normal directions {lean}`F`. -/
 theorem normalPrimitive_apply_of_mem_right (x : V) {ζ : V} (hζ : ζ ∈ F) :
     h.normalPrimitive J G x ζ = 0 := by
   simp [projectionL_apply_eq_zero_of_mem_right h hζ]
 
-/-- **The pointwise distance bound.** The normal primitive at `x` is bounded by the normal
-component `x - P x` of `x`: `‖β_x‖ ≤ ‖G(P x)‖ ‖J(P x)‖ ‖P‖² ‖x - P x‖`. -/
+/-- *The pointwise distance bound.* The normal primitive at {lean}`x` is bounded by the normal
+component $`x - P x` of {lean}`x`:
+$`\|\beta_x\| \le \|G(P x)\| \, \|J(P x)\| \, \|P\|^2 \, \|x - P x\|`. -/
 theorem norm_normalPrimitive_le (x : V) :
     ‖h.normalPrimitive J G x‖ ≤
       ‖G (L.projectionL F h x)‖ * ‖J (L.projectionL F h x)‖ * ‖L.projectionL F h‖ ^ 2 *
@@ -133,9 +142,9 @@ theorem norm_normalPrimitive_le (x : V) :
       exact P.le_opNorm ζ
     _ = _ := by ring
 
-/-- **The distance bound on a compact set.** If `J` and `G` are continuous on a compact set `K`,
-then the normal primitive is bounded by a constant times the distance to `L` at every point whose
-foot `P x` lies in `K`. -/
+/-- *The distance bound on a compact set.* If {lean}`J` and {lean}`G` are continuous on a compact
+set {lean}`K`, then the normal primitive is bounded by a constant times the distance to {lean}`L` at
+every point whose foot $`P x` lies in {lean}`K`. -/
 theorem exists_forall_norm_normalPrimitive_le_mul_infDist {K : Set V} (hK : IsCompact K)
     (hJ : ContinuousOn J K) (hG : ContinuousOn G K) :
     ∃ C, ∀ x, L.projectionL F h x ∈ K →
@@ -161,7 +170,8 @@ theorem exists_forall_norm_normalPrimitive_le_mul_infDist {K : Set V} (hK : IsCo
 
 variable {J G}
 
-/-- The normal primitive is `C^n` on `P⁻¹ W` when `J` and `G` are `C^n` on `W`. -/
+/-- The normal primitive is $`C^n` on $`P^{-1} W` when {lean}`J` and {lean}`G` are $`C^n` on
+{lean}`W`. -/
 theorem contDiffOn_normalPrimitive {W : Set V} {n : WithTop ℕ∞} (hJ : ContDiffOn ℝ n J W)
     (hG : ContDiffOn ℝ n G W) :
     ContDiffOn ℝ n (h.normalPrimitive J G) (L.projectionL F h ⁻¹' W) := by
@@ -172,8 +182,8 @@ theorem contDiffOn_normalPrimitive {W : Set V} {n : WithTop ℕ∞} (hJ : ContDi
   exact (hGP.clm_apply (P.contDiff.comp_contDiffOn
     (hJP.clm_apply (contDiffOn_id.sub hP)))).clm_comp contDiffOn_const
 
-/-- The normal primitive is differentiable at `x` when `J` and `G` are differentiable at the foot
-`P x` of `x`. -/
+/-- The normal primitive is differentiable at {lean}`x` when {lean}`J` and {lean}`G` are
+differentiable at the foot $`P x` of {lean}`x`. -/
 theorem differentiableAt_normalPrimitive {x : V}
     (hJ : DifferentiableAt ℝ J (L.projectionL F h x))
     (hG : DifferentiableAt ℝ G (L.projectionL F h x)) :
@@ -185,9 +195,9 @@ theorem differentiableAt_normalPrimitive {x : V}
     (hJP.clm_apply (differentiableAt_id.sub P.differentiableAt)))).clm_comp
     (differentiableAt_const _)
 
-/-- **The derivative of the normal primitive along `L`.** At `y ∈ L` the normal component of the
-base point vanishes, so the derivatives of `J` and `G` do not contribute:
-`dβ_y(v)(ζ) = G(y)(P (J(y) (v - P v)), P ζ)`. -/
+/-- *The derivative of the normal primitive along {lean}`L`.* At $`y \in L` the normal component of
+the base point vanishes, so the derivatives of {lean}`J` and {lean}`G` do not contribute:
+$`d\beta_y(v)(\zeta) = G(y)(P (J(y) (v - P v)), P \zeta)`. -/
 theorem fderiv_normalPrimitive_apply_of_mem {y : V} (hy : y ∈ L) (hJ : DifferentiableAt ℝ J y)
     (hG : DifferentiableAt ℝ G y) (v ζ : V) :
     fderiv ℝ (h.normalPrimitive J G) y v ζ =
@@ -212,8 +222,8 @@ theorem fderiv_normalPrimitive_apply_of_mem {y : V} (hy : y ∈ L) (hJ : Differe
   simp [P, hPy']
 
 variable (J G) in
-/-- The normal primitive as a differential one-form, `x ↦ β_x`, so that its exterior derivative is
-`extDeriv`. -/
+/-- The normal primitive as a differential one-form, $`x \mapsto \beta_x`, so that its exterior
+derivative is {name}`extDeriv`. -/
 def normalPrimitiveForm (x : V) : V [⋀^Fin 1]→L[ℝ] ℝ :=
   ContinuousAlternatingMap.ofSubsingletonLIE (0 : Fin 1) (h.normalPrimitive J G x)
 
@@ -225,15 +235,15 @@ theorem normalPrimitiveForm_apply (x : V) (v : Fin 1 → V) :
   (rfl)
 
 /-- The exterior derivative of the normal primitive is the alternation of its derivative:
-`dβ_x(v, w) = dβ_x(v)(w) - dβ_x(w)(v)`. -/
+$`d\beta_x(v, w) = d\beta_x(v)(w) - d\beta_x(w)(v)`. -/
 theorem extDeriv_normalPrimitiveForm_apply {x : V}
     (hβ : DifferentiableAt ℝ (h.normalPrimitive J G) x) (v w : V) :
     extDeriv (h.normalPrimitiveForm J G) x ![v, w] =
       fderiv ℝ (h.normalPrimitive J G) x v w - fderiv ℝ (h.normalPrimitive J G) x w v :=
   TauCeti.extDeriv_ofSubsingletonLIE_apply_pair hβ v w
 
-/-- **The exterior derivative of the normal primitive along `L`.** At `y ∈ L`,
-`dβ_y(v, w) = G(y)(P (J(y) (v - P v)), P w) - G(y)(P (J(y) (w - P w)), P v)`. -/
+/-- *The exterior derivative of the normal primitive along {lean}`L`.* At $`y \in L`,
+$`d\beta_y(v, w) = G(y)(P (J(y) (v - P v)), P w) - G(y)(P (J(y) (w - P w)), P v)`. -/
 theorem extDeriv_normalPrimitiveForm_of_mem {y : V} (hy : y ∈ L) (hJ : DifferentiableAt ℝ J y)
     (hG : DifferentiableAt ℝ G y) (v w : V) :
     extDeriv (h.normalPrimitiveForm J G) y ![v, w] =
@@ -245,9 +255,10 @@ theorem extDeriv_normalPrimitiveForm_of_mem {y : V} (hy : y ∈ L) (hJ : Differe
   rw [h.extDeriv_normalPrimitiveForm_apply (h.differentiableAt_normalPrimitive hJ' hG'),
     h.fderiv_normalPrimitive_apply_of_mem hy hJ hG, h.fderiv_normalPrimitive_apply_of_mem hy hJ hG]
 
-/-- **The taming identity along `L`.** At `y ∈ L`, if `J(y)` maps `L` into `F` and `F` into `L`
-and squares to `-1`, then `dβ_y(v, J(y) v) = G(y)(J(y) ν, J(y) ν) + G(y)(P v, P v)` for the normal
-component `ν = v - P v` of `v`. -/
+/-- *The taming identity along {lean}`L`.* At $`y \in L`, if $`J(y)` maps {lean}`L` into {lean}`F`
+and {lean}`F` into {lean}`L` and squares to $`-1`, then
+$`d\beta_y(v, J(y) v) = G(y)(J(y) \nu, J(y) \nu) + G(y)(P v, P v)` for the normal component
+$`\nu = v - P v` of {lean}`v`. -/
 theorem extDeriv_normalPrimitiveForm_apply_self_of_mem {y : V} (hy : y ∈ L)
     (hJ : DifferentiableAt ℝ J y) (hG : DifferentiableAt ℝ G y)
     (hJL : ∀ a ∈ L, J y a ∈ F) (hJF : ∀ b ∈ F, J y b ∈ L) (hJJ : ∀ v, J y (J y v) = -v)
@@ -272,8 +283,9 @@ theorem extDeriv_normalPrimitiveForm_apply_self_of_mem {y : V} (hy : y ∈ L)
   rw [h.extDeriv_normalPrimitiveForm_of_mem hy hJ hG, ← hP, hJv, hPJν]
   simp [hPJv, hJJ, hPPv]
 
-/-- **`dβ` tames `J` along `L`.** At `y ∈ L`, if `J(y)` maps `L` into `F` and `F` into `L`,
-squares to `-1`, and `G(y)` is positive definite on `L`, then `dβ_y(v, J(y) v) > 0` for `v ≠ 0`. -/
+/-- *$`d\beta` tames {lean}`J` along {lean}`L`.* At $`y \in L`, if $`J(y)` maps {lean}`L` into
+{lean}`F` and {lean}`F` into {lean}`L`, squares to $`-1`, and $`G(y)` is positive definite on
+{lean}`L`, then $`d\beta_y(v, J(y) v) > 0` for $`v \ne 0`. -/
 theorem extDeriv_normalPrimitiveForm_pos_of_mem {y : V} (hy : y ∈ L)
     (hJ : DifferentiableAt ℝ J y) (hG : DifferentiableAt ℝ G y)
     (hJL : ∀ a ∈ L, J y a ∈ F) (hJF : ∀ b ∈ F, J y b ∈ L) (hJJ : ∀ v, J y (J y v) = -v)
@@ -297,10 +309,12 @@ theorem extDeriv_normalPrimitiveForm_pos_of_mem {y : V} (hy : y ∈ L)
     exact add_pos_of_pos_of_nonneg (hGpos _ hJν hJν0) (hGnn _ (projectionL_apply_mem h v))
   · exact add_pos_of_nonneg_of_pos (hGnn _ hJν) (hGpos _ (projectionL_apply_mem h v) ha)
 
-/-- **`dβ` tames `J` near a compact subset of `L`.** Let `J` and `G` be `C¹` on an open set `W`
-containing a compact subset `K` of `L`, and suppose that at every point `y ∈ K`, `J(y)` maps `L`
-into `F` and `F` into `L` and squares to `-1`, and `G(y)` is positive definite on `L`. Then there
-is `δ > 0` such that `dβ_x(v, J(x) v) > 0` for every `x` within `δ` of `K` and every `v ≠ 0`. -/
+/-- *$`d\beta` tames {lean}`J` near a compact subset of {lean}`L`.* Let {lean}`J` and {lean}`G` be
+$`C^1` on an open set {lean}`W` containing a compact subset {lean}`K` of {lean}`L`, and suppose that
+at every point $`y \in K`, $`J(y)` maps {lean}`L` into {lean}`F` and {lean}`F` into {lean}`L` and
+squares to $`-1`, and $`G(y)` is positive definite on {lean}`L`. Then there is $`\delta > 0` such
+that $`d\beta_x(v, J(x) v) > 0` for every $`x` within $`\delta` of {lean}`K` and every $`v \ne 0`.
+-/
 theorem exists_pos_forall_extDeriv_normalPrimitiveForm_pos [FiniteDimensional ℝ V] {W K : Set V}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 1 J W) (hG : ContDiffOn ℝ 1 G W) (hK : IsCompact K)
     (hKL : K ⊆ L) (hKW : K ⊆ W) (hJL : ∀ y ∈ K, ∀ a ∈ L, J y a ∈ F)
@@ -348,9 +362,9 @@ theorem exists_pos_forall_extDeriv_normalPrimitiveForm_pos [FiniteDimensional �
   rw [hdβ (hδO hx).1]
   exact (hδO hx).2 v hv
 
-/-- **The constant model.** For a constant almost complex structure `J₀`, with `L` maximal totally
-real and `F = J₀ L`, and a constant bilinear form `g`, the normal primitive is the normal primitive
-`TauCeti.IsMaximalTotallyReal.normalPrimitive` of the linear model. -/
+/-- *The constant model.* For a constant almost complex structure {lean}`J₀`, with {lean}`L` maximal
+totally real and $`F = J_0 L`, and a constant bilinear form {lean}`g`, the normal primitive is the
+normal primitive {name}`TauCeti.IsMaximalTotallyReal.normalPrimitive` of the linear model. -/
 theorem normalPrimitive_const_apply {J₀ : TauCeti.AlmostComplexStructure V}
     (hL : TauCeti.IsMaximalTotallyReal J₀.toLinearMap L) (h : L.IsTopCompl (L.map J₀.toLinearMap))
     {J₁ : V →L[ℝ] V} (hJ₁ : (J₁ : V →ₗ[ℝ] V) = J₀.toLinearMap) (g : V →L[ℝ] V →L[ℝ] ℝ)

@@ -7,39 +7,43 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Williamson.Mixed
 import TauCeti.LinearAlgebra.Eigenspace.CovectorPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type of a Williamson normal form is an invariant
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space and `b` a Darboux basis of `V`
-with `m + 2f` planes. For a set `u` of planes among the first `m`, the Williamson blocks
-`williamsonBlocks b u` are `k_e = |u|` elliptic blocks, `k_h = m - |u|` hyperbolic blocks and
-`k_f = f` focus-focus pairs. Williamson's classification of mixed type puts the span of a
-nondegenerate family of quadratic forms into the span of such blocks when that span contains a
-regular element
-(`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span`).
-This file proves that the **type** `(k_e, k_h, k_f)` is determined by the span alone: two normal
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space and $`b` a Darboux basis of
+$`V` with $`m + 2f` planes. For a set $`u` of planes among the first $`m`, the Williamson blocks
+$`\operatorname{williamsonBlocks}(b, u)` are $`k_e = |u|` elliptic blocks, $`k_h = m - |u|`
+hyperbolic blocks and $`k_f = f` focus-focus pairs. Williamson's classification of mixed type puts
+the span of a nondegenerate family of quadratic forms into the span of such blocks when that span
+contains a regular element
+({name (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span)}`IsNondegenerateQuadraticFamily.exists_isDarbouxBasis_span_eq_span_williamsonBlocks_of_mem_span`).
+This file proves that the *type* $`(k_e, k_h, k_f)` is determined by the span alone: two normal
 forms with the same span have the same numbers of elliptic, hyperbolic and focus-focus blocks
-(`IsDarbouxBasis.eq_and_eq_and_card_eq_of_span_williamsonBlocks_eq`). All declarations are in the
-namespace `TauCeti.SymplecticForm`.
+({forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.eq_and_eq_and_card_eq_of_span_williamsonBlocks_eq)}`IsDarbouxBasis.eq_and_eq_and_card_eq_of_span_williamsonBlocks_eq`).
+All declarations are in the namespace {name}`TauCeti.SymplecticForm`.
 
-The type is read off from any *regular* element of the span. Let `P` be a form in the span of the
-Williamson blocks such that the square of its Hamiltonian endomorphism `A_P` has distinct nonzero
-real eigenvalues `μ ∈ s`, and `A_P` itself has distinct eigenvalues `z = a + bi ∈ t` with
-`a, b > 0`, where `2 |s| + 4 |t| = dim V`. Then `|s| = m`, `|t| = f`, and exactly `|u|` of the
-`μ ∈ s` are negative
-(`IsDarbouxBasis.card_eq_and_card_eq_and_card_filter_eq_of_mem_span_williamsonBlocks`). The span
-contains such a form
-(`IsDarbouxBasis.exists_mem_span_williamsonBlocks_card_mul_two_add_card_mul_four_eq_finrank`), and
-these conditions on `P` do not mention the basis, which gives the invariance.
+The type is read off from any _regular_ element of the span. Let $`P` be a form in the span of the
+Williamson blocks such that the square of its Hamiltonian endomorphism $`A_P` has distinct nonzero
+real eigenvalues $`\mu \in s`, and $`A_P` itself has distinct eigenvalues $`z = a + bi \in t` with
+$`a, b > 0`, where $`2 |s| + 4 |t| = \dim V`. Then $`|s| = m`, $`|t| = f`, and exactly $`|u|` of the
+$`\mu \in s` are negative
+({forward (full := TauCeti.SymplecticForm.IsDarbouxBasis.card_eq_and_card_eq_and_card_filter_eq_of_mem_span_williamsonBlocks)}`IsDarbouxBasis.card_eq_and_card_eq_and_card_filter_eq_of_mem_span_williamsonBlocks`).
+The span contains such a form
+({name (full := TauCeti.SymplecticForm.IsDarbouxBasis.exists_mem_span_williamsonBlocks_card_mul_two_add_card_mul_four_eq_finrank)}`IsDarbouxBasis.exists_mem_span_williamsonBlocks_card_mul_two_add_card_mul_four_eq_finrank`),
+and these conditions on $`P` do not mention the basis, which gives the invariance.
 
-To count, write `P = ∑ cᵢ Bᵢ` in the blocks. In the coordinates of `b`, the endomorphism `A_P` acts
-on the coordinate plane of an elliptic block `Bₖ` as multiplication by the complex number `-i cₖ`,
-on the two coordinate lines of a hyperbolic block by `±cₖ`, and on the `q`- and `p`-coordinates of
-the `j`-th focus-focus pair, with coefficients `d` and `e`, by `d + ie` and `-d + ie`. So every
-eigenvalue `μ` of `A_P²` is `-cₖ²`, `cₖ²` or, for a pair with `de = 0`, `d² - e²`, and every
-eigenvalue `a + bi` of `A_P` with `a, b > 0` is `|d| + |e| i` for a pair with `de ≠ 0`. Comparing
-the numbers of these values with `|s| + 2 |t| = m + 2f` forces the counts.
+To count, write $`P = \sum_i c_i B_i` in the blocks. In the coordinates of $`b`, the endomorphism
+$`A_P` acts on the coordinate plane of an elliptic block $`B_k` as multiplication by the complex
+number $`-i c_k`, on the two coordinate lines of a hyperbolic block by $`\pm c_k`, and on the $`q`-
+and $`p`-coordinates of the $`j`-th focus-focus pair, with coefficients $`d` and $`e`, by $`d + ie`
+and $`-d + ie`. So every eigenvalue $`\mu` of $`A_P^2` is $`-c_k^2`, $`c_k^2` or, for a pair with
+$`de = 0`, $`d^2 - e^2`, and every eigenvalue $`a + bi` of $`A_P` with $`a, b > 0` is $`|d| + |e| i`
+for a pair with $`de \ne 0`. Comparing the numbers of these values with $`|s| + 2 |t| = m + 2f`
+forces the counts.
 
 ## References
 
@@ -68,9 +72,10 @@ variable [FiniteDimensional ℝ V] {ω : SymplecticForm V} {m f : ℕ}
   {b : Basis (Fin (m + f * 2) × Fin 2) ℝ V} {u : Finset (Fin m)}
   (c : Fin m ⊕ Fin f × Fin 2 → ℝ)
 
-/-- In a Darboux basis, a form `∑ cᵢ Bᵢ` in the span of the Williamson blocks acts on the
-coordinates `(x, y)` of the plane `k < m` by `(x, y) ↦ (c y, -c x)` if the block is elliptic and by
-`(x, y) ↦ (c x, -c y)` if it is hyperbolic, `c = c (inl k)`. -/
+/-- In a Darboux basis, a form $`\sum_i c_i B_i` in the span of the Williamson blocks acts on the
+coordinates $`(x, y)` of the plane $`k < m` by $`(x, y) \mapsto (c y, -c x)` if the block is
+elliptic and by $`(x, y) \mapsto (c x, -c y)` if it is hyperbolic, $`c = c(\operatorname{inl}(k))`.
+-/
 private theorem IsDarbouxBasis.repr_hamiltonianEnd_sum_castAdd (hb : ω.IsDarbouxBasis b)
     (k : Fin m) (w : V) :
     b.repr (ω.hamiltonianEnd (∑ i, c i • williamsonBlocks b u i) w) (Fin.castAdd _ k, 0) =
@@ -84,10 +89,10 @@ private theorem IsDarbouxBasis.repr_hamiltonianEnd_sum_castAdd (hb : ω.IsDarbou
     hb.hamiltonianEnd_sum_smul_williamsonBlocks_apply_castAdd_fst]
   by_cases hk : k ∈ u <;> simp [hk, hb.apply_fst, hb.apply_snd]
 
-/-- In a Darboux basis, a form `∑ cᵢ Bᵢ` in the span of the Williamson blocks acts on the
-`q`-coordinates `(x₀, x₁)` of the `j`-th focus-focus pair by multiplication by `d + ei`, and on its
-`p`-coordinates `(y₀, y₁)` by multiplication by `-d + ei`, where `d = c (inr (j, 0))` and
-`e = c (inr (j, 1))`. -/
+/-- In a Darboux basis, a form $`\sum_i c_i B_i` in the span of the Williamson blocks acts on the
+$`q`-coordinates $`(x_0, x_1)` of the {lean}`j`-th focus-focus pair by multiplication by $`d + ei`,
+and on its $`p`-coordinates $`(y_0, y_1)` by multiplication by $`-d + ei`, where
+$`d = c(\operatorname{inr}(j, 0))` and $`e = c(\operatorname{inr}(j, 1))`. -/
 private theorem IsDarbouxBasis.repr_hamiltonianEnd_sum_natAdd (hb : ω.IsDarbouxBasis b)
     (j : Fin f) (i : Fin 2) (w : V) :
     b.repr (ω.hamiltonianEnd (∑ i, c i • williamsonBlocks b u i) w)
@@ -105,9 +110,9 @@ private theorem IsDarbouxBasis.repr_hamiltonianEnd_sum_natAdd (hb : ω.IsDarboux
     hb.hamiltonianEnd_sum_smul_williamsonBlocks_apply_natAdd]
   constructor <;> fin_cases i <;> simp [hb.apply_fst, hb.apply_snd] <;> ring
 
-/-- The coordinates of the plane `k < m` on which a form `∑ cᵢ Bᵢ` in the span of the Williamson
-blocks acts as multiplication by a complex number `p + qi`: `-i cₖ` on an elliptic plane, and `±cₖ`
-on the two coordinate lines of a hyperbolic plane. -/
+/-- The coordinates of the plane $`k < m` on which a form $`\sum_i c_i B_i` in the span of the
+Williamson blocks acts as multiplication by a complex number $`p + qi`: $`-i c_k` on an elliptic
+plane, and $`\pm c_k` on the two coordinate lines of a hyperbolic plane. -/
 private theorem IsDarbouxBasis.exists_covector_castAdd (hb : ω.IsDarbouxBasis b) {v : V} {k : Fin m}
     {c' : Fin 2} (hn : b.repr v (Fin.castAdd _ k, c') ≠ 0) :
     ∃ (φ ψ : V →ₗ[ℝ] ℝ) (p q : ℝ),
@@ -137,9 +142,9 @@ private theorem IsDarbouxBasis.exists_covector_castAdd (hb : ω.IsDarbouxBasis b
       simp only [Basis.coord_apply, (hk w).2]
       simp [hku]
 
-/-- The coordinates of the `j`-th focus-focus pair on which a form `∑ cᵢ Bᵢ` in the span of the
-Williamson blocks acts as multiplication by a complex number `p + qi`: `d + ei` on the
-`q`-coordinates and `-d + ei` on the `p`-coordinates, for the coefficients `d` and `e` of the
+/-- The coordinates of the {lean}`j`-th focus-focus pair on which a form $`\sum_i c_i B_i` in the
+span of the Williamson blocks acts as multiplication by a complex number $`p + qi`: $`d + ei` on the
+$`q`-coordinates and $`-d + ei` on the $`p`-coordinates, for the coefficients $`d` and $`e` of the
 pair. -/
 private theorem IsDarbouxBasis.exists_covector_natAdd (hb : ω.IsDarbouxBasis b) {v : V} {j : Fin f}
     {i c' : Fin 2} (hn : b.repr v (Fin.natAdd m (finProdFinEquiv (j, i)), c') ≠ 0) :
@@ -173,10 +178,11 @@ private theorem IsDarbouxBasis.exists_covector_natAdd (hb : ω.IsDarbouxBasis b)
       simp
       ring
 
-/-- Every nonzero vector `v` has a nonzero coordinate on a coordinate line or plane on which a form
-`∑ cᵢ Bᵢ` in the span of the Williamson blocks acts as multiplication by a complex number `p + qi`:
-`-i cₖ` on an elliptic plane, `±cₖ` on the coordinate lines of a hyperbolic plane, and `±d + ei` on
-the coordinates of a focus-focus pair with coefficients `d` and `e`. -/
+/-- Every nonzero vector {lean}`v` has a nonzero coordinate on a coordinate line or plane on which a
+form $`\sum_i c_i B_i` in the span of the Williamson blocks acts as multiplication by a complex
+number $`p + qi`: $`-i c_k` on an elliptic plane, $`\pm c_k` on the coordinate lines of a hyperbolic
+plane, and $`\pm d + ei` on the coordinates of a focus-focus pair with coefficients $`d` and $`e`.
+-/
 private theorem IsDarbouxBasis.exists_covector (hb : ω.IsDarbouxBasis b) {v : V} (hv : v ≠ 0) :
     ∃ (φ ψ : V →ₗ[ℝ] ℝ) (p q : ℝ),
       (∀ w, φ (ω.hamiltonianEnd (∑ i, c i • williamsonBlocks b u i) w) = p * φ w - q * ψ w) ∧
@@ -198,9 +204,9 @@ private theorem IsDarbouxBasis.exists_covector (hb : ω.IsDarbouxBasis b) {v : V
     obtain ⟨φ, ψ, p, q, hφ, hψ, hφψ, hp, hq⟩ := hb.exists_covector_natAdd c (u := u) hn
     exact ⟨φ, ψ, p, q, hφ, hψ, hφψ, .inr (.inr ⟨j, hp, hq⟩)⟩
 
-/-- Every eigenvalue `μ` of the square of the Hamiltonian endomorphism of `∑ cᵢ Bᵢ` is attached to a
-block: it is `-cₖ²` for an elliptic plane `k`, `cₖ²` for a hyperbolic plane `k`, or `d² - e²` for a
-focus-focus pair with coefficients `d`, `e` such that `de = 0`. -/
+/-- Every eigenvalue {lean}`μ` of the square of the Hamiltonian endomorphism of $`\sum_i c_i B_i` is
+attached to a block: it is $`-c_k^2` for an elliptic plane $`k`, $`c_k^2` for a hyperbolic plane
+$`k`, or $`d^2 - e^2` for a focus-focus pair with coefficients $`d`, $`e` such that $`de = 0`. -/
 private theorem IsDarbouxBasis.exists_eq_of_hasEigenvalue_sq (hb : ω.IsDarbouxBasis b) {μ : ℝ}
     (hμ : (ω.hamiltonianEnd (∑ i, c i • williamsonBlocks b u i) ^ 2).HasEigenvalue μ) :
     (∃ k, μ = if k ∈ u then -c (.inl k) ^ 2 else c (.inl k) ^ 2) ∨
@@ -221,8 +227,8 @@ private theorem IsDarbouxBasis.exists_eq_of_hasEigenvalue_sq (hb : ω.IsDarbouxB
       · linear_combination -hpq
     · rcases hp with rfl | rfl <;> simp [← hμ]
 
-/-- Every eigenvalue `a + bi`, `a, b > 0`, of the Hamiltonian endomorphism of `∑ cᵢ Bᵢ` is
-`|d| + |e| i` for a focus-focus pair with coefficients `d` and `e`. -/
+/-- Every eigenvalue $`a + bi`, $`a, b > 0`, of the Hamiltonian endomorphism of $`\sum_i c_i B_i` is
+$`|d| + |e| i` for a focus-focus pair with coefficients $`d` and $`e`. -/
 private theorem IsDarbouxBasis.exists_abs_eq (hb : ω.IsDarbouxBasis b) {z : ℂ}
     (hz : 0 < z.re ∧ 0 < z.im) {v w : V} (hv : v ≠ 0)
     (hAv : ω.hamiltonianEnd (∑ i, c i • williamsonBlocks b u i) v = z.re • v - z.im • w)
@@ -241,8 +247,8 @@ private theorem IsDarbouxBasis.exists_abs_eq (hb : ω.IsDarbouxBasis b) {z : ℂ
 /-! ### The type of a Williamson normal form -/
 
 omit [FiniteDimensional ℝ V] in
-/-- If a finite set `s` of nonzero reals with `m` elements consists of values `-xₖ²` for `k ∈ u` and
-`xₖ²` for `k ∉ u`, then exactly `|u|` of its elements are negative. -/
+/-- If a finite set {lean}`s` of nonzero reals with {lean}`m` elements consists of values $`-x_k^2`
+for $`k \in u` and $`x_k^2` for $`k \notin u`, then exactly $`|u|` of its elements are negative. -/
 private theorem card_filter_lt_zero_eq {s : Finset ℝ} (hs0 : (0 : ℝ) ∉ s) (x : Fin m → ℝ)
     (hs : s ⊆ Finset.univ.image fun k ↦ if k ∈ u then -x k ^ 2 else x k ^ 2)
     (hcard : s.card = m) : (s.filter (· < 0)).card = u.card := by
@@ -271,14 +277,14 @@ private theorem card_filter_lt_zero_eq {s : Finset ℝ} (hs0 : (0 : ℝ) ∉ s) 
   have hum : u.card ≤ m := by simpa using u.card_le_univ
   omega
 
-/-- **A regular element determines the type of a Williamson normal form.** Let `b` be a Darboux
-basis with `m + 2f` planes and `u` a set of planes among the first `m`, so that the Williamson
-blocks of `b` are `|u|` elliptic, `m - |u|` hyperbolic and `f` focus-focus blocks. Let `P` be a form
-in their span such that the square of its Hamiltonian endomorphism has distinct nonzero real
-eigenvalues `μ ∈ s`, and the Hamiltonian endomorphism itself has distinct eigenvalues
-`z = a + bi ∈ t` with `a, b > 0`, each with an eigenvector `v + iw`, `v ≠ 0`, where
-`2 |s| + 4 |t| = dim V`. Then `|s| = m`, `|t| = f`, and exactly `|u|` of the `μ ∈ s` are
-negative. -/
+/-- *A regular element determines the type of a Williamson normal form.* Let {lean}`b` be a Darboux
+basis with $`m + 2f` planes and {lean}`u` a set of planes among the first {lean}`m`, so that the
+Williamson blocks of {lean}`b` are $`|u|` elliptic, $`m - |u|` hyperbolic and {lean}`f` focus-focus
+blocks. Let {lean}`P` be a form in their span such that the square of its Hamiltonian endomorphism
+has distinct nonzero real eigenvalues $`\mu \in s`, and the Hamiltonian endomorphism itself has
+distinct eigenvalues $`z = a + bi \in t` with $`a, b > 0`, each with an eigenvector $`v + iw`,
+$`v \ne 0`, where $`2 |s| + 4 |t| = \dim V`. Then $`|s| = m`, $`|t| = f`, and exactly $`|u|` of the
+$`\mu \in s` are negative. -/
 theorem IsDarbouxBasis.card_eq_and_card_eq_and_card_filter_eq_of_mem_span_williamsonBlocks
     (hb : ω.IsDarbouxBasis b) {P : QuadraticForm ℝ V}
     (hP : P ∈ Submodule.span ℝ (Set.range (williamsonBlocks b u))) {s : Finset ℝ} {t : Finset ℂ}
@@ -323,10 +329,11 @@ theorem IsDarbouxBasis.card_eq_and_card_eq_and_card_filter_eq_of_mem_span_willia
   have hBc : Bᶜ = ∅ := Finset.card_eq_zero.1 (by rw [Finset.card_compl, Fintype.card_fin]; omega)
   exact ⟨hs, by omega, card_filter_lt_zero_eq hs0 _ (by simpa [hBc] using hs_sub) hs⟩
 
-/-- **The type of a Williamson normal form is an invariant.** If the Williamson blocks of two
-Darboux bases, the first with `m + 2f` planes and elliptic planes `u`, the second with `m' + 2f'`
-planes and elliptic planes `u'`, span the same space of quadratic forms, then they have the same
-numbers of elliptic, hyperbolic and focus-focus blocks: `m = m'`, `f = f'` and `|u| = |u'|`. -/
+/-- *The type of a Williamson normal form is an invariant.* If the Williamson blocks of two Darboux
+bases, the first with $`m + 2f` planes and elliptic planes {lean}`u`, the second with $`m' + 2f'`
+planes and elliptic planes {lean}`u'`, span the same space of quadratic forms, then they have the
+same numbers of elliptic, hyperbolic and focus-focus blocks: $`m = m'`, $`f = f'` and $`|u| = |u'|`.
+-/
 theorem IsDarbouxBasis.eq_and_eq_and_card_eq_of_span_williamsonBlocks_eq
     (hb : ω.IsDarbouxBasis b) {m' f' : ℕ} {b' : Basis (Fin (m' + f' * 2) × Fin 2) ℝ V}
     {u' : Finset (Fin m')} (hb' : ω.IsDarbouxBasis b')

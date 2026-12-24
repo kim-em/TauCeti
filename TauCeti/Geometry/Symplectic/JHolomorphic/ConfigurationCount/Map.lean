@@ -6,68 +6,81 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.PointConfigurationCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted configuration counts under a map of classes
 
 Taubes's weighted counts of configurations of pseudoholomorphic curves
-(`TauCeti.configurationCount`, `TauCeti.pointConfigurationCount`) are indexed by the integral class
-`A` of a configuration, and for candidates of positive period they are collected into the
-generating series `∑_A Gr(A) e^A` (`TauCeti.configurationCountSeries`), a Novikov series on the
-group `H` of classes. To compare these counts with invariants indexed by a coarser group, such as
-the classes of the closed orbits of a surface mapping torus or their periods, the exponents are
-specialized along a homomorphism `φ : H →+ H'`. This file shows that this specialization is
-computed by the same counts, taken with the classes `φ ∘ cls` in place of `cls`.
+({name}`TauCeti.configurationCount`, {name}`TauCeti.pointConfigurationCount`) are indexed by the
+integral class $`A` of a configuration, and for candidates of positive period they are collected
+into the generating series $`\sum_A \operatorname{Gr}(A) e^A`
+({name}`TauCeti.configurationCountSeries`), a Novikov series on the group $`H` of classes. To
+compare these counts with invariants indexed by a coarser group, such as the classes of the closed
+orbits of a surface mapping torus or their periods, the exponents are specialized along a
+homomorphism $`\varphi` of additive monoids from $`H` to $`H'`. This file shows that this
+specialization is computed by the same counts, taken with the classes
+$`\varphi \circ \operatorname{cls}` in place of $`\operatorname{cls}`.
 
-* **Configurations.** A multiplicity assignment has class `A'` for the classes `φ ∘ cls` exactly
-  when its class `A` for the classes `cls` satisfies `φ A = A'`
-  (`TauCeti.mem_compatibleConfigurations_comp`). So the configurations in class `A'` for `φ ∘ cls`
-  are the union, over the fibre `φ ⁻¹' {A'}`, of the configurations for `cls`
-  (`TauCeti.compatibleConfigurations_comp`), and likewise for the configurations through given
-  points (`TauCeti.pointConfigurations_comp`). The union is disjoint, since a configuration has
-  only one class (`TauCeti.pairwise_disjoint_compatibleConfigurations`).
-* **Counts.** When there are finitely many configurations in class `A'` for `φ ∘ cls`, the count
-  in class `A'` is the sum of the counts in the classes of its fibre
-  (`TauCeti.configurationCount_comp`, `TauCeti.pointConfigurationCount_comp`). When `φ` is
-  injective the counts do not change at all (`TauCeti.configurationCount_comp_of_injective`,
-  `TauCeti.pointConfigurationCount_comp_of_injective`); no finiteness is needed then.
-* **Generating series.** Let `N : H →+ ℝ` be a period, positive on the candidates with finitely
-  many candidates below each cutoff, and let `φ` rescale periods by a positive constant,
-  `N' (φ h) = c * N h`. Then only finitely many classes of each fibre of `φ` have a nonzero count,
-  and the pushforward of Novikov series along `φ` (`TauCeti.NovikovSeries.map`) sends the
-  generating series of the counts to the series whose coefficient at `A'` is the count in class
-  `A'` for the classes `φ ∘ cls` (`TauCeti.coeff_map_configurationCountSeries`), that is, to the
-  generating series for the classes `φ ∘ cls` (`TauCeti.mapRingHom_configurationCountSeries`).
-  Finiteness below each cutoff passes along `φ` (`TauCeti.NovikovSeries.finite_setOf_map_le`).
-  For pairwise compatible candidates, such as the disjoint orbit tori of a mapping torus, with
-  weights given by local series `f c`, the specialized generating series is therefore the
-  infinite product `∏_c f c (e ^ φ (cls c))` of the local series at the specialized classes
-  (`TauCeti.hasProd_ofPowerSeries_mapRingHom_configurationCountSeries`).
+* *Configurations.* A multiplicity assignment has class $`A'` for the classes
+  $`\varphi \circ \operatorname{cls}` exactly when its class $`A` for the classes
+  $`\operatorname{cls}` satisfies $`\varphi A = A'`
+  ({forward}`TauCeti.mem_compatibleConfigurations_comp`). So the configurations in class $`A'` for
+  $`\varphi \circ \operatorname{cls}` are the union, over the fibre {forward_lean}`φ ⁻¹' {A'}`, of
+  the configurations for $`\operatorname{cls}` ({forward}`TauCeti.compatibleConfigurations_comp`),
+  and likewise for the configurations through given points
+  ({forward}`TauCeti.pointConfigurations_comp`). The union is disjoint, since a configuration has
+  only one class ({name}`TauCeti.pairwise_disjoint_compatibleConfigurations`).
+* *Counts.* When there are finitely many configurations in class $`A'` for
+  $`\varphi \circ \operatorname{cls}`, the count in class $`A'` is the sum of the counts in the
+  classes of its fibre ({forward}`TauCeti.configurationCount_comp`,
+  {forward}`TauCeti.pointConfigurationCount_comp`). When $`\varphi` is injective the counts do not
+  change at all ({forward}`TauCeti.configurationCount_comp_of_injective`,
+  {forward}`TauCeti.pointConfigurationCount_comp_of_injective`); no finiteness is needed then.
+* *Generating series.* Let $`N`, an additive homomorphism from $`H` to $`\mathbb{R}`, be a period,
+  positive on the candidates with finitely many candidates below each cutoff, and let $`\varphi`
+  rescale periods by a positive constant, $`N'(\varphi(h)) = c \cdot N(h)`. Then only finitely many
+  classes of each fibre of $`\varphi` have a nonzero count, and the pushforward of Novikov series
+  along $`\varphi` ({name}`TauCeti.NovikovSeries.map`) sends the generating series of the counts to
+  the series whose coefficient at $`A'` is the count in class $`A'` for the classes
+  $`\varphi \circ \operatorname{cls}` ({forward}`TauCeti.coeff_map_configurationCountSeries`), that
+  is, to the generating series for the classes $`\varphi \circ \operatorname{cls}`
+  ({forward}`TauCeti.mapRingHom_configurationCountSeries`). Finiteness below each cutoff passes
+  along $`\varphi` ({name}`TauCeti.NovikovSeries.finite_setOf_map_le`). For pairwise compatible
+  candidates, such as the disjoint orbit tori of a mapping torus, with weights given by local series
+  $`f(c)`, the specialized generating series is therefore the infinite product
+  $`\prod_c f(c)\left(e^{\varphi(\operatorname{cls}(c))}\right)` of the local series at the
+  specialized classes
+  ({forward}`TauCeti.hasProd_ofPowerSeries_mapRingHom_configurationCountSeries`).
 
-The candidates, their classes and weights, and the map `φ` are inputs here; identifying the
+The candidates, their classes and weights, and the map $`\varphi` are inputs here; identifying the
 specialized classes geometrically, for instance the class of an orbit torus with that of its
 orbit, is separate.
 
 ## Main results
 
-* `TauCeti.compatibleConfigurations_comp`, `TauCeti.pointConfigurations_comp`: the configurations
-  for the classes `φ ∘ cls` in class `A'` are those for the classes `cls` in the classes over
-  `A'`.
-* `TauCeti.configurationCount_comp`, `TauCeti.pointConfigurationCount_comp`: the counts for the
-  classes `φ ∘ cls` are the sums of the counts over the fibres of `φ`.
-* `TauCeti.configurationCount_comp_of_injective`,
-  `TauCeti.pointConfigurationCount_comp_of_injective`: an injective map of classes does not change
-  the counts.
-* `TauCeti.coeff_map_configurationCountSeries`: the pushforward of the generating series along a
-  period-rescaling `φ` has the counts for the classes `φ ∘ cls` as coefficients.
-* `TauCeti.mapRingHom_configurationCountSeries`: the pushforward of the generating series is the
-  generating series for the classes `φ ∘ cls`.
-* `TauCeti.hasProd_ofPowerSeries_mapRingHom_configurationCountSeries`: the pushforward of the
-  generating series is the product of the local series at the specialized classes.
+* {forward}`TauCeti.compatibleConfigurations_comp`, {forward}`TauCeti.pointConfigurations_comp`: the
+  configurations for the classes $`\varphi \circ \operatorname{cls}` in class $`A'` are those for
+  the classes $`\operatorname{cls}` in the classes over $`A'`.
+* {forward}`TauCeti.configurationCount_comp`, {forward}`TauCeti.pointConfigurationCount_comp`: the
+  counts for the classes $`\varphi \circ \operatorname{cls}` are the sums of the counts over the
+  fibres of $`\varphi`.
+* {forward}`TauCeti.configurationCount_comp_of_injective`,
+  {forward}`TauCeti.pointConfigurationCount_comp_of_injective`: an injective map of classes does not
+  change the counts.
+* {forward}`TauCeti.coeff_map_configurationCountSeries`: the pushforward of the generating series
+  along a period-rescaling $`\varphi` has the counts for the classes
+  $`\varphi \circ \operatorname{cls}` as coefficients.
+* {forward}`TauCeti.mapRingHom_configurationCountSeries`: the pushforward of the generating series
+  is the generating series for the classes $`\varphi \circ \operatorname{cls}`.
+* {forward}`TauCeti.hasProd_ofPowerSeries_mapRingHom_configurationCountSeries`: the pushforward of
+  the generating series is the product of the local series at the specialized classes.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
 -/
 
@@ -84,9 +97,9 @@ section Configuration
 variable [AddCommMonoid H] [AddCommMonoid H'] {r : ι → ι → Prop} {cls : ι → H}
   {pts : ι → Finset P} {s : Set ι} {φ : H →+ H'} {A' : H'} {l : ι →₀ ℕ}
 
-/-- A multiplicity assignment is a configuration in class `A'` for the classes `φ ∘ cls` exactly
-when it is a configuration for the classes `cls`, necessarily in its class
-`∑ l c • cls c`, and `φ` maps that class to `A'`. -/
+/-- A multiplicity assignment is a configuration in class {lean}`A'` for the classes {lean}`φ ∘ cls`
+exactly when it is a configuration for the classes {lean}`cls`, necessarily in its class
+$`\sum_c l(c) \cdot \operatorname{cls}(c)`, and {lean}`φ` maps that class to {lean}`A'`. -/
 theorem mem_compatibleConfigurations_comp :
     l ∈ compatibleConfigurations r (φ ∘ cls) s A' ↔
       l ∈ compatibleConfigurations r cls s (Finsupp.linearCombination ℕ cls l) ∧
@@ -95,9 +108,10 @@ theorem mem_compatibleConfigurations_comp :
   rw [AddMonoidHom.coe_toNatLinearMap] at h
   simp only [mem_compatibleConfigurations, ← h, and_true, and_assoc]
 
-/-- **Configurations under a map of classes.** The configurations in class `A'` for the classes
-`φ ∘ cls` are the configurations for the classes `cls` in the classes `A` with `φ A = A'`. The
-union is disjoint (`TauCeti.pairwise_disjoint_compatibleConfigurations`). -/
+/-- *Configurations under a map of classes.* The configurations in class {lean}`A'` for the classes
+{lean}`φ ∘ cls` are the configurations for the classes {lean}`cls` in the classes $`A` with
+$`\varphi A = A'`. The union is disjoint
+({name}`TauCeti.pairwise_disjoint_compatibleConfigurations`). -/
 theorem compatibleConfigurations_comp (φ : H →+ H') (A' : H') :
     compatibleConfigurations r (φ ∘ cls) s A' =
       ⋃ A ∈ φ ⁻¹' {A'}, compatibleConfigurations r cls s A := by
@@ -117,9 +131,9 @@ theorem compatibleConfigurations_comp_of_injective (hφ : Function.Injective φ)
   refine ⟨fun h ↦ h.2 ▸ h.1, fun hl ↦ ⟨?_, (mem_compatibleConfigurations.1 hl).2.2⟩⟩
   rwa [(mem_compatibleConfigurations.1 hl).2.2]
 
-/-- **Point configurations under a map of classes.** The configurations through the points in
-class `A'` for the classes `φ ∘ cls` are those for the classes `cls` in the classes `A` with
-`φ A = A'`. -/
+/-- *Point configurations under a map of classes.* The configurations through the points in class
+{lean}`A'` for the classes {lean}`φ ∘ cls` are those for the classes {lean}`cls` in the classes $`A`
+with $`\varphi A = A'`. -/
 theorem pointConfigurations_comp (φ : H →+ H') (A' : H') :
     pointConfigurations r (φ ∘ cls) pts s A' =
       ⋃ A ∈ φ ⁻¹' {A'}, pointConfigurations r cls pts s A := by
@@ -131,9 +145,9 @@ theorem pointConfigurations_comp_of_injective (hφ : Function.Injective φ) (A :
   rw [pointConfigurations_eq_inter, pointConfigurations_eq_inter,
     compatibleConfigurations_comp_of_injective hφ]
 
-/-- Summing over the configurations in class `A'` for the classes `φ ∘ cls` that satisfy a further
-condition `Q` is summing, fibre by fibre of `φ`, over those for the classes `cls`, provided there
-are finitely many of them. -/
+/-- Summing over the configurations in class {lean}`A'` for the classes {lean}`φ ∘ cls` that satisfy
+a further condition {lean}`Q` is summing, fibre by fibre of {lean}`φ`, over those for the classes
+{lean}`cls`, provided there are finitely many of them. -/
 private theorem finsum_mem_compatibleConfigurations_comp_inter {M : Type*} [AddCommMonoid M]
     (Q : Set (ι →₀ ℕ)) (g : (ι →₀ ℕ) → M)
     (h : (compatibleConfigurations r (φ ∘ cls) s A' ∩ Q).Finite) :
@@ -164,9 +178,9 @@ private theorem finsum_mem_compatibleConfigurations_comp_inter {M : Type*} [AddC
 
 variable [CommSemiring R] {w : ι → ℕ → R}
 
-/-- **Counts under a map of classes.** If there are finitely many configurations in class `A'` for
-the classes `φ ∘ cls`, the count in class `A'` is the sum of the counts in the classes `A` with
-`φ A = A'`, of which only finitely many are nonzero. -/
+/-- *Counts under a map of classes.* If there are finitely many configurations in class {lean}`A'`
+for the classes {lean}`φ ∘ cls`, the count in class {lean}`A'` is the sum of the counts in the
+classes $`A` with $`\varphi A = A'`, of which only finitely many are nonzero. -/
 theorem configurationCount_comp (h : (compatibleConfigurations r (φ ∘ cls) s A').Finite) :
     configurationCount r (φ ∘ cls) w s A' =
       ∑ᶠ A ∈ φ ⁻¹' {A'}, configurationCount r cls w s A := by
@@ -180,9 +194,9 @@ theorem configurationCount_comp_of_injective (hφ : Function.Injective φ) (A : 
   rw [configurationCount_def, configurationCount_def,
     compatibleConfigurations_comp_of_injective hφ]
 
-/-- **Counts through the points under a map of classes.** If there are finitely many
-configurations through the points in class `A'` for the classes `φ ∘ cls`, the count through the
-points in class `A'` is the sum of the counts in the classes `A` with `φ A = A'`. -/
+/-- *Counts through the points under a map of classes.* If there are finitely many configurations
+through the points in class {lean}`A'` for the classes {lean}`φ ∘ cls`, the count through the points
+in class {lean}`A'` is the sum of the counts in the classes $`A` with $`\varphi A = A'`. -/
 theorem pointConfigurationCount_comp (h : (pointConfigurations r (φ ∘ cls) pts s A').Finite) :
     pointConfigurationCount r (φ ∘ cls) pts w s A' =
       ∑ᶠ A ∈ φ ⁻¹' {A'}, pointConfigurationCount r cls pts w s A := by
@@ -210,11 +224,12 @@ section CommSemiring
 
 variable [CommSemiring R] {w : ι → ℕ → R}
 
-/-- **Specializing the generating series.** Let the candidates have positive period `N`, finitely
-many below each cutoff, and let `φ` rescale periods by a positive constant. The pushforward along
-`φ` (and a coefficient map `ρ`) of the generating series `∑_A Gr(A) e^A` of the counts has at `A'`
-the count in class `A'` for the classes `φ ∘ cls`, that is, the sum of the counts in the classes
-over `A'` (`TauCeti.configurationCount_comp`). -/
+/-- *Specializing the generating series.* Let the candidates have positive period {lean}`N`,
+finitely many below each cutoff, and let {lean}`φ` rescale periods by a positive constant. The
+pushforward along {lean}`φ` (and a coefficient map {lean}`ρ`) of the generating series
+$`\sum_A \operatorname{Gr}(A) e^A` of the counts has at {lean}`A'` the count in class {lean}`A'` for
+the classes {lean}`φ ∘ cls`, that is, the sum of the counts in the classes over {lean}`A'`
+({name}`TauCeti.configurationCount_comp`). -/
 @[simp]
 theorem coeff_map_configurationCountSeries {S : Type*} [AddCommMonoid S] (ρ : R →+ S)
     (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) {hpos : ∀ c ∈ s, 0 < N (cls c)}
@@ -234,10 +249,10 @@ theorem coeff_map_configurationCountSeries {S : Type*} [AddCommMonoid S] (ρ : R
   rw [configurationCount_comp (finite_compatibleConfigurations hpos'
     (finite_setOf_map_le ⟨k, hk, hkφ⟩ hfin _)), AddMonoidHom.map_finsum_mem' ρ hsupp]
 
-/-- **The specialized generating series.** Let the candidates have positive period `N`, finitely
-many below each cutoff, and let `φ` rescale periods by a positive constant. The pushforward along
-`φ` of the generating series of the counts for the classes `cls` is the generating series of the
-counts for the classes `φ ∘ cls`. -/
+/-- *The specialized generating series.* Let the candidates have positive period {lean}`N`, finitely
+many below each cutoff, and let {lean}`φ` rescale periods by a positive constant. The pushforward
+along {lean}`φ` of the generating series of the counts for the classes {lean}`cls` is the generating
+series of the counts for the classes {lean}`φ ∘ cls`. -/
 theorem mapRingHom_configurationCountSeries (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
     (hpos : ∀ c ∈ s, 0 < N (cls c)) (hpos' : ∀ c ∈ s, 0 < N' (φ (cls c)))
     (hfin : ∀ C : ℝ, {c ∈ s | N (cls c) ≤ C}.Finite) :
@@ -251,12 +266,13 @@ end CommSemiring
 
 variable [CommRing R] {w : ι → ℕ → R} {f : ι → R⟦X⟧}
 
-/-- **The specialized generating series is the product of the local series.** Let the candidates
-of `s` be pairwise compatible, of positive period `N` and finitely many below each cutoff, with
-weights `w c k = [t ^ k] f c` given by series `f c` with constant term `1`, and let `φ` rescale
-periods by a positive constant. Then the pushforward along `φ` of the generating series of the
-counts is the infinite product `∏_c f c (e ^ φ (cls c))` of the local series at the specialized
-classes, in the period topology. -/
+/-- *The specialized generating series is the product of the local series.* Let the candidates of
+{lean}`s` be pairwise compatible, of positive period {lean}`N` and finitely many below each cutoff,
+with weights $`w c k = [t^k] f c` given by series $`f(c)` with constant term $`1`, and let {lean}`φ`
+rescale periods by a positive constant. Then the pushforward along {lean}`φ` of the generating
+series of the counts is the infinite product
+$`\prod_c f(c)\left(e^{\varphi(\operatorname{cls}(c))}\right)` of the local series at the
+specialized classes, in the period topology. -/
 theorem hasProd_ofPowerSeries_mapRingHom_configurationCountSeries (hs : s.Pairwise r)
     (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) (hpos : ∀ c ∈ s, 0 < N (cls c))
     (hpos' : ∀ c ∈ s, 0 < N' (φ (cls c))) (hfin : ∀ C : ℝ, {c ∈ s | N (cls c) ≤ C}.Finite)

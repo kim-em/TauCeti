@@ -10,78 +10,85 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.ConfigurationCount
 public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight
 
 import TauCeti.Topology.Algebra.Module.Determinant.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit tori at a transcritical resonance
 
-Let `φ` be an area-preserving map of a surface. A periodic orbit `γ` of `φ` with linearized return
-map `Q` gives an orbit torus `S¹ × γ` in `S¹ × Y_φ`, with the four-twist signs
-`TauCeti.orbitTorusTwistSign Q`: `+` on the two sign characters nontrivial on the circle `S¹`,
-`sgn det (1 - Q)` on the trivial character and `sgn det (1 + Q)` on the character nontrivial on
-`γ` only. Taubes's count of embedded tori is invariant under the bifurcations of a generic path.
-This file treats the *transcritical resonance* of period `m ≥ 2`
-(`ContinuousMap.Homotopy.IsTranscritical`): an orbit of period `m` crosses a fixed point whose
-return map passes through a primitive `m`-th root of unity (an elliptic fixed point when `m ≥ 3`),
-as happens generically for `m = 3`. As in
-`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.PeriodDoubling`, it assumes the
-finite-dimensional reduction that identifies the tori near the bifurcation with the fixed points of
-the plane return maps (not formalized here): the weights of the tori are hypotheses, required to be
-the labels that the return maps prescribe.
+Let $`\varphi` be an area-preserving map of a surface. A periodic orbit $`\gamma` of $`\varphi` with
+linearized return map $`Q` gives an orbit torus $`S^1 \times \gamma` in $`S^1 \times Y_{\varphi}`,
+with the four-twist signs {forward}`TauCeti.orbitTorusTwistSign` of $`Q`: $`+` on the two sign
+characters nontrivial on the circle $`S^1`, $`\operatorname{sgn} \det (1 - Q)` on the trivial
+character and $`\operatorname{sgn} \det (1 + Q)` on the character nontrivial on $`\gamma` only.
+Taubes's count of embedded tori is invariant under the bifurcations of a generic path. This file
+treats the _transcritical resonance_ of period $`m \ge 2`
+({name}`ContinuousMap.Homotopy.IsTranscritical`): an orbit of period $`m` crosses a fixed point
+whose return map passes through a primitive $`m`-th root of unity (an elliptic fixed point when
+$`m \ge 3`), as happens generically for $`m = 3`. As in
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.PeriodDoubling`, it assumes
+the finite-dimensional reduction that identifies the tori near the bifurcation with the fixed points
+of the plane return maps (not formalized here): the weights of the tori are hypotheses, required to
+be the labels that the return maps prescribe.
 
-The fixed-point index of the `m`-th iterate gives `sgn det (1 - Q₁) = sgn det (1 - Q₀)` for the
-return maps `Q₀` and `Q₁` of the orbit before and after the crossing
-(`ContinuousMap.Homotopy.IsTranscritical.sign_det_one_sub_eq`). That index does not see the signs
-of `det (1 + Q)`, but the index of the `2 m`-th iterate, which counts the double covers of the tori,
-does: when the points `(τ, z)` fixed by the square `z ↦ Φ (τ, Φ (τ, z))` of the homotopy `Φ` of
-`m`-th iterates form a compact set and, at both ends, every point fixed by the `2 m`-th iterate is
-fixed by the `m`-th, it gives
-`sgn det (1 + Q₁) = sgn det (1 + Q₀)`
-(`ContinuousMap.Homotopy.IsTranscritical.sign_det_one_add_eq`). This covers `m = 2` as well. So
-the torus of the orbit keeps all four of its labels
-(`TauCeti.orbitTorusTwistSign_eq_of_isTranscritical`), and the weighted count is unchanged when it
-is replaced by the torus of the orbit after the crossing
-(`TauCeti.configurationCount_insert_eq_insert_of_isTranscritical`). For `m ≥ 3` the signs of
-`det (1 + Q)` are moreover expected to be positive on both sides close to the bifurcation, for
-another reason (not formalized here and not used): there `Q` is close to `Pᵐ` for a return map `P`
-of the fixed point whose eigenvalues are two distinct conjugate primitive `m`-th roots of unity, so
-`P` is diagonalizable over `ℂ` and `Pᵐ = 1`, and `det (1 + Q) > 0` for every `Q` close to the
-identity (`Matrix.eventually_det_one_add_pos`).
-The indices of the `m`-th and `2 m`-th iterates only show that the fixed point keeps the sign of
-`det (1 - Pᵐ)` (`ContinuousMap.Homotopy.IsTranscritical.sign_det_one_sub_pow_eq`), which is not a
-label of its torus. When the homotopy of `m`-th iterates is `τ ↦ φ_τ^[m]` for a homotopy `Ψ` of
-maps, the indices of `φ_τ` and `φ_τ^[2]` see the fixed point alone and give the signs of
-`det (1 - P)` and `det (1 + P)`, so the torus of the fixed point keeps its four labels as well
-(`TauCeti.orbitTorusTwistSign_eq_of_isTranscritical_iterate`). Then the weighted count is unchanged
-when both tori, of the fixed point and of the orbit, are replaced by those after the crossing
-(`TauCeti.configurationCount_insert_insert_eq_insert_insert_of_isTranscritical`). This needs no
-comparison of the torus of either one before the crossing with that of the other after it
-(`TauCeti.configurationCount_insert_insert_eq_insert_insert`). For `m ≥ 3` the
-fixed point is generically elliptic on both sides, of label `(+, 0)` and local series
-`1 / (1 - t)`, but only the equality of the labels is used.
-For instance, at `m = 3` a positive hyperbolic orbit, of label `(-, 0)` and local series `1 - t`,
-passes through an elliptic fixed point and remains positive hyperbolic.
+The fixed-point index of the $`m`-th iterate gives
+$`\operatorname{sgn} \det (1 - Q_1) = \operatorname{sgn} \det (1 - Q_0)` for the return maps $`Q_0`
+and $`Q_1` of the orbit before and after the crossing
+({name}`ContinuousMap.Homotopy.IsTranscritical.sign_det_one_sub_eq`). That index does not see the
+signs of $`\det (1 + Q)`, but the index of the $`2 m`-th iterate, which counts the double covers of
+the tori, does: when the points $`(\tau, z)` fixed by the square
+$`z \mapsto \Phi (\tau, \Phi (\tau, z))` of the homotopy $`\Phi` of $`m`-th iterates form a compact
+set and, at both ends, every point fixed by the $`2 m`-th iterate is fixed by the $`m`-th, it gives
+$`\operatorname{sgn} \det (1 + Q_1) = \operatorname{sgn} \det (1 + Q_0)`
+({name}`ContinuousMap.Homotopy.IsTranscritical.sign_det_one_add_eq`). This covers $`m = 2` as well.
+So the torus of the orbit keeps all four of its labels
+({forward}`TauCeti.orbitTorusTwistSign_eq_of_isTranscritical`), and the weighted count is unchanged
+when it is replaced by the torus of the orbit after the crossing
+({forward}`TauCeti.configurationCount_insert_eq_insert_of_isTranscritical`). For $`m \ge 3` the
+signs of $`\det (1 + Q)` are moreover expected to be positive on both sides close to the
+bifurcation, for another reason (not formalized here and not used): there $`Q` is close to $`P^m`
+for a return map $`P` of the fixed point whose eigenvalues are two distinct conjugate primitive
+$`m`-th roots of unity, so $`P` is diagonalizable over $`\mathbb{C}` and $`P^m = 1`, and
+$`\det (1 + Q) > 0` for every $`Q` close to the identity
+({name (scope := "TauCeti.Topology.Instances.Matrix")}`Matrix.eventually_det_one_add_pos`). The
+indices of the $`m`-th and $`2 m`-th iterates only show that the fixed point keeps the sign of
+$`\det (1 - P^m)` ({name}`ContinuousMap.Homotopy.IsTranscritical.sign_det_one_sub_pow_eq`), which is
+not a label of its torus. When the homotopy of $`m`-th iterates is $`\tau \mapsto \varphi_{\tau}^m`
+for a homotopy $`\Psi` of maps, the indices of $`\varphi_{\tau}` and $`\varphi_{\tau}^2` see the
+fixed point alone and give the signs of $`\det (1 - P)` and $`\det (1 + P)`, so the torus of the
+fixed point keeps its four labels as well
+({forward}`TauCeti.orbitTorusTwistSign_eq_of_isTranscritical_iterate`). Then the weighted count is
+unchanged when both tori, of the fixed point and of the orbit, are replaced by those after the
+crossing ({forward}`TauCeti.configurationCount_insert_insert_eq_insert_insert_of_isTranscritical`).
+This needs no comparison of the torus of either one before the crossing with that of the other after
+it ({name}`TauCeti.configurationCount_insert_insert_eq_insert_insert`). For $`m \ge 3` the fixed
+point is generically elliptic on both sides, of label $`(+, 0)` and local series $`1 / (1 - t)`, but
+only the equality of the labels is used. For instance, at $`m = 3` a positive hyperbolic orbit, of
+label $`(-, 0)` and local series $`1 - t`, passes through an elliptic fixed point and remains
+positive hyperbolic.
 
-As in `TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight`, the labels here are those that
-the signs of `det (1 ∓ Q)` prescribe; that these are the determinant signs of the twisted normal
-operators of the orbit tori is a separate comparison.
+As in {module}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Weight`, the labels here are
+those that the signs of $`\det (1 \mp Q)` prescribe; that these are the determinant signs of the
+twisted normal operators of the orbit tori is a separate comparison.
 
 ## Main results
 
-* `TauCeti.orbitTorusTwistSign_eq_of_isTranscritical`,
-  `TauCeti.orbitTorusTwistSign_eq_of_isTranscritical_iterate`: the orbit and the fixed point keep
-  their four-twist signs.
-* `TauCeti.configurationCount_insert_eq_insert_of_isTranscritical`: invariance of the count under
-  a transcritical resonance of an orbit torus.
-* `TauCeti.configurationCount_insert_insert_eq_insert_insert_of_isTranscritical`: invariance of the
-  count when the tori of both the fixed point and the orbit are replaced.
+* {forward}`TauCeti.orbitTorusTwistSign_eq_of_isTranscritical`,
+  {forward}`TauCeti.orbitTorusTwistSign_eq_of_isTranscritical_iterate`: the orbit and the fixed
+  point keep their four-twist signs.
+* {forward}`TauCeti.configurationCount_insert_eq_insert_of_isTranscritical`: invariance of the count
+  under a transcritical resonance of an orbit torus.
+* {forward}`TauCeti.configurationCount_insert_insert_eq_insert_insert_of_isTranscritical`:
+  invariance of the count when the tori of both the fixed point and the orbit are replaced.
 
 ## References
 
-* K. R. Meyer, *Generic bifurcation of periodic points*, Trans. Amer. Math. Soc. 149 (1970),
+* K. R. Meyer, _Generic bifurcation of periodic points_, Trans. Amer. Math. Soc. 149 (1970),
   95--107.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127--158.
 -/
 
@@ -94,16 +101,18 @@ namespace TauCeti
 variable {ι G : Type*} [AddCommGroup G] {r : ι → ι → Prop} {cls : ι → G} {w : ι → ℕ → ℤ}
   {s : Set ι} {A : G}
 
-/-- **The orbit keeps its four-twist signs at a transcritical resonance.** Let `φ₀` and `φ₁` be
-maps of the plane and let a homotopy `Φ` from `φ₀^[m]` to `φ₁^[m]` be a transcritical resonance on
-`U` (`ContinuousMap.Homotopy.IsTranscritical`), from the fixed point `p₀` and the orbit of `q₀` of
-`φ₀` to the fixed point `p₁` and the orbit of `q₁` of `φ₁`. Suppose moreover that the points
-`(τ, z)` of `[0, 1] × U` fixed by `z ↦ Φ (τ, Φ (τ, z))` form a compact set and that, at both ends,
-every point of `U` fixed by the `2 m`-th iterate is fixed by the `m`-th. Let `P₀` and `P₁` be the
-derivatives of `φ₀` and `φ₁` at the fixed points and `Q₀` and `Q₁` those of `φ₀^[m]` at `q₀` and
-`φ₁^[m]` at `q₁`, all nondegenerate as fixed points of the `2 m`-th iterates. Then `Q₀` and `Q₁`
-prescribe the same signs: the fixed-point indices of the `m`-th and `2 m`-th iterates give the
-signs of `det (1 - Q)` and `det (1 + Q)`. -/
+/-- *The orbit keeps its four-twist signs at a transcritical resonance.* Let {lean}`φ₀` and
+{lean}`φ₁` be maps of the plane and let a homotopy {lean}`Φ` from $`\varphi_0^m` to $`\varphi_1^m`
+be a transcritical resonance on {lean}`U` ({name}`ContinuousMap.Homotopy.IsTranscritical`), from the
+fixed point {lean}`p₀` and the orbit of {lean}`q₀` of {lean}`φ₀` to the fixed point {lean}`p₁` and
+the orbit of {lean}`q₁` of {lean}`φ₁`. Suppose moreover that the points $`(\tau, z)` of
+$`[0, 1] \times U` fixed by $`z \mapsto \Phi (\tau, \Phi (\tau, z))` form a compact set and that, at
+both ends, every point of {lean}`U` fixed by the $`2 m`-th iterate is fixed by the {lean}`m`-th. Let
+{lean}`P₀` and {lean}`P₁` be the derivatives of {lean}`φ₀` and {lean}`φ₁` at the fixed points and
+{lean}`Q₀` and {lean}`Q₁` those of $`\varphi_0^m` at {lean}`q₀` and $`\varphi_1^m` at {lean}`q₁`,
+all nondegenerate as fixed points of the $`2 m`-th iterates. Then {lean}`Q₀` and {lean}`Q₁`
+prescribe the same signs: the fixed-point indices of the {lean}`m`-th and $`2 m`-th iterates give
+the signs of $`\det (1 - Q)` and $`\det (1 + Q)`. -/
 theorem orbitTorusTwistSign_eq_of_isTranscritical {φ₀ φ₁ : C(Fin 2 → ℝ, Fin 2 → ℝ)} {m : ℕ}
     {Φ : (⟨φ₀^[m], φ₀.continuous.iterate m⟩ : C(Fin 2 → ℝ, Fin 2 → ℝ)).Homotopy
       ⟨φ₁^[m], φ₁.continuous.iterate m⟩}
@@ -129,14 +138,15 @@ theorem orbitTorusTwistSign_eq_of_isTranscritical {φ₀ φ₁ : C(Fin 2 → ℝ
   exact orbitTorusTwistSign_toMatrix'_eq_of_sign_det_eq hs₁
     (hΦ.sign_det_one_add_eq hK h₀ h₁ hP₀ hP₁ hφ₀ hφ₁ hQ₀ hQ₁ hP₀' hP₁' hQ₀' hQ₁')
 
-/-- **The fixed point keeps its four-twist signs at a transcritical resonance** of the iterates
-`τ ↦ φ_τ^[m]` of a homotopy `Ψ` of maps of the plane, under the hypotheses of
-`TauCeti.orbitTorusTwistSign_eq_of_isTranscritical` with weaker nondegeneracy: the fixed
-points need only be nondegenerate for `φ_τ^[2]` and the orbits for `φ_τ^[m]`. Then the
-derivatives `P₀` and `P₁` of `φ₀` and `φ₁` at the fixed points prescribe the same signs. The
-fixed-point indices of `φ_τ` and `φ_τ^[2]` give the signs of `det (1 - P)` and `det (1 + P)`
-(`ContinuousMap.Homotopy.IsTranscritical.sign_det_one_sub_eq_of_iterate`,
-`ContinuousMap.Homotopy.IsTranscritical.sign_det_one_add_eq_of_iterate`). -/
+/-- *The fixed point keeps its four-twist signs at a transcritical resonance* of the iterates
+$`\tau \mapsto \varphi_{\tau}^m` of a homotopy {lean}`Ψ` of maps of the plane, under the hypotheses
+of {name}`TauCeti.orbitTorusTwistSign_eq_of_isTranscritical` with weaker nondegeneracy: the fixed
+points need only be nondegenerate for $`\varphi_{\tau}^2` and the orbits for $`\varphi_{\tau}^m`.
+Then the derivatives {lean}`P₀` and {lean}`P₁` of {lean}`φ₀` and {lean}`φ₁` at the fixed points
+prescribe the same signs. The fixed-point indices of $`\varphi_{\tau}` and $`\varphi_{\tau}^2` give
+the signs of $`\det (1 - P)` and $`\det (1 + P)`
+({name}`ContinuousMap.Homotopy.IsTranscritical.sign_det_one_sub_eq_of_iterate`,
+{name}`ContinuousMap.Homotopy.IsTranscritical.sign_det_one_add_eq_of_iterate`). -/
 theorem orbitTorusTwistSign_eq_of_isTranscritical_iterate {φ₀ φ₁ : C(Fin 2 → ℝ, Fin 2 → ℝ)}
     {Ψ : φ₀.Homotopy φ₁} {m : ℕ} {U : Opens (Fin 2 → ℝ)} {p₀ p₁ q₀ q₁ : Fin 2 → ℝ}
     (hΨ : (Ψ.iterate m).IsTranscritical U p₀ p₁ q₀ q₁)
@@ -159,11 +169,11 @@ theorem orbitTorusTwistSign_eq_of_isTranscritical_iterate {φ₀ φ₁ : C(Fin 2
       (ContinuousLinearMap.det_one_sub_ne_zero_of_comp_self hP₁'))
     (hΨ.sign_det_one_add_eq_of_iterate hK h₀ h₁ hP₀ hP₁ hφ₀ hφ₁ hQ₀ hQ₁ hP₀' hP₁' hQ₀' hQ₁')
 
-/-- **A transcritical resonance of an orbit torus leaves the count unchanged.** Under the
-hypotheses of `TauCeti.orbitTorusTwistSign_eq_of_isTranscritical`, let `d₀` and `d₁` be tori
-outside `s`, of the same class and with the same compatibility with the candidates of `s`, weighted
-by the labels that `Q₀` and `Q₁` prescribe. Then replacing `d₀` by `d₁` does not change the count
-in any class. -/
+/-- *A transcritical resonance of an orbit torus leaves the count unchanged.* Under the hypotheses
+of {name}`TauCeti.orbitTorusTwistSign_eq_of_isTranscritical`, let {lean}`d₀` and {lean}`d₁` be tori
+outside {lean}`s`, of the same class and with the same compatibility with the candidates of
+{lean}`s`, weighted by the labels that {lean}`Q₀` and {lean}`Q₁` prescribe. Then replacing
+{lean}`d₀` by {lean}`d₁` does not change the count in any class. -/
 theorem configurationCount_insert_eq_insert_of_isTranscritical
     {φ₀ φ₁ : C(Fin 2 → ℝ, Fin 2 → ℝ)} {m : ℕ}
     {Φ : (⟨φ₀^[m], φ₀.continuous.iterate m⟩ : C(Fin 2 → ℝ, Fin 2 → ℝ)).Homotopy
@@ -194,15 +204,18 @@ theorem configurationCount_insert_eq_insert_of_isTranscritical
       hP₁' hQ₀' hQ₁']
   exact (configurationCount_insert_eq_insert hd₀ hd₁ hcls hw hcomp).symm
 
-/-- **A transcritical resonance leaves the count unchanged, with the torus of the fixed point.**
-Let `Ψ` be a homotopy of maps `φ_τ` of the plane whose iterates `τ ↦ φ_τ^[m]` form a transcritical
-resonance on `U`, under the hypotheses of `TauCeti.orbitTorusTwistSign_eq_of_isTranscritical`. Let
-`c₀`, `c₁` be the tori of the fixed points `p₀` and `p₁`, weighted by the labels that `P₀` and `P₁`
-prescribe, and `d₀`, `d₁` those of the orbits of `q₀` and `q₁`, weighted by the labels that `Q₀`
-and `Q₁` prescribe, all outside `s`. Suppose that `c₀ ≠ d₀` and `c₁ ≠ d₁`, that `c₁`
-has the class of `c₀` and `d₁` that of `d₀`, that `c₁` and `d₁` have the compatibility with the
-candidates of `s` of `c₀` and `d₀`, and that `c₁` and `d₁` are compatible exactly when `c₀` and
-`d₀` are. Then replacing `c₀` and `d₀` by `c₁` and `d₁` does not change the count in any class. -/
+/-- *A transcritical resonance leaves the count unchanged, with the torus of the fixed point.* Let
+{lean}`Ψ` be a homotopy of maps $`\varphi_{\tau}` of the plane whose iterates
+$`\tau \mapsto \varphi_{\tau}^m` form a transcritical resonance on {lean}`U`, under the hypotheses
+of {name}`TauCeti.orbitTorusTwistSign_eq_of_isTranscritical`. Let {lean}`c₀`, {lean}`c₁` be the tori
+of the fixed points {lean}`p₀` and {lean}`p₁`, weighted by the labels that {lean}`P₀` and {lean}`P₁`
+prescribe, and {lean}`d₀`, {lean}`d₁` those of the orbits of {lean}`q₀` and {lean}`q₁`, weighted by
+the labels that {lean}`Q₀` and {lean}`Q₁` prescribe, all outside {lean}`s`. Suppose that
+$`c_0 \ne d_0` and $`c_1 \ne d_1`, that {lean}`c₁` has the class of {lean}`c₀` and {lean}`d₁` that
+of {lean}`d₀`, that {lean}`c₁` and {lean}`d₁` have the compatibility with the candidates of
+{lean}`s` of {lean}`c₀` and {lean}`d₀`, and that {lean}`c₁` and {lean}`d₁` are compatible exactly
+when {lean}`c₀` and {lean}`d₀` are. Then replacing {lean}`c₀` and {lean}`d₀` by {lean}`c₁` and
+{lean}`d₁` does not change the count in any class. -/
 theorem configurationCount_insert_insert_eq_insert_insert_of_isTranscritical
     {φ₀ φ₁ : C(Fin 2 → ℝ, Fin 2 → ℝ)} {Ψ : φ₀.Homotopy φ₁} {m : ℕ} {U : Opens (Fin 2 → ℝ)}
     {p₀ p₁ q₀ q₁ : Fin 2 → ℝ} (hΨ : (Ψ.iterate m).IsTranscritical U p₀ p₁ q₀ q₁)

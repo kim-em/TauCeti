@@ -9,59 +9,68 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.TwistSign
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Geometry.Manifold.Algebra.Quotient.Tangent
 import TauCeti.Geometry.Manifold.ContMDiff.LineMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted determinant signs of a torus are locally constant in the coefficients
 
-Let `Λ` be a full lattice in `ℂ` and `D = ∂bar + ν + μ conj` a normal Cauchy–Riemann operator on
-the trivial line over the torus `ℂ ⧸ Λ`, with smooth coefficients `ν μ : ℂ ⧸ Λ → ℂ`. In Taubes's
-count of pseudoholomorphic curves an embedded square-zero torus is weighted through the label
-`(σ, i)` read off the determinant signs of `D` twisted by the four real flat sign lines of the torus
-(`TauCeti.torusTwistSign`). This file shows that a nonzero twisted sign does not change under
+Let $`\Lambda` be a full lattice in $`\mathbb{C}` and
+$`D = \bar\partial + \nu + \mu \operatorname{conj}` a normal Cauchy–Riemann operator on the trivial
+line over the torus $`\mathbb{C} / \Lambda`, with smooth coefficients
+$`\nu \mu : \mathbb{C} / \Lambda \to \mathbb{C}`. In Taubes's count of pseudoholomorphic curves an
+embedded square-zero torus is weighted through the label $`(\sigma, i)` read off the determinant
+signs of $`D` twisted by the four real flat sign lines of the torus
+({name}`TauCeti.torusTwistSign`). This file shows that a nonzero twisted sign does not change under
 sufficiently small changes of the coefficients, measured in the supremum norm: so at regular data,
 where all four twisted operators are nondegenerate, the label of a torus is locally constant.
 
-**The operators depend continuously on the coefficients.** The realization `W^{1,p} → Lᵖ` of a
+*The operators depend continuously on the coefficients.* The realization $`W^{1,p} \to L^p` of a
 smooth real Cauchy–Riemann operator depends Lipschitz continuously on its zeroth-order terms in the
-charts of the atlas (`TauCeti.IsRealCauchyRiemannOperator.exists_forall_norm_sobolevL_sub_le`).
-The zeroth-order terms of `D` and of `D' = ∂bar + ν' + μ' conj` differ by
-`ξ ↦ ((ν' - ν) ξ + (μ' - μ) conj ξ) dzbar`, and in the charts of the flat torus, whose transition
-maps are translations, this is read without change, so it is bounded by `|ν' - ν| + |μ' - μ|`.
-Hence `‖D' - D‖` is at most a constant multiple of the supremum of `|ν' - ν| + |μ' - μ|`, the
-constant depending only on the atlas and on `p`
-(`TauCeti.exists_forall_norm_torusCauchyRiemannSobolevL_sub_le`).
+charts of the atlas
+({name}`TauCeti.IsRealCauchyRiemannOperator.exists_forall_norm_sobolevL_sub_le`). The zeroth-order
+terms of $`D` and of $`D' = \bar\partial + \nu' + \mu' \operatorname{conj}` differ by
+$`\xi \mapsto ((\nu' - \nu) \xi + (\mu' - \mu) \operatorname{conj}(\xi)) \, d\bar z`, and in the
+charts of the flat torus, whose transition maps are translations, this is read without change, so it
+is bounded by $`|\nu' - \nu| + |\mu' - \mu|`. Hence $`\|D' - D\|` is at most a constant multiple of
+the supremum of $`|\nu' - \nu| + |\mu' - \mu|`, the constant depending only on the atlas and on $`p`
+({forward}`TauCeti.exists_forall_norm_torusCauchyRiemannSobolevL_sub_le`).
 
-**Local constancy.** If the realization of `D` is bijective, so is every operator close enough to it
+*Local constancy.* If the realization of $`D` is bijective, so is every operator close enough to it
 in norm, since the invertible operators between Banach spaces form an open set
-(`ContinuousLinearMap.IsInvertible.eventually_nhds`). For coefficients `ν'`, `μ'` uniformly close to
-`ν`, `μ` the whole segment from `D` to `D'` then consists of bijective operators, along which the
-determinant sign is constant
-(`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_forall_bijective`). This gives the
-statement for the untwisted operator
-(`TauCeti.exists_pos_forall_detLineSign_torusCanonicalDetLineOrientation_eq`). In the phase frame
-of a lift of a sign character, the coefficients of the twisted operators change by the same `ν' - ν`
-and by `μ' - μ` times a phase of modulus one, so the same holds for each twisted sign
-(`TauCeti.exists_pos_forall_torusTwistSign_eq`), and, the sign characters being finitely many, for
-all four at once (`TauCeti.exists_pos_forall_torusTwistSign_eq_of_forall_ne_zero`). Consequently the
-untwisted sign `σ`, the twist index `i` (`TauCeti.twistIndex`) and the local series of the torus
-(`TauCeti.torusWeightSeries`), which are functions of the four signs, do not change either.
+({name}`ContinuousLinearMap.IsInvertible.eventually_nhds`). For coefficients $`\nu'`, $`\mu'`
+uniformly close to $`\nu`, $`\mu` the whole segment from $`D` to $`D'` then consists of bijective
+operators, along which the determinant sign is constant
+({name}`TauCeti.detLineSign_torusCanonicalDetLineOrientation_eq_of_forall_bijective`). This gives
+the statement for the untwisted operator
+({forward}`TauCeti.exists_pos_forall_detLineSign_torusCanonicalDetLineOrientation_eq`). In the phase
+frame of a lift of a sign character, the coefficients of the twisted operators change by the same
+$`\nu' - \nu` and by $`\mu' - \mu` times a phase of modulus one, so the same holds for each twisted
+sign ({forward}`TauCeti.exists_pos_forall_torusTwistSign_eq`), and, the sign characters being
+finitely many, for all four at once
+({forward}`TauCeti.exists_pos_forall_torusTwistSign_eq_of_forall_ne_zero`). Consequently the
+untwisted sign $`\sigma`, the twist index $`i` ({name}`TauCeti.twistIndex`) and the local series of
+the torus ({name}`TauCeti.torusWeightSeries`), which are functions of the four signs, do not change
+either.
 
 ## Main results
 
-* `TauCeti.exists_forall_norm_torusCauchyRiemannSobolevL_sub_le`: the realizations of two normal
-  operators differ in norm by at most a constant multiple of the supremum of the changes of the
-  coefficients.
-* `TauCeti.exists_pos_forall_detLineSign_torusCanonicalDetLineOrientation_eq`: a nonzero
+* {forward}`TauCeti.exists_forall_norm_torusCauchyRiemannSobolevL_sub_le`: the realizations of two
+  normal operators differ in norm by at most a constant multiple of the supremum of the changes of
+  the coefficients.
+* {forward}`TauCeti.exists_pos_forall_detLineSign_torusCanonicalDetLineOrientation_eq`: a nonzero
   determinant sign of a normal operator does not change under small changes of the coefficients.
-* `TauCeti.exists_pos_forall_torusTwistSign_eq`: the same for a twisted sign.
-* `TauCeti.exists_pos_forall_torusTwistSign_eq_of_forall_ne_zero`: at regular data, all the
-  twisted signs, hence the label `(σ, i)`, do not change under small changes of the coefficients.
+* {forward}`TauCeti.exists_pos_forall_torusTwistSign_eq`: the same for a twisted sign.
+* {forward}`TauCeti.exists_pos_forall_torusTwistSign_eq_of_forall_ne_zero`: at regular data, all the
+  twisted signs, hence the label $`(\sigma, i)`, do not change under small changes of the
+  coefficients.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
-* D. McDuff, *Lectures on Gromov invariants for symplectic 4-manifolds*, arXiv:dg-ga/9606005,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
+* D. McDuff, _Lectures on Gromov invariants for symplectic 4-manifolds_, arXiv:dg-ga/9606005,
   Section 5.2 (the labels of tori and their series).
 -/
 
@@ -94,8 +103,8 @@ private theorem coord_tangentHom_eq {i : Fin A.n} {y : ℂ} (hy : y ∈ A.image 
   rw [A.coord_tangentHom, AddSubgroup.inCoordinates_oneForm_quotient hx]
 
 /-- The zeroth-order terms of two normal operators of the torus differ by
-`((ν' - ν) ξ + (μ' - μ) conj ξ) dzbar`, which in each chart is bounded by the changes
-`|ν' - ν| + |μ' - μ|` of the coefficients at the point. -/
+$`((\nu' - \nu) \xi + (\mu' - \mu) \operatorname{conj}(\xi)) \, d\bar z`, which in each chart is
+bounded by the changes $`|\nu' - \nu| + |\mu' - \mu|` of the coefficients at the point. -/
 private theorem norm_chartZeroOrder_sub_le {ν μ ν' μ' : ℂ ⧸ Λ → ℂ} {i : Fin A.n} {y : ℂ}
     (hy : y ∈ A.image i) :
     ‖A.chartZeroOrder (torusCauchyRiemannOperator Λ ν' μ') i y -
@@ -130,10 +139,11 @@ private theorem norm_chartZeroOrder_sub_le {ν μ ν' μ' : ℂ ⧸ Λ → ℂ} 
 
 end Difference
 
-/-- **The normal operators of a torus depend continuously on the coefficients.** For a finite
-exponent `p ≥ 1` there is a constant `C`, depending only on the atlas and on `p`, such that the
-realizations `W^{1,p} → Lᵖ` of `∂bar + ν + μ conj` and `∂bar + ν' + μ' conj` differ in norm by at
-most `C δ` whenever `|ν' - ν| + |μ' - μ| ≤ δ` everywhere on `ℂ ⧸ Λ`. -/
+/-- *The normal operators of a torus depend continuously on the coefficients.* For a finite exponent
+$`p \ge 1` there is a constant $`C`, depending only on the atlas and on {lean}`p`, such that the
+realizations $`W^{1,p} \to L^p` of $`\bar\partial + \nu + \mu \operatorname{conj}` and
+$`\bar\partial + \nu' + \mu' \operatorname{conj}` differ in norm by at most $`C \delta` whenever
+$`|\nu' - \nu| + |\mu' - \mu| \le \delta` everywhere on $`\mathbb{C} / \Lambda`. -/
 theorem exists_forall_norm_torusCauchyRiemannSobolevL_sub_le
     (A : FiniteBundleAtlas ℂ (ℂ ⧸ Λ) ℂ (Trivial (ℂ ⧸ Λ) ℂ)) {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp_top : p ≠ ⊤) :
@@ -158,10 +168,11 @@ variable (A : FiniteBundleAtlas ℂ (ℂ ⧸ Λ) ℂ (Trivial (ℂ ⧸ Λ) ℂ))
   (hν : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν) (hμ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ)
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **A nonzero determinant sign is locally constant in the coefficients.** If the realization of
-the normal operator `∂bar + ν + μ conj` of a torus is bijective, there is `ε > 0` such that every
-normal operator `∂bar + ν' + μ' conj` with `|ν' - ν| < ε` and `|μ' - μ| < ε` everywhere has the same
-determinant sign, `1 < p < ∞`. -/
+/-- *A nonzero determinant sign is locally constant in the coefficients.* If the realization of the
+normal operator $`\bar\partial + \nu + \mu \operatorname{conj}` of a torus is bijective, there is
+$`\varepsilon > 0` such that every normal operator $`\bar\partial + \nu' + \mu' \operatorname{conj}`
+with $`|\nu' - \nu| < \varepsilon` and $`|\mu' - \mu| < \varepsilon` everywhere has the same
+determinant sign, $`1 < p < \infty`. -/
 theorem exists_pos_forall_detLineSign_torusCanonicalDetLineOrientation_eq (hp : 1 < p)
     (hp_top : p ≠ ⊤) (h : (torusCanonicalDetLineOrientation A hν hμ hp hp_top).detLineSign ≠ 0) :
     ∃ ε > 0, ∀ {ν' μ' : ℂ ⧸ Λ → ℂ} (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν')
@@ -197,10 +208,12 @@ theorem exists_pos_forall_detLineSign_torusCanonicalDetLineOrientation_eq (hp : 
 
 variable [IsZLattice ℝ Λ.toIntSubmodule]
 
-/-- **A nonzero twisted sign is locally constant in the coefficients.** If the operator
-`∂bar + ν + μ conj` twisted by the sign character `χ` is nondegenerate, there is `ε > 0` such that
-every normal operator `∂bar + ν' + μ' conj` with `|ν' - ν| < ε` and `|μ' - μ| < ε` everywhere has
-the same twisted sign at `χ`, `1 < p < ∞`. -/
+/-- *A nonzero twisted sign is locally constant in the coefficients.* If the operator
+$`\bar\partial + \nu + \mu \operatorname{conj}` twisted by the sign character {lean}`χ` is
+nondegenerate, there is $`\varepsilon > 0` such that every normal operator
+$`\bar\partial + \nu' + \mu' \operatorname{conj}` with $`|\nu' - \nu| < \varepsilon` and
+$`|\mu' - \mu| < \varepsilon` everywhere has the same twisted sign at {lean}`χ`, $`1 < p < \infty`.
+-/
 theorem exists_pos_forall_torusTwistSign_eq (hp : 1 < p) (hp_top : p ≠ ⊤) (χ : Λ →+ ZMod 2)
     (h : torusTwistSign A hν hμ hp hp_top χ ≠ 0) :
     ∃ ε > 0, ∀ {ν' μ' : ℂ ⧸ Λ → ℂ} (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν')
@@ -218,11 +231,13 @@ theorem exists_pos_forall_torusTwistSign_eq (hp : 1 < p) (hp_top : p ≠ ⊤) (�
   rw [← sub_mul, norm_mul, torusLinearPhase_mk, norm_linearPhase, mul_one]
   exact hμ'μ z
 
-/-- **At regular data the twisted signs, and the label, are locally constant.** If there are
-finitely many sign characters and all the twisted operators of `∂bar + ν + μ conj` are
-nondegenerate, there is `ε > 0` such that every normal operator `∂bar + ν' + μ' conj` with
-`|ν' - ν| < ε` and `|μ' - μ| < ε` everywhere has the same twisted signs at every sign character,
-`1 < p < ∞`. In particular it has the same label `(σ, i)` and the same local series. -/
+/-- *At regular data the twisted signs, and the label, are locally constant.* If there are finitely
+many sign characters and all the twisted operators of
+$`\bar\partial + \nu + \mu \operatorname{conj}` are nondegenerate, there is $`\varepsilon > 0` such
+that every normal operator $`\bar\partial + \nu' + \mu' \operatorname{conj}` with
+$`|\nu' - \nu| < \varepsilon` and $`|\mu' - \mu| < \varepsilon` everywhere has the same twisted
+signs at every sign character, $`1 < p < \infty`. In particular it has the same label $`(\sigma, i)`
+and the same local series. -/
 theorem exists_pos_forall_torusTwistSign_eq_of_forall_ne_zero [Finite (Λ →+ ZMod 2)]
     (hp : 1 < p) (hp_top : p ≠ ⊤) (h : ∀ χ, torusTwistSign A hν hμ hp hp_top χ ≠ 0) :
     ∃ ε > 0, ∀ {ν' μ' : ℂ ⧸ Λ → ℂ} (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν')

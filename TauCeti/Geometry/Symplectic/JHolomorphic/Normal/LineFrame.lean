@@ -7,34 +7,38 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.LineFrame
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal operator of an embedded curve in a frame of its normal line
 
-Let `f : S → X` be a smooth pseudoholomorphic embedding of a Riemann surface into a manifold with a
-smooth almost complex structure `J`, with complex normal line `N`, for instance an embedded
-pseudoholomorphic curve in an almost complex four-manifold. A nowhere vanishing section `e` of `N`
-trivializes it, and reads the normal Cauchy–Riemann operator `D_N`
-(`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) as the operator `D_e σ = e⁻¹ D_N (σ e)` on
-complex functions on `S` (`TauCeti.lineFrameOperator`). This file records that `D_e` is a real
-Cauchy–Riemann operator on the trivial line when `e` is differentiable, and a smooth one when `e`
-is smooth, so that the theory of real Cauchy–Riemann operators on the trivial line applies to the
-normal operator of every embedded curve with a trivialized normal line. Over a torus this is the
-form `∂bar + ν + μ conj` in which Taubes's twisted determinant signs are read
-(`TauCeti.SmoothEmbedding.torusTwistSign_lineFrameOperator_normalCauchyRiemannOperator_eq`).
+Let $`f : S \to X` be a smooth pseudoholomorphic embedding of a Riemann surface into a manifold with
+a smooth almost complex structure $`J`, with complex normal line $`N`, for instance an embedded
+pseudoholomorphic curve in an almost complex four-manifold. A nowhere vanishing section $`e` of $`N`
+trivializes it, and reads the normal Cauchy–Riemann operator $`D_N`
+({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) as the operator
+$`D_e \sigma = e^{-1} D_N(\sigma e)` on complex functions on $`S`
+({name}`TauCeti.lineFrameOperator`). This file records that $`D_e` is a real Cauchy–Riemann operator
+on the trivial line when $`e` is differentiable, and a smooth one when $`e` is smooth, so that the
+theory of real Cauchy–Riemann operators on the trivial line applies to the normal operator of every
+embedded curve with a trivialized normal line. Over a torus this is the form
+$`\bar\partial + \nu + \mu \operatorname{conj}` in which Taubes's twisted determinant signs are read
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.LineFrame")}`TauCeti.SmoothEmbedding.torusTwistSign_lineFrameOperator_normalCauchyRiemannOperator_eq`).
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothEmbedding`:
+All in the namespace {name}`TauCeti.SmoothEmbedding`:
 
-* `isRealCauchyRiemannOperator_lineFrameOperator_normalCauchyRiemannOperator`: the normal operator
-  in a differentiable frame is a real Cauchy–Riemann operator.
-* `contMDiffCovariantDerivativeOn_lineFrameOperator_normalCauchyRiemannOperator`: the normal
-  operator in a smooth frame is smooth.
+* {forward (full := TauCeti.SmoothEmbedding.isRealCauchyRiemannOperator_lineFrameOperator_normalCauchyRiemannOperator)}`isRealCauchyRiemannOperator_lineFrameOperator_normalCauchyRiemannOperator`:
+  the normal operator in a differentiable frame is a real Cauchy–Riemann operator.
+* {forward (full := TauCeti.SmoothEmbedding.contMDiffCovariantDerivativeOn_lineFrameOperator_normalCauchyRiemannOperator)}`contMDiffCovariantDerivativeOn_lineFrameOperator_normalCauchyRiemannOperator`:
+  the normal operator in a smooth frame is smooth.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893 (the normal operator of an embedded curve).
 -/
 
@@ -66,10 +70,10 @@ variable (hn : (∞ : ℕ∞ω) ≠ 0) (hdim : finrank ℝ P = finrank ℝ V - f
 /-- The complex structure `J_N` on the normal bundle of `f`. -/
 local notation "JN" => (f.normalComplexStructure hn J hdim hJ)
 
-/-- **The normal operator in a frame is a real Cauchy–Riemann operator.** For a smooth
-pseudoholomorphic embedding `f` of a Riemann surface and a differentiable nowhere vanishing section
-`e` of its complex normal line, the normal Cauchy–Riemann operator read in the frame `e` is a real
-Cauchy–Riemann operator on the trivial line. -/
+/-- *The normal operator in a frame is a real Cauchy–Riemann operator.* For a smooth
+pseudoholomorphic embedding {lean}`f` of a Riemann surface and a differentiable nowhere vanishing
+section {lean}`e` of its complex normal line, the normal Cauchy–Riemann operator read in the frame
+{lean}`e` is a real Cauchy–Riemann operator on the trivial line. -/
 theorem isRealCauchyRiemannOperator_lineFrameOperator_normalCauchyRiemannOperator
     [IsContMDiffRiemannianBundle I' 1 V (fun y : X ↦ TangentSpace I' y)]
     (hf : IsPseudoholomorphic j J f) :
@@ -82,9 +86,10 @@ theorem isRealCauchyRiemannOperator_lineFrameOperator_normalCauchyRiemannOperato
   fun he hes ↦ (isRealCauchyRiemannOperator_normalCauchyRiemannOperator P ℂ
     (by simp : (2 : ℕ∞ω) ≤ ∞) hdim hf).lineFrameOperator he hes
 
-/-- **The normal operator in a smooth frame is smooth.** For a smooth pseudoholomorphic embedding
-`f` of a Riemann surface and a smooth nowhere vanishing section `e` of its complex normal line, the
-normal Cauchy–Riemann operator read in the frame `e` sends smooth functions to smooth one-forms. -/
+/-- *The normal operator in a smooth frame is smooth.* For a smooth pseudoholomorphic embedding
+{lean}`f` of a Riemann surface and a smooth nowhere vanishing section {lean}`e` of its complex
+normal line, the normal Cauchy–Riemann operator read in the frame {lean}`e` sends smooth functions
+to smooth one-forms. -/
 theorem contMDiffCovariantDerivativeOn_lineFrameOperator_normalCauchyRiemannOperator [T2Space S]
     [IsContMDiffRiemannianBundle I' ∞ V (fun y : X ↦ TangentSpace I' y)]
     (hf : IsPseudoholomorphic j J f) :

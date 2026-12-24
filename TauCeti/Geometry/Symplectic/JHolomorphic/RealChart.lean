@@ -11,34 +11,39 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Normed.Field.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic maps of the plane in real coordinates
 
-A map `f : ℂ → ℂ` with a complex derivative becomes, read in the real coordinates `ℝ × ℝ` through
-`TauCeti.Complex.realChart`, a map of the standard complex line whose real derivative is complex
-linear for `AlmostComplexStructure.product ℝ`. This is the source-side holomorphicity used when a
-holomorphic change of domain coordinates is applied to a `J`-holomorphic map or to its energy.
+A map $`f : \mathbb{C} \to \mathbb{C}` with a complex derivative becomes, read in the real
+coordinates $`\mathbb{R} \times \mathbb{R}` through {name}`TauCeti.Complex.realChart`, a map of the
+standard complex line whose real derivative is complex linear for
+{forward_lean (ns := TauCeti)}`AlmostComplexStructure.product ℝ`. This is the source-side
+holomorphicity used when a holomorphic change of domain coordinates is applied to a $`J`-holomorphic
+map or to its energy.
 
-Precomposing a map `u` of the standard complex line by such a change of coordinates therefore
-preserves the Cauchy–Riemann equation `du ∘ i = J ∘ du`. For the chart `w ↦ w⁻¹` at the point at
-infinity of the Riemann sphere this says: a map that is `J`-holomorphic outside a disc of radius
-`T` reads, in this chart, as a map `w` that is `J`-holomorphic on the punctured disc of radius
-`T⁻¹`. If `w` extends `C¹` across the puncture, the equation holds there too, since complex
-linearity of the derivative is a closed condition.
+Precomposing a map $`u` of the standard complex line by such a change of coordinates therefore
+preserves the Cauchy–Riemann equation $`du \circ i = J \circ du`. For the chart $`w \mapsto w^{-1}`
+at the point at infinity of the Riemann sphere this says: a map that is $`J`-holomorphic outside a
+disc of radius $`T` reads, in this chart, as a map $`w` that is $`J`-holomorphic on the punctured
+disc of radius $`T^{-1}`. If $`w` extends $`C^1` across the puncture, the equation holds there too,
+since complex linearity of the derivative is a closed condition.
 
 ## Main results
 
-* `TauCeti.isComplexLinearMap_fderiv_realChart`: a map of the plane with a complex derivative has
-  complex-linear derivative in the real coordinates.
-* `TauCeti.isComplexLinearMap_fderiv_fderiv_apply_stdComplexLineReal`: the complex derivative
-  `w ↦ dφ_w (1, 0)` of a `C²` holomorphic map `φ` of the plane is again holomorphic, by the
-  symmetry of the second derivative.
-* `TauCeti.isComplexLinearMap_fderiv_of_forall_ne`: the Cauchy–Riemann equation for a `C¹` map
-  extends across a point.
-* `TauCeti.isComplexLinearMap_fderiv_of_eq_comp_inv`: a map `J`-holomorphic outside a disc,
-  read in the chart `w ↦ w⁻¹` at infinity, is `J`-holomorphic on the inverted disc wherever this
-  expression is `C¹`, the point at infinity included.
+* {forward}`TauCeti.isComplexLinearMap_fderiv_realChart`: a map of the plane with a complex
+  derivative has complex-linear derivative in the real coordinates.
+* {forward}`TauCeti.isComplexLinearMap_fderiv_fderiv_apply_stdComplexLineReal`: the complex
+  derivative $`w \mapsto d\varphi_w(1, 0)` of a $`C^2` holomorphic map $`\varphi` of the plane is
+  again holomorphic, by the symmetry of the second derivative.
+* {forward}`TauCeti.isComplexLinearMap_fderiv_of_forall_ne`: the Cauchy–Riemann equation for a
+  $`C^1` map extends across a point.
+* {forward}`TauCeti.isComplexLinearMap_fderiv_of_eq_comp_inv`: a map $`J`-holomorphic outside a
+  disc, read in the chart $`w \mapsto w^{-1}` at infinity, is $`J`-holomorphic on the inverted disc
+  wherever this expression is $`C^1`, the point at infinity included.
 -/
 
 public section
@@ -62,10 +67,11 @@ theorem isComplexLinearMap_fderiv_realChart {f : ℂ → ℂ} {f' : ℂ} {z : �
   apply Prod.ext <;>
     simp [Complex.equivRealProdCLM_symm_apply, Complex.mul_re, Complex.mul_im] <;> ring
 
-/-- **The complex derivative of a holomorphic map is holomorphic.** If a map `φ` of the plane is
-`C²` at `w` and its derivative is complex linear near `w`, then its complex derivative
-`w' ↦ dφ_{w'} (1, 0)`, read in real coordinates, has complex-linear derivative at `w`: its
-components `(a, b)` satisfy the Cauchy–Riemann equations `∂t a = -∂s b`, `∂t b = ∂s a`. -/
+/-- *The complex derivative of a holomorphic map is holomorphic.* If a map {lean}`φ` of the plane is
+$`C^2` at {lean}`w` and its derivative is complex linear near {lean}`w`, then its complex derivative
+$`w' \mapsto d\varphi_{w'}(1, 0)`, read in real coordinates, has complex-linear derivative at
+{lean}`w`: its components $`(a, b)` satisfy the Cauchy–Riemann equations
+$`\partial t a = -\partial s b`, $`\partial t b = \partial s a`. -/
 theorem isComplexLinearMap_fderiv_fderiv_apply_stdComplexLineReal {φ : ℝ × ℝ → ℝ × ℝ}
     {w : ℝ × ℝ} (hφ : ContDiffAt ℝ 2 φ w)
     (hφJ : ∀ᶠ w' in 𝓝 w, IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -98,9 +104,9 @@ section Extension
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {J : AlmostComplexStructure V}
 
-/-- **The Cauchy–Riemann equation extends across a point.** If `w` is `C¹` on an open set `Ω` and
-its derivative is complex linear at every point of `Ω` other than `y₀ ∈ Ω`, then it is complex
-linear at `y₀` as well. -/
+/-- *The Cauchy–Riemann equation extends across a point.* If {lean}`w` is $`C^1` on an open set
+{lean}`Ω` and its derivative is complex linear at every point of {lean}`Ω` other than
+$`y_0 \in \Omega`, then it is complex linear at {lean}`y₀` as well. -/
 theorem isComplexLinearMap_fderiv_of_forall_ne {w : ℝ × ℝ → V} {Ω : Set (ℝ × ℝ)}
     (hΩ : IsOpen Ω) (hw : ContDiffOn ℝ 1 w Ω) {y₀ : ℝ × ℝ} (hy₀ : y₀ ∈ Ω)
     (h : ∀ y ∈ Ω, y ≠ y₀ → IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -121,10 +127,11 @@ theorem isComplexLinearMap_fderiv_of_forall_ne {w : ℝ × ℝ → V} {Ω : Set 
   simpa [sub_eq_zero] using tendsto_nhds_unique (hcont.tendsto.mono_left nhdsWithin_le_nhds)
     (tendsto_const_nhds.congr' (hev.mono fun y hy ↦ hy.symm))
 
-/-- **Maps holomorphic near infinity, in the chart at infinity.** Let `u` be differentiable and
-`J`-holomorphic at every point `z` with `‖z‖ > T` (in complex coordinates), and let `w` be `C¹` on
-an open set `Ω` of the disc `‖y‖ < T⁻¹`, with `w y = u (y⁻¹)` for `y ≠ 0`. Then `w` is
-`J`-holomorphic on all of `Ω`, including at `0`, the point at infinity. -/
+/-- *Maps holomorphic near infinity, in the chart at infinity.* Let {lean}`u` be differentiable and
+{lean}`J`-holomorphic at every point $`z` with $`\|z\| > T` (in complex coordinates), and let
+{lean}`w` be $`C^1` on an open set {lean}`Ω` of the disc $`\|y\| < T^{-1}`, with
+{lean}`w y = u (y⁻¹)` for $`y \ne 0`. Then {lean}`w` is {lean}`J`-holomorphic on all of {lean}`Ω`,
+including at $`0`, the point at infinity. -/
 theorem isComplexLinearMap_fderiv_of_eq_comp_inv {u w : ℝ × ℝ → V} {Ω : Set (ℝ × ℝ)} {T : ℝ}
     (hΩ : IsOpen Ω) (hΩT : Ω ⊆ Complex.equivRealProdCLM.symm ⁻¹' ball 0 T⁻¹)
     (hu : ∀ z ∈ Complex.equivRealProdCLM.symm ⁻¹' (closedBall 0 T)ᶜ, DifferentiableAt ℝ u z)

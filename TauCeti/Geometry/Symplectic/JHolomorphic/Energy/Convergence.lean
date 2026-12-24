@@ -9,16 +9,18 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Bubbling
 public import TauCeti.Analysis.Calculus.Equicontinuity
 import TauCeti.Topology.ContinuousMap.Ascoli
 
+set_option doc.verso true
+
 /-!
 # Compact convergence away from bubbling points
 
-A sequence of pseudoholomorphic curves on an open subset of `ℂ`, with uniformly bounded
+A sequence of pseudoholomorphic curves on an open subset of $`\mathbb{C}`, with uniformly bounded
 energy and image in a fixed compact target set, has a subsequence converging locally uniformly
 off a finite set. The same subsequence retains energy concentration at each exceptional point
 and uniform derivative bounds on every compact subset of the complement.
 
 The finite-set and derivative estimates come from
-`TauCeti.exists_pos_forall_exists_strictMono_finset_norm_fderiv_le`. The mean-value inequality
+{name}`TauCeti.exists_pos_forall_exists_strictMono_finset_norm_fderiv_le`. The mean-value inequality
 turns the derivative bounds into equicontinuity on the complement, and Arzelà–Ascoli in the
 compact-open topology extracts a single subsequence valid on all compact subsets at once.
 The limit is continuous and takes values in the original compact target set. This result does
@@ -27,7 +29,7 @@ elliptic estimates and rescaling arguments.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.6.
 -/
 

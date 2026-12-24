@@ -8,46 +8,52 @@ module
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Symplectic.Normal.Action
 public import TauCeti.Geometry.Symplectic.MinimalCoupling.Bundle.Invariant
 import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant connections and minimal coupling forms on the symplectic normal bundle
 
-Let `σ` be a nondegenerate two-form on a finite-dimensional manifold `N`, and let `f : M → N` be a
-smooth embedding of a σ-compact Hausdorff manifold with symplectic tangent images, so that `f`
-parametrizes a symplectic submanifold with symplectic normal bundle `TM^σ`
-(`TauCeti.SmoothEmbedding.symplecticNormalSpace`) and fibre form `Ω = σ|TM^σ`
-(`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat`). Let a compact Lie group `Γ` act smoothly on
-`N` preserving `σ`, and on `M` so that `f` is equivariant; for instance `Γ` may fix the submanifold
-pointwise and act trivially on `M`. The differentials of the action form a smooth linear action of
-`Γ` on `TM^σ` preserving `Ω` (`TauCeti.SmoothEmbedding.symplecticNormalAction`).
+Let $`\sigma` be a nondegenerate two-form on a finite-dimensional manifold $`N`, and let
+$`f : M \to N` be a smooth embedding of a σ-compact Hausdorff manifold with symplectic tangent
+images, so that $`f` parametrizes a symplectic submanifold with symplectic normal bundle
+$`TM^\sigma` ({name}`TauCeti.SmoothEmbedding.symplecticNormalSpace`) and fibre form
+$`\Omega = \sigma|_{TM^\sigma}` ({name}`TauCeti.SmoothEmbedding.symplecticNormalSpaceFlat`). Let a
+compact Lie group $`\Gamma` act smoothly on $`N` preserving $`\sigma`, and on $`M` so that $`f` is
+equivariant; for instance $`\Gamma` may fix the submanifold pointwise and act trivially on $`M`. The
+differentials of the action form a smooth linear action of $`\Gamma` on $`TM^\sigma` preserving
+$`\Omega` ({name}`TauCeti.SmoothEmbedding.symplecticNormalAction`).
 
-This file shows that `TM^σ` carries a smooth connection `∇` invariant under this action, and that
-its minimal coupling form `ω_∇ = π^* (f^* σ) + dλ_∇` (`CovariantDerivative.minimalCouplingForm`)
-is invariant under the action of `Γ` on the total space of `TM^σ`
-(`TauCeti.SmoothEmbedding.exists_contMDiffCovariantDerivative_mpullback_minimalCouplingForm_symplecticNormalAction`).
+This file shows that $`TM^\sigma` carries a smooth connection $`\nabla` invariant under this action,
+and that its minimal coupling form $`\omega_\nabla = \pi^* (f^* \sigma) + d\lambda_\nabla`
+({name}`CovariantDerivative.minimalCouplingForm`) is invariant under the action of $`\Gamma` on the
+total space of $`TM^\sigma`
+({forward}`TauCeti.SmoothEmbedding.exists_contMDiffCovariantDerivative_mpullback_minimalCouplingForm_symplecticNormalAction`).
 This specializes the general existence of invariant connections with invariant minimal coupling
 forms
-(`CovariantDerivative.exists_contMDiffCovariantDerivative_mpullback_minimalCouplingForm_inv_smul`),
-whose connection is the Haar average of any smooth connection: the action of `Γ` on `M` is smooth
-and preserves the form `f^* σ` on the base, because `f` is equivariant and `σ` is preserved.
+({name}`CovariantDerivative.exists_contMDiffCovariantDerivative_mpullback_minimalCouplingForm_inv_smul`),
+whose connection is the Haar average of any smooth connection: the action of $`\Gamma` on $`M` is
+smooth and preserves the form $`f^* \sigma` on the base, because $`f` is equivariant and $`\sigma`
+is preserved.
 
 This is the model for the equivariant normal form of a symplectic action near an invariant compact
 symplectic submanifold, such as a component of the fixed set of a compact group of
 symplectomorphisms: the minimal coupling normal form
-(`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_minimalCouplingForm_of_isNondegenerate`) holds
-for every smooth connection, and an invariant one makes the model form invariant.
+({name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Symplectic.NormalForm")}`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_minimalCouplingForm_of_isNondegenerate`)
+holds for every smooth connection, and an invariant one makes the model form invariant.
 
 ## Main results
 
-* `exists_contMDiffCovariantDerivative_mpullback_minimalCouplingForm_symplecticNormalAction`,
-  in the namespace `TauCeti.SmoothEmbedding`: the symplectic normal bundle of an equivariant
+* {forward (full := TauCeti.SmoothEmbedding.exists_contMDiffCovariantDerivative_mpullback_minimalCouplingForm_symplecticNormalAction)}`exists_contMDiffCovariantDerivative_mpullback_minimalCouplingForm_symplecticNormalAction`,
+  in the namespace {name}`TauCeti.SmoothEmbedding`: the symplectic normal bundle of an equivariant
   symplectic embedding carries a smooth invariant connection with invariant minimal coupling form.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin and S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 22 (equivariant normal forms near invariant submanifolds).
-* V. Guillemin, E. Lerman and S. Sternberg, *Symplectic fibrations and multiplicity diagrams*,
+* V. Guillemin, E. Lerman and S. Sternberg, _Symplectic fibrations and multiplicity diagrams_,
   Cambridge University Press, 1996, Section 1.4 (minimal coupling).
 -/
 
@@ -80,15 +86,17 @@ variable {E V H G M N : Type*}
     (ContMDiffSMul.contMDiff_const_smul (I := IΓ) g) σ = σ) (hn : n ≠ 0) (hn' : ∞ ≤ n)
   (hr : finrank ℝ V = finrank ℝ E + r)
 
-/-- **Invariant minimal coupling forms on the symplectic normal bundle.** Let a compact Lie group
-`Γ` act smoothly on `N` preserving the nondegenerate two-form `σ`, and on `M` so that the smooth
-embedding `f` of a σ-compact Hausdorff symplectic submanifold of codimension `r` is equivariant.
-Then the symplectic normal bundle `TM^σ` carries a smooth connection `∇` which is invariant under
-the action of `Γ` by the differentials of its action on `N`
-(`TauCeti.SmoothEmbedding.symplecticNormalAction`): for every section `s` differentiable at
-`g⁻¹ • y`, `∇ (g • s) y = g ∘ ∇ s (g⁻¹ • y) ∘ d(g⁻¹ •)_y`. Its minimal coupling form
-`π^* (f^* σ) + dλ_∇`, for the fibre form `Ω = σ|TM^σ`, is pulled back to itself by the action
-`v ↦ g⁻¹ • v` of every `g` on the total space of `TM^σ`. -/
+/-- *Invariant minimal coupling forms on the symplectic normal bundle.* Let a compact Lie group
+{lean}`Γ` act smoothly on {lean}`N` preserving the nondegenerate two-form {lean}`σ`, and on
+{lean}`M` so that the smooth embedding {lean}`f` of a σ-compact Hausdorff symplectic submanifold of
+codimension {lean}`r` is equivariant. Then the symplectic normal bundle $`TM^\sigma` carries a
+smooth connection $`\nabla` which is invariant under the action of {lean}`Γ` by the differentials of
+its action on {lean}`N` ({name}`TauCeti.SmoothEmbedding.symplecticNormalAction`): for every section
+$`s` differentiable at $`g^{-1} \cdot y`,
+$`\nabla (g \cdot s) y = g \circ \nabla s (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`. Its minimal
+coupling form $`\pi^* (f^* \sigma) + d\lambda_\nabla`, for the fibre form
+$`\Omega = \sigma|_{TM^\sigma}`, is pulled back to itself by the action $`v \mapsto g^{-1} \cdot v`
+of every $`g` on the total space of $`TM^\sigma`. -/
 theorem exists_contMDiffCovariantDerivative_mpullback_minimalCouplingForm_symplecticNormalAction :
     letI := f.symplecticNormalFiberBundle h hn (m := ∞) (by simpa using hn') (by simp) hr
     letI := f.symplecticNormalVectorBundle h hn (m := ∞) (by simpa using hn') (by simp) hr

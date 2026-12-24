@@ -12,28 +12,32 @@ import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import Mathlib.Topology.MetricSpace.UniformConvergence
 import Mathlib.Topology.Sequences
 
+set_option doc.verso true
+
 /-!
 # Small-energy interior compactness for pseudoholomorphic curves
 
-For a `C²` almost complex structure on a neighbourhood of a compact set `K`, curves with image
-in `K` and sufficiently small energy have a common Lipschitz bound on the concentric half disk.
+For a $`C^2` almost complex structure on a neighbourhood of a compact set $`K`, curves with image
+in $`K` and sufficiently small energy have a common Lipschitz bound on the concentric half disk.
 Consequently every sequence of such curves has a uniformly convergent subsequence there. The
-limit takes values in `K` and is Lipschitz. No differentiability or pseudoholomorphicity of the
+limit takes values in $`K` and is Lipschitz. No differentiability or pseudoholomorphicity of the
 limit is asserted: these require elliptic regularity.
 
-The energy used here is `∫ ‖∂ₛu‖²`, with `∂ₛu = fderiv ℝ u z 1`. The equation
-`∂ₜu = J(u) ∂ₛu` controls the other derivative. Integrability on the outer open disk is explicit,
-so a nonintegrable energy density cannot acquire the Bochner integral's junk value zero.
-The energy threshold is independent of the disk's centre and radius. The common Lipschitz
+The energy used here is $`\int \|\partial_s u\|^2`, with
+$`\partial_s u = \operatorname{fderiv}(\mathbb{R}, u, z, 1)`. The equation
+$`\partial_t u = J(u)\, \partial_s u` controls the other derivative. Integrability on the outer open
+disk is explicit, so a nonintegrable energy density cannot acquire the Bochner integral's junk value
+zero. The energy threshold is independent of the disk's centre and radius. The common Lipschitz
 constant may depend on the radius but not on the centre or the curve.
 
-This is the local compactness input away from energy concentration in bubbling arguments.
-It combines the energy-density mean-value estimate in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.MeanValue` with Mathlib's Arzelà–Ascoli theorem.
+This is the local compactness input away from energy concentration in bubbling arguments. It
+combines the energy-density mean-value estimate in
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.MeanValue` with Mathlib's Arzelà–Ascoli
+theorem.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Sections 4.3 and 4.6.
 -/
 

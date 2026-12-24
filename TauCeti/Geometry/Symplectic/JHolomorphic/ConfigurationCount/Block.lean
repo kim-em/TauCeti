@@ -6,68 +6,71 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.JHolomorphic.PointConfigurationCount.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted configuration count over mutually compatible blocks of candidates
 
-Taubes's weighted count `TauCeti.configurationCount r cls w s A` sums, over the configurations
-in class `A` of pairwise compatible candidates from `s`, the products of the weights of their
-components. When the candidates split into *blocks* with every candidate of one block compatible
-with every candidate of every other block, a configuration is the same as a choice of one,
-possibly empty, configuration in each block, and the count factors. Candidates inside one block
-need not be compatible with each other. This is the situation of the localization of curves near
-the closed orbits of a surface mapping torus: the curves near distinct orbits are disjoint, while
-the curves in one orbit neighbourhood may intersect, and the count is assembled from the local
-counts of the neighbourhoods without double counting.
+Taubes's weighted count {name}`TauCeti.configurationCount` with arguments $`r`, $`cls`, $`w`, $`s`
+and $`A` sums, over the configurations in class $`A` of pairwise compatible candidates from $`s`,
+the products of the weights of their components. When the candidates split into _blocks_ with every
+candidate of one block compatible with every candidate of every other block, a configuration is the
+same as a choice of one, possibly empty, configuration in each block, and the count factors.
+Candidates inside one block need not be compatible with each other. This is the situation of the
+localization of curves near the closed orbits of a surface mapping torus: the curves near distinct
+orbits are disjoint, while the curves in one orbit neighbourhood may intersect, and the count is
+assembled from the local counts of the neighbourhoods without double counting.
 
-* **Two blocks.** Let `s` and `t` be disjoint, with every candidate of `s` compatible, in both
-  orders, with every candidate of `t`. For candidates of positive area `ω`, finitely many of area
-  at most `ω A`, the count over `s ∪ t` is the convolution of the counts over `s` and over `t`
-  (`TauCeti.configurationCount_union_eq_finsum`):
+* *Two blocks.* Let $`s` and $`t` be disjoint, with every candidate of $`s` compatible, in both
+  orders, with every candidate of $`t`. For candidates of positive area $`\omega`, finitely many of
+  area at most $`\omega A`, the count over $`s \cup t` is the convolution of the counts over $`s`
+  and over $`t` ({forward}`TauCeti.configurationCount_union_eq_finsum`):
 
-  `N_{s ∪ t}(A) = ∑ᶠ B, N_s(B) N_t(A - B)`.
+  $`N_{s \cup t}(A) = \sum_{B} N_s(B) N_t(A - B)`.
 
-  Only finitely many classes `B` contribute
-  (`TauCeti.finite_setOf_configurationCount_ne_zero_and_ne_zero`). This is the case without
+  Only finitely many classes $`B` contribute
+  ({forward}`TauCeti.finite_setOf_configurationCount_ne_zero_and_ne_zero`). This is the case without
   points of the convolution for the count through points over a block carrying no points,
-  `TauCeti.pointConfigurationCount_union_eq_finsum`.
-* **Generating series.** For a period `N`, positive on the candidates with finitely many below
-  each cutoff, the generating series `∑_A Gr(A) e^A` of the counts
-  (`TauCeti.configurationCountSeries`) over `s ∪ t` is the product of those over `s` and over `t`
-  (`TauCeti.configurationCountSeries_union`). With no candidates the generating series is `1`
-  (`TauCeti.configurationCountSeries_empty`), so over finitely many pairwise disjoint and mutually
-  compatible blocks it is the product of the generating series of the blocks
-  (`TauCeti.configurationCountSeries_biUnion`).
-* **Infinitely many blocks.** Below each cutoff only finitely many blocks contain a candidate, so
+  {name}`TauCeti.pointConfigurationCount_union_eq_finsum`.
+* *Generating series.* For a period $`N`, positive on the candidates with finitely many below each
+  cutoff, the generating series $`\sum_A \operatorname{Gr}(A) e^A` of the counts
+  ({name}`TauCeti.configurationCountSeries`) over $`s \cup t` is the product of those over $`s` and
+  over $`t` ({forward}`TauCeti.configurationCountSeries_union`). With no candidates the generating
+  series is $`1` ({name}`TauCeti.configurationCountSeries_empty`), so over finitely many pairwise
+  disjoint and mutually compatible blocks it is the product of the generating series of the blocks
+  ({forward}`TauCeti.configurationCountSeries_biUnion`).
+* *Infinitely many blocks.* Below each cutoff only finitely many blocks contain a candidate, so
   for any pairwise disjoint and mutually compatible family of blocks the generating series of the
   counts over their union is the infinite product of the generating series of the blocks, in the
-  period topology (`TauCeti.hasProd_configurationCountSeries_iUnion`).
+  period topology ({forward}`TauCeti.hasProd_configurationCountSeries_iUnion`).
 
-The generating series of a single candidate `c` with weights `[t ^ k] f` is its local series
-`f (e ^ cls c)` (`TauCeti.configurationCountSeries_singleton`). When every block is a single
-candidate, the blocks are mutually compatible exactly when the candidates are pairwise compatible,
-and the product over the blocks is the product of the local series of
-`TauCeti.hasProd_ofPowerSeries_configurationCountSeries`.
+The generating series of a single candidate $`c` with weights $`[t^k] f` is its local series
+$`f(e^{\operatorname{cls}(c)})` ({name}`TauCeti.configurationCountSeries_singleton`). When every
+block is a single candidate, the blocks are mutually compatible exactly when the candidates are
+pairwise compatible, and the product over the blocks is the product of the local series of
+{name}`TauCeti.hasProd_ofPowerSeries_configurationCountSeries`.
 
 The blocks and their compatibility are inputs here; the localization of curves near orbits that
 supplies them is separate.
 
 ## Main results
 
-* `TauCeti.configurationCount_union_eq_finsum`: the count over two mutually compatible blocks is
-  the convolution of their counts.
-* `TauCeti.configurationCountSeries_union`: the generating series over two mutually compatible
-  blocks is the product of their generating series.
-* `TauCeti.configurationCountSeries_biUnion`: the generating series over finitely many mutually
+* {forward}`TauCeti.configurationCount_union_eq_finsum`: the count over two mutually compatible
+  blocks is the convolution of their counts.
+* {forward}`TauCeti.configurationCountSeries_union`: the generating series over two mutually
   compatible blocks is the product of their generating series.
-* `TauCeti.hasProd_configurationCountSeries_iUnion`: the generating series over any family of
-  mutually compatible blocks is the infinite product of their generating series.
+* {forward}`TauCeti.configurationCountSeries_biUnion`: the generating series over finitely many
+  mutually compatible blocks is the product of their generating series.
+* {forward}`TauCeti.hasProd_configurationCountSeries_iUnion`: the generating series over any family
+  of mutually compatible blocks is the infinite product of their generating series.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127--158, §3 (the factorization of the Gromov series of a mapping torus over periodic orbits).
 -/
 
@@ -84,9 +87,9 @@ section Count
 variable [AddCommGroup H] [CommSemiring R] {r : ι → ι → Prop} {cls : ι → H} {w : ι → ℕ → R}
   {s t : Set ι} {A : H} {ω : H →+ ℝ}
 
-/-- Let the candidates of `s` have positive area, finitely many of area at most `ω A`, and the
-candidates of `t` nonnegative area. Then only finitely many classes `B` have both a nonzero count
-over `s` in class `B` and a nonzero count over `t` in class `A - B`. -/
+/-- Let the candidates of {lean}`s` have positive area, finitely many of area at most {lean}`ω A`,
+and the candidates of {lean}`t` nonnegative area. Then only finitely many classes $`B` have both a
+nonzero count over {lean}`s` in class $`B` and a nonzero count over {lean}`t` in class $`A - B`. -/
 theorem finite_setOf_configurationCount_ne_zero_and_ne_zero (hpos : ∀ c ∈ s, 0 < ω (cls c))
     (hnonneg : ∀ c ∈ t, 0 ≤ ω (cls c)) (hfin : {c ∈ s | ω (cls c) ≤ ω A}.Finite) :
     {B | configurationCount r cls w s B ≠ 0 ∧
@@ -102,11 +105,12 @@ theorem finite_setOf_configurationCount_ne_zero_and_ne_zero (hpos : ∀ c ∈ s,
   rw [map_sub, sub_nonneg] at hAB'
   exact ⟨l, ⟨hl.1, hl.2.2 ▸ hAB'⟩, hl.2.2⟩
 
-/-- **The count over two mutually compatible blocks.** Let `s` and `t` be disjoint sets of
-candidates such that every candidate of `s` is compatible, in both orders, with every candidate of
-`t`. If the candidates have positive area, finitely many of area at most `ω A`, then the count in
-class `A` over `s ∪ t` is the convolution `∑ᶠ B, N_s(B) N_t(A - B)` of the counts over `s` and over
-`t`, a sum with finitely many nonzero terms. -/
+/-- *The count over two mutually compatible blocks.* Let {lean}`s` and {lean}`t` be disjoint sets of
+candidates such that every candidate of {lean}`s` is compatible, in both orders, with every
+candidate of {lean}`t`. If the candidates have positive area, finitely many of area at most
+{lean}`ω A`, then the count in class {lean}`A` over $`s \cup t` is the convolution
+$`\sum_{B} N_s(B) N_t(A - B)` of the counts over {lean}`s` and over {lean}`t`, a sum with finitely
+many nonzero terms. -/
 theorem configurationCount_union_eq_finsum (hst : Disjoint s t)
     (hcomp : ∀ c ∈ s, ∀ d ∈ t, r c d ∧ r d c) (hpos : ∀ c ∈ s ∪ t, 0 < ω (cls c))
     (hfin : {c ∈ s ∪ t | ω (cls c) ≤ ω A}.Finite) :
@@ -126,11 +130,11 @@ section Series
 variable [AddCommGroup H] [CommSemiring R] {N : H →+ ℝ} {r : ι → ι → Prop} {cls : ι → H}
   {w : ι → ℕ → R} {s t : Set ι}
 
-/-- **The generating series over two mutually compatible blocks.** Let `s` and `t` be disjoint
-sets of candidates such that every candidate of `s` is compatible, in both orders, with every
-candidate of `t`. If the candidates have positive period `N`, finitely many below each cutoff,
-then the generating series of the counts over `s ∪ t` is the product of the generating series of
-the counts over `s` and over `t`. -/
+/-- *The generating series over two mutually compatible blocks.* Let {lean}`s` and {lean}`t` be
+disjoint sets of candidates such that every candidate of {lean}`s` is compatible, in both orders,
+with every candidate of {lean}`t`. If the candidates have positive period {lean}`N`, finitely many
+below each cutoff, then the generating series of the counts over $`s \cup t` is the product of the
+generating series of the counts over {lean}`s` and over {lean}`t`. -/
 theorem configurationCountSeries_union (hst : Disjoint s t)
     (hcomp : ∀ c ∈ s, ∀ d ∈ t, r c d ∧ r d c) (hpos : ∀ c ∈ s ∪ t, 0 < N (cls c))
     (hfin : ∀ C : ℝ, {c ∈ s ∪ t | N (cls c) ≤ C}.Finite) :
@@ -157,11 +161,12 @@ theorem configurationCountSeries_union (hst : Disjoint s t)
 
 variable {β : Type*} {S : β → Set ι}
 
-/-- **The generating series over finitely many blocks.** Let `S b` be pairwise disjoint sets of
-candidates, mutually compatible: every candidate of `S b` is compatible with every candidate of
-`S b'` for `b ≠ b'`. If the candidates have positive period `N`, finitely many below each cutoff,
-then for every finite set `F` of blocks the generating series of the counts over `⋃ b ∈ F, S b` is
-the product of the generating series of the counts over the blocks of `F`. -/
+/-- *The generating series over finitely many blocks.* Let $`S(b)` be pairwise disjoint sets of
+candidates, mutually compatible: every candidate of $`S(b)` is compatible with every candidate of
+$`S(b')` for $`b \ne b'`. If the candidates have positive period {lean}`N`, finitely many below each
+cutoff, then for every finite set {lean}`F` of blocks the generating series of the counts over
+{lean}`⋃ b ∈ F, S b` is the product of the generating series of the counts over the blocks of
+{lean}`F`. -/
 theorem configurationCountSeries_biUnion (hdisj : Pairwise (Function.onFun Disjoint S))
     (hcomp : Pairwise fun b b' ↦ ∀ c ∈ S b, ∀ d ∈ S b', r c d)
     (hpos : ∀ c ∈ ⋃ b, S b, 0 < N (cls c))
@@ -197,12 +202,12 @@ section Product
 variable [AddCommGroup H] [CommRing R] {N : H →+ ℝ} {r : ι → ι → Prop} {cls : ι → H}
   {w : ι → ℕ → R} {β : Type*} {S : β → Set ι}
 
-/-- **The generating series over mutually compatible blocks is the product over the blocks.** Let
-`S b` be pairwise disjoint sets of candidates, mutually compatible: every candidate of `S b` is
-compatible with every candidate of `S b'` for `b ≠ b'`, while candidates of one block need not be
-compatible with each other. If the candidates have positive period `N`, finitely many below each
-cutoff, then the generating series of the counts over `⋃ b, S b` is the infinite product of the
-generating series of the counts over the blocks, in the period topology. -/
+/-- *The generating series over mutually compatible blocks is the product over the blocks.* Let
+$`S(b)` be pairwise disjoint sets of candidates, mutually compatible: every candidate of $`S(b)` is
+compatible with every candidate of $`S(b')` for $`b \ne b'`, while candidates of one block need not
+be compatible with each other. If the candidates have positive period {lean}`N`, finitely many below
+each cutoff, then the generating series of the counts over {lean}`⋃ b, S b` is the infinite product
+of the generating series of the counts over the blocks, in the period topology. -/
 theorem hasProd_configurationCountSeries_iUnion (hdisj : Pairwise (Function.onFun Disjoint S))
     (hcomp : Pairwise fun b b' ↦ ∀ c ∈ S b, ∀ d ∈ S b', r c d)
     (hpos : ∀ c ∈ ⋃ b, S b, 0 < N (cls c))

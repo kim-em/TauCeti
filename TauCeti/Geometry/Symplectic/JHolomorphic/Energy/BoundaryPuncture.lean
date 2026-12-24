@@ -14,56 +14,64 @@ import TauCeti.Analysis.Calculus.FDeriv.CircleMap
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.RCLike.OperatorNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite-energy `J`-holomorphic half-discs near a boundary puncture
+# Finite-energy $`J`-holomorphic half-discs near a boundary puncture
 
-Let `x₀` be a point of the real axis and let `u` be a `J`-holomorphic curve on the punctured
-half-disc `{0 ≤ im z} ∩ B_R(x₀) \ {x₀}`, regular up to its straight edge and mapping the edge
-into a closed subspace `L`. Derivatives are taken within the closed upper half-plane. Suppose that
-`u` has image in a compact set `K`, on a neighbourhood `W` of which `J` is `C²` with `J² = -1`, and
-that `J(p)` maps `L` into its orthogonal complement for `p ∈ L ∩ W`, so that the boundary
-mean-value inequality applies. If `u` has finite energy, `∫_{{0 ≤ im z} ∩ B_R(x₀)} ‖∂ₛu‖² < ∞`,
-then its derivative blows up strictly slower than `1 / |z - x₀|`:
+Let $`x_0` be a point of the real axis and let $`u` be a $`J`-holomorphic curve on the punctured
+half-disc $`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}`, regular up to its
+straight edge and mapping the edge into a closed subspace $`L`. Derivatives are taken within the
+closed upper half-plane. Suppose that $`u` has image in a compact set $`K`, on a neighbourhood $`W`
+of which $`J` is $`C^2` with $`J^2 = -1`, and that $`J(p)` maps $`L` into its orthogonal complement
+for $`p \in L \cap W`, so that the boundary mean-value inequality applies. If $`u` has finite
+energy, $`\int_{\{0 \le \operatorname{im} z\} \cap B_R(x_0)} \|\partial_s u\|^2 < \infty`, then its
+derivative blows up strictly slower than $`1 / |z - x_0|`:
 
-`|z - x₀| ‖du(z)‖ → 0` as `z → x₀` in the closed upper half-plane.
+$`|z - x_0| \|du(z)\| \to 0` as $`z \to x_0` in the closed upper half-plane.
 
-This is the boundary counterpart of `TauCeti.tendsto_norm_sub_mul_norm_fderiv_one_nhdsNE`. At a
-point `z` at distance `d` from the puncture the energy on `{0 ≤ im y} ∩ B_{2d}(x₀)` controls
-`d² ‖∂ₛu(z)‖²`, once it is below the thresholds of the two mean-value inequalities:
+This is the boundary counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Puncture")}`TauCeti.tendsto_norm_sub_mul_norm_fderiv_one_nhdsNE`.
+At a point $`z` at distance $`d` from the puncture the energy on
+$`\{0 \le \operatorname{im} y\} \cap B_{2d}(x_0)` controls $`d^2 \|\partial_s u(z)\|^2`, once it is
+below the thresholds of the two mean-value inequalities:
 
-* if `z` lies at height at least `d / 4` above the axis, the interior mean-value inequality
-  (`TauCeti.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`)
-  applies on the disc of radius `d / 8` about `z`, which lies above the axis;
-* otherwise the foot `x` of `z` on the axis is at distance more than `3d / 4` from `x₀`, and the
-  boundary mean-value inequality on the half-disc of radius `3d / 4` about `x`
-  (`exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball`)
-  bounds `∂ₛu` at `z`, whose disc of radius `d / 2` it contains.
+* if $`z` lies at height at least $`d / 4` above the axis, the interior mean-value inequality
+  ({name}`TauCeti.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`)
+  applies on the disc of radius $`d / 8` about $`z`, which lies above the axis;
+* otherwise the foot $`x` of $`z` on the axis is at distance more than $`3d / 4` from $`x_0`, and
+  the boundary mean-value inequality on the half-disc of radius $`3d / 4` about $`x`
+  ({name (full := TauCeti.exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball)}`exists_pos_forall_pi_mul_sq_mul_norm_fderivWithin_one_sq_le_sixteen_mul_setIntegral_inter_ball`)
+  bounds $`\partial_s u` at $`z`, whose disc of radius $`d / 2` it contains.
 
-Both discs avoid the puncture and lie in `B_{2d}(x₀)`, whose energy tends to zero with `d`.
+Both discs avoid the puncture and lie in $`B_{2d}(x_0)`, whose energy tends to zero with $`d`.
 
-Consequently the arcs `θ ↦ u(x₀ + ρ e^{iθ})`, `0 ≤ θ ≤ π`, have derivative `o(1)`, so the images
-of the half-circles `{0 ≤ im z, |z - x₀| = ρ}` shrink: their diameter tends to `0` as `ρ → 0`
-(`TauCeti.tendsto_diam_image_inter_sphere_nhdsGT_zero`). This is the first step of the removal
-of boundary punctures of finite-energy holomorphic curves with totally real boundary conditions:
-it puts the half-circles about the puncture into small neighbourhoods of `L`, where a primitive of
-the symplectic form vanishing on `L` turns the isoperimetric argument into decay of the energy.
+Consequently the arcs $`\theta \mapsto u(x_0 + \rho e^{i\theta})`, $`0 \le \theta \le \pi`, have
+derivative $`o(1)`, so the images of the half-circles
+$`\{0 \le \operatorname{im} z, |z - x_0| = \rho\}` shrink: their diameter tends to $`0` as
+$`\rho \to 0` ({forward}`TauCeti.tendsto_diam_image_inter_sphere_nhdsGT_zero`). This is the first
+step of the removal of boundary punctures of finite-energy holomorphic curves with totally real
+boundary conditions: it puts the half-circles about the puncture into small neighbourhoods of $`L`,
+where a primitive of the symplectic form vanishing on $`L` turns the isoperimetric argument into
+decay of the energy.
 
 ## Main results
 
-* `TauCeti.exists_pos_sq_norm_fderivWithin_one_le_energy`: small energy near the puncture bounds
-  `|z - x₀|² ‖∂ₛu(z)‖²`.
-* `TauCeti.tendsto_norm_sub_mul_norm_fderivWithin_one_nhdsWithin`: `|z - x₀| ‖∂ₛu(z)‖ → 0` as
-  `z → x₀` in the closed upper half-plane.
-* `TauCeti.tendsto_norm_sub_mul_norm_fderivWithin_nhdsWithin`: the same for the full derivative
-  `du(z)`.
-* `TauCeti.tendsto_diam_image_inter_sphere_nhdsGT_zero`: the diameter of the image of the
-  half-circle of radius `ρ` about the puncture tends to `0` as `ρ → 0`.
+* {forward}`TauCeti.exists_pos_sq_norm_fderivWithin_one_le_energy`: small energy near the puncture
+  bounds $`|z - x_0|^2 \|\partial_s u(z)\|^2`.
+* {forward}`TauCeti.tendsto_norm_sub_mul_norm_fderivWithin_one_nhdsWithin`:
+  $`|z - x_0| \|\partial_s u(z)\| \to 0` as $`z \to x_0` in the closed upper half-plane.
+* {forward}`TauCeti.tendsto_norm_sub_mul_norm_fderivWithin_nhdsWithin`: the same for the full
+  derivative $`\operatorname{du}(z)`.
+* {forward}`TauCeti.tendsto_diam_image_inter_sphere_nhdsGT_zero`: the diameter of the image of the
+  half-circle of radius $`\rho` about the puncture tends to $`0` as $`\rho \to 0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Sections 4.3 (the boundary mean-value inequality) and
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Sections 4.3 (the boundary mean-value inequality) and
   4.5 (removal of singularities, including boundary punctures with totally real boundary
   conditions).
 -/
@@ -78,9 +86,9 @@ open scoped Real InnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable {J : V → V →L[ℝ] V} {W K : Set V} {L : Submodule ℝ V} {u : ℂ → V} {x₀ : ℂ} {R : ℝ}
 
-/-- Near a boundary puncture, at points at height at least a quarter of their distance `d` to the
-puncture, sufficiently small energy on the half-disc of radius `2d` controls the squared
-directional derivative: the interior mean-value inequality applies on the disc of radius `d / 8`,
+/-- Near a boundary puncture, at points at height at least a quarter of their distance $`d` to the
+puncture, sufficiently small energy on the half-disc of radius $`2d` controls the squared
+directional derivative: the interior mean-value inequality applies on the disc of radius $`d / 8`,
 which lies above the real axis. -/
 private theorem exists_pos_sq_norm_fderivWithin_one_le_energy_of_le_im
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -148,9 +156,9 @@ private theorem exists_pos_sq_norm_fderivWithin_one_le_energy_of_le_im
   rw [div_mul_eq_mul_div, le_div_iff₀ Real.pi_pos]
   linarith
 
-/-- A point `z` of the closed upper half-plane at height less than a quarter of its distance to a
-point `x₀` of the real axis has its foot `re z` on the axis at distance more than three quarters of
-that distance from `x₀`. -/
+/-- A point {lean}`z` of the closed upper half-plane at height less than a quarter of its distance
+to a point {lean}`x₀` of the real axis has its foot {lean}`re z` on the axis at distance more than
+three quarters of that distance from {lean}`x₀`. -/
 private theorem three_mul_norm_sub_div_four_lt_dist_ofReal_re {z : ℂ} (hx₀ : x₀.im = 0)
     (hz : 0 ≤ z.im) (hnear : z.im < ‖z - x₀‖ / 4) :
     3 * ‖z - x₀‖ / 4 < dist (z.re : ℂ) x₀ := by
@@ -165,10 +173,10 @@ private theorem three_mul_norm_sub_div_four_lt_dist_ofReal_re {z : ℂ} (hx₀ :
     exact pow_le_pow_left₀ (abs_nonneg _) (not_lt.1 h) 2
   nlinarith [mul_self_lt_mul_self hz hnear]
 
-/-- Near a boundary puncture, at points at height less than a quarter of their distance `d` to
-the puncture, sufficiently small energy on the half-disc of radius `2d` controls the squared
+/-- Near a boundary puncture, at points at height less than a quarter of their distance $`d` to
+the puncture, sufficiently small energy on the half-disc of radius $`2d` controls the squared
 directional derivative: the boundary mean-value inequality applies on the half-disc of radius
-`3d / 4` about the foot of the point on the real axis, which misses the puncture. -/
+$`3d / 4` about the foot of the point on the real axis, which misses the puncture. -/
 private theorem exists_pos_sq_norm_fderivWithin_one_le_energy_of_im_lt
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hL : IsClosed (L : Set V))
@@ -235,9 +243,10 @@ private theorem exists_pos_sq_norm_fderivWithin_one_le_energy_of_im_lt
   rw [div_mul_eq_mul_div, le_div_iff₀ Real.pi_pos]
   linarith
 
-/-- Near a boundary puncture, sufficiently small energy on the outer half-disc controls the
-squared directional derivative, uniformly in the direction of approach: a point `z` at distance
-`d` from the puncture satisfies `d² ‖∂ₛu(z)‖² ≤ (512 / π) ∫_{{0 ≤ im y} ∩ B_{2d}(x₀)} ‖∂ₛu‖²`
+/-- Near a boundary puncture, sufficiently small energy on the outer half-disc controls the squared
+directional derivative, uniformly in the direction of approach: a point $`z` at distance $`d` from
+the puncture satisfies
+$`d^2 \|\partial_s u(z)\|^2 \le (512 / \pi) \int_{\{0 \le \operatorname{im} y\} \cap B_{2d}(x_0)} \|\partial_s u\|^2`
 once that energy is small. -/
 theorem exists_pos_sq_norm_fderivWithin_one_le_energy
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -269,13 +278,16 @@ theorem exists_pos_sq_norm_fderivWithin_one_le_energy
       ((measurableSet_le measurable_const continuous_im.measurable).inter measurableSet_ball)
       fun _ _ ↦ sq_nonneg _
 
-/-- **Derivative decay at a boundary puncture.** Let `x₀` lie on the real axis, let `J` be `C²` on
-an open set `W` containing a compact set `K`, with `J(x)² = -1` on `K`, and let `L` be a closed
-subspace such that `J(p)` maps `L` into `Lᗮ` for every `p ∈ L ∩ W`. A solution `u` of
-`∂ₜu = J(u) ∂ₛu` that is `C³` up to the straight edge on the punctured half-disc
-`{0 ≤ im z} ∩ B_R(x₀) \ {x₀}`, maps the edge into `L` and the punctured half-disc into `K`, and has
-finite energy `∫_{{0 ≤ im y} ∩ B_R(x₀)} ‖∂ₛu‖² < ∞` satisfies `|z - x₀| ‖∂ₛu(z)‖ → 0` as `z → x₀`
-in the closed upper half-plane. Derivatives are taken within the closed upper half-plane. -/
+/-- *Derivative decay at a boundary puncture.* Let {lean}`x₀` lie on the real axis, let {lean}`J` be
+$`C^2` on an open set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on
+{lean}`K`, and let {lean}`L` be a closed subspace such that $`J(p)` maps {lean}`L` into {lean}`Lᗮ`
+for every $`p \in L \cap W`. A solution {lean}`u` of $`\partial_t u = J(u) \partial_s u` that is
+$`C^3` up to the straight edge on the punctured half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}`, maps the edge into {lean}`L` and
+the punctured half-disc into {lean}`K`, and has finite energy
+$`\int_{\{0 \le \operatorname{im} y\} \cap B_R(x_0)} \|\partial_s u\|^2 < \infty` satisfies
+$`|z - x_0| \|\partial_s u(z)\| \to 0` as $`z \to x_0` in the closed upper half-plane. Derivatives
+are taken within the closed upper half-plane. -/
 theorem tendsto_norm_sub_mul_norm_fderivWithin_one_nhdsWithin
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hL : IsClosed (L : Set V))
@@ -320,11 +332,12 @@ theorem tendsto_norm_sub_mul_norm_fderivWithin_one_nhdsWithin
   filter_upwards [hbound] with z hz
   exact (le_abs_self _).trans (Real.abs_le_sqrt hz)
 
-/-- **Derivative decay at a boundary puncture, full derivative.** Under the hypotheses of
-`TauCeti.tendsto_norm_sub_mul_norm_fderivWithin_one_nhdsWithin`, the full derivative of a
-finite-energy solution of `∂ₜu = J(u) ∂ₛu` on the punctured half-disc
-`{0 ≤ im z} ∩ B_R(x₀) \ {x₀}` with image in `K` and boundary values in `L` satisfies
-`|z - x₀| ‖du(z)‖ → 0` as `z → x₀` in the closed upper half-plane. -/
+/-- *Derivative decay at a boundary puncture, full derivative.* Under the hypotheses of
+{name}`TauCeti.tendsto_norm_sub_mul_norm_fderivWithin_one_nhdsWithin`, the full derivative of a
+finite-energy solution of $`\partial_t u = J(u) \partial_s u` on the punctured half-disc
+$`\{0 \le \operatorname{im} z\} \cap B_R(x_0) \setminus \{x_0\}` with image in {lean}`K` and
+boundary values in {lean}`L` satisfies $`|z - x_0| \|du(z)\| \to 0` as $`z \to x_0` in the closed
+upper half-plane. -/
 theorem tendsto_norm_sub_mul_norm_fderivWithin_nhdsWithin
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hL : IsClosed (L : Set V))
@@ -354,10 +367,11 @@ theorem tendsto_norm_sub_mul_norm_fderivWithin_nhdsWithin
       ≤ ‖z - x₀‖ * ((1 + max a 0) * ‖fderivWithin ℝ u {z | 0 ≤ z.im} z 1‖) := by gcongr
     _ = (1 + max a 0) * (‖z - x₀‖ * ‖fderivWithin ℝ u {z | 0 ≤ z.im} z 1‖) := by ring
 
-/-- **Half-circles about a boundary puncture have shrinking images.** Under the hypotheses of
-`TauCeti.tendsto_norm_sub_mul_norm_fderivWithin_one_nhdsWithin`, the image under a finite-energy
-solution `u` of `∂ₜu = J(u) ∂ₛu` of the half-circle `{0 ≤ im z, |z - x₀| = ρ}` about the
-puncture has diameter tending to `0` as `ρ → 0`. -/
+/-- *Half-circles about a boundary puncture have shrinking images.* Under the hypotheses of
+{name}`TauCeti.tendsto_norm_sub_mul_norm_fderivWithin_one_nhdsWithin`, the image under a
+finite-energy solution {lean}`u` of $`\partial_t u = J(u) \partial_s u` of the half-circle
+$`\{0 \le \operatorname{im} z, |z - x_0| = \rho\}` about the puncture has diameter tending to $`0`
+as $`\rho \to 0`. -/
 theorem tendsto_diam_image_inter_sphere_nhdsGT_zero
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hL : IsClosed (L : Set V))

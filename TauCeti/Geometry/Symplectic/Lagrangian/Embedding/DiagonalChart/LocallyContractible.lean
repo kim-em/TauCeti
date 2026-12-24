@@ -13,37 +13,42 @@ import TauCeti.Geometry.Diffeomorphism.Inversion
 import TauCeti.Geometry.Manifold.VectorBundle.FiberScaling
 import TauCeti.Topology.Algebra.Group.Basic
 import TauCeti.Topology.Algebra.Group.LocallyContractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local contractibility of the symplectomorphism group
 
-Let `M` be a compact manifold with a two-form `σ`, and let `φ : U ≃ V` be a Weinstein chart of the
-diagonal: a chart from an open neighbourhood of the diagonal of `M × M` to an open neighbourhood of
-the zero section of `T*M`, sending `(x, x)` to the zero covector at `x` and pulling `ω = -dλ` back
-to `pr₂^* σ - pr₁^* σ`. Through the chart `Diffeomorph.diagonalChart` and its inverse
-`Diffeomorph.diagonalChartSymm`, a diffeomorphism `g` near the identity preserving `σ` is read as a
-closed one-form `θ_g`. The multiples `t θ_g`, `t ∈ [0, 1]`, are closed, so their inverse charts
-preserve `σ` (`Diffeomorph.mpullback_eq_iff_isClosed_of_symm_section_eq_graph`), and
-`t ↦ Diffeomorph.diagonalChartSymm φ (t θ_g)` joins the identity to `g`, continuously in `(t, g)`
-(`Diffeomorph.eventually_continuousAt_diagonalChart`,
-`Diffeomorph.eventually_continuousAt_diagonalChartSymm`); the multiples are taken by fibre scaling
-of `T*M` (`TauCeti.vectorBundleFiberSMul`). Choosing the neighbourhood of the identity so that these
-paths stay in it, every neighbourhood of the identity in the group of diffeomorphisms preserving
-`σ` contains a contractible one. By translation, the symplectomorphism group `Symp(M, σ)` of a
-compact symplectic manifold is strongly locally contractible, and in particular locally
-path-connected.
+Let $`M` be a compact manifold with a two-form $`\sigma`, and let $`\varphi : U \simeq V` be a
+Weinstein chart of the diagonal: a chart from an open neighbourhood of the diagonal of $`M \times M`
+to an open neighbourhood of the zero section of $`T\cdot M`, sending $`(x, x)` to the zero covector
+at $`x` and pulling $`\omega = -d\lambda` back to
+$`\operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma`. Through the chart
+{name}`Diffeomorph.diagonalChart` and its inverse {name}`Diffeomorph.diagonalChartSymm`, a
+diffeomorphism $`g` near the identity preserving $`\sigma` is read as a closed one-form $`\theta_g`.
+The multiples $`t \theta_g`, $`t \in [0, 1]`, are closed, so their inverse charts preserve $`\sigma`
+({name}`Diffeomorph.mpullback_eq_iff_isClosed_of_symm_section_eq_graph`), and $`t \mapsto`
+{name}`Diffeomorph.diagonalChartSymm` $`\varphi\,(t \theta_g)` joins the identity to $`g`,
+continuously in $`(t, g)` ({name}`Diffeomorph.eventually_continuousAt_diagonalChart`,
+{name}`Diffeomorph.eventually_continuousAt_diagonalChartSymm`); the multiples are taken by fibre
+scaling of $`T\cdot M` ({name}`TauCeti.vectorBundleFiberSMul`). Choosing the neighbourhood of the
+identity so that these paths stay in it, every neighbourhood of the identity in the group of
+diffeomorphisms preserving $`\sigma` contains a contractible one. By translation, the
+symplectomorphism group $`\operatorname{Symp}(M, \sigma)` of a compact symplectic manifold is
+strongly locally contractible, and in particular locally path-connected.
 
 ## Main results
 
-* `Diffeomorph.exists_subset_mem_nhds_contractibleSpace_diffeomorphStabilizer`: every
-  neighbourhood of the identity in the group of diffeomorphisms preserving `σ` contains a
+* {forward}`Diffeomorph.exists_subset_mem_nhds_contractibleSpace_diffeomorphStabilizer`: every
+  neighbourhood of the identity in the group of diffeomorphisms preserving $`\sigma` contains a
   contractible neighbourhood of the identity.
-* `TauCeti.SmoothTwoForm.IsSymplectic.stronglyLocallyContractibleSpace_diffeomorphStabilizer`: the
-  symplectomorphism group of a compact symplectic manifold is strongly locally contractible.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.stronglyLocallyContractibleSpace_diffeomorphStabilizer`:
+  the symplectomorphism group of a compact symplectic manifold is strongly locally contractible.
 
 ## References
 
-* A. Weinstein, *Symplectic manifolds and their Lagrangian submanifolds*, Advances in Mathematics
+* A. Weinstein, _Symplectic manifolds and their Lagrangian submanifolds_, Advances in Mathematics
   6 (1971), 329–346 (local contractibility of the symplectomorphism group through the chart of the
   diagonal).
 -/
@@ -68,8 +73,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 variable {σ : SmoothTwoForm I M}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- If the image under `φ⁻¹` of the graph `S` of a closed one-form is the graph of `h`, then `h`
-preserves `σ`. -/
+/-- If the image under $`\varphi^{-1}` of the graph {lean}`S` of a closed one-form is the graph of
+{lean}`h`, then {lean}`h` preserves {lean}`σ`. -/
 private theorem mem_diffeomorphStabilizer_of_symm_eq_graph
     (hφσ : SmoothForm.mpullback φ φ.contMDiff
         (SmoothForm.mpullback (Subtype.val : V → CotangentBundle I M) contMDiff_subtypeVal
@@ -90,9 +95,9 @@ private theorem mem_diffeomorphStabilizer_of_symm_eq_graph
     ((φ.mpullback_eq_iff_isClosed_of_symm_section_eq_graph hφσ hV' hgraph').2 hα)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- Along `s ∈ [0, 1]`, the inverse chart of the rescaled graph `s θ_g` of a diffeomorphism `g`
-preserving `σ` preserves `σ` again, and stays in the sets `A` and `B'` used to build the
-contraction. -/
+/-- Along $`s \in [0, 1]`, the inverse chart of the rescaled graph $`s \theta_g` of a diffeomorphism
+{lean}`g` preserving {lean}`σ` preserves {lean}`σ` again, and stays in the sets {lean}`A` and
+{lean}`B'` used to build the contraction. -/
 private theorem mem_diffeomorphStabilizer_diagonalChartSymm_fiberSMul_comp
     (hφσ : SmoothForm.mpullback φ φ.contMDiff
         (SmoothForm.mpullback (Subtype.val : V → CotangentBundle I M) contMDiff_subtypeVal
@@ -131,10 +136,11 @@ private theorem mem_diffeomorphStabilizer_diagonalChartSymm_fiberSMul_comp
   exact ContMDiffMap.ext fun x ↦ by simp [mul_smul]
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The diffeomorphisms `g` preserving `σ` in a set `A` on which the chart is continuous and
-inverted, whose rescaled graphs `s θ_g`, `s ∈ [0, 1]`, lie in a set `B'` on which the inverse chart
-is continuous, form a contractible space: `t ↦ Diffeomorph.diagonalChartSymm φ ((1 - t) θ_g)`
-contracts them onto the identity. -/
+/-- The diffeomorphisms $`g` preserving {lean}`σ` in a set {lean}`A` on which the chart is
+continuous and inverted, whose rescaled graphs $`s \theta_g`, $`s \in [0, 1]`, lie in a set
+{lean}`B'` on which the inverse chart is continuous, form a contractible space: $`t \mapsto`
+{name}`Diffeomorph.diagonalChartSymm` $`\varphi\,((1 - t) \theta_g)` contracts them onto the
+identity. -/
 private theorem contractibleSpace_setOf_mem_diffeomorphStabilizer
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)
@@ -195,13 +201,15 @@ private theorem contractibleSpace_setOf_mem_diffeomorphStabilizer
           Diffeomorph.one_def] }
   exact (contractible_iff_id_nullhomotopic W).2 ⟨_, ⟨H⟩⟩
 
-/-- **Contractible neighbourhoods of the identity among form-preserving diffeomorphisms.** Let `M`
-be compact and let `φ : U ≃ V` be a Weinstein chart of the diagonal for a two-form `σ`, sending
-`(x, x)` to the zero covector at `x` and pulling `ω` back to `pr₂^* σ - pr₁^* σ`. Every
-neighbourhood `N` of the identity in the group of diffeomorphisms preserving `σ`, with the weak
-Whitney topology, contains a contractible neighbourhood `W` of the identity. The diffeomorphisms
-`k ∈ W` are contracted to the identity along `t ↦ Diffeomorph.diagonalChartSymm φ (t θ_k)`, where
-`θ_k` is the closed one-form read by the chart `Diffeomorph.diagonalChart`. -/
+/-- *Contractible neighbourhoods of the identity among form-preserving diffeomorphisms.* Let
+{lean}`M` be compact and let $`\varphi : U \simeq V` be a Weinstein chart of the diagonal for a
+two-form {lean}`σ`, sending $`(x, x)` to the zero covector at $`x` and pulling $`\omega` back to
+$`\operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma`. Every neighbourhood {lean}`N` of the
+identity in the group of diffeomorphisms preserving {lean}`σ`, with the weak Whitney topology,
+contains a contractible neighbourhood $`W` of the identity. The diffeomorphisms $`k \in W` are
+contracted to the identity along $`t \mapsto` {name}`Diffeomorph.diagonalChartSymm`
+$`\varphi\,(t \theta_k)`, where $`\theta_k` is the closed one-form read by the chart
+{name}`Diffeomorph.diagonalChart`. -/
 theorem exists_subset_mem_nhds_contractibleSpace_diffeomorphStabilizer
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)
@@ -271,10 +279,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
   {σ : SmoothTwoForm I M}
 
-/-- **The symplectomorphism group is strongly locally contractible.** On a compact symplectic
-manifold `(M, σ)`, the group `Symp(M, σ)` of diffeomorphisms preserving `σ`, with the weak Whitney
-(`C^∞`) topology, has a basis of contractible neighbourhoods at each point. In particular it is
-locally path-connected. -/
+/-- *The symplectomorphism group is strongly locally contractible.* On a compact symplectic manifold
+$`(M, \sigma)`, the group $`\operatorname{Symp}(M, \sigma)` of diffeomorphisms preserving {lean}`σ`,
+with the weak Whitney ($`C^{\infty}`) topology, has a basis of contractible neighbourhoods at each
+point. In particular it is locally path-connected. -/
 theorem stronglyLocallyContractibleSpace_diffeomorphStabilizer (hσ : σ.IsSymplectic) :
     StronglyLocallyContractibleSpace (SmoothForm.diffeomorphStabilizer σ) := by
   have := I.secondCountableTopology

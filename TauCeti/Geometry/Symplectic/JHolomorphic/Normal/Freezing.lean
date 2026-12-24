@@ -8,73 +8,79 @@ module
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.ConeDefect
 import TauCeti.Analysis.Calculus.ContDiff.Compact
 import TauCeti.Analysis.Normed.Operator.ContinuousLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Freezing the base point of the normal linearization
 
-Let `C` be a pseudoholomorphic curve in an almost complex four-manifold, read in coordinates
-`(z, W) ∈ E × N` in which `C` is the zero section, and let `J` be the almost complex structure in
-these coordinates. Taubes's analysis of Seiberg–Witten solutions concentrating along `C` compares
-the normal dilations `δ_a^* J` with the normal linearization `J_N` of `J` along `C`
-(`TauCeti.normalLinearization`), at the rate `O(a)`
-(`TauCeti.exists_forall_norm_normalDilation_sub_normalLinearization_le_of_isOpen`). Local
-estimates along the curve are then proved with the *base point frozen*: on a ball of radius `σ`
-about `z₀` in the base, `J_N` is replaced by the structure `(z, W) ↦ J_N(z₀, W)`, which no longer
-depends on the base point.
-This replacement costs `O(σ)`, and choosing the freezing scale `σ` tending to zero with `a`, for
-instance `σ = √|a|`, the total error `O(a) + O(σ)` still tends to zero. This file proves these
-estimates.
+Let $`C` be a pseudoholomorphic curve in an almost complex four-manifold, read in coordinates
+$`(z, W) \in E \times N` in which $`C` is the zero section, and let $`J` be the almost complex
+structure in these coordinates. Taubes's analysis of Seiberg–Witten solutions concentrating along
+$`C` compares the normal dilations $`\delta_a^* J` with the normal linearization $`J_N` of $`J`
+along $`C` ({name}`TauCeti.normalLinearization`), at the rate $`O(a)`
+({name}`TauCeti.exists_forall_norm_normalDilation_sub_normalLinearization_le_of_isOpen`). Local
+estimates along the curve are then proved with the _base point frozen_: on a ball of radius
+$`\sigma` about $`z_0` in the base, $`J_N` is replaced by the structure
+$`(z, W) \mapsto J_N(z_0, W)`, which no longer depends on the base point. This replacement costs
+$`O(\sigma)`, and choosing the freezing scale $`\sigma` tending to zero with $`a`, for instance
+$`\sigma = \sqrt{|}a|`, the total error $`O(a) + O(\sigma)` still tends to zero. This file proves
+these estimates.
 
-**The cost of freezing.** `J_N(z, W)` is built from the one-jet of `J` along the zero section,
-`J(z, 0)` and `DJ(z, 0)`, and is affine in that jet, so
+*The cost of freezing.* $`J_N(z, W)` is built from the one-jet of $`J` along the zero section,
+$`J(z, 0)` and $`DJ(z, 0)`, and is affine in that jet, so
 
-`‖J_N(z, W) - J_N(z', W)‖ ≤ ‖J(z, 0) - J(z', 0)‖ + ‖DJ(z, 0) - DJ(z', 0)‖ ‖W‖`
+$`\|J_N(z, W) - J_N(z', W)\| \le \|J(z, 0) - J(z', 0)\| + \|DJ(z, 0) - DJ(z', 0)\| \|W\|`
 
-(`TauCeti.norm_normalLinearization_sub_normalLinearization_le`). If `J` is `C²` on an open set
-`Ω` and `K` is a compact set with `(z, 0) ∈ Ω` for `(z, W) ∈ K`, then by the mean value inequality
-there are `C ≥ 0` and `δ > 0` such that, for `p ∈ K` and `‖z - p.1‖ < δ`,
+({forward}`TauCeti.norm_normalLinearization_sub_normalLinearization_le`). If $`J` is $`C^2` on an
+open set $`\Omega` and $`K` is a compact set with $`(z, 0) \in \Omega` for $`(z, W) \in K`, then by
+the mean value inequality there are $`C \ge 0` and $`\delta > 0` such that, for $`p \in K` and
+$`\|z - p_1\| < \delta`,
 
-`‖J_N(z, p.2) - J_N(p)‖ ≤ C ‖z - p.1‖`
+$`\|J_N(z, p_2) - J_N(p)\| \le C \|z - p_1\|`
 
-(`TauCeti.exists_forall_norm_normalLinearization_sub_normalLinearization_le_of_isOpen`). The
-base point `z` need not lie in the projection of `K`: only `δ` is controlled. Combined with the
-rate of the normal dilations, when the zero section is `J`-holomorphic,
+({forward}`TauCeti.exists_forall_norm_normalLinearization_sub_normalLinearization_le_of_isOpen`).
+The base point $`z` need not lie in the projection of $`K`: only $`\delta` is controlled. Combined
+with the rate of the normal dilations, when the zero section is $`J`-holomorphic,
 
-`‖δ_a^* J(p) - J_N(z, p.2)‖ ≤ C (|a| + ‖z - p.1‖)`
+$`\|\delta_a^* J(p) - J_N(z, p_2)\| \le C (|a| + \|z - p_1\|)`
 
-for all small `a ≠ 0`
-(`TauCeti.exists_forall_norm_normalDilation_sub_normalLinearization_le_add_of_isOpen`).
+for all small $`a \ne 0`
+({forward}`TauCeti.exists_forall_norm_normalDilation_sub_normalLinearization_le_add_of_isOpen`).
 
-**Through a linear identification.** As in
-`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.ConeDefect`, the tangent spaces are identified
-with a finite-dimensional real inner product space `V` through `e : V ≃L[ℝ] E × N`, a field of
-two-vectors `ξ` sits over points `φ x` of `K`, and `J_N x` is `J_N(φ x)` read through `e`. The
-frozen structures form a family `J_fr i x`, indexed along a filter, which is `J_N(z₀ i x, (φ x).2)`
-read through `e` for base points `z₀ i x` within `σ i` of `(φ x).1`, where `σ i → 0`. Each point
-`x` may have its own base point, as for the centres of a cover of the curve by balls of radius
-`σ`. Then:
+*Through a linear identification.* As in
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.Normal.ConeDefect`, the tangent spaces are
+identified with a finite-dimensional real inner product space $`V` through a continuous
+$`\mathbb{R}`-linear equivalence $`e` from $`V` to $`E \times N`, a field of two-vectors $`\xi` sits
+over points $`\varphi x` of $`K`, and $`J_N x` is $`J_N(\varphi x)` read through $`e`. The frozen
+structures form a family $`J_{\mathrm{fr}}(i, x)`, indexed along a filter, which is
+$`J_N(z_0(i, x), \varphi(x)_2)` read through $`e` for base points $`z_0 i x` within $`\sigma i` of
+$`\varphi(x)_1`, where $`\sigma i \to 0`. Each point $`x` may have its own base point, as for the
+centres of a cover of the curve by balls of radius $`\sigma`. Then:
 
-* **rate**: `‖J_fr i x v - J_N x v‖ ≤ C σ i ‖v‖`
-  (`TauCeti.exists_eventually_norm_sub_le_mul_of_normalLinearization`), and, for the dilated
-  structures `Jₐ a x`, `‖Jₐ a x v - J_fr a x v‖ ≤ C (|a| + σ a) ‖v‖`
-  (`TauCeti.exists_eventually_norm_sub_le_mul_add_of_normalDilation`);
-* **cone defects**: if a field of two-vectors `Ω x` tames `J_N x` with constant `c₀ > 0` and
-  `‖Ω x‖ ≤ B`, then for every field `ξ`
+* *rate*: $`\|J_{\mathrm{fr}}(i, x)(v) - J_N(x)(v)\| \le C \sigma(i) \|v\|`
+  ({forward}`TauCeti.exists_eventually_norm_sub_le_mul_of_normalLinearization`), and, for the
+  dilated structures $`J_a a x`,
+  $`\|J_a(a, x)(v) - J_{\mathrm{fr}}(a, x)(v)\| \le C (|a| + \sigma(a)) \|v\|`
+  ({forward}`TauCeti.exists_eventually_norm_sub_le_mul_add_of_normalDilation`);
+* *cone defects*: if a field of two-vectors $`\Omega x` tames $`J_N x` with constant $`c_0 > 0` and
+  $`\|\Omega x\| \le B`, then for every field $`\xi`
 
-  `∫ dist(ξ, cone(J_N)) ≤ (1 + C σ i) ∫ dist(ξ, cone(J_fr i)) + C σ i ∫ ‖ξ‖`
+  $`\int \operatorname{dist}(\xi, \operatorname{cone}(J_N)) \le (1 + C \sigma(i)) \int \operatorname{dist}(\xi, \operatorname{cone}(J_{\mathrm{fr}}(i))) + C \sigma(i) \int \|\xi\|`
 
-  (`TauCeti.exists_eventually_integral_infDist_complexLineCone_le_of_normalLinearization`).
+  ({forward}`TauCeti.exists_eventually_integral_infDist_complexLineCone_le_of_normalLinearization`).
 
-So a cone-defect estimate proved for the frozen structures, which are invariant under
-translations of the base, transfers to `J_N` at the cost `O(σ)` times the mass, just as an estimate
-for the dilated structures transfers at the cost `O(a)`
-(`TauCeti.exists_eventually_integral_infDist_complexLineCone_le`).
+So a cone-defect estimate proved for the frozen structures, which are invariant under translations
+of the base, transfers to $`J_N` at the cost $`O(\sigma)` times the mass, just as an estimate for
+the dilated structures transfers at the cost $`O(a)`
+({name}`TauCeti.exists_eventually_integral_infDist_complexLineCone_le`).
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *GR = SW: counting curves and connections*,
+* C. H. Taubes, _GR = SW: counting curves and connections_,
   J. Differential Geom. 52 (1999), 453–609.
 -/
 
@@ -96,10 +102,10 @@ section Coordinates
 
 variable {J : E × N → E × N →L[ℝ] E × N}
 
-/-- **Freezing the base point of the normal linearization.** Over a fixed normal coordinate `W`,
-the normal linearization moves with the base point by at most the change of the one-jet of `J`
+/-- *Freezing the base point of the normal linearization.* Over a fixed normal coordinate {lean}`W`,
+the normal linearization moves with the base point by at most the change of the one-jet of {lean}`J`
 along the zero section:
-`‖J_N(z, W) - J_N(z', W)‖ ≤ ‖J(z, 0) - J(z', 0)‖ + ‖DJ(z, 0) - DJ(z', 0)‖ ‖W‖`. -/
+$`\|J_N(z, W) - J_N(z', W)\| \le \|J(z, 0) - J(z', 0)\| + \|DJ(z, 0) - DJ(z', 0)\| \|W\|`. -/
 theorem norm_normalLinearization_sub_normalLinearization_le (J : E × N → E × N →L[ℝ] E × N)
     (z z' : E) (W : N) :
     ‖normalLinearization J (z, W) - normalLinearization J (z', W)‖ ≤
@@ -121,10 +127,11 @@ theorem norm_normalLinearization_sub_normalLinearization_le (J : E × N → E ×
   refine (norm_normalLinearization_le _ _).trans_eq ?_
   simp [hD, Prod.mk_zero_zero]
 
-/-- **The cost of freezing the base point is `O(σ)`, uniformly on compact sets.** If `J` is `C²`
-on an open set `Ω` and `K` is a compact set with `(z, 0) ∈ Ω` for `(z, W) ∈ K`, then there are
-`C ≥ 0` and `δ > 0` such that for every `p ∈ K` and every base point `z` with `‖z - p.1‖ < δ`,
-`(z, 0) ∈ Ω` and `‖J_N(z, p.2) - J_N(p)‖ ≤ C ‖z - p.1‖`. -/
+/-- *The cost of freezing the base point is $`O(\sigma)`, uniformly on compact sets.* If {lean}`J`
+is $`C^2` on an open set {lean}`Ω` and {lean}`K` is a compact set with $`(z, 0) \in \Omega` for
+$`(z, W) \in K`, then there are $`C \ge 0` and $`\delta > 0` such that for every $`p \in K` and
+every base point $`z` with $`\|z - p_1\| < \delta`, $`(z, 0) \in \Omega` and
+$`\|J_N(z, p_2) - J_N(p)\| \le C \|z - p_1\|`. -/
 theorem exists_forall_norm_normalLinearization_sub_normalLinearization_le_of_isOpen
     {Ω K : Set (E × N)} (hΩ : IsOpen Ω) (hJ : ContDiffOn ℝ 2 J Ω) (hK : IsCompact K)
     (hKΩ : ∀ p ∈ K, (p.1, 0) ∈ Ω) :
@@ -174,11 +181,11 @@ theorem exists_forall_norm_normalLinearization_sub_normalLinearization_le_of_isO
       ≤ M * ‖z - p.1‖ + M * ‖z - p.1‖ * max R 0 := by gcongr
     _ = M * (1 + max R 0) * ‖z - p.1‖ := by ring
 
-/-- **The dilated structures against the frozen normal linearization.** If `J` is `C²` on an open
-set `Ω`, the zero section is `J`-holomorphic where it meets `Ω`, and `K` is a compact set with
-`(z, 0) ∈ Ω` for `(z, W) ∈ K`, then there are `C ≥ 0` and `δ > 0` such that for all small `a ≠ 0`,
-every `p ∈ K` and every base point `z` with `‖z - p.1‖ < δ`,
-`‖δ_a^* J(p) - J_N(z, p.2)‖ ≤ C (|a| + ‖z - p.1‖)`. -/
+/-- *The dilated structures against the frozen normal linearization.* If {lean}`J` is $`C^2` on an
+open set {lean}`Ω`, the zero section is {lean}`J`-holomorphic where it meets {lean}`Ω`, and
+{lean}`K` is a compact set with $`(z, 0) \in \Omega` for $`(z, W) \in K`, then there are $`C \ge 0`
+and $`\delta > 0` such that for all small $`a \ne 0`, every $`p \in K` and every base point $`z`
+with $`\|z - p_1\| < \delta`, $`\|\delta_a^* J(p) - J_N(z, p_2)\| \le C (|a| + \|z - p_1\|)`. -/
 theorem exists_forall_norm_normalDilation_sub_normalLinearization_le_add_of_isOpen
     {Ω K : Set (E × N)} (hΩ : IsOpen Ω) (hJ : ContDiffOn ℝ 2 J Ω)
     (hJ₀ : ∀ z, (z, 0) ∈ Ω → ∀ v, (J (z, 0) (v, 0)).2 = 0) (hK : IsCompact K)
@@ -212,12 +219,14 @@ variable {J : E × N → E × N →L[ℝ] E × N} {U K : Set (E × N)} {e : V �
   {φ : X → E × N} {J_N : X → AlmostComplexStructure V} {ι : Type*} {l : Filter ι} {σ : ι → ℝ}
   {z₀ : ι → X → E} {J_fr : ι → X → AlmostComplexStructure V}
 
-/-- **The frozen structures converge to the normal linearization at rate `O(σ)`, through a
-linear identification.** Let `J` be `C²` on an open set `U`, let `K` be a compact set with
-`(z, 0) ∈ U` for `(z, W) ∈ K`, and let `φ x ∈ K`, with `J_N x` the structure `J_N(φ x)` read
-through `e : V ≃L[ℝ] E × N`. If, along a filter, `J_fr i x` is `J_N(z₀ i x, (φ x).2)` read through
-`e`, for base points with `‖z₀ i x - (φ x).1‖ ≤ σ i` and `σ i → 0`, then there is `C ≥ 0` with
-eventually `‖J_fr i x v - J_N x v‖ ≤ C σ i ‖v‖` for all `x` and `v`. -/
+/-- *The frozen structures converge to the normal linearization at rate $`O(\sigma)`, through a
+linear identification.* Let {lean}`J` be $`C^2` on an open set {lean}`U`, let {lean}`K` be a compact
+set with $`(z, 0) \in U` for $`(z, W) \in K`, and let $`\varphi x \in K`, with $`J_N x` the
+structure $`J_N(\varphi x)` read through {lean}`e : V ≃L[ℝ] E × N`. If, along a filter,
+$`J_{\mathrm{fr}}(i, x)` is $`J_N(z_0(i, x), \varphi(x)_2)` read through {lean}`e`, for base points
+with $`\|z_0(i, x) - \varphi(x)_1\| \le \sigma(i)` and $`\sigma i \to 0`, then there is $`C \ge 0`
+with eventually $`\|J_{\mathrm{fr}}(i, x)(v) - J_N(x)(v)\| \le C \sigma(i) \|v\|` for all $`x` and
+$`v`. -/
 theorem exists_eventually_norm_sub_le_mul_of_normalLinearization (hU : IsOpen U)
     (hJ : ContDiffOn ℝ 2 J U) (hK : IsCompact K) (hKU : ∀ p ∈ K, (p.1, 0) ∈ U)
     (hφ : ∀ x, φ x ∈ K) (hJ_N : ∀ x v, e (J_N x v) = normalLinearization J (φ x) (e v))
@@ -240,13 +249,15 @@ theorem exists_eventually_norm_sub_le_mul_of_normalLinearization (hU : IsOpen U)
     _ ≤ ‖(e.symm : E × N →L[ℝ] V)‖ * (C * σ i) * ‖(e : V →L[ℝ] E × N)‖ * ‖v‖ := by gcongr
     _ = _ := by ring
 
-/-- **The dilated structures against the frozen structures, at rate `O(a) + O(σ)`, through a
-linear identification.** Let `J` be `C²` on an open set `U` with the zero section
-`J`-holomorphic where it meets `U`, let `K` be a compact set with `(z, 0) ∈ U` for `(z, W) ∈ K`,
-and let `φ x ∈ K`. If, for small `a ≠ 0`, `Jₐ a x` is `δ_a^* J (φ x)` read through
-`e : V ≃L[ℝ] E × N` and `J_fr a x` is `J_N(z₀ a x, (φ x).2)` read through `e`, for base points with
-`‖z₀ a x - (φ x).1‖ ≤ σ a` and `σ a → 0`, then there is `C ≥ 0` with
-`‖Jₐ a x v - J_fr a x v‖ ≤ C (|a| + σ a) ‖v‖` for all small `a ≠ 0`, all `x` and all `v`. -/
+/-- *The dilated structures against the frozen structures, at rate $`O(a) + O(\sigma)`, through a
+linear identification.* Let {lean}`J` be $`C^2` on an open set {lean}`U` with the zero section
+{lean}`J`-holomorphic where it meets {lean}`U`, let {lean}`K` be a compact set with $`(z, 0) \in U`
+for $`(z, W) \in K`, and let $`\varphi x \in K`. If, for small $`a \ne 0`, $`J_a a x` is
+$`\delta_a^* J(\varphi(x))` read through {lean}`e : V ≃L[ℝ] E × N` and $`J_{\mathrm{fr}}(a, x)` is
+$`J_N(z_0(a, x), \varphi(x)_2)` read through {lean}`e`, for base points with
+$`\|z_0(a, x) - \varphi(x)_1\| \le \sigma(a)` and $`\sigma a \to 0`, then there is $`C \ge 0` with
+$`\|J_a(a, x)(v) - J_{\mathrm{fr}}(a, x)(v)\| \le C (|a| + \sigma(a)) \|v\|` for all small
+$`a \ne 0`, all $`x` and all $`v`. -/
 theorem exists_eventually_norm_sub_le_mul_add_of_normalDilation
     {Jₐ : ℝ → X → AlmostComplexStructure V} {σ : ℝ → ℝ} {z₀ : ℝ → X → E}
     {J_fr : ℝ → X → AlmostComplexStructure V} (hU : IsOpen U)
@@ -277,13 +288,14 @@ theorem exists_eventually_norm_sub_le_mul_add_of_normalDilation
 variable [FiniteDimensional ℝ V] [MeasurableSpace X] {μ : Measure X}
 
 open AlmostComplexStructure in
-/-- **The cone defect for the normal linearization through that for frozen structures.** Under
-the hypotheses of `TauCeti.exists_eventually_norm_sub_le_mul_of_normalLinearization`, let
-two-vectors `Ω x` tame `J_N x` with constant `c₀ > 0`, `Ω x (v, J_N x v) ≥ c₀ ‖v‖²`, with
-`‖Ω x‖ ≤ B` and `B ≥ 0`. Then there is a constant `C` such that eventually, for every field `ξ` of
-two-vectors,
+/-- *The cone defect for the normal linearization through that for frozen structures.* Under the
+hypotheses of {name}`TauCeti.exists_eventually_norm_sub_le_mul_of_normalLinearization`, let
+two-vectors $`\Omega x` tame $`J_N x` with constant $`c_0 > 0`,
+$`\Omega(x)(v, J_N(x)(v)) \ge c_0 \|v\|^2`, with $`\|\Omega x\| \le B` and $`B \ge 0`. Then there is
+a constant $`C` such that eventually, for every field $`\xi` of two-vectors,
 
-`∫ dist(ξ, cone(J_N)) ≤ (1 + C σ i) ∫ dist(ξ, cone(J_fr i)) + C σ i ∫ ‖ξ‖`. -/
+$`\int \operatorname{dist}(\xi, \operatorname{cone}(J_N)) \le (1 + C \sigma(i)) \int \operatorname{dist}(\xi, \operatorname{cone}(J_{\mathrm{fr}}(i))) + C \sigma(i) \int \|\xi\|`.
+-/
 theorem exists_eventually_integral_infDist_complexLineCone_le_of_normalLinearization
     (hU : IsOpen U) (hJ : ContDiffOn ℝ 2 J U) (hK : IsCompact K) (hKU : ∀ p ∈ K, (p.1, 0) ∈ U)
     (hφ : ∀ x, φ x ∈ K) (hJ_N : ∀ x v, e (J_N x v) = normalLinearization J (φ x) (e v))

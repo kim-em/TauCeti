@@ -15,12 +15,12 @@ set_option doc.verso true
 /-!
 # Morse–Bott data of the components of the weight-model moment map
 
-Let `α : ι → StrongDual ℝ 𝔱` be the weights of the linear torus action on $`\mathbb{C}^{\iota}`,
-written in real coordinates $`z_i = q_i + i p_i`, with moment map
-`μ(q, p) = -½ Σ_i (q_i² + p_i²) α_i` ({name}`TauCeti.weightMomentMap`). For $`\xi \in \mathfrak{t}`,
-the component
+Let $`\alpha : \iota \to \operatorname{StrongDual}(\mathbb{R}, \mathfrak{t})` be the weights of the
+linear torus action on $`\mathbb{C}^{\iota}`, written in real coordinates $`z_i = q_i + i p_i`, with
+moment map $`\mu(q, p) = -\tfrac{1}{2} \sum_i (q_i^2 + p_i^2) \alpha_i`
+({name}`TauCeti.weightMomentMap`). For $`\xi \in \mathfrak{t}`, the component
 
-`μ^ξ(q, p) = -½ Σ_i α_i(ξ) (q_i² + p_i²)`
+$`\mu^{\xi}(q, p) = -\tfrac{1}{2} \sum_i \alpha_i(\xi) (q_i^2 + p_i^2)`
 
 is a quadratic function, so its Hessian is the same quadratic form
 
@@ -49,13 +49,14 @@ components of a torus moment map there.
 * {forward}`TauCeti.hessianQuadraticForm_weightMomentMap_apply`: the Hessian of $`\mu^{\xi}`.
 * {forward}`TauCeti.equivalent_hessianQuadraticForm_weightMomentMap_apply`: the Hessian is
   equivalent to the weighted sum of squares with each weight $`-\alpha_i(\xi)` repeated twice.
-* {forward}`TauCeti.morseIndex_weightMomentMap_apply`: the Morse index is `2 #{i | 0 < α_i(ξ)}`.
+* {forward}`TauCeti.morseIndex_weightMomentMap_apply`: the Morse index is
+  $`2 \#\{i \mid 0 < \alpha_i(\xi)\}`.
 * {forward}`TauCeti.sigPos_hessianQuadraticForm_weightMomentMap_apply`: the coindex is
-  `2 #{i | α_i(ξ) < 0}`.
+  $`2 \#\{i \mid \alpha_i(\xi) < 0\}`.
 * {forward}`TauCeti.radical_hessianQuadraticForm_weightMomentMap_apply`: the null space of the
   Hessian is the kernel of the generator $`\xi_M`, that is the critical set
-  ({name}`TauCeti.fderiv_weightMomentMap_apply_eq_zero_iff`), of dimension `2 #{i | α_i(ξ) = 0}`
-  ({name}`TauCeti.finrank_ker_weightGenerator`).
+  ({name}`TauCeti.fderiv_weightMomentMap_apply_eq_zero_iff`), of dimension
+  $`2 \#\{i \mid \alpha_i(\xi) = 0\}` ({name}`TauCeti.finrank_ker_weightGenerator`).
 
 ## References
 
@@ -75,11 +76,13 @@ open QuadraticForm QuadraticMap
 
 variable {ι : Type*} [Fintype ι] {𝔱 : Type*} [NormedAddCommGroup 𝔱] [NormedSpace ℝ 𝔱]
 
-/-- The coordinate $`z \mapsto q_i` of `ℂ^ι = EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`. -/
+/-- The coordinate $`z \mapsto q_i` of $`\mathbb{C}^{\iota} =`
+{lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`. -/
 private abbrev coordFst (i : ι) : (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) →L[ℝ] ℝ :=
   (PiLp.proj 2 (fun _ ↦ ℝ) i).comp (ContinuousLinearMap.fst ℝ _ _)
 
-/-- The coordinate $`z \mapsto p_i` of `ℂ^ι = EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`. -/
+/-- The coordinate $`z \mapsto p_i` of $`\mathbb{C}^{\iota} =`
+{lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`. -/
 private abbrev coordSnd (i : ι) : (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) →L[ℝ] ℝ :=
   (PiLp.proj 2 (fun _ ↦ ℝ) i).comp (ContinuousLinearMap.snd ℝ _ _)
 

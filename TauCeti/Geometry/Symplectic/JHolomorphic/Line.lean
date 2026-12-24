@@ -12,94 +12,108 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import TauCeti.LinearAlgebra.Determinant.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The standard complex line as a source for constant-structure `J`-holomorphic maps
+# The standard complex line as a source for constant-structure $`J`-holomorphic maps
 
-This file records the elementary Cauchy--Riemann bookkeeping for maps whose source is the
-standard complex line, represented as `ℝ × ℝ` with the almost complex structure
-`AlmostComplexStructure.product ℝ`, `(s, t) ↦ (-t, s)`.
+This file records the elementary Cauchy--Riemann bookkeeping for maps whose source is the standard
+complex line, represented as $`\mathbb{R} \times \mathbb{R}` with the almost complex structure
+{forward_lean (ns := TauCeti.IsConstStructureJHolomorphicWithinAt)}`AlmostComplexStructure.product ℝ`,
+$`(s, t) \mapsto (-t, s)`.
 
 For a real-linear map out of this source, complex-linearity says exactly that the image of the
-imaginary coordinate vector is `J` applied to the image of the real coordinate vector. Thus the
-linear map, and in particular the Frechet derivative of a constant-structure `J`-holomorphic map
-from the standard line, is determined by its `s`-direction.
+imaginary coordinate vector is $`J` applied to the image of the real coordinate vector. Thus the
+linear map, and in particular the Frechet derivative of a constant-structure $`J`-holomorphic map
+from the standard line, is determined by its $`s`-direction.
 
 The area estimates show that, under a taming form, the symplectic area of the ordered pair
-`(∂s u, ∂t u)` is nonnegative, and it is positive when `∂s u` is nonzero.
+$`(\partial s u, \partial t u)` is nonnegative, and it is positive when $`\partial s u` is nonzero.
 These pointwise linear-algebra statements supply the local calculus for holomorphic-curve
 energy and elliptic estimates.
 
-Two calculus facts concern the real Cauchy--Riemann operator `P = ∂s + J ∂t + A` with any
-coefficients `J, A : ℝ × ℝ → V →L[ℝ] V`: a function `β(z)` acts as
-`P (β ξ) = β P ξ + (∂s β) ξ + J ((∂t β) ξ)`, in particular a cutoff `β(s)` as
-`P (β ξ) = β P ξ + β' ξ`, and `P` sends `C¹` maps to continuous maps when `J` and `A` are
-continuous.
+Two calculus facts concern the real Cauchy--Riemann operator $`P = \partial s + J \partial t + A`
+with any coefficients $`J, A` from $`\mathbb{R} \times \mathbb{R}` to the continuous real-linear
+endomorphisms of $`V`: a function $`\beta(z)` acts as
+$`P(\beta \xi) = \beta P \xi + (\partial s \beta) \xi + J((\partial t \beta) \xi)`, in particular a
+cutoff $`\beta(s)` as $`P(\beta \xi) = \beta P \xi + \beta' \xi`, and $`P` sends $`C^1` maps to
+continuous maps when $`J` and $`A` are continuous.
 
 ## Main declarations
 
-* `TauCeti.stdComplexLineReal` and `TauCeti.stdComplexLineImag`: the coordinate vectors
-  `(1, 0)` and `(0, 1)` in the standard complex line.
-* `TauCeti.equivRealProdCLM_symm_stdComplexLineReal` and
-  `TauCeti.equivRealProdCLM_symm_stdComplexLineImag`: under `Complex.equivRealProdCLM` they are
-  the complex numbers `1` and `i`; conversely `TauCeti.equivRealProdCLM_one` and
-  `TauCeti.equivRealProdCLM_I`.
-* `TauCeti.fderiv_comp_equivRealProdCLM_one` and `TauCeti.fderiv_comp_equivRealProdCLM_I`: read
-  in the complex coordinate, the derivatives in the directions `1` and `i` are `∂s` and `∂t`.
-* `ContinuousLinearMap.norm_apply_stdComplexLineImag_sub_le`: the value of a map
-  `A : ℝ × ℝ →L[ℝ] V` on `(0, 1)` is within `‖A - (σ, τ) ↦ τ X‖` of `X`.
-* `LinearMap.apply_stdComplexLine` and `ContinuousLinearMap.apply_stdComplexLine`: a real-linear
-  map is determined by its values on the coordinate vectors.
-* `TauCeti.isComplexLinearMap_stdComplexLine_iff`: complex-linearity out of the standard
+* {forward}`TauCeti.stdComplexLineReal` and {forward}`TauCeti.stdComplexLineImag`: the coordinate
+  vectors $`(1, 0)` and $`(0, 1)` in the standard complex line.
+* {forward}`TauCeti.equivRealProdCLM_symm_stdComplexLineReal` and
+  {forward}`TauCeti.equivRealProdCLM_symm_stdComplexLineImag`: under
+  {name}`Complex.equivRealProdCLM` they are the complex numbers $`1` and $`i`; conversely
+  {forward}`TauCeti.equivRealProdCLM_one` and {forward}`TauCeti.equivRealProdCLM_I`.
+* {forward}`TauCeti.fderiv_comp_equivRealProdCLM_one` and
+  {forward}`TauCeti.fderiv_comp_equivRealProdCLM_I`: read in the complex coordinate, the derivatives
+  in the directions $`1` and $`i` are $`\partial s` and $`\partial t`.
+* {forward}`ContinuousLinearMap.norm_apply_stdComplexLineImag_sub_le`: the value of a map $`A`,
+  continuous and real-linear from $`\mathbb{R} \times \mathbb{R}` to $`V`, on $`(0, 1)` is within
+  $`\|A - (\sigma, \tau) \mapsto \tau X\|` of $`X`.
+* {forward}`LinearMap.apply_stdComplexLine` and {forward}`ContinuousLinearMap.apply_stdComplexLine`:
+  a real-linear map is determined by its values on the coordinate vectors.
+* {forward}`TauCeti.isComplexLinearMap_stdComplexLine_iff`: complex-linearity out of the standard
   complex line is equivalent to the coordinate Cauchy--Riemann equation
-  `F (0, 1) = J (F (1, 0))`.
-* `TauCeti.IsComplexLinearMap.apply_stdComplexLineImag`: for a complex-linear map
-  `F : ℝ × ℝ →ₗ[ℝ] V`, `F (0, 1) = J (F (1, 0))`.
-* `TauCeti.IsComplexLinearMap.apply_stdComplexLine`: such an `F` is determined by
-  `F (1, 0)`, via `F (s, t) = s • v + t • J v`.
-* `TauCeti.IsComplexLinearMap.apply_stdComplexLineImag_eq` and
-  `TauCeti.IsComplexLinearMap.det_eq_sq_add_sq`: a complex-linear endomorphism of the standard
-  complex line is multiplication by `a + i b`, where `(a, b) = F (1, 0)`; so `F (0, 1) = (-b, a)`
-  and `det F = a² + b²`.
-* `TauCeti.IsComplexLinearMap.det_nonneg`: such an endomorphism preserves orientation.
-* `TauCeti.IsComplexLinearMap.sq_add_sq_ne_zero`: for such an endomorphism `F ≠ 0`,
-  `a² + b² ≠ 0`.
-* `TauCeti.IsConstStructureJHolomorphicAt.fderiv_stdComplexLineImag` and
-  `TauCeti.IsConstStructureJHolomorphicAt.fderiv_stdComplexLine_apply`: the corresponding statements
-  for Frechet derivatives of constant-structure `J`-holomorphic maps.
-* `TauCeti.IsComplexLinearMap.symplecticForm_apply_apply_*`: nonnegativity and positivity of
-  `ω(F v, F (J v))` for a complex-linear map under tameness.
-* `TauCeti.IsComplexLinearMap.symplecticForm_apply_stdComplexLineReal_stdComplexLineImag_*`:
-  nonnegativity and positivity of `ω(F ∂s, F ∂t)` under tameness.
-* `TauCeti.cauchyRiemann_fun_smul`: the Leibniz rule
-  `P (β ξ) = β P ξ + (∂s β) ξ + J ((∂t β) ξ)` for `P = ∂s + J ∂t + A`.
-* `TauCeti.cauchyRiemann_smul_fst`: its case `P (β ξ) = β P ξ + β' ξ` for a cutoff `β(s)`.
-* `TauCeti.continuous_cauchyRiemann`: `P ξ` is continuous for `C¹` maps `ξ` and continuous `J`,
-  `A`.
+  $`F(0, 1) = J(F(1, 0))`.
+* {forward}`TauCeti.IsComplexLinearMap.apply_stdComplexLineImag`: for a complex-linear map
+  $`F` from $`\mathbb{R} \times \mathbb{R}` to $`V`, $`F(0, 1) = J(F(1, 0))`.
+* {forward}`TauCeti.IsComplexLinearMap.apply_stdComplexLine`: such an $`F` is determined by
+  $`F(1, 0)`, via $`F (s, t) = s \cdot v + t \cdot J v`.
+* {forward}`TauCeti.IsComplexLinearMap.apply_stdComplexLineImag_eq` and
+  {forward}`TauCeti.IsComplexLinearMap.det_eq_sq_add_sq`: a complex-linear endomorphism of the
+  standard complex line is multiplication by $`a + i b`, where $`(a, b) = F(1, 0)`; so
+  $`F(0, 1) = (-b, a)` and $`\det F = a^2 + b^2`.
+* {forward}`TauCeti.IsComplexLinearMap.det_nonneg`: such an endomorphism preserves orientation.
+* {forward}`TauCeti.IsComplexLinearMap.sq_add_sq_ne_zero`: for such an endomorphism $`F \ne 0`,
+  $`a^2 + b^2 \ne 0`.
+* {forward}`TauCeti.IsConstStructureJHolomorphicAt.fderiv_stdComplexLineImag` and
+  {forward}`TauCeti.IsConstStructureJHolomorphicAt.fderiv_stdComplexLine_apply`: the corresponding
+  statements for Frechet derivatives of constant-structure $`J`-holomorphic maps.
+* {forward}`TauCeti.IsComplexLinearMap.symplecticForm_apply_apply_nonneg` and
+  {forward}`TauCeti.IsComplexLinearMap.symplecticForm_apply_apply_pos`: nonnegativity and
+  positivity of $`\omega(F(v), F(J(v)))` for a complex-linear map under tameness.
+* {forward}`TauCeti.IsComplexLinearMap.symplecticForm_apply_stdComplexLineReal_stdComplexLineImag_nonneg`
+  and
+  {forward}`TauCeti.IsComplexLinearMap.symplecticForm_apply_stdComplexLineReal_stdComplexLineImag_pos`:
+  nonnegativity and positivity of $`\omega(F \partial s, F \partial t)` under tameness.
+* {forward}`TauCeti.cauchyRiemann_fun_smul`: the Leibniz rule
+  $`P(\beta \xi) = \beta P \xi + (\partial s \beta) \xi + J((\partial t \beta) \xi)` for
+  $`P = \partial s + J \partial t + A`.
+* {forward}`TauCeti.cauchyRiemann_smul_fst`: its case $`P(\beta \xi) = \beta P \xi + \beta' \xi` for
+  a cutoff $`\beta(s)`.
+* {forward}`TauCeti.continuous_cauchyRiemann`: $`P \xi` is continuous for $`C^1` maps $`\xi` and
+  continuous $`J`, $`A`.
 
 The Cauchy--Riemann sign convention matches McDuff--Salamon, *J-holomorphic Curves and
-Symplectic Topology*, Section 2.1: `du ∘ j = J ∘ du`.
+Symplectic Topology*, Section 2.1: $`du \circ j = J \circ du`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The real coordinate vector `(1, 0)` in the standard complex line `ℝ × ℝ`. -/
+/-- The real coordinate vector $`(1, 0)` in the standard complex line
+$`\mathbb{R} \times \mathbb{R}`. -/
 @[expose]
 def stdComplexLineReal : ℝ × ℝ :=
   (1, 0)
 
-/-- The imaginary coordinate vector `(0, 1)` in the standard complex line `ℝ × ℝ`. -/
+/-- The imaginary coordinate vector $`(0, 1)` in the standard complex line
+$`\mathbb{R} \times \mathbb{R}`. -/
 @[expose]
 def stdComplexLineImag : ℝ × ℝ :=
   (0, 1)
 
-/-- The real coordinate vector is the standard pair `(1, 0)`. -/
+/-- The real coordinate vector is the standard pair $`(1, 0)`. -/
 lemma stdComplexLineReal_eq : stdComplexLineReal = (1, 0) :=
   rfl
 
-/-- The imaginary coordinate vector is the standard pair `(0, 1)`. -/
+/-- The imaginary coordinate vector is the standard pair $`(0, 1)`. -/
 lemma stdComplexLineImag_eq : stdComplexLineImag = (0, 1) :=
   rfl
 
@@ -119,28 +133,30 @@ lemma stdComplexLineImag_fst : stdComplexLineImag.1 = 0 :=
 lemma stdComplexLineImag_snd : stdComplexLineImag.2 = 1 :=
   rfl
 
-/-- The real coordinate vector of `ℝ × ℝ` is the complex number `1`. -/
+/-- The real coordinate vector of $`\mathbb{R} \times \mathbb{R}` is the complex number $`1`. -/
 @[simp]
 lemma equivRealProdCLM_symm_stdComplexLineReal :
     Complex.equivRealProdCLM.symm stdComplexLineReal = 1 := by
   apply Complex.ext <;> simp [stdComplexLineReal_eq]
 
-/-- The imaginary coordinate vector of `ℝ × ℝ` is the complex number `i`. -/
+/-- The imaginary coordinate vector of $`\mathbb{R} \times \mathbb{R}` is the complex number $`i`.
+-/
 @[simp]
 lemma equivRealProdCLM_symm_stdComplexLineImag :
     Complex.equivRealProdCLM.symm stdComplexLineImag = Complex.I := by
   apply Complex.ext <;> simp [stdComplexLineImag_eq]
 
-/-- The complex number `1` is the real coordinate vector of `ℝ × ℝ`. -/
+/-- The complex number $`1` is the real coordinate vector of $`\mathbb{R} \times \mathbb{R}`. -/
 lemma equivRealProdCLM_one : Complex.equivRealProdCLM 1 = stdComplexLineReal := by
   rw [← equivRealProdCLM_symm_stdComplexLineReal, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- The complex number `i` is the imaginary coordinate vector of `ℝ × ℝ`. -/
+/-- The complex number $`i` is the imaginary coordinate vector of $`\mathbb{R} \times \mathbb{R}`.
+-/
 lemma equivRealProdCLM_I : Complex.equivRealProdCLM Complex.I = stdComplexLineImag := by
   rw [← equivRealProdCLM_symm_stdComplexLineImag, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- In the complex coordinate `Complex.equivRealProdCLM`, the derivative of `u` in the direction
-`1` is its derivative `∂s u` in the real coordinate direction. -/
+/-- In the complex coordinate {name}`Complex.equivRealProdCLM`, the derivative of {lean}`u` in the
+direction $`1` is its derivative $`\partial s u` in the real coordinate direction. -/
 lemma fderiv_comp_equivRealProdCLM_one {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (u : ℝ × ℝ → E) (y : ℂ) :
     fderiv ℝ (u ∘ Complex.equivRealProdCLM) y 1 =
@@ -148,8 +164,8 @@ lemma fderiv_comp_equivRealProdCLM_one {E : Type*} [NormedAddCommGroup E] [Norme
   rw [ContinuousLinearEquiv.comp_right_fderiv, ContinuousLinearMap.comp_apply,
     ContinuousLinearEquiv.coe_coe, equivRealProdCLM_one]
 
-/-- In the complex coordinate `Complex.equivRealProdCLM`, the derivative of `u` in the direction
-`i` is its derivative `∂t u` in the imaginary coordinate direction. -/
+/-- In the complex coordinate {name}`Complex.equivRealProdCLM`, the derivative of {lean}`u` in the
+direction $`i` is its derivative $`\partial t u` in the imaginary coordinate direction. -/
 lemma fderiv_comp_equivRealProdCLM_I {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (u : ℝ × ℝ → E) (y : ℂ) :
     fderiv ℝ (u ∘ Complex.equivRealProdCLM) y Complex.I =
@@ -157,8 +173,8 @@ lemma fderiv_comp_equivRealProdCLM_I {E : Type*} [NormedAddCommGroup E] [NormedS
   rw [ContinuousLinearEquiv.comp_right_fderiv, ContinuousLinearMap.comp_apply,
     ContinuousLinearEquiv.coe_coe, equivRealProdCLM_I]
 
-/-- Applying a map `A : ℝ × ℝ →L[ℝ] V` to `(0, 1)` and subtracting `X` costs at most the distance of
-`A` from `(σ, τ) ↦ τ X`. -/
+/-- Applying a map {lean}`A : ℝ × ℝ →L[ℝ] V` to $`(0, 1)` and subtracting {lean}`X` costs at most
+the distance of {lean}`A` from $`(\sigma, \tau) \mapsto \tau X`. -/
 theorem _root_.ContinuousLinearMap.norm_apply_stdComplexLineImag_sub_le {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] (A : ℝ × ℝ →L[ℝ] V) (X : V) :
     ‖A stdComplexLineImag - X‖ ≤ ‖A - (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight X‖ := by
@@ -177,7 +193,8 @@ lemma AlmostComplexStructure.product_apply_stdComplexLineImag :
     AlmostComplexStructure.product ℝ stdComplexLineImag = -stdComplexLineReal := by
   ext <;> simp [stdComplexLineReal, stdComplexLineImag]
 
-/-- Every vector in `ℝ × ℝ` decomposes in the standard real and imaginary coordinate vectors. -/
+/-- Every vector in $`\mathbb{R} \times \mathbb{R}` decomposes in the standard real and imaginary
+coordinate vectors. -/
 lemma stdComplexLine_eq_smul_real_add_smul_imag (z : ℝ × ℝ) :
     z = z.1 • stdComplexLineReal + z.2 • stdComplexLineImag := by
   ext <;> simp [stdComplexLineReal, stdComplexLineImag]
@@ -189,15 +206,15 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 variable {J₀ : AlmostComplexStructure U}
 variable {J : AlmostComplexStructure V}
 
-/-- A real-linear map out of `ℝ × ℝ` is determined by its values on the real and imaginary
-coordinate vectors. -/
+/-- A real-linear map out of $`\mathbb{R} \times \mathbb{R}` is determined by its values on the real
+and imaginary coordinate vectors. -/
 lemma _root_.LinearMap.apply_stdComplexLine (F : (ℝ × ℝ) →ₗ[ℝ] V) (z : ℝ × ℝ) :
     F z = z.1 • F stdComplexLineReal + z.2 • F stdComplexLineImag := by
   simpa only [map_add, map_smul] using
     congrArg F (stdComplexLine_eq_smul_real_add_smul_imag z)
 
-/-- A continuous real-linear map out of `ℝ × ℝ` is determined by its values on the real and
-imaginary coordinate vectors. -/
+/-- A continuous real-linear map out of $`\mathbb{R} \times \mathbb{R}` is determined by its values
+on the real and imaginary coordinate vectors. -/
 lemma _root_.ContinuousLinearMap.apply_stdComplexLine [TopologicalSpace V]
     (F : (ℝ × ℝ) →L[ℝ] V) (z : ℝ × ℝ) :
     F z = z.1 • F stdComplexLineReal + z.2 • F stdComplexLineImag := by
@@ -205,7 +222,7 @@ lemma _root_.ContinuousLinearMap.apply_stdComplexLine [TopologicalSpace V]
     congrArg F (stdComplexLine_eq_smul_real_add_smul_imag z)
 
 /-- Complex-linearity for a real-linear map out of the standard complex line is exactly the
-coordinate Cauchy--Riemann equation `F(0,1) = J(F(1,0))`. -/
+coordinate Cauchy--Riemann equation $`F(0,1) = J(F(1,0))`. -/
 lemma isComplexLinearMap_stdComplexLine_iff (F : (ℝ × ℝ) →ₗ[ℝ] V) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) J F ↔
       F stdComplexLineImag = J (F stdComplexLineReal) := by
@@ -225,7 +242,7 @@ namespace IsComplexLinearMap
 variable {F₀ : U →ₗ[ℝ] V}
 variable {ω : SymplecticForm V}
 
-/-- Under tameness, the pointwise symplectic area of a complex-linear image of `(v, J₀ v)` is
+/-- Under tameness, the pointwise symplectic area of a complex-linear image of {lean}`(v, J₀ v)` is
 nonnegative. -/
 lemma symplecticForm_apply_apply_nonneg (hF : IsComplexLinearMap J₀ J F₀) (hω : ω.Tames J) (v : U) :
     0 ≤ ω (F₀ v) (F₀ (J₀ v)) := by
@@ -234,8 +251,8 @@ lemma symplecticForm_apply_apply_nonneg (hF : IsComplexLinearMap J₀ J F₀) (h
   · simp [hzero]
   · exact (hω (F₀ v) hne).le
 
-/-- Under tameness, the pointwise symplectic area of a complex-linear image of `(v, J₀ v)` is
-positive when the image of `v` is nonzero. -/
+/-- Under tameness, the pointwise symplectic area of a complex-linear image of {lean}`(v, J₀ v)` is
+positive when the image of {lean}`v` is nonzero. -/
 lemma symplecticForm_apply_apply_pos (hF : IsComplexLinearMap J₀ J F₀) (hω : ω.Tames J)
     {v : U} (hv : F₀ v ≠ 0) :
     0 < ω (F₀ v) (F₀ (J₀ v)) := by
@@ -245,25 +262,25 @@ lemma symplecticForm_apply_apply_pos (hF : IsComplexLinearMap J₀ J F₀) (hω 
 variable {F : (ℝ × ℝ) →ₗ[ℝ] V}
 
 /-- A real-linear map out of the standard complex line is complex-linear when it satisfies the
-coordinate Cauchy--Riemann equation `F(0,1) = J(F(1,0))`. -/
+coordinate Cauchy--Riemann equation $`F(0,1) = J(F(1,0))`. -/
 lemma of_apply_stdComplexLineImag (hF : F stdComplexLineImag = J (F stdComplexLineReal)) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) J F :=
   (isComplexLinearMap_stdComplexLine_iff F).mpr hF
 
 /-- For a complex-linear map from the standard complex line, the imaginary coordinate derivative
-is `J` applied to the real coordinate derivative. -/
+is {lean}`J` applied to the real coordinate derivative. -/
 lemma apply_stdComplexLineImag (hF : IsComplexLinearMap (AlmostComplexStructure.product ℝ) J F) :
     F stdComplexLineImag = J (F stdComplexLineReal) :=
   (isComplexLinearMap_stdComplexLine_iff F).mp hF
 
-/-- The real coordinate derivative is `-J` applied to the imaginary coordinate derivative. -/
+/-- The real coordinate derivative is $`-J` applied to the imaginary coordinate derivative. -/
 lemma apply_stdComplexLineReal (hF : IsComplexLinearMap (AlmostComplexStructure.product ℝ) J F) :
     F stdComplexLineReal = -J (F stdComplexLineImag) := by
   rw [hF.apply_stdComplexLineImag]
   simp
 
 /-- A complex-linear map out of the standard complex line is determined by its real-coordinate
-value: `F (s, t) = s • F(1,0) + t • J(F(1,0))`. -/
+value: $`F (s, t) = s \cdot F(1,0) + t \cdot J(F(1,0))`. -/
 lemma apply_stdComplexLine
     (hF : IsComplexLinearMap (AlmostComplexStructure.product ℝ) J F) (z : ℝ × ℝ) :
     F z = z.1 • F stdComplexLineReal + z.2 • J (F stdComplexLineReal) := by
@@ -318,7 +335,8 @@ namespace IsComplexLinearMap
 variable {L : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ}
 
 /-- A complex-linear endomorphism of the standard complex line is multiplication by the complex
-number `a + i b`, where `(a, b)` is the image of `(1, 0)`, so it sends `(0, 1)` to `(-b, a)`. -/
+number $`a + i b`, where $`(a, b)` is the image of $`(1, 0)`, so it sends $`(0, 1)` to $`(-b, a)`.
+-/
 lemma apply_stdComplexLineImag_eq
     (hL : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
       (AlmostComplexStructure.product ℝ) L) :
@@ -326,7 +344,7 @@ lemma apply_stdComplexLineImag_eq
   rw [hL.apply_stdComplexLineImag, AlmostComplexStructure.product_apply]
 
 /-- A complex-linear endomorphism of the standard complex line is multiplication by the complex
-number `a + i b`, where `(a, b)` is the image of `(1, 0)`, so its determinant is `a² + b²`. -/
+number $`a + i b`, where $`(a, b)` is the image of $`(1, 0)`, so its determinant is $`a^2 + b^2`. -/
 lemma det_eq_sq_add_sq
     (hL : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
       (AlmostComplexStructure.product ℝ) L) :
@@ -344,7 +362,8 @@ theorem det_nonneg
   positivity
 
 /-- A nonzero complex-linear endomorphism of the standard complex line is multiplication by a
-nonzero complex number `a + i b`, where `(a, b)` is the image of `(1, 0)`, so `a² + b² ≠ 0`. -/
+nonzero complex number $`a + i b`, where $`(a, b)` is the image of $`(1, 0)`, so $`a^2 + b^2 \ne 0`.
+-/
 lemma sq_add_sq_ne_zero
     (hL : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
       (AlmostComplexStructure.product ℝ) L) (hL0 : L ≠ 0) :
@@ -358,15 +377,15 @@ namespace IsConstStructureJHolomorphicAt
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 variable {J' : AlmostComplexStructure W} {f : ℝ × ℝ → W} {x z : ℝ × ℝ}
 
-/-- For a constant-structure `J`-holomorphic map from the standard complex line, the Frechet
-derivative in the imaginary coordinate direction is `J` applied to the derivative in the real
+/-- For a constant-structure $`J`-holomorphic map from the standard complex line, the Frechet
+derivative in the imaginary coordinate direction is $`J` applied to the derivative in the real
 coordinate direction. -/
 lemma fderiv_stdComplexLineImag
     (hf : IsConstStructureJHolomorphicAt (AlmostComplexStructure.product ℝ) J' f x) :
     fderiv ℝ f x stdComplexLineImag = J' (fderiv ℝ f x stdComplexLineReal) :=
   hf.fderiv_isComplexLinear.apply_stdComplexLineImag
 
-/-- The Frechet derivative of a constant-structure `J`-holomorphic map from the standard complex
+/-- The Frechet derivative of a constant-structure $`J`-holomorphic map from the standard complex
 line is determined by its real-coordinate value. -/
 lemma fderiv_stdComplexLine_apply
     (hf : IsConstStructureJHolomorphicAt (AlmostComplexStructure.product ℝ) J' f x) (z : ℝ × ℝ) :
@@ -382,8 +401,8 @@ namespace IsConstStructureJHolomorphicWithinAt
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 variable {J' : AlmostComplexStructure W} {f : ℝ × ℝ → W} {s : Set (ℝ × ℝ)} {x : ℝ × ℝ}
 
-/-- For a within-set constant-structure `J`-holomorphic map from the standard complex line, the
-Frechet derivative within the set sends the imaginary coordinate direction to `J` applied to the
+/-- For a within-set constant-structure $`J`-holomorphic map from the standard complex line, the
+Frechet derivative within the set sends the imaginary coordinate direction to $`J` applied to the
 real direction, provided derivatives within the set are unique. -/
 lemma fderivWithin_stdComplexLineImag
     (hf : IsConstStructureJHolomorphicWithinAt (AlmostComplexStructure.product ℝ) J' f s x)
@@ -392,7 +411,7 @@ lemma fderivWithin_stdComplexLineImag
       J' (fderivWithin ℝ f s x stdComplexLineReal) :=
   (hf.fderivWithin_isComplexLinear hs).apply_stdComplexLineImag
 
-/-- The within-set Frechet derivative of a constant-structure `J`-holomorphic map from the standard
+/-- The within-set Frechet derivative of a constant-structure $`J`-holomorphic map from the standard
 complex line is determined by its real-coordinate value when derivatives within the set are
 unique. -/
 lemma fderivWithin_stdComplexLine_apply
@@ -409,9 +428,11 @@ section CauchyRiemann
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Multiplying by a function.** If `β : ℝ × ℝ → ℝ` and `ξ` are differentiable at `z`, the real
-Cauchy–Riemann operator `P = ∂s + J ∂t + A` sends `β ξ` to `β P ξ + (∂s β) ξ + J ((∂t β) ξ)` at
-`z`: the leading terms `∂s + J ∂t` differentiate the factor, and the zeroth-order part does not. -/
+/-- *Multiplying by a function.* If $`\beta : \mathbb{R} \times \mathbb{R} \to \mathbb{R}` and
+{lean}`ξ` are differentiable at {lean}`z`, the real Cauchy–Riemann operator
+$`P = \partial s + J \partial t + A` sends $`\beta \xi` to
+$`\beta P \xi + (\partial s \beta) \xi + J ((\partial t \beta) \xi)` at {lean}`z`: the leading terms
+$`\partial s + J \partial t` differentiate the factor, and the zeroth-order part does not. -/
 theorem cauchyRiemann_fun_smul (J A : ℝ × ℝ → V →L[ℝ] V) {ξ : ℝ × ℝ → V} {z : ℝ × ℝ}
     {β : ℝ × ℝ → ℝ} (hβ : DifferentiableAt ℝ β z) (hξ : DifferentiableAt ℝ ξ z) :
     fderiv ℝ (fun w ↦ β w • ξ w) z stdComplexLineReal +
@@ -423,9 +444,10 @@ theorem cauchyRiemann_fun_smul (J A : ℝ × ℝ → V →L[ℝ] V) {ξ : ℝ ×
     map_add, map_smul]
   module
 
-/-- **Multiplying by a cutoff in `s`.** If `β` has derivative `β'` at `s`, the real Cauchy–Riemann
-operator `P = ∂s + J ∂t + A` sends `β(s) ξ` to `β(s) P ξ + β' ξ` at `z = (s, t)`: this is the case
-of `cauchyRiemann_fun_smul` for a factor that only depends on `s`. -/
+/-- *Multiplying by a cutoff in $`s`.* If {lean}`β` has derivative {lean}`β'` at $`s`, the real
+Cauchy–Riemann operator $`P = \partial s + J \partial t + A` sends $`\beta(s) \xi` to
+$`\beta(s) P \xi + \beta' \xi` at $`z = (s, t)`: this is the case of {name}`cauchyRiemann_fun_smul`
+for a factor that only depends on $`s`. -/
 theorem cauchyRiemann_smul_fst (J A : ℝ × ℝ → V →L[ℝ] V) {ξ : ℝ × ℝ → V} {z : ℝ × ℝ}
     {β : ℝ → ℝ} {β' : ℝ} (hβ : HasDerivAt β β' z.1) (hξ : DifferentiableAt ℝ ξ z) :
     fderiv ℝ (fun w ↦ β w.1 • ξ w) z stdComplexLineReal +
@@ -436,8 +458,8 @@ theorem cauchyRiemann_smul_fst (J A : ℝ × ℝ → V →L[ℝ] V) {ξ : ℝ ×
   rw [cauchyRiemann_fun_smul J A hd.differentiableAt hξ, hd.fderiv]
   simp [stdComplexLineReal_fst, stdComplexLineImag_fst]
 
-/-- The real Cauchy–Riemann operator `P = ∂s + J ∂t + A` sends a `C¹` map `ξ` to a continuous map
-when its coefficients `J` and `A` are continuous. -/
+/-- The real Cauchy–Riemann operator $`P = \partial s + J \partial t + A` sends a $`C^1` map
+{lean}`ξ` to a continuous map when its coefficients {lean}`J` and {lean}`A` are continuous. -/
 theorem continuous_cauchyRiemann {J A : ℝ × ℝ → V →L[ℝ] V} (hJ : Continuous J)
     (hA : Continuous A) {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ) :
     Continuous fun z ↦

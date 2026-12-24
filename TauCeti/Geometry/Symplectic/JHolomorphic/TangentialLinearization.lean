@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Linearization
 import TauCeti.Analysis.Calculus.LeftInverseAlong
 import TauCeti.Analysis.Normed.Module.ContinuousInverse
 import TauCeti.Analysis.Normed.Operator.LeadingFactor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangential Cauchy–Riemann linearization
@@ -25,13 +28,13 @@ on that punctured neighbourhood.
 
 The linearization also keeps tangent directions tangent across a critical point. At a point with
 injective differential this is
-`TauCeti.cauchyRiemannLinearization_apply_mem_range_of_eventually_mem_range`.
-At a critical point of order `k` of a `C²` solution `u` of the Cauchy–Riemann equation for a `C¹`
-structure `J`, where the derivative factors as `du_z = F z ∘ (z - x) ^ k` with `F x` injective, a
-field lying in the range of `F` off the critical point has its normalized linearization valued in
-the range of the leading value `F x`
-(`TauCeti.normalizedCauchyRiemannLinearization_range_le_of_fderiv_eq`): the ranges are lines that
-vary continuously across the critical point, and the linearization is continuous there.
+{name}`TauCeti.cauchyRiemannLinearization_apply_mem_range_of_eventually_mem_range`. At a critical
+point of order $`k` of a $`C^2` solution $`u` of the Cauchy–Riemann equation for a $`C^1` structure
+$`J`, where the derivative factors as $`du_z = F z \circ (z - x)^k` with $`F(x)` injective, a field
+lying in the range of $`F` off the critical point has its normalized linearization valued in the
+range of the leading value $`F(x)`
+({forward}`TauCeti.normalizedCauchyRiemannLinearization_range_le_of_fderiv_eq`): the ranges are
+lines that vary continuously across the critical point, and the linearization is continuous there.
 
 See Wendl, *Automatic transversality and orbifolds of punctured holomorphic
 curves in dimension four*, Lemma 3.8, for the unhalved convention.
@@ -46,8 +49,9 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Linearizing on the direction `du · a` gives `du` applied to the conjugate Wirtinger
-derivative of `a` in a holomorphic source coordinate. The differential is allowed to vanish. -/
+/-- Linearizing on the direction $`du \cdot a` gives $`du` applied to the conjugate Wirtinger
+derivative of {lean}`a` in a holomorphic source coordinate. The differential is allowed to vanish.
+-/
 theorem normalizedCauchyRiemannLinearization_fderiv_apply
     {J : V → V →L[ℝ] V} {u : ℂ → V} {x : ℂ} {a : ℂ → ℂ}
     (hu : ContDiffAt ℝ 2 u x) (ha : DifferentiableAt ℝ a x)
@@ -67,7 +71,7 @@ theorem normalizedCauchyRiemannLinearization_fderiv_apply
   rw [add_comm]
 
 /-- The normalized linearization commutes with the complex structures on a
-direction of the form `du · a`, including when `du` vanishes at the point. -/
+direction of the form $`du \cdot a`, including when $`du` vanishes at the point. -/
 theorem normalizedCauchyRiemannLinearization_fderiv_apply_complex
     {J : V → V →L[ℝ] V} {u : ℂ → V} {x : ℂ} {a : ℂ → ℂ}
     (hu : ContDiffAt ℝ 2 u x) (ha : DifferentiableAt ℝ a x)
@@ -167,12 +171,12 @@ theorem normalizedCauchyRiemannLinearization_commutes_on_tangent
   · filter_upwards [hzN, isOpen_ne.mem_nhds hz'] with y hy hy' using (ht y hy hy').2
   · filter_upwards [hzN] with y hy using hhol y hy
 
-/-- **The linearization keeps tangent directions tangent at a critical point.** Let the derivative
-of `u` factor as `du_z = F z ∘ (z - x) ^ k` on an open set about `x`, with `F` continuous at `x`
-and `F x` injective. Let `u` be a `C²` solution on `Ω` of the Cauchy–Riemann equation
-`cauchyRiemannOperator j₀ J u = 0` for a `C¹` structure `J`. Then the normalized linearization at
-`x` of a `C¹` direction lying in the range of `F` off `x` takes values in the range of the leading
-value `F x`. -/
+/-- *The linearization keeps tangent directions tangent at a critical point.* Let the derivative of
+{lean}`u` factor as $`du_z = F z \circ (z - x)^k` on an open set about {lean}`x`, with {lean}`F`
+continuous at {lean}`x` and $`F(x)` injective. Let {lean}`u` be a $`C^2` solution on {lean}`Ω` of
+the Cauchy–Riemann equation {lean}`cauchyRiemannOperator j₀ J u = 0` for a $`C^1` structure
+{lean}`J`. Then the normalized linearization at {lean}`x` of a $`C^1` direction lying in the range
+of {lean}`F` off {lean}`x` takes values in the range of the leading value $`F(x)`. -/
 theorem normalizedCauchyRiemannLinearization_range_le_of_fderiv_eq [FiniteDimensional ℝ V]
     {Ω : Opens ℂ} {u ξ : ℂ → V} {J : V → V →L[ℝ] V} {F : ℂ → ℂ →L[ℝ] V} {k : ℕ} {x : ℂ}
     (hx : x ∈ Ω) (hu : ContDiffOn ℝ 2 u Ω) (hJ : ∀ z ∈ Ω, ContDiffAt ℝ 1 J (u z))

@@ -11,63 +11,68 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.GeneralizedTangent
 public import TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann.Operator
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Symplectic.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized normal bundle of a pseudoholomorphic curve
 
-Let `u : S → N` be a nonconstant smooth pseudoholomorphic curve from a connected Riemann surface
-into a manifold of dimension `2m` with a smooth almost complex structure `J`. Its generalized
-tangent bundle `T_u ⊆ u*TN` (`TauCeti.generalizedTangentSpace`) is a smooth `J`-invariant
-subbundle of real rank two which agrees with `im du` off the critical points of `u`. The
-*generalized normal bundle* is the quotient
+Let $`u : S \to N` be a nonconstant smooth pseudoholomorphic curve from a connected Riemann surface
+into a manifold of dimension $`2m` with a smooth almost complex structure $`J`. Its generalized
+tangent bundle $`T_u \subseteq u^*TN` ({name}`TauCeti.generalizedTangentSpace`) is a smooth
+$`J`-invariant subbundle of real rank two which agrees with $`\operatorname{im} du` off the critical
+points of $`u`. The _generalized normal bundle_ is the quotient
 
-`N_u = u*TN ⧸ T_u`,
+$`N_u = u^*TN / T_u`,
 
-a smooth vector bundle of real rank `2m - 2` (`TauCeti.generalizedNormalPrebundle`,
-`TauCeti.contMDiffVectorBundle_generalizedNormalPrebundle`,
-`TauCeti.finrank_quotient_generalizedTangentSpace`) with the smooth quotient map
-`π : u*TN → N_u`, `(x, v) ↦ (x, [v])`
-(`TauCeti.contMDiff_totalSpace_mkQ_generalizedNormalPrebundle`).
-Since `T_u` is `J`-invariant, `J` descends to a smooth complex structure
-`J_N [v] = [J v]` on `N_u` (`TauCeti.generalizedNormalComplexStructure`,
-`TauCeti.generalizedNormalComplexStructure_mk`), so `N_u` is a smooth complex vector bundle
-(`TauCeti.contMDiffVectorBundle_generalizedNormalComplexStructure`) of complex rank `m - 1`
-(`TauCeti.two_mul_finrank_generalizedNormalComplexStructure_fiber_add_two`); for `m = 1` it is the
-zero bundle. Smooth sections of `N_u` lift locally to smooth sections of `u*TN`
-(`TauCeti.exists_contMDiffOn_mk_eq_generalizedNormalPrebundle`), and a map into `N_u` is smooth
-exactly when it is locally the class of a smooth map into `u*TN`
-(`TauCeti.contMDiffAt_totalSpace_generalizedNormalPrebundle_iff_exists_mk_eq`).
+a smooth vector bundle of real rank $`2m - 2` ({forward}`TauCeti.generalizedNormalPrebundle`,
+{forward}`TauCeti.contMDiffVectorBundle_generalizedNormalPrebundle`,
+{forward}`TauCeti.finrank_quotient_generalizedTangentSpace`) with the smooth quotient map
+$`\pi : u^*TN \to N_u`, $`(x, v) \mapsto (x, [v])`
+({forward}`TauCeti.contMDiff_totalSpace_mkQ_generalizedNormalPrebundle`). Since $`T_u` is
+$`J`-invariant, $`J` descends to a smooth complex structure $`J_N [v] = [J v]` on $`N_u`
+({forward}`TauCeti.generalizedNormalComplexStructure`,
+{forward}`TauCeti.generalizedNormalComplexStructure_mk`), so $`N_u` is a smooth complex vector
+bundle ({forward}`TauCeti.contMDiffVectorBundle_generalizedNormalComplexStructure`) of complex rank
+$`m - 1` ({forward}`TauCeti.two_mul_finrank_generalizedNormalComplexStructure_fiber_add_two`); for
+$`m = 1` it is the zero bundle. Smooth sections of $`N_u` lift locally to smooth sections of
+$`u^*TN` ({forward}`TauCeti.exists_contMDiffOn_mk_eq_generalizedNormalPrebundle`), and a map into
+$`N_u` is smooth exactly when it is locally the class of a smooth map into $`u^*TN`
+({forward}`TauCeti.contMDiffAt_totalSpace_generalizedNormalPrebundle_iff_exists_mk_eq`).
 
-At a regular point `x` of `u`, the fibre `T_u(x)` is `im du_x`
-(`TauCeti.generalizedTangentSpace_eq_range_mfderiv`), so the fibre of `N_u` there is the normal
-space `T_{u x} N ⧸ im du_x`, and for an immersion `N_u` is the usual normal bundle
-`u*TN ⧸ du(TS)`. At a critical point `du_x = 0`, and the fibre is still the quotient by the
-complex line `T_u(x)` spanned by the leading value of `du`. This is the bundle on which the normal
-Cauchy–Riemann operator `D_u^N [ξ] = [D_u ξ]` of a curve with critical points acts.
+At a regular point $`x` of $`u`, the fibre $`T_u(x)` is $`im du_x`
+({name}`TauCeti.generalizedTangentSpace_eq_range_mfderiv`), so the fibre of $`N_u` there is the
+normal space $`T_{u x} N / im du_x`, and for an immersion $`N_u` is the usual normal bundle
+$`u^*TN / du(TS)`. At a critical point $`du_x = 0`, and the fibre is still the quotient by the
+complex line $`T_u(x)` spanned by the leading value of $`du`. This is the bundle on which the normal
+Cauchy–Riemann operator $`D_u^N [\xi] = [D_u \xi]` of a curve with critical points acts.
 
 ## Main definitions
 
-* `TauCeti.generalizedNormalPrebundle`: the generalized normal bundle `N_u`, as a vector
-  prebundle with model fibre `Fin (dim N - 2) → ℝ`.
-* `TauCeti.generalizedNormalComplexStructure`: the complex structure `J_N [v] = [J v]` on `N_u`.
+* {forward}`TauCeti.generalizedNormalPrebundle`: the generalized normal bundle $`N_u`, as a vector
+  prebundle with model fibre $`\operatorname{Fin}(\dim N - 2) \to \mathbb{R}`.
+* {forward}`TauCeti.generalizedNormalComplexStructure`: the complex structure $`J_N [v] = [J v]` on
+  $`N_u`.
 
 ## Main results
 
-* `TauCeti.card_add_card_generalizedNormal`: the ranks `2` and `dim N - 2` of the generalized
-  tangent and normal bundles add up to `dim N`.
-* `TauCeti.contMDiffVectorBundle_generalizedNormalPrebundle`: `N_u` is a smooth vector bundle.
-* `TauCeti.contMDiff_totalSpace_mkQ_generalizedNormalPrebundle`: the quotient map `u*TN → N_u` is
-  smooth.
-* `TauCeti.exists_contMDiffOn_mk_eq_generalizedNormalPrebundle`: smooth sections of `N_u` lift
-  locally.
-* `TauCeti.contMDiffAt_totalSpace_generalizedNormalPrebundle_iff_exists_mk_eq`: a map into `N_u`
-  is smooth exactly when it is locally the class of a smooth map into `u*TN`.
-* `TauCeti.contMDiff_generalizedNormalComplexStructure`: `J_N` is a smooth section of the
-  endomorphism bundle of `N_u`.
-* `TauCeti.contMDiffVectorBundle_generalizedNormalComplexStructure`: `(N_u, J_N)` is a smooth
-  complex vector bundle.
-* `TauCeti.two_mul_finrank_generalizedNormalComplexStructure_fiber_add_two`: its complex rank is
-  `m - 1`.
+* {forward}`TauCeti.card_add_card_generalizedNormal`: the ranks $`2` and $`\dim N - 2` of the
+  generalized tangent and normal bundles add up to $`\dim N`.
+* {forward}`TauCeti.contMDiffVectorBundle_generalizedNormalPrebundle`: $`N_u` is a smooth vector
+  bundle.
+* {forward}`TauCeti.contMDiff_totalSpace_mkQ_generalizedNormalPrebundle`: the quotient map
+  $`u^*TN \to N_u` is smooth.
+* {forward}`TauCeti.exists_contMDiffOn_mk_eq_generalizedNormalPrebundle`: smooth sections of $`N_u`
+  lift locally.
+* {forward}`TauCeti.contMDiffAt_totalSpace_generalizedNormalPrebundle_iff_exists_mk_eq`: a map into
+  $`N_u` is smooth exactly when it is locally the class of a smooth map into $`u^*TN`.
+* {forward}`TauCeti.contMDiff_generalizedNormalComplexStructure`: $`J_N` is a smooth section of the
+  endomorphism bundle of $`N_u`.
+* {forward}`TauCeti.contMDiffVectorBundle_generalizedNormalComplexStructure`: $`(N_u, J_N)` is a
+  smooth complex vector bundle.
+* {forward}`TauCeti.two_mul_finrank_generalizedNormalComplexStructure_fiber_add_two`: its complex
+  rank is $`m - 1`.
 
 ## References
 
@@ -95,11 +100,11 @@ variable {S : Type*} [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {J : SmoothAlmostComplexStructure I N} {u : C^∞⟮𝓘(ℝ, ℂ), S; I, N⟯}
 
-/-- **The ranks of the generalized tangent and normal bundles.** The model fibre of `u*TN` has
-dimension `2 + (dim N - 2)`: the generalized tangent bundle has rank `2`
-(`TauCeti.finrank_generalizedTangentSpace`), so the generalized normal bundle has rank
-`dim N - 2`. This is the rank hypothesis `hκ` of the generic quotient-bundle API
-(`TauCeti.HasLocalContMDiffSubbundleFrames.quotientPrebundle` and its lemmas) for `N_u`. -/
+/-- *The ranks of the generalized tangent and normal bundles.* The model fibre of $`u^*TN` has
+dimension $`2 + (\dim N - 2)`: the generalized tangent bundle has rank $`2`
+({name}`TauCeti.finrank_generalizedTangentSpace`), so the generalized normal bundle has rank
+$`\dim N - 2`. This is the rank hypothesis hκ of the generic quotient-bundle API
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames.quotientPrebundle` and its lemmas) for $`N_u`. -/
 theorem card_add_card_generalizedNormal
     (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂) :
     Fintype.card (Fin 2) + Fintype.card (Fin (finrank ℝ E - 2)) = finrank ℝ E := by
@@ -111,21 +116,22 @@ theorem card_add_card_generalizedNormal
 
 variable (hJu : IsPseudoholomorphic (ofComplexManifold ℂ S) J u) (hne : ∃ x₁ x₂, u x₁ ≠ u x₂)
 
-/-- **The generalized normal bundle** `N_u = u*TN ⧸ T_u` of a nonconstant smooth
-pseudoholomorphic curve `u` on a connected Riemann surface: the quotients of the tangent spaces
-`T_{u x} N` by the generalized tangent spaces `T_u(x)`
-(`TauCeti.generalizedTangentSpace`), each with its quotient topology, form a vector prebundle with
-model fibre `Fin (dim N - 2) → ℝ`. It is the quotient of the pullback `u *ᵖ TangentSpace I` by the
-smooth subbundle `T_u` (`TauCeti.hasLocalContMDiffSubbundleFrames_generalizedTangentSpace`). Install
-the total-space topology `(generalizedNormalPrebundle hJu hne).totalSpaceTopology` and the fibre
-bundle structure `(generalizedNormalPrebundle hJu hne).toFiberBundle` with `letI`. -/
+/-- *The generalized normal bundle* $`N_u = u^*TN / T_u` of a nonconstant smooth pseudoholomorphic
+curve {lean}`u` on a connected Riemann surface: the quotients of the tangent spaces $`T_{u x} N` by
+the generalized tangent spaces $`T_u(x)` ({name}`TauCeti.generalizedTangentSpace`), each with its
+quotient topology, form a vector prebundle with model fibre
+$`\operatorname{Fin}(\dim N - 2) \to \mathbb{R}`. It is the quotient of the pullback
+{lean}`(u : S → N) *ᵖ (TangentSpace I)` by the smooth subbundle $`T_u`
+({name}`TauCeti.hasLocalContMDiffSubbundleFrames_generalizedTangentSpace`). Install the total-space
+topology {lean}`(generalizedNormalPrebundle hJu hne).totalSpaceTopology` and the fibre bundle
+structure {lean}`(generalizedNormalPrebundle hJu hne).toFiberBundle` with {tactic}`letI`. -/
 def generalizedNormalPrebundle :
     VectorPrebundle ℝ (Fin (finrank ℝ E - 2) → ℝ)
       fun x ↦ ((u : S → N) *ᵖ (TangentSpace I)) x ⧸ generalizedTangentSpace I u x :=
   (hasLocalContMDiffSubbundleFrames_generalizedTangentSpace u hJu hne).quotientPrebundle
     (card_add_card_generalizedNormal hJu hne)
 
-/-- **The generalized normal bundle is a smooth vector bundle.** -/
+/-- *The generalized normal bundle is a smooth vector bundle.* -/
 theorem contMDiffVectorBundle_generalizedNormalPrebundle :
     letI := (generalizedNormalPrebundle hJu hne).totalSpaceTopology
     letI := (generalizedNormalPrebundle hJu hne).toFiberBundle
@@ -136,8 +142,8 @@ theorem contMDiffVectorBundle_generalizedNormalPrebundle :
     ).contMDiffVectorBundle_quotientPrebundle (card_add_card_generalizedNormal hJu hne)
 
 include hJu hne in
-/-- **The rank of the generalized normal bundle.** Each fibre `T_{u x} N ⧸ T_u(x)` of the
-generalized normal bundle has real dimension `dim N - 2`. -/
+/-- *The rank of the generalized normal bundle.* Each fibre $`T_{u x} N / T_u(x)` of the
+generalized normal bundle has real dimension $`\dim N - 2`. -/
 theorem finrank_quotient_generalizedTangentSpace (x : S) :
     finrank ℝ (((u : S → N) *ᵖ (TangentSpace I)) x ⧸ generalizedTangentSpace I u x) =
       finrank ℝ E - 2 := by
@@ -148,7 +154,7 @@ theorem finrank_quotient_generalizedTangentSpace (x : S) :
   rw [finrank_generalizedTangentSpace u.contMDiff hJu hne x] at h
   omega
 
-/-- **The quotient map `u*TN → N_u` is smooth.** -/
+/-- *The quotient map $`u^*TN \to N_u` is smooth.* -/
 theorem contMDiff_totalSpace_mkQ_generalizedNormalPrebundle :
     letI := (generalizedNormalPrebundle hJu hne).totalSpaceTopology
     letI := (generalizedNormalPrebundle hJu hne).toFiberBundle
@@ -159,9 +165,9 @@ theorem contMDiff_totalSpace_mkQ_generalizedNormalPrebundle :
   (hasLocalContMDiffSubbundleFrames_generalizedTangentSpace u hJu hne).contMDiff_totalSpace_mkQ
     (card_add_card_generalizedNormal hJu hne)
 
-/-- **Sections of `N_u` lift locally to sections of `u*TN`.** A smooth section of the generalized
-normal bundle on an open set `W` is, near every point of `W`, the class of a smooth section of the
-pullback `u *ᵖ TangentSpace I`. -/
+/-- *Sections of $`N_u` lift locally to sections of $`u^*TN`.* A smooth section of the generalized
+normal bundle on an open set {lean}`W` is, near every point of {lean}`W`, the class of a smooth
+section of the pullback {lean}`(u : S → N) *ᵖ (TangentSpace I)`. -/
 theorem exists_contMDiffOn_mk_eq_generalizedNormalPrebundle {W : Set S} (hW : IsOpen W)
     {s : Π x, ((u : S → N) *ᵖ (TangentSpace I)) x ⧸ generalizedTangentSpace I u x}
     (hs : letI := (generalizedNormalPrebundle hJu hne).totalSpaceTopology
@@ -179,9 +185,9 @@ theorem exists_contMDiffOn_mk_eq_generalizedNormalPrebundle {W : Set S} (hW : Is
   (hasLocalContMDiffSubbundleFrames_generalizedTangentSpace u hJu hne).exists_contMDiffOn_mk_eq
     (card_add_card_generalizedNormal hJu hne) hW hs hx₀
 
-/-- **Smooth maps into `N_u`.** A map `f` from a manifold `M` into the generalized normal bundle is
-smooth at `q` exactly when, near `q`, it is the class of a map into `u*TN` over the same base
-points which is smooth at `q`. -/
+/-- *Smooth maps into $`N_u`.* A map {lean}`f` from a manifold {lean}`M` into the generalized normal
+bundle is smooth at {lean}`q` exactly when, near {lean}`q`, it is the class of a map into $`u^*TN`
+over the same base points which is smooth at {lean}`q`. -/
 theorem contMDiffAt_totalSpace_generalizedNormalPrebundle_iff_exists_mk_eq
     {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]
     {IM : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
@@ -200,7 +206,8 @@ theorem contMDiffAt_totalSpace_generalizedNormalPrebundle_iff_exists_mk_eq
 /-! ### The complex structure -/
 
 include hJu hne in
-/-- The generalized tangent bundle is invariant under the pulled-back structure `x ↦ J (u x)`. -/
+/-- The generalized tangent bundle is invariant under the pulled-back structure
+{lean}`fun x ↦ J (u x)`. -/
 private theorem generalizedTangentSpace_le_comap_pullbackComplexStructure (x : S) :
     generalizedTangentSpace I u x ≤
       (generalizedTangentSpace I u x).comap (J.pullbackComplexStructure u x).toLinearMap :=
@@ -209,11 +216,11 @@ private theorem generalizedTangentSpace_le_comap_pullbackComplexStructure (x : S
     rw [← pullbackComplexStructure_apply J u x] at h
     exact h
 
-/-- **The complex structure of the generalized normal bundle.** The almost complex structure `J`
-preserves the generalized tangent bundle `T_u`, so it descends to the complex structure
-`J_N [v] = [J v]` on `N_u = u*TN ⧸ T_u` (`TauCeti.generalizedNormalComplexStructure_mk`). Its
-fibres `(TauCeti.generalizedNormalComplexStructure hJu hne).Fiber x` form the complex vector bundle
-`(N_u, J_N)`. -/
+/-- *The complex structure of the generalized normal bundle.* The almost complex structure {lean}`J`
+preserves the generalized tangent bundle $`T_u`, so it descends to the complex structure
+$`J_N [v] = [J v]` on $`N_u = u^*TN / T_u`
+({forward}`TauCeti.generalizedNormalComplexStructure_mk`). Its fibres $`(N_u)_x` form the complex
+vector bundle $`(N_u, J_N)`. -/
 def generalizedNormalComplexStructure :
     letI := (generalizedNormalPrebundle hJu hne).totalSpaceTopology
     letI := (generalizedNormalPrebundle hJu hne).toFiberBundle
@@ -225,7 +232,7 @@ def generalizedNormalComplexStructure :
     (J.contMDiff_totalSpace_pullbackComplexStructure u)
     (generalizedTangentSpace_le_comap_pullbackComplexStructure hJu hne)
 
-/-- The quotient map `u*TN → N_u` is complex linear: `J_N [v] = [J v]`. -/
+/-- The quotient map $`u^*TN \to N_u` is complex linear: $`J_N [v] = [J v]`. -/
 @[simp]
 theorem generalizedNormalComplexStructure_mk (x : S) (v : ((u : S → N) *ᵖ (TangentSpace I)) x) :
     letI := (generalizedNormalPrebundle hJu hne).totalSpaceTopology
@@ -239,7 +246,7 @@ theorem generalizedNormalComplexStructure_mk (x : S) (v : ((u : S → N) *ᵖ (T
   -- `TangentSpace I (u x)`, which is that fibre by the definition of the pullback bundle.
   rfl
 
-/-- **The complex structure of `N_u` is smooth**, as a map of total spaces. -/
+/-- *The complex structure of $`N_u` is smooth*, as a map of total spaces. -/
 theorem contMDiff_totalSpace_generalizedNormalComplexStructure :
     letI := (generalizedNormalPrebundle hJu hne).totalSpaceTopology
     letI := (generalizedNormalPrebundle hJu hne).toFiberBundle
@@ -256,7 +263,7 @@ theorem contMDiff_totalSpace_generalizedNormalComplexStructure :
     (J.pullbackComplexStructure u) (J.contMDiff_totalSpace_pullbackComplexStructure u)
     (generalizedTangentSpace_le_comap_pullbackComplexStructure hJu hne)
 
-/-- **The complex structure of `N_u` is a smooth section** of the endomorphism bundle of `N_u`. -/
+/-- *The complex structure of $`N_u` is a smooth section* of the endomorphism bundle of $`N_u`. -/
 theorem contMDiff_generalizedNormalComplexStructure :
     letI := (generalizedNormalPrebundle hJu hne).totalSpaceTopology
     letI := (generalizedNormalPrebundle hJu hne).toFiberBundle
@@ -273,9 +280,9 @@ theorem contMDiff_generalizedNormalComplexStructure :
   exact (contMDiff_hom_bundle_iff _).2
     (contMDiff_totalSpace_generalizedNormalComplexStructure hJu hne)
 
-/-- **The generalized normal bundle is a smooth complex vector bundle.** With the complex
-structure `J_N`, the fibres of `N_u` form a complex vector bundle with model fibre any complex
-space `G` of complex dimension `m - 1`, where `dim N = 2m`; viewed as a real vector bundle it is
+/-- *The generalized normal bundle is a smooth complex vector bundle.* With the complex structure
+$`J_N`, the fibres of $`N_u` form a complex vector bundle with model fibre any complex space
+{lean}`G` of complex dimension $`m - 1`, where $`\dim N = 2m`; viewed as a real vector bundle it is
 smooth. -/
 theorem contMDiffVectorBundle_generalizedNormalComplexStructure
     (G : Type*) [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
@@ -292,9 +299,9 @@ theorem contMDiffVectorBundle_generalizedNormalComplexStructure
   exact (generalizedNormalComplexStructure hJu hne).contMDiffVectorBundle_fiber G
     (contMDiff_generalizedNormalComplexStructure hJu hne)
 
-/-- **The complex rank of the generalized normal bundle.** Each fibre of `(N_u, J_N)` has complex
-dimension `m - 1`, where `dim N = 2m`: twice its complex dimension, plus two, is `dim N`. For
-`m = 1` the generalized normal bundle is the zero bundle. -/
+/-- *The complex rank of the generalized normal bundle.* Each fibre of $`(N_u, J_N)` has complex
+dimension $`m - 1`, where $`\dim N = 2m`: twice its complex dimension, plus two, is $`\dim N`. For
+$`m = 1` the generalized normal bundle is the zero bundle. -/
 theorem two_mul_finrank_generalizedNormalComplexStructure_fiber_add_two (x : S) :
     letI := (generalizedNormalPrebundle hJu hne).totalSpaceTopology
     letI := (generalizedNormalPrebundle hJu hne).toFiberBundle

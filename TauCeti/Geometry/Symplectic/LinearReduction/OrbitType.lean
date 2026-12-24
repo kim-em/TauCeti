@@ -8,71 +8,78 @@ module
 public import TauCeti.Geometry.Symplectic.LinearReduction
 
 import TauCeti.Geometry.Symplectic.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear reduction along orbit-type subspaces
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space with a semisimple representation
-`π` of a group `H` by linear symplectic maps, and let `W` be an `H`-stable subspace. Write `V^H`
-for the fixed vectors, which form a symplectic subspace
-(`TauCeti.SymplecticForm.isSymplectic_invariants_of_isSemisimpleRepresentation`). This file studies
-the two subspaces
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space with a semisimple
+representation $`\pi` of a group $`H` by linear symplectic maps, and let $`W` be an $`H`-stable
+subspace. Write $`V^H` for the fixed vectors, which form a symplectic subspace
+({name}`TauCeti.SymplecticForm.isSymplectic_invariants_of_isSemisimpleRepresentation`). This file
+studies the two subspaces
 
-`S = W^ω ∩ (W + V^H)`  and  `S_H = W^ω ∩ V^H`
+$`S = W^{\omega} \cap (W + V^H)`  and  $`S_H = W^{\omega} \cap V^H`
 
 and their reductions. They are the pointwise model of the orbit-type pieces of the level set of a
-moment map. At a point `x` with compact stabilizer `H`, the tangent space `W = 𝔤 · x` of the orbit
-is `H`-stable and `ker dμ_x = W^ω`. The points with stabilizer exactly `H` form a submanifold, open
-in the fixed-point set of `H`, with tangent space `(T_x M)^H`, and the points with stabilizer
-conjugate to `H` one with tangent space `𝔤 · x + (T_x M)^H`. In the local normal form of
-Bates and Lerman, the corresponding pieces of the level `μ⁻¹(μ(x))` have the tangent spaces `S_H`
-and `S` at `x`.
+moment map. At a point $`x` with compact stabilizer $`H`, the tangent space
+$`W = \mathfrak{g} \cdot x` of the orbit is $`H`-stable and $`\ker d\mu_x = W^\omega`. The points
+with stabilizer exactly $`H` form a submanifold, open in the fixed-point set of $`H`, with tangent
+space $`(T_x M)^H`, and the points with stabilizer conjugate to $`H` one with tangent space
+$`\mathfrak{g} \cdot x + (T_x M)^H`. In the local normal form of Bates and Lerman, the corresponding
+pieces of the level $`\mu^{-1}(\mu(x))` have the tangent spaces $`S_H` and $`S` at $`x`.
 
-The kernel of `ω` on these subspaces does not depend on `V^H`:
+The kernel of $`\omega` on these subspaces does not depend on $`V^H`:
 
-* `S ∩ S^ω = W ∩ W^ω` (`TauCeti.SymplecticForm.orthogonal_inf_sup_invariants_inf_orthogonal`);
-* `S_H ∩ S_H^ω = W ∩ W^ω ∩ V^H`
-  (`TauCeti.SymplecticForm.orthogonal_inf_invariants_inf_orthogonal`).
+* $`S \cap S^{\omega} = W \cap W^{\omega}`
+  ({forward}`TauCeti.SymplecticForm.orthogonal_inf_sup_invariants_inf_orthogonal`);
+* $`S_H \cap S_H^{\omega} = W \cap W^{\omega} \cap V^H`
+  ({forward}`TauCeti.SymplecticForm.orthogonal_inf_invariants_inf_orthogonal`).
 
-For the level of a moment map, `W ∩ W^ω` is the tangent space `𝔤_{μ(x)} · x` of the orbit of the
-coadjoint stabilizer, so the null directions of the form on an orbit-type piece are the same as on
-a regular level.
+For the level of a moment map, $`W \cap W^{\omega}` is the tangent space
+$`\mathfrak{g}_{\mu(x)} \cdot x` of the orbit of the coadjoint stabilizer, so the null directions of
+the form on an orbit-type piece are the same as on a regular level.
 
-The proofs split everything along `V = V^H ⊕ (V^H)^ω`. A stable subspace splits along it as well,
-`W = W^H + (W ∩ (V^H)^ω)`
-(`TauCeti.SymplecticForm.inf_invariants_sup_inf_orthogonal_invariants_eq`), so the fixed vectors
-`ω`-orthogonal to `W` are those `ω`-orthogonal to `W^H`
-(`TauCeti.SymplecticForm.orthogonal_inf_invariants_eq`), and `S` is the sum of `W ∩ W^ω` and
-`S_H` (`TauCeti.SymplecticForm.orthogonal_inf_sup_invariants_eq`). Inside the symplectic space
-`V^H` the subspace `S_H` is the symplectic complement of `W^H`, whose double complement is `W^H`
+The proofs split everything along $`V = V^H \oplus (V^H)^{\omega}`. A stable subspace splits along
+it as well, $`W = W^H + (W \cap (V^H)^{\omega})`
+({name}`TauCeti.SymplecticForm.inf_invariants_sup_inf_orthogonal_invariants_eq`), so the fixed
+vectors $`\omega`-orthogonal to $`W` are those $`\omega`-orthogonal to $`W^H`
+({forward}`TauCeti.SymplecticForm.orthogonal_inf_invariants_eq`), and $`S` is the sum of
+$`W \cap W^{\omega}` and $`S_H`
+({forward}`TauCeti.SymplecticForm.orthogonal_inf_sup_invariants_eq`). Inside the symplectic space
+$`V^H` the subspace $`S_H` is the symplectic complement of $`W^H`, whose double complement is $`W^H`
 again.
 
-The reduced spaces of `S` and `S_H` are both the fixed part of the symplectic slice
-`W^ω ⧸ (W ∩ W^ω)`. The inclusion `S_H ≤ S` induces a linear symplectomorphism of reduced spaces
-(`TauCeti.SymplecticForm.reducedSpaceInvariantsEquiv`), and the inclusion `S_H ≤ W^ω` induces an
-injective map of reduced spaces preserving the reduced forms whose image is the subspace of the
-slice fixed by `H` (`TauCeti.SymplecticForm.range_reducedSpaceMap_orthogonal_inf_invariants`).
-Hence `dim (S ⧸ (S ∩ S^ω))` is the dimension of the fixed part of the slice
-(`TauCeti.SymplecticForm.finrank_reducedSpace_orthogonal_inf_sup_invariants`).
+The reduced spaces of $`S` and $`S_H` are both the fixed part of the symplectic slice
+$`W^{\omega} / (W \cap W^{\omega})`. The inclusion $`S_H \le S` induces a linear symplectomorphism
+of reduced spaces ({forward}`TauCeti.SymplecticForm.reducedSpaceInvariantsEquiv`), and the inclusion
+$`S_H \le W^{\omega}` induces an injective map of reduced spaces preserving the reduced forms whose
+image is the subspace of the slice fixed by $`H`
+({forward}`TauCeti.SymplecticForm.range_reducedSpaceMap_orthogonal_inf_invariants`). Hence
+$`\dim (S / (S \cap S^{\omega}))` is the dimension of the fixed part of the slice
+({forward}`TauCeti.SymplecticForm.finrank_reducedSpace_orthogonal_inf_sup_invariants`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.orthogonal_inf_sup_invariants_inf_orthogonal`: `S ∩ S^ω = W ∩ W^ω`.
-* `TauCeti.SymplecticForm.orthogonal_inf_invariants_inf_orthogonal`:
-  `S_H ∩ S_H^ω = W ∩ W^ω ∩ V^H`.
-* `TauCeti.SymplecticForm.reducedSpaceInvariantsEquiv`,
-  `TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceInvariantsEquiv`: the reduced spaces of
-  `S_H` and `S` are symplectomorphic through `[u] ↦ [u]`.
-* `TauCeti.SymplecticForm.range_reducedSpaceMap_orthogonal_inf_invariants`: the reduced space of
-  `S_H` is the fixed part of the symplectic slice.
+* {forward}`TauCeti.SymplecticForm.orthogonal_inf_sup_invariants_inf_orthogonal`:
+  $`S \cap S^{\omega} = W \cap W^{\omega}`.
+* {forward}`TauCeti.SymplecticForm.orthogonal_inf_invariants_inf_orthogonal`:
+  $`S_H \cap S_H^{\omega} = W \cap W^{\omega} \cap V^H`.
+* {forward}`TauCeti.SymplecticForm.reducedSpaceInvariantsEquiv`,
+  {forward}`TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceInvariantsEquiv`: the reduced
+  spaces of $`S_H` and $`S` are symplectomorphic through $`[u] \mapsto [u]`.
+* {forward}`TauCeti.SymplecticForm.range_reducedSpaceMap_orthogonal_inf_invariants`: the reduced
+  space of $`S_H` is the fixed part of the symplectic slice.
 
 ## References
 
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J.
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J.
   Math. 181 (1997), 201–229, Proposition 11 and Corollary 12 (the splitting of the tangent space).
-* R. Sjamaar and E. Lerman, *Stratified symplectic spaces and reduction*, Ann. of Math. 134
+* R. Sjamaar and E. Lerman, _Stratified symplectic spaces and reduction_, Ann. of Math. 134
   (1991), 375–422, Section 2 (orbit-type pieces of the zero level).
-* J.-P. Ortega and T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in
+* J.-P. Ortega and T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in
   Mathematics 222, Birkhäuser, 2004, Section 8.1 (the symplectic slice and orbit-type strata).
 -/
 
@@ -86,9 +93,10 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] {ω : SymplecticForm V}
 
 /-! ### The orbit-type subspaces -/
 
-/-- **Fixed vectors orthogonal to a stable subspace.** For a semisimple representation `π`
-preserving `ω` and an `H`-stable subspace `W`, a fixed vector is `ω`-orthogonal to `W` exactly when
-it is `ω`-orthogonal to the fixed vectors of `W`: `W^ω ∩ V^H = (W^H)^ω ∩ V^H`. -/
+/-- *Fixed vectors orthogonal to a stable subspace.* For a semisimple representation {lean}`π`
+preserving {lean}`ω` and an {lean}`H`-stable subspace {lean}`W`, a fixed vector is
+{lean}`ω`-orthogonal to {lean}`W` exactly when it is {lean}`ω`-orthogonal to the fixed vectors of
+{lean}`W`: $`W^{\omega} \cap V^H = (W^H)^{\omega} \cap V^H`. -/
 theorem orthogonal_inf_invariants_eq (hπ : ∀ h u v, ω (π h u) (π h v) = ω u v)
     (hW : ∀ h, ∀ w ∈ W, π h w ∈ W) :
     ω.orthogonal W ⊓ π.invariants = ω.orthogonal (W ⊓ π.invariants) ⊓ π.invariants := by
@@ -97,8 +105,9 @@ theorem orthogonal_inf_invariants_eq (hπ : ∀ h u v, ω (π h u) (π h v) = ω
   rw [← inf_invariants_sup_inf_orthogonal_invariants_eq hπ hW, orthogonal_sup]
   exact ⟨hv, ω.orthogonal_le inf_le_right (le_orthogonal_orthogonal hvinv)⟩
 
-/-- **The orbit-type subspace splits.** For a semisimple representation `π` preserving `ω` and an
-`H`-stable subspace `W`, `W^ω ∩ (W + V^H) = (W ∩ W^ω) + (W^ω ∩ V^H)`. -/
+/-- *The orbit-type subspace splits.* For a semisimple representation {lean}`π` preserving {lean}`ω`
+and an {lean}`H`-stable subspace {lean}`W`,
+$`W^{\omega} \cap (W + V^H) = (W \cap W^{\omega}) + (W^{\omega} \cap V^H)`. -/
 theorem orthogonal_inf_sup_invariants_eq (hπ : ∀ h u v, ω (π h u) (π h v) = ω u v)
     (hW : ∀ h, ∀ w ∈ W, π h w ∈ W) :
     ω.orthogonal W ⊓ (W ⊔ π.invariants) =
@@ -126,9 +135,10 @@ theorem orthogonal_inf_sup_invariants_eq (hπ : ∀ h u v, ω (π h u) (π h v) 
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The kernel of `ω` on the fixed orbit-type subspace.** For a semisimple representation `π`
-preserving `ω` on a finite-dimensional space and an `H`-stable subspace `W`, the kernel of `ω` on
-`S_H = W^ω ∩ V^H` is `W ∩ W^ω ∩ V^H`. -/
+/-- *The kernel of {lean}`ω` on the fixed orbit-type subspace.* For a semisimple representation
+{lean}`π` preserving {lean}`ω` on a finite-dimensional space and an {lean}`H`-stable subspace
+{lean}`W`, the kernel of {lean}`ω` on $`S_H = W^{\omega} \cap V^H` is $`W \cap W^{\omega} \cap V^H`.
+-/
 theorem orthogonal_inf_invariants_inf_orthogonal (hπ : ∀ h u v, ω (π h u) (π h v) = ω u v)
     (hW : ∀ h, ∀ w ∈ W, π h w ∈ W) :
     ω.orthogonal W ⊓ π.invariants ⊓ ω.orthogonal (ω.orthogonal W ⊓ π.invariants) =
@@ -157,15 +167,16 @@ theorem orthogonal_inf_invariants_inf_orthogonal (hπ : ∀ h u v, ω (π h u) (
   rwa [add_sub_cancel_right] at this
 
 omit [π.IsSemisimpleRepresentation] [FiniteDimensional ℝ V] in
-/-- The radical `W ∩ W^ω` of `W` is `ω`-orthogonal to the orbit-type subspace
-`S = W^ω ∩ (W + V^H)`, since `S ≤ W^ω`. -/
+/-- The radical $`W \cap W^{\omega}` of {lean}`W` is {lean}`ω`-orthogonal to the orbit-type subspace
+$`S = W^{\omega} \cap (W + V^H)`, since $`S \le W^{\omega}`. -/
 private theorem inf_orthogonal_le_orthogonal_orthogonal_inf_sup :
     W ⊓ ω.orthogonal W ≤ ω.orthogonal (ω.orthogonal W ⊓ (W ⊔ π.invariants)) :=
   fun r hr ↦ mem_orthogonal_iff.2 fun _ hy ↦ mem_orthogonal_iff'.1 hy.1 r hr.1
 
-/-- **The kernel of `ω` on the orbit-type subspace.** For a semisimple representation `π`
-preserving `ω` on a finite-dimensional space and an `H`-stable subspace `W`, the kernel of `ω` on
-`S = W^ω ∩ (W + V^H)` is the radical `W ∩ W^ω` of `W`, as for `W^ω` itself. -/
+/-- *The kernel of {lean}`ω` on the orbit-type subspace.* For a semisimple representation {lean}`π`
+preserving {lean}`ω` on a finite-dimensional space and an {lean}`H`-stable subspace {lean}`W`, the
+kernel of {lean}`ω` on $`S = W^{\omega} \cap (W + V^H)` is the radical $`W \cap W^{\omega}` of
+{lean}`W`, as for $`W^{\omega}` itself. -/
 theorem orthogonal_inf_sup_invariants_inf_orthogonal (hπ : ∀ h u v, ω (π h u) (π h v) = ω u v)
     (hW : ∀ h, ∀ w ∈ W, π h w ∈ W) :
     ω.orthogonal W ⊓ (W ⊔ π.invariants) ⊓ ω.orthogonal (ω.orthogonal W ⊓ (W ⊔ π.invariants)) =
@@ -184,7 +195,8 @@ theorem orthogonal_inf_sup_invariants_inf_orthogonal (hπ : ∀ h u v, ω (π h 
 
 /-! ### The reduced spaces -/
 
-/-- The radical of `S_H = W^ω ∩ V^H` is `ω`-orthogonal to `S = W^ω ∩ (W + V^H)`. -/
+/-- The radical of $`S_H = W^{\omega} \cap V^H` is {lean}`ω`-orthogonal to
+$`S = W^{\omega} \cap (W + V^H)`. -/
 private theorem orthogonal_inf_invariants_inf_orthogonal_le
     (hπ : ∀ h u v, ω (π h u) (π h v) = ω u v) (hW : ∀ h, ∀ w ∈ W, π h w ∈ W) :
     ω.orthogonal W ⊓ π.invariants ⊓ ω.orthogonal (ω.orthogonal W ⊓ π.invariants) ≤
@@ -192,9 +204,10 @@ private theorem orthogonal_inf_invariants_inf_orthogonal_le
   rw [orthogonal_inf_invariants_inf_orthogonal hπ hW]
   exact inf_le_left.trans inf_orthogonal_le_orthogonal_orthogonal_inf_sup
 
-/-- The radical of `S_H = W^ω ∩ V^H` is `ω`-orthogonal to `W^ω`, as it lies in `W`. This is the
-condition for `[u] ↦ [u]` to map the reduced space of `S_H` to the symplectic slice
-`W^ω ⧸ (W ∩ W^ω)` (`TauCeti.SymplecticForm.reducedSpaceMap`). -/
+/-- The radical of $`S_H = W^{\omega} \cap V^H` is {lean}`ω`-orthogonal to $`W^{\omega}`, as it lies
+in {lean}`W`. This is the condition for $`[u] \mapsto [u]` to map the reduced space of $`S_H` to the
+symplectic slice $`W^{\omega} / (W \cap W^{\omega})`
+({name}`TauCeti.SymplecticForm.reducedSpaceMap`). -/
 theorem orthogonal_inf_invariants_inf_orthogonal_le_orthogonal_orthogonal
     (hπ : ∀ h u v, ω (π h u) (π h v) = ω u v) (hW : ∀ h, ∀ w ∈ W, π h w ∈ W) :
     ω.orthogonal W ⊓ π.invariants ⊓ ω.orthogonal (ω.orthogonal W ⊓ π.invariants) ≤
@@ -203,11 +216,11 @@ theorem orthogonal_inf_invariants_inf_orthogonal_le_orthogonal_orthogonal
   exact inf_le_left.trans inf_le_left
 
 variable (ω π W) in
-/-- **The reduced spaces of the two orbit-type subspaces agree.** For a semisimple representation
-`π` preserving `ω` on a finite-dimensional space and an `H`-stable subspace `W`, the inclusion of
-`S_H = W^ω ∩ V^H` into `S = W^ω ∩ (W + V^H)` induces the linear isomorphism `[u] ↦ [u]` of their
-reduced spaces, a symplectomorphism
-(`TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceInvariantsEquiv`). -/
+/-- *The reduced spaces of the two orbit-type subspaces agree.* For a semisimple representation
+{lean}`π` preserving {lean}`ω` on a finite-dimensional space and an {lean}`H`-stable subspace
+{lean}`W`, the inclusion of $`S_H = W^{\omega} \cap V^H` into $`S = W^{\omega} \cap (W + V^H)`
+induces the linear isomorphism $`[u] \mapsto [u]` of their reduced spaces, a symplectomorphism
+({forward}`TauCeti.SymplecticForm.isSymplectomorphism_reducedSpaceInvariantsEquiv`). -/
 noncomputable def reducedSpaceInvariantsEquiv (hπ : ∀ h u v, ω (π h u) (π h v) = ω u v)
     (hW : ∀ h, ∀ w ∈ W, π h w ∈ W) :
     ω.ReducedSpace (ω.orthogonal W ⊓ π.invariants) ≃ₗ[ℝ]
@@ -226,19 +239,20 @@ theorem reducedSpaceInvariantsEquiv_mk (hπ : ∀ h u v, ω (π h u) (π h v) = 
       Submodule.Quotient.mk (Submodule.inclusion (inf_le_inf_left _ le_sup_right) u) :=
   reducedSpaceMap_mk _ _ u
 
-/-- The identification `[u] ↦ [u]` of the reduced spaces of `W^ω ∩ V^H` and `W^ω ∩ (W + V^H)` is
-a linear symplectomorphism. -/
+/-- The identification $`[u] \mapsto [u]` of the reduced spaces of $`W^{\omega} \cap V^H` and
+$`W^{\omega} \cap (W + V^H)` is a linear symplectomorphism. -/
 theorem isSymplectomorphism_reducedSpaceInvariantsEquiv
     (hπ : ∀ h u v, ω (π h u) (π h v) = ω u v) (hW : ∀ h, ∀ w ∈ W, π h w ∈ W) :
     IsSymplectomorphism (ω.reduction _) (ω.reduction _)
       (reducedSpaceInvariantsEquiv ω π W hπ hW) :=
   isSymplectomorphism_iff.2 fun a b ↦ reduction_reducedSpaceMap _ _ a b
 
-/-- **The reduced space of `S_H` is the fixed part of the symplectic slice.** For a semisimple
-representation `π` preserving `ω` on a finite-dimensional space, an `H`-stable subspace `W`, and
-the representation `πV` induced on the symplectic slice `W^ω ⧸ (W ∩ W^ω)` by `[u] ↦ [π h u]`, the
-map `[u] ↦ [u]` from the reduced space of `S_H = W^ω ∩ V^H` to the slice, which is injective and
-preserves the reduced forms, has image the vectors of the slice fixed by `πV`. -/
+/-- *The reduced space of $`S_H` is the fixed part of the symplectic slice.* For a semisimple
+representation {lean}`π` preserving {lean}`ω` on a finite-dimensional space, an {lean}`H`-stable
+subspace {lean}`W`, and the representation {lean}`πV` induced on the symplectic slice
+$`W^{\omega} / (W \cap W^{\omega})` by $`[u] \mapsto [\pi h u]`, the map $`[u] \mapsto [u]` from the
+reduced space of $`S_H = W^{\omega} \cap V^H` to the slice, which is injective and preserves the
+reduced forms, has image the vectors of the slice fixed by {lean}`πV`. -/
 theorem range_reducedSpaceMap_orthogonal_inf_invariants
     (hπ : ∀ h u v, ω (π h u) (π h v) = ω u v) (hW : ∀ h, ∀ w ∈ W, π h w ∈ W)
     {πV : Representation ℝ H (ω.ReducedSpace (ω.orthogonal W))}
@@ -261,10 +275,11 @@ theorem range_reducedSpaceMap_orthogonal_inf_invariants
     rw [reducedSpaceMap_mk]
     exact (congrArg Submodule.Quotient.mk (Subtype.ext rfl)).trans (hs v)
 
-/-- **The dimension of the reduced orbit-type subspace.** For a semisimple representation `π`
-preserving `ω` on a finite-dimensional space and an `H`-stable subspace `W`, the reduced space of
-`S = W^ω ∩ (W + V^H)` has the dimension of the fixed part of the symplectic slice
-`W^ω ⧸ (W ∩ W^ω)`, for the representation `πV` induced by `[u] ↦ [π h u]`. -/
+/-- *The dimension of the reduced orbit-type subspace.* For a semisimple representation {lean}`π`
+preserving {lean}`ω` on a finite-dimensional space and an {lean}`H`-stable subspace {lean}`W`, the
+reduced space of $`S = W^{\omega} \cap (W + V^H)` has the dimension of the fixed part of the
+symplectic slice $`W^{\omega} / (W \cap W^{\omega})`, for the representation {lean}`πV` induced by
+$`[u] \mapsto [\pi h u]`. -/
 theorem finrank_reducedSpace_orthogonal_inf_sup_invariants
     (hπ : ∀ h u v, ω (π h u) (π h v) = ω u v) (hW : ∀ h, ∀ w ∈ W, π h w ∈ W)
     {πV : Representation ℝ H (ω.ReducedSpace (ω.orthogonal W))}

@@ -13,65 +13,80 @@ public import TauCeti.Geometry.Symplectic.Manifold.Quotient
 public import TauCeti.Geometry.Symplectic.Prod.Basic
 import TauCeti.Analysis.Calculus.DifferentialForm.Const
 import TauCeti.Geometry.Symplectic.Manifold.Kahler.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coupling form of a flat normal line over a torus
 
-Let `L ⊆ ℂ` be a full lattice and `ψ : L → S¹` a unitary character. The flat line `N` of holonomy
-`ψ` over the torus `C = ℂ / L` (`TauCeti.FlatLine ψ`) is the orbit space of `ℂ × ℂ` under
-`ω +ᵥ (z, v) = (z + ω, ψ ω v)`, a complex manifold of dimension two. It is the model of the normal
-bundle of an embedded square-zero torus in Taubes's analysis of pseudoholomorphic curves in
-symplectic four-manifolds, and when `ψ` has infinite order its only compact holomorphic curves lie
-on the zero section (`TauCeti.FlatLine.exists_eq_mk_zero_of_mdifferentiable`).
+Let $`L \subseteq \mathbb{C}` be a full lattice and $`\psi : L \to S^1` a unitary character. The
+flat line $`N` of holonomy $`\psi` over the torus $`C = \mathbb{C} / L`
+({forward_lean}`TauCeti.FlatLine ψ`) is the orbit space of $`\mathbb{C} \times \mathbb{C}` under
+$`\omega +_{\mathrm{v}} (z, v) = (z + \omega, \psi(\omega) v)`, a complex manifold of dimension two.
+It is the model of the normal bundle of an embedded square-zero torus in Taubes's analysis of
+pseudoholomorphic curves in symplectic four-manifolds, and when $`\psi` has infinite order its only
+compact holomorphic curves lie on the zero section
+({name}`TauCeti.FlatLine.exists_eq_mk_zero_of_mdifferentiable`).
 
-Taubes normalizes the symplectic form near such a torus to the **coupling form**
+Taubes normalizes the symplectic form near such a torus to the *coupling form*
 
-`ω_N = π^* ω_C + d((|v|² / 2) (dθ + A))`
+$`\omega_N = \pi^* \omega_C + d\left(\frac{|v|^2}{2} (d\theta + A)\right)`
 
-of a flat unitary connection `d + i A` on the normal line, where `ω_C` is an area form on the torus
-and `v = |v| e^(iθ)` is the fibre coordinate (`TauCeti.normalCouplingForm`, Sternberg's minimal
-coupling form). On the cover `ℂ × ℂ` the holonomy of the flat line is carried by the deck
-transformations, and the connection is the trivial connection `d`, so `A = 0`. With the area form
-`ω_ℂ(u, w) = Im (conj u w)` of `ℂ` on the base, the coupling form of the cover is then the
-constant form
+of a flat unitary connection $`d + i A` on the normal line, where $`\omega_C` is an area form on the
+torus and $`v = |v| e^{i\theta}` is the fibre coordinate ({name}`TauCeti.normalCouplingForm`,
+Sternberg's minimal coupling form). On the cover $`\mathbb{C} \times \mathbb{C}` the holonomy of the
+flat line is carried by the deck transformations, and the connection is the trivial connection $`d`,
+so $`A = 0`. With the area form
+$`\omega_{\mathbb{C}}(u, w) = \operatorname{Im}(\operatorname{conj}(u, w))` of $`\mathbb{C}` on the
+base, the coupling form of the cover is then the constant form
 
-`ω_ℂ ⊕ ω_ℂ`,  `((u₁, u₂), (w₁, w₂)) ↦ Im (conj u₁ w₁) + Im (conj u₂ w₂)`
+$`\omega_{\mathbb{C}} \oplus \omega_{\mathbb{C}}`,
+$`((u_1, u_2), (w_1, w_2)) \mapsto \operatorname{Im}(\operatorname{conj}(u_1) w_1) + \operatorname{Im}(\operatorname{conj}(u_2) w_2)`
 
-(`TauCeti.FlatLine.eval₂_couplingForm_mfderiv_mk_eq_normalCouplingForm`). A deck transformation
-fixes the base direction and multiplies the fibre direction by the unit complex number `ψ ω`,
-which preserves `ω_ℂ` (`TauCeti.FlatLine.mpullback_vadd_constSmooth`). So the form descends to the
-flat line: **the coupling form of the flat line** `TauCeti.FlatLine.couplingForm ψ` is the unique
-two-form on `N` pulling back to `ω_ℂ ⊕ ω_ℂ` along the orbit projection
-(`TauCeti.FlatLine.eq_couplingForm_iff`). It is
+({forward}`TauCeti.FlatLine.eval₂_couplingForm_mfderiv_mk_eq_normalCouplingForm`). A deck
+transformation fixes the base direction and multiplies the fibre direction by the unit complex
+number $`\psi \omega`, which preserves $`\omega_{\mathbb{C}}`
+({forward}`TauCeti.FlatLine.mpullback_vadd_constSmooth`). So the form descends to the flat line:
+*the coupling form of the flat line* {forward_lean (ns := TauCeti.FlatLine)}`couplingForm ψ` is
+the unique two-form on $`N` pulling back to $`\omega_{\mathbb{C}} \oplus \omega_{\mathbb{C}}`
+along the orbit projection
+({forward}`TauCeti.FlatLine.eq_couplingForm_iff`). It is
 
-* symplectic (`TauCeti.FlatLine.isSymplectic_couplingForm`);
-* Kähler for the complex structure of `N` (`TauCeti.FlatLine.isKahler_couplingForm`), because the
-  orbit projection is a holomorphic local diffeomorphism, along which a form is Kähler exactly when
-  its pullback is (`IsLocalDiffeomorph.isKahler_mpullback_ofComplexManifold_iff`), and
-  `ω_ℂ ⊕ ω_ℂ` is compatible with multiplication by `i`;
+* symplectic ({forward}`TauCeti.FlatLine.isSymplectic_couplingForm`);
+* Kähler for the complex structure of $`N` ({forward}`TauCeti.FlatLine.isKahler_couplingForm`),
+  because the orbit projection is a holomorphic local diffeomorphism, along which a form is Kähler
+  exactly when its pullback is
+  ({name}`IsLocalDiffeomorph.isKahler_mpullback_ofComplexManifold_iff`), and
+  $`\omega_{\mathbb{C}} \oplus \omega_{\mathbb{C}}` is compatible with multiplication by $`i`;
 * in particular compatible with that complex structure
-  (`TauCeti.FlatLine.compatible_couplingForm`).
+  ({forward}`TauCeti.FlatLine.compatible_couplingForm`).
 
-So `(N, ω_N)` with its complex structure is a Kähler surface: the integrable compatible structure
-near the torus that the normal model provides. The base carries the area form of `ℂ`.
+So $`(N, \omega_N)` with its complex structure is a Kähler surface: the integrable compatible
+structure near the torus that the normal model provides. The base carries the area form of
+$`\mathbb{C}`.
 
 ## Main definitions
 
-* `TauCeti.FlatLine.couplingForm ψ`: the coupling form of the flat line of holonomy `ψ`.
+* {forward_lean (ns := TauCeti.FlatLine)}`couplingForm ψ`: the coupling form of the flat line of
+  holonomy $`\psi`.
 
 ## Main results
 
-* `TauCeti.FlatLine.mpullback_mk_couplingForm`, `TauCeti.FlatLine.eq_couplingForm_iff`: it is the
-  unique two-form whose pullback to `ℂ × ℂ` is `ω_ℂ ⊕ ω_ℂ`.
-* `TauCeti.FlatLine.eval₂_couplingForm_mfderiv_mk_eq_normalCouplingForm`: that pullback is the
-  coupling form `π^* ω_ℂ + d((|v|² / 2) dθ)` of the trivial connection.
-* `TauCeti.FlatLine.isSymplectic_couplingForm`, `TauCeti.FlatLine.compatible_couplingForm`,
-  `TauCeti.FlatLine.isKahler_couplingForm`: it is a Kähler form for the complex structure of the
-  flat line.
+* {forward}`TauCeti.FlatLine.mpullback_mk_couplingForm`,
+  {forward}`TauCeti.FlatLine.eq_couplingForm_iff`: it is the unique two-form whose pullback to
+  $`\mathbb{C} \times \mathbb{C}` is $`\omega_{\mathbb{C}} \oplus \omega_{\mathbb{C}}`.
+* {forward}`TauCeti.FlatLine.eval₂_couplingForm_mfderiv_mk_eq_normalCouplingForm`: that pullback is
+  the coupling form $`\pi^* \omega_{\mathbb{C}} + d\left(\frac{|v|^2}{2} d\theta\right)` of the
+  trivial connection.
+* {forward}`TauCeti.FlatLine.isSymplectic_couplingForm`,
+  {forward}`TauCeti.FlatLine.compatible_couplingForm`,
+  {forward}`TauCeti.FlatLine.isKahler_couplingForm`: it is a Kähler form for the complex structure
+  of the flat line.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (square-zero tori and the flat model of their normal bundles).
 * S. Sternberg, *Minimal coupling and the symplectic mechanics of a classical particle in the
   presence of a Yang–Mills field*, Proc. Nat. Acad. Sci. U.S.A. 74 (1977), 5253–5254.
@@ -90,22 +105,22 @@ open SmoothAlmostComplexStructure
 
 variable {L : Submodule ℤ ℂ} {ψ : AddChar L Circle}
 
-/-- The real-linear map of `ℂ × ℂ` that fixes the base direction and multiplies the fibre
-direction by the holonomy `ψ γ` of a lattice vector `γ`. -/
+/-- The real-linear map of $`\mathbb{C} \times \mathbb{C}` that fixes the base direction and
+multiplies the fibre direction by the holonomy {lean}`ψ γ` of a lattice vector {lean}`γ`. -/
 def holonomyCLM (γ : FlatLineLattice ψ) : ℂ × ℂ →L[ℝ] ℂ × ℂ :=
   (ContinuousLinearMap.fst ℝ ℂ ℂ).prod
     ((ContinuousLinearMap.mul ℝ ℂ (ψ (FlatLineLattice.toLattice ψ γ))).comp
       (ContinuousLinearMap.snd ℝ ℂ ℂ))
 
-/-- The holonomy map of `γ` fixes the base direction and multiplies the fibre direction by
-`ψ γ`. -/
+/-- The holonomy map of {lean}`γ` fixes the base direction and multiplies the fibre direction by
+{lean}`ψ γ`. -/
 @[simp]
 theorem holonomyCLM_apply (γ : FlatLineLattice ψ) (v : ℂ × ℂ) :
     holonomyCLM γ v = (v.1, ψ (FlatLineLattice.toLattice ψ γ) * v.2) := by
   simp [holonomyCLM]
 
-/-- The differential of the action of a lattice vector `γ` on `ℂ × ℂ` fixes the base direction and
-multiplies the fibre direction by the holonomy `ψ γ`. -/
+/-- The differential of the action of a lattice vector {lean}`γ` on $`\mathbb{C} \times \mathbb{C}`
+fixes the base direction and multiplies the fibre direction by the holonomy {lean}`ψ γ`. -/
 theorem mfderiv_vadd (γ : FlatLineLattice ψ) (p : ℂ × ℂ) :
     mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) (γ +ᵥ · : ℂ × ℂ → ℂ × ℂ) p = holonomyCLM γ := by
   -- The action is this real-linear map followed by a translation.
@@ -116,9 +131,11 @@ theorem mfderiv_vadd (γ : FlatLineLattice ψ) (p : ℂ × ℂ) :
   rw [h]
   exact (ContinuousLinearMap.hasFDerivAt _ |>.add_const _).hasMFDerivAt.mfderiv
 
-/-- **The holonomy preserves the flat form.** Each lattice vector acts on `ℂ × ℂ` by a
-symplectomorphism of `ω_ℂ ⊕ ω_ℂ`: its differential fixes the base direction and multiplies the
-fibre direction by the unit complex number `ψ γ`, which preserves the area form of `ℂ`. -/
+/-- *The holonomy preserves the flat form.* Each lattice vector acts on
+$`\mathbb{C} \times \mathbb{C}` by a symplectomorphism of
+$`\omega_{\mathbb{C}} \oplus \omega_{\mathbb{C}}`: its differential fixes the base direction and
+multiplies the fibre direction by the unit complex number {lean}`ψ γ`, which preserves the area form
+of $`\mathbb{C}`. -/
 theorem mpullback_vadd_constSmooth (γ : FlatLineLattice ψ) :
     SmoothForm.mpullback (γ +ᵥ ·) (contMDiff_const_vadd γ)
         (stdComplexSymplecticForm.prod stdComplexSymplecticForm).constSmooth =
@@ -136,17 +153,20 @@ theorem mpullback_vadd_constSmooth (γ : FlatLineLattice ψ) :
 variable [DiscreteTopology L]
 
 variable (ψ) in
-/-- **The coupling form of the flat line** of holonomy `ψ`: the descent to the flat line of the
-constant form `ω_ℂ ⊕ ω_ℂ` on `ℂ × ℂ`, `((u₁, u₂), (w₁, w₂)) ↦ Im (conj u₁ w₁) + Im (conj u₂ w₂)`,
-which the holonomy preserves. It is the coupling form `π^* ω_ℂ + d((|v|² / 2) dθ)` of the flat
-connection, read on the cover
-(`TauCeti.FlatLine.eval₂_couplingForm_mfderiv_mk_eq_normalCouplingForm`), and a Kähler form for
-the complex structure of the flat line (`TauCeti.FlatLine.isKahler_couplingForm`). -/
+/-- *The coupling form of the flat line* of holonomy {lean}`ψ`: the descent to the flat line of the
+constant form $`\omega_{\mathbb{C}} \oplus \omega_{\mathbb{C}}` on $`\mathbb{C} \times \mathbb{C}`,
+$`((u_1, u_2), (w_1, w_2)) \mapsto \operatorname{Im}(\operatorname{conj}(u_1) w_1) + \operatorname{Im}(\operatorname{conj}(u_2) w_2)`,
+which the holonomy preserves. It is the coupling form
+$`\pi^* \omega_{\mathbb{C}} + d\left(\frac{|v|^2}{2} d\theta\right)` of the flat connection, read on
+the cover ({forward}`TauCeti.FlatLine.eval₂_couplingForm_mfderiv_mk_eq_normalCouplingForm`), and a
+Kähler form for the complex structure of the flat line
+({forward}`TauCeti.FlatLine.isKahler_couplingForm`). -/
 def couplingForm : SmoothTwoForm 𝓘(ℝ, ℂ × ℂ) (FlatLine ψ) :=
   SmoothForm.addDescend (stdComplexSymplecticForm.prod stdComplexSymplecticForm).constSmooth
     mpullback_vadd_constSmooth
 
-/-- The coupling form pulls back to `ω_ℂ ⊕ ω_ℂ` along the orbit projection `ℂ × ℂ → N`. -/
+/-- The coupling form pulls back to $`\omega_{\mathbb{C}} \oplus \omega_{\mathbb{C}}` along the
+orbit projection $`\mathbb{C} \times \mathbb{C} \to N`. -/
 @[simp]
 theorem mpullback_mk_couplingForm :
     SmoothForm.mpullback (Quotient.mk (AddAction.orbitRel (FlatLineLattice ψ) (ℂ × ℂ)))
@@ -154,8 +174,8 @@ theorem mpullback_mk_couplingForm :
       (stdComplexSymplecticForm.prod stdComplexSymplecticForm).constSmooth :=
   SmoothForm.mpullback_addQuotientMk_addDescend
 
-/-- The coupling form is the unique two-form on the flat line whose pullback to `ℂ × ℂ` is
-`ω_ℂ ⊕ ω_ℂ`. -/
+/-- The coupling form is the unique two-form on the flat line whose pullback to
+$`\mathbb{C} \times \mathbb{C}` is $`\omega_{\mathbb{C}} \oplus \omega_{\mathbb{C}}`. -/
 theorem eq_couplingForm_iff {σ : SmoothTwoForm 𝓘(ℝ, ℂ × ℂ) (FlatLine ψ)} :
     σ = couplingForm ψ ↔
       SmoothForm.mpullback (Quotient.mk (AddAction.orbitRel (FlatLineLattice ψ) (ℂ × ℂ)))
@@ -163,8 +183,9 @@ theorem eq_couplingForm_iff {σ : SmoothTwoForm 𝓘(ℝ, ℂ × ℂ) (FlatLine 
         (stdComplexSymplecticForm.prod stdComplexSymplecticForm).constSmooth :=
   SmoothForm.eq_addDescend_iff
 
-/-- The coupling form in the coordinates of the cover: on the images of tangent vectors `u` and
-`w` at a point of `ℂ × ℂ`, it is `ω_ℂ(u₁, w₁) + ω_ℂ(u₂, w₂)`. -/
+/-- The coupling form in the coordinates of the cover: on the images of tangent vectors {lean}`u`
+and {lean}`w` at a point of $`\mathbb{C} \times \mathbb{C}`, it is
+$`\omega_{\mathbb{C}}(u_1, w_1) + \omega_{\mathbb{C}}(u_2, w_2)`. -/
 theorem eval₂_couplingForm_mfderiv_mk (p u w : ℂ × ℂ) :
     (couplingForm ψ).eval₂ (Quotient.mk _ p)
         (mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ)
@@ -177,10 +198,11 @@ theorem eval₂_couplingForm_mfderiv_mk (p u w : ℂ × ℂ) :
   rw [mpullback_mk_couplingForm] at h
   rw [← h, SymplecticForm.constSmooth_apply, SymplecticForm.prod_apply]
 
-/-- **The coupling form is Taubes's coupling form of the flat connection.** On the cover
-`ℂ × ℂ`, where the holonomy is carried by the deck transformations and the connection is
-trivial, the coupling form of the flat line is the coupling form `π^* ω₀ + d((|v|² / 2) dθ)`
-(`TauCeti.normalCouplingForm ω₀ 0`) of a base form `ω₀` equal to the area form of `ℂ`. -/
+/-- *The coupling form is Taubes's coupling form of the flat connection.* On the cover
+$`\mathbb{C} \times \mathbb{C}`, where the holonomy is carried by the deck transformations and the
+connection is trivial, the coupling form of the flat line is the coupling form
+$`\pi^* \omega_0 + d\left(\frac{|v|^2}{2} d\theta\right)` ({lean}`TauCeti.normalCouplingForm ω₀ 0`)
+of a base form {lean}`ω₀` equal to the area form of $`\mathbb{C}`. -/
 theorem eval₂_couplingForm_mfderiv_mk_eq_normalCouplingForm {ω₀ : ℂ → ℂ [⋀^Fin 2]→L[ℝ] ℝ}
     (hω₀ : ∀ z v v', ω₀ z ![v, v'] = stdComplexSymplecticForm v v') (p u w : ℂ × ℂ) :
     (couplingForm ψ).eval₂ (Quotient.mk _ p)
@@ -193,11 +215,11 @@ theorem eval₂_couplingForm_mfderiv_mk_eq_normalCouplingForm {ω₀ : ℂ → �
     (differentiableAt_const 0), hω₀]
   simp [normalCovariantDeriv_def, Pi.zero_def, ContinuousAlternatingMap.extDeriv_const]
 
-/-- **The coupling form of the flat line is symplectic.** -/
+/-- *The coupling form of the flat line is symplectic.* -/
 theorem isSymplectic_couplingForm : (couplingForm ψ).IsSymplectic :=
   SmoothTwoForm.isSymplectic_addDescend_iff.2 (SymplecticForm.isSymplectic_constSmooth _)
 
-/-- **The flat line is a Kähler surface**: its coupling form is closed and compatible with its
+/-- *The flat line is a Kähler surface*: its coupling form is closed and compatible with its
 complex structure, which is integrable. -/
 theorem isKahler_couplingForm :
     (couplingForm ψ).IsKahler (ofComplexManifold (ℂ × ℂ) (FlatLine ψ)) := by
@@ -216,8 +238,8 @@ theorem isKahler_couplingForm :
   exact SymplecticForm.prod_compatible stdComplexSymplecticForm_compatible
     stdComplexSymplecticForm_compatible
 
-/-- **The coupling form is compatible with the complex structure of the flat line**: it is
-invariant under multiplication by `i` on the tangent spaces and positive on every complex line. -/
+/-- *The coupling form is compatible with the complex structure of the flat line*: it is
+invariant under multiplication by $`i` on the tangent spaces and positive on every complex line. -/
 theorem compatible_couplingForm :
     (couplingForm ψ).Compatible (ofComplexManifold (ℂ × ℂ) (FlatLine ψ)) :=
   isKahler_couplingForm.compatible

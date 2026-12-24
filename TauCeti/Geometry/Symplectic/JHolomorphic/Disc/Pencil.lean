@@ -16,71 +16,80 @@ import TauCeti.Analysis.InnerProductSpace.QuadraticForm.TwoVector
 import TauCeti.Geometry.Symplectic.Complex.Module.Conjugacy
 import TauCeti.MeasureTheory.Function.Coarea.Eilenberg
 import TauCeti.Order.Interval.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A pseudoholomorphic disc through a point meeting a set of finite area in a compact set
 
-Let `F` be a finite-dimensional complex inner product space of dimension at least `2`, such as
-`ℂ²` for a chart of an almost complex four-manifold, and let `J : F → (F →L[ℝ] F)` be an almost
-complex structure of class `C²` near `0`, standard at `0`. Let `Z ⊆ F` have finite
-two-dimensional Hausdorff measure near `0`. This file shows that some nonconstant
-`J`-holomorphic disc `u` through `0` meets `Z` only inside a compact subdisc of its domain: there
-is `ρ < 1` with `‖z‖ ≤ ρ` whenever `‖z‖ < 1` and `u z ∈ Z`
-(`TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem`). When `Z` is closed,
-the preimage of `Z` in the unit disc is then closed in the closed disc of radius `ρ`, hence
-compact. Positive cohomology assignments (`TauCeti.PositiveCohomologyAssignment`) assign integers
-exactly to the discs whose preimage of `Z` is compact, and are positive on the nonconstant
-pseudoholomorphic ones meeting `Z`. For closed `Z`, such a disc through each point of `Z` is what
-turns that positivity into information at every point of `Z`. In Taubes's analysis of the
-large-parameter limits of the Seiberg–Witten equations, such discs are the input that shows that
-the zero set of a limit whose integers all vanish is empty, and they start his reconstruction of
-a pseudoholomorphic curve from the limit.
+Let $`F` be a finite-dimensional complex inner product space of dimension at least $`2`, such as
+$`\mathbb{C}^2` for a chart of an almost complex four-manifold, and let $`J`, a map from $`F` to the
+continuous $`\mathbb{R}`-linear maps from $`F` to $`F`, be an almost complex structure of class
+$`C^2` near $`0`, standard at $`0`. Let $`Z \subseteq F` have finite two-dimensional Hausdorff
+measure near $`0`. This file shows that some nonconstant $`J`-holomorphic disc $`u` through $`0`
+meets $`Z` only inside a compact subdisc of its domain: there is $`\rho < 1` with $`\|z\| \le \rho`
+whenever $`\|z\| < 1` and $`u z \in Z`
+({forward}`TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem`). When $`Z` is
+closed, the preimage of $`Z` in the unit disc is then closed in the closed disc of radius $`\rho`,
+hence compact. Positive cohomology assignments
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.PositiveCohomologyAssignment")}`TauCeti.PositiveCohomologyAssignment`)
+assign integers exactly to the discs whose preimage of $`Z` is compact, and are positive on the
+nonconstant pseudoholomorphic ones meeting $`Z`. For closed $`Z`, such a disc through each point of
+$`Z` is what turns that positivity into information at every point of $`Z`. In Taubes's analysis of
+the large-parameter limits of the Seiberg–Witten equations, such discs are the input that shows that
+the zero set of a limit whose integers all vanish is empty, and they start his reconstruction of a
+pseudoholomorphic curve from the limit.
 
-The disc is chosen in the pencil of discs through `0` whose first jets span a complex plane.
-Take orthonormal `ξ₀, η` and the discs `u_ξ` through `0` with first jets
-`ξ(s) = (ξ₀ + s η) / 2`, `|s| < 1/2`, of
-`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq`.
-Their derivatives are close to those of the complex lines `w ↦ w ξ`, and so is their dependence on
-the first jet: `Du_ξ - Du_{ξ'}` is within `‖ξ - ξ'‖ / 8` of the derivative of `w ↦ w (ξ - ξ')`.
-For the complex lines, the map `(s, z) ↦ z ξ(s)` is antilipschitz on the region `ρ < |z| < ε`,
-since `ξ₀` and `η` are orthonormal; the two closeness estimates keep it so for the discs
-(`TauCeti.norm_sub_add_mul_norm_sub_le_mul_norm_sub`). Antilipschitz maps do not decrease Hausdorff
-measure by more than a constant factor, so the set `S` of parameters `(s, z)` in this region with
-`u_{ξ(s)}(z) ∈ Z` has finite two-dimensional Hausdorff measure. By Eilenberg's inequality
-(`TauCeti.ae_finite_preimage_prodMk`), for almost every `s` the slice of `S` over `s` is finite:
-the disc `u_{ξ(s)}` meets `Z` in finitely many points with `ρ < |z| < ε`. A circle of radius
-`ρ₂ ∈ (ρ, ε)` beyond the last of those inside it, at radius `ρ₁ < ρ₂`, then bounds a disc
-`w ↦ u_{ξ(s)}(ρ₂ w)` whose preimage of `Z` lies in the closed disc of radius `ρ₁ / ρ₂`.
+The disc is chosen in the pencil of discs through $`0` whose first jets span a complex plane. Take
+orthonormal $`\xi_0, \eta` and the discs $`u_{\xi}` through $`0` with first jets
+$`\xi(s) = (\xi_0 + s \eta) / 2`, $`|s| < 1/2`, of
+{name}`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq`.
+Their derivatives are close to those of the complex lines $`w \mapsto w \xi`, and so is their
+dependence on the first jet: $`Du_{\xi} - Du_{\xi'}` is within $`\|\xi - \xi'\| / 8` of the
+derivative of $`w \mapsto w (\xi - \xi')`. For the complex lines, the map $`(s, z) \mapsto z \xi(s)`
+is antilipschitz on the region $`\rho < |z| < \varepsilon`, since $`\xi_0` and $`\eta` are
+orthonormal; the two closeness estimates keep it so for the discs
+({forward}`TauCeti.norm_sub_add_mul_norm_sub_le_mul_norm_sub`). Antilipschitz maps do not decrease
+Hausdorff measure by more than a constant factor, so the set $`S` of parameters $`(s, z)` in this
+region with $`u_{\xi(s)}(z) \in Z` has finite two-dimensional Hausdorff measure. By Eilenberg's
+inequality ({name}`TauCeti.ae_finite_preimage_prodMk`), for almost every $`s` the slice of $`S` over
+$`s` is finite: the disc $`u_{\xi(s)}` meets $`Z` in finitely many points with
+$`\rho < |z| < \varepsilon`. A circle of radius $`\rho_2 \in (\rho, \varepsilon)` beyond the last of
+those inside it, at radius $`\rho_1 < \rho_2`, then bounds a disc $`w \mapsto u_{\xi(s)}(\rho_2 w)`
+whose preimage of $`Z` lies in the closed disc of radius $`\rho_1 / \rho_2`.
 
-The theorem itself needs no closedness of `Z`; closedness only enters in deducing that the
-preimage of `Z` is compact. The disc stays inside any prescribed ball about `0` in which `Z` has
+The theorem itself needs no closedness of $`Z`; closedness only enters in deducing that the
+preimage of $`Z` is compact. The disc stays inside any prescribed ball about $`0` in which $`Z` has
 finite measure.
 
-The same holds through any point `p` of a finite-dimensional real normed space of dimension at
-least `4`, for a structure of class `C²` near `p` that need not be standard there
-(`TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem_of_four_le_finrank`):
-a real-linear frame `Φ : ℂⁿ → E` with `J(p) Φ = Φ i` reads `J` near `p` as a structure on `ℂⁿ`
-standard at `0`, and the affine map `x ↦ p + Φ x` carries the disc found there back. This is the
-form in which the disc is read in a chart of an almost complex manifold.
+The same holds through any point $`p` of a finite-dimensional real normed space of dimension at
+least $`4`, for a structure of class $`C^2` near $`p` that need not be standard there
+({forward}`TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem_of_four_le_finrank`):
+a real-linear frame $`\Phi : \mathbb{C}^n \to E` with $`J(p) \Phi = \Phi i` reads $`J` near $`p` as
+a structure on $`\mathbb{C}^n` standard at $`0`, and the affine map $`x \mapsto p + \Phi x` carries
+the disc found there back. This is the form in which the disc is read in a chart of an almost
+complex manifold.
 
 ## Main results
 
-* `TauCeti.IsNearLinearDiscFamily`: a family of maps `u_ξ` through `0`, indexed by first jets
-  `‖ξ‖ ≤ 1`, that are close to the complex lines `w ↦ w ξ` in `C¹`, together with their
-  dependence on `ξ`.
-* `TauCeti.norm_sub_add_mul_norm_sub_le_mul_norm_sub`: the pencil of discs through `0` with first
-  jets `(ξ₀ + s η) / 2` is antilipschitz in `(s, z)` on `ρ ≤ |z| < ε`.
-* `TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem`: a nonconstant
-  `J`-holomorphic disc through `0` whose preimage of a set `Z` of finite two-dimensional Hausdorff
-  measure near `0` lies in a closed disc of radius less than `1`.
-* `TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem_of_four_le_finrank`:
-  the same through any point of a real chart of dimension at least `4`.
+* {forward}`TauCeti.IsNearLinearDiscFamily`: a family of maps $`u_{\xi}` through $`0`, indexed by
+  first jets $`\|\xi\| \le 1`, that are close to the complex lines $`w \mapsto w \xi` in $`C^1`,
+  together with their dependence on $`\xi`.
+* {forward}`TauCeti.norm_sub_add_mul_norm_sub_le_mul_norm_sub`: the pencil of discs through $`0`
+  with first jets $`(\xi_0 + s \eta) / 2` is antilipschitz in $`(s, z)` on
+  $`\rho \le |z| < \varepsilon`.
+* {forward}`TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem`: a nonconstant
+  $`J`-holomorphic disc through $`0` whose preimage of a set $`Z` of finite two-dimensional
+  Hausdorff measure near $`0` lies in a closed disc of radius less than $`1`.
+* {forward}`TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem_of_four_le_finrank`:
+  the same through any point of a real chart of dimension at least $`4`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6.
-* H. Federer, *Geometric Measure Theory*, 2.10.25.
+* H. Federer, _Geometric Measure Theory_, 2.10.25.
 -/
 
 public section
@@ -94,30 +103,33 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- The first jets `(ξ₀ + s η) / 2` of the pencil have norm at most `1` for unit `ξ₀, η` and
-`|s| < 1/2`. -/
+/-- The first jets $`(\xi_0 + s \eta) / 2` of the pencil have norm at most $`1` for unit
+$`\xi_0, \eta` and $`|s| < 1/2`. -/
 private theorem norm_two_inv_smul_add_smul_le {ξ₀ η : F} (h₀ : ‖ξ₀‖ = 1) (hη : ‖η‖ = 1) {s : ℂ}
     (hs : ‖s‖ < 2⁻¹) : ‖(2⁻¹ : ℂ) • (ξ₀ + s • η)‖ ≤ 1 := by
   rw [norm_smul, norm_inv, Complex.norm_ofNat]
   have := (norm_add_le ξ₀ (s • η)).trans_eq (by rw [norm_smul, h₀, hη, mul_one])
   linarith
 
-/-- A family of maps `u_ξ : ℂ → F`, indexed by first jets `‖ξ‖ ≤ 1`, that are close to the complex
-lines `w ↦ w ξ` on the disc of radius `ε`: each `u_ξ` is differentiable there and passes through
-`0`, its derivative is within `κ` of the derivative of `w ↦ w ξ`, and its dependence on the first
-jet is close to that of the complex lines, in that `Du_ξ - Du_{ξ'}` is within `‖ξ - ξ'‖ / 8` of
-the derivative of `w ↦ w (ξ - ξ')`. The `J`-holomorphic discs of
-`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq`
+/-- A family of maps $`u_{\xi} : \mathbb{C} \to F`, indexed by first jets $`\|\xi\| \le 1`, that are
+close to the complex lines $`w \mapsto w \xi` on the disc of radius {lean}`ε`: each $`u_{\xi}` is
+differentiable there and passes through $`0`, its derivative is within {lean}`κ` of the derivative
+of $`w \mapsto w \xi`, and its dependence on the first jet is close to that of the complex lines, in
+that $`Du_{\xi} - Du_{\xi'}` is within $`\|\xi - \xi'\| / 8` of the derivative of
+$`w \mapsto w (\xi - \xi')`. The $`J`-holomorphic discs of
+{name}`TauCeti.exists_pos_exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_sub_le_and_apply_smul_eq`
 form such a family. -/
 structure IsNearLinearDiscFamily (u : F → ℂ → F) (ε κ : ℝ) : Prop where
-  /-- Each `u_ξ` is differentiable on the disc of radius `ε`. -/
+  /-- Each $`u_{\xi}` is differentiable on the disc of radius {lean}`ε`. -/
   differentiableOn : ∀ ξ : F, ‖ξ‖ ≤ 1 → DifferentiableOn ℝ (u ξ) (ball 0 ε)
-  /-- Each `u_ξ` passes through `0`. -/
+  /-- Each $`u_{\xi}` passes through $`0`. -/
   apply_zero : ∀ ξ : F, ‖ξ‖ ≤ 1 → u ξ 0 = 0
-  /-- The derivative of `u_ξ` is within `κ` of that of the complex line `w ↦ w ξ`. -/
+  /-- The derivative of $`u_{\xi}` is within {lean}`κ` of that of the complex line
+  $`w \mapsto w \xi`. -/
   norm_fderiv_sub_le : ∀ ξ : F, ‖ξ‖ ≤ 1 → ∀ z ∈ ball (0 : ℂ) ε,
     ‖fderiv ℝ (u ξ) z - (ContinuousLinearMap.id ℝ ℂ).smulRight ξ‖ ≤ κ
-  /-- `Du_ξ - Du_{ξ'}` is within `‖ξ - ξ'‖ / 8` of the derivative of `w ↦ w (ξ - ξ')`. -/
+  /-- $`Du_{\xi} - Du_{\xi'}` is within $`\|\xi - \xi'\| / 8` of the derivative of
+  $`w \mapsto w (\xi - \xi')`. -/
   norm_fderiv_sub_fderiv_sub_le : ∀ ξ ξ' : F, ‖ξ‖ ≤ 1 → ‖ξ'‖ ≤ 1 → ∀ z ∈ ball (0 : ℂ) ε,
     ‖fderiv ℝ (u ξ) z - fderiv ℝ (u ξ') z -
       (ContinuousLinearMap.id ℝ ℂ).smulRight (ξ - ξ')‖ ≤ 8⁻¹ * ‖ξ - ξ'‖
@@ -126,8 +138,8 @@ namespace IsNearLinearDiscFamily
 
 variable {u : F → ℂ → F} {ε κ : ℝ}
 
-/-- A family close to the complex lines within `κ` on a disc is so within every `κ' ≥ κ` on every
-smaller disc. -/
+/-- A family close to the complex lines within {lean}`κ` on a disc is so within every
+$`\kappa' \ge \kappa` on every smaller disc. -/
 theorem mono (hu : IsNearLinearDiscFamily u ε κ) {ε' κ' : ℝ} (hε : ε' ≤ ε) (hκ : κ ≤ κ') :
     IsNearLinearDiscFamily u ε' κ' where
   differentiableOn ξ hξ := (hu.differentiableOn ξ hξ).mono (ball_subset_ball hε)
@@ -141,7 +153,7 @@ private theorem differentiableAt (hu : IsNearLinearDiscFamily u ε κ) {ξ : F} 
     {z : ℂ} (hz : z ∈ ball (0 : ℂ) ε) : DifferentiableAt ℝ (u ξ) z :=
   (hu.differentiableOn ξ hξ).differentiableAt (isOpen_ball.mem_nhds hz)
 
-/-- `u_ξ - (w ↦ w ξ)` is `κ`-Lipschitz on the disc of radius `ε`. -/
+/-- $`u_{\xi} - (w \mapsto w \xi)` is {lean}`κ`-Lipschitz on the disc of radius {lean}`ε`. -/
 private theorem norm_sub_smul_sub_sub_smul_le (hu : IsNearLinearDiscFamily u ε κ) {ξ : F}
     (hξ : ‖ξ‖ ≤ 1) {z z' : ℂ} (hz : z ∈ ball (0 : ℂ) ε) (hz' : z' ∈ ball (0 : ℂ) ε) :
     ‖(u ξ z - z • ξ) - (u ξ z' - z' • ξ)‖ ≤ κ * ‖z - z'‖ := by
@@ -149,7 +161,8 @@ private theorem norm_sub_smul_sub_sub_smul_le (hu : IsNearLinearDiscFamily u ε 
   simpa [sub_smul] using Convex.norm_image_sub_le_of_norm_fderiv_le'
     (fun w hw ↦ hu.differentiableAt hξ hw) (hu.norm_fderiv_sub_le ξ hξ) (convex_ball _ _) hz' hz
 
-/-- `u_ξ(z) - u_{ξ'}(z)` is within `‖ξ - ξ'‖ ‖z‖ / 8` of `z (ξ - ξ')` on the disc of radius `ε`. -/
+/-- $`u_{\xi}(z) - u_{\xi'}(z)` is within $`\|\xi - \xi'\| \|z\| / 8` of $`z (\xi - \xi')` on the
+disc of radius {lean}`ε`. -/
 private theorem norm_sub_sub_smul_sub_le (hu : IsNearLinearDiscFamily u ε κ) {ξ ξ' : F}
     (hξ : ‖ξ‖ ≤ 1) (hξ' : ‖ξ'‖ ≤ 1) {z : ℂ} (hz : z ∈ ball (0 : ℂ) ε) :
     ‖u ξ z - u ξ' z - z • (ξ - ξ')‖ ≤ 8⁻¹ * ‖ξ - ξ'‖ * ‖z‖ := by
@@ -161,7 +174,7 @@ private theorem norm_sub_sub_smul_sub_le (hu : IsNearLinearDiscFamily u ε κ) {
     (convex_ball _ _) (mem_ball_self (pos_of_mem_ball hz)) hz
   simpa [hu.apply_zero ξ hξ, hu.apply_zero ξ' hξ'] using h
 
-/-- A map of the family is bounded by `(1 + κ) ‖z‖` on the disc of radius `ε`. -/
+/-- A map of the family is bounded by $`(1 + \kappa) \|z\|` on the disc of radius {lean}`ε`. -/
 private theorem norm_apply_le (hu : IsNearLinearDiscFamily u ε κ) {ξ : F} (hξ : ‖ξ‖ ≤ 1) {z : ℂ}
     (hz : z ∈ ball (0 : ℂ) ε) : ‖u ξ z‖ ≤ (1 + κ) * ‖z‖ := by
   have h := hu.norm_sub_smul_sub_sub_smul_le hξ hz (mem_ball_self (pos_of_mem_ball hz))
@@ -176,15 +189,15 @@ section Pencil
 
 variable {u : F → ℂ → F} {ε κ : ℝ}
 
-/-- **The pencil of discs through `0` is antilipschitz away from `0`.** Let `ξ₀, η` be orthonormal
-and let `u_ξ`, for `‖ξ‖ ≤ 1`, be a family of maps through `0` on the disc of radius `ε` close to the
-complex lines (`TauCeti.IsNearLinearDiscFamily`): differentiable, with derivatives within
-`κ ≤ 1 / 16` of those of the complex lines `w ↦ w ξ`, and with first-jet dependence within
-`‖ξ - ξ'‖ / 8` of that of the complex lines. Then the pencil `(s, z) ↦ u_{ξ(s)}(z)` with
-`ξ(s) = (ξ₀ + s η) / 2` satisfies, for `|s|, |s'| < 1/2`, `z, z'` in the disc of radius `ε` and
-`ρ ≤ |z|`,
+/-- *The pencil of discs through $`0` is antilipschitz away from $`0`.* Let $`\xi_0, \eta` be
+orthonormal and let $`u_{\xi}`, for $`\|\xi\| \le 1`, be a family of maps through $`0` on the disc
+of radius {lean}`ε` close to the complex lines ({name}`TauCeti.IsNearLinearDiscFamily`):
+differentiable, with derivatives within $`\kappa \le 1 / 16` of those of the complex lines
+$`w \mapsto w \xi`, and with first-jet dependence within $`\|\xi - \xi'\| / 8` of that of the
+complex lines. Then the pencil $`(s, z) \mapsto u_{\xi(s)}(z)` with $`\xi(s) = (\xi_0 + s \eta) / 2`
+satisfies, for $`|s|, |s'| < 1/2`, $`z, z'` in the disc of radius {lean}`ε` and $`\rho \le |z|`,
 
-`|z - z'| + ρ |s - s'| ≤ 16 ‖u_{ξ(s)}(z) - u_{ξ(s')}(z')‖`. -/
+$`|z - z'| + \rho |s - s'| \le 16 \|u_{\xi(s)}(z) - u_{\xi(s')}(z')\|`. -/
 theorem norm_sub_add_mul_norm_sub_le_mul_norm_sub {ξ₀ η : F} (h₀ : ‖ξ₀‖ = 1) (hη : ‖η‖ = 1)
     (h : ⟪ξ₀, η⟫_ℂ = 0) (hκ : κ ≤ 16⁻¹) (hu : IsNearLinearDiscFamily u ε κ)
     {s s' : ℂ} (hs : ‖s‖ < 2⁻¹) (hs' : ‖s'‖ < 2⁻¹) {ρ : ℝ} {z z' : ℂ} (hz : z ∈ ball (0 : ℂ) ε)
@@ -224,10 +237,11 @@ theorem norm_sub_add_mul_norm_sub_le_mul_norm_sub {ξ₀ η : F} (h₀ : ‖ξ�
     (norm_nonneg (s - s')), mul_le_mul_of_nonneg_right hρ (norm_nonneg (s - s')),
     mul_le_mul_of_nonneg_right hκ (norm_nonneg (z - z'))]
 
-/-- **The parameters of the pencil meeting `Z` form a set of finite area.** Under the hypotheses of
-`TauCeti.norm_sub_add_mul_norm_sub_le_mul_norm_sub`, let `0 < ρ ≤ 1` and let `Z` have finite
-two-dimensional Hausdorff measure in the ball of radius `r ≥ 2 ε`. Then the parameters `(s, z)`
-with `|s| < 1/2` and `ρ < |z| < ε` at which the disc `u_{ξ(s)}` meets `Z` form a set of finite
+/-- *The parameters of the pencil meeting {lean}`Z` form a set of finite area.* Under the hypotheses
+of {name}`TauCeti.norm_sub_add_mul_norm_sub_le_mul_norm_sub`, let $`0 < \rho \le 1` and let
+{lean}`Z` have finite two-dimensional Hausdorff measure in the ball of radius
+$`r \ge 2 \varepsilon`. Then the parameters $`(s, z)` with $`|s| < 1/2` and
+$`\rho < |z| < \varepsilon` at which the disc $`u_{\xi(s)}` meets {lean}`Z` form a set of finite
 two-dimensional Hausdorff measure: the pencil is antilipschitz there and maps into that ball. -/
 private theorem hausdorffMeasure_setOf_pencil_mem_ne_top [MeasurableSpace F] [BorelSpace F]
     {ξ₀ η : F} (h₀ : ‖ξ₀‖ = 1) (hη : ‖η‖ = 1) (h : ⟪ξ₀, η⟫_ℂ = 0) (hκ : κ ≤ 16⁻¹)
@@ -268,12 +282,14 @@ private theorem hausdorffMeasure_setOf_pencil_mem_ne_top [MeasurableSpace F] [Bo
     (ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg zero_le_two ENNReal.coe_ne_top) hZ)
     (hf.hausdorffMeasure_preimage_le zero_le_two _)
 
-/-- **A disc of the pencil meeting `Z` only inside a smaller circle.** Let `F` have dimension at
-least `2`, let `u_ξ`, for `‖ξ‖ ≤ 1`, be a family of maps through `0` on the disc of radius `ε₀`
-close to the complex lines within `1 / 16` (`TauCeti.IsNearLinearDiscFamily`), and let `Z` have
-finite two-dimensional Hausdorff measure in the ball of radius `r`. Then there are `ε ≤ ε₀` with
-`2 ε ≤ r`, a nonzero first jet `‖ξ‖ ≤ 1` and radii `0 ≤ ρ₁ < ρ₂ < ε` such that every `z` with
-`‖z‖ < ρ₂` and `u_ξ(z) ∈ Z` has `‖z‖ ≤ ρ₁`. -/
+/-- *A disc of the pencil meeting {lean}`Z` only inside a smaller circle.* Let {lean}`F` have
+dimension at least $`2`, let $`u_{\xi}`, for $`\|\xi\| \le 1`, be a family of maps through $`0` on
+the disc of radius {lean}`ε₀` close to the complex lines within $`1 / 16`
+({name}`TauCeti.IsNearLinearDiscFamily`), and let {lean}`Z` have finite two-dimensional Hausdorff
+measure in the ball of radius {lean}`r`. Then there are $`\varepsilon \le \varepsilon_0` with
+$`2 \varepsilon \le r`, a nonzero first jet $`\|\xi\| \le 1` and radii
+$`0 \le \rho_1 < \rho_2 < \varepsilon` such that every $`z` with $`\|z\| < \rho_2` and
+$`u_{\xi}(z) \in Z` has $`\|z\| \le \rho_1`. -/
 private theorem exists_ne_zero_forall_norm_le_of_mem [FiniteDimensional ℂ F] [MeasurableSpace F]
     [BorelSpace F] (hF : 2 ≤ finrank ℂ F) {ε₀ : ℝ} (hε₀ : 0 < ε₀)
     (hu : IsNearLinearDiscFamily u ε₀ 16⁻¹) {Z : Set F} {r : ℝ} (hr : 0 < r)
@@ -319,16 +335,17 @@ private theorem exists_ne_zero_forall_norm_le_of_mem [FiniteDimensional ℂ F] [
 
 end Pencil
 
-/-- **A pseudoholomorphic disc through a point meeting a set of finite area in a compact set.** Let
-`F` be a finite-dimensional complex inner product space of dimension at least `2` and let
-`J : F → (F →L[ℝ] F)` be of class `C²` near `0`, with `J(0) v = i v` and `J(x)² = -1` near `0`,
-as for an almost complex structure in coordinates centred at a point where it is standard. Let
-`Z ⊆ F` have finite two-dimensional Hausdorff measure in the ball of radius `r > 0` about `0`. Then
-there are `R > 1` and a map `u : ℂ → F`, `C¹` on the disc of radius `R`, with `u(0) = 0` and nonzero
-first jet `∂ₛu(0)`, solving `∂ₛu + J(u) ∂ₜu = 0` on that disc and mapping it into the ball of
-radius `r`, together with `ρ < 1` such that every `z` in the unit disc with `u(z) ∈ Z` has
-`‖z‖ ≤ ρ`. So the restriction of `u` to the unit disc is a nonconstant `J`-holomorphic disc
-through `0` whose preimage of `Z` lies in a compact subdisc. -/
+/-- *A pseudoholomorphic disc through a point meeting a set of finite area in a compact set.* Let
+{lean}`F` be a finite-dimensional complex inner product space of dimension at least $`2` and let
+{lean}`J : F → (F →L[ℝ] F)` be of class $`C^2` near $`0`, with $`J(0)(v) = i v` and $`J(x)^2 = -1`
+near $`0`, as for an almost complex structure in coordinates centred at a point where it is
+standard. Let $`Z \subseteq F` have finite two-dimensional Hausdorff measure in the ball of radius
+$`r > 0` about $`0`. Then there are $`R > 1` and a map $`u : \mathbb{C} \to F`, $`C^1` on the disc
+of radius $`R`, with $`u(0) = 0` and nonzero first jet $`\partial_s u(0)`, solving
+$`\partial_s u + J(u) \partial_t u = 0` on that disc and mapping it into the ball of radius
+{lean}`r`, together with $`\rho < 1` such that every $`z` in the unit disc with $`u(z) \in Z` has
+$`\|z\| \le \rho`. So the restriction of $`u` to the unit disc is a nonconstant
+{lean}`J`-holomorphic disc through $`0` whose preimage of {lean}`Z` lies in a compact subdisc. -/
 theorem exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem [FiniteDimensional ℂ F]
     [MeasurableSpace F] [BorelSpace F] (hF : 2 ≤ finrank ℂ F) {J : F → F →L[ℝ] F}
     (hJ : ContDiffAt ℝ 2 J 0) (hJ0 : ∀ v, J 0 v = I • v)
@@ -379,17 +396,19 @@ theorem exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem [FiniteD
     rwa [norm_smul, Real.norm_of_nonneg hρ₂.le] at hz
 
 
-/-- **A pseudoholomorphic disc through any point of a real chart.** Let `E` be a finite-dimensional
-real normed space of dimension at least `4`, such as a chart of an almost complex four-manifold,
-and let `J : E → (E →L[ℝ] E)` be of class `C²` near `p`, with `J(x)² = -1` near `p`. Let `Z ⊆ E`
-have finite two-dimensional Hausdorff measure in the ball of radius `r > 0` about `p`. Then there
-are `R > 1` and a map `u : ℂ → E`, `C¹` on the disc of radius `R`, with `u(0) = p` and nonzero
-first jet `∂ₛu(0)`, solving `∂ₛu + J(u) ∂ₜu = 0` on that disc and mapping it into the ball of
-radius `r` about `p`, together with `ρ < 1` such that every `z` in the unit disc with `u(z) ∈ Z`
-has `‖z‖ ≤ ρ`. Unlike `TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem`,
-the structure need not be standard at `p`: a real-linear frame `ℂⁿ → E` carrying `i` to `J(p)`
-(`ContinuousLinearMap.exists_continuousLinearEquiv_euclideanSpace_comp_eq_comp_I_smul`) reduces
-to that case. -/
+/-- *A pseudoholomorphic disc through any point of a real chart.* Let {lean}`E` be a
+finite-dimensional real normed space of dimension at least $`4`, such as a chart of an almost
+complex four-manifold, and let {lean}`J : E → (E →L[ℝ] E)` be of class $`C^2` near {lean}`p`, with
+$`J(x)^2 = -1` near {lean}`p`. Let $`Z \subseteq E` have finite two-dimensional Hausdorff measure in
+the ball of radius $`r > 0` about {lean}`p`. Then there are $`R > 1` and a map
+$`u : \mathbb{C} \to E`, $`C^1` on the disc of radius $`R`, with $`u(0) = p` and nonzero first jet
+$`\partial_s u(0)`, solving $`\partial_s u + J(u) \partial_t u = 0` on that disc and mapping it into
+the ball of radius {lean}`r` about {lean}`p`, together with $`\rho < 1` such that every $`z` in the
+unit disc with $`u(z) \in Z` has $`\|z\| \le \rho`. Unlike
+{name}`TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem`, the structure need
+not be standard at {lean}`p`: a real-linear frame $`\mathbb{C}^n \to E` carrying $`i` to $`J(p)`
+({name}`ContinuousLinearMap.exists_continuousLinearEquiv_euclideanSpace_comp_eq_comp_I_smul`)
+reduces to that case. -/
 theorem exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem_of_four_le_finrank
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (hE : 4 ≤ finrank ℝ E) {J : E → E →L[ℝ] E} {p : E}

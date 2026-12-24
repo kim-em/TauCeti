@@ -8,80 +8,87 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Diffeomorph
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Torus.Translation
 public import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling the normal operator of a torus back along a finite cover
 
-Let `Λ' ≤ Λ` be discrete subgroups of `ℂ`, so that the projection `f : ℂ ⧸ Λ' → ℂ ⧸ Λ`
-(`AddSubgroup.quotientMapOfLE`) is a covering map of tori, a local diffeomorphism
-(`AddSubgroup.isLocalDiffeomorph_quotientMapOfLE`). In Taubes's count of pseudoholomorphic
-curves a square-zero torus `C = ℂ ⧸ Λ` enters with the determinant signs of its normal operator
-`D = ∂bar + ν + μ conj` on the unbranched covers `C' = ℂ ⧸ Λ'`, and the sign of the operator on a
-double cover is compared with the signs on `C` through the eigenspaces of the deck involution. The
-realization of `D` is a map `W^{1,p}(C, ℂ) → Lᵖ(C, Λ^{0,1})` (`TauCeti.torusCauchyRiemannSobolevL`).
-Pulling back along `f` is the map of sections `σ ↦ σ ∘ f`
-(`TauCeti.SobolevSection.compLocalDiffeomorphL`), whose image is the space of deck-invariant
-sections (`TauCeti.SobolevSection.mem_range_compLocalDiffeomorphL_iff`). This file supplies the
-same description on the target side, and intertwines the two pullbacks with the operators.
+Let $`\Lambda' \le \Lambda` be discrete subgroups of $`\mathbb{C}`, so that the projection
+$`f : \mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` ({name}`AddSubgroup.quotientMapOfLE`) is a
+covering map of tori, a local diffeomorphism
+({name}`AddSubgroup.isLocalDiffeomorph_quotientMapOfLE`). In Taubes's count of pseudoholomorphic
+curves a square-zero torus $`C = \mathbb{C} / \Lambda` enters with the determinant signs of its
+normal operator $`D = \bar\partial + \nu + \mu \operatorname{conj}` on the unbranched covers
+$`C' = \mathbb{C} / \Lambda'`, and the sign of the operator on a double cover is compared with the
+signs on $`C` through the eigenspaces of the deck involution. The realization of $`D` is a map
+$`W^{1,p}(C, \mathbb{C}) \to L^p(C, \Lambda^{0,1})` ({name}`TauCeti.torusCauchyRiemannSobolevL`).
+Pulling back along $`f` is the map of sections $`\sigma \mapsto \sigma \circ f`
+({name}`TauCeti.SobolevSection.compLocalDiffeomorphL`), whose image is the space of deck-invariant
+sections ({name}`TauCeti.SobolevSection.mem_range_compLocalDiffeomorphL_iff`). This file supplies
+the same description on the target side, and intertwines the two pullbacks with the operators.
 
-**One-forms.** The derivative of `f` is the identity of `ℂ` in the canonical trivializations of
-the tangent bundles, so a one-form `θ` on `C` pulls back to `x ↦ θ (f x)`. On the Sobolev one-forms
-`W^{k,p}(C, T^*C ⊗ F)` this is `TauCeti.torusOneFormCoverL`
-(`TauCeti.SobolevSection.Represents.torusOneFormCoverL`), the precomposition of one-forms with the
-local diffeomorphism `f` (`TauCeti.torusOneFormCompL`), which reads one-forms as sections of a
-trivial bundle (`TauCeti.torusOneFormSobolevEquiv`) and pulls these back along `f`. It is
-injective (`TauCeti.torusOneFormCoverL_injective`) and commutes with the `(0,1)`-projection
-(`TauCeti.torusOneFormCoverL_zeroOnePartSobolevL`), so it restricts to an injective, complex
-linear map of the Sobolev `(0,1)`-forms (`TauCeti.torusZeroOneCoverL`, an instance of
-`TauCeti.torusZeroOneCompL`; `TauCeti.torusZeroOneCoverL_injective`,
-`TauCeti.torusZeroOneCoverL_almostComplexStructure`).
+*One-forms.* The derivative of $`f` is the identity of $`\mathbb{C}` in the canonical
+trivializations of the tangent bundles, so a one-form $`\theta` on $`C` pulls back to
+$`x \mapsto \theta(f(x))`. On the Sobolev one-forms $`W^{k,p}(C, T^*C \otimes F)` this is
+{forward}`TauCeti.torusOneFormCoverL`
+({forward}`TauCeti.SobolevSection.Represents.torusOneFormCoverL`), the precomposition of one-forms
+with the local diffeomorphism $`f` ({name}`TauCeti.torusOneFormCompL`), which reads one-forms as
+sections of a trivial bundle ({name}`TauCeti.torusOneFormSobolevEquiv`) and pulls these back along
+$`f`. It is injective ({forward}`TauCeti.torusOneFormCoverL_injective`) and commutes with the
+$`(0,1)`-projection ({forward}`TauCeti.torusOneFormCoverL_zeroOnePartSobolevL`), so it restricts to
+an injective, complex linear map of the Sobolev $`(0,1)`-forms
+({forward}`TauCeti.torusZeroOneCoverL`, an instance of {name}`TauCeti.torusZeroOneCompL`;
+{forward}`TauCeti.torusZeroOneCoverL_injective`,
+{forward}`TauCeti.torusZeroOneCoverL_almostComplexStructure`).
 
-**Descent.** The deck transformations of `f` are the translations of `C'` by the elements `a`
-with `f a = 0`, and the pulled-back `(0,1)`-forms are invariant under them
-(`TauCeti.torusZeroOneTranslateL_torusZeroOneCoverL`). Conversely a `(0,1)`-form on `C'` invariant
-under every deck translation is pulled back from `C`
-(`TauCeti.mem_range_torusZeroOneCoverL_iff`), so the pulled-back forms are a closed subspace
-(`TauCeti.isClosed_range_torusZeroOneCoverL`). On a double cover, whose deck group is generated by
-one translation `a₀`, they are the `1`-eigenspace of the deck involution
-(`TauCeti.range_torusZeroOneCoverL_eq_eigenspace`). On a cyclic cover, whose fibres are the
-orbits of the translation by `a`, the pulled-back sections and `(0,1)`-forms are the
-`1`-eigenspaces of that translation
-(`TauCeti.SobolevSection.range_compLocalDiffeomorphL_quotientMapOfLE_eq_eigenspace_of_cyclic`,
-`TauCeti.range_torusZeroOneCoverL_eq_eigenspace_of_cyclic`).
+*Descent.* The deck transformations of $`f` are the translations of $`C'` by the elements $`a` with
+$`f(a) = 0`, and the pulled-back $`(0,1)`-forms are invariant under them
+({forward}`TauCeti.torusZeroOneTranslateL_torusZeroOneCoverL`). Conversely a $`(0,1)`-form on $`C'`
+invariant under every deck translation is pulled back from $`C`
+({forward}`TauCeti.mem_range_torusZeroOneCoverL_iff`), so the pulled-back forms are a closed
+subspace ({forward}`TauCeti.isClosed_range_torusZeroOneCoverL`). On a double cover, whose deck group
+is generated by one translation $`a_0`, they are the $`1`-eigenspace of the deck involution
+({forward}`TauCeti.range_torusZeroOneCoverL_eq_eigenspace`). On a cyclic cover, whose fibres are the
+orbits of the translation by $`a`, the pulled-back sections and $`(0,1)`-forms are the
+$`1`-eigenspaces of that translation
+({forward}`TauCeti.SobolevSection.range_compLocalDiffeomorphL_quotientMapOfLE_eq_eigenspace_of_cyclic`,
+{forward}`TauCeti.range_torusZeroOneCoverL_eq_eigenspace_of_cyclic`).
 
-**The operator.** If the coefficients `ν'`, `μ'` of the operator on `C'` are pulled back from
-`ν`, `μ` on `C`, then `D' (σ ∘ f) = (D σ) ∘ f` for every function `σ`
-(`TauCeti.torusCauchyRiemannOperator_comp_quotientMapOfLE`), and for `1 ≤ p < ∞` the realizations
-satisfy `D' ∘ f^* = f^* ∘ D`
-(`TauCeti.torusCauchyRiemannSobolevL_comp_compLocalDiffeomorphL_quotientMapOfLE`), an instance of
-`TauCeti.torusCauchyRiemannSobolevL_comp_compLocalDiffeomorphL`.
+*The operator.* If the coefficients $`\nu'`, $`\mu'` of the operator on $`C'` are pulled back from
+$`\nu`, $`\mu` on $`C`, then $`D' (\sigma \circ f) = (D \sigma) \circ f` for every function
+$`\sigma` ({forward}`TauCeti.torusCauchyRiemannOperator_comp_quotientMapOfLE`), and for
+$`1 \le p < \infty` the realizations satisfy $`D' \circ f^* = f^* \circ D`
+({forward}`TauCeti.torusCauchyRiemannSobolevL_comp_compLocalDiffeomorphL_quotientMapOfLE`), an
+instance of {name}`TauCeti.torusCauchyRiemannSobolevL_comp_compLocalDiffeomorphL`.
 
-So on a double cover with deck translation `a₀`, the pullbacks identify `W^{1,p}(C, ℂ)` and
-`Lᵖ(C, Λ^{0,1})` with the `1`-eigenspaces of the deck involution, compatibly with the
-realizations of `D` and `D'`: the restriction of `D'` to the `1`-eigenspaces is `D` read through
-these identifications.
+So on a double cover with deck translation $`a_0`, the pullbacks identify $`W^{1,p}(C, \mathbb{C})`
+and $`L^p(C, \Lambda^{0,1})` with the $`1`-eigenspaces of the deck involution, compatibly with the
+realizations of $`D` and $`D'`: the restriction of $`D'` to the $`1`-eigenspaces is $`D` read
+through these identifications.
 
 ## Main definitions
 
-* `TauCeti.torusOneFormCoverL`: the pullback of Sobolev one-forms along a cover of tori.
-* `TauCeti.torusZeroOneCoverL`: its restriction to the Sobolev `(0,1)`-forms.
+* {forward}`TauCeti.torusOneFormCoverL`: the pullback of Sobolev one-forms along a cover of tori.
+* {forward}`TauCeti.torusZeroOneCoverL`: its restriction to the Sobolev $`(0,1)`-forms.
 
 ## Main results
 
-* `TauCeti.torusZeroOneCoverL_injective`: the pullback of `(0,1)`-forms is injective.
-* `TauCeti.mem_range_torusZeroOneCoverL_iff`: the pulled-back `(0,1)`-forms are the
+* {forward}`TauCeti.torusZeroOneCoverL_injective`: the pullback of $`(0,1)`-forms is injective.
+* {forward}`TauCeti.mem_range_torusZeroOneCoverL_iff`: the pulled-back $`(0,1)`-forms are the
   deck-invariant ones.
-* `TauCeti.range_torusZeroOneCoverL_eq_eigenspace`: on a double cover, they are the
-  `1`-eigenspace of the deck involution.
-* `TauCeti.range_torusZeroOneCoverL_eq_eigenspace_of_cyclic`: on a cyclic cover, they are the
-  `1`-eigenspace of the deck translation.
-* `TauCeti.torusCauchyRiemannSobolevL_comp_compLocalDiffeomorphL_quotientMapOfLE`: the pullbacks
-  intertwine the realizations of the normal operators of the torus and of its cover.
+* {forward}`TauCeti.range_torusZeroOneCoverL_eq_eigenspace`: on a double cover, they are the
+  $`1`-eigenspace of the deck involution.
+* {forward}`TauCeti.range_torusZeroOneCoverL_eq_eigenspace_of_cyclic`: on a cyclic cover, they are
+  the $`1`-eigenspace of the deck translation.
+* {forward}`TauCeti.torusCauchyRiemannSobolevL_comp_compLocalDiffeomorphL_quotientMapOfLE`: the
+  pullbacks intertwine the realizations of the normal operators of the torus and of its cover.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
 -/
 
 public section
@@ -105,13 +112,14 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimension
   (A : FiniteBundleAtlas ℂ (ℂ ⧸ Λ) F (Trivial (ℂ ⧸ Λ) F))
   (A' : FiniteBundleAtlas ℂ (ℂ ⧸ Λ') F (Trivial (ℂ ⧸ Λ') F)) (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ℕ)
 
-/-- **Pullback of Sobolev one-forms along a cover of tori.** For discrete subgroups `Λ' ≤ Λ` of
-`ℂ`, the pullback `θ ↦ (x ↦ θ (f x))` of one-forms along the covering map
-`f : ℂ ⧸ Λ' → ℂ ⧸ Λ`, as a continuous linear map
-`W^{k,p}(ℂ ⧸ Λ, T^*C ⊗ F) → W^{k,p}(ℂ ⧸ Λ', T^*C' ⊗ F)`
-(`TauCeti.SobolevSection.Represents.torusOneFormCoverL`): precomposition with `f`
-(`TauCeti.torusOneFormCompL`). The derivative of `f` is the identity of `ℂ`, so no derivative
-enters. -/
+/-- *Pullback of Sobolev one-forms along a cover of tori.* For discrete subgroups
+$`\Lambda' \le \Lambda` of $`\mathbb{C}`, the pullback $`\theta \mapsto (x \mapsto \theta(f(x)))` of
+one-forms along the covering map $`f : \mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda`, as a
+continuous linear map
+$`W^{k,p}(\mathbb{C} / \Lambda, T^*C \otimes F) \to W^{k,p}(\mathbb{C} / \Lambda', T^*C' \otimes F)`
+({forward}`TauCeti.SobolevSection.Represents.torusOneFormCoverL`): precomposition with $`f`
+({name}`TauCeti.torusOneFormCompL`). The derivative of $`f` is the identity of $`\mathbb{C}`, so no
+derivative enters. -/
 def torusOneFormCoverL :
     SobolevSection A.tangentHom volume p k →L[ℝ] SobolevSection A'.tangentHom volume p k :=
   torusOneFormCompL A A' p k _ (AddSubgroup.isLocalDiffeomorph_quotientMapOfLE Λ' h)
@@ -119,16 +127,16 @@ def torusOneFormCoverL :
 
 variable {h A A' p k}
 
-/-- **Pullback of a representative.** If the one-form `θ` represents `w`, then `x ↦ θ (f x)`
-represents the pullback of `w` along the covering map `f`. -/
+/-- *Pullback of a representative.* If the one-form {lean}`θ` represents {lean}`w`, then
+$`x \mapsto \theta(f(x))` represents the pullback of {lean}`w` along the covering map $`f`. -/
 theorem SobolevSection.Represents.torusOneFormCoverL {w : SobolevSection A.tangentHom volume p k}
     {θ : ℂ ⧸ Λ → ℂ →L[ℝ] F} (hθ : w.Represents θ) :
     (TauCeti.torusOneFormCoverL h A A' p k w).Represents
       fun x ↦ θ (AddSubgroup.quotientMapOfLE h x) :=
   hθ.torusOneFormCompL
 
-/-- The pullback of `w` is the Sobolev one-form represented by `x ↦ θ (f x)`, for any one-form `θ`
-representing `w`. -/
+/-- The pullback of {lean}`w` is the Sobolev one-form represented by $`x \mapsto \theta(f(x))`, for
+any one-form {lean}`θ` representing {lean}`w`. -/
 theorem torusOneFormCoverL_apply_eq_iff {w : SobolevSection A.tangentHom volume p k}
     {w' : SobolevSection A'.tangentHom volume p k} {θ : ℂ ⧸ Λ → ℂ →L[ℝ] F}
     (hθ : w.Represents θ) :
@@ -137,31 +145,32 @@ theorem torusOneFormCoverL_apply_eq_iff {w : SobolevSection A.tangentHom volume 
   torusOneFormCompL_apply_eq_iff hθ
 
 variable (h A A' p k) in
-/-- **The pullback of one-forms along a cover is injective.** -/
+/-- *The pullback of one-forms along a cover is injective.* -/
 theorem torusOneFormCoverL_injective : Function.Injective (torusOneFormCoverL h A A' p k) :=
   torusOneFormCompL_injective _ _ _ _ _ _ _
 
 variable (h A A') in
-/-- **The pullback commutes with the `(0,1)`-projection.** -/
+/-- *The pullback commutes with the $`(0,1)`-projection.* -/
 theorem torusOneFormCoverL_zeroOnePartSobolevL (w : SobolevSection A.tangentHom volume p k) :
     torusOneFormCoverL h A A' p k (zeroOnePartSobolevL A volume p k w) =
       (zeroOnePartSobolevL A' volume p k (torusOneFormCoverL h A A' p k w) :
         SobolevSection A'.tangentHom volume p k) :=
   torusOneFormCompL_zeroOnePartSobolevL w
 
-/-- **The pullback of a `(0,1)`-form is a `(0,1)`-form.** -/
+/-- *The pullback of a $`(0,1)`-form is a $`(0,1)`-form.* -/
 theorem torusOneFormCoverL_mem_zeroOneSobolevSections {w : SobolevSection A.tangentHom volume p k}
     (hw : w ∈ zeroOneSobolevSections A volume p k) :
     torusOneFormCoverL h A A' p k w ∈ zeroOneSobolevSections A' volume p k :=
   torusOneFormCompL_mem_zeroOneSobolevSections hw
 
-/-! ### Pulling `(0,1)`-forms back along the cover -/
+/-! ### Pulling $`(0,1)`-forms back along the cover -/
 
 variable (h A A' p k) in
-/-- **Pullback of Sobolev `(0,1)`-forms along a cover of tori.** The pullback
-`θ ↦ (x ↦ θ (f x))` along the covering map `f : ℂ ⧸ Λ' → ℂ ⧸ Λ`, as a continuous linear map
-`W^{k,p}(ℂ ⧸ Λ, Λ^{0,1} ⊗ F) → W^{k,p}(ℂ ⧸ Λ', Λ^{0,1} ⊗ F)`: the restriction of
-`TauCeti.torusOneFormCoverL` (`TauCeti.torusZeroOneCompL`). -/
+/-- *Pullback of Sobolev $`(0,1)`-forms along a cover of tori.* The pullback
+$`\theta \mapsto (x \mapsto \theta(f(x)))` along the covering map
+$`f : \mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda`, as a continuous linear map
+$`W^{k,p}(\mathbb{C} / \Lambda, \Lambda^{0,1} \otimes F) \to W^{k,p}(\mathbb{C} / \Lambda', \Lambda^{0,1} \otimes F)`:
+the restriction of {name}`TauCeti.torusOneFormCoverL` ({name}`TauCeti.torusZeroOneCompL`). -/
 def torusZeroOneCoverL :
     zeroOneSobolevSections A volume p k →L[ℝ] zeroOneSobolevSections A' volume p k :=
   torusZeroOneCompL A A' p k _ (AddSubgroup.isLocalDiffeomorph_quotientMapOfLE Λ' h)
@@ -174,23 +183,23 @@ theorem coe_torusZeroOneCoverL (w : zeroOneSobolevSections A volume p k) :
   coe_torusZeroOneCompL w
 
 variable (h A A' p k) in
-/-- **The pullback of `(0,1)`-forms along a cover is injective.** -/
+/-- *The pullback of $`(0,1)`-forms along a cover is injective.* -/
 theorem torusZeroOneCoverL_injective : Function.Injective (torusZeroOneCoverL h A A' p k) :=
   torusZeroOneCompL_injective _ _ _ _ _ _ _
 
-/-- **The pullback of `(0,1)`-forms is complex linear**: it commutes with multiplication by `i`
-(`TauCeti.zeroOneSobolevSections.almostComplexStructure`). -/
+/-- *The pullback of $`(0,1)`-forms is complex linear*: it commutes with multiplication by $`i`
+({name}`TauCeti.zeroOneSobolevSections.almostComplexStructure`). -/
 theorem torusZeroOneCoverL_almostComplexStructure (w : zeroOneSobolevSections A volume p k) :
     torusZeroOneCoverL h A A' p k (zeroOneSobolevSections.almostComplexStructure A volume p k w) =
       zeroOneSobolevSections.almostComplexStructure A' volume p k
         (torusZeroOneCoverL h A A' p k w) :=
   torusZeroOneCompL_almostComplexStructure w
 
-/-! ### Descent of deck-invariant `(0,1)`-forms -/
+/-! ### Descent of deck-invariant $`(0,1)`-forms -/
 
-/-- **Pulled-back `(0,1)`-forms are deck-invariant.** If `f a = 0` for the covering map
-`f : ℂ ⧸ Λ' → ℂ ⧸ Λ`, then translation by `a` is a deck transformation, and it fixes every
-pulled-back `(0,1)`-form. -/
+/-- *Pulled-back $`(0,1)`-forms are deck-invariant.* If $`f(a) = 0` for the covering map
+$`f : \mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda`, then translation by {lean}`a` is a deck
+transformation, and it fixes every pulled-back $`(0,1)`-form. -/
 theorem torusZeroOneTranslateL_torusZeroOneCoverL {a : ℂ ⧸ Λ'}
     (ha : AddSubgroup.quotientMapOfLE h a = 0) (w : zeroOneSobolevSections A volume p k) :
     torusZeroOneTranslateL A' p k a (torusZeroOneCoverL h A A' p k w) =
@@ -207,7 +216,8 @@ theorem torusZeroOneTranslateL_torusZeroOneCoverL {a : ℂ ⧸ Λ'}
     funext fun x ↦ by rw [AddSubgroup.quotientMapOfLE_add, ha, zero_add]] at hτ
   exact SobolevSection.eq_of_ae_eq_coord hτ hθ.torusOneFormCoverL
 
-/-- A `(0,1)`-form on `ℂ ⧸ Λ'` fixed by every deck translation is pulled back from `ℂ ⧸ Λ`. -/
+/-- A $`(0,1)`-form on $`\mathbb{C} / \Lambda'` fixed by every deck translation is pulled back from
+$`\mathbb{C} / \Lambda`. -/
 private theorem exists_torusZeroOneCoverL_eq {w : zeroOneSobolevSections A' volume p k}
     (hw : ∀ a, AddSubgroup.quotientMapOfLE h a = 0 → torusZeroOneTranslateL A' p k a w = w) :
     ∃ v, torusZeroOneCoverL h A A' p k v = w := by
@@ -240,9 +250,10 @@ private theorem exists_torusZeroOneCoverL_eq {w : zeroOneSobolevSections A' volu
     Subtype.ext ?_⟩
   rw [coe_torusZeroOneCoverL, torusOneFormCoverL_zeroOnePartSobolevL, hv, zeroOnePartSobolevL_coe]
 
-/-- **Descent of `(0,1)`-forms along a cover of tori.** A Sobolev `(0,1)`-form on `ℂ ⧸ Λ'` is
-pulled back from `ℂ ⧸ Λ` exactly when it is fixed by the translation by every `a` with
-`f a = 0`, the deck transformations of the covering map `f : ℂ ⧸ Λ' → ℂ ⧸ Λ`. -/
+/-- *Descent of $`(0,1)`-forms along a cover of tori.* A Sobolev $`(0,1)`-form on
+$`\mathbb{C} / \Lambda'` is pulled back from $`\mathbb{C} / \Lambda` exactly when it is fixed by the
+translation by every $`a` with $`f(a) = 0`, the deck transformations of the covering map
+$`f : \mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda`. -/
 theorem mem_range_torusZeroOneCoverL_iff {w : zeroOneSobolevSections A' volume p k} :
     w ∈ LinearMap.range (torusZeroOneCoverL h A A' p k :
       zeroOneSobolevSections A volume p k →ₗ[ℝ] zeroOneSobolevSections A' volume p k) ↔
@@ -252,10 +263,11 @@ theorem mem_range_torusZeroOneCoverL_iff {w : zeroOneSobolevSections A' volume p
   exact torusZeroOneTranslateL_torusZeroOneCoverL ha v
 
 variable (h A A' p k) in
-/-- **The pulled-back `(0,1)`-forms form a closed subspace**, the deck-invariant forms
-(`TauCeti.mem_range_torusZeroOneCoverL_iff`). With the injectivity of the pullback
-(`TauCeti.torusZeroOneCoverL_injective`), the Banach open mapping theorem then identifies the
-`(0,1)`-forms on `ℂ ⧸ Λ` with this subspace (`ContinuousLinearMap.equivRange`). -/
+/-- *The pulled-back $`(0,1)`-forms form a closed subspace*, the deck-invariant forms
+({name}`TauCeti.mem_range_torusZeroOneCoverL_iff`). With the injectivity of the pullback
+({name}`TauCeti.torusZeroOneCoverL_injective`), the Banach open mapping theorem then identifies the
+$`(0,1)`-forms on $`\mathbb{C} / \Lambda` with this subspace
+({name}`ContinuousLinearMap.equivRange`). -/
 theorem isClosed_range_torusZeroOneCoverL : IsClosed (range (torusZeroOneCoverL h A A' p k)) := by
   have hr : range (torusZeroOneCoverL h A A' p k) =
       ⋂ a ∈ {a : ℂ ⧸ Λ' | AddSubgroup.quotientMapOfLE h a = 0},
@@ -266,10 +278,11 @@ theorem isClosed_range_torusZeroOneCoverL : IsClosed (range (torusZeroOneCoverL 
   rw [hr]
   exact isClosed_biInter fun a _ ↦ isClosed_eq (map_continuous _) continuous_id
 
-/-- **Double covers.** If the deck transformations of the covering map `f : ℂ ⧸ Λ' → ℂ ⧸ Λ` are
-the identity and the translation by `a₀`, as for the double cover cut out by a nonzero sign
-character, the pulled-back `(0,1)`-forms are the `1`-eigenspace of the deck involution
-`TauCeti.torusZeroOneTranslateL A' p k a₀`. -/
+/-- *Double covers.* If the deck transformations of the covering map
+$`f : \mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` are the identity and the translation by
+{lean}`a₀`, as for the double cover cut out by a nonzero sign character, the pulled-back
+$`(0,1)`-forms are the $`1`-eigenspace of the deck involution
+{lean}`TauCeti.torusZeroOneTranslateL A' p k a₀`. -/
 theorem range_torusZeroOneCoverL_eq_eigenspace {a₀ : ℂ ⧸ Λ'}
     (ha₀ : AddSubgroup.quotientMapOfLE h a₀ = 0)
     (hdeck : ∀ a, AddSubgroup.quotientMapOfLE h a = 0 → a = 0 ∨ a = a₀) :
@@ -285,9 +298,10 @@ theorem range_torusZeroOneCoverL_eq_eigenspace {a₀ : ℂ ⧸ Λ'}
   · simp
   · exact hw
 
-/-- **Cyclic covers, sections.** If the fibres of the covering map `f : ℂ ⧸ Λ' → ℂ ⧸ Λ` are the
-orbits of the translation by `a`, the pulled-back Sobolev sections are the `1`-eigenspace of the
-translation by `a`. -/
+/-- *Cyclic covers, sections.* If the fibres of the covering map
+$`f : \mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` are the orbits of the translation by
+{lean}`a`, the pulled-back Sobolev sections are the $`1`-eigenspace of the translation by {lean}`a`.
+-/
 theorem SobolevSection.range_compLocalDiffeomorphL_quotientMapOfLE_eq_eigenspace_of_cyclic
     {a : ℂ ⧸ Λ'} (hqa : AddSubgroup.quotientMapOfLE h a = 0)
     (hfib : ∀ x x', AddSubgroup.quotientMapOfLE h x = AddSubgroup.quotientMapOfLE h x' →
@@ -317,9 +331,10 @@ theorem SobolevSection.range_compLocalDiffeomorphL_quotientMapOfLE_eq_eigenspace
   rw [pow_apply_eq_iterate]
   exact Function.IsFixedPt.iterate hw n
 
-/-- **Cyclic covers, `(0,1)`-forms.** If the fibres of the covering map `f : ℂ ⧸ Λ' → ℂ ⧸ Λ` are
-the orbits of the translation by `a`, the pulled-back `(0,1)`-forms are the `1`-eigenspace of
-`TauCeti.torusZeroOneTranslateL A' p k a`. -/
+/-- *Cyclic covers, $`(0,1)`-forms.* If the fibres of the covering map
+$`f : \mathbb{C} / \Lambda' \to \mathbb{C} / \Lambda` are the orbits of the translation by
+{lean}`a`, the pulled-back $`(0,1)`-forms are the $`1`-eigenspace of
+{lean}`TauCeti.torusZeroOneTranslateL A' p k a`. -/
 theorem range_torusZeroOneCoverL_eq_eigenspace_of_cyclic {a : ℂ ⧸ Λ'}
     (hqa : AddSubgroup.quotientMapOfLE h a = 0)
     (hfib : ∀ x x', AddSubgroup.quotientMapOfLE h x = AddSubgroup.quotientMapOfLE h x' →
@@ -349,10 +364,11 @@ section Operator
 
 variable {ν μ : ℂ ⧸ Λ → ℂ} {ν' μ' : ℂ ⧸ Λ' → ℂ}
 
-/-- **The normal operator commutes with pullback along a cover.** If the coefficients `ν'`, `μ'`
-on `ℂ ⧸ Λ'` are pulled back from `ν`, `μ` on `ℂ ⧸ Λ` along the covering map `f`, then
-`D' (σ ∘ f) = (D σ) ∘ f` for every function `σ`, with the one-forms at `x` and at `f x` both read
-on the tangent space `ℂ`. -/
+/-- *The normal operator commutes with pullback along a cover.* If the coefficients {lean}`ν'`,
+{lean}`μ'` on $`\mathbb{C} / \Lambda'` are pulled back from {lean}`ν`, {lean}`μ` on
+$`\mathbb{C} / \Lambda` along the covering map $`f`, then
+$`D' (\sigma \circ f) = (D \sigma) \circ f` for every function {lean}`σ`, with the one-forms at
+{lean}`x` and at $`f(x)` both read on the tangent space $`\mathbb{C}`. -/
 theorem torusCauchyRiemannOperator_comp_quotientMapOfLE
     (hν' : ∀ x, ν' x = ν (AddSubgroup.quotientMapOfLE h x))
     (hμ' : ∀ x, μ' x = μ (AddSubgroup.quotientMapOfLE h x)) (σ : ℂ ⧸ Λ → ℂ) (x : ℂ ⧸ Λ') :
@@ -370,12 +386,14 @@ variable {A : FiniteBundleAtlas ℂ (ℂ ⧸ Λ) ℂ (Trivial (ℂ ⧸ Λ) ℂ)}
   (hν' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν') (hμ' : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ')
 
 include hν hμ in
-/-- **The pullbacks intertwine the realizations of the normal operators.** If the coefficients
-`ν'`, `μ'` on `ℂ ⧸ Λ'` are pulled back from `ν`, `μ` on `ℂ ⧸ Λ` along the covering map `f`, then
-for `1 ≤ p < ∞` the realizations `W^{1,p} → Lᵖ` of `∂bar + ν' + μ' conj` on `ℂ ⧸ Λ'` and of
-`∂bar + ν + μ conj` on `ℂ ⧸ Λ` (`TauCeti.torusCauchyRiemannSobolevL`) intertwine the pullbacks
-along `f` of sections (`TauCeti.SobolevSection.compLocalDiffeomorphL`) and of `(0,1)`-forms
-(`TauCeti.torusZeroOneCoverL`). -/
+/-- *The pullbacks intertwine the realizations of the normal operators.* If the coefficients
+{lean}`ν'`, {lean}`μ'` on $`\mathbb{C} / \Lambda'` are pulled back from {lean}`ν`, {lean}`μ` on
+$`\mathbb{C} / \Lambda` along the covering map $`f`, then for $`1 \le p < \infty` the realizations
+$`W^{1,p} \to L^p` of $`\bar\partial + \nu' + \mu' \operatorname{conj}` on $`\mathbb{C} / \Lambda'`
+and of $`\bar\partial + \nu + \mu \operatorname{conj}` on $`\mathbb{C} / \Lambda`
+({name}`TauCeti.torusCauchyRiemannSobolevL`) intertwine the pullbacks along $`f` of sections
+({name}`TauCeti.SobolevSection.compLocalDiffeomorphL`) and of $`(0,1)`-forms
+({name}`TauCeti.torusZeroOneCoverL`). -/
 theorem torusCauchyRiemannSobolevL_comp_compLocalDiffeomorphL_quotientMapOfLE
     (hν'_eq : ∀ x, ν' x = ν (AddSubgroup.quotientMapOfLE h x))
     (hμ'_eq : ∀ x, μ' x = μ (AddSubgroup.quotientMapOfLE h x)) (hp : p ≠ ⊤) :

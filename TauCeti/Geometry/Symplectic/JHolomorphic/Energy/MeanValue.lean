@@ -17,86 +17,96 @@ import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Varying
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The mean-value inequality for `J`-holomorphic curves
+# The mean-value inequality for $`J`-holomorphic curves
 
-Let `V` be a real inner product space and `J : V → (V →L[ℝ] V)` a `C²` family of linear maps with
-`J(x)² = -1`, an almost complex structure on `V` written as a matrix-valued function, as in local
-coordinates on an almost complex manifold. A map `u : ℂ → V`, with `s + i t` the coordinate on
-`ℂ`, is `J`-holomorphic when it solves the Cauchy--Riemann equation `∂ₛu + J(u) ∂ₜu = 0`, that is
-`∂ₜu = J(u) ∂ₛu`. Here `∂ₛu = du(1)` and `∂ₜu = du(i)` are written `fderiv ℝ u y 1` and
-`fderiv ℝ u y I`. Since `J(u)² = -1`, this single equation says that `du` intertwines
-multiplication by `i` with `J(u)`; a curve that is `TauCeti.IsJHolomorphicAt` for the standard
-complex structure of `ℂ` satisfies it (`TauCeti.IsJHolomorphicAt.fderiv_I_eq`).
+Let $`V` be a real inner product space and $`J`, which assigns to each $`x` in $`V` a continuous
+$`\mathbb{R}`-linear map $`J(x)` from $`V` to $`V`, a $`C^2` family of linear maps with
+$`J(x)^2 = -1`, an almost complex structure on $`V` written as a matrix-valued function, as in local
+coordinates on an almost complex manifold. A map $`u : \mathbb{C} \to V`, with $`s + i t` the
+coordinate on $`\mathbb{C}`, is $`J`-holomorphic when it solves the Cauchy--Riemann equation
+$`\partial_s u + J(u)\, \partial_t u = 0`, that is $`\partial_t u = J(u)\, \partial_s u`. Here
+$`\partial_s u = du(1)` and $`\partial_t u = du(i)` are written
+$`\operatorname{fderiv}(\mathbb{R}, u, y, 1)` and $`\operatorname{fderiv}(\mathbb{R}, u, y, I)`.
+Since $`J(u)^2 = -1`, this single equation says that $`du` intertwines multiplication by $`i` with
+$`J(u)`; a curve that is {name}`TauCeti.IsJHolomorphicAt` for the standard complex structure of
+$`\mathbb{C}` satisfies it ({name}`TauCeti.IsJHolomorphicAt.fderiv_I_eq`).
 
-The energy density `‖∂ₛu‖²` of such a curve satisfies the differential inequality
+The energy density $`\|\partial_s u\|^2` of such a curve satisfies the differential inequality
 
-`Δ ‖∂ₛu‖² ≥ -A ‖∂ₛu‖⁴`,
+$`\Delta \|\partial_s u\|^2 \ge -A \|\partial_s u\|^4`,
 
-with `A = 4ac + 2b² + 8a²b²` whenever `a`, `b`, `c` bound `J`, its first derivative and its
-second derivative along `u`. Differentiating the Cauchy--Riemann equation twice and using
-`J(u)² = -1` removes the third derivatives of `u` from `Δ ∂ₛu`. What remains is bounded by
-`‖∂ₛu‖³` and by `‖∂ₛu‖` times the second derivatives of `u`, and the positive term
-`2 ‖∇ ∂ₛu‖²` in `Δ ‖∂ₛu‖²` absorbs the latter. For constant `J` the constant `A` vanishes and
-`‖∂ₛu‖²` is subharmonic.
+with $`A = 4ac + 2b^2 + 8a^2b^2` whenever $`a`, $`b`, $`c` bound $`J`, its first derivative and its
+second derivative along $`u`. Differentiating the Cauchy--Riemann equation twice and using
+$`J(u)^2 = -1` removes the third derivatives of $`u` from $`\Delta \partial_s u`. What remains is
+bounded by $`\|\partial_s u\|^3` and by $`\|\partial_s u\|` times the second derivatives of $`u`,
+and the positive term $`2 \|\nabla \partial_s u\|^2` in $`\Delta \|\partial_s u\|^2` absorbs the
+latter. For constant $`J` the constant $`A` vanishes and $`\|\partial_s u\|^2` is subharmonic.
 
 Fed into the two-dimensional mean-value inequality
-`TauCeti.mul_le_eight_mul_setIntegral_ball_of_neg_mul_sq_le_laplacian`, this gives the
+{name}`TauCeti.mul_le_eight_mul_setIntegral_ball_of_neg_mul_sq_le_laplacian`, this gives the
 pointwise derivative bound for curves of small energy, the basic estimate behind bubbling and
-Gromov compactness: if `8 A ∫_{B_r(z₀)} ‖∂ₛu‖² < π`, then
+Gromov compactness: if $`8 A \int_{B_r(z_0)} \|\partial_s u\|^2 < \pi`, then
 
-`π r² ‖∂ₛu(z₀)‖² ≤ 8 ∫_{B_r(z₀)} ‖∂ₛu‖²`.
+$`\pi r^2 \|\partial_s u(z_0)\|^2 \le 8 \int_{B_r(z_0)} \|\partial_s u\|^2`.
 
-For `J` that is `C²` on an open set containing a compact set `K`, one smallness threshold `δ > 0`
-works for all curves with image in `K`. The threshold depends only on bounds for `J` and its first
-two derivatives on `K`, so it is also uniform over a family of structures `J p` depending `C²` on a
-parameter `p` in a compact set, such as the structures `J(z₀, ·)` frozen at the points `z₀` of a
-compact window of the domain of an inhomogeneous equation. As `∂ₜu = J(u) ∂ₛu`, these bounds
-control the full derivative of `u`.
+For $`J` that is $`C^2` on an open set containing a compact set $`K`, one smallness threshold
+$`\delta > 0` works for all curves with image in $`K`. The threshold depends only on bounds for $`J`
+and its first two derivatives on $`K`, so it is also uniform over a family of structures $`J(p)`
+depending $`C^2` on a parameter $`p` in a compact set, such as the structures $`J(z_0, \cdot)`
+frozen at the points $`z_0` of a compact window of the domain of an inhomogeneous equation. As
+$`\partial_t u = J(u)\, \partial_s u`, these bounds control the full derivative of $`u`.
 
-**Curves in a target with a translation symmetry.** Suppose that `J` is invariant under the
-translations along a vector `e₀`, so that `x ↦ x + τ e₀` maps solutions to solutions. Then the
-derivatives of `J` vanish on `e₀`, and in the formula for `Δ ∂ₛu` every term contains either
-`∂ₛu - e₀` or a second derivative of `u`. So `ζ = ∂ₛu - e₀` satisfies the *linear* inequality
+*Curves in a target with a translation symmetry.* Suppose that $`J` is invariant under the
+translations along a vector $`e_0`, so that $`x \mapsto x + \tau e_0` maps solutions to solutions.
+Then the derivatives of $`J` vanish on $`e_0`, and in the formula for $`\Delta \partial_s u` every
+term contains either $`\partial_s u - e_0` or a second derivative of $`u`. So
+$`\zeta = \partial_s u - e_0` satisfies the _linear_ inequality
 
-`Δ ‖ζ‖² ≥ -A m² ‖ζ‖²`
+$`\Delta \|\zeta\|^2 \ge -A m^2 \|\zeta\|^2`
 
-wherever `m` bounds `‖∂ₛu‖` and `‖ζ‖`, with the same `A = 4ac + 2b² + 8a²b²`. Every `J` is
-invariant along `e₀ = 0`, and with `m = ‖∂ₛu‖` this specializes to `Δ ‖∂ₛu‖² ≥ -A ‖∂ₛu‖⁴`. By
-`TauCeti.mul_le_fifteen_mul_setIntegral_ball_of_neg_mul_le_laplacian`, on discs of radius
-`r` with `16 A m² r² ≤ 1` this gives `π r² ‖ζ(z₀)‖² ≤ 15 ∫_{B_r(z₀)} ‖ζ‖²`, with no smallness
-condition on the integral. The typical case is the graph `z ↦ (z, u z)` of a solution `u` of an
-inhomogeneous Cauchy--Riemann equation whose data do not depend on `re z`, such as a Floer
-trajectory: there `e₀ = (1, 0)`, `ζ = (0, ∂ₛu)`, and the inequality bounds `∂ₛu` pointwise by its
-`L²` norm on a disc of fixed radius.
+wherever $`m` bounds $`\|\partial_s u\|` and $`\|\zeta\|`, with the same
+$`A = 4ac + 2b^2 + 8a^2b^2`. Every $`J` is invariant along $`e_0 = 0`, and with
+$`m = \|\partial_s u\|` this specializes to $`\Delta \|\partial_s u\|^2 \ge -A \|\partial_s u\|^4`.
+By {name}`TauCeti.mul_le_fifteen_mul_setIntegral_ball_of_neg_mul_le_laplacian`, on discs of radius
+$`r` with $`16 A m^2 r^2 \le 1` this gives
+$`\pi r^2 \|\zeta(z_0)\|^2 \le 15 \int_{B_r(z_0)} \|\zeta\|^2`, with no smallness condition on the
+integral. The typical case is the graph $`z \mapsto (z, u z)` of a solution $`u` of an inhomogeneous
+Cauchy--Riemann equation whose data do not depend on $`\operatorname{re}(z)`, such as a Floer
+trajectory: there $`e_0 = (1, 0)`, $`\zeta = (0, \partial_s u)`, and the inequality bounds
+$`\partial_s u` pointwise by its $`L^2` norm on a disc of fixed radius.
 
 ## Main declarations
 
-* `TauCeti.neg_mul_norm_fderiv_one_pow_four_le_laplacian`: the differential inequality
-  `Δ ‖∂ₛu‖² ≥ -A ‖∂ₛu‖⁴` for a `J`-holomorphic curve.
-* `TauCeti.pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`: the mean-value
-  inequality for `J`-holomorphic curves, with explicit constants.
-* `TauCeti.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`:
+* {forward}`TauCeti.neg_mul_norm_fderiv_one_pow_four_le_laplacian`: the differential inequality
+  $`\Delta \|\partial_s u\|^2 \ge -A \|\partial_s u\|^4` for a $`J`-holomorphic curve.
+* {forward}`TauCeti.pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`: the mean-value
+  inequality for $`J`-holomorphic curves, with explicit constants.
+* {forward}`TauCeti.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`:
   the same with a smallness threshold that is uniform over curves with image in a compact set.
 * One threshold for a compact family of structures:
-  `exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball_parametric`.
-* `TauCeti.exists_pos_exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_mul_setIntegral_ball`:
+  {forward (full := TauCeti.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball_parametric)}`exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball_parametric`.
+* {forward}`TauCeti.exists_pos_exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_mul_setIntegral_ball`:
   the same in a finite-dimensional normed space, as for the coordinate expressions of curves in a
-  chart of a manifold, with a constant depending on the norm in place of `8`; for a compact
-  family of structures:
-  `exists_pos_exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_mul_setIntegral_ball_parametric`
-* `TauCeti.neg_mul_norm_fderiv_one_sub_sq_le_laplacian`: for `J` invariant under the translations
-  along a vector `e₀`, the differential inequality `Δ ‖∂ₛu - e₀‖² ≥ -A m² ‖∂ₛu - e₀‖²`.
-* `exists_nonneg_forall_pi_mul_sq_mul_norm_fderiv_one_sub_sq_le_fifteen_mul_setIntegral_ball`:
-  the resulting mean-value inequality for `‖∂ₛu - e₀‖²` on discs of radius `r ≤ 1 / (4 m √A)`,
-  uniformly over curves with image in a compact set.
+  chart of a manifold, with a constant depending on the norm in place of $`8`; for a compact family
+  of structures:
+  {forward (full := TauCeti.exists_pos_exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_mul_setIntegral_ball_parametric)}`exists_pos_exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_mul_setIntegral_ball_parametric`
+* {forward}`TauCeti.neg_mul_norm_fderiv_one_sub_sq_le_laplacian`: for $`J` invariant under the
+  translations along a vector $`e_0`, the differential inequality
+  $`\Delta \|\partial_s u - e_0\|^2 \ge -A m^2 \|\partial_s u - e_0\|^2`.
+* {forward (full := TauCeti.exists_nonneg_forall_pi_mul_sq_mul_norm_fderiv_one_sub_sq_le_fifteen_mul_setIntegral_ball)}`exists_nonneg_forall_pi_mul_sq_mul_norm_fderiv_one_sub_sq_le_fifteen_mul_setIntegral_ball`:
+  the resulting mean-value inequality for $`\|\partial_s u - e_0\|^2` on discs of radius
+  $`r \le 1 / (4 m \sqrt{A})`, uniformly over curves with image in a compact set.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.3 (the mean-value inequality and its
-  application to the energy density of `J`-holomorphic curves).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.3 (the mean-value inequality and its
+  application to the energy density of $`J`-holomorphic curves).
 -/
 
 public section
@@ -109,8 +119,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 variable {u : ℂ → V} {J : V → V →L[ℝ] V} {z : ℂ} {e₀ : V}
 
-/-- The Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu` differentiated twice at `z`, in the directions
-`w` and then `a`. -/
+/-- The Cauchy--Riemann equation $`\partial_t u = J(u)\, \partial_s u` differentiated twice at
+{lean}`z`, in the directions {lean}`w` and then {lean}`a`. -/
 private theorem fderiv_fderiv_fderiv_apply_I_eq (hu : ContDiffAt ℝ 3 u z)
     (hJ : ContDiffAt ℝ 2 J (u z)) (hCR : ∀ᶠ y in 𝓝 z, fderiv ℝ u y I = J (u y) (fderiv ℝ u y 1))
     (a w : ℂ) :
@@ -158,9 +168,10 @@ private theorem fderiv_fderiv_fderiv_apply_I_eq (hu : ContDiffAt ℝ 3 u z)
   rw [h]
   abel
 
-/-- The Laplacian of `∂ₛu` for a solution of `∂ₜu = J(u) ∂ₛu` with `J(u z)² = -1`: the third
-derivatives of `u` cancel, leaving an expression in `∂ₛu`, the second derivatives of `u`, and the
-first and second derivatives of `J ∘ u`. -/
+/-- The Laplacian of $`\partial_s u` for a solution of $`\partial_t u = J(u)\, \partial_s u` with
+$`J(u z)^2 = -1`: the third derivatives of {lean}`u` cancel, leaving an expression in
+$`\partial_s u`, the second derivatives of {lean}`u`, and the first and second derivatives of
+$`J \circ u`. -/
 private theorem laplacian_fderiv_one_eq (hu : ContDiffAt ℝ 3 u z) (hJ : ContDiffAt ℝ 2 J (u z))
     (hCR : ∀ᶠ y in 𝓝 z, fderiv ℝ u y I = J (u y) (fderiv ℝ u y 1))
     (hJsq : ∀ v, J (u z) (J (u z) v) = -v) :
@@ -188,9 +199,11 @@ private theorem laplacian_fderiv_one_eq (hu : ContDiffAt ℝ 3 u z) (hJ : ContDi
   simp only [map_add, hJsq]
   module
 
-/-- The Laplacian of `∂ₛu` for a solution of `∂ₜu = J(u) ∂ₛu`, when `J` is invariant under the
-translations along `e₀`: it is bounded by `‖∂ₛu - e₀‖` and the second derivatives `∂ₛ∂ₛu` and
-`∂ₛ∂ₜu`, with constants from bounds on `J`, its first two derivatives and `∂ₛu`. -/
+/-- The Laplacian of $`\partial_s u` for a solution of $`\partial_t u = J(u)\, \partial_s u`, when
+{lean}`J` is invariant under the translations along {lean}`e₀`: it is bounded by
+$`\|\partial_s u - e_0\|` and the second derivatives $`\partial_s \partial_s u` and
+$`\partial_s \partial_t u`, with constants from bounds on {lean}`J`, its first two derivatives and
+$`\partial_s u`. -/
 private theorem norm_laplacian_fderiv_one_le_of_periodic {a b c m : ℝ}
     (hJe : ∀ τ : ℝ, Function.Periodic J (τ • e₀))
     (hu : ContDiffAt ℝ 3 u z) (hJ : ContDiffAt ℝ 2 J (u z))
@@ -272,13 +285,16 @@ private theorem norm_laplacian_fderiv_one_le_of_periodic {a b c m : ℝ}
     h₃) h₄) h₅).trans_eq ?_
   ring
 
-/-- **The deviation of `∂ₛu` from a symmetry is almost subharmonic.** Let `J` be invariant under
-the translations along a vector `e₀`, and let `u : ℂ → V` be `C³` at `z` and solve the
-Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu` near `z`, where `J` is `C²` at `u z` with
-`J(u z)² = -1`. If `a`, `b` and `c` bound the norms of `J`, of its derivative and of its second
-derivative at `u z`, and `m` bounds both `‖∂ₛu‖` and `‖∂ₛu - e₀‖` at `z`, then
+/-- *The deviation of $`\partial_s u` from a symmetry is almost subharmonic.* Let {lean}`J` be
+invariant under the translations along a vector {lean}`e₀`, and let $`u : \mathbb{C} \to V` be
+$`C^3` at {lean}`z` and solve the Cauchy--Riemann equation $`\partial_t u = J(u)\, \partial_s u`
+near {lean}`z`, where {lean}`J` is $`C^2` at {lean}`u z` with $`J(u z)^2 = -1`. If {lean}`a`,
+{lean}`b` and {lean}`c` bound the norms of {lean}`J`, of its derivative and of its second derivative
+at {lean}`u z`, and {lean}`m` bounds both $`\|\partial_s u\|` and $`\|\partial_s u - e_0\|` at
+{lean}`z`, then
 
-`Δ ‖∂ₛu - e₀‖² ≥ -(4ac + 2b² + 8a²b²) m² ‖∂ₛu - e₀‖²` at `z`. -/
+$`\Delta \|\partial_s u - e_0\|^2 \ge -(4ac + 2b^2 + 8a^2b^2) m^2 \|\partial_s u - e_0\|^2` at
+{lean}`z`. -/
 theorem neg_mul_norm_fderiv_one_sub_sq_le_laplacian {a b c m : ℝ}
     (hJe : ∀ τ : ℝ, Function.Periodic J (τ • e₀))
     (hu : ContDiffAt ℝ 3 u z) (hJ : ContDiffAt ℝ 2 J (u z))
@@ -312,12 +328,13 @@ theorem neg_mul_norm_fderiv_one_sub_sq_le_laplacian {a b c m : ℝ}
     sq_nonneg (‖fderiv ℝ (fderiv ℝ u) z 1 I‖ - b * m * ‖fderiv ℝ u z 1 - e₀‖),
     sq_nonneg (‖fderiv ℝ (fderiv ℝ u) z 1 1‖ - 2 * a * b * m * ‖fderiv ℝ u z 1 - e₀‖)]
 
-/-- **The energy density of a `J`-holomorphic curve is almost subharmonic.** Let `u : ℂ → V` be
-`C³` at `z` and solve the Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu` near `z`, where `J` is `C²` at
-`u z` with `J(u z)² = -1`. If `a`, `b` and `c` bound the norms of `J`, of its derivative and of its
-second derivative at `u z`, then
+/-- *The energy density of a {lean}`J`-holomorphic curve is almost subharmonic.* Let
+$`u : \mathbb{C} \to V` be $`C^3` at {lean}`z` and solve the Cauchy--Riemann equation
+$`\partial_t u = J(u)\, \partial_s u` near {lean}`z`, where {lean}`J` is $`C^2` at {lean}`u z` with
+$`J(u z)^2 = -1`. If {lean}`a`, {lean}`b` and {lean}`c` bound the norms of {lean}`J`, of its
+derivative and of its second derivative at {lean}`u z`, then
 
-`Δ ‖∂ₛu‖² ≥ -(4ac + 2b² + 8a²b²) ‖∂ₛu‖⁴` at `z`. -/
+$`\Delta \|\partial_s u\|^2 \ge -(4ac + 2b^2 + 8a^2b^2) \|\partial_s u\|^4` at {lean}`z`. -/
 theorem neg_mul_norm_fderiv_one_pow_four_le_laplacian {a b c : ℝ}
     (hu : ContDiffAt ℝ 3 u z) (hJ : ContDiffAt ℝ 2 J (u z))
     (hCR : ∀ᶠ y in 𝓝 z, fderiv ℝ u y I = J (u y) (fderiv ℝ u y 1))
@@ -332,14 +349,16 @@ theorem neg_mul_norm_fderiv_one_pow_four_le_laplacian {a b c : ℝ}
   convert h using 2
   ring
 
-/-- **The mean-value inequality for `J`-holomorphic curves.** Let `u : ℂ → V` be `C³` on the open
-disk `ball z₀ r`, with `∂ₛu` continuous on its closure, and solve the Cauchy--Riemann equation
-`∂ₜu = J(u) ∂ₛu` on the disk. Suppose that on the disk `J` is `C²` along `u`, squares to `-1`, and
-`a`, `b`, `c` bound the norms of `J`, of its derivative and of its second derivative along `u`. If
-the energy `∫ ‖∂ₛu‖²` over the disk is small, `8 (4ac + 2b² + 8a²b²) ∫ ‖∂ₛu‖² < π`, then
-`‖∂ₛu(z₀)‖²` is at most eight times its average over the disk:
+/-- *The mean-value inequality for {lean}`J`-holomorphic curves.* Let $`u : \mathbb{C} \to V` be
+$`C^3` on the open disk {lean}`ball z₀ r`, with $`\partial_s u` continuous on its closure, and solve
+the Cauchy--Riemann equation $`\partial_t u = J(u)\, \partial_s u` on the disk. Suppose that on the
+disk {lean}`J` is $`C^2` along {lean}`u`, squares to $`-1`, and {lean}`a`, {lean}`b`, {lean}`c`
+bound the norms of {lean}`J`, of its derivative and of its second derivative along {lean}`u`. If the
+energy $`\int \|\partial_s u\|^2` over the disk is small,
+$`8 (4ac + 2b^2 + 8a^2b^2) \int \|\partial_s u\|^2 < \pi`, then $`\|\partial_s u(z_0)\|^2` is at
+most eight times its average over the disk:
 
-`π r² ‖∂ₛu(z₀)‖² ≤ 8 ∫_{B_r(z₀)} ‖∂ₛu‖²`. -/
+$`\pi r^2 \|\partial_s u(z_0)\|^2 \le 8 \int_{B_r(z_0)} \|\partial_s u\|^2`. -/
 theorem pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball {z₀ : ℂ} {r a b c : ℝ}
     (hr : 0 ≤ r) (hu : ContDiffOn ℝ 3 u (ball z₀ r))
     (hu' : ContinuousOn (fun y ↦ fderiv ℝ u y 1) (closedBall z₀ r))
@@ -366,15 +385,17 @@ theorem pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball {z₀ : �
     (by simpa [measureReal_def, NNReal.coe_real_pi] using hsmall)
   simpa [measureReal_def, hr, mul_comm, mul_left_comm, mul_assoc] using h
 
-/-- **The mean-value inequality for a compact family of structures.** Let `J p` be structures
-depending on a parameter `p` in a normed space, jointly `C²` in `(p, x)` on an open set `W`
-containing `C × K` for compact sets `C` and `K`, with `J p (x)² = -1` on `C × K`. There is one
-energy threshold `δ > 0` for all `p ∈ C`: every solution `u` of `∂ₜu = J p (u) ∂ₛu` that is `C³`
-on the open disk `ball z₀ r`, has `∂ₛu` continuous on its closure, maps the disk into `K` and has
-energy `∫ ‖∂ₛu‖² < δ` over it, satisfies `π r² ‖∂ₛu(z₀)‖² ≤ 8 ∫_{B_r(z₀)} ‖∂ₛu‖²`.
+/-- *The mean-value inequality for a compact family of structures.* Let $`J(p)` be structures
+depending on a parameter $`p` in a normed space, jointly $`C^2` in $`(p, x)` on an open set
+{lean}`W` containing $`C \times K` for compact sets {lean}`C` and {lean}`K`, with $`J p (x)^2 = -1`
+on $`C \times K`. There is one energy threshold $`\delta > 0` for all $`p \in C`: every solution
+$`u` of $`\partial_t u = J(p)(u)\, \partial_s u` that is $`C^3` on the open disk
+$`\operatorname{ball}(z_0, r)`, has $`\partial_s u` continuous on its closure, maps the disk into
+{lean}`K` and has energy $`\int \|\partial_s u\|^2 < \delta` over it, satisfies
+$`\pi r^2 \|\partial_s u(z_0)\|^2 \le 8 \int_{B_r(z_0)} \|\partial_s u\|^2`.
 
-Such families arise as the structures `J(z₀, ·)` frozen at the points `z₀` of a compact window of
-the domain of an inhomogeneous equation, possibly together with further parameters. -/
+Such families arise as the structures $`J(z_0, \cdot)` frozen at the points $`z_0` of a compact
+window of the domain of an inhomogeneous equation, possibly together with further parameters. -/
 theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball_parametric
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {J : P → V → V →L[ℝ] V}
     {W : Set (P × V)} {C : Set P} {K : Set V} (hW : IsOpen W)
@@ -401,11 +422,13 @@ theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setInteg
   rw [lt_div_iff₀ (by positivity)] at hE
   nlinarith
 
-/-- **The mean-value inequality for `J`-holomorphic curves in a compact set.** Let `J` be `C²` on an
-open set `W` containing a compact set `K`, with `J(x)² = -1` on `K`. There is an energy threshold
-`δ > 0` such that every solution `u` of `∂ₜu = J(u) ∂ₛu` that is `C³` on the open disk
-`ball z₀ r`, has `∂ₛu` continuous on its closure, maps the disk into `K` and has energy
-`∫ ‖∂ₛu‖² < δ` over it, satisfies `π r² ‖∂ₛu(z₀)‖² ≤ 8 ∫_{B_r(z₀)} ‖∂ₛu‖²`. -/
+/-- *The mean-value inequality for {lean}`J`-holomorphic curves in a compact set.* Let {lean}`J` be
+$`C^2` on an open set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on
+{lean}`K`. There is an energy threshold $`\delta > 0` such that every solution $`u` of
+$`\partial_t u = J(u)\, \partial_s u` that is $`C^3` on the open disk
+$`\operatorname{ball}(z_0, r)`, has $`\partial_s u` continuous on its closure, maps the disk into
+{lean}`K` and has energy $`\int \|\partial_s u\|^2 < \delta` over it, satisfies
+$`\pi r^2 \|\partial_s u(z_0)\|^2 \le 8 \int_{B_r(z_0)} \|\partial_s u\|^2`. -/
 theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball
     {W K : Set V} (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) :
@@ -422,14 +445,16 @@ theorem exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setInteg
       (fun q hq ↦ hKW hq.2) fun _ _ ↦ hJsq
   exact ⟨δ, hδ, h (Set.mem_univ ())⟩
 
-/-- **The mean-value inequality for `∂ₛu - e₀`.** Let `J` be invariant under the translations
-along a vector `e₀`, and let `u : ℂ → V` be `C³` on the open disk `ball z₀ r`, with `∂ₛu`
-continuous on its closure, solving `∂ₜu = J(u) ∂ₛu` on the disk. Suppose that on the disk `J` is
-`C²` along `u` and squares to `-1`, that `a`, `b`, `c` bound the norms of `J`, of its derivative
-and of its second derivative along `u`, and that `m` bounds `‖∂ₛu‖` and `‖∂ₛu - e₀‖`. If the disk
-is small, `16 (4ac + 2b² + 8a²b²) m² r² ≤ 1`, then
+/-- *The mean-value inequality for $`\partial_s u - e_0`.* Let {lean}`J` be invariant under the
+translations along a vector {lean}`e₀`, and let $`u : \mathbb{C} \to V` be $`C^3` on the open disk
+{lean}`ball z₀ r`, with $`\partial_s u` continuous on its closure, solving
+$`\partial_t u = J(u)\, \partial_s u` on the disk. Suppose that on the disk {lean}`J` is $`C^2`
+along {lean}`u` and squares to $`-1`, that {lean}`a`, {lean}`b`, {lean}`c` bound the norms of
+{lean}`J`, of its derivative and of its second derivative along {lean}`u`, and that {lean}`m` bounds
+$`\|\partial_s u\|` and $`\|\partial_s u - e_0\|`. If the disk is small,
+$`16 (4ac + 2b^2 + 8a^2b^2) m^2 r^2 \le 1`, then
 
-`π r² ‖∂ₛu(z₀) - e₀‖² ≤ 15 ∫_{B_r(z₀)} ‖∂ₛu - e₀‖²`. -/
+$`\pi r^2 \|\partial_s u(z_0) - e_0\|^2 \le 15 \int_{B_r(z_0)} \|\partial_s u - e_0\|^2`. -/
 theorem pi_mul_sq_mul_norm_fderiv_one_sub_sq_le_fifteen_mul_setIntegral_ball {z₀ : ℂ}
     {r a b c m : ℝ} (hJe : ∀ τ : ℝ, Function.Periodic J (τ • e₀)) (hr : 0 ≤ r)
     (hu : ContDiffOn ℝ 3 u (ball z₀ r))
@@ -460,12 +485,15 @@ theorem pi_mul_sq_mul_norm_fderiv_one_sub_sq_le_fifteen_mul_setIntegral_ball {z�
       nlinarith [Real.pi_pos])
   rwa [Complex.volume_real_ball z₀ hr] at h
 
-/-- **The mean-value inequality for `∂ₛu - e₀` in a compact set.** Let `J` be `C²` on an open set
-`W` containing a compact set `K`, with `J(x)² = -1` on `K`, and invariant under the translations
-along a vector `e₀`. There is `A ≥ 0` such that every solution `u` of `∂ₜu = J(u) ∂ₛu` that is
-`C³` on the open disk `ball z₀ r`, has `∂ₛu` continuous on its closure, maps the disk into `K`, and
-has `‖∂ₛu‖ ≤ m` and `‖∂ₛu - e₀‖ ≤ m` on it, satisfies
-`π r² ‖∂ₛu(z₀) - e₀‖² ≤ 15 ∫_{B_r(z₀)} ‖∂ₛu - e₀‖²` as soon as `16 A m² r² ≤ 1`. -/
+/-- *The mean-value inequality for $`\partial_s u - e_0` in a compact set.* Let {lean}`J` be $`C^2`
+on an open set {lean}`W` containing a compact set {lean}`K`, with $`J(x)^2 = -1` on {lean}`K`, and
+invariant under the translations along a vector {lean}`e₀`. There is $`A \ge 0` such that every
+solution $`u` of $`\partial_t u = J(u)\, \partial_s u` that is $`C^3` on the open disk
+$`\operatorname{ball}(z_0, r)`, has $`\partial_s u` continuous on its closure, maps the disk into
+{lean}`K`, and has $`\|\partial_s u\| \le m` and $`\|\partial_s u - e_0\| \le m` on it, satisfies
+$`\pi r^2 \|\partial_s u(z_0) - e_0\|^2 \le 15 \int_{B_r(z_0)} \|\partial_s u - e_0\|^2` as soon as
+$`16 A m^2 r^2 \le 1`.
+-/
 theorem exists_nonneg_forall_pi_mul_sq_mul_norm_fderiv_one_sub_sq_le_fifteen_mul_setIntegral_ball
     {W K : Set V} (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hK : IsCompact K) (hKW : K ⊆ W)
     (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) (hJe : ∀ τ : ℝ, Function.Periodic J (τ • e₀)) :
@@ -493,19 +521,21 @@ section FiniteDimensional
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **The mean-value inequality in a finite-dimensional normed space, for a compact family of
-structures.** This is
-`exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball_parametric`
-for a target `F` without an inner product; the constant `8` becomes a constant `A` depending on the
-norm of `F`. Let `J p` be structures depending on a parameter `p` in a normed space, jointly `C²` on
-an open set `W` containing `C × K` for compact sets `C` and `K`, with `J p (x)² = -1` on `C × K`.
-There are an energy threshold `δ > 0` and a constant `A > 0`, the same for all `p ∈ C`, such that
-every solution `u` of `∂ₜu = J p (u) ∂ₛu` that is `C³` on the open disk `ball z₀ r`, has `∂ₛu`
-continuous on its closure, maps the disk into `K` and has energy `∫ ‖∂ₛu‖² < δ` over it, satisfies
-`π r² ‖∂ₛu(z₀)‖² ≤ A ∫_{B_r(z₀)} ‖∂ₛu‖²`.
+/-- *The mean-value inequality in a finite-dimensional normed space, for a compact family of
+structures.* This is
+{name}`exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball_parametric`
+for a target {lean}`F` without an inner product; the constant $`8` becomes a constant $`A` depending
+on the norm of {lean}`F`. Let $`J(p)` be structures depending on a parameter $`p` in a normed space,
+jointly $`C^2` on an open set {lean}`W` containing $`C \times K` for compact sets {lean}`C` and
+{lean}`K`, with $`J p (x)^2 = -1` on $`C \times K`. There are an energy threshold $`\delta > 0` and
+a constant $`A > 0`, the same for all $`p \in C`, such that every solution $`u` of
+$`\partial_t u = J(p)(u)\, \partial_s u` that is $`C^3` on the open disk
+$`\operatorname{ball}(z_0, r)`, has $`\partial_s u` continuous on its closure, maps the disk into
+{lean}`K` and has energy $`\int \|\partial_s u\|^2 < \delta` over it, satisfies
+$`\pi r^2 \|\partial_s u(z_0)\|^2 \le A \int_{B_r(z_0)} \|\partial_s u\|^2`.
 
 Such families arise as the coordinate expressions, in a chart of a manifold, of the structures
-`J(z₀, ·)` frozen at the points `z₀` of a compact window of a domain. -/
+$`J(z_0, \cdot)` frozen at the points $`z_0` of a compact window of a domain. -/
 theorem
     exists_pos_exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_mul_setIntegral_ball_parametric
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {J : P → F → F →L[ℝ] F}
@@ -569,14 +599,16 @@ theorem
     (sq_nonneg b)
   nlinarith [(by positivity : 0 ≤ ∫ y in ball z₀ r, ‖fderiv ℝ u y 1‖ ^ 2)]
 
-/-- **The mean-value inequality for `J`-holomorphic curves in a finite-dimensional normed space.**
-This is `TauCeti.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball`
-for a target `F` without an inner product; the constant `8` becomes a constant `A` depending on the
-norm of `F`. Let `J` be `C²`
-on an open set `W` containing a compact set `K`, with `J(x)² = -1` on `K`. There are an energy
-threshold `δ > 0` and a constant `A > 0` such that every solution `u` of `∂ₜu = J(u) ∂ₛu` that is
-`C³` on the open disk `ball z₀ r`, has `∂ₛu` continuous on its closure, maps the disk into `K` and
-has energy `∫ ‖∂ₛu‖² < δ` over it, satisfies `π r² ‖∂ₛu(z₀)‖² ≤ A ∫_{B_r(z₀)} ‖∂ₛu‖²`. -/
+/-- *The mean-value inequality for {lean}`J`-holomorphic curves in a finite-dimensional normed
+space.* This is
+{name}`TauCeti.exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_eight_mul_setIntegral_ball` for
+a target {lean}`F` without an inner product; the constant $`8` becomes a constant $`A` depending on
+the norm of {lean}`F`. Let {lean}`J` be $`C^2` on an open set {lean}`W` containing a compact set
+{lean}`K`, with $`J(x)^2 = -1` on {lean}`K`. There are an energy threshold $`\delta > 0` and a
+constant $`A > 0` such that every solution $`u` of $`\partial_t u = J(u)\, \partial_s u` that is
+$`C^3` on the open disk $`\operatorname{ball}(z_0, r)`, has $`\partial_s u` continuous on its
+closure, maps the disk into {lean}`K` and has energy $`\int \|\partial_s u\|^2 < \delta` over it,
+satisfies $`\pi r^2 \|\partial_s u(z_0)\|^2 \le A \int_{B_r(z_0)} \|\partial_s u\|^2`. -/
 theorem exists_pos_exists_pos_forall_pi_mul_sq_mul_norm_fderiv_one_sq_le_mul_setIntegral_ball
     {J : F → F →L[ℝ] F} {W K : Set F} (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W)
     (hK : IsCompact K) (hKW : K ⊆ W) (hJsq : ∀ x ∈ K, ∀ v, J x (J x v) = -v) :

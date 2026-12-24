@@ -12,61 +12,64 @@ public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.SphereIndex
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.EulerClass
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.NormalBundle.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of embedded pseudoholomorphic spheres through points
 
-Let `f : S → X` be a smooth pseudoholomorphic embedding of a closed connected Riemann surface with
-`χ(S) = 2`, a sphere, into a manifold of real dimension four with a smooth almost complex
-structure `J`. Its complex normal bundle `N` is a complex line bundle of degree
-`d = c₁(N)[S]`, the self-intersection number of the embedded sphere, and the normal
-Cauchy–Riemann operator `D_N` of `f` (`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) is
-a smooth real Cauchy–Riemann operator on it, realized as `W^{1,p}(S, N) → Lᵖ(S, Λ^{0,1} ⊗ N)`,
-`1 < p < ∞`. For `d ≥ -1` this operator is onto whatever `J`
-(`TauCeti.SmoothEmbedding.`
-`sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_add_eulerChar_pos`). This
-file shows that it stays onto when the curve is constrained to pass through up to `d + 1` of its
-points, and that at exactly `d + 1` points the constrained problem is an isomorphism. Everything
-rests on the Riemann–Roch formula on the sphere, by which `D_N` has index `2 (d + 1)`
-(`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_two_mul_succ_of_eulerChar_eq_two`), and
-on the zero count, by which a nonzero section in the kernel of `D_N` vanishes at at most `d`
+Let $`f : S \to X` be a smooth pseudoholomorphic embedding of a closed connected Riemann surface
+with $`\chi(S) = 2`, a sphere, into a manifold of real dimension four with a smooth almost complex
+structure $`J`. Its complex normal bundle $`N` is a complex line bundle of degree $`d = c_1(N)[S]`,
+the self-intersection number of the embedded sphere, and the normal Cauchy–Riemann operator $`D_N`
+of $`f` ({name}`TauCeti.SmoothEmbedding.normalCauchyRiemannOperator`) is a smooth real
+Cauchy–Riemann operator on it, realized as $`W^{1,p}(S, N) \to L^p(S, \Lambda^{0,1} \otimes N)`,
+$`1 < p < \infty`. For $`d \ge -1` this operator is onto whatever $`J`
+({name}`TauCeti.SmoothEmbedding`
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Vanishing")}`TauCeti.SmoothEmbedding.sobolevL_normalCauchyRiemannOperator_surjective_of_evalFundamentalClass_add_eulerChar_pos`).
+This file shows that it stays onto when the curve is constrained to pass through up to $`d + 1` of
+its points, and that at exactly $`d + 1` points the constrained problem is an isomorphism.
+Everything rests on the Riemann–Roch formula on the sphere, by which $`D_N` has index $`2(d + 1)`
+({name}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_two_mul_succ_of_eulerChar_eq_two`),
+and on the zero count, by which a nonzero section in the kernel of $`D_N` vanishes at at most $`d`
 points.
 
-* **The kernel.** For `d ≥ -1` the kernel of `D_N`, the space of infinitesimal deformations of
-  `f` as a pseudoholomorphic curve, has real dimension `2 (d + 1)`
-  (`TauCeti.SmoothEmbedding.`
-  `finrank_ker_sobolevL_normalCauchyRiemannOperator_eq_of_eulerChar_eq_two`), and every normal
-  vector at a point is the value there of a smooth section in it as soon as `d ≥ 0`
-  (`TauCeti.SmoothEmbedding.exists_contMDiff_normalCauchyRiemannOperator_eq_zero_apply_eq`): a
-  solution of `D_N ν = η` can then be corrected by a kernel section to vanish at a given point.
-* **Point constraints.** At at most `d + 1` distinct points `x i`, the incidence operator
-  `ν ↦ (D_N ν, (ν (x i))ᵢ)`, the linearization of asking a pseudoholomorphic curve near `f` to
-  pass through the points `f (x i)`, is onto
-  (`TauCeti.SmoothEmbedding.`
-  `sobolevLIncidence_normalCauchyRiemannOperator_surjective_of_eulerChar_eq_two`); at exactly
-  `d + 1` distinct points it is bijective
-  (`TauCeti.SmoothEmbedding.`
-  `sobolevLIncidence_normalCauchyRiemannOperator_bijective_of_eulerChar_eq_two`), since the index
-  `2 (d + 1)` is the real dimension of the `d + 1` fibres. For `d = 0`, a sphere of square zero,
-  evaluation at one point identifies the two-dimensional kernel with the normal fibre there.
-* **The incidence sign.** So the incidence sign of `f` through `d + 1` distinct points
-  (`TauCeti.SmoothEmbedding.normalIncidenceSign`) is nonzero
-  (`TauCeti.SmoothEmbedding.normalIncidenceSign_ne_zero_of_eulerChar_eq_two`), and it is `1`
-  when the Nijenhuis tensor of `J` vanishes along the curve
-  (`TauCeti.SmoothEmbedding.normalIncidenceSign_eq_one_of_ne_zero`). With `d = -1` and no points
-  this says that an exceptional sphere is rigid. By the adjunction identity
-  `⟨c₁(TX, J), f_*[S]⟩ = χ(S) + d = d + 2`
-  (`TauCeti.SmoothEmbedding.evalFundamentalClass_firstChernClass_eq_eulerChar_add_normal`), the
-  number of points is `⟨c₁(TX, J), f_*[S]⟩ - 1`
-  (`TauCeti.SmoothEmbedding.normalIncidenceSign_ne_zero_of_evalFundamentalClass_firstChernClass`):
-  one point for a sphere with `c₁ = 2`, such as a fibre `S² × {pt}` of `S² × S²`, and two points
-  for a line of the complex projective plane, with `c₁ = 3`.
+* *The kernel.* For $`d \ge -1` the kernel of $`D_N`, the space of infinitesimal deformations of
+  $`f` as a pseudoholomorphic curve, has real dimension $`2(d + 1)` ({name}`TauCeti.SmoothEmbedding`
+  {forward (full := TauCeti.SmoothEmbedding.finrank_ker_sobolevL_normalCauchyRiemannOperator_eq_of_eulerChar_eq_two)}`finrank_ker_sobolevL_normalCauchyRiemannOperator_eq_of_eulerChar_eq_two`),
+  and every normal vector at a point is the value there of a smooth section in it as soon as
+  $`d \ge 0`
+  ({forward}`TauCeti.SmoothEmbedding.exists_contMDiff_normalCauchyRiemannOperator_eq_zero_apply_eq`):
+  a solution of $`D_N \nu = \eta` can then be corrected by a kernel section to vanish at a given
+  point.
+* *Point constraints.* At at most $`d + 1` distinct points $`x(i)`, the incidence operator
+  $`\nu \mapsto (D_N \nu, (\nu(x(i)))_i)`, the linearization of asking a pseudoholomorphic curve
+  near $`f` to pass through the points $`f(x(i))`, is onto ({name}`TauCeti.SmoothEmbedding`
+  {forward (full := TauCeti.SmoothEmbedding.sobolevLIncidence_normalCauchyRiemannOperator_surjective_of_eulerChar_eq_two)}`sobolevLIncidence_normalCauchyRiemannOperator_surjective_of_eulerChar_eq_two`);
+  at exactly $`d + 1` distinct points it is bijective ({name}`TauCeti.SmoothEmbedding`
+  {forward (full := TauCeti.SmoothEmbedding.sobolevLIncidence_normalCauchyRiemannOperator_bijective_of_eulerChar_eq_two)}`sobolevLIncidence_normalCauchyRiemannOperator_bijective_of_eulerChar_eq_two`),
+  since the index $`2(d + 1)` is the real dimension of the $`d + 1` fibres. For $`d = 0`, a sphere
+  of square zero, evaluation at one point identifies the two-dimensional kernel with the normal
+  fibre there.
+* *The incidence sign.* So the incidence sign of $`f` through $`d + 1` distinct points
+  ({name}`TauCeti.SmoothEmbedding.normalIncidenceSign`) is nonzero
+  ({forward}`TauCeti.SmoothEmbedding.normalIncidenceSign_ne_zero_of_eulerChar_eq_two`), and it is
+  $`1` when the Nijenhuis tensor of $`J` vanishes along the curve
+  ({name}`TauCeti.SmoothEmbedding.normalIncidenceSign_eq_one_of_ne_zero`). With $`d = -1` and no
+  points this says that an exceptional sphere is rigid. By the adjunction identity
+  $`\langle c_1(TX, J), f_*[S] \rangle = \chi(S) + d = d + 2`
+  ({name}`TauCeti.SmoothEmbedding.evalFundamentalClass_firstChernClass_eq_eulerChar_add_normal`),
+  the number of points is $`\langle c_1(TX, J), f_*[S] \rangle - 1`
+  ({forward}`TauCeti.SmoothEmbedding.normalIncidenceSign_ne_zero_of_evalFundamentalClass_firstChernClass`):
+  one point for a sphere with $`c_1 = 2`, such as a fibre $`S^2 \times \{\mathrm{pt}\}` of
+  $`S^2 \times S^2`, and two points for a line of the complex projective plane, with $`c_1 = 3`.
 
 ## References
 
 * H. Hofer, V. Lizan, J.-C. Sikorav, *On genericity for holomorphic curves in four-dimensional
   almost-complex manifolds*, J. Geom. Anal. 7 (1997), 149–159.
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Theorem C.1.10 and Lemma 3.3.3.
 -/
 
@@ -99,7 +102,7 @@ local notation "hNs" => (f.contMDiffVectorBundle_normalComplexStructure hn J ℂ
   (m := ∞) (by simp) hdim hJ)
 
 omit [I'.Boundaryless] [ConnectedSpace S] in
-/-- The degree `c₁(N)[S]` of the complex normal bundle, written through its first Chern class, is
+/-- The degree $`c_1(N)[S]` of the complex normal bundle, written through its first Chern class, is
 the degree through its complex Euler class, the form taken by the line-bundle results. -/
 private theorem evalFundamentalClass_complexEulerClass_normal :
     letI := f.normalSpaceFiberBundle hn hdim
@@ -115,10 +118,11 @@ private theorem evalFundamentalClass_complexEulerClass_normal :
 variable [RiemannianBundle (fun y : X ↦ TangentSpace I' y)]
   [IsContMDiffRiemannianBundle I' ∞ V (fun y : X ↦ TangentSpace I' y)]
 
-/-- **The index of the normal operator of an embedded sphere.** For a pseudoholomorphic embedding
-`f` of a closed connected Riemann surface `S` with `χ(S) = 2` and complex normal bundle `N`, the
-realization `W^{1,p}(S, N) → Lᵖ(S, Λ^{0,1} ⊗ N)`, `1 < p < ∞`, of the normal Cauchy–Riemann
-operator of `f` has index `2 (c₁(N)[S] + 1)`, by the Riemann–Roch formula on the sphere. -/
+/-- *The index of the normal operator of an embedded sphere.* For a pseudoholomorphic embedding
+{lean}`f` of a closed connected Riemann surface {lean}`S` with $`\chi(S) = 2` and complex normal
+bundle $`N`, the realization $`W^{1,p}(S, N) \to L^p(S, \Lambda^{0,1} \otimes N)`,
+$`1 < p < \infty`, of the normal Cauchy–Riemann operator of {lean}`f` has index
+$`2 (c_1(N)[S] + 1)`, by the Riemann–Roch formula on the sphere. -/
 theorem index_sobolevL_normalCauchyRiemannOperator_eq_of_eulerChar_eq_two
     (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f) (hχ : eulerChar S = 2)
     (A : letI := f.normalSpaceFiberBundle hn hdim
@@ -148,10 +152,11 @@ theorem index_sobolevL_normalCauchyRiemannOperator_eq_of_eulerChar_eq_two
   exact IsRealCauchyRiemannOperator.index_sobolevL_eq_two_mul_succ_of_eulerChar_eq_two A _ _ hχ hp
     hp_top (evalFundamentalClass_complexEulerClass_normal f J hn hdim hJ)
 
-/-- **The deformations of an embedded sphere.** For a pseudoholomorphic embedding `f` of a closed
-connected Riemann surface `S` with `χ(S) = 2` whose complex normal bundle `N` has degree
-`c₁(N)[S] ≥ -1`, the kernel of the realization `W^{1,p}(S, N) → Lᵖ(S, Λ^{0,1} ⊗ N)`,
-`1 < p < ∞`, of the normal Cauchy–Riemann operator of `f` has real dimension `2 (c₁(N)[S] + 1)`.
+/-- *The deformations of an embedded sphere.* For a pseudoholomorphic embedding {lean}`f` of a
+closed connected Riemann surface {lean}`S` with $`\chi(S) = 2` whose complex normal bundle $`N` has
+degree $`c_1(N)[S] \ge -1`, the kernel of the realization
+$`W^{1,p}(S, N) \to L^p(S, \Lambda^{0,1} \otimes N)`, $`1 < p < \infty`, of the normal
+Cauchy–Riemann operator of {lean}`f` has real dimension $`2 (c_1(N)[S] + 1)`.
 -/
 theorem finrank_ker_sobolevL_normalCauchyRiemannOperator_eq_of_eulerChar_eq_two
     (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f) (hχ : eulerChar S = 2)
@@ -187,11 +192,13 @@ theorem finrank_ker_sobolevL_normalCauchyRiemannOperator_eq_of_eulerChar_eq_two
     (index_sobolevL_normalCauchyRiemannOperator_eq_of_eulerChar_eq_two f J hn hdim hJ hf hχ A hp
       hp_top).ge
 
-/-- **Point constraints on an embedded sphere are transverse.** For a pseudoholomorphic embedding
-`f` of a closed connected Riemann surface `S` with `χ(S) = 2` and complex normal bundle `N`, at at
-most `c₁(N)[S] + 1` distinct points `x i` the incidence operator `ν ↦ (D_N ν, (ν (x i))ᵢ)` of the
-realization `W^{1,p}(S, N) → Lᵖ(S, Λ^{0,1} ⊗ N)`, `1 < p < ∞`, of the normal Cauchy–Riemann
-operator, at an exponent where Sobolev sections have continuous representatives, is onto. -/
+/-- *Point constraints on an embedded sphere are transverse.* For a pseudoholomorphic embedding
+{lean}`f` of a closed connected Riemann surface {lean}`S` with $`\chi(S) = 2` and complex normal
+bundle $`N`, at at most $`c_1(N)[S] + 1` distinct points $`x(i)` the incidence operator
+$`\nu \mapsto (D_N \nu, (\nu(x(i)))_i)` of the realization
+$`W^{1,p}(S, N) \to L^p(S, \Lambda^{0,1} \otimes N)`, $`1 < p < \infty`, of the normal
+Cauchy–Riemann operator, at an exponent where Sobolev sections have continuous representatives, is
+onto. -/
 theorem sobolevLIncidence_normalCauchyRiemannOperator_surjective_of_eulerChar_eq_two
     (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f) (hχ : eulerChar S = 2)
     (A : letI := f.normalSpaceFiberBundle hn hdim
@@ -228,12 +235,13 @@ theorem sobolevLIncidence_normalCauchyRiemannOperator_surjective_of_eulerChar_eq
     (index_sobolevL_normalCauchyRiemannOperator_eq_of_eulerChar_eq_two f J hn hdim hJ hf hχ A hp
       hp_top).ge
 
-/-- **The incidence operator of an embedded sphere at `c₁(N)[S] + 1` points is an isomorphism.**
-For a pseudoholomorphic embedding `f` of a closed connected Riemann surface `S` with `χ(S) = 2` and
-complex normal bundle `N`, at exactly `c₁(N)[S] + 1` distinct points `x i` the incidence operator
-`ν ↦ (D_N ν, (ν (x i))ᵢ)` of the realization `W^{1,p}(S, N) → Lᵖ(S, Λ^{0,1} ⊗ N)`, `1 < p < ∞`,
-of the normal Cauchy–Riemann operator, at an exponent where Sobolev sections have continuous
-representatives, is bijective. -/
+/-- *The incidence operator of an embedded sphere at $`c_1(N)[S] + 1` points is an isomorphism.* For
+a pseudoholomorphic embedding {lean}`f` of a closed connected Riemann surface {lean}`S` with
+$`\chi(S) = 2` and complex normal bundle $`N`, at exactly $`c_1(N)[S] + 1` distinct points $`x(i)`
+the incidence operator $`\nu \mapsto (D_N \nu, (\nu(x(i)))_i)` of the realization
+$`W^{1,p}(S, N) \to L^p(S, \Lambda^{0,1} \otimes N)`, $`1 < p < \infty`, of the normal
+Cauchy–Riemann operator, at an exponent where Sobolev sections have continuous representatives, is
+bijective. -/
 theorem sobolevLIncidence_normalCauchyRiemannOperator_bijective_of_eulerChar_eq_two
     (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f) (hχ : eulerChar S = 2)
     (A : letI := f.normalSpaceFiberBundle hn hdim
@@ -270,11 +278,11 @@ theorem sobolevLIncidence_normalCauchyRiemannOperator_bijective_of_eulerChar_eq_
     (index_sobolevL_normalCauchyRiemannOperator_eq_of_eulerChar_eq_two f J hn hdim hJ hf hχ A hp
       hp_top).ge
 
-/-- **Embedded spheres through `c₁(N)[S] + 1` points are regular.** For a pseudoholomorphic
-embedding `f` of a closed connected Riemann surface `S` with `χ(S) = 2` and complex normal bundle
-`N`, the incidence sign of `f` through `c₁(N)[S] + 1` distinct points is nonzero. With
-`c₁(N)[S] = -1` and no points, as for an exceptional sphere, this says that the normal operator is
-an isomorphism. -/
+/-- *Embedded spheres through $`c_1(N)[S] + 1` points are regular.* For a pseudoholomorphic
+embedding {lean}`f` of a closed connected Riemann surface {lean}`S` with $`\chi(S) = 2` and complex
+normal bundle $`N`, the incidence sign of {lean}`f` through $`c_1(N)[S] + 1` distinct points is
+nonzero. With $`c_1(N)[S] = -1` and no points, as for an exceptional sphere, this says that the
+normal operator is an isomorphism. -/
 theorem normalIncidenceSign_ne_zero_of_eulerChar_eq_two
     (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f) (hχ : eulerChar S = 2)
     {ι : Type*} [Finite ι] {x : ι → S} (hx : Injective x)
@@ -298,13 +306,13 @@ theorem normalIncidenceSign_ne_zero_of_eulerChar_eq_two
   exact sobolevLIncidence_normalCauchyRiemannOperator_bijective_of_eulerChar_eq_two f J hn hdim hJ
     hf hχ A (by norm_num) (by norm_num) hc4 hx hcard
 
-/-- **Embedded spheres through `⟨c₁(TX, J), f_*[S]⟩ - 1` points are regular.** For a
-pseudoholomorphic embedding `f` of a closed connected Riemann surface `S` with `χ(S) = 2` into a
-Hausdorff σ-compact almost complex four-manifold `X`, the incidence sign of `f` through
-`⟨c₁(TX, J), f_*[S]⟩ - 1` distinct points is nonzero: one point for a sphere with `c₁ = 2`, two for
-a line of the complex projective plane. By the adjunction identity
-`⟨c₁(TX, J), f_*[S]⟩ = χ(S) + c₁(N)[S]` this is the number of points of
-`TauCeti.SmoothEmbedding.normalIncidenceSign_ne_zero_of_eulerChar_eq_two`. -/
+/-- *Embedded spheres through $`\langle c_1(TX, J), f_*[S] \rangle - 1` points are regular.* For a
+pseudoholomorphic embedding {lean}`f` of a closed connected Riemann surface {lean}`S` with
+$`\chi(S) = 2` into a Hausdorff σ-compact almost complex four-manifold {lean}`X`, the incidence sign
+of {lean}`f` through $`\langle c_1(TX, J), f_*[S] \rangle - 1` distinct points is nonzero: one point
+for a sphere with $`c_1 = 2`, two for a line of the complex projective plane. By the adjunction
+identity $`\langle c_1(TX, J), f_*[S] \rangle = \chi(S) + c_1(N)[S]` this is the number of points of
+{name}`TauCeti.SmoothEmbedding.normalIncidenceSign_ne_zero_of_eulerChar_eq_two`. -/
 theorem normalIncidenceSign_ne_zero_of_evalFundamentalClass_firstChernClass [T2Space X]
     [SigmaCompactSpace X] (G' : Type) [NormedAddCommGroup G'] [NormedSpace ℂ G']
     [FiniteDimensional ℂ G'] [Fact (finrank ℝ V = 2 * finrank ℂ G')]
@@ -320,11 +328,11 @@ theorem normalIncidenceSign_ne_zero_of_evalFundamentalClass_firstChernClass [T2S
   rw [toHomologicalOrientation_orientation_ofComplexManifold, hχ] at h
   exact normalIncidenceSign_ne_zero_of_eulerChar_eq_two f J hn hdim hJ hf hχ hx (by omega)
 
-/-- **Prescribing a normal vector at a point.** For a pseudoholomorphic embedding `f` of a closed
-connected Riemann surface `S` with `χ(S) = 2` whose complex normal bundle `N` has degree
-`c₁(N)[S] ≥ 0`, every normal vector `v` at a point `y` is the value at `y` of a smooth section `ν`
-of `N` with `D_N ν = 0`. So a solution of `D_N ν = η` can be corrected by such a section to vanish
-at `y`. -/
+/-- *Prescribing a normal vector at a point.* For a pseudoholomorphic embedding {lean}`f` of a
+closed connected Riemann surface {lean}`S` with $`\chi(S) = 2` whose complex normal bundle $`N` has
+degree $`c_1(N)[S] \ge 0`, every normal vector {lean}`v` at a point {lean}`y` is the value at
+{lean}`y` of a smooth section $`\nu` of $`N` with $`D_N \nu = 0`. So a solution of $`D_N \nu = \eta`
+can be corrected by such a section to vanish at {lean}`y`. -/
 theorem exists_contMDiff_normalCauchyRiemannOperator_eq_zero_apply_eq
     (hf : IsPseudoholomorphic (ofComplexManifold ℂ S) J f) (hχ : eulerChar S = 2)
     (hd : letI := f.normalSpaceFiberBundle hn hdim

@@ -14,91 +14,102 @@ import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Density
 import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of trivialization of the normal operator of a torus
 
-Let `C = ℂ ⧸ Λ` be a torus and let `D = ∂bar + ν + μ conj` be a normal Cauchy–Riemann operator on
-the trivial line `C × ℂ` (`TauCeti.torusCauchyRiemannOperator`). A second trivialization of the
-normal line differs from the first by multiplication by a smooth nowhere vanishing function
-`e : C → ℂ`, and in it the operator reads `D' = e⁻¹ ∘ D ∘ e`. By the Leibniz rule
-`∂bar (e w) = e ∂bar w + w ∂bar e`,
+Let $`C = \mathbb{C} / \Lambda` be a torus and let
+$`D = \partial\operatorname{bar} + \nu + \mu \operatorname{conj}` be a normal Cauchy–Riemann
+operator on the trivial line $`C \times \mathbb{C}` ({name}`TauCeti.torusCauchyRiemannOperator`). A
+second trivialization of the normal line differs from the first by multiplication by a smooth
+nowhere vanishing function $`e : C \to \mathbb{C}`, and in it the operator reads
+$`D' = e^{-1} \circ D \circ e`. By the Leibniz rule
+$`\partial\operatorname{bar}(e(w)) = e \partial\operatorname{bar}(w) + w \partial\operatorname{bar}(e)`,
 
-`D (e w) = e (∂bar w + (ν + ∂bar e / e) w + (μ conj e / e) conj w)`
+$`D(e w) = e (\partial\operatorname{bar}(w) + (\nu + \partial\operatorname{bar}(e) / e) w + (\mu \operatorname{conj}(e) / e) \operatorname{conj}(w))`
 
-(`TauCeti.torusCauchyRiemannOperator_mul`), so `D'` is the operator of the same form with
-coefficients `ν' = ν + ∂bar e / e` and `μ' = μ conj e / e`. This is the law of
-`TauCeti.mul_mem_cauchyRiemannKernel_iff` for solutions on the plane, now for the operators on the
-torus themselves.
+({forward}`TauCeti.torusCauchyRiemannOperator_mul`), so $`D'` is the operator of the same form with
+coefficients $`\nu' = \nu + \partial\operatorname{bar}(e) / e` and
+$`\mu' = \mu \operatorname{conj}(e) / e`. This is the law of
+{name}`TauCeti.mul_mem_cauchyRiemannKernel_iff` for solutions on the plane, now for the operators on
+the torus themselves.
 
-**Realizations.** Multiplication by `e` induces isomorphisms of Banach spaces
-`W^{1,p}(C, ℂ) ≃ W^{1,p}(C, ℂ)` (`TauCeti.torusFrameSobolevEquiv`) and
-`Lᵖ(C, Λ^{0,1}) ≃ Lᵖ(C, Λ^{0,1})` (`TauCeti.torusFrameZeroOneEquiv`), the general isomorphisms
-`TauCeti.SobolevSection.bundleEquivL` and `TauCeti.zeroOneTransportEquivL` of a smooth bundle
-isomorphism. For `1 ≤ p < ∞` they intertwine the realizations
-`TauCeti.torusCauchyRiemannSobolevL` of `D'` and `D`
-(`TauCeti.torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv`):
+*Realizations.* Multiplication by $`e` induces isomorphisms of Banach spaces
+$`W^{1,p}(C, \mathbb{C}) \simeq W^{1,p}(C, \mathbb{C})` ({forward}`TauCeti.torusFrameSobolevEquiv`)
+and $`L^p(C, \Lambda^{0,1}) \simeq L^p(C, \Lambda^{0,1})`
+({forward}`TauCeti.torusFrameZeroOneEquiv`), the general isomorphisms
+{name}`TauCeti.SobolevSection.bundleEquivL` and {name}`TauCeti.zeroOneTransportEquivL` of a smooth
+bundle isomorphism. For $`1 \le p < \infty` they intertwine the realizations
+{name}`TauCeti.torusCauchyRiemannSobolevL` of $`D'` and $`D`
+({forward}`TauCeti.torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv`):
 
-`D ∘ e = e ∘ D'` on `W^{1,p}`.
+$`D \circ e = e \circ D'` on $`W^{1,p}`.
 
-So `w` lies in the kernel of the realization of `D'` exactly when `e w` lies in that of `D`
-(`TauCeti.comap_ker_torusCauchyRiemannSobolevL`), and multiplication by `e` carries the range of
-the realization of `D'` onto that of `D` (`TauCeti.map_range_torusCauchyRiemannSobolevL`). As the
-formula for `μ'` shows, the change of trivialization keeps complex-linear operators complex
-linear: `μ' = 0` exactly when `μ = 0`. Both isomorphisms commute with multiplication by `i`
-(`TauCeti.torusFrameSobolevEquiv_almostComplexStructure`,
-`TauCeti.torusFrameZeroOneEquiv_almostComplexStructure`), since multiplication by `e` is complex
-linear.
+So $`w` lies in the kernel of the realization of $`D'` exactly when $`e w` lies in that of $`D`
+({forward}`TauCeti.comap_ker_torusCauchyRiemannSobolevL`), and multiplication by $`e` carries the
+range of the realization of $`D'` onto that of $`D`
+({forward}`TauCeti.map_range_torusCauchyRiemannSobolevL`). As the formula for $`\mu'` shows, the
+change of trivialization keeps complex-linear operators complex linear: $`\mu' = 0` exactly when
+$`\mu = 0`. Both isomorphisms commute with multiplication by $`i`
+({forward}`TauCeti.torusFrameSobolevEquiv_almostComplexStructure`,
+{forward}`TauCeti.torusFrameZeroOneEquiv_almostComplexStructure`), since multiplication by $`e` is
+complex linear.
 
-**Phase frames of a sign character.** A twisted normal operator of `C`, acting on maps twisted by
-a sign character `χ : Λ → ZMod 2`, is turned into an operator on `C` by the phase frame
-`e_c (z) = exp (2π i c z)` of a real linear form `c` lifting `χ`
-(`TauCeti.phaseKernelEquiv`): its coefficients become `ν + π i (c 1 + i c i)` and `μ e_(-2c)`.
-The lift `c` is not unique. For two lifts `c` and `c'`, the phase `e_(c' - c)` is `Λ`-periodic, so
-it descends to a smooth function `TauCeti.torusLinearPhase` of modulus one on `C`, and the two
-periodic operators differ by the change of trivialization by it
-(`TauCeti.eq_add_dbarFunction_torusLinearPhase_div`, `TauCeti.eq_mul_conj_torusLinearPhase_div`).
-Hence their realizations are conjugate
-(`TauCeti.torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv_torusLinearPhase`): the
+*Phase frames of a sign character.* A twisted normal operator of $`C`, acting on maps twisted by a
+sign character $`\chi : \Lambda \to \operatorname{ZMod}(2)`, is turned into an operator on $`C` by
+the phase frame $`e_c(z) = \exp(2\pi i c(z))` of a real linear form $`c` lifting $`\chi`
+({name}`TauCeti.phaseKernelEquiv`): its coefficients become $`\nu + \pi i (c(1) + i c(i))` and
+$`\mu e_{-2c}`. The lift $`c` is not unique. For two lifts $`c` and $`c'`, the phase $`e_{c' - c}`
+is $`\Lambda`-periodic, so it descends to a smooth function {forward}`TauCeti.torusLinearPhase` of
+modulus one on $`C`, and the two periodic operators differ by the change of trivialization by it
+({forward}`TauCeti.eq_add_dbarFunction_torusLinearPhase_div`,
+{forward}`TauCeti.eq_mul_conj_torusLinearPhase_div`). Hence their realizations are conjugate
+({forward}`TauCeti.torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv_torusLinearPhase`): the
 realization of the twisted operator on the torus does not depend on the lift of its sign character,
 up to these isomorphisms.
 
 ## Main definitions
 
-* `TauCeti.torusFrameEquiv`: fibrewise multiplication by `e` on the trivial line.
-* `TauCeti.torusFrameSobolevEquiv`, `TauCeti.torusFrameZeroOneEquiv`: the induced isomorphisms of
-  Sobolev sections and of Sobolev `(0,1)`-forms.
-* `TauCeti.torusLinearPhase`: the phase `exp (2π i d z)` of a real linear form `d` with
-  `exp (2π i d ω) = 1` on `Λ`, as a function on `ℂ ⧸ Λ`.
+* {forward}`TauCeti.torusFrameEquiv`: fibrewise multiplication by $`e` on the trivial line.
+* {forward}`TauCeti.torusFrameSobolevEquiv`, {forward}`TauCeti.torusFrameZeroOneEquiv`: the induced
+  isomorphisms of Sobolev sections and of Sobolev $`(0,1)`-forms.
+* {forward}`TauCeti.torusLinearPhase`: the phase $`\exp(2\pi i d(z))` of a real linear form $`d`
+  with $`\exp(2\pi i d(\omega)) = 1` on $`\Lambda`, as a function on $`\mathbb{C} / \Lambda`.
 
 ## Main results
 
-* `TauCeti.torusCauchyRiemannOperator_mul`: the operator in a new trivialization.
-* `TauCeti.torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv`,
-  `TauCeti.torusCauchyRiemannSobolevL_torusFrameSobolevEquiv`: the realizations in the two
+* {forward}`TauCeti.torusCauchyRiemannOperator_mul`: the operator in a new trivialization.
+* {forward}`TauCeti.torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv`,
+  {forward}`TauCeti.torusCauchyRiemannSobolevL_torusFrameSobolevEquiv`: the realizations in the two
   trivializations are conjugate.
-* `TauCeti.comap_ker_torusCauchyRiemannSobolevL`, `TauCeti.map_range_torusCauchyRiemannSobolevL`:
-  the change of trivialization on kernels and ranges.
-* `TauCeti.torusFrameSobolevEquiv_almostComplexStructure`,
-  `TauCeti.torusFrameZeroOneEquiv_almostComplexStructure`: the change of trivialization is complex
-  linear on Sobolev sections and on `(0,1)`-forms.
-* `TauCeti.torusFrameSobolevEquiv_const_I`, `TauCeti.torusFrameZeroOneEquiv_const_I`: the change
-  of trivialization by the constant `i` is multiplication by `i`.
-* `TauCeti.torusFrameZeroOneEquiv_const_one`: the change of trivialization by the constant `1` is
-  the identity on `(0,1)`-forms.
-* `TauCeti.torusCauchyRiemannSobolevL_almostComplexStructure_eq_almostComplexStructure_neg_coeff`:
-  the realization of `∂bar + ν + μ conj` applied to `i w` is `i` times that of `∂bar + ν - μ conj`
-  applied to `w`.
-* `TauCeti.torusLinearPhase_add_eq_neg`: the phase of a real linear form changes sign under
+* {forward}`TauCeti.comap_ker_torusCauchyRiemannSobolevL`,
+  {forward}`TauCeti.map_range_torusCauchyRiemannSobolevL`: the change of trivialization on kernels
+  and ranges.
+* {forward}`TauCeti.torusFrameSobolevEquiv_almostComplexStructure`,
+  {forward}`TauCeti.torusFrameZeroOneEquiv_almostComplexStructure`: the change of trivialization is
+  complex linear on Sobolev sections and on $`(0,1)`-forms.
+* {forward}`TauCeti.torusFrameSobolevEquiv_const_I`,
+  {forward}`TauCeti.torusFrameZeroOneEquiv_const_I`: the change of trivialization by the constant
+  $`i` is multiplication by $`i`.
+* {forward}`TauCeti.torusFrameZeroOneEquiv_const_one`: the change of trivialization by the constant
+  $`1` is the identity on $`(0,1)`-forms.
+* {forward}`TauCeti.torusCauchyRiemannSobolevL_almostComplexStructure_eq_almostComplexStructure_neg_coeff`:
+  the realization of $`\partial\operatorname{bar} + \nu + \mu \operatorname{conj}` applied to $`i w`
+  is $`i` times that of $`\partial\operatorname{bar} + \nu - \mu \operatorname{conj}` applied to
+  $`w`.
+* {forward}`TauCeti.torusLinearPhase_add_eq_neg`: the phase of a real linear form changes sign under
   translation by a half period.
-* `TauCeti.torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv_torusLinearPhase`: the phase
-  frames of two lifts of a sign character give conjugate realizations.
+* {forward}`TauCeti.torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv_torusLinearPhase`: the
+  phase frames of two lifts of a sign character give conjugate realizations.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
-  **44** (1996), 818–893.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
+  *44* (1996), 818–893.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1 (real Cauchy–Riemann operators and changes of trivialization).
 -/
 
@@ -121,10 +132,11 @@ section Operator
 
 variable {ν μ ν' μ' e : ℂ ⧸ Λ → ℂ}
 
-/-- **The operator in a new trivialization.** For a differentiable nowhere vanishing `e` and
-coefficients `ν' = ν + ∂bar e / e` and `μ' = μ conj e / e`, the normal operator `D` with
-coefficients `ν` and `μ` satisfies `D (e w) = e D' w` for every differentiable `w`, where `D'` has
-coefficients `ν'` and `μ'`. -/
+/-- *The operator in a new trivialization.* For a differentiable nowhere vanishing {lean}`e` and
+coefficients $`\nu' = \nu + \partial\operatorname{bar}(e) / e` and
+$`\mu' = \mu \operatorname{conj}(e) / e`, the normal operator $`D` with coefficients {lean}`ν` and
+{lean}`μ` satisfies $`D(e w) = e D'(w)` for every differentiable {lean}`w`, where $`D'` has
+coefficients {lean}`ν'` and {lean}`μ'`. -/
 theorem torusCauchyRiemannOperator_mul (he : MDifferentiable 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) e)
     (he₀ : ∀ x, e x ≠ 0)
     (hν' : ∀ x, ν' x = ν x + (ofComplexManifold ℂ (ℂ ⧸ Λ)).dbarFunction e x (1 : ℂ) / e x)
@@ -147,7 +159,7 @@ theorem torusCauchyRiemannOperator_mul (he : MDifferentiable 𝓘(ℝ, ℂ) 𝓘
   field_simp
   ring
 
-/-- The operator in a new trivialization, with the inverse frame: `D w = e D' (e⁻¹ w)`. -/
+/-- The operator in a new trivialization, with the inverse frame: $`D(w) = e D'(e^{-1} w)`. -/
 private theorem torusCauchyRiemannOperator_eq_smul_inv_mul (he : MDifferentiable 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) e)
     (he₀ : ∀ x, e x ≠ 0)
     (hν' : ∀ x, ν' x = ν x + (ofComplexManifold ℂ (ℂ ⧸ Λ)).dbarFunction e x (1 : ℂ) / e x)
@@ -170,8 +182,8 @@ section Frame
 
 variable {e : ℂ ⧸ Λ → ℂ}
 
-/-- **Multiplication by a nowhere vanishing function** `e` on the fibres of the trivial line over
-`ℂ ⧸ Λ`: a change of trivialization. -/
+/-- *Multiplication by a nowhere vanishing function* {lean}`e` on the fibres of the trivial line
+over $`\mathbb{C} / \Lambda`: a change of trivialization. -/
 def torusFrameEquiv (he₀ : ∀ x, e x ≠ 0) (x : ℂ ⧸ Λ) :
     Trivial (ℂ ⧸ Λ) ℂ x ≃L[ℂ] Trivial (ℂ ⧸ Λ) ℂ x :=
   ContinuousLinearEquiv.unitsEquivAut ℂ (Units.mk0 (e x) (he₀ x))
@@ -189,8 +201,8 @@ theorem torusFrameEquiv_symm_apply (he₀ : ∀ x, e x ≠ 0) (x : ℂ ⧸ Λ) (
   rw [torusFrameEquiv, ContinuousLinearEquiv.unitsEquivAut_apply_symm, Units.val_inv_eq_inv_val,
     Units.val_mk0, mul_comm]
 
-/-- For smooth `e`, multiplication by `e` is a smooth section of the bundle of real linear
-endomorphisms of the trivial line. -/
+/-- For smooth {lean}`e`, multiplication by {lean}`e` is a smooth section of the bundle of real
+linear endomorphisms of the trivial line. -/
 theorem contMDiff_torusFrameEquiv (he : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ e) (he₀ : ∀ x, e x ≠ 0) :
     ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ →L[ℝ] ℂ)) ∞ fun x ↦
       TotalSpace.mk' (ℂ →L[ℝ] ℂ)
@@ -206,24 +218,27 @@ theorem contMDiff_torusFrameEquiv (he : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) 
 
 variable (A : FiniteBundleAtlas ℂ (ℂ ⧸ Λ) ℂ (Trivial (ℂ ⧸ Λ) ℂ)) (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- **Multiplication by a smooth nowhere vanishing function on `W^{1,p}`.** The isomorphism of
-Banach spaces `W^{1,p}(ℂ ⧸ Λ, ℂ) ≃ W^{1,p}(ℂ ⧸ Λ, ℂ)` induced by the change of trivialization
-`TauCeti.torusFrameEquiv` (`TauCeti.SobolevSection.bundleEquivL`). -/
+/-- *Multiplication by a smooth nowhere vanishing function on $`W^{1,p}`.* The isomorphism of Banach
+spaces $`W^{1,p}(\mathbb{C} / \Lambda, \mathbb{C}) \simeq W^{1,p}(\mathbb{C} / \Lambda, \mathbb{C})`
+induced by the change of trivialization {name}`TauCeti.torusFrameEquiv`
+({name}`TauCeti.SobolevSection.bundleEquivL`). -/
 def torusFrameSobolevEquiv (he : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ e) (he₀ : ∀ x, e x ≠ 0) :
     SobolevSection A volume p 1 ≃L[ℝ] SobolevSection A volume p 1 :=
   SobolevSection.bundleEquivL A (A.closure_dom_subset_baseSet_trivial ℂ) volume p 1
     (contMDiff_torusFrameEquiv he he₀)
 
-/-- **Multiplication by a smooth nowhere vanishing function on `(0,1)`-forms.** The isomorphism
-of Banach spaces `Lᵖ(ℂ ⧸ Λ, Λ^{0,1}) ≃ Lᵖ(ℂ ⧸ Λ, Λ^{0,1})` induced by the change of trivialization
-`TauCeti.torusFrameEquiv` (`TauCeti.zeroOneTransportEquivL`). -/
+/-- *Multiplication by a smooth nowhere vanishing function on $`(0,1)`-forms.* The isomorphism of
+Banach spaces
+$`L^p(\mathbb{C} / \Lambda, \Lambda^{0,1}) \simeq L^p(\mathbb{C} / \Lambda, \Lambda^{0,1})` induced
+by the change of trivialization {name}`TauCeti.torusFrameEquiv`
+({name}`TauCeti.zeroOneTransportEquivL`). -/
 def torusFrameZeroOneEquiv (he : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ e) (he₀ : ∀ x, e x ≠ 0) :
     zeroOneSobolevSections A volume p 0 ≃L[ℝ] zeroOneSobolevSections A volume p 0 :=
   zeroOneTransportEquivL volume p 0 (contMDiff_torusFrameEquiv he he₀) A
     (A.closure_dom_subset_baseSet_trivial ℂ)
 
-/-- On the Sobolev section of a `C¹` function `σ`, `TauCeti.torusFrameSobolevEquiv` is the
-Sobolev section of `e σ`. -/
+/-- On the Sobolev section of a $`C^1` function {lean}`σ`, {name}`TauCeti.torusFrameSobolevEquiv` is
+the Sobolev section of $`e \sigma`. -/
 theorem torusFrameSobolevEquiv_ofContMDiffSection (he : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ e)
     (he₀ : ∀ x, e x ≠ 0) (σ : Cₛ^((1 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, ℂ); ℂ, Trivial (ℂ ⧸ Λ) ℂ⟯) :
     torusFrameSobolevEquiv A p he he₀ (SobolevSection.ofContMDiffSection A volume p 1 σ) =
@@ -241,8 +256,8 @@ theorem torusFrameSobolevEquiv_ofContMDiffSection (he : ContMDiff 𝓘(ℝ, ℂ)
     ContinuousLinearMap.coe_restrictScalars', ContinuousLinearEquiv.coe_coe, torusFrameEquiv_apply]
 
 variable {A p} in
-/-- The image under `TauCeti.torusFrameSobolevEquiv` of an element with section `t` has section
-`e t`. -/
+/-- The image under {name}`TauCeti.torusFrameSobolevEquiv` of an element with section {lean}`t` has
+section $`e t`. -/
 theorem chartValueL_torusFrameSobolevEquiv_ae_coord (he : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ e)
     (he₀ : ∀ x, e x ≠ 0) {w : SobolevSection A volume p 1} {t : ∀ x, Trivial (ℂ ⧸ Λ) ℂ x}
     (ht : ∀ i, A.sectionChartData.chartValueL volume p 1 i w
@@ -260,8 +275,8 @@ theorem chartValueL_torusFrameSobolevEquiv_ae_coord (he : ContMDiff 𝓘(ℝ, �
   exact h
 
 variable {A p} in
-/-- The image under the inverse of `TauCeti.torusFrameSobolevEquiv` of an element with section `t`
-has section `e⁻¹ t`. -/
+/-- The image under the inverse of {name}`TauCeti.torusFrameSobolevEquiv` of an element with section
+{lean}`t` has section $`e^{-1} t`. -/
 theorem chartValueL_torusFrameSobolevEquiv_symm_ae_coord (he : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ e)
     (he₀ : ∀ x, e x ≠ 0) {w : SobolevSection A volume p 1} {t : ∀ x, Trivial (ℂ ⧸ Λ) ℂ x}
     (ht : ∀ i, A.sectionChartData.chartValueL volume p 1 i w
@@ -277,8 +292,8 @@ theorem chartValueL_torusFrameSobolevEquiv_symm_ae_coord (he : ContMDiff 𝓘(�
   exact h
 
 variable {A p} in
-/-- The image under `TauCeti.torusFrameZeroOneEquiv` of a `(0,1)`-form with one-form `θ` has
-one-form `e θ`. -/
+/-- The image under {name}`TauCeti.torusFrameZeroOneEquiv` of a $`(0,1)`-form with one-form
+{lean}`θ` has one-form $`e \theta`. -/
 theorem chartValueL_torusFrameZeroOneEquiv_ae_coord (he : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ e)
     (he₀ : ∀ x, e x ≠ 0) {w : zeroOneSobolevSections A volume p 0}
     {θ : ∀ x, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] Trivial (ℂ ⧸ Λ) ℂ x}
@@ -303,8 +318,8 @@ theorem chartValueL_torusFrameZeroOneEquiv_ae_coord (he : ContMDiff 𝓘(ℝ, �
   exact h
 
 variable {A p} in
-/-- The image under the inverse of `TauCeti.torusFrameZeroOneEquiv` of a `(0,1)`-form with
-one-form `θ` has one-form `e⁻¹ θ`. -/
+/-- The image under the inverse of {name}`TauCeti.torusFrameZeroOneEquiv` of a $`(0,1)`-form with
+one-form {lean}`θ` has one-form $`e^{-1} \theta`. -/
 theorem chartValueL_torusFrameZeroOneEquiv_symm_ae_coord (he : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ e)
     (he₀ : ∀ x, e x ≠ 0) {w : zeroOneSobolevSections A volume p 0}
     {θ : ∀ x, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] Trivial (ℂ ⧸ Λ) ℂ x}
@@ -329,10 +344,10 @@ theorem chartValueL_torusFrameZeroOneEquiv_symm_ae_coord (he : ContMDiff 𝓘(�
   exact h
 
 variable {A p} in
-/-- **Changes of trivialization are complex linear on Sobolev sections.** Multiplication by `e`
-on `W^{1,p}` (`TauCeti.torusFrameSobolevEquiv`) commutes with multiplication by `i`: it is induced
-by the complex bundle isomorphism `TauCeti.torusFrameEquiv`
-(`TauCeti.SobolevSection.bundleEquivL_almostComplexStructure`). -/
+/-- *Changes of trivialization are complex linear on Sobolev sections.* Multiplication by {lean}`e`
+on $`W^{1,p}` ({name}`TauCeti.torusFrameSobolevEquiv`) commutes with multiplication by $`i`: it is
+induced by the complex bundle isomorphism {name}`TauCeti.torusFrameEquiv`
+({name}`TauCeti.SobolevSection.bundleEquivL_almostComplexStructure`). -/
 theorem torusFrameSobolevEquiv_almostComplexStructure (he : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ e)
     (he₀ : ∀ x, e x ≠ 0) (w : SobolevSection A volume p 1) :
     torusFrameSobolevEquiv A p he he₀ (SobolevSection.almostComplexStructure A volume p 1 w) =
@@ -341,10 +356,10 @@ theorem torusFrameSobolevEquiv_almostComplexStructure (he : ContMDiff 𝓘(ℝ, 
     A (A.closure_dom_subset_baseSet_trivial ℂ) w
 
 variable {A p} in
-/-- **Changes of trivialization are complex linear on `(0,1)`-forms.** Multiplication by `e` on
-`Lᵖ(ℂ ⧸ Λ, Λ^{0,1})` (`TauCeti.torusFrameZeroOneEquiv`) commutes with multiplication by `i`: it is
-induced by the complex bundle isomorphism `TauCeti.torusFrameEquiv`
-(`TauCeti.zeroOneTransportEquivL_almostComplexStructure`). -/
+/-- *Changes of trivialization are complex linear on $`(0,1)`-forms.* Multiplication by {lean}`e` on
+$`L^p(\mathbb{C} / \Lambda, \Lambda^{0,1})` ({name}`TauCeti.torusFrameZeroOneEquiv`) commutes with
+multiplication by $`i`: it is induced by the complex bundle isomorphism
+{name}`TauCeti.torusFrameEquiv` ({name}`TauCeti.zeroOneTransportEquivL_almostComplexStructure`). -/
 theorem torusFrameZeroOneEquiv_almostComplexStructure (he : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ e)
     (he₀ : ∀ x, e x ≠ 0) (w : zeroOneSobolevSections A volume p 0) :
     torusFrameZeroOneEquiv A p he he₀
@@ -355,9 +370,9 @@ theorem torusFrameZeroOneEquiv_almostComplexStructure (he : ContMDiff 𝓘(ℝ, 
     (A.closure_dom_subset_baseSet_trivial ℂ) w
 
 variable {A p} in
-/-- **Multiplication by `i` is a change of trivialization.** On `W^{1,p}` the multiplication by
-the constant function `i` (`TauCeti.torusFrameSobolevEquiv`) is the complex structure of Sobolev
-sections (`TauCeti.SobolevSection.almostComplexStructure`). -/
+/-- *Multiplication by $`i` is a change of trivialization.* On $`W^{1,p}` the multiplication by the
+constant function $`i` ({name}`TauCeti.torusFrameSobolevEquiv`) is the complex structure of Sobolev
+sections ({name}`TauCeti.SobolevSection.almostComplexStructure`). -/
 theorem torusFrameSobolevEquiv_const_I (w : SobolevSection A volume p 1) :
     torusFrameSobolevEquiv A p (e := fun _ ↦ Complex.I) contMDiff_const
         (fun _ ↦ Complex.I_ne_zero) w =
@@ -369,10 +384,10 @@ theorem torusFrameSobolevEquiv_const_I (w : SobolevSection A volume p 1) :
     fun i ↦ SobolevSection.chartValueL_complexStructureL_ae_coord (hs i)
 
 variable {A p} in
-/-- **Multiplication by `i` on `(0,1)`-forms is a change of trivialization.** On
-`Lᵖ(ℂ ⧸ Λ, Λ^{0,1})` the multiplication by the constant function `i`
-(`TauCeti.torusFrameZeroOneEquiv`) is the complex structure of Sobolev `(0,1)`-forms
-(`TauCeti.zeroOneSobolevSections.almostComplexStructure`). -/
+/-- *Multiplication by $`i` on $`(0,1)`-forms is a change of trivialization.* On
+$`L^p(\mathbb{C} / \Lambda, \Lambda^{0,1})` the multiplication by the constant function $`i`
+({name}`TauCeti.torusFrameZeroOneEquiv`) is the complex structure of Sobolev $`(0,1)`-forms
+({name}`TauCeti.zeroOneSobolevSections.almostComplexStructure`). -/
 theorem torusFrameZeroOneEquiv_const_I (w : zeroOneSobolevSections A volume p 0) :
     torusFrameZeroOneEquiv A p (e := fun _ ↦ Complex.I) contMDiff_const
         (fun _ ↦ Complex.I_ne_zero) w =
@@ -385,8 +400,9 @@ theorem torusFrameZeroOneEquiv_const_I (w : zeroOneSobolevSections A volume p 0)
   exact Subtype.ext (SobolevSection.eq_of_ae_eq_coord h₁ h₂)
 
 variable {A p} in
-/-- **The constant frame `1` is the trivial change of trivialization.** On `Lᵖ(ℂ ⧸ Λ, Λ^{0,1})` the
-multiplication by the constant function `1` (`TauCeti.torusFrameZeroOneEquiv`) is the identity. -/
+/-- *The constant frame $`1` is the trivial change of trivialization.* On
+$`L^p(\mathbb{C} / \Lambda, \Lambda^{0,1})` the multiplication by the constant function $`1`
+({name}`TauCeti.torusFrameZeroOneEquiv`) is the identity. -/
 theorem torusFrameZeroOneEquiv_const_one :
     torusFrameZeroOneEquiv A p (e := fun _ ↦ (1 : ℂ)) contMDiff_const (fun _ ↦ one_ne_zero) =
       ContinuousLinearEquiv.refl ℝ (zeroOneSobolevSections A volume p 0) := by
@@ -408,11 +424,13 @@ variable {ν μ ν' μ' e : ℂ ⧸ Λ → ℂ}
   (hν's : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ν') (hμ's : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ μ')
   {p : ℝ≥0∞} [Fact (1 ≤ p)] (he : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ e) (he₀ : ∀ x, e x ≠ 0)
 
-/-- **The realizations in two trivializations are conjugate.** If `e` is smooth and nowhere
-vanishing and `ν' = ν + ∂bar e / e`, `μ' = μ conj e / e`, then for `1 ≤ p < ∞` the realizations
-`W^{1,p} → Lᵖ` of the normal operators `D` with coefficients `ν, μ` and `D'` with coefficients
-`ν', μ'` satisfy `D ∘ e = e ∘ D'`, where `e` acts by multiplication on `W^{1,p}`
-(`TauCeti.torusFrameSobolevEquiv`) and on `(0,1)`-forms (`TauCeti.torusFrameZeroOneEquiv`). -/
+/-- *The realizations in two trivializations are conjugate.* If {lean}`e` is smooth and nowhere
+vanishing and $`\nu' = \nu + \partial\operatorname{bar}(e) / e`,
+$`\mu' = \mu \operatorname{conj}(e) / e`, then for $`1 \le p < \infty` the realizations
+$`W^{1,p} \to L^p` of the normal operators $`D` with coefficients $`\nu, \mu` and $`D'` with
+coefficients $`\nu', \mu'` satisfy $`D \circ e = e \circ D'`, where {lean}`e` acts by multiplication
+on $`W^{1,p}` ({name}`TauCeti.torusFrameSobolevEquiv`) and on $`(0,1)`-forms
+({name}`TauCeti.torusFrameZeroOneEquiv`). -/
 theorem torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv
     (hν' : ∀ x, ν' x = ν x + (ofComplexManifold ℂ (ℂ ⧸ Λ)).dbarFunction e x (1 : ℂ) / e x)
     (hμ' : ∀ x, μ' x = μ x * conj (e x) / e x) (hp : p ≠ ⊤) :
@@ -446,8 +464,8 @@ theorem torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv
       ContinuousLinearEquiv.coe_coe, torusFrameEquiv_apply, torusFrameEquiv_symm_apply,
       smul_apply, smul_eq_mul]
 
-/-- **The realizations in two trivializations, pointwise**: `D (e w) = e (D' w)` for every `w`
-in `W^{1,p}`, `1 ≤ p < ∞`. -/
+/-- *The realizations in two trivializations, pointwise*: $`D(e w) = e (D'(w))` for every {lean}`w`
+in $`W^{1,p}`, $`1 \le p < \infty`. -/
 theorem torusCauchyRiemannSobolevL_torusFrameSobolevEquiv
     (hν' : ∀ x, ν' x = ν x + (ofComplexManifold ℂ (ℂ ⧸ Λ)).dbarFunction e x (1 : ℂ) / e x)
     (hμ' : ∀ x, μ' x = μ x * conj (e x) / e x) (hp : p ≠ ⊤) (w : SobolevSection A volume p 1) :
@@ -456,10 +474,11 @@ theorem torusCauchyRiemannSobolevL_torusFrameSobolevEquiv
   simpa using congrArg (fun T ↦ T w)
     (torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv A hν hμ hν's hμ's he he₀ hν' hμ' hp)
 
-/-- **The antilinear term anticommutes with `i`.** For `1 ≤ p < ∞` the realization of
-`D = ∂bar + ν + μ conj` applied to `i w` is `i` times the realization of `∂bar + ν - μ conj` applied
-to `w`, for every `w` in `W^{1,p}`: this is the change of trivialization by the constant `i`, which
-turns `μ` into `μ conj i / i = -μ`. -/
+/-- *The antilinear term anticommutes with $`i`.* For $`1 \le p < \infty` the realization of
+$`D = \partial\operatorname{bar} + \nu + \mu \operatorname{conj}` applied to $`i w` is $`i` times
+the realization of $`\partial\operatorname{bar} + \nu - \mu \operatorname{conj}` applied to
+{lean}`w`, for every {lean}`w` in $`W^{1,p}`: this is the change of trivialization by the constant
+$`i`, which turns {lean}`μ` into $`\mu \operatorname{conj}(i) / i = -\mu`. -/
 theorem torusCauchyRiemannSobolevL_almostComplexStructure_eq_almostComplexStructure_neg_coeff
     (hp : p ≠ ⊤) (w : SobolevSection A volume p 1) :
     torusCauchyRiemannSobolevL A hν hμ p (SobolevSection.almostComplexStructure A volume p 1 w) =
@@ -473,8 +492,8 @@ theorem torusCauchyRiemannSobolevL_almostComplexStructure_eq_almostComplexStruct
     exact (add_eq_left.2 (div_eq_zero_iff.2 (.inl rfl))).symm
   · rw [Complex.conj_I, mul_neg, neg_div, mul_div_cancel_right₀ _ Complex.I_ne_zero]
 
-/-- **Kernels in two trivializations.** An element `w` of `W^{1,p}` lies in the kernel of the
-realization of `D'` exactly when `e w` lies in the kernel of the realization of `D`. -/
+/-- *Kernels in two trivializations.* An element $`w` of $`W^{1,p}` lies in the kernel of the
+realization of $`D'` exactly when $`e w` lies in the kernel of the realization of $`D`. -/
 theorem comap_ker_torusCauchyRiemannSobolevL
     (hν' : ∀ x, ν' x = ν x + (ofComplexManifold ℂ (ℂ ⧸ Λ)).dbarFunction e x (1 : ℂ) / e x)
     (hμ' : ∀ x, μ' x = μ x * conj (e x) / e x) (hp : p ≠ ⊤) :
@@ -489,8 +508,8 @@ theorem comap_ker_torusCauchyRiemannSobolevL
     torusCauchyRiemannSobolevL_torusFrameSobolevEquiv A hν hμ hν's hμ's he he₀ hν' hμ' hp,
     ContinuousLinearEquiv.map_eq_zero_iff]
 
-/-- **Ranges in two trivializations.** Multiplication by `e` carries the range of the
-realization of `D'` onto that of `D`. -/
+/-- *Ranges in two trivializations.* Multiplication by {lean}`e` carries the range of the
+realization of $`D'` onto that of $`D`. -/
 theorem map_range_torusCauchyRiemannSobolevL
     (hν' : ∀ x, ν' x = ν x + (ofComplexManifold ℂ (ℂ ⧸ Λ)).dbarFunction e x (1 : ℂ) / e x)
     (hμ' : ∀ x, μ' x = μ x * conj (e x) / e x) (hp : p ≠ ⊤) :
@@ -522,9 +541,9 @@ open scoped Real
 variable {d : ℂ →L[ℝ] ℝ}
 
 variable (Λ d) in
-/-- **The phase of a real linear form on the torus.** If `exp (2π i d ω) = 1` for every `ω ∈ Λ`,
-the phase `z ↦ exp (2π i d z)` (`TauCeti.linearPhase`) is `Λ`-periodic; this is the function it
-induces on `ℂ ⧸ Λ`. -/
+/-- *The phase of a real linear form on the torus.* If $`\exp(2\pi i d(\omega)) = 1` for every
+$`\omega \in \Lambda`, the phase $`z \mapsto \exp(2\pi i d(z))` ({name}`TauCeti.linearPhase`) is
+{lean}`Λ`-periodic; this is the function it induces on $`\mathbb{C} / \Lambda`. -/
 def torusLinearPhase (hd : ∀ g : Λ, cexp (2 * π * I * d g) = 1) : ℂ ⧸ Λ → ℂ :=
   signTwistedZeroEquivQuotientFun ℝ Λ ⟨linearPhase d, linearPhase_mem_signTwisted d (χ := 0)
     fun g ↦ by simpa [uzpow_zero] using hd g⟩
@@ -543,8 +562,8 @@ theorem torusLinearPhase_ne_zero (hd : ∀ g : Λ, cexp (2 * π * I * d g) = 1) 
   exact linearPhase_ne_zero d z
 
 omit [DiscreteTopology Λ] in
-/-- **Translating the phase of a real linear form.** On `ℂ ⧸ Λ`, translating the phase
-`e_d (z) = exp (2π i d z)` by the class of `z₀` multiplies it by `e_d (z₀)`. -/
+/-- *Translating the phase of a real linear form.* On $`\mathbb{C} / \Lambda`, translating the phase
+$`e_d(z) = \exp(2\pi i d(z))` by the class of {lean}`z₀` multiplies it by $`e_d (z_0)`. -/
 theorem torusLinearPhase_mk_add (hd : ∀ g : Λ, cexp (2 * π * I * d g) = 1)
     (z₀ : ℂ) (x : ℂ ⧸ Λ) :
     torusLinearPhase Λ d hd ((z₀ : ℂ ⧸ Λ) + x) = linearPhase d z₀ * torusLinearPhase Λ d hd x := by
@@ -552,10 +571,10 @@ theorem torusLinearPhase_mk_add (hd : ∀ g : Λ, cexp (2 * π * I * d g) = 1)
   rw [← QuotientAddGroup.mk_add, torusLinearPhase_mk, torusLinearPhase_mk, linearPhase_add]
 
 omit [DiscreteTopology Λ] in
-/-- **The phase of a real linear form is anti-invariant under a half period.** If
-`exp (2π i d z₀) = -1`, the phase `e_d` on `ℂ ⧸ Λ` changes sign under translation by the class of
-`z₀`. On the double cover `ℂ ⧸ ker ι` of a torus, this is the phase frame of a lift `d` of `ι`
-under the deck translation. -/
+/-- *The phase of a real linear form is anti-invariant under a half period.* If
+$`\exp(2\pi i d(z_0)) = -1`, the phase $`e_d` on $`\mathbb{C} / \Lambda` changes sign under
+translation by the class of {lean}`z₀`. On the double cover $`\mathbb{C} / \ker \iota` of a torus,
+this is the phase frame of a lift {lean}`d` of $`\iota` under the deck translation. -/
 theorem torusLinearPhase_add_eq_neg (hd : ∀ g : Λ, cexp (2 * π * I * d g) = 1)
     {z₀ : ℂ} (hz₀ : cexp (2 * π * I * d z₀) = -1) (x : ℂ ⧸ Λ) :
     torusLinearPhase Λ d hd ((z₀ : ℂ ⧸ Λ) + x) = -torusLinearPhase Λ d hd x := by
@@ -569,7 +588,8 @@ theorem contMDiff_torusLinearPhase (hd : ∀ g : Λ, cexp (2 * π * I * d g) = 1
   rw [h]
   exact contMDiff_iff_contDiff.2 (contDiff_linearPhase d)
 
-/-- **The connection form of the phase on the torus**: `∂bar e_d = π i (d 1 + i d i) e_d`. -/
+/-- *The connection form of the phase on the torus*:
+$`\partial\operatorname{bar}(e_d) = \pi(i, d(1) + i(d, i), e_d)`. -/
 theorem dbarFunction_torusLinearPhase (hd : ∀ g : Λ, cexp (2 * π * I * d g) = 1) (x : ℂ ⧸ Λ) :
     (ofComplexManifold ℂ (ℂ ⧸ Λ)).dbarFunction (torusLinearPhase Λ d hd) x (1 : ℂ) =
       π * I * (d 1 + I * d I) * torusLinearPhase Λ d hd x := by
@@ -580,8 +600,8 @@ theorem dbarFunction_torusLinearPhase (hd : ∀ g : Λ, cexp (2 * π * I * d g) 
     torusLinearPhase_mk]
 
 omit [DiscreteTopology Λ] in
-/-- Two lifts `c` and `c'` of the same sign character differ by a real linear form `c' - c` whose
-phase is `Λ`-periodic. -/
+/-- Two lifts {lean}`c` and {lean}`c'` of the same sign character differ by a real linear form
+$`c' - c` whose phase is {lean}`Λ`-periodic. -/
 theorem cexp_sub_eq_one_of_signTwisted {χ : Λ →+ ZMod 2} {c c' : ℂ →L[ℝ] ℝ}
     (hc : ∀ g, cexp (2 * π * I * c (Λ.subtype g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ))
     (hc' : ∀ g, cexp (2 * π * I * c' (Λ.subtype g)) = (((-1 : ℤˣ) ^ χ g : ℤˣ) : ℂ))
@@ -608,10 +628,11 @@ variable {χ : Λ →+ ZMod 2} {c c' : ℂ →L[ℝ] ℝ}
   {ν₀ μ₀ : ℂ → ℂ}
 
 include hc hc' in
-/-- **The first-order coefficients of two phase frames.** If `ν = ν₀ + π i (c 1 + i c i)` and
-`ν' = ν₀ + π i (c' 1 + i c' i)` for lifts `c` and `c'` of the same sign character, then `ν'` is
-obtained from `ν` by the change of trivialization by the periodic phase `e_(c' - c)`:
-`ν' = ν + ∂bar e_(c' - c) / e_(c' - c)`. -/
+/-- *The first-order coefficients of two phase frames.* If $`\nu = \nu_0 + \pi i (c(1) + i c(i))`
+and $`\nu' = \nu_0 + \pi i (c'(1) + i c'(i))` for lifts {lean}`c` and {lean}`c'` of the same sign
+character, then {lean}`ν'` is obtained from {lean}`ν` by the change of trivialization by the
+periodic phase $`e_{c' - c}`: $`\nu' = \nu + \partial\operatorname{bar}(e_{c' - c}) / e_{c' - c}`.
+-/
 theorem eq_add_dbarFunction_torusLinearPhase_div
     (hν₀ : ∀ z : ℂ, ν z = ν₀ z + π * I * (c 1 + I * c I))
     (hν₀' : ∀ z : ℂ, ν' z = ν₀ z + π * I * (c' 1 + I * c' I)) (x : ℂ ⧸ Λ) :
@@ -627,10 +648,10 @@ theorem eq_add_dbarFunction_torusLinearPhase_div
 
 include hc hc' in
 omit [DiscreteTopology Λ] in
-/-- **The conjugate-linear coefficients of two phase frames.** If `μ = μ₀ e_(-2c)` and
-`μ' = μ₀ e_(-2c')` for lifts `c` and `c'` of the same sign character, then `μ'` is obtained from
-`μ` by the change of trivialization by the periodic phase `e_(c' - c)`:
-`μ' = μ conj e_(c' - c) / e_(c' - c)`. -/
+/-- *The conjugate-linear coefficients of two phase frames.* If $`\mu = \mu_0 e_{-2c}` and
+$`\mu' = \mu_0 e_{-2c'}` for lifts {lean}`c` and {lean}`c'` of the same sign character, then
+{lean}`μ'` is obtained from {lean}`μ` by the change of trivialization by the periodic phase
+$`e_{c' - c}`: $`\mu' = \mu \operatorname{conj}(e_{c' - c}) / e_{c' - c}`. -/
 theorem eq_mul_conj_torusLinearPhase_div (hμ₀ : ∀ z : ℂ, μ z = μ₀ z * linearPhase (-2 • c) z)
     (hμ₀' : ∀ z : ℂ, μ' z = μ₀ z * linearPhase (-2 • c') z) (x : ℂ ⧸ Λ) :
     μ' x = μ x * conj (torusLinearPhase Λ (c' - c) (cexp_sub_eq_one_of_signTwisted hc hc') x) /
@@ -639,13 +660,15 @@ theorem eq_mul_conj_torusLinearPhase_div (hμ₀ : ∀ z : ℂ, μ z = μ₀ z *
   rw [torusLinearPhase_mk, mul_div_assoc, conj_linearPhase_div, hμ₀, hμ₀', mul_assoc,
     ← linearPhase_add_left, smul_sub, add_sub_cancel]
 
-/-- **The realization of a twisted operator does not depend on the lift of its sign character.**
-Let `c` and `c'` be real linear forms lifting the same sign character `χ`, so that
-`exp (2π i c ω) = exp (2π i c' ω) = (-1) ^ χ ω` on `Λ`, and let the coefficients `ν, μ` and
-`ν', μ'` on `ℂ ⧸ Λ` be those of `∂bar + ν₀ + μ₀ conj` in the phase frames `e_c` and `e_c'`
-(`TauCeti.phaseKernelEquiv`): `ν = ν₀ + π i (c 1 + i c i)`, `μ = μ₀ e_(-2c)` and
-`ν' = ν₀ + π i (c' 1 + i c' i)`, `μ' = μ₀ e_(-2c')` on `ℂ`. Then multiplication by the periodic
-phase `e_(c' - c)` (`TauCeti.torusLinearPhase`) intertwines the realizations, for `1 ≤ p < ∞`. -/
+/-- *The realization of a twisted operator does not depend on the lift of its sign character.* Let
+{lean}`c` and {lean}`c'` be real linear forms lifting the same sign character {lean}`χ`, so that
+$`\exp (2\pi i c \omega) = \exp (2\pi i c' \omega) = (-1)^{\chi} \omega` on {lean}`Λ`, and let the
+coefficients $`\nu, \mu` and $`\nu', \mu'` on $`\mathbb{C} / \Lambda` be those of
+$`\partial\operatorname{bar} + \nu_0 + \mu_0 \operatorname{conj}` in the phase frames $`e_c` and
+$`e_c'` ({name}`TauCeti.phaseKernelEquiv`): $`\nu = \nu_0 + \pi i (c(1) + i c(i))`,
+$`\mu = \mu_0 e_{-2c}` and $`\nu' = \nu_0 + \pi i (c'(1) + i c'(i))`, $`\mu' = \mu_0 e_{-2c'}` on
+$`\mathbb{C}`. Then multiplication by the periodic phase $`e_{c' - c}`
+({name}`TauCeti.torusLinearPhase`) intertwines the realizations, for $`1 \le p < \infty`. -/
 theorem torusCauchyRiemannSobolevL_comp_torusFrameSobolevEquiv_torusLinearPhase
     (hν₀ : ∀ z : ℂ, ν z = ν₀ z + π * I * (c 1 + I * c I))
     (hμ₀ : ∀ z : ℂ, μ z = μ₀ z * linearPhase (-2 • c) z)

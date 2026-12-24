@@ -10,77 +10,83 @@ import TauCeti.Algebra.Lie.Killing.JordanDecomposition.Cartan
 import TauCeti.Algebra.Lie.Subalgebra.Normalizer
 import TauCeti.Algebra.Lie.Symplectic.Killing
 import TauCeti.LinearAlgebra.JordanChevalley.AdjointPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate families of quadratic forms are commuting and semisimple
 
-Let `(V, ω)` be a finite-dimensional real symplectic vector space. A family `Q` of quadratic forms
-on `V` is nondegenerate (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`) when the
-Hamiltonian endomorphisms `A_{Q i}` generate a Cartan subalgebra `𝔥` of the symplectic Lie algebra
-`sp(V, ω)`. This file shows that such a Cartan subalgebra is **toral**: its elements commute and
-are semisimple endomorphisms of `V`. Hence:
+Let $`(V, \omega)` be a finite-dimensional real symplectic vector space. A family $`Q` of quadratic
+forms on $`V` is nondegenerate ({name}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily`) when
+the Hamiltonian endomorphisms $`A_{Q i}` generate a Cartan subalgebra $`\mathfrak{h}` of the
+symplectic Lie algebra $`sp(V, \omega)`. This file shows that such a Cartan subalgebra is *toral*:
+its elements commute and are semisimple endomorphisms of $`V`. Hence:
 
 * a nondegenerate family is a Poisson-commuting family
-  (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.quadraticPoissonBracket_eq_zero`),
+  ({forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.quadraticPoissonBracket_eq_zero`),
   which the definition does not require, so the forms in its span pairwise Poisson-commute
-  (`TauCeti.SymplecticForm.quadraticPoissonBracket_eq_zero_of_mem_span`);
+  ({name}`TauCeti.SymplecticForm.quadraticPoissonBracket_eq_zero_of_mem_span`);
 * every form in the span of a nondegenerate family has a semisimple Hamiltonian endomorphism
-  (`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.isSemisimple_hamiltonianEnd`);
-* a form whose Poisson brackets with the members of a nondegenerate family lie in its span lies
-  in the span itself
-  (`IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_mem_span`), since
-  the Cartan subalgebra is self-normalizing; in particular a form Poisson-commuting with every
+  ({forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.isSemisimple_hamiltonianEnd`);
+* a form whose Poisson brackets with the members of a nondegenerate family lie in its span lies in
+  the span itself
+  ({forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_mem_span)}`IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_mem_span`),
+  since the Cartan subalgebra is self-normalizing; in particular a form Poisson-commuting with every
   member lies in the span
-  (`IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero`), so the
-  span is the Poisson centralizer of the family
-  (`IsNondegenerateQuadraticFamily.mem_span_iff_forall_quadraticPoissonBracket_eq_zero`). This is
-  the normalizer criterion
-  `TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_iff_forall_mem_span` of
-  `TauCeti.Geometry.Symplectic.Hamiltonian.NondegenerateRankZero`, whose Poisson-commutation
+  ({forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero)}`IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero`),
+  so the span is the Poisson centralizer of the family
+  ({forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.mem_span_iff_forall_quadraticPoissonBracket_eq_zero)}`IsNondegenerateQuadraticFamily.mem_span_iff_forall_quadraticPoissonBracket_eq_zero`).
+  This is the normalizer criterion
+  {name}`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_iff_forall_mem_span` of
+  {module}`TauCeti.Geometry.Symplectic.Hamiltonian.NondegenerateRankZero`, whose Poisson-commutation
   hypothesis a nondegenerate family satisfies automatically.
 
-At a nondegenerate rank-zero point `x` of a `C²` map `F`, the family is that of the Hessians of the
-functions `ℓ ∘ F`, whose Hamiltonian endomorphisms are the linearizations at `x` of the Hamiltonian
-vector fields of `ℓ ∘ F`. These linearizations are therefore semisimple and pairwise commuting
-(`TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint.isSemisimple_fderiv_hamiltonianVectorField`,
-`TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint.commute_fderiv_hamiltonianVectorField`), even
-when the components of `F` are not assumed to Poisson-commute.
+At a nondegenerate rank-zero point $`x` of a $`C^2` map $`F`, the family is that of the Hessians of
+the functions $`\mathcal{l} \circ F`, whose Hamiltonian endomorphisms are the linearizations at $`x`
+of the Hamiltonian vector fields of $`\mathcal{l} \circ F`. These linearizations are therefore
+semisimple and pairwise commuting
+({forward}`TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint.isSemisimple_fderiv_hamiltonianVectorField`,
+{forward}`TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint.commute_fderiv_hamiltonianVectorField`),
+even when the components of $`F` are not assumed to Poisson-commute.
 
-Williamson's classification of the Cartan subalgebras of `sp(V, ω)` starts from this: commuting
-semisimple endomorphisms are simultaneously reduced, over `ℂ`, to their eigenvalues `±a`, `±i b`
-and `±a ± i b`, which give the hyperbolic, elliptic and focus-focus blocks.
+Williamson's classification of the Cartan subalgebras of $`sp(V, \omega)` starts from this:
+commuting semisimple endomorphisms are simultaneously reduced, over $`\mathbb{C}`, to their
+eigenvalues $`\pm a`, $`\pm i b` and $`\pm a \pm i b`, which give the hyperbolic, elliptic and
+focus-focus blocks.
 
-Over `ℝ` the Cartan subalgebras of `sp(V, ω)` need not be split, so Mathlib's toral theorem for
-Killing Lie algebras (`LieAlgebra.IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra`), which
-assumes a triangularizable action, does not apply. Instead:
+Over $`\mathbb{R}` the Cartan subalgebras of $`sp(V, \omega)` need not be split, so Mathlib's toral
+theorem for Killing Lie algebras
+({name}`LieAlgebra.IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra`), which assumes a
+triangularizable action, does not apply. Instead:
 
-* `sp(V, ω)` has trivial radical, hence nondegenerate Killing form
-  (`TauCeti.SymplecticForm.hasTrivialRadical_skewAdjointLieSubalgebra`, from
-  `LinearMap.BilinForm.IsAlt.hasTrivialRadical_skewAdjointLieSubalgebra`);
+* $`sp(V, \omega)` has trivial radical, hence nondegenerate Killing form
+  ({forward}`TauCeti.SymplecticForm.hasTrivialRadical_skewAdjointLieSubalgebra`, from
+  {name}`LinearMap.BilinForm.IsAlt.hasTrivialRadical_skewAdjointLieSubalgebra`);
 * it contains the Jordan–Chevalley parts of its elements, since those of a skew-adjoint
-  endomorphism are skew-adjoint (`LinearMap.IsSkewAdjoint.of_isNilpotent_of_add`);
+  endomorphism are skew-adjoint ({name}`LinearMap.IsSkewAdjoint.of_isNilpotent_of_add`);
 * a Cartan subalgebra of a Killing Lie algebra of endomorphisms with this closure property is
-  toral (`LieSubalgebra.isSemisimple_of_mem_isCartanSubalgebra`,
-  `LieSubalgebra.commute_of_mem_isCartanSubalgebra`).
+  toral ({name}`LieSubalgebra.isSemisimple_of_mem_isCartanSubalgebra`,
+  {name}`LieSubalgebra.commute_of_mem_isCartanSubalgebra`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.quadraticPoissonBracket_eq_zero`: a
-  nondegenerate family is Poisson-commuting.
-* `TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.isSemisimple_hamiltonianEnd`: their
-  Hamiltonian endomorphisms are semisimple.
-* `IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_mem_span`,
-  `IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero`,
-  `IsNondegenerateQuadraticFamily.mem_span_iff_forall_quadraticPoissonBracket_eq_zero`,
-  `IsNondegenerateQuadraticFamily.exists_mem_span_hamiltonianEnd_eq`: the span of a nondegenerate
-  family is its own Poisson normalizer and centralizer, and its Cartan subalgebra is its own
-  centralizer in `sp(V, ω)`.
-* `TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint.isSemisimple_fderiv_hamiltonianVectorField`,
-  `TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint.commute_fderiv_hamiltonianVectorField`: the
-  linearized Hamiltonian vector fields at a nondegenerate rank-zero point are semisimple and
+* {forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.quadraticPoissonBracket_eq_zero`:
+  a nondegenerate family is Poisson-commuting.
+* {forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.isSemisimple_hamiltonianEnd`:
+  their Hamiltonian endomorphisms are semisimple.
+* {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_mem_span)}`IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_mem_span`,
+  {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero)}`IsNondegenerateQuadraticFamily.mem_span_of_forall_quadraticPoissonBracket_eq_zero`,
+  {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.mem_span_iff_forall_quadraticPoissonBracket_eq_zero)}`IsNondegenerateQuadraticFamily.mem_span_iff_forall_quadraticPoissonBracket_eq_zero`,
+  {forward (full := TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.exists_mem_span_hamiltonianEnd_eq)}`IsNondegenerateQuadraticFamily.exists_mem_span_hamiltonianEnd_eq`:
+  the span of a nondegenerate family is its own Poisson normalizer and centralizer, and its Cartan
+  subalgebra is its own centralizer in $`sp(V, \omega)`.
+* {forward}`TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint.isSemisimple_fderiv_hamiltonianVectorField`,
+  {forward}`TauCeti.SymplecticForm.IsNondegenerateRankZeroPoint.commute_fderiv_hamiltonianVectorField`:
+  the linearized Hamiltonian vector fields at a nondegenerate rank-zero point are semisimple and
   commute.
-* `TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.span_eq_of_span_le`: a nondegenerate
-  family is maximal among Poisson-commuting families, since its Cartan subalgebra is
+* {forward}`TauCeti.SymplecticForm.IsNondegenerateQuadraticFamily.span_eq_of_span_le`: a
+  nondegenerate family is maximal among Poisson-commuting families, since its Cartan subalgebra is
   self-normalizing.
 
 ## References
@@ -89,7 +95,7 @@ assumes a triangularizable action, does not apply. Instead:
   systems*, American Journal of Mathematics 58 (1936), 141–163.
 * A. V. Bolsinov and A. T. Fomenko, *Integrable Hamiltonian Systems: Geometry, Topology,
   Classification*, Chapman & Hall/CRC, 2004, Section 1.8.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §15.3
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §15.3
   (Cartan subalgebras of semisimple Lie algebras are toral).
 -/
 
@@ -105,7 +111,7 @@ namespace TauCeti.SymplecticForm
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
 
-/-- The symplectic Lie algebra `sp(V, ω)` has trivial radical, so its Killing form is
+/-- The symplectic Lie algebra $`sp(V, \omega)` has trivial radical, so its Killing form is
 nondegenerate. -/
 instance hasTrivialRadical_skewAdjointLieSubalgebra (ω : SymplecticForm V) :
     HasTrivialRadical ℝ (skewAdjointLieSubalgebra ω.toBilinForm) :=
@@ -115,9 +121,9 @@ namespace IsNondegenerateQuadraticFamily
 
 variable {ω : SymplecticForm V} {ι : Type*} {Q : ι → QuadraticForm ℝ V}
 
-/-- **A nondegenerate family is Poisson-commuting**: the Cartan subalgebra of `sp(V, ω)`
+/-- *A nondegenerate family is Poisson-commuting*: the Cartan subalgebra of $`sp(V, \omega)`
 generated by a nondegenerate family is abelian. Forms in the span of the family then
-Poisson-commute by `TauCeti.SymplecticForm.quadraticPoissonBracket_eq_zero_of_mem_span`. -/
+Poisson-commute by {name}`TauCeti.SymplecticForm.quadraticPoissonBracket_eq_zero_of_mem_span`. -/
 theorem quadraticPoissonBracket_eq_zero (h : ω.IsNondegenerateQuadraticFamily Q) (i j : ι) :
     ω.quadraticPoissonBracket (Q i) (Q j) = 0 := by
   have := (isNondegenerateQuadraticFamily_iff Q).1 h
@@ -127,27 +133,27 @@ theorem quadraticPoissonBracket_eq_zero (h : ω.IsNondegenerateQuadraticFamily Q
     (hamiltonianEndEquiv_mem_lieSpan_of_mem_span (Submodule.subset_span ⟨i, rfl⟩))
     (hamiltonianEndEquiv_mem_lieSpan_of_mem_span (Submodule.subset_span ⟨j, rfl⟩))
 
-/-- **A nondegenerate family spans its own normalizer.** A quadratic form whose Poisson brackets
-with the members of a nondegenerate family all lie in the span of the family lies in that span
-itself: the Cartan subalgebra of `sp(V, ω)` generated by the family is self-normalizing. This is
-`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_iff_forall_mem_span`, whose
-Poisson-commutation hypothesis holds by `quadraticPoissonBracket_eq_zero`. -/
+/-- *A nondegenerate family spans its own normalizer.* A quadratic form whose Poisson brackets with
+the members of a nondegenerate family all lie in the span of the family lies in that span itself:
+the Cartan subalgebra of $`sp(V, \omega)` generated by the family is self-normalizing. This is
+{name}`TauCeti.SymplecticForm.isNondegenerateQuadraticFamily_iff_forall_mem_span`, whose
+Poisson-commutation hypothesis holds by {name}`quadraticPoissonBracket_eq_zero`. -/
 theorem mem_span_of_forall_quadraticPoissonBracket_mem_span
     (h : ω.IsNondegenerateQuadraticFamily Q) {R : QuadraticForm ℝ V}
     (hR : ∀ i, ω.quadraticPoissonBracket R (Q i) ∈ Submodule.span ℝ (Set.range Q)) :
     R ∈ Submodule.span ℝ (Set.range Q) :=
   (isNondegenerateQuadraticFamily_iff_forall_mem_span h.quadraticPoissonBracket_eq_zero).1 h R hR
 
-/-- **A nondegenerate family spans its own centralizer.** A quadratic form Poisson-commuting with
+/-- *A nondegenerate family spans its own centralizer.* A quadratic form Poisson-commuting with
 every member of a nondegenerate family lies in the span of the family: the Cartan subalgebra of
-`sp(V, ω)` generated by the family is abelian and self-normalizing, so it contains every element
-commuting with it. -/
+$`sp(V, \omega)` generated by the family is abelian and self-normalizing, so it contains every
+element commuting with it. -/
 theorem mem_span_of_forall_quadraticPoissonBracket_eq_zero
     (h : ω.IsNondegenerateQuadraticFamily Q) {R : QuadraticForm ℝ V}
     (hR : ∀ i, ω.quadraticPoissonBracket R (Q i) = 0) : R ∈ Submodule.span ℝ (Set.range Q) :=
   h.mem_span_of_forall_quadraticPoissonBracket_mem_span fun i ↦ hR i ▸ zero_mem _
 
-/-- **The span of a nondegenerate family is its Poisson centralizer**: a quadratic form lies in
+/-- *The span of a nondegenerate family is its Poisson centralizer*: a quadratic form lies in
 the span of a nondegenerate family exactly when it Poisson-commutes with every member. -/
 theorem mem_span_iff_forall_quadraticPoissonBracket_eq_zero
     (h : ω.IsNondegenerateQuadraticFamily Q) {R : QuadraticForm ℝ V} :
@@ -155,8 +161,8 @@ theorem mem_span_iff_forall_quadraticPoissonBracket_eq_zero
   ⟨fun hR i ↦ ω.quadraticPoissonBracket_eq_zero_of_mem_span h.quadraticPoissonBracket_eq_zero hR
     (Submodule.subset_span ⟨i, rfl⟩), h.mem_span_of_forall_quadraticPoissonBracket_eq_zero⟩
 
-/-- **A nondegenerate family spans its own centralizer in `sp(V, ω)`**: an element of
-`sp(V, ω)` commuting with the Hamiltonian endomorphisms of a nondegenerate family is the
+/-- *A nondegenerate family spans its own centralizer in $`sp(V, \omega)`*: an element of
+$`sp(V, \omega)` commuting with the Hamiltonian endomorphisms of a nondegenerate family is the
 Hamiltonian endomorphism of a form in its span. -/
 theorem exists_mem_span_hamiltonianEnd_eq (h : ω.IsNondegenerateQuadraticFamily Q)
     {X : Module.End ℝ V} (hX : X ∈ skewAdjointLieSubalgebra ω.toBilinForm)
@@ -168,9 +174,9 @@ theorem exists_mem_span_hamiltonianEnd_eq (h : ω.IsNondegenerateQuadraticFamily
   rw [quadraticPoissonBracket_eq_zero_iff, hR]
   exact hXQ i
 
-/-- **Forms in the span of a nondegenerate family have semisimple Hamiltonian endomorphisms**:
-the Cartan subalgebra of `sp(V, ω)` generated by a nondegenerate family consists of semisimple
-endomorphisms of `V`. -/
+/-- *Forms in the span of a nondegenerate family have semisimple Hamiltonian endomorphisms*:
+the Cartan subalgebra of $`sp(V, \omega)` generated by a nondegenerate family consists of semisimple
+endomorphisms of {lean}`V`. -/
 theorem isSemisimple_hamiltonianEnd (h : ω.IsNondegenerateQuadraticFamily Q)
     {R : QuadraticForm ℝ V} (hR : R ∈ Submodule.span ℝ (Set.range Q)) :
     (ω.hamiltonianEnd R).IsSemisimple := by
@@ -183,10 +189,10 @@ theorem isSemisimple_hamiltonianEnd (h : ω.IsNondegenerateQuadraticFamily Q)
     LinearMap.IsSkewAdjoint.of_isNilpotent_of_add ω.nondegenerate.2 hc hn hs <|
       (LinearMap.mem_skewAdjointSubmodule _).1 hns
 
-/-- **A nondegenerate family is maximal among Poisson-commuting families.** If the span of a
-nondegenerate family `Q` lies in the span of a Poisson-commuting family `Q'`, the two spans are
-equal: a Cartan subalgebra of `sp(V, ω)` is not properly contained in an abelian subalgebra, since
-such a subalgebra normalizes it. -/
+/-- *A nondegenerate family is maximal among Poisson-commuting families.* If the span of a
+nondegenerate family {lean}`Q` lies in the span of a Poisson-commuting family {lean}`Q'`, the two
+spans are equal: a Cartan subalgebra of $`sp(V, \omega)` is not properly contained in an abelian
+subalgebra, since such a subalgebra normalizes it. -/
 theorem span_eq_of_span_le {κ : Type*} {Q' : κ → QuadraticForm ℝ V}
     (h : ω.IsNondegenerateQuadraticFamily Q)
     (hQ' : ∀ k l, ω.quadraticPoissonBracket (Q' k) (Q' l) = 0)
@@ -218,9 +224,9 @@ namespace IsNondegenerateRankZeroPoint
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup G] [NormedSpace ℝ G] {ω : SymplecticForm E} {F : E → G} {x : E}
 
-/-- **The linearized Hamiltonian vector fields at a nondegenerate rank-zero point are
-semisimple.** For every linear functional `ℓ`, the linearization at `x` of the Hamiltonian vector
-field of `ℓ ∘ F` is a semisimple endomorphism. -/
+/-- *The linearized Hamiltonian vector fields at a nondegenerate rank-zero point are semisimple.*
+For every linear functional {lean}`ℓ`, the linearization at {lean}`x` of the Hamiltonian vector
+field of $`\mathcal{l} \circ F` is a semisimple endomorphism. -/
 theorem isSemisimple_fderiv_hamiltonianVectorField (h : ω.IsNondegenerateRankZeroPoint F x)
     (ℓ : G →L[ℝ] ℝ) :
     Module.End.IsSemisimple (fderiv ℝ (ω.hamiltonianVectorField (ℓ ∘ F)) x : Module.End ℝ E) := by
@@ -228,9 +234,9 @@ theorem isSemisimple_fderiv_hamiltonianVectorField (h : ω.IsNondegenerateRankZe
   exact h.isNondegenerateQuadraticFamily.isSemisimple_hamiltonianEnd
     (Submodule.smul_mem _ _ (Submodule.subset_span ⟨ℓ, rfl⟩))
 
-/-- **The linearized Hamiltonian vector fields at a nondegenerate rank-zero point commute.** No
-Poisson-commutation of the components of `F` is assumed: it holds to second order at `x` because
-the Hessians generate a Cartan subalgebra of `sp(E, ω)`. -/
+/-- *The linearized Hamiltonian vector fields at a nondegenerate rank-zero point commute.* No
+Poisson-commutation of the components of {lean}`F` is assumed: it holds to second order at {lean}`x`
+because the Hessians generate a Cartan subalgebra of $`sp(E, \omega)`. -/
 theorem commute_fderiv_hamiltonianVectorField (h : ω.IsNondegenerateRankZeroPoint F x)
     (ℓ ℓ' : G →L[ℝ] ℝ) :
     Commute (fderiv ℝ (ω.hamiltonianVectorField (ℓ ∘ F)) x : Module.End ℝ E)

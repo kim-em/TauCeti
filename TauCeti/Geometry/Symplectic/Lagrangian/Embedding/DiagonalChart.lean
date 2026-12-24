@@ -8,85 +8,99 @@ module
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Neighborhood
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.Diffeomorph.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs of one-forms in the Weinstein chart of the diagonal
 
-Let `σ` be a symplectic form on a compact manifold `M`. Weinstein's theorem identifies a
-neighbourhood `U` of the diagonal of `(M × M, pr₂^* σ - pr₁^* σ)` with a neighbourhood `V` of the
-zero section of `(T*M, ω = -dλ)` by a symplectomorphism `φ : U ≃ V` sending `(x, x)` to the zero
-covector at `x` (`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_diagonal`).
-This file reads graphs of one-forms through such a chart, as graphs of maps of `M`.
+Let $`\sigma` be a symplectic form on a compact manifold $`M`. Weinstein's theorem identifies a
+neighbourhood $`U` of the diagonal of
+$`(M \times M, \operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma)` with a neighbourhood
+$`V` of the zero section of $`(T^*M, \omega = -d\lambda)` by a symplectomorphism
+$`\varphi : U \simeq V` sending $`(x, x)` to the zero covector at $`x`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_diagonal`). This file
+reads graphs of one-forms through such a chart, as graphs of maps of $`M`.
 
-Let `α` be a one-form whose graph `s_α : x ↦ α_x` lies in `V`, and let
-`f₁ = pr₁ ∘ φ⁻¹ ∘ s_α` and `f₂ = pr₂ ∘ φ⁻¹ ∘ s_α` be the two components of the image of the graph
-in `M × M`. Since `φ⁻¹` carries `ω` to `pr₂^* σ - pr₁^* σ` and `s_α^* ω = -dα`,
+Let $`\alpha` be a one-form whose graph $`s_{\alpha} : x \mapsto \alpha_x` lies in $`V`, and let
+$`f_1 = pr_1 \circ \varphi^{-1} \circ s_{\alpha}` and
+$`f_2 = pr_2 \circ \varphi^{-1} \circ s_{\alpha}` be the two components of the image of the graph in
+$`M \times M`. Since $`\varphi^{-1}` carries $`\omega` to
+$`\operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma` and
+$`s_{\alpha}^* \omega = -d\alpha`,
 
-`f₂^* σ - f₁^* σ = -dα`
+$`f_2^* \sigma - f_1^* \sigma = -d\alpha`
 
-(`Diffeomorph.mpullback_snd_sub_mpullback_fst_symm_section`). No smallness is needed for this
-identity, only that the graph lies in `V`. It is the case `S = s_α` of the identity
-`S₂^* σ - S₁^* σ = S^* ω` for the components of `φ⁻¹ ∘ S`, where `S` is any smooth map into `T*M`
-with values in `V`, for instance a family of graphs
-(`Diffeomorph.mpullback_snd_sub_mpullback_fst_symm_comp`).
+({forward}`Diffeomorph.mpullback_snd_sub_mpullback_fst_symm_section`). No smallness is needed for
+this identity, only that the graph lies in $`V`. It is the case $`S = s_{\alpha}` of the identity
+$`S_2^* \sigma - S_1^* \sigma = S^* \omega` for the components of $`\varphi^{-1} \circ S`, where
+$`S` is any smooth map into $`T\cdot M` with values in $`V`, for instance a family of graphs
+({forward}`Diffeomorph.mpullback_snd_sub_mpullback_fst_symm_comp`).
 
-When `α` is small, both components are diffeomorphisms, and the image of the graph of `α` is then
-the graph of the diffeomorphism `h = f₂ ∘ f₁⁻¹`: it consists of the points `(f₁ x, h (f₁ x))`. The
-identity above becomes `f₁^* (h^* σ - σ) = -dα`, so `h` is a symplectomorphism exactly when `α`
-is closed (`Diffeomorph.mpullback_mpullback_sub_of_symm_section_eq_graph`,
-`Diffeomorph.mpullback_eq_iff_isClosed_of_symm_section_eq_graph`). Smallness is stated for
-smooth families: if `α_p`, `p ∈ P`, is a smooth family of one-forms with `α_{p₀} = 0`, then for
-all `p` near `p₀` the graph of `α_p` lies in `V`, both of its components are diffeomorphisms, and
-its image is the graph of a diffeomorphism `h_p` with `f₁^* (h_p^* σ - σ) = -dα_p`, symplectic
-exactly when `α_p` is closed
-(`Diffeomorph.eventually_exists_symm_section_eq_graph`). At `p₀` the graph is the zero section,
-whose image is the diagonal, and both components are the identity; compactness of `M` keeps them
-diffeomorphisms nearby (`TauCeti.eventually_exists_diffeomorph_coe_eq`). Applied to the path
-`t ↦ t α` of a closed one-form, this gives, for all `t` near `0`, symplectomorphisms `h_t` whose
-graphs are the images of the graphs of `t α`
-(`Diffeomorph.eventually_exists_symm_section_smul_eq_graph`).
+When $`\alpha` is small, both components are diffeomorphisms, and the image of the graph of
+$`\alpha` is then the graph of the diffeomorphism $`h = f_2 \circ f_1^{-1}`: it consists of the
+points $`(f_1(x), h(f_1(x)))`. The identity above becomes $`f_1^* (h^* \sigma - \sigma) = -d\alpha`,
+so $`h` is a symplectomorphism exactly when $`\alpha` is closed
+({forward}`Diffeomorph.mpullback_mpullback_sub_of_symm_section_eq_graph`,
+{forward}`Diffeomorph.mpullback_eq_iff_isClosed_of_symm_section_eq_graph`). Smallness is stated for
+smooth families: if $`\alpha_p`, $`p \in P`, is a smooth family of one-forms with
+$`\alpha_{p_0} = 0`, then for all $`p` near $`p_0` the graph of $`\alpha_p` lies in $`V`, both of
+its components are diffeomorphisms, and its image is the graph of a diffeomorphism $`h_p` with
+$`f_1^* (h_p^* \sigma - \sigma) = -d\alpha_p`, symplectic exactly when $`\alpha_p` is closed
+({forward}`Diffeomorph.eventually_exists_symm_section_eq_graph`). At $`p_0` the graph is the zero
+section, whose image is the diagonal, and both components are the identity; compactness of $`M`
+keeps them diffeomorphisms nearby ({name}`TauCeti.eventually_exists_diffeomorph_coe_eq`). Applied to
+the path $`t \mapsto t \alpha` of a closed one-form, this gives, for all $`t` near $`0`,
+symplectomorphisms $`h_t` whose graphs are the images of the graphs of $`t \alpha`
+({forward}`Diffeomorph.eventually_exists_symm_section_smul_eq_graph`).
 
-Conversely, maps near the identity are read in the chart as one-forms. Let `k_p`, `p ∈ P`, be a
-smooth family of maps of `M` with `k_{p₀} = id`. For all `p` near `p₀` the graph `{(x, k_p x)}` lies
-in `U`, and its image under `φ` projects to `M` by a diffeomorphism `g`, which is the identity at
-`p₀`. So the image of the graph of `k_p` is the graph of the one-form `θ` with
-`θ_y = φ(g⁻¹ y, k_p (g⁻¹ y))`, and with `f = g⁻¹` the identity above reads
-`f^* (k_p^* σ - σ) = -dθ`. Hence `k_p` preserves `σ` exactly when `θ` is closed
-(`Diffeomorph.eventually_exists_smoothForm_symm_section_eq_graph`). No map `k_p` is assumed to be a
-diffeomorphism. The one-form is determined by the graph of `k_p`: a one-form whose graph is carried
-into the graph of `k_p` by `φ⁻¹` is `θ` (`Diffeomorph.eq_of_symm_section_mem_graph`). The one-forms
-`θ_p` depend smoothly on `p`, on an open neighbourhood of `p₀`, and `θ_{p₀} = 0`
-(`Diffeomorph.exists_contMDiff_symm_section_eq_graph`), since `g⁻¹` is a smooth family together
-with `g`.
+Conversely, maps near the identity are read in the chart as one-forms. Let $`k_p`, $`p \in P`, be a
+smooth family of maps of $`M` with $`k_{p_0} = id`. For all $`p` near $`p_0` the graph
+$`\{(x, k_p(x))\}` lies in $`U`, and its image under $`\varphi` projects to $`M` by a diffeomorphism
+$`g`, which is the identity at $`p_0`. So the image of the graph of $`k_p` is the graph of the
+one-form $`\theta` with $`\theta_y = \varphi(g^{-1}(y), k_p(g^{-1}(y)))`, and with $`f = g^{-1}` the
+identity above reads $`f^* (k_p^* \sigma - \sigma) = -d\theta`. Hence $`k_p` preserves $`\sigma`
+exactly when $`\theta` is closed
+({forward}`Diffeomorph.eventually_exists_smoothForm_symm_section_eq_graph`). No map $`k_p` is
+assumed to be a diffeomorphism. The one-form is determined by the graph of $`k_p`: a one-form whose
+graph is carried into the graph of $`k_p` by $`\varphi^{-1}` is $`\theta`
+({forward}`Diffeomorph.eq_of_symm_section_mem_graph`). The one-forms $`\theta_p` depend smoothly on
+$`p`, on an open neighbourhood of $`p_0`, and $`\theta_{p_0} = 0`
+({forward}`Diffeomorph.exists_contMDiff_symm_section_eq_graph`), since $`g^{-1}` is a smooth family
+together with $`g`.
 
 ## Main results
 
-* `Diffeomorph.mpullback_snd_sub_mpullback_fst_symm_comp`: the two components of the image of a
-  map `S` into `V` pull `σ` back to forms differing by `S^* ω`.
-* `Diffeomorph.mpullback_snd_sub_mpullback_fst_symm_section`: the two components of the image of
-  the graph of `α` pull `σ` back to forms differing by `-dα`.
-* `Diffeomorph.mpullback_mpullback_sub_of_symm_section_eq_graph`,
-  `Diffeomorph.mpullback_eq_iff_isClosed_of_symm_section_eq_graph`: if the image of the graph of
-  `α` is the graph of a diffeomorphism `h`, then `h` preserves `σ` exactly when `α` is closed.
-* `Diffeomorph.exists_symm_section_eq_of_eq_zero`: a chart sending the diagonal to the zero
+* {forward}`Diffeomorph.mpullback_snd_sub_mpullback_fst_symm_comp`: the two components of the image
+  of a map $`S` into $`V` pull $`\sigma` back to forms differing by $`S^* \omega`.
+* {forward}`Diffeomorph.mpullback_snd_sub_mpullback_fst_symm_section`: the two components of the
+  image of the graph of $`\alpha` pull $`\sigma` back to forms differing by $`-d\alpha`.
+* {forward}`Diffeomorph.mpullback_mpullback_sub_of_symm_section_eq_graph`,
+  {forward}`Diffeomorph.mpullback_eq_iff_isClosed_of_symm_section_eq_graph`: if the image of the
+  graph of $`\alpha` is the graph of a diffeomorphism $`h`, then $`h` preserves $`\sigma` exactly
+  when $`\alpha` is closed.
+* {forward}`Diffeomorph.exists_symm_section_eq_of_eq_zero`: a chart sending the diagonal to the zero
   section carries the graph of the zero one-form back onto the diagonal.
-* `Diffeomorph.eventually_exists_symm_section_eq_graph`: in a smooth family of one-forms vanishing
-  at `p₀`, the images of the graphs near `p₀` are graphs of diffeomorphisms `h_p`, symplectic
-  exactly when the one-form is closed.
-* `Diffeomorph.eventually_exists_symm_section_smul_eq_graph`: for a closed one-form `α` and `t`
-  near `0`, the image of the graph of `t α` is the graph of a symplectomorphism.
-* `Diffeomorph.exists_contMDiff_symm_section_eq_graph`,
-  `Diffeomorph.eventually_exists_smoothForm_symm_section_eq_graph`: in a smooth family of maps
-  through the identity, the graphs of the maps near the identity are images of graphs of a smooth
-  family of one-forms `θ`, closed exactly when the map preserves `σ`.
-* `Diffeomorph.eq_of_symm_section_mem_graph`: the one-form whose graph is carried onto the graph of
-  a map is unique.
-* `Diffeomorph.exists_smoothForm_of_proj_eq`: a smooth map into `T*M` over the identity, with
-  values `φ(u y)`, is the graph of a one-form carried by `φ⁻¹` onto `{u x}`.
+* {forward}`Diffeomorph.eventually_exists_symm_section_eq_graph`: in a smooth family of one-forms
+  vanishing at $`p_0`, the images of the graphs near $`p_0` are graphs of diffeomorphisms $`h_p`,
+  symplectic exactly when the one-form is closed.
+* {forward}`Diffeomorph.eventually_exists_symm_section_smul_eq_graph`: for a closed one-form
+  $`\alpha` and $`t` near $`0`, the image of the graph of $`t \alpha` is the graph of a
+  symplectomorphism.
+* {forward}`Diffeomorph.exists_contMDiff_symm_section_eq_graph`,
+  {forward}`Diffeomorph.eventually_exists_smoothForm_symm_section_eq_graph`: in a smooth family of
+  maps through the identity, the graphs of the maps near the identity are images of graphs of a
+  smooth family of one-forms $`\theta`, closed exactly when the map preserves $`\sigma`.
+* {forward}`Diffeomorph.eq_of_symm_section_mem_graph`: the one-form whose graph is carried onto the
+  graph of a map is unique.
+* {forward}`Diffeomorph.exists_smoothForm_of_proj_eq`: a smooth map into $`T\cdot M` over the
+  identity, with values $`\varphi(u y)`, is the graph of a one-form carried by $`\varphi^{-1}` onto
+  $`\{u(x)\}`.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Chapter 10 (the Weinstein chart of the diagonal and the flux homomorphism).
 * A. Banyaga, *Sur la structure du groupe des difféomorphismes qui préservent une forme
   symplectique*, Commentarii Mathematici Helvetici 53 (1978), 174–227, Section II.
@@ -111,26 +125,27 @@ variable {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [Topolog
   {IX : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X] [IsManifold IX ∞ X]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold IX ∞ X] in
-/-- The image under the inverse of a chart `φ : U ≃ V` of a smooth map into `T*M` with values in
-`V` is a smooth map into `M × M`. -/
+/-- The image under the inverse of a chart $`\varphi : U \simeq V` of a smooth map into $`T\cdot M`
+with values in {lean}`V` is a smooth map into $`M \times M`. -/
 theorem contMDiff_symm_comp {S : X → CotangentBundle I M}
     (hS : ContMDiff IX (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ S) (hSV : ∀ y, S y ∈ V) :
     ContMDiff IX (I.prod I) ∞ fun y ↦ (φ.symm ⟨S y, hSV y⟩ : M × M) :=
   contMDiff_subtypeVal.comp (φ.symm.contMDiff.comp ((ContMDiff.subtypeVal_comp_iff V _).1 hS))
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The image under the inverse of a chart `φ : U ≃ V` of the graph of a one-form `α` lying in
-`V` is a smooth map `M → M × M`. -/
+/-- The image under the inverse of a chart $`\varphi : U \simeq V` of the graph of a one-form
+{lean}`α` lying in {lean}`V` is a smooth map $`M \to M \times M`. -/
 theorem contMDiff_symm_section {α : SmoothForm I M ℝ 1}
     (hα : ∀ x, TotalSpace.mk' (E →L[ℝ] ℝ) x (SmoothForm.degreeOneEquiv α x) ∈ V) :
     ContMDiff I (I.prod I) ∞ fun x ↦ (φ.symm ⟨_, hα x⟩ : M × M) :=
   φ.contMDiff_symm_comp (SmoothForm.degreeOneEquiv α).contMDiff hα
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **The Weinstein chart reads maps into `T*M` as pairs of maps.** Let `φ : U ≃ V` pull the
-restriction of the canonical form `ω` of `T*M` back to the restriction of `pr₂^* σ - pr₁^* σ`, and
-let `S : X → T*M` be a smooth map with values in `V`. Then the two components `S₁, S₂ : X → M` of
-`φ⁻¹ ∘ S` satisfy `S₂^* σ - S₁^* σ = S^* ω`. -/
+/-- *The Weinstein chart reads maps into $`T\cdot M` as pairs of maps.* Let $`\varphi : U \simeq V`
+pull the restriction of the canonical form $`\omega` of $`T\cdot M` back to the restriction of
+$`\operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma`, and let $`S : X \to T\cdot M` be a
+smooth map with values in {lean}`V`. Then the two components $`S_1, S_2 : X \to M` of
+$`\varphi^{-1} \circ S` satisfy $`S_2^* \sigma - S_1^* \sigma = S^* \omega`. -/
 theorem mpullback_snd_sub_mpullback_fst_symm_comp
     (hφσ : SmoothForm.mpullback φ φ.contMDiff
         (SmoothForm.mpullback (Subtype.val : V → CotangentBundle I M) contMDiff_subtypeVal
@@ -158,10 +173,11 @@ theorem mpullback_snd_sub_mpullback_fst_symm_comp
     (SmoothForm.mpullback_congr _ _ (funext fun _ ↦ rfl) σ)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **The Weinstein chart reads graphs of one-forms as pairs of maps.** Let `φ : U ≃ V` pull the
-restriction of the canonical form `ω` of `T*M` back to the restriction of `pr₂^* σ - pr₁^* σ`, and
-let the graph of a one-form `α` lie in `V`. Then the two components `f₁, f₂ : M → M` of the
-image `φ⁻¹(α_x)` of the graph satisfy `f₂^* σ - f₁^* σ = -dα`. -/
+/-- *The Weinstein chart reads graphs of one-forms as pairs of maps.* Let $`\varphi : U \simeq V`
+pull the restriction of the canonical form $`\omega` of $`T\cdot M` back to the restriction of
+$`\operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma`, and let the graph of a one-form
+{lean}`α` lie in {lean}`V`. Then the two components $`f_1, f_2 : M \to M` of the image
+$`\varphi^{-1}(\alpha_x)` of the graph satisfy $`f_2^* \sigma - f_1^* \sigma = -d\alpha`. -/
 theorem mpullback_snd_sub_mpullback_fst_symm_section
     (hφσ : SmoothForm.mpullback φ φ.contMDiff
         (SmoothForm.mpullback (Subtype.val : V → CotangentBundle I M) contMDiff_subtypeVal
@@ -178,11 +194,12 @@ theorem mpullback_snd_sub_mpullback_fst_symm_section
     (CotangentBundle.mpullback_symplecticForm α)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **The Weinstein chart reads graphs of one-forms as graphs of maps.** Let `φ : U ≃ V` pull the
-restriction of the canonical form `ω` of `T*M` back to the restriction of `pr₂^* σ - pr₁^* σ`, let
-the graph of a one-form `α` lie in `V`, and let `f`, `h` be diffeomorphisms of `M` with
-`φ⁻¹(α_x) = (f x, h (f x))`, so that the image of the graph of `α` is the graph of `h`. Then
-`f^* (h^* σ - σ) = -dα`. -/
+/-- *The Weinstein chart reads graphs of one-forms as graphs of maps.* Let $`\varphi : U \simeq V`
+pull the restriction of the canonical form $`\omega` of $`T\cdot M` back to the restriction of
+$`\operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma`, let the graph of a one-form
+{lean}`α` lie in {lean}`V`, and let {lean}`f`, {lean}`h` be diffeomorphisms of {lean}`M` with
+$`\varphi^{-1}(\alpha_x) = (f(x), h(f(x)))`, so that the image of the graph of {lean}`α` is the
+graph of {lean}`h`. Then $`f^* (h^* \sigma - \sigma) = -d\alpha`. -/
 theorem mpullback_mpullback_sub_of_symm_section_eq_graph
     (hφσ : SmoothForm.mpullback φ φ.contMDiff
         (SmoothForm.mpullback (Subtype.val : V → CotangentBundle I M) contMDiff_subtypeVal
@@ -204,11 +221,13 @@ theorem mpullback_mpullback_sub_of_symm_section_eq_graph
   exact φ.mpullback_snd_sub_mpullback_fst_symm_section hφσ hα
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **A graph of a one-form in the Weinstein chart is symplectic exactly when the one-form is
-closed.** Let `φ : U ≃ V` pull the restriction of the canonical form `ω` of `T*M` back to the
-restriction of `pr₂^* σ - pr₁^* σ`, let the graph of a one-form `α` lie in `V`, and let `f`, `h`
-be diffeomorphisms of `M` with `φ⁻¹(α_x) = (f x, h (f x))`. Then `h` preserves `σ` exactly when
-`α` is closed. -/
+/-- *A graph of a one-form in the Weinstein chart is symplectic exactly when the one-form is
+closed.* Let $`\varphi : U \simeq V` pull the restriction of the canonical form $`\omega` of
+$`T\cdot M` back to the restriction of
+$`\operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma`, let the graph of a one-form
+{lean}`α` lie in {lean}`V`, and let {lean}`f`, {lean}`h` be diffeomorphisms of {lean}`M` with
+$`\varphi^{-1}(\alpha_x) = (f(x), h(f(x)))`. Then {lean}`h` preserves {lean}`σ` exactly when
+{lean}`α` is closed. -/
 theorem mpullback_eq_iff_isClosed_of_symm_section_eq_graph
     (hφσ : SmoothForm.mpullback φ φ.contMDiff
         (SmoothForm.mpullback (Subtype.val : V → CotangentBundle I M) contMDiff_subtypeVal
@@ -226,9 +245,9 @@ theorem mpullback_eq_iff_isClosed_of_symm_section_eq_graph
   rwa [SmoothForm.mpullback_symm_mpullback, map_zero] at this
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **The chart carries the zero section back to the diagonal.** If the chart `φ` sends each
-diagonal point `(x, x)` to the zero covector at `x`, then the graph of a vanishing one-form `α`
-lies in `V` and `φ⁻¹` carries it onto the diagonal. -/
+/-- *The chart carries the zero section back to the diagonal.* If the chart {lean}`φ` sends each
+diagonal point $`(x, x)` to the zero covector at $`x`, then the graph of a vanishing one-form
+{lean}`α` lies in {lean}`V` and $`\varphi^{-1}` carries it onto the diagonal. -/
 theorem exists_symm_section_eq_of_eq_zero
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)
@@ -249,9 +268,10 @@ variable {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [Complet
   [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P]
   [IsManifold IP ∞ P] [BoundarylessManifold IP P]
 
-/-- In a smooth family of one-forms `α_p` vanishing at `p₀`, for every `p` near `p₀` the graph of
-`α_p` lies in `V`, and its image under `φ⁻¹` followed by a smooth map `pr : M × M → M` which is
-the identity on the diagonal, such as either projection, is a diffeomorphism of `M`. -/
+/-- In a smooth family of one-forms $`\alpha_p` vanishing at {lean}`p₀`, for every $`p` near
+{lean}`p₀` the graph of $`\alpha_p` lies in {lean}`V`, and its image under $`\varphi^{-1}` followed
+by a smooth map $`pr : M \times M \to M` which is the identity on the diagonal, such as either
+projection, is a diffeomorphism of {lean}`M`. -/
 private theorem eventually_exists_diffeomorph_eq_comp_symm_section [CompactSpace M] [T2Space M]
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)
@@ -271,14 +291,17 @@ private theorem eventually_exists_diffeomorph_eq_comp_symm_section [CompactSpace
       φ.symm.contMDiff)) (by simp) hSV₀ (Diffeomorph.refl I M ∞)
       fun x ↦ (congrArg pr (hsymm₀ x)).trans (hpr₀ x)
 
-/-- **Graphs of small one-forms in the Weinstein chart of the diagonal are graphs of
-diffeomorphisms.** Let `M` be compact and let `φ : U ≃ V` be a chart from a neighbourhood of the
-diagonal of `M × M` to a neighbourhood of the zero section of `T*M`, sending `(x, x)` to the zero
-covector at `x` and pulling `ω` back to `pr₂^* σ - pr₁^* σ`, as in Weinstein's theorem. Let
-`α_p`, `p ∈ P`, be a smooth family of one-forms with `α_{p₀} = 0`. Then for every `p` near `p₀`,
-the graph of `α_p` lies in `V`, and there are diffeomorphisms `f` and `h` of `M` such that the
-image of the graph is `φ⁻¹(α_p x) = (f x, h (f x))`, the graph of `h`. Moreover
-`f^* (h^* σ - σ) = -dα_p`, so `h` preserves `σ` exactly when `α_p` is closed. -/
+/-- *Graphs of small one-forms in the Weinstein chart of the diagonal are graphs of
+diffeomorphisms.* Let {lean}`M` be compact and let $`\varphi : U \simeq V` be a chart from a
+neighbourhood of the diagonal of $`M \times M` to a neighbourhood of the zero section of
+$`T\cdot M`, sending $`(x, x)` to the zero covector at $`x` and pulling $`\omega` back to
+$`\operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma`, as in Weinstein's theorem. Let
+$`\alpha_p`, $`p \in P`, be a smooth family of one-forms with $`\alpha_{p_0} = 0`. Then for every
+$`p` near {lean}`p₀`, the graph of $`\alpha_p` lies in {lean}`V`, and there are diffeomorphisms $`f`
+and $`h` of {lean}`M` such that the image of the graph is
+$`\varphi^{-1}(\alpha_p(x)) = (f(x), h(f(x)))`, the graph of $`h`. Moreover
+$`f^* (h^* \sigma - \sigma) = -d\alpha_p`, so $`h` preserves {lean}`σ` exactly when $`\alpha_p` is
+closed. -/
 theorem eventually_exists_symm_section_eq_graph [CompactSpace M] [T2Space M]
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)
@@ -310,11 +333,11 @@ theorem eventually_exists_symm_section_eq_graph [CompactSpace M] [T2Space M]
   exact ⟨hV, f, h, hgraph, φ.mpullback_mpullback_sub_of_symm_section_eq_graph hφσ hV hgraph,
     φ.mpullback_eq_iff_isClosed_of_symm_section_eq_graph hφσ hV hgraph⟩
 
-/-- **Graphs of small multiples of a closed one-form are graphs of symplectomorphisms.** Let `M` be
-compact and let `φ : U ≃ V` be a Weinstein chart of the diagonal, as in
-`Diffeomorph.eventually_exists_symm_section_eq_graph`. For a closed one-form `α` on `M` and every
-`t` near `0`, the graph of `t • α` lies in `V`, and its image under `φ⁻¹` is the graph of a
-diffeomorphism `h` of `M` preserving `σ`. -/
+/-- *Graphs of small multiples of a closed one-form are graphs of symplectomorphisms.* Let {lean}`M`
+be compact and let $`\varphi : U \simeq V` be a Weinstein chart of the diagonal, as in
+{name}`Diffeomorph.eventually_exists_symm_section_eq_graph`. For a closed one-form {lean}`α` on
+{lean}`M` and every $`t` near $`0`, the graph of $`t \cdot \alpha` lies in {lean}`V`, and its image
+under $`\varphi^{-1}` is the graph of a diffeomorphism $`h` of {lean}`M` preserving {lean}`σ`. -/
 theorem eventually_exists_symm_section_smul_eq_graph [CompactSpace M] [T2Space M]
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)
@@ -336,10 +359,10 @@ theorem eventually_exists_symm_section_smul_eq_graph [CompactSpace M] [T2Space M
     (SmoothForm.isClosed_iff_mextDerivₗ_eq_zero α).1 hα, smul_zero]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **The image of a graph in the Weinstein chart determines the one-form.** Let `φ : U ≃ V` be a
-chart into `T*M` and `k : M → M` a map. If the image under `φ⁻¹` of the graph of a one-form `α`
-contains the whole graph `{(z, k z)}` of `k`, and the image of the graph of a one-form `β` lies in
-it, then `β = α`. -/
+/-- *The image of a graph in the Weinstein chart determines the one-form.* Let
+$`\varphi : U \simeq V` be a chart into $`T\cdot M` and $`k : M \to M` a map. If the image under
+$`\varphi^{-1}` of the graph of a one-form {lean}`α` contains the whole graph $`\{(z, k(z))\}` of
+{lean}`k`, and the image of the graph of a one-form {lean}`β` lies in it, then $`\beta = \alpha`. -/
 theorem eq_of_symm_section_mem_graph {α β : SmoothForm I M ℝ 1}
     (hα : ∀ x, TotalSpace.mk' (E →L[ℝ] ℝ) x (SmoothForm.degreeOneEquiv α x) ∈ V)
     (hβ : ∀ x, TotalSpace.mk' (E →L[ℝ] ℝ) x (SmoothForm.degreeOneEquiv β x) ∈ V) {k : M → M}
@@ -355,10 +378,12 @@ theorem eq_of_symm_section_mem_graph {α β : SmoothForm I M ℝ 1}
   exact eq_of_heq h''
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **A map into `T*M` over the identity is the graph of a one-form.** Let `φ : U ≃ V` be a chart
-into `T*M`, and let `S : M → T*M` be a smooth map lying over the identity of `M`, whose value at `y`
-is the image under `φ` of a point `u y` of `U`. Then `S` is the graph `x ↦ θ_x` of a one-form `θ`,
-and the image under `φ⁻¹` of the graph of `θ`, which lies in `V`, consists of the points `u x`. -/
+/-- *A map into $`T\cdot M` over the identity is the graph of a one-form.* Let
+$`\varphi : U \simeq V` be a chart into $`T\cdot M`, and let $`S : M \to T\cdot M` be a smooth map
+lying over the identity of {lean}`M`, whose value at $`y` is the image under {lean}`φ` of a point
+$`u(y)` of {lean}`U`. Then {lean}`S` is the graph $`x \mapsto \theta_x` of a one-form $`\theta`, and
+the image under $`\varphi^{-1}` of the graph of $`\theta`, which lies in {lean}`V`, consists of the
+points $`u(x)`. -/
 theorem exists_smoothForm_of_proj_eq {S : M → CotangentBundle I M}
     (hSc : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ S) (hproj : ∀ y, (S y).proj = y)
     {u : M → M × M} (hU : ∀ y, u y ∈ U) (hS : ∀ y, S y = φ ⟨u y, hU y⟩) :
@@ -383,9 +408,9 @@ theorem exists_smoothForm_of_proj_eq {S : M → CotangentBundle I M}
   have hpt : (⟨_, hV y⟩ : V) = φ ⟨u y, hU y⟩ := Subtype.ext ((hθ y).trans (hS y))
   rw [hpt, φ.symm_apply_apply]
 
-/-- In a smooth family of maps `k_p` of `M` with `k_{p₀} = id`, for every `p` near `p₀` the graph
-`{(x, k_p x)}` lies in `U`, and its image under `φ` followed by the bundle projection `T*M → M` is
-a diffeomorphism of `M`. -/
+/-- In a smooth family of maps $`k_p` of {lean}`M` with $`k_{p_0} = id`, for every $`p` near
+{lean}`p₀` the graph $`\{(x, k_p(x))\}` lies in {lean}`U`, and its image under {lean}`φ` followed by
+the bundle projection $`T\cdot M \to M` is a diffeomorphism of {lean}`M`. -/
 private theorem eventually_exists_diffeomorph_proj_graph [CompactSpace M] [T2Space M]
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)
@@ -403,14 +428,16 @@ private theorem eventually_exists_diffeomorph_proj_graph [CompactSpace M] [T2Spa
     ((Bundle.contMDiff_proj _).comp (contMDiff_subtypeVal.comp φ.contMDiff)) (by simp) hGU₀
     (Diffeomorph.refl I M ∞) hproj₀
 
-/-- **Maps near the identity are read in the Weinstein chart of the diagonal as a smooth family of
-one-forms.** Let `M` be compact and let `φ : U ≃ V` be a chart from a neighbourhood of the diagonal
-of `M × M` to a neighbourhood of the zero section of `T*M`, sending `(x, x)` to the zero covector at
-`x`. Let `k_p`, `p ∈ P`, be a smooth family of maps of `M` with `k_{p₀} = id`. Then there are an
-open neighbourhood `W` of `p₀`, one-forms `θ_p`, `p ∈ W`, depending smoothly on `p`, with
-`θ_{p₀} = 0` and graphs in `V`, and diffeomorphisms `f_p` of `M` such that
-`φ⁻¹(θ_p x) = (f_p x, k_p (f_p x))`: the image of the graph of `θ_p` is the whole graph of `k_p`.
-Each `θ_p` is determined by this property (`Diffeomorph.eq_of_symm_section_mem_graph`). -/
+/-- *Maps near the identity are read in the Weinstein chart of the diagonal as a smooth family of
+one-forms.* Let {lean}`M` be compact and let $`\varphi : U \simeq V` be a chart from a neighbourhood
+of the diagonal of $`M \times M` to a neighbourhood of the zero section of $`T\cdot M`, sending
+$`(x, x)` to the zero covector at $`x`. Let $`k_p`, $`p \in P`, be a smooth family of maps of
+{lean}`M` with $`k_{p_0} = id`. Then there are an open neighbourhood $`W` of {lean}`p₀`, one-forms
+$`\theta_p`, $`p \in W`, depending smoothly on $`p`, with $`\theta_{p_0} = 0` and graphs in
+{lean}`V`, and diffeomorphisms $`f_p` of {lean}`M` such that
+$`\varphi^{-1}(\theta_p(x)) = (f_p(x), k_p(f_p(x)))`: the image of the graph of $`\theta_p` is the
+whole graph of $`k_p`. Each $`\theta_p` is determined by this property
+({name}`Diffeomorph.eq_of_symm_section_mem_graph`). -/
 theorem exists_contMDiff_symm_section_eq_graph [CompactSpace M] [T2Space M]
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)
@@ -460,15 +487,17 @@ theorem exists_contMDiff_symm_section_eq_graph [CompactSpace M] [T2Space M]
   exact φ.eq_of_symm_section_mem_graph h0V (hV ⟨p₀, hp₀⟩) (k := k p₀)
     (fun z ↦ ⟨z, by rw [h0, hk₀]⟩) fun x ↦ ⟨_, hsymm ⟨p₀, hp₀⟩ x⟩
 
-/-- **Maps near the identity are read in the Weinstein chart of the diagonal as one-forms.** Let `M`
-be compact and let `φ : U ≃ V` be a chart from a neighbourhood of the diagonal of `M × M` to a
-neighbourhood of the zero section of `T*M`, sending `(x, x)` to the zero covector at `x` and
-pulling `ω` back to `pr₂^* σ - pr₁^* σ`, as in Weinstein's theorem. Let `k_p`, `p ∈ P`, be a smooth
-family of maps of `M` with `k_{p₀} = id`. Then for every `p` near `p₀` there are a one-form `θ`
-whose graph lies in `V` and a diffeomorphism `f` of `M` such that the image of the graph of `θ` is
-`φ⁻¹(θ_x) = (f x, k_p (f x))`, so that it is the whole graph of `k_p`. Moreover
-`f^* (k_p^* σ - σ) = -dθ`, so `k_p` preserves `σ` exactly when `θ` is closed. The one-form `θ` is
-unique (`Diffeomorph.eq_of_symm_section_mem_graph`). -/
+/-- *Maps near the identity are read in the Weinstein chart of the diagonal as one-forms.* Let
+{lean}`M` be compact and let $`\varphi : U \simeq V` be a chart from a neighbourhood of the diagonal
+of $`M \times M` to a neighbourhood of the zero section of $`T\cdot M`, sending $`(x, x)` to the
+zero covector at $`x` and pulling $`\omega` back to
+$`\operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma`, as in Weinstein's theorem. Let
+$`k_p`, $`p \in P`, be a smooth family of maps of {lean}`M` with $`k_{p_0} = id`. Then for every
+$`p` near {lean}`p₀` there are a one-form $`\theta` whose graph lies in {lean}`V` and a
+diffeomorphism $`f` of {lean}`M` such that the image of the graph of $`\theta` is
+$`\varphi^{-1}(\theta_x) = (f(x), k_p(f(x)))`, so that it is the whole graph of $`k_p`. Moreover
+$`f^* (k_p^* \sigma - \sigma) = -d\theta`, so $`k_p` preserves {lean}`σ` exactly when $`\theta` is
+closed. The one-form $`\theta` is unique ({name}`Diffeomorph.eq_of_symm_section_mem_graph`). -/
 theorem eventually_exists_smoothForm_symm_section_eq_graph [CompactSpace M] [T2Space M]
     (hφ₀ : ∀ x, ∃ h : (x, x) ∈ U, (φ ⟨(x, x), h⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)

@@ -6,36 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embeddings of symplectic submanifolds
 
-Let `σ` be a fiberwise nondegenerate smooth two-form on `M`. A **symplectic submanifold
-embedding** (`TauCeti.SmoothTwoForm.IsNondegenerate.IsSymplecticSubmanifoldEmbedding`) is a smooth
-embedding `f : N → M` whose tangent images `df_x(T_x N)` are symplectic subspaces of
-`(T_(f x) M, σ_(f x))`, in the sense of `TauCeti.SymplecticForm.IsSymplectic`: they meet their
-symplectic complements only in zero. It parametrizes a symplectic embedded submanifold of `M`,
-beside the isotropic, coisotropic and Lagrangian embeddings.
+Let $`\sigma` be a fiberwise nondegenerate smooth two-form on $`M`. A *symplectic submanifold
+embedding* ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsSymplecticSubmanifoldEmbedding`) is a
+smooth embedding $`f : N \to M` whose tangent images $`df_x(T_x N)` are symplectic subspaces of
+$`(T_{f x} M, \sigma_{f x})`, in the sense of {name}`TauCeti.SymplecticForm.IsSymplectic`: they meet
+their symplectic complements only in zero. It parametrizes a symplectic embedded submanifold of
+$`M`, beside the isotropic, coisotropic and Lagrangian embeddings.
 
-Equivalently, a smooth embedding is a symplectic submanifold embedding exactly when it pulls `σ`
-back to a nondegenerate form
-(`isSymplecticSubmanifoldEmbedding_iff_isNondegenerate_mpullback`),
-so that `f` is a symplectic embedding, in the usual sense of a map pulling one symplectic form back
-to another, of `(N, f*σ)` into `(M, σ)`. The name records that the form on `N` is not given but
-induced. When `σ` is symplectic so is `f*σ`, and in finite dimension a nonempty source then has
-even dimension.
+Equivalently, a smooth embedding is a symplectic submanifold embedding exactly when it pulls
+$`\sigma` back to a nondegenerate form
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isSymplecticSubmanifoldEmbedding_iff_isNondegenerate_mpullback)}`isSymplecticSubmanifoldEmbedding_iff_isNondegenerate_mpullback`),
+so that $`f` is a symplectic embedding, in the usual sense of a map pulling one symplectic form back
+to another, of $`(N, f\cdot\sigma)` into $`(M, \sigma)`. The name records that the form on $`N` is
+not given but induced. When $`\sigma` is symplectic so is $`f\cdot\sigma`, and in finite dimension a
+nonempty source then has even dimension.
 
 As for the other tangent-image embeddings, the notion is independent of the parametrization,
 transported by symplectomorphisms, preserved by products, by restriction of the source to an open
-subset and by nonzero rescaling of `σ`, and a map into an open submanifold is a symplectic
+subset and by nonzero rescaling of $`\sigma`, and a map into an open submanifold is a symplectic
 submanifold embedding for the restricted form exactly when its composition with the inclusion is
 one.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Sections 2.1 and 3.4.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 1 and 3.
 -/
 
@@ -83,8 +86,8 @@ section Pullback
 
 variable [IsManifold J ∞ N]
 
-/-- A smooth embedding is a symplectic submanifold embedding exactly when it pulls `σ` back to a
-nondegenerate form. -/
+/-- A smooth embedding is a symplectic submanifold embedding exactly when it pulls {lean}`σ` back to
+a nondegenerate form. -/
 theorem isSymplecticSubmanifoldEmbedding_iff_isNondegenerate_mpullback
     (hf : Manifold.IsSmoothEmbedding J I ∞ f) :
     hσ.IsSymplecticSubmanifoldEmbedding J f ↔
@@ -93,13 +96,14 @@ theorem isSymplecticSubmanifoldEmbedding_iff_isNondegenerate_mpullback
     isNondegenerate_mpullback_iff hf.contMDiff]
   exact (and_iff_left (hf.isImmersion.mfderiv_injective (by simp))).symm
 
-/-- A symplectic submanifold embedding pulls `σ` back to a nondegenerate form. -/
+/-- A symplectic submanifold embedding pulls {lean}`σ` back to a nondegenerate form. -/
 theorem IsSymplecticSubmanifoldEmbedding.isNondegenerate_mpullback
     (h : hσ.IsSymplecticSubmanifoldEmbedding J f) :
     SmoothTwoForm.IsNondegenerate (SmoothForm.mpullback f h.isSmoothEmbedding.contMDiff σ) :=
   (isSymplecticSubmanifoldEmbedding_iff_isNondegenerate_mpullback h.isSmoothEmbedding).1 h
 
-/-- A smooth embedding with symplectic tangent images pulls `σ` back to a nondegenerate form. -/
+/-- A smooth embedding with symplectic tangent images pulls {lean}`σ` back to a nondegenerate form.
+-/
 theorem HasSymplecticTangentImages.isNondegenerate_mpullback
     (h : hσ.HasSymplecticTangentImages J f) (hf : Manifold.IsSmoothEmbedding J I ∞ f) :
     SmoothTwoForm.IsNondegenerate (SmoothForm.mpullback f hf.contMDiff σ) :=

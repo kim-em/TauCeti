@@ -11,80 +11,91 @@ public import TauCeti.Analysis.Calculus.FDeriv.PullbackEnd
 public import TauCeti.Analysis.Calculus.NormalExtension.Basic
 public import TauCeti.LinearAlgebra.Complex.LinearPart
 public import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates adapted to a pseudoholomorphic disc
 
-Let `J : V → (V →L[ℝ] V)` be an almost complex structure on a real normed space `V`, written in
-coordinates, and let `u : ℂ → V` be a `J`-holomorphic disc: `∂ₛu + J(u) ∂ₜu = 0`. Near a point
-`a₀` where `u` is an immersion, this file constructs coordinates `(a, w) ∈ ℂ × N`, with `N` a
-complex normed space, in which `u` becomes the zero section `a ↦ (a, 0)` and `J` becomes the
-standard complex structure `i` along it. These are the adapted coordinates in which
-McDuff and Salamon compare two pseudoholomorphic discs through a common point (Lemmas 2.4.2 and
-2.4.3).
+Let $`J`, a map from $`V` to the continuous real-linear endomorphisms of $`V`, be an almost complex
+structure on a real normed space $`V`, written in coordinates, and let $`u : \mathbb{C} \to V` be a
+$`J`-holomorphic disc: $`\partial_s u + J(u) \partial_t u = 0`. Near a point $`a_0` where $`u` is an
+immersion, this file constructs coordinates $`(a, w) \in \mathbb{C} \times N`, with $`N` a complex
+normed space, in which $`u` becomes the zero section $`a \mapsto (a, 0)` and $`J` becomes the
+standard complex structure $`i` along it. These are the adapted coordinates in which McDuff and
+Salamon compare two pseudoholomorphic discs through a common point (Lemmas 2.4.2 and 2.4.3).
 
 The coordinates are the inverse of the map
 
-`Φ (a, w) = u a + Θ_a w`,  `Θ_a w = ½ (W w - J(u a) W (i w))`
+$`\Phi (a, w) = u a + \Theta_a w`,  $`\Theta_a(w) = \tfrac{1}{2}(W(w) - J(u a) W(i w))`
 
-(`TauCeti.holomorphicNormalExtension`), where `W : N →L[ℝ] V` is a real-linear frame of normal
-directions which is complex-linear at the base point, `J(u a₀) W = W i`, and spans a complement of
-the tangent line of `u` there. When `V` is finite-dimensional and `u` is immersed at `a₀`, such a
-frame exists with `N = ℂⁿ`: in a complex frame of `J(u a₀)` it is the orthogonal complement of the
-complex tangent line (`TauCeti.exists_euclideanSpace_bijective_coprod`). The frame `Θ_a`
-(`TauCeti.holomorphicNormalFrame`) is the complex-linear part of `W` for the structures `i` on `N`
-and `J(u a)` on `V`: wherever `J(u a)² = -1` it satisfies `J(u a) Θ_a = Θ_a i`, and it equals `W` at
-`a₀`; the same projection, applied to automorphisms of `V` rather than to normal frames, is
-`TauCeti.standardFrame`. So `Φ` is affine in the normal variable, and its derivative along the zero
-section, `(α, ω) ↦ du_a α + Θ_a ω`, intertwines `i` with `J(u a)` as soon as `u` is `J`-holomorphic
-at `a`. Only `u` and `J ∘ u` enter `Φ`, not the derivative of `u`, so for `u` and `J` of class `C^ℓ`
-the coordinates are of class `C^ℓ`.
+({forward}`TauCeti.holomorphicNormalExtension`), where $`W`, a continuous real-linear map from $`N`
+to $`V`, is a real-linear frame of normal directions which is complex-linear at the base point,
+$`J(u a_0) W = W i`, and spans a complement of the tangent line of $`u` there. When $`V` is
+finite-dimensional and $`u` is immersed at $`a_0`, such a frame exists with $`N = \mathbb{C}^n`: in
+a complex frame of $`J(u a_0)` it is the orthogonal complement of the complex tangent line
+({name (scope := "TauCeti.Geometry.Symplectic.Complex.Module.Conjugacy")}`TauCeti.exists_euclideanSpace_bijective_coprod`).
+The frame $`\Theta_a` ({forward}`TauCeti.holomorphicNormalFrame`) is the complex-linear part of $`W`
+for the structures $`i` on $`N` and $`J(u a)` on $`V`: wherever $`J(u a)^2 = -1` it satisfies
+$`J(u a) \Theta_a = \Theta_a i`, and it equals $`W` at $`a_0`; the same projection, applied to
+automorphisms of $`V` rather than to normal frames, is
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.StandardFrame")}`TauCeti.standardFrame`. So
+$`\Phi` is affine in the normal variable, and its derivative along the zero section,
+$`(\alpha, \omega) \mapsto du_a \alpha + \Theta_a \omega`, intertwines $`i` with $`J(u a)` as soon
+as $`u` is $`J`-holomorphic at $`a`. Only $`u` and $`J \circ u` enter $`\Phi`, not the derivative of
+$`u`, so for $`u` and $`J` of class $`C^{\mathcal{l}}` the coordinates are of class
+$`C^{\mathcal{l}}`.
 
-* **Existence.** By the inverse function theorem `Φ` restricts to a `C^ℓ` partial homeomorphism
-  around `(a₀, 0)` with `C^ℓ` inverse (`TauCeti.exists_holomorphicAdaptedChart`). Flattening and
-  the structure along the disc hold for an arbitrary such partial homeomorphism, so for them the
-  chart may be shrunk freely.
-* **Flattening.** Since `Φ` is a normal extension
-  (`TauCeti.holomorphicNormalExtension_eq_normalExtension`), the chart sends a point of its
-  source into the piece `u {a | (a, 0) ∈ e.source}` of the disc exactly when the point lies on
-  the zero section (`OpenPartialHomeomorph.isImage_of_coe_eq_normalExtension`).
-* **The structure along the disc.** The structure read in the chart,
-  `e.pullbackEnd J (a, w) = DΦ⁻¹ ∘ J(Φ (a, w)) ∘ DΦ`, is `i` on the zero section
-  (`OpenPartialHomeomorph.pullbackEnd_of_coe_eq_holomorphicNormalExtension`, from the shared
-  `OpenPartialHomeomorph.pullbackEnd_of_coe_eq_normalExtension`).
-* **Normal control.** For `u` and `J` of class `C²` there is an adapted chart in which the
-  structure read in the chart is `C¹`, so it differs from `i` by at most a constant times the
-  normal coordinate: `‖e.pullbackEnd J (a, w) - i‖ ≤ C ‖w‖` near `(a₀, 0)`
-  (`TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le`). The bound is proved for
-  the chart this theorem produces, not for an arbitrary adapted chart. Consequently the normal
-  component `b` of a pseudoholomorphic disc `(a, b)` written in these coordinates satisfies the
-  differential inequality `‖∂ₛb + i ∂ₜb‖ ≤ C ‖b‖ ‖∂ₜ(a, b)‖`
-  (`TauCeti.norm_snd_add_I_smul_snd_le` with `ε = C ‖b‖`), which is what makes the similarity
-  principle apply to `b` in the proof of McDuff–Salamon Lemma 2.4.3.
+* *Existence.* By the inverse function theorem $`\Phi` restricts to a $`C^{\mathcal{l}}` partial
+  homeomorphism around $`(a_0, 0)` with $`C^{\mathcal{l}}` inverse
+  ({forward}`TauCeti.exists_holomorphicAdaptedChart`). Flattening and the structure along the disc
+  hold for an arbitrary such partial homeomorphism, so for them the chart may be shrunk freely.
+* *Flattening.* Since $`\Phi` is a normal extension
+  ({forward}`TauCeti.holomorphicNormalExtension_eq_normalExtension`), the chart sends a point of its
+  source into the piece $`u(\{a \mid (a, 0) \in \operatorname{source}(e)\})` of the disc exactly
+  when the point lies on the zero section
+  ({name}`OpenPartialHomeomorph.isImage_of_coe_eq_normalExtension`).
+* *The structure along the disc.* The structure read in the chart,
+  $`\operatorname{pullbackEnd}(e, J)(a, w) = D\Phi^{-1} \circ J(\Phi(a, w)) \circ D\Phi`, is $`i` on
+  the zero section
+  ({forward}`OpenPartialHomeomorph.pullbackEnd_of_coe_eq_holomorphicNormalExtension`, from the
+  shared {name}`OpenPartialHomeomorph.pullbackEnd_of_coe_eq_normalExtension`).
+* *Normal control.* For $`u` and $`J` of class $`C^2` there is an adapted chart in which the
+  structure read in the chart is $`C^1`, so it differs from $`i` by at most a constant times the
+  normal coordinate: $`\|\operatorname{pullbackEnd}(e, J)(a, w) - i\| \le C \|w\|` near $`(a_0, 0)`
+  ({forward}`TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le`). The bound is proved
+  for the chart this theorem produces, not for an arbitrary adapted chart. Consequently the normal
+  component $`b` of a pseudoholomorphic disc $`(a, b)` written in these coordinates satisfies the
+  differential inequality $`\|\partial_s b + i \partial_t b\| \le C \|b\| \|\partial_t(a, b)\|`
+  ({forward}`TauCeti.norm_snd_add_I_smul_snd_le` with $`\varepsilon = C \|b\|`), which is what makes
+  the similarity principle apply to $`b` in the proof of McDuff–Salamon Lemma 2.4.3.
 
-In the integrable model, `V = ℂ × N` with the structure `i`, the disc `a ↦ (a, 0)` and the frame
-`w ↦ (0, w)`, the map `Φ` is the identity (`TauCeti.holomorphicNormalExtension_inl_inr`).
+In the integrable model, $`V = \mathbb{C} \times N` with the structure $`i`, the disc
+$`a \mapsto (a, 0)` and the frame $`w \mapsto (0, w)`, the map $`\Phi` is the identity
+({forward}`TauCeti.holomorphicNormalExtension_inl_inr`).
 
 ## Main declarations
 
-* `TauCeti.holomorphicNormalFrame`: the complex-linear normal frame `Θ_a`, the complex-linear
-  part (`TauCeti.complexLinearPart`) of `W`.
-* `TauCeti.holomorphicNormalExtension`: the map `Φ (a, w) = u a + Θ_a w`.
-* `TauCeti.hasFDerivAt_holomorphicNormalExtension_zero` and
-  `TauCeti.coprod_holomorphicNormalFrame_apply_I_smul`: the derivative along the zero section and
-  its complex linearity.
-* `TauCeti.exists_holomorphicAdaptedChart`: the adapted chart, obtained from
-  `TauCeti.exists_openPartialHomeomorph_normalExtension`.
-* `OpenPartialHomeomorph.pullbackEnd_of_coe_eq_holomorphicNormalExtension`: in the chart, the
-  structure is standard along the disc.
-* `TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le`: the normal Lipschitz control.
-* `TauCeti.norm_snd_add_I_smul_snd_le`, `TauCeti.norm_fderiv_snd_add_I_smul_le`,
-  `TauCeti.norm_fderiv_snd_add_I_smul_le_of_contDiffOn`: the resulting Cauchy–Riemann inequality
-  for the normal component.
+* {forward}`TauCeti.holomorphicNormalFrame`: the complex-linear normal frame $`\Theta_a`, the
+  complex-linear part ({name}`TauCeti.complexLinearPart`) of $`W`.
+* {forward}`TauCeti.holomorphicNormalExtension`: the map $`\Phi (a, w) = u a + \Theta_a w`.
+* {forward}`TauCeti.hasFDerivAt_holomorphicNormalExtension_zero` and
+  {forward}`TauCeti.coprod_holomorphicNormalFrame_apply_I_smul`: the derivative along the zero
+  section and its complex linearity.
+* {forward}`TauCeti.exists_holomorphicAdaptedChart`: the adapted chart, obtained from
+  {name}`TauCeti.exists_openPartialHomeomorph_normalExtension`.
+* {forward}`OpenPartialHomeomorph.pullbackEnd_of_coe_eq_holomorphicNormalExtension`: in the chart,
+  the structure is standard along the disc.
+* {forward}`TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le`: the normal Lipschitz
+  control.
+* {forward}`TauCeti.norm_snd_add_I_smul_snd_le`, {forward}`TauCeti.norm_fderiv_snd_add_I_smul_le`,
+  {forward}`TauCeti.norm_fderiv_snd_add_I_smul_le_of_contDiffOn`: the resulting Cauchy–Riemann
+  inequality for the normal component.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 2.4, Lemmas 2.4.2 and 2.4.3.
 -/
 
@@ -100,35 +111,36 @@ variable {V N : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddComm
 
 /-! ### The complex-linear normal frame -/
 
-/-- The **complex-linear normal frame** along a disc `u`: the complex-linear part
-`Θ_a = ½ (W - J(u a) ∘ W ∘ i)` of a real-linear frame `W : N →L[ℝ] V`, for the structure `i` on
-`N` and `J(u a)` on `V` (`TauCeti.coe_holomorphicNormalFrame`). Where `J(u a)² = -1` it
-intertwines `i` with `J(u a)` (`TauCeti.apply_holomorphicNormalFrame_apply`), and it equals `W`
-where `W` already intertwines `i` with `J(u a)` and `J(u a)² = -1`
-(`TauCeti.holomorphicNormalFrame_eq_self`). -/
+/-- The *complex-linear normal frame* along a disc {lean}`u`: the complex-linear part
+$`\Theta_a = \tfrac{1}{2}(W - J(u a) \circ W \circ i)` of a real-linear frame {lean}`W : N →L[ℝ] V`,
+for the structure $`i` on {lean}`N` and $`J(u a)` on {lean}`V`
+({forward}`TauCeti.coe_holomorphicNormalFrame`). Where $`J(u a)^2 = -1` it intertwines $`i` with
+$`J(u a)` ({forward}`TauCeti.apply_holomorphicNormalFrame_apply`), and it equals {lean}`W` where
+{lean}`W` already intertwines $`i` with $`J(u a)` and $`J(u a)^2 = -1`
+({forward}`TauCeti.holomorphicNormalFrame_eq_self`). -/
 def holomorphicNormalFrame (J : V → V →L[ℝ] V) (u : ℂ → V) (W : N →L[ℝ] V) (a : ℂ) :
     N →L[ℝ] V :=
   (2 : ℝ)⁻¹ • (W - (J (u a)).comp (W.comp (I • ContinuousLinearMap.id ℝ N)))
 
 variable {J : V → V →L[ℝ] V} {u : ℂ → V} {W : N →L[ℝ] V} {a : ℂ}
 
-/-- `Θ_a w = ½ (W w - J(u a) (W (i w)))`. -/
+/-- $`\Theta_a(w) = \tfrac{1}{2}(W(w) - J(u a)(W(i w)))`. -/
 @[simp]
 theorem holomorphicNormalFrame_apply (J : V → V →L[ℝ] V) (u : ℂ → V) (W : N →L[ℝ] V) (a : ℂ)
     (w : N) :
     holomorphicNormalFrame J u W a w = (2 : ℝ)⁻¹ • (W w - J (u a) (W (I • w))) := by
   simp [holomorphicNormalFrame]
 
-/-- As a linear map, the normal frame is the complex-linear part of `W` for the structures `i`
-on `N` and `J(u a)` on `V`. -/
+/-- As a linear map, the normal frame is the complex-linear part of {lean}`W` for the structures
+$`i` on {lean}`N` and $`J(u a)` on {lean}`V`. -/
 theorem coe_holomorphicNormalFrame (J : V → V →L[ℝ] V) (u : ℂ → V) (W : N →L[ℝ] V) (a : ℂ) :
     (holomorphicNormalFrame J u W a : N →ₗ[ℝ] V) =
       complexLinearPart ((I • ContinuousLinearMap.id ℝ N : N →L[ℝ] N) : N →ₗ[ℝ] N)
         (J (u a) : V →ₗ[ℝ] V) W :=
   LinearMap.ext fun w ↦ by simp
 
-/-- **The normal frame is complex-linear.** Where `J(u a)² = -1`, the frame `Θ_a` intertwines
-multiplication by `i` with `J(u a)`. -/
+/-- *The normal frame is complex-linear.* Where $`J(u a)^2 = -1`, the frame $`\Theta_a` intertwines
+multiplication by $`i` with $`J(u a)`. -/
 theorem apply_holomorphicNormalFrame_apply (hsq : ∀ v, J (u a) (J (u a) v) = -v) (w : N) :
     J (u a) (holomorphicNormalFrame J u W a w) = holomorphicNormalFrame J u W a (I • w) := by
   have h := (isComplexLinear_complexLinearPart
@@ -138,7 +150,8 @@ theorem apply_holomorphicNormalFrame_apply (hsq : ∀ v, J (u a) (J (u a) v) = -
   rw [← coe_holomorphicNormalFrame] at h
   simpa using h.symm
 
-/-- Where `W` is already complex-linear for `i` and `J(u a)`, the normal frame is `W`. -/
+/-- Where {lean}`W` is already complex-linear for $`i` and $`J(u a)`, the normal frame is {lean}`W`.
+-/
 theorem holomorphicNormalFrame_eq_self (hsq : ∀ v, J (u a) (J (u a) v) = -v)
     (hW : ∀ w, J (u a) (W w) = W (I • w)) : holomorphicNormalFrame J u W a = W := by
   have h := IsComplexLinear.complexLinearPart_eq (J := ((I • ContinuousLinearMap.id ℝ N :
@@ -148,7 +161,8 @@ theorem holomorphicNormalFrame_eq_self (hsq : ∀ v, J (u a) (J (u a) v) = -v)
   rw [← coe_holomorphicNormalFrame] at h
   exact ContinuousLinearMap.coe_injective h
 
-/-- The normal frame is continuous where `u` is continuous and `J` is continuous at `u a`. -/
+/-- The normal frame is continuous where {lean}`u` is continuous and {lean}`J` is continuous at
+{lean}`u a`. -/
 theorem continuousAt_holomorphicNormalFrame (hJ : ContinuousAt J (u a)) (hu : ContinuousAt u a)
     (W : N →L[ℝ] V) : ContinuousAt (holomorphicNormalFrame J u W) a := by
   unfold holomorphicNormalFrame
@@ -156,7 +170,8 @@ theorem continuousAt_holomorphicNormalFrame (hJ : ContinuousAt J (u a)) (hu : Co
     (continuousAt_const (y := W.comp (I • ContinuousLinearMap.id ℝ N))))).const_smul
     ((2 : ℝ)⁻¹)
 
-/-- The normal frame is as regular as `u` and `J ∘ u`: it costs no derivative of `u`. -/
+/-- The normal frame is as regular as {lean}`u` and $`J \circ u`: it costs no derivative of
+{lean}`u`. -/
 theorem contDiffOn_holomorphicNormalFrame {U : Set ℂ} {Ω : Set V} {n : ℕ∞ω}
     (hu : ContDiffOn ℝ n u U) (hJ : ContDiffOn ℝ n J Ω) (huΩ : MapsTo u U Ω) (W : N →L[ℝ] V) :
     ContDiffOn ℝ n (holomorphicNormalFrame J u W) U := by
@@ -167,9 +182,9 @@ theorem contDiffOn_holomorphicNormalFrame {U : Set ℂ} {Ω : Set V} {n : ℕ∞
 
 /-! ### The adapted extension -/
 
-/-- The **adapted extension** `Φ (a, w) = u a + Θ_a w` of a disc `u` by the complex-linear normal
-frame of `W`. Its local inverse near an immersed point is the chart of coordinates adapted to
-`u` (`TauCeti.exists_holomorphicAdaptedChart`). -/
+/-- The *adapted extension* $`\Phi (a, w) = u a + \Theta_a w` of a disc {lean}`u` by the
+complex-linear normal frame of {lean}`W`. Its local inverse near an immersed point is the chart of
+coordinates adapted to {lean}`u` ({forward}`TauCeti.exists_holomorphicAdaptedChart`). -/
 def holomorphicNormalExtension (J : V → V →L[ℝ] V) (u : ℂ → V) (W : N →L[ℝ] V) : ℂ × N → V :=
   normalExtension u (holomorphicNormalFrame J u W)
 
@@ -179,7 +194,7 @@ theorem holomorphicNormalExtension_eq_normalExtension (J : V → V →L[ℝ] V) 
     holomorphicNormalExtension J u W = normalExtension u (holomorphicNormalFrame J u W) := by
   rfl
 
-/-- `Φ (a, w) = u a + Θ_a w`. -/
+/-- $`\Phi (a, w) = u a + \Theta_a w`. -/
 @[simp]
 theorem holomorphicNormalExtension_apply (J : V → V →L[ℝ] V) (u : ℂ → V) (W : N →L[ℝ] V)
     (p : ℂ × N) :
@@ -191,25 +206,28 @@ theorem holomorphicNormalExtension_zero (J : V → V →L[ℝ] V) (u : ℂ → V
     (a : ℂ) : holomorphicNormalExtension J u W (a, 0) = u a :=
   normalExtension_zero u _ a
 
-/-- The adapted extension is `C^n` on `U × N` for `u` of class `C^n` on `U` and `J` of class `C^n`
-on a set containing `u (U)`. -/
+/-- The adapted extension is $`C^n` on $`U \times N` for {lean}`u` of class $`C^n` on {lean}`U` and
+{lean}`J` of class $`C^n` on a set containing $`u(U)`. -/
 theorem contDiffOn_holomorphicNormalExtension {U : Set ℂ} {Ω : Set V} {n : ℕ∞ω}
     (hu : ContDiffOn ℝ n u U) (hJ : ContDiffOn ℝ n J Ω) (huΩ : MapsTo u U Ω) (W : N →L[ℝ] V) :
     ContDiffOn ℝ n (holomorphicNormalExtension J u W) (U ×ˢ univ) := by
   rw [holomorphicNormalExtension_eq_normalExtension]
   exact contDiffOn_normalExtension hu (contDiffOn_holomorphicNormalFrame hu hJ huΩ W)
 
-/-- **The derivative along the zero section.** At `(a, 0)` the adapted extension has derivative
-`(α, ω) ↦ du_a α + Θ_a ω`; this needs only continuity of `J` at `u a`. -/
+/-- *The derivative along the zero section.* At $`(a, 0)` the adapted extension has derivative
+$`(\alpha, \omega) \mapsto du_a \alpha + \Theta_a \omega`; this needs only continuity of {lean}`J`
+at {lean}`u a`. -/
 theorem hasFDerivAt_holomorphicNormalExtension_zero {Du : ℂ →L[ℝ] V} (hu : HasFDerivAt u Du a)
     (hJ : ContinuousAt J (u a)) (W : N →L[ℝ] V) :
     HasFDerivAt (holomorphicNormalExtension J u W) (Du.coprod (holomorphicNormalFrame J u W a))
       (a, 0) :=
   hasFDerivAt_normalExtension_zero hu (continuousAt_holomorphicNormalFrame hJ hu.continuousAt W)
 
-/-- **The derivative along the zero section is complex-linear.** If `u` satisfies the
-Cauchy–Riemann equation `Du 1 + J(u a) (Du i) = 0` at `a` and `J(u a)² = -1`, the map
-`(α, ω) ↦ Du α + Θ_a ω` intertwines multiplication by `i` on `ℂ × N` with `J(u a)`. -/
+/-- *The derivative along the zero section is complex-linear.* If {lean}`u` satisfies the
+Cauchy–Riemann equation $`Du(1) + J(u a)(Du(i)) = 0` at {lean}`a` and $`J(u a)^2 = -1`, the map
+$`(\alpha, \omega) \mapsto Du(\alpha) + \Theta_a \omega` intertwines multiplication by $`i` on
+$`\mathbb{C} \times N` with $`J(u a)`.
+-/
 theorem coprod_holomorphicNormalFrame_apply_I_smul {Du : ℂ →L[ℝ] V}
     (hsq : ∀ v, J (u a) (J (u a) v) = -v) (hCR : Du 1 + J (u a) (Du I) = 0) (p : ℂ × N) :
     Du.coprod (holomorphicNormalFrame J u W a) (I • p) =
@@ -222,12 +240,14 @@ theorem coprod_holomorphicNormalFrame_apply_I_smul {Du : ℂ →L[ℝ] V}
 
 /-! ### The adapted chart -/
 
-/-- **Adapted charts exist.** Let `u` be `C^ℓ` on an open `U ∋ a₀` and `J` be `C^ℓ` on an open
-`Ω ⊇ u (U)`, with `1 ≤ ℓ` and `J(u a₀)² = -1`. Let `W : N →L[ℝ] V` be complex-linear for `i` and
-`J(u a₀)`, with `(α, ω) ↦ du_{a₀} α + W ω` bijective from `ℂ × N` to `V`: the tangent line of `u`
-at `a₀` and the image of `W` are complementary. Then the adapted extension restricts to a
-partial homeomorphism around `(a₀, 0)` with source in `U × N`, target in `Ω`, and which is `C^ℓ`
-with `C^ℓ` inverse. Its inverse is the chart of coordinates adapted to `u`. -/
+/-- *Adapted charts exist.* Let {lean}`u` be $`C^{\mathcal{l}}` on an open $`U \ni a_0` and
+{lean}`J` be $`C^{\mathcal{l}}` on an open $`\Omega \supseteq u (U)`, with $`1 \le \mathcal{l}` and
+$`J(u a_0)^2 = -1`. Let {lean}`W : N →L[ℝ] V` be complex-linear for $`i` and $`J(u a_0)`, with
+$`(\alpha, \omega) \mapsto du_{a_0} \alpha + W \omega` bijective from $`\mathbb{C} \times N` to
+{lean}`V`: the tangent line of {lean}`u` at {lean}`a₀` and the image of {lean}`W` are complementary.
+Then the adapted extension restricts to a partial homeomorphism around $`(a_0, 0)` with source in
+$`U \times N`, target in {lean}`Ω`, and which is $`C^{\mathcal{l}}` with $`C^{\mathcal{l}}` inverse.
+Its inverse is the chart of coordinates adapted to {lean}`u`. -/
 theorem exists_holomorphicAdaptedChart [CompleteSpace V] [CompleteSpace N] {U : Set ℂ}
     {Ω : Set V} {a₀ : ℂ} {ℓ : ℕ∞ω} (hU : IsOpen U) (hΩ : IsOpen Ω) (ha₀ : a₀ ∈ U)
     (hℓ : 1 ≤ ℓ) (hu : ContDiffOn ℝ ℓ u U) (hJ : ContDiffOn ℝ ℓ J Ω) (huΩ : MapsTo u U Ω)
@@ -261,9 +281,9 @@ variable {V N : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddComm
   [NormedSpace ℂ N] {J : V → V →L[ℝ] V} {u : ℂ → V} {W : N →L[ℝ] V}
   {e : OpenPartialHomeomorph (ℂ × N) V}
 
-/-- **The structure is standard along the disc.** At a point `(a, 0)` of the source of an
-adapted chart where `u` satisfies the Cauchy–Riemann equation and `J(u a)² = -1`, the structure
-read in the chart is multiplication by `i`. -/
+/-- *The structure is standard along the disc.* At a point $`(a, 0)` of the source of an adapted
+chart where {lean}`u` satisfies the Cauchy–Riemann equation and $`J(u a)^2 = -1`, the structure read
+in the chart is multiplication by $`i`. -/
 theorem pullbackEnd_of_coe_eq_holomorphicNormalExtension
     (he : ⇑e = holomorphicNormalExtension J u W) {a : ℂ} (ha : (a, 0) ∈ e.source)
     (hu : DifferentiableAt ℝ u a) (hJ : ContinuousAt J (u a))
@@ -282,12 +302,13 @@ namespace TauCeti
 variable {V N : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup N]
   [NormedSpace ℂ N] {J : V → V →L[ℝ] V} {u : ℂ → V} {W : N →L[ℝ] V}
 
-/-- **Adapted charts with normal control** (McDuff–Salamon, Lemma 2.4.2). Let `u` be a
-`J`-holomorphic disc of class `C^ℓ` on an open `U ∋ a₀`, `J` an almost complex structure of class
-`C^ℓ` on an open `Ω ⊇ u (U)`, with `2 ≤ ℓ`, and `W` as in `TauCeti.exists_holomorphicAdaptedChart`.
-Then there is an adapted chart, `C^ℓ` with `C^ℓ` inverse, in which the structure is multiplication
-by `i` along the zero section of its source and differs from `i`, near `(a₀, 0)`, by at most a
-constant times the normal coordinate. -/
+/-- *Adapted charts with normal control* (McDuff–Salamon, Lemma 2.4.2). Let {lean}`u` be a
+{lean}`J`-holomorphic disc of class $`C^{\mathcal{l}}` on an open $`U \ni a_0`, {lean}`J` an almost
+complex structure of class $`C^{\mathcal{l}}` on an open $`\Omega \supseteq u (U)`, with
+$`2 \le \mathcal{l}`, and {lean}`W` as in {name}`TauCeti.exists_holomorphicAdaptedChart`. Then there
+is an adapted chart, $`C^{\mathcal{l}}` with $`C^{\mathcal{l}}` inverse, in which the structure is
+multiplication by $`i` along the zero section of its source and differs from $`i`, near $`(a_0, 0)`,
+by at most a constant times the normal coordinate. -/
 theorem exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le [CompleteSpace V]
     [CompleteSpace N] {U : Set ℂ} {Ω : Set V} {a₀ : ℂ} {ℓ : ℕ∞ω} (hU : IsOpen U)
     (hΩ : IsOpen Ω) (ha₀ : a₀ ∈ U) (hℓ : 2 ≤ ℓ) (hu : ContDiffOn ℝ ℓ u U)
@@ -334,12 +355,14 @@ theorem exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le [CompleteSpace V]
       ≤ K * ‖p - (p.1, 0)‖ := hK.norm_sub_le (hrt hp).1 (hrt hp0).1
     _ = K * ‖p.2‖ := by rw [hsub, Prod.norm_mk, norm_zero, max_eq_right (norm_nonneg _)]
 
-/-- **The normal Cauchy–Riemann inequality.** Let `A` be an endomorphism of `ℂ × N` within `ε` of
-multiplication by `i`. If the derivative `D` of a disc `(a, b)` satisfies the Cauchy–Riemann
-equation `D 1 + A (D i) = 0` for `A`, its normal component satisfies
-`‖∂ₛb + i ∂ₜb‖ ≤ ε ‖∂ₜ(a, b)‖`. With the structure read in the adapted chart of
-`TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le` at a point `(a, b)` of the disc
-near `(a₀, 0)`, that theorem gives `ε = C ‖b‖`, hence `‖∂ₛb + i ∂ₜb‖ ≤ C ‖b‖ ‖∂ₜ(a, b)‖` there. -/
+/-- *The normal Cauchy–Riemann inequality.* Let {lean}`A` be an endomorphism of
+$`\mathbb{C} \times N` within {lean}`ε` of multiplication by $`i`. If the derivative {lean}`D` of a
+disc $`(a, b)` satisfies the Cauchy–Riemann equation $`D(1) + A(D(i)) = 0` for {lean}`A`, its normal
+component satisfies $`\|\partial_s b + i \partial_t b\| \le \varepsilon \|\partial_t(a, b)\|`. With
+the structure read in the adapted chart of
+{name}`TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le` at a point $`(a, b)` of the
+disc near $`(a_0, 0)`, that theorem gives $`\varepsilon = C \|b\|`, hence
+$`\|\partial_s b + i \partial_t b\| \le C \|b\| \|\partial_t(a, b)\|` there. -/
 theorem norm_snd_add_I_smul_snd_le {A : ℂ × N →L[ℝ] ℂ × N} {ε : ℝ}
     (hA : ‖A - I • ContinuousLinearMap.id ℝ (ℂ × N)‖ ≤ ε) {D : ℂ →L[ℝ] ℂ × N}
     (hCR : D 1 + A (D I) = 0) : ‖(D 1).2 + I • (D I).2‖ ≤ ε * ‖D I‖ := by
@@ -354,12 +377,14 @@ theorem norm_snd_add_I_smul_snd_le {A : ℂ × N →L[ℝ] ℂ × N} {ε : ℝ}
         ContinuousLinearMap.le_opNorm _ _
     _ ≤ ε * ‖D I‖ := mul_le_mul_of_nonneg_right hA (norm_nonneg _)
 
-/-- **The normal Cauchy–Riemann inequality along a disc.** In coordinates `ℂ × N`, let `v` be
-differentiable at `w` and solve `∂ₛv + A ∂ₜv = 0` there, for an endomorphism `A` within
-`C ‖(v w).2‖` of multiplication by `i`. Then its normal component `b = (v ·).2` satisfies
-`‖∂ₛb + i ∂ₜb‖ ≤ C ‖∂ₜv‖ ‖b‖` at `w`. With `A` the structure read in the adapted chart of
-`TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le`, this is the inequality to which
-the similarity principle applies. -/
+/-- *The normal Cauchy–Riemann inequality along a disc.* In coordinates $`\mathbb{C} \times N`, let
+{lean}`v` be differentiable at {lean}`w` and solve $`\partial_s v + A \partial_t v = 0` there, for
+an endomorphism {lean}`A` within $`C \|(v(w))_2\|` of multiplication by $`i`. Then its normal
+component $`b = (v(\cdot))_2` satisfies
+$`\|\partial_s b + i \partial_t b\| \le C \|\partial_t v\| \|b\|` at {lean}`w`. With {lean}`A` the
+structure read in the adapted chart of
+{name}`TauCeti.exists_holomorphicAdaptedChart_norm_pullbackEnd_sub_le`, this is the inequality to
+which the similarity principle applies. -/
 theorem norm_fderiv_snd_add_I_smul_le {v : ℂ → ℂ × N} {w : ℂ} {A : ℂ × N →L[ℝ] ℂ × N} {C : ℝ}
     (hv : DifferentiableAt ℝ v w) (hCR : fderiv ℝ v w 1 + A (fderiv ℝ v w I) = 0)
     (hA : ‖A - I • ContinuousLinearMap.id ℝ (ℂ × N)‖ ≤ C * ‖(v w).2‖) :
@@ -370,12 +395,14 @@ theorem norm_fderiv_snd_add_I_smul_le {v : ℂ → ℂ × N} {w : ℂ} {A : ℂ 
       ≤ C * ‖(v w).2‖ * ‖fderiv ℝ v w I‖ := norm_snd_add_I_smul_snd_le hA hCR
     _ = C * ‖fderiv ℝ v w I‖ * ‖(v w).2‖ := by ring
 
-/-- **The normal Cauchy–Riemann inequality on an open set.** In coordinates `ℂ × N`, let `v` be a
-`C¹` solution of `∂ₛv + A ∂ₜv = 0` on an open set `Ω`, for endomorphisms `A w` within
-`C ‖(v w).2‖` of multiplication by `i`. Then the coefficient `M = C ‖∂ₜv‖` is bounded above near
-every point of `Ω`, and the normal component `b = (v ·).2` satisfies `‖∂ₛb + i ∂ₜb‖ ≤ M ‖b‖` on
-`Ω` (`TauCeti.norm_fderiv_snd_add_I_smul_le`): the hypotheses of the similarity principle
-`TauCeti.exists_similarity_of_norm_le`. -/
+/-- *The normal Cauchy–Riemann inequality on an open set.* In coordinates $`\mathbb{C} \times N`,
+let {lean}`v` be a $`C^1` solution of $`\partial_s v + A \partial_t v = 0` on an open set {lean}`Ω`,
+for endomorphisms $`A(w)` within $`C \|(v(w))_2\|` of multiplication by $`i`. Then the coefficient
+$`M = C \|\partial_t v\|` is bounded above near every point of {lean}`Ω`, and the normal component
+$`b = (v(\cdot))_2` satisfies $`\|\partial_s b + i \partial_t b\| \le M \|b\|` on {lean}`Ω`
+({name}`TauCeti.norm_fderiv_snd_add_I_smul_le`): the hypotheses of the similarity principle
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.Similarity")}`TauCeti.exists_similarity_of_norm_le`.
+-/
 theorem norm_fderiv_snd_add_I_smul_le_of_contDiffOn {Ω : Set ℂ} (hΩ : IsOpen Ω) {v : ℂ → ℂ × N}
     {A : ℂ → ℂ × N →L[ℝ] ℂ × N} {C : ℝ} (hv : ContDiffOn ℝ 1 v Ω)
     (hCR : ∀ w ∈ Ω, fderiv ℝ v w 1 + A w (fderiv ℝ v w I) = 0)
@@ -394,8 +421,8 @@ theorem norm_fderiv_snd_add_I_smul_le_of_contDiffOn {Ω : Set ℂ} (hΩ : IsOpen
 
 /-! ### Check: the integrable model -/
 
-/-- **The integrable model.** For `V = ℂ × N` with the structure `i`, the disc `a ↦ (a, 0)` and
-the frame `w ↦ (0, w)`, the adapted extension is the identity. -/
+/-- *The integrable model.* For $`V = \mathbb{C} \times N` with the structure $`i`, the disc
+$`a \mapsto (a, 0)` and the frame $`w \mapsto (0, w)`, the adapted extension is the identity. -/
 theorem holomorphicNormalExtension_inl_inr :
     holomorphicNormalExtension (fun _ ↦ I • ContinuousLinearMap.id ℝ (ℂ × N))
       (ContinuousLinearMap.inl ℝ ℂ N) (ContinuousLinearMap.inr ℝ ℂ N) = id := by

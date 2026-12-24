@@ -11,58 +11,66 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
 import TauCeti.Analysis.Complex.CauchyRiemann.Weak.Bootstrap
 import TauCeti.Geometry.Symplectic.Floer.RemovableSingularity.Smooth
 import TauCeti.Geometry.Symplectic.JHolomorphic.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removal of singularities for finite-energy pseudoholomorphic curves
 
-Let `J` be an almost complex structure on a finite-dimensional real inner product space `V`,
-of class `C^ℓ`, `2 ≤ ℓ ≤ ∞`, as a map into `V →L[ℝ] V` near a compact set `K`, and tamed by a
-symplectic form along the curves considered. A `C³` solution `u` of the Cauchy–Riemann equation
-`∂ₜu = J(u) ∂ₛu` on a punctured disc `B(z₀, R) \ {z₀}`, with image in `K` and finite energy
-`∫ ‖∂ₛu‖²`, has a limit `q` at the puncture, and the map filled with `q` at `z₀` is of class `C^ℓ`
-on the whole disc and solves the Cauchy–Riemann equation there, the puncture included
-(`TauCeti.SymplecticForm.exists_contDiffOn_update_of_finite_energy`). This is the removal of
-singularities theorem of McDuff–Salamon, Theorem 4.1.2, for a structure of finite regularity;
-the filling is smooth when `J` is.
+Let $`J` be an almost complex structure on a finite-dimensional real inner product space $`V`, of
+class $`C^{\mathcal{l}}`, $`2 \le \mathcal{l} \le \infty`, as a map into the continuous
+$`\mathbb{R}`-linear maps from $`V` to $`V` near a compact set $`K`, and tamed by a symplectic form
+along the curves considered. A $`C^3` solution $`u` of the Cauchy–Riemann equation
+$`\partial_t u = J(u) \partial_s u` on a punctured disc $`B(z_0, R) \setminus \{z_0\}`, with image
+in $`K` and finite energy $`\int \|\partial_s u\|^2`, has a limit $`q` at the puncture, and the map
+filled with $`q` at $`z_0` is of class $`C^{\mathcal{l}}` on the whole disc and solves the
+Cauchy–Riemann equation there, the puncture included
+({forward}`TauCeti.SymplecticForm.exists_contDiffOn_update_of_finite_energy`). This is the removal
+of singularities theorem of McDuff–Salamon, Theorem 4.1.2, for a structure of finite regularity; the
+filling is smooth when $`J` is.
 
-The equation `∂ₜu = J(u) ∂ₛu` is the Floer equation
-`∂ₜu - X(z, u) i = J(z, u) (∂ₛu - X(z, u) 1)` with `X = 0` and the structure `(z, x) ↦ J x`, so
-the result is the corresponding case of removal of finite-energy punctures of Floer solutions
-(`TauCeti.Floer.exists_contDiffOn_update_of_finite_energy`): the filling is a continuous weak
-solution with weak derivative in `Lᵖ` for some `p > 2` near the puncture, interior elliptic
-bootstrapping makes it `C^ℓ` on the whole disc, and the equation at `z₀` follows by continuity.
+The equation $`\partial_t u = J(u) \partial_s u` is the Floer equation
+$`\partial_t u - X(z, u) i = J(z, u) (\partial_s u - X(z, u) 1)` with $`X = 0` and the structure
+$`(z, x) \mapsto J x`, so the result is the corresponding case of removal of finite-energy punctures
+of Floer solutions ({name}`TauCeti.Floer.exists_contDiffOn_update_of_finite_energy`): the filling is
+a continuous weak solution with weak derivative in $`L^p` for some $`p > 2` near the puncture,
+interior elliptic bootstrapping makes it $`C^{\mathcal{l}}` on the whole disc, and the equation at
+$`z_0` follows by continuity.
 
-The same holds at the end of a plane. For a finite-energy solution on the exterior `‖z‖ > R` of a
-disc, the inverted map `w ↦ u w⁻¹`, filled at `0` with the limit of `u` at infinity, is of class
-`C^ℓ` on the disc `B(0, R⁻¹)` and solves the Cauchy–Riemann equation there
-(`TauCeti.SymplecticForm.exists_contDiffOn_update_comp_inv_of_finite_energy`). Consequently a
-finite-energy pseudoholomorphic plane extends to a `C^ℓ` map on the Riemann sphere `OnePoint ℂ`,
-regarded as a real surface through its two holomorphic charts
-(`TauCeti.SymplecticForm.exists_contMDiff_onePoint_elim_of_finite_energy`): read in the inverted
-chart at `∞` the extension is the filled inverted map. Thus the bubbles of Gromov compactness,
-finite-energy planes, extend to `C^ℓ` maps of the sphere; that the extension also solves the
-Cauchy–Riemann equation in the chart at `∞` is the statement of
-`TauCeti.SymplecticForm.exists_contDiffOn_update_comp_inv_of_finite_energy`.
+The same holds at the end of a plane. For a finite-energy solution on the exterior $`\|z\| > R` of a
+disc, the inverted map $`w \mapsto u w^{-1}`, filled at $`0` with the limit of $`u` at infinity, is
+of class $`C^{\mathcal{l}}` on the disc $`B(0, R^{-1})` and solves the Cauchy–Riemann equation there
+({forward}`TauCeti.SymplecticForm.exists_contDiffOn_update_comp_inv_of_finite_energy`). Consequently
+a finite-energy pseudoholomorphic plane extends to a $`C^{\mathcal{l}}` map on the Riemann sphere
+{lean}`OnePoint ℂ`, regarded as a real surface through its two holomorphic charts
+({forward}`TauCeti.SymplecticForm.exists_contMDiff_onePoint_elim_of_finite_energy`): read in the
+inverted chart at $`\infty` the extension is the filled inverted map. Thus the bubbles of Gromov
+compactness, finite-energy planes, extend to $`C^{\mathcal{l}}` maps of the sphere; that the
+extension also solves the Cauchy–Riemann equation in the chart at $`\infty` is the statement of
+{forward}`TauCeti.SymplecticForm.exists_contDiffOn_update_comp_inv_of_finite_energy`.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_contDiffOn_update_of_finite_energy`: a finite-energy puncture is removable, and the
-  filling is a `C^ℓ` solution of the Cauchy–Riemann equation on the whole disc.
-* `exists_contDiffOn_update_comp_inv_of_finite_energy`: the same at the end of a plane, in the
-  inverted coordinate.
-* `exists_tendsto_cocompact_and_contDiffOn_update_comp_inv`: the same for a `C¹` map on the
-  exterior of a disc in the real coordinates `ℝ × ℝ`, holomorphic for a constant structure `J₀`
-  whose metric `ω(·, J₀ ·)` is the inner product, with integrable area density; the map is
-  smooth there by elliptic regularity (`TauCeti.contDiffOn_of_isComplexLinearMap_fderiv`), and the
+* {forward (full := TauCeti.SymplecticForm.exists_contDiffOn_update_of_finite_energy)}`exists_contDiffOn_update_of_finite_energy`:
+  a finite-energy puncture is removable, and the filling is a $`C^{\mathcal{l}}` solution of the
+  Cauchy–Riemann equation on the whole disc.
+* {forward (full := TauCeti.SymplecticForm.exists_contDiffOn_update_comp_inv_of_finite_energy)}`exists_contDiffOn_update_comp_inv_of_finite_energy`:
+  the same at the end of a plane, in the inverted coordinate.
+* {forward (full := TauCeti.SymplecticForm.exists_tendsto_cocompact_and_contDiffOn_update_comp_inv)}`exists_tendsto_cocompact_and_contDiffOn_update_comp_inv`:
+  the same for a $`C^1` map on the exterior of a disc in the real coordinates
+  $`\mathbb{R} \times \mathbb{R}`, holomorphic for a constant structure $`J_0` whose metric
+  $`\omega(\cdot, J_0 \cdot)` is the inner product, with integrable area density; the map is smooth
+  there by elliptic regularity ({name}`TauCeti.contDiffOn_of_isComplexLinearMap_fderiv`), and the
   filling in the chart at infinity is smooth.
-* `exists_contMDiff_onePoint_elim_of_finite_energy`: a finite-energy plane extends to a `C^ℓ` map
-  of the Riemann sphere.
+* {forward (full := TauCeti.SymplecticForm.exists_contMDiff_onePoint_elim_of_finite_energy)}`exists_contMDiff_onePoint_elim_of_finite_energy`:
+  a finite-energy plane extends to a $`C^{\mathcal{l}}` map of the Riemann sphere.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Theorem 4.1.2 and Section 4.5 (removal of singularities) and Appendix B.4 (elliptic
   bootstrapping).
 -/
@@ -79,13 +87,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {u : ℂ → V} {J : V → V →L[ℝ] V} {z₀ : ℂ} {R c : ℝ} {W K : Set V} {ℓ : ℕ∞}
 
 open Classical in
-/-- **Removal of singularities** (McDuff–Salamon, Theorem 4.1.2). Let `J` be `C^ℓ`, `2 ≤ ℓ ≤ ∞`,
-near a compact set `K` on which `J² = -1`, and let `u` be a `C³` solution of `∂ₜu = J(u) ∂ₛu` on
-the punctured disc `B(z₀, R) \ {z₀}`, with image in `K`, tamed by `ω` with a uniform constant, and
-of finite energy. The fixed structure `J₀` identifies the given inner product with a symplectic
-metric. Then `u` has a limit `q ∈ K` at `z₀`, and the filling `Function.update u z₀ q` is of class
-`C^ℓ` on `B(z₀, R)`, with image in `K`, and solves the Cauchy–Riemann equation at every point of
-`B(z₀, R)`, the puncture included. -/
+/-- *Removal of singularities* (McDuff–Salamon, Theorem 4.1.2). Let {lean}`J` be $`C^{\mathcal{l}}`,
+$`2 \le \mathcal{l} \le \infty`, near a compact set {lean}`K` on which $`J^2 = -1`, and let
+{lean}`u` be a $`C^3` solution of $`\partial_t u = J(u) \partial_s u` on the punctured disc
+$`B(z_0, R) \setminus \{z_0\}`, with image in {lean}`K`, tamed by {lean}`ω` with a uniform constant,
+and of finite energy. The fixed structure {lean}`J₀` identifies the given inner product with a
+symplectic metric. Then {lean}`u` has a limit $`q \in K` at {lean}`z₀`, and the filling
+{name}`Function.update` {lean}`u` {lean}`z₀` $`q` is of class $`C^{\mathcal{l}}` on $`B(z_0, R)`,
+with image in {lean}`K`, and solves the Cauchy–Riemann equation at every point of $`B(z_0, R)`, the
+puncture included. -/
 theorem exists_contDiffOn_update_of_finite_energy (hℓ : 2 ≤ ℓ)
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c) (hR : 0 < R)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -109,13 +119,15 @@ theorem exists_contDiffOn_update_of_finite_energy (hℓ : 2 ≤ ℓ)
   exact ⟨q, hq, hlim, hmaps, hv, fun z hz ↦ by simpa using hF z hz⟩
 
 open Classical in
-/-- **Removal of the singularity at the end of a plane.** Let `J` be `C^ℓ`, `2 ≤ ℓ ≤ ∞`, near a
-compact set `K` on which `J² = -1`, and let `u` be a `C³` solution of `∂ₜu = J(u) ∂ₛu` on the
-exterior `‖z‖ > R` of a disc, with image in `K`, tamed by `ω` with a uniform constant, and of finite
-energy. The fixed structure `J₀` identifies the given inner product with a symplectic metric.
-Then `u` has a limit `q ∈ K` at infinity, and the inverted map `w ↦ u w⁻¹`, filled with `q` at
-`0`, is of class `C^ℓ` on `B(0, R⁻¹)`, with image in `K`, and solves the Cauchy–Riemann equation at
-every point of `B(0, R⁻¹)`, `0` included. For `R ≤ 0` the disc is empty. -/
+/-- *Removal of the singularity at the end of a plane.* Let {lean}`J` be $`C^{\mathcal{l}}`,
+$`2 \le \mathcal{l} \le \infty`, near a compact set {lean}`K` on which $`J^2 = -1`, and let
+{lean}`u` be a $`C^3` solution of $`\partial_t u = J(u) \partial_s u` on the exterior $`\|z\| > R`
+of a disc, with image in {lean}`K`, tamed by {lean}`ω` with a uniform constant, and of finite
+energy. The fixed structure {lean}`J₀` identifies the given inner product with a symplectic metric.
+Then {lean}`u` has a limit $`q \in K` at infinity, and the inverted map $`w \mapsto u w^{-1}`,
+filled with $`q` at $`0`, is of class $`C^{\mathcal{l}}` on $`B(0, R^{-1})`, with image in
+{lean}`K`, and solves the Cauchy–Riemann equation at every point of $`B(0, R^{-1})`, $`0` included.
+For $`R \le 0` the disc is empty. -/
 theorem exists_contDiffOn_update_comp_inv_of_finite_energy (hℓ : 2 ≤ ℓ)
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ J W) (hK : IsCompact K) (hKW : K ⊆ W)
@@ -152,14 +164,15 @@ theorem exists_contDiffOn_update_comp_inv_of_finite_energy (hℓ : 2 ≤ ℓ)
 
 open Function in
 open TauCeti.Complex (realChart) in
-/-- **Removal of the singularity at infinity in the chart at infinity.** Let the inner product of
-`V` be the metric `⟪v, w⟫ = ω(v, J₀ w)` of `J₀`, and let `u` be `C¹` and `J₀`-holomorphic on the
-exterior `‖z‖ > T` of a disc, in complex coordinates, with integrable area density
-`ω(∂ₛu, ∂ₜu)` and values in a compact set `K` there. Then `u` has a limit `q ∈ K` at infinity,
-and its expression `y ↦ u(y⁻¹)` in the chart at infinity, filled with `q` at `0`, is smooth on the
-disc `‖y‖ < T⁻¹` with values in `K`. By
-`TauCeti.isComplexLinearMap_fderiv_of_eq_comp_inv` the filled map is `J₀`-holomorphic on that
-disc, its centre included. -/
+/-- *Removal of the singularity at infinity in the chart at infinity.* Let the inner product of
+{lean}`V` be the metric $`\langle v, w \rangle = \omega(v, J_0 w)` of {lean}`J₀`, and let {lean}`u`
+be $`C^1` and {lean}`J₀`-holomorphic on the exterior $`\|z\| > T` of a disc, in complex coordinates,
+with integrable area density $`\omega(\partial_s u, \partial_t u)` and values in a compact set
+{lean}`K` there. Then {lean}`u` has a limit $`q \in K` at infinity, and its expression
+$`y \mapsto u(y^{-1})` in the chart at infinity, filled with $`q` at $`0`, is smooth on the disc
+$`\|y\| < T^{-1}` with values in {lean}`K`. By
+{name}`TauCeti.isComplexLinearMap_fderiv_of_eq_comp_inv` the filled map is {lean}`J₀`-holomorphic on
+that disc, its centre included. -/
 theorem exists_tendsto_cocompact_and_contDiffOn_update_comp_inv {u : ℝ × ℝ → V} {T : ℝ}
     (ω : SymplecticForm V)
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) {K : Set V} (hK : IsCompact K)
@@ -221,12 +234,13 @@ theorem exists_tendsto_cocompact_and_contDiffOn_update_comp_inv {u : ℝ × ℝ 
   simpa [comp_def] using
     hlim.comp equivRealProdCLM.symm.toHomeomorph.isClosedEmbedding.tendsto_cocompact
 
-/-- **A finite-energy plane extends to a sphere.** Let `J` be `C^ℓ`, `2 ≤ ℓ ≤ ∞`, near a compact set
-`K` on which `J² = -1`, and let `u` be a `C³` solution of `∂ₜu = J(u) ∂ₛu` on the whole plane, with
-image in `K`, tamed by `ω` with a uniform constant, and of finite energy. The fixed structure `J₀`
-identifies the given inner product with a symplectic metric. Then `u` has a limit `q ∈ K` at
-infinity, and sending the point at infinity to `q` extends `u` to a `C^ℓ` map on the
-Riemann sphere `OnePoint ℂ`, regarded as a real surface. -/
+/-- *A finite-energy plane extends to a sphere.* Let {lean}`J` be $`C^{\mathcal{l}}`,
+$`2 \le \mathcal{l} \le \infty`, near a compact set {lean}`K` on which $`J^2 = -1`, and let
+{lean}`u` be a $`C^3` solution of $`\partial_t u = J(u) \partial_s u` on the whole plane, with image
+in {lean}`K`, tamed by {lean}`ω` with a uniform constant, and of finite energy. The fixed structure
+{lean}`J₀` identifies the given inner product with a symplectic metric. Then {lean}`u` has a limit
+$`q \in K` at infinity, and sending the point at infinity to $`q` extends {lean}`u` to a
+$`C^{\mathcal{l}}` map on the Riemann sphere {lean}`OnePoint ℂ`, regarded as a real surface. -/
 theorem exists_contMDiff_onePoint_elim_of_finite_energy (hℓ : 2 ≤ ℓ)
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ J W) (hK : IsCompact K) (hKW : K ⊆ W)

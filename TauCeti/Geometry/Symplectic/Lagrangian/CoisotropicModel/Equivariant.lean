@@ -9,66 +9,71 @@ public import TauCeti.Geometry.Symplectic.Invariants
 public import TauCeti.Geometry.Symplectic.Lagrangian.CoisotropicModel
 public import TauCeti.RepresentationTheory.InvariantForm
 public import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant linear coisotropic embedding model
 
-Let a group `G` act linearly on a finite-dimensional symplectic vector space `(V, ω)` by a
-representation `ρ` preserving `ω`, and suppose `ρ` is semisimple: every invariant subspace has an
-invariant complement. This holds for every continuous finite-dimensional representation of a
-compact group (`Representation.isSemisimpleRepresentation_of_continuous`). Let `σ` be a
-representation of `G` on `W`, and `ι : W → V` an injective `G`-equivariant linear map with
-coisotropic image, pulling `ω` back to an alternating form `B` with kernel `K`. The coisotropic
-model `W × K*` of `B` built from a projection `P : W → K`
-(`LinearMap.BilinForm.IsAlt.coisotropicModel`) carries the representation of `G` on `W` and the
-dual of its restriction to `K`. When `P` is `G`-equivariant, the extension of `ι` to a
-symplectomorphism from the model onto `V`
-(`LinearMap.BilinForm.IsAlt.exists_isSymplectomorphism_coisotropicModel`) can be chosen
-`G`-equivariant
-(`LinearMap.BilinForm.IsAlt.exists_equivariant_isSymplectomorphism_coisotropicModel`).
+Let a group $`G` act linearly on a finite-dimensional symplectic vector space $`(V, \omega)` by a
+representation $`\rho` preserving $`\omega`, and suppose $`\rho` is semisimple: every invariant
+subspace has an invariant complement. This holds for every continuous finite-dimensional
+representation of a compact group
+({name (scope := "TauCeti.RepresentationTheory.Compact.Semisimple")}`Representation.isSemisimpleRepresentation_of_continuous`).
+Let $`\sigma` be a representation of $`G` on $`W`, and $`\iota : W \to V` an injective
+$`G`-equivariant linear map with coisotropic image, pulling $`\omega` back to an alternating form
+$`B` with kernel $`K`. The coisotropic model $`W \times K^*` of $`B` built from a projection
+$`P : W \to K` ({name}`LinearMap.BilinForm.IsAlt.coisotropicModel`) carries the representation of
+$`G` on $`W` and the dual of its restriction to $`K`. When $`P` is $`G`-equivariant, the extension
+of $`\iota` to a symplectomorphism from the model onto $`V`
+({name}`LinearMap.BilinForm.IsAlt.exists_isSymplectomorphism_coisotropicModel`) can be chosen
+$`G`-equivariant
+({forward}`LinearMap.BilinForm.IsAlt.exists_equivariant_isSymplectomorphism_coisotropicModel`).
 
-Consequently two injective `G`-equivariant linear maps `ι₁ : W → V₁` and `ι₂ : W → V₂` into two
-such representations, with coisotropic images and pulling back the same form, differ by a
-`G`-equivariant linear symplectomorphism `V₁ ≃ V₂`
-(`TauCeti.SymplecticForm.exists_equivariant_isSymplectomorphism_extend_of_isCoisotropic`). This is
-the presymplectic Witt extension that compares the tangent representation of the isotropy group
-`H` at a point of a Hamiltonian `G`-manifold with that of the Marle–Guillemin–Sternberg local model
-`G ×_H (𝔪* × V)`. Witt's extension theorem
-(`TauCeti.SymplecticForm.exists_isSymplectomorphism_extend`) has no equivariant analogue for
+Consequently two injective $`G`-equivariant linear maps $`\iota_1 : W \to V_1` and
+$`\iota_2 : W \to V_2` into two such representations, with coisotropic images and pulling back the
+same form, differ by a $`G`-equivariant linear symplectomorphism $`V_1 \simeq V_2`
+({forward}`TauCeti.SymplecticForm.exists_equivariant_isSymplectomorphism_extend_of_isCoisotropic`).
+This is the presymplectic Witt extension that compares the tangent representation of the isotropy
+group $`H` at a point of a Hamiltonian $`G`-manifold with that of the Marle–Guillemin–Sternberg
+local model $`G \times_H (\mathfrak{m}^* \times V)`. Witt's extension theorem
+({name}`TauCeti.SymplecticForm.exists_isSymplectomorphism_extend`) has no equivariant analogue for
 arbitrary subspaces, even for compact groups: for the zero subspace it would say that any two
-symplectic representations of the same dimension are isomorphic, which fails already for the
-circle acting on `ℂ` with weights `1` and `2`.
+symplectic representations of the same dimension are isomorphic, which fails already for the circle
+acting on $`\mathbb{C}` with weights $`1` and $`2`.
 
 ## Construction
 
-Let `R = ι(K)` be the symplectic orthogonal of the image of `ι`, and `D = ι(ker P)`, so that the
-image of `ι` is `D ⊕ R`. The subspace `E = D^ω` is invariant and contains `R` as a subspace of half
-its dimension. Semisimplicity gives an invariant complement of `R` in `V`, whose intersection `Q`
-with `E` is an invariant complement of `R` in `E`. Pairing with `ι(K)` identifies `Q` with `K*`;
-write `q₁ : K* → Q` for the inverse. Correcting `q₁` by the map `c : K* → K` with
-`a' (c a) = -½ ω(q₁ a, q₁ a')` makes its image isotropic, and the extension is
+Let $`R = \iota(K)` be the symplectic orthogonal of the image of $`\iota`, and $`D = \iota(\ker P)`,
+so that the image of $`\iota` is $`D \oplus R`. The subspace $`E = D^{\omega}` is invariant and
+contains $`R` as a subspace of half its dimension. Semisimplicity gives an invariant complement of
+$`R` in $`V`, whose intersection $`Q` with $`E` is an invariant complement of $`R` in $`E`. Pairing
+with $`\iota(K)` identifies $`Q` with $`K^*`; write $`q_1 : K^* \to Q` for the inverse. Correcting
+$`q_1` by the map $`c : K^* \to K` with $`a'(c(a)) = -\tfrac{1}{2}\,\omega(q_1(a), q_1(a'))` makes
+its image isotropic, and the extension is
 
-`(w, a) ↦ ι w + q₁ a + ι (c a)`.
+$`(w, a) \mapsto \iota(w) + q_1(a) + \iota(c(a))`.
 
 Every choice is invariant or determined by an invariant condition, which makes the extension
 equivariant.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsAlt.exists_equivariant_isSymplectomorphism_coisotropicModel`:
+* {forward}`LinearMap.BilinForm.IsAlt.exists_equivariant_isSymplectomorphism_coisotropicModel`:
   equivariant uniqueness of linear coisotropic embeddings.
-* `TauCeti.SymplecticForm.exists_equivariant_isSymplectomorphism_extend_of_isCoisotropic`: the
-  equivariant Witt extension from coisotropic subspaces.
-* `LinearMap.BilinForm.IsAlt.isInvariantForm_coisotropicModel`: for an equivariant projection, the
-  model form is invariant.
+* {forward}`TauCeti.SymplecticForm.exists_equivariant_isSymplectomorphism_extend_of_isCoisotropic`:
+  the equivariant Witt extension from coisotropic subspaces.
+* {forward}`LinearMap.BilinForm.IsAlt.isInvariantForm_coisotropicModel`: for an equivariant
+  projection, the model form is invariant.
 
 ## References
 
-* M. J. Gotay, *On coisotropic imbeddings of presymplectic manifolds*, Proceedings of the
+* M. J. Gotay, _On coisotropic imbeddings of presymplectic manifolds_, Proceedings of the
   American Mathematical Society 84 (1982), 111–114.
-* V. Guillemin and S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin and S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics* (Jerusalem, 1982), Math. Phys. Stud. 6, Reidel, 1984, 161–175.
-* J.-P. Ortega, T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics
+* J.-P. Ortega, T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics
   222, Birkhäuser, 2004, Section 7.1 (the symplectic slice and the model space).
 -/
 
@@ -89,7 +94,7 @@ section Construction
 variable (hρ : IsInvariantForm ρ ω.toBilinForm) (hισ : ∀ g w, ι (σ g w) = ρ g (ι w))
 include hρ hισ
 
-/-- The symplectic orthogonal of `ι(ker P)`, for an equivariant `P`, is invariant. -/
+/-- The symplectic orthogonal of $`\iota(\ker P)`, for an equivariant {lean}`P`, is invariant. -/
 private theorem apply_mem_orthogonal_map_ker (hPσ : ∀ g w, (P (σ g w) : W) = σ g (P w)) (g : G)
     {v : V} (hv : v ∈ ω.orthogonal ((LinearMap.ker P).map ι)) :
     ρ g v ∈ ω.orthogonal ((LinearMap.ker P).map ι) := by
@@ -99,7 +104,7 @@ private theorem apply_mem_orthogonal_map_ker (hPσ : ∀ g w, (P (σ g w) : W) =
   simp only [SetLike.mem_coe, LinearMap.mem_ker] at hw ⊢
   exact Subtype.ext ((hPσ g w).trans (by rw [hw, ZeroMemClass.coe_zero, map_zero]))
 
-/-- For semisimple `ρ`, the symplectic orthogonal of the image of `ι` has an invariant
+/-- For semisimple {lean}`ρ`, the symplectic orthogonal of the image of {lean}`ι` has an invariant
 complement. -/
 private theorem exists_isCompl_orthogonal_range [ρ.IsSemisimpleRepresentation] :
     ∃ Y : Subrepresentation ρ, IsCompl (ω.orthogonal (LinearMap.range ι)) Y.toSubmodule := by
@@ -111,7 +116,8 @@ private theorem exists_isCompl_orthogonal_range [ρ.IsSemisimpleRepresentation] 
 
 end Construction
 
-/-- A vector `ω`-orthogonal to `ι(ker P)` pairs with `ι w` as with `ι (P w)`. -/
+/-- A vector {lean}`ω`-orthogonal to $`\iota(\ker P)` pairs with {lean}`ι w` as with
+{lean}`ι (P w)`. -/
 private theorem apply_eq_apply_projection (hP : ∀ k : LinearMap.ker B, P k = k) {v : V}
     (hv : v ∈ ω.orthogonal ((LinearMap.ker P).map ι)) (w : W) : ω (ι w) v = ω (ι (P w)) v := by
   have hw : w - P w ∈ LinearMap.ker P := by
@@ -129,8 +135,8 @@ variable [FiniteDimensional ℝ V] [ρ.IsSemisimpleRepresentation]
   (hPσ : ∀ g w, (P (σ g w) : W) = σ g (P w))
 include hρ hι hω hC hισ hP hPσ
 
-/-- An invariant complement `Q` of the radical `R = ι(K)` in `E = ι(ker P)^ω`: it lies in `E`, is
-invariant, pairs injectively with `ι(K)`, and has the dimension of `K`. -/
+/-- An invariant complement $`Q` of the radical $`R = \iota(K)` in $`E = \iota(\ker P)^{\omega}`: it
+lies in $`E`, is invariant, pairs injectively with $`\iota(K)`, and has the dimension of $`K`. -/
 private theorem exists_complement :
     ∃ Q : Submodule ℝ V, Q ≤ ω.orthogonal ((LinearMap.ker P).map ι) ∧
       (∀ g, ∀ v ∈ Q, ρ g v ∈ Q) ∧ (∀ v ∈ Q, (∀ k ∈ LinearMap.ker B, ω (ι k) v = 0) → v = 0) ∧
@@ -168,7 +174,7 @@ private theorem exists_complement :
     have h₈ := ω.finrank_ker_add_finrank_of_isCoisotropic hι hω hC
     omega
 
-/-- An equivariant linear map `q : K* → V` with `ω(ι w, q a) = a(P w)`. -/
+/-- An equivariant linear map $`q : K^* \to V` with $`\omega(\iota w, q a) = a(P w)`. -/
 private theorem exists_dual_lift (hσ : IsInvariantForm σ B) :
     ∃ q : Dual ℝ (LinearMap.ker B) →ₗ[ℝ] V, (∀ w a, ω (ι w) (q a) = a (P w)) ∧
       ∀ g a, q (hσ.kerRepresentation.dual g a) = ρ g (q a) := by
@@ -203,8 +209,9 @@ private theorem exists_dual_lift (hσ : IsInvariantForm σ B) :
     beta_reduce
     rw [hρ.apply_left, inv_inv]
 
-/-- An equivariant linear map `q : K* → V` with `ω(ι w, q a) = a(P w)` and isotropic image. It
-corrects the lift of `exists_dual_lift` by `ι ∘ c`, where `a' (c a) = -½ ω(q₁ a, q₁ a')`. -/
+/-- An equivariant linear map $`q : K^* \to V` with $`\omega(\iota w, q a) = a(P w)` and isotropic
+image. It corrects the lift of {name}`exists_dual_lift` by $`\iota \circ c`, where
+$`a'(c(a)) = -\tfrac{1}{2}\,\omega(q_1(a), q_1(a'))`. -/
 private theorem exists_isotropic_dual_lift (hB : B.IsAlt) (hσ : IsInvariantForm σ B) :
     ∃ q : Dual ℝ (LinearMap.ker B) →ₗ[ℝ] V, (∀ w a, ω (ι w) (q a) = a (P w)) ∧
       (∀ a a', ω (q a) (q a') = 0) ∧ ∀ g a, q (hσ.kerRepresentation.dual g a) = ρ g (q a) := by
@@ -246,15 +253,17 @@ private theorem exists_isotropic_dual_lift (hB : B.IsAlt) (hσ : IsInvariantForm
 
 end Model
 
-/-- **Equivariant uniqueness of the linear coisotropic embedding.** Let a group `G` act on a
-finite-dimensional symplectic vector space `(V, ω)` by a semisimple representation `ρ` preserving
-`ω`, and on `W` by a representation `σ`. Let `ι : W → V` be an injective `G`-equivariant linear
-map with coisotropic image, pulling `ω` back to `B`, and let the projection `P` of `W` onto the
-kernel `K` of `B` be `G`-equivariant. Then `ι` extends to a `G`-equivariant linear
-symplectomorphism from the coisotropic model `W × K*` onto `V`, where `G` acts on `W × K*` by `σ`
-on `W` and by the dual of its restriction to `K` on `K*`. An equivariant `P` exists when `σ` is
-semisimple (`Subrepresentation.exists_equivariant_projection`), for instance when `σ` embeds in `ρ`
-(`Representation.IntertwiningMap.isSemisimpleRepresentation_of_injective`). -/
+/-- *Equivariant uniqueness of the linear coisotropic embedding.* Let a group {lean}`G` act on a
+finite-dimensional symplectic vector space $`(V, \omega)` by a semisimple representation {lean}`ρ`
+preserving {lean}`ω`, and on {lean}`W` by a representation {lean}`σ`. Let $`\iota : W \to V` be an
+injective {lean}`G`-equivariant linear map with coisotropic image, pulling {lean}`ω` back to
+{lean}`B`, and let the projection {lean}`P` of {lean}`W` onto the kernel $`K` of {lean}`B` be
+{lean}`G`-equivariant. Then {lean}`ι` extends to a {lean}`G`-equivariant linear symplectomorphism
+from the coisotropic model $`W \times K^*` onto {lean}`V`, where {lean}`G` acts on $`W \times K^*`
+by {lean}`σ` on {lean}`W` and by the dual of its restriction to $`K` on $`K^*`. An equivariant
+{lean}`P` exists when {lean}`σ` is semisimple
+({name}`Subrepresentation.exists_equivariant_projection`), for instance when {lean}`σ` embeds in
+{lean}`ρ` ({name}`Representation.IntertwiningMap.isSemisimpleRepresentation_of_injective`). -/
 theorem exists_equivariant_isSymplectomorphism_coisotropicModel [FiniteDimensional ℝ V]
     [ρ.IsSemisimpleRepresentation] (hB : B.IsAlt) (hP : ∀ k : LinearMap.ker B, P k = k)
     (hρ : IsInvariantForm ρ ω.toBilinForm) (hσ : IsInvariantForm σ B) (hι : Function.Injective ι)
@@ -289,9 +298,9 @@ theorem exists_equivariant_isSymplectomorphism_coisotropicModel [FiniteDimension
   · obtain ⟨w, a⟩ := x
     simp [hισ, hqρ, -_root_.Representation.dual_apply]
 
-/-- For a projection `P` of `W` onto the kernel `K` of `B` which commutes with a representation `σ`
-preserving `B`, the coisotropic model form on `W × K*` is invariant under `σ` on `W` and the dual
-of its restriction to `K` on `K*`. -/
+/-- For a projection {lean}`P` of {lean}`W` onto the kernel $`K` of {lean}`B` which commutes with a
+representation {lean}`σ` preserving {lean}`B`, the coisotropic model form on $`W \times K^*` is
+invariant under {lean}`σ` on {lean}`W` and the dual of its restriction to $`K` on $`K^*`. -/
 theorem isInvariantForm_coisotropicModel (hB : B.IsAlt) (hP : ∀ k : LinearMap.ker B, P k = k)
     (hσ : IsInvariantForm σ B) (hPσ : ∀ g w, (P (σ g w) : W) = σ g (P w)) :
     IsInvariantForm (σ.prod hσ.kerRepresentation.dual) (hB.coisotropicModel P hP).toBilinForm := by
@@ -307,12 +316,14 @@ namespace TauCeti.SymplecticForm
 variable {W V₁ V₂ G : Type*} [AddCommGroup W] [Module ℝ W] [AddCommGroup V₁] [Module ℝ V₁]
   [AddCommGroup V₂] [Module ℝ V₂] [Group G]
 
-/-- **The equivariant Witt extension from coisotropic subspaces.** Let a group `G` act on
-finite-dimensional symplectic vector spaces `(V₁, ω₁)` and `(V₂, ω₂)` by semisimple
-representations preserving the forms, and on `W` by a representation `σ`. Two injective
-`G`-equivariant linear maps `ι₁ : W → V₁` and `ι₂ : W → V₂` with coisotropic images, pulling back
-the same form, `ω₂(ι₂ w, ι₂ w') = ω₁(ι₁ w, ι₁ w')`, differ by a `G`-equivariant linear
-symplectomorphism `e : V₁ ≃ V₂` with `e ∘ ι₁ = ι₂`. -/
+/-- *The equivariant Witt extension from coisotropic subspaces.* Let a group {lean}`G` act on
+finite-dimensional symplectic vector spaces $`(V_1, \omega_1)` and $`(V_2, \omega_2)` by semisimple
+representations preserving the forms, and on {lean}`W` by a representation {lean}`σ`. Two injective
+{lean}`G`-equivariant linear maps $`\iota_1 : W \to V_1` and $`\iota_2 : W \to V_2` with coisotropic
+images, pulling back the same form,
+$`\omega_2(\iota_2 w, \iota_2 w') = \omega_1(\iota_1 w, \iota_1 w')`, differ by a
+{lean}`G`-equivariant linear symplectomorphism $`e : V_1 \simeq V_2` with
+$`e \circ \iota_1 = \iota_2`. -/
 theorem exists_equivariant_isSymplectomorphism_extend_of_isCoisotropic [FiniteDimensional ℝ V₁]
     [FiniteDimensional ℝ V₂] {ω₁ : SymplecticForm V₁} {ω₂ : SymplecticForm V₂}
     {ρ₁ : Representation ℝ G V₁} {ρ₂ : Representation ℝ G V₂} [ρ₁.IsSemisimpleRepresentation]

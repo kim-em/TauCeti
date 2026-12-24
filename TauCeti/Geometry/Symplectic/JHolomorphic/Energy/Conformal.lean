@@ -12,59 +12,65 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Complex.RootsOfUnity.Sector
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conformal invariance and degree scaling of the energy
 
 The energy of a map from a surface depends on a metric on the domain only through its conformal
-class. In a domain coordinate the energy density of a differential `F` is
-`ω(F ∂s, J F ∂s) + ω(F ∂t, J F ∂t)`; for a compatible pair this is `|F ∂s|² + |F ∂t|²` in the
-metric `g = ω(·, J ·)`, and the energy is the usual `(1 / 2) ∫ |du|²` measured in `g`. The
-energy `TauCeti.SymplecticForm.stdComplexLineEnergy` integrates the positive part of half the
-density, which is half the density itself once `ω` tames `J`. The invariance is the following
-computation. A real-linear map `L` of the standard complex line `ℝ × ℝ` which is complex linear
-is multiplication by a complex number `a + b i`, so it rotates and scales by `√(a² + b²)`; its
-determinant is `a² + b²` (`TauCeti.IsComplexLinearMap.det_eq_sq_add_sq`). Precomposing `F` by
-`L` therefore multiplies the energy density by `a² + b² = det L`
-(`TauCeti.SymplecticForm.stdComplexLineEnergyDensity_comp_of_isComplexLinearMap`), with no
+class. In a domain coordinate the energy density of a differential $`F` is
+$`\omega(F \partial s, J F \partial s) + \omega(F \partial t, J F \partial t)`; for a compatible
+pair this is $`|F \partial s|^2 + |F \partial t|^2` in the metric $`g = \omega(\cdot, J \cdot)`, and
+the energy is the usual $`(1 / 2) \int |du|^2` measured in $`g`. The energy
+{name}`TauCeti.SymplecticForm.stdComplexLineEnergy` integrates the positive part of half the
+density, which is half the density itself once $`\omega` tames $`J`. The invariance is the following
+computation. A real-linear map $`L` of the standard complex line $`\mathbb{R} \times \mathbb{R}`
+which is complex linear is multiplication by a complex number $`a + b i`, so it rotates and scales
+by $`\sqrt{a^2 + b^2}`; its determinant is $`a^2 + b^2`
+({name}`TauCeti.IsComplexLinearMap.det_eq_sq_add_sq`). Precomposing $`F` by $`L` therefore
+multiplies the energy density by $`a^2 + b^2 = \det L`
+({forward}`TauCeti.SymplecticForm.stdComplexLineEnergyDensity_comp_of_isComplexLinearMap`), with no
 hypothesis relating the symplectic form and the almost complex structure.
 
-For a change of domain coordinates `φ` whose derivative is complex linear, a holomorphic one,
-the density of the reparametrized differential `du (φ x) ∘ dφ_x` is the Jacobian `det dφ_x`
-times the density of `du` at `φ x`. The change of variables formula then shows that the energy
-over `φ '' s` equals the energy of the pullback over `s`, whenever `φ` is injective on `s`
-(`TauCeti.SymplecticForm.stdComplexLineEnergy_restrict_image`, and
-`TauCeti.SymplecticForm.fderiv_stdComplexLineEnergy_restrict_image` for differentials of maps).
-This is the invariance of the energy under holomorphic changes of chart, which makes the energy
-of a map from a Riemann surface independent of the charts used to compute it.
+For a change of domain coordinates $`\varphi` whose derivative is complex linear, a holomorphic one,
+the density of the reparametrized differential $`du(\varphi(x)) \circ d\varphi_x` is the Jacobian
+$`\det d\varphi_x` times the density of $`du` at $`\varphi x`. The change of variables formula then
+shows that the energy over $`\varphi '' s` equals the energy of the pullback over $`s`, whenever
+$`\varphi` is injective on $`s`
+({forward}`TauCeti.SymplecticForm.stdComplexLineEnergy_restrict_image`, and
+{forward}`TauCeti.SymplecticForm.fderiv_stdComplexLineEnergy_restrict_image` for differentials of
+maps). This is the invariance of the energy under holomorphic changes of chart, which makes the
+energy of a map from a Riemann surface independent of the charts used to compute it.
 
-Without injectivity a holomorphic map counts its sheets. If `s` is covered, up to a null set, by
-`n` disjoint measurable pieces on each of which `φ` is injective with image `t` up to a null set,
-then the energy of the pullback over `s` is `n` times the energy over `t`
-(`TauCeti.SymplecticForm.stdComplexLineEnergy_restrict_eq_card_smul`). For the local model of a
-branched cover, `z ↦ z ^ d` in real coordinates, the sheets are the sectors of
-`TauCeti.exists_pairwise_disjoint_injOn_pow_image_eq_slitPlane`, and precomposition with
-`z ↦ z ^ d` multiplies the energy by `d`: the energy of the pullback over the preimage of any
-measurable set `t` is `d` times the energy over `t`
-(`TauCeti.SymplecticForm.stdComplexLineEnergy_restrict_preimage_realChart_pow`).
+Without injectivity a holomorphic map counts its sheets. If $`s` is covered, up to a null set, by
+$`n` disjoint measurable pieces on each of which $`\varphi` is injective with image $`t` up to a
+null set, then the energy of the pullback over $`s` is $`n` times the energy over $`t`
+({forward}`TauCeti.SymplecticForm.stdComplexLineEnergy_restrict_eq_card_smul`). For the local model
+of a branched cover, $`z \mapsto z^d` in real coordinates, the sheets are the sectors of
+{name}`TauCeti.exists_pairwise_disjoint_injOn_pow_image_eq_slitPlane`, and precomposition with
+$`z \mapsto z^d` multiplies the energy by $`d`: the energy of the pullback over the preimage of any
+measurable set $`t` is $`d` times the energy over $`t`
+({forward}`TauCeti.SymplecticForm.stdComplexLineEnergy_restrict_preimage_realChart_pow`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.stdComplexLineEnergyDensity_comp_of_isComplexLinearMap`: precomposition
-  with a complex-linear `L` multiplies the energy density by `det L`.
-* `TauCeti.SymplecticForm.stdComplexLineEnergy_restrict_image`: invariance of the energy under
-  injective holomorphic changes of coordinates.
-* `TauCeti.SymplecticForm.fderiv_stdComplexLineEnergy_restrict_image`: the same for the
+* {forward}`TauCeti.SymplecticForm.stdComplexLineEnergyDensity_comp_of_isComplexLinearMap`:
+  precomposition with a complex-linear $`L` multiplies the energy density by $`\det L`.
+* {forward}`TauCeti.SymplecticForm.stdComplexLineEnergy_restrict_image`: invariance of the energy
+  under injective holomorphic changes of coordinates.
+* {forward}`TauCeti.SymplecticForm.fderiv_stdComplexLineEnergy_restrict_image`: the same for the
   differentials of a map and of its reparametrization.
-* `TauCeti.SymplecticForm.stdComplexLineEnergy_restrict_eq_card_smul`: a holomorphic map with `n`
-  sheets multiplies the energy by `n`.
-* `TauCeti.SymplecticForm.stdComplexLineEnergy_restrict_preimage_realChart_pow`: precomposition with
-  `z ↦ z ^ d` multiplies the energy by `d`.
+* {forward}`TauCeti.SymplecticForm.stdComplexLineEnergy_restrict_eq_card_smul`: a holomorphic map
+  with $`n` sheets multiplies the energy by $`n`.
+* {forward}`TauCeti.SymplecticForm.stdComplexLineEnergy_restrict_preimage_realChart_pow`:
+  precomposition with $`z \mapsto z^d` multiplies the energy by $`d`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 2.2 (the energy of a map from a Riemann surface
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 2.2 (the energy of a map from a Riemann surface
   depends only on the conformal structure of the domain).
 -/
 
@@ -82,9 +88,9 @@ section Pointwise
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 variable {J : AlmostComplexStructure V} {ω : SymplecticForm V}
 
-/-- **Transformation of the energy density under complex-linear maps.** Precomposing a
-differential `F` with a complex-linear endomorphism `L` of the standard complex line multiplies
-its energy density by `det L`. No relation between `ω` and `J` is needed. -/
+/-- *Transformation of the energy density under complex-linear maps.* Precomposing a differential
+{lean}`F` with a complex-linear endomorphism {lean}`L` of the standard complex line multiplies its
+energy density by $`\det L`. No relation between {lean}`ω` and {lean}`J` is needed. -/
 theorem stdComplexLineEnergyDensity_comp_of_isComplexLinearMap {L : (ℝ × ℝ) →ₗ[ℝ] ℝ × ℝ}
     (hL : IsComplexLinearMap (AlmostComplexStructure.product ℝ)
       (AlmostComplexStructure.product ℝ) L)
@@ -113,9 +119,10 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 variable {J : AlmostComplexStructure V} {ω : SymplecticForm V}
 variable {φ : ℝ × ℝ → ℝ × ℝ} {s t : Set (ℝ × ℝ)}
 
-/-- **Invariance of the energy under holomorphic changes of coordinates.** If `φ` is injective
-and differentiable on a measurable set `s`, with complex-linear derivative, then the energy of a
-differential field `du` over `φ '' s` is the energy of its pullback `du (φ x) ∘ dφ_x` over `s`. -/
+/-- *Invariance of the energy under holomorphic changes of coordinates.* If {lean}`φ` is injective
+and differentiable on a measurable set {lean}`s`, with complex-linear derivative, then the energy of
+a differential field {lean}`du` over $`\varphi '' s` is the energy of its pullback
+$`du(\varphi(x)) \circ d\varphi_x` over {lean}`s`. -/
 theorem stdComplexLineEnergy_restrict_image (hs : MeasurableSet s) (hinj : InjOn φ s)
     (hφ : ∀ x ∈ s, DifferentiableAt ℝ φ x)
     (hhol : ∀ x ∈ s, IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -129,10 +136,11 @@ theorem stdComplexLineEnergy_restrict_image (hs : MeasurableSet s) (hinj : InjOn
   rw [stdComplexLineEnergyDensity_comp_of_isComplexLinearMap (hhol x hx), mul_div_assoc,
     ContinuousLinearMap.det, abs_of_nonneg (hhol x hx).det_nonneg]
 
-/-- **Degree scaling of the energy.** Suppose that, up to a null set, a measurable set `s` is the
-disjoint union of `n` measurable pieces `S i`, and that the holomorphic map `φ` is injective on
-each piece with image `t` up to a null set. Then the energy of the pullback `du (φ x) ∘ dφ_x`
-over `s` is `n` times the energy of `du` over `t`: each sheet of `φ` contributes one copy. -/
+/-- *Degree scaling of the energy.* Suppose that, up to a null set, a measurable set {lean}`s` is
+the disjoint union of $`n` measurable pieces $`S(i)`, and that the holomorphic map {lean}`φ` is
+injective on each piece with image {lean}`t` up to a null set. Then the energy of the pullback
+$`du(\varphi(x)) \circ d\varphi_x` over {lean}`s` is $`n` times the energy of {lean}`du` over
+{lean}`t`: each sheet of {lean}`φ` contributes one copy. -/
 theorem stdComplexLineEnergy_restrict_eq_card_smul {ι : Type*} [Fintype ι]
     {S : ι → Set (ℝ × ℝ)} (hS : ∀ i, MeasurableSet (S i)) (hdisj : Pairwise (Disjoint on S))
     (hcover : (⋃ i, S i : Set (ℝ × ℝ)) =ᵐ[volume] s) (hinj : ∀ i, InjOn φ (S i))
@@ -153,10 +161,11 @@ theorem stdComplexLineEnergy_restrict_eq_card_smul {ι : Type*} [Fintype ι]
     tsum_fintype]
   simp only [hpiece, Finset.sum_const, Finset.card_univ]
 
-/-- **Precomposition with `z ↦ z ^ d` multiplies the energy by `d`.** For every measurable set `t`
-in the real coordinates of `ℂ`, the energy of the pullback of a differential field `du` along
-the real chart of `z ↦ z ^ d` over the preimage of `t` is `d` times the energy of `du` over `t`.
-For `d = 0` both sides vanish, since the pulled back field is zero. -/
+/-- *Precomposition with $`z \mapsto z^d` multiplies the energy by {lean}`d`.* For every measurable
+set {lean}`t` in the real coordinates of $`\mathbb{C}`, the energy of the pullback of a differential
+field {lean}`du` along the real chart of $`z \mapsto z^d` over the preimage of {lean}`t` is
+{lean}`d` times the energy of {lean}`du` over {lean}`t`. For $`d = 0` both sides vanish, since the
+pulled back field is zero. -/
 theorem stdComplexLineEnergy_restrict_preimage_realChart_pow (d : ℕ) (ht : MeasurableSet t)
     (du : ℝ × ℝ → (ℝ × ℝ) →ₗ[ℝ] V) :
     ω.stdComplexLineEnergy J (fun z ↦ du (realChart (· ^ d) z) ∘ₗ
@@ -210,10 +219,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 variable {J : AlmostComplexStructure V} {ω : SymplecticForm V}
 variable {φ : ℝ × ℝ → ℝ × ℝ} {s : Set (ℝ × ℝ)} {u : ℝ × ℝ → V}
 
-/-- **Invariance of the energy of a map under holomorphic reparametrization.** If `φ` is
-injective and differentiable on a measurable set `s`, with complex-linear derivative, and `u` is
-differentiable on `φ '' s`, then the energy of `u` over `φ '' s` is the energy of `u ∘ φ` over
-`s`. -/
+/-- *Invariance of the energy of a map under holomorphic reparametrization.* If {lean}`φ` is
+injective and differentiable on a measurable set {lean}`s`, with complex-linear derivative, and
+{lean}`u` is differentiable on $`\varphi '' s`, then the energy of {lean}`u` over $`\varphi '' s` is
+the energy of $`u \circ \varphi` over {lean}`s`. -/
 theorem fderiv_stdComplexLineEnergy_restrict_image (hs : MeasurableSet s) (hinj : InjOn φ s)
     (hφ : ∀ x ∈ s, DifferentiableAt ℝ φ x)
     (hhol : ∀ x ∈ s, IsComplexLinearMap (AlmostComplexStructure.product ℝ)

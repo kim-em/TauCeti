@@ -10,64 +10,78 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.DiagonalChart
 public import TauCeti.Geometry.Symplectic.Manifold.Flat
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.TotalSpace.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weinstein chart of the diagonal to first order at the identity
 
-Let `σ` be a two-form on a manifold `M` and let `φ : U ≃ V` be a chart from an open set `U` of
-`M × M` to an open set `V` of `T*M` which sends each diagonal point `(x, x)` to the zero covector
-at `x`, with normal identification `(u, v) ↦ σ(·, v - u)` at `(x, x)`: the vertical part of
-`dφ(u, v)` in the splitting `T_(0_x)(T*M) ≅ T_x M × T*_x M` is the covector `σ(·, v - u)`. The
+Let $`\sigma` be a two-form on a manifold $`M` and let $`\varphi : U \simeq V` be a chart from an
+open set $`U` of $`M \times M` to an open set $`V` of $`T\cdot M` which sends each diagonal point
+$`(x, x)` to the zero covector at $`x`, with normal identification
+$`(u, v) \mapsto \sigma(\cdot, v - u)` at $`(x, x)`: the vertical part of $`d\varphi(u, v)` in the
+splitting $`T_{0_x}(T^*M) \cong T_x M \times T^*_x M` is the covector $`\sigma(\cdot, v - u)`. The
 Weinstein chart of the diagonal of a symplectic manifold, compact or not, is such a chart
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_diagonal`). In it, a map
-`k` of `M` close to the identity is read as the one-form `θ` whose graph `φ` carries onto the graph
-of `k` (`Diffeomorph.exists_contMDiff_symm_section_eq_graph`).
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_diagonal`). In it, a
+map $`k` of $`M` close to the identity is read as the one-form $`\theta` whose graph $`\varphi`
+carries onto the graph of $`k` ({name}`Diffeomorph.exists_contMDiff_symm_section_eq_graph`).
 
-This file computes that reading to first order at the identity. Let `k_p` be a family of maps of
-`M`, differentiable in `(p, x)`, with `k_{p₀} = id`, and let `θ_p` be covectors at `x`, with
-`θ_{p₀} = 0`, whose images `φ⁻¹(θ_p)` lie on the graphs of the `k_p`. Then the curve `θ` in `T*M`
-has vertical velocity at `p₀`, and
+This file computes that reading to first order at the identity. Let $`k_p` be a family of maps of
+$`M`, differentiable in $`(p, x)`, with $`k_{p_0} = id`, and let $`\theta_p` be covectors at $`x`,
+with $`\theta_{p_0} = 0`, whose images $`\varphi^{-1}(\theta_p)` lie on the graphs of the $`k_p`.
+Then the curve $`\theta` in $`T\cdot M` has vertical velocity at $`p_0`, and
 
-`dθ/dp (p₀) = -σ♭(dk/dp (p₀) x) = σ(·, dk/dp (p₀) x)`
+$`\frac{d\theta}{dp}(p_0) = -\sigma^\flat\left(\frac{dk}{dp}(p_0)(x)\right) = \sigma\left(\cdot, \frac{dk}{dp}(p_0)(x)\right)`
 
-(`Diffeomorph.zeroSectionTangentEquiv_mfderiv_eq_neg_flat_of_symm_mem_graph`): the chart linearizes
-at the identity to its normal identification, applied to the infinitesimal motion of `x`. Indeed
-the point `φ⁻¹(θ_p) = (a_p, k_p a_p)` of the graph of `k_p` moves at `p₀` with velocity
-`(da, dk x + da)`, since `k_{p₀}` is the identity, and the normal identification reads the
-difference `dk x` of its two components.
+({forward}`Diffeomorph.zeroSectionTangentEquiv_mfderiv_eq_neg_flat_of_symm_mem_graph`): the chart
+linearizes at the identity to its normal identification, applied to the infinitesimal motion of
+$`x`. Indeed the point $`\varphi^{-1}(\theta_p) = (a_p, k_p a_p)` of the graph of $`k_p` moves at
+$`p_0` with velocity $`(da, \operatorname{dk}(x) + da)`, since $`k_{p_0}` is the identity, and the
+normal identification reads the difference $`\operatorname{dk}(x)` of its two components.
 
-For the time-`ε` maps `ψ_ε` of a smooth vector field `X`, the infinitesimal motion is `X`, so the
-covectors `θ_ε` at `x` reading the graphs of the `ψ_ε` have velocity `-(ι_X σ)_x` at `ε = 0`, that
-is, to first order in `ε`,
+For the time-$`\varepsilon` maps $`\psi_{\varepsilon}` of a smooth vector field $`X`, the
+infinitesimal motion is $`X`, so the covectors $`\theta_{\varepsilon}` at $`x` reading the graphs of
+the $`\psi_{\varepsilon}` have velocity $`-(\iota_X \sigma)_x` at $`\varepsilon = 0`, that is, to
+first order in $`\varepsilon`,
 
-`θ_ε = -ε (ι_X σ)_x + o(ε)`
+$`\theta_{\varepsilon} = -\varepsilon (\iota_X \sigma)_x + o(\varepsilon)`
 
-(`Diffeomorph.zeroSectionTangentEquiv_mfderiv_eq_neg_degreeOneEquiv_interiorₗ`), and the chart
-coordinate `η_ε = -θ_ε` is `ε ι_X σ + o(ε)`. The normal identification alone does not relate this
-to the flux. When `φ` is moreover symplectic, pulling the canonical form of `T*M` back to
-`-σ ⊕ σ` (`φ^* ω_can = pr₂^* σ - pr₁^* σ`), as the Weinstein chart is, and `σ` is closed, then for
-a closed one-form `θ_ε` whose multiples `t θ_ε`, `t ∈ [0, 1]`, have graphs carried by `φ⁻¹` onto
-the sets `{(F_t y, G_t (F_t y))}` for diffeotopies `F` and `G` with `G_1` preserving `σ`, the path
-`G` has flux `-[θ_ε] = [η_ε]` (`Diffeomorph.flux_eq_neg_of_symm_section_smul_eq_graph`), while
-for a complete symplectic vector field `X` the path `t ↦ ψ_(t ε)` has flux `ε [ι_X σ]`
-(`TauCeti.Diffeotopy.flux_globalFlowDiffeotopy`): the first-order term `ε ι_X σ` of the chart
-coordinate represents the flux of the flow. The sign is fixed by the order `v - u` of the normal
-identification. A chart whose normal identification is `σ(·, u - v)` has
-normal identification `(-σ)(·, v - u)`, so the results apply to it with `-σ` in place of `σ`, and
-the first-order term changes sign.
+({forward}`Diffeomorph.zeroSectionTangentEquiv_mfderiv_eq_neg_degreeOneEquiv_interiorₗ`), and the
+chart coordinate $`\eta_{\varepsilon} = -\theta_{\varepsilon}` is
+$`\varepsilon \iota_X \sigma + o(\varepsilon)`. The normal identification alone does not relate this
+to the flux. When $`\varphi` is moreover symplectic, pulling the canonical form of $`T\cdot M` back
+to $`-\sigma \oplus \sigma`
+($`\varphi^* \omega_{\mathrm{can}} = \operatorname{pr}_2^* \sigma - \operatorname{pr}_1^* \sigma`),
+as the Weinstein chart is, and $`\sigma` is closed, then for a closed one-form
+$`\theta_{\varepsilon}` whose multiples $`t \theta_{\varepsilon}`, $`t \in [0, 1]`, have graphs
+carried by $`\varphi^{-1}` onto the sets $`\{(F_t(y), G_t(F_t(y)))\}` for diffeotopies $`F` and $`G`
+with $`G_1` preserving $`\sigma`, the path $`G` has flux
+$`-[\theta_{\varepsilon}] = [\eta_{\varepsilon}]`
+({name (scope := "TauCeti.Geometry.Symplectic.Flux.DiagonalChart")}`Diffeomorph.flux_eq_neg_of_symm_section_smul_eq_graph`),
+while for a complete symplectic vector field $`X` the path $`t \mapsto \psi_{t \varepsilon}` has
+flux $`\varepsilon [\iota_X \sigma]`
+({name (scope := "TauCeti.Geometry.Symplectic.Flux.Flow")}`TauCeti.Diffeotopy.flux_globalFlowDiffeotopy`):
+the first-order term $`\varepsilon \iota_X \sigma` of the chart coordinate represents the flux of
+the flow. The sign is fixed by the order $`v - u` of the normal identification. A chart whose normal
+identification is $`\sigma(\cdot, u - v)` has normal identification $`(-\sigma)(\cdot, v - u)`, so
+the results apply to it with $`-\sigma` in place of $`\sigma`, and the first-order term changes
+sign.
 
 ## Main results
 
-* `Diffeomorph.zeroSectionTangentEquiv_mfderiv_eq_neg_flat_of_symm_mem_graph`: the covectors
-  reading a family of maps through the identity have velocity `-σ♭` of the infinitesimal motion.
-* `Diffeomorph.zeroSectionTangentEquiv_mfderiv_eq_neg_degreeOneEquiv_interiorₗ`: the covectors
-  reading the time-`ε` maps of a vector field `X` have velocity `-ι_X σ` at `ε = 0`.
+* {forward}`Diffeomorph.zeroSectionTangentEquiv_mfderiv_eq_neg_flat_of_symm_mem_graph`: the
+  covectors reading a family of maps through the identity have velocity $`-\sigma^\flat` of the
+  infinitesimal motion.
+* {forward}`Diffeomorph.zeroSectionTangentEquiv_mfderiv_eq_neg_degreeOneEquiv_interiorₗ`: the
+  covectors reading the time-$`\varepsilon` maps of a vector field $`X` have velocity
+  $`-\iota_X \sigma` at $`\varepsilon = 0`.
 
 ## References
 
 * A. Banyaga, *Sur la structure du groupe des difféomorphismes qui préservent une forme
   symplectique*, Commentarii Mathematici Helvetici 53 (1978), 174–227, Section II.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 10.2 (the Weinstein chart of the diagonal and the flux homomorphism).
 -/
 
@@ -87,8 +101,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP]
   {IP : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P]
 
-/-- At a diagonal point where `φ` has normal identification `(u, v) ↦ σ(·, v - u)`, the vertical
-part of `dφ(w)` is `-σ♭(w₂ - w₁)`. -/
+/-- At a diagonal point where {lean}`φ` has normal identification
+$`(u, v) \mapsto \sigma(\cdot, v - u)`, the vertical part of $`d\varphi(w)` is
+$`-\sigma^\flat(w_2 - w_1)`. -/
 private theorem snd_zeroSectionTangentEquiv_mfderiv_eq_neg_flat {x : M} (hU : (x, x) ∈ U)
     (hφd : ∀ u v w : TangentSpace I x,
       (TauCeti.Bundle.zeroSectionTangentEquiv (I := I) (F := E →L[ℝ] ℝ)
@@ -108,14 +123,16 @@ private theorem snd_zeroSectionTangentEquiv_mfderiv_eq_neg_flat {x : M} (hU : (x
   exact h.trans ((SmoothBundleForm.eval₂_swap σ x w' _).trans
     (congrArg Neg.neg (SmoothTwoForm.flat_apply σ x _ w').symm))
 
-/-- **The Weinstein chart of the diagonal linearizes at the identity to its normal
-identification.** Let `φ : U ≃ V` be a chart from an open set of `M × M` to an open set of `T*M`
-sending `(x, x)` to the zero covector at `x`, whose differential at `(x, x)` has vertical part
-`(u, v) ↦ σ(·, v - u)`. Let `k_p` be a family of maps of `M`, differentiable in `(p, x)` at
-`(p₀, x)`, with `k_{p₀} = id`, and let `θ_p` be covectors at `x`, a curve in `T*M` differentiable
-at `p₀` with `θ_{p₀} = 0`, such that `φ⁻¹(θ_p)` lies on the graph of `k_p` for every `p`. Then the
-velocity of `θ` at `p₀` is the vertical vector `-σ♭` of the infinitesimal motion of `x`: in the
-splitting `T_(0_x)(T*M) ≅ T_x M × T*_x M` it is `(0, -σ♭(dk(ξ) x)) = (0, σ(·, dk(ξ) x))`. -/
+/-- *The Weinstein chart of the diagonal linearizes at the identity to its normal identification.*
+Let $`\varphi : U \simeq V` be a chart from an open set of $`M \times M` to an open set of
+$`T\cdot M` sending $`(x, x)` to the zero covector at {lean}`x`, whose differential at $`(x, x)` has
+vertical part $`(u, v) \mapsto \sigma(\cdot, v - u)`. Let $`k_p` be a family of maps of {lean}`M`,
+differentiable in $`(p, x)` at $`(p_0, x)`, with $`k_{p_0} = id`, and let $`\theta_p` be covectors
+at {lean}`x`, a curve in $`T\cdot M` differentiable at {lean}`p₀` with $`\theta_{p_0} = 0`, such
+that $`\varphi^{-1}(\theta_p)` lies on the graph of $`k_p` for every $`p`. Then the velocity of
+{lean}`θ` at {lean}`p₀` is the vertical vector $`-\sigma^\flat` of the infinitesimal motion of
+{lean}`x`: in the splitting $`T_{0_x}(T^*M) \cong T_x M \times T^*_x M` it is
+$`(0, -\sigma^\flat(\operatorname{dk}(\xi)(x))) = (0, \sigma(\cdot, \operatorname{dk}(\xi)(x)))`. -/
 theorem zeroSectionTangentEquiv_mfderiv_eq_neg_flat_of_symm_mem_graph {x : M} (hU : (x, x) ∈ U)
     (hφx : (φ ⟨(x, x), hU⟩ : CotangentBundle I M) =
       zeroSection (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x)
@@ -177,15 +194,18 @@ theorem zeroSectionTangentEquiv_mfderiv_eq_neg_flat_of_symm_mem_graph {x : M} (h
   rw [hdc]
   exact snd_zeroSectionTangentEquiv_mfderiv_eq_neg_flat φ hU hφd hg₀ w hdiff
 
-/-- **The Weinstein chart of the diagonal to first order along a flow.** Let `φ : U ≃ V` be a
-chart from an open set of `M × M` to an open set of `T*M` sending `(x, x)` to the zero covector at
-`x`, with normal identification `(u, v) ↦ σ(·, v - u)` at `(x, x)`, as the Weinstein chart of the
-diagonal is. Let `X` be a smooth vector field with time-`ε` maps `ψ_ε`, and let `θ_ε`, for `ε` in
-an open neighbourhood `W` of `0`, be covectors at `x`, a curve in `T*M` differentiable at `0` with
-`θ_0 = 0`, such that `φ⁻¹(θ_ε)` lies on the graph of `ψ_ε` for every `ε`. Then at `ε = 0` the
-curve `θ` has velocity the vertical vector `-(ι_X σ)_x`, that is, `θ_ε = -ε (ι_X σ)_x + o(ε)`.
-The one-forms reading the graphs of the `ψ_ε` in the chart
-(`Diffeomorph.exists_contMDiff_symm_section_eq_graph`) give such curves at every `x`. -/
+/-- *The Weinstein chart of the diagonal to first order along a flow.* Let $`\varphi : U \simeq V`
+be a chart from an open set of $`M \times M` to an open set of $`T\cdot M` sending $`(x, x)` to the
+zero covector at {lean}`x`, with normal identification $`(u, v) \mapsto \sigma(\cdot, v - u)` at
+$`(x, x)`, as the Weinstein chart of the diagonal is. Let {lean}`X` be a smooth vector field with
+time-$`\varepsilon` maps $`\psi_{\varepsilon}`, and let $`\theta_{\varepsilon}`, for $`\varepsilon`
+in an open neighbourhood {lean}`W` of $`0`, be covectors at {lean}`x`, a curve in $`T\cdot M`
+differentiable at $`0` with $`\theta_0 = 0`, such that $`\varphi^{-1}(\theta_{\varepsilon})` lies on
+the graph of $`\psi_{\varepsilon}` for every $`\varepsilon`. Then at $`\varepsilon = 0` the curve
+{lean}`θ` has velocity the vertical vector $`-(\iota_X \sigma)_x`, that is,
+$`\theta_{\varepsilon} = -\varepsilon (\iota_X \sigma)_x + o(\varepsilon)`. The one-forms reading
+the graphs of the $`\psi_{\varepsilon}` in the chart
+({name}`Diffeomorph.exists_contMDiff_symm_section_eq_graph`) give such curves at every {lean}`x`. -/
 theorem zeroSectionTangentEquiv_mfderiv_eq_neg_degreeOneEquiv_interiorₗ [CompleteSpace E]
     [T2Space M] [BoundarylessManifold I M] {x : M} (hU : (x, x) ∈ U)
     (hφx : (φ ⟨(x, x), hU⟩ : CotangentBundle I M) =

@@ -17,63 +17,68 @@ import TauCeti.Geometry.Manifold.TubularNeighborhood.PrescribedDifferential
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coisotropic embedding theorem
 
-Let `θ` and `σ` be symplectic forms on manifolds `M` and `N`, and let `i : Q → M` and
-`j : Q → N` be embeddings of a manifold `Q`, compact or not, with coisotropic tangent images,
-inducing the same presymplectic form `i^* θ = j^* σ` on `Q`. The **coisotropic embedding theorem**
-(`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_of_isCoisotropicMap`) says that the germs of
-`θ` along `i(Q)` and of `σ` along `j(Q)` are symplectomorphic: there are open neighbourhoods `U₀`
-of `i(Q)` and `U₁` of `j(Q)` and a diffeomorphism `φ : U₀ → U₁` pulling `σ` back to `θ`, with
-`φ (i q) = j q` for every `q`. So a neighbourhood of a coisotropic submanifold is
-determined, up to symplectomorphism, by the presymplectic form it inherits. For a Lagrangian
-submanifold this form is zero, and the theorem compares any two Lagrangian embeddings of `Q`.
+Let $`\theta` and $`\sigma` be symplectic forms on manifolds $`M` and $`N`, and let $`i : Q \to M`
+and $`j : Q \to N` be embeddings of a manifold $`Q`, compact or not, with coisotropic tangent
+images, inducing the same presymplectic form $`i^* \theta = j^* \sigma` on $`Q`. The *coisotropic
+embedding theorem* ({forward}`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_of_isCoisotropicMap`)
+says that the germs of $`\theta` along $`i(Q)` and of $`\sigma` along $`j(Q)` are symplectomorphic:
+there are open neighbourhoods $`U_0` of $`i(Q)` and $`U_1` of $`j(Q)` and a diffeomorphism
+$`\varphi : U_0 \to U_1` pulling $`\sigma` back to $`\theta`, with $`\varphi(i(q)) = j(q)` for every
+$`q`. So a neighbourhood of a coisotropic submanifold is determined, up to symplectomorphism, by the
+presymplectic form it inherits. For a Lagrangian submanifold this form is zero, and the theorem
+compares any two Lagrangian embeddings of $`Q`.
 
-Unlike the symplectic and Lagrangian neighbourhood theorems, no bundle isomorphism along `Q`
-carrying `θ` to `σ` has to be constructed. It suffices to extend the differential of `j ∘ i⁻¹` to
-linear maps `A q : T_(i q) M → T_(j q) N` with
+Unlike the symplectic and Lagrangian neighbourhood theorems, no bundle isomorphism along $`Q`
+carrying $`\theta` to $`\sigma` has to be constructed. It suffices to extend the differential of
+$`j \circ i^{-1}` to linear maps $`A q : T_{i q} M \to T_{j q} N` with
 
-`A q ∘ di_q = dj_q` and `σ(A q v, dj_q w) = θ(v, di_q w)` for all `v` and `w`,
+$`A q \circ di_q = dj_q` and $`\sigma(A q v, dj_q w) = \theta(v, di_q w)` for all $`v` and $`w`,
 
-which need not be symplectic. Fix auxiliary Riemannian metrics `g_M` and `g_N`, and write `P v`
-for the tangent vector of `Q` whose image under `di_q` is the `g_M`-orthogonal projection of `v`
+which need not be symplectic. Fix auxiliary Riemannian metrics $`g_M` and $`g_N`, and write $`P(v)`
+for the tangent vector of $`Q` whose image under $`di_q` is the $`g_M`-orthogonal projection of $`v`
 onto the tangent image. Then
 
-`A q v = dj_q (P v) + (σ♭)⁻¹ (g_N(dj_q x, ·))`,
+$`A_q(v) = dj_q(P(v)) + (\sigma^\flat)^{-1}(g_N(dj_q x, \cdot))`,
 
-where `x ∈ T_q Q` is the vector with `g_N(dj_q x, dj_q ·) = θ(v - di_q (P v), di_q ·)`. Each step
-inverts a smooth family of invertible bilinear forms, so `A` is smooth, and its two defining
-identities follow from `i^* θ = j^* σ`. It is injective because a vector `v` with
-`θ(v, di_q ·) = 0` lies in the coisotropic tangent image, and it is invertible because both
-embeddings have the same codimension, the kernel rank of the common presymplectic form.
+where $`x \in T_q Q` is the vector with
+$`g_N(dj_q x, dj_q \cdot) = \theta(v - di_q(P(v)), di_q \cdot)`. Each step inverts a smooth family
+of invertible bilinear forms, so $`A` is smooth, and its two defining identities follow from
+$`i^* \theta = j^* \sigma`. It is injective because a vector $`v` with $`\theta(v, di_q \cdot) = 0`
+lies in the coisotropic tangent image, and it is invertible because both embeddings have the same
+codimension, the kernel rank of the common presymplectic form.
 
-The two identities say that `A q^* σ` and `θ` agree on every pair of vectors one of which is
-tangent to `i(Q)`. On the remaining pairs they may differ, but every form
-`θ + s (A q^* σ - θ)`, `s ∈ [0, 1]`, is still nondegenerate: a vector annihilating it pairs to
-zero with the coisotropic tangent image, so lies in it, and is then annihilated by `θ`. A partial
-diffeomorphism `Ψ` with `Ψ ∘ i = j` and differential `A` along `i(Q)`
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq`) therefore pulls `σ` back to a
-form with the same pullback to `Q` as `θ`, joined to `θ` by a path nondegenerate along `i(Q)`. The
-relative Moser theorem for such forms
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_eq_of_eval₂_mfderiv_eq`) corrects `Ψ` to the
-required symplectomorphism. Closedness of the forms is not used before this last step, and
-compactness of `Q` is not used at all: the Moser correction is the time-one map of the uncut Moser
-flow, defined near `i(Q)`.
+The two identities say that $`A_q^* \sigma` and $`\theta` agree on every pair of vectors one of
+which is tangent to $`i(Q)`. On the remaining pairs they may differ, but every form
+$`\theta + s (A_q^* \sigma - \theta)`, $`s \in [0, 1]`, is still nondegenerate: a vector
+annihilating it pairs to zero with the coisotropic tangent image, so lies in it, and is then
+annihilated by $`\theta`. A partial diffeomorphism $`\Psi` with $`\Psi \circ i = j` and differential
+$`A` along $`i(Q)` ({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq`) therefore
+pulls $`\sigma` back to a form with the same pullback to $`Q` as $`\theta`, joined to $`\theta` by a
+path nondegenerate along $`i(Q)`. The relative Moser theorem for such forms
+({name}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_eq_of_eval₂_mfderiv_eq`) corrects $`\Psi` to
+the required symplectomorphism. Closedness of the forms is not used before this last step, and
+compactness of $`Q` is not used at all: the Moser correction is the time-one map of the uncut Moser
+flow, defined near $`i(Q)`.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_diffeomorph_opens_of_isCoisotropicMap`: two coisotropic
+* {forward}`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_of_isCoisotropicMap`: two coisotropic
   embeddings inducing the same presymplectic form have symplectomorphic neighbourhoods.
 
 ## References
 
-* M. J. Gotay, *On coisotropic imbeddings of presymplectic manifolds*, Proceedings of the
+* M. J. Gotay, _On coisotropic imbeddings of presymplectic manifolds_, Proceedings of the
   American Mathematical Society 84 (1982), 111–114 (the local uniqueness theorem).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 8.6.
-* A. Weinstein, *Lectures on Symplectic Manifolds*, CBMS Regional Conference Series in
+* A. Weinstein, _Lectures on Symplectic Manifolds_, CBMS Regional Conference Series in
   Mathematics 29, American Mathematical Society, 1977, Lecture 5.
 -/
 
@@ -98,7 +103,7 @@ variable {E V F H G G' Q M N : Type*}
   [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
   [TopologicalSpace N] [ChartedSpace G' N] [IsManifold K ∞ N]
 
-/-! ### The ambient extension of `dj ∘ di⁻¹` -/
+/-! ### The ambient extension of $`dj \circ di^{-1}` -/
 
 section Extension
 
@@ -107,9 +112,10 @@ variable (θ : SmoothTwoForm J M) (σ : SmoothTwoForm K N)
   (gN : ContMDiffRiemannianMetric K ∞ F (fun y : N ↦ TangentSpace K y))
   (i : SmoothEmbedding I J ∞ Q M) (j : SmoothEmbedding I K ∞ Q N)
 
-/-- The ambient extension `A q : T_(i q) M → T_(j q) N` of `dj_q ∘ di_q⁻¹`, given by
-`A q v = dj_q (P v) + (σ♭)⁻¹ (g_N(dj_q x, ·))`, where `P v` is the tangential part of `v` and
-`x` is the tangent vector of `Q` with `g_N(dj_q x, dj_q ·) = θ(v - di_q (P v), di_q ·)`. -/
+/-- The ambient extension $`A q : T_{i q} M \to T_{j q} N` of $`dj_q \circ di_q^{-1}`, given by
+$`A_q(v) = dj_q(P(v)) + (\sigma^\flat)^{-1}(g_N(dj_q x, \cdot))`, where $`P(v)` is the tangential
+part of $`v` and $`x` is the tangent vector of {lean}`Q` with
+$`g_N(dj_q x, dj_q \cdot) = \theta(v - di_q(P(v)), di_q \cdot)`. -/
 private def coisotropicExtension (q : Q) : TangentSpace J (i q) →L[ℝ] TangentSpace K (j q) :=
   (mfderiv I K j q).comp (i.tangentialPart gM q) +
     (σ.flat (j q)).inverse.comp ((gN.inner (j q)).comp ((mfderiv I K j q).comp
@@ -126,15 +132,15 @@ private theorem coisotropicExtension_apply (q : Q) (v : TangentSpace J (i q)) :
   simp only [ContinuousLinearMap.comp_apply]
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ F] in
-/-- The ambient extension extends `dj_q ∘ di_q⁻¹`. -/
+/-- The ambient extension extends $`dj_q \circ di_q^{-1}`. -/
 private theorem coisotropicExtension_mfderiv (q : Q) (u : TangentSpace I q) :
     coisotropicExtension θ σ gM gN i j q (mfderiv I J i q u) = mfderiv I K j q u := by
   simp only [coisotropicExtension_apply, tangentialPart_mfderiv, normalPart_mfderiv, map_zero,
     ContinuousLinearMap.zero_comp, add_zero]
 
 omit [FiniteDimensional ℝ V] in
-/-- The ambient extension carries the pairings of `θ` with the tangent image of `i` to those of
-`σ` with the tangent image of `j`. -/
+/-- The ambient extension carries the pairings of {lean}`θ` with the tangent image of {lean}`i` to
+those of {lean}`σ` with the tangent image of {lean}`j`. -/
 private theorem eval₂_coisotropicExtension_mfderiv {σ : SmoothTwoForm K N}
     (hσ : σ.IsNondegenerate) (q : Q)
     (hpull : ∀ u w : TangentSpace I q,
@@ -153,7 +159,7 @@ private theorem eval₂_coisotropicExtension_mfderiv {σ : SmoothTwoForm K N}
 variable {θ σ} {hθ : θ.IsNondegenerate}
 
 omit [FiniteDimensional ℝ V] in
-/-- **The ambient extension is invertible** when `i` is coisotropic and the ambient manifolds
+/-- *The ambient extension is invertible* when {lean}`i` is coisotropic and the ambient manifolds
 have the same dimension. -/
 private theorem isInvertible_coisotropicExtension (hσ : σ.IsNondegenerate)
     (hi : hθ.IsCoisotropicMap I i) (q : Q)
@@ -177,9 +183,10 @@ private theorem isInvertible_coisotropicExtension (hσ : σ.IsNondegenerate)
   exact (ContinuousLinearMap.isInvertible_iff_injective_of_finrank_eq hdim).2 hinj
 
 omit [FiniteDimensional ℝ V] in
-/-- **The path from `θ` to `A^* σ` is nondegenerate along `i(Q)`.** For every `s`, a vector `v`
-annihilated by `θ + s (A^* σ - θ)` vanishes: it pairs with the tangent image of `i` as under `θ`,
-so it lies in the coisotropic tangent image, where the form is `θ` again. -/
+/-- *The path from {lean}`θ` to $`A^* \sigma` is nondegenerate along $`i(Q)`.* For every {lean}`s`,
+a vector {lean}`v` annihilated by $`\theta + s (A^* \sigma - \theta)` vanishes: it pairs with the
+tangent image of {lean}`i` as under {lean}`θ`, so it lies in the coisotropic tangent image, where
+the form is {lean}`θ` again. -/
 private theorem eq_zero_of_forall_eval₂_add_mul_sub (hσ : σ.IsNondegenerate)
     (hi : hθ.IsCoisotropicMap I i) (q : Q)
     (hpull : ∀ u w : TangentSpace I q,
@@ -201,7 +208,7 @@ private theorem eq_zero_of_forall_eval₂_add_mul_sub (hσ : σ.IsNondegenerate)
       ← SmoothBundleForm.eval₂_swap θ (i q), sub_self, mul_zero, add_zero] using hv w]
 
 omit [FiniteDimensional ℝ V] in
-/-- **Smoothness of the ambient extension** on the pulled-back ambient tangent bundle. -/
+/-- *Smoothness of the ambient extension* on the pulled-back ambient tangent bundle. -/
 private theorem contMDiff_coisotropicExtension (hσ : σ.IsNondegenerate) :
     ContMDiff (I.prod 𝓘(ℝ, V)) (K.prod 𝓘(ℝ, F)) ∞
       (fun p : TotalSpace V ((i : Q → M) *ᵖ (TangentSpace J)) ↦
@@ -233,8 +240,8 @@ end Extension
 /-! ### The coisotropic embedding theorem -/
 
 omit [FiniteDimensional ℝ E] in
-/-- Two coisotropic embeddings of a nonempty manifold `Q` inducing the same form on `Q` have
-ambient manifolds of the same dimension: both codimensions are the kernel rank of that form. -/
+/-- Two coisotropic embeddings of a nonempty manifold {lean}`Q` inducing the same form on {lean}`Q`
+have ambient manifolds of the same dimension: both codimensions are the kernel rank of that form. -/
 private theorem finrank_eq_of_isCoisotropicMap [Nonempty Q] {θ : SmoothTwoForm J M}
     {hθ : θ.IsNondegenerate} {σ : SmoothTwoForm K N} {hσ : σ.IsNondegenerate}
     (i : SmoothEmbedding I J ∞ Q M) (hi : hθ.IsCoisotropicMap I i)
@@ -249,12 +256,15 @@ private theorem finrank_eq_of_isCoisotropicMap [Nonempty Q] {θ : SmoothTwoForm 
   rw [h] at hN
   omega
 
-/-- **The coisotropic embedding theorem.** Let `θ` and `σ` be symplectic forms on boundaryless,
-Hausdorff, second-countable manifolds `M` and `N`, and let `i : Q → M` and `j : Q → N` be
-embeddings of a boundaryless manifold `Q`, compact or not, with coisotropic tangent images,
-inducing the same form on `Q`: `j^* σ = i^* θ`. Then there are open neighbourhoods `U₀` of `i(Q)`
-and `U₁` of `j(Q)` and a diffeomorphism `φ : U₀ → U₁` pulling `σ` back to `θ`, with
-`φ (i q) = j q` for every `q`. -/
+/-- *The coisotropic embedding theorem.* Let {lean}`θ` and {lean}`σ` be symplectic forms on
+boundaryless, Hausdorff, second-countable manifolds {lean}`M` and {lean}`N`, and let $`i : Q \to M`
+and $`j : Q \to N` be embeddings of a boundaryless manifold {lean}`Q`, compact or not, with
+coisotropic tangent images, inducing the same form on {lean}`Q`:
+{lean}`SmoothForm.mpullback j j.contMDiff σ = SmoothForm.mpullback i i.contMDiff θ`. Then there are
+open neighbourhoods $`U_0` of $`i(Q)` and $`U_1` of $`j(Q)` and a diffeomorphism
+$`\varphi : U_0 \to U_1` pulling {lean}`σ` back to {lean}`θ`, with $`\varphi(i(q)) = j(q)` for every
+$`q`.
+-/
 theorem exists_diffeomorph_opens_of_isCoisotropicMap [I.Boundaryless] [J.Boundaryless]
     [K.Boundaryless] [T2Space M] [SecondCountableTopology M] [T2Space N]
     [SecondCountableTopology N] {θ : SmoothTwoForm J M} {hθ : θ.IsNondegenerate}
