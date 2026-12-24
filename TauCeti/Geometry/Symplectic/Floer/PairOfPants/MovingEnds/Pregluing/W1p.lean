@@ -13,69 +13,76 @@ import TauCeti.Analysis.Sobolev.Conformal.BandChart.W1p.Convergence
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Coefficient
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniformly bounded right inverses on `W^{1,p}` along a sphere with moving input ends pre-glued at
+# Uniformly bounded right inverses on $`W^{1,p}` along a sphere with moving input ends pre-glued at
 an end
 
-A sphere with moving input ends is the plane minus the centers `c i` of its input ends, with the
-cylindrical weight `ρ = TauCeti.Floer.movingEndsWeight c`, and an output end at `∞` charted by the
-positive end chart `φ'_∞` of the pair of pants; the associativity family of the pair-of-pants
-product lives on such spheres. Let `u` solve the Floer equation of data which are those of the
-output end of a pair of pants far out on the output end, converging there to an orbit `x`, and let
-`v` be a Floer cylinder breaking off there. Gluing the broken configuration starts from the
-pre-glued map `w_R = preglueEnd ∞ x u v R` (`TauCeti.Floer.preglueEnd`). The Newton iteration
-that corrects `w_R` to a solution works on `W^{1,p}`, `p > 2`, and needs a right inverse of the
-linearized operator `D_{w_R} : W^{1,p}_0 → Lᵖ(ρ ds dt)` of the cylindrical metric
-(`TauCeti.SymplecticForm.floerConformalW1pOperator`) whose norm does not depend on `R`; the gluing
-theorem for the associativity family takes these right inverses as its hypothesis
-(`exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_associativity`, in the namespace
-`TauCeti.SymplecticForm`).
+A sphere with moving input ends is the plane minus the centers $`c(i)` of its input ends, with the
+cylindrical weight $`\rho = \operatorname{movingEndsWeight}(c)`
+({name}`TauCeti.Floer.movingEndsWeight`), and an output end at $`\infty` charted by the positive end
+chart $`\varphi'_{\infty}` of the pair of pants; the associativity family of the pair-of-pants
+product lives on such spheres. Let $`u` solve the Floer equation of data which are those of the
+output end of a pair of pants far out on the output end, converging there to an orbit $`x`, and let
+$`v` be a Floer cylinder breaking off there. Gluing the broken configuration starts from the
+pre-glued map $`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)`
+({name}`TauCeti.Floer.preglueEnd`). The Newton iteration that corrects $`w_R` to a solution works on
+$`W^{1,p}`, $`p > 2`, and needs a right inverse of the linearized operator
+$`D_{w_R} : W^{1,p}_0 \to L^p(\rho ds dt)` of the cylindrical metric
+({name}`TauCeti.SymplecticForm.floerConformalW1pOperator`) whose norm does not depend on $`R`; the
+gluing theorem for the associativity family takes these right inverses as its hypothesis
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_associativity`,
+in the namespace {name}`TauCeti.SymplecticForm`).
 
-This file proves that if the realizations `D_u : W^{1,p}_0 → Lᵖ(ρ ds dt)` on the sphere minus the
-centers and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have bounded right inverses, then so does `D_{w_R}` for
-every large `R`, with a bound independent of `R`, for `2 ≤ p < ∞`
-(`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_of_movingEnds`, in the
-namespace `TauCeti.SymplecticForm`). It is the `W^{1,p}` counterpart of the right inverses on
-`W^{1,2}` there
-(`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_movingEnds`).
+This file proves that if the realizations $`D_u : W^{1,p}_0 \to L^p(\rho ds dt)` on the sphere minus
+the centers and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` have bounded right inverses, then so
+does $`D_{w_R}` for every large $`R`, with a bound independent of $`R`, for $`2 \le p < \infty`
+({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_of_movingEnds)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_of_movingEnds`,
+in the namespace {name}`TauCeti.SymplecticForm`). It is the $`W^{1,p}` counterpart of the right
+inverses on $`W^{1,2}` there
+({name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_movingEnds)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_movingEnds`).
 
-The coefficient field of `D_{w_R}` is glued from those of `D_u` and of the rotated operator of
-`D_v`, read through the jet coefficient of the `W^{1,2}` transfer along the output end
-(`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_movingEnds`). The
-`W^{1,p}` jet coefficient of the transfer is that one times `(r √ρ) ^ (2 / p - 1)`, and the
-conformal factor `r √ρ` tends to `k = 2π √(|ι| + 1)` along the output end
-(`TauCeti.Floer.tendsto_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight`). So read
-through the `W^{1,p}` jet coefficient the coefficient fields are glued from that of `D_u` and
-`k ^ (2 / p - 1)` times the rotated field of `D_v`
-(`TauCeti.ConformalBandChart.exists_pos_exists_forall_norm_comp_areaTransferCoeff_sub_smul_le`,
-`TauCeti.ConformalBandChart.tendstoUniformlyOn_comp_areaTransferCoeff`), and the linear gluing
-estimate on `W^{1,p}` at the output end applies
-(`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndsOutputGluing_w1p`).
+The coefficient field of $`D_{w_R}` is glued from those of $`D_u` and of the rotated operator of
+$`D_v`, read through the jet coefficient of the $`W^{1,2}` transfer along the output end
+({name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_movingEnds)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_movingEnds`).
+The $`W^{1,p}` jet coefficient of the transfer is that one times $`(r \sqrt{\rho})^{2 / p - 1}`, and
+the conformal factor $`r \sqrt{\rho}` tends to $`k = 2\pi \sqrt{|\iota| + 1}` along the output end
+({name}`TauCeti.Floer.tendsto_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight`). So read
+through the $`W^{1,p}` jet coefficient the coefficient fields are glued from that of $`D_u` and
+$`k^{2 / p - 1}` times the rotated field of $`D_v`
+({name}`TauCeti.ConformalBandChart.exists_pos_exists_forall_norm_comp_areaTransferCoeff_sub_smul_le`,
+{name}`TauCeti.ConformalBandChart.tendstoUniformlyOn_comp_areaTransferCoeff`), and the linear gluing
+estimate on $`W^{1,p}` at the output end applies
+({name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndsOutputGluing_w1p`).
 
-The same holds at each input end `i`, read in its chart `ψ_i = A ∘ φ'_0`, `A(w) = c i + a i w`
-(`TauCeti.Floer.movingEndChart c a (some i)`), along the map
-`w_R = preglueAffineEnd (c i) (a i) 0 x u v R` pre-glued there, when the discs
-`|w - c j| < |a j| / 2` of the input ends are pairwise disjoint
-(`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_movingEnds`,
-in the namespace `TauCeti.SymplecticForm`), the `W^{1,p}` counterpart of the right inverses on
-`W^{1,2}` in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Pregluing.InputEnd`.
-There the cylinder operator glued in is `D_v` followed by the rotation of `J_i(t)` by the unit
-tangent of the input end, the glued coefficient field is
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`, and the
-conformal factor `r √ρ` tends to `2π` along the input end, the centers being distinct
-(`TauCeti.Floer.tendsto_movingEndBandChart_some_scale_mul_sqrt_movingEndsWeight`); so read through
-the `W^{1,p}` jet coefficient the rotated field of `D_v` is scaled by `(2π) ^ (2 / p - 1)`, and the
-linear gluing estimate on `W^{1,p}` at an end of a sphere with moving input ends applies
-(`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing_w1p`).
+The same holds at each input end $`i`, read in its chart $`\psi_i = A \circ \varphi'_0`,
+$`A(w) = c(i) + a(i) w` ({forward_lean}`TauCeti.Floer.movingEndChart c a (some i)`), along the map
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` pre-glued there, when the discs
+$`|w - c(j)| < |a(j)| / 2` of the input ends are pairwise disjoint
+({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_movingEnds)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_movingEnds`,
+in the namespace {name}`TauCeti.SymplecticForm`), the $`W^{1,p}` counterpart of the right inverses
+on $`W^{1,2}` in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Pregluing.InputEnd`. There the
+cylinder operator glued in is $`D_v` followed by the rotation of $`J_i(t)` by the unit tangent of
+the input end, the glued coefficient field is
+{name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`,
+and the conformal factor $`r \sqrt{\rho}` tends to $`2\pi` along the input end, the centers being
+distinct ({name}`TauCeti.Floer.tendsto_movingEndBandChart_some_scale_mul_sqrt_movingEndsWeight`); so
+read through the $`W^{1,p}` jet coefficient the rotated field of $`D_v` is scaled by
+$`(2\pi)^{2 / p - 1}`, and the linear gluing estimate on $`W^{1,p}` at an end of a sphere with
+moving input ends applies
+({name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing_w1p`).
 
 The target is a symplectic vector space.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on spheres with moving punctures in the associativity of the pair-of-pants
   product, and on gluing Floer cylinders to their ends.
 -/
@@ -93,19 +100,20 @@ open Floer ContinuousLinearMap
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} [Fintype ι]
 
-/-- **Uniformly bounded right inverses on `W^{1,p}` along a sphere with moving input ends pre-glued
-at its output end.** Let `2 ≤ p < ∞`. Under the hypotheses of
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_movingEnds` — centers `c i`
-in the disc `|w| ≤ 2 exp (2π)`, data on the sphere minus the centers which are those of the output
-end of a pair of pants beyond the height `T₀ ≥ 2` of the output end, a map `u` solving the Floer
-equation there and converging exponentially to the orbit `x`, and a Floer cylinder `v` of the end
-datum breaking off there — if the linearized operators `D_u : W^{1,p}_0 → Lᵖ(ρ ds dt)` on the
-sphere minus the centers, for the cylindrical weight `ρ = movingEndsWeight c`, and
-`D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have bounded right inverses, then there is a constant `C₁` such that
-for every large gluing parameter `R` the linearized operator
-`D_{w_R} : W^{1,p}_0 → Lᵖ(ρ ds dt)` along the pre-glued map
-`w_R = TauCeti.Floer.preglueEnd ∞ x u v R` has a right inverse of norm at most `C₁`. For `p > 2`
-these are the right inverses that the Newton iteration of gluing takes as its hypothesis. -/
+/-- *Uniformly bounded right inverses on $`W^{1,p}` along a sphere with moving input ends pre-glued
+at its output end.* Let $`2 \le p < \infty`. Under the hypotheses of
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_movingEnds` — centers
+$`c(i)` in the disc $`|w| \le 2 \exp (2\pi)`, data on the sphere minus the centers which are those
+of the output end of a pair of pants beyond the height $`T_0 \ge 2` of the output end, a map
+{lean}`u` solving the Floer equation there and converging exponentially to the orbit {lean}`x`, and
+a Floer cylinder {lean}`v` of the end datum breaking off there — if the linearized operators
+$`D_u : W^{1,p}_0 \to L^p(\rho ds dt)` on the sphere minus the centers, for the cylindrical weight
+$`\rho = \operatorname{movingEndsWeight}(c)`, and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p`
+have bounded right inverses, then there is a constant $`C_1` such that for every large gluing
+parameter $`R` the linearized operator $`D_{w_R} : W^{1,p}_0 \to L^p(\rho ds dt)` along the
+pre-glued map $`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)`
+({name}`TauCeti.Floer.preglueEnd`) has a right inverse of norm at most $`C_1`. For $`p > 2` these
+are the right inverses that the Newton iteration of gluing takes as its hypothesis. -/
 theorem exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_of_movingEnds
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -220,21 +228,22 @@ theorem exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueE
       exact (h hζ).trans (min_le_left _ _))
   exact ⟨Q, by rwa [floerConformalW1pOperator_def], hQn⟩
 
-/-- **Uniformly bounded right inverses on `W^{1,p}` along a sphere with moving input ends pre-glued
-at an input end.** Let `2 ≤ p < ∞`. Let the scales `a j` be nonzero and the discs
-`|w - c j| < |a j| / 2` pairwise disjoint and contained in the disc `|w| ≤ 2 exp (2π)`, as along the
-associativity path, and let `(J, K)`, `u`, `x` and `v` be as in
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`: data
-on the sphere minus the centers which beyond the height `T₀ > 0` of the input end `i` read as the
-end datum `H(t) dt` with the structures `J_i(t)`, a map `u` solving the Floer equation there and
-converging exponentially to the orbit `x`, and a Floer cylinder `v` of the end datum breaking off
-there. If the linearized operators `D_u : W^{1,p}_0 → Lᵖ(ρ ds dt)` on the sphere minus the
-centers, for the cylindrical weight `ρ = movingEndsWeight c`, and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ`
-have bounded right inverses, then there is a constant `C₁` such that for every large gluing
-parameter `R` the linearized operator `D_{w_R} : W^{1,p}_0 → Lᵖ(ρ ds dt)` along the pre-glued map
-`w_R = TauCeti.Floer.preglueAffineEnd (c i) (a i) 0 x u v R` has a right inverse of norm at most
-`C₁`. For `p > 2` these are the right inverses that the Newton iteration of gluing takes as its
-hypothesis. -/
+/-- *Uniformly bounded right inverses on $`W^{1,p}` along a sphere with moving input ends pre-glued
+at an input end.* Let $`2 \le p < \infty`. Let the scales $`a(j)` be nonzero and the discs
+$`|w - c(j)| < |a(j)| / 2` pairwise disjoint and contained in the disc $`|w| \le 2 \exp (2\pi)`, as
+along the associativity path, and let $`(J, K)`, {lean}`u`, {lean}`x` and {lean}`v` be as in
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`:
+data on the sphere minus the centers which beyond the height $`T_0 > 0` of the input end {lean}`i`
+read as the end datum $`H(t)\,dt` with the structures $`J_i(t)`, a map {lean}`u` solving the Floer
+equation there and converging exponentially to the orbit {lean}`x`, and a Floer cylinder {lean}`v`
+of the end datum breaking off there. If the linearized operators
+$`D_u : W^{1,p}_0 \to L^p(\rho ds dt)` on the sphere minus the centers, for the cylindrical weight
+$`\rho = \operatorname{movingEndsWeight}(c)`, and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p`
+have bounded right inverses, then there is a constant $`C_1` such that for every large gluing
+parameter $`R` the linearized operator $`D_{w_R} : W^{1,p}_0 \to L^p(\rho ds dt)` along the
+pre-glued map $`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)`
+({name}`TauCeti.Floer.preglueAffineEnd`) has a right inverse of norm at most $`C_1`. For $`p > 2`
+these are the right inverses that the Newton iteration of gluing takes as its hypothesis. -/
 theorem
 exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_movingEnds
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0)

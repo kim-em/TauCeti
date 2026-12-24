@@ -11,92 +11,101 @@ import TauCeti.Analysis.Fredholm.Criteria
 import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.Geometry.Symplectic.Floer.Translation.Sobolev
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index and the kernel of the linearized operator along the pre-glued PSS plane
 
-Let `u` be a map of the positive PSS plane `ℂ`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose end,
-read in the end lift `φ(s, t) = exp (2π (s + i t))`, converges exponentially to a one-periodic
-orbit `x` of a Hamiltonian `H`, and let `v` be a Floer cylinder breaking off that end at `x`.
-Gluing the broken plane `(u, v)` starts from the pre-glued plane
-`w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R`, and the expected tangent space of the glued
-planes near `w_R` is the kernel of the realization `D_{w_R} : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the
-linearized Floer operator of the plane along `w_R`, for the cylindrical weight of the plane
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator`). For long necks `D_{w_R}` has right
-inverses bounded independently of `R` when `D_u` and the operator
-`D_v : W^{1,2}(ℝ × S¹) → L²` of the end datum `H(t) dt` along `v` have bounded right inverses
-(`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, in the
-namespace `TauCeti.Floer.PSSPlane`). This file computes the index and the kernel of `D_{w_R}`, in
-the same namespace.
+Let $`u` be a map of the positive PSS plane $`\mathbb{C}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose end, read in the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))`, converges exponentially to a one-periodic orbit $`x` of a
+Hamiltonian $`H`, and let $`v` be a Floer cylinder breaking off that end at $`x`. Gluing the broken
+plane $`(u, v)` starts from the pre-glued plane $`w_R = `
+{name}`TauCeti.Floer.PSSPlane.preglueEnd`$`(x, u, v, R)`, and the expected tangent space of the
+glued planes near $`w_R` is the kernel of the realization
+$`D_{w_R} : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of the linearized Floer operator of the
+plane along $`w_R`, for the cylindrical weight of the plane
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`). For long necks $`D_{w_R}` has right
+inverses bounded independently of $`R` when $`D_u` and the operator
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` of the end datum $`H(t)\, dt` along $`v` have
+bounded right inverses
+({name (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`,
+in the namespace {name}`TauCeti.Floer.PSSPlane`). This file computes the index and the kernel of
+$`D_{w_R}`, in the same namespace.
 
-* **The index is additive.** If `D_u` and `D_v` are Fredholm, then for every large `R` so is
-  `D_{w_R}`, and `ind D_{w_R} = ind D_u + ind D_v`
-  (`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`). So the index of
-  the linearized operator along a PSS plane is that of a reference plane with the same
-  asymptotic orbit, corrected by the index of a cylinder.
-* **The dimension of the kernel is additive.** If `D_u` and `D_v` have bounded right inverses and
-  finite-dimensional kernels, then for every large `R` the kernel of `D_{w_R}` is
-  finite-dimensional and `dim ker D_{w_R} = dim ker D_u + dim ker D_v`
-  (`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`).
-* **The kernel is glued from the kernels of the pieces.** Pregluing `ξ₁ ∈ ker D_u` and
-  `ξ₂ ∈ ker D_v` gives `ξ₁ + transfer (β_R ξ₂(· - 2R, ·))`
-  (`TauCeti.ConformalBandChart.endPreglue` along `TauCeti.Floer.PSSPlane.farEndTransfer`, with the
-  zero stabilizers). Its projection `p ↦ p - Q (D_{w_R} p)` to the kernel along the range of a
-  right inverse `Q` of `D_{w_R}` is a linear bijection from `ker D_u × ker D_v` onto
-  `ker D_{w_R}`, for every bound `C₁`, every large `R` and every right inverse of norm at most
-  `C₁` (`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`).
-* **A rigid plane and an index-one cylinder.** The boundary of a one-dimensional moduli space of
-  PSS planes consists of rigid planes with an index-one Floer cylinder broken off at the end. If
-  `D_u` is onto with zero kernel and `D_v` is onto with a one-dimensional kernel, that kernel is
-  spanned by the infinitesimal translation `∂s v`
-  (`TauCeti.SymplecticForm.exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one`),
-  and the kernel of `D_{w_R}` is the line spanned by the glued translation of `v`, its pregluing
-  projected to the kernel, for every large `R`
-  (`exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton`).
+* *The index is additive.* If $`D_u` and $`D_v` are Fredholm, then for every large $`R` so is
+  $`D_{w_R}`, and $`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`
+  ({forward (full := TauCeti.Floer.PSSPlane.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`).
+  So the index of the linearized operator along a PSS plane is that of a reference plane with the
+  same asymptotic orbit, corrected by the index of a cylinder.
+* *The dimension of the kernel is additive.* If $`D_u` and $`D_v` have bounded right inverses and
+  finite-dimensional kernels, then for every large $`R` the kernel of $`D_{w_R}` is
+  finite-dimensional and $`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`
+  ({forward (full := TauCeti.Floer.PSSPlane.eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd)}`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`).
+* *The kernel is glued from the kernels of the pieces.* Pregluing $`\xi_1 \in \ker D_u` and
+  $`\xi_2 \in \ker D_v` gives $`\xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))`
+  ({name}`TauCeti.ConformalBandChart.endPreglue` along
+  {name}`TauCeti.Floer.PSSPlane.farEndTransfer`, with the zero stabilizers). Its projection
+  $`p \mapsto p - Q (D_{w_R} p)` to the kernel along the range of a right inverse $`Q` of $`D_{w_R}`
+  is a linear bijection from $`\ker D_u \times \ker D_v` onto $`\ker D_{w_R}`, for every bound
+  $`C_1`, every large $`R` and every right inverse of norm at most $`C_1`
+  ({forward (full := TauCeti.Floer.PSSPlane.eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd)}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`).
+* *A rigid plane and an index-one cylinder.* The boundary of a one-dimensional moduli space of PSS
+  planes consists of rigid planes with an index-one Floer cylinder broken off at the end. If $`D_u`
+  is onto with zero kernel and $`D_v` is onto with a one-dimensional kernel, that kernel is spanned
+  by the infinitesimal translation $`\partial s v`
+  ({name}`TauCeti.SymplecticForm.exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one`),
+  and the kernel of $`D_{w_R}` is the line spanned by the glued translation of $`v`, its pregluing
+  projected to the kernel, for every large $`R`
+  ({forward (full := TauCeti.Floer.PSSPlane.exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton)}`exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton`).
 
 Each statement is a linear gluing theorem at the end of a plane, from
-`TauCeti.Geometry.Symplectic.Floer.Plane.Sobolev.Gluing.Index`, applied to the coefficient fields
-of `D_u`, of the rotated `D_v` and of `D_{w_R}`, which satisfy its hypotheses by
-`TauCeti.Floer.PSSPlane.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`.
-Read in the end lift, `D_v` is followed by the multiplication by the rotation of the end lift
-(`TauCeti.Floer.PSSPlane.endRotation`), which is invertible, with inverse the rotation of `-J`
-(`TauCeti.Floer.PSSPlane.endRotation_neg_comp_endRotation`). So the rotated operator has the
-index and the kernel of `D_v` (`ker_jetOperator_endRotation_comp_floerJetCoeff`). The gluing of
-the kernels is proved once for a cylinder `v` of any jointly `C²` Hamiltonian `H_{(s, t)}` and any
-family `w_R` whose coefficient field is glued from those of `D_u` and of the rotated `D_v`
-(`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`), such as a continuation
-cylinder glued with the datum of a continuation neck.
+{module}`TauCeti.Geometry.Symplectic.Floer.Plane.Sobolev.Gluing.Index`, applied to the coefficient
+fields of $`D_u`, of the rotated $`D_v` and of $`D_{w_R}`, which satisfy its hypotheses by
+{name}`TauCeti.Floer.PSSPlane.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`.
+Read in the end lift, $`D_v` is followed by the multiplication by the rotation of the end lift
+({name}`TauCeti.Floer.PSSPlane.endRotation`), which is invertible, with inverse the rotation of
+$`-J` ({name}`TauCeti.Floer.PSSPlane.endRotation_neg_comp_endRotation`). So the rotated operator has
+the index and the kernel of $`D_v`
+({forward (full := TauCeti.Floer.PSSPlane.ker_jetOperator_endRotation_comp_floerJetCoeff)}`ker_jetOperator_endRotation_comp_floerJetCoeff`).
+The gluing of the kernels is proved once for a cylinder $`v` of any jointly $`C^2` Hamiltonian
+$`H_{(s, t)}` and any family $`w_R` whose coefficient field is glued from those of $`D_u` and of the
+rotated $`D_v`
+({forward (full := TauCeti.Floer.PSSPlane.eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued)}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`),
+such as a continuation cylinder glued with the datum of a continuation neck.
 
-These are the plane counterparts of the index and kernel of the linearized operator along a pair
-of pants pre-glued at an end, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Linearization` and
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Kernel`. The end lift is that of the
-positive plane; for the negative plane given by a Hamiltonian `H`, whose datum read in that end
-lift is the datum of the positive plane for `-H(-t)`
-(`TauCeti.Floer.PSSPlane.perturbation_negative`), the results apply to that reversed Hamiltonian.
-The target is a symplectic vector space.
+These are the plane counterparts of the index and kernel of the linearized operator along a pair of
+pants pre-glued at an end, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Linearization` and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Kernel`. The end lift is
+that of the positive plane; for the negative plane given by a Hamiltonian $`H`, whose datum read in
+that end lift is the datum of the positive plane for $`-H(-t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_negative`), the results apply to that reversed
+Hamiltonian. The target is a symplectic vector space.
 
 ## Main results
 
-All in the namespace `TauCeti.Floer.PSSPlane`:
+All in the namespace {name}`TauCeti.Floer.PSSPlane`:
 
-* `eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`: the index along the
-  pre-glued plane is the sum of the indices of the pieces.
-* `eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`: for
-  onto pieces, the dimension of the kernel is the sum of the dimensions of their kernels.
-* `eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`: the kernel along the
-  pre-glued plane is glued from the kernels of the pieces.
-* `eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`: the same for any glued
-  coefficient field.
-* `exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton`: for a
-  rigid plane and an index-one cylinder, the kernel is the line of the glued translation.
+* {forward (full := TauCeti.Floer.PSSPlane.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`:
+  the index along the pre-glued plane is the sum of the indices of the pieces.
+* {forward (full := TauCeti.Floer.PSSPlane.eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd)}`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`:
+  for onto pieces, the dimension of the kernel is the sum of the dimensions of their kernels.
+* {forward (full := TauCeti.Floer.PSSPlane.eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd)}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`:
+  the kernel along the pre-glued plane is glued from the kernels of the pieces.
+* {forward (full := TauCeti.Floer.PSSPlane.eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued)}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`:
+  the same for any glued coefficient field.
+* {forward (full := TauCeti.Floer.PSSPlane.exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton)}`exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton`:
+  for a rigid plane and an index-one cylinder, the kernel is the line of the glued translation.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   gluing of Floer cylinders to the ends of the PSS planes.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the kernel and the index of the linearized operator along a pre-glued curve.
 -/
 
@@ -113,10 +122,10 @@ open StripSobolev (stripMeasure)
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Read in the end lift, the operator of the cylinder piece is `D_v` followed by the invertible
-multiplication by the rotation of the end lift for `J_e(t, v)`, so it has the kernel of `D_v`. This
-holds for the operator `D_v` of any jointly `C²` cylinder Hamiltonian `H_{(s, t)}`, such as the end
-datum `H(t) dt` or a continuation homotopy. -/
+/-- Read in the end lift, the operator of the cylinder piece is $`D_v` followed by the invertible
+multiplication by the rotation of the end lift for $`J_e(t, v)`, so it has the kernel of $`D_v`.
+This holds for the operator $`D_v` of any jointly $`C^2` cylinder Hamiltonian $`H_{(s, t)}`, such as
+the end datum $`H(t)\, dt` or a continuation homotopy. -/
 theorem ker_jetOperator_endRotation_comp_floerJetCoeff (ω : SymplecticForm V)
     {Hv : ℝ × ℝ → V → ℝ} (hHv : ContDiff ℝ 2 (uncurry Hv))
     {Je : ℝ → V → AlmostComplexStructure V}
@@ -135,7 +144,7 @@ theorem ker_jetOperator_endRotation_comp_floerJetCoeff (ω : SymplecticForm V)
     (.of_forall fun ζ ↦ Function.LeftInverse.injective
       (DFunLike.congr_fun (endRotation_neg_comp_endRotation _ ζ.2))) _
 
-/-- If `D_v` has a finite-dimensional kernel, so has the operator of the cylinder piece read in the
+/-- If $`D_v` has a finite-dimensional kernel, so has the operator of the cylinder piece read in the
 end lift. -/
 theorem finiteDimensional_ker_jetOperator_endRotation_comp_floerJetCoeff
     (ω : SymplecticForm V) {Hv : ℝ × ℝ → V → ℝ} (hHv : ContDiff ℝ 2 (uncurry Hv))
@@ -151,17 +160,20 @@ theorem finiteDimensional_ker_jetOperator_endRotation_comp_floerJetCoeff
   rw [ker_jetOperator_endRotation_comp_floerJetCoeff ω hHv hJe hv hvB]
   infer_instance
 
-/-- **The index along the pre-glued plane is additive.** Let `H` be a jointly `C²` Hamiltonian of
-period one, and let `J` be `C¹` structures on the positive PSS plane which beyond the height
-`T₀ ≥ 2` of the end lift `φ(s, t) = exp (2π (s + i t))` are a `C¹` family `J_e(t)`. Let `x` be a
-one-periodic orbit of `H`, let `u` be a `C¹` map of the plane which beyond the height `T₀` solves
-the Floer equation of the perturbation of the plane, and let `v` be a `C¹` Floer cylinder for
-`J_e(t)` and `H(t) dt`, of period one in `t`, with bounded coefficients. Suppose that `u ∘ φ`
-converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`. If the
-linearized operators `D_u : W^{1,2}(ℂ) → L²(ℂ)` of the cylindrical weight of the plane, with an
-essentially bounded coefficient field, and `D_v : W^{1,2}(ℝ × S¹) → L²` are Fredholm, then for
-every large gluing parameter `R` the linearized operator `D_{w_R}` along the pre-glued plane
-`w_R = preglueEnd x u v R` is Fredholm, and `ind D_{w_R} = ind D_u + ind D_v`. -/
+/-- *The index along the pre-glued plane is additive.* Let {lean}`H` be a jointly $`C^2` Hamiltonian
+of period one, and let {lean}`J` be $`C^1` structures on the positive PSS plane which beyond the
+height $`T_0 \ge 2` of the end lift $`\varphi(s, t) = \exp(2\pi (s + i t))` are a $`C^1` family
+$`J_e(t)`. Let {lean}`x` be a one-periodic orbit of {lean}`H`, let {lean}`u` be a $`C^1` map of the
+plane which beyond the height {lean}`T₀` solves the Floer equation of the perturbation of the plane,
+and let {lean}`v` be a $`C^1` Floer cylinder for $`J_e(t)` and $`H(t)\, dt`, of period one in $`t`,
+with bounded coefficients. Suppose that $`u \circ \varphi` converges to {lean}`x` in $`C^1` at the
+exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`. If the
+linearized operators $`D_u : W^{1,2}(\mathbb{C}) \to L^2(\mathbb{C})` of the cylindrical weight of
+the plane, with an essentially bounded coefficient field, and
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` are Fredholm, then for every large gluing parameter
+$`R` the linearized operator $`D_{w_R}` along the pre-glued plane
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` is Fredholm, and
+$`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {Je : ℝ → V → AlmostComplexStructure V}
@@ -244,12 +256,13 @@ theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd
   simp only [floerConformalSobolevOperator_def, floerSobolevOperator_def]
   exact ⟨hFw, hind⟩
 
-/-- **The dimension of the kernel along the pre-glued plane is additive.** Under the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, suppose
-moreover that the kernels of `D_u` and `D_v` are finite-dimensional, as they are along regular PSS
-planes and cylinders between nondegenerate orbits. Then for every large gluing parameter `R` the
-kernel of the linearized operator `D_{w_R}` along the pre-glued plane `w_R = preglueEnd x u v R` is
-finite-dimensional, and `dim ker D_{w_R} = dim ker D_u + dim ker D_v`. -/
+/-- *The dimension of the kernel along the pre-glued plane is additive.* Under the hypotheses of
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, suppose
+moreover that the kernels of $`D_u` and $`D_v` are finite-dimensional, as they are along regular PSS
+planes and cylinders between nondegenerate orbits. Then for every large gluing parameter $`R` the
+kernel of the linearized operator $`D_{w_R}` along the pre-glued plane
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` is finite-dimensional, and
+$`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. -/
 theorem eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {Je : ℝ → V → AlmostComplexStructure V}
@@ -339,20 +352,20 @@ theorem eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperat
     index_of_surjective _ hsv] at hind
   exact_mod_cast hind
 
-/-- **The kernel is glued from the kernels of the pieces, for a glued coefficient field.** Let `v`
-be a `C¹` map of the cylinder along which the coefficient field of `D_v` on jets of the Floer data
-`(J_e(t), 0, H_{(s, t)})` is bounded, for a jointly `C²` Hamiltonian `H_{(s, t)}`, and let `N` be
-its reading in the end lift, `D_v` followed by the rotation of the end lift
-(`TauCeti.Floer.PSSPlane.endRotation`). Suppose that the coefficient field `M` of `D_u` on the plane
-is essentially bounded, that `M` read in the end lift as `s → ∞` and `N` as `s → -∞` converge to
-the same limit, and that for a family of data `(J, K'_s(R), K'_t(R))` and of maps `w_R` the
-coefficient field of `D_{w_R}` is glued from `M` and `N` along the neck `R`. If `D_u` and `D_v` have
-bounded right inverses and finite-dimensional kernels, then for every bound `C₁`, every large `R`
-and every right inverse `Q` of `D_{w_R}` with `‖Q‖ ≤ C₁`, the map sending
-`(ξ₁, ξ₂) ∈ ker D_u × ker D_v` to `p - Q (D_{w_R} p)`, where
-`p = ξ₁ + transfer (β_R ξ₂(· - 2R, ·))` is their pregluing at the end of the plane
-(`TauCeti.ConformalBandChart.endPreglue` along `TauCeti.Floer.PSSPlane.farEndTransfer`), is a
-bijection onto `ker D_{w_R}`. -/
+/-- *The kernel is glued from the kernels of the pieces, for a glued coefficient field.* Let
+{lean}`v` be a $`C^1` map of the cylinder along which the coefficient field of $`D_v` on jets of the
+Floer data $`(J_e(t), 0, H_{(s, t)})` is bounded, for a jointly $`C^2` Hamiltonian $`H_{(s, t)}`,
+and let $`N` be its reading in the end lift, $`D_v` followed by the rotation of the end lift
+({name}`TauCeti.Floer.PSSPlane.endRotation`). Suppose that the coefficient field $`M` of $`D_u` on
+the plane is essentially bounded, that $`M` read in the end lift as $`s \to \infty` and $`N` as
+$`s \to -\infty` converge to the same limit, and that for a family of data $`(J, K'_s(R), K'_t(R))`
+and of maps $`w_R` the coefficient field of $`D_{w_R}` is glued from $`M` and $`N` along the neck
+$`R`. If $`D_u` and $`D_v` have bounded right inverses and finite-dimensional kernels, then for
+every bound {lean}`C₁`, every large $`R` and every right inverse $`Q` of $`D_{w_R}` with
+$`\|Q\| \le C_1`, the map sending $`(\xi_1, \xi_2) \in \ker D_u \times \ker D_v` to
+$`p - Q (D_{w_R} p)`, where $`p = \xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))`
+is their pregluing at the end of the plane ({name}`TauCeti.ConformalBandChart.endPreglue` along
+{name}`TauCeti.Floer.PSSPlane.farEndTransfer`), is a bijection onto $`\ker D_{w_R}`. -/
 theorem eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued
     (ω : SymplecticForm V) {Hv : ℝ × ℝ → V → ℝ} (hHv : ContDiff ℝ 2 (uncurry Hv))
     {Je : ℝ → V → AlmostComplexStructure V}
@@ -439,18 +452,20 @@ theorem eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued
   rw [floerConformalSobolevOperator_def, floerConformalSobolevOperator_def, ← hker]
   exact hbij R hR _ hM' hM'B hcore hend
 
-/-- **The kernel along the pre-glued plane is glued from the kernels of the pieces.** Under the
+/-- *The kernel along the pre-glued plane is glued from the kernels of the pieces.* Under the
 hypotheses of
-`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`, for every
-bound `C₁`, every large gluing parameter `R` and every right inverse `Q` of the linearized operator
-`D_{w_R}` along the pre-glued plane `w_R = preglueEnd x u v R` with `‖Q‖ ≤ C₁`, the map sending
-`(ξ₁, ξ₂) ∈ ker D_u × ker D_v` to `p - Q (D_{w_R} p)`, where
-`p = ξ₁ + transfer (β_R ξ₂(· - 2R, ·))` is their pregluing at the end of the plane
-(`TauCeti.ConformalBandChart.endPreglue` along `TauCeti.Floer.PSSPlane.farEndTransfer`), is a
-bijection onto `ker D_{w_R}`. Right inverses of norm bounded independently of `R` exist
-(`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`). This is
-`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued` for the coefficient fields
-of `exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`. -/
+{name}`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`, for
+every bound {lean}`C₁`, every large gluing parameter $`R` and every right inverse $`Q` of the
+linearized operator $`D_{w_R}` along the pre-glued plane
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` with $`\|Q\| \le C_1`, the map sending
+$`(\xi_1, \xi_2) \in \ker D_u \times \ker D_v` to $`p - Q (D_{w_R} p)`, where
+$`p = \xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))` is their pregluing at the
+end of the plane ({name}`TauCeti.ConformalBandChart.endPreglue` along
+{name}`TauCeti.Floer.PSSPlane.farEndTransfer`), is a bijection onto $`\ker D_{w_R}`. Right inverses
+of norm bounded independently of $`R` exist
+({name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`). This is
+{name}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued` for the coefficient
+fields of {name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`. -/
 theorem eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {Je : ℝ → V → AlmostComplexStructure V}
@@ -538,15 +553,16 @@ theorem eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd
     (Kt' := fun _ z x ↦ positive.perturbation H (Complex.equivRealProdCLM.symm z) x Complex.I)
     (w := preglueEnd x u v) hglued hQu hQv C₁
 
-/-- **The kernel along a rigid plane glued to an index-one cylinder.** Under the hypotheses of
-`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`, with `v` of class `C³`,
-suppose that `D_u` has zero kernel, so that `u` is a rigid regular PSS plane, and that `D_v` has a
-one-dimensional kernel, as for a regular Floer cylinder of index one, that `v` is not stationary,
-`∂s v ≠ 0` somewhere, and that the jet of `∂s v` is square integrable on the cylinder. Then the
-class `ξ` of the jet of `∂s v` is a nonzero element of `W^{1,2}`, and for every bound `C₁`, every
-large gluing parameter `R` and every right inverse `Q` of `D_{w_R}` with `‖Q‖ ≤ C₁`, the kernel of
-`D_{w_R}` is the line spanned by the glued translation `p - Q (D_{w_R} p)`,
-`p = transfer (β_R ξ(· - 2R, ·))` the pregluing of `(0, ξ)`. -/
+/-- *The kernel along a rigid plane glued to an index-one cylinder.* Under the hypotheses of
+{name}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`, with {lean}`v` of
+class $`C^3`, suppose that $`D_u` has zero kernel, so that {lean}`u` is a rigid regular PSS plane,
+and that $`D_v` has a one-dimensional kernel, as for a regular Floer cylinder of index one, that
+{lean}`v` is not stationary, $`\partial s v \ne 0` somewhere, and that the jet of $`\partial s v` is
+square integrable on the cylinder. Then the class $`\xi` of the jet of $`\partial s v` is a nonzero
+element of $`W^{1,2}`, and for every bound $`C_1`, every large gluing parameter $`R` and every right
+inverse $`Q` of $`D_{w_R}` with $`\|Q\| \le C_1`, the kernel of $`D_{w_R}` is the line spanned by
+the glued translation $`p - Q (D_{w_R} p)`,
+$`p = \operatorname{transfer}(\beta_R \xi(\cdot - 2R, \cdot))` the pregluing of $`(0, \xi)`. -/
 theorem exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {Je : ℝ → V → AlmostComplexStructure V}

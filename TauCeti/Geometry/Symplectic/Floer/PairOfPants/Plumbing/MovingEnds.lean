@@ -6,57 +6,66 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Switching off the neck of a plumbed four-punctured sphere
 
-The associativity of the pair-of-pants product compares the two ways of composing two products.
-Each composition is a plumbed four-punctured sphere: the output end of a pair of pants with
-Hamiltonians `Ha` is glued into the input end `q ∈ {0, 1}` of one with Hamiltonians `Hb`, along a
-neck of length `L` carrying the common Hamiltonian `G = Ha ∞ = Hb q`
-(`TauCeti.Floer.plumbedPerturbation`). The domain is `ℂ ∖ {c_q, ψ(1), c_r}`, where `ψ` is the
-plumbing map, `c_q` the center of the end `q` and `r` the other input. The two compositions sit on
-different four-punctured spheres; between them the inputs move, and the datum on spheres with
-moving input ends is `TauCeti.Floer.puncturedSpherePerturbation`, which has no neck. This file
-joins each plumbed datum to a datum of that family, by scaling the neck Hamiltonian.
+The associativity of the pair-of-pants product compares the two ways of composing two products. Each
+composition is a plumbed four-punctured sphere: the output end of a pair of pants with Hamiltonians
+$`\mathit{Ha}` is glued into the input end $`q \in \{0, 1\}` of one with Hamiltonians
+$`\mathit{Hb}`, along a neck of length $`L` carrying the common Hamiltonian
+$`G = \mathit{Ha}(\infty) = \mathit{Hb}(q)` ({name}`TauCeti.Floer.plumbedPerturbation`). The domain
+is $`\mathbb{C} \setminus \{c_q, \psi(1), c_r\}`, where $`\psi` is the plumbing map, $`c_q` the
+center of the end $`q` and $`r` the other input. The two compositions sit on different
+four-punctured spheres; between them the inputs move, and the datum on spheres with moving input
+ends is {name}`TauCeti.Floer.puncturedSpherePerturbation`, which has no neck. This file joins each
+plumbed datum to a datum of that family, by scaling the neck Hamiltonian.
 
-For `λ ∈ ℝ` let `K_λ` be the plumbed datum whose neck Hamiltonian is `λ G`, that is,
-`plumbedPerturbation (update Ha ∞ (λ G)) (update Hb q (λ G)) q L`. It is linear in `λ`
-(`TauCeti.Floer.plumbedPerturbation_update_smul`):
+For $`\lambda \in \mathbb{R}` let $`K_\lambda` be the plumbed datum whose neck Hamiltonian is
+$`\lambda G`, that is,
+$`\operatorname{plumbedPerturbation}(\operatorname{update}(\mathit{Ha}, \infty, \lambda G), \operatorname{update}(\mathit{Hb}, q, \lambda G), q, L)`.
+It is linear in $`\lambda` ({forward}`TauCeti.Floer.plumbedPerturbation_update_smul`):
 
-`K_λ = K_0 + λ N`,
+$`K_\lambda = K_0 + \lambda N`,
 
-where the *neck datum* `N` is the plumbed datum of the negative plane of `G` inserted into the
-positive end `q` with Hamiltonian `G`. For `L ≥ 0` the datum `K_0` with switched-off neck is the
-datum of the sphere with the three input ends of centers `c_q`, `ψ(1)`, `c_r`, scales `f`, `-f`,
-`2 b_r` and Hamiltonians `Ha 0`, `Ha 1`, `Hb r`, and output Hamiltonian `Hb ∞`, where `f` is the
-plumbing factor and `b_r` the scale of the end `r`
-(`TauCeti.Floer.plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation`). On the inserted
-half of the neck the inputs of the inserted pair of pants are pushed forward along
-`ψ(w) = c_q + f w` to input ends (`TauCeti.Floer.inputEndPerturbation_sub_div_comp`); elsewhere the
-receiving pair of pants with its input `q` switched off is already a sphere with one input end
-(`TauCeti.Floer.pairOfPantsPerturbation_update_zero_eq_puncturedSpherePerturbation`).
+where the _neck datum_ $`N` is the plumbed datum of the negative plane of $`G` inserted into the
+positive end $`q` with Hamiltonian $`G`. For $`L \ge 0` the datum $`K_0` with switched-off neck is
+the datum of the sphere with the three input ends of centers $`c_q`, $`\psi(1)`, $`c_r`, scales
+$`f`, $`-f`, $`2 b_r` and Hamiltonians $`\mathit{Ha}(0)`, $`\mathit{Ha}(1)`, $`\mathit{Hb}(r)`, and
+output Hamiltonian $`\mathit{Hb}(\infty)`, where $`f` is the plumbing factor and $`b_r` the scale of
+the end $`r`
+({forward}`TauCeti.Floer.plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation`). On the
+inserted half of the neck the inputs of the inserted pair of pants are pushed forward along
+$`\psi(w) = c_q + f w` to input ends ({name}`TauCeti.Floer.inputEndPerturbation_sub_div_comp`);
+elsewhere the receiving pair of pants with its input $`q` switched off is already a sphere with one
+input end
+({name}`TauCeti.Floer.pairOfPantsPerturbation_update_zero_eq_puncturedSpherePerturbation`).
 
-The neck datum is supported in the annulus `exp (-2π(L - 1)) / 2 < ‖w - c_q‖ < exp (-2π) / 2`
-(`TauCeti.Floer.plumbedPerturbation_single_inf_single_eq_zero`), away from all the ends. So every
-member of the family agrees with `K_0` near the four punctures, and for `L > 2` it is `H(t) dt`
-far out on each end, with the same Hamiltonians and end coordinates for every `λ`
-(`TauCeti.Floer.plumbedPerturbation_update_smul_cylindricalEndLift_of_pos`,
-`TauCeti.Floer.plumbedPerturbation_update_smul_cylindricalEndLift_inf_of_le`). For `L > 4` the
-family is jointly `C^n` in `λ`, the neck length, the domain point and the target point
-(`TauCeti.Floer.contMDiffAt_plumbedPerturbation_update_smul`), and for `|λ| ≤ 1` its integrated
-curvature along any map into a manifold is bounded uniformly in `λ` and `L`
-(`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_update_smul_le`).
+The neck datum is supported in the annulus
+$`\exp (-2\pi(L - 1)) / 2 < \|w - c_q\| < \exp (-2\pi) / 2`
+({forward}`TauCeti.Floer.plumbedPerturbation_single_inf_single_eq_zero`), away from all the ends. So
+every member of the family agrees with $`K_0` near the four punctures, and for $`L > 2` it is
+$`H(t)\, dt` far out on each end, with the same Hamiltonians and end coordinates for every
+$`\lambda` ({forward}`TauCeti.Floer.plumbedPerturbation_update_smul_cylindricalEndLift_of_pos`,
+{forward}`TauCeti.Floer.plumbedPerturbation_update_smul_cylindricalEndLift_inf_of_le`). For $`L > 4`
+the family is jointly $`C^n` in $`\lambda`, the neck length, the domain point and the target point
+({forward}`TauCeti.Floer.contMDiffAt_plumbedPerturbation_update_smul`), and for $`|\lambda| \le 1`
+its integrated curvature along any map into a manifold is bounded uniformly in $`\lambda` and $`L`
+({forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_update_smul_le`).
 
-Thus `λ ∈ [0, 1]` is a one-parameter family of Floer data with fixed ends from a datum of the
-moving-ends family to the plumbed datum of either composition. The path of configurations joining
-the two moving-ends data, and the moduli spaces over the resulting family, are not treated here.
+Thus $`\lambda \in [0, 1]` is a one-parameter family of Floer data with fixed ends from a datum of
+the moving-ends family to the plumbed datum of either composition. The path of configurations
+joining the two moving-ends data, and the moduli spaces over the resulting family, are not treated
+here.
 
 ## References
 
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Sections 9 and 10, on
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Sections 9 and 10, on
   gluing surfaces with strip-like ends and consistent perturbation data over families of them.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 10.9, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 10.9, on
   gluing punctured Riemann surfaces along cylindrical ends.
 -/
 
@@ -71,8 +80,8 @@ variable {M : Type*} {q r : Puncture} {L : ℝ}
 
 /-! ### Switching off the neck -/
 
-/-- On the inserted half `Re z > L/2` of the end `q`, the input ends of the receiving pair of pants
-other than `q`, and its output datum, vanish. -/
+/-- On the inserted half $`\operatorname{Re} z > L/2` of the end {lean}`q`, the input ends of the
+receiving pair of pants other than {lean}`q`, and its output datum, vanish. -/
 private theorem receiving_eq_zero_of_lt_re_endCoord (hq : q ≠ inf) (hrq : r ≠ q) (hr : r ≠ inf)
     (hL : 0 ≤ L) {w : ℂ} (h : L / 2 < (q.endCoord w).re) (H Hout : ℝ → M → ℝ) (x : M) :
     inputEndPerturbation r.endCenter (2 * r.endScale) H w x = 0 ∧
@@ -83,8 +92,8 @@ private theorem receiving_eq_zero_of_lt_re_endCoord (hq : q ≠ inf) (hrq : r �
   rw [norm_two_mul_endScale hr, one_mul]
   exact exp_neg_two_pi_div_two_le_norm_sub_endCenter hq hr hrq h₀
 
-/-- On the receiving part `Re z ≤ L/2` of the end `q`, the input ends of the inserted pair of pants
-vanish. -/
+/-- On the receiving part $`\operatorname{Re} z \le L/2` of the end {lean}`q`, the input ends of the
+inserted pair of pants vanish. -/
 private theorem inserted_eq_zero_of_re_endCoord_le (hq : q ≠ inf) (hL : 0 ≤ L) {w : ℂ}
     (h : (q.endCoord w).re ≤ L / 2) (H₀ H₁ : ℝ → M → ℝ) (x : M) :
     inputEndPerturbation q.endCenter (q.plumbingFactor L) H₀ w x = 0 ∧
@@ -97,13 +106,14 @@ private theorem inserted_eq_zero_of_re_endCoord_le (hq : q ≠ inf) (hL : 0 ≤ 
   · exact inputEndPerturbation_eq_zero_of_le_norm_sub
       (norm_plumbingFactor_mul_exp_div_two_le_norm_sub_endCenter hq hL hc h) x
 
-/-- **With the neck switched off, the plumbed sphere has moving input ends.** Plumb the output end
-of a pair of pants with Hamiltonians `Ha` into the input end `q ≠ ∞` of one with Hamiltonians
-`Hb`, along a neck of length `L ≥ 0`, with the Hamiltonian of the neck set to zero. The plumbed
-datum is the datum of the sphere with the three input ends of centers `c_q`, `ψ(1)` and `c_r`,
-scales `f`, `-f` and `2 b_r`, and Hamiltonians `Ha 0`, `Ha 1` and `Hb r`, and with output
-Hamiltonian `Hb ∞`. Here `r` is the other input, `ψ` the plumbing map, `f` the plumbing factor and
-`b_r` the scale of the end `r`. -/
+/-- *With the neck switched off, the plumbed sphere has moving input ends.* Plumb the output end of
+a pair of pants with Hamiltonians {lean}`Ha` into the input end $`q \ne \infty` of one with
+Hamiltonians {lean}`Hb`, along a neck of length $`L \ge 0`, with the Hamiltonian of the neck set to
+zero. The plumbed datum is the datum of the sphere with the three input ends of centers $`c_q`,
+$`\psi(1)` and $`c_r`, scales $`f`, $`-f` and $`2 b_r`, and Hamiltonians $`\mathit{Ha}(0)`,
+$`\mathit{Ha}(1)` and {lean}`Hb r`, and with output Hamiltonian $`\mathit{Hb}(\infty)`. Here
+{lean}`r` is the other input, $`\psi` the plumbing map, $`f` the plumbing factor and $`b_r` the
+scale of the end {lean}`r`. -/
 theorem plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation (hq : q ≠ inf)
     (hrq : r ≠ q) (hr : r ≠ inf) (hL : 0 ≤ L) (Ha Hb : Puncture → ℝ → M → ℝ) :
     plumbedPerturbation (update Ha inf 0) (update Hb q 0) q L =
@@ -131,9 +141,9 @@ theorem plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation (hq : q �
 
 /-! ### The neck datum -/
 
-/-- **The neck datum is supported in the neck.** For `L > 2`, the plumbed datum of the negative
-plane of `G` inserted into the positive end `q` with Hamiltonian `G` vanishes off the annulus
-`exp (-2π(L - 1)) / 2 < ‖w - c_q‖ < exp (-2π) / 2`. -/
+/-- *The neck datum is supported in the neck.* For $`L > 2`, the plumbed datum of the negative plane
+of {lean}`G` inserted into the positive end {lean}`q` with Hamiltonian {lean}`G` vanishes off the
+annulus $`\exp (-2\pi(L - 1)) / 2 < \|w - c_q\| < \exp (-2\pi) / 2`. -/
 theorem plumbedPerturbation_single_inf_single_eq_zero (hq : q ≠ inf) (hL : 2 < L)
     (G : ℝ → M → ℝ) {w : ℂ}
     (hw : ‖w - q.endCenter‖ ≤ Real.exp (-(2 * π * (L - 1))) / 2 ∨
@@ -150,8 +160,8 @@ theorem plumbedPerturbation_single_inf_single_eq_zero (hq : q ≠ inf) (hL : 2 <
       endSign_eq_one hq, one_mul, smoothTransition.zero_of_nonpos (by linarith), zero_mul,
       zero_smul]
 
-/-- **Scaling the neck Hamiltonian.** The plumbed datum with neck Hamiltonian `λ G` is the datum
-with the neck switched off plus `λ` times the neck datum. -/
+/-- *Scaling the neck Hamiltonian.* The plumbed datum with neck Hamiltonian $`\lambda G` is the
+datum with the neck switched off plus $`\lambda` times the neck datum. -/
 theorem plumbedPerturbation_update_smul (Ha Hb : Puncture → ℝ → M → ℝ) (q : Puncture) (L : ℝ)
     (G : ℝ → M → ℝ) (c : ℝ) :
     plumbedPerturbation (update Ha inf (c • G)) (update Hb q (c • G)) q L =
@@ -166,11 +176,11 @@ theorem plumbedPerturbation_update_smul (Ha Hb : Puncture → ℝ → M → ℝ)
 
 /-! ### The ends of the family -/
 
-/-- The centers `c_q`, `ψ(1)` and `c_r` of the three input ends of the plumbed sphere. -/
+/-- The centers $`c_q`, $`\psi(1)` and $`c_r` of the three input ends of the plumbed sphere. -/
 private def plumbedCenters (q r : Puncture) (L : ℝ) : Fin 3 → ℂ :=
   ![q.endCenter, q.plumbingMap L 1, r.endCenter]
 
-/-- The scales `f`, `-f` and `2 b_r` of the three input ends of the plumbed sphere. -/
+/-- The scales $`f`, $`-f` and $`2 b_r` of the three input ends of the plumbed sphere. -/
 private def plumbedScales (q r : Puncture) (L : ℝ) : Fin 3 → ℂ :=
   ![q.plumbingFactor L, -q.plumbingFactor L, 2 * r.endScale]
 
@@ -258,8 +268,8 @@ private theorem norm_add_le_two_mul_exp (hq : q ≠ inf) (hr : r ≠ inf) (hL : 
     rw [plumbedCenters_two, norm_plumbedScales_two hr]
     linarith [norm_endCenter_le_one r]
 
-/-- On the end disc `‖w - c_i‖ < ‖a_i‖ / 2` of each input end of the plumbed sphere, the neck
-datum vanishes, for `L > 2`. -/
+/-- On the end disc $`\|w - c_i\| < \|a_i\| / 2` of each input end of the plumbed sphere, the neck
+datum vanishes, for $`L > 2`. -/
 private theorem neck_eq_zero_of_norm_sub_lt (hq : q ≠ inf) (hrq : r ≠ q) (hr : r ≠ inf)
     (hL : 2 < L) (G : ℝ → M → ℝ) {i : Fin 3} {w : ℂ}
     (hw : ‖w - plumbedCenters q r L i‖ < ‖plumbedScales q r L i‖ / 2) (x : M) :
@@ -293,12 +303,12 @@ private theorem neck_eq_zero_of_norm_sub_lt (hq : q ≠ inf) (hrq : r ≠ q) (hr
 
 variable {Ha Hb : Puncture → ℝ → M → ℝ} {G : ℝ → M → ℝ}
 
-/-- **The family on the input ends.** For every `λ` and `L > 2`, on the part `s > 0` of each of
-the three input ends of the plumbed sphere, the pullback of the plumbed datum with neck
-Hamiltonian `λ G` along the end lift `z ↦ c_i + a_i φ₀(z)` is the continuation datum
-`β(s - 1) H_i(t) dt`, where `c_i`, `a_i` and `H_i` are the centers, scales and Hamiltonians of
-`plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation`. In particular it is
-`H_i(t) dt` for `s ≥ 2`, independently of `λ`. -/
+/-- *The family on the input ends.* For every $`\lambda` and $`L > 2`, on the part $`s > 0` of each
+of the three input ends of the plumbed sphere, the pullback of the plumbed datum with neck
+Hamiltonian $`\lambda G` along the end lift $`z \mapsto c_i + a_i \varphi_0(z)` is the continuation
+datum $`\beta(s - 1) H_i(t) dt`, where $`c_i`, $`a_i` and $`H_i` are the centers, scales and
+Hamiltonians of {name}`plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation`. In
+particular it is $`H_i(t) dt` for $`s \ge 2`, independently of $`\lambda`. -/
 theorem plumbedPerturbation_update_smul_cylindricalEndLift_of_pos (hq : q ≠ inf) (hrq : r ≠ q)
     (hr : r ≠ inf) (hL : 2 < L) (c : ℝ) (i : Fin 3)
     (hH : Periodic ((![Ha zero, Ha one, Hb r] : Fin 3 → ℝ → M → ℝ) i) 1) {z : ℂ} (hz : 0 < z.re)
@@ -325,9 +335,9 @@ theorem plumbedPerturbation_update_smul_cylindricalEndLift_of_pos (hq : q ≠ in
     (pairwise_norm_add_le hq hrq hr (by linarith)) (norm_add_le_two_mul_exp hq hr (by linarith))
     hH ha hz x v
 
-/-- **The family on the output end.** For every `λ` and `L > 2`, on the part `s ≤ -1` of the
-output end, the pullback of the plumbed datum with neck Hamiltonian `λ G` along the end lift `φ_∞`
-is the continuation datum `β(-s - 1) Hb_∞(t) dt`. -/
+/-- *The family on the output end.* For every $`\lambda` and $`L > 2`, on the part $`s \le -1` of
+the output end, the pullback of the plumbed datum with neck Hamiltonian $`\lambda G` along the end
+lift $`\varphi_{\infty}` is the continuation datum $`\beta(-s - 1) \mathit{Hb}_{\infty}(t)\, dt`. -/
 theorem plumbedPerturbation_update_smul_cylindricalEndLift_inf_of_le (hq : q ≠ inf) (hL : 2 < L)
     (hHb : Periodic (Hb inf) 1) (c : ℝ) {z : ℂ} (hz : z.re ≤ -1) (x : M) (v : ℂ) :
     plumbedPerturbation (update Ha inf (c • G)) (update Hb q (c • G)) q L
@@ -359,11 +369,12 @@ section Manifold
 variable {E G' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G']
   {I : ModelWithCorners ℝ E G'} [TopologicalSpace M] [ChartedSpace G' M]
 
-/-- **The family is smooth.** For period-one Hamiltonians `Ha`, `Hb` and `G` of class `C^n` on
-`ℝ × M` (only needed for the entries `Ha p`, `p ≠ ∞`, and `Hb p`, `p ≠ q`, that are not replaced by
-the neck Hamiltonian), the plumbed datum with neck Hamiltonian `λ G` is `C^n` jointly in `λ`,
-the neck length `L > 4`, the domain point and the target point, at every domain point other than
-the four punctures `0`, `1`, `∞` and `ψ_L(1)`. -/
+/-- *The family is smooth.* For period-one Hamiltonians {lean}`Ha`, {lean}`Hb` and {lean}`G` of
+class $`C^n` on $`\mathbb{R} \times M` (only needed for the entries $`\mathit{Ha}(p)`,
+$`p \ne \infty`, and $`\mathit{Hb}(p)`, $`p \ne q`, that are not replaced by the neck Hamiltonian),
+the plumbed datum with neck Hamiltonian $`\lambda G` is $`C^n` jointly in $`\lambda`, the neck
+length $`L > 4`, the domain point and the target point, at every domain point other than the four
+punctures $`0`, $`1`, $`\infty` and $`\psi_L(1)`. -/
 theorem contMDiffAt_plumbedPerturbation_update_smul {n : ℕ∞} (hq : q ≠ inf)
     (hHa : ∀ p ≠ inf, Periodic (Ha p) 1) (hHb : ∀ p ≠ q, Periodic (Hb p) 1) (hG : Periodic G 1)
     (hHas : ∀ p ≠ inf, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (Ha p)))
@@ -412,13 +423,14 @@ variable {E G' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
   {I : ModelWithCorners ℝ E G'} [TopologicalSpace M] [ChartedSpace G' M] [IsManifold I (⊤ : ℕ∞) M]
   {Ha Hb : Puncture → ℝ → M → ℝ} {G : ℝ → M → ℝ} {q : Puncture} {L : ℝ}
 
-/-- **The integrated curvature of the family is bounded uniformly.** For period-one `C¹`
-Hamiltonians `Ha`, `Hb` and `G` on a manifold `M` with a two-form `ω`, with `|Ha p| ≤ Ba p`,
-`|Hb p| ≤ Bb p` and `|G| ≤ B` (only needed for the entries `Ha p`, `p ≠ ∞`, and `Hb p`, `p ≠ q`,
-that are not replaced by the neck Hamiltonian), the integral of `|R_K|` along any map, for the
-plumbed datum `K` with neck Hamiltonian `λ G`, is at most the sum of the bounds of `Ha` and `Hb`
-with `|λ| B` in place of the bounds at the neck, for all neck lengths `L > 4`. In particular it is
-bounded uniformly over `|λ| ≤ 1` and `L > 4`. -/
+/-- *The integrated curvature of the family is bounded uniformly.* For period-one $`C^1`
+Hamiltonians {lean}`Ha`, {lean}`Hb` and {lean}`G` on a manifold {lean}`M` with a two-form {lean}`ω`,
+with $`|\mathit{Ha}(p)| \le \mathit{Ba}(p)`, $`|\mathit{Hb}(p)| \le \mathit{Bb}(p)` and $`|G| \le B`
+(only needed for the entries $`\mathit{Ha}(p)`, $`p \ne \infty`, and $`\mathit{Hb}(p)`, $`p \ne q`,
+that are not replaced by the neck Hamiltonian), the integral of $`|R_K|` along any map, for the
+plumbed datum $`K` with neck Hamiltonian $`\lambda G`, is at most the sum of the bounds of
+{lean}`Ha` and {lean}`Hb` with $`|\lambda| B` in place of the bounds at the neck, for all neck
+lengths $`L > 4`. In particular it is bounded uniformly over $`|\lambda| \le 1` and $`L > 4`. -/
 theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_update_smul_le
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hHa : ∀ p ≠ inf, Periodic (Ha p) 1)
     (hHb : ∀ p ≠ q, Periodic (Hb p) 1) (hG : Periodic G 1)

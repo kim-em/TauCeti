@@ -9,76 +9,81 @@ public import TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart.W1p
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Gluing
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Transfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gluing a cylinder operator into the output end of a sphere with moving input ends, on `W^{1,p}`
+# Gluing a cylinder operator into the output end of a sphere with moving input ends, on $`W^{1,p}`
 
-A sphere with moving input ends is the plane minus the centers `c i` of its input ends, with the
-cylindrical weight `ρ = TauCeti.Floer.movingEndsWeight c`, and an output end at `∞` charted by the
-positive end chart `φ'_∞` of the pair of pants (`TauCeti.Floer.movingEndsOutputBandChart`); the
-associativity family of the pair-of-pants product lives on such spheres. The Newton iteration that
-glues a Floer cylinder into the output end works on `W^{1,p}`, `p > 2`, of the metric
-`ρ (ds² + dt²)` (`TauCeti.ConformalSobolev.W1p`), and its linear input is a right inverse of the
-linearized operator along the pre-glued map on `W^{1,p}`, bounded independently of the neck length.
-This file is the `W^{1,p}` counterpart, for `2 ≤ p < ∞`, of the gluing estimate on `W^{1,2}` at the
-output end (`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing` for
-the end `none`).
+A sphere with moving input ends is the plane minus the centers $`c(i)` of its input ends, with the
+cylindrical weight $`\rho =` {forward_lean (ns := TauCeti.Floer)}`TauCeti.Floer.movingEndsWeight c`,
+and an output end at $`\infty` charted by the positive end chart $`\varphi'_{\infty}` of the pair of
+pants ({name}`TauCeti.Floer.movingEndsOutputBandChart`); the associativity family of the
+pair-of-pants product lives on such spheres. The Newton iteration that glues a Floer cylinder into
+the output end works on $`W^{1,p}`, $`p > 2`, of the metric $`\rho (ds^2 + dt^2)`
+({name}`TauCeti.ConformalSobolev.W1p`), and its linear input is a right inverse of the linearized
+operator along the pre-glued map on $`W^{1,p}`, bounded independently of the neck length. This file
+is the $`W^{1,p}` counterpart, for $`2 \le p < \infty`, of the gluing estimate on $`W^{1,2}` at the
+output end ({name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`
+for the end {name}`none`).
 
-* **The far-end transfer on `W^{1,p}`.** The `W^{1,p}` jet coefficient of the transfer
-  (`TauCeti.ConformalBandChart.areaTransferCoeff`) is that of the `W^{1,2}` transfer times
-  `(r √ρ) ^ (2 / p - 1)`, for the conformal factor `r √ρ` read in the chart. The end cutoff at a
-  height `T ≥ 1` vanishes to first order below the height `T - 1 ≥ 0`, and beyond the height `0`
-  the conformal factor is at least `π ≥ 1`
-  (`TauCeti.Floer.pi_le_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight`), so for
-  `p ≥ 2` the `W^{1,p}` jet coefficient is at most that of the `W^{1,2}` transfer
-  (`TauCeti.Floer.norm_areaTransferCoeff_movingEndsOutputBandChart_endCutoff_le`). With the end
-  cutoff at the height `3` this gives the far-end transfer from `W^{1,p}` of the cylinder to
-  `W^{1,p}_0` of the sphere with moving input ends
-  (`TauCeti.Floer.movingEndsOutputFarEndTransferW1p`).
-* **Right inverses.** If an operator `D` on the sphere with moving input ends and a cylinder
-  operator `D_N` whose ends match at the output end, read through the `W^{1,p}` jet coefficient of
-  the transfer, have bounded right inverses on `W^{1,p}`, then so does every operator glued from
-  them along a long neck, with a bound independent of the neck length
-  (`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndsOutputGluing_w1p`).
-  This is the gluing estimate for an `Lᵖ` scale,
-  `TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`,
-  for the area scale of `ρ` along `φ'_∞` and the far-end transfer on `W^{1,p}`.
-* **Every end.** The same holds at every end `e` of a sphere with moving input ends with nonzero
-  scales `a i`, charted by `TauCeti.Floer.movingEndChart c a e`, under the separation hypotheses of
-  `TauCeti.Floer.exists_forall_norm_transferCoeff_movingEndFarCutoff_le`. Beyond the height `0` of
-  every end the conformal factor `r √ρ` is at least `1`
-  (`TauCeti.Floer.one_le_movingEndBandChart_scale_mul_sqrt`), and below the height `2` the cutoff
-  of the end vanishes to first order, so for `p ≥ 2` the `W^{1,p}` jet coefficient of the transfer
-  with that cutoff is at most that of the `W^{1,2}` transfer
-  (`TauCeti.Floer.norm_areaTransferCoeff_movingEndFarCutoff_le`). This gives the far-end transfer
-  `TauCeti.Floer.movingEndFarTransferW1p`, the counterpart of `TauCeti.Floer.movingEndFarTransfer`,
-  and the gluing estimate
-  `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing_w1p`, the
-  `W^{1,p}` counterpart of
-  `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`.
+* *The far-end transfer on $`W^{1,p}`.* The $`W^{1,p}` jet coefficient of the transfer
+  ({name}`TauCeti.ConformalBandChart.areaTransferCoeff`) is that of the $`W^{1,2}` transfer times
+  $`(r \sqrt{\rho})^{2 / p - 1}`, for the conformal factor $`r \sqrt{\rho}` read in the chart. The
+  end cutoff at a height $`T \ge 1` vanishes to first order below the height $`T - 1 \ge 0`, and
+  beyond the height $`0` the conformal factor is at least $`\pi \ge 1`
+  ({name}`TauCeti.Floer.pi_le_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight`), so for
+  $`p \ge 2` the $`W^{1,p}` jet coefficient is at most that of the $`W^{1,2}` transfer
+  ({forward}`TauCeti.Floer.norm_areaTransferCoeff_movingEndsOutputBandChart_endCutoff_le`). With the
+  end cutoff at the height $`3` this gives the far-end transfer from $`W^{1,p}` of the cylinder to
+  $`W^{1,p}_0` of the sphere with moving input ends
+  ({forward}`TauCeti.Floer.movingEndsOutputFarEndTransferW1p`).
+* *Right inverses.* If an operator $`D` on the sphere with moving input ends and a cylinder operator
+  $`D_N` whose ends match at the output end, read through the $`W^{1,p}` jet coefficient of the
+  transfer, have bounded right inverses on $`W^{1,p}`, then so does every operator glued from them
+  along a long neck, with a bound independent of the neck length
+  ({forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndsOutputGluing_w1p`).
+  This is the gluing estimate for an $`L^p` scale,
+  {name}`TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`,
+  for the area scale of $`\rho` along $`\varphi'_{\infty}` and the far-end transfer on $`W^{1,p}`.
+* *Every end.* The same holds at every end $`e` of a sphere with moving input ends with nonzero
+  scales $`a(i)`, charted by {forward_lean}`TauCeti.Floer.movingEndChart c a e`, under the
+  separation hypotheses of
+  {name}`TauCeti.Floer.exists_forall_norm_transferCoeff_movingEndFarCutoff_le`. Beyond the height
+  $`0` of every end the conformal factor $`r \sqrt{\rho}` is at least $`1`
+  ({name}`TauCeti.Floer.one_le_movingEndBandChart_scale_mul_sqrt`), and below the height $`2` the
+  cutoff of the end vanishes to first order, so for $`p \ge 2` the $`W^{1,p}` jet coefficient of the
+  transfer with that cutoff is at most that of the $`W^{1,2}` transfer
+  ({forward}`TauCeti.Floer.norm_areaTransferCoeff_movingEndFarCutoff_le`). This gives the far-end
+  transfer {forward}`TauCeti.Floer.movingEndFarTransferW1p`, the counterpart of
+  {name}`TauCeti.Floer.movingEndFarTransfer`, and the gluing estimate
+  {forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing_w1p`, the
+  $`W^{1,p}` counterpart of
+  {name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`.
 
 ## Main definitions
 
-* `TauCeti.Floer.movingEndsOutputFarEndTransferW1p`: the transfer along the output end with the end
-  cutoff at the height `3`, from `W^{1,p}` of the cylinder to `W^{1,p}_0` of the sphere with
-  moving input ends.
-* `TauCeti.Floer.movingEndFarTransferW1p`: the transfer along the band chart of an end `e` with the
-  cutoff of the end at the height `3`, from `W^{1,p}` of the cylinder to `W^{1,p}_0` of the sphere
-  minus the centers.
+* {forward}`TauCeti.Floer.movingEndsOutputFarEndTransferW1p`: the transfer along the output end with
+  the end cutoff at the height $`3`, from $`W^{1,p}` of the cylinder to $`W^{1,p}_0` of the sphere
+  with moving input ends.
+* {forward}`TauCeti.Floer.movingEndFarTransferW1p`: the transfer along the band chart of an end $`e`
+  with the cutoff of the end at the height $`3`, from $`W^{1,p}` of the cylinder to $`W^{1,p}_0` of
+  the sphere minus the centers.
 
 ## Main results
 
-* `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndsOutputGluing_w1p`:
+* {forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndsOutputGluing_w1p`:
   operators glued from an operator on the sphere with moving input ends and a cylinder operator at
-  the output end have right inverses on `W^{1,p}` bounded independently of the neck length.
-* `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing_w1p`: the same
-  at every end `e` of a sphere with moving input ends, through its band chart.
+  the output end have right inverses on $`W^{1,p}` bounded independently of the neck length.
+* {forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing_w1p`: the
+  same at every end $`e` of a sphere with moving input ends, through its band chart.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
-  on uniformly bounded right inverses of glued Cauchy–Riemann operators on `W^{1,p}`.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
+  on uniformly bounded right inverses of glued Cauchy–Riemann operators on $`W^{1,p}`.
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on spheres with moving punctures in the associativity of the pair-of-pants
   product, and on gluing Floer cylinders to their ends.
 -/
@@ -97,16 +102,16 @@ open StripSobolev
 
 variable {ι : Type*} [Fintype ι] {c : ι → ℂ}
 
-/-! ### The far-end transfer on `W^{1,p}` -/
+/-! ### The far-end transfer on $`W^{1,p}` -/
 
 section FarEndTransferW1p
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {p : ℝ≥0∞}
 
-/-- For `p ≥ 2`, the `W^{1,p}` jet coefficient of the transfer along the output end of a sphere
-with moving input ends, with the end cutoff at a height `T ≥ 1`, is at most the jet coefficient of
-the `W^{1,2}` transfer: below the height `T - 1` both vanish, and beyond the height `0` the
-conformal factor of the cylindrical metric read in the chart is at least `π ≥ 1`. -/
+/-- For $`p \ge 2`, the $`W^{1,p}` jet coefficient of the transfer along the output end of a sphere
+with moving input ends, with the end cutoff at a height $`T \ge 1`, is at most the jet coefficient
+of the $`W^{1,2}` transfer: below the height $`T - 1` both vanish, and beyond the height $`0` the
+conformal factor of the cylindrical metric read in the chart is at least $`\pi \ge 1`. -/
 theorem norm_areaTransferCoeff_movingEndsOutputBandChart_endCutoff_le (hp : 2 ≤ p) {T : ℝ}
     (hT : 1 ≤ T) (ζ : ℝ × ℝ) :
     ‖(movingEndsOutputBandChart c).areaTransferCoeff (V := V) p (movingEndsWeight c)
@@ -126,9 +131,9 @@ theorem norm_areaTransferCoeff_movingEndsOutputBandChart_endCutoff_le (hp : 2 �
       hp (endCutoff inf T) one_pos ((by linarith [Real.two_le_pi] : (1 : ℝ) ≤ π).trans
         (pi_le_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight (by linarith)))
 
-/-- For `p ≥ 2`, if every center satisfies `|c i| ≤ 2 exp (2π)`, the `W^{1,p}` jet coefficient of
-the transfer along the output end of a sphere with moving input ends, with the end cutoff at a
-height `T ≥ 3`, is essentially bounded. -/
+/-- For $`p \ge 2`, if every center satisfies $`|c i| \le 2 \exp (2\pi)`, the $`W^{1,p}` jet
+coefficient of the transfer along the output end of a sphere with moving input ends, with the end
+cutoff at a height $`T \ge 3`, is essentially bounded. -/
 theorem memLp_areaTransferCoeff_movingEndsOutputBandChart_endCutoff (hp : 2 ≤ p)
     (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π)) {T : ℝ} (hT : 3 ≤ T) :
     MemLp ((movingEndsOutputBandChart c).areaTransferCoeff (V := V) p (movingEndsWeight c)
@@ -141,8 +146,8 @@ theorem memLp_areaTransferCoeff_movingEndsOutputBandChart_endCutoff (hp : 2 ≤ 
     (ae_of_all _ fun ζ ↦ (norm_areaTransferCoeff_movingEndsOutputBandChart_endCutoff_le hp
       (by linarith) ζ).trans (hτ T hT ζ))
 
-/-- Beyond the height `T + 1` of the output end, the `W^{1,p}` jet coefficient of the transfer
-with the end cutoff at the height `T` is that of the cutoff `1`, for every weight. -/
+/-- Beyond the height $`T + 1` of the output end, the $`W^{1,p}` jet coefficient of the transfer
+with the end cutoff at the height {lean}`T` is that of the cutoff $`1`, for every weight. -/
 theorem areaTransferCoeff_movingEndsOutputBandChart_endCutoff_of_add_one_le
     (ρ : ℝ × ℝ → ℝ) {T : ℝ} {ζ : ℝ × ℝ} (hζ : T + 1 ≤ ζ.1) :
     (movingEndsOutputBandChart c).areaTransferCoeff (V := V) p ρ (endCutoff inf T) ζ =
@@ -152,12 +157,12 @@ theorem areaTransferCoeff_movingEndsOutputBandChart_endCutoff_of_add_one_le
 
 variable [Fact (1 ≤ p)]
 
-/-- **The far-end transfer at the output end of a sphere with moving input ends, on `W^{1,p}`.**
-For `2 ≤ p < ∞`, if every center satisfies `|c i| ≤ 2 exp (2π)`, the `W^{1,p}` transfer along the
-output end with the end cutoff at the height `3`, which vanishes below the height `2` and is `1`
-beyond the height `4`, as a bounded operator from `W^{1,p}` of the cylinder to `W^{1,p}_0` of the
-sphere with moving input ends for its cylindrical weight
-(`TauCeti.ConformalBandChart.transferW1p`). -/
+/-- *The far-end transfer at the output end of a sphere with moving input ends, on $`W^{1,p}`.* For
+$`2 \le p < \infty`, if every center satisfies $`|c i| \le 2 \exp (2\pi)`, the $`W^{1,p}` transfer
+along the output end with the end cutoff at the height $`3`, which vanishes below the height $`2`
+and is $`1` beyond the height $`4`, as a bounded operator from $`W^{1,p}` of the cylinder to
+$`W^{1,p}_0` of the sphere with moving input ends for its cylindrical weight
+({name}`TauCeti.ConformalBandChart.transferW1p`). -/
 def movingEndsOutputFarEndTransferW1p (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π)) (hp : 2 ≤ p)
     (hpt : p ≠ ∞) :
     CylinderSobolev.W1p V p →L[ℝ]
@@ -173,8 +178,9 @@ def movingEndsOutputFarEndTransferW1p (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π
       (ne_movingEndsOutputBandChart_center_iff.1 hzc))
     (memLp_areaTransferCoeff_movingEndsOutputBandChart_endCutoff hp hc le_rfl)
 
-/-- As an `Lᵖ` jet, the far-end transfer at the output end of a sphere with moving input ends on
-`W^{1,p}` is the `W^{1,p}` transfer along the output end with the end cutoff at the height `3`. -/
+/-- As an $`L^p` jet, the far-end transfer at the output end of a sphere with moving input ends on
+$`W^{1,p}` is the $`W^{1,p}` transfer along the output end with the end cutoff at the height $`3`.
+-/
 @[simp]
 theorem coe_movingEndsOutputFarEndTransferW1p (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π)) (hp : 2 ≤ p)
     (hpt : p ≠ ∞) (x : CylinderSobolev.W1p V p) :
@@ -187,28 +193,32 @@ theorem coe_movingEndsOutputFarEndTransferW1p (hc : ∀ i, ‖c i‖ ≤ 2 * exp
 
 end FarEndTransferW1p
 
-/-! ### Gluing at the output end on `W^{1,p}` -/
+/-! ### Gluing at the output end on $`W^{1,p}` -/
 
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]
 
-/-- **Gluing a cylinder operator into the output end of an operator on a sphere with moving input
-ends, on `W^{1,p}`.** Let `2 ≤ p < ∞` and let every center satisfy `|c i| ≤ 2 exp (2π)`. Let `D` be
-a first-order operator on the sphere minus the centers `c i`, realized from `W^{1,p}_0` to `Lᵖ`
-with values in `W` of the cylindrical metric of `ρ = TauCeti.Floer.movingEndsWeight c` through a
-coefficient field `M` on orthonormal jets, essentially bounded for the area measure, as for
-`TauCeti.SymplecticForm.floerConformalW1pOperator`, and let `D_N` be a first-order operator on the
-cylinder `ℝ × S¹`, realized from `W^{1,p}(ℝ × S¹, V)` to `Lᵖ` through an essentially bounded
-coefficient field `N`. Suppose that their ends match at the output end: read along the positive end
-chart `φ'_∞` with the `W^{1,p}` jet coefficient of the transfer with the cutoff `1`, the coefficient
-field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as `s → -∞`,
-uniformly in `t`. Suppose that `D` and `D_N` have bounded linear right inverses `Q₁` and `Q₂`.
+/-- *Gluing a cylinder operator into the output end of an operator on a sphere with moving input
+ends, on $`W^{1,p}`.* Let $`2 \le p < \infty` and let every center satisfy
+$`|c i| \le 2 \exp (2\pi)`. Let $`D` be a first-order operator on the sphere minus the centers
+$`c(i)`, realized from $`W^{1,p}_0` to $`L^p` with values in {lean}`W` of the cylindrical metric of
+$`\rho =` {lean}`TauCeti.Floer.movingEndsWeight c` through a coefficient field {lean}`M` on
+orthonormal jets, essentially bounded for the area measure, as for
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section")}`TauCeti.SymplecticForm.floerConformalW1pOperator`,
+and let $`D_N` be a first-order operator on the cylinder $`\mathbb{R} \times S^1`, realized from
+$`W^{1,p}(\mathbb{R} \times S^1, V)` to $`L^p` through an essentially bounded coefficient field
+{lean}`N`. Suppose that their ends match at the output end: read along the positive end chart
+$`\varphi'_{\infty}` with the $`W^{1,p}` jet coefficient of the transfer with the cutoff $`1`, the
+coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)` converges to
+$`G(t)` as $`s \to -\infty`, uniformly in $`t`. Suppose that $`D` and $`D_N` have bounded linear
+right inverses {lean}`Q₁` and {lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀`, every
-first-order operator `D'` on the sphere minus the centers whose coefficient field `M'` is bounded by
-`B`, is within `δ` of `M` where the height `s` of the output end is below `R`, and, read along
-`φ'_∞`, is within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, has a
-bounded linear right inverse `Lᵖ → W^{1,p}_0` of norm at most `C`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0`, every first-order operator $`D'` on the sphere minus the centers whose coefficient
+field $`M'` is bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` of the
+output end is below $`R`, and, read along $`\varphi'_{\infty}`, is within $`\delta` of the translate
+$`N(s - 2R, t)` where $`s \ge R`, almost everywhere, has a bounded linear right inverse
+$`L^p \to W^{1,p}_0` of norm at most $`C`. -/
 theorem exists_forall_ge_exists_rightInverse_jetOperator_movingEndsOutputGluing_w1p
     (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π)) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 2 ≤ p) (hpt : p ≠ ∞)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W}
@@ -271,15 +281,15 @@ theorem exists_forall_ge_exists_rightInverse_jetOperator_movingEndsOutputGluing_
     (fun _ hζ ↦ areaTransferCoeff_movingEndsOutputBandChart_endCutoff_of_add_one_le _ hζ) hM hN
     (by simpa only [movingEndsOutputBandChart_chart] using hMG) hNG hQ₁ hQ₂ B
 
-/-! ### The far-end transfer on `W^{1,p}` at every end -/
+/-! ### The far-end transfer on $`W^{1,p}` at every end -/
 
 section EveryEnd
 
 variable {a : ι → ℂ} {p : ℝ≥0∞}
 
 omit [Fintype ι] in
-/-- Beyond the height `4` of an end, the `W^{1,p}` jet coefficient of the transfer along its band
-chart with its cutoff is that of the cutoff `1`, for every weight `ρ`. -/
+/-- Beyond the height $`4` of an end, the $`W^{1,p}` jet coefficient of the transfer along its band
+chart with its cutoff is that of the cutoff $`1`, for every weight {lean}`ρ`. -/
 theorem areaTransferCoeff_movingEndFarCutoff_of_four_le [Finite ι] {e : Option ι}
     (ha : ∀ i, e = some i → a i ≠ 0) (ρ : ℝ × ℝ → ℝ) {ζ : ℝ × ℝ} (hζ : 4 ≤ ζ.1) :
     (movingEndBandChart c a e ha).areaTransferCoeff (V := V) p ρ (movingEndFarCutoff c a e) ζ =
@@ -287,10 +297,10 @@ theorem areaTransferCoeff_movingEndFarCutoff_of_four_le [Finite ι] {e : Option 
   rw [ConformalBandChart.areaTransferCoeff_def, ConformalBandChart.areaTransferCoeff_def,
     transferCoeff_movingEndFarCutoff_of_four_le ha ρ hζ]
 
-/-- For `p ≥ 2`, the `W^{1,p}` jet coefficient of the transfer along the band chart of an end of a
-sphere with moving input ends, with the cutoff of the end at the height `3`, is at most the jet
+/-- For $`p \ge 2`, the $`W^{1,p}` jet coefficient of the transfer along the band chart of an end of
+a sphere with moving input ends, with the cutoff of the end at the height $`3`, is at most the jet
 coefficient of the transfer: where the cutoff does not vanish to first order, the conformal factor
-of the cylindrical metric read in the chart is at least `1`. -/
+of the cylindrical metric read in the chart is at least $`1`. -/
 theorem norm_areaTransferCoeff_movingEndFarCutoff_le {e : Option ι}
     (ha : ∀ i, e = some i → a i ≠ 0) (hp : 2 ≤ p) (ζ : ℝ × ℝ) :
     ‖(movingEndBandChart c a e ha).areaTransferCoeff (V := V) p (movingEndsWeight c)
@@ -307,9 +317,10 @@ theorem norm_areaTransferCoeff_movingEndFarCutoff_le {e : Option ι}
     rw [ConformalBandChart.areaTransferCoeff_def,
       transferCoeff_movingEndFarCutoff_of_le_two ha _ (by linarith), smul_zero]
 
-/-- Under the hypotheses of `TauCeti.Floer.exists_forall_norm_transferCoeff_movingEndFarCutoff_le`,
-for `p ≥ 2` the `W^{1,p}` jet coefficient of the transfer along the band chart of an end with the
-cutoff of the end is essentially bounded. -/
+/-- Under the hypotheses of
+{name}`TauCeti.Floer.exists_forall_norm_transferCoeff_movingEndFarCutoff_le`, for $`p \ge 2` the
+$`W^{1,p}` jet coefficient of the transfer along the band chart of an end with the cutoff of the end
+is essentially bounded. -/
 theorem memLp_areaTransferCoeff_movingEndFarCutoff (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) (e : Option ι) (hp : 2 ≤ p) :
@@ -324,13 +335,13 @@ theorem memLp_areaTransferCoeff_movingEndFarCutoff (ha : ∀ i, a i ≠ 0)
 
 variable [Fact (1 ≤ p)]
 
-/-- **The far-end transfer on `W^{1,p}` of an end of a sphere with moving input ends.** Under the
-hypotheses of `TauCeti.Floer.exists_forall_norm_transferCoeff_movingEndFarCutoff_le` and for
-`2 ≤ p < ∞`, the `W^{1,p}` transfer along the band chart of the end `e` for the cylindrical weight
-of the sphere, with the cutoff of the end at the height `3`, which vanishes below the height `2`
-and is `1` beyond the height `4`, as a bounded operator from `W^{1,p}` of the cylinder to
-`W^{1,p}_0` of the sphere minus the centers. It is the counterpart on `W^{1,p}` of
-`TauCeti.Floer.movingEndFarTransfer`. -/
+/-- *The far-end transfer on $`W^{1,p}` of an end of a sphere with moving input ends.* Under the
+hypotheses of {name}`TauCeti.Floer.exists_forall_norm_transferCoeff_movingEndFarCutoff_le` and for
+$`2 \le p < \infty`, the $`W^{1,p}` transfer along the band chart of the end {lean}`e` for the
+cylindrical weight of the sphere, with the cutoff of the end at the height $`3`, which vanishes
+below the height $`2` and is $`1` beyond the height $`4`, as a bounded operator from $`W^{1,p}` of
+the cylinder to $`W^{1,p}_0` of the sphere minus the centers. It is the counterpart on $`W^{1,p}` of
+{name}`TauCeti.Floer.movingEndFarTransfer`. -/
 def movingEndFarTransferW1p (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) (e : Option ι) (hp : 2 ≤ p)
@@ -343,7 +354,7 @@ def movingEndFarTransferW1p (ha : ∀ i, a i ≠ 0)
     (contDiff_movingEndFarCutoff c a e) (mem_of_mem_tsupport_movingEndFarCutoff ha hsep hout e)
     (memLp_areaTransferCoeff_movingEndFarCutoff ha hsep hout e hp)
 
-/-- As an `Lᵖ` jet, the far-end transfer on `W^{1,p}` of an end is the `W^{1,p}` transfer along
+/-- As an $`L^p` jet, the far-end transfer on $`W^{1,p}` of an end is the $`W^{1,p}` transfer along
 its band chart with its cutoff. -/
 @[simp]
 theorem coe_movingEndFarTransferW1p (ha : ∀ i, a i ≠ 0)
@@ -357,28 +368,31 @@ theorem coe_movingEndFarTransferW1p (ha : ∀ i, a i ≠ 0)
         (movingEndFarCutoff c a e) (x : Lp (V × V × V) p StripSobolev.stripMeasure) :=
   ConformalBandChart.coe_transferW1p _ _ _ _ _ _ _ x
 
-/-! ### Gluing a cylinder operator into any end on `W^{1,p}` -/
+/-! ### Gluing a cylinder operator into any end on $`W^{1,p}` -/
 
-/-- **Gluing a cylinder operator into an end of an operator on a sphere with moving input ends, on
-`W^{1,p}`.** Let the discs `|w - c i| < |a i| / 2` of the input ends be pairwise disjoint and
-contained in the disc `|w| ≤ 2 exp (2π)`, and let `2 ≤ p < ∞`. Let `D` be a first-order operator
-on the sphere minus the centers `c i`, realized from `W^{1,p}_0` to `Lᵖ` of the metric
-`ρ (ds² + dt²)` of the cylindrical weight `ρ = TauCeti.Floer.movingEndsWeight c`, with values in
-`W`, through a coefficient field `M` on orthonormal jets, essentially bounded for the area
-measure, as for `TauCeti.SymplecticForm.floerConformalW1pOperator`, and let `D_N` be a first-order
-operator on the cylinder `ℝ × S¹`, realized from `W^{1,p}(ℝ × S¹, V)` to `Lᵖ` through an
-essentially bounded coefficient field `N`. Suppose that their ends match at the end `e`: read
-along its chart with the `W^{1,p}` jet coefficient of the transfer with the cutoff `1`, the
-coefficient field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as
-`s → -∞`, uniformly in `t`. Suppose that `D` and `D_N` have bounded linear right inverses `Q₁` and
-`Q₂`.
+/-- *Gluing a cylinder operator into an end of an operator on a sphere with moving input ends, on
+$`W^{1,p}`.* Let the discs $`|w - c(i)| < |a(i)| / 2` of the input ends be pairwise disjoint and
+contained in the disc $`|w| \le 2 \exp (2\pi)`, and let $`2 \le p < \infty`. Let $`D` be a
+first-order operator on the sphere minus the centers $`c(i)`, realized from $`W^{1,p}_0` to $`L^p`
+of the metric $`\rho (ds^2 + dt^2)` of the cylindrical weight $`\rho =`
+{lean}`TauCeti.Floer.movingEndsWeight c`, with values in {lean}`W`, through a coefficient field
+{lean}`M` on orthonormal jets, essentially bounded for the area measure, as for
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section")}`TauCeti.SymplecticForm.floerConformalW1pOperator`,
+and let $`D_N` be a first-order operator on the cylinder $`\mathbb{R} \times S^1`, realized from
+$`W^{1,p}(\mathbb{R} \times S^1, V)` to $`L^p` through an essentially bounded coefficient field
+{lean}`N`. Suppose that their ends match at the end {lean}`e`: read along its chart with the
+$`W^{1,p}` jet coefficient of the transfer with the cutoff $`1`, the coefficient field of $`D`
+converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)` converges to $`G(t)` as $`s \to -\infty`,
+uniformly in $`t`. Suppose that $`D` and $`D_N` have bounded linear right inverses {lean}`Q₁` and
+{lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀`, every
-first-order operator `D'` on the sphere minus the centers whose coefficient field `M'` is bounded
-by `B`, is within `δ` of `M` where the height on the end `e` is below `R`, and, read along the
-chart of `e`, is within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, has
-a bounded linear right inverse `Lᵖ → W^{1,p}_0` of norm at most `C`. This is the `W^{1,p}`
-counterpart of `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0`, every first-order operator $`D'` on the sphere minus the centers whose coefficient
+field $`M'` is bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height on the end
+{lean}`e` is below $`R`, and, read along the chart of {lean}`e`, is within $`\delta` of the
+translate $`N(s - 2R, t)` where $`s \ge R`, almost everywhere, has a bounded linear right inverse
+$`L^p \to W^{1,p}_0` of norm at most $`C`. This is the $`W^{1,p}` counterpart of
+{name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`. -/
 theorem exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing_w1p (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) (e : Option ι) (hp : 2 ≤ p)

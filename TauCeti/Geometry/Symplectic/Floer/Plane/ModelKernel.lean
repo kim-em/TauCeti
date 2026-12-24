@@ -14,50 +14,56 @@ import TauCeti.Geometry.Symplectic.Floer.Linearization.Pullback
 import TauCeti.Geometry.Symplectic.Floer.Plane.Curvature
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Regularity
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the PSS plane of a quadratic Hamiltonian
 
-Let `F` be a finite-dimensional complex inner product space of complex dimension `n`, a symplectic
-vector space for `ω = Im ⟪·, ·⟫` with the compatible complex structure `i`. For `c ∈ ℝ` the
-quadratic Hamiltonian `(c / 2) ‖y‖²` has the vector field `-c i y`
-(`TauCeti.hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq`), so the constant map `0`
-solves the Floer equation of the positive PSS plane for `(c / 2) ‖y‖²`
-(`TauCeti.SymplecticForm.floerOperator_zero_positive_div_two_mul_norm_sq`); for `0 < c < 2π` its
-asymptotic orbit, the origin, is nondegenerate of Conley–Zehnder index `-n`
-(`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo`). This file proves that for `c ≥ 0`
-the realization `D : W^{1,2}(ℂ, F) → L²(ℂ, F)` of the linearized operator along this plane, for the
-cylindrical weight of the plane, is injective
-(`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`).
-This is the kernel term of the index `dim ker D - dim coker D` of the model plane. The index of a
-model plane is the reference value for the index of PSS planes, which is invariant under
-deformations of the data and additive when a Floer cylinder is glued into the end of the plane.
+Let $`F` be a finite-dimensional complex inner product space of complex dimension $`n`, a symplectic
+vector space for $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` with the compatible
+complex structure $`i`. For $`c \in \mathbb{R}` the quadratic Hamiltonian $`(c / 2) \|y\|^2` has the
+vector field $`-c i y` ({name}`TauCeti.hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq`),
+so the constant map $`0` solves the Floer equation of the positive PSS plane for $`(c / 2) \|y\|^2`
+({forward}`TauCeti.SymplecticForm.floerOperator_zero_positive_div_two_mul_norm_sq`); for
+$`0 < c < 2\pi` its asymptotic orbit, the origin, is nondegenerate of Conley–Zehnder index $`-n`
+({name}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo`). This file proves that for
+$`c \ge 0` the realization $`D : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of the linearized
+operator along this plane, for the cylindrical weight of the plane, is injective
+({forward}`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`).
+This is the kernel term of the index $`\dim \ker D - \dim \operatorname{coker} D` of the model
+plane. The index of a model plane is the reference value for the index of PSS planes, which is
+invariant under deformations of the data and additive when a Floer cylinder is glued into the end of
+the plane.
 
-The proof reads the operator on the end `w = e^{2π(s + it)}` of the plane, where the perturbation
-is `β(s - 1) (c / 2) ‖y‖² dt` for the smooth transition `β`
-(`TauCeti.Floer.PSSPlane.perturbation_cylindricalEndLift`), so that the linearized operator is
-`∂s + i ∂t - c β(s - 1)`.
+The proof reads the operator on the end $`w = e^{2\pi(s + it)}` of the plane, where the perturbation
+is $`\beta(s - 1) (c / 2) \|y\|^2 \, dt` for the smooth transition $`\beta`
+({name}`TauCeti.Floer.PSSPlane.perturbation_cylindricalEndLift`), so that the linearized operator is
+$`\partial s + i \partial t - c \beta(s - 1)`.
 
-* **Kernel elements are classical solutions.** For an element `(√ρ ξ, ξ_s, ξ_t)` of the kernel,
-  `ξ` is a weak solution of a real Cauchy–Riemann equation with smooth coefficients, so it has a
-  `C¹` representative solving the equation classically
-  (`TauCeti.ConformalSobolev.exists_contDiffOn_ae_eq_of_ae_cauchyRiemann`), with `∫ ρ ‖ξ‖² < ∞`,
-  so `D` is injective if such solutions vanish
-  (`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_of_eqOn_zero`).
-* **Classical solutions vanish.** On the end, each complex component `⟪v, ξ⟫` solves
-  `∂s f + i ∂t f = c β(s - 1) f`. It is bounded at the pole `s → -∞`, since `ξ` is continuous
-  there, and square integrable at `s → +∞`, where the area factor of the cylindrical weight is
-  bounded below. So it vanishes
-  (`TauCeti.eq_zero_of_cauchyRiemann_of_bounded_of_integrableOn`): its Fourier modes `e^{2πikt}`
-  with `k < 0` blow up at the pole, and those with `k ≥ 0` cannot decay at `s → +∞` when `c ≥ 0`.
+* *Kernel elements are classical solutions.* For an element $`(\sqrt{\rho} \xi, \xi_s, \xi_t)` of
+  the kernel, $`\xi` is a weak solution of a real Cauchy–Riemann equation with smooth coefficients,
+  so it has a $`C^1` representative solving the equation classically
+  ({name (scope := "TauCeti.Analysis.Sobolev.Conformal.Regularity")}`TauCeti.ConformalSobolev.exists_contDiffOn_ae_eq_of_ae_cauchyRiemann`),
+  with $`\int \rho \|\xi\|^2 < \infty`, so $`D` is injective if such solutions vanish
+  ({name}`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_of_eqOn_zero`).
+* *Classical solutions vanish.* On the end, each complex component $`\langle v, \xi \rangle` solves
+  $`\partial s f + i \partial t f = c \beta(s - 1) f`. It is bounded at the pole $`s \to -\infty`,
+  since $`\xi` is continuous there, and square integrable at $`s \to +\infty`, where the area factor
+  of the cylindrical weight is bounded below. So it vanishes
+  ({name}`TauCeti.eq_zero_of_cauchyRiemann_of_bounded_of_integrableOn`): its Fourier modes
+  $`e^{2\pi i k t}` with $`k < 0` blow up at the pole, and those with $`k \ge 0` cannot decay at
+  $`s \to +\infty` when $`c \ge 0`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS planes and their index.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the operators `∂s + J ∂t + S(s)` and their Fourier modes.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the operators $`\partial s + J \partial t + S(s)` and their
+  Fourier modes.
 -/
 
 public section
@@ -83,25 +89,25 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
 section Data
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The `ds` component, in real coordinates, of the perturbation of the positive PSS plane given by
-`a ‖y‖²`. -/
+/-- The $`ds` component, in real coordinates, of the perturbation of the positive PSS plane given by
+$`a \|y\|^2`. -/
 private noncomputable abbrev modelKs (a : ℝ) : ℝ × ℝ → F → ℝ := fun z x ↦
   positive.perturbation (fun _ y ↦ a * ‖y‖ ^ 2) (Complex.equivRealProdCLM.symm z) x 1
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The `dt` component, in real coordinates, of the perturbation of the positive PSS plane given by
-`a ‖y‖²`. -/
+/-- The $`dt` component, in real coordinates, of the perturbation of the positive PSS plane given by
+$`a \|y\|^2`. -/
 private noncomputable abbrev modelKt (a : ℝ) : ℝ × ℝ → F → ℝ := fun z x ↦
   positive.perturbation (fun _ y ↦ a * ‖y‖ ^ 2) (Complex.equivRealProdCLM.symm z) x I
 
 omit [FiniteDimensional ℂ F] in
-/-- The complex structure `i` of `F`, as a real linear map. -/
+/-- The complex structure $`i` of {lean}`F`, as a real linear map. -/
 private noncomputable abbrev modelJ : F →L[ℝ] F :=
   (AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The perturbation of the positive PSS plane given by `a ‖y‖²`, evaluated on a tangent vector
-`v` of the domain at `w`, is a multiple of `‖x‖²`. -/
+/-- The perturbation of the positive PSS plane given by $`a \|y\|^2`, evaluated on a tangent vector
+{lean}`v` of the domain at {lean}`w`, is a multiple of $`\|x\|^2`. -/
 private theorem exists_perturbation_mul_norm_sq (a : ℝ) (w v : ℂ) :
     ∃ c : ℝ, (fun x : F ↦ positive.perturbation (fun _ y ↦ a * ‖y‖ ^ 2) w x v) =
       fun x ↦ c * ‖x‖ ^ 2 :=
@@ -119,10 +125,10 @@ private theorem exists_hamiltonianVectorField_perturbation_mul_norm_sq (a : ℝ)
   exact ⟨(-2 * c : ℝ) * I, by rw [hc, hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq]⟩
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- **The model data read on the end.** Along the end lift `ψ` of the positive plane in real
-coordinates, the perturbation of `a ‖y‖²` pulls back to `β(s - 1) a ‖y‖² dt`, for the smooth
-transition `β`: its value on a tangent vector `v` of the cylinder at `ζ` is
-`v₂ β(ζ₁ - 1) a ‖x‖²`. -/
+/-- *The model data read on the end.* Along the end lift $`\psi` of the positive plane in real
+coordinates, the perturbation of $`a \|y\|^2` pulls back to $`\beta(s - 1) a \|y\|^2 \, dt`, for the
+smooth transition $`\beta`: its value on a tangent vector {lean}`v` of the cylinder at {lean}`ζ` is
+$`v_2 \beta(\zeta_1 - 1) a \|x\|^2`. -/
 private theorem perturbationPullback_mul_norm_sq (a : ℝ) (v ζ : ℝ × ℝ) :
     perturbationPullback (realChart positive.cylindricalEndLift) (modelKs a) (modelKt a) v ζ =
       fun x : F ↦ (v.2 * Real.smoothTransition (ζ.1 - 1) * a) * ‖x‖ ^ 2 := by
@@ -135,16 +141,16 @@ private theorem perturbationPullback_mul_norm_sq (a : ℝ) (v ζ : ℝ × ℝ) :
   ring
 
 /-- The Hamiltonian vector field of the pulled-back model datum: multiplication by
-`-2 v₂ β(ζ₁ - 1) a i`. -/
+$`-2 v_2 \beta(\zeta_1 - 1) a i`. -/
 private theorem hamiltonianVectorField_perturbationPullback_mul_norm_sq (a : ℝ) (v ζ : ℝ × ℝ) :
     (imInnerSymplecticForm F).hamiltonianVectorField
       (perturbationPullback (realChart positive.cylindricalEndLift) (modelKs a) (modelKt a) v ζ) =
       fun y ↦ ((-2 * (v.2 * Real.smoothTransition (ζ.1 - 1) * a) : ℝ) * I : ℂ) • y := by
   rw [perturbationPullback_mul_norm_sq, hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq]
 
-/-- **The zeroth-order part of the linearized operator on the end.** For the constant structure
-`i`, along the constant map `0`, the zeroth-order part of the linearized operator of the pulled-back
-model datum `β(s - 1) a ‖y‖² dt` is multiplication by `-2 a β(s - 1)`. -/
+/-- *The zeroth-order part of the linearized operator on the end.* For the constant structure $`i`,
+along the constant map $`0`, the zeroth-order part of the linearized operator of the pulled-back
+model datum $`\beta(s - 1) a \|y\|^2 \, dt` is multiplication by $`-2 a \beta(s - 1)`. -/
 private theorem floerLinearizationCoeff_perturbationPullback_mul_norm_sq (a : ℝ) (ζ : ℝ × ℝ)
     (v : F) :
     (imInnerSymplecticForm F).floerLinearizationCoeff (fun _ _ ↦ modelJ)
@@ -186,9 +192,10 @@ private theorem differentiable_hamiltonianVectorField_perturbation_mul_norm_sq (
   rw [hc]
   exact ⟨fun y ↦ (differentiableAt_id.const_smul c), smul_zero c⟩
 
-/-- **The constant map is a solution.** For every `c ∈ ℝ` and every almost complex structure `J`,
-the constant map `0` solves the Floer equation of the positive PSS plane for the Hamiltonian
-`(c / 2) ‖y‖²` everywhere: the Hamiltonian vector field `-c i y` vanishes at the origin. -/
+/-- *The constant map is a solution.* For every $`c \in \mathbb{R}` and every almost complex
+structure {lean}`J`, the constant map $`0` solves the Floer equation of the positive PSS plane for
+the Hamiltonian $`(c / 2) \|y\|^2` everywhere: the Hamiltonian vector field $`-c i y` vanishes at
+the origin. -/
 theorem floerOperator_zero_positive_div_two_mul_norm_sq (c : ℝ) (J : ℝ × ℝ → F → F →L[ℝ] F)
     (z : ℝ × ℝ) :
     (imInnerSymplecticForm F).floerOperator J
@@ -207,8 +214,10 @@ end Data
 
 section Classical
 
-/-- **The model operator on the end.** Along the end lift `ψ`, a section `ξ` annihilated by the
-linearized operator of the model plane solves `∂s (ξ ∘ ψ) + i ∂t (ξ ∘ ψ) = 2 a β(s - 1) (ξ ∘ ψ)`. -/
+/-- *The model operator on the end.* Along the end lift $`\psi`, a section {lean}`ξ` annihilated by
+the linearized operator of the model plane solves
+$`\partial s (\xi \circ \psi) + i \partial t (\xi \circ \psi) = 2 a \beta(s - 1) (\xi \circ \psi)`.
+-/
 private theorem fderiv_comp_realChart_add_I_smul_eq {a : ℝ} {ξ : ℝ × ℝ → F}
     (hξ : ContDiff ℝ 1 ξ)
     (hD : ∀ z, (imInnerSymplecticForm F).floerLinearization
@@ -238,9 +247,11 @@ private theorem fderiv_comp_realChart_add_I_smul_eq {a : ℝ} {ξ : ℝ × ℝ �
   linear_combination (norm := module) h
 
 omit [FiniteDimensional ℂ F] in
-/-- The complex components `⟪w, ξ ∘ ψ⟫` of a `C¹` section `ξ` of the plane with `∫ ρ ‖ξ‖² < ∞`,
-solving `∂s (ξ ∘ ψ) + i ∂t (ξ ∘ ψ) = 2 a β(s - 1) (ξ ∘ ψ)` on the end for some `a ≥ 0`, vanish: they
-are bounded at the pole and square integrable at `s → +∞`. -/
+/-- The complex components $`\langle w, \xi \circ \psi \rangle` of a $`C^1` section {lean}`ξ` of the
+plane with $`\int \rho \|\xi\|^2 < \infty`, solving
+$`\partial s (\xi \circ \psi) + i \partial t (\xi \circ \psi) = 2 a \beta(s - 1) (\xi \circ \psi)`
+on the end for some $`a \ge 0`, vanish: they are bounded at the pole and square integrable at
+$`s \to +\infty`. -/
 private theorem inner_comp_realChart_eq_zero {a : ℝ} (ha : 0 ≤ a) {ξ : ℝ × ℝ → F}
     (hξ : ContDiff ℝ 1 ξ)
     (hD : ∀ ζ, fderiv ℝ (ξ ∘ realChart positive.cylindricalEndLift) ζ (1, 0) +
@@ -295,11 +306,12 @@ private theorem inner_comp_realChart_eq_zero {a : ℝ} (ha : 0 ≤ a) {ξ : ℝ 
     (fun s hs ↦ by rw [Real.smoothTransition.zero_of_nonpos (by linarith), mul_zero])
     (fun s _ ↦ mul_nonneg (by positivity) (Real.smoothTransition.nonneg _)) hC hi2
 
-/-- **Classical solutions of the model operator vanish.** Let `a ≥ 0` and let `ξ` be a `C¹` section
-of the plane annihilated by the linearized operator of the model plane along the constant map `0`,
-with `∫ ρ ‖ξ‖² < ∞` for the cylindrical weight `ρ`. Then `ξ = 0`. Read on the end, `ξ` solves
-`∂s ξ + i ∂t ξ = 2 a β(s - 1) ξ`; its Fourier modes `e^{2πikt}` with `k ≥ 0` cannot decay at
-`s → +∞`, and those with `k < 0` blow up at the pole `s → -∞`, where `ξ` is bounded. -/
+/-- *Classical solutions of the model operator vanish.* Let $`a \ge 0` and let {lean}`ξ` be a $`C^1`
+section of the plane annihilated by the linearized operator of the model plane along the constant
+map $`0`, with $`\int \rho \|\xi\|^2 < \infty` for the cylindrical weight $`\rho`. Then $`\xi = 0`.
+Read on the end, {lean}`ξ` solves $`\partial s \xi + i \partial t \xi = 2 a \beta(s - 1) \xi`; its
+Fourier modes $`e^{2\pi i k t}` with $`k \ge 0` cannot decay at $`s \to +\infty`, and those with
+$`k < 0` blow up at the pole $`s \to -\infty`, where {lean}`ξ` is bounded. -/
 private theorem eq_zero_of_floerLinearization_mul_norm_sq_eq_zero {a : ℝ} (ha : 0 ≤ a)
     {ξ : ℝ × ℝ → F} (hξ : ContDiff ℝ 1 ξ)
     (hD : ∀ z, (imInnerSymplecticForm F).floerLinearization
@@ -316,7 +328,7 @@ end Classical
 
 section Sobolev
 
-/-- The perturbed derivative of the constant map `0` vanishes for the model data. -/
+/-- The perturbed derivative of the constant map $`0` vanishes for the model data. -/
 private theorem perturbedFDeriv_zero_mul_norm_sq (a : ℝ) (z : ℝ × ℝ) :
     (imInnerSymplecticForm F).perturbedFDeriv
       (modelKs a) (modelKt a) 0 z = 0 := by
@@ -345,7 +357,7 @@ private theorem memLp_floerConformalJetCoeff_mul_norm_sq (a : ℝ) :
       rw [sliceDefect_def, hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq]
       simp
 
-/-- The zeroth-order part `C` of the linearized operator of the model plane is smooth. -/
+/-- The zeroth-order part $`C` of the linearized operator of the model plane is smooth. -/
 private theorem contDiff_floerLinearizationCoeff_mul_norm_sq (a : ℝ) :
     ContDiff ℝ 1 ((imInnerSymplecticForm F).floerLinearizationCoeff (fun _ _ ↦ modelJ)
       (modelKs a) (modelKt a) 0) := by
@@ -360,11 +372,12 @@ private theorem contDiff_floerLinearizationCoeff_mul_norm_sq (a : ℝ) :
         hH I).contDiffAt.of_le (by norm_num))
       contDiffAt_const
 
-/-- **The linearized operator of the quadratic model plane is injective.** Let `F` be a
-finite-dimensional complex inner product space with the symplectic form `Im ⟪·, ·⟫` and the
-complex structure `i`, and let `c ≥ 0`. Along the constant map `0`, which solves the Floer equation
-of the positive PSS plane for the Hamiltonian `(c / 2) ‖y‖²`, the realization
-`D : W^{1,2}(ℂ, F) → L²(ℂ, F)` of the linearized operator is injective. -/
+/-- *The linearized operator of the quadratic model plane is injective.* Let {lean}`F` be a
+finite-dimensional complex inner product space with the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` and the complex structure $`i`, and let
+$`c \ge 0`. Along the constant map $`0`, which solves the Floer equation of the positive PSS plane
+for the Hamiltonian $`(c / 2) \|y\|^2`, the realization
+$`D : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of the linearized operator is injective. -/
 theorem injective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq {c : ℝ}
     (hc : 0 ≤ c) :
     Injective ((imInnerSymplecticForm F).floerConformalSobolevOperator univ

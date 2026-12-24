@@ -12,74 +12,84 @@ import TauCeti.Geometry.Symplectic.Floer.EndLinearization.Chart
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.FloerOperator
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pre-gluing error of the pre-glued pair of pants
 
-Let `u` be a Floer pair of pants on `S = ℂ ∖ {0, 1}`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose
-end `q` converges exponentially to a one-periodic orbit `x`, and let `v` be a Floer cylinder
-breaking off that end at `x`. Gluing the broken configuration `(u, v)` starts from the pre-glued
-pair of pants `w_R = preglueEnd q x u v R` (`TauCeti.Floer.preglueEnd`), which is `u` up to the
-height `R - 1` of the end `q` and the translate `v(s - 2R, t)` beyond `R + 1`. The Newton
-iteration that corrects `w_R` to a solution starts from its Floer operator `F(w_R)`, which must be
-small in the norm of the target of the linearized operator
-`D_{w_R} : W^{1,2}_0(S) → L²(S)` (`TauCeti.SymplecticForm.floerConformalSobolevOperator`), that is
-`L²(S)` for the Lebesgue measure of the coordinates. On `W^{1,p}_0(S)` of the cylindrical metric
-`ρ (ds² + dt²)`, for the cylindrical weight `ρ = TauCeti.Floer.cylindricalWeight` and `p > 2`, the
-linearized operator `TauCeti.SymplecticForm.floerConformalW1pOperator` takes values in
-`Lᵖ(S, ρ ds dt)`, and the defect is `ρ^(-1/2) F(w_R)`, the Floer operator measured in the metric.
+Let $`u` be a Floer pair of pants on $`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose end $`q` converges exponentially to a
+one-periodic orbit $`x`, and let $`v` be a Floer cylinder breaking off that end at $`x`. Gluing the
+broken configuration $`(u, v)` starts from the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`), which is $`u`
+up to the height $`R - 1` of the end $`q` and the translate $`v(s - 2R, t)` beyond $`R + 1`. The
+Newton iteration that corrects $`w_R` to a solution starts from its Floer operator $`F(w_R)`, which
+must be small in the norm of the target of the linearized operator
+$`D_{w_R} : W^{1,2}_0(S) \to L^2(S)`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal")}`TauCeti.SymplecticForm.floerConformalSobolevOperator`),
+that is $`L^2(S)` for the Lebesgue measure of the coordinates. On $`W^{1,p}_0(S)` of the cylindrical
+metric $`\rho (ds^2 + dt^2)`, for the cylindrical weight
+{forward_lean}`ρ = TauCeti.Floer.cylindricalWeight` and $`p > 2`, the linearized operator
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section")}`TauCeti.SymplecticForm.floerConformalW1pOperator`
+takes values in $`L^p(S, \rho ds dt)`, and the defect is $`\rho^{-1/2} F(w_R)`, the Floer operator
+measured in the metric.
 
-This file proves that it is exponentially small in both norms: for every large `R`, `F(w_R)` lies
-in `L²(S)` with `‖F(w_R)‖_{L²(S)} ≤ C' e^{-κ R}`
-(`TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le`), and
-for every exponent `p`, `ρ^(-1/2) F(w_R)` lies in `Lᵖ(S, ρ ds dt)` with norm at most
-`C'_p e^{-κ R}` (in the namespace `TauCeti.SymplecticForm`,
-`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le`). The pointwise
-bound in the end chart is
-`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le`; the cylinder
-version of the `L²` bound is, in the namespace `TauCeti.SymplecticForm`,
-`exists_eventually_memLp_and_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero`.
+This file proves that it is exponentially small in both norms: for every large $`R`, $`F(w_R)` lies
+in $`L^2(S)` with $`\|F(w_R)\|_{L^2(S)} \le C' e^{-\kappa R}`
+({forward}`TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le`),
+and for every exponent $`p`, $`\rho^{-1/2} F(w_R)` lies in $`L^p(S, \rho ds dt)` with norm at most
+$`C'_p e^{-\kappa R}` (in the namespace {name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le`).
+The pointwise bound in the end chart is
+{name}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le`; the cylinder
+version of the $`L^2` bound is, in the namespace {name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero)}`exists_eventually_memLp_and_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero`.
 
-The proof reads `F(w_R)` in the positive end chart `φ'_q`, which covers `S` up to a point.
+The proof reads $`F(w_R)` in the positive end chart $`\varphi'_q`, which covers $`S` up to a point.
 
-* **Off the neck `F(w_R)` vanishes.** Below the height `R - 1` of the end `q`, and away from it,
-  `w_R` agrees with `u` near the point, so `F(w_R) = F(u) = 0`. Beyond the height `R + 1` the
-  Floer operator of the end data along `w_R ∘ φ'_q` is that of the translate of `v`, which
-  vanishes.
-* **On the end, the two Floer operators determine each other.** Since `φ'_q` is holomorphic with
-  `dφ'_q = a + i b`, the Floer operator of the end data along `w ∘ φ'_q` at `ζ` is
-  `F' = a F(w) - b J F(w)` at `φ'_q ζ` (`TauCeti.SymplecticForm.floerOperator_comp_of_chart`), and
-  conversely `F(w) = (a² + b²)⁻¹ (a F' + b J F')`, as `(a + b J)(a - b J) = a² + b²`. The
-  conformal scale `λ` of `φ'_q` has `λ² = a² + b²`
-  (`TauCeti.Floer.sq_positiveEndChartScale_eq_sq_add_sq`), so
-  `λ F(w_R) ∘ φ'_q = λ⁻¹ (a F' + b J F')`, the scaled end error
-  (`TauCeti.SymplecticForm.scaledEndError`,
-  `TauCeti.SymplecticForm.positiveEndChartScale_smul_eq_scaledEndError`), has norm at most
-  `(1 + ‖J‖) ‖F'‖` (`TauCeti.SymplecticForm.norm_scaledEndError_le`).
-* **On the neck it is small.** On `[R - 1, R + 1] × [0, 1]` the pre-glued map stays near the orbit,
-  where the structures are bounded
-  (`TauCeti.SymplecticForm.exists_eventually_norm_le_preglueEnd_comp`), and `F'` is at most a
-  constant times `e^{-κ R}`, so the scaled end error is too (in the namespace
-  `TauCeti.SymplecticForm`, `exists_eventually_continuousOn_and_norm_scaledEndError_preglueEnd_le`).
-* **Changing variables.** The function `λ F(w_R) ∘ φ'_q` on the strip, supported in the neck of
-  area `2`, has `L²` norm at most `2 (1 + M) C e^{-κ R}`, and reading it back on `S` divided by
-  `λ` preserves the `L²` norm (`TauCeti.ConformalBandChart.eLpNorm_inv_smul_comp_bandCoord`,
-  `TauCeti.Floer.memLp_and_eLpNorm_le_of_ae_eq_inv_smul_indicator`).
-* **The cylindrical metric.** On the neck `s ≥ 0`, so the cylindrical weight compares with the
-  conformal scale: `2π ≤ λ √ρ`
-  (`TauCeti.Floer.two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight`) and
-  `ρ λ² ≤ 20π²`
-  (`TauCeti.Floer.cylindricalWeight_positiveEndChart_mul_sq_positiveEndChartScale_le`). Hence
-  `ρ^(-1/2) F(w_R)` is at most `(1 + M) C e^{-κ R} / (2π)` on the part of `S` over the neck, which
-  has area at most `40π²` for `ρ ds dt`, and vanishes elsewhere
-  (`TauCeti.ConformalBandChart.memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator`,
-  `TauCeti.Floer.memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator`).
+* *Off the neck $`F(w_R)` vanishes.* Below the height $`R - 1` of the end $`q`, and away from it,
+  $`w_R` agrees with $`u` near the point, so $`F(w_R) = F(u) = 0`. Beyond the height $`R + 1` the
+  Floer operator of the end data along $`w_R \circ \varphi'_q` is that of the translate of $`v`,
+  which vanishes.
+* *On the end, the two Floer operators determine each other.* Since $`\varphi'_q` is holomorphic
+  with $`d\varphi'_q = a + i b`, the Floer operator of the end data along $`w \circ \varphi'_q` at
+  $`\zeta` is $`F' = a F(w) - b J F(w)` at $`\varphi'_q \zeta`
+  ({name}`TauCeti.SymplecticForm.floerOperator_comp_of_chart`), and conversely
+  $`F(w) = (a^2 + b^2)^{-1} (a F' + b J F')`, as $`(a + b J)(a - b J) = a^2 + b^2`. The conformal
+  scale $`\lambda` of $`\varphi'_q` has $`\lambda^2 = a^2 + b^2`
+  ({name}`TauCeti.Floer.sq_positiveEndChartScale_eq_sq_add_sq`), so
+  $`\lambda F(w_R) \circ \varphi'_q = \lambda^{-1} (a F' + b J F')`, the scaled end error
+  ({forward}`TauCeti.SymplecticForm.scaledEndError`,
+  {forward}`TauCeti.SymplecticForm.positiveEndChartScale_smul_eq_scaledEndError`), has norm at most
+  $`(1 + \|J\|) \|F'\|` ({forward}`TauCeti.SymplecticForm.norm_scaledEndError_le`).
+* *On the neck it is small.* On $`[R - 1, R + 1] \times [0, 1]` the pre-glued map stays near the
+  orbit, where the structures are bounded
+  ({forward}`TauCeti.SymplecticForm.exists_eventually_norm_le_preglueEnd_comp`), and $`F'` is at
+  most a constant times $`e^{-\kappa R}`, so the scaled end error is too (in the namespace
+  {name}`TauCeti.SymplecticForm`,
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_continuousOn_and_norm_scaledEndError_preglueEnd_le)}`exists_eventually_continuousOn_and_norm_scaledEndError_preglueEnd_le`).
+* *Changing variables.* The function $`\lambda F(w_R) \circ \varphi'_q` on the strip, supported in
+  the neck of area $`2`, has $`L^2` norm at most $`2 (1 + M) C e^{-\kappa R}`, and reading it back
+  on $`S` divided by $`\lambda` preserves the $`L^2` norm
+  ({name}`TauCeti.ConformalBandChart.eLpNorm_inv_smul_comp_bandCoord`,
+  {name}`TauCeti.Floer.memLp_and_eLpNorm_le_of_ae_eq_inv_smul_indicator`).
+* *The cylindrical metric.* On the neck $`s \ge 0`, so the cylindrical weight compares with the
+  conformal scale: $`2\pi \le \lambda \sqrt{\rho}`
+  ({name}`TauCeti.Floer.two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight`) and
+  $`\rho \lambda^2 \le 20\pi^2`
+  ({name}`TauCeti.Floer.cylindricalWeight_positiveEndChart_mul_sq_positiveEndChartScale_le`). Hence
+  $`\rho^{-1/2} F(w_R)` is at most $`(1 + M) C e^{-\kappa R} / (2\pi)` on the part of $`S` over the
+  neck, which has area at most $`40\pi^2` for $`\rho ds dt`, and vanishes elsewhere
+  ({name}`TauCeti.ConformalBandChart.memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator`,
+  {name}`TauCeti.Floer.memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator`).
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the pre-gluing construction and its error estimate.
 -/
 
@@ -97,11 +107,12 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {H : Puncture → ℝ → V → ℝ} {q : Puncture} {J : ℝ × ℝ → V → AlmostComplexStructure V}
   {Je : ℝ → V → AlmostComplexStructure V} {R₁ : ℝ} {Ks Kt : ℝ × ℝ → V → ℝ}
 
-/-- **The scaled end error.** The Floer operator `F'` of the end data `(J_e, 0, H_e)` along a map
-`W` of the end chart, read back on `S` by inverting the transformation law under `φ'_q` and
-multiplied by the conformal scale `λ` of `φ'_q`: the vector `λ⁻¹ (a F' + b J_e F')` at `ζ`, for
-`(a, b) = dφ'_q (1, 0)`. Where `W = w ∘ φ'_q` and the data of `S` are the end data, it is `λ F(w)`
-at `φ'_q ζ` (`positiveEndChartScale_smul_eq_scaledEndError`). -/
+/-- *The scaled end error.* The Floer operator $`F'` of the end data $`(J_e, 0, H_e)` along a map
+{lean}`W` of the end chart, read back on $`S` by inverting the transformation law under
+$`\varphi'_q` and multiplied by the conformal scale $`\lambda` of $`\varphi'_q`: the vector
+$`\lambda^{-1} (a F' + b J_e F')` at {lean}`ζ`, for $`(a, b) = d\varphi'_q (1, 0)`. Where
+$`W = w \circ \varphi'_q` and the data of $`S` are the end data, it is $`\lambda F(w)` at
+$`\varphi'_q \zeta` ({forward}`positiveEndChartScale_smul_eq_scaledEndError`). -/
 noncomputable def scaledEndError (ω : SymplecticForm V) (q : Puncture)
     (Je : ℝ → V → V →L[ℝ] V) (He : ℝ → V → ℝ) (W : ℝ × ℝ → V) (ζ : ℝ × ℝ) : V :=
   (positiveEndChartScale q ζ)⁻¹ •
@@ -126,11 +137,12 @@ theorem scaledEndError_eq_zero_of_floerOperator_eq_zero (ω : SymplecticForm V) 
     scaledEndError ω q Je He W ζ = 0 := by
   simp [scaledEndError_def, h]
 
-/-- **The Floer operator on the end, from its reading in the positive end chart.** If the Floer
-operator `F'` of the end data `(J_e, 0, H_e)` along `w ∘ φ'_q` at `ζ` is `a F - b J_e F` for a
-vector `F` and `(a, b) = dφ'_q (1, 0)`, as it is for the Floer operator `F = F(w)` on `S` at
-`φ'_q ζ` where the data of `S` are the end data (`floerOperator_comp_of_chart`), then the conformal
-scale `λ` of `φ'_q` times `F` is the scaled end error `λ⁻¹ (a F' + b J_e F')`. -/
+/-- *The Floer operator on the end, from its reading in the positive end chart.* If the Floer
+operator $`F'` of the end data $`(J_e, 0, H_e)` along $`w \circ \varphi'_q` at {lean}`ζ` is
+$`a F - b J_e F` for a vector {lean}`F` and $`(a, b) = d\varphi'_q (1, 0)`, as it is for the Floer
+operator $`F = F(w)` on $`S` at $`\varphi'_q \zeta` where the data of $`S` are the end data
+({name}`floerOperator_comp_of_chart`), then the conformal scale $`\lambda` of $`\varphi'_q` times
+{lean}`F` is the scaled end error $`\lambda^{-1} (a F' + b J_e F')`. -/
 theorem positiveEndChartScale_smul_eq_scaledEndError (ω : SymplecticForm V) (q : Puncture)
     {Je : ℝ → V → AlmostComplexStructure V} {He : ℝ → V → ℝ} {w : ℝ × ℝ → V} {ζ : ℝ × ℝ} {F : V}
     (h : ω.floerOperator (fun p y ↦ (Je p.2 y).toLinearMap.toContinuousLinearMap) (fun _ _ ↦ 0)
@@ -147,8 +159,9 @@ theorem positiveEndChartScale_smul_eq_scaledEndError (ω : SymplecticForm V) (q 
     ← sq_positiveEndChartScale_eq_sq_add_sq, smul_smul, sq, ← mul_assoc,
     inv_mul_cancel₀ hsc.ne', one_mul]
 
-/-- **The scaled end error is controlled by the end error.**
-`‖λ⁻¹ (a F' + b J F')‖ ≤ (1 + M) ‖F'‖` when `‖J‖ ≤ M`, since `|a|, |b| ≤ λ`. -/
+/-- *The scaled end error is controlled by the end error.*
+$`\|\lambda^{-1} (a F' + b J F')\| \le (1 + M) \|F'\|` when $`\|J\| \le M`, since
+$`|a|, |b| \le \lambda`. -/
 theorem norm_scaledEndError_le (ω : SymplecticForm V) (q : Puncture)
     (Je : ℝ → V → V →L[ℝ] V) (He : ℝ → V → ℝ) (W : ℝ × ℝ → V) {ζ : ℝ × ℝ} {M : ℝ}
     (hM : ‖Je ζ.2 (W ζ)‖ ≤ M) :
@@ -166,8 +179,8 @@ theorem norm_scaledEndError_le (ω : SymplecticForm V) (q : Puncture)
             (norm_nonneg _) hsc.le)
     _ = _ := by ring
 
-/-- The scaled end error `λ⁻¹ (a F' + b J F')` is continuous on an open set where the map `W` is
-`C¹`, for a continuous family `J_e` and a `C¹` Hamiltonian `H_e`. -/
+/-- The scaled end error $`\lambda^{-1} (a F' + b J F')` is continuous on an open set where the map
+{lean}`W` is $`C^1`, for a continuous family $`J_e` and a $`C^1` Hamiltonian $`H_e`. -/
 theorem continuousOn_scaledEndError (ω : SymplecticForm V) (q : Puncture)
     {Je : ℝ → V → V →L[ℝ] V} (hJe : Continuous (uncurry Je)) {He : ℝ → V → ℝ}
     (hHe : ContDiff ℝ 1 (uncurry He)) {W : ℝ × ℝ → V} {U : Set (ℝ × ℝ)} (hU : IsOpen U)
@@ -194,10 +207,11 @@ theorem continuousOn_scaledEndError (ω : SymplecticForm V) (q : Puncture)
     (positiveEndChartScale_pos q ζ).ne').smul ((hab.fst.continuousOn.smul hFc).add
       (hab.snd.continuousOn.smul (hJW.clm_apply hFc)))
 
-/-- **The structures along the neck are bounded.** If `u ∘ φ'_q` converges to the orbit `x`
-exponentially as `s → ∞` and `v` as `s → -∞`, uniformly in `t ∈ [0, 1]`, then for every large `R`
-the pre-glued pair of pants read in the end chart stays within `1` of `x` on the neck
-`[R - 1, R + 1] × [0, 1]`, where a continuous family `J_e` is bounded. -/
+/-- *The structures along the neck are bounded.* If $`u \circ \varphi'_q` converges to the orbit
+{lean}`x` exponentially as $`s \to \infty` and {lean}`v` as $`s \to -\infty`, uniformly in
+$`t \in [0, 1]`, then for every large $`R` the pre-glued pair of pants read in the end chart stays
+within $`1` of {lean}`x` on the neck $`[R - 1, R + 1] \times [0, 1]`, where a continuous family
+$`J_e` is bounded. -/
 theorem exists_eventually_norm_le_preglueEnd_comp {Je : ℝ → V → V →L[ℝ] V}
     (hJe : Continuous (uncurry Je)) {x : ℝ → V} (hxc : Continuous x) (hxp : Periodic x 1)
     {u v : ℝ × ℝ → V} (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1) {C κ : ℝ} (hκ : 0 < κ)
@@ -235,15 +249,16 @@ theorem exists_eventually_norm_le_preglueEnd_comp {Je : ℝ → V → V →L[ℝ
     exact h.trans (by linarith [(hu₁ ζ.2 hζ.2).trans hu₂, (hv₁ ζ.2 hζ.2).trans hv₂])
   simpa using hM (ζ.2, _ - x ζ.2) ⟨hζ.2, by simpa using hξ⟩
 
-/-- **The scaled end error on the neck.** Let `H_e` be a `C²` Hamiltonian and `J_e` a continuous
-family of endomorphisms, the cylindrical data of the end `q` in its positive end chart `φ'_q`, and
-let `x` be an orbit of `X_{H_e}` of period one. Let `u ∘ φ'_q` be `C¹` on the part `s > 0` of the
-end, solve the Floer equation of the datum `H_e(t) dt` beyond the height `T` and converge to `x` in
-`C¹` at the exponential rate `κ > 0`, and let `v` be `C¹`, of period one in `t`, solving that
-equation for `s ≤ 0` and converging to `x` at the same rate as `s → -∞`. Then there is a constant
-`c` such that for every large `R` the scaled end error `Φ_R` of the end datum along `w_R ∘ φ'_q`,
-for the pre-glued pair of pants `w_R = preglueEnd q x u v R`, is continuous on the neck
-`[R - 1, R + 1] × [0, 1]` and bounded there by `c e^{-κ R}`. -/
+/-- *The scaled end error on the neck.* Let $`H_e` be a $`C^2` Hamiltonian and $`J_e` a continuous
+family of endomorphisms, the cylindrical data of the end {lean}`q` in its positive end chart
+$`\varphi'_q`, and let {lean}`x` be an orbit of $`X_{H_e}` of period one. Let $`u \circ \varphi'_q`
+be $`C^1` on the part $`s > 0` of the end, solve the Floer equation of the datum $`H_e(t) dt` beyond
+the height {lean}`T` and converge to {lean}`x` in $`C^1` at the exponential rate $`\kappa > 0`, and
+let {lean}`v` be $`C^1`, of period one in $`t`, solving that equation for $`s \le 0` and converging
+to {lean}`x` at the same rate as $`s \to -\infty`. Then there is a constant $`c` such that for every
+large $`R` the scaled end error $`\Phi_R` of the end datum along $`w_R \circ \varphi'_q`, for the
+pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`, is continuous on the neck
+$`[R - 1, R + 1] \times [0, 1]` and bounded there by $`c e^{-\kappa R}`. -/
 theorem exists_eventually_continuousOn_and_norm_scaledEndError_preglueEnd_le
     (ω : SymplecticForm V) (q : Puncture) {Je : ℝ → V → V →L[ℝ] V} {He : ℝ → V → ℝ}
     (hHe : ContDiff ℝ 2 (uncurry He)) (hJe : Continuous (uncurry Je)) {x : ℝ → V}
@@ -299,11 +314,12 @@ theorem exists_eventually_continuousOn_and_norm_scaledEndError_preglueEnd_le
     (hR ζ ⟨by simp only [mem_Ioi]; linarith [hζ.1.1, le_max_left T 0], hζ.2⟩
       (by simp only [mem_Iic]; linarith [hζ.1.2])) (by positivity)
 
-/-- **The pre-gluing error on `S`, read in the end chart.** For `R ≥ max R₁ 2 + 2`, at every
-point `z` of `S` the Floer operator of the pre-glued pair of pants `w_R` is `λ⁻¹ 1_N Φ` read in the
-band coordinates of the end `q`, where `N = [R - 1, R + 1] × [0, 1]` is the neck and
-`Φ = λ⁻¹ (a F' + b J F')` for the Floer operator `F'` of the end data along `w_R ∘ φ'_q`: below the
-neck `w_R` agrees with the Floer pair of pants `u`, and beyond it `F'` vanishes. -/
+/-- *The pre-gluing error on $`S`, read in the end chart.* For {lean}`R ≥ max R₁ 2 + 2`, at every
+point {lean}`z` of $`S` the Floer operator of the pre-glued pair of pants $`w_R` is
+$`\lambda^{-1} 1_N \Phi` read in the band coordinates of the end {lean}`q`, where
+$`N = [R - 1, R + 1] \times [0, 1]` is the neck and $`\Phi = \lambda^{-1} (a F' + b J F')` for the
+Floer operator $`F'` of the end data along $`w_R \circ \varphi'_q`: below the neck $`w_R` agrees
+with the Floer pair of pants {lean}`u`, and beyond it $`F'` vanishes. -/
 private theorem floerOperator_preglueEnd_eq_inv_smul_indicator (ω : SymplecticForm V)
     (hH : Periodic (H q) 1) (hHs : ContDiff ℝ 2 (uncurry (H q)))
     (hJeq : ∀ ζ : ℝ × ℝ, R₁ ≤ ζ.1 → J (positiveEndChart q ζ) = Je ζ.2)
@@ -372,11 +388,12 @@ private theorem floerOperator_preglueEnd_eq_inv_smul_indicator (ω : SymplecticF
   rw [scaledEndError_eq_zero_of_floerOperator_eq_zero ω q hFc, smul_eq_zero] at h0
   exact h0.resolve_left hsc.ne'
 
-/-- **The pre-gluing error on `S`, read back from the neck.** Under the hypotheses of
-`exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le`, there is a constant `c` such that
-for every large `R` the scaled end error `Φ_R` of the pre-glued pair of pants `w_R` is continuous
-on the neck `N = [R - 1, R + 1] × [0, 1]` and bounded there by `c e^{-κ R}`, and `F(w_R)` is
-almost everywhere `λ⁻¹ 1_N Φ_R` read in the band coordinates of the end `q`. -/
+/-- *The pre-gluing error on $`S`, read back from the neck.* Under the hypotheses of
+{forward}`exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le`, there is a constant $`c`
+such that for every large $`R` the scaled end error $`\Phi_R` of the pre-glued pair of pants $`w_R`
+is continuous on the neck $`N = [R - 1, R + 1] \times [0, 1]` and bounded there by
+$`c e^{-\kappa R}`, and $`F(w_R)` is almost everywhere $`\lambda^{-1} 1_N \Phi_R` read in the band
+coordinates of the end {lean}`q`. -/
 theorem exists_eventually_floerOperator_preglueEnd_ae_eq_inv_smul_indicator
     (ω : SymplecticForm V)
     (hH : Periodic (H q) 1) (hHs : ContDiff ℝ 2 (uncurry (H q)))
@@ -435,15 +452,17 @@ theorem exists_eventually_floerOperator_preglueEnd_ae_eq_inv_smul_indicator
     fun z hz ↦ floerOperator_preglueEnd_eq_inv_smul_indicator ω hH hHs hJeq hK hx₁ hxp hu huF hv hvp
       hvF hRT hz⟩
 
-/-- **The pre-gluing error of a Floer pair of pants in `L²`.** Let `H_q` be a `C²` Hamiltonian of
-period one, and let `(J, K_s, K_t)` be Floer data on `S = ℂ ∖ {0, 1}` which beyond the height
-`R₁` of the end `q`, in its positive end chart `φ'_q`, are a continuous family `J_e(t)` of almost
-complex structures and the pair-of-pants perturbation. Let `u` be `C¹` on `S` and solve the Floer
-equation `F(u) = 0` there, with its end `q` converging to a one-periodic orbit `x` of the end
-Hamiltonian `H'_q` in `C¹` at the exponential rate `κ > 0`, and let `v` be a `C¹` Floer cylinder
-of period one in `t` for `(J_e, H'_q)` converging to `x` at the same rate as `s → -∞`. Then for
-every large `R` the Floer operator of the pre-glued pair of pants `w_R = preglueEnd q x u v R` lies
-in `L²(S)` and has `L²` norm at most `C' e^{-κ R}`. -/
+/-- *The pre-gluing error of a Floer pair of pants in $`L^2`.* Let $`H_q` be a $`C^2` Hamiltonian of
+period one, and let $`(J, K_s, K_t)` be Floer data on $`S = \mathbb{C} \setminus \{0, 1\}` which
+beyond the height {lean}`R₁` of the end {lean}`q`, in its positive end chart $`\varphi'_q`, are a
+continuous family $`J_e(t)` of almost complex structures and the pair-of-pants perturbation. Let
+{lean}`u` be $`C^1` on $`S` and solve the Floer equation $`F(u) = 0` there, with its end {lean}`q`
+converging to a one-periodic orbit {lean}`x` of the end Hamiltonian $`H'_q` in $`C^1` at the
+exponential rate $`\kappa > 0`, and let {lean}`v` be a $`C^1` Floer cylinder of period one in $`t`
+for $`(J_e, H'_q)` converging to {lean}`x` at the same rate as $`s \to -\infty`. Then for every
+large $`R` the Floer operator of the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` lies in $`L^2(S)` and has $`L^2` norm at most
+$`C' e^{-\kappa R}`. -/
 theorem exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le (ω : SymplecticForm V)
     (hH : Periodic (H q) 1) (hHs : ContDiff ℝ 2 (uncurry (H q)))
     (hJe : Continuous (uncurry fun t y ↦ (Je t y).toLinearMap.toContinuousLinearMap))
@@ -484,15 +503,16 @@ theorem exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le (ω : Sy
   obtain ⟨h₁, h₂⟩ := memLp_and_eLpNorm_le_of_ae_eq_inv_smul_indicator q hcont hbd hae
   exact ⟨h₁, h₂.trans_eq (by ring)⟩
 
-/-- **The pre-gluing error of a Floer pair of pants in `Lᵖ` of the cylindrical metric.** Under the
-hypotheses of `exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le`, for every exponent
-`p` and every large `R` the Floer operator of the pre-glued pair of pants
-`w_R = preglueEnd q x u v R`, measured in the cylindrical metric `ρ (ds² + dt²)` of `S` for the
-cylindrical weight `ρ = cylindricalWeight`, is exponentially small: `ρ^(-1/2) F(w_R)` lies in
-`Lᵖ(S, ρ ds dt)` with norm at most `C' e^{-κ R}`. For `p > 2` this space is the target of the
-linearized operator on `W^{1,p}_0(S)` of the cylindrical metric
-(`TauCeti.SymplecticForm.floerConformalW1pOperator`), in which a Newton iteration measures the
-defect of an approximate solution. -/
+/-- *The pre-gluing error of a Floer pair of pants in $`L^p` of the cylindrical metric.* Under the
+hypotheses of {name}`exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le`, for every
+exponent {lean}`p` and every large $`R` the Floer operator of the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`, measured in the cylindrical metric
+$`\rho (ds^2 + dt^2)` of $`S` for the cylindrical weight {forward_lean}`ρ = cylindricalWeight`, is
+exponentially small: $`\rho^{-1/2} F(w_R)` lies in $`L^p(S, \rho ds dt)` with norm at most
+$`C' e^{-\kappa R}`. For $`p > 2` this space is the target of the linearized operator on
+$`W^{1,p}_0(S)` of the cylindrical metric
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section")}`TauCeti.SymplecticForm.floerConformalW1pOperator`),
+in which a Newton iteration measures the defect of an approximate solution. -/
 theorem exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le
     (ω : SymplecticForm V)
     (hH : Periodic (H q) 1) (hHs : ContDiff ℝ 2 (uncurry (H q)))

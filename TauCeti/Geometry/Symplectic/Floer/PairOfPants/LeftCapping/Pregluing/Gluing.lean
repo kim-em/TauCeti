@@ -47,8 +47,7 @@ Two of the inputs of the iteration, uniformly in $`R`, are proved in
 * *A small defect*: $`\rho_c^{-1/2} F(w_R)` is $`O(e^{-\kappa R})` in
   $`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)` for every $`p` (in the namespace
   {name}`TauCeti.SymplecticForm`, the pre-gluing error bound
-  `exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_`
-  `cappedDomain`).
+  {name}`TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_cappedDomain`).
 
 This file combines them with the third input, uniformly bounded right inverses along $`w_R`:
 
@@ -81,11 +80,10 @@ and
 {name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_cappedDomain_of_regular`,
 and on the capped surface of the gluing theorems at the recentred output end of the input-exchange
 family, in the same namespace,
-{name (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange)}`exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_`
-{name (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange)}`exchange`,
-{name (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueAffineEnd_add_of_exchange`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange`
 and
-{name (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular)}`exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular`.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueAffineEnd_of_exchange_of_regular`.
 
 The target is a symplectic vector space. The gluing theorems take uniformly bounded right inverses
 on $`W^{1,p}_0(\mathbb{C} \setminus \{1\})`, $`p > 2`, as a hypothesis, which regularity of $`u` and
@@ -133,12 +131,12 @@ open Floer Real
 variable [FiniteDimensional ℝ V] {H : Puncture → ℝ → V → ℝ} {L c : ℝ}
   {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V} {R₁ : ℝ}
 
-/-! ### Gluing -/
+/-! # Gluing -/
 
 /-- *Gluing a Floer cylinder into the recentred output end of the capped surface, given uniformly
 bounded right inverses.* Under the hypotheses of the pre-gluing error bound
-`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_`
-{name}`cappedDomain`, let the derivatives of {lean}`u` in the cylindrical metric
+{name}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueAffineEnd_le_of_cappedDomain`,
+let the derivatives of {lean}`u` in the cylindrical metric
 $`\rho_c (ds^2 + dt^2)` of the capped surface $`\mathbb{C} \setminus \{1\}` and of {lean}`v` be
 bounded. Let $`2 < p < \infty`, and let the data satisfy the bounds of the Newton iteration
 {name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add` for the weight

@@ -9,63 +9,72 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.End
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.LimitOrbit
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Regularity
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Floer cylinder breaking off at the end of PSS planes in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic
-manifold, and let `K` be the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a PSS plane `p`
-with end sign `ε`, given by a period-one Hamiltonian `H`. The Piunikhin–Salamon–Schwarz maps, and
-the unit cycle of the pair-of-pants product, count solutions `u : ℂ → M` of `(du - X_K)^{0,1} = 0`.
-A sequence `uₖ` of such solutions with bounded energy converges, off finitely many bubbling points,
-to a solution on the plane, which has an asymptotic orbit at its end
-(`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.LimitOrbit`). Energy may also escape along
-the end, where Floer cylinders break off. This file finds such a cylinder: read along the end at
-heights `Rₖ → ∞`, the solutions converge to a Floer cylinder of the end data of finite energy, which
-runs between two orbits when the orbits of the end Hamiltonian are nondegenerate. The limit may be
-stationary, as when no energy escapes along the end at these heights.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`K` be the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS
+plane $`p` with end sign $`\varepsilon`, given by a period-one Hamiltonian $`H`. The
+Piunikhin–Salamon–Schwarz maps, and the unit cycle of the pair-of-pants product, count solutions
+$`u : \mathbb{C} \to M` of $`(du - X_K)^{0,1} = 0`. A sequence $`u_k` of such solutions with bounded
+energy converges, off finitely many bubbling points, to a solution on the plane, which has an
+asymptotic orbit at its end
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.LimitOrbit`). Energy may also
+escape along the end, where Floer cylinders break off. This file finds such a cylinder: read along
+the end at heights $`R_k \to \infty`, the solutions converge to a Floer cylinder of the end data of
+finite energy, which runs between two orbits when the orbits of the end Hamiltonian are
+nondegenerate. The limit may be stationary, as when no energy escapes along the end at these
+heights.
 
-Read the end in the coordinates `ℓ(s, t) = exp (2π (s + i t))` of the positive plane, and let
-`vₖ(z) = uₖ(ℓ(z + (Rₖ, 0)))` be the translated ends. They have period one in `t`. Beyond the height
-`max T₀ 2`, where the structures are a family `J_∞(t)` and the perturbation is `ε H(ε t) dt`, the
-translated end `vₖ` solves the cylindrical Floer equation for these data, with energy at most that
-of `uₖ` over every band of angular width one
-(`contMDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_positive_add`). So `vₖ` solves
-it on the half-cylinder `s ≥ σₖ` with `σₖ = max T₀ 2 - Rₖ + 1 → -∞`, with energy at most `E` over
-the half-strip `[σₖ, ∞) × [0, 1)`
-(`isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive_add`; at the height `0`, for
-the reading `uₖ ∘ ℓ` itself, `isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive`).
-Compactness, `C¹` convergence and energy accounting for Floer solutions on half-cylinders
+Read the end in the coordinates $`\mathcal{l}(s, t) = \exp(2\pi (s + i t))` of the positive plane,
+and let $`v_k(z) = u_k(\mathcal{l}(z + (R_k, 0)))` be the translated ends. They have period one in
+$`t`. Beyond the height $`\max T_0 2`, where the structures are a family $`J_{\infty}(t)` and the
+perturbation is $`\varepsilon H(\varepsilon t) dt`, the translated end $`v_k` solves the cylindrical
+Floer equation for these data, with energy at most that of $`u_k` over every band of angular width
+one
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_positive_add)}`contMDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_positive_add`).
+So $`v_k` solves it on the half-cylinder $`s \ge \sigma_k` with
+$`\sigma_k = \max T_0 2 - R_k + 1 \to -\infty`, with energy at most $`E` over the half-strip
+$`[\sigma_k, \infty) \times [0, 1)`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive_add)}`isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive_add`;
+at the height $`0`, for the reading $`u_k \circ \mathcal{l}` itself,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive)}`isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive`).
+Compactness, $`C^1` convergence and energy accounting for Floer solutions on half-cylinders
 exhausting the cylinder
-(`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends_Ici`)
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends_Ici)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_off_finset_translates_of_ends_Ici`)
 then give the limit and bound its energy, and the limit orbit theorems for Floer cylinders
-(`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates` and its
-counterpart at `+∞`) its orbits. All of these are in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`, as are the results here.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates)}`exists_mem_periodicSolutions_tendstoUniformly_atBot_of_floer_off_translates`
+and its counterpart at $`+\infty`) its orbits. All of these are in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`, as are the results here.
 
 ## Main results
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_translates_comp_realChart_positive`
-  says that for smooth solutions of energy at most `E` and heights `Rₖ → ∞`, a subsequence of the
-  translated ends converges in `C¹` off the translates `Z + (0, n)` of a finite set `Z` in the
-  strip `ℝ × [0, 1)`, with `#Z * δ ≤ E`, to a `C¹` solution of the Floer equation for the datum
-  `ε H(ε t) dt` and the structures `J_∞(t)`, of period one in `t`, whose energy over the strip is
-  at most `E`.
-* `exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_comp_realChart_positive`
-  says that if moreover the one-periodic orbits of `ε H(ε t)` are nondegenerate, the limit cylinder
-  runs from a one-periodic orbit `x₋` at `s → -∞` to a one-periodic orbit `x₊` at `s → ∞`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_translates_comp_realChart_positive)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_translates_comp_realChart_positive`
+  says that for smooth solutions of energy at most $`E` and heights $`R_k \to \infty`, a subsequence
+  of the translated ends converges in $`C^1` off the translates $`Z + (0, n)` of a finite set $`Z`
+  in the strip $`\mathbb{R} \times [0, 1)`, with $`\# Z \cdot \delta \le E`, to a $`C^1` solution of
+  the Floer equation for the datum $`\varepsilon H(\varepsilon t) dt` and the structures
+  $`J_{\infty}(t)`, of period one in $`t`, whose energy over the strip is at most $`E`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_comp_realChart_positive)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_comp_realChart_positive`
+  says that if moreover the one-periodic orbits of $`\varepsilon H(\varepsilon t)` are
+  nondegenerate, the limit cylinder runs from a one-periodic orbit $`x_-` at $`s \to -\infty` to a
+  one-periodic orbit $`x_+` at $`s \to \infty`.
 
 This is the first level of the broken limit along the end. That the energies of the limit plane and
-of the levels add up to the limit of the energies, and the bubbles at the points of `Z`, are not
+of the levels add up to the limit of the energies, and the bubbles at the points of $`Z`, are not
 treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Chapter 12 (the PSS isomorphism).
 -/
 
@@ -86,12 +95,14 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **A translated end of the positive plane on a half-cylinder.** Let `u` be a `C³` solution on the
-plane of the Floer equation for the perturbation of the positive plane given by `H`, with energy at
-most `E`, for structures `J` with `J(ℓ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, tamed by `ω`. Then the
-translated end `v(z) = u(ℓ(z + (R, 0)))` solves the Floer equation for `H(t) dt` and `J_∞` on the
-half-cylinder `s ≥ max T₀ 2 - R + 1`, and its energy density is integrable over the half-strip
-`[max T₀ 2 - R + 1, ∞) × [0, 1)`, with integral at most `E`. -/
+/-- *A translated end of the positive plane on a half-cylinder.* Let {lean}`u` be a $`C^3` solution
+on the plane of the Floer equation for the perturbation of the positive plane given by {lean}`H`,
+with energy at most {lean}`E`, for structures {lean}`J` with
+$`J(\mathcal{l}(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`, tamed by {lean}`ω`. Then the
+translated end $`v(z) = u(\mathcal{l}(z + (R, 0)))` solves the Floer equation for $`H(t) \, dt` and
+$`J_{\infty}` on the half-cylinder $`s \ge \max T_0 2 - R + 1`, and its energy density is integrable
+over the half-strip $`[\max T_0 2 - R + 1, \infty) \times [0, 1)`, with integral at most {lean}`E`.
+-/
 theorem isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive_add
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) {T₀ : ℝ}
@@ -139,13 +150,15 @@ theorem isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive_add
     (setIntegral_mono_set (hend 0).2.2.1 hnn hsub).trans (hend 0).2.2.2⟩
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The end of the positive plane on a half-cylinder.** Let `u` be a `C³` solution on the plane
-of the Floer equation for the perturbation of the positive plane given by `H`, with energy at most
-`E`, for structures `J` with `J(ℓ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, tamed by `ω`. Then the
-reading `u ∘ ℓ` solves the Floer equation for `H(t) dt` and `J_∞` on the half-cylinder
-`s ≥ max T₀ 2 + 1`, and its energy density is integrable over the half-strip
-`[max T₀ 2 + 1, ∞) × [0, 1)`, with integral at most `E`. This is
-`isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive_add` at the height `R = 0`. -/
+/-- *The end of the positive plane on a half-cylinder.* Let {lean}`u` be a $`C^3` solution on the
+plane of the Floer equation for the perturbation of the positive plane given by {lean}`H`, with
+energy at most {lean}`E`, for structures {lean}`J` with
+$`J(\mathcal{l}(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`, tamed by {lean}`ω`. Then the reading
+$`u \circ \mathcal{l}` solves the Floer equation for $`H(t) \, dt` and $`J_{\infty}` on the
+half-cylinder $`s \ge \max T_0 2 + 1`, and its energy density is integrable over the half-strip
+$`[\max T_0 2 + 1, \infty) \times [0, 1)`, with integral at most {lean}`E`. This is
+{name}`isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive_add` at the height $`R = 0`.
+-/
 theorem isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) {T₀ : ℝ}
@@ -183,29 +196,34 @@ theorem isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive
   have h := hfl' z hz
   rwa [hshift, add_zero] at h
 
-/-- **The translated ends of PSS planes in a closed manifold converge in `C¹` to a Floer cylinder
-of finite energy.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `p` be a PSS
-plane with end sign `ε`, `H` a period-one Hamiltonian which is `C³` on `ℝ × M`, and `J(z, x)`
-structures on the tangent spaces of `M` which are cylindrical far out on the end,
-`J(ℓ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `ℓ` is the end lift of the positive plane in real
-coordinates, for structures `J_∞(t, x)` tamed by `ω` which are `C²` read in the chart at every
-point of `M`. Let `e : M → F` be an injective `C¹` map into a normed space, such as the Whitney
-embedding. There is a threshold `δ > 0` with the following property. Let `uₖ` be smooth solutions
-on the plane of the Floer equation for `J(z, u)` and the perturbation of `p` given by `H`, with
-energy at most `E ≥ 0`, and let `Rₖ → ∞` be heights. Then there are a subsequence `ψ`, a finite
-set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E`, and a map `v` of period one in `t` such that,
-along `ψ`, for the translated ends `vₖ(z) = uₖ(ℓ(z + (Rₖ, 0)))` and writing `G` for the complement
-of the translates `Z + (0, n)` of `Z`,
+/-- *The translated ends of PSS planes in a closed manifold converge in $`C^1` to a Floer cylinder
+of finite energy.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let
+{lean}`p` be a PSS plane with end sign $`\varepsilon`, {lean}`H` a period-one Hamiltonian which is
+$`C^3` on $`\mathbb{R} \times M`, and $`J(z, x)` structures on the tangent spaces of {lean}`M` which
+are cylindrical far out on the end, $`J(\mathcal{l}(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`,
+where $`\mathcal{l}` is the end lift of the positive plane in real coordinates, for structures
+$`J_{\infty}(t, x)` tamed by {lean}`ω` which are $`C^2` read in the chart at every point of
+{lean}`M`. Let $`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney
+embedding. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth
+solutions on the plane of the Floer equation for $`J(z, u)` and the perturbation of {lean}`p` given
+by {lean}`H`, with energy at most $`E \ge 0`, and let $`R_k \to \infty` be heights. Then there are a
+subsequence $`\psi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\# Z \cdot \delta \le E`, and a map $`v` of period one in $`t` such that, along $`\psi`, for the
+translated ends $`v_k(z) = u_k(\mathcal{l}(z + (R_k, 0)))` and writing {lean}`G` for the complement
+of the translates $`Z + (0, n)` of $`Z`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for the cylindrical datum
-  `ε H(ε t) dt`;
-* `v` is `C¹` on `G`, and the translated ends converge to `v` on `G`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{ψ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `G` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `∂ₛv + J_∞(t, v) (∂ₜv - X_{ε H(ε t)}(v)) = 0` on `G`;
-* the energy density of `v` is integrable over the strip, with integral at most `E`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for the cylindrical
+  datum $`\varepsilon H(\varepsilon t) dt`;
+* $`v` is $`C^1` on {lean}`G`, and the translated ends converge to $`v` on {lean}`G`, locally
+  uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\psi n}` converge to the derivative of
+  $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation
+  $`\partial_s v + J_{\infty}(t, v) (\partial_t v - X_{\varepsilon H(\varepsilon t)}(v)) = 0` on
+  {lean}`G`;
+* the energy density of $`v` is integrable over the strip, with integral at most {lean}`E`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_translates_comp_realChart_positive
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
@@ -291,22 +309,26 @@ theorem
   exact ⟨ψ, Z, v, hψ, hZ, hcard, hconc, hvC1, hvper, hconv, hpt, hdconv, hvfl, hvint,
     (le_add_of_nonneg_right (Finset.sum_nonneg fun z hz ↦ hδ.le.trans (hδm z hz))).trans hmE⟩
 
-/-- **The translated ends of PSS planes in a closed manifold converge to a Floer cylinder between
-two orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_translates_comp_realChart_positive`,
-let moreover `H` be `C⁴`, the structures `J_∞` be `C³` in the charts of `M`, `e` have injective
-differential into a finite-dimensional space and the structures `J_∞` be uniformly tame with
-respect to `e`, `c ‖d e v‖² ≤ ω(v, J_∞(t) v)` with `c > 0`, and let every one-periodic orbit of the
-end Hamiltonian `ε H(ε t)` be nondegenerate. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be smooth solutions on the plane of the Floer equation for `J(z, u)` and the
-perturbation of `p` given by `H`, with energy at most `E ≥ 0`, and let `Rₖ → ∞` be heights. Then
-there are a subsequence `ψ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E`, and a
-map `v` of period one in `t`, `C¹` off the translates `Z + (0, n)` of `Z` and solving there the
-Floer equation for the datum `ε H(ε t) dt` and the structures `J_∞(t)`, whose energy density is
-integrable over the strip with integral at most `E`, such that the translated ends
-`u_{ψ n}(ℓ(z + (R_{ψ n}, 0)))` converge to `v` off the translates of `Z`, locally uniformly after
-applying `e`, and the loops of `v` converge uniformly after applying `e`, and pointwise in `M`, to a
-one-periodic orbit `x₋` of `ε H(ε t)` as `s → -∞` and to a one-periodic orbit `x₊` as `s → ∞`. -/
+/-- *The translated ends of PSS planes in a closed manifold converge to a Floer cylinder between two
+orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_translates_comp_realChart_positive`,
+let moreover {lean}`H` be $`C^4`, the structures $`J_{\infty}` be $`C^3` in the charts of {lean}`M`,
+{lean}`e` have injective differential into a finite-dimensional space and the structures
+$`J_{\infty}` be uniformly tame with respect to {lean}`e`,
+$`c \| d e \, v \|^2 \le \omega(v, J_{\infty}(t) v)` with $`c > 0`, and let every one-periodic orbit
+of the end Hamiltonian $`\varepsilon H(\varepsilon t)` be nondegenerate. There is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be smooth solutions on the plane of the Floer
+equation for $`J(z, u)` and the perturbation of {lean}`p` given by {lean}`H`, with energy at most
+$`E \ge 0`, and let $`R_k \to \infty` be heights. Then there are a subsequence $`\psi`, a finite set
+$`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\# Z \cdot \delta \le E`, and a map $`v` of
+period one in $`t`, $`C^1` off the translates $`Z + (0, n)` of $`Z` and solving there the Floer
+equation for the datum $`\varepsilon H(\varepsilon t) dt` and the structures $`J_{\infty}(t)`, whose
+energy density is integrable over the strip with integral at most {lean}`E`, such that the
+translated ends $`u_{\psi n}(\mathcal{l}(z + (R_{\psi n}, 0)))` converge to $`v` off the translates
+of $`Z`, locally uniformly after applying {lean}`e`, and the loops of $`v` converge uniformly after
+applying {lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit $`x_-` of
+$`\varepsilon H(\varepsilon t)` as $`s \to -\infty` and to a one-periodic orbit $`x_+` as
+$`s \to \infty`. -/
 theorem exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_comp_realChart_positive
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H)) {T₀ : ℝ}

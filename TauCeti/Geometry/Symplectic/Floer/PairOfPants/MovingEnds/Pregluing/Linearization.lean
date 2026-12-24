@@ -12,54 +12,59 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Affine
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Transfer
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.BandChart
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear gluing at the output end of a sphere with moving input ends
 
-A sphere with moving input ends is the plane minus the centers `c i` of its input ends, with an
-output end at `∞` charted by the positive end chart `φ'_∞` of the pair of pants, in the real
-coordinates `ℝ × ℝ ≃ ℂ`; the associativity family of the pair-of-pants product lives on such
-spheres. Its linearized Floer operators are realized on `W^{1,2}_0` of the cylindrical weight
-`ρ = TauCeti.Floer.movingEndsWeight c`. Let `u` solve the Floer equation far out on the output end,
-where the data are those of the output end of a pair of pants, and converge there to an orbit `x`,
-and let `v` be a Floer cylinder breaking off there. Gluing the broken configuration starts from
-the map `w_R = preglueEnd ∞ x u v R` pre-glued at the output end (`TauCeti.Floer.preglueEnd`),
-which is `u` up to the height `R - 1` of the end and the translate `v(s - 2R, t)` beyond `R + 1`.
-The Newton iteration that corrects `w_R` to a solution needs a right inverse of the linearized
-operator `D_{w_R}` whose norm does not depend on `R`.
+A sphere with moving input ends is the plane minus the centers $`c(i)` of its input ends, with an
+output end at $`\infty` charted by the positive end chart $`\varphi'_{\infty}` of the pair of pants,
+in the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`; the associativity family
+of the pair-of-pants product lives on such spheres. Its linearized Floer operators are realized on
+$`W^{1,2}_0` of the cylindrical weight $`\rho = \operatorname{movingEndsWeight}(c)`
+({name}`TauCeti.Floer.movingEndsWeight`). Let $`u` solve the Floer equation far out on the output
+end, where the data are those of the output end of a pair of pants, and converge there to an orbit
+$`x`, and let $`v` be a Floer cylinder breaking off there. Gluing the broken configuration starts
+from the map $`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` pre-glued at the output end
+({name}`TauCeti.Floer.preglueEnd`), which is $`u` up to the height $`R - 1` of the end and the
+translate $`v(s - 2R, t)` beyond $`R + 1`. The Newton iteration that corrects $`w_R` to a solution
+needs a right inverse of the linearized operator $`D_{w_R}` whose norm does not depend on $`R`.
 
-This file proves that if `D_u` and the linearized operator `D_v` of the end datum along `v` have
-bounded right inverses, then so does `D_{w_R}` for every large `R`, with a bound independent of `R`
-(`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_movingEnds`,
-in the namespace `TauCeti.SymplecticForm`). It applies the linear gluing estimate at an end of a
-sphere with moving input ends,
-`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`, whose hypotheses
-on the coefficient fields are checked here: the coefficient field of `D_{w_R}` is *glued* from
-those of `D_u` and of `D_v`
-(`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_movingEnds`).
+This file proves that if $`D_u` and the linearized operator $`D_v` of the end datum along $`v` have
+bounded right inverses, then so does $`D_{w_R}` for every large $`R`, with a bound independent of
+$`R`
+({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_movingEnds)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_movingEnds`,
+in the namespace {name}`TauCeti.SymplecticForm`). It applies the linear gluing estimate at an end of
+a sphere with moving input ends,
+{name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`, whose
+hypotheses on the coefficient fields are checked here: the coefficient field of $`D_{w_R}` is
+_glued_ from those of $`D_u` and of $`D_v`
+({forward (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_movingEnds)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_movingEnds`).
 
-* **The weight.** Far out on the output end the sphere with moving input ends and the pair of pants
-  share the chart `φ'_∞` but not the weight. Read along the chart, the coefficient field does not
-  depend on the weight
-  (`TauCeti.SymplecticForm.floerConformalJetCoeff_comp_transferCoeff_eq_of_pos`), so the estimates
-  in the chart along the pre-glued pair of pants apply unchanged
-  (`TauCeti.SymplecticForm.eventually_forall_norm_floerConformalJetCoeff_preglueEnd_comp_sub_le`,
-  `TauCeti.SymplecticForm.floerConformalJetCoeff_preglueEnd_comp_eq_of_add_one_lt`).
-* **Back on the sphere.** Closeness in the chart becomes closeness on the sphere through the inverse
-  of the jet coefficient of the transfer, of norm at most `2` where `r √ρ ≥ 1`
-  (`TauCeti.SymplecticForm.memLp_and_ae_floerConformalJetCoeff_preglueEnd_of_chart`). For the
-  weight of the sphere with moving input ends `r √ρ ≥ 1` on the part `s ≥ 0` of the output end
-  (`TauCeti.Floer.one_le_positiveEndBandChart_scale_mul_sqrt_movingEndsWeight`), since there
-  `ρ ≥ (1 + |w|²)⁻¹`, `r = 2π |w|` and `|w| ≥ 2`.
+* *The weight.* Far out on the output end the sphere with moving input ends and the pair of pants
+  share the chart $`\varphi'_{\infty}` but not the weight. Read along the chart, the coefficient
+  field does not depend on the weight
+  ({name}`TauCeti.SymplecticForm.floerConformalJetCoeff_comp_transferCoeff_eq_of_pos`), so the
+  estimates in the chart along the pre-glued pair of pants apply unchanged
+  ({name}`TauCeti.SymplecticForm.eventually_forall_norm_floerConformalJetCoeff_preglueEnd_comp_sub_le`,
+  {name}`TauCeti.SymplecticForm.floerConformalJetCoeff_preglueEnd_comp_eq_of_add_one_lt`).
+* *Back on the sphere.* Closeness in the chart becomes closeness on the sphere through the inverse
+  of the jet coefficient of the transfer, of norm at most $`2` where $`r \sqrt{\rho} \ge 1`
+  ({name}`TauCeti.SymplecticForm.memLp_and_ae_floerConformalJetCoeff_preglueEnd_of_chart`). For the
+  weight of the sphere with moving input ends $`r \sqrt{\rho} \ge 1` on the part $`s \ge 0` of the
+  output end ({name}`TauCeti.Floer.one_le_positiveEndBandChart_scale_mul_sqrt_movingEndsWeight`),
+  since there $`\rho \ge (1 + |w|^2)^{-1}`, $`r = 2\pi |w|` and $`|w| \ge 2`.
 
-The target is a symplectic vector space. The input ends and the index of `D_{w_R}` are not treated
+The target is a symplectic vector space. The input ends and the index of $`D_{w_R}` are not treated
 here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on spheres with moving punctures in the associativity of the pair-of-pants
   product, and on gluing Floer cylinders to their ends.
 -/
@@ -79,9 +84,9 @@ open Floer ContinuousLinearMap
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} [Fintype ι]
 
-/-- Read in the chart `φ'_∞` of the output end, the coefficient field on conformal jets of any Floer
-data for the weight of a sphere with moving input ends is that for the cylindrical weight of the
-pair of pants (`floerConformalJetCoeff_comp_transferCoeff_eq_of_pos`). -/
+/-- Read in the chart $`\varphi'_{\infty}` of the output end, the coefficient field on conformal
+jets of any Floer data for the weight of a sphere with moving input ends is that for the cylindrical
+weight of the pair of pants ({name}`floerConformalJetCoeff_comp_transferCoeff_eq_of_pos`). -/
 theorem floerConformalJetCoeff_movingEndsWeight_comp_transferCoeff (ω : SymplecticForm V)
     (c : ι → ℂ) (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (f : ℝ × ℝ → V)
     (ζ : ℝ × ℝ) :
@@ -96,24 +101,26 @@ theorem floerConformalJetCoeff_movingEndsWeight_comp_transferCoeff (ω : Symplec
       exact Real.sqrt_pos.1 (sqrt_cylindricalWeight_positiveEndChart_pos inf ζ))
   rwa [positiveEndBandChart_chart] at h
 
-/-- **The linearized operator along a sphere with moving input ends pre-glued at its output end is
-glued.** Let `c` be centers in the disc `|w| ≤ 2 exp (2π)`, so that beyond the height `1` the
-output end misses them. Let `(J, K_s, K_t)` be data on the sphere minus the centers, `J` of class
-`C¹` and `K_s`, `K_t` of class `C²`, which beyond the height `T₀ ≥ 2` of the output end are the
-structures `J_∞(t)` and the datum of the output end of a pair of pants with period-one `C²`
-Hamiltonians `H_q`. Let `u`, `C¹` on the sphere minus the centers, solve the Floer equation beyond
-the height `T₀` of the output end, and let `v` be a `C¹` Floer cylinder of the end datum
-`H'_∞(t) dt`, of period one in `t`, with bounded coefficients. Suppose that `U = u ∘ φ'_∞`
-converges to an orbit `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as
-`s → -∞`, and that the coefficient field of `D_u` for the weight `ρ = movingEndsWeight c` is
-essentially bounded.
+/-- *The linearized operator along a sphere with moving input ends pre-glued at its output end is
+glued.* Let {lean}`c` be centers in the disc $`|w| \le 2 \exp (2\pi)`, so that beyond the height
+$`1` the output end misses them. Let $`(J, K_s, K_t)` be data on the sphere minus the centers,
+{lean}`J` of class $`C^1` and $`K_s`, $`K_t` of class $`C^2`, which beyond the height $`T_0 \ge 2`
+of the output end are the structures $`J_{\infty}(t)` and the datum of the output end of a pair of
+pants with period-one $`C^2` Hamiltonians $`H_q`. Let {lean}`u`, $`C^1` on the sphere minus the
+centers, solve the Floer equation beyond the height {lean}`T₀` of the output end, and let {lean}`v`
+be a $`C^1` Floer cylinder of the end datum $`H'_{\infty}(t) dt`, of period one in $`t`, with
+bounded coefficients. Suppose that $`U = u \circ \varphi'_{\infty}` converges to an orbit {lean}`x`
+in $`C^1` at the exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as
+$`s \to -\infty`, and that the coefficient field of $`D_u` for the weight
+$`\rho = \operatorname{movingEndsWeight}(c)` is essentially bounded.
 
-Then the rotated operator `N` of `D_v` is essentially bounded, the coefficient field of `D_u` read
-in the end chart and `N` at `s = -∞` converge to the end model of `x`, and there is a bound `B`
-such that, for every `δ > 0` and every large `R`, the coefficient field of `D_{w_R}` along
-`w_R = preglueEnd ∞ x u v R` is essentially bounded by `B`, within `δ` of that of `D_u` below the
-height `R` of the output end, and, read in the end chart, within `δ` of the translate
-`N(s - 2R, t)` beyond it: the hypotheses of the linear gluing estimate at the output end. -/
+Then the rotated operator $`N` of $`D_v` is essentially bounded, the coefficient field of $`D_u`
+read in the end chart and $`N` at $`s = -\infty` converge to the end model of {lean}`x`, and there
+is a bound $`B` such that, for every $`\delta > 0` and every large $`R`, the coefficient field of
+$`D_{w_R}` along $`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` is essentially bounded by
+$`B`, within $`\delta` of that of $`D_u` below the height $`R` of the output end, and, read in the
+end chart, within $`\delta` of the translate $`N(s - 2R, t)` beyond it: the hypotheses of the linear
+gluing estimate at the output end. -/
 theorem exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_movingEnds
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -253,18 +260,19 @@ theorem exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_
       hx1 hxp huq hv hvp hvF hR1 (by linarith) hζN, sub_self, norm_zero]
     positivity
 
-/-- **Uniformly bounded right inverses along a sphere with moving input ends pre-glued at its
-output end.** Let the centers `c i` and nonzero scales `a i` of a sphere with moving input ends be
-such that the discs `|w - c i| < |a i| / 2` are pairwise disjoint and lie in the disc
-`|w| ≤ 2 exp (2π)`. Let `(J, K_s, K_t)`, `u`, `x` and `v` be as in
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_movingEnds`: data on the
-sphere minus the centers which are those of the output end of a pair of pants beyond the height
-`T₀ ≥ 2` of the output end, a map `u` solving the Floer equation there and converging
-exponentially to the orbit `x`, and a Floer cylinder `v` of the end datum breaking off there. If
-the linearized operators `D_u : W^{1,2}_0 → L²` on the sphere minus the centers, for the weight
-`movingEndsWeight c`, and `D_v : W^{1,2}(ℝ × S¹) → L²` have bounded right inverses, then there is
-a constant `C₁` such that for every large gluing parameter `R` the linearized operator along
-`w_R = preglueEnd ∞ x u v R` has a right inverse of norm at most `C₁`. -/
+/-- *Uniformly bounded right inverses along a sphere with moving input ends pre-glued at its output
+end.* Let the centers $`c(i)` and nonzero scales $`a(i)` of a sphere with moving input ends be such
+that the discs $`|w - c(i)| < |a(i)| / 2` are pairwise disjoint and lie in the disc
+$`|w| \le 2 \exp (2\pi)`. Let $`(J, K_s, K_t)`, {lean}`u`, {lean}`x` and {lean}`v` be as in
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_movingEnds`: data on
+the sphere minus the centers which are those of the output end of a pair of pants beyond the height
+$`T_0 \ge 2` of the output end, a map {lean}`u` solving the Floer equation there and converging
+exponentially to the orbit {lean}`x`, and a Floer cylinder {lean}`v` of the end datum breaking off
+there. If the linearized operators $`D_u : W^{1,2}_0 \to L^2` on the sphere minus the centers, for
+the weight {lean}`movingEndsWeight c`, and $`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` have
+bounded right inverses, then there is a constant $`C_1` such that for every large gluing parameter
+$`R` the linearized operator along $`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` has a
+right inverse of norm at most $`C_1`. -/
 theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_movingEnds
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {Jq : ℝ → V → AlmostComplexStructure V}

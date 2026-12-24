@@ -10,44 +10,51 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The semi-Fredholm estimate along the input-exchange family capped at `0`
+# The semi-Fredholm estimate along the input-exchange family capped at $`0`
 
-The pair-of-pants product is unital on the left because gluing the negative PSS plane of `H_0`
-into the input at `0` of the pair of pants `S = ℂ ∖ {0, 1}` gives a cylinder whose counts compare
-with continuation maps. The comparison runs along the input-exchange family capped at `0`,
-`K_c = TauCeti.Floer.cappedExchangePerturbation H L c` for `0 ≤ c ≤ 1`. Its domain is the capped
-surface `ℂ ∖ {1}`, with one input end at `1`, carrying `H_1`, and the output end recentred at `c`,
-carrying `H_∞`; the capped puncture `0` is an interior point. This file proves the estimate behind
-the Fredholm property of the linearized operator `D_u` of this family, on a finite-dimensional
-symplectic vector space `(V, ω)`: the `W^{1,2}` energy of a section, measured in the end charts on
-the two ends and in the coordinates of `ℂ` on a compact core containing `0`, is controlled by the
-`L²` norms of `D_u ξ` on `ℂ ∖ {1}` and of `ξ` on a compact part of `ℂ ∖ {1}`.
+The pair-of-pants product is unital on the left because gluing the negative PSS plane of $`H_0` into
+the input at $`0` of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` gives a cylinder whose
+counts compare with continuation maps. The comparison runs along the input-exchange family capped at
+$`0`, $`K_c` = {name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and $`c` for
+$`0 \le c \le 1`. Its domain is the capped surface $`\mathbb{C} \setminus \{1\}`, with one input end
+at $`1`, carrying $`H_1`, and the output end recentred at $`c`, carrying $`H_{\infty}`; the capped
+puncture $`0` is an interior point. This file proves the estimate behind the Fredholm property of
+the linearized operator $`D_u` of this family, on a finite-dimensional symplectic vector space
+$`(V, \omega)`: the $`W^{1,2}` energy of a section, measured in the end charts on the two ends and
+in the coordinates of $`\mathbb{C}` on a compact core containing $`0`, is controlled by the $`L^2`
+norms of $`D_u \xi` on $`\mathbb{C} \setminus \{1\}` and of $`\xi` on a compact part of
+$`\mathbb{C} \setminus \{1\}`.
 
-* **Patching on the capped surface.**
-  `exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_capped`
-  derives the estimate for any Floer data regular on `ℂ ∖ {1}` from end estimates on the two
-  remaining ends. Let `χ` be a cutoff equal to `1` on the disc `‖w‖ ≤ 1/3` and to `0` off the
-  disc `‖w‖ < 2/5`. The section `(1 - χ) ξ` vanishes near `0`, so it is supported in `S` and stays
-  below the height `1` on the end at `0`; the patching of the pair of pants for sections supported
-  in a set,
-  `exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_subset`,
-  then needs no end estimate at `0`, and the operator differentiates the cutoff only on the disc
-  `‖w‖ ≤ 1/2` (`exists_integral_norm_floerLinearization_smul_sq_le_of_tsupport_subset`). Off the
-  disc `‖w‖ ≤ 2/5` the section `ξ` is `(1 - χ) ξ`, and on that disc, a compact part of `ℂ ∖ {1}`,
-  the disc estimate for data regular on a set
-  (`exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt_of_tsupport_subset`)
-  controls `ξ` by `D_u ξ` and by `ξ` on the disc `‖w‖ ≤ 1/2`.
-* **The family.** `exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add`
+* *Patching on the capped surface.*
+  {forward (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_capped)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_capped`
+  derives the estimate for any Floer data regular on $`\mathbb{C} \setminus \{1\}` from end
+  estimates on the two remaining ends. Let $`\chi` be a cutoff equal to $`1` on the disc
+  $`\|w\| \le 1/3` and to $`0` off the disc $`\|w\| < 2/5`. The section $`(1 - \chi) \xi` vanishes
+  near $`0`, so it is supported in $`S` and stays below the height $`1` on the end at $`0`; the
+  patching of the pair of pants for sections supported in a set,
+  {name (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_subset)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_subset`,
+  then needs no end estimate at $`0`, and the operator differentiates the cutoff only on the disc
+  $`\|w\| \le 1/2`
+  ({name (full := TauCeti.SymplecticForm.exists_integral_norm_floerLinearization_smul_sq_le_of_tsupport_subset)}`exists_integral_norm_floerLinearization_smul_sq_le_of_tsupport_subset`).
+  Off the disc $`\|w\| \le 2/5` the section $`\xi` is $`(1 - \chi) \xi`, and on that disc, a compact
+  part of $`\mathbb{C} \setminus \{1\}`, the disc estimate for data regular on a set
+  ({name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt_of_tsupport_subset)}`exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt_of_tsupport_subset`)
+  controls $`\xi` by $`D_u \xi` and by $`\xi` on the disc $`\|w\| \le 1/2`.
+* *The family.*
+  {forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add)}`exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add`
   is the estimate along every member of the family, for almost complex structures that are
-  cylindrical far out on the two ends and a map `u` that solves the Floer equation there and
-  converges to nondegenerate orbits. Far out on the input end at `1` the capped datum is the
+  cylindrical far out on the two ends and a map $`u` that solves the Floer equation there and
+  converges to nondegenerate orbits. Far out on the input end at $`1` the capped datum is the
   pair-of-pants datum
-  (`TauCeti.Floer.cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one`), and far out on
-  the output end it is the pair-of-pants datum translated by `c`
-  (`TauCeti.Floer.cappedExchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord`), so the end
-  estimates of the pair of pants and of the recentred output end apply.
+  ({name}`TauCeti.Floer.cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one`), and far out
+  on the output end it is the pair-of-pants datum translated by $`c`
+  ({name}`TauCeti.Floer.cappedExchangePerturbation_add_eq_of_one_lt_fst_positiveEndCoord`), so the
+  end estimates of the pair of pants and of the recentred output end apply.
 
 The Sobolev realization of the operator, the finiteness of its cokernel and its index are not
 treated here.
@@ -55,9 +62,9 @@ treated here.
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product.
 -/
 
@@ -75,9 +82,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### Patching on the capped surface -/
 
-/-- **The cutoff on the capped surface.** There is a smooth factor `β` with values in `[0, 1]`,
-vanishing near the disc `‖w‖ ≤ 1/3` and equal to `1` near every point off the disc `‖w‖ < 2/5`;
-in particular its derivative vanishes off the disc `‖w‖ ≤ 1/2`. -/
+/-- *The cutoff on the capped surface.* There is a smooth factor $`\beta` with values in $`[0, 1]`,
+vanishing near the disc $`\|w\| \le 1/3` and equal to $`1` near every point off the disc
+$`\|w\| < 2/5`; in particular its derivative vanishes off the disc $`\|w\| \le 1/2`. -/
 private theorem exists_contDiff_cutoff_capped :
     ∃ β : ℝ × ℝ → ℝ, ContDiff ℝ 2 β ∧ (∀ z, β z ∈ Icc 0 1) ∧
       (∀ z, ‖equivRealProdCLM.symm z‖ ≤ 1 / 3 → β =ᶠ[𝓝 z] 0) ∧
@@ -99,8 +106,9 @@ private theorem exists_contDiff_cutoff_capped :
     simp
 
 omit [FiniteDimensional ℝ V] in
-/-- A section cut off by a factor `β` vanishing near the disc `‖w‖ ≤ 1/3`, with `ξ` supported in
-`ℂ ∖ {1}`, is supported in the pair of pants `S` below the height `1` on the end at `0`. -/
+/-- A section cut off by a factor {lean}`β` vanishing near the disc $`\|w\| \le 1/3`, with {lean}`ξ`
+supported in $`\mathbb{C} \setminus \{1\}`, is supported in the pair of pants $`S` below the height
+$`1` on the end at $`0`. -/
 private theorem tsupport_smul_subset_of_eventuallyEq_zero {β : ℝ × ℝ → ℝ}
     (hβ : ∀ z, ‖equivRealProdCLM.symm z‖ ≤ 1 / 3 → β =ᶠ[𝓝 z] 0) {ξ : ℝ × ℝ → V}
     (hξ : tsupport ξ ⊆ {z | equivRealProdCLM.symm z ≠ 1}) :
@@ -120,9 +128,9 @@ private theorem tsupport_smul_subset_of_eventuallyEq_zero {β : ℝ × ℝ → �
     exact re_endCoord_zero_le_one (by linarith [h3 hz, exp_neg_two_pi_div_two_le_one_third])
 
 omit [FiniteDimensional ℝ V] in
-/-- Beyond the height `T ≥ 0` on the input end at `1` and on the output end, a section agrees with
-its cut-off `β ξ` for a factor `β` equal to `1` off the disc `‖w‖ < 1/2`, so its energy there is at
-most the energy of `β ξ` beyond `T` on all three ends. -/
+/-- Beyond the height $`T \ge 0` on the input end at $`1` and on the output end, a section agrees
+with its cut-off $`\beta \xi` for a factor {lean}`β` equal to $`1` off the disc $`\|w\| < 1/2`, so
+its energy there is at most the energy of $`\beta \xi` beyond {lean}`T` on all three ends. -/
 private theorem sum_setIntegral_sobolevDensity_comp_positiveEndChart_le_smul {β : ℝ × ℝ → ℝ}
     (hβ : ∀ z, 1 / 2 ≤ ‖equivRealProdCLM.symm z‖ → β z = 1) {T : ℝ} (hT : 0 ≤ T)
     (ξ : ℝ × ℝ → V) :
@@ -144,11 +152,12 @@ private theorem sum_setIntegral_sobolevDensity_comp_positiveEndChart_le_smul {β
       setIntegral_nonneg (measurableSet_Ioi.prod measurableSet_Icc) fun ζ _ ↦
         sobolevDensity_nonneg _ ζ
 
-/-- **The bookkeeping of the capped patching.** The end and core energies `E`, `F` of `ξ` are
-bounded by those of the cut-off section, `E₁` and `F₁`, plus the energy `G` of `ξ` on a disc;
-the patching bounds `E₁ + F₁` by `C₁ (X₁ + B₁)`, the disc estimate bounds `G` by `C₀ (X + Y₀)`, and
-the cost of the cutoff bounds `X₁` by `2 X + C₂ Y₀`. If the `L²` norms `B₁` and `Y₀` are at most
-`Y`, then `E + F ≤ (C₁ (3 + C₂) + C₀) (X + Y)`. -/
+/-- *The bookkeeping of the capped patching.* The end and core energies {lean}`E`, {lean}`F` of
+$`\xi` are bounded by those of the cut-off section, {lean}`E₁` and {lean}`F₁`, plus the energy
+{lean}`G` of $`\xi` on a disc; the patching bounds $`E_1 + F_1` by $`C_1 (X_1 + B_1)`, the disc
+estimate bounds {lean}`G` by $`C_0 (X + Y_0)`, and the cost of the cutoff bounds {lean}`X₁` by
+$`2 X + C_2 Y_0`. If the $`L^2` norms {lean}`B₁` and {lean}`Y₀` are at most {lean}`Y`, then
+$`E + F \le (C_1 (3 + C_2) + C_0) (X + Y)`. -/
 private theorem add_le_mul_add_of_cutoff {E E₁ F F₁ G X X₁ B₁ Y Y₀ C₀ C₁ C₂ : ℝ}
     (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁) (hC₂ : 0 ≤ C₂) (hX : 0 ≤ X) (hY₀0 : 0 ≤ Y₀)
     (hE : E ≤ E₁) (hF : F ≤ F₁ + G) (h₁ : E₁ + F₁ ≤ C₁ * (X₁ + B₁)) (h₀ : G ≤ C₀ * (X + Y₀))
@@ -160,9 +169,10 @@ private theorem add_le_mul_add_of_cutoff {E E₁ F F₁ G X X₁ B₁ Y Y₀ C�
   linarith
 
 omit [FiniteDimensional ℝ V] in
-/-- **The core of the capped surface.** If `ξ` agrees with `ξ₁` near every point off a compact set
-`D ⊇ B`, then the energy of `ξ` on `S ∪ B`, for a compact set `S`, is at most the energy of `ξ₁` on
-`S` plus the energy of `ξ` on `D`. -/
+/-- *The core of the capped surface.* If {lean}`ξ` agrees with {lean}`ξ₁` near every point off a
+compact set $`D \supseteq B`, then the energy of {lean}`ξ` on $`S \cup B`, for a compact set
+{lean}`S`, is at most the energy of {lean}`ξ₁` on {lean}`S` plus the energy of {lean}`ξ` on
+{lean}`D`. -/
 private theorem setIntegral_sobolevDensity_union_le {ξ ξ₁ : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ)
     (hξ₁ : ContDiff ℝ 1 ξ₁) {S B D : Set (ℝ × ℝ)} (hS : IsCompact S) (hD : IsCompact D)
     (hBD : B ⊆ D) (hξξ₁ : ∀ z ∉ D, ξ =ᶠ[𝓝 z] ξ₁) :
@@ -184,8 +194,8 @@ private theorem setIntegral_sobolevDensity_union_le {ξ ξ₁ : ℝ × ℝ → V
         (ae_of_all _ fun z ↦ sobolevDensity_nonneg _ z)
         (.of_forall fun z (hz : z ∈ S \ D) ↦ hz.1)) _
 
-/-- **Patching away from the capped end.** For sections of `S` that stay below the height `1` on the
-end at `0`, the patching of the pair of pants needs end estimates only on the input end at `1` and
+/-- *Patching away from the capped end.* For sections of $`S` that stay below the height $`1` on the
+end at $`0`, the patching of the pair of pants needs end estimates only on the input end at $`1` and
 on the output end. -/
 private theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_fst_positiveEndCoord_zero_le
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -224,23 +234,24 @@ private theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_fst_positive
   · rw [update_of_ne hq] at hξR
     exact hend q hq hξ hξc fun z hz ↦ ⟨(hξR hz).1, (hξR hz).2.2⟩
 
-/-- **Patching end estimates into the semi-Fredholm estimate on the pair of pants capped at `0`.**
-Let `J(z)` be compatible along `u` on the capped surface `ℂ ∖ {1}`, with `J` `C¹` and `K_s`, `K_t`
-`C²` at the points `(z, u z)`, and `u` `C¹` there. Suppose that on the input end at `1` and on the
-output end the linearized Floer operator `D_u` controls the energy in the positive end chart
-`φ'_q`: there are `C q` and `R q` such that every `C²` section `ξ` with compact support in the part
-`±s > R q` of the end satisfies
-`∫_{(0, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²) ≤ C q ∫ ‖D_u ξ‖²`.
-Then there are `C ≥ 0` and `T ≥ 1` such that every `C²` section `ξ` with compact support in
-`ℂ ∖ {1}` satisfies
+/-- *Patching end estimates into the semi-Fredholm estimate on the pair of pants capped at $`0`.*
+Let $`J(z)` be compatible along {lean}`u` on the capped surface $`\mathbb{C} \setminus \{1\}`, with
+{lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` at the points $`(z, u(z))`, and {lean}`u` $`C^1` there.
+Suppose that on the input end at $`1` and on the output end the linearized Floer operator $`D_u`
+controls the energy in the positive end chart $`\varphi'_q`: there are $`C(q)` and $`R(q)` such that
+every $`C^2` section $`\xi` with compact support in the part $`\pm s > R q` of the end satisfies
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \varphi'_q)\|^2 + \|\partial_t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2) \le C(q) \int \|D_u \xi\|^2`.
+Then there are $`C \ge 0` and $`T \ge 1` such that every $`C^2` section $`\xi` with compact support
+in $`\mathbb{C} \setminus \{1\}` satisfies
 
-`∑_{q = 1, ∞} ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²)`
-`  + ∫_{S_T ∪ {‖w‖ ≤ 1/4}} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²)`
-`  ≤ C (∫ ‖D_u ξ‖² + ∫_{S_{T + 1} ∪ {‖w‖ ≤ 1/2}} ‖ξ‖²)`,
+$`\sum_{q = 1, \infty} \int_{(T, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \varphi'_q)\|^2 + \|\partial_t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2)`
+$`+ \int_{S_T \cup \{\|w\| \le 1/4\}} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2)`
+$`\le C \left(\int \|D_u \xi\|^2 + \int_{S_{T + 1} \cup \{\|w\| \le 1/2\}} \|\xi\|^2\right)`,
 
-where `S_T` is the truncation of `S` at height `T`. Since `T ≥ 1`, the disc `‖w‖ ≤ 1/4` contains
-the part of `ℂ ∖ {1}` beyond the height `T` on the capped end at `0`, so the left side is the
-`W^{1,2}` energy of `ξ` for a metric on `ℂ ∖ {1}` that is cylindrical on the two ends. -/
+where $`S_T` is the truncation of $`S` at height $`T`. Since $`T \ge 1`, the disc $`\|w\| \le 1/4`
+contains the part of $`\mathbb{C} \setminus \{1\}` beyond the height $`T` on the capped end at $`0`,
+so the left side is the $`W^{1,2}` energy of $`\xi` for a metric on $`\mathbb{C} \setminus \{1\}`
+that is cylindrical on the two ends. -/
 theorem
     exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_capped
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
@@ -324,26 +335,28 @@ theorem
 
 /-! ### The family -/
 
-/-- **The semi-Fredholm estimate along the input-exchange family capped at `0`.** Let `H_q` be
-jointly `C²` period-one Hamiltonians, let `L > 4` and `c ∈ [0, 1]`, and let `K_c` be the member `c`
-of the input-exchange family capped at `0`, `TauCeti.Floer.cappedExchangePerturbation H L c`, with
-components `K_s`, `K_t`, on the capped surface `ℂ ∖ {1}`. Suppose that on the input end at `1` and
-on the output end the positive end Hamiltonians `H'_q` have globally Lipschitz suspended vector
-fields, and let `x_q` be orbits of `H'_q` starting at nondegenerate fixed points of the time-one
-maps. Let `J` be almost complex structures on `ℂ ∖ {1}` that far out on these two ends, beyond a
-height `R₁`, are `C¹` families `J_q(t)` compatible along `x_q`: in the positive end chart `φ'_1` on
-the input end and in the recentred end chart `c + φ'_∞` on the output end, where `K_c` is
-`H_q(t) dt`. Let `u` be a `C¹` map on `ℂ ∖ {1}`, along which `J` is `C¹` and compatible, that
-solves the Floer equation for `(J, K_c)` beyond `R₁` on the two ends, and whose ends, read in these
-end charts, converge uniformly to the orbits `x_q` while the slice defects tend uniformly to zero.
-Then there are `C ≥ 0` and `T ≥ 1` such that every `C²` section `ξ` with compact support in
-`ℂ ∖ {1}` satisfies
+/-- *The semi-Fredholm estimate along the input-exchange family capped at $`0`.* Let $`H_q` be
+jointly $`C^2` period-one Hamiltonians, let $`L > 4` and $`c \in [0, 1]`, and let $`K_c` be the
+member {lean}`c` of the input-exchange family capped at $`0`,
+{lean}`TauCeti.Floer.cappedExchangePerturbation H L c`, with components $`K_s`, $`K_t`, on the
+capped surface $`\mathbb{C} \setminus \{1\}`. Suppose that on the input end at $`1` and on the
+output end the positive end Hamiltonians $`H'_q` have globally Lipschitz suspended vector fields,
+and let $`x_q` be orbits of $`H'_q` starting at nondegenerate fixed points of the time-one maps. Let
+{lean}`J` be almost complex structures on $`\mathbb{C} \setminus \{1\}` that far out on these two
+ends, beyond a height {lean}`R₁`, are $`C^1` families $`J_q(t)` compatible along $`x_q`: in the
+positive end chart $`\varphi'_1` on the input end and in the recentred end chart
+$`c + \varphi'_{\infty}` on the output end, where $`K_c` is $`H_q(t) dt`. Let {lean}`u` be a $`C^1`
+map on $`\mathbb{C} \setminus \{1\}`, along which {lean}`J` is $`C^1` and compatible, that solves
+the Floer equation for $`(J, K_c)` beyond {lean}`R₁` on the two ends, and whose ends, read in these
+end charts, converge uniformly to the orbits $`x_q` while the slice defects tend uniformly to zero.
+Then there are $`C \ge 0` and $`T \ge 1` such that every $`C^2` section $`\xi` with compact support
+in $`\mathbb{C} \setminus \{1\}` satisfies
 
-`∑_{q = 1, ∞} ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²)`
-`  + ∫_{S_T ∪ {‖w‖ ≤ 1/4}} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²)`
-`  ≤ C (∫ ‖D_u ξ‖² + ∫_{S_{T + 1} ∪ {‖w‖ ≤ 1/2}} ‖ξ‖²)`
+$`\sum_{q = 1, \infty} \int_{(T, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \varphi'_q)\|^2 + \|\partial_t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2)`
+$`+ \int_{S_T \cup \{\|w\| \le 1/4\}} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2)`
+$`\le C \left(\int \|D_u \xi\|^2 + \int_{S_{T + 1} \cup \{\|w\| \le 1/2\}} \|\xi\|^2\right)`
 
-for the linearized Floer operator `D_u` of the data `(J, K_c)`. -/
+for the linearized Floer operator $`D_u` of the data $`(J, K_c)`. -/
 theorem exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L c : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

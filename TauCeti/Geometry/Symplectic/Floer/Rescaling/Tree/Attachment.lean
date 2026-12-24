@@ -7,46 +7,53 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Attachment
 public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A level of a bubble tree is attached to its parent at its bubbling point, under small neck energy
 
-Let `uₙ` be Floer solutions in a closed manifold `M`, for fixed data `K = K_s ds + K_t dt` and
-`J(z, x)`, and let `w ↦ uₙ(sₙ + εₙ w)` be rescalings of them. A level of a bubble tree at a point
-`w₀` of the rescaled plane (`TauCeti.SmoothTwoForm.IsBubbleLevel`) has composed centres
-`cₙ = sₙ + εₙ s'ₙ`, composed scales `κₙ = εₙ ε'ₙ`, bubbling points `Z` and a sphere `v`, to which
-the maps `z ↦ uₙ(cₙ + κₙ z)` converge off `Z`. Take a second level, of the rescalings at these
-composed centres and scales, at any point `z`, with sphere `v''` and limit `q''` at infinity. When
-`z ∈ Z` is a bubbling point of the parent, this is the configuration of a child level of the bubble
-tree (`TauCeti.SmoothTwoForm.IsBubbleTree`), though the theorem asks for neither the tree nor
-`z ∈ Z`. The bubble tree records the spheres and the masses of the levels, but not how they fit
-together. This file proves that they do: under the soft rescaling hypotheses on the neck between
-the two levels, the child is attached to its parent at the bubbling point, `v z = q''`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_isBubbleLevel`).
+Let $`u_n` be Floer solutions in a closed manifold $`M`, for fixed data $`K = K_s ds + K_t dt` and
+$`J(z, x)`, and let $`w \mapsto u_n(s_n + \varepsilon_n w)` be rescalings of them. A level of a
+bubble tree at a point $`w_0` of the rescaled plane ({name}`TauCeti.SmoothTwoForm.IsBubbleLevel`)
+has composed centres $`c_n = s_n + \varepsilon_n s'_n`, composed scales
+$`\kappa_n = \varepsilon_n \varepsilon'_n`, bubbling points $`Z` and a sphere $`v`, to which the
+maps $`z \mapsto u_n(c_n + \kappa_n z)` converge off $`Z`. Take a second level, of the rescalings at
+these composed centres and scales, at any point $`z`, with sphere $`v''` and limit $`q''` at
+infinity. When $`z \in Z` is a bubbling point of the parent, this is the configuration of a child
+level of the bubble tree ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`), though the theorem asks for
+neither the tree nor $`z \in Z`. The bubble tree records the spheres and the masses of the levels,
+but not how they fit together. This file proves that they do: under the soft rescaling hypotheses on
+the neck between the two levels, the child is attached to its parent at the bubbling point,
+$`v(z) = q''`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_isBubbleLevel`).
 
-The neck between the two levels is the annulus `R κₙ ε''ₙ ≤ |w - σₙ| ≤ r κₙ` of the domain of the
-solutions, about the composed centres `σₙ = cₙ + κₙ s''ₙ` of the child, which the parent reads as
-`R ε''ₙ ≤ |z - s''ₙ| ≤ r`. The hypotheses are those of
-`IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer_nested`, in the namespace
-`TauCeti.SmoothTwoForm`, for these centres and scales: the annulus
-`κₙ ε''ₙ / 4 ≤ |w - σₙ| ≤ 2 ρ κₙ` carries energy less than a threshold `δ` depending only on the
-data, and the collars at its two ends carry little energy, the inner collars for large `R` and the
-outer ones for small `r`. The rest is read off the two levels: the parent converges to `v` off
-`Z`, the child converges to `v''` near infinity, `v''` tends to `q''` there, the centres `s''ₙ` of
-the child tend to `z`, and the ratio `ε''ₙ` of the two scales tends to `0⁺`.
+The neck between the two levels is the annulus
+$`R \kappa_n \varepsilon''_n \le |w - \sigma_n| \le r \kappa_n` of the domain of the solutions,
+about the composed centres $`\sigma_n = c_n + \kappa_n s''_n` of the child, which the parent reads
+as $`R \varepsilon''_n \le |z - s''_n| \le r`. The hypotheses are those of
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer_nested)}`IsNondegenerate.exists_pos_forall_eq_of_tendsto_rescale_of_floer_nested`,
+in the namespace {name}`TauCeti.SmoothTwoForm`, for these centres and scales: the annulus
+$`\kappa_n \varepsilon''_n / 4 \le |w - \sigma_n| \le 2 \rho \kappa_n` carries energy less than a
+threshold $`\delta` depending only on the data, and the collars at its two ends carry little energy,
+the inner collars for large $`R` and the outer ones for small $`r`. The rest is read off the two
+levels: the parent converges to $`v` off $`Z`, the child converges to $`v''` near infinity, $`v''`
+tends to $`q''` there, the centres $`s''_n` of the child tend to $`z`, and the ratio
+$`\varepsilon''_n` of the two scales tends to $`0^+`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_isBubbleLevel`: a child level of
-  a bubble tree is attached to its parent at its bubbling point, under the soft-rescaling
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eq_of_isBubbleLevel`: a child
+  level of a bubble tree is attached to its parent at its bubbling point, under the soft-rescaling
   hypotheses of small energy on the neck between them.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.7 (bubbles connect) and the proof of
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.7 (bubbles connect) and the proof of
   Theorem 5.3.1 (the bubble tree of a sequence of pseudoholomorphic spheres).
-* T. H. Parker and J. G. Wolfson, *Pseudo-holomorphic maps and bubble trees*, J. Geom. Anal. **3**
+* T. H. Parker and J. G. Wolfson, _Pseudo-holomorphic maps and bubble trees_, J. Geom. Anal. *3*
   (1993), 63–98.
 -/
 
@@ -66,22 +73,25 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
   {J₀ : SmoothAlmostComplexStructure I M}
 
-/-- **A child level of a bubble tree is attached to its parent at its bubbling point, under small
-neck energy.** Under the
-hypotheses on the data of
-`IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer`, there is `δ > 0`
-with the following property. Let `uₙ` be eventually `C³` solutions of the Floer equation on open
-sets `Ωₙ ⊆ D`, let `w ↦ uₙ(sₙ + εₙ w)` be rescalings with `εₙ > 0`, let a level at `w₀`
-of these rescalings have composed centres `cₙ = sₙ + εₙ s'ₙ`, composed scales `κₙ = εₙ ε'ₙ`,
-bubbling points `Z` and sphere `v`, and let a level at a point `z` of the rescalings at `cₙ` by
-`κₙ`, such as a bubbling point `z ∈ Z` of a bubble tree, have centres `s''ₙ`, scales `ε''ₙ` and
-sphere `v''` with limit `q''` at infinity, so that its composed centres are `σₙ = cₙ + κₙ s''ₙ` and
-its composed scales `κₙ ε''ₙ`. Suppose
-that, read in the complex coordinate `w`, the annulus `κₙ ε''ₙ / 4 ≤ |w - σₙ| ≤ 2 ρ κₙ`, `ρ > 0`,
-eventually lies in `Ωₙ` and carries energy less than `δ`, that for every `η > 0` and all large `R`
-the inner collars `R κₙ ε''ₙ / 2 ≤ |w - σₙ| ≤ 3 R κₙ ε''ₙ / 2` eventually carry energy less than
-`η`, and that for every `η > 0` and all small `r > 0` the outer collars
-`r κₙ / 2 ≤ |w - σₙ| ≤ 3 r κₙ / 2` eventually carry energy less than `η`. Then `v z = q''`. -/
+/-- *A child level of a bubble tree is attached to its parent at its bubbling point, under small
+neck energy.* Under the hypotheses on the data of
+{name}`IsNondegenerate.exists_pos_forall_eventually_setIntegral_annulus_lt_of_floer`, there is
+$`\delta > 0` with the following property. Let $`u_n` be eventually $`C^3` solutions of the Floer
+equation on open sets $`\Omega_n \subseteq D`, let $`w \mapsto u_n(s_n + \varepsilon_n w)` be
+rescalings with $`\varepsilon_n > 0`, let a level at $`w_0` of these rescalings have composed
+centres $`c_n = s_n + \varepsilon_n s'_n`, composed scales
+$`\kappa_n = \varepsilon_n \varepsilon'_n`, bubbling points $`Z` and sphere $`v`, and let a level at
+a point $`z` of the rescalings at $`c_n` by $`\kappa_n`, such as a bubbling point $`z \in Z` of a
+bubble tree, have centres $`s''_n`, scales $`\varepsilon''_n` and sphere $`v''` with limit $`q''` at
+infinity, so that its composed centres are $`\sigma_n = c_n + \kappa_n s''_n` and its composed
+scales $`\kappa_n \varepsilon''_n`. Suppose that, read in the complex coordinate $`w`, the annulus
+$`\kappa_n \varepsilon''_n / 4 \le |w - \sigma_n| \le 2 \rho \kappa_n`, $`\rho > 0`, eventually lies
+in $`\Omega_n` and carries energy less than $`\delta`, that for every $`\eta > 0` and all large $`R`
+the inner collars
+$`R \kappa_n \varepsilon''_n / 2 \le |w - \sigma_n| \le 3 R \kappa_n \varepsilon''_n / 2` eventually
+carry energy less than $`\eta`, and that for every $`\eta > 0` and all small $`r > 0` the outer
+collars $`r \kappa_n / 2 \le |w - \sigma_n| \le 3 r \kappa_n / 2` eventually carry energy less than
+$`\eta`. Then $`v(z) = q''`. -/
 theorem IsNondegenerate.exists_pos_forall_eq_of_isBubbleLevel
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {V D : Set (ℝ × ℝ)} (hV : IsOpen V) (hD : IsCompact D) (hDV : D ⊆ V)

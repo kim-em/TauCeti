@@ -18,68 +18,78 @@ import TauCeti.Geometry.Symplectic.Floer.Sobolev.Cokernel
 import TauCeti.MeasureTheory.Function.Jacobian
 import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator on spheres with moving input ends is Fredholm
 
 The associativity of the pair-of-pants product is proved through a family of spheres with finitely
-many moving input ends, with centers `c i` and nonzero scales `a i`, and an output end at `∞`,
-carrying the Hamiltonian perturbations `K = TauCeti.Floer.puncturedSpherePerturbation c a H Hout`.
-The sphere minus its input punctures is the plane minus the centers, `U = ℂ ∖ {c i}`. Let
-`(J, K_s, K_t)` be Floer data equal to this datum far out on the ends, such as the members of the
-associativity family, which differ from it only on a compact core. Along a map `u` that solves
-the Floer equation far out on the ends and converges there to nondegenerate orbits, the
-realization `D_u : W^{1,2}_0(U, V) → L²(U, V)` of the linearized Floer operator of these data, for
-the weight `TauCeti.Floer.movingEndsWeight c`, has finite-dimensional kernel and closed range
-(`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_of_movingEnds`,
-`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_of_movingEnds`). This file
-proves that its cokernel is finite-dimensional too, so that `D_u` is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_movingEnds`).
+many moving input ends, with centers $`c(i)` and nonzero scales $`a(i)`, and an output end at
+$`\infty`, carrying the Hamiltonian perturbations $`K` =
+{name}`TauCeti.Floer.puncturedSpherePerturbation` applied to $`c`, $`a`, $`H` and $`\mathrm{Hout}`.
+The sphere minus its input punctures is the plane minus the centers,
+$`U = \mathbb{C} \setminus \{c(i)\}`. Let $`(J, K_s, K_t)` be Floer data equal to this datum far out
+on the ends, such as the members of the associativity family, which differ from it only on a compact
+core. Along a map $`u` that solves the Floer equation far out on the ends and converges there to
+nondegenerate orbits, the realization $`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` of the linearized Floer
+operator of these data, for the weight {name}`TauCeti.Floer.movingEndsWeight` of $`c`, has
+finite-dimensional kernel and closed range
+({name}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_of_movingEnds`,
+{name}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_of_movingEnds`). This
+file proves that its cokernel is finite-dimensional too, so that $`D_u` is Fredholm
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_movingEnds`).
 
-* **The `L²` norm on the ends.** The chart `ψ_i = realChart (z ↦ c i + a i φ₀(z))` of the input
-  end `i` and the positive end chart `φ'_∞` of the output end are holomorphic, so a covector field
-  `η` and its pullback `η' = η (ψ ·) ∘ (a + b J)` to an end satisfy
-  `det (dψ) ‖η ∘ ψ‖² ≤ (1 + ‖J‖)² ‖η'‖²`
-  (`TauCeti.Floer.det_mul_norm_sq_le_and_norm_covectorPullback_realChart_sq_le`,
-  `TauCeti.Floer.abs_det_mul_norm_sq_le_mul_sobolevDensity_realChart`). Since `J` is
-  bounded along `u` on `U`, changing variables on the bands of the ends bounds the `L²` norm of `η`
-  on `U` by the energies on the left of the semi-Fredholm estimate of the formal adjoint `D_u^*`,
-  `exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearizationAdjoint_add_of_movingEnds`
-  in the namespace `TauCeti.SymplecticForm`.
-* **Cutoffs.** For large `n`, the cutoff `χ_n = λ_n - ∑_i b_{n,i}` is `1` on the part of `U` where
-  `|w| ≤ n` and `|w - c i| ≥ 2 / n`, and vanishes near the centers and where `|w| ≥ 2n`. Here
-  `λ_n` is a radial cutoff at scale `n` and `b_{n,i}` a radial cutoff about `c i` at scale `1 / n`,
-  so `|dχ_n|` is `O(1 / n)` on the annulus `n ≤ |w| ≤ 2n` and `O(n)` on the annuli
-  `1 / n ≤ |w - c i| ≤ 2 / n`. The weight `ρ` of the moving ends dominates `|w - c i|⁻²` and
-  `(1 + |w|²)⁻¹`, so `ρ⁻¹ |dχ_n|²` is bounded uniformly in `n`, and supported where the height
-  `|w| + ∑_i 2 / |w - c i|` is at least `n`. These are the cutoffs of the plane minus finitely
-  many points, `TauCeti.exists_cutoff_puncturedPlaneHeight`.
-* **Cokernel elements are controlled on a truncation.** For a cokernel element `η` (`C²` on `U`,
-  `D_u^* η = 0`, square-integrable on `U`), the adjoint estimate for `χ_n η`, with the weight
-  `K ρ⁻¹`, bounds `∫_U ‖η‖²` by a constant times `∫_{Σ_{T+1}} ‖η‖²` plus terms controlled by the
-  `L²` norm of `η` where the height is at least `n`, which tends to zero. Peetre's argument,
-  `finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le` in
-  the namespace `TauCeti.SymplecticForm`, then shows that the orthogonal complement of the range
-  is finite-dimensional.
-* **The injectivity estimate kills the cokernel.** If the formal adjoint `D_u^*` satisfies an
-  injectivity estimate `E_u(η) ≤ C ∫ ρ⁻¹ ‖D_u^* η‖²`, for the energy `E_u(η)` of `η` on the ends
-  and on a truncation (`TauCeti.SymplecticForm.adjointEnergy`), then the same cutoffs show that a
-  cokernel element vanishes, so the orthogonal complement of the range is zero
-  (`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_movingEnds_eq_bot`).
-  This is the form in which the regularity of `u` enters the gluing of Floer cylinders to the ends.
+* *The $`L^2` norm on the ends.* The chart
+  $`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` of the input end $`i` and
+  the positive end chart $`\varphi'_{\infty}` of the output end are holomorphic, so a covector field
+  $`\eta` and its pullback $`\eta' = \eta (\psi \cdot) \circ (a + b J)` to an end satisfy
+  $`\det(d\psi) \|\eta \circ \psi\|^2 \le (1 + \|J\|)^2 \|\eta'\|^2`
+  ({name}`TauCeti.Floer.det_mul_norm_sq_le_and_norm_covectorPullback_realChart_sq_le`,
+  {name}`TauCeti.Floer.abs_det_mul_norm_sq_le_mul_sobolevDensity_realChart`). Since $`J` is bounded
+  along $`u` on $`U`, changing variables on the bands of the ends bounds the $`L^2` norm of $`\eta`
+  on $`U` by the energies on the left of the semi-Fredholm estimate of the formal adjoint $`D_u^*`,
+  {name (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearizationAdjoint_add_of_movingEnds)}`exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearizationAdjoint_add_of_movingEnds`
+  in the namespace {name}`TauCeti.SymplecticForm`.
+* *Cutoffs.* For large $`n`, the cutoff $`\chi_n = \lambda_n - \sum_i b_{n,i}` is $`1` on the part
+  of $`U` where $`|w| \le n` and $`|w - c i| \ge 2 / n`, and vanishes near the centers and where
+  $`|w| \ge 2n`. Here $`\lambda_n` is a radial cutoff at scale $`n` and $`b_{n,i}` a radial cutoff
+  about $`c(i)` at scale $`1 / n`, so $`|d\chi_n|` is $`O(1 / n)` on the annulus $`n \le |w| \le 2n`
+  and $`O(n)` on the annuli $`1 / n \le |w - c i| \le 2 / n`. The weight $`\rho` of the moving ends
+  dominates $`|w - c(i)|^{-2}` and $`(1 + |w|^2)^{-1}`, so $`\rho^{-1} |d\chi_n|^2` is bounded
+  uniformly in $`n`, and supported where the height $`|w| + \sum_i 2 / |w - c i|` is at least $`n`.
+  These are the cutoffs of the plane minus finitely many points,
+  {name}`TauCeti.exists_cutoff_puncturedPlaneHeight`.
+* *Cokernel elements are controlled on a truncation.* For a cokernel element $`\eta` ($`C^2` on
+  $`U`, $`D_u^* \eta = 0`, square-integrable on $`U`), the adjoint estimate for $`\chi_n \eta`, with
+  the weight $`K \rho^{-1}`, bounds $`\int_U \|\eta\|^2` by a constant times
+  $`\int_{\Sigma_{T+1}} \|\eta\|^2` plus terms controlled by the $`L^2` norm of $`\eta` where the
+  height is at least $`n`, which tends to zero. Peetre's argument,
+  {name (full := TauCeti.SymplecticForm.finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le)}`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le`
+  in the namespace {name}`TauCeti.SymplecticForm`, then shows that the orthogonal complement of the
+  range is finite-dimensional.
+* *The injectivity estimate kills the cokernel.* If the formal adjoint $`D_u^*` satisfies an
+  injectivity estimate $`E_u(\eta) \le C \int \rho^{-1} \|D_u^* \eta\|^2`, for the energy
+  $`E_u(\eta)` of $`\eta` on the ends and on a truncation
+  ({name}`TauCeti.SymplecticForm.adjointEnergy`), then the same cutoffs show that a cokernel element
+  vanishes, so the orthogonal complement of the range is zero
+  ({forward}`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_movingEnds_eq_bot`).
+  This is the form in which the regularity of $`u` enters the gluing of Floer cylinders to the ends.
 
-The target is a symplectic vector space. The index of `D_u` is not computed here: for data that
-agree on the ends with the quadratic model it is the index of the model operator, which is `0` for
-slopes in `(-2π, 0)`
-(`index_floerConformalSobolevOperator_eq_zero_of_movingEnds_div_two_mul_norm_sq`, in the namespace
-`TauCeti.SymplecticForm`, in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Index`).
+The target is a symplectic vector space. The index of $`D_u` is not computed here: for data that
+agree on the ends with the quadratic model it is the index of the model operator, which is $`0` for
+slopes in $`(-2\pi, 0)`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Index")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_zero_of_movingEnds_div_two_mul_norm_sq`,
+in the namespace {name}`TauCeti.SymplecticForm`, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Index`).
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and the associativity of
   the product through families of four-punctured spheres.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.1 and Appendices B and C, on the formal adjoint and
   the Fredholm property of real Cauchy–Riemann operators on punctured Riemann surfaces.
 -/
@@ -98,14 +108,16 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} [Fintype ι] {c a : ι → ℂ}
 
-/-! ### The `L²` norm from the energies on the ends -/
+/-! ### The $`L^2` norm from the energies on the ends -/
 
 omit [Fintype ι] in
-/-- **The `L²` density on the band of an input end.** Let the discs `‖w - c i‖ < ‖a i‖ / 2` of
-the input ends be pairwise disjoint, with nonzero scales, and let `‖J(z, u z)‖ ≤ B` on the plane
-minus the centers. If `ζ` lies beyond the height `0`, then `|det dφ_i(ζ)| ‖g(φ_i ζ)‖²` is at most
-`(1 + B)²` times the energy density at `ζ` of the pulled-back form, for the chart
-`φ_i = realChart (z ↦ c i + a i φ₀(z))` of the input end `i`. -/
+/-- *The $`L^2` density on the band of an input end.* Let the discs $`\|w - c i\| < \|a i\| / 2` of
+the input ends be pairwise disjoint, with nonzero scales, and let $`\|J(z, u z)\| \le B` on the
+plane minus the centers. If {lean}`ζ` lies beyond the height $`0`, then
+$`|\det d\varphi_i(\zeta)| \|g(\varphi_i(\zeta))\|^2` is at most $`(1 + B)^2` times the energy
+density at {lean}`ζ` of the pulled-back form, for the chart
+$`\varphi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` of the input end
+{lean}`i`. -/
 private theorem abs_det_mul_norm_sq_le_mul_sobolevDensity_of_movingEnds (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {u : ℝ × ℝ → V}
@@ -129,13 +141,13 @@ private theorem abs_det_mul_norm_sq_le_mul_sobolevDensity_of_movingEnds (ha : �
     (hasDerivAt_add_mul_cylindricalEndLift (c i) (a i) (Complex.equivRealProdCLM.symm ζ)) hdet J
     u g (hB _ hne)
 
-/-- **The `L²` norm on the sphere from the energies.** Let the discs `‖w - c i‖ < ‖a i‖ / 2` of the
-input ends be pairwise disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`, with nonzero scales, let
-`J` and `u` be `C¹` along `u` on the plane minus the centers, with `‖J(z, u z)‖ ≤ B` there, and let
-`T ≥ 1`. Then for every `C¹` covector field `g` with compact support in the plane minus the
-centers, `∫ ‖g‖²` over the plane minus the centers is at most `(1 + B)²` times the energies of the
-pulled-back forms on the half-cylinders `s > T` of the ends, plus the `W^{1,2}` energy of `g` on
-the truncation `Σ_T`. -/
+/-- *The $`L^2` norm on the sphere from the energies.* Let the discs $`\|w - c i\| < \|a i\| / 2` of
+the input ends be pairwise disjoint and lie in the disc $`\|w\| \le 2 \exp (2\pi)`, with nonzero
+scales, let {lean}`J` and {lean}`u` be $`C^1` along {lean}`u` on the plane minus the centers, with
+$`\|J(z, u z)\| \le B` there, and let $`T \ge 1`. Then for every $`C^1` covector field {lean}`g`
+with compact support in the plane minus the centers, $`\int \|g\|^2` over the plane minus the
+centers is at most $`(1 + B)^2` times the energies of the pulled-back forms on the half-cylinders
+$`s > T` of the ends, plus the $`W^{1,2}` energy of {lean}`g` on the truncation $`\Sigma_T`. -/
 private theorem setIntegral_norm_sq_le_of_movingEnds (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π))
@@ -201,13 +213,13 @@ private theorem setIntegral_norm_sq_le_of_movingEnds (ha : ∀ i, a i ≠ 0)
       movingEndChart_some]
     ring
 
-/-! ### `J` is bounded along `u` -/
+/-! ### $`J` is bounded along $`u` -/
 
-/-- **`J` is bounded along `u` on a sphere with moving input ends.** Let `J` be continuous along
-`u` on the plane minus the centers, equal beyond `s = 2` to continuous families `J_e i (t)` in the
-chart of the input end `i` and `J_out (t)` in the positive end chart of the output end, and let
-the loops of `u` on the ends converge uniformly to loops continuous on `[0, 1]`. Then
-`‖J(z, u z)‖` is bounded on the plane minus the centers. -/
+/-- *{lean}`J` is bounded along {lean}`u` on a sphere with moving input ends.* Let {lean}`J` be
+continuous along {lean}`u` on the plane minus the centers, equal beyond $`s = 2` to continuous
+families $`J_e i (t)` in the chart of the input end $`i` and $`J_{out}(t)` in the positive end chart
+of the output end, and let the loops of {lean}`u` on the ends converge uniformly to loops continuous
+on $`[0, 1]`. Then $`\|J(z, u z)\|` is bounded on the plane minus the centers. -/
 private theorem exists_forall_norm_le_of_movingEnds {ι : Type*} [Finite ι] {c a : ι → ℂ}
     (ha : ∀ i, a i ≠ 0) {x : ι → ℝ → V}
     (hx : ∀ i, ContinuousOn (x i) (Icc 0 1)) {Je : ι → ℝ → V → AlmostComplexStructure V}
@@ -263,9 +275,9 @@ private theorem exists_forall_norm_le_of_movingEnds {ι : Type*} [Finite ι] {c 
 
 /-! ### The weight of the adjoint estimate -/
 
-/-- **The weight of the adjoint estimate.** There is `K > 0` such that `K ρ⁻¹`, for the weight `ρ`
-of the moving ends, is at least the Jacobian weights `|p - c i|²` and `|p|²` of the end charts
-beyond `s = 2`. -/
+/-- *The weight of the adjoint estimate.* There is $`K > 0` such that $`K \rho^{-1}`, for the weight
+$`\rho` of the moving ends, is at least the Jacobian weights $`|p - c(i)|^2` and $`|p|^2` of the end
+charts beyond $`s = 2`. -/
 private theorem exists_weight_of_movingEnds (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) :
@@ -305,13 +317,14 @@ private theorem exists_weight_of_movingEnds (ha : ∀ i, a i ≠ 0)
     rw [← div_eq_mul_inv, le_div_iff₀ (movingEndsWeight_pos c p)]
     nlinarith
 
-/-- **The a priori estimate on the plane minus the centers.** Let `J` and `u` be `C¹` along `u` on
-the plane minus the centers, with `‖J(z, u z)‖ ≤ B` there, let `T ≥ 1`, and let `g` be a `C²`
-covector field with compact support there whose energies on the ends and on `Σ_T` are at most
-`C (∫ k ρ⁻¹ ‖D_u^* g‖² + ∫_K ‖g‖²)` for some `k ≥ 0` and a measurable set `K`, as in the adjoint
-estimate for the weight `k ρ⁻¹` with `K = Σ_{T+1}`. Then
-`∫ ‖g‖² ≤ max 1 (1 + B)² max C 0 max k 1 (∫ ρ⁻¹ ‖D_u^* g‖² + ∫_K ‖g‖²)`, the integral on the
-left over the plane minus the centers. -/
+/-- *The a priori estimate on the plane minus the centers.* Let {lean}`J` and {lean}`u` be $`C^1`
+along {lean}`u` on the plane minus the centers, with $`\|J(z, u z)\| \le B` there, let $`T \ge 1`,
+and let {lean}`g` be a $`C^2` covector field with compact support there whose energies on the ends
+and on $`\Sigma_T` are at most $`C \left(\int k \rho^{-1} \|D_u^* g\|^2 + \int_K \|g\|^2\right)` for
+some $`k \ge 0` and a measurable set {lean}`K`, as in the adjoint estimate for the weight
+$`k \rho^{-1}` with $`K = \Sigma_{T+1}`. Then
+$`\int \|g\|^2 \le \max(1, 1 + B)^2 \max(C, 0) \max(k, 1) \left(\int \rho^{-1} \|D_u^* g\|^2 + \int_K \|g\|^2\right)`,
+the integral on the left over the plane minus the centers. -/
 private theorem setIntegral_norm_sq_le_mul_integral_floerLinearizationAdjoint_add_of_movingEnds
     (ω : SymplecticForm V) (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
@@ -364,15 +377,15 @@ private theorem setIntegral_norm_sq_le_mul_integral_floerLinearizationAdjoint_ad
   have hP0 : 0 ≤ ∫ z in K, ‖g z‖ ^ 2 := setIntegral_nonneg hK fun z _ ↦ sq_nonneg _
   exact le_max_mul_max_mul_max_mul_add_of_le hL hE0 hD0 hKw hW0 hP0 hest
 
-/-- **The `L²` norm of a cokernel element is controlled on a truncation.** Under the hypotheses of
+/-- *The $`L^2` norm of a cokernel element is controlled on a truncation.* Under the hypotheses of
 the semi-Fredholm estimate of the formal adjoint on a sphere with moving input ends
-(`exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearizationAdjoint_add_of_movingEnds`),
-there are `A` and `T` such that every covector field `η`, `C²` on the plane minus the centers, with
-`D_u^* η = 0` there and `‖η‖²` integrable there, satisfies `∫ ‖η‖² ≤ A ∫_{Σ_T} ‖η‖²`, the integral
-on the left over the plane minus the centers. The adjoint estimate, with the weight `K ρ⁻¹`, gives
-the a priori estimate of
-`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff` for the weight `ρ`, which
-is then applied to the cutoffs of height `n`. -/
+({name}`exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearizationAdjoint_add_of_movingEnds`),
+there are $`A` and $`T` such that every covector field $`\eta`, $`C^2` on the plane minus the
+centers, with $`D_u^* \eta = 0` there and $`\|\eta\|^2` integrable there, satisfies
+$`\int \|\eta\|^2 \le A \int_{\Sigma_T} \|\eta\|^2`, the integral on the left over the plane minus
+the centers. The adjoint estimate, with the weight $`K \rho^{-1}`, gives the a priori estimate of
+{name}`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff` for the weight
+$`\rho`, which is then applied to the cutoffs of height $`n`. -/
 private theorem
     exists_setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_movingEnds
     (ω : SymplecticForm V) {H : ι → ℝ → V → ℝ} {Hout : ℝ → V → ℝ} (hH : ∀ i, Periodic (H i) 1)
@@ -499,24 +512,26 @@ private theorem
 
 /-! ### The Fredholm property -/
 
-/-- **The linearized operator on a sphere with moving input ends is Fredholm.** Let the discs
-`‖w - c i‖ < ‖a i‖ / 2` of the input ends be pairwise disjoint and lie in the disc
-`‖w‖ ≤ 2 exp (2π)`, with nonzero scales, and let the Hamiltonians `H i` and `Hout` be jointly `C²`
-of period one. For each input end `i`, let `x i` be an orbit of `H i` starting at a nondegenerate
-fixed point of its time-one map and let `J_e i` be a `C²` family of almost complex structures
-compatible along `x i`; for the output end, let `x_out` and `J_out` be the same data for the
-Hamiltonian `H'(t, y) = -Hout(-t, y)` of the output end read in its positive end chart. Let `J`
-be `J_e i (t)` beyond `s = 2` in the chart `ψ_i = realChart (z ↦ c i + a i φ₀(z))` of each input
-end and `J_out (t)` beyond `s = 2` in the positive end chart `φ'_∞` of the output end, and let the
-Floer data `(J, K_s, K_t)` be equal there to the datum
-`TauCeti.Floer.puncturedSpherePerturbation c a H Hout`. Let `u` and `J` along `u` be `C³`, and
-`K_s`, `K_t` be `C⁴` along `u`, on the sphere minus its input punctures, the plane minus the
-centers `c i`, with `J` compatible along `u` there, and let `u` solve the Floer equation of
-`(J, K_s, K_t)` beyond `s = 2` on each end, with loops converging uniformly to the orbits and slice
-defects tending uniformly to zero. Then the realization `D_u : W^{1,2}_0 → L²` of the linearized
-Floer operator of `(J, K_s, K_t)` for the weight `TauCeti.Floer.movingEndsWeight c` is Fredholm.
-The datum `TauCeti.Floer.puncturedSpherePerturbation c a H Hout` itself is the case `K_s`, `K_t`
-equal to its components everywhere, for `C⁴` Hamiltonians. -/
+/-- *The linearized operator on a sphere with moving input ends is Fredholm.* Let the discs
+$`\|w - c i\| < \|a i\| / 2` of the input ends be pairwise disjoint and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)`, with nonzero scales, and let the Hamiltonians $`H(i)` and {lean}`Hout`
+be jointly $`C^2` of period one. For each input end $`i`, let $`x(i)` be an orbit of $`H(i)`
+starting at a nondegenerate fixed point of its time-one map and let $`J_e i` be a $`C^2` family of
+almost complex structures compatible along $`x(i)`; for the output end, let $`x_{out}` and
+$`J_{out}` be the same data for the Hamiltonian $`H'(t, y) = -\mathrm{Hout}(-t, y)` of the output
+end read in its positive end chart. Let {lean}`J` be $`J_e i (t)` beyond $`s = 2` in the chart
+$`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` of each input end and
+$`J_{out}(t)` beyond $`s = 2` in the positive end chart $`\varphi'_{\infty}` of the output end, and
+let the Floer data $`(J, K_s, K_t)` be equal there to the datum
+{lean}`TauCeti.Floer.puncturedSpherePerturbation c a H Hout`. Let {lean}`u` and {lean}`J` along
+{lean}`u` be $`C^3`, and $`K_s`, $`K_t` be $`C^4` along {lean}`u`, on the sphere minus its input
+punctures, the plane minus the centers $`c(i)`, with {lean}`J` compatible along {lean}`u` there, and
+let {lean}`u` solve the Floer equation of $`(J, K_s, K_t)` beyond $`s = 2` on each end, with loops
+converging uniformly to the orbits and slice defects tending uniformly to zero. Then the realization
+$`D_u : W^{1,2}_0 \to L^2` of the linearized Floer operator of $`(J, K_s, K_t)` for the weight
+{lean}`TauCeti.Floer.movingEndsWeight c` is Fredholm. The datum
+{lean}`TauCeti.Floer.puncturedSpherePerturbation c a H Hout` itself is the case $`K_s`, $`K_t` equal
+to its components everywhere, for $`C^4` Hamiltonians. -/
 theorem isFredholm_floerConformalSobolevOperator_of_movingEnds (ω : SymplecticForm V)
     {H : ι → ℝ → V → ℝ} {Hout : ℝ → V → ℝ} (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -630,18 +645,19 @@ theorem isFredholm_floerConformalSobolevOperator_of_movingEnds (ω : SymplecticF
 
 /-! ### The injectivity estimate kills the cokernel -/
 
-/-- **The injectivity estimate of the formal adjoint kills the cokernel on a sphere with moving
-input ends.** Let the discs `‖w - c i‖ < ‖a i‖ / 2` of the input ends be pairwise disjoint and lie
-in the disc `‖w‖ ≤ 2 exp (2π)`, with nonzero scales. Let `J` be `C³` and `K_s`, `K_t` be `C⁴` at the
-points `(z, u z)` along a map `u` that is `C³` on the plane minus the centers `c i`, and let the
-coefficient field of the linearized Floer operator `D_u` on the conformal jets of the weight
-`ρ = TauCeti.Floer.movingEndsWeight c` be essentially bounded there. Suppose that for some `T ≥ 1`
-the formal adjoint satisfies the injectivity estimate `E_u(η) ≤ C ∫ ρ⁻¹ ‖D_u^* η‖²` for every `C²`
-covector field `η` with compact support in the plane minus the centers, where `E_u(η)` is the
-energy `TauCeti.SymplecticForm.adjointEnergy` of `η`: the energies of its pullbacks beyond the
-height `T` in the end charts `TauCeti.Floer.movingEndChart c a`, plus its `W^{1,2}` energy on the
-truncation `Σ_T`. Then the orthogonal complement of the range of the realization
-`D_u : W^{1,2}_0 → L²` of `D_u` on the plane minus the centers is zero. -/
+/-- *The injectivity estimate of the formal adjoint kills the cokernel on a sphere with moving input
+ends.* Let the discs $`\|w - c i\| < \|a i\| / 2` of the input ends be pairwise disjoint and lie in
+the disc $`\|w\| \le 2 \exp (2\pi)`, with nonzero scales. Let {lean}`J` be $`C^3` and $`K_s`, $`K_t`
+be $`C^4` at the points $`(z, u(z))` along a map {lean}`u` that is $`C^3` on the plane minus the
+centers $`c(i)`, and let the coefficient field of the linearized Floer operator $`D_u` on the
+conformal jets of the weight $`\rho` = {name}`TauCeti.Floer.movingEndsWeight` of $`c` be essentially
+bounded there. Suppose that for some $`T \ge 1` the formal adjoint satisfies the injectivity
+estimate $`E_u(\eta) \le C \int \rho^{-1} \|D_u^* \eta\|^2` for every $`C^2` covector field $`\eta`
+with compact support in the plane minus the centers, where $`E_u(\eta)` is the energy
+{name}`TauCeti.SymplecticForm.adjointEnergy` of $`\eta`: the energies of its pullbacks beyond the
+height {lean}`T` in the end charts {lean}`TauCeti.Floer.movingEndChart c a`, plus its $`W^{1,2}`
+energy on the truncation $`\Sigma_T`. Then the orthogonal complement of the range of the realization
+$`D_u : W^{1,2}_0 \to L^2` of $`D_u` on the plane minus the centers is zero. -/
 theorem orthogonal_range_floerConformalSobolevOperator_movingEnds_eq_bot (ω : SymplecticForm V)
     (ha : ∀ i, a i ≠ 0) (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π))

@@ -8,56 +8,61 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing.Adjoint
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Patching
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The uniform estimate of the formal adjoint along the pre-glued pair of pants
 
-Let `u` be a Floer pair of pants on `S = ℂ ∖ {0, 1}`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose
-end `q` converges to a one-periodic orbit `x`, and let `v` be a Floer cylinder breaking off that
-end at `x`. Gluing the broken configuration `(u, v)` starts from the pre-glued pair of pants
-`w_R = preglueEnd q x u v R` (`TauCeti.Floer.preglueEnd`), which is `u` up to the height `R - 1` of
-the end `q` and the translate `v(s - 2R, t)` beyond `R + 1`. The Newton iteration that corrects
-`w_R` to a solution needs a right inverse of the linearized operator along `w_R` whose norm does
-not depend on `R`; for regular `u` and `v` it comes from an injectivity estimate for the formal
-adjoint `D^*_{w_R}` (`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant
-independent of `R`.
+Let $`u` be a Floer pair of pants on $`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose end $`q` converges to a one-periodic orbit
+$`x`, and let $`v` be a Floer cylinder breaking off that end at $`x`. Gluing the broken
+configuration $`(u, v)` starts from the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`), which is $`u`
+up to the height $`R - 1` of the end $`q` and the translate $`v(s - 2R, t)` beyond $`R + 1`. The
+Newton iteration that corrects $`w_R` to a solution needs a right inverse of the linearized operator
+along $`w_R` whose norm does not depend on $`R`; for regular $`u` and $`v` it comes from an
+injectivity estimate for the formal adjoint $`D^*_{w_R}`
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant independent of $`R`.
 
-This file proves that estimate. Suppose that `D^*_u` satisfies the injectivity estimate
-`E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` on `S`, where `E_u(η)` is the energy of `η` read beyond a height
-`T` in a family of end charts which is the positive end chart `φ'_q` on the end `q`, such as the
-positive end charts `φ'_p` themselves (`TauCeti.Floer.covectorPullback`), plus its energy on the
-truncation `S_T`, and `ρ` is the cylindrical weight (`TauCeti.Floer.cylindricalWeight`); and that
-`D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on the cylinder.
-If the end of `u` and the negative end of `v` converge exponentially to `x` in `C¹`, then for every
-large `R` and every `C²` covector field `η` with compact support in `S`,
+This file proves that estimate. Suppose that $`D^*_u` satisfies the injectivity estimate
+$`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2` on $`S`, where $`E_u(\eta)` is the energy of
+$`\eta` read beyond a height $`T` in a family of end charts which is the positive end chart
+$`\varphi'_q` on the end $`q`, such as the positive end charts $`\varphi'_p` themselves
+({name}`TauCeti.Floer.covectorPullback`), plus its energy on the truncation $`S_T`, and $`\rho` is
+the cylindrical weight ({name}`TauCeti.Floer.cylindricalWeight`); and that $`D^*_v` satisfies the
+injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}` on the cylinder. If the
+end of $`u` and the negative end of $`v` converge exponentially to $`x` in $`C^1`, then for every
+large $`R` and every $`C^2` covector field $`\eta` with compact support in $`S`,
 
-`E_{w_R}(η) ≤ 8 (C₀ + 320 π² Cv) ∫ ρ⁻¹ ‖D^*_{w_R} η‖²`
+$`E_{w_R}(\eta) \le 8 (C_0 + 320 \pi^2 C_v) \int \rho^{-1} \|D^*_{w_R} \eta\|^2`
 
-(`eventually_sum_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates`).
-The constant does not depend on `R`.
+({forward (full := TauCeti.SymplecticForm.eventually_sum_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates)}`eventually_sum_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates`).
+The constant does not depend on $`R`.
 
-It combines two estimates along `w_R`:
+It combines two estimates along $`w_R`:
 
-* **the far part** of the end `q`, where `w_R` is close to the translate of `v`: covector fields
-  supported in `±s > R / 2` satisfy the end estimate against the weight `|z - c_q|²` with the
-  constant `64 π² Cv`
-  (`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd`).
-  On the part `±s ≥ 0` of the end, `|z - c_q|² ≤ 5 ρ⁻¹`
-  (`TauCeti.Floer.norm_sub_endCenter_sq_le_mul_inv_cylindricalWeight`), so the same holds against
-  `ρ⁻¹` with the constant `320 π² Cv`;
-* **the patching** of this far estimate with the estimate for `D^*_u` near the rest of `S`, where
-  `w_R = u`, by a cutoff along a neck of length `R / 2 - 3`
-  (`eventually_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_preglueEnd`
-  in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Patching`).
+* *the far part* of the end $`q`, where $`w_R` is close to the translate of $`v`: covector fields
+  supported in $`\pm s > R / 2` satisfy the end estimate against the weight $`|z - c_q|^2` with the
+  constant $`64 \pi^2 C_v`
+  ({name (full := TauCeti.SymplecticForm.eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd)}`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd`).
+  On the part $`\pm s \ge 0` of the end, $`|z - c_q|^2 \le 5 \rho^{-1}`
+  ({name}`TauCeti.Floer.norm_sub_endCenter_sq_le_mul_inv_cylindricalWeight`), so the same holds
+  against $`\rho^{-1}` with the constant $`320 \pi^2 C_v`;
+* *the patching* of this far estimate with the estimate for $`D^*_u` near the rest of $`S`, where
+  $`w_R = u`, by a cutoff along a neck of length $`R / 2 - 3`
+  ({name (full := TauCeti.SymplecticForm.eventually_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_preglueEnd)}`eventually_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_preglueEnd`
+  in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Patching`).
 
-The target is a symplectic vector space. The Sobolev completion and the right inverse along `w_R`
+The target is a symplectic vector space. The Sobolev completion and the right inverse along $`w_R`
 are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -71,32 +76,34 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The uniform estimate of the formal adjoint along the pre-glued pair of pants.** Let `H_q` be
-jointly `C²` period-one Hamiltonians, and let `(J, K_s, K_t)` be Floer data on `S = ℂ ∖ {0, 1}`,
-with `J` `C¹` and `K_s`, `K_t` `C²` on `S × V`, which far out on the end `q`, beyond the height
-`R₁`, are a `C²` family of structures `J_q(t)` and the pair-of-pants perturbation of `H`. Let `x` be
-a one-periodic orbit of the positive end Hamiltonian `H'_q`. Let `u` be a map that is `C¹` on `S`,
-`C²` and a solution of the Floer equation beyond `R₁` on the end `q`, and let `v` be a `C²` Floer
-cylinder for `J_q(t)` and `H'_q(t) dt`, of period one in `t`. Suppose that `u ∘ φ'_q` converges to
-`x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that
+/-- *The uniform estimate of the formal adjoint along the pre-glued pair of pants.* Let $`H_q` be
+jointly $`C^2` period-one Hamiltonians, and let $`(J, K_s, K_t)` be Floer data on
+$`S = \mathbb{C} \setminus \{0, 1\}`, with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` on
+$`S \times V`, which far out on the end {lean}`q`, beyond the height {lean}`R₁`, are a $`C^2` family
+of structures $`J_q(t)` and the pair-of-pants perturbation of {lean}`H`. Let {lean}`x` be a
+one-periodic orbit of the positive end Hamiltonian $`H'_q`. Let {lean}`u` be a map that is $`C^1` on
+$`S`, $`C^2` and a solution of the Floer equation beyond {lean}`R₁` on the end {lean}`q`, and let
+{lean}`v` be a $`C^2` Floer cylinder for $`J_q(t)` and $`H'_q(t) dt`, of period one in $`t`. Suppose
+that $`u \circ \varphi'_q` converges to {lean}`x` in $`C^1` at the exponential rate $`\kappa > 0` as
+$`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that
 
-* `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²`
-  covector field `η` with compact support in `S`, where `E_u(η)` is the energy of `η` read in a
-  family `φ` of `C²` end charts beyond the height `T ≥ 0` as the `(0, 1)`-forms
-  `η'_p = η (φ p ·) ∘ (a' + b' J)`, plus the energy of `η` on the truncation `S_T`, and `ρ` is
-  the cylindrical weight; here `φ q` is the positive end chart `φ'_q`, and every chart `φ p`
-  reaches, at `ζ` with `ζ.1 > 0`, at least the height `ζ.1` of the end `p`, as do the positive end
-  charts;
-* `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²`
-  covector fields of period one in `t` vanishing outside a strip.
+* $`D^*_u` satisfies the injectivity estimate $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2`
+  for every $`C^2` covector field $`\eta` with compact support in $`S`, where $`E_u(\eta)` is the
+  energy of $`\eta` read in a family {lean}`φ` of $`C^2` end charts beyond the height $`T \ge 0` as
+  the $`(0, 1)`-forms $`\eta'_p = \eta(\varphi(p, \cdot)) \circ (a' + b' J)`, plus the energy of
+  $`\eta` on the truncation $`S_T`, and $`\rho` is the cylindrical weight; here {lean}`φ q` is the
+  positive end chart $`\varphi'_q`, and every chart $`\varphi p` reaches, at $`\zeta` with
+  $`\zeta_1 > 0`, at least the height $`\zeta_1` of the end $`p`, as do the positive end charts;
+* $`D^*_v` satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}`
+  on $`C^2` covector fields of period one in $`t` vanishing outside a strip.
 
-Then for every large gluing parameter `R`, the formal adjoint `D^*_{w_R}` along the pre-glued pair
-of pants `w_R = preglueEnd q x u v R` satisfies the injectivity estimate
+Then for every large gluing parameter $`R`, the formal adjoint $`D^*_{w_R}` along the pre-glued pair
+of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` satisfies the injectivity estimate
 
-`E_{w_R}(η) ≤ 8 (C₀ + 320 π² Cv) ∫ ρ⁻¹ ‖D^*_{w_R} η‖²`
+$`E_{w_R}(\eta) \le 8 (C_0 + 320 \pi^2 C_v) \int \rho^{-1} \|D^*_{w_R} \eta\|^2`
 
-for every `C²` covector field `η` with compact support in `S`. The constant does not depend
-on `R`. -/
+for every $`C^2` covector field $`\eta` with compact support in $`S`. The constant does not depend
+on $`R`. -/
 theorem
   eventually_sum_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)

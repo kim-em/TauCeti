@@ -14,67 +14,78 @@ import TauCeti.MeasureTheory.Integral.PolarCoord
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Topology.MetricSpace.Annulus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a PSS plane in a manifold in terms of the capped action of its end
 
-Let `K` be the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a PSS plane `p`, built from a
-period-one Hamiltonian `H` on a finite-dimensional manifold `M` with a nondegenerate two-form `ω`,
-such as a closed symplectic manifold, and let `ε = ±1` be the sign of the end of `p`. For a map `u`
-of the plane and `R ∈ ℝ`, write `ℓ_R(t) = u(φ(ε R + i t))` for the loop of `u` along the circle
-`ε s = R` of the end, where `φ(z) = exp (2π ε z)` is the end lift; this circle bounds the disc
-`D_R = {‖w‖ ≤ exp (2πR)}`. The energy identity on discs
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`)
-expresses the energy of `u` over `D_R` through its symplectic area over `D_R`. On a symplectic
-vector space this area is `ε` times the loop area of `ℓ_R`
-(`TauCeti.Geometry.Symplectic.Floer.Plane.Action`). On a manifold whose symplectic form does not
-vanish on spheres, the area of a disc bounding a loop depends on the disc, and the action of a loop
-is the capped action `A_H(γ, D) = ∫ D^* ω + ∫₀¹ H(t, γ(t)) dt` of the loop together with a disc
-`D` bounding it (`TauCeti.cappedLoopAction`). The plane supplies such a disc for its own end loop.
+Let $`K` be the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS plane $`p`, built
+from a period-one Hamiltonian $`H` on a finite-dimensional manifold $`M` with a nondegenerate
+two-form $`\omega`, such as a closed symplectic manifold, and let $`\varepsilon = \pm1` be the sign
+of the end of $`p`. For a map $`u` of the plane and $`R \in \mathbb{R}`, write
+$`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))` for the loop of $`u` along the circle
+$`\varepsilon s = R` of the end, where $`\varphi(z) = \exp(2\pi \varepsilon z)` is the end lift;
+this circle bounds the disc $`D_R = \{\|w\| \le \exp(2\pi R)\}`. The energy identity on discs
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`)
+expresses the energy of $`u` over $`D_R` through its symplectic area over $`D_R`. On a symplectic
+vector space this area is $`\varepsilon` times the loop area of $`\mathcal{l}_R`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Action`). On a manifold whose symplectic
+form does not vanish on spheres, the area of a disc bounding a loop depends on the disc, and the
+action of a loop is the capped action
+$`A_H(\gamma, D) = \int D^* \omega + \int_0^1 H(t, \gamma(t))\, dt` of the loop together with a disc
+$`D` bounding it ({name}`TauCeti.cappedLoopAction`). The plane supplies such a disc for its own end
+loop.
 
-**The end disc.** The cone `(r, t) ↦ r φ(ε R + i t)` over the circle `ε s = R`
-(`TauCeti.Floer.PSSPlane.endDisc`) is, in polar coordinates, the map to radius `exp (2πR) r` and
-angle `2π ε t` (`TauCeti.Floer.PSSPlane.endDisc_eq_polarCoord_symm`). For a `C²` map `u`, the map
-`u ∘ endDisc R` is a disc in the sense of the capped action, from the constant loop at `u(0)` to
-`ℓ_R` (`TauCeti.isLoopCylinder_comp_endDisc`), so the recapping laws of
-`TauCeti.cappedLoopAction` apply to it.
+*The end disc.* The cone $`(r, t) \mapsto r \varphi(\varepsilon R + i t)` over the circle
+$`\varepsilon s = R` ({forward}`TauCeti.Floer.PSSPlane.endDisc`) is, in polar coordinates, the map
+to radius $`\exp(2\pi R) r` and angle $`2\pi \varepsilon t`
+({forward}`TauCeti.Floer.PSSPlane.endDisc_eq_polarCoord_symm`). For a $`C^2` map $`u`, the map
+{forward_lean (ns := TauCeti.Floer.PSSPlane)}`u ∘ endDisc R` is a disc in the sense of the capped
+action, from the constant loop at $`u(0)` to $`\mathcal{l}_R`
+({forward}`TauCeti.isLoopCylinder_comp_endDisc`), so the recapping laws of
+{name}`TauCeti.cappedLoopAction` apply to it.
 
-**Its area.** The end disc multiplies area by the polar Jacobian `2π ε exp (2πR)² r`, so for every
-continuous two-form `φ` and every map `u` which is `C¹` near `D_R`, the integral of `φ` over
-`u ∘ endDisc R` on the unit square is `ε` times the integral of `u^* φ` over `D_R`
-(`TauCeti.rectangleIntegral_comp_endDisc`). The sign records the direction in which
-the angular coordinate of the end runs around the circle: counterclockwise on the positive plane,
+*Its area.* The end disc multiplies area by the polar Jacobian $`2\pi \varepsilon \exp(2\pi R)^2 r`,
+so for every continuous two-form $`\varphi` and every map $`u` which is $`C^1` near $`D_R`, the
+integral of $`\varphi` over {forward_lean (ns := TauCeti.Floer.PSSPlane)}`u ∘ endDisc R` on the unit
+square is $`\varepsilon` times the integral of $`u^* \varphi` over $`D_R`
+({forward}`TauCeti.rectangleIntegral_comp_endDisc`). The sign records the direction in which the
+angular coordinate of the end runs around the circle: counterclockwise on the positive plane,
 clockwise on the negative plane.
 
-**The energy.** Consequently, for a `C¹` map `u` and `R ≥ 2`,
+*The energy.* Consequently, for a $`C^1` map $`u` and $`R \ge 2`,
 
-`∫_{D_R} E = ε A_H(ℓ_R, u ∘ endDisc R) - ∫_ℂ R_K(u)`
+$`\int_{D_R} E = \varepsilon A_H(\mathcal{l}_R, u \circ \operatorname{endDisc}(R)) - \int_{\mathbb{C}} R_K(u)`
 
-(`integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_cappedLoopAction` in
-`TauCeti.SmoothTwoForm.IsNondegenerate`). Against any other disc `D` bounding `ℓ_R`, the action
-changes by the area of the sphere glued from `D` and `u ∘ endDisc R`
-(`integral_floerEnergyDensity_pssPlanePerturbation_closedBall_of_isLoopCylinder`). If `|H| ≤ B`,
-the curvature term is at most `B` in absolute value, uniformly in `R`. For a solution of the Floer
-equation with almost complex structures tamed by `ω` the energy is nonnegative, which gives the
-capped action bound
-`-B ≤ ε A_H(ℓ_R, u ∘ endDisc R)`
-(`SmoothTwoForm.IsNondegenerate.neg_le_endSign_mul_cappedLoopAction_pssPlanePerturbation`). If these
-capped actions converge to `a` as `R → ∞`, then the energy of the solution over the whole plane is
-`ε a - ∫_ℂ R_K(u)`, hence at most `ε a + B`, and `-B ≤ ε a`
-(`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_eq` and the
-results following it). These are the energy and action bounds of PSS planes in a manifold whose
-asymptotic orbits carry the cap given by the plane itself: the capped output orbits of negative
-planes have action at most `B`, and the energy of a plane is bounded by its capped end action. The
-convergence of the capped actions is a hypothesis here. It follows from the integrability of the
-energy density, and the limit is identified with the capped action of the asymptotic orbit, in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Energy`.
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_cappedLoopAction)}`integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_cappedLoopAction`
+in {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). Against any other disc $`D` bounding
+$`\mathcal{l}_R`, the action changes by the area of the sphere glued from $`D` and
+{forward_lean (ns := TauCeti.Floer.PSSPlane)}`u ∘ endDisc R`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall_of_isLoopCylinder)}`integral_floerEnergyDensity_pssPlanePerturbation_closedBall_of_isLoopCylinder`).
+If $`|H| \le B`, the curvature term is at most $`B` in absolute value, uniformly in $`R`. For a
+solution of the Floer equation with almost complex structures tamed by $`\omega` the energy is
+nonnegative, which gives the capped action bound
+$`-B \le \varepsilon A_H(\mathcal{l}_R, u \circ \operatorname{endDisc}(R))`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_le_endSign_mul_cappedLoopAction_pssPlanePerturbation)}`SmoothTwoForm.IsNondegenerate.neg_le_endSign_mul_cappedLoopAction_pssPlanePerturbation`).
+If these capped actions converge to $`a` as $`R \to \infty`, then the energy of the solution over
+the whole plane is $`\varepsilon a - \int_{\mathbb{C}} R_K(u)`, hence at most $`\varepsilon a + B`,
+and $`-B \le \varepsilon a`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_eq)}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`
+and the results following it). These are the energy and action bounds of PSS planes in a manifold
+whose asymptotic orbits carry the cap given by the plane itself: the capped output orbits of
+negative planes have action at most $`B`, and the energy of a plane is bounded by its capped end
+action. The convergence of the capped actions is a hypothesis here. It follows from the
+integrability of the energy density, and the limit is identified with the capped action of the
+asymptotic orbit, in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Energy`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   energy of the perturbed planes of the PSS maps.
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524, on the action of capped loops.
 -/
 
@@ -87,10 +98,12 @@ namespace TauCeti
 
 namespace Floer.PSSPlane
 
-/-- The **end disc** of a PSS plane at the circle `ε s = R` of its end: the cone
-`(r, t) ↦ r φ(ε R + i t)` over that circle, in the real coordinates `ℝ × ℝ ≃ ℂ` of the plane. Here
-`φ(z) = exp (2π ε z)` is the end lift. For `r = 1` it runs once around the circle in the direction
-of the angular coordinate `t` of the end, and for `r = 0` it is the pole `0`. -/
+/-- The *end disc* of a PSS plane at the circle $`\varepsilon s = R` of its end: the cone
+$`(r, t) \mapsto r \varphi(\varepsilon R + i t)` over that circle, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` of the plane. Here
+$`\varphi(z) = \exp(2\pi \varepsilon z)` is the end lift. For $`r = 1` it runs once around the
+circle in the direction of the angular coordinate $`t` of the end, and for $`r = 0` it is the pole
+$`0`. -/
 def endDisc (p : PSSPlane) (R : ℝ) (z : ℝ × ℝ) : ℝ × ℝ :=
   Complex.equivRealProdCLM (z.1 * p.cylindricalEndLift (↑(p.endSign * R) + ↑z.2 * Complex.I))
 
@@ -104,7 +117,8 @@ theorem endDisc_def (p : PSSPlane) (R : ℝ) (z : ℝ × ℝ) :
 theorem endDisc_mk_zero (p : PSSPlane) (R t : ℝ) : p.endDisc R (0, t) = 0 := by
   simp [endDisc_def]
 
-/-- The boundary of the end disc is the circle `ε s = R` of the end, run through by the end lift. -/
+/-- The boundary of the end disc is the circle $`\varepsilon s = R` of the end, run through by the
+end lift. -/
 @[simp]
 theorem endDisc_mk_one (p : PSSPlane) (R t : ℝ) :
     p.endDisc R (1, t) =
@@ -118,7 +132,9 @@ theorem endDisc_mk_add_one (p : PSSPlane) (R r t : ℝ) :
   simp only at h
   rw [endDisc_def, endDisc_def, h]
 
-/-- The end disc runs through the circle of radius `exp (2πR) r` with angle `2π ε t`. -/
+/-- The end disc runs through the circle of radius $`\exp(2\pi R) r` with angle
+$`2\pi \varepsilon t`.
+-/
 theorem endDisc_eq_circleMap (p : PSSPlane) (R : ℝ) (z : ℝ × ℝ) :
     p.endDisc R z = Complex.equivRealProdCLM
       (circleMap 0 (Real.exp (2 * π * R) * z.1) (2 * π * p.endSign * z.2)) := by
@@ -126,8 +142,8 @@ theorem endDisc_eq_circleMap (p : PSSPlane) (R : ℝ) (z : ℝ × ℝ) :
     show p.endSign * (2 * π * z.2) = 2 * π * p.endSign * z.2 by ring, ← mul_assoc,
     mul_comm (z.1 : ℂ), ← Complex.ofReal_mul (Real.exp (2 * π * R)) z.1]
 
-/-- In polar coordinates the end disc is `(r, t) ↦ (exp (2πR) r, 2π ε t)`: radius
-`exp (2πR) r` and angle `2π ε t`. -/
+/-- In polar coordinates the end disc is $`(r, t) \mapsto (\exp(2\pi R) r, 2\pi \varepsilon t)`:
+radius $`\exp(2\pi R) r` and angle $`2\pi \varepsilon t`. -/
 theorem endDisc_eq_polarCoord_symm (p : PSSPlane) (R : ℝ) (z : ℝ × ℝ) :
     p.endDisc R z = polarCoord.symm (Real.exp (2 * π * R) * z.1, 2 * π * p.endSign * z.2) := by
   rw [endDisc_eq_circleMap, circleMap_zero, polarCoord_symm_apply]
@@ -145,7 +161,7 @@ theorem contDiff_endDisc (p : PSSPlane) (R : ℝ) {n : WithTop ℕ∞} :
     (hr.mul ((p.contDiff_cylindricalEndLift.restrict_scalars ℝ).comp ht))
 
 /-- The derivative of the end disc, through polar coordinates: the end disc is the inverse polar
-map after the linear map `(r, t) ↦ (exp (2πR) r, 2π ε t)`. -/
+map after the linear map $`(r, t) \mapsto (\exp(2\pi R) r, 2\pi \varepsilon t)`. -/
 theorem hasFDerivAt_endDisc (p : PSSPlane) (R : ℝ) (z : ℝ × ℝ) :
     HasFDerivAt (p.endDisc R)
       ((fderivPolarCoordSymm (Real.exp (2 * π * R) * z.1, 2 * π * p.endSign * z.2)).comp
@@ -158,8 +174,8 @@ theorem hasFDerivAt_endDisc (p : PSSPlane) (R : ℝ) (z : ℝ × ℝ) :
   rw [show p.endDisc R = _ from funext (endDisc_eq_polarCoord_symm p R)]
   exact (hasFDerivAt_polarCoord_symm _).comp z hA
 
-/-- On the unit square, the end disc stays in the closed disc `‖w‖ ≤ exp (2πR)` bounded by the
-circle `ε s = R`. -/
+/-- On the unit square, the end disc stays in the closed disc $`\|w\| \le \exp(2\pi R)` bounded by
+the circle $`\varepsilon s = R`. -/
 theorem endDisc_mem_preimage_closedBall (p : PSSPlane) (R : ℝ) {r : ℝ} (hr : r ∈ Icc (0 : ℝ) 1)
     (t : ℝ) :
     p.endDisc R (r, t) ∈
@@ -177,10 +193,11 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {p : PSSPlane}
 
-/-- **The end disc is a disc bounding the end loop.** For a `C²` map `u` of the plane, the
-restriction `u ∘ endDisc R` of `u` to the disc `‖w‖ ≤ exp (2πR)` is a cylinder from the constant
-loop at the value `u 0` at the pole to the loop `ℓ_R(t) = u(φ(ε R + i t))` along the circle
-`ε s = R` of the end. So it caps `ℓ_R` in the convention of `TauCeti.cappedLoopAction`, and the
+/-- *The end disc is a disc bounding the end loop.* For a $`C^2` map {lean}`u` of the plane, the
+restriction {forward_lean}`u ∘ endDisc R` of {lean}`u` to the disc $`\|w\| \le \exp(2\pi R)` is a
+cylinder from the constant loop at the value {lean}`u 0` at the pole to the loop
+$`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))` along the circle $`\varepsilon s = R` of the
+end. So it caps $`\mathcal{l}_R` in the convention of {name}`TauCeti.cappedLoopAction`, and the
 recapping laws of the capped action apply to it. -/
 theorem isLoopCylinder_comp_endDisc {u : ℝ × ℝ → M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 2 u)
     (R : ℝ) :
@@ -191,10 +208,10 @@ theorem isLoopCylinder_comp_endDisc {u : ℝ × ℝ → M} (hu : ContMDiff 𝓘(
   apply_zero t := by simp
   apply_one t := by simp
 
-/-- **The pullback of a two-form along the end disc.** At each point the end disc multiplies the
-area element by its polar Jacobian `2π ε exp (2πR)² r`: the pullback of `φ` along `u ∘ endDisc R`,
-evaluated on the coordinate vectors, is that Jacobian times the pullback along `u` at the image
-point. -/
+/-- *The pullback of a two-form along the end disc.* At each point the end disc multiplies the area
+element by its polar Jacobian $`2\pi \varepsilon \exp(2\pi R)^2 r`: the pullback of {lean}`φ` along
+{forward_lean}`u ∘ endDisc R`, evaluated on the coordinate vectors, is that Jacobian times the
+pullback along {lean}`u` at the image point. -/
 private theorem mpullback_comp_endDisc_apply (φ : RoughForm I M F 2) {u : ℝ × ℝ → M} (R : ℝ)
     (z : ℝ × ℝ) (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u (p.endDisc R z)) :
     mpullback 𝓘(ℝ, ℝ × ℝ) I (u ∘ p.endDisc R) φ z ![(1, 0), (0, 1)] =
@@ -215,8 +232,8 @@ private theorem mpullback_comp_endDisc_apply (φ : RoughForm I M F 2) {u : ℝ �
     ring
   rw [mpullback_comp_apply_eq_det_smul φ (p.hasFDerivAt_endDisc R z) hu, hdet]
 
-/-- Over the arc of angles `[0, 2π ε]`, a `2π`-periodic function integrates to `ε` times its
-integral over one period. -/
+/-- Over the arc of angles $`[0, 2\pi \varepsilon]`, a $`2\pi`-periodic function integrates to
+$`\varepsilon` times its integral over one period. -/
 private theorem intervalIntegral_zero_endSign {g : ℝ → F} (hg : Periodic g (2 * π)) :
     ∫ θ in (0 : ℝ)..2 * π * p.endSign, g θ = p.endSign • ∫ θ in -π..π, g θ := by
   cases p
@@ -229,12 +246,13 @@ private theorem intervalIntegral_zero_endSign {g : ℝ → F} (hg : Periodic g (
     rw [endSign_negative, mul_neg_one, intervalIntegral.integral_symm, h, neg_one_smul]
     ring_nf
 
-/-- **The area of the end disc of a PSS plane.** Let `φ` be a continuous two-form on `M` and `u` a
-map of the plane which is `C¹` on an open set `U` containing the disc `‖w‖ ≤ exp (2πR)`. The
-integral of `φ` over the end disc `u ∘ endDisc R` of the circle `ε s = R`, on the unit square, is
-`ε` times the integral of `u^* φ` over that disc. The sign records the direction in which the
-angular coordinate of the end runs around the circle: counterclockwise on the positive plane and
-clockwise on the negative plane. -/
+/-- *The area of the end disc of a PSS plane.* Let {lean}`φ` be a continuous two-form on {lean}`M`
+and {lean}`u` a map of the plane which is $`C^1` on an open set {lean}`U` containing the disc
+$`\|w\| \le \exp(2\pi R)`. The integral of {lean}`φ` over the end disc {forward_lean}`u ∘ endDisc R`
+of the circle $`\varepsilon s = R`, on the unit square, is $`\varepsilon` times the integral of
+$`u^* \varphi` over that disc. The sign records the direction in which the angular coordinate of the
+end runs around the circle: counterclockwise on the positive plane and clockwise on the negative
+plane. -/
 theorem rectangleIntegral_comp_endDisc [IsManifold I 1 M] {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M} {U : Set (ℝ × ℝ)} (hU : IsOpen U)
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U) (R : ℝ)
@@ -302,17 +320,21 @@ variable [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ E] {ω : SmoothT
 
 namespace IsNondegenerate
 
-/-- **The energy identity on discs of a PSS plane, in terms of the capped action.** Let `K` be the
-perturbation of a PSS plane given by a period-one `C¹` Hamiltonian `H` on a finite-dimensional
-manifold with a nondegenerate two-form `ω`, with components `K_s(z) = K(z)(1)` and
-`K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`, and let `u` be a `C¹` map. For
-`R ≥ 2`, the Floer energy of `u` over the disc `‖w‖ ≤ exp (2πR)` is `ε` times the capped action of
-the loop `ℓ_R(t) = u(φ(ε R + i t))` along its boundary circle, capped by the restriction
-`u ∘ endDisc R` of `u` to the disc, minus the integrated curvature over the plane:
+/-- *The energy identity on discs of a PSS plane, in terms of the capped action.* Let $`K` be the
+perturbation of a PSS plane given by a period-one $`C^1` Hamiltonian {lean}`H` on a
+finite-dimensional manifold with a nondegenerate two-form {lean}`ω`, with components
+$`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of
+$`\mathbb{C}`, and let {lean}`u` be a $`C^1` map. For $`R \ge 2`, the Floer energy of {lean}`u` over
+the disc $`\|w\| \le \exp(2\pi R)` is $`\varepsilon` times the capped action of the loop
+$`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))` along its boundary circle, capped by the
+restriction {forward_lean}`u ∘ endDisc R` of {lean}`u` to the disc, minus the integrated curvature
+over the plane:
 
-`∫_{D_R} E = ε A_H(ℓ_R, u ∘ endDisc R) - ∫_ℂ R_K(u)`.
+$`\int_{D_R} E = \varepsilon A_H(\mathcal{l}_R, u \circ \operatorname{endDisc}(R)) - \int_{\mathbb{C}} R_K(u)`.
 
-Here `ε` is the sign of the end of the plane and `φ(z) = exp (2π ε z)` is the end lift. -/
+Here $`\varepsilon` is the sign of the end of the plane and $`\varphi(z) = \exp(2\pi \varepsilon z)`
+is the end lift.
+-/
 theorem
     integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_cappedLoopAction
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
@@ -342,17 +364,19 @@ theorem
     cappedLoopAction_def]
   ring
 
-/-- **The energy identity on discs of a PSS plane, against an arbitrary cap.** Let `K` be the
-perturbation of a PSS plane given by a period-one `C¹` Hamiltonian `H` on a finite-dimensional
-manifold with a nondegenerate two-form `ω`, let `u` be a `C²` map, `R ≥ 2`, and let `D` be any
-disc bounding the loop `ℓ_R(t) = u(φ(ε R + i t))`. Then
+/-- *The energy identity on discs of a PSS plane, against an arbitrary cap.* Let $`K` be the
+perturbation of a PSS plane given by a period-one $`C^1` Hamiltonian {lean}`H` on a
+finite-dimensional manifold with a nondegenerate two-form {lean}`ω`, let {lean}`u` be a $`C^2` map,
+$`R \ge 2`, and let {lean}`D` be any disc bounding the loop
+$`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))`. Then
 
-`∫_{D_R} E = ε (A_H(ℓ_R, D) - ω(D ⋆ (u ∘ endDisc R)⁻¹)) - ∫_ℂ R_K(u)`,
+$`\int_{D_R} E = \varepsilon (A_H(\mathcal{l}_R, D) - \omega(D \star (u \circ \operatorname{endDisc}(R))^{-1})) - \int_{\mathbb{C}} R_K(u)`,
 
-where `D ⋆ (u ∘ endDisc R)⁻¹` is the sphere obtained by gluing `D` to the restriction of `u` to
-the disc run backwards (`TauCeti.rectangleTrans`). On the negative plane, `ε = -1`, this is the
-energy identity `E = -A_H(ℓ_R, D) + ω(A) - ∫ R_K` of the plane with output cap `D`, in the class
-`A` of the sphere formed by `D` and the plane. -/
+where $`D \star (u \circ \operatorname{endDisc}(R))^{-1}` is the sphere obtained by gluing {lean}`D`
+to the restriction of {lean}`u` to the disc run backwards ({name}`TauCeti.rectangleTrans`). On the
+negative plane, $`\varepsilon = -1`, this is the energy identity
+$`E = -A_H(\mathcal{l}_R, D) + \omega(A) - \int R_K` of the plane with output cap {lean}`D`, in the
+class $`A` of the sphere formed by {lean}`D` and the plane. -/
 theorem integral_floerEnergyDensity_pssPlanePerturbation_closedBall_of_isLoopCylinder
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -375,9 +399,10 @@ theorem integral_floerEnergyDensity_pssPlanePerturbation_closedBall_of_isLoopCyl
     ← cappedLoopAction_sub_cappedLoopAction (ω.isSmoothForm.of_le (by simp)) H
       (isLoopCylinder_comp_endDisc hu R) hD, sub_sub_cancel]
 
-/-- **The energy and the capped action on discs of a PSS plane.** If `|H| ≤ B`, then for every
-`R ≥ 2` the Floer energy of a `C¹` map over the disc `‖w‖ ≤ exp (2πR)` differs from `ε` times the
-capped action of its boundary loop, capped by the disc, by at most `B`, uniformly in `R`. -/
+/-- *The energy and the capped action on discs of a PSS plane.* If $`|H| \le B`, then for every
+$`R \ge 2` the Floer energy of a $`C^1` map over the disc $`\|w\| \le \exp(2\pi R)` differs from
+$`\varepsilon` times the capped action of its boundary loop, capped by the disc, by at most
+{lean}`B`, uniformly in {lean}`R`. -/
 theorem abs_integral_floerEnergyDensity_pssPlanePerturbation_closedBall_sub_le
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
@@ -392,13 +417,14 @@ theorem abs_integral_floerEnergyDensity_pssPlanePerturbation_closedBall_sub_le
       hH hHs hu hR, sub_sub_cancel_left, abs_neg]
   exact ω.abs_integral_hamiltonianCurvature_pssPlanePerturbation_le hH hHs hB u
 
-/-- **The capped action bound on the circles of a PSS plane.** Let `K` be the perturbation of a
-PSS plane given by a period-one `C¹` Hamiltonian `H` with `|H| ≤ B`, and let `u` be a `C¹` map
-solving the Floer equation `(du - X_K)^{0,1} = 0` on the disc `‖w‖ ≤ exp (2πR)`, `R ≥ 2`, for
-almost complex structures `J(z)` tamed by `ω`. Then the capped action of the loop
-`ℓ_R(t) = u(φ(ε R + i t))` along its boundary circle, capped by the disc, satisfies
-`-B ≤ ε A_H(ℓ_R, u ∘ endDisc R)`: on the negative plane `A_H(ℓ_R, u ∘ endDisc R) ≤ B`, and on the
-positive plane `-B ≤ A_H(ℓ_R, u ∘ endDisc R)`. -/
+/-- *The capped action bound on the circles of a PSS plane.* Let $`K` be the perturbation of a PSS
+plane given by a period-one $`C^1` Hamiltonian {lean}`H` with $`|H| \le B`, and let {lean}`u` be a
+$`C^1` map solving the Floer equation $`(du - X_K)^{0,1} = 0` on the disc $`\|w\| \le \exp(2\pi R)`,
+$`R \ge 2`, for almost complex structures $`J(z)` tamed by {lean}`ω`. Then the capped action of the
+loop $`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))` along its boundary circle, capped by the
+disc, satisfies $`-B \le \varepsilon A_H(\mathcal{l}_R, u \circ \operatorname{endDisc}(R))`: on the
+negative plane $`A_H(\mathcal{l}_R, u \circ \operatorname{endDisc}(R)) \le B`, and on the positive
+plane $`-B \le A_H(\mathcal{l}_R, u \circ \operatorname{endDisc}(R))`. -/
 theorem neg_le_endSign_mul_cappedLoopAction_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
@@ -422,14 +448,15 @@ theorem neg_le_endSign_mul_cappedLoopAction_pssPlanePerturbation
       hu hR)).2
   linarith
 
-/-- **The energy of a PSS plane in a manifold.** Let `K` be the perturbation of a PSS plane given
-by a period-one `C¹` Hamiltonian `H` on a finite-dimensional manifold with a nondegenerate two-form
-`ω`, and let `u` be a `C¹` map solving the Floer equation `(du - X_K)^{0,1} = 0` on the whole plane
-for almost complex structures `J(z)` tamed by `ω`. If the capped actions of the loops
-`ℓ_R(t) = u(φ(ε R + i t))`, each capped by the disc `u ∘ endDisc R` of the plane that it bounds,
-converge to `a` as `R → ∞`, then the energy of `u` is
+/-- *The energy of a PSS plane in a manifold.* Let $`K` be the perturbation of a PSS plane given by
+a period-one $`C^1` Hamiltonian {lean}`H` on a finite-dimensional manifold with a nondegenerate
+two-form {lean}`ω`, and let {lean}`u` be a $`C^1` map solving the Floer equation
+$`(du - X_K)^{0,1} = 0` on the whole plane for almost complex structures $`J(z)` tamed by {lean}`ω`.
+If the capped actions of the loops $`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))`, each
+capped by the disc {forward_lean}`u ∘ endDisc R` of the plane that it bounds, converge to {lean}`a`
+as $`R \to \infty`, then the energy of {lean}`u` is
 
-`E(u) = ε a - ∫_ℂ R_K(u)`. -/
+$`E(u) = \varepsilon a - \int_{\mathbb{C}} R_K(u)`. -/
 theorem lintegral_floerEnergyDensity_pssPlanePerturbation_eq
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -465,9 +492,9 @@ theorem lintegral_floerEnergyDensity_pssPlanePerturbation_eq
       (integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_cappedLoopAction
         hω hH hHs hu hR).symm
 
-/-- **The energy bound for a PSS plane in a manifold.** Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`, if moreover
-`|H| ≤ B`, then the energy of `u` is at most `ε a + B`. -/
+/-- *The energy bound for a PSS plane in a manifold.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`, if
+moreover $`|H| \le B`, then the energy of {lean}`u` is at most $`\varepsilon a + B`. -/
 theorem lintegral_floerEnergyDensity_pssPlanePerturbation_le
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
@@ -492,11 +519,12 @@ theorem lintegral_floerEnergyDensity_pssPlanePerturbation_le
       (fun z x ↦ p.perturbation H (Complex.equivRealProdCLM.symm z) x Complex.I) z (u z)),
     ω.abs_integral_hamiltonianCurvature_pssPlanePerturbation_le (p := p) hH hHs hB u]
 
-/-- **The capped action bound for a PSS plane in a manifold.** Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`, if moreover
-`|H| ≤ B`, then the limiting capped action `a` of the end satisfies `-B ≤ ε a`: on the negative
-plane `a ≤ B`, and on the positive plane `-B ≤ a`. This is the limit `R → ∞` of
-`SmoothTwoForm.IsNondegenerate.neg_le_endSign_mul_cappedLoopAction_pssPlanePerturbation`. -/
+/-- *The capped action bound for a PSS plane in a manifold.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`, if
+moreover $`|H| \le B`, then the limiting capped action {lean}`a` of the end satisfies
+$`-B \le \varepsilon a`: on the negative plane $`a \le B`, and on the positive plane $`-B \le a`.
+This is the limit $`R \to \infty` of
+{name}`SmoothTwoForm.IsNondegenerate.neg_le_endSign_mul_cappedLoopAction_pssPlanePerturbation`. -/
 theorem neg_le_endSign_mul_of_tendsto_cappedLoopAction_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
@@ -515,10 +543,10 @@ theorem neg_le_endSign_mul_of_tendsto_cappedLoopAction_pssPlanePerturbation
     hω.neg_le_endSign_mul_cappedLoopAction_pssPlanePerturbation hH hHs hB hu hR
       (fun z _ ↦ hJ z) fun z _ ↦ hfloer z⟩
 
-/-- **The energy bound for a PSS plane with bounded end action.** Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_le`, for
-structures `J(z, x)` tamed by `ω`, if the limiting capped end action `a` satisfies `ε a ≤ A`, then
-the energy of `u` is at most `A + B`, which is nonnegative. -/
+/-- *The energy bound for a PSS plane with bounded end action.* Under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_le`, for
+structures $`J(z, x)` tamed by {lean}`ω`, if the limiting capped end action {lean}`a` satisfies
+$`\varepsilon a \le A`, then the energy of {lean}`u` is at most $`A + B`, which is nonnegative. -/
 theorem nonneg_and_lintegral_floerEnergyDensity_pssPlanePerturbation_le
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
@@ -542,10 +570,10 @@ theorem nonneg_and_lintegral_floerEnergyDensity_pssPlanePerturbation_le
   exact ⟨by linarith, (hω.lintegral_floerEnergyDensity_pssPlanePerturbation_le hH hHs hB hu
     (fun z ↦ hJt z _) hfl ha).trans (ENNReal.ofReal_le_ofReal (by linarith))⟩
 
-/-- For a period-one `C¹` Hamiltonian `H`, the Hamiltonian vector field `X_{K_z(w)}` of each
-component of the perturbation of a PSS plane is continuous into the tangent bundle, jointly in the
-point `z` of the plane and the target point. This is the continuity that the integrability of the
-energy density of a PSS plane needs. -/
+/-- For a period-one $`C^1` Hamiltonian {lean}`H`, the Hamiltonian vector field $`X_{K_z(w)}` of
+each component of the perturbation of a PSS plane is continuous into the tangent bundle, jointly in
+the point $`z` of the plane and the target point. This is the continuity that the integrability of
+the energy density of a PSS plane needs. -/
 theorem continuous_hamiltonianVectorField_pssPlanePerturbation (hω : ω.IsNondegenerate)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) (w : ℂ) :
     Continuous fun q : (ℝ × ℝ) × M ↦ (⟨q.2, ω.hamiltonianVectorField

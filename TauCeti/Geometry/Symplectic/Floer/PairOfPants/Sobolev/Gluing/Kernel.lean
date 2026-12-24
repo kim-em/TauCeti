@@ -8,56 +8,60 @@ module
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing.Kernel
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernels of a cylinder operator glued into an end of a pair-of-pants operator
 
 At the boundary of a one-dimensional moduli space of Floer pairs of pants, a pair of pants breaks
-off a Floer cylinder at one of its three ends, and gluing reverses the breaking. The glued
-solutions near a broken configuration are parametrized by the kernels of the linearized operators
-of the pieces, through the gluing map of the stabilized kernels
-(`TauCeti.ConformalBandChart.endGluingKerMap`). This file proves, for first-order operators on the
-pair of pants `S = ℂ ∖ {0, 1}` into one of whose ends the operator of a cylinder is glued, that
-this map is injective for long necks, so that the kernel of the glued operator is at least as large
-as the kernels of the pieces together.
+off a Floer cylinder at one of its three ends, and gluing reverses the breaking. The glued solutions
+near a broken configuration are parametrized by the kernels of the linearized operators of the
+pieces, through the gluing map of the stabilized kernels
+({name}`TauCeti.ConformalBandChart.endGluingKerMap`). This file proves, for first-order operators on
+the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` into one of whose ends the operator of a
+cylinder is glued, that this map is injective for long necks, so that the kernel of the glued
+operator is at least as large as the kernels of the pieces together.
 
-The setting is that of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing`. The operator
-`D` of the pair of pants acts from `W^{1,2}_0(S, V)` to `L²(S, W)` through an essentially bounded
-coefficient field `M`, the operator `D_N` of the cylinder through an essentially bounded
-coefficient field `N`, and their ends match at the end `q`. They are stabilized by bounded linear
-maps `ι₁ : S₁ → L²(S)` and `ι₂ : S₂ → L²`, the sections `ι₂ σ` vanishing for `s < -T`, with
-finite-dimensional kernels `E₁` and `E₂` of the stabilized operators `(ξ, σ) ↦ D ξ + ι₁ σ` and
-`(ξ, σ) ↦ D_N ξ + ι₂ σ`. A first-order operator `D'` on `S` whose coefficient field is close to
-`M` below the height `R` of the end `q` and to the translated cylinder field `N(s - 2R, t)` beyond
-it is stabilized by the glued stabilizer `j_R` (`TauCeti.ConformalBandChart.endGluedStabilizer`),
-with kernel `E'`.
+The setting is that of {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing`. The
+operator $`D` of the pair of pants acts from $`W^{1,2}_0(S, V)` to $`L^2(S, W)` through an
+essentially bounded coefficient field $`M`, the operator $`D_N` of the cylinder through an
+essentially bounded coefficient field $`N`, and their ends match at the end $`q`. They are
+stabilized by bounded linear maps $`\iota_1 : S_1 \to L^2(S)` and $`\iota_2 : S_2 \to L^2`, the
+sections $`\iota_2 \sigma` vanishing for $`s < -T`, with finite-dimensional kernels $`E_1` and
+$`E_2` of the stabilized operators $`(\xi, \sigma) \mapsto D \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_N \xi + \iota_2 \sigma`. A first-order operator $`D'` on $`S` whose
+coefficient field is close to $`M` below the height $`R` of the end $`q` and to the translated
+cylinder field $`N(s - 2R, t)` beyond it is stabilized by the glued stabilizer $`j_R`
+({name}`TauCeti.ConformalBandChart.endGluedStabilizer`), with kernel $`E'`.
 
 Both results are those of a domain with a conformal band chart,
-`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_injective` and
-`TauCeti.ConformalBandChart.exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing`, for the
-positive end chart of `q` (`TauCeti.Floer.positiveEndBandChart`) and the far-end transfer with the
-end cutoff at the height `1` (`TauCeti.Floer.farEndTransfer`). On the end chart the conformal scale
-`r` and the cylindrical weight satisfy `r √ρ ≥ 2π`
-(`TauCeti.Floer.two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight`), so the
-transfer with the cutoff `1` loses at most a factor `2`.
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_injective` and
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing`,
+for the positive end chart of $`q` ({name}`TauCeti.Floer.positiveEndBandChart`) and the far-end
+transfer with the end cutoff at the height $`1` ({name}`TauCeti.Floer.farEndTransfer`). On the end
+chart the conformal scale $`r` and the cylindrical weight satisfy $`r \sqrt{\rho} \ge 2\pi`
+({name}`TauCeti.Floer.two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight`), so the
+transfer with the cutoff $`1` loses at most a factor $`2`.
 
 The reverse inequality, which makes the gluing map an isomorphism and the index additive, needs the
 cutting of the kernel of the glued operator into pieces on the pair of pants and on the cylinder; it
-is in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing.Cut`
-(`TauCeti.Floer.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`).
+is in {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing.Cut`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing.Cut")}`TauCeti.Floer.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`).
 
 ## Main results
 
-* `TauCeti.Floer.exists_forall_ge_forall_endGluingKerMap_injective`: the gluing map is injective
-  for long necks and uniformly bounded right inverses.
-* `TauCeti.Floer.exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing`: for long necks
-  the kernel of the stabilized glued operator has dimension at least `dim E₁ + dim E₂`.
+* {forward}`TauCeti.Floer.exists_forall_ge_forall_endGluingKerMap_injective`: the gluing map is
+  injective for long necks and uniformly bounded right inverses.
+* {forward}`TauCeti.Floer.exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing`: for long
+  necks the kernel of the stabilized glued operator has dimension at least $`\dim E_1 + \dim E_2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on linear gluing and the kernel of the glued operator through pregluing.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
 -/
 
@@ -76,25 +80,30 @@ variable {V W S₁ S₂ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
   [NormedAddCommGroup S₁] [NormedSpace ℝ S₁] [NormedAddCommGroup S₂] [NormedSpace ℝ S₂]
 
-/-- **The gluing map at an end is injective for long necks.** Let `D` be a first-order operator on
-the pair of pants `S = ℂ ∖ {0, 1}`, realized from `W^{1,2}_0(S, V)` to `L²(S, W)` through an
-essentially bounded coefficient field `M` on the conformal jets of the cylindrical weight, and let
-`D_N` be a first-order operator on the cylinder `ℝ × S¹` with an essentially bounded coefficient
-field `N`, whose ends match at the end `q` of `S`: read along the positive end chart `φ'_q`, the
-coefficient field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as
-`s → -∞`, uniformly in `t`. Let `ι₁ : S₁ → L²(S)` and `ι₂ : S₂ → L²` be bounded linear maps, the
-sections `ι₂ σ₂` vanishing for `s < -T`, and suppose that the kernels `E₁` and `E₂` of the
-stabilized operators `(ξ, σ) ↦ D ξ + ι₁ σ` and `(ξ, σ) ↦ D_N ξ + ι₂ σ` are finite-dimensional.
+/-- *The gluing map at an end is injective for long necks.* Let $`D` be a first-order operator on
+the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, realized from $`W^{1,2}_0(S, V)` to
+$`L^2(S, W)` through an essentially bounded coefficient field {lean}`M` on the conformal jets of the
+cylindrical weight, and let $`D_N` be a first-order operator on the cylinder
+$`\mathbb{R} \times S^1` with an essentially bounded coefficient field {lean}`N`, whose ends match
+at the end {lean}`q` of $`S`: read along the positive end chart $`\varphi'_q`, the coefficient field
+of $`D` converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)` converges to $`G(t)` as
+$`s \to -\infty`, uniformly in $`t`. Let $`\iota_1 : S_1 \to L^2(S)` and $`\iota_2 : S_2 \to L^2` be
+bounded linear maps, the sections $`\iota_2 \sigma_2` vanishing for $`s < -T`, and suppose that the
+kernels $`E_1` and $`E_2` of the stabilized operators
+$`(\xi, \sigma) \mapsto D \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_N \xi + \iota_2 \sigma` are finite-dimensional.
 
-Then for every bound `B` and every bound `C` there are `δ > 0` and `R₀` such that for every
-`R ≥ R₀` and every first-order operator `D'` on `S` whose coefficient field `M'` is bounded by `B`,
-is within `δ` of `M` where the height `s` on the end `q` is below `R`, and, read along `φ'_q`, is
-within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, the gluing map
-`E₁ × E₂ → E'` (`TauCeti.ConformalBandChart.endGluingKerMap`) along the far-end transfer
-`TauCeti.Floer.farEndTransfer`, into the kernel `E'` of the stabilized operator
-`(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)`, along any right inverse of norm at most `C`, is injective.
-Right inverses bounded independently of `R` exist when the stabilized pieces are onto
-(`exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`). -/
+Then for every bound {lean}`B` and every bound {lean}`C` there are $`\delta > 0` and $`R_0` such
+that for every $`R \ge R_0` and every first-order operator $`D'` on $`S` whose coefficient field
+$`M'` is bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` on the end
+{lean}`q` is below $`R`, and, read along $`\varphi'_q`, is within $`\delta` of the translate
+$`N(s - 2R, t)` where $`s \ge R`, almost everywhere, the gluing map $`E_1 \times E_2 \to E'`
+({name}`TauCeti.ConformalBandChart.endGluingKerMap`) along the far-end transfer
+{name}`TauCeti.Floer.farEndTransfer`, into the kernel $`E'` of the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)`, along any right inverse of
+norm at most {lean}`C`, is injective. Right inverses bounded independently of $`R` exist when the
+stabilized pieces are onto
+({name}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`). -/
 theorem exists_forall_ge_forall_endGluingKerMap_injective (q : Puncture)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ (volume.restrict thricePuncturedSphereReal))
@@ -138,13 +147,14 @@ theorem exists_forall_ge_forall_endGluingKerMap_injective (q : Puncture)
     (by simpa only [positiveEndBandChart_chart] using hMG) hNG hι₂ B C
 
 variable [CompleteSpace W] in
-/-- **The kernel of the glued operator contains a copy of the kernels of the pieces.** Under the
-hypotheses of `exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`, suppose that the
-kernels `E₁` and `E₂` of the stabilized operators of the pair of pants and of the cylinder are
-finite-dimensional. Then for every bound `B` there are `δ > 0` and `R₀` such that for every
-`R ≥ R₀` and every `D'` as there whose stabilized operator `(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)` has a
-finite-dimensional kernel `E'`, `dim E₁ + dim E₂ ≤ dim E'`: the gluing map along a right inverse
-bounded independently of `R` is injective (`exists_forall_ge_forall_endGluingKerMap_injective`). -/
+/-- *The kernel of the glued operator contains a copy of the kernels of the pieces.* Under the
+hypotheses of {name}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`, suppose
+that the kernels $`E_1` and $`E_2` of the stabilized operators of the pair of pants and of the
+cylinder are finite-dimensional. Then for every bound {lean}`B` there are $`\delta > 0` and $`R_0`
+such that for every $`R \ge R_0` and every $`D'` as there whose stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)` has a finite-dimensional
+kernel $`E'`, $`\dim E_1 + \dim E_2 \le \dim E'`: the gluing map along a right inverse bounded
+independently of $`R` is injective ({name}`exists_forall_ge_forall_endGluingKerMap_injective`). -/
 theorem exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing (q : Puncture)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ (volume.restrict thricePuncturedSphereReal))

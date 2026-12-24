@@ -7,87 +7,99 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Breaking
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders breaking off along the free ends of plumbed four-punctured spheres
 
-Plumb the output end at `∞` of a pair of pants `S'`, with Hamiltonians `Ha`, into the input end
-`q ≠ ∞` of a pair of pants `S`, with Hamiltonians `Hb q = Ha ∞`, along a neck of length `L`. The
-result is the four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ_L(1)}`, for the plumbing map
-`ψ_L = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, `ψ_L(w) = c_q + f_L w`, with the
-plumbed perturbation `TauCeti.Floer.plumbedPerturbation`. As `L → ∞` these domains break into the
-two pairs of pants: this is the broken-product end of the one-parameter families of
-four-punctured spheres behind the associativity of the pair-of-pants product. A sequence `uₖ` of
-Floer solutions on `Σ_{Lₖ}` of bounded energy converges on both pieces off finitely many bubbling
-points (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness`), and Floer cylinders
-of `Hb q` break off along the neck
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Neck`). Energy may also escape
-along the four free ends of `Σ_{Lₖ}`, where Floer cylinders break off as well. This file finds them.
+Plumb the output end at $`\infty` of a pair of pants $`S'`, with Hamiltonians $`Ha`, into the input
+end $`q \ne \infty` of a pair of pants $`S`, with Hamiltonians $`Hb(q) = Ha(\infty)`, along a neck
+of length $`L`. The result is the four-punctured sphere
+$`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi_L(1)\}`, for the plumbing map $`\psi_L`, defined as
+{name}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap` applied to $`q` and $`L`,
+$`\psi_L(w) = c_q + f_L w`, with the plumbed perturbation {name}`TauCeti.Floer.plumbedPerturbation`.
+As $`L \to \infty` these domains break into the two pairs of pants: this is the broken-product end
+of the one-parameter families of four-punctured spheres behind the associativity of the
+pair-of-pants product. A sequence $`u_k` of Floer solutions on $`\Sigma_{L_k}` of bounded energy
+converges on both pieces off finitely many bubbling points
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness`), and Floer
+cylinders of $`Hb(q)` break off along the neck
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Neck`). Energy
+may also escape along the four free ends of $`\Sigma_{L_k}`, where Floer cylinders break off as
+well. This file finds them.
 
-* **The free ends of the receiving pair of pants.** These are the ends `r ≠ q` of `S`. Beyond the
-  height `2` of such an end the plumbed perturbation is the cylindrical datum `Hb r (t) dt`, for
-  every `L ≥ 0` (`TauCeti.Floer.plumbedPerturbation_eq_smul_endAngularForm_of_ne`), and the part
-  `s > 0` of the end lies in `Σ_L`: it lies in `ℂ ∖ {0, 1}`, on the side of the end `q`
-  where the neck has not begun. The end does not move with `L`, so the breaking of the ends read
-  through affine maps applies with the identity `w ↦ 0 + 1 w`, on the domains `Σ_{Lₖ}`.
-* **The inputs of the inserted pair of pants.** These are the ends `p ≠ ∞` of `S'`, at the points
-  `ψ_L(0) = c_q` and `ψ_L(1)` of `Σ_L`. For `L > 0` the plumbing map carries the part `s > 0` of
-  the end `p` into the half `s_q > L/2` of the end `q`, where the plumbed perturbation is the
-  pushforward along `ψ_L` of the perturbation of `S'` (`TauCeti.Floer.plumbedPerturbation_def`).
-  So read through `ψ_L` it is `Ha p (t) dt` beyond the height `2` of the end `p`, whatever the
-  receiving Hamiltonians, and the plumbing map carries the part `s > 0` of the end into `Σ_L`
-  (`TauCeti.ThricePuncturedSphere.Puncture.realChart_plumbingMap_mem_plumbedSphere`). These ends
-  move with `Lₖ` and shrink with the plumbing factor `f_{Lₖ}`, of size a constant times
-  `e^{-2πLₖ}`, but read through the affine maps `ψ_{Lₖ}` the data do not move, so the breaking
-  along ends read through affine maps applies again.
+* *The free ends of the receiving pair of pants.* These are the ends $`r \ne q` of $`S`. Beyond the
+  height $`2` of such an end the plumbed perturbation is the cylindrical datum $`Hb(r)(t)\,dt`, for
+  every $`L \ge 0` ({name}`TauCeti.Floer.plumbedPerturbation_eq_smul_endAngularForm_of_ne`), and the
+  part $`s > 0` of the end lies in $`\Sigma_L`: it lies in $`\mathbb{C} \setminus \{0, 1\}`, on the
+  side of the end $`q` where the neck has not begun. The end does not move with $`L`, so the
+  breaking of the ends read through affine maps applies with the identity $`w \mapsto 0 + 1 w`, on
+  the domains $`\Sigma_{L_k}`.
+* *The inputs of the inserted pair of pants.* These are the ends $`p \ne \infty` of $`S'`, at the
+  points $`\psi_L(0) = c_q` and $`\psi_L(1)` of $`\Sigma_L`. For $`L > 0` the plumbing map carries
+  the part $`s > 0` of the end $`p` into the half $`s_q > L/2` of the end $`q`, where the plumbed
+  perturbation is the pushforward along $`\psi_L` of the perturbation of $`S'`
+  ({name}`TauCeti.Floer.plumbedPerturbation_def`). So read through $`\psi_L` it is $`Ha(p)(t)\,dt`
+  beyond the height $`2` of the end $`p`, whatever the receiving Hamiltonians, and the plumbing map
+  carries the part $`s > 0` of the end into $`\Sigma_L`
+  ({name}`TauCeti.ThricePuncturedSphere.Puncture.realChart_plumbingMap_mem_plumbedSphere`). These
+  ends move with $`L_k` and shrink with the plumbing factor $`f_{L_k}`, of size a constant times
+  $`e^{-2\pi L_k}`, but read through the affine maps $`\psi_{L_k}` the data do not move, so the
+  breaking along ends read through affine maps applies again.
 
-In both cases the threshold `δ` of the breaking depends only on the end data, not on the neck
+In both cases the threshold $`\delta` of the breaking depends only on the end data, not on the neck
 lengths. The results on the solutions are in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`, and are instances of the breaking along ends read through
-affine maps
-(`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_positiveEndChart` and
-`exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart` in that
-namespace), whose energy bound is the Floer energy of the solutions over `Σ_{Lₖ}`.
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`, and are instances of the breaking along ends read
+through affine maps
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_positiveEndChart)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_add_mul_positiveEndChart`
+and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart)}`exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart`
+in that namespace), whose energy bound is the Floer energy of the solutions over $`\Sigma_{L_k}`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_plumbedPerturbation`:
-  along a free end `r ≠ q` of the receiving pair of pants, for neck lengths `Lₖ ≥ 0` and heights
-  `Rₖ → ∞`, a subsequence of the translated readings `uₖ(φ'_r(z + (Rₖ, 0)))` converges in `C¹`,
-  off the translates `Z + (0, n)` of a finite set `Z` of the strip with `#Z * δ ≤ E₀`, to a `C¹`
-  Floer cylinder of the datum `H'_r(t) dt` of the positive end, of energy at most `E₀`.
-* `exists_pos_forall_exists_mem_periodicSolutions_positiveEndChart_plumbedPerturbation`:
-  when moreover the one-periodic orbits of `H'_r` are nondegenerate, that cylinder runs from an
-  orbit `x₋` at `s → -∞` to an orbit `x₊` at `s → ∞`.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_plumbingMap_plumbedPerturbation`:
-  along an input `p ≠ ∞` of the inserted pair of pants, for neck lengths `Lₖ > 0`, the same for
-  the translated readings `uₖ(ψ_{Lₖ}(φ'_p(z + (Rₖ, 0))))` and the datum `Ha p (t) dt`.
-* `exists_pos_forall_exists_mem_periodicSolutions_realChart_plumbingMap_plumbedPerturbation`:
-  when moreover the one-periodic orbits of `Ha p` are nondegenerate, that cylinder runs between two
-  of them.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_plumbedPerturbation)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_plumbedPerturbation`:
+  along a free end $`r \ne q` of the receiving pair of pants, for neck lengths $`L_k \ge 0` and
+  heights $`R_k \to \infty`, a subsequence of the translated readings
+  $`u_k(\varphi'_r(z + (R_k, 0)))` converges in $`C^1`, off the translates $`Z + (0, n)` of a finite
+  set $`Z` of the strip with $`\#Z \cdot \delta \le E_0`, to a $`C^1` Floer cylinder of the datum
+  $`H'_r(t) dt` of the positive end, of energy at most $`E_0`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_positiveEndChart_plumbedPerturbation)}`exists_pos_forall_exists_mem_periodicSolutions_positiveEndChart_plumbedPerturbation`:
+  when moreover the one-periodic orbits of $`H'_r` are nondegenerate, that cylinder runs from an
+  orbit $`x_-` at $`s \to -\infty` to an orbit $`x_+` at $`s \to \infty`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_plumbingMap_plumbedPerturbation)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_plumbingMap_plumbedPerturbation`:
+  along an input $`p \ne \infty` of the inserted pair of pants, for neck lengths $`L_k > 0`, the
+  same for the translated readings $`u_k(\psi_{L_k}(\varphi'_p(z + (R_k, 0))))` and the datum
+  $`Ha(p)(t)\,dt`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_realChart_plumbingMap_plumbedPerturbation)}`exists_pos_forall_exists_mem_periodicSolutions_realChart_plumbingMap_plumbedPerturbation`:
+  when moreover the one-periodic orbits of $`Ha(p)` are nondegenerate, that cylinder runs between
+  two of them.
 
-In the namespace `TauCeti.Floer`:
+In the namespace TauCeti.Floer:
 
-* `plumbedPerturbation_zero_add_one_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem` and
-  `plumbedPerturbation_endCenter_add_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem`: the
-  data of the free ends of the receiving and of the inserted pair of pants, read through the
+* {forward (full := TauCeti.Floer.plumbedPerturbation_zero_add_one_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem)}`plumbedPerturbation_zero_add_one_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem`
+  and
+  {forward (full := TauCeti.Floer.plumbedPerturbation_endCenter_add_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem)}`plumbedPerturbation_endCenter_add_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem`:
+  the data of the free ends of the receiving and of the inserted pair of pants, read through the
   identity and through the plumbing maps, as the results along ends read through affine maps take
   them.
 
-These are the first levels of the broken limits along the free ends. That consecutive levels meet
-is `TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`, and that the extreme
-levels meet the end orbits of the limits and of the solutions is
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Matching`; the selection of the
-heights of all levels with no loss of energy and the bubbles at the points of `Z` are not treated
-here.
+These are the first levels of the broken limits along the free ends. That consecutive levels meet is
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`, and that the
+extreme levels meet the end orbits of the limits and of the solutions is
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Matching`; the
+selection of the heights of all levels with no loss of energy and the bubbles at the points of $`Z`
+are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
 -/
 
@@ -106,14 +118,15 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### The data along the free ends -/
 
-/-- **A free end of the receiving pair of pants beyond `max T₀ 2`.** Let `r ≠ q` be an end of the
-receiving pair of pants and `L ≥ 0`. Read through the identity `w ↦ 0 + 1 w`, the plumbed
-perturbation is `Hb r (t) dt` beyond the height `max T₀ 2` of the end `r`; structures that are
-`J_r(t)` beyond `T₀` in the positive end chart `φ'_r` are still so read through the identity; and
-the part `s > max T₀ 2` of the end lies in the plumbed sphere `Σ_L`. These are the hypotheses on
-the data of the results along ends read through affine maps, such as
-`exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart` in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`. -/
+/-- *A free end of the receiving pair of pants beyond {lean}`max T₀ 2`.* Let $`r \ne q` be an end of
+the receiving pair of pants and $`L \ge 0`. Read through the identity $`w \mapsto 0 + 1 w`, the
+plumbed perturbation is $`Hb(r)(t)\,dt` beyond the height {lean}`max T₀ 2` of the end {lean}`r`;
+structures that are $`J_r(t)` beyond {lean}`T₀` in the positive end chart $`\varphi'_r` are still so
+read through the identity; and the part $`s > \max T_0 2` of the end lies in the plumbed sphere
+$`\Sigma_L`. These are the hypotheses on the data of the results along ends read through affine
+maps, such as
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart)}`exists_pos_forall_exists_mem_periodicSolutions_realChart_add_mul_positiveEndChart`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`. -/
 theorem plumbedPerturbation_zero_add_one_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem
     (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q) {L : ℝ} (hL : 0 ≤ L)
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -147,13 +160,14 @@ theorem plumbedPerturbation_zero_add_one_mul_comp_eq_and_eq_and_realChart_positi
     rw [h, endSign_eq_one hq, one_mul, re_endCoord_plumbingMap q L one_ne_zero] at hnp
     linarith [re_endCoord_inf_one_pos]
 
-/-- **An input of the inserted pair of pants beyond `max T₀ 2`.** Let `p ≠ ∞` be an input of the
-inserted pair of pants and `L > 0`. Read through the plumbing map `ψ_L(w) = c_q + f_L w`, whose
-factor `f_L` is nonzero (`TauCeti.ThricePuncturedSphere.Puncture.plumbingFactor_ne_zero`), the
-plumbed perturbation is `Ha p (t) dt` beyond the height `max T₀ 2` of
-the end `p`; structures that are `J_p(t)` beyond `T₀` in the chart `ψ_L ∘ φ'_p` are still so; and
-the plumbing map carries the part `s > max T₀ 2` of the end into the plumbed sphere `Σ_L`. These
-are the hypotheses on the data of the results along ends read through the affine maps `ψ_L`. -/
+/-- *An input of the inserted pair of pants beyond {lean}`max T₀ 2`.* Let $`p \ne \infty` be an
+input of the inserted pair of pants and $`L > 0`. Read through the plumbing map
+$`\psi_L(w) = c_q + f_L w`, whose factor $`f_L` is nonzero
+({name}`TauCeti.ThricePuncturedSphere.Puncture.plumbingFactor_ne_zero`), the plumbed perturbation is
+$`Ha(p)(t)\,dt` beyond the height {lean}`max T₀ 2` of the end {lean}`p`; structures that are
+$`J_p(t)` beyond {lean}`T₀` in the chart $`\psi_L \circ \varphi'_p` are still so; and the plumbing
+map carries the part $`s > \max T_0 2` of the end into the plumbed sphere $`\Sigma_L`. These are the
+hypotheses on the data of the results along ends read through the affine maps $`\psi_L`. -/
 theorem plumbedPerturbation_endCenter_add_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem
     (hq : q ≠ inf) {p : Puncture} (hp : p ≠ inf)
     {L : ℝ} (hL : 0 < L)
@@ -215,30 +229,34 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 /-! ### The free ends of the receiving pair of pants -/
 
-/-- **The translated free ends of the receiving pair of pants converge in `C¹` to a Floer cylinder
-of finite energy.** Let `ω` be a nondegenerate two-form on a closed manifold `M`. Plumb the output
-end of a pair of pants with Hamiltonians `Ha` into the input end `q ≠ ∞` of a pair of pants with
-Hamiltonians `Hb`, and let `r ≠ q` be one of the other ends of the receiving pair of pants, with
-`Hb r` of period one and `C³`. Let `J'_r(t)` be end structures on the tangent spaces of `M`, of
-period one, tamed by `ω` and `C²` in the charts of `M`, and `e : M → F` an injective `C¹` map into a
-normed space, such as the Whitney embedding. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be smooth maps of the plumbed spheres `Σ_{Lₖ} = ℂ ∖ {0, 1, ψ_{Lₖ}(1)}`, `Lₖ ≥ 0`,
-read in real coordinates, which solve there the Floer equation of the plumbed perturbation for
-structures `Jₖ` equal to `J'_r(t)` beyond the height `T₀` in the positive end chart `φ'_r`, and
-whose Floer energy is at most `E₀ ≥ 0`. Let `Rₖ → ∞` be heights. Then there are a subsequence `φ`,
-a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v` of period one in `t`
-such that, along `φ`, for the translated ends `vₖ(z) = uₖ(φ'_r(z + (Rₖ, 0)))` and writing `G` for
-the complement of the translates `Z + (0, n)` of `Z`,
+/-- *The translated free ends of the receiving pair of pants converge in $`C^1` to a Floer cylinder
+of finite energy.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`. Plumb
+the output end of a pair of pants with Hamiltonians {lean}`Ha` into the input end $`q \ne \infty` of
+a pair of pants with Hamiltonians {lean}`Hb`, and let $`r \ne q` be one of the other ends of the
+receiving pair of pants, with {lean}`Hb r` of period one and $`C^3`. Let $`J'_r(t)` be end
+structures on the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the
+charts of {lean}`M`, and $`e : M \to F` an injective $`C^1` map into a normed space, such as the
+Whitney embedding. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be
+smooth maps of the plumbed spheres $`\Sigma_{L_k} = \mathbb{C} \setminus \{0, 1, \psi_{L_k}(1)\}`,
+$`L_k \ge 0`, read in real coordinates, which solve there the Floer equation of the plumbed
+perturbation for structures $`J_k` equal to $`J'_r(t)` beyond the height $`T_0` in the positive end
+chart $`\varphi'_r`, and whose Floer energy is at most $`E_0 \ge 0`. Let $`R_k \to \infty` be
+heights. Then there are a subsequence $`\varphi`, a finite set $`Z` in the strip
+$`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t`
+such that, along $`\varphi`, for the translated ends $`v_k(z) = u_k(\varphi'_r(z + (R_k, 0)))` and
+writing {lean}`G` for the complement of the translates $`Z + (0, n)` of $`Z`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for the datum
-  `H'_r(t) dt` of the positive end;
-* `v` is `C¹` on `G`, and the translated ends converge to `v` on `G`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `G` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `∂ₛv + J'_r(t, v) (∂ₜv - X_{H'_r(t)}(v)) = 0` on `G`;
-* the energy density of `v` is integrable over the strip, with integral at most `E₀`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for the datum
+  $`H'_r(t) dt` of the positive end;
+* $`v` is $`C^1` on {lean}`G`, and the translated ends converge to $`v` on {lean}`G`, locally
+  uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`\partial_s v + J'_r(t, v) (\partial_t v - X_{H'_r(t)}(v)) = 0` on
+  {lean}`G`;
+* the energy density of $`v` is integrable over the strip, with integral at most $`E_0`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q)
@@ -306,22 +324,24 @@ theorem
     (fun k ↦ (hk k).2.2) hR hu hfl hE0 fun k ↦ (setLIntegral_le_lintegral _ _).trans (hE k)
   simpa only [TauCeti.Complex.realChart_zero_add_one_mul] using h'
 
-/-- **The translated free ends of the receiving pair of pants converge to a Floer cylinder between
-two orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_plumbedPerturbation`,
-let moreover `Hb r` be `C⁴`, the end structures `J'_r(t)` be `C³` in the charts of `M`, `e` have
-injective differential into a finite-dimensional space, and let every one-periodic orbit of the
-Hamiltonian `H'_r` of the positive end be nondegenerate. There is a threshold `δ > 0` with the
-following property. Let `uₖ` be smooth solutions on the plumbed spheres `Σ_{Lₖ}`, `Lₖ ≥ 0`, of the
-Floer equation of the plumbed perturbation for structures `Jₖ` equal to `J'_r(t)` beyond `T₀` in
-the positive end chart `φ'_r`, with energy at most `E₀ ≥ 0`, and let `Rₖ → ∞` be heights. Then
-there are a subsequence `φ`, a finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a
-map `v` of period one in `t`, `C¹` off the translates `Z + (0, n)` of `Z` and solving there the
-Floer equation of `H'_r(t) dt` and `J'_r(t)`, whose energy density is integrable over the strip
-with integral at most `E₀`, such that the translated ends `u_{φ n}(φ'_r(z + (R_{φ n}, 0)))`
-converge to `v` off the translates of `Z`, locally uniformly after applying `e`, and the loops of
-`v` converge uniformly after applying `e`, and pointwise in `M`, to a one-periodic orbit `x₋` of
-`H'_r` as `s → -∞` and to a one-periodic orbit `x₊` of `H'_r` as `s → ∞`. -/
+/-- *The translated free ends of the receiving pair of pants converge to a Floer cylinder between
+two orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_positiveEndChart_plumbedPerturbation`, let
+moreover {lean}`Hb r` be $`C^4`, the end structures $`J'_r(t)` be $`C^3` in the charts of {lean}`M`,
+{lean}`e` have injective differential into a finite-dimensional space, and let every one-periodic
+orbit of the Hamiltonian $`H'_r` of the positive end be nondegenerate. There is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be smooth solutions on the plumbed spheres
+$`\Sigma_{L_k}`, $`L_k \ge 0`, of the Floer equation of the plumbed perturbation for structures
+$`J_k` equal to $`J'_r(t)` beyond $`T_0` in the positive end chart $`\varphi'_r`, with energy at
+most $`E_0 \ge 0`, and let $`R_k \to \infty` be heights. Then there are a subsequence $`\varphi`, a
+finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map
+$`v` of period one in $`t`, $`C^1` off the translates $`Z + (0, n)` of $`Z` and solving there the
+Floer equation of $`H'_r(t) dt` and $`J'_r(t)`, whose energy density is integrable over the strip
+with integral at most $`E_0`, such that the translated ends
+$`u_{\varphi n}(\varphi'_r(z + (R_{\varphi n}, 0)))` converge to $`v` off the translates of $`Z`,
+locally uniformly after applying {lean}`e`, and the loops of $`v` converge uniformly after applying
+{lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit $`x_-` of $`H'_r` as $`s \to -\infty`
+and to a one-periodic orbit $`x_+` of $`H'_r` as $`s \to \infty`. -/
 theorem
     exists_pos_forall_exists_mem_periodicSolutions_positiveEndChart_plumbedPerturbation
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q)
@@ -395,30 +415,34 @@ theorem
 
 /-! ### The inputs of the inserted pair of pants -/
 
-/-- **The translated inputs of the inserted pair of pants converge in `C¹` to a Floer cylinder of
-finite energy.** Let `ω` be a nondegenerate two-form on a closed manifold `M`. Plumb the output end
-of a pair of pants with Hamiltonians `Ha` into the input end `q ≠ ∞` of a pair of pants with
-Hamiltonians `Hb`, and let `p ≠ ∞` be an input of the inserted pair of pants,
-with `Ha p` of period one and `C³`. Let `J_p(t)` be end structures on the tangent spaces of `M`, of
-period one, tamed by `ω` and `C²` in the charts of `M`, and `e : M → F` an injective `C¹` map into a
-normed space, such as the Whitney embedding. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be smooth maps of the plumbed spheres `Σ_{Lₖ} = ℂ ∖ {0, 1, ψ_{Lₖ}(1)}`, `Lₖ > 0`,
-read in real coordinates, which solve there the Floer equation of the plumbed perturbation for
-structures `Jₖ` equal to `J_p(t)` beyond the height `T₀` in the chart `ψ_{Lₖ} ∘ φ'_p`, and whose
-Floer energy is at most `E₀ ≥ 0`. Let `Rₖ → ∞` be heights. Then there are a subsequence `φ`, a
-finite set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v` of period one in `t`
-such that, along `φ`, for the translated inputs `vₖ(z) = uₖ(ψ_{Lₖ}(φ'_p(z + (Rₖ, 0))))` and writing
-`G` for the complement of the translates `Z + (0, n)` of `Z`,
+/-- *The translated inputs of the inserted pair of pants converge in $`C^1` to a Floer cylinder of
+finite energy.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`. Plumb the
+output end of a pair of pants with Hamiltonians {lean}`Ha` into the input end $`q \ne \infty` of a
+pair of pants with Hamiltonians {lean}`Hb`, and let $`p \ne \infty` be an input of the inserted pair
+of pants, with {lean}`Ha p` of period one and $`C^3`. Let $`J_p(t)` be end structures on the tangent
+spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the charts of {lean}`M`, and
+$`e : M \to F` an injective $`C^1` map into a normed space, such as the Whitney embedding. There is
+a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth maps of the plumbed
+spheres $`\Sigma_{L_k} = \mathbb{C} \setminus \{0, 1, \psi_{L_k}(1)\}`, $`L_k > 0`, read in real
+coordinates, which solve there the Floer equation of the plumbed perturbation for structures $`J_k`
+equal to $`J_p(t)` beyond the height $`T_0` in the chart $`\psi_{L_k} \circ \varphi'_p`, and whose
+Floer energy is at most $`E_0 \ge 0`. Let $`R_k \to \infty` be heights. Then there are a subsequence
+$`\varphi`, a finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with
+$`\#Z \cdot \delta \le E_0`, and a map $`v` of period one in $`t` such that, along $`\varphi`, for
+the translated inputs $`v_k(z) = u_k(\psi_{L_k}(\varphi'_p(z + (R_k, 0))))` and writing {lean}`G`
+for the complement of the translates $`Z + (0, n)` of $`Z`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ` for the datum
-  `Ha p (t) dt`;
-* `v` is `C¹` on `G`, and the translated inputs converge to `v` on `G`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ v_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points of `G` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `∂ₛv + J_p(t, v) (∂ₜv - X_{Ha p (t)}(v)) = 0` on `G`;
-* the energy density of `v` is integrable over the strip, with integral at most `E₀`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta` for the datum
+  $`Ha(p)(t)\,dt`;
+* $`v` is $`C^1` on {lean}`G`, and the translated inputs converge to $`v` on {lean}`G`, locally
+  uniformly after applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ v_{\varphi n}` converge to the derivative
+  of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of points of
+  {lean}`G` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`\partial_s v + J_p(t, v) (\partial_t v - X_{Ha(p)(t)}(v)) = 0` on
+  {lean}`G`;
+* the energy density of $`v` is integrable over the strip, with integral at most $`E_0`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_plumbingMap_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {p : Puncture} (hp : p ≠ inf)
@@ -490,22 +514,25 @@ theorem
   simpa only [← plumbingMap_eq_endCenter_add_mul,
       positiveEndHamiltonian_of_endSign_eq_one Ha (endSign_eq_one hp)] using h'
 
-/-- **The translated inputs of the inserted pair of pants converge to a Floer cylinder between two
-orbits.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_plumbingMap_plumbedPerturbation`,
-let moreover `Ha p` be `C⁴`, the end structures `J_p(t)` be `C³` in the charts of `M`, `e` have
-injective differential into a finite-dimensional space, and let every one-periodic orbit of `Ha p`
-be nondegenerate. There is a threshold `δ > 0` with the following property. Let `uₖ` be smooth
-solutions on the plumbed spheres `Σ_{Lₖ}`, `Lₖ > 0`, of the Floer equation of the plumbed
-perturbation for structures `Jₖ` equal to `J_p(t)` beyond `T₀` in the chart `ψ_{Lₖ} ∘ φ'_p`, with
-energy at most `E₀ ≥ 0`, and let `Rₖ → ∞` be heights. Then there are a subsequence `φ`, a finite
-set `Z` in the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀`, and a map `v` of period one in `t`, `C¹` off
-the translates `Z + (0, n)` of `Z` and solving there the Floer equation of `Ha p (t) dt` and
-`J_p(t)`, whose energy density is integrable over the strip with integral at most `E₀`, such that
-the translated inputs `u_{φ n}(ψ_{L_{φ n}}(φ'_p(z + (R_{φ n}, 0))))` converge to `v` off the
-translates of `Z`, locally uniformly after applying `e`, and the loops of `v` converge uniformly
-after applying `e`, and pointwise in `M`, to a one-periodic orbit `x₋` of `Ha p` as `s → -∞` and to
-a one-periodic orbit `x₊` of `Ha p` as `s → ∞`. -/
+/-- *The translated inputs of the inserted pair of pants converge to a Floer cylinder between two
+orbits.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_realChart_plumbingMap_plumbedPerturbation`,
+let moreover {lean}`Ha p` be $`C^4`, the end structures $`J_p(t)` be $`C^3` in the charts of
+{lean}`M`, {lean}`e` have injective differential into a finite-dimensional space, and let every
+one-periodic orbit of {lean}`Ha p` be nondegenerate. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be smooth solutions on the plumbed spheres $`\Sigma_{L_k}`,
+$`L_k > 0`, of the Floer equation of the plumbed perturbation for structures $`J_k` equal to
+$`J_p(t)` beyond $`T_0` in the chart $`\psi_{L_k} \circ \varphi'_p`, with energy at most
+$`E_0 \ge 0`, and let $`R_k \to \infty` be heights. Then there are a subsequence $`\varphi`, a
+finite set $`Z` in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0`, and a map
+$`v` of period one in $`t`, $`C^1` off the translates $`Z + (0, n)` of $`Z` and solving there the
+Floer equation of $`Ha(p)(t)\,dt` and $`J_p(t)`, whose energy density is integrable over the strip
+with integral at most $`E_0`, such that the translated inputs
+$`u_{\varphi n}(\psi_{L_{\varphi n}}(\varphi'_p(z + (R_{\varphi n}, 0))))` converge to $`v` off the
+translates of $`Z`, locally uniformly after applying {lean}`e`, and the loops of $`v` converge
+uniformly after applying {lean}`e`, and pointwise in {lean}`M`, to a one-periodic orbit $`x_-` of
+{lean}`Ha p` as $`s \to -\infty` and to a one-periodic orbit $`x_+` of {lean}`Ha p` as
+$`s \to \infty`. -/
 theorem
     exists_pos_forall_exists_mem_periodicSolutions_realChart_plumbingMap_plumbedPerturbation
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hq : q ≠ inf) {p : Puncture} (hp : p ≠ inf)

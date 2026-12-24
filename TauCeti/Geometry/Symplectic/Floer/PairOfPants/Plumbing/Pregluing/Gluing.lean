@@ -10,69 +10,79 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Pregluing.M
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Family
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing two Floer pairs of pants broken at an orbit
 
 Composing two pair-of-pants products counts the configurations at the ends of the one-dimensional
-moduli spaces of Floer solutions on the plumbed four-punctured sphere: a pair of pants `u'` on
-`S' = ℂ ∖ {0, 1}` whose output converges to an orbit `x`, and a pair of pants `u` on `S` whose
-input `q` converges to the same orbit. Gluing `u'` into the input `q` of `u` corrects the pre-glued
-composition `w_R = preglueComposition q x u u' R` (`TauCeti.Floer.preglueComposition`), a map on
-the plumbed sphere `ℂ ∖ {c_q, ψ(1), c_r}` of neck length `2R`, to an actual solution of the Floer
-equation of the plumbed perturbation `K_R = TauCeti.Floer.plumbedPerturbation H_a H_b q (2R)` and
-of structures `J_R` that are those of the two pairs of pants off the neck. Here `ψ` is the plumbing
-map and `r` the other input of the receiving pair of pants.
+moduli spaces of Floer solutions on the plumbed four-punctured sphere: a pair of pants $`u'` on
+$`S' = \mathbb{C} \setminus \{0, 1\}` whose output converges to an orbit $`x`, and a pair of pants
+$`u` on $`S` whose input $`q` converges to the same orbit. Gluing $`u'` into the input $`q` of $`u`
+corrects the pre-glued composition $`w_R = \operatorname{preglueComposition}(q, x, u, u', R)`
+({name}`TauCeti.Floer.preglueComposition`), a map on the plumbed sphere
+$`\mathbb{C} \setminus \{c_q, \psi(1), c_r\}` of neck length $`2R`, to an actual solution of the
+Floer equation of the plumbed perturbation
+$`K_R = \operatorname{plumbedPerturbation}(H_a, H_b, q, 2R)`
+({name}`TauCeti.Floer.plumbedPerturbation`) and of structures $`J_R` that are those of the two pairs
+of pants off the neck. Here $`\psi` is the plumbing map and $`r` the other input of the receiving
+pair of pants.
 
-The correction is the Newton iteration for the cylindrical metric `ρ_R (ds² + dt²)` of the plumbed
-sphere, the weight of a sphere with moving input ends at the centers `c_q`, `ψ(1)` and `c_r`
-(`TauCeti.Floer.movingEndsWeight`), with `2 < p < ∞`. Unlike the gluing of a cylinder into an end,
-the domain and its weight depend on `R`: the fourth puncture `ψ(1)` moves towards `c_q` as the neck
-grows. The iteration therefore runs along a family of domains
-(`TauCeti.SymplecticForm.`
-`exists_eventually_exists_norm_le_ae_floerConformal_add_of_forall_hasBoundedGeometry`), whose
-inputs, uniform in `R`, are the following; the first three are proved, the last is a hypothesis:
+The correction is the Newton iteration for the cylindrical metric $`\rho_R (ds^2 + dt^2)` of the
+plumbed sphere, the weight of a sphere with moving input ends at the centers $`c_q`, $`\psi(1)` and
+$`c_r` ({name}`TauCeti.Floer.movingEndsWeight`), with $`2 < p < \infty`. Unlike the gluing of a
+cylinder into an end, the domain and its weight depend on $`R`: the fourth puncture $`\psi(1)` moves
+towards $`c_q` as the neck grows. The iteration therefore runs along a family of domains
+({name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_add_of_forall_hasBoundedGeometry)}`exists_eventually_exists_norm_le_ae_floerConformal_add_of_forall_hasBoundedGeometry`),
+whose inputs, uniform in $`R`, are the following; the first three are proved, the last is a
+hypothesis:
 
-* **the Sobolev embeddings** `W^{1,p}_0 → C⁰_b` of the plumbed spheres have norms bounded
-  independently of `R`, since the weights of spheres with moving input ends have bounded geometry
+* *the Sobolev embeddings* $`W^{1,p}_0 \to C^0_b` of the plumbed spheres have norms bounded
+  independently of $`R`, since the weights of spheres with moving input ends have bounded geometry
   with constants independent of the centers
-  (`TauCeti.Floer.exists_forall_norm_continuousValue_movingEndsWeight_le`);
-* **a bounded `t`-derivative**: `ρ_R^(-1/2) ∂t w_R` is bounded on the plumbed sphere independently
-  of `R`
-  (`TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueComposition_apply_le`);
-* **a small defect**: `ρ_R^(-1/2) F_R(w_R)` is `O(e^{-κ R})` in `Lᵖ(ρ_R ds dt)` (in the namespace
-  `TauCeti.SymplecticForm`,
-  `exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueComposition_le`);
-* **uniformly bounded right inverses** of the linearized operators
-  `D_{w_R} : W^{1,p}_0 → Lᵖ(ρ_R ds dt)` (`TauCeti.SymplecticForm.floerConformalW1pOperator`),
-  which are a hypothesis here, as in the conditional gluing theorems at the ends of the pair of
-  pants (`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd`) and of
-  the associativity family.
+  ({name}`TauCeti.Floer.exists_forall_norm_continuousValue_movingEndsWeight_le`);
+* *a bounded $`t`-derivative*: $`\rho_R^{-1/2} \partial t w_R` is bounded on the plumbed sphere
+  independently of $`R`
+  ({name}`TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueComposition_apply_le`);
+* *a small defect*: $`\rho_R^{-1/2} F_R(w_R)` is $`O(e^{-\kappa R})` in $`L^p(\rho_R ds dt)` (in the
+  namespace {name}`TauCeti.SymplecticForm`,
+  {name (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueComposition_le)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueComposition_le`);
+* *uniformly bounded right inverses* of the linearized operators
+  $`D_{w_R} : W^{1,p}_0 \to L^p(\rho_R ds dt)`
+  ({name}`TauCeti.SymplecticForm.floerConformalW1pOperator`), which are a hypothesis here, as in the
+  conditional gluing theorems at the ends of the pair of pants
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd`)
+  and of the associativity family.
 
-**Classical glued solutions.** For data of class `C^ℓ`, `1 ≤ ℓ ≤ ∞`, with Hamiltonians of class
-`C^(ℓ+1)`, the weak solutions are classical: for every large `R` a map of class `C^ℓ` on the plumbed
-sphere solves the Floer equation of `K_R` and `J_R` at every point of it and lies within
-`C' e^{-κ R}` of `w_R` at every point. The plumbed perturbation is then of class `C^(ℓ+1)` on the
-plumbed sphere (`TauCeti.Floer.contDiffOn_uncurry_plumbedPerturbation`), and `w_R` is of class
-`C^ℓ` there (`TauCeti.Floer.contDiffOn_preglueComposition`).
+*Classical glued solutions.* For data of class $`C^{\mathcal{l}}`, $`1 \le \mathcal{l} \le \infty`,
+with Hamiltonians of class $`C^{\mathcal{l}+1}`, the weak solutions are classical: for every large
+$`R` a map of class $`C^{\mathcal{l}}` on the plumbed sphere solves the Floer equation of $`K_R` and
+$`J_R` at every point of it and lies within $`C' e^{-\kappa R}` of $`w_R` at every point. The
+plumbed perturbation is then of class $`C^{\mathcal{l}+1}` on the plumbed sphere
+({name}`TauCeti.Floer.contDiffOn_uncurry_plumbedPerturbation`), and $`w_R` is of class
+$`C^{\mathcal{l}}` there ({name}`TauCeti.Floer.contDiffOn_preglueComposition`).
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `exists_eventually_exists_norm_le_ae_floerConformal_preglueComposition_add`: given uniformly
-  bounded right inverses along the pre-glued compositions, each of them is within `C' e^{-κ R}` in
-  `W^{1,p}_0` of a solution of the plumbed Floer equation, for every large `R`.
-* `exists_eventually_exists_floerOperator_eq_zero_preglueComposition`: under the same hypotheses
-  and for `C^ℓ` data, a classical `C^ℓ` solution lies within `C' e^{-κ R}` of the pre-glued
-  composition at every point, for every large `R`.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueComposition_add)}`exists_eventually_exists_norm_le_ae_floerConformal_preglueComposition_add`:
+  given uniformly bounded right inverses along the pre-glued compositions, each of them is within
+  $`C' e^{-\kappa R}` in $`W^{1,p}_0` of a solution of the plumbed Floer equation, for every large
+  $`R`.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueComposition)}`exists_eventually_exists_floerOperator_eq_zero_preglueComposition`:
+  under the same hypotheses and for $`C^{\mathcal{l}}` data, a classical $`C^{\mathcal{l}}` solution
+  lies within $`C' e^{-\kappa R}` of the pre-glued composition at every point, for every large $`R`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of pairs of pants along a common orbit and the associativity
   of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on gluing by the Newton iteration near a pre-glued curve.
 -/
 
@@ -90,24 +100,26 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {q r : Puncture} {Ha Hb : Puncture → ℝ → V → ℝ} {x : ℝ → V} {u u' : ℝ × ℝ → V}
 
-/-- **Gluing two Floer pairs of pants broken at an orbit.** Let `q` and `r` be the two inputs of a
-pair of pants. Let `u` be a Floer pair of pants for the pair-of-pants data of Hamiltonians `H_b`
-and structures `J_b`, and `u'` one for `H_a` and `J_a`, both of class `C¹` on `S = ℂ ∖ {0, 1}`
-with derivatives at most `B` in its cylindrical metric, such that the input `q` of `u` and the
-output of `u'` carry the same Hamiltonian `H_b(q) = H_a(∞)` and converge in `C¹` to the same orbit
-`x` at an exponential rate `κ > 0`, with `J_b` and `J_a` equal to the end structures `J_e(t)` far
-out on these ends. Let `J_R` be structures on the plumbed sphere of neck length `2R` which are
-`J_b` on the receiving part and pull back to `J_a` on the inserted part. Let `2 < p < ∞`, and let
-the data `(J_R, K_R)` with the plumbed perturbation `K_R` satisfy the bounds of the Newton iteration
-for every large `R`, with constants independent of `R`.
+/-- *Gluing two Floer pairs of pants broken at an orbit.* Let {lean}`q` and {lean}`r` be the two
+inputs of a pair of pants. Let {lean}`u` be a Floer pair of pants for the pair-of-pants data of
+Hamiltonians $`H_b` and structures $`J_b`, and {lean}`u'` one for $`H_a` and $`J_a`, both of class
+$`C^1` on $`S = \mathbb{C} \setminus \{0, 1\}` with derivatives at most {lean}`B` in its cylindrical
+metric, such that the input {lean}`q` of {lean}`u` and the output of {lean}`u'` carry the same
+Hamiltonian $`H_b(q) = H_a(\infty)` and converge in $`C^1` to the same orbit {lean}`x` at an
+exponential rate $`\kappa > 0`, with $`J_b` and $`J_a` equal to the end structures $`J_e(t)` far out
+on these ends. Let $`J_R` be structures on the plumbed sphere of neck length $`2R` which are $`J_b`
+on the receiving part and pull back to $`J_a` on the inserted part. Let $`2 < p < \infty`, and let
+the data $`(J_R, K_R)` with the plumbed perturbation $`K_R` satisfy the bounds of the Newton
+iteration for every large $`R`, with constants independent of $`R`.
 
-Suppose that for every large `R` the linearized operator
-`D_{w_R} : W^{1,p}_0 → Lᵖ(ρ_R ds dt)` along the pre-glued composition
-`w_R = preglueComposition q x u u' R`, on the plumbed sphere `ℂ ∖ {c_q, ψ(1), c_r}` with its
-cylindrical weight `ρ_R` (`TauCeti.Floer.movingEndsWeight`), has a right inverse of norm at most
-`C₁`. Then for every large `R` some `ξ ∈ W^{1,p}_0` of norm at most `C' e^{-κ R}` makes `w_R + ξ` a
-solution of the Floer equation of `J_R` and `K_R` in jet form, read in the orthonormal frame of the
-metric, almost everywhere on the plumbed sphere. -/
+Suppose that for every large $`R` the linearized operator
+$`D_{w_R} : W^{1,p}_0 \to L^p(\rho_R ds dt)` along the pre-glued composition
+$`w_R = \operatorname{preglueComposition}(q, x, u, u', R)`, on the plumbed sphere
+$`\mathbb{C} \setminus \{c_q, \psi(1), c_r\}` with its cylindrical weight $`\rho_R`
+({name}`TauCeti.Floer.movingEndsWeight`), has a right inverse of norm at most {lean}`C₁`. Then for
+every large $`R` some $`\xi \in W^{1,p}_0` of norm at most $`C' e^{-\kappa R}` makes $`w_R + \xi` a
+solution of the Floer equation of $`J_R` and $`K_R` in jet form, read in the orthonormal frame of
+the metric, almost everywhere on the plumbed sphere. -/
 theorem exists_eventually_exists_norm_le_ae_floerConformal_preglueComposition_add
     (ω : SymplecticForm V) (hq : q ≠ inf) (hrq : r ≠ q) (hr : r ≠ inf) (hab : Hb q = Ha inf)
     (hHa : ∀ p, Periodic (Ha p) 1) (hHas : ∀ p, ContDiff ℝ 1 (uncurry (Ha p)))
@@ -262,17 +274,19 @@ theorem exists_eventually_exists_norm_le_ae_floerConformal_preglueComposition_ad
     (.of_forall fun _ ↦ hE _) hw hB' hF hJc hGc hJ'c hG'c hJC hJ hJ'K hJ'L hG
     hG'K hG'L hKs hKt hQ
 
-/-- **Gluing two Floer pairs of pants broken at an orbit gives classical solutions.** Under the
-hypotheses of `TauCeti.SymplecticForm.`
-`exists_eventually_exists_norm_le_ae_floerConformal_preglueComposition_add`, with `1 ≤ ℓ ≤ ∞`, let
-moreover the Hamiltonians `H_a(p)` and `H_b(p)` of all ends be of class `C^(ℓ+1)` and of period one,
-the pairs of pants `u` and `u'` of class `C^ℓ` on `S`, and, for every large `R`, the structures
-`J_R` of class `C^ℓ` on the plumbed sphere times `V`. Suppose that for every large `R` the
-linearized operator `D_{w_R}` along the pre-glued composition `w_R = preglueComposition q x u u' R`
-has a right inverse of norm at most `C₁`. Then for every large `R` there is a map `w`, of class
-`C^ℓ` on the plumbed sphere `ℂ ∖ {c_q, ψ(1), c_r}` of neck length `2R`, which solves the Floer
-equation of `J_R` and the plumbed perturbation `K_R` at every point of it and lies within
-`C' e^{-κ R}` of `w_R` at every point of the plane. -/
+/-- *Gluing two Floer pairs of pants broken at an orbit gives classical solutions.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm`.
+{name}`exists_eventually_exists_norm_le_ae_floerConformal_preglueComposition_add`, with
+$`1 \le \mathcal{l} \le \infty`, let moreover the Hamiltonians $`H_a(p)` and $`H_b(p)` of all ends
+be of class $`C^{\mathcal{l}+1}` and of period one, the pairs of pants {lean}`u` and {lean}`u'` of
+class $`C^{\mathcal{l}}` on $`S`, and, for every large $`R`, the structures $`J_R` of class
+$`C^{\mathcal{l}}` on the plumbed sphere times {lean}`V`. Suppose that for every large $`R` the
+linearized operator $`D_{w_R}` along the pre-glued composition
+$`w_R = \operatorname{preglueComposition}(q, x, u, u', R)` has a right inverse of norm at most
+{lean}`C₁`. Then for every large $`R` there is a map $`w`, of class $`C^{\mathcal{l}}` on the
+plumbed sphere $`\mathbb{C} \setminus \{c_q, \psi(1), c_r\}` of neck length $`2R`, which solves the
+Floer equation of $`J_R` and the plumbed perturbation $`K_R` at every point of it and lies within
+$`C' e^{-\kappa R}` of $`w_R` at every point of the plane. -/
 theorem exists_eventually_exists_floerOperator_eq_zero_preglueComposition
     (ω : SymplecticForm V) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) (hq : q ≠ inf) (hrq : r ≠ q) (hr : r ≠ inf)
     (hab : Hb q = Ha inf) (hHa : ∀ p, Periodic (Ha p) 1) (hHb : ∀ p, Periodic (Hb p) 1)

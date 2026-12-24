@@ -9,68 +9,73 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.W1p
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.Convergence
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Reading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Near a broken pair of pants, the orthonormal jets of `w_k - w_{R_k}` tend to zero
+# Near a broken pair of pants, the orthonormal jets of $`w_k - w_{R_k}` tend to zero
 
-Let `u` be a map on the pair of pants `S = ℂ ∖ {0, 1}` whose end `q`, read in its positive end
-chart `φ'_q`, converges to a loop `x`, and let `v` be a map of the cylinder converging to `x` as
-`s → -∞` and to a loop `x₊` as `s → ∞`, all exponentially in `C¹`. Their pre-glued pair of pants
-with gluing parameter `R` is `w_R = TauCeti.Floer.preglueEnd q x u v R`: it is `u` away from the
-end `q` and up to the height `R - 1` on it, and `v(s - 2R, t)` beyond the height `R + 1`, read in
-`φ'_q`. The gluing theorem for pairs of pants describes the solutions of the Floer equation within
-an `R`-independent distance of `w_R` in `W^{1,p}_0(S)`, the Sobolev space of the cylindrical metric
-`ρ (ds² + dt²)` normed by the `Lᵖ(S, ρ ds dt)` norm of the orthonormal jet
-`(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)`, as glued solutions. To apply it to a sequence of pairs of pants
-converging to the broken configuration, one needs an a priori estimate placing them within that
-distance of `w_R` for suitable `R`. This file proves the analytic core of that estimate, the
-counterpart for pairs of pants of
-`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue` for Floer cylinders.
+Let $`u` be a map on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` whose end $`q`, read in
+its positive end chart $`\varphi'_q`, converges to a loop $`x`, and let $`v` be a map of the
+cylinder converging to $`x` as $`s \to -\infty` and to a loop $`x_+` as $`s \to \infty`, all
+exponentially in $`C^1`. Their pre-glued pair of pants with gluing parameter $`R` is $`w_R` =
+{forward_lean}`TauCeti.Floer.preglueEnd q x u v R`: it is $`u` away from the end $`q` and up to the
+height $`R - 1` on it, and $`v(s - 2R, t)` beyond the height $`R + 1`, read in $`\varphi'_q`. The
+gluing theorem for pairs of pants describes the solutions of the Floer equation within an
+$`R`-independent distance of $`w_R` in $`W^{1,p}_0(S)`, the Sobolev space of the cylindrical metric
+$`\rho (ds^2 + dt^2)` normed by the $`L^p(S, \rho ds dt)` norm of the orthonormal jet
+$`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)`, as glued solutions. To apply it to
+a sequence of pairs of pants converging to the broken configuration, one needs an a priori estimate
+placing them within that distance of $`w_R` for suitable $`R`. This file proves the analytic core of
+that estimate, the counterpart for pairs of pants of
+{name}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue` for Floer cylinders.
 
-Let `w_k` be maps `C¹` on `S` and `R_k → ∞` gluing parameters such that `w_k → u` in `C¹` locally
-uniformly on `S`, the translates `w_k(φ'_q(s + 2R_k, t))` converge to `v` in `C¹` locally
-uniformly, and, with constants independent of `k`, `w_k` is exponentially close to the stationary
-cylinders over `x` on the neck, over `x₊` far out on the glued end, and over the end loops of `u`
-on the other two ends. Then for `1 ≤ p < ∞` the orthonormal jets of `w_k - w_{R_k}` eventually lie
-in `Lᵖ(S, ρ ds dt)`, and their `Lᵖ` norms tend to zero
-(`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`).
+Let $`w_k` be maps $`C^1` on $`S` and $`R_k \to \infty` gluing parameters such that $`w_k \to u` in
+$`C^1` locally uniformly on $`S`, the translates $`w_k(\varphi'_q(s + 2R_k, t))` converge to $`v` in
+$`C^1` locally uniformly, and, with constants independent of $`k`, $`w_k` is exponentially close to
+the stationary cylinders over $`x` on the neck, over $`x_+` far out on the glued end, and over the
+end loops of $`u` on the other two ends. Then for $`1 \le p < \infty` the orthonormal jets of
+$`w_k - w_{R_k}` eventually lie in $`L^p(S, \rho ds dt)`, and their $`L^p` norms tend to zero
+({forward}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`).
 
-The proof splits `S` into the compact truncation `S₁` and the parts of the three ends beyond the
-height `1`.
+The proof splits $`S` into the compact truncation $`S_1` and the parts of the three ends beyond the
+height $`1`.
 
-* **The core.** On `S₁` the pre-glued pair of pants is `u` once `R_k > 2`, the convergence
-  `w_k → u` is uniform in `C¹`, the weight `ρ` is bounded below and the area is finite, so the
-  `Lᵖ` norms over `S₁` tend to zero
-  (`TauCeti.ConformalSobolev.IsWeight.tendsto_eLpNorm_indicator_orthonormalJet_sub`).
-* **The ends.** Beyond the height `1` of an end, the `Lᵖ(S)` norm of an orthonormal jet is bounded
-  by the `Lᵖ` norm on the strip of the jet read in the end chart
-  (`TauCeti.Floer.eLpNorm_indicator_orthonormalJet_le`). On the two ends other than `q` the
-  pre-glued pair of pants is `u`, and both `w_k` and `u` are exponentially close to the end loop
-  of `u`. On the glued end the pre-glued pair of pants read in `φ'_q` is the pre-glued cylinder
-  `TauCeti.Floer.preglue x (u ∘ φ'_q) v R_k` translated by `R_k`, and the pointwise bounds of the
-  cylinder case (`TauCeti.Floer.norm_jet_sub_preglue_le_of_neck` and its companions) bound the jet
-  of the difference at `(s, t)` by `δ (e^{-κ |s| / 2} + e^{-κ |s - 2R_k| / 2})` for large `k`. The
-  `Lᵖ` norm of these bumps on the strip does not depend on `R_k`
-  (`TauCeti.Floer.tendsto_eLpNorm_indicator_jet_sub_preglue`, and on the other ends
-  `TauCeti.Floer.tendsto_eLpNorm_indicator_orthonormalJet_sub_of_eventuallyEq_positiveEndChart`).
+* *The core.* On $`S_1` the pre-glued pair of pants is $`u` once $`R_k > 2`, the convergence
+  $`w_k \to u` is uniform in $`C^1`, the weight $`\rho` is bounded below and the area is finite, so
+  the $`L^p` norms over $`S_1` tend to zero
+  ({name}`TauCeti.ConformalSobolev.IsWeight.tendsto_eLpNorm_indicator_orthonormalJet_sub`).
+* *The ends.* Beyond the height $`1` of an end, the $`L^p(S)` norm of an orthonormal jet is bounded
+  by the $`L^p` norm on the strip of the jet read in the end chart
+  ({name}`TauCeti.Floer.eLpNorm_indicator_orthonormalJet_le`). On the two ends other than $`q` the
+  pre-glued pair of pants is $`u`, and both $`w_k` and $`u` are exponentially close to the end loop
+  of $`u`. On the glued end the pre-glued pair of pants read in $`\varphi'_q` is the pre-glued
+  cylinder $`\operatorname{preglue}(x, u \circ \varphi'_q, v, R_k)`, built by
+  {name}`TauCeti.Floer.preglue` translated by $`R_k`, and the pointwise bounds of the cylinder case
+  ({name}`TauCeti.Floer.norm_jet_sub_preglue_le_of_neck` and its companions) bound the jet of the
+  difference at $`(s, t)` by $`\delta (e^{-\kappa |s| / 2} + e^{-\kappa |s - 2R_k| / 2})` for large
+  $`k`. The $`L^p` norm of these bumps on the strip does not depend on $`R_k`
+  ({name}`TauCeti.Floer.tendsto_eLpNorm_indicator_jet_sub_preglue`, and on the other ends
+  {forward}`TauCeti.Floer.tendsto_eLpNorm_indicator_orthonormalJet_sub_of_eventuallyEq_positiveEndChart`).
 
 The exponential bounds are assumed here; for Floer solutions they are the decay estimates of
-half-cylinders of small energy near a nondegenerate orbit. The target is a normed space `V`.
+half-cylinders of small energy near a nondegenerate orbit. The target is a normed space $`V`.
 
 ## Main results
 
-* `TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`: the
-  orthonormal jets of `w_k - w_{R_k}` eventually lie in `Lᵖ(S, ρ ds dt)`, and their norms tend to
-  zero.
-* `TauCeti.Floer.tendsto_eLpNorm_indicator_orthonormalJet_sub_of_eventuallyEq_positiveEndChart`:
-  far out on an end where the maps agree with `u`, the orthonormal jets tend to zero.
+* {forward}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`: the
+  orthonormal jets of $`w_k - w_{R_k}` eventually lie in $`L^p(S, \rho ds dt)`, and their norms tend
+  to zero.
+* {forward}`TauCeti.Floer.tendsto_eLpNorm_indicator_orthonormalJet_sub_of_eventuallyEq_positiveEndChart`:
+  far out on an end where the maps agree with $`u`, the orthonormal jets tend to zero.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the a priori estimates behind the gluing
   theorem.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants.
 -/
 public section
@@ -84,18 +89,19 @@ namespace TauCeti.Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-! ### Convergence on an end where the maps agree with `u` -/
+/-! ### Convergence on an end where the maps agree with $`u` -/
 
 section EndAgree
 
-/-- **On an end where the maps agree with `u`, the orthonormal jets of `w_k - g_k` tend to zero.**
-Let `w_k → u` in `C¹` locally uniformly on `S`, and let `r` be an end along which, read in its
-positive end chart `φ'_r`, both `u` and, beyond the height `T₁` and with constants independent of
-`k`, the maps `w_k` converge exponentially in `C¹` to a loop `y`. If eventually every `g_k` agrees
-with `u` near every point of `S` beyond the height `T₀ > 0` of `r`, such as the pre-glued pairs of
-pants on an end other than the glued one, and the differences `w_k - g_k` are `C¹` on `S`, then
-for `1 ≤ p < ∞` the `Lᵖ(S, ρ ds dt)` norms beyond that height of the orthonormal jets of
-`w_k - g_k` tend to zero. -/
+/-- *On an end where the maps agree with {lean}`u`, the orthonormal jets of $`w_k - g_k` tend to
+zero.* Let $`w_k \to u` in $`C^1` locally uniformly on $`S`, and let {lean}`r` be an end along
+which, read in its positive end chart $`\varphi'_r`, both {lean}`u` and, beyond the height
+{lean}`T₁` and with constants independent of $`k`, the maps $`w_k` converge exponentially in $`C^1`
+to a loop {lean}`y`. If eventually every $`g_k` agrees with {lean}`u` near every point of $`S`
+beyond the height $`T_0 > 0` of {lean}`r`, such as the pre-glued pairs of pants on an end other than
+the glued one, and the differences $`w_k - g_k` are $`C^1` on $`S`, then for $`1 \le p < \infty` the
+$`L^p(S, \rho ds dt)` norms beyond that height of the orthonormal jets of $`w_k - g_k` tend to zero.
+-/
 theorem tendsto_eLpNorm_indicator_orthonormalJet_sub_of_eventuallyEq_positiveEndChart
     (r : Puncture) {ι : Type*} {l : Filter ι} {y : ℝ → V} {u : ℝ × ℝ → V}
     {w g : ι → ℝ × ℝ → V} {C κ T₀ T₁ : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (hκ : 0 < κ)
@@ -161,10 +167,10 @@ end EndAgree
 
 /-! ### The orthonormal jets near a broken pair of pants -/
 
-/-- **On the glued end, the orthonormal jets of `w_k - w_{R_k}` beyond the height `1` tend to zero
-in `Lᵖ(S)`**, under the hypotheses of
-`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`: read in the end
-chart, by `tendsto_eLpNorm_indicator_jet_sub_preglue`. -/
+/-- *On the glued end, the orthonormal jets of $`w_k - w_{R_k}` beyond the height $`1` tend to zero
+in $`L^p(S)`*, under the hypotheses of
+{forward}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`: read in
+the end chart, by {name}`tendsto_eLpNorm_indicator_jet_sub_preglue`. -/
 private theorem tendsto_eLpNorm_indicator_orthonormalJet_sub_preglueEnd_self {ι : Type*}
     {l : Filter ι} {q : Puncture} {x xp : ℝ → V} {u v : ℝ × ℝ → V} {w : ι → ℝ × ℝ → V}
     {R : ι → ℝ} {C κ T₁ : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
@@ -236,25 +242,30 @@ private theorem tendsto_eLpNorm_indicator_orthonormalJet_sub_preglueEnd_self {ι
   exact eLpNorm_indicator_orthonormalJet_le q hp zero_le_one
     (ConformalSobolev.aestronglyMeasurable_orthonormalJet isWeight_cylindricalWeight hk) (hdS hk)
 
-/-- **Near a broken pair of pants, the orthonormal jets of `w_k - w_{R_k}` tend to zero in
-`Lᵖ(S, ρ ds dt)`.** Let `u` be a map `C¹` on the pair of pants `S = ℂ ∖ {0, 1}`, converging
-exponentially in `C¹` along the end `q`, read in its positive end chart `φ'_q`, to the loop `x`,
-and along every other end `r` to a loop `y r`. Let `v` be a `C¹` cylinder of period one in `t`,
-converging exponentially to `x` as `s → -∞` and to a loop `x₊` as `s → ∞`. Let `w_k` be maps
-`C¹` on `S` and `R_k → ∞` gluing parameters such that
+/-- *Near a broken pair of pants, the orthonormal jets of $`w_k - w_{R_k}` tend to zero in
+$`L^p(S, \rho ds dt)`.* Let {lean}`u` be a map $`C^1` on the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, converging exponentially in $`C^1` along the end {lean}`q`,
+read in its positive end chart $`\varphi'_q`, to the loop {lean}`x`, and along every other end $`r`
+to a loop $`y(r)`. Let {lean}`v` be a $`C^1` cylinder of period one in $`t`, converging
+exponentially to {lean}`x` as $`s \to -\infty` and to a loop $`x_+` as $`s \to \infty`. Let $`w_k`
+be maps $`C^1` on $`S` and $`R_k \to \infty` gluing parameters such that
 
-* **the levels converge**: `w_k → u` in `C¹` locally uniformly on `S`, and read in `φ'_q`, the
-  translates `w_k(φ'_q(s + 2R_k, t))` converge to `v` in `C¹` locally uniformly;
-* **the neck is exponentially thin**: read in `φ'_q`, `w_k` is within
-  `C e^{-κ (R_k - |s - R_k|)}` of the stationary cylinder over `x` for `|s - R_k| ≤ R_k - T₁`;
-* **the ends are exponentially thin**: read in `φ'_q`, `w_k` is within `C e^{-κ (s - 2R_k)}` of
-  the stationary cylinder over `x₊` for `s ≥ 2R_k + T₁`, and read in `φ'_r` for every other end
-  `r`, within `C e^{-κ s}` of that over `y r` for `s ≥ T₁`,
+* *the levels converge*: $`w_k \to u` in $`C^1` locally uniformly on $`S`, and read in
+  $`\varphi'_q`, the translates $`w_k(\varphi'_q(s + 2R_k, t))` converge to {lean}`v` in $`C^1`
+  locally uniformly;
+* *the neck is exponentially thin*: read in $`\varphi'_q`, $`w_k` is within
+  $`C e^{-\kappa (R_k - |s - R_k|)}` of the stationary cylinder over {lean}`x` for
+  $`|s - R_k| \le R_k - T_1`;
+* *the ends are exponentially thin*: read in $`\varphi'_q`, $`w_k` is within
+  $`C e^{-\kappa (s - 2R_k)}` of the stationary cylinder over $`x_+` for $`s \ge 2R_k + T_1`, and
+  read in $`\varphi'_r` for every other end $`r`, within $`C e^{-\kappa s}` of that over $`y(r)` for
+  $`s \ge T_1`,
 
-all in `C¹` and with constants independent of `k`. Then for `1 ≤ p < ∞` the orthonormal jets of
-`w_k - w_{R_k}`, for the pre-glued pairs of pants `w_{R_k} = preglueEnd q x u v R_k`, eventually
-lie in `Lᵖ(S, ρ ds dt)` for the cylindrical weight `ρ`, and their `Lᵖ` norms tend to zero. All
-bounds are only required for `t ∈ [0, 1]`. -/
+all in $`C^1` and with constants independent of $`k`. Then for $`1 \le p < \infty` the orthonormal
+jets of $`w_k - w_{R_k}`, for the pre-glued pairs of pants
+$`w_{R_k} = \operatorname{preglueEnd}(q, x, u, v, R_k)`, eventually lie in $`L^p(S, \rho ds dt)` for
+the cylindrical weight $`\rho`, and their $`L^p` norms tend to zero. All bounds are only required
+for $`t \in [0, 1]`. -/
 theorem eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd {ι : Type*}
     {l : Filter ι} {q : Puncture} {x xp : ℝ → V} {y : Puncture → ℝ → V} {u v : ℝ × ℝ → V}
     {w : ι → ℝ × ℝ → V} {R : ι → ℝ} {C κ T₁ : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)

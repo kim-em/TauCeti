@@ -9,79 +9,99 @@ public import TauCeti.Geometry.Symplectic.Floer.Pullback
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Varying
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import TauCeti.Analysis.Hofer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling Floer solutions at a bubbling point
 
-Bubbling analysis for the inhomogeneous Floer equation `(du - X_K)^{0,1} = 0` blows a sequence of
-solutions up at points where their derivatives concentrate. For a centre `c` and a scale `ε`, the
-rescaled map `v(w) = u(c + ε w)` is the reparametrization of `u` along the affine change of
-coordinates `w ↦ c + ε w`, whose derivative is `ε` times the identity and so is complex linear.
-Hence (`TauCeti.Floer.perturbationPullback`) the rescaled map solves the Floer equation for the
-rescaled perturbation `ε K(c + ε w)` and the almost complex structure `J(c + ε w, ·)`:
+Bubbling analysis for the inhomogeneous Floer equation $`(du - X_K)^{0,1} = 0` blows a sequence of
+solutions up at points where their derivatives concentrate. For a centre $`c` and a scale
+$`\varepsilon`, the rescaled map $`v(w) = u(c + \varepsilon w)` is the reparametrization of $`u`
+along the affine change of coordinates $`w \mapsto c + \varepsilon w`, whose derivative is
+$`\varepsilon` times the identity and so is complex linear. Hence
+({name}`TauCeti.Floer.perturbationPullback`) the rescaled map solves the Floer equation for the
+rescaled perturbation $`\varepsilon K(c + \varepsilon w)` and the almost complex structure
+$`J(c + \varepsilon w, \cdot)`:
 
-* the pullback of `K` along `w ↦ c + ε w` is the rescaled perturbation `ε K(c + ε w)`
-  (`Floer.perturbationPullback_const_add_smul_stdComplexLineReal` and its `dt` analogue);
-* the perturbed derivative of `v` is `ε` times that of `u` at `c + ε w`
-  (`SymplecticForm.perturbedFDeriv_rescale`), so for `ε ≠ 0` the map `v` solves the rescaled
-  equation exactly when `u` solves the original one
-  (`SymplecticForm.isComplexLinearMap_perturbedFDeriv_rescale_iff`);
-* the Hamiltonian one-form of the rescaled data is `ε` times the original one at `c + ε w`
-  (`SymplecticForm.hamiltonianOneForm_rescale`);
-* the energy density and the curvature of the rescaled data are `ε²` times those of the original
-  data (`SymplecticForm.floerEnergyDensity_rescale`, `SymplecticForm.hamiltonianCurvature_rescale`).
+* the pullback of $`K` along $`w \mapsto c + \varepsilon w` is the rescaled perturbation
+  $`\varepsilon K(c + \varepsilon w)`
+  ({forward (full := TauCeti.Floer.perturbationPullback_const_add_smul_stdComplexLineReal)}`Floer.perturbationPullback_const_add_smul_stdComplexLineReal`
+  and its $`dt` analogue);
+* the perturbed derivative of $`v` is $`\varepsilon` times that of $`u` at $`c + \varepsilon w`
+  ({forward (full := TauCeti.SymplecticForm.perturbedFDeriv_rescale)}`SymplecticForm.perturbedFDeriv_rescale`),
+  so for $`\varepsilon \ne 0` the map $`v` solves the rescaled equation exactly when $`u` solves the
+  original one
+  ({forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_rescale_iff)}`SymplecticForm.isComplexLinearMap_perturbedFDeriv_rescale_iff`);
+* the Hamiltonian one-form of the rescaled data is $`\varepsilon` times the original one at
+  $`c + \varepsilon w`
+  ({forward (full := TauCeti.SymplecticForm.hamiltonianOneForm_rescale)}`SymplecticForm.hamiltonianOneForm_rescale`);
+* the energy density and the curvature of the rescaled data are $`\varepsilon^2` times those of the
+  original data
+  ({forward (full := TauCeti.SymplecticForm.floerEnergyDensity_rescale)}`SymplecticForm.floerEnergyDensity_rescale`,
+  {forward (full := TauCeti.SymplecticForm.hamiltonianCurvature_rescale)}`SymplecticForm.hamiltonianCurvature_rescale`).
 
 As the scale tends to zero the rescaled perturbation tends to zero and the rescaled structure
-freezes at the limit `z₀` of the centres. So a limit of rescaled solutions is pseudoholomorphic for
-the structure `J(z₀, ·)` frozen at the bubbling point, not for a structure at any other domain
-point (`SymplecticForm.isComplexLinearMap_of_tendsto_rescale`). This needs only pointwise
-convergence of the rescaled maps and their derivatives, together with continuity of `J` and of the
-Hamiltonian vector fields of `K` at the limit point. Under the `C¹` convergence on compact sets
-produced by compactness arguments, the limit is `J(z₀, ·)`-holomorphic on the whole open set of
-convergence (`SymplecticForm.isJHolomorphicAt_of_tendstoLocallyUniformlyOn_rescale`).
+freezes at the limit $`z_0` of the centres. So a limit of rescaled solutions is pseudoholomorphic
+for the structure $`J(z_0, \cdot)` frozen at the bubbling point, not for a structure at any other
+domain point
+({forward (full := TauCeti.SymplecticForm.isComplexLinearMap_of_tendsto_rescale)}`SymplecticForm.isComplexLinearMap_of_tendsto_rescale`).
+This needs only pointwise convergence of the rescaled maps and their derivatives, together with
+continuity of $`J` and of the Hamiltonian vector fields of $`K` at the limit point. Under the $`C^1`
+convergence on compact sets produced by compactness arguments, the limit is
+$`J(z_0, \cdot)`-holomorphic on the whole open set of convergence
+({forward (full := TauCeti.SymplecticForm.isJHolomorphicAt_of_tendstoLocallyUniformlyOn_rescale)}`SymplecticForm.isJHolomorphicAt_of_tendstoLocallyUniformlyOn_rescale`).
 
-The symplectic area of such a limit is bounded by the energy concentrating at `z₀`: for every
-`δ > 0`, the integral over the whole plane of the area density `ω(∂_s v, ∂_t v)` is at most the
-lower limit of the Floer energies of the original maps over the disc of radius `δ` about `z₀`
-(`SymplecticForm.lintegral_symplecticForm_le_liminf_of_tendsto_rescale`). This is Fatou's lemma
-after the change of variables `z = c + ε w`, and needs no equation; it is the energy accounting
-that bounds the energy of a bubble by the energy lost at its bubbling point.
+The symplectic area of such a limit is bounded by the energy concentrating at $`z_0`: for every
+$`\delta > 0`, the integral over the whole plane of the area density
+$`\omega(\partial_s v, \partial_t v)` is at most the lower limit of the Floer energies of the
+original maps over the disc of radius $`\delta` about $`z_0`
+({forward (full := TauCeti.SymplecticForm.lintegral_symplecticForm_le_liminf_of_tendsto_rescale)}`SymplecticForm.lintegral_symplecticForm_le_liminf_of_tendsto_rescale`).
+This is Fatou's lemma after the change of variables $`z = c + \varepsilon w`, and needs no equation;
+it is the energy accounting that bounds the energy of a bubble by the energy lost at its bubbling
+point.
 
 The centres and scales are chosen by Hofer's lemma
-(`TauCeti.exists_tendsto_norm_fderiv_rescale_le`). If the derivatives of `C¹` solutions blow up
-along points `z i → z₀`, there are centres `c i → z₀` and scales `ε i → 0` such that the rescaled
-maps solve the rescaled Floer equation on closed discs of radii `R i → ∞`, have derivative of norm
-one at the origin and derivatives of norm at most two on those discs, while the rescaled discs
-`c i + ε i • closedBall 0 (R i)` shrink to `z₀`
-(`SymplecticForm.exists_rescale_isComplexLinearMap_perturbedFDeriv`). The extraction of a
-convergent subsequence of these rescaled maps, which needs elliptic estimates for the rescaled
-equation, is `TauCeti.Geometry.Symplectic.Floer.Rescaling.Bubble`. The removal of the singularity
-at infinity of a plane, for a vector-space target, is
-`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth`
-(`SymplecticForm.exists_contDiffOn_update_comp_inv_of_finite_energy` and
-`SymplecticForm.exists_contMDiff_onePoint_elim_of_finite_energy`). It applies to a limit plane that
-is `C³` and holomorphic for the frozen structure `J(z₀, ·)`, has finite energy, has image in a
-compact set on which that structure squares to `-1`, and is tamed by `ω` with a uniform constant;
-these properties of the limit are not established in this file.
+({name}`TauCeti.exists_tendsto_norm_fderiv_rescale_le`). If the derivatives of $`C^1` solutions blow
+up along points $`z i \to z_0`, there are centres $`c i \to z_0` and scales $`\varepsilon i \to 0`
+such that the rescaled maps solve the rescaled Floer equation on closed discs of radii
+$`R i \to \infty`, have derivative of norm one at the origin and derivatives of norm at most two on
+those discs, while the rescaled discs
+$`c(i) + \varepsilon(i) \cdot \operatorname{closedBall}(0, R(i))` shrink to $`z_0`
+({forward (full := TauCeti.SymplecticForm.exists_rescale_isComplexLinearMap_perturbedFDeriv)}`SymplecticForm.exists_rescale_isComplexLinearMap_perturbedFDeriv`).
+The extraction of a convergent subsequence of these rescaled maps, which needs elliptic estimates
+for the rescaled equation, is {module -checked}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Bubble`.
+The removal of the singularity at infinity of a plane, for a vector-space target, is
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth")}`TauCeti.SymplecticForm.exists_contDiffOn_update_comp_inv_of_finite_energy`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth")}`TauCeti.SymplecticForm.exists_contMDiff_onePoint_elim_of_finite_energy`).
+It applies to a limit plane that is $`C^3` and holomorphic for the frozen structure
+$`J(z_0, \cdot)`, has finite energy, has image in a compact set on which that structure squares to
+$`-1`, and is tamed by $`\omega` with a uniform constant; these properties of the limit are not
+established in this file.
 
 ## Main results
 
-* `SymplecticForm.perturbedFDeriv_rescale`: the perturbed derivative of a rescaled map.
-* `SymplecticForm.isComplexLinearMap_perturbedFDeriv_rescale_iff`: rescaled solutions solve the
-  rescaled Floer equation.
-* `SymplecticForm.isComplexLinearMap_of_tendsto_rescale`: limits of rescaled solutions solve the
-  Cauchy–Riemann equation for the frozen structure, pointwise.
-* `SymplecticForm.isJHolomorphicAt_of_tendstoLocallyUniformlyOn_rescale`: the same on an open set,
-  under locally uniform convergence of the derivatives.
-* `SymplecticForm.lintegral_symplecticForm_le_liminf_of_tendsto_rescale`: the area of a limit of
-  rescaled maps is at most the energy concentrating at the bubbling point.
-* `SymplecticForm.exists_rescale_isComplexLinearMap_perturbedFDeriv`: where the derivatives of
-  Floer solutions blow up, rescaling gives solutions of the rescaled equation on growing discs with
-  derivatives of norm one at the origin and at most two on the discs.
+* {forward (full := TauCeti.SymplecticForm.perturbedFDeriv_rescale)}`SymplecticForm.perturbedFDeriv_rescale`:
+  the perturbed derivative of a rescaled map.
+* {forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_rescale_iff)}`SymplecticForm.isComplexLinearMap_perturbedFDeriv_rescale_iff`:
+  rescaled solutions solve the rescaled Floer equation.
+* {forward (full := TauCeti.SymplecticForm.isComplexLinearMap_of_tendsto_rescale)}`SymplecticForm.isComplexLinearMap_of_tendsto_rescale`:
+  limits of rescaled solutions solve the Cauchy–Riemann equation for the frozen structure,
+  pointwise.
+* {forward (full := TauCeti.SymplecticForm.isJHolomorphicAt_of_tendstoLocallyUniformlyOn_rescale)}`SymplecticForm.isJHolomorphicAt_of_tendstoLocallyUniformlyOn_rescale`:
+  the same on an open set, under locally uniform convergence of the derivatives.
+* {forward (full := TauCeti.SymplecticForm.lintegral_symplecticForm_le_liminf_of_tendsto_rescale)}`SymplecticForm.lintegral_symplecticForm_le_liminf_of_tendsto_rescale`:
+  the area of a limit of rescaled maps is at most the energy concentrating at the bubbling point.
+* {forward (full := TauCeti.SymplecticForm.exists_rescale_isComplexLinearMap_perturbedFDeriv)}`SymplecticForm.exists_rescale_isComplexLinearMap_perturbedFDeriv`:
+  where the derivatives of Floer solutions blow up, rescaling gives solutions of the rescaled
+  equation on growing discs with derivatives of norm one at the origin and at most two on the discs.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 4.2
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 4.2
   (rescaling at a point where the derivatives blow up), Section 4.6 (bubbling) and Section 8.1
   (inhomogeneous equations and bubbles for the frozen structure).
 -/
@@ -96,8 +116,8 @@ namespace Floer
 
 variable {X : Type*} {c : ℝ × ℝ} {ε : ℝ}
 
-/-- The `ds` component of the pullback of a perturbation along the rescaling `w ↦ c + ε w` is
-`ε K_s(c + ε w)`. -/
+/-- The $`ds` component of the pullback of a perturbation along the rescaling
+$`w \mapsto c + \varepsilon w` is $`\varepsilon K_s(c + \varepsilon w)`. -/
 @[simp]
 theorem perturbationPullback_const_add_smul_stdComplexLineReal (Ks Kt : ℝ × ℝ → X → ℝ) :
     perturbationPullback (fun w ↦ c + ε • w) Ks Kt stdComplexLineReal =
@@ -106,8 +126,8 @@ theorem perturbationPullback_const_add_smul_stdComplexLineReal (Ks Kt : ℝ × �
   simp [perturbationPullback_apply, fderiv_fun_const_smul differentiableAt_fun_id,
     stdComplexLineReal_eq]
 
-/-- The `dt` component of the pullback of a perturbation along the rescaling `w ↦ c + ε w` is
-`ε K_t(c + ε w)`. -/
+/-- The $`dt` component of the pullback of a perturbation along the rescaling
+$`w \mapsto c + \varepsilon w` is $`\varepsilon K_t(c + \varepsilon w)`. -/
 @[simp]
 theorem perturbationPullback_const_add_smul_stdComplexLineImag (Ks Kt : ℝ × ℝ → X → ℝ) :
     perturbationPullback (fun w ↦ c + ε • w) Ks Kt stdComplexLineImag =
@@ -129,9 +149,9 @@ section Pointwise
 
 variable {u : ℝ × ℝ → V} {c w : ℝ × ℝ} {ε : ℝ}
 
-/-- **The perturbed derivative of a rescaled map.** The perturbed derivative of
-`v(w) = u(c + ε w)` for the rescaled perturbation `ε K(c + ε w)` is `ε` times the perturbed
-derivative of `u` for `K` at `c + ε w`. -/
+/-- *The perturbed derivative of a rescaled map.* The perturbed derivative of
+$`v(w) = u(c + \varepsilon w)` for the rescaled perturbation $`\varepsilon K(c + \varepsilon w)` is
+{lean}`ε` times the perturbed derivative of {lean}`u` for $`K` at $`c + \varepsilon w`. -/
 theorem perturbedFDeriv_rescale (ω : SymplecticForm V) :
     ω.perturbedFDeriv (fun w x ↦ ε * Ks (c + ε • w) x) (fun w x ↦ ε * Kt (c + ε • w) x)
         (fun w ↦ u (c + ε • w)) w =
@@ -142,16 +162,19 @@ theorem perturbedFDeriv_rescale (ω : SymplecticForm V) :
   refine ContinuousLinearMap.ext fun v ↦ ?_
   simp [perturbedFDeriv_apply, fderiv_comp_add_smul, smul_sub, smul_comm ε]
 
-/-- **The Hamiltonian one-form of rescaled data.** The Hamiltonian one-form of the rescaled
-perturbation `ε K(c + ε w)` at `w` is `ε` times that of `K` at `c + ε w`. -/
+/-- *The Hamiltonian one-form of rescaled data.* The Hamiltonian one-form of the rescaled
+perturbation $`\varepsilon K(c + \varepsilon w)` at {lean}`w` is {lean}`ε` times that of $`K` at
+$`c + \varepsilon w`. -/
 theorem hamiltonianOneForm_rescale (ω : SymplecticForm V) {x : V} :
     ω.hamiltonianOneForm (fun w x ↦ ε * Ks (c + ε • w) x) (fun w x ↦ ε * Kt (c + ε • w) x) w x =
       ε • ω.hamiltonianOneForm Ks Kt (c + ε • w) x :=
   ContinuousLinearMap.ext fun v ↦ by simp [smul_comm ε]
 
-/-- **Rescaled solutions.** For a nonzero scale `ε`, the rescaled map `w ↦ u(c + ε w)` solves the
-Floer equation for the rescaled perturbation `ε K(c + ε w)` at `w`, with respect to a structure
-`J`, exactly when `u` solves the Floer equation for `K` at `c + ε w` with respect to `J`. -/
+/-- *Rescaled solutions.* For a nonzero scale {lean}`ε`, the rescaled map
+$`w \mapsto u(c + \varepsilon w)` solves the Floer equation for the rescaled perturbation
+$`\varepsilon K(c + \varepsilon w)` at {lean}`w`, with respect to a structure {lean}`J`, exactly
+when {lean}`u` solves the Floer equation for $`K` at $`c + \varepsilon w` with respect to {lean}`J`.
+-/
 theorem isComplexLinearMap_perturbedFDeriv_rescale_iff (ω : SymplecticForm V)
     {J : AlmostComplexStructure V} (hε : ε ≠ 0) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -165,8 +188,9 @@ theorem isComplexLinearMap_perturbedFDeriv_rescale_iff (ω : SymplecticForm V)
     ContinuousLinearMap.coe_coe, map_smul]
   exact smul_right_injective V hε |>.eq_iff
 
-/-- **The energy density of a rescaled map.** The Floer energy density of `w ↦ u(c + ε w)` for the
-rescaled perturbation `ε K(c + ε w)` is `ε²` times the energy density of `u` at `c + ε w`. -/
+/-- *The energy density of a rescaled map.* The Floer energy density of
+$`w \mapsto u(c + \varepsilon w)` for the rescaled perturbation $`\varepsilon K(c + \varepsilon w)`
+is $`\varepsilon^2` times the energy density of {lean}`u` at $`c + \varepsilon w`. -/
 theorem floerEnergyDensity_rescale (ω : SymplecticForm V) :
     ω.floerEnergyDensity (fun w x ↦ ε * Ks (c + ε • w) x) (fun w x ↦ ε * Kt (c + ε • w) x)
         (fun w ↦ u (c + ε • w)) w =
@@ -174,8 +198,9 @@ theorem floerEnergyDensity_rescale (ω : SymplecticForm V) :
   rw [floerEnergyDensity_def, floerEnergyDensity_def, ω.perturbedFDeriv_rescale]
   simp [sq, mul_assoc]
 
-/-- **The curvature of rescaled data.** The curvature of the rescaled perturbation
-`ε K(c + ε w)` is `ε²` times the curvature of `K` at `c + ε w`. -/
+/-- *The curvature of rescaled data.* The curvature of the rescaled perturbation
+$`\varepsilon K(c + \varepsilon w)` is $`\varepsilon^2` times the curvature of $`K` at
+$`c + \varepsilon w`. -/
 theorem hamiltonianCurvature_rescale (ω : SymplecticForm V) {x : V} :
     ω.hamiltonianCurvature (fun w x ↦ ε * Ks (c + ε • w) x) (fun w x ↦ ε * Kt (c + ε • w) x) w x =
       ε ^ 2 * ω.hamiltonianCurvature Ks Kt (c + ε • w) x := by
@@ -198,8 +223,9 @@ section Limit
 variable {ι : Type*} {l : Filter ι} {u : ι → ℝ × ℝ → V} {c : ι → ℝ × ℝ} {ε : ι → ℝ}
   {z₀ : ℝ × ℝ}
 
-/-- The perturbation terms `ε i • X_K(c i + ε i • w, x i)` of the rescaled equation tend to zero
-along points `(c i + ε i • w, x i)` converging to a point where `X_K` is continuous. -/
+/-- The perturbation terms $`\varepsilon i \cdot X_K(c i + \varepsilon i \cdot w, x i)` of the
+rescaled equation tend to zero along points $`(c i + \varepsilon i \cdot w, x i)` converging to a
+point where $`X_K` is continuous. -/
 private theorem tendsto_smul_hamiltonianVectorField (ω : SymplecticForm V) {K : ℝ × ℝ → V → ℝ}
     {x : ι → V} {x₀ : V} (hc : Tendsto c l (𝓝 z₀)) (hε : Tendsto ε l (𝓝 0)) {w : ℝ × ℝ}
     (hx : Tendsto x l (𝓝 x₀))
@@ -208,10 +234,10 @@ private theorem tendsto_smul_hamiltonianVectorField (ω : SymplecticForm V) {K :
   have hz : Tendsto (fun i ↦ c i + ε i • w) l (𝓝 z₀) := by simpa using hc.add (hε.smul_const w)
   simpa using hε.smul (hX.tendsto.comp (hz.prodMk_nhds hx))
 
-/-- The rescaled perturbed derivatives `ε i • (du - X_K)` of maps `u i` at the points
-`c i + ε i • w` converge to the limit `L` of the derivatives of the rescaled maps, when the
-Hamiltonian vector fields of `K` are continuous at the limit point: the Hamiltonian terms carry a
-factor `ε i → 0`. -/
+/-- The rescaled perturbed derivatives $`\varepsilon i \cdot (du - X_K)` of maps $`u i` at the
+points $`c i + \varepsilon i \cdot w` converge to the limit {lean}`L` of the derivatives of the
+rescaled maps, when the Hamiltonian vector fields of $`K` are continuous at the limit point: the
+Hamiltonian terms carry a factor $`\varepsilon i \to 0`. -/
 private theorem tendsto_smul_perturbedFDeriv_rescale (ω : SymplecticForm V) {w : ℝ × ℝ} {x₀ : V}
     {L : ℝ × ℝ →L[ℝ] V} (hc : Tendsto c l (𝓝 z₀)) (hε : Tendsto ε l (𝓝 0))
     (hx : Tendsto (fun i ↦ u i (c i + ε i • w)) l (𝓝 x₀))
@@ -228,12 +254,14 @@ private theorem tendsto_smul_perturbedFDeriv_rescale (ω : SymplecticForm V) {w 
   rw [← smul_apply, ← ω.perturbedFDeriv_rescale]
   simp [perturbedFDeriv_apply]
 
-/-- **Bubbles are holomorphic for the frozen structure.** Let `u i` solve the Floer equation
-`(du - X_K)^{0,1} = 0` for a domain-dependent structure `J(z, x)` at the points `c i + ε i • w`,
-where the centres `c i` tend to `z₀` and the scales `ε i` tend to `0`. If the rescaled maps
-`w' ↦ u i (c i + ε i • w')` converge at `w` to `x₀` and their derivatives at `w` converge to `L`,
-and if `J` and the Hamiltonian vector fields of `K` are continuous at `(z₀, x₀)`, then `L` is
-complex linear for the structure `J(z₀, x₀)` frozen at the bubbling point `z₀`. -/
+/-- *Bubbles are holomorphic for the frozen structure.* Let $`u i` solve the Floer equation
+$`(du - X_K)^{0,1} = 0` for a domain-dependent structure $`J(z, x)` at the points
+$`c i + \varepsilon i \cdot w`, where the centres $`c i` tend to {lean}`z₀` and the scales
+$`\varepsilon i` tend to $`0`. If the rescaled maps
+$`w' \mapsto u(i)(c(i) + \varepsilon(i) \cdot w')` converge at {lean}`w` to {lean}`x₀` and their
+derivatives at {lean}`w` converge to {lean}`L`, and if {lean}`J` and the Hamiltonian vector fields
+of $`K` are continuous at $`(z_0, x_0)`, then {lean}`L` is complex linear for the structure
+$`J(z_0, x_0)` frozen at the bubbling point {lean}`z₀`. -/
 theorem isComplexLinearMap_of_tendsto_rescale (ω : SymplecticForm V) [l.NeBot]
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {w : ℝ × ℝ} {x₀ : V} {L : ℝ × ℝ →L[ℝ] V}
     (hc : Tendsto c l (𝓝 z₀)) (hε : Tendsto ε l (𝓝 0))
@@ -265,12 +293,13 @@ theorem isComplexLinearMap_of_tendsto_rescale (ω : SymplecticForm V) [l.NeBot]
   rw [isComplexLinearMap_stdComplexLine_iff, ContinuousLinearMap.coe_coe] at hi
   rw [map_smul, ← hi]
 
-/-- **Bubbles are holomorphic for the frozen structure, on an open set.** Let `u i` solve the Floer
-equation on the rescaled images `c i + ε i • Ω` of an open set `Ω`, with centres `c i → z₀` and
-scales `ε i → 0`. If the rescaled maps converge pointwise on `Ω` to `v`, and their derivatives
-converge locally uniformly on `Ω`, and if `J` and the Hamiltonian vector fields of `K` are
-continuous at the points `(z₀, v w)`, then `v` is holomorphic on `Ω` for the structure `J(z₀, ·)`
-frozen at the bubbling point. -/
+/-- *Bubbles are holomorphic for the frozen structure, on an open set.* Let $`u i` solve the Floer
+equation on the rescaled images $`c i + \varepsilon i \cdot \Omega` of an open set {lean}`Ω`, with
+centres $`c i \to z_0` and scales $`\varepsilon i \to 0`. If the rescaled maps converge pointwise on
+{lean}`Ω` to {lean}`v`, and their derivatives converge locally uniformly on {lean}`Ω`, and if
+{lean}`J` and the Hamiltonian vector fields of $`K` are continuous at the points {lean}`(z₀, v w)`,
+then {lean}`v` is holomorphic on {lean}`Ω` for the structure $`J(z_0, \cdot)` frozen at the bubbling
+point. -/
 theorem isJHolomorphicAt_of_tendstoLocallyUniformlyOn_rescale (ω : SymplecticForm V) [l.NeBot]
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ω : Set (ℝ × ℝ)} {v : ℝ × ℝ → V}
     {L : ℝ × ℝ → ℝ × ℝ →L[ℝ] V} (hΩ : IsOpen Ω)
@@ -297,8 +326,8 @@ theorem isJHolomorphicAt_of_tendstoLocallyUniformlyOn_rescale (ω : SymplecticFo
     ω.isComplexLinearMap_of_tendsto_rescale hc hε (hv w hw) (hL.tendsto_at hw) (hJ w hw)
       (hXs w hw) (hXt w hw) (hsol.mono fun i hi ↦ hi w hw)
 
-/-- The energy estimate for a disc `B` inside the open set where the maps and the perturbation are
-`C¹`; see `SymplecticForm.lintegral_symplecticForm_le_liminf_of_tendsto_rescale`. -/
+/-- The energy estimate for a disc $`B` inside the open set where the maps and the perturbation are
+$`C^1`; see {forward}`SymplecticForm.lintegral_symplecticForm_le_liminf_of_tendsto_rescale`. -/
 private theorem lintegral_symplecticForm_le_liminf_of_tendsto_rescale_of_subset
     (ω : SymplecticForm V) [l.NeBot] [l.IsCountablyGenerated] {U : Set (ℝ × ℝ)} {v : ℝ × ℝ → V}
     (hU : IsOpen U) (hu : ∀ i, ContDiffOn ℝ 1 (u i) U)
@@ -363,13 +392,14 @@ private theorem lintegral_symplecticForm_le_liminf_of_tendsto_rescale_of_subset
     _ ≤ liminf (fun i ↦ ∫⁻ w, g i w) l := lintegral_liminf_le' hmeas
     _ ≤ _ := liminf_le_liminf (Eventually.of_forall hint)
 
-/-- **The area of a bubble is at most the energy concentrating at its bubbling point.** Let `u i`
-be `C¹` on an open set `U` containing `z₀`, and let the perturbation `K` be `C¹` on `U`. Rescale
-`u i` at centres `c i → z₀` by scales `ε i → 0`, and suppose that the rescaled maps
-`w ↦ u i (c i + ε i • w)` and their derivatives converge at every point of the plane, to a map `v`
-and its derivative. Then for every `δ > 0` the symplectic area `∫ ω(∂_s v, ∂_t v)` of `v` over the
+/-- *The area of a bubble is at most the energy concentrating at its bubbling point.* Let $`u i` be
+$`C^1` on an open set {lean}`U` containing {lean}`z₀`, and let the perturbation $`K` be $`C^1` on
+{lean}`U`. Rescale $`u i` at centres $`c i \to z_0` by scales $`\varepsilon i \to 0`, and suppose
+that the rescaled maps $`w \mapsto u(i)(c(i) + \varepsilon(i) \cdot w)` and their derivatives
+converge at every point of the plane, to a map {lean}`v` and its derivative. Then for every
+$`\delta > 0` the symplectic area $`\int \omega(\partial_s v, \partial_t v)` of {lean}`v` over the
 whole plane, with the area density truncated at zero, is at most the lower limit of the Floer
-energies of `u i` over the disc of radius `δ` about `z₀`. -/
+energies of $`u i` over the disc of radius {lean}`δ` about {lean}`z₀`. -/
 theorem lintegral_symplecticForm_le_liminf_of_tendsto_rescale (ω : SymplecticForm V) [l.NeBot]
     [l.IsCountablyGenerated] {U : Set (ℝ × ℝ)} {v : ℝ × ℝ → V} (hU : IsOpen U) (hz₀ : z₀ ∈ U)
     (hu : ∀ i, ContDiffOn ℝ 1 (u i) U)
@@ -394,14 +424,16 @@ section Bubbling
 
 variable {ι : Type*} {l : Filter ι} {u : ι → ℝ × ℝ → V} {z : ι → ℝ × ℝ} {z₀ : ℝ × ℝ}
 
-/-- **Bubbling sequences of Floer solutions.** Let `u i` be `C¹` on an open set `U` containing
-`z₀` and solve the Floer equation `(du - X_K)^{0,1} = 0` on `U` for a domain-dependent structure
-`J(z, x)`. If the derivatives blow up along points `z i → z₀`, there are centres `c i → z₀`, scales
-`ε i > 0` with `ε i → 0` and radii `R i → ∞` with `ε i * R i → 0`, such that eventually, for every
-`w` in the closed disc of radius `R i`, the point `c i + ε i • w` lies in `U` and the rescaled map
-`w ↦ u i (c i + ε i • w)` has derivative of norm at most two at `w` and solves at `w` the Floer
-equation for the rescaled perturbation `ε i K(c i + ε i • w)` and the structure
-`J(c i + ε i • w, ·)`; moreover its derivative at the origin has norm one. -/
+/-- *Bubbling sequences of Floer solutions.* Let $`u i` be $`C^1` on an open set {lean}`U`
+containing {lean}`z₀` and solve the Floer equation $`(du - X_K)^{0,1} = 0` on {lean}`U` for a
+domain-dependent structure $`J(z, x)`. If the derivatives blow up along points $`z i \to z_0`, there
+are centres $`c i \to z_0`, scales $`\varepsilon i > 0` with $`\varepsilon i \to 0` and radii
+$`R i \to \infty` with $`\varepsilon(i) \cdot R(i) \to 0`, such that eventually, for every $`w` in
+the closed disc of radius $`R i`, the point $`c i + \varepsilon i \cdot w` lies in {lean}`U` and the
+rescaled map $`w \mapsto u(i)(c(i) + \varepsilon(i) \cdot w)` has derivative of norm at most two at
+$`w` and solves at $`w` the Floer equation for the rescaled perturbation
+$`\varepsilon i K(c i + \varepsilon i \cdot w)` and the structure
+$`J(c i + \varepsilon i \cdot w, \cdot)`; moreover its derivative at the origin has norm one. -/
 theorem exists_rescale_isComplexLinearMap_perturbedFDeriv (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hz₀ : z₀ ∈ U)
     (hu : ∀ i, ContDiffOn ℝ 1 (u i) U)

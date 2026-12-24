@@ -18,49 +18,54 @@ import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Adjoint
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching
 import TauCeti.Topology.Compactness.Normed
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Patching the semi-Fredholm estimates on spheres with moving input ends
 
-This file patches end estimates and the compact-core interior estimate into the global
-semi-Fredholm estimates on a sphere with finitely many moving input ends, with centers `c i` and
-nonzero scales `a i`, and an output end at `∞`, for any Floer data `(J, K_s, K_t)` that are
-regular and compatible along a map `u` into a finite-dimensional symplectic vector space `(V, ω)`:
+This file patches end estimates and the compact-core interior estimate into the global semi-Fredholm
+estimates on a sphere with finitely many moving input ends, with centers $`c(i)` and nonzero scales
+$`a(i)`, and an output end at $`\infty`, for any Floer data $`(J, K_s, K_t)` that are regular and
+compatible along a map $`u` into a finite-dimensional symplectic vector space $`(V, \omega)`:
 
-* `exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearization_add_of_movingEnds_of_ends`
-  (in `TauCeti.SymplecticForm`): patches end estimates of the linearized Floer operator `D_u`
-  (`TauCeti.SymplecticForm.floerLinearization`) with the interior `L²` estimate of
-  `TauCeti.Geometry.Symplectic.Floer.InteriorEstimate`. The section is cut into end pieces
-  `β_e ξ`, one for each input end and one for the output end, and the core piece
-  `(1 - ∑_e β_e) ξ`, supported in `Σ_{R₀ + 1}`, where `β_e = ψ(2 (s_e - R₀) - 1)` for the smooth
-  transition function `ψ` and the longitudinal coordinate `s_e` of the end `e`: the cutoff
-  `TauCeti.Floer.movingEndCutoff` of the end along the neck `[R₀ + 1 / 2, R₀ + 1]`. The operator
-  differentiates the cutoffs only in the compact collars `R₀ ≤ s_e ≤ R₀ + 1`. Beyond the height
-  `1` the ends are disjoint, so at most one end cutoff is nonzero at each point.
-* For the formal adjoint `D_u^*` (`TauCeti.SymplecticForm.floerLinearizationAdjoint`),
-`exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearizationAdjoint_of_movingEnds_of_ends`
-  (in `TauCeti.SymplecticForm`) patches end estimates against a weight `w` continuous and
-  positive on the sphere with the interior `L²` estimate of the adjoint
-  (`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`),
+* {forward (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearization_add_of_movingEnds_of_ends)}`exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearization_add_of_movingEnds_of_ends`
+  (in {name}`TauCeti.SymplecticForm`): patches end estimates of the linearized Floer operator $`D_u`
+  ({name}`TauCeti.SymplecticForm.floerLinearization`) with the interior $`L^2` estimate of
+  {module}`TauCeti.Geometry.Symplectic.Floer.InteriorEstimate`. The section is cut into end pieces
+  $`\beta_e \xi`, one for each input end and one for the output end, and the core piece
+  $`(1 - \sum_e \beta_e) \xi`, supported in $`\Sigma_{R_0 + 1}`, where
+  $`\beta_e = \psi(2 (s_e - R_0) - 1)` for the smooth transition function $`\psi` and the
+  longitudinal coordinate $`s_e` of the end $`e`: the cutoff {name}`TauCeti.Floer.movingEndCutoff`
+  of the end along the neck $`[R_0 + 1 / 2, R_0 + 1]`. The operator differentiates the cutoffs only
+  in the compact collars $`R_0 \le s_e \le R_0 + 1`. Beyond the height $`1` the ends are disjoint,
+  so at most one end cutoff is nonzero at each point.
+* For the formal adjoint $`D_u^*` ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`),
+  {forward (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearizationAdjoint_of_movingEnds_of_ends)}`exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearizationAdjoint_of_movingEnds_of_ends`
+  (in {name}`TauCeti.SymplecticForm`) patches end estimates against a weight $`w` continuous and
+  positive on the sphere with the interior $`L^2` estimate of the adjoint
+  ({name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add)}`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`),
   using the same cutoffs.
 
 The patching (the cutoffs, the end and core pieces and their estimates, and the patching at one
 height) follows the proof for the pair of pants of
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends`, and
-its counterpart for the formal adjoint, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`, adapted to moving ends. The end
-geometry is in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Chart`, the
-domain-independent patching steps are shared through
-`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching`, and the application to the moving-ends
-datum `TauCeti.Floer.puncturedSpherePerturbation` is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.SemiFredholm`.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm")}`TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends`,
+and its counterpart for the formal adjoint, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`, adapted to moving
+ends. The end geometry is in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Chart`, the domain-independent
+patching steps are shared through {module}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching`,
+and the application to the moving-ends datum
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds")}`TauCeti.Floer.puncturedSpherePerturbation`
+is in {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.SemiFredholm`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and the associativity of
   the product through families of four-punctured spheres.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on the semi-Fredholm estimate on punctured Riemann surfaces with cylindrical
   ends.
 -/
@@ -81,7 +86,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### Cutoffs on a sphere with moving input ends -/
 
-/-- The truncation `Σ_T` of a sphere with moving input ends, in real coordinates. -/
+/-- The truncation $`\Sigma_T` of a sphere with moving input ends, in real coordinates. -/
 private noncomputable def movingEndsTruncation (c a : ι → ℂ) (T : ℝ) : Set (ℝ × ℝ) :=
   Complex.equivRealProdCLM.symm ⁻¹' puncturedSphereTruncation c a T
 
@@ -91,7 +96,7 @@ private theorem movingEndsTruncation_mono (c a : ι → ℂ) {T T' : ℝ} (h : T
 
 variable [Fintype ι]
 
-/-- The cutoff `1 - ∑_e β_e` of the core of a sphere with moving input ends. -/
+/-- The cutoff $`1 - \sum_e \beta_e` of the core of a sphere with moving input ends. -/
 private noncomputable def movingCoreCutoff (c a : ι → ℂ) (R₀ : ℝ) (z : ℝ × ℝ) : ℝ :=
   1 - ∑ e, movingEndCutoff c a e (R₀ + 1 / 2) (R₀ + 1) z
 
@@ -118,7 +123,7 @@ variable (ha : ∀ i, a i ≠ 0) (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + �
 include ha hsep hout
 
 omit [Fintype ι] ha in
-/-- At a point beyond `R₀ ≥ 1` on the end `e`, all other end cutoffs vanish. -/
+/-- At a point beyond $`R_0 \ge 1` on the end {lean}`e`, all other end cutoffs vanish. -/
 private theorem movingEndCutoff_eq_zero_of_ne {R₀ : ℝ} (hR₀ : 1 ≤ R₀) {e e' : Option ι}
     (hee' : e ≠ e') {z : ℝ × ℝ} (h : R₀ < movingEndCoord c a e z) :
     movingEndCutoff c a e' (R₀ + 1 / 2) (R₀ + 1) z = 0 :=
@@ -126,7 +131,7 @@ private theorem movingEndCutoff_eq_zero_of_ne {R₀ : ℝ} (hR₀ : 1 ≤ R₀) 
     (((movingEndCoord_le_one_of_ne hsep hout hee' (by linarith)).trans hR₀).trans (by linarith))
 
 omit ha in
-/-- At most one end cutoff is nonzero, so the core cutoff lies in `[0, 1]`. -/
+/-- At most one end cutoff is nonzero, so the core cutoff lies in $`[0, 1]`. -/
 private theorem movingCoreCutoff_mem_Icc {R₀ : ℝ} (hR₀ : 1 ≤ R₀) {z : ℝ × ℝ} :
     movingCoreCutoff c a R₀ z ∈ Icc 0 1 := by
   by_cases h : ∃ e, R₀ < movingEndCoord c a e z
@@ -155,7 +160,7 @@ private theorem movingCoreCutoff_eq_zero {R₀ : ℝ} (hR₀ : 1 ≤ R₀) {e : 
     movingEndCutoff_eq_one (by linarith) h, sub_self]
 
 omit [Fintype ι] in
-/-- Where the derivative of an end cutoff is nonzero, the point lies in `Σ_{R₀ + 1}`. -/
+/-- Where the derivative of an end cutoff is nonzero, the point lies in $`\Sigma_{R_0 + 1}`. -/
 private theorem mem_movingEndsTruncation_of_fderiv_movingEndCutoff_ne_zero {R₀ : ℝ}
     (hR₀ : 1 < R₀) {e : Option ι} {z : ℝ × ℝ} (hz : z ∈ movingEndsDomain c)
     (h : fderiv ℝ (movingEndCutoff c a e (R₀ + 1 / 2) (R₀ + 1)) z ≠ 0) :
@@ -167,7 +172,7 @@ private theorem mem_movingEndsTruncation_of_fderiv_movingEndCutoff_ne_zero {R₀
   · exact h₂.le
   · linarith [movingEndCoord_le_one_of_ne hsep hout hee' (by linarith)]
 
-/-- Where the derivative of the core cutoff is nonzero, the point lies in `Σ_{R₀ + 1}`. -/
+/-- Where the derivative of the core cutoff is nonzero, the point lies in $`\Sigma_{R_0 + 1}`. -/
 private theorem mem_movingEndsTruncation_of_fderiv_movingCoreCutoff_ne_zero {R₀ : ℝ}
     (hR₀ : 1 < R₀) {z : ℝ × ℝ} (hz : z ∈ movingEndsDomain c)
     (h : fderiv ℝ (movingCoreCutoff c a R₀) z ≠ 0) :
@@ -177,7 +182,7 @@ private theorem mem_movingEndsTruncation_of_fderiv_movingCoreCutoff_ne_zero {R�
   exact mem_movingEndsTruncation_of_fderiv_movingEndCutoff_ne_zero ha hsep hout hR₀ hz he
 
 omit hsep hout in
-/-- On `Σ_{R₀}` the core cutoff is `1` to first order. -/
+/-- On $`\Sigma_{R_0}` the core cutoff is $`1` to first order. -/
 private theorem movingCoreCutoff_eq_one_and_fderiv_eq_zero {R₀ : ℝ} (hR₀ : 1 ≤ R₀)
     {z : ℝ × ℝ} (hz : z ∈ movingEndsTruncation c a R₀) :
     movingCoreCutoff c a R₀ z = 1 ∧ fderiv ℝ (movingCoreCutoff c a R₀) z = 0 := by
@@ -192,8 +197,8 @@ private theorem movingCoreCutoff_eq_one_and_fderiv_eq_zero {R₀ : ℝ} (hR₀ :
     (by linarith) hU fun h ↦ by linarith [h.1, hle e]
 
 omit [FiniteDimensional ℝ V] [Fintype ι] ha hsep hout in
-/-- The cut-off section `β_e ξ` of the end `e` is supported in the chart of the end beyond any
-height `R < R₀`. -/
+/-- The cut-off section $`\beta_e \xi` of the end {lean}`e` is supported in the chart of the end
+beyond any height $`R < R_0`. -/
 private theorem tsupport_movingEndCutoff_smul_subset {R₀ R : ℝ} (hR₀ : 0 < R₀) (hR : R < R₀)
     {e : Option ι} {ξ : ℝ × ℝ → V} (hξU : tsupport ξ ⊆ movingEndsDomain c) :
     tsupport (fun z ↦ movingEndCutoff c a e (R₀ + 1 / 2) (R₀ + 1) z • ξ z) ⊆
@@ -210,7 +215,8 @@ private theorem tsupport_movingEndCutoff_smul_subset {R₀ R : ℝ} (hR₀ : 0 <
   exact ⟨ζ, ⟨by rw [mem_Ioi, hζ]; linarith, mem_univ _⟩, hζz⟩
 
 omit [FiniteDimensional ℝ V] in
-/-- The cut-off section `(1 - ∑_e β_e) ξ` of the core is supported in `Σ_{R₀ + 1}`. -/
+/-- The cut-off section $`(1 - \sum_e \beta_e) \xi` of the core is supported in $`\Sigma_{R_0 + 1}`.
+-/
 private theorem tsupport_movingCoreCutoff_smul_subset {R₀ : ℝ} (hR₀ : 1 ≤ R₀) {ξ : ℝ × ℝ → V}
     (hξU : tsupport ξ ⊆ movingEndsDomain c) :
     tsupport (fun z ↦ movingCoreCutoff c a R₀ z • ξ z) ⊆ movingEndsTruncation c a (R₀ + 1) := by
@@ -231,8 +237,8 @@ end Geometry
 /-! ### The linearized operator on cut-off sections -/
 
 omit [Fintype ι] [FiniteDimensional ℝ V] in
-/-- The cut-off section `β_e ξ` of the end `e` of a `C²` section supported in the sphere is
-`C²`. -/
+/-- The cut-off section $`\beta_e \xi` of the end {lean}`e` of a $`C^2` section supported in the
+sphere is $`C^2`. -/
 private theorem contDiff_movingEndCutoff_smul [Finite ι] {R₀ : ℝ}
     (hR₀ : 0 ≤ R₀) (e : Option ι) {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 2 ξ)
     (hξU : tsupport ξ ⊆ movingEndsDomain c) :
@@ -243,11 +249,12 @@ private theorem contDiff_movingEndCutoff_smul [Finite ι] {R₀ : ℝ}
     (isOpen_movingEndsDomain c) hξU
 
 omit [Fintype ι] [FiniteDimensional ℝ V] in
-/-- **The end piece.** Let `G ξ` be a field `ξ` read on the end `e`, such that multiplying `ξ` by a
-function `f` multiplies `G ξ` by `f ∘ ψ_e`, and such that `G ξ` has integrable energy beyond the
-height `2` for every `C¹` field `ξ` with compact support in the sphere. Beyond `R₀ + 1` on the end
-`e`, a field agrees with its cut-off `β_e ξ`, so the energy of `G ξ` there is at most the energy of
-`G (β_e ξ)` on the end beyond `2`. -/
+/-- *The end piece.* Let {lean}`G ξ` be a field {lean}`ξ` read on the end {lean}`e`, such that
+multiplying {lean}`ξ` by a function $`f` multiplies {lean}`G ξ` by $`f \circ \psi_e`, and such that
+{lean}`G ξ` has integrable energy beyond the height $`2` for every $`C^1` field {lean}`ξ` with
+compact support in the sphere. Beyond $`R_0 + 1` on the end {lean}`e`, a field agrees with its
+cut-off $`\beta_e \xi`, so the energy of {lean}`G ξ` there is at most the energy of
+$`G(\beta_e \xi)` on the end beyond $`2`. -/
 private theorem setIntegral_sobolevDensity_le_movingEndCutoff [Finite ι] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (ha : ∀ i, a i ≠ 0) {R₀ : ℝ} (hR₀ : 1 ≤ R₀)
     (e : Option ι) {G : (ℝ × ℝ → V) → ℝ × ℝ → F}
@@ -274,11 +281,11 @@ private theorem setIntegral_sobolevDensity_le_movingEndCutoff [Finite ι] {F : T
         (.of_forall fun _ hζ ↦ prod_mono (Ioi_subset_Ioi (by linarith)) subset_rfl hζ)
 
 omit [Fintype ι] in
-/-- **The end estimate on a cut-off section.** If `D_u` controls the energy on the end `e` in its
-chart for sections supported beyond the height `Re < R₀`, then the energy of a section beyond
-`R₀ + 1` on that end is controlled by `D_u ξ` and by `ξ` on `Σ_{R₀ + 1}`, through the cut-off
-section `β_e ξ`; here `M` bounds the derivative of `β_e` and `B` bounds `J` along `u` on
-`Σ_{R₀ + 1}`. -/
+/-- *The end estimate on a cut-off section.* If $`D_u` controls the energy on the end {lean}`e` in
+its chart for sections supported beyond the height $`\operatorname{Re} < R_0`, then the energy of a
+section beyond $`R_0 + 1` on that end is controlled by $`D_u \xi` and by {lean}`ξ` on
+$`\Sigma_{R_0 + 1}`, through the cut-off section $`\beta_e \xi`; here {lean}`M` bounds the
+derivative of $`\beta_e` and {lean}`B` bounds {lean}`J` along {lean}`u` on $`\Sigma_{R_0 + 1}`. -/
 private theorem setIntegral_sobolevDensity_comp_movingEndChart_le_of_end [Finite ι]
     (ω : SymplecticForm V) (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
@@ -328,10 +335,10 @@ private theorem setIntegral_sobolevDensity_comp_movingEndChart_le_of_end [Finite
   exact (mul_le_mul_of_nonneg_right (le_max_left _ _) hD₀).trans
     (mul_le_mul_of_nonneg_left hD (le_max_right _ _))
 
-/-- **Patching at one height.** If `D_u` controls the energy on every end `e` in its chart for
-sections supported beyond the height `R e`, then for every height `R₀ > 1` above the `R e`, the
-energy of a section beyond `R₀ + 1` on the ends and on the truncation `Σ_{R₀}` is controlled by
-`D_u ξ` and by `ξ` on `Σ_{R₀ + 1}`. -/
+/-- *Patching at one height.* If $`D_u` controls the energy on every end $`e` in its chart for
+sections supported beyond the height $`R(e)`, then for every height $`R_0 > 1` above the $`R(e)`,
+the energy of a section beyond $`R_0 + 1` on the ends and on the truncation $`\Sigma_{R_0}` is
+controlled by $`D_u \xi` and by $`\xi` on $`\Sigma_{R_0 + 1}`. -/
 private theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_movingEnds_aux
     (ω : SymplecticForm V) (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
@@ -406,12 +413,13 @@ private theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_movingEnds_a
 /-! ### The formal adjoint on cut-off covector fields -/
 
 omit [Fintype ι] in
-/-- **The end estimate of the adjoint on a cut-off covector field.** If `D_u^*` controls the energy
-of the pulled-back form on the end `e` in its chart, against a weight `w`, for covector fields
-supported beyond the height `Re < R₀`, then the energy of the pulled-back form of a covector field
-beyond `R₀ + 1` on that end is controlled by the `w`-weighted norm of `D_u^* η` and by `η` on
-`Σ_{R₀ + 1}`, through the cut-off field `β_e η`; here `M` bounds the derivative of `β_e`, `B` bounds
-`J` along `u` and `Λ` bounds `w` on `Σ_{R₀ + 1}`. -/
+/-- *The end estimate of the adjoint on a cut-off covector field.* If $`D_u^*` controls the energy
+of the pulled-back form on the end {lean}`e` in its chart, against a weight {lean}`w`, for covector
+fields supported beyond the height $`\operatorname{Re} < R_0`, then the energy of the pulled-back
+form of a covector field beyond $`R_0 + 1` on that end is controlled by the {lean}`w`-weighted norm
+of $`D_u^* \eta` and by {lean}`η` on $`\Sigma_{R_0 + 1}`, through the cut-off field $`\beta_e \eta`;
+here {lean}`M` bounds the derivative of $`\beta_e`, {lean}`B` bounds {lean}`J` along {lean}`u` and
+{lean}`Λ` bounds {lean}`w` on $`\Sigma_{R_0 + 1}`. -/
 private theorem setIntegral_sobolevDensity_covectorPullback_movingEndChart_le_of_end [Finite ι]
     (ω : SymplecticForm V) (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
@@ -458,12 +466,12 @@ private theorem setIntegral_sobolevDensity_covectorPullback_movingEndChart_le_of
   exact (mul_le_mul_of_nonneg_right (le_max_left _ _) hD₀).trans
     (mul_le_mul_of_nonneg_left hD (le_max_right _ _))
 
-/-- **Patching the adjoint at one height.** If the formal adjoint `D_u^*` controls the energy of
-the pulled-back form on every end `e` in its chart, against a weight `w` that is continuous and
-positive on the sphere, for covector fields supported beyond the height `R e`, then for every
-height `R₀ > 1` above the `R e`, the energy of a covector field beyond `R₀ + 1` on the ends and on
-the truncation `Σ_{R₀}` is controlled by the `w`-weighted norm of `D_u^* η` and by `η` on
-`Σ_{R₀ + 1}`. -/
+/-- *Patching the adjoint at one height.* If the formal adjoint $`D_u^*` controls the energy of the
+pulled-back form on every end $`e` in its chart, against a weight {lean}`w` that is continuous and
+positive on the sphere, for covector fields supported beyond the height $`R(e)`, then for every
+height $`R_0 > 1` above the $`R(e)`, the energy of a covector field beyond $`R_0 + 1` on the ends
+and on the truncation $`\Sigma_{R_0}` is controlled by the {lean}`w`-weighted norm of $`D_u^* \eta`
+and by $`\eta` on $`\Sigma_{R_0 + 1}`. -/
 private theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_movingEnds_adjoint_aux
     (ω : SymplecticForm V) (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
@@ -545,23 +553,25 @@ private theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_movingEnds_a
 
 /-! ### Patching the semi-Fredholm estimates -/
 
-/-- **Patching end estimates into the semi-Fredholm estimate on a sphere with moving input ends.**
-Let the discs `‖w - c i‖ < ‖a i‖ / 2` of the input ends be pairwise disjoint and lie in the disc
-`‖w‖ ≤ 2 exp (2π)`, with nonzero scales. Let `J(z)` be compatible along `u` on the sphere minus
-the centers `c i`, with `J` `C¹` and `K_s`, `K_t` `C²` at the points `(z, u z)`, and `u` `C¹` there.
-Suppose that on each end the linearized Floer operator `D_u` controls the energy in the chart of
-the end: on the input end `i`, read in the chart `ψ_i = realChart (z ↦ c i + a i φ₀(z))`, every
-`C²` section `ξ` with compact support in `ψ_i ((R i, ∞) × ℝ)` satisfies
-`∫_{(2, ∞) × [0, 1]} (‖∂s (ξ ∘ ψ_i)‖² + ‖∂t (ξ ∘ ψ_i)‖² + ‖ξ ∘ ψ_i‖²) ≤ C i ∫ ‖D_u ξ‖²`, and
-likewise on the output end in the chart `φ'_∞` beyond `Rout`, with the constant `Cout`. Then there
-are `C ≥ 0` and `T ≥ 2` such that every `C²` section `ξ` with compact support in the sphere minus
-the centers satisfies
+/-- *Patching end estimates into the semi-Fredholm estimate on a sphere with moving input ends.* Let
+the discs $`\|w - c i\| < \|a i\| / 2` of the input ends be pairwise disjoint and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)`, with nonzero scales. Let $`J(z)` be compatible along {lean}`u` on the
+sphere minus the centers $`c(i)`, with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` at the points
+$`(z, u(z))`, and {lean}`u` $`C^1` there. Suppose that on each end the linearized Floer operator
+$`D_u` controls the energy in the chart of the end: on the input end $`i`, read in the chart
+$`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))`, every $`C^2` section
+$`\xi` with compact support in $`\psi_i ((R i, \infty) \times \mathbb{R})` satisfies
+$`\int_{(2, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \psi_i)\|^2 + \|\partial_t (\xi \circ \psi_i)\|^2 + \|\xi \circ \psi_i\|^2) \le C(i) \int \|D_u \xi\|^2`,
+and likewise on the output end in the chart $`\varphi'_{\infty}` beyond {lean}`Rout`, with the
+constant {lean}`Cout`. Then there are $`C \ge 0` and $`T \ge 2` such that every $`C^2` section
+$`\xi` with compact support in the sphere minus the centers satisfies
 
-`∑_i ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ ψ_i)‖² + ‖∂t (ξ ∘ ψ_i)‖² + ‖ξ ∘ ψ_i‖²)`
-`  + ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_∞)‖² + ‖∂t (ξ ∘ φ'_∞)‖² + ‖ξ ∘ φ'_∞‖²)`
-`  + ∫_{Σ_T} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{Σ_{T + 1}} ‖ξ‖²)`,
+$`\sum_i \int_{(T, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \psi_i)\|^2 + \|\partial_t (\xi \circ \psi_i)\|^2 + \|\xi \circ \psi_i\|^2)`
+$`+ \int_{(T, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \varphi'_{\infty})\|^2 + \|\partial_t (\xi \circ \varphi'_{\infty})\|^2 + \|\xi \circ \varphi'_{\infty}\|^2)`
+$`+ \int_{\Sigma_T} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C (\int \|D_u \xi\|^2 + \int_{\Sigma_{T + 1}} \|\xi\|^2)`,
 
-where `Σ_T` is the truncation `TauCeti.ThricePuncturedSphere.puncturedSphereTruncation c a T`. -/
+where $`\Sigma_T` is the truncation
+{forward_lean}`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation c a T`. -/
 theorem
     exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearization_add_of_movingEnds_of_ends
     (ω : SymplecticForm V) (ha : ∀ i, a i ≠ 0)
@@ -629,29 +639,32 @@ theorem
   simp only [movingEndChart_none, movingEndChart_some, movingEndsTruncation] at h
   linarith
 
-/-- **Patching end estimates into the semi-Fredholm estimate of the formal adjoint on a sphere with
-moving input ends.** Let the discs `‖w - c i‖ < ‖a i‖ / 2` of the input ends be pairwise disjoint
-and lie in the disc `‖w‖ ≤ 2 exp (2π)`, with nonzero scales. Let `J(z)` be compatible along `u` on
-the sphere minus the centers `c i`, with `J` `C¹` and `K_s`, `K_t` `C²` at the points `(z, u z)`,
-and `u` `C¹` there, and let `w ≥ 0` be a weight that is continuous and positive there. Suppose that
-on each end the formal adjoint `D_u^*` of the linearized Floer operator controls the energy of
-covector fields read in the chart of the end: on the input end `i`, read in the chart
-`ψ_i = realChart (z ↦ c i + a i φ₀(z))`, every `C²` covector field `η` with compact support in
-`ψ_i ((R i, ∞) × ℝ)` satisfies
-`∫_{(2, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ C i ∫ w ‖D_u^* η‖²`, where
-`η' = η (ψ_i ·) ∘ (a + b J)` is `η` read in the chart as a `(0, 1)`-form
-(`TauCeti.Floer.covectorPullback`), and likewise on the output end in the chart `φ'_∞` beyond
-`Rout`, with the constant `Cout`. Then there are `C ≥ 0` and `T ≥ 2` such that every `C²` covector
-field `η` with compact support in the sphere minus the centers satisfies
+/-- *Patching end estimates into the semi-Fredholm estimate of the formal adjoint on a sphere with
+moving input ends.* Let the discs $`\|w - c i\| < \|a i\| / 2` of the input ends be pairwise
+disjoint and lie in the disc $`\|w\| \le 2 \exp (2\pi)`, with nonzero scales. Let $`J(z)` be
+compatible along {lean}`u` on the sphere minus the centers $`c(i)`, with {lean}`J` $`C^1` and
+$`K_s`, $`K_t` $`C^2` at the points $`(z, u(z))`, and {lean}`u` $`C^1` there, and let $`w \ge 0` be
+a weight that is continuous and positive there. Suppose that on each end the formal adjoint $`D_u^*`
+of the linearized Floer operator controls the energy of covector fields read in the chart of the
+end: on the input end $`i`, read in the chart
+$`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))`, every $`C^2` covector
+field $`\eta` with compact support in $`\psi_i ((R i, \infty) \times \mathbb{R})` satisfies
+$`\int_{(2, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le C(i) \int w \|D_u^* \eta\|^2`,
+where $`\eta' = \eta (\psi_i \cdot) \circ (a + b J)` is $`\eta` read in the chart as a
+$`(0, 1)`-form ({name}`TauCeti.Floer.covectorPullback`), and likewise on the output end in the chart
+$`\varphi'_{\infty}` beyond {lean}`Rout`, with the constant {lean}`Cout`. Then there are $`C \ge 0`
+and $`T \ge 2` such that every $`C^2` covector field $`\eta` with compact support in the sphere
+minus the centers satisfies
 
-`∑_i ∫_{(T, ∞) × [0, 1]} (‖∂s η'_i‖² + ‖∂t η'_i‖² + ‖η'_i‖²)`
-`  + ∫_{(T, ∞) × [0, 1]} (‖∂s η'_∞‖² + ‖∂t η'_∞‖² + ‖η'_∞‖²)`
-`  + ∫_{Σ_T} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ w ‖D_u^* η‖² + ∫_{Σ_{T + 1}} ‖η‖²)`,
+$`\sum_i \int_{(T, \infty) \times [0, 1]} (\|\partial_s \eta'_i\|^2 + \|\partial_t \eta'_i\|^2 + \|\eta'_i\|^2)`
+$`+ \int_{(T, \infty) \times [0, 1]} (\|\partial_s \eta'_{\infty}\|^2 + \|\partial_t \eta'_{\infty}\|^2 + \|\eta'_{\infty}\|^2)`
+$`+ \int_{\Sigma_T} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2) \le C (\int w \|D_u^* \eta\|^2 + \int_{\Sigma_{T + 1}} \|\eta\|^2)`,
 
-where `η'_i` and `η'_∞` are `η` read in the charts `ψ_i` and `φ'_∞`, and `Σ_T` is the truncation
-`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation c a T`. This is the counterpart for the
-formal adjoint of
-`exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearization_add_of_movingEnds_of_ends`.
+where $`\eta'_i` and $`\eta'_{\infty}` are $`\eta` read in the charts $`\psi_i` and
+$`\varphi'_{\infty}`, and $`\Sigma_T` is the truncation
+{forward_lean}`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation c a T`. This is the
+counterpart for the formal adjoint of
+{name}`exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearization_add_of_movingEnds_of_ends`.
 -/
 theorem
   exists_forall_sum_setIntegral_add_le_mul_integral_floerLinearizationAdjoint_of_movingEnds_of_ends

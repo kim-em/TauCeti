@@ -13,112 +13,122 @@ import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity on the plumbed four-punctured sphere
 
-Plumbing the output end at `∞` of a pair of pants `S'`, with Hamiltonians `Ha`, into the input end
-`q ∈ {0, 1}` of a pair of pants `S`, with Hamiltonians `Hb`, along a neck of length `L` gives the
-four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}`, where `ψ` is the plumbing map
-`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, with the plumbed perturbation `K`
-(`TauCeti.Floer.plumbedPerturbation`). Its four ends carry the two inputs `Ha 0` and `Ha 1` of
-`S'`, at `ψ(0) = c_q` and `ψ(1)`, the remaining input of `S` and the output `Hb ∞` of `S`. Families
-of such domains connect the two ways of composing two pair-of-pants products, which is how the
-product is shown to be associative.
+Plumbing the output end at $`\infty` of a pair of pants $`S'`, with Hamiltonians $`\mathit{Ha}`,
+into the input end $`q \in \{0, 1\}` of a pair of pants $`S`, with Hamiltonians $`\mathit{Hb}`,
+along a neck of length $`L` gives the four-punctured sphere
+$`\mathbb{C} \setminus \{0, 1, \psi(1)\}`, where $`\psi` is the plumbing map
+{forward_lean}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, with the plumbed
+perturbation $`K` ({name}`TauCeti.Floer.plumbedPerturbation`). Its four ends carry the two inputs
+$`\mathit{Ha}(0)` and $`\mathit{Ha}(1)` of $`S'`, at $`\psi(0) = c_q` and $`\psi(1)`, the remaining
+input of $`S` and the output $`\mathit{Hb}(\infty)` of $`S`. Families of such domains connect the
+two ways of composing two pair-of-pants products, which is how the product is shown to be
+associative.
 
-The *plumbed truncation* `S_{L/2} ∪ ψ(S_{L/2})` is the union of the truncation `S_{L/2}` of the
-receiving pair of pants `S` and the image under `ψ` of the truncation `S_{L/2}` of the inserted
-pair of pants `S'`. The two pieces meet along the middle circle `s_q = L/2` of the neck, and the
-four boundary circles of the union are the circles `±s = L/2` of the four outer ends. For a map
-`u` into a symplectic vector space `(V, ω)` which is `C²` on the four-punctured sphere, the Floer
-energy of `u` over the plumbed truncation is
+The _plumbed truncation_ $`S_{L/2} \cup \psi(S_{L/2})` is the union of the truncation $`S_{L/2}` of
+the receiving pair of pants $`S` and the image under $`\psi` of the truncation $`S_{L/2}` of the
+inserted pair of pants $`S'`. The two pieces meet along the middle circle $`s_q = L/2` of the neck,
+and the four boundary circles of the union are the circles $`\pm s = L/2` of the four outer ends.
+For a map $`u` into a symplectic vector space $`(V, \omega)` which is $`C^2` on the four-punctured
+sphere, the Floer energy of $`u` over the plumbed truncation is
 
-`∫ E(u) = A_{Ha 0}(ℓ'_0) + A_{Ha 1}(ℓ'_1) + A_{Hb q'}(ℓ_{q'}) - A_{Hb ∞}(ℓ_∞) - ∫ R_K(u)`
+$`\int E(u) = A_{\mathit{Ha}(0)}(\ell'_0) + A_{\mathit{Ha}(1)}(\ell'_1) + A_{\mathit{Hb}(q')}(\ell_{q'}) - A_{\mathit{Hb}(\infty)}(\ell_\infty) - \int R_K(u)`
 
-(`SymplecticForm.integral_floerEnergyDensity_plumbedPerturbation_eq_sum_hamiltonianAction`). Here
-`q'` is the input of `S` other than `q`, the loops `ℓ'_r(t) = u(ψ(φ_r(L/2 + i t)))` and
-`ℓ_r(t) = u(φ_r(±L/2 + i t))` run along the outer boundary circles, `A_H` is the Hamiltonian
-action `TauCeti.SymplecticForm.hamiltonianAction`, and the curvature is integrated over the plumbed
-truncation. The neck does not contribute: the loop along its middle circle is both the output
-loop of `S'` and the input loop `q` of `S`, with the same Hamiltonian `Ha ∞ = Hb q`, so its two
-actions cancel.
+({forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_plumbedPerturbation_eq_sum_hamiltonianAction)}`SymplecticForm.integral_floerEnergyDensity_plumbedPerturbation_eq_sum_hamiltonianAction`).
+Here $`q'` is the input of $`S` other than $`q`, the loops
+$`\mathcal{l}'_r(t) = u(\psi(\varphi_r(L/2 + i t)))` and
+$`\mathcal{l}_r(t) = u(\varphi_r(\pm L/2 + i t))` run along the outer boundary circles, $`A_H` is
+the Hamiltonian action {name}`TauCeti.SymplecticForm.hamiltonianAction`, and the curvature is
+integrated over the plumbed truncation. The neck does not contribute: the loop along its middle
+circle is both the output loop of $`S'` and the input loop $`q` of $`S`, with the same Hamiltonian
+$`\mathit{Ha}(\infty) = \mathit{Hb}(q)`, so its two actions cancel.
 
-The integrated curvature of the plumbed perturbation is bounded independently of `L`
-(`TauCeti.SymplecticForm.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le`), so the
-energy over the plumbed truncation differs from the signed sum of the four outer actions by at
-most `∑ r, Ba r + ∑ r, Bb r` when `|Ha r| ≤ Ba r` and `|Hb r| ≤ Bb r`, for every `L > 4`
-(`SymplecticForm.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_sum_le`). For a solution
-of the Floer equation with tame almost complex structures the energy density is nonnegative, which
-bounds the action of the output loop by the actions of the three input loops plus that constant
-(`SymplecticForm.hamiltonianAction_le_sum_add_sum_add_of_plumbedPerturbation`).
+The integrated curvature of the plumbed perturbation is bounded independently of $`L`
+({name}`TauCeti.SymplecticForm.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le`), so the
+energy over the plumbed truncation differs from the signed sum of the four outer actions by at most
+$`\sum_r \mathit{Ba}(r) + \sum_r \mathit{Bb}(r)` when $`|\mathit{Ha}(r)| \le \mathit{Ba}(r)` and
+$`|\mathit{Hb}(r)| \le \mathit{Bb}(r)`, for every $`L > 4`
+({forward (full := TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_sum_le)}`SymplecticForm.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_sum_le`).
+For a solution of the Floer equation with tame almost complex structures the energy density is
+nonnegative, which bounds the action of the output loop by the actions of the three input loops plus
+that constant
+({forward (full := TauCeti.SymplecticForm.hamiltonianAction_le_sum_add_sum_add_of_plumbedPerturbation)}`SymplecticForm.hamiltonianAction_le_sum_add_sum_add_of_plumbedPerturbation`).
 
 The proof applies the energy identity of the truncated pair of pants
-`integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_eq_sum_hamiltonianAction`
-to each piece. On `S_{L/2}` the plumbed perturbation is the perturbation of `S`. On `ψ(S_{L/2})` its
-pullback along `ψ` is the perturbation of `S'`, and energy and curvature are invariant under the
-holomorphic change of coordinates `ψ` (`TauCeti.SymplecticForm.integral_floerEnergyDensity_image`,
-`TauCeti.SymplecticForm.integral_hamiltonianCurvature_image`). The map `u` need not extend across
-the puncture `ψ(1)`, which lies on the end `q` of `S`, nor across the remaining puncture of `S`,
-whose preimage under `ψ` lies on the end at `∞` of `S'`. So each piece first multiplies `u` by a
-cutoff which is `1` up to the circle at height `L/2 + 1` of that end and `0` beyond height
-`L/2 + 2`; this cut-off map is `C²` on the thrice-punctured sphere and agrees with `u` near the
-truncation.
+{name (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_eq_sum_hamiltonianAction)}`integral_floerEnergyDensity_pairOfPantsPerturbation_truncation_eq_sum_hamiltonianAction`
+to each piece. On $`S_{L/2}` the plumbed perturbation is the perturbation of $`S`. On
+$`\psi(S_{L/2})` its pullback along $`\psi` is the perturbation of $`S'`, and energy and curvature
+are invariant under the holomorphic change of coordinates $`\psi`
+({name}`TauCeti.SymplecticForm.integral_floerEnergyDensity_image`,
+{name}`TauCeti.SymplecticForm.integral_hamiltonianCurvature_image`). The map $`u` need not extend
+across the puncture $`\psi(1)`, which lies on the end $`q` of $`S`, nor across the remaining
+puncture of $`S`, whose preimage under $`\psi` lies on the end at $`\infty` of $`S'`. So each piece
+first multiplies $`u` by a cutoff which is $`1` up to the circle at height $`L/2 + 1` of that end
+and $`0` beyond height $`L/2 + 2`; this cut-off map is $`C^2` on the thrice-punctured sphere and
+agrees with $`u` near the truncation.
 
-**Manifold targets.** For a finite-dimensional manifold `M` with a nondegenerate two-form `ω`,
-such as a closed symplectic manifold, and a map `u` which is `C¹` on the four-punctured sphere,
+*Manifold targets.* For a finite-dimensional manifold $`M` with a nondegenerate two-form $`\omega`,
+such as a closed symplectic manifold, and a map $`u` which is $`C^1` on the four-punctured sphere,
 the loops along the boundary circles bound no canonical discs, and the identity is stated with the
-symplectic area. The outer ends may be truncated at any height `R ≥ L/2`, independent of the neck:
-over the truncated plumbed sphere `Σ_R = q.plumbedTruncation L R`, the part `s_q ≤ L/2` of the
-truncation `S_R` of `S` together with the image under `ψ` of the part `-s_∞ ≤ L/2` of the
-truncation `S_R` of `S'`,
+symplectic area. The outer ends may be truncated at any height $`R \ge L/2`, independent of the
+neck: over the truncated plumbed sphere $`\Sigma_R = \operatorname{plumbedTruncation}(q, L, R)`, the
+part $`s_q \le L/2` of the truncation $`S_R` of $`S` together with the image under $`\psi` of the
+part $`-s_{\infty} \le L/2` of the truncation $`S_R` of $`S'`,
 
-`∫_{Σ_R} E(u) = ∫_{Σ_R} u^*ω + ∑_{r ≠ ∞} ∫₀¹ Ha_r(t, ℓ'_r(t)) dt + ∑_{r ≠ q} ±∫₀¹ Hb_r(t, ℓ_r(t)) dt
-  - ∫_{Σ_R} R_K(u)`
+$`\int_{\Sigma_R} E(u) = \int_{\Sigma_R} u^*\omega + \sum_{r \ne \infty} \int_0^1 \mathit{Ha}_r(t, \ell'_r(t))\, dt + \sum_{r \ne q} \pm\int_0^1 \mathit{Hb}_r(t, \ell_r(t))\, dt - \int_{\Sigma_R} R_K(u)`
 
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedTruncation`), where now
-`ℓ'_r(t) = u(ψ(φ_r(R + i t)))` and `ℓ_r(t) = u(φ_r(±R + i t))` run along the four outer circles at
-height `R`, again with the terms of the middle circle of the neck cancelling. With the same
-curvature bound, the energy differs from the symplectic area plus the Hamiltonian terms by at most
-`∑ r, Ba r + ∑ r, Bb r` (`SmoothTwoForm`'s
-`IsNondegenerate.abs_integral_floerEnergyDensity_plumbedTruncation_sub_le`), and for a solution of
-the Floer equation with tame almost complex structures this topological part is at least
-`-(∑ r, Ba r + ∑ r, Bb r)`, uniformly in `L > 4` and `R ≥ L/2` (`SmoothTwoForm`'s
-`IsNondegenerate.neg_sum_add_sum_le_integral_add_sum_add_sum_of_plumbedTruncation`). For `R = L/2`,
-`Σ_R` is the plumbed truncation `S_{L/2} ∪ ψ(S_{L/2})`
-(`TauCeti.ThricePuncturedSphere.Puncture.plumbedTruncation_div_two`), so rewriting along it
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedTruncation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedTruncation`),
+where now $`\mathcal{l}'_r(t) = u(\psi(\varphi_r(R + i t)))` and
+$`\mathcal{l}_r(t) = u(\varphi_r(\pm R + i t))` run along the four outer circles at height $`R`,
+again with the terms of the middle circle of the neck cancelling. With the same curvature bound, the
+energy differs from the symplectic area plus the Hamiltonian terms by at most
+$`\sum_r \mathit{Ba}(r) + \sum_r \mathit{Bb}(r)` ({name}`TauCeti.SmoothTwoForm`'s
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_plumbedTruncation_sub_le)}`IsNondegenerate.abs_integral_floerEnergyDensity_plumbedTruncation_sub_le`),
+and for a solution of the Floer equation with tame almost complex structures this topological part
+is at least $`-\left(\sum_r \mathit{Ba}(r) + \sum_r \mathit{Bb}(r)\right)`, uniformly in $`L > 4`
+and $`R \ge L/2` ({name}`TauCeti.SmoothTwoForm`'s
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_sum_le_integral_add_sum_add_sum_of_plumbedTruncation)}`IsNondegenerate.neg_sum_add_sum_le_integral_add_sum_add_sum_of_plumbedTruncation`).
+For $`R = L/2`, $`\Sigma_R` is the plumbed truncation $`S_{L/2} \cup \psi(S_{L/2})`
+({name}`TauCeti.ThricePuncturedSphere.Puncture.plumbedTruncation_div_two`), so rewriting along it
 specializes these statements to that set. On a target which is not symplectically aspherical the
-area term depends on the homotopy class of `u`; caps of the four boundary loops turn it into capped
+area term depends on the homotopy class of $`u`; caps of the four boundary loops turn it into capped
 actions and the area of a sphere, which is not done here.
 
-No cutoff is needed on a manifold. Each half of `Σ_R` is a truncated pair of pants with one end cut
-short along the middle circle of the neck, and its energy identity
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_inter`) only
-requires its map to be `C¹` near that half, which `u` and `u ∘ ψ` are. The integrals over the
-inserted half are transported along `ψ` by the change of variables formula
-(`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_realChart_plumbingMap`,
-`TauCeti.SmoothTwoForm.integral_eval₂_mfderiv_stdComplexLine_image`), and the two halves meet in
-the null circle `s_q = L/2`
-(`TauCeti.ThricePuncturedSphere.Puncture.aedisjoint_inter_image_plumbingMap`). On the same pieces
-the curvature is integrable over `Σ_R`
-(`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_plumbedTruncation`), and it vanishes on
-the rest of the four-punctured sphere for `R ≥ 2` (`SmoothTwoForm`'s
-`hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation`).
+No cutoff is needed on a manifold. Each half of $`\Sigma_R` is a truncated pair of pants with one
+end cut short along the middle circle of the neck, and its energy identity
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_inter)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsPerturbation_inter`)
+only requires its map to be $`C^1` near that half, which $`u` and $`u \circ \psi` are. The integrals
+over the inserted half are transported along $`\psi` by the change of variables formula
+({name}`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_realChart_plumbingMap`,
+{name}`TauCeti.SmoothTwoForm.integral_eval₂_mfderiv_stdComplexLine_image`), and the two halves meet
+in the null circle $`s_q = L/2`
+({name}`TauCeti.ThricePuncturedSphere.Puncture.aedisjoint_inter_image_plumbingMap`). On the same
+pieces the curvature is integrable over $`\Sigma_R`
+({forward}`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_plumbedTruncation`), and it
+vanishes on the rest of the four-punctured sphere for $`R \ge 2` ({name}`TauCeti.SmoothTwoForm`'s
+{forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation)}`hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation`).
 
-For `2R < L` the truncation `S_R` of the receiving pair of pants and the image under `ψ` of the
-truncation `S_R` of the inserted one are disjoint, so a map of Floer energy at most `E` has, over a
-window of the first and the image of a window of the second, energies for the two pairs of pants
-which together are at most `E`
-(`setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_le`, in the namespace
-`TauCeti.SmoothTwoForm`).
-This is the energy bookkeeping of the two pieces as the neck stretches. The energy identity
-over the whole four-punctured sphere, the limit `R → ∞`, is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Asymptotic`.
+For $`2R < L` the truncation $`S_R` of the receiving pair of pants and the image under $`\psi` of
+the truncation $`S_R` of the inserted one are disjoint, so a map of Floer energy at most $`E` has,
+over a window of the first and the image of a window of the second, energies for the two pairs of
+pants which together are at most $`E`
+({forward (full := TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_le)}`setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_le`,
+in the namespace {name}`TauCeti.SmoothTwoForm`). This is the energy bookkeeping of the two pieces as
+the neck stretches. The energy identity over the whole four-punctured sphere, the limit
+$`R \to \infty`, is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Asymptotic`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimates for compositions of pair-of-pants products.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 10.9, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 10.9, on
   gluing punctured Riemann surfaces along cylindrical ends.
 -/
 
@@ -133,9 +143,10 @@ namespace TauCeti.Floer
 
 variable {X : Type*} {Ha Hb : Puncture → ℝ → X → ℝ} {q : Puncture} {L : ℝ}
 
-/-- A function integrable over the receiving truncation `S_{L/2}` and over the image `ψ(S_{L/2})`
-of the inserted one integrates over the plumbed truncation `S_{L/2} ∪ ψ(S_{L/2})` as the sum of
-its integrals over the two pieces, which meet in a null set. -/
+/-- A function integrable over the receiving truncation $`S_{L/2}` and over the image
+$`\psi(S_{L/2})` of the inserted one integrates over the plumbed truncation
+$`S_{L/2} \cup \psi(S_{L/2})` as the sum of its integrals over the two pieces, which meet in a null
+set. -/
 private theorem setIntegral_plumbedTruncation_of_integrableOn (hq : q ≠ inf) {f : ℝ × ℝ → ℝ}
     (hfT : IntegrableOn f (Complex.equivRealProdCLM.symm ⁻¹' truncation (L / 2)))
     (hfA : IntegrableOn f (realChart (q.plumbingMap L) ''
@@ -167,8 +178,8 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### The curvature and energy of the two pieces, for a manifold target -/
 
-/-- Inside the circle `s_q = L/2` of the receiving pair of pants, the curvature of the plumbed
-perturbation along `u` is that of the receiving pair of pants. -/
+/-- Inside the circle $`s_q = L/2` of the receiving pair of pants, the curvature of the plumbed
+perturbation along $`u` is that of the receiving pair of pants. -/
 private theorem hamiltonianCurvature_plumbedPerturbation_receiving (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hab : Hb q = Ha inf) (hL : 4 < L) {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal)
@@ -185,8 +196,9 @@ private theorem hamiltonianCurvature_plumbedPerturbation_receiving (ω : SmoothT
   exact congrFun (hamiltonianCurvature_plumbedPerturbation_of_re_endCoord_lt ω hq hab
     (ne_endCenter (mem_thricePuncturedSphereReal_iff.1 hz) q) (by linarith)) x
 
-/-- Inside the circle `s_q = L/2` of the receiving pair of pants, the Floer energy density of `u`
-for the plumbed perturbation is that for the perturbation of the receiving pair of pants. -/
+/-- Inside the circle $`s_q = L/2` of the receiving pair of pants, the Floer energy density of
+{lean}`u` for the plumbed perturbation is that for the perturbation of the receiving pair of pants.
+-/
 private theorem floerEnergyDensity_plumbedPerturbation_receiving (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hab : Hb q = Ha inf) (hL : 4 < L) (u : ℝ × ℝ → M) {z : ℝ × ℝ}
     (hzL : q.endSign * (q.endCoord (Complex.equivRealProdCLM.symm z)).re ≤ L / 2) :
@@ -205,7 +217,7 @@ private theorem floerEnergyDensity_plumbedPerturbation_receiving (ω : SmoothTwo
   simp only [floerEnergyDensity_def, perturbedMFDeriv_apply_stdComplexLineReal,
     perturbedMFDeriv_apply_stdComplexLineImag, hK]
 
-/-- Outside the circle `s_∞ = -L/2` of the inserted pair of pants, the curvature of its
+/-- Outside the circle $`s_{\infty} = -L/2` of the inserted pair of pants, the curvature of its
 perturbation is the Jacobian of the plumbing chart times the curvature of the plumbed perturbation
 at the image point. -/
 private theorem hamiltonianCurvature_pairOfPantsPerturbation_inserted (ω : SmoothTwoForm I M)
@@ -234,9 +246,10 @@ private theorem hamiltonianCurvature_pairOfPantsPerturbation_inserted (ω : Smoo
     hamiltonianCurvature_perturbationPullback_plumbedPerturbation ω hq hab
       (mem_thricePuncturedSphereReal_iff.1 hw).1 (by linarith)]
 
-/-- Over the image under the plumbing chart of a measurable set `B` outside the circle
-`s_∞ = -L/2` of the inserted pair of pants, the integrated curvature of the plumbed perturbation
-along `u` is that of the inserted pair of pants along `u ∘ ψ` over `B`. -/
+/-- Over the image under the plumbing chart of a measurable set {lean}`B` outside the circle
+$`s_{\infty} = -L/2` of the inserted pair of pants, the integrated curvature of the plumbed
+perturbation along {lean}`u` is that of the inserted pair of pants along $`u \circ \psi` over
+{lean}`B`. -/
 private theorem integral_hamiltonianCurvature_plumbedPerturbation_inserted
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -263,11 +276,12 @@ private theorem integral_hamiltonianCurvature_plumbedPerturbation_inserted
     hamiltonianCurvature_pairOfPantsPerturbation_inserted ω hq hHa hHb hHas hHbs hab hL
       (hB w hw).1 (hB w hw).2]
 
-/-- **The energy of the inserted pair of pants, for a manifold target.** For period-one `C¹`
-Hamiltonians with `Hb q = Ha ∞`, neck length `L > 4` and `u` of class `C¹` on the plumbed
-four-punctured sphere, over the image under the plumbing chart `ψ` of a measurable set `B` of the
-inserted pair of pants outside the circle `s_∞ = -L/2`, the Floer energy of `u` for the plumbed
-perturbation is that of `u ∘ ψ` over `B` for the perturbation of the inserted pair of pants. -/
+/-- *The energy of the inserted pair of pants, for a manifold target.* For period-one $`C^1`
+Hamiltonians with {lean}`Hb q = Ha inf`, neck length $`L > 4` and {lean}`u` of class $`C^1` on the
+plumbed four-punctured sphere, over the image under the plumbing chart $`\psi` of a measurable set
+{lean}`B` of the inserted pair of pants outside the circle $`s_{\infty} = -L/2`, the Floer energy of
+{lean}`u` for the plumbed perturbation is that of $`u \circ \psi` over {lean}`B` for the
+perturbation of the inserted pair of pants. -/
 theorem integral_floerEnergyDensity_plumbedPerturbation_inserted (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Ha r)))
@@ -300,14 +314,15 @@ theorem integral_floerEnergyDensity_plumbedPerturbation_inserted (ω : SmoothTwo
       ((hu.contMDiffAt ((isOpen_plumbedSphere q L).mem_nhds (hP hw))).mdifferentiableAt
         one_ne_zero)]
 
-/-- **The two pieces together carry at most the energy.** For period-one `C¹` Hamiltonians with
-`Hb q = Ha ∞`, neck length `L > 4` with `2R < L`, and `u` of class `C¹` on the plumbed
-four-punctured sphere with Floer energy at most `E` for the plumbed perturbation, let `Ω` and `Ω'`
-be measurable subsets of the truncation `S_R`. Then the energy of `u` over `Ω` for the perturbation
-of the receiving pair of pants and the energy of `u ∘ ψ_L` over `Ω'` for that of the inserted one
-are together at most `E`: the windows `Ω` and `ψ_L(Ω')` of the four-punctured sphere are disjoint
-(`TauCeti.ThricePuncturedSphere.Puncture.disjoint_truncation_image_plumbingMap`), and on them the
-two energies are those of `u` for the plumbed perturbation. -/
+/-- *The two pieces together carry at most the energy.* For period-one $`C^1` Hamiltonians with
+{lean}`Hb q = Ha inf`, neck length $`L > 4` with $`2R < L`, and {lean}`u` of class $`C^1` on the
+plumbed four-punctured sphere with Floer energy at most {lean}`E` for the plumbed perturbation, let
+{lean}`Ω` and {lean}`Ω'` be measurable subsets of the truncation $`S_R`. Then the energy of
+{lean}`u` over {lean}`Ω` for the perturbation of the receiving pair of pants and the energy of
+$`u \circ \psi_L` over {lean}`Ω'` for that of the inserted one are together at most {lean}`E`: the
+windows {lean}`Ω` and $`\psi_L(\Omega')` of the four-punctured sphere are disjoint
+({name}`TauCeti.ThricePuncturedSphere.Puncture.disjoint_truncation_image_plumbingMap`), and on them
+the two energies are those of {lean}`u` for the plumbed perturbation. -/
 theorem setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_le
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -353,7 +368,7 @@ theorem setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMa
 
 /-- Along a map continuous on the plumbed four-punctured sphere, the curvature of the plumbed
 perturbation is integrable over a truncation of the receiving pair of pants at nonnegative heights
-`R` with `R q ≤ L/2`. -/
+{lean}`R` with {lean}`R q ≤ L/2`. -/
 private theorem integrableOn_hamiltonianCurvature_plumbedPerturbation_receiving
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r)))
@@ -380,7 +395,7 @@ private theorem integrableOn_hamiltonianCurvature_plumbedPerturbation_receiving
 
 /-- Along a map continuous on the plumbed four-punctured sphere, the curvature of the plumbed
 perturbation is integrable over the image under the plumbing chart of a truncation of the inserted
-pair of pants at nonnegative heights `R` with `R ∞ ≤ L/2`. -/
+pair of pants at nonnegative heights {lean}`R` with $`R \infty \le L/2`. -/
 private theorem integrableOn_hamiltonianCurvature_plumbedPerturbation_inserted
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -415,12 +430,13 @@ private theorem integrableOn_hamiltonianCurvature_plumbedPerturbation_inserted
   exact hamiltonianCurvature_pairOfPantsPerturbation_inserted ω hq hHa hHb hHas hHbs hab hL
     (hT hw).1 (hT hw).2 _
 
-/-- **The curvature is integrable over the truncated plumbed sphere, for a manifold target.**
-Along a map continuous on the plumbed four-punctured sphere, the curvature of the plumbed
-perturbation is integrable over its truncation `Σ_R = q.plumbedTruncation L R` for `R ≥ L/2`. On
-the receiving piece it is the curvature of the receiving pair of pants, and on the image of the
-inserted piece it is the curvature of the inserted pair of pants transported by the plumbing
-chart. -/
+/-- *The curvature is integrable over the truncated plumbed sphere, for a manifold target.* Along a
+map continuous on the plumbed four-punctured sphere, the curvature of the plumbed perturbation is
+integrable over its truncation $`\Sigma_R`, the set
+{name}`TauCeti.ThricePuncturedSphere.Puncture.plumbedTruncation` of $`q`, $`L` and $`R` for
+$`R \ge L/2`. On the receiving piece it is the curvature of the receiving pair of pants, and on the
+image of the inserted piece it is the curvature of the inserted pair of pants transported by the
+plumbing chart. -/
 theorem integrableOn_hamiltonianCurvature_plumbedTruncation (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Ha r)))
@@ -442,11 +458,11 @@ theorem integrableOn_hamiltonianCurvature_plumbedTruncation (ω : SmoothTwoForm 
     (integrableOn_hamiltonianCurvature_plumbedPerturbation_inserted ω hq hHa hHb hHas hHbs hab hL
       (hR₀ inf) (by simp) hu)
 
-/-- **The curvature vanishes off the truncated plumbed sphere, for a manifold target.** At a point
-of the four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}`, in real coordinates, outside the truncation
-`Σ_R = q.plumbedTruncation L R` at an outer height `R ≥ 2`, the curvature of the plumbed
-perturbation of period-one `C¹` Hamiltonians on a manifold vanishes, for every neck length
-`L > 4`. -/
+/-- *The curvature vanishes off the truncated plumbed sphere, for a manifold target.* At a point of
+the four-punctured sphere $`\mathbb{C} \setminus \{0, 1, \psi(1)\}`, in real coordinates, outside
+the truncation $`\Sigma_R`, the set {name}`TauCeti.ThricePuncturedSphere.Puncture.plumbedTruncation`
+of $`q`, $`L` and $`R` at an outer height $`R \ge 2`, the curvature of the plumbed perturbation of
+period-one $`C^1` Hamiltonians on a manifold vanishes, for every neck length $`L > 4`. -/
 theorem hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -511,7 +527,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-! ### Cutting a map off along an end -/
 
-/-- The cutoffs at height `L/2 + 1` are `1` on the boundary circles `±s = L/2` of the ends. -/
+/-- The cutoffs at height $`L/2 + 1` are $`1` on the boundary circles $`\pm s = L/2` of the ends. -/
 private theorem truncationCutoffFactor_cylindricalEndLift (hL : 0 < L) (r r' : Puncture) (t : ℝ) :
     truncationCutoffFactor r' (L / 2 + 1) (Complex.equivRealProdCLM
       (r.cylindricalEndLift (↑(r.endSign * (L / 2)) + ↑t * Complex.I))) = 1 := by
@@ -523,8 +539,8 @@ private theorem truncationCutoffFactor_cylindricalEndLift (hL : 0 < L) (r r' : P
 
 /-! ### The receiving and inserted pieces of a map -/
 
-/-- The receiving piece `(1 - β(s_q - L/2 - 1)) u` of a map `u` that is `C²` on the plumbed
-four-punctured sphere vanishes near the puncture `ψ(1)`, and so is `C²` on `S`. -/
+/-- The receiving piece $`(1 - \beta(s_q - L/2 - 1)) u` of a map {lean}`u` that is $`C^2` on the
+plumbed four-punctured sphere vanishes near the puncture $`\psi(1)`, and so is $`C^2` on $`S`. -/
 private theorem contDiffOn_receivingPiece (hq : q ≠ inf) (hL : 4 < L) {u : ℝ × ℝ → V}
     (hu : ContDiffOn ℝ 2 u {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
       Complex.equivRealProdCLM.symm z ≠ 1) ∧
@@ -541,9 +557,9 @@ private theorem contDiffOn_receivingPiece (hq : q ≠ inf) (hL : 4 < L) {u : ℝ
   rw [fst_positiveEndCoord, h₁, endSign_eq_one hq, one_mul, re_endCoord_plumbingMap q L one_ne_zero]
   linarith [re_endCoord_inf_one_pos]
 
-/-- The inserted piece `(1 - β(-s_∞ - L/2 - 1)) (u ∘ ψ)` of a map `u` that is `C²` on the plumbed
-four-punctured sphere vanishes near the preimage under `ψ` of the remaining finite puncture, and
-so is `C²` on `S`. -/
+/-- The inserted piece $`(1 - \beta(-s_{\infty} - L/2 - 1)) (u \circ \psi)` of a map {lean}`u` that
+is $`C^2` on the plumbed four-punctured sphere vanishes near the preimage under $`\psi` of the
+remaining finite puncture, and so is $`C^2` on $`S`. -/
 private theorem contDiffOn_insertedPiece (hq : q ≠ inf) (hL : 4 < L) {u : ℝ × ℝ → V}
     (hu : ContDiffOn ℝ 2 u {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
       Complex.equivRealProdCLM.symm z ≠ 1) ∧
@@ -577,7 +593,7 @@ private theorem contDiffOn_insertedPiece (hq : q ≠ inf) (hL : 4 < L) {u : ℝ 
   rw [fst_positiveEndCoord, endSign_inf]
   linarith
 
-/-- On the receiving truncation `S_{L/2}`, the receiving piece agrees with the map near every
+/-- On the receiving truncation $`S_{L/2}`, the receiving piece agrees with the map near every
 point. -/
 private theorem receivingPiece_eventuallyEq (u : ℝ × ℝ → V) {z : ℝ × ℝ}
     (hz : z ∈ Complex.equivRealProdCLM.symm ⁻¹' truncation (L / 2)) :
@@ -588,7 +604,7 @@ private theorem receivingPiece_eventuallyEq (u : ℝ × ℝ → V) {z : ℝ × �
     with z' hz''
   rw [hz'', one_smul]
 
-/-- On the inserted truncation `S_{L/2}`, the inserted piece agrees with `u ∘ ψ` near every
+/-- On the inserted truncation $`S_{L/2}`, the inserted piece agrees with $`u \circ \psi` near every
 point. -/
 private theorem insertedPiece_eventuallyEq (u : ℝ × ℝ → V) {w : ℝ × ℝ}
     (hw : w ∈ Complex.equivRealProdCLM.symm ⁻¹' truncation (L / 2)) :
@@ -604,8 +620,9 @@ private theorem insertedPiece_eventuallyEq (u : ℝ × ℝ → V) {w : ℝ × �
 
 variable [FiniteDimensional ℝ V]
 
-/-- Over the receiving truncation `S_{L/2}`, the Floer energy of `u` for the plumbed perturbation
-is that of the receiving piece of `u` for the perturbation of the receiving pair of pants. -/
+/-- Over the receiving truncation $`S_{L/2}`, the Floer energy of {lean}`u` for the plumbed
+perturbation is that of the receiving piece of {lean}`u` for the perturbation of the receiving pair
+of pants. -/
 private theorem setIntegral_floerEnergyDensity_receiving (ω : SymplecticForm V) (hq : q ≠ inf)
     (hab : Hb q = Ha inf) (hL : 4 < L) (u : ℝ × ℝ → V) :
     ∫ z in Complex.equivRealProdCLM.symm ⁻¹' truncation (L / 2), ω.floerEnergyDensity
@@ -623,9 +640,9 @@ private theorem setIntegral_floerEnergyDensity_receiving (ω : SymplecticForm V)
   exact SmoothTwoForm.floerEnergyDensity_plumbedPerturbation_receiving ω.constSmooth hq hab hL u
     ((mem_truncation.1 hz).2.2 q)
 
-/-- Over the image under the plumbing map of the inserted truncation `S_{L/2}`, the Floer energy
-of `u` for the plumbed perturbation is that of the inserted piece of `u` over `S_{L/2}` for the
-perturbation of the inserted pair of pants. -/
+/-- Over the image under the plumbing map of the inserted truncation $`S_{L/2}`, the Floer energy of
+{lean}`u` for the plumbed perturbation is that of the inserted piece of {lean}`u` over $`S_{L/2}`
+for the perturbation of the inserted pair of pants. -/
 private theorem setIntegral_floerEnergyDensity_inserted (ω : SymplecticForm V) (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -655,9 +672,9 @@ private theorem setIntegral_floerEnergyDensity_inserted (ω : SymplecticForm V) 
     fun w hw ↦ (ω.floerEnergyDensity_congr_of_eventuallyEq _ _
       (insertedPiece_eventuallyEq u hw)).symm
 
-/-- Over the receiving truncation `S_{L/2}`, the integrated curvature of the plumbed perturbation
-along `u` is the integrated curvature over `S` of the receiving perturbation along the receiving
-piece of `u`. -/
+/-- Over the receiving truncation $`S_{L/2}`, the integrated curvature of the plumbed perturbation
+along {lean}`u` is the integrated curvature over $`S` of the receiving perturbation along the
+receiving piece of {lean}`u`. -/
 private theorem setIntegral_hamiltonianCurvature_receiving (ω : SymplecticForm V) (hq : q ≠ inf)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
     (hab : Hb q = Ha inf) (hL : 4 < L) (u : ℝ × ℝ → V) :
@@ -679,9 +696,9 @@ private theorem setIntegral_hamiltonianCurvature_receiving (ω : SymplecticForm 
   exact SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_receiving ω.constSmooth hq hab hL
     (preimage_truncation_subset_thricePuncturedSphereReal _ hz) ((mem_truncation.1 hz).2.2 q) _
 
-/-- Over the image under the plumbing map of the inserted truncation `S_{L/2}`, the integrated
-curvature of the plumbed perturbation along `u` is the integrated curvature over `S` of the
-inserted perturbation along the inserted piece of `u`. -/
+/-- Over the image under the plumbing map of the inserted truncation $`S_{L/2}`, the integrated
+curvature of the plumbed perturbation along {lean}`u` is the integrated curvature over $`S` of the
+inserted perturbation along the inserted piece of {lean}`u`. -/
 private theorem setIntegral_hamiltonianCurvature_inserted (ω : SymplecticForm V) (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -709,7 +726,7 @@ private theorem setIntegral_hamiltonianCurvature_inserted (ω : SymplecticForm V
   rw [(insertedPiece_eventuallyEq u hw).eq_of_nhds, comp_apply]
 
 /-- A function continuous on the plumbed four-punctured sphere integrates over the plumbed
-truncation `S_{L/2} ∪ ψ(S_{L/2})` as the sum of its integrals over the two pieces. -/
+truncation $`S_{L/2} \cup \psi(S_{L/2})` as the sum of its integrals over the two pieces. -/
 private theorem setIntegral_plumbedTruncation (hq : q ≠ inf) (hL : 4 < L) {f : ℝ × ℝ → ℝ}
     (hf : ContinuousOn f {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
       Complex.equivRealProdCLM.symm z ≠ 1) ∧
@@ -735,17 +752,19 @@ private theorem setIntegral_plumbedTruncation (hq : q ≠ inf) (hL : 4 < L) {f :
 
 /-! ### The energy identity -/
 
-/-- **The energy identity on the plumbed four-punctured sphere.** Plumb the output end of a pair
-of pants with period-one `C¹` Hamiltonians `Ha` into the input end `q ≠ ∞` of one with period-one
-`C¹` Hamiltonians `Hb`, with `Hb q = Ha ∞`, along a neck of length `L > 4`, and let `u` be `C²` on
-the four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}`, in real coordinates. Over the plumbed truncation
-`S_{L/2} ∪ ψ(S_{L/2})`, the Floer energy of `u` for the plumbed perturbation `K` is
+/-- *The energy identity on the plumbed four-punctured sphere.* Plumb the output end of a pair of
+pants with period-one $`C^1` Hamiltonians {lean}`Ha` into the input end $`q \ne \infty` of one with
+period-one $`C^1` Hamiltonians {lean}`Hb`, with {lean}`Hb q = Ha inf`, along a neck of length
+$`L > 4`, and let {lean}`u` be $`C^2` on the four-punctured sphere
+$`\mathbb{C} \setminus \{0, 1, \psi(1)\}`, in real coordinates. Over the plumbed truncation
+$`S_{L/2} \cup \psi(S_{L/2})`, the Floer energy of {lean}`u` for the plumbed perturbation $`K` is
 
-`∑_{r ≠ ∞} A_{Ha r}(ℓ'_r) + ∑_{r ≠ q} ±A_{Hb r}(ℓ_r) - ∫ R_K(u)`,
+$`\sum_{r \ne \infty} A_{\mathit{Ha}(r)}(\ell'_r) + \sum_{r \ne q} \pm A_{\mathit{Hb}(r)}(\ell_r) - \int R_K(u)`,
 
-the actions of the loops `ℓ'_r(t) = u(ψ(φ_r(L/2 + i t)))` along the input circles of the inserted
-pair of pants, plus the signed actions of the loops `ℓ_r(t) = u(φ_r(±L/2 + i t))` along the
-remaining input and output circles of the receiving one, minus the integrated curvature. -/
+the actions of the loops $`\mathcal{l}'_r(t) = u(\psi(\varphi_r(L/2 + i t)))` along the input
+circles of the inserted pair of pants, plus the signed actions of the loops
+$`\mathcal{l}_r(t) = u(\varphi_r(\pm L/2 + i t))` along the remaining input and output circles of
+the receiving one, minus the integrated curvature. -/
 theorem integral_floerEnergyDensity_plumbedPerturbation_eq_sum_hamiltonianAction
     (ω : SymplecticForm V) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r)))
@@ -805,11 +824,11 @@ theorem integral_floerEnergyDensity_plumbedPerturbation_eq_sum_hamiltonianAction
   rw [endSign_inf, endSign_eq_one hq]
   ring
 
-/-- **The energy bound on the plumbed four-punctured sphere.** Under the hypotheses of
-`SymplecticForm.integral_floerEnergyDensity_plumbedPerturbation_eq_sum_hamiltonianAction`, if
-`|Ha r| ≤ Ba r` and `|Hb r| ≤ Bb r`, then the Floer energy over the plumbed truncation differs from
-the signed sum of the actions of its four boundary loops by at most `∑ r, Ba r + ∑ r, Bb r`,
-uniformly in the neck length `L > 4`. -/
+/-- *The energy bound on the plumbed four-punctured sphere.* Under the hypotheses of
+{name}`SymplecticForm.integral_floerEnergyDensity_plumbedPerturbation_eq_sum_hamiltonianAction`, if
+$`|\mathit{Ha}(r)| \le \mathit{Ba}(r)` and $`|\mathit{Hb}(r)| \le \mathit{Bb}(r)`, then the Floer
+energy over the plumbed truncation differs from the signed sum of the actions of its four boundary
+loops by at most {lean}`∑ r, Ba r + ∑ r, Bb r`, uniformly in the neck length $`L > 4`. -/
 theorem abs_integral_floerEnergyDensity_plumbedPerturbation_sub_sum_le (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -835,16 +854,16 @@ theorem abs_integral_floerEnergyDensity_plumbedPerturbation_sub_sum_le (ω : Sym
   exact ω.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le hq hHa hHb hHas hHbs hab hL
     hBa hBb u _
 
-/-- **The action bound on the plumbed four-punctured sphere.** Under the hypotheses of
-`SymplecticForm.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_sum_le`, if `u` solves the
-Floer equation `(du - X_K)^{0,1} = 0` on the plumbed truncation for almost complex structures
-`J(z)` tamed by `ω`, then the action of its output loop is at most the sum of the actions of its
-three input loops plus `∑ r, Ba r + ∑ r, Bb r`:
+/-- *The action bound on the plumbed four-punctured sphere.* Under the hypotheses of
+{name}`SymplecticForm.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_sum_le`, if {lean}`u`
+solves the Floer equation $`(du - X_K)^{0,1} = 0` on the plumbed truncation for almost complex
+structures $`J(z)` tamed by {lean}`ω`, then the action of its output loop is at most the sum of the
+actions of its three input loops plus {lean}`∑ r, Ba r + ∑ r, Bb r`:
 
-`A_{Hb ∞}(ℓ_∞) ≤ A_{Ha 0}(ℓ'_0) + A_{Ha 1}(ℓ'_1) + A_{Hb q'}(ℓ_{q'}) + ∑ r, Ba r + ∑ r, Bb r`,
+$`A_{\mathit{Hb}(\infty)}(\ell_\infty) \le A_{\mathit{Ha}(0)}(\ell'_0) + A_{\mathit{Ha}(1)}(\ell'_1) + A_{\mathit{Hb}(q')}(\ell_{q'}) + \sum_r \mathit{Ba}(r) + \sum_r \mathit{Bb}(r)`,
 
-where `q'` is the input of the receiving pair of pants other than `q`. The bound does not depend on
-the neck length `L > 4`. -/
+where $`q'` is the input of the receiving pair of pants other than {lean}`q`. The bound does not
+depend on the neck length $`L > 4`. -/
 theorem hamiltonianAction_le_sum_add_sum_add_of_plumbedPerturbation (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -908,27 +927,29 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The energy identity on the truncated plumbed four-punctured sphere, for a manifold target.**
-Plumb the output end of a pair of pants with period-one `C¹` Hamiltonians `Ha` into the input end
-`q ≠ ∞` of one with period-one `C¹` Hamiltonians `Hb`, with `Hb q = Ha ∞`, along a neck of length
-`L > 4`, for Hamiltonians on a finite-dimensional manifold with a nondegenerate two-form, such as a
-closed symplectic manifold. Let `u` be `C¹` on the four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}`, in
-real coordinates. For `R ≥ L/2`, over the truncated plumbed sphere
-`Σ_R = q.plumbedTruncation L R`, the Floer energy of `u` for the plumbed perturbation `K` is the
-symplectic area, plus the Hamiltonian terms of the four boundary circles, minus the integrated
-curvature:
+/-- *The energy identity on the truncated plumbed four-punctured sphere, for a manifold target.*
+Plumb the output end of a pair of pants with period-one $`C^1` Hamiltonians {lean}`Ha` into the
+input end $`q \ne \infty` of one with period-one $`C^1` Hamiltonians {lean}`Hb`, with
+{lean}`Hb q = Ha inf`, along a neck of length $`L > 4`, for Hamiltonians on a finite-dimensional
+manifold with a nondegenerate two-form, such as a closed symplectic manifold. Let {lean}`u` be
+$`C^1` on the four-punctured sphere $`\mathbb{C} \setminus \{0, 1, \psi(1)\}`, in real coordinates.
+For $`R \ge L/2`, over the truncated plumbed sphere
+$`\Sigma_R = \operatorname{plumbedTruncation}(q, L, R)`, the Floer energy of {lean}`u` for the
+plumbed perturbation $`K` is the symplectic area, plus the Hamiltonian terms of the four boundary
+circles, minus the integrated curvature:
 
-`∫_{Σ_R} E = ∫_{Σ_R} u^*ω + ∑_{r ≠ ∞} ∫₀¹ Ha_r(t, ℓ'_r(t)) dt + ∑_{r ≠ q} ±∫₀¹ Hb_r(t, ℓ_r(t)) dt
-  - ∫_{Σ_R} R_K(u)`.
+$`\int_{\Sigma_R} E = \int_{\Sigma_R} u^*\omega + \sum_{r \ne \infty} \int_0^1 \mathit{Ha}_r(t, \ell'_r(t))\, dt + \sum_{r \ne q} \pm\int_0^1 \mathit{Hb}_r(t, \ell_r(t))\, dt - \int_{\Sigma_R} R_K(u)`.
 
-Here `ℓ'_r(t) = u(ψ(φ_r(R + i t)))` runs along the images of the circles `s = R` of the input
-ends of the inserted pair of pants and `ℓ_r(t) = u(φ_r(±R + i t))` along the circles `±s = R` of
-the remaining input and output ends of the receiving one, with the sign `+` on inputs and `-` on
-the output. The circle in the middle of the neck does not contribute: it is both the output circle
-of the inserted pair of pants and the input circle `q` of the receiving one, with the same
-Hamiltonian `Ha ∞ = Hb q`, so its two terms cancel. For a symplectic vector space target the area
-and the Hamiltonian terms combine into the actions of the four loops, in
-`SymplecticForm.integral_floerEnergyDensity_plumbedTruncation_eq_sum_hamiltonianAction`. -/
+Here $`\mathcal{l}'_r(t) = u(\psi(\varphi_r(R + i t)))` runs along the images of the circles
+$`s = R` of the input ends of the inserted pair of pants and
+$`\mathcal{l}_r(t) = u(\varphi_r(\pm R + i t))` along the circles $`\pm s = R` of the remaining
+input and output ends of the receiving one, with the sign $`+` on inputs and $`-` on the output. The
+circle in the middle of the neck does not contribute: it is both the output circle of the inserted
+pair of pants and the input circle {lean}`q` of the receiving one, with the same Hamiltonian
+$`\mathit{Ha}(\infty) = \mathit{Hb}(q)`, so its two terms cancel. For a symplectic vector space
+target the area and the Hamiltonian terms combine into the actions of the four loops, in
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Action")}`TauCeti.SymplecticForm.integral_floerEnergyDensity_plumbedTruncation_eq_sum_hamiltonianAction`.
+-/
 theorem IsNondegenerate.integral_floerEnergyDensity_plumbedTruncation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -1059,12 +1080,13 @@ theorem IsNondegenerate.integral_floerEnergyDensity_plumbedTruncation
   rw [hinputs, hcancel]
   ring
 
-/-- **The energy bound on the truncated plumbed four-punctured sphere, for a manifold target.**
-Under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedTruncation`, if
-`|Ha r| ≤ Ba r` and `|Hb r| ≤ Bb r`, then the Floer energy over `Σ_R` differs from the symplectic
-area plus the Hamiltonian terms of its four boundary circles by at most `∑ r, Ba r + ∑ r, Bb r`,
-uniformly in the neck length `L > 4` and in `R ≥ L/2`. -/
+/-- *The energy bound on the truncated plumbed four-punctured sphere, for a manifold target.* Under
+the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedTruncation`, if
+$`|\mathit{Ha}(r)| \le \mathit{Ba}(r)` and $`|\mathit{Hb}(r)| \le \mathit{Bb}(r)`, then the Floer
+energy over $`\Sigma_R` differs from the symplectic area plus the Hamiltonian terms of its four
+boundary circles by at most {lean}`∑ r, Ba r + ∑ r, Bb r`, uniformly in the neck length $`L > 4` and
+in $`R \ge L/2`. -/
 theorem IsNondegenerate.abs_integral_floerEnergyDensity_plumbedTruncation_sub_le
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -1094,13 +1116,14 @@ theorem IsNondegenerate.abs_integral_floerEnergyDensity_plumbedTruncation_sub_le
   exact ω.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le hq hHa hHb hHas hHbs hab hL
     hBa hBb u _
 
-/-- **The topological energy of a solution on the truncated plumbed four-punctured sphere is
-bounded below, for a manifold target.** Let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on
-`Σ_R` for almost complex structures `J z` on the tangent spaces `T_{u(z)} M` tamed by the
+/-- *The topological energy of a solution on the truncated plumbed four-punctured sphere is bounded
+below, for a manifold target.* Let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` on
+$`\Sigma_R` for almost complex structures $`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by the
 two-form, under the hypotheses of
-`IsNondegenerate.abs_integral_floerEnergyDensity_plumbedTruncation_sub_le`. Since its energy is
-nonnegative, its symplectic area over `Σ_R` plus the Hamiltonian terms of the four boundary
-circles is at least `-(∑ r, Ba r + ∑ r, Bb r)`, whatever the neck length `L > 4` and `R ≥ L/2`. -/
+{name}`IsNondegenerate.abs_integral_floerEnergyDensity_plumbedTruncation_sub_le`. Since its energy
+is nonnegative, its symplectic area over $`\Sigma_R` plus the Hamiltonian terms of the four boundary
+circles is at least {lean}`-(∑ r, Ba r + ∑ r, Bb r)`, whatever the neck length $`L > 4` and
+$`R \ge L/2`. -/
 theorem
     IsNondegenerate.neg_sum_add_sum_le_integral_add_sum_add_sum_of_plumbedTruncation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)

@@ -8,46 +8,50 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Adjoint
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Cokernel
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel of the linearized operator along the pre-glued pair of pants
 
-Let `u` be a Floer pair of pants on `S = ℂ ∖ {0, 1}`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose
-end `q` converges exponentially to a one-periodic orbit `x`, and let `v` be a Floer cylinder
-breaking off that end at `x`. Gluing the broken configuration `(u, v)` starts from the pre-glued
-pair of pants `w_R = preglueEnd q x u v R` (`TauCeti.Floer.preglueEnd`), which is `u` up to the
-height `R - 1` of the end `q` and the translate `v(s - 2R, t)` beyond `R + 1`.
+Let $`u` be a Floer pair of pants on $`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose end $`q` converges exponentially to a
+one-periodic orbit $`x`, and let $`v` be a Floer cylinder breaking off that end at $`x`. Gluing the
+broken configuration $`(u, v)` starts from the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`), which is $`u`
+up to the height $`R - 1` of the end $`q` and the translate $`v(s - 2R, t)` beyond $`R + 1`.
 
-If `u` and `v` are regular in the sense that the formal adjoints `D^*_u` and `D^*_v` satisfy
-injectivity estimates, the formal adjoint along `w_R` satisfies an injectivity estimate whose
-constant does not depend on `R`
-(`eventually_sum_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates`
-in the namespace `TauCeti.SymplecticForm`), with the energy of covector fields read in a family of
-end charts which is the positive end chart on the end `q` and reaches out along the other ends,
-such as the positive end charts themselves or, for the input-exchange family, the recentred chart
-of the output end. This file draws the consequence for the realization
-`D_{w_R} : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operator along `w_R` for the
-cylindrical weight: for every large `R` at which its coefficient field is essentially bounded, the
+If $`u` and $`v` are regular in the sense that the formal adjoints $`D^*_u` and $`D^*_v` satisfy
+injectivity estimates, the formal adjoint along $`w_R` satisfies an injectivity estimate whose
+constant does not depend on $`R`
+({name (full := TauCeti.SymplecticForm.eventually_sum_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates)}`eventually_sum_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates`
+in the namespace {name}`TauCeti.SymplecticForm`), with the energy of covector fields read in a
+family of end charts which is the positive end chart on the end $`q` and reaches out along the other
+ends, such as the positive end charts themselves or, for the input-exchange family, the recentred
+chart of the output end. This file draws the consequence for the realization
+$`D_{w_R} : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operator along $`w_R` for the
+cylindrical weight: for every large $`R` at which its coefficient field is essentially bounded, the
 orthogonal complement of its range is zero
-(`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot` in the namespace
-`TauCeti.SymplecticForm`).
-So the cokernel of the linearized operator along the pre-glued map vanishes for long necks: the
-range of `D_{w_R}` is dense, and `D_{w_R}` is onto whenever its range is closed. This is the
-linear surjectivity on which the gluing of regular broken pairs of pants rests.
+({forward (full := TauCeti.SymplecticForm.eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot)}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot`
+in the namespace {name}`TauCeti.SymplecticForm`). So the cokernel of the linearized operator along
+the pre-glued map vanishes for long necks: the range of $`D_{w_R}` is dense, and $`D_{w_R}` is onto
+whenever its range is closed. This is the linear surjectivity on which the gluing of regular broken
+pairs of pants rests.
 
 The proof applies the vanishing of the cokernel under an injectivity estimate,
-`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot`, to
-`w_R`, which is `C³` on `S` when `u`, `v` and the orbit `x` are
-(`TauCeti.Floer.contDiffOn_preglueEnd`).
+{name}`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot`, to
+$`w_R`, which is $`C^3` on $`S` when $`u`, $`v` and the orbit $`x` are
+({name}`TauCeti.Floer.contDiffOn_preglueEnd`).
 
-The target is a symplectic vector space. A bound on the norm of a right inverse of `D_{w_R}` that
-is uniform in `R`, which the Newton iteration needs, is not treated here.
+The target is a symplectic vector space. A bound on the norm of a right inverse of $`D_{w_R}` that
+is uniform in $`R`, which the Newton iteration needs, is not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the linearized operator along a pre-glued curve.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of the pair of pants.
 -/
 
@@ -62,29 +66,31 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The cokernel along the pre-glued pair of pants vanishes for long necks.** Let `H_q` be
-jointly `C³` period-one Hamiltonians, and let `(J, K_s, K_t)` be Floer data on `S = ℂ ∖ {0, 1}`,
-with `J` `C³` and `K_s`, `K_t` `C⁴` on `S × V`, which far out on the end `q`, beyond the height
-`R₁`, are a `C²` family of structures `J_q(t)` and the pair-of-pants perturbation of `H`. Let `x` be
-a one-periodic orbit of the positive end Hamiltonian `H'_q`. Let `u` be a map that is `C³` on `S`
-and a solution of the Floer equation beyond `R₁` on the end `q`, and let `v` be a `C³` Floer
-cylinder for `J_q(t)` and `H'_q(t) dt`, of period one in `t`. Suppose that `u ∘ φ'_q` converges to
-`x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that
+/-- *The cokernel along the pre-glued pair of pants vanishes for long necks.* Let $`H_q` be jointly
+$`C^3` period-one Hamiltonians, and let $`(J, K_s, K_t)` be Floer data on
+$`S = \mathbb{C} \setminus \{0, 1\}`, with {lean}`J` $`C^3` and $`K_s`, $`K_t` $`C^4` on
+$`S \times V`, which far out on the end {lean}`q`, beyond the height {lean}`R₁`, are a $`C^2` family
+of structures $`J_q(t)` and the pair-of-pants perturbation of {lean}`H`. Let {lean}`x` be a
+one-periodic orbit of the positive end Hamiltonian $`H'_q`. Let {lean}`u` be a map that is $`C^3` on
+$`S` and a solution of the Floer equation beyond {lean}`R₁` on the end {lean}`q`, and let {lean}`v`
+be a $`C^3` Floer cylinder for $`J_q(t)` and $`H'_q(t) dt`, of period one in $`t`. Suppose that
+$`u \circ \varphi'_q` converges to {lean}`x` in $`C^1` at the exponential rate $`\kappa > 0` as
+$`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that
 
-* `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²`
-  covector field `η` with compact support in `S`, where `E_u(η)` is the energy of `η` read in a
-  family `φ` of `C²` end charts beyond the height `T ≥ 0` as the `(0, 1)`-forms
-  `η'_p = η (φ p ·) ∘ (a' + b' J)`, plus the energy of `η` on the truncation `S_T`, and `ρ` is
-  the cylindrical weight; here `φ q` is the positive end chart `φ'_q`, and every chart `φ p`
-  reaches, at `ζ` with `ζ.1 > 0`, at least the height `ζ.1` of the end `p`, as do the positive end
-  charts;
-* `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²`
-  covector fields of period one in `t` vanishing outside a strip.
+* $`D^*_u` satisfies the injectivity estimate $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2`
+  for every $`C^2` covector field $`\eta` with compact support in $`S`, where $`E_u(\eta)` is the
+  energy of $`\eta` read in a family {lean}`φ` of $`C^2` end charts beyond the height $`T \ge 0` as
+  the $`(0, 1)`-forms $`\eta'_p = \eta(\varphi(p, \cdot)) \circ (a' + b' J)`, plus the energy of
+  $`\eta` on the truncation $`S_T`, and $`\rho` is the cylindrical weight; here {lean}`φ q` is the
+  positive end chart $`\varphi'_q`, and every chart $`\varphi p` reaches, at $`\zeta` with
+  $`\zeta_1 > 0`, at least the height $`\zeta_1` of the end $`p`, as do the positive end charts;
+* $`D^*_v` satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}`
+  on $`C^2` covector fields of period one in $`t` vanishing outside a strip.
 
-Then for every large gluing parameter `R` at which the coefficient field of the linearized Floer
-operator along `w_R = preglueEnd q x u v R` on conformal jets is essentially bounded on `S`, the
-orthogonal complement of the range of the realization `D_{w_R} : W^{1,2}_0(S, V) → L²(S, V)` is
-zero. -/
+Then for every large gluing parameter $`R` at which the coefficient field of the linearized Floer
+operator along $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` on conformal jets is essentially
+bounded on $`S`, the orthogonal complement of the range of the realization
+$`D_{w_R} : W^{1,2}_0(S, V) \to L^2(S, V)` is zero. -/
 theorem eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) (q : Puncture) {φ : Puncture → ℝ × ℝ → ℝ × ℝ}

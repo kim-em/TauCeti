@@ -8,61 +8,67 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Regularity
 public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bubble tree at every bubbling point of PSS planes in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold,
-and let `K` be the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a PSS plane `p` with end
-sign `ε`, given by a period-one `C³` Hamiltonian `H` with `|H| ≤ B`, together with structures
-`J(z, x)` tamed by `ω`, `C²` in the charts of `M` and independent of the radial coordinate far out
-on the end. Smooth solutions `uₖ : ℂ → M` of `(du - X_K)^{0,1} = 0` whose capped end actions `aₖ`
-satisfy `ε aₖ ≤ A` have a subsequence converging in `C¹` off a finite set `Z` of bubbling points
-to a PSS plane `v` of finite energy, and every `z ∈ Z` carries a mass `m z ≥ δ`, the energy lost
-there, with `∫_{ℂ \ Z} ρ(v) + ∑ m z ≤ A + B` (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`…_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation`, in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Regularity`).
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`K` be the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS
+plane $`p` with end sign $`\varepsilon`, given by a period-one $`C^3` Hamiltonian $`H` with
+$`|H| \le B`, together with structures $`J(z, x)` tamed by $`\omega`, $`C^2` in the charts of $`M`
+and independent of the radial coordinate far out on the end. Smooth solutions
+$`u_k : \mathbb{C} \to M` of $`(du - X_K)^{0,1} = 0` whose capped end actions $`a_k` satisfy
+$`\varepsilon a_k \le A` have a subsequence converging in $`C^1` off a finite set $`Z` of bubbling
+points to a PSS plane $`v` of finite energy, and every $`z \in Z` carries a mass $`m z \ge \delta`,
+the energy lost there, with $`\int_{\mathbb{C} \setminus Z} \rho(v) + \sum m z \le A + B` (in the
+namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Regularity`).
 
-This file proves that, when every frozen structure `J(z, ·)` is a smooth almost complex structure,
-a further subsequence carries at every bubbling point `z ∈ Z` a bubble tree of mass `m z`
-(`TauCeti.SmoothTwoForm.IsBubbleTree`) for the structure `J(z, ·)` frozen at `z`: a finite tree of
-`J(z, ·)`-holomorphic spheres of finite area, found by rescaling the solutions at `z` level by
-level, with a mass gap. In the same namespace this is
-`exists_pos_forall_exists_isBubbleTree_subseq_off_finset_pssPlanePerturbation`. The masses are
-those of the energy theorem, so the energy lost at a bubbling point is the mass of the tree attached
-there. This is the sphere-tree part of the compactness of the moduli spaces of PSS planes that
-define the PSS maps; the bubble at each bubbling point alone is
-`…_sphereIntegral_mem_Icc_subseq_off_finset_pssPlanePerturbation`, in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Bubble`.
+This file proves that, when every frozen structure $`J(z, \cdot)` is a smooth almost complex
+structure, a further subsequence carries at every bubbling point $`z \in Z` a bubble tree of mass
+$`m z` ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`) for the structure $`J(z, \cdot)` frozen at $`z`:
+a finite tree of $`J(z, \cdot)`-holomorphic spheres of finite area, found by rescaling the solutions
+at $`z` level by level, with a mass gap. In the same namespace this is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_isBubbleTree_subseq_off_finset_pssPlanePerturbation)}`exists_pos_forall_exists_isBubbleTree_subseq_off_finset_pssPlanePerturbation`.
+The masses are those of the energy theorem, so the energy lost at a bubbling point is the mass of
+the tree attached there. This is the sphere-tree part of the compactness of the moduli spaces of PSS
+planes that define the PSS maps; the bubble at each bubbling point alone is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Bubble") (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_pssPlanePerturbation)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_pssPlanePerturbation`,
+in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Bubble`.
 
-The trees at the finitely many bubbling points are built one point at a time, on a closed disc
-about the point that meets `Z` only there, and found along a single subsequence
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_forall_mem_exists_isBubbleTree`, in
-`TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree`). Its hypotheses over compact windows of the
-plane, uniform tameness and bounded Hamiltonian vector fields, hold on the closed manifold `M`
-because the two components of the perturbation are `C³` (in the same namespace,
-`exists_strictMono_forall_mem_exists_isBubbleTree_of_contMDiff`, in the same module, and
-`TauCeti.Floer.PSSPlane.contMDiff_uncurry_perturbation`), and the energy densities of the
-solutions are integrable over the whole plane by the energy bound `A + B` of a PSS plane with
-bounded end action (in the same namespace,
-`integrable_and_integral_floerEnergyDensity_pssPlanePerturbation_le`, in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Basic`). This step holds for any finite set of
-points carrying masses, as at the bubbling points of any limit of PSS planes, and is stated so
-(`exists_strictMono_forall_mem_exists_isBubbleTree_pssPlanePerturbation`, in the same namespace):
-the broken limit of PSS planes, with its chain of levels along the end, uses it for the bubbling
-points of its limit plane (in the same namespace,
-`exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_pssPlanePerturbation`, in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.BrokenLimit`).
+The trees at the finitely many bubbling points are built one point at a time, on a closed disc about
+the point that meets $`Z` only there, and found along a single subsequence
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_forall_mem_exists_isBubbleTree`, in
+{module}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Tree`). Its hypotheses over compact windows of
+the plane, uniform tameness and bounded Hamiltonian vector fields, hold on the closed manifold $`M`
+because the two components of the perturbation are $`C^3` (in the same namespace,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_forall_mem_exists_isBubbleTree_of_contMDiff)}`exists_strictMono_forall_mem_exists_isBubbleTree_of_contMDiff`,
+in the same module, and {name}`TauCeti.Floer.PSSPlane.contMDiff_uncurry_perturbation`), and the
+energy densities of the solutions are integrable over the whole plane by the energy bound $`A + B`
+of a PSS plane with bounded end action (in the same namespace,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrable_and_integral_floerEnergyDensity_pssPlanePerturbation_le)}`integrable_and_integral_floerEnergyDensity_pssPlanePerturbation_le`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Basic`). This step holds for any
+finite set of points carrying masses, as at the bubbling points of any limit of PSS planes, and is
+stated so
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_forall_mem_exists_isBubbleTree_pssPlanePerturbation)}`exists_strictMono_forall_mem_exists_isBubbleTree_pssPlanePerturbation`,
+in the same namespace): the broken limit of PSS planes, with its chain of levels along the end, uses
+it for the bubbling points of its limit plane (in the same namespace,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.BrokenLimit")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_pssPlanePerturbation`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.BrokenLimit`).
 
 Trees at the bubbling points of the Floer cylinders breaking off the end are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.6 (bubbling off at the points where energy
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.6 (bubbling off at the points where energy
   concentrates), the proof of Theorem 5.3.1 (the bubble tree) and Chapter 12 (the PSS
   isomorphism).
 -/
@@ -83,21 +89,24 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
 
-/-- **Bubble trees at prescribed bubbling points of PSS planes in a closed manifold.** Let `ω` be
-a nondegenerate two-form on a closed manifold `M`, let `K` be the perturbation of a PSS plane `p`
-with end sign `ε` given by a period-one `C³` Hamiltonian `H` with `|H| ≤ B`, and let `J(z, x)` be
-structures on the tangent spaces of `M`, tamed by `ω` and `C²` read in the chart at every point of
-`M`. Let `e : M → F` be an injective `C¹` map into a normed space, such as the Whitney embedding.
+/-- *Bubble trees at prescribed bubbling points of PSS planes in a closed manifold.* Let {lean}`ω`
+be a nondegenerate two-form on a closed manifold {lean}`M`, let $`K` be the perturbation of a PSS
+plane {lean}`p` with end sign $`\varepsilon` given by a period-one $`C^3` Hamiltonian {lean}`H` with
+$`|H| \le B`, and let $`J(z, x)` be structures on the tangent spaces of {lean}`M`, tamed by
+{lean}`ω` and $`C^2` read in the chart at every point of {lean}`M`. Let $`e : M \to F` be an
+injective $`C^1` map into a normed space, such as the Whitney embedding.
 
-Let `uₖ` be smooth solutions of `(du - X_K)^{0,1} = 0` on the plane for `J(z, u)`, whose end loops,
-each capped by the disc of the plane that it bounds, have capped actions converging to `aₖ` with
-`ε aₖ ≤ A`, and let a finite set `Z` of the plane, at whose points every frozen structure `J(z, ·)`
-is a smooth almost complex structure, carry masses `m z > 0`: for small `r > 0`, the
-energies of `uₖ` over `B_r(z)` converge to `m z + ∫_{B_r(z) \ {z}} f` for a function `f`
-integrable off `Z`, as at the bubbling points of Gromov–Floer compactness, where `f` is the energy
-density of the limit. Then along one subsequence `φ` every `z ∈ Z` carries a bubble tree of mass
-`m z` along `u ∘ φ`, for the smooth structure `J₀ = J(z, ·)` frozen at `z`, with a mass gap
-`η > 0` (`TauCeti.SmoothTwoForm.IsBubbleTree`, for the trivial rescaling `w ↦ u_{φ n}(0 + 1 • w)`).
+Let $`u_k` be smooth solutions of $`(du - X_K)^{0,1} = 0` on the plane for $`J(z, u)`, whose end
+loops, each capped by the disc of the plane that it bounds, have capped actions converging to $`a_k`
+with $`\varepsilon a_k \le A`, and let a finite set {lean}`Z` of the plane, at whose points every
+frozen structure $`J(z, \cdot)` is a smooth almost complex structure, carry masses $`m z > 0`: for
+small $`r > 0`, the energies of $`u_k` over $`B_r(z)` converge to
+$`m z + \int_{B_r(z) \setminus \{z\}} f` for a function {lean}`f` integrable off {lean}`Z`, as at
+the bubbling points of Gromov–Floer compactness, where {lean}`f` is the energy density of the limit.
+Then along one subsequence $`\varphi` every $`z \in Z` carries a bubble tree of mass $`m z` along
+$`u \circ \varphi`, for the smooth structure $`J_0 = J(z, \cdot)` frozen at $`z`, with a mass gap
+$`\eta > 0` ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`, for the trivial rescaling
+$`w \mapsto u_{\varphi n}(0 + 1 \cdot w)`).
 -/
 theorem exists_strictMono_forall_mem_exists_isBubbleTree_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
@@ -139,32 +148,35 @@ theorem exists_strictMono_forall_mem_exists_isBubbleTree_pssPlanePerturbation
     (fun n ↦ (hu n).contMDiffOn) (fun n y _ ↦ hfl n y) hint (subset_univ _) hJ₀
     (by rwa [← compl_eq_univ_sdiff]) hm hm₀
 
-/-- **Gromov–Floer compactness of PSS planes in a closed manifold, with a bubble tree at every
-bubbling point.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `K` be the
-perturbation of a PSS plane `p` with end sign `ε` given by a period-one `C³` Hamiltonian `H` with
-`|H| ≤ B`, and let `J(z, x)` be structures on the tangent spaces of `M`, tamed by `ω` and `C²` read
-in the chart at every point of `M`, which far out on the end are structures `J_∞(t, x)` in the end
-coordinates, `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀` where `φ` is the end lift of the positive
-plane, and with every frozen structure `J(z, ·)` a smooth almost complex structure. Let
-`e : M → F` be an injective `C¹` map into a normed space, such as the Whitney embedding. There is a
-threshold `δ > 0` with the following property.
+/-- *Gromov–Floer compactness of PSS planes in a closed manifold, with a bubble tree at every
+bubbling point.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`K`
+be the perturbation of a PSS plane {lean}`p` with end sign $`\varepsilon` given by a period-one
+$`C^3` Hamiltonian {lean}`H` with $`|H| \le B`, and let $`J(z, x)` be structures on the tangent
+spaces of {lean}`M`, tamed by {lean}`ω` and $`C^2` read in the chart at every point of {lean}`M`,
+which far out on the end are structures $`J_{\infty}(t, x)` in the end coordinates,
+$`J(\varphi(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0` where $`\varphi` is the end lift of the
+positive plane, and with every frozen structure $`J(z, \cdot)` a smooth almost complex structure.
+Let $`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney embedding.
+There is a threshold $`\delta > 0` with the following property.
 
-Let `uₖ` be smooth solutions of `(du - X_K)^{0,1} = 0` on the plane for `J(z, u)`, whose end loops
-along the circles `‖w‖ = exp (2πR)`, each capped by the disc `uₖ ∘ endDisc R` of the plane that it
-bounds, have capped actions converging to `aₖ` as `R → ∞`, with `ε aₖ ≤ A`. Then there are a
-subsequence `φ`, a finite set `Z` of the plane, a map `v` and masses `m` such that, along `φ`,
+Let $`u_k` be smooth solutions of $`(du - X_K)^{0,1} = 0` on the plane for $`J(z, u)`, whose end
+loops along the circles $`\|w\| = \exp(2\pi R)`, each capped by the disc
+{forward_lean}`uₖ ∘ endDisc R` of the plane that it bounds, have capped actions converging to $`a_k`
+as $`R \to \infty`, with $`\varepsilon a_k \le A`. Then there are a subsequence $`\varphi`, a finite
+set $`Z` of the plane, a map $`v` and masses $`m` such that, along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ`;
-* `v` is `C¹` off `Z`, and the solutions converge to `v` off `Z`, locally uniformly after applying
-  `e` and pointwise in `M`, and in `C¹` in every chart of `M`;
-* `v` solves the Floer equation `(dv - X_K)^{0,1} = 0` off `Z` for `J(z, v)`, with integrable
+* every disc about a point of $`Z` eventually carries energy at least $`\delta`;
+* $`v` is $`C^1` off $`Z`, and the solutions converge to $`v` off $`Z`, locally uniformly after
+  applying {lean}`e` and pointwise in {lean}`M`, and in $`C^1` in every chart of {lean}`M`;
+* $`v` solves the Floer equation $`(dv - X_K)^{0,1} = 0` off $`Z` for $`J(z, v)`, with integrable
   energy density;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for small `ε > 0` the energies of `u_{φ n}` over
-  `B_ε(z)` converge to `m z` plus the energy of `v` over the punctured disc, and
-  `∫_{ℂ \ Z} ρ(v) + ∑ m z ≤ A + B`;
-* every point `z ∈ Z` carries a bubble tree of mass `m z` along `u ∘ φ`, for the smooth structure
-  `J₀ = J(z, ·)` frozen at `z`, with a mass gap `η > 0`
-  (`TauCeti.SmoothTwoForm.IsBubbleTree`, for the trivial rescaling `w ↦ u_{φ n}(0 + 1 • w)`). -/
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for small $`\varepsilon > 0` the energies
+  of $`u_{\varphi n}` over $`B_{\varepsilon}(z)` converge to $`m z` plus the energy of $`v` over the
+  punctured disc, and $`\int_{\mathbb{C} \setminus Z} \rho(v) + \sum m z \le A + B`;
+* every point $`z \in Z` carries a bubble tree of mass $`m z` along $`u \circ \varphi`, for the
+  smooth structure $`J_0 = J(z, \cdot)` frozen at $`z`, with a mass gap $`\eta > 0`
+  ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`, for the trivial rescaling
+  $`w \mapsto u_{\varphi n}(0 + 1 \cdot w)`). -/
 theorem exists_pos_forall_exists_isBubbleTree_subseq_off_finset_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) {B : ℝ}

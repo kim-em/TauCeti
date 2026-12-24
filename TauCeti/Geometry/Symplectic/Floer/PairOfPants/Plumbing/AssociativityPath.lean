@@ -7,83 +7,94 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.MovingEnds
 public import TauCeti.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A path of moving-end configurations between the two associativity compositions
 
-The associativity of the pair-of-pants product compares `(a ⋆ b) ⋆ c` with `a ⋆ (b ⋆ c)`. Each
-composition is a plumbed four-punctured sphere, and with the Hamiltonian of its neck switched off
-its datum is a datum on a sphere with three moving input ends
-(`TauCeti.Floer.plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation`). Write
-`f = exp (-2πL) / 4` for the plumbing factor of the neck length `L`. Labelling the inputs
-`a`, `b`, `c` in this order, the two configurations of centers and scales are
+The associativity of the pair-of-pants product compares $`(a \star b) \star c` with
+$`a \star (b \star c)`. Each composition is a plumbed four-punctured sphere, and with the
+Hamiltonian of its neck switched off its datum is a datum on a sphere with three moving input ends
+({name}`TauCeti.Floer.plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation`). Write
+$`f = \exp(-2\pi L) / 4` for the plumbing factor of the neck length $`L`. Labelling the inputs $`a`,
+$`b`, $`c` in this order, the two configurations of centers and scales are
 
-* for `(a ⋆ b) ⋆ c`: `a` at `0` with scale `f`, `b` at `f` with scale `-f`, `c` at `1` with
-  scale `-1`;
-* for `a ⋆ (b ⋆ c)`: `a` at `0` with scale `1`, `b` at `1` with scale `-f`, `c` at `1 - f` with
-  scale `f`.
+* for $`(a \star b) \star c`: $`a` at $`0` with scale $`f`, $`b` at $`f` with scale $`-f`, $`c` at
+  $`1` with scale $`-1`;
+* for $`a \star (b \star c)`: $`a` at $`0` with scale $`1`, $`b` at $`1` with scale $`-f`, $`c` at
+  $`1 - f` with scale $`f`.
 
-In the first, `a` and `b` sit on the small affine copy `w ↦ f w` of the pair of pants; in the
-second, `b` and `c` sit on the copy `w ↦ 1 - f w`. This file joins the two by an explicit smooth
-path of configurations `τ ↦ (associativityCenter f τ, associativityScale f τ)`, constant for
-`τ ≤ 0` and for `τ ≥ 1`. On the eight intervals `[k/8, (k+1)/8]` it moves one center or one scale
-along a segment, reparametrized by the smooth transition `β(8τ - k)`:
+In the first, $`a` and $`b` sit on the small affine copy $`w \mapsto f w` of the pair of pants; in
+the second, $`b` and $`c` sit on the copy $`w \mapsto 1 - f w`. This file joins the two by an
+explicit smooth path of configurations
+{forward_lean (ns := TauCeti.Floer)}`fun τ ↦ (associativityCenter f τ, associativityScale f τ)`,
+constant for $`\tau \le 0` and for $`\tau \ge 1`. On the eight intervals $`[k/8, (k+1)/8]` it moves
+one center or one scale along a segment, reparametrized by the smooth transition
+$`\beta(8\tau - k)`:
 
-1. the scale of `c` shrinks from `-1` to `-f`;
-2. `c` moves up from `1` to `1 + i`;
-3. `b` moves along the real axis from `f` to `1`, passing under `c`;
-4. `c` moves left to `1 - f + i`;
-5. and 6. the scale of `c` turns from `-f` through `i f` to `f`, avoiding `0`;
-7. `c` moves down to `1 - f`;
-8. the scale of `a` grows from `f` to `1`.
+1. the scale of $`c` shrinks from $`-1` to $`-f`;
+2. $`c` moves up from $`1` to $`1 + i`;
+3. $`b` moves along the real axis from $`f` to $`1`, passing under $`c`;
+4. $`c` moves left to $`1 - f + i`;
+5. and 6. the scale of $`c` turns from $`-f` through $`i f` to $`f`, avoiding $`0`;
+7. $`c` moves down to $`1 - f`;
+8. the scale of $`a` grows from $`f` to $`1`.
 
-For `0 ≤ f` and `3 f ≤ 1`, which holds for every neck length `L ≥ 0`, along the whole path the
-discs `‖w - c_i‖ < ‖a_i‖ / 2` of the three input ends are pairwise disjoint
-(`TauCeti.Floer.pairwise_add_le_norm_associativityCenter_sub`) and lie in the disc
-`‖w‖ ≤ 2 exp (2π)` on which the output datum vanishes
-(`TauCeti.Floer.norm_associativityCenter_add_le`); the centers themselves lie in the disc
-`‖w‖ ≤ 3 / 2` (`TauCeti.Floer.norm_associativityCenter_le`). For `0 < f` the scales do not vanish
-(`TauCeti.Floer.associativityScale_ne_zero`). The same holds for the smaller discs
-`‖w - c_i‖ < ‖a_i‖ exp (-2π) / 2` on which the input data are supported
-(`TauCeti.Floer.pairwise_mul_exp_add_le_norm_associativityCenter_sub`,
-`TauCeti.Floer.norm_associativityCenter_add_mul_exp_le`), the separation hypotheses of the data
-on spheres with moving input ends. The pairs `(τ, z)` with `z` off the centers form an open set
-(`TauCeti.Floer.isOpen_setOf_forall_ne_associativityCenter`). Therefore the data
-`K_τ = puncturedSpherePerturbation (associativityCenter f τ) (associativityScale f τ) H Hout`
-form a family that is smooth jointly in `f` and `τ`
-(`TauCeti.Floer.contMDiffAt_puncturedSpherePerturbation_associativity`), which is `H_i(t) dt` far
-out on each input end and `Hout(t) dt` far out on the output end at every `τ`
-(`TauCeti.Floer.puncturedSpherePerturbation_cylindricalEndLift`,
-`TauCeti.Floer.puncturedSpherePerturbation_cylindricalEndLift_inf`), and whose integrated curvature
-along any map into a manifold is bounded uniformly in `τ`
-(`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_puncturedSpherePerturbation_associativity_le`).
-For the plumbing factor `f = exp (-2πL) / 4` of a neck length `L`, the configuration at `τ ≤ 0` is
-that of the plumbed sphere of `(a ⋆ b) ⋆ c`
-(`TauCeti.Floer.associativityCenter_eq_plumbingMap_of_nonpos`,
-`TauCeti.Floer.associativityScale_eq_plumbingFactor_of_nonpos`), and at `τ ≥ 1`, with the inputs
-relabelled by `finRotate 3`, that of `a ⋆ (b ⋆ c)`
-(`TauCeti.Floer.associativityCenter_comp_finRotate_of_one_le`,
-`TauCeti.Floer.associativityScale_comp_finRotate_of_one_le`). In particular the input discs of
-both plumbed spheres are separated (`TauCeti.Floer.pairwise_mul_exp_add_le_norm_plumbingMap_sub`,
-`TauCeti.Floer.norm_plumbingMap_add_mul_exp_le`). So at `τ ≤ 0` the datum is the plumbed
-datum of `(a ⋆ b) ⋆ c` with the neck switched off
-(`TauCeti.Floer.puncturedSpherePerturbation_associativity_of_nonpos`), and at `τ ≥ 1` that of
-`a ⋆ (b ⋆ c)` (`TauCeti.Floer.puncturedSpherePerturbation_associativity_of_one_le`).
+For $`0 \le f` and $`3 f \le 1`, which holds for every neck length $`L \ge 0`, along the whole path
+the discs $`\|w - c_i\| < \|a_i\| / 2` of the three input ends are pairwise disjoint
+({forward}`TauCeti.Floer.pairwise_add_le_norm_associativityCenter_sub`) and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)` on which the output datum vanishes
+({forward}`TauCeti.Floer.norm_associativityCenter_add_le`); the centers themselves lie in the disc
+$`\|w\| \le 3 / 2` ({forward}`TauCeti.Floer.norm_associativityCenter_le`). For $`0 < f` the scales
+do not vanish ({forward}`TauCeti.Floer.associativityScale_ne_zero`). The same holds for the smaller
+discs $`\|w - c_i\| < \|a_i\| \exp (-2\pi) / 2` on which the input data are supported
+({forward}`TauCeti.Floer.pairwise_mul_exp_add_le_norm_associativityCenter_sub`,
+{forward}`TauCeti.Floer.norm_associativityCenter_add_mul_exp_le`), the separation hypotheses of the
+data on spheres with moving input ends. The pairs $`(\tau, z)` with $`z` off the centers form an
+open set ({forward}`TauCeti.Floer.isOpen_setOf_forall_ne_associativityCenter`). Therefore the data
+$`K_\tau` = {name}`TauCeti.Floer.puncturedSpherePerturbation` applied to
+{forward_lean (ns := TauCeti.Floer)}`associativityCenter f τ`,
+{forward_lean (ns := TauCeti.Floer)}`associativityScale f τ`, $`H` and $`\mathit{Hout}` form a
+family that is smooth jointly in $`f` and $`\tau`
+({forward}`TauCeti.Floer.contMDiffAt_puncturedSpherePerturbation_associativity`), which is
+$`H_i(t) dt` far out on each input end and $`\mathit{Hout}(t)\, dt` far out on the output end at
+every $`\tau` ({name}`TauCeti.Floer.puncturedSpherePerturbation_cylindricalEndLift`,
+{name}`TauCeti.Floer.puncturedSpherePerturbation_cylindricalEndLift_inf`), and whose integrated
+curvature along any map into a manifold is bounded uniformly in $`\tau`
+({forward (full := TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_puncturedSpherePerturbation_associativity_le)}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_puncturedSpherePerturbation_associativity_le`).
+For the plumbing factor $`f = \exp(-2\pi L) / 4` of a neck length $`L`, the configuration at
+$`\tau \le 0` is that of the plumbed sphere of $`(a \star b) \star c`
+({forward}`TauCeti.Floer.associativityCenter_eq_plumbingMap_of_nonpos`,
+{forward}`TauCeti.Floer.associativityScale_eq_plumbingFactor_of_nonpos`), and at $`\tau \ge 1`, with
+the inputs relabelled by {lean}`finRotate 3`, that of $`a \star (b \star c)`
+({forward}`TauCeti.Floer.associativityCenter_comp_finRotate_of_one_le`,
+{forward}`TauCeti.Floer.associativityScale_comp_finRotate_of_one_le`). In particular the input discs
+of both plumbed spheres are separated
+({forward}`TauCeti.Floer.pairwise_mul_exp_add_le_norm_plumbingMap_sub`,
+{forward}`TauCeti.Floer.norm_plumbingMap_add_mul_exp_le`). So at $`\tau \le 0` the datum is the
+plumbed datum of $`(a \star b) \star c` with the neck switched off
+({forward}`TauCeti.Floer.puncturedSpherePerturbation_associativity_of_nonpos`), and at $`\tau \ge 1`
+that of $`a \star (b \star c)`
+({forward}`TauCeti.Floer.puncturedSpherePerturbation_associativity_of_one_le`).
 
-Concatenated with the families `λ ↦ K_λ` that switch the neck Hamiltonian back on at either end
-(`TauCeti.Floer.plumbedPerturbation_update_smul`), this path joins the plumbed data of the two
-compositions through Floer data with the same end Hamiltonians. The end data of the two pairs of
-pants of each composition, read off from the input, output and neck data, are
-`TauCeti.Floer.associativityLeftInserted`, `TauCeti.Floer.associativityLeftReceiving`,
-`TauCeti.Floer.associativityRightInserted` and `TauCeti.Floer.associativityRightReceiving`; they
-take values in any type, such as Hamiltonians or almost complex structures.
+Concatenated with the families $`\lambda \mapsto K_\lambda` that switch the neck Hamiltonian back on
+at either end ({name}`TauCeti.Floer.plumbedPerturbation_update_smul`), this path joins the plumbed
+data of the two compositions through Floer data with the same end Hamiltonians. The end data of the
+two pairs of pants of each composition, read off from the input, output and neck data, are
+{forward}`TauCeti.Floer.associativityLeftInserted`,
+{forward}`TauCeti.Floer.associativityLeftReceiving`,
+{forward}`TauCeti.Floer.associativityRightInserted` and
+{forward}`TauCeti.Floer.associativityRightReceiving`; they take values in any type, such as
+Hamiltonians or almost complex structures.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through the family of
   four-punctured spheres between its two degenerations.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Sections 9 and 10, on
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Sections 9 and 10, on
   families of punctured surfaces with cylindrical ends and consistent perturbation data over them.
 -/
 
@@ -102,17 +113,18 @@ section Path
 
 variable {f τ : ℝ}
 
-/-- **The centers along the associativity path.** The input `a` stays at `0`; `b` moves from `f`
-to `1` during the third eighth of the path; `c` moves from `1` up to `1 + i`, left to
-`1 - f + i`, and down to `1 - f`, during the second, fourth and seventh eighths. -/
+/-- *The centers along the associativity path.* The input $`a` stays at $`0`; $`b` moves from
+{lean}`f` to $`1` during the third eighth of the path; $`c` moves from $`1` up to $`1 + i`, left to
+$`1 - f + i`, and down to $`1 - f`, during the second, fourth and seventh eighths. -/
 def associativityCenter (f τ : ℝ) : Fin 3 → ℂ :=
   ![0, ((f + (1 - f) * smoothTransition (8 * τ - 2) : ℝ) : ℂ),
     ((1 - f * smoothTransition (8 * τ - 3) : ℝ) : ℂ) +
       ((smoothTransition (8 * τ - 1) - smoothTransition (8 * τ - 6) : ℝ) : ℂ) * Complex.I]
 
-/-- **The scales along the associativity path.** The scale of `b` is `-f` throughout; the scale
-of `c` shrinks from `-1` to `-f` during the first eighth of the path and turns through `i f` to
-`f` during the fifth and sixth; the scale of `a` grows from `f` to `1` during the last eighth. -/
+/-- *The scales along the associativity path.* The scale of $`b` is $`-f` throughout; the scale of
+$`c` shrinks from $`-1` to $`-f` during the first eighth of the path and turns through $`i f` to
+{lean}`f` during the fifth and sixth; the scale of $`a` grows from {lean}`f` to $`1` during the last
+eighth. -/
 def associativityScale (f τ : ℝ) : Fin 3 → ℂ :=
   ![((f + (1 - f) * smoothTransition (8 * τ - 7) : ℝ) : ℂ), -(f : ℂ),
     ((-1 + (1 - f) * smoothTransition (8 * τ) + f * smoothTransition (8 * τ - 4) +
@@ -171,11 +183,11 @@ theorem associativityScale_two (f τ : ℝ) :
       f * smoothTransition (8 * τ - 5) := by
   simp [associativityScale_two]
 
-/-- The transition of the `k`-th eighth vanishes before it starts. -/
+/-- The transition of the {lean}`k`-th eighth vanishes before it starts. -/
 private theorem stage_eq_zero {k : ℝ} (h : 8 * τ ≤ k) : smoothTransition (8 * τ - k) = 0 :=
   smoothTransition.zero_of_nonpos (by linarith)
 
-/-- The transition of the `k`-th eighth is `1` after it ends. -/
+/-- The transition of the {lean}`k`-th eighth is $`1` after it ends. -/
 private theorem stage_eq_one {k : ℝ} (h : k + 1 ≤ 8 * τ) : smoothTransition (8 * τ - k) = 1 :=
   smoothTransition.one_of_one_le (by linarith)
 
@@ -183,11 +195,11 @@ private theorem stage_eq_one {k : ℝ} (h : k + 1 ≤ 8 * τ) : smoothTransition
 private theorem stage_zero_eq_zero (h : 8 * τ ≤ 0) : smoothTransition (8 * τ) = 0 :=
   smoothTransition.zero_of_nonpos h
 
-/-- The transition of the first eighth is `1` after it ends. -/
+/-- The transition of the first eighth is $`1` after it ends. -/
 private theorem stage_zero_eq_one (h : 1 ≤ 8 * τ) : smoothTransition (8 * τ) = 1 :=
   smoothTransition.one_of_one_le h
 
-/-- **The path starts at the configuration of `(a ⋆ b) ⋆ c`.** -/
+/-- *The path starts at the configuration of $`(a \star b) \star c`.* -/
 theorem associativityCenter_of_nonpos (hτ : τ ≤ 0) :
     associativityCenter f τ = ![0, (f : ℂ), 1] := by
   funext i
@@ -197,7 +209,7 @@ theorem associativityCenter_of_nonpos (hτ : τ ≤ 0) :
   · simp [associativityCenter_two, stage_eq_zero (show 8 * τ ≤ 1 by linarith),
       stage_eq_zero (show 8 * τ ≤ 3 by linarith), stage_eq_zero (show 8 * τ ≤ 6 by linarith)]
 
-/-- **The path starts at the configuration of `(a ⋆ b) ⋆ c`.** -/
+/-- *The path starts at the configuration of $`(a \star b) \star c`.* -/
 theorem associativityScale_of_nonpos (hτ : τ ≤ 0) :
     associativityScale f τ = ![(f : ℂ), -(f : ℂ), -1] := by
   funext i
@@ -207,7 +219,7 @@ theorem associativityScale_of_nonpos (hτ : τ ≤ 0) :
   · simp [associativityScale_two, stage_zero_eq_zero (show 8 * τ ≤ 0 by linarith),
       stage_eq_zero (show 8 * τ ≤ 4 by linarith), stage_eq_zero (show 8 * τ ≤ 5 by linarith)]
 
-/-- **The path ends at the configuration of `a ⋆ (b ⋆ c)`.** -/
+/-- *The path ends at the configuration of $`a \star (b \star c)`.* -/
 theorem associativityCenter_of_one_le (hτ : 1 ≤ τ) :
     associativityCenter f τ = ![0, 1, 1 - (f : ℂ)] := by
   funext i
@@ -217,7 +229,7 @@ theorem associativityCenter_of_one_le (hτ : 1 ≤ τ) :
   · simp [associativityCenter_two, stage_eq_one (show 1 + 1 ≤ 8 * τ by linarith),
       stage_eq_one (show 3 + 1 ≤ 8 * τ by linarith), stage_eq_one (show 6 + 1 ≤ 8 * τ by linarith)]
 
-/-- **The path ends at the configuration of `a ⋆ (b ⋆ c)`.** -/
+/-- *The path ends at the configuration of $`a \star (b \star c)`.* -/
 theorem associativityScale_of_one_le (hτ : 1 ≤ τ) :
     associativityScale f τ = ![1, -(f : ℂ), (f : ℂ)] := by
   funext i
@@ -231,7 +243,7 @@ theorem associativityScale_of_one_le (hτ : 1 ≤ τ) :
     push_cast
     ring
 
-/-- **The path of centers is smooth jointly in the plumbing factor and the parameter.** -/
+/-- *The path of centers is smooth jointly in the plumbing factor and the parameter.* -/
 theorem contDiff_uncurry_associativityCenter {n : ℕ∞} :
     ContDiff ℝ n (uncurry associativityCenter) := by
   refine contDiff_pi.2 fun i => ?_
@@ -242,11 +254,11 @@ theorem contDiff_uncurry_associativityCenter {n : ℕ∞} :
   · simp only [Fin.reduceFinMk, uncurry_def, associativityCenter_two, ← Complex.ofRealCLM_apply]
     fun_prop
 
-/-- **The path of centers is smooth.** -/
+/-- *The path of centers is smooth.* -/
 theorem contDiff_associativityCenter {n : ℕ∞} (f : ℝ) : ContDiff ℝ n (associativityCenter f) :=
   contDiff_uncurry_associativityCenter.comp (contDiff_const.prodMk contDiff_id)
 
-/-- **The path of scales is smooth jointly in the plumbing factor and the parameter.** -/
+/-- *The path of scales is smooth jointly in the plumbing factor and the parameter.* -/
 theorem contDiff_uncurry_associativityScale {n : ℕ∞} :
     ContDiff ℝ n (uncurry associativityScale) := by
   refine contDiff_pi.2 fun i => ?_
@@ -258,13 +270,14 @@ theorem contDiff_uncurry_associativityScale {n : ℕ∞} :
   · simp only [Fin.reduceFinMk, uncurry_def, associativityScale_two, ← Complex.ofRealCLM_apply]
     fun_prop
 
-/-- **The path of scales is smooth.** -/
+/-- *The path of scales is smooth.* -/
 theorem contDiff_associativityScale {n : ℕ∞} (f : ℝ) : ContDiff ℝ n (associativityScale f) :=
   contDiff_uncurry_associativityScale.comp (contDiff_const.prodMk contDiff_id)
 
-/-- **The parameters and the points off the centers form an open set.** The pairs `(τ, z)` with `z`,
-in real coordinates, off the three centers `associativityCenter f τ i` form an open subset of
-`ℝ × (ℝ × ℝ)`: the set over which the data of the associativity family are smooth. -/
+/-- *The parameters and the points off the centers form an open set.* The pairs $`(\tau, z)` with
+$`z`, in real coordinates, off the three centers {forward_lean}`associativityCenter f τ i` form an
+open subset of $`\mathbb{R} \times (\mathbb{R} \times \mathbb{R})`: the set over which the data of
+the associativity family are smooth. -/
 theorem isOpen_setOf_forall_ne_associativityCenter (f : ℝ) :
     IsOpen {q : ℝ × (ℝ × ℝ) |
       ∀ i, Complex.equivRealProdCLM.symm q.2 ≠ associativityCenter f q.1 i} :=
@@ -273,7 +286,7 @@ theorem isOpen_setOf_forall_ne_associativityCenter (f : ℝ) :
 
 /-! #### Norm estimates along the path -/
 
-/-- After the first eighth, the scale of `c` has norm at most `f`. -/
+/-- After the first eighth, the scale of $`c` has norm at most {lean}`f`. -/
 private theorem norm_associativityScale_two_le (hf : 0 ≤ f) (hτ : 1 ≤ 8 * τ) :
     ‖associativityScale f τ 2‖ ≤ f := by
   refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
@@ -288,7 +301,7 @@ private theorem norm_associativityScale_two_le (hf : 0 ≤ f) (hτ : 1 ≤ 8 * �
   · rw [stage_eq_one (by linarith), abs_of_nonneg (by nlinarith), abs_of_nonneg (by nlinarith)]
     linarith
 
-/-- The scale of `c` has norm at most `1`. -/
+/-- The scale of $`c` has norm at most $`1`. -/
 private theorem norm_associativityScale_two_le_one (hf : 0 ≤ f) (hf₁ : f ≤ 1) :
     ‖associativityScale f τ 2‖ ≤ 1 := by
   rcases le_or_gt 1 (8 * τ) with h | h
@@ -302,7 +315,7 @@ private theorem norm_associativityScale_two_le_one (hf : 0 ≤ f) (hf₁ : f ≤
   rw [abs_of_nonpos (by nlinarith)]
   nlinarith
 
-/-- The norm of the scale of `a`. -/
+/-- The norm of the scale of $`a`. -/
 private theorem norm_associativityScale_zero (hf : 0 ≤ f) :
     ‖associativityScale f τ 0‖ = f + (1 - f) * smoothTransition (8 * τ - 7) := by
   rw [associativityScale_zero]
@@ -311,16 +324,16 @@ private theorem norm_associativityScale_zero (hf : 0 ≤ f) :
   have := smoothTransition.le_one (8 * τ - 7)
   nlinarith
 
-/-- The norm of the scale of `b`. -/
+/-- The norm of the scale of $`b`. -/
 private theorem norm_associativityScale_one (hf : 0 ≤ f) : ‖associativityScale f τ 1‖ = f := by
   rw [associativityScale_one, norm_neg, Complex.norm_of_nonneg hf]
 
-/-- The norm of the center of `b`. -/
+/-- The norm of the center of $`b`. -/
 private theorem norm_associativityCenter_one (hf : 0 ≤ f) (hf₁ : f ≤ 1) :
     ‖associativityCenter f τ 1‖ = f + (1 - f) * smoothTransition (8 * τ - 2) :=
   Complex.norm_of_nonneg (add_nonneg hf (mul_nonneg (by linarith) (smoothTransition.nonneg _)))
 
-/-- **The scales along the associativity path do not vanish.** -/
+/-- *The scales along the associativity path do not vanish.* -/
 theorem associativityScale_ne_zero (hf : 0 < f) (τ : ℝ) (i : Fin 3) :
     associativityScale f τ i ≠ 0 := by
   have h₀ := smoothTransition.nonneg (8 * τ)
@@ -354,7 +367,7 @@ theorem associativityScale_ne_zero (hf : 0 < f) (τ : ℝ) (i : Fin 3) :
       rw [stage_zero_eq_one (by linarith), stage_eq_one (by linarith)] at hre
       nlinarith
 
-/-- The discs of the inputs `a` and `b` are disjoint: `b` has reached `1` before `a` starts to
+/-- The discs of the inputs $`a` and $`b` are disjoint: $`b` has reached $`1` before $`a` starts to
 grow. -/
 private theorem associativity_add_le_norm_sub_zero_one (hf : 0 ≤ f) (hf₁ : f ≤ 1) :
     ‖associativityScale f τ 0‖ / 2 + ‖associativityScale f τ 1‖ / 2 ≤
@@ -369,8 +382,8 @@ private theorem associativity_add_le_norm_sub_zero_one (hf : 0 ≤ f) (hf₁ : f
   · rw [stage_eq_one (k := 2) (by linarith)]
     nlinarith
 
-/-- The discs of the inputs `a` and `c` are disjoint: the real part of `c` stays at least
-`1 - f`. -/
+/-- The discs of the inputs $`a` and $`c` are disjoint: the real part of $`c` stays at least
+$`1 - f`. -/
 private theorem associativity_add_le_norm_sub_zero_two (hf : 0 ≤ f) (hf₃ : 3 * f ≤ 1) :
     ‖associativityScale f τ 0‖ / 2 + ‖associativityScale f τ 2‖ / 2 ≤
       ‖associativityCenter f τ 0 - associativityCenter f τ 2‖ := by
@@ -390,7 +403,7 @@ private theorem associativity_add_le_norm_sub_zero_two (hf : 0 ≤ f) (hf₃ : 3
   · have := norm_associativityScale_two_le hf (τ := τ) (by linarith)
     nlinarith
 
-/-- The discs of the inputs `b` and `c` are disjoint: `c` passes above `b` while `b` moves. -/
+/-- The discs of the inputs $`b` and $`c` are disjoint: $`c` passes above $`b` while $`b` moves. -/
 private theorem associativity_add_le_norm_sub_one_two (hf : 0 ≤ f) (hf₃ : 3 * f ≤ 1) :
     ‖associativityScale f τ 1‖ / 2 + ‖associativityScale f τ 2‖ / 2 ≤
       ‖associativityCenter f τ 1 - associativityCenter f τ 2‖ := by
@@ -415,9 +428,9 @@ private theorem associativity_add_le_norm_sub_one_two (hf : 0 ≤ f) (hf₃ : 3 
       abs_of_nonneg (by linarith)]
     linarith
 
-/-- **The input discs stay disjoint along the associativity path.** For `0 ≤ f` and `3 f ≤ 1`,
-the discs `‖w - c_i‖ < ‖a_i‖ / 2` of the three input ends are pairwise disjoint at every point of
-the path. -/
+/-- *The input discs stay disjoint along the associativity path.* For $`0 \le f` and $`3 f \le 1`,
+the discs $`\|w - c_i\| < \|a_i\| / 2` of the three input ends are pairwise disjoint at every point
+of the path. -/
 theorem pairwise_add_le_norm_associativityCenter_sub (hf : 0 ≤ f) (hf₃ : 3 * f ≤ 1) (τ : ℝ) :
     Pairwise fun i j => ‖associativityScale f τ i‖ / 2 + ‖associativityScale f τ j‖ / 2 ≤
       ‖associativityCenter f τ i - associativityCenter f τ j‖ := by
@@ -439,12 +452,12 @@ theorem pairwise_add_le_norm_associativityCenter_sub (hf : 0 ≤ f) (hf₃ : 3 *
     exact hbc
   · exact absurd rfl hij
 
-/-- **The centers along the associativity path stay in the disc of radius `3 / 2`.** For
-`0 ≤ f ≤ 1`, the centers `0`, `f + (1 - f) β` and `1 - f β' + (β₁ - β₆) i` of the path, with
-`β`, `β'`, `β₁`, `β₆` values of the smooth transition in `[0, 1]`, have norm at most `3 / 2`: the
-first two lie in `[0, 1]`, and the third has real part in `[0, 1]` and imaginary part in
-`[-1, 1]`. So the part `|w| ≥ 2` of the output end stays at distance at least `|w| / 4` from every
-center. -/
+/-- *The centers along the associativity path stay in the disc of radius $`3 / 2`.* For
+$`0 \le f \le 1`, the centers $`0`, $`f + (1 - f) \beta` and $`1 - f \beta' + (\beta_1 - \beta_6) i`
+of the path, with $`\beta`, $`\beta'`, $`\beta_1`, $`\beta_6` values of the smooth transition in
+$`[0, 1]`, have norm at most $`3 / 2`: the first two lie in $`[0, 1]`, and the third has real part
+in $`[0, 1]` and imaginary part in $`[-1, 1]`. So the part $`|w| \ge 2` of the output end stays at
+distance at least $`|w| / 4` from every center. -/
 theorem norm_associativityCenter_le (hf : 0 ≤ f) (hf₁ : f ≤ 1) (τ : ℝ) (i : Fin 3) :
     ‖associativityCenter f τ i‖ ≤ 3 / 2 := by
   have h₁ := smoothTransition.nonneg (8 * τ - 1)
@@ -473,9 +486,9 @@ theorem norm_associativityCenter_le (hf : 0 ≤ f) (hf₁ : f ≤ 1) (τ : ℝ) 
         abs_nonneg (smoothTransition (8 * τ - 1) - smoothTransition (8 * τ - 6))]
     nlinarith [norm_nonneg (associativityCenter f τ 2)]
 
-/-- **The input discs stay inside the disc where the output datum vanishes.** For `0 ≤ f ≤ 1`,
-every input disc `‖w - c_i‖ < ‖a_i‖ / 2` along the associativity path lies in the disc
-`‖w‖ ≤ 2 exp (2π)`. -/
+/-- *The input discs stay inside the disc where the output datum vanishes.* For $`0 \le f \le 1`,
+every input disc $`\|w - c_i\| < \|a_i\| / 2` along the associativity path lies in the disc
+$`\|w\| \le 2 \exp (2\pi)`. -/
 theorem norm_associativityCenter_add_le (hf : 0 ≤ f) (hf₁ : f ≤ 1) (τ : ℝ) (i : Fin 3) :
     ‖associativityCenter f τ i‖ + ‖associativityScale f τ i‖ / 2 ≤ 2 * Real.exp (2 * π) := by
   have hexp : 2 ≤ Real.exp (2 * π) := by
@@ -492,15 +505,15 @@ theorem norm_associativityCenter_add_le (hf : 0 ≤ f) (hf₁ : f ≤ 1) (τ : �
     · exact norm_associativityScale_two_le_one hf hf₁
   linarith
 
-/-- The disc `‖w - c‖ < ‖a‖ exp (-2π) / 2`, on which the datum of an input end of center `c` and
-scale `a` is supported, lies in the disc `‖w - c‖ < ‖a‖ / 2`. -/
+/-- The disc $`\|w - c\| < \|a\| \exp (-2\pi) / 2`, on which the datum of an input end of center
+$`c` and scale {lean}`a` is supported, lies in the disc $`\|w - c\| < \|a\| / 2`. -/
 private theorem norm_mul_exp_div_two_le (a : ℂ) : ‖a‖ * Real.exp (-(2 * π)) / 2 ≤ ‖a‖ / 2 := by
   have := norm_nonneg a
   nlinarith [exp_neg_two_pi_lt_one]
 
-/-- **The supports of the input data stay disjoint along the associativity path.** For `0 ≤ f` and
-`3 f ≤ 1`, the discs `‖w - c_i‖ < ‖a_i‖ exp (-2π) / 2` of the three input ends, on which their
-data are supported, are pairwise disjoint at every point of the path. -/
+/-- *The supports of the input data stay disjoint along the associativity path.* For $`0 \le f` and
+$`3 f \le 1`, the discs $`\|w - c_i\| < \|a_i\| \exp (-2\pi) / 2` of the three input ends, on which
+their data are supported, are pairwise disjoint at every point of the path. -/
 theorem pairwise_mul_exp_add_le_norm_associativityCenter_sub (hf : 0 ≤ f) (hf₃ : 3 * f ≤ 1)
     (τ : ℝ) :
     Pairwise fun i j => ‖associativityScale f τ i‖ * Real.exp (-(2 * π)) / 2 +
@@ -509,9 +522,9 @@ theorem pairwise_mul_exp_add_le_norm_associativityCenter_sub (hf : 0 ≤ f) (hf�
   (add_le_add (norm_mul_exp_div_two_le _) (norm_mul_exp_div_two_le _)).trans
     (pairwise_add_le_norm_associativityCenter_sub hf hf₃ τ hij)
 
-/-- **The supports of the input data stay inside the disc where the output datum vanishes.** For
-`0 ≤ f ≤ 1`, every disc `‖w - c_i‖ < ‖a_i‖ exp (-2π) / 2` along the associativity path lies in the
-disc `‖w‖ ≤ 2 exp (2π)`. -/
+/-- *The supports of the input data stay inside the disc where the output datum vanishes.* For
+$`0 \le f \le 1`, every disc $`\|w - c_i\| < \|a_i\| \exp (-2\pi) / 2` along the associativity path
+lies in the disc $`\|w\| \le 2 \exp (2\pi)`. -/
 theorem norm_associativityCenter_add_mul_exp_le (hf : 0 ≤ f) (hf₁ : f ≤ 1) (τ : ℝ) (i : Fin 3) :
     ‖associativityCenter f τ i‖ + ‖associativityScale f τ i‖ * Real.exp (-(2 * π)) / 2 ≤
       2 * Real.exp (2 * π) :=
@@ -526,10 +539,10 @@ section Ends
 
 variable {τ L : ℝ}
 
-/-- **The supports of the input data stay disjoint along the path with a plumbing factor.** For
-the plumbing factor `f = exp (-2πL) / 4` of a neck length `L ≥ 0`, the discs
-`‖w - c_i‖ < ‖a_i‖ exp (-2π) / 2` of the three input ends are pairwise disjoint at every point of
-the path. -/
+/-- *The supports of the input data stay disjoint along the path with a plumbing factor.* For the
+plumbing factor $`f = \exp(-2\pi L) / 4` of a neck length $`L \ge 0`, the discs
+$`\|w - c_i\| < \|a_i\| \exp (-2\pi) / 2` of the three input ends are pairwise disjoint at every
+point of the path. -/
 theorem pairwise_mul_exp_add_le_norm_associativityCenter_sub_of_nonneg (hL : 0 ≤ L) (τ : ℝ) :
     Pairwise fun i j =>
       ‖associativityScale (Real.exp (-(2 * π * L)) / 4) τ i‖ * Real.exp (-(2 * π)) / 2 +
@@ -539,10 +552,10 @@ theorem pairwise_mul_exp_add_le_norm_associativityCenter_sub_of_nonneg (hL : 0 �
   pairwise_mul_exp_add_le_norm_associativityCenter_sub (by positivity)
     (by linarith [Real.exp_le_one_iff.2 (by nlinarith [pi_pos] : -(2 * π * L) ≤ 0)]) τ
 
-/-- **The supports of the input data stay inside the disc where the output datum vanishes, along
-the path with a plumbing factor.** For the plumbing factor `f = exp (-2πL) / 4` of a neck length
-`L ≥ 0`, every disc `‖w - c_i‖ < ‖a_i‖ exp (-2π) / 2` along the path lies in the disc
-`‖w‖ ≤ 2 exp (2π)`. -/
+/-- *The supports of the input data stay inside the disc where the output datum vanishes, along
+the path with a plumbing factor.* For the plumbing factor $`f = \exp(-2\pi L) / 4` of a neck length
+$`L \ge 0`, every disc $`\|w - c_i\| < \|a_i\| \exp (-2\pi) / 2` along the path lies in the disc
+$`\|w\| \le 2 \exp (2\pi)`. -/
 theorem norm_associativityCenter_add_mul_exp_le_of_nonneg (hL : 0 ≤ L) (τ : ℝ) (i : Fin 3) :
     ‖associativityCenter (Real.exp (-(2 * π * L)) / 4) τ i‖ +
         ‖associativityScale (Real.exp (-(2 * π * L)) / 4) τ i‖ * Real.exp (-(2 * π)) / 2 ≤
@@ -550,38 +563,39 @@ theorem norm_associativityCenter_add_mul_exp_le_of_nonneg (hL : 0 ≤ L) (τ : �
   norm_associativityCenter_add_mul_exp_le (by positivity)
     (by linarith [Real.exp_le_one_iff.2 (by nlinarith [pi_pos] : -(2 * π * L) ≤ 0)]) τ i
 
-/-- **The centers along the path with a plumbing factor stay in the disc of radius `3 / 2`.** For
-the plumbing factor `f = exp (-2πL) / 4` of a neck length `L ≥ 0`, every center along the path has
-norm at most `3 / 2`. -/
+/-- *The centers along the path with a plumbing factor stay in the disc of radius $`3 / 2`.* For the
+plumbing factor $`f = \exp(-2\pi L) / 4` of a neck length $`L \ge 0`, every center along the path
+has norm at most $`3 / 2`. -/
 theorem norm_associativityCenter_le_of_nonneg (hL : 0 ≤ L) (τ : ℝ) (i : Fin 3) :
     ‖associativityCenter (Real.exp (-(2 * π * L)) / 4) τ i‖ ≤ 3 / 2 :=
   norm_associativityCenter_le (by positivity)
     (by linarith [Real.exp_le_one_iff.2 (by nlinarith [pi_pos] : -(2 * π * L) ≤ 0)]) τ i
 
-/-- **The path starts at the plumbed configuration of `(a ⋆ b) ⋆ c`.** For `τ ≤ 0` and the
-plumbing factor `f = exp (-2πL) / 4`, the centers of the associativity path are the centers `c_0`,
-`ψ(1)` and `c_1` of the sphere obtained by plumbing the output end of a pair of pants into the
-input end `0` of another, where `ψ` is the plumbing map. -/
+/-- *The path starts at the plumbed configuration of $`(a \star b) \star c`.* For $`\tau \le 0` and
+the plumbing factor $`f = \exp(-2\pi L) / 4`, the centers of the associativity path are the centers
+$`c_0`, $`\psi(1)` and $`c_1` of the sphere obtained by plumbing the output end of a pair of pants
+into the input end $`0` of another, where $`\psi` is the plumbing map. -/
 theorem associativityCenter_eq_plumbingMap_of_nonpos (hτ : τ ≤ 0) :
     associativityCenter (Real.exp (-(2 * π * L)) / 4) τ =
       ![zero.endCenter, zero.plumbingMap L 1, one.endCenter] := by
   rw [associativityCenter_of_nonpos hτ, plumbingMap_apply, plumbingFactor_zero]
   simp
 
-/-- **The path starts at the plumbed configuration of `(a ⋆ b) ⋆ c`.** For `τ ≤ 0` and the
-plumbing factor `f = exp (-2πL) / 4`, the scales of the associativity path are the scales `f`,
-`-f` and `2 b_1` of the sphere obtained by plumbing the output end of a pair of pants into the
-input end `0` of another, where `b_1` is the scale of the end `1`. -/
+/-- *The path starts at the plumbed configuration of $`(a \star b) \star c`.* For $`\tau \le 0` and
+the plumbing factor $`f = \exp(-2\pi L) / 4`, the scales of the associativity path are the scales
+$`f`, $`-f` and $`2 b_1` of the sphere obtained by plumbing the output end of a pair of pants into
+the input end $`0` of another, where $`b_1` is the scale of the end $`1`. -/
 theorem associativityScale_eq_plumbingFactor_of_nonpos (hτ : τ ≤ 0) :
     associativityScale (Real.exp (-(2 * π * L)) / 4) τ =
       ![zero.plumbingFactor L, -zero.plumbingFactor L, 2 * one.endScale] := by
   rw [associativityScale_of_nonpos hτ, plumbingFactor_zero]
   simp
 
-/-- **The path ends at the plumbed configuration of `a ⋆ (b ⋆ c)`.** For `τ ≥ 1` and the plumbing
-factor `f = exp (-2πL) / 4`, the centers of the associativity path, listed from the input `b`
-(`finRotate 3`), are the centers `c_1`, `ψ(1)` and `c_0` of the sphere obtained by plumbing the
-output end of a pair of pants into the input end `1` of another, where `ψ` is the plumbing map. -/
+/-- *The path ends at the plumbed configuration of $`a \star (b \star c)`.* For $`\tau \ge 1` and
+the plumbing factor $`f = \exp(-2\pi L) / 4`, the centers of the associativity path, listed from the
+input $`b` ({lean}`finRotate 3`), are the centers $`c_1`, $`\psi(1)` and $`c_0` of the sphere
+obtained by plumbing the output end of a pair of pants into the input end $`1` of another, where
+$`\psi` is the plumbing map. -/
 theorem associativityCenter_comp_finRotate_of_one_le (hτ : 1 ≤ τ) :
     associativityCenter (Real.exp (-(2 * π * L)) / 4) τ ∘ finRotate 3 =
       ![one.endCenter, one.plumbingMap L 1, zero.endCenter] := by
@@ -590,11 +604,11 @@ theorem associativityCenter_comp_finRotate_of_one_le (hτ : 1 ≤ τ) :
   funext i
   fin_cases i <;> simp [sub_eq_add_neg]
 
-/-- **The path ends at the plumbed configuration of `a ⋆ (b ⋆ c)`.** For `τ ≥ 1` and the plumbing
-factor `f = exp (-2πL) / 4`, the scales of the associativity path, listed from the input `b`
-(`finRotate 3`), are the scales `-f`, `f` and `2 b_0` of the sphere obtained by plumbing the
-output end of a pair of pants into the input end `1` of another, where `b_0` is the scale of the
-end `0`. -/
+/-- *The path ends at the plumbed configuration of $`a \star (b \star c)`.* For $`\tau \ge 1` and
+the plumbing factor $`f = \exp(-2\pi L) / 4`, the scales of the associativity path, listed from the
+input $`b` ({lean}`finRotate 3`), are the scales $`-f`, $`f` and $`2 b_0` of the sphere obtained by
+plumbing the output end of a pair of pants into the input end $`1` of another, where $`b_0` is the
+scale of the end $`0`. -/
 theorem associativityScale_comp_finRotate_of_one_le (hτ : 1 ≤ τ) :
     associativityScale (Real.exp (-(2 * π * L)) / 4) τ ∘ finRotate 3 =
       ![one.plumbingFactor L, -one.plumbingFactor L, 2 * zero.endScale] := by
@@ -602,11 +616,11 @@ theorem associativityScale_comp_finRotate_of_one_le (hτ : 1 ≤ τ) :
   funext i
   fin_cases i <;> simp
 
-/-- **The input discs of a plumbed sphere are disjoint.** Plumb the output end of a pair of pants
-into the input end `q ≠ ∞` of another along a neck of length `L ≥ 0`, and let `r` be the other
-input. The discs `‖w - c_i‖ < ‖a_i‖ exp (-2π) / 2` of the three input ends, of centers `c_q`,
-`ψ(1)`, `c_r` and scales `f`, `-f`, `2 b_r`, are pairwise disjoint: this configuration is an
-endpoint of the associativity path. -/
+/-- *The input discs of a plumbed sphere are disjoint.* Plumb the output end of a pair of pants into
+the input end $`q \ne \infty` of another along a neck of length $`L \ge 0`, and let {lean}`r` be the
+other input. The discs $`\|w - c_i\| < \|a_i\| \exp (-2\pi) / 2` of the three input ends, of centers
+$`c_q`, $`\psi(1)`, $`c_r` and scales $`f`, $`-f`, $`2 b_r`, are pairwise disjoint: this
+configuration is an endpoint of the associativity path. -/
 theorem pairwise_mul_exp_add_le_norm_plumbingMap_sub {q r : Puncture} (hq : q ≠ inf)
     (hrq : r ≠ q) (hr : r ≠ inf) (hL : 0 ≤ L) :
     Pairwise fun i j =>
@@ -626,9 +640,10 @@ theorem pairwise_mul_exp_add_le_norm_plumbingMap_sub {q r : Puncture} (hq : q �
     exact (pairwise_mul_exp_add_le_norm_associativityCenter_sub_of_nonneg hL 1).comp_of_injective
       (finRotate 3).injective
 
-/-- **The input discs of a plumbed sphere lie in the disc `‖w‖ ≤ 2 exp (2π)`.** For the plumbed
-sphere of `pairwise_mul_exp_add_le_norm_plumbingMap_sub`, every disc
-`‖w - c_i‖ < ‖a_i‖ exp (-2π) / 2` of its three input ends lies in the disc `‖w‖ ≤ 2 exp (2π)`. -/
+/-- *The input discs of a plumbed sphere lie in the disc $`\|w\| \le 2 \exp (2\pi)`.* For the
+plumbed sphere of {name}`pairwise_mul_exp_add_le_norm_plumbingMap_sub`, every disc
+$`\|w - c_i\| < \|a_i\| \exp (-2\pi) / 2` of its three input ends lies in the disc
+$`\|w\| \le 2 \exp (2\pi)`. -/
 theorem norm_plumbingMap_add_mul_exp_le {q r : Puncture} (hq : q ≠ inf) (hrq : r ≠ q)
     (hr : r ≠ inf) (hL : 0 ≤ L) (i : Fin 3) :
     ‖(![q.endCenter, q.plumbingMap L 1, r.endCenter] : Fin 3 → ℂ) i‖ +
@@ -643,11 +658,11 @@ theorem norm_plumbingMap_add_mul_exp_le {q r : Puncture} (hq : q ≠ inf) (hrq :
       ← associativityScale_comp_finRotate_of_one_le (τ := 1) le_rfl]
     exact norm_associativityCenter_add_mul_exp_le_of_nonneg hL 1 (finRotate 3 i)
 
-/-- **At its start the family is the composition `(a ⋆ b) ⋆ c`.** For `τ ≤ 0` and the plumbing
-factor `f = exp (-2πL) / 4` of a neck length `L ≥ 0`, the datum of the sphere with the input ends
-of the associativity path is the plumbed datum of the output end of a pair of pants with
-Hamiltonians `Ha` glued into the input end `0` of one with Hamiltonians `Hb`, with the neck
-Hamiltonian switched off. -/
+/-- *At its start the family is the composition $`(a \star b) \star c`.* For $`\tau \le 0` and the
+plumbing factor $`f = \exp(-2\pi L) / 4` of a neck length $`L \ge 0`, the datum of the sphere with
+the input ends of the associativity path is the plumbed datum of the output end of a pair of pants
+with Hamiltonians {lean}`Ha` glued into the input end $`0` of one with Hamiltonians {lean}`Hb`, with
+the neck Hamiltonian switched off. -/
 theorem puncturedSpherePerturbation_associativity_of_nonpos (hτ : τ ≤ 0) (hL : 0 ≤ L)
     (Ha Hb : Puncture → ℝ → M → ℝ) :
     puncturedSpherePerturbation (associativityCenter (Real.exp (-(2 * π * L)) / 4) τ)
@@ -658,12 +673,12 @@ theorem puncturedSpherePerturbation_associativity_of_nonpos (hτ : τ ≤ 0) (hL
     (by simp) (by simp) hL, associativityCenter_eq_plumbingMap_of_nonpos hτ,
     associativityScale_eq_plumbingFactor_of_nonpos hτ]
 
-/-- **At its end the family is the composition `a ⋆ (b ⋆ c)`.** For `τ ≥ 1` and the plumbing
-factor `f = exp (-2πL) / 4` of a neck length `L ≥ 0`, the datum of the sphere with the input ends
-of the associativity path is the plumbed datum of the output end of a pair of pants with
-Hamiltonians `Ha` glued into the input end `1` of one with Hamiltonians `Hb`, with the neck
-Hamiltonian switched off. The inputs `a`, `b`, `c` carry the Hamiltonians `Hb 0`, `Ha 0`,
-`Ha 1`. -/
+/-- *At its end the family is the composition $`a \star (b \star c)`.* For $`\tau \ge 1` and the
+plumbing factor $`f = \exp(-2\pi L) / 4` of a neck length $`L \ge 0`, the datum of the sphere with
+the input ends of the associativity path is the plumbed datum of the output end of a pair of pants
+with Hamiltonians {lean}`Ha` glued into the input end $`1` of one with Hamiltonians {lean}`Hb`, with
+the neck Hamiltonian switched off. The inputs $`a`, $`b`, $`c` carry the Hamiltonians
+{lean}`Hb zero`, {lean}`Ha zero`, {lean}`Ha one`. -/
 theorem puncturedSpherePerturbation_associativity_of_one_le (hτ : 1 ≤ τ) (hL : 0 ≤ L)
     (Ha Hb : Puncture → ℝ → M → ℝ) :
     puncturedSpherePerturbation (associativityCenter (Real.exp (-(2 * π * L)) / 4) τ)
@@ -679,8 +694,8 @@ theorem puncturedSpherePerturbation_associativity_of_one_le (hτ : 1 ≤ τ) (hL
   congr 1
   exact (Fintype.sum_equiv (finRotate 3) _ _ fun i => by fin_cases i <;> simp).symm
 
-/-- The centers of the associativity path with the plumbing factor `exp (-2πL) / 4` are
-continuous jointly in the neck length `L` and the parameter `τ`. -/
+/-- The centers of the associativity path with the plumbing factor $`\exp(-2\pi L) / 4` are
+continuous jointly in the neck length $`L` and the parameter $`\tau`. -/
 theorem continuous_associativityCenter_apply (i : Fin 3) :
     Continuous fun q : ℝ × ℝ =>
       associativityCenter (Real.exp (-(2 * π * q.1)) / 4) q.2 i :=
@@ -696,29 +711,31 @@ section Compositions
 
 variable {α : Type*}
 
-/-- The end data of the inserted pair of pants of `(x₁ x₂) x₃`: the data `A 0` and `A 1` of the
-first two inputs on its inputs, and the neck datum `G` on its output. -/
+/-- The end data of the inserted pair of pants of $`(x_1 x_2) x_3`: the data {lean}`A 0` and
+{lean}`A 1` of the first two inputs on its inputs, and the neck datum {lean}`G` on its output. -/
 def associativityLeftInserted (A : Fin 3 → α) (G : α) : Puncture → α
   | zero => A 0
   | one => A 1
   | inf => G
 
-/-- The end data of the receiving pair of pants of `(x₁ x₂) x₃`: the neck datum `G` on its input
-`0`, the datum `A 2` of the third input on its input `1`, and the output datum `Aout`. -/
+/-- The end data of the receiving pair of pants of $`(x_1 x_2) x_3`: the neck datum {lean}`G` on its
+input $`0`, the datum {lean}`A 2` of the third input on its input $`1`, and the output datum
+{lean}`Aout`. -/
 def associativityLeftReceiving (A : Fin 3 → α) (Aout G : α) : Puncture → α
   | zero => G
   | one => A 2
   | inf => Aout
 
-/-- The end data of the inserted pair of pants of `x₁ (x₂ x₃)`: the data `A 1` and `A 2` of the
-last two inputs on its inputs, and the neck datum `G'` on its output. -/
+/-- The end data of the inserted pair of pants of $`x_1 (x_2 x_3)`: the data {lean}`A 1` and
+{lean}`A 2` of the last two inputs on its inputs, and the neck datum {lean}`G'` on its output. -/
 def associativityRightInserted (A : Fin 3 → α) (G' : α) : Puncture → α
   | zero => A 1
   | one => A 2
   | inf => G'
 
-/-- The end data of the receiving pair of pants of `x₁ (x₂ x₃)`: the datum `A 0` of the first
-input on its input `0`, the neck datum `G'` on its input `1`, and the output datum `Aout`. -/
+/-- The end data of the receiving pair of pants of $`x_1 (x_2 x_3)`: the datum {lean}`A 0` of the
+first input on its input $`0`, the neck datum {lean}`G'` on its input $`1`, and the output datum
+{lean}`Aout`. -/
 def associativityRightReceiving (A : Fin 3 → α) (Aout G' : α) : Puncture → α
   | zero => A 0
   | one => G'
@@ -759,28 +776,28 @@ variable (A : Fin 3 → α) (Aout G : α)
 
 variable {S : Set α} {A Aout G}
 
-/-- The end data of the inserted pair of pants of `(x₁ x₂) x₃` lie in any set containing the
+/-- The end data of the inserted pair of pants of $`(x_1 x_2) x_3` lie in any set containing the
 input data and the neck datum. -/
 theorem associativityLeftInserted_mem (hA : ∀ i, A i ∈ S) (hG : G ∈ S) (p : Puncture) :
     associativityLeftInserted A G p ∈ S := by
   cases p
   exacts [hA 0, hA 1, hG]
 
-/-- The end data of the receiving pair of pants of `(x₁ x₂) x₃` lie in any set containing the
+/-- The end data of the receiving pair of pants of $`(x_1 x_2) x_3` lie in any set containing the
 input, output and neck data. -/
 theorem associativityLeftReceiving_mem (hA : ∀ i, A i ∈ S) (hAout : Aout ∈ S) (hG : G ∈ S)
     (p : Puncture) : associativityLeftReceiving A Aout G p ∈ S := by
   cases p
   exacts [hG, hA 2, hAout]
 
-/-- The end data of the inserted pair of pants of `x₁ (x₂ x₃)` lie in any set containing the
+/-- The end data of the inserted pair of pants of $`x_1 (x_2 x_3)` lie in any set containing the
 input data and the neck datum. -/
 theorem associativityRightInserted_mem (hA : ∀ i, A i ∈ S) (hG : G ∈ S) (p : Puncture) :
     associativityRightInserted A G p ∈ S := by
   cases p
   exacts [hA 1, hA 2, hG]
 
-/-- The end data of the receiving pair of pants of `x₁ (x₂ x₃)` lie in any set containing the
+/-- The end data of the receiving pair of pants of $`x_1 (x_2 x_3)` lie in any set containing the
 input, output and neck data. -/
 theorem associativityRightReceiving_mem (hA : ∀ i, A i ∈ S) (hAout : Aout ∈ S) (hG : G ∈ S)
     (p : Puncture) : associativityRightReceiving A Aout G p ∈ S := by
@@ -797,9 +814,9 @@ variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
   {H : Fin 3 → ℝ → M → ℝ} {Hout : ℝ → M → ℝ} {f τ : ℝ}
 
-/-- **The data along the associativity path form a smooth family.** For period-one Hamiltonians
-of class `C^n` and `0 < f`, the datum of the sphere with the input ends of the associativity
-path is `C^n` jointly in the plumbing factor `f`, the parameter `τ`, the domain point and the
+/-- *The data along the associativity path form a smooth family.* For period-one Hamiltonians of
+class $`C^n` and $`0 < f`, the datum of the sphere with the input ends of the associativity path is
+$`C^n` jointly in the plumbing factor {lean}`f`, the parameter {lean}`τ`, the domain point and the
 target point, at every domain point other than the three centers. -/
 theorem contMDiffAt_puncturedSpherePerturbation_associativity {n : ℕ∞}
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (H i)))
@@ -829,12 +846,13 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {H : Fin 3 → ℝ → M → ℝ} {Hout : ℝ → M → ℝ} {f : ℝ}
 
-/-- **The curvature along the associativity path is bounded uniformly.** Let the inputs `a`, `b`,
-`c` carry period-one `C¹` Hamiltonians `H i` on a manifold `M` with a two-form `ω`, with
-`|H i| ≤ B i`, and let the output carry a period-one `C¹` Hamiltonian `Hout` with `|Hout| ≤ Bout`.
-For `0 < f` and `3 f ≤ 1`, at every point `τ` of the associativity path and for every map `u` into
-`M`, the integral over the plane of `|R_K(z, u(z))|` for the datum `K` of the sphere with the input
-ends of the path is at most `∑ i, B i + Bout`. -/
+/-- *The curvature along the associativity path is bounded uniformly.* Let the inputs $`a`, $`b`,
+$`c` carry period-one $`C^1` Hamiltonians $`H(i)` on a manifold {lean}`M` with a two-form {lean}`ω`,
+with $`|H i| \le B i`, and let the output carry a period-one $`C^1` Hamiltonian {lean}`Hout` with
+$`|\mathit{Hout}| \le \mathit{Bout}`. For $`0 < f` and $`3 f \le 1`, at every point {lean}`τ` of the
+associativity path and for every map {lean}`u` into {lean}`M`, the integral over the plane of
+$`|R_K(z, u(z))|` for the datum $`K` of the sphere with the input ends of the path is at most
+{lean}`∑ i, B i + Bout`. -/
 theorem lintegral_enorm_hamiltonianCurvature_puncturedSpherePerturbation_associativity_le
     (ω : SmoothTwoForm I M) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)

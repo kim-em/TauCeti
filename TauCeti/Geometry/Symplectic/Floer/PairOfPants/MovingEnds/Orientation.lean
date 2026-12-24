@@ -10,85 +10,92 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Fredholm
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Geometry.Symplectic.Floer.Continuation.Path
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation transport on spheres with moving input ends along paths of data and maps
 
-A sphere with moving input ends is the plane minus the centers `c i` of its input ends, with
-nonzero scales `a i`, and an output end at `∞`; its input ends are charted by
-`ψ_i = realChart (z ↦ c i + a i φ₀(z))` and its output end by the positive end chart `φ'_∞`. These
-are the domains of the associativity family of the pair-of-pants product. Let `u` be a map on it
-into a finite-dimensional symplectic inner product space `(V, ω)`, converging along the ends to
-nondegenerate one-periodic orbits, and let `D_u : W^{1,2}_0 → L²` be the realization
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
-`TauCeti.Floer.movingEndsWeight c`) of the linearized Floer operator of Floer data
-`(J, K_s, K_t)` which beyond `s = 2` in every end chart are the end data: families `J_e i (t)` and
-`J_out (t)` of almost complex structures and the datum
-`TauCeti.Floer.puncturedSpherePerturbation c a H Hout` of the moving input ends. Orienting the
-moduli spaces of such spheres, hence counting them with signs, starts from orientations of the
-determinant lines `det (ker D_u) ⊗ (det (coker D_u))^*`, which must be compared for different
-choices of the data over the core.
+A sphere with moving input ends is the plane minus the centers $`c(i)` of its input ends, with
+nonzero scales $`a(i)`, and an output end at $`\infty`; its input ends are charted by
+$`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))` and its output end by the
+positive end chart $`\varphi'_{\infty}`. These are the domains of the associativity family of the
+pair-of-pants product. Let $`u` be a map on it into a finite-dimensional symplectic inner product
+space $`(V, \omega)`, converging along the ends to nondegenerate one-periodic orbits, and let
+$`D_u : W^{1,2}_0 \to L^2` be the realization
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
+$`\operatorname{movingEndsWeight}(c)`) of the linearized Floer operator of Floer data
+$`(J, K_s, K_t)` which beyond $`s = 2` in every end chart are the end data: families $`J_e i (t)`
+and $`J_{\mathrm{out}}(t)` of almost complex structures and the datum
+$`\operatorname{puncturedSpherePerturbation}(c, a, H, \mathit{Hout})` of the moving input ends.
+Orienting the moduli spaces of such spheres, hence counting them with signs, starts from
+orientations of the determinant lines $`\det(\ker D_u) \otimes (\det(\operatorname{coker} D_u))^*`,
+which must be compared for different choices of the data over the core.
 
-Along a path `μ ↦ (J_μ, K_{s,μ}, K_{t,μ})` of such data with fixed end data the operators depend
-continuously on `μ`
-(`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_movingEnds_family`), so
+Along a path $`\mu \mapsto (J_{\mu}, K_{s,\mu}, K_{t,\mu})` of such data with fixed end data the
+operators depend continuously on $`\mu`
+({name}`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_movingEnds_family`), so
 orientations of their determinant lines are transported along the path
-(`TauCeti.detLineOrientationTransport`). This file proves, in the namespace
-`TauCeti.SymplecticForm`, that the transport depends only on the endpoints of the path
-(`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr`), and that transport
-around a loop of data is trivial
-(`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_eq_map`). So the
-determinant lines are orientable over every loop of data with fixed end data, and the orientation
-of one determinant line that transport assigns to an orientation of another does not depend on the
-path of data joining them. These are the counterparts for spheres with moving input ends of the
-statements in the same namespace for cylinders
-(`detLineOrientationTransport_floerSobolevOperator_congr`) and for the pair of pants
-(`detLineOrientationTransport_floerConformalSobolevOperator_pairOfPants_congr`).
+({name}`TauCeti.detLineOrientationTransport`). This file proves, in the namespace
+{name}`TauCeti.SymplecticForm`, that the transport depends only on the endpoints of the path
+({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr`),
+and that transport around a loop of data is trivial
+({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_eq_map`).
+So the determinant lines are orientable over every loop of data with fixed end data, and the
+orientation of one determinant line that transport assigns to an orientation of another does not
+depend on the path of data joining them. These are the counterparts for spheres with moving input
+ends of the statements in the same namespace for cylinders
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Orientation")}`TauCeti.SymplecticForm.detLineOrientationTransport_floerSobolevOperator_congr`)
+and for the pair of pants
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Orientation")}`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pairOfPants_congr`).
 
-The proof joins the two paths by a homotopy of data relative to the endpoints, whose almost
-complex structures run along the path of Cayley coordinates relative to a structure compatible
-with `ω` (`TauCeti.Floer.pathAlmostComplex`) and whose Hamiltonians run along the segment
-(`TauCeti.Floer.pathHamiltonian`). On the ends both paths are the end data, hence so is every
-member of the homotopy, and along `u` its structures stay compatible with `ω`. So every member is
-Fredholm, by the Fredholm property on spheres with moving input ends
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_movingEnds`, which needs the
-data `C³` with `C⁴` Hamiltonians along `u`), the members depend continuously on the homotopy
-parameters, and orientation transport is invariant under such a homotopy
-(`TauCeti.detLineOrientationTransport_eq_of_homotopy_of_eq`).
+The proof joins the two paths by a homotopy of data relative to the endpoints, whose almost complex
+structures run along the path of Cayley coordinates relative to a structure compatible with
+$`\omega` ({name}`TauCeti.Floer.pathAlmostComplex`) and whose Hamiltonians run along the segment
+({name}`TauCeti.Floer.pathHamiltonian`). On the ends both paths are the end data, hence so is every
+member of the homotopy, and along $`u` its structures stay compatible with $`\omega`. So every
+member is Fredholm, by the Fredholm property on spheres with moving input ends
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_movingEnds`, which needs
+the data $`C^3` with $`C^4` Hamiltonians along $`u`), the members depend continuously on the
+homotopy parameters, and orientation transport is invariant under such a homotopy
+({name}`TauCeti.detLineOrientationTransport_eq_of_homotopy_of_eq`).
 
 A moduli space of such spheres varies the map as well as the data. Along a path of maps
-`u + d(μ, ·)`, where every `d(μ, ·)` vanishes near the ends, so that the maps keep the asymptotics
-of `u` but need not solve the Floer equation over the core, transport again depends only on the
-endpoints (`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_congr`)
+$`u + d(\mu, \cdot)`, where every $`d(\mu, \cdot)` vanishes near the ends, so that the maps keep the
+asymptotics of $`u` but need not solve the Floer equation over the core, transport again depends
+only on the endpoints
+({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_congr`)
 and is trivial around loops
-(`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_eq_map`). Moving
-the map is moving the data
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_comp_add_right`): along
-`u + d(μ, ·)` the operator is that along `u` of the data read at the target point moved by
-`d(μ, z)`, with `K_t` corrected by `-ω(∂t d(μ, z), ·)`
-(`TauCeti.SymplecticForm.movedAlmostComplex`, `TauCeti.SymplecticForm.movedHamiltonian`,
-`TauCeti.SymplecticForm.movedTimeHamiltonian`). These moved data are the original data near the
-ends (`TauCeti.SymplecticForm.movedAlmostComplex_eq_of_eq_zero`,
-`TauCeti.SymplecticForm.movedHamiltonian_eq_of_eq_zero`,
-`TauCeti.SymplecticForm.movedTimeHamiltonian_eq_of_eventuallyEq_zero`), so the statements for
-paths of data apply to them, and transport along each path of maps is transport along its moved
-path of data (`TauCeti.detLineOrientationTransport_comp_map_eq_of_eqOn`). The two theorems are
-the counterparts of
-`detLineOrientationTransport_floerConformalSobolevOperator_pairOfPants_fun_add_congr` for the pair
-of pants.
+({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_eq_map`).
+Moving the map is moving the data
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_comp_add_right`): along
+$`u + d(\mu, \cdot)` the operator is that along $`u` of the data read at the target point moved by
+$`d(\mu, z)`, with $`K_t` corrected by $`-\omega(\partial t d(\mu, z), \cdot)`
+({name}`TauCeti.SymplecticForm.movedAlmostComplex`, {name}`TauCeti.SymplecticForm.movedHamiltonian`,
+{name}`TauCeti.SymplecticForm.movedTimeHamiltonian`). These moved data are the original data near
+the ends ({name}`TauCeti.SymplecticForm.movedAlmostComplex_eq_of_eq_zero`,
+{name}`TauCeti.SymplecticForm.movedHamiltonian_eq_of_eq_zero`,
+{name}`TauCeti.SymplecticForm.movedTimeHamiltonian_eq_of_eventuallyEq_zero`), so the statements for
+paths of data apply to them, and transport along each path of maps is transport along its moved path
+of data ({name}`TauCeti.detLineOrientationTransport_comp_map_eq_of_eqOn`). The two theorems are the
+counterparts of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Orientation")}`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pairOfPants_fun_add_congr`
+for the pair of pants.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr`: orientation
-  transport along a path of data with fixed end data depends only on the data at the endpoints.
-* `detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_eq_map`: orientation
-  transport around a loop of data with fixed end data is trivial.
-* `detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_congr`:
+* {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr`:
+  orientation transport along a path of data with fixed end data depends only on the data at the
+  endpoints.
+* {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_eq_map`:
+  orientation transport around a loop of data with fixed end data is trivial.
+* {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_congr`:
   orientation transport along a path of data and maps with fixed end data depends only on the data
   and maps at the endpoints.
-* `detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_eq_map`:
+* {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_eq_map`:
   orientation transport around a loop of data and maps with fixed end data is trivial.
 
 ## References
@@ -96,10 +103,10 @@ In the namespace `TauCeti.SymplecticForm`:
 * A. Floer and H. Hofer, *Coherent orientations for periodic orbit problems in symplectic
   geometry*, Math. Z. 212 (1993), 13–38, on orienting the determinant lines of the linearized
   Floer operators through the contractibility of the spaces of data with fixed asymptotics.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory and orientations of the operators of the
   pair-of-pants product and its associativity.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 -/
 
@@ -119,13 +126,14 @@ open Floer ConformalSobolev
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} [Fintype ι] {c a : ι → ℂ}
 
-/-- **On the ends, the path between two sets of data with the same end data is that end data.**
-Let `(J, K_s, K_t)` and `(J', K'_s, K'_t)` be data on a space `Z`, read on the sphere with moving
-input ends along a map `ι' : ℝ × ℝ → Z`, for instance the slice `w ↦ (μ, w)` of a family of data.
-If beyond `s = 2` in every end chart both read along `ι'` are the same end data, then so is every
-member `σ` of the path of data between them (`TauCeti.Floer.pathAlmostComplex`,
-`TauCeti.Floer.pathHamiltonian`), read along `ι'`, and `u` solves its Floer equation there when it
-solves that of `(J, K_s, K_t)`. -/
+/-- *On the ends, the path between two sets of data with the same end data is that end data.* Let
+$`(J, K_s, K_t)` and $`(J', K'_s, K'_t)` be data on a space {lean}`Z`, read on the sphere with
+moving input ends along a map $`\iota' : \mathbb{R} \times \mathbb{R} \to Z`, for instance the slice
+$`w \mapsto (\mu, w)` of a family of data. If beyond $`s = 2` in every end chart both read along
+{lean}`ι'` are the same end data, then so is every member {lean}`σ` of the path of data between them
+({name}`TauCeti.Floer.pathAlmostComplex`, {name}`TauCeti.Floer.pathHamiltonian`), read along
+{lean}`ι'`, and {lean}`u` solves its Floer equation there when it solves that of $`(J, K_s, K_t)`.
+-/
 private theorem pathAlmostComplex_pathHamiltonian_eq_movingEnds_endData
     {J₀ : AlmostComplexStructure V} (ω : SymplecticForm V) (h₀ : ω.Compatible J₀)
     {H : ι → ℝ → V → ℝ} {Hout : ℝ → V → ℝ} {Je : ι → ℝ → V → AlmostComplexStructure V}
@@ -234,32 +242,34 @@ private theorem pathAlmostComplex_pathHamiltonian_eq_movingEnds_endData
     rw [hJz, ω.perturbedFDeriv_congr u (Ks' := fun w ↦ Ks (ι' w)) (Kt' := fun w ↦ Kt (ι' w)) hs ht]
     exact hFout ζ hζ
 
-/-- **Orientation transport on spheres with moving input ends depends only on the endpoints of the
-path of data.** Let the discs `‖w - c i‖ < ‖a i‖ / 2` be pairwise disjoint and lie in the disc
-`‖w‖ ≤ 2 exp (2π)`, with nonzero scales, and let the Hamiltonians `H i`, `Hout` be jointly `C²` of
-period one. For each input end `i`, let `x i` be an orbit of `H i` starting at a nondegenerate
-fixed point of its time-one map and `J_e i` a `C²` family of almost complex structures compatible
-along `x i`; for the output end, let `x_out` and `J_out` be the same data for the Hamiltonian
-`H'(t, y) = -Hout(-t, y)` of the output end read in its positive end chart. Let `u` be `C³` on the
-sphere minus the centers, with loops in the end charts converging uniformly to the orbits and
-slice defects tending uniformly to zero.
+/-- *Orientation transport on spheres with moving input ends depends only on the endpoints of the
+path of data.* Let the discs $`\|w - c i\| < \|a i\| / 2` be pairwise disjoint and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)`, with nonzero scales, and let the Hamiltonians $`H(i)`, {lean}`Hout` be
+jointly $`C^2` of period one. For each input end $`i`, let $`x(i)` be an orbit of $`H(i)` starting
+at a nondegenerate fixed point of its time-one map and $`J_e i` a $`C^2` family of almost complex
+structures compatible along $`x(i)`; for the output end, let $`x_{\mathrm{out}}` and
+$`J_{\mathrm{out}}` be the same data for the Hamiltonian $`H'(t, y) = -\mathit{Hout}(-t, y)` of the
+output end read in its positive end chart. Let {lean}`u` be $`C^3` on the sphere minus the centers,
+with loops in the end charts converging uniformly to the orbits and slice defects tending uniformly
+to zero.
 
-Let `μ ↦ (J_{k,μ}, K_{s,k,μ}, K_{t,k,μ})`, `k = 1, 2`, be two paths of Floer data on the sphere
-minus the centers with `ω`-tame almost complex structures such that for `μ ∈ [[a₀, b₀]]` the data
-are `C³` (with `C⁴` Hamiltonians) jointly in the parameter, the domain point and the target point
-along the graph of `u`, are compatible with `ω` along `u`, and beyond `s = 2` in every end chart
-are `J_e i (t)`, `J_out (t)` and the components of
-`TauCeti.Floer.puncturedSpherePerturbation c a H Hout`, where `u` solves the Floer equation of the
-first path. Suppose the two paths have the same data at `μ = a₀` and at `μ = b₀`, and that their
-operators `D_u` are continuous in `μ` and Fredholm on `[[a₀, b₀]]`, as orientation transport
-requires; the continuity holds by
-`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_movingEnds_family` and the
+Let $`\mu \mapsto (J_{k,\mu}, K_{s,k,\mu}, K_{t,k,\mu})`, $`k = 1, 2`, be two paths of Floer data on
+the sphere minus the centers with {lean}`ω`-tame almost complex structures such that for
+$`\mu \in [[a_0, b_0]]` the data are $`C^3` (with $`C^4` Hamiltonians) jointly in the parameter, the
+domain point and the target point along the graph of {lean}`u`, are compatible with {lean}`ω` along
+{lean}`u`, and beyond $`s = 2` in every end chart are $`J_e i (t)`, $`J_{\mathrm{out}}(t)` and the
+components of {lean}`TauCeti.Floer.puncturedSpherePerturbation c a H Hout`, where {lean}`u` solves
+the Floer equation of the first path. Suppose the two paths have the same data at $`\mu = a_0` and
+at $`\mu = b_0`, and that their operators $`D_u` are continuous in $`\mu` and Fredholm on
+$`[[a_0, b_0]]`, as orientation transport requires; the continuity holds by
+{name}`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_movingEnds_family` and the
 Fredholm property by
-`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_movingEnds`.
-Then transporting an orientation of the determinant line of `D_u` for the data at `a₀` to `b₀`
-along the first path, and along the second path, gives the same orientation of the determinant
-line of `D_u` for the data at `b₀`, once the determinant lines of the equal operators of the two
-paths at `a₀` and at `b₀` are identified by `LinearMap.detLineCongrOfEq`. -/
+{name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_movingEnds`. Then
+transporting an orientation of the determinant line of $`D_u` for the data at {lean}`a₀` to
+{lean}`b₀` along the first path, and along the second path, gives the same orientation of the
+determinant line of $`D_u` for the data at {lean}`b₀`, once the determinant lines of the equal
+operators of the two paths at {lean}`a₀` and at {lean}`b₀` are identified by
+{name}`LinearMap.detLineCongrOfEq`. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr
     (ω : SymplecticForm V) {H : ι → ℝ → V → ℝ} {Hout : ℝ → V → ℝ} (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -437,14 +447,15 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_con
   · exact fun σ _ ↦ by simp only [pathAlmostComplex_of_eq h₀ _ (congrFun (hJb _) _),
       pathHamiltonian_of_eq _ (hKsb _), pathHamiltonian_of_eq _ (hKtb _)]
 
-/-- **Orientation transport around a loop of data on spheres with moving input ends is trivial.**
+/-- *Orientation transport around a loop of data on spheres with moving input ends is trivial.*
 Under the hypotheses of
-`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr`
-on a single path `μ ↦ (J_μ, K_{s,μ}, K_{t,μ})` of data with fixed end data and the same data at
-`μ = a₀` and at `μ = b₀`, transporting an orientation of the determinant line of `D_u` from `a₀` to
-`b₀` along the path is the identification of the determinant lines of the equal operators at `a₀`
-and at `b₀`. So the determinant lines of the operators on spheres with moving input ends are
-orientable over every loop of data with fixed end data. -/
+{name}`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr`
+on a single path $`\mu \mapsto (J_{\mu}, K_{s,\mu}, K_{t,\mu})` of data with fixed end data and the
+same data at $`\mu = a_0` and at $`\mu = b_0`, transporting an orientation of the determinant line
+of $`D_u` from {lean}`a₀` to {lean}`b₀` along the path is the identification of the determinant
+lines of the equal operators at {lean}`a₀` and at {lean}`b₀`. So the determinant lines of the
+operators on spheres with moving input ends are orientable over every loop of data with fixed end
+data. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_eq_map
     (ω : SymplecticForm V) {H : ι → ℝ → V → ℝ} {Hout : ℝ → V → ℝ} (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -567,27 +578,28 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_eq_
 
 /-! ### Paths of data and maps -/
 
-/-- **Orientation transport on spheres with moving input ends depends only on the endpoints of the
-path of data and maps.** Let the centers, scales, end Hamiltonians, orbits and end structures be
-as in `detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr`, and let `u` be
-`C³` on the sphere minus the centers, with loops in the end charts converging uniformly to the
-orbits and slice defects tending uniformly to zero.
+/-- *Orientation transport on spheres with moving input ends depends only on the endpoints of the
+path of data and maps.* Let the centers, scales, end Hamiltonians, orbits and end structures be as
+in {name}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_congr`, and let
+{lean}`u` be $`C^3` on the sphere minus the centers, with loops in the end charts converging
+uniformly to the orbits and slice defects tending uniformly to zero.
 
-Let `μ ↦ (J_{k,μ}, K_{s,k,μ}, K_{t,k,μ})`, `k = 1, 2`, be two paths of Floer data on the sphere
-minus the centers with `ω`-tame almost complex structures which for `μ ∈ [[a₀, b₀]]` are, beyond
-`s = 2` in every end chart, `J_e i (t)`, `J_out (t)` and the components of
-`TauCeti.Floer.puncturedSpherePerturbation c a H Hout`, where `u` solves the Floer equation of the
-first path. Let `d_k` be two families of maps, jointly `C⁵` in `(μ, z)` off the centers, with every
-`d_k(μ, ·)` vanishing near every point beyond `s = 2` of every end, and consider the paths of maps
-`u + d_k(μ, ·)`, which need not solve the Floer equation over the core. Suppose that along them the
-data are `C³` (with `C⁴` Hamiltonians) jointly in the parameter, the domain point and the target
-point, and compatible with `ω`, that the two paths have the same data and the same maps at
-`μ = a₀` and at `μ = b₀`, and that the operators `D_{u + d_k(μ, ·)}` of the paths are continuous in
-`μ` and Fredholm on `[[a₀, b₀]]`. Then transporting an orientation of the determinant line of the
-operator at `a₀` to `b₀` along the first path, and along the second path, gives the same
-orientation of the determinant line of the operator at `b₀`, once the determinant lines of the
-equal operators of the two paths at `a₀` and at `b₀` are identified by
-`LinearMap.detLineCongrOfEq`. -/
+Let $`\mu \mapsto (J_{k,\mu}, K_{s,k,\mu}, K_{t,k,\mu})`, $`k = 1, 2`, be two paths of Floer data on
+the sphere minus the centers with {lean}`ω`-tame almost complex structures which for
+$`\mu \in [[a_0, b_0]]` are, beyond $`s = 2` in every end chart, $`J_e i (t)`,
+$`J_{\mathrm{out}}(t)` and the components of
+{lean}`TauCeti.Floer.puncturedSpherePerturbation c a H Hout`, where {lean}`u` solves the Floer
+equation of the first path. Let $`d_k` be two families of maps, jointly $`C^5` in $`(\mu, z)` off
+the centers, with every $`d_k(\mu, \cdot)` vanishing near every point beyond $`s = 2` of every end,
+and consider the paths of maps $`u + d_k(\mu, \cdot)`, which need not solve the Floer equation over
+the core. Suppose that along them the data are $`C^3` (with $`C^4` Hamiltonians) jointly in the
+parameter, the domain point and the target point, and compatible with {lean}`ω`, that the two paths
+have the same data and the same maps at $`\mu = a_0` and at $`\mu = b_0`, and that the operators
+$`D_{u + d_k(\mu, \cdot)}` of the paths are continuous in $`\mu` and Fredholm on $`[[a_0, b_0]]`.
+Then transporting an orientation of the determinant line of the operator at {lean}`a₀` to {lean}`b₀`
+along the first path, and along the second path, gives the same orientation of the determinant line
+of the operator at {lean}`b₀`, once the determinant lines of the equal operators of the two paths at
+{lean}`a₀` and at {lean}`b₀` are identified by {name}`LinearMap.detLineCongrOfEq`. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_congr
     (ω : SymplecticForm V) {H : ι → ℝ → V → ℝ} {Hout : ℝ → V → ℝ} (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -756,14 +768,15 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun
   -- Transport along each path of maps is transport along its moved path of data.
   exact detLineOrientationTransport_comp_map_eq_of_eqOn heq₁ heq₂ hT₁ hFr₁ hT₂ hFr₂ _ _ key
 
-/-- **Orientation transport around a loop of data and maps on spheres with moving input ends is
-trivial.** Under the hypotheses of
-`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_congr` on a single
-path of data `μ ↦ (J_μ, K_{s,μ}, K_{t,μ})` and maps `μ ↦ u + d(μ, ·)`, with the same data and the
-same map at `μ = a₀` and at `μ = b₀`, transporting an orientation of the determinant line of the
-operator at `a₀` to `b₀` along the path is the identification of the determinant lines of the
-equal operators at `a₀` and at `b₀`. So the determinant lines of the operators on spheres with
-moving input ends are orientable over every loop of data and maps with fixed end data. -/
+/-- *Orientation transport around a loop of data and maps on spheres with moving input ends is
+trivial.* Under the hypotheses of
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_congr` on a
+single path of data $`\mu \mapsto (J_{\mu}, K_{s,\mu}, K_{t,\mu})` and maps
+$`\mu \mapsto u + d(\mu, \cdot)`, with the same data and the same map at $`\mu = a_0` and at
+$`\mu = b_0`, transporting an orientation of the determinant line of the operator at {lean}`a₀` to
+{lean}`b₀` along the path is the identification of the determinant lines of the equal operators at
+{lean}`a₀` and at {lean}`b₀`. So the determinant lines of the operators on spheres with moving input
+ends are orientable over every loop of data and maps with fixed end data. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_movingEnds_fun_add_eq_map
     (ω : SymplecticForm V) {H : ι → ℝ → V → ℝ} {Hout : ℝ → V → ℝ} (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)

@@ -12,111 +12,130 @@ import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.Analysis.Sobolev.Strip.Glued.Index
 import TauCeti.Analysis.Sobolev.Strip.Glued.Kernel
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear gluing of cylinders with domain-dependent Floer data
 
-Let `(V, ω)` be a symplectic vector space, `J_t` a family of endomorphisms and `H_t` a
-Hamiltonian, both of period one in `t`, and let `x` be a one-periodic orbit of `X_{H_t}`. Let `u`
-and `v` be maps of the cylinder converging to `x` at `+∞` and at `-∞` respectively, and let
-`w_R` (`TauCeti.Floer.preglue`) be the pre-glued map, `u(s + R, t)` for `s ≤ -1` and
-`v(s - R, t)` for `s ≥ 1`. Many of the cylinders that break in the one-dimensional moduli spaces
-of Floer theory carry domain-dependent data rather than the cylindrical datum `K = H_t dt`: a
-continuation cylinder from `H₋` to `H₊`, or the pair of pants capped at one input by a PSS plane,
-read on the cylinder (`TauCeti.Floer.cappedCylinderComponent`). Such data `(J', K_s, K_t)` depend
-on `(s, t)`, and are cylindrical only near the ends of the cylinder. This file proves the linear
-gluing theorems when `u` and `v` carry data `(J_u, K_s^u, K_t^u)` and `(J_v, K_s^v, K_t^v)` which
-are the cylindrical data `(J_t, 0, H_t)` near the glued ends: for `s` large along `u` and for `-s`
-large along `v`. Along `w_R` the data `(J_R, K_s^R, K_t^R)` are those of `u` translated by `R` on
-`s < 0` and those of `v` translated by `-R` on `s ≥ 0`, for every large `R`. The theorems for the
-cylindrical datum `K = H_t dt` are the case of constant data.
+Let $`(V, \omega)` be a symplectic vector space, $`J_t` a family of endomorphisms and $`H_t` a
+Hamiltonian, both of period one in $`t`, and let $`x` be a one-periodic orbit of $`X_{H_t}`. Let
+$`u` and $`v` be maps of the cylinder converging to $`x` at $`+\infty` and at $`-\infty`
+respectively, and let $`w_R` ({name}`TauCeti.Floer.preglue`) be the pre-glued map, $`u(s + R, t)`
+for $`s \le -1` and $`v(s - R, t)` for $`s \ge 1`. Many of the cylinders that break in the
+one-dimensional moduli spaces of Floer theory carry domain-dependent data rather than the
+cylindrical datum $`K = H_t dt`: a continuation cylinder from $`H_-` to $`H_+`, or the pair of pants
+capped at one input by a PSS plane, read on the cylinder
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder")}`TauCeti.Floer.cappedCylinderComponent`).
+Such data $`(J', K_s, K_t)` depend on $`(s, t)`, and are cylindrical only near the ends of the
+cylinder. This file proves the linear gluing theorems when $`u` and $`v` carry data
+$`(J_u, K_s^u, K_t^u)` and $`(J_v, K_s^v, K_t^v)` which are the cylindrical data $`(J_t, 0, H_t)`
+near the glued ends: for $`s` large along $`u` and for $`-s` large along $`v`. Along $`w_R` the data
+$`(J_R, K_s^R, K_t^R)` are those of $`u` translated by $`R` on $`s < 0` and those of $`v` translated
+by $`-R` on $`s \ge 0`, for every large $`R`. The theorems for the cylindrical datum $`K = H_t dt`
+are the case of constant data.
 
-The linearized operator `D_{w_R}` along `w_R`, realized from `W^{1,q}(ℝ × S¹, V)` to
-`L^q(ℝ × S¹, V)`, is within any `ε > 0` in operator norm of the operator of the glued coefficient
-field `TauCeti.gluedCoeff` of the operators `D_u` and `D_v`, for every large `R`
-(`TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_sub_le_of_eventually_eq`, in
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.Linearization`). On the ends the coefficient fields of
-`D_u` and `D_v` converge to that of the stationary cylinder over `x`, since there the data are
-cylindrical.
+The linearized operator $`D_{w_R}` along $`w_R`, realized from $`W^{1,q}(\mathbb{R} \times S^1, V)`
+to $`L^q(\mathbb{R} \times S^1, V)`, is within any $`\varepsilon > 0` in operator norm of the
+operator of the glued coefficient field {name}`TauCeti.gluedCoeff` of the operators $`D_u` and
+$`D_v`, for every large $`R`
+({name}`TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_sub_le_of_eventually_eq`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Pregluing.Linearization`). On the ends the coefficient
+fields of $`D_u` and $`D_v` converge to that of the stationary cylinder over $`x`, since there the
+data are cylindrical.
 
-* **Uniformly bounded right inverses.** Stabilize `D_u` and `D_v` by maps `ιᵢ : Sᵢ → L^q` whose
-  sections vanish for `s > T` and for `s < -T` respectively, so that `(ξ, σ) ↦ D_u ξ + ι₁ σ` and
-  `(ξ, σ) ↦ D_v ξ + ι₂ σ` have bounded linear right inverses `Q₁` and `Q₂`. The linear gluing
-  estimate
-  `TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff` gives
-  the stabilized operators of the glued coefficient fields right inverses of norm at most
-  `4 (‖Q₁‖ + ‖Q₂‖)`, and since the stabilized operator
-  `A'_R (ξ, σ₁, σ₂) = D_{w_R} ξ + j_R (σ₁, σ₂)`, with the stabilizers translated to the two ends of
-  the neck, is close to them in operator norm, a Neumann series turns these into right inverses of
-  `A'_R` of norm at most `8 (‖Q₁‖ + ‖Q₂‖)`, for every large `R`
-  (`eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue_of_eventually_eq`). With
-  zero stabilizers, if `D_u` and `D_v` have bounded linear right inverses `Q_u` and `Q_v`, then
-  `D_{w_R}` has right inverses of norm at most `8 (‖Q_u‖ + ‖Q_v‖)`
-  (`eventually_exists_rightInverse_floerSobolevOperator_preglue_of_eventually_eq`) and is onto
-  (`eventually_surjective_floerSobolevOperator_preglue_of_eventually_eq`). For the datum
-  `K = H_t dt` these are `eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue`,
-  `eventually_exists_rightInverse_floerSobolevOperator_preglue` and
-  `eventually_surjective_floerSobolevOperator_preglue`. This holds on `W^{1,q}` for every exponent
-  `1 ≤ q`. A right inverse of the linearization along the approximate solution `w_R`, bounded
-  independently of `R`, is the linear estimate on which the gluing of regular broken trajectories
-  rests; the Newton iteration uses it for `q > 2`, where the elements of `W^{1,q}` are continuous
-  (`TauCeti.CylinderSobolev.continuousValue`) and the quadratic estimate holds.
-* **Additivity of the index.** On `W^{1,q}`, for every finite exponent `1 ≤ q`: if `D_u` and
-  `D_v` are Fredholm, then for every large `R` so is `D_{w_R}`, and
-  `ind D_{w_R} = ind D_u + ind D_v`
-  (`eventually_isFredholm_and_index_floerSobolevOperator_preglue_of_eventually_eq`, and
-  `eventually_isFredholm_and_index_floerSobolevOperator_preglue` for the datum `K = H_t dt`). The
-  operators of the glued coefficient fields have this index for long necks, and so does every
-  operator within a fixed distance of them, independent of `R`
-  (`exists_pos_exists_forall_ge_isFredholm_and_index_eq_of_norm_sub_jetOperator_gluedCoeff_le`, in
-  the namespace `TauCeti.StripSobolev`); `D_{w_R}` is eventually that close. Here `D_u` and
-  `D_v` need not be onto, and `u` and `v` need not solve the Floer equation. When `D_u` and `D_v`
-  have bounded right inverses and finite-dimensional kernels, as along regular trajectories, then
-  for every large `R` the operator `D_{w_R}` is onto and its kernel, the space the solutions glued
-  near `w_R` are modelled on, has dimension `dim ker D_u + dim ker D_v`
-  (`eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_of_eventually_eq`,
-  and `eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue` for the datum
-  `K = H_t dt`). For `q > 2` this is the kernel over which the Newton iteration parametrizes the
-  glued solutions.
-* **The kernel itself.** On `W^{1,q}`, for every finite exponent `1 ≤ q`, suppose moreover that
-  the stabilized operators of `D_u` and `D_v` have finite-dimensional kernels `E₁` and `E₂`; for
-  regular pieces the stabilizers can be the zero maps on the zero space (`Sᵢ = Unit`), and `Eᵢ` is
-  then a copy of the kernel of `D_u` or `D_v`. For every large `R` the kernel of `A'_R` is a copy
-  of `E₁ × E₂`: the gluing map `TauCeti.StripSobolev.gluingKerMap` of the glued coefficient field,
-  followed by the projection `ξ ↦ ξ - Q' (A'_R ξ)` along the range of a right inverse `Q'` of
-  `A'_R` (`TauCeti.StripSobolev.projGluingKerMap`), is a linear bijection from `E₁ × E₂` onto the
-  kernel of `A'_R`, for all right inverses of norm at most a given bound
-  (`eventually_forall_projGluingKerMap_bijective_preglue_of_eventually_eq`, and
-  `eventually_forall_projGluingKerMap_bijective_preglue` for the datum
-  `K = H_t dt`). So the kernel directions along `w_R` are the pre-glued kernel directions of the
-  two pieces, corrected twice along ranges of right inverses: the gluing map is a bijection onto
-  the kernel of the stabilized operator of the glued coefficient field for long necks
-  (`TauCeti.StripSobolev.exists_forall_ge_forall_gluingKerMap_bijective`), and the projection
+* *Uniformly bounded right inverses.* Stabilize $`D_u` and $`D_v` by maps $`\iota_i : S_i \to L^q`
+  whose sections vanish for $`s > T` and for $`s < -T` respectively, so that
+  $`(\xi, \sigma) \mapsto D_u \xi + \iota_1 \sigma` and
+  $`(\xi, \sigma) \mapsto D_v \xi + \iota_2 \sigma` have bounded linear right inverses $`Q_1` and
+  $`Q_2`. The linear gluing estimate
+  {name}`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`
+  gives the stabilized operators of the glued coefficient fields right inverses of norm at most
+  $`4 (\|Q_1\| + \|Q_2\|)`, and since the stabilized operator
+  $`A'_R (\xi, \sigma_1, \sigma_2) = D_{w_R} \xi + j_R (\sigma_1, \sigma_2)`, with the stabilizers
+  translated to the two ends of the neck, is close to them in operator norm, a Neumann series turns
+  these into right inverses of $`A'_R` of norm at most $`8 (\|Q_1\| + \|Q_2\|)`, for every large
+  $`R`
+  ({forward (full := TauCeti.SymplecticForm.eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue_of_eventually_eq)}`eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue_of_eventually_eq`).
+  With zero stabilizers, if $`D_u` and $`D_v` have bounded linear right inverses $`Q_u` and $`Q_v`,
+  then $`D_{w_R}` has right inverses of norm at most $`8 (\|Q_u\| + \|Q_v\|)`
+  ({forward (full := TauCeti.SymplecticForm.eventually_exists_rightInverse_floerSobolevOperator_preglue_of_eventually_eq)}`eventually_exists_rightInverse_floerSobolevOperator_preglue_of_eventually_eq`)
+  and is onto
+  ({forward (full := TauCeti.SymplecticForm.eventually_surjective_floerSobolevOperator_preglue_of_eventually_eq)}`eventually_surjective_floerSobolevOperator_preglue_of_eventually_eq`).
+  For the datum $`K = H_t dt` these are
+  {forward (full := TauCeti.SymplecticForm.eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue)}`eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue`,
+  {forward (full := TauCeti.SymplecticForm.eventually_exists_rightInverse_floerSobolevOperator_preglue)}`eventually_exists_rightInverse_floerSobolevOperator_preglue`
+  and
+  {forward (full := TauCeti.SymplecticForm.eventually_surjective_floerSobolevOperator_preglue)}`eventually_surjective_floerSobolevOperator_preglue`.
+  This holds on $`W^{1,q}` for every exponent $`1 \le q`. A right inverse of the linearization along
+  the approximate solution $`w_R`, bounded independently of $`R`, is the linear estimate on which
+  the gluing of regular broken trajectories rests; the Newton iteration uses it for $`q > 2`, where
+  the elements of $`W^{1,q}` are continuous
+  ({name (scope := "TauCeti.Analysis.Sobolev.Cylinder.W1p")}`TauCeti.CylinderSobolev.continuousValue`)
+  and the quadratic estimate holds.
+* *Additivity of the index.* On $`W^{1,q}`, for every finite exponent $`1 \le q`: if $`D_u` and
+  $`D_v` are Fredholm, then for every large $`R` so is $`D_{w_R}`, and
+  $`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`
+  ({forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerSobolevOperator_preglue_of_eventually_eq)}`eventually_isFredholm_and_index_floerSobolevOperator_preglue_of_eventually_eq`,
+  and
+  {forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerSobolevOperator_preglue)}`eventually_isFredholm_and_index_floerSobolevOperator_preglue`
+  for the datum $`K = H_t dt`). The operators of the glued coefficient fields have this index for
+  long necks, and so does every operator within a fixed distance of them, independent of $`R`
+  ({name (full := TauCeti.StripSobolev.exists_pos_exists_forall_ge_isFredholm_and_index_eq_of_norm_sub_jetOperator_gluedCoeff_le)}`exists_pos_exists_forall_ge_isFredholm_and_index_eq_of_norm_sub_jetOperator_gluedCoeff_le`,
+  in the namespace TauCeti.StripSobolev); $`D_{w_R}` is eventually that close. Here $`D_u` and
+  $`D_v` need not be onto, and $`u` and $`v` need not solve the Floer equation. When $`D_u` and
+  $`D_v` have bounded right inverses and finite-dimensional kernels, as along regular trajectories,
+  then for every large $`R` the operator $`D_{w_R}` is onto and its kernel, the space the solutions
+  glued near $`w_R` are modelled on, has dimension $`\dim \ker D_u + \dim \ker D_v`
+  ({forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_of_eventually_eq)}`eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_of_eventually_eq`,
+  and
+  {forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue)}`eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue`
+  for the datum $`K = H_t dt`). For $`q > 2` this is the kernel over which the Newton iteration
+  parametrizes the glued solutions.
+* *The kernel itself.* On $`W^{1,q}`, for every finite exponent $`1 \le q`, suppose moreover that
+  the stabilized operators of $`D_u` and $`D_v` have finite-dimensional kernels $`E_1` and $`E_2`;
+  for regular pieces the stabilizers can be the zero maps on the zero space
+  ({forward_lean}`Sᵢ = Unit`), and $`E_i` is then a copy of the kernel of $`D_u` or $`D_v`. For
+  every large $`R` the kernel of $`A'_R` is a copy of $`E_1 \times E_2`: the gluing map
+  {name}`TauCeti.StripSobolev.gluingKerMap` of the glued coefficient field, followed by the
+  projection $`\xi \mapsto \xi - Q' (A'_R \xi)` along the range of a right inverse $`Q'` of $`A'_R`
+  ({name}`TauCeti.StripSobolev.projGluingKerMap`), is a linear bijection from $`E_1 \times E_2` onto
+  the kernel of $`A'_R`, for all right inverses of norm at most a given bound
+  ({forward (full := TauCeti.SymplecticForm.eventually_forall_projGluingKerMap_bijective_preglue_of_eventually_eq)}`eventually_forall_projGluingKerMap_bijective_preglue_of_eventually_eq`,
+  and
+  {forward (full := TauCeti.SymplecticForm.eventually_forall_projGluingKerMap_bijective_preglue)}`eventually_forall_projGluingKerMap_bijective_preglue`
+  for the datum $`K = H_t dt`). So the kernel directions along $`w_R` are the pre-glued kernel
+  directions of the two pieces, corrected twice along ranges of right inverses: the gluing map is a
+  bijection onto the kernel of the stabilized operator of the glued coefficient field for long necks
+  ({name}`TauCeti.StripSobolev.exists_forall_ge_forall_gluingKerMap_bijective`), and the projection
   compares the kernels of two nearby operators with bounded right inverses
-  (`ContinuousLinearMap.projKerOfRightInverse_comp_ker_subtypeL_bijective`).
-* **A Floer cylinder glued to domain-dependent data.** When `u` has the cylindrical datum
-  `H_t dt` and `v` data `D` that are cylindrical for large `-s`, the data along `w_R` can be taken
-  to be the translate `D(s - R, t)`, and the right inverses, the index and the kernel are those of
-  the pieces (`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_sub`,
-  `eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_sub`,
-  `eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_comp_sub`,
-  `eventually_forall_projGluingKerMap_bijective_preglue_comp_sub`).
-  Symmetrically, when `u` carries data `D` that are cylindrical for large `s` and `v` has the
-  cylindrical datum, the data along `w_R` can be taken to be the translate `D(s + R, t)`
-  (`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add`,
-  `eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_add`,
-  `eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_comp_add`,
-  `eventually_forall_projGluingKerMap_bijective_preglue_comp_add`): this glues a
-  Floer cylinder to the positive end of a continuation cylinder or of the capped pair of pants.
+  ({name}`ContinuousLinearMap.projKerOfRightInverse_comp_ker_subtypeL_bijective`).
+* *A Floer cylinder glued to domain-dependent data.* When $`u` has the cylindrical datum $`H_t dt`
+  and $`v` data $`D` that are cylindrical for large $`-s`, the data along $`w_R` can be taken to be
+  the translate $`D(s - R, t)`, and the right inverses, the index and the kernel are those of the
+  pieces
+  ({forward (full := TauCeti.SymplecticForm.eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_sub)}`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_sub`,
+  {forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_sub)}`eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_sub`,
+  {forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_comp_sub)}`eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_comp_sub`,
+  {forward (full := TauCeti.SymplecticForm.eventually_forall_projGluingKerMap_bijective_preglue_comp_sub)}`eventually_forall_projGluingKerMap_bijective_preglue_comp_sub`).
+  Symmetrically, when $`u` carries data $`D` that are cylindrical for large $`s` and $`v` has the
+  cylindrical datum, the data along $`w_R` can be taken to be the translate $`D(s + R, t)`
+  ({forward (full := TauCeti.SymplecticForm.eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add)}`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add`,
+  {forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_add)}`eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_add`,
+  {forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_comp_add)}`eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_comp_add`,
+  {forward (full := TauCeti.SymplecticForm.eventually_forall_projGluingKerMap_bijective_preglue_comp_add)}`eventually_forall_projGluingKerMap_bijective_preglue_comp_add`):
+  this glues a Floer cylinder to the positive end of a continuation cylinder or of the capped pair
+  of pants.
 
 These are the linear estimates on which the gluing of broken Floer trajectories, and of a Floer
 cylinder to a continuation cylinder or to the capped pair of pants, rests.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the linearized operator along a pre-glued curve and its uniformly bounded right inverse.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), on gluing Floer trajectories and continuation cylinders.
 -/
 
@@ -138,9 +157,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {u v : ℝ × ℝ → V} {Ju Jv : ℝ × ℝ → V → V →L[ℝ] V} {Ksu Ktu Ksv Ktv : ℝ × ℝ → V → ℝ}
   {Jg : ℝ → ℝ × ℝ → V → V →L[ℝ] V} {Ksg Ktg : ℝ → ℝ × ℝ → V → ℝ}
 
-/-- The coefficient field along `u` for data that are the cylindrical data `(J_t, 0, H_t)` for
-large `s` converges, as `s → +∞` and uniformly in `t ∈ [0, 1]`, to that along the stationary
-cylinder over `x`, and likewise along `v` as `s → -∞`. -/
+/-- The coefficient field along {lean}`u` for data that are the cylindrical data $`(J_t, 0, H_t)`
+for large $`s` converges, as $`s \to +\infty` and uniformly in $`t \in [0, 1]`, to that along the
+stationary cylinder over {lean}`x`, and likewise along $`v` as $`s \to -\infty`. -/
 private theorem tendstoUniformlyOn_curry_floerJetCoeff_of_eventually_eq
     {Ju : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} (hJ : ContDiff ℝ 1 (uncurry J))
     (hH : ContDiff ℝ 2 (uncurry H))
@@ -160,17 +179,20 @@ section Exponent
 
 variable {q : ℝ≥0∞} [Fact (1 ≤ q)]
 
-/-- **Uniformly bounded right inverses of the stabilized operator along the pre-glued map.** Under
-the hypotheses of
-`TauCeti.SymplecticForm.eventually_memLp_floerJetCoeff_preglue_of_eventually_eq`, stabilize the
-realizations `D_u` and `D_v` of the linearized operators along `u` and `v` for their data, from
-`W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)` for an exponent `1 ≤ q`, by maps `ιᵢ : Sᵢ → L^q` whose
-sections vanish for `s > T` and for `s < -T` respectively, so that `(ξ, σ) ↦ D_u ξ + ι₁ σ` and
-`(ξ, σ) ↦ D_v ξ + ι₂ σ` have bounded linear right inverses `Q₁` and `Q₂`. Then for every large
-gluing parameter `R`, the stabilized operator `(ξ, σ₁, σ₂) ↦ D_{w_R} ξ + j_R (σ₁, σ₂)` along the
-pre-glued map `w_R` for the data `(J_R, K_s^R, K_t^R)`, with the stabilizers translated to the two
-ends of the neck (`j_R = TauCeti.StripSobolev.gluedStabilizer ι₁ ι₂ R`), has a bounded linear right
-inverse of norm at most `8 (‖Q₁‖ + ‖Q₂‖)`, independent of `R`. -/
+/-- *Uniformly bounded right inverses of the stabilized operator along the pre-glued map.* Under the
+hypotheses of
+{name}`TauCeti.SymplecticForm.eventually_memLp_floerJetCoeff_preglue_of_eventually_eq`, stabilize
+the realizations $`D_u` and $`D_v` of the linearized operators along {lean}`u` and {lean}`v` for
+their data, from $`W^{1,q}(\mathbb{R} \times S^1, V)` to $`L^q(\mathbb{R} \times S^1, V)` for an
+exponent $`1 \le q`, by maps $`\iota_i : S_i \to L^q` whose sections vanish for $`s > T` and for
+$`s < -T` respectively, so that $`(\xi, \sigma) \mapsto D_u \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_v \xi + \iota_2 \sigma` have bounded linear right inverses {lean}`Q₁` and
+{lean}`Q₂`. Then for every large gluing parameter $`R`, the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D_{w_R} \xi + j_R (\sigma_1, \sigma_2)` along the pre-glued map
+$`w_R` for the data $`(J_R, K_s^R, K_t^R)`, with the stabilizers translated to the two ends of the
+neck ($`j_R =` {name}`TauCeti.StripSobolev.gluedStabilizer` applied to $`\iota_1`, $`\iota_2` and
+$`R`), has a bounded linear right inverse of norm at most $`8 (\|Q_1\| + \|Q_2\|)`, independent of
+$`R`. -/
 theorem eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue_of_eventually_eq
     (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -221,19 +243,21 @@ theorem eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue_of_ev
   exact exists_rightInverse_norm_le_of_norm_sub_le hQ hQn
     ((opNorm_coprod_sub_coprod_le _ _ _).trans hS)
 
-/-- **Uniformly bounded right inverses of the stabilized operator along the pre-glued map.** Let
-`J` be a `C¹` family of endomorphisms and `H` a `C²` Hamiltonian, both of period one in `t`, and
-let `x` be an orbit of `X_{H_t}` of period one. Let `u` and `v` be `C¹` maps converging to `x` in
-`C¹`, uniformly in `t`, as `s → +∞` and as `s → -∞` respectively, along which the coefficients of
-the linearized operators of the datum `K = H_t dt` are essentially bounded. Stabilize the
-realizations `D_u` and `D_v` of these operators, from `W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)`
-for an exponent `1 ≤ q`, by maps `ιᵢ : Sᵢ → L^q` whose sections vanish for `s > T` and for
-`s < -T` respectively, so that `(ξ, σ) ↦ D_u ξ + ι₁ σ` and `(ξ, σ) ↦ D_v ξ + ι₂ σ` have bounded
-linear right inverses `Q₁` and `Q₂`. Then for every large gluing parameter `R`, the stabilized
-operator `(ξ, σ₁, σ₂) ↦ D_{w_R} ξ + j_R (σ₁, σ₂)` along the pre-glued map `w_R`, with the
-stabilizers translated to the two ends of the neck
-(`j_R = TauCeti.StripSobolev.gluedStabilizer ι₁ ι₂ R`), has a bounded linear right inverse of norm
-at most `8 (‖Q₁‖ + ‖Q₂‖)`, independent of `R`. -/
+/-- *Uniformly bounded right inverses of the stabilized operator along the pre-glued map.* Let
+{lean}`J` be a $`C^1` family of endomorphisms and {lean}`H` a $`C^2` Hamiltonian, both of period one
+in $`t`, and let {lean}`x` be an orbit of $`X_{H_t}` of period one. Let {lean}`u` and {lean}`v` be
+$`C^1` maps converging to {lean}`x` in $`C^1`, uniformly in $`t`, as $`s \to +\infty` and as
+$`s \to -\infty` respectively, along which the coefficients of the linearized operators of the datum
+$`K = H_t dt` are essentially bounded. Stabilize the realizations $`D_u` and $`D_v` of these
+operators, from $`W^{1,q}(\mathbb{R} \times S^1, V)` to $`L^q(\mathbb{R} \times S^1, V)` for an
+exponent $`1 \le q`, by maps $`\iota_i : S_i \to L^q` whose sections vanish for $`s > T` and for
+$`s < -T` respectively, so that $`(\xi, \sigma) \mapsto D_u \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_v \xi + \iota_2 \sigma` have bounded linear right inverses {lean}`Q₁` and
+{lean}`Q₂`. Then for every large gluing parameter $`R`, the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D_{w_R} \xi + j_R (\sigma_1, \sigma_2)` along the pre-glued map
+$`w_R`, with the stabilizers translated to the two ends of the neck ($`j_R =`
+{name}`TauCeti.StripSobolev.gluedStabilizer` applied to $`\iota_1`, $`\iota_2` and $`R`), has a
+bounded linear right inverse of norm at most $`8 (\|Q_1\| + \|Q_2\|)`, independent of $`R`. -/
 theorem eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue
     (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -271,14 +295,14 @@ theorem eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue
     (eventually_cylindricalData_translate J H).1 (eventually_cylindricalData_translate J H).2
     hMu hMv hι₁ hι₂ hQ₁ hQ₂
 
-/-- **Uniformly bounded right inverses along the pre-glued map.** Under the hypotheses of
-`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_eventually_eq`,
-suppose that the realizations `D_u` and `D_v` of the linearized operators along `u` and `v` for
-their data, from `W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)` for an exponent `1 ≤ q`, have bounded
-linear right inverses `Q_u` and `Q_v`. Then for every large gluing parameter `R`, the realization
-of the linearized operator `D_{w_R}` along the pre-glued map `w_R` for the data
-`(J_R, K_s^R, K_t^R)` has a bounded linear right inverse of norm at most `8 (‖Q_u‖ + ‖Q_v‖)`,
-independent of `R`. -/
+/-- *Uniformly bounded right inverses along the pre-glued map.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_eventually_eq`,
+suppose that the realizations $`D_u` and $`D_v` of the linearized operators along {lean}`u` and
+{lean}`v` for their data, from $`W^{1,q}(\mathbb{R} \times S^1, V)` to
+$`L^q(\mathbb{R} \times S^1, V)` for an exponent $`1 \le q`, have bounded linear right inverses
+$`Q_u` and $`Q_v`. Then for every large gluing parameter $`R`, the realization of the linearized
+operator $`D_{w_R}` along the pre-glued map $`w_R` for the data $`(J_R, K_s^R, K_t^R)` has a bounded
+linear right inverse of norm at most $`8 (\|Q_u\| + \|Q_v\|)`, independent of $`R`. -/
 theorem eventually_exists_rightInverse_floerSobolevOperator_preglue_of_eventually_eq
     (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -317,16 +341,18 @@ theorem eventually_exists_rightInverse_floerSobolevOperator_preglue_of_eventuall
     (by rw [coprod_zero_comp_prod_zero, hQv])).mono fun _ ↦
       StripSobolev.exists_rightInverse_of_coprod_gluedStabilizer_zero
 
-/-- **Uniformly bounded right inverses along the pre-glued map.** Let `J` be a `C¹` family of
-endomorphisms and `H` a `C²` Hamiltonian, both of period one in `t`, and let `x` be an orbit of
-`X_{H_t}` of period one. Let `u` and `v` be `C¹` maps converging to `x` in `C¹`, uniformly in `t`,
-as `s → +∞` and as `s → -∞` respectively. Suppose that the realizations of the linearized operators
-`D_u` and `D_v` of the datum `K = H_t dt`, from `W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)` for an
-exponent `1 ≤ q`, have bounded linear right inverses `Q_u` and `Q_v`, as they do when `u` and `v`
-are regular Floer trajectories. Then for every large gluing parameter `R`, the realization of the
-linearized operator `D_{w_R}` along the pre-glued map `w_R` has a bounded linear right inverse of
-norm at most `8 (‖Q_u‖ + ‖Q_v‖)`, independent of `R`. For `q > 2`, where `W^{1,q}` sections are
-continuous, this is the linear estimate of the Newton iteration that glues broken trajectories. -/
+/-- *Uniformly bounded right inverses along the pre-glued map.* Let {lean}`J` be a $`C^1` family of
+endomorphisms and {lean}`H` a $`C^2` Hamiltonian, both of period one in $`t`, and let {lean}`x` be
+an orbit of $`X_{H_t}` of period one. Let {lean}`u` and {lean}`v` be $`C^1` maps converging to
+{lean}`x` in $`C^1`, uniformly in $`t`, as $`s \to +\infty` and as $`s \to -\infty` respectively.
+Suppose that the realizations of the linearized operators $`D_u` and $`D_v` of the datum
+$`K = H_t dt`, from $`W^{1,q}(\mathbb{R} \times S^1, V)` to $`L^q(\mathbb{R} \times S^1, V)` for an
+exponent $`1 \le q`, have bounded linear right inverses $`Q_u` and $`Q_v`, as they do when {lean}`u`
+and {lean}`v` are regular Floer trajectories. Then for every large gluing parameter $`R`, the
+realization of the linearized operator $`D_{w_R}` along the pre-glued map $`w_R` has a bounded
+linear right inverse of norm at most $`8 (\|Q_u\| + \|Q_v\|)`, independent of $`R`. For $`q > 2`,
+where $`W^{1,q}` sections are continuous, this is the linear estimate of the Newton iteration that
+glues broken trajectories. -/
 theorem eventually_exists_rightInverse_floerSobolevOperator_preglue (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
     (hHp : Periodic H 1) (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -353,10 +379,11 @@ theorem eventually_exists_rightInverse_floerSobolevOperator_preglue (ω : Symple
     (eventually_cylindricalData_translate J H).1 (eventually_cylindricalData_translate J H).2
     hQu hQv
 
-/-- **The linearized operator along the pre-glued map is onto.** Under the hypotheses of
-`eventually_exists_rightInverse_floerSobolevOperator_preglue_of_eventually_eq`, for every large
-gluing parameter `R` the realization `W^{1,q}(ℝ × S¹, V) → L^q(ℝ × S¹, V)` of the
-linearized operator along the pre-glued map `w_R` for the data `(J_R, K_s^R, K_t^R)` is onto. -/
+/-- *The linearized operator along the pre-glued map is onto.* Under the hypotheses of
+{name}`eventually_exists_rightInverse_floerSobolevOperator_preglue_of_eventually_eq`, for every
+large gluing parameter $`R` the realization
+$`W^{1,q}(\mathbb{R} \times S^1, V) \to L^q(\mathbb{R} \times S^1, V)` of the linearized operator
+along the pre-glued map $`w_R` for the data $`(J_R, K_s^R, K_t^R)` is onto. -/
 theorem eventually_surjective_floerSobolevOperator_preglue_of_eventually_eq
     (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -383,10 +410,11 @@ theorem eventually_surjective_floerSobolevOperator_preglue_of_eventually_eq
     hJ hH hJp hHp hx hxp hu hv hux hdux hvx hdvx hdu hdv hgu hgv hQu hQv] with R ⟨Q, hQ, _⟩
   exact surjective_of_comp_eq_id hQ
 
-/-- **The linearized operator along the pre-glued map is onto.** Under the hypotheses of
-`TauCeti.SymplecticForm.eventually_exists_rightInverse_floerSobolevOperator_preglue`, for every
-large gluing parameter `R` the realization `W^{1,q}(ℝ × S¹, V) → L^q(ℝ × S¹, V)` of the linearized
-operator along the pre-glued map `w_R` is onto. -/
+/-- *The linearized operator along the pre-glued map is onto.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eventually_exists_rightInverse_floerSobolevOperator_preglue`, for
+every large gluing parameter $`R` the realization
+$`W^{1,q}(\mathbb{R} \times S^1, V) \to L^q(\mathbb{R} \times S^1, V)` of the linearized operator
+along the pre-glued map $`w_R` is onto. -/
 theorem eventually_surjective_floerSobolevOperator_preglue (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
     (hHp : Periodic H 1) (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -412,12 +440,13 @@ theorem eventually_surjective_floerSobolevOperator_preglue (ω : SymplecticForm 
     (eventually_cylindricalData_translate J H).1 (eventually_cylindricalData_translate J H).2
     hQu hQv
 
-/-- **The index along the pre-glued map is additive.** Under the hypotheses of
-`TauCeti.SymplecticForm.eventually_memLp_floerJetCoeff_preglue_of_eventually_eq`, if the
-realizations `D_u` and `D_v` of the linearized operators along `u` and `v` for their data, from
-`W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)` for a finite exponent `1 ≤ q`, are Fredholm, then for
-every large gluing parameter `R` the realization `D_{w_R}` along the pre-glued map `w_R` for the
-data `(J_R, K_s^R, K_t^R)` is Fredholm, and `ind D_{w_R} = ind D_u + ind D_v`. -/
+/-- *The index along the pre-glued map is additive.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eventually_memLp_floerJetCoeff_preglue_of_eventually_eq`, if the
+realizations $`D_u` and $`D_v` of the linearized operators along {lean}`u` and {lean}`v` for their
+data, from $`W^{1,q}(\mathbb{R} \times S^1, V)` to $`L^q(\mathbb{R} \times S^1, V)` for a finite
+exponent $`1 \le q`, are Fredholm, then for every large gluing parameter $`R` the realization
+$`D_{w_R}` along the pre-glued map $`w_R` for the data $`(J_R, K_s^R, K_t^R)` is Fredholm, and
+$`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem eventually_isFredholm_and_index_floerSobolevOperator_preglue_of_eventually_eq
     (ω : SymplecticForm V) (hq : q ≠ ∞)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -457,14 +486,16 @@ theorem eventually_isFredholm_and_index_floerSobolevOperator_preglue_of_eventual
       hJ hH hJp hHp hx hxp hu hv hux hdux hvx hdvx hdu hdv hgu hgv hMu hMv hε] with R hR hS
   simpa only [floerSobolevOperator_def] using hR₀ R hR _ hS
 
-/-- **The index along the pre-glued map is additive.** Let `J` be a `C¹` family of endomorphisms and
-`H` a `C²` Hamiltonian, both of period one in `t`, and let `x` be an orbit of `X_{H_t}` of period
-one. Let `u` and `v` be `C¹` maps converging to `x` in `C¹`, uniformly in `t`, as `s → +∞` and as
-`s → -∞` respectively, along which the coefficients of the linearized operators of the datum
-`K = H_t dt` are essentially bounded. If the realizations `D_u` and `D_v` of these operators, from
-`W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)` for a finite exponent `1 ≤ q`, are Fredholm, then for
-every large gluing parameter `R` the realization `D_{w_R}` along the pre-glued map `w_R` is
-Fredholm, and `ind D_{w_R} = ind D_u + ind D_v`. -/
+/-- *The index along the pre-glued map is additive.* Let {lean}`J` be a $`C^1` family of
+endomorphisms and {lean}`H` a $`C^2` Hamiltonian, both of period one in $`t`, and let {lean}`x` be
+an orbit of $`X_{H_t}` of period one. Let {lean}`u` and {lean}`v` be $`C^1` maps converging to
+{lean}`x` in $`C^1`, uniformly in $`t`, as $`s \to +\infty` and as $`s \to -\infty` respectively,
+along which the coefficients of the linearized operators of the datum $`K = H_t dt` are essentially
+bounded. If the realizations $`D_u` and $`D_v` of these operators, from
+$`W^{1,q}(\mathbb{R} \times S^1, V)` to $`L^q(\mathbb{R} \times S^1, V)` for a finite exponent
+$`1 \le q`, are Fredholm, then for every large gluing parameter $`R` the realization $`D_{w_R}`
+along the pre-glued map $`w_R` is Fredholm, and
+$`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem eventually_isFredholm_and_index_floerSobolevOperator_preglue (ω : SymplecticForm V)
     (hq : q ≠ ∞) (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H))
     (hJp : Periodic J 1) (hHp : Periodic H 1)
@@ -496,13 +527,14 @@ theorem eventually_isFredholm_and_index_floerSobolevOperator_preglue (ω : Sympl
     (eventually_cylindricalData_translate J H).1 (eventually_cylindricalData_translate J H).2
     hMu hMv hDu hDv
 
-/-- **The kernel along the pre-glued map of regular pieces.** Under the hypotheses of
-`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_eventually_eq`,
-suppose that the realizations `D_u` and `D_v` of the linearized operators along `u` and `v` for
-their data, from `W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)` for a finite exponent `1 ≤ q`, have
-bounded linear right inverses and finite-dimensional kernels. Then for every large gluing parameter
-`R` the kernel of the realization `D_{w_R}` along the pre-glued map `w_R` for the data
-`(J_R, K_s^R, K_t^R)` is finite-dimensional, and `dim ker D_{w_R} = dim ker D_u + dim ker D_v`. -/
+/-- *The kernel along the pre-glued map of regular pieces.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_eventually_eq`,
+suppose that the realizations $`D_u` and $`D_v` of the linearized operators along {lean}`u` and
+{lean}`v` for their data, from $`W^{1,q}(\mathbb{R} \times S^1, V)` to
+$`L^q(\mathbb{R} \times S^1, V)` for a finite exponent $`1 \le q`, have bounded linear right
+inverses and finite-dimensional kernels. Then for every large gluing parameter $`R` the kernel of
+the realization $`D_{w_R}` along the pre-glued map $`w_R` for the data $`(J_R, K_s^R, K_t^R)` is
+finite-dimensional, and $`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. -/
 theorem eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_of_eventually_eq
     (ω : SymplecticForm V) (hq : q ≠ ∞)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -549,18 +581,19 @@ theorem eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglu
   rw [index_of_surjective _ hs, index_of_surjective _ hsu, index_of_surjective _ hsv] at hind
   exact_mod_cast hind
 
-/-- **The kernel along the pre-glued map of a regular broken trajectory.** Let `J` be a `C¹` family
-of endomorphisms and `H` a `C²` Hamiltonian, both of period one in `t`, and let `x` be an orbit of
-`X_{H_t}` of period one. Let `u` and `v` be `C¹` maps converging to `x` in `C¹`, uniformly in `t`,
-as `s → +∞` and as `s → -∞` respectively, along which the coefficients of the linearized operators
-of the datum `K = H_t dt` are essentially bounded. Suppose that the realizations `D_u` and `D_v` of
-these operators, from `W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)` for a finite exponent `1 ≤ q`, have
-bounded linear right inverses and finite-dimensional kernels, as they do along regular Floer
-trajectories between nondegenerate orbits. Then for every large gluing parameter `R` the kernel of
-the realization `D_{w_R}` along the pre-glued map `w_R` is finite-dimensional, and
-`dim ker D_{w_R} = dim ker D_u + dim ker D_v`. The operator `D_{w_R}` is then onto
-(`TauCeti.SymplecticForm.eventually_surjective_floerSobolevOperator_preglue`), so its kernel is the
-tangent space that the glued solutions near `w_R` are modelled on. -/
+/-- *The kernel along the pre-glued map of a regular broken trajectory.* Let {lean}`J` be a $`C^1`
+family of endomorphisms and {lean}`H` a $`C^2` Hamiltonian, both of period one in $`t`, and let
+{lean}`x` be an orbit of $`X_{H_t}` of period one. Let {lean}`u` and {lean}`v` be $`C^1` maps
+converging to {lean}`x` in $`C^1`, uniformly in $`t`, as $`s \to +\infty` and as $`s \to -\infty`
+respectively, along which the coefficients of the linearized operators of the datum $`K = H_t dt`
+are essentially bounded. Suppose that the realizations $`D_u` and $`D_v` of these operators, from
+$`W^{1,q}(\mathbb{R} \times S^1, V)` to $`L^q(\mathbb{R} \times S^1, V)` for a finite exponent
+$`1 \le q`, have bounded linear right inverses and finite-dimensional kernels, as they do along
+regular Floer trajectories between nondegenerate orbits. Then for every large gluing parameter $`R`
+the kernel of the realization $`D_{w_R}` along the pre-glued map $`w_R` is finite-dimensional, and
+$`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. The operator $`D_{w_R}` is then onto
+({name}`TauCeti.SymplecticForm.eventually_surjective_floerSobolevOperator_preglue`), so its kernel
+is the tangent space that the glued solutions near $`w_R` are modelled on. -/
 theorem eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue
     (ω : SymplecticForm V) (hq : q ≠ ∞) (hJ : ContDiff ℝ 1 (uncurry J))
     (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1) (hHp : Periodic H 1)
@@ -606,28 +639,29 @@ section Kernel
 variable {S₁ S₂ : Type*} [NormedAddCommGroup S₁] [NormedSpace ℝ S₁] [NormedAddCommGroup S₂]
   [NormedSpace ℝ S₂]
 
-/-- **The kernel along the pre-glued map.** Under the hypotheses of
-`eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue_of_eventually_eq`
-on `W^{1,q}`, for a finite exponent `1 ≤ q`, suppose that the stabilized operators
-`(ξ, σ) ↦ D_u ξ + ι₁ σ` and `(ξ, σ) ↦ D_v ξ + ι₂ σ` of the linearized operators along `u` and `v`
-for their data have finite-dimensional kernels `E₁` and `E₂`; for regular pieces the stabilizers
-can be the zero maps on the zero space (`Sᵢ = Unit`), and then `Eᵢ` is a copy of the kernel of
-`D_u` or `D_v`. Let `A_R` be the stabilized operator of the glued coefficient field and
-`A'_R (ξ, σ₁, σ₂) = D_{w_R} ξ + j_R (σ₁, σ₂)` the stabilized operator along the pre-glued map
-`w_R` for the data `(J_R, K_s^R, K_t^R)`. Then for every bound `C` and every large gluing parameter
-`R`, the kernel of `A'_R` is a copy of `E₁ × E₂`: for right inverses `Q` of `A_R` and `Q'` of
-`A'_R`, both of norm at most `C`, the linear map sending `k ∈ E₁ × E₂` to `p - Q' (A'_R p)`, where
-`p` is the element of the kernel of `A_R` that the gluing map
-`TauCeti.StripSobolev.gluingKerMap` attaches to `k` (`TauCeti.StripSobolev.projGluingKerMap`),
-is a bijection onto the kernel of `A'_R`. Right inverses of `A_R` and `A'_R` with norms bounded
-independently of `R` exist
-(`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`,
-`eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue_of_eventually_eq`).
+/-- *The kernel along the pre-glued map.* Under the hypotheses of
+{name}`eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue_of_eventually_eq` on
+$`W^{1,q}`, for a finite exponent $`1 \le q`, suppose that the stabilized operators
+$`(\xi, \sigma) \mapsto D_u \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_v \xi + \iota_2 \sigma` of the linearized operators along {lean}`u` and
+{lean}`v` for their data have finite-dimensional kernels $`E_1` and $`E_2`; for regular pieces the
+stabilizers can be the zero maps on the zero space ({forward_lean}`Sᵢ = Unit`), and then $`E_i` is a
+copy of the kernel of $`D_u` or $`D_v`. Let $`A_R` be the stabilized operator of the glued
+coefficient field and $`A'_R (\xi, \sigma_1, \sigma_2) = D_{w_R} \xi + j_R (\sigma_1, \sigma_2)` the
+stabilized operator along the pre-glued map $`w_R` for the data $`(J_R, K_s^R, K_t^R)`. Then for
+every bound {lean}`C` and every large gluing parameter $`R`, the kernel of $`A'_R` is a copy of
+$`E_1 \times E_2`: for right inverses $`Q` of $`A_R` and $`Q'` of $`A'_R`, both of norm at most
+{lean}`C`, the linear map sending $`k \in E_1 \times E_2` to $`p - Q' (A'_R p)`, where $`p` is the
+element of the kernel of $`A_R` that the gluing map {name}`TauCeti.StripSobolev.gluingKerMap`
+attaches to $`k` ({name}`TauCeti.StripSobolev.projGluingKerMap`), is a bijection onto the kernel of
+$`A'_R`. Right inverses of $`A_R` and $`A'_R` with norms bounded independently of $`R` exist
+({name}`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`,
+{name}`eventually_exists_rightInverse_coprod_floerSobolevOperator_preglue_of_eventually_eq`).
 
-The gluing map is a bijection onto the kernel of `A_R` for long necks
-(`TauCeti.StripSobolev.exists_forall_ge_forall_gluingKerMap_bijective`). The operators `A_R`
-and `A'_R` are close for long necks, so each kernel embeds into the other along the range of a right
-inverse (`TauCeti.StripSobolev.projGluingKerMap_bijective`). -/
+The gluing map is a bijection onto the kernel of $`A_R` for long necks
+({name}`TauCeti.StripSobolev.exists_forall_ge_forall_gluingKerMap_bijective`). The operators $`A_R`
+and $`A'_R` are close for long necks, so each kernel embeds into the other along the range of a
+right inverse ({name}`TauCeti.StripSobolev.projGluingKerMap_bijective`). -/
 theorem eventually_forall_projGluingKerMap_bijective_preglue_of_eventually_eq
     (ω : SymplecticForm V) (hq : q ≠ ∞)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -698,20 +732,22 @@ theorem eventually_forall_projGluingKerMap_bijective_preglue_of_eventually_eq
   exact StripSobolev.projGluingKerMap_bijective hQ hQ' ((hR₀ R hR).2 Q hQ hQn)
     (hsmall hQn (by positivity) hδ) (hsmall hQ'n (by positivity) hδ)
 
-/-- **The kernel along the pre-glued map.** Let `J` be a `C¹` family of endomorphisms and `H` a
-`C²` Hamiltonian, both of period one in `t`, and let `x` be an orbit of `X_{H_t}` of period one.
-Let `u` and `v` be `C¹` maps converging to `x` in `C¹`, uniformly in `t`, as `s → +∞` and as
-`s → -∞` respectively, along which the coefficients of the linearized operators of the datum
-`K = H_t dt` are essentially bounded. On `W^{1,q}`, for a finite exponent `1 ≤ q`, stabilize the
-realizations `D_u` and `D_v` by maps `ιᵢ : Sᵢ → L^q` whose sections vanish for `s > T` and for
-`s < -T` respectively, so that the stabilized operators `(ξ, σ) ↦ D_u ξ + ι₁ σ` and
-`(ξ, σ) ↦ D_v ξ + ι₂ σ` have bounded linear right inverses and finite-dimensional kernels `E₁` and
-`E₂`. Then for every bound `C` and every large gluing parameter `R`, the kernel of the stabilized
-operator `A'_R` along the pre-glued map `w_R` is a copy of `E₁ × E₂`, through the gluing map
-`TauCeti.StripSobolev.gluingKerMap` of a right inverse `Q` of the stabilized operator `A_R` of the
-glued coefficient field followed by the projection `ξ ↦ ξ - Q' (A'_R ξ)` for a right inverse `Q'`
-of `A'_R`, both of norm at most `C`. This is the case of the cylindrical datum of
-`eventually_forall_projGluingKerMap_bijective_preglue_of_eventually_eq`. -/
+/-- *The kernel along the pre-glued map.* Let {lean}`J` be a $`C^1` family of endomorphisms and
+{lean}`H` a $`C^2` Hamiltonian, both of period one in $`t`, and let {lean}`x` be an orbit of
+$`X_{H_t}` of period one. Let {lean}`u` and {lean}`v` be $`C^1` maps converging to {lean}`x` in
+$`C^1`, uniformly in $`t`, as $`s \to +\infty` and as $`s \to -\infty` respectively, along which the
+coefficients of the linearized operators of the datum $`K = H_t dt` are essentially bounded. On
+$`W^{1,q}`, for a finite exponent $`1 \le q`, stabilize the realizations $`D_u` and $`D_v` by maps
+$`\iota_i : S_i \to L^q` whose sections vanish for $`s > T` and for $`s < -T` respectively, so that
+the stabilized operators $`(\xi, \sigma) \mapsto D_u \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_v \xi + \iota_2 \sigma` have bounded linear right inverses and
+finite-dimensional kernels $`E_1` and $`E_2`. Then for every bound {lean}`C` and every large gluing
+parameter $`R`, the kernel of the stabilized operator $`A'_R` along the pre-glued map $`w_R` is a
+copy of $`E_1 \times E_2`, through the gluing map {name}`TauCeti.StripSobolev.gluingKerMap` of a
+right inverse $`Q` of the stabilized operator $`A_R` of the glued coefficient field followed by the
+projection $`\xi \mapsto \xi - Q' (A'_R \xi)` for a right inverse $`Q'` of $`A'_R`, both of norm at
+most {lean}`C`. This is the case of the cylindrical datum of
+{name}`eventually_forall_projGluingKerMap_bijective_preglue_of_eventually_eq`. -/
 theorem eventually_forall_projGluingKerMap_bijective_preglue
     (ω : SymplecticForm V) (hq : q ≠ ∞)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -765,8 +801,8 @@ end Exponent
 /-! ### A Floer cylinder glued to the negative end of domain-dependent data -/
 
 omit [FiniteDimensional ℝ V] in
-/-- The data `D(s - R, t)` of `v` translated by `-R` are, on `s < 0` and for large `R`, the
-cylindrical data `(J_t, 0, H_t)` when `D` is cylindrical for large `-s`. -/
+/-- The data $`D(s - R, t)` of $`v` translated by $`-R` are, on $`s < 0` and for large $`R`, the
+cylindrical data $`(J_t, 0, H_t)` when $`D` is cylindrical for large $`-s`. -/
 theorem eventually_forall_lt_zero_comp_sub_eq
     (hdv : ∀ᶠ s in atBot, ∀ t, Jv (s, t) = J t ∧ Ksv (s, t) = 0 ∧ Ktv (s, t) = H t) :
     ∀ᶠ R in atTop, ∀ z : ℝ × ℝ, z.1 < 0 →
@@ -776,14 +812,15 @@ theorem eventually_forall_lt_zero_comp_sub_eq
   filter_upwards [eventually_ge_atTop (-Sv)] with R hR ⟨s, t⟩ hs
   simpa using hSv (s - R) (by linarith) t
 
-/-- **Uniformly bounded right inverses along a Floer cylinder glued to domain-dependent data.** Let
-`u` be a map of the cylinder converging to the orbit `x` at `+∞`, with the cylindrical datum
-`K = H_t dt`, and `v` a map converging to `x` at `-∞`, with data `(J_v, K_s^v, K_t^v)` that are the
-cylindrical data `(J_t, 0, H_t)` for large `-s`, such as a continuation cylinder or the capped pair
-of pants read on the cylinder. If the realizations `D_u` and `D_v` from `W^{1,q}(ℝ × S¹, V)` to
-`L^q(ℝ × S¹, V)` have bounded linear right inverses `Q_u` and `Q_v`, then for every large `R` the
-realization along the pre-glued map `w_R` for the translated data `(J_v, K_s^v, K_t^v)(s - R, t)`
-has a bounded linear right inverse of norm at most `8 (‖Q_u‖ + ‖Q_v‖)`. -/
+/-- *Uniformly bounded right inverses along a Floer cylinder glued to domain-dependent data.* Let
+{lean}`u` be a map of the cylinder converging to the orbit {lean}`x` at $`+\infty`, with the
+cylindrical datum $`K = H_t dt`, and {lean}`v` a map converging to {lean}`x` at $`-\infty`, with
+data $`(J_v, K_s^v, K_t^v)` that are the cylindrical data $`(J_t, 0, H_t)` for large $`-s`, such as
+a continuation cylinder or the capped pair of pants read on the cylinder. If the realizations $`D_u`
+and $`D_v` from $`W^{1,q}(\mathbb{R} \times S^1, V)` to $`L^q(\mathbb{R} \times S^1, V)` have
+bounded linear right inverses $`Q_u` and $`Q_v`, then for every large $`R` the realization along the
+pre-glued map $`w_R` for the translated data $`(J_v, K_s^v, K_t^v)(s - R, t)` has a bounded linear
+right inverse of norm at most $`8 (\|Q_u\| + \|Q_v\|)`. -/
 theorem eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_sub
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -810,12 +847,14 @@ theorem eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_sub
     (Eventually.of_forall fun _ _ ↦ ⟨rfl, rfl, rfl⟩) hdv (eventually_forall_lt_zero_comp_sub_eq hdv)
     (Eventually.of_forall fun _ _ _ ↦ ⟨rfl, rfl, rfl⟩) hQu hQv
 
-/-- **The index of a Floer cylinder glued to domain-dependent data is additive.** Under the
-hypotheses of `eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_sub` on `u` and `v`,
-if the coefficients of the linearized operators along `u` and `v` are essentially bounded and their
-realizations `D_u` and `D_v` from `W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)`, for a finite exponent
-`1 ≤ q`, are Fredholm, then for every large `R` the realization along the pre-glued map `w_R` for
-the translated data `(J_v, K_s^v, K_t^v)(s - R, t)` is Fredholm of index `ind D_u + ind D_v`. -/
+/-- *The index of a Floer cylinder glued to domain-dependent data is additive.* Under the hypotheses
+of {name}`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_sub` on {lean}`u` and
+{lean}`v`, if the coefficients of the linearized operators along {lean}`u` and {lean}`v` are
+essentially bounded and their realizations $`D_u` and $`D_v` from
+$`W^{1,q}(\mathbb{R} \times S^1, V)` to $`L^q(\mathbb{R} \times S^1, V)`, for a finite exponent
+$`1 \le q`, are Fredholm, then for every large $`R` the realization along the pre-glued map $`w_R`
+for the translated data $`(J_v, K_s^v, K_t^v)(s - R, t)` is Fredholm of index
+$`\operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_sub
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (ω : SymplecticForm V) (hq : q ≠ ∞)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -846,13 +885,13 @@ theorem eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_sub
     (Eventually.of_forall fun _ _ ↦ ⟨rfl, rfl, rfl⟩) hdv (eventually_forall_lt_zero_comp_sub_eq hdv)
     (Eventually.of_forall fun _ _ _ ↦ ⟨rfl, rfl, rfl⟩) hMu hMv hDu hDv
 
-/-- **The kernel along a Floer cylinder glued to domain-dependent data.** Under the hypotheses of
-`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_sub` on `u` and `v`, for a
-finite exponent `1 ≤ q`, suppose that the coefficients of the linearized operators along `u` and `v`
-are essentially bounded and that the realizations `D_u` and `D_v` also have finite-dimensional
-kernels. Then for every large `R` the kernel of the realization along the pre-glued map `w_R` for
-the translated data `(J_v, K_s^v, K_t^v)(s - R, t)` is finite-dimensional, and
-`dim ker D_{w_R} = dim ker D_u + dim ker D_v`. -/
+/-- *The kernel along a Floer cylinder glued to domain-dependent data.* Under the hypotheses of
+{name}`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_sub` on {lean}`u` and
+{lean}`v`, for a finite exponent $`1 \le q`, suppose that the coefficients of the linearized
+operators along {lean}`u` and {lean}`v` are essentially bounded and that the realizations $`D_u` and
+$`D_v` also have finite-dimensional kernels. Then for every large $`R` the kernel of the realization
+along the pre-glued map $`w_R` for the translated data $`(J_v, K_s^v, K_t^v)(s - R, t)` is
+finite-dimensional, and $`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. -/
 theorem eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_comp_sub
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (ω : SymplecticForm V) (hq : q ≠ ∞)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -889,19 +928,21 @@ theorem eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglu
     (Eventually.of_forall fun _ _ ↦ ⟨rfl, rfl, rfl⟩) hdv (eventually_forall_lt_zero_comp_sub_eq hdv)
     (Eventually.of_forall fun _ _ _ ↦ ⟨rfl, rfl, rfl⟩) hMu hMv hQu hQv
 
-/-- **The kernel along a Floer cylinder glued to domain-dependent data, from the kernels of the
-pieces.** Under the hypotheses of
-`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_sub` on `u` and `v`, for a finite
-exponent `1 ≤ q`, if the coefficients of the linearized operators along `u` and `v` are essentially
-bounded, stabilize `D_u` and `D_v` by maps `ιᵢ : Sᵢ → L^q` whose sections vanish for
-`s > T` and for `s < -T` respectively, so that the stabilized operators `(ξ, σ) ↦ D_u ξ + ι₁ σ` and
-`(ξ, σ) ↦ D_v ξ + ι₂ σ` have bounded linear right inverses and finite-dimensional kernels `E₁` and
-`E₂`. Then for every bound `C` and every large gluing parameter `R`, the kernel of the stabilized
-operator `A'_R` along the pre-glued map `w_R`, for the translated data
-`(J_v, K_s^v, K_t^v)(s - R, t)`, is a copy of `E₁ × E₂`: through the gluing map
-`TauCeti.StripSobolev.gluingKerMap` of a right inverse `Q` of the stabilized operator `A_R` of the
-glued coefficient field, followed by the projection `ξ ↦ ξ - Q' (A'_R ξ)` for a right inverse `Q'`
-of `A'_R`, both of norm at most `C`. -/
+/-- *The kernel along a Floer cylinder glued to domain-dependent data, from the kernels of the
+pieces.* Under the hypotheses of
+{name}`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_sub` on {lean}`u` and
+{lean}`v`, for a finite exponent $`1 \le q`, if the coefficients of the linearized operators along
+{lean}`u` and {lean}`v` are essentially bounded, stabilize $`D_u` and $`D_v` by maps
+$`\iota_i : S_i \to L^q` whose sections vanish for $`s > T` and for $`s < -T` respectively, so that
+the stabilized operators $`(\xi, \sigma) \mapsto D_u \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_v \xi + \iota_2 \sigma` have bounded linear right inverses and
+finite-dimensional kernels $`E_1` and $`E_2`. Then for every bound {lean}`C` and every large gluing
+parameter $`R`, the kernel of the stabilized operator $`A'_R` along the pre-glued map $`w_R`, for
+the translated data $`(J_v, K_s^v, K_t^v)(s - R, t)`, is a copy of $`E_1 \times E_2`: through the
+gluing map {name}`TauCeti.StripSobolev.gluingKerMap` of a right inverse $`Q` of the stabilized
+operator $`A_R` of the glued coefficient field, followed by the projection
+$`\xi \mapsto \xi - Q' (A'_R \xi)` for a right inverse $`Q'` of $`A'_R`, both of norm at most
+{lean}`C`. -/
 theorem eventually_forall_projGluingKerMap_bijective_preglue_comp_sub
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (ω : SymplecticForm V) (hq : q ≠ ∞)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -951,8 +992,8 @@ theorem eventually_forall_projGluingKerMap_bijective_preglue_comp_sub
 /-! ### A Floer cylinder glued to the positive end of domain-dependent data -/
 
 omit [FiniteDimensional ℝ V] in
-/-- The data `D(s + R, t)` of `u` translated by `R` are, on `s ≥ 0` and for large `R`, the
-cylindrical data `(J_t, 0, H_t)` when `D` is cylindrical for large `s`. -/
+/-- The data $`D(s + R, t)` of $`u` translated by $`R` are, on $`s \ge 0` and for large $`R`, the
+cylindrical data $`(J_t, 0, H_t)` when $`D` is cylindrical for large $`s`. -/
 theorem eventually_forall_nonneg_comp_add_eq
     (hdu : ∀ᶠ s in atTop, ∀ t, Ju (s, t) = J t ∧ Ksu (s, t) = 0 ∧ Ktu (s, t) = H t) :
     ∀ᶠ R in atTop, ∀ z : ℝ × ℝ, 0 ≤ z.1 →
@@ -962,15 +1003,16 @@ theorem eventually_forall_nonneg_comp_add_eq
   filter_upwards [eventually_ge_atTop Su] with R hR ⟨s, t⟩ hs
   simpa using hSu (s + R) (by linarith) t
 
-/-- **Uniformly bounded right inverses along a Floer cylinder glued to the positive end of
-domain-dependent data.** Let `u` be a map of the cylinder converging to the orbit `x` at `+∞`, with
-data `(J_u, K_s^u, K_t^u)` that are the cylindrical data `(J_t, 0, H_t)` for large `s`, such as a
-continuation cylinder or the capped pair of pants read on the cylinder, and `v` a map converging to
-`x` at `-∞`, with the cylindrical datum `K = H_t dt`. If the realizations `D_u` and `D_v` from
-`W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)` have bounded linear right inverses `Q_u` and `Q_v`, then
-for every large `R` the realization along the pre-glued map `w_R` for the translated data
-`(J_u, K_s^u, K_t^u)(s + R, t)` has a bounded linear right inverse of norm at most
-`8 (‖Q_u‖ + ‖Q_v‖)`. -/
+/-- *Uniformly bounded right inverses along a Floer cylinder glued to the positive end of
+domain-dependent data.* Let {lean}`u` be a map of the cylinder converging to the orbit {lean}`x` at
+$`+\infty`, with data $`(J_u, K_s^u, K_t^u)` that are the cylindrical data $`(J_t, 0, H_t)` for
+large $`s`, such as a continuation cylinder or the capped pair of pants read on the cylinder, and
+{lean}`v` a map converging to {lean}`x` at $`-\infty`, with the cylindrical datum $`K = H_t dt`. If
+the realizations $`D_u` and $`D_v` from $`W^{1,q}(\mathbb{R} \times S^1, V)` to
+$`L^q(\mathbb{R} \times S^1, V)` have bounded linear right inverses $`Q_u` and $`Q_v`, then for
+every large $`R` the realization along the pre-glued map $`w_R` for the translated data
+$`(J_u, K_s^u, K_t^u)(s + R, t)` has a bounded linear right inverse of norm at most
+$`8 (\|Q_u\| + \|Q_v\|)`. -/
 theorem eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -998,13 +1040,14 @@ theorem eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add
     (Eventually.of_forall fun _ _ _ ↦ ⟨rfl, rfl, rfl⟩) (eventually_forall_nonneg_comp_add_eq hdu)
     hQu hQv
 
-/-- **The index of a Floer cylinder glued to the positive end of domain-dependent data is
-additive.** Under the hypotheses of
-`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add` on `u` and `v`, if the
-coefficients of the linearized operators along `u` and `v` are essentially bounded and their
-realizations `D_u` and `D_v` from `W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)`, for a finite exponent
-`1 ≤ q`, are Fredholm, then for every large `R` the realization along the pre-glued map `w_R` for
-the translated data `(J_u, K_s^u, K_t^u)(s + R, t)` is Fredholm of index `ind D_u + ind D_v`. -/
+/-- *The index of a Floer cylinder glued to the positive end of domain-dependent data is additive.*
+Under the hypotheses of {name}`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add`
+on {lean}`u` and {lean}`v`, if the coefficients of the linearized operators along {lean}`u` and
+{lean}`v` are essentially bounded and their realizations $`D_u` and $`D_v` from
+$`W^{1,q}(\mathbb{R} \times S^1, V)` to $`L^q(\mathbb{R} \times S^1, V)`, for a finite exponent
+$`1 \le q`, are Fredholm, then for every large $`R` the realization along the pre-glued map $`w_R`
+for the translated data $`(J_u, K_s^u, K_t^u)(s + R, t)` is Fredholm of index
+$`\operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_add
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (ω : SymplecticForm V) (hq : q ≠ ∞)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -1036,13 +1079,13 @@ theorem eventually_isFredholm_and_index_floerSobolevOperator_preglue_comp_add
     (Eventually.of_forall fun _ _ _ ↦ ⟨rfl, rfl, rfl⟩) (eventually_forall_nonneg_comp_add_eq hdu)
     hMu hMv hDu hDv
 
-/-- **The kernel along a Floer cylinder glued to the positive end of domain-dependent data.** Under
-the hypotheses of `eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add` on `u` and
-`v`, for a finite exponent `1 ≤ q`, suppose that the coefficients of the linearized operators along
-`u` and `v` are essentially bounded and that the realizations `D_u` and `D_v` also have
-finite-dimensional kernels. Then for every large `R` the kernel of the realization along the
-pre-glued map `w_R` for the translated data `(J_u, K_s^u, K_t^u)(s + R, t)` is finite-dimensional,
-and `dim ker D_{w_R} = dim ker D_u + dim ker D_v`. -/
+/-- *The kernel along a Floer cylinder glued to the positive end of domain-dependent data.* Under
+the hypotheses of {name}`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add` on
+{lean}`u` and {lean}`v`, for a finite exponent $`1 \le q`, suppose that the coefficients of the
+linearized operators along {lean}`u` and {lean}`v` are essentially bounded and that the realizations
+$`D_u` and $`D_v` also have finite-dimensional kernels. Then for every large $`R` the kernel of the
+realization along the pre-glued map $`w_R` for the translated data $`(J_u, K_s^u, K_t^u)(s + R, t)`
+is finite-dimensional, and $`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. -/
 theorem eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_comp_add
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (ω : SymplecticForm V) (hq : q ≠ ∞)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -1080,19 +1123,21 @@ theorem eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglu
     (Eventually.of_forall fun _ _ _ ↦ ⟨rfl, rfl, rfl⟩) (eventually_forall_nonneg_comp_add_eq hdu)
     hMu hMv hQu hQv
 
-/-- **The kernel along a Floer cylinder glued to the positive end of domain-dependent data, from
-the kernels of the pieces.** Under the hypotheses of
-`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add` on `u` and `v`, for a finite
-exponent `1 ≤ q`, if the coefficients of the linearized operators along `u` and `v` are essentially
-bounded, stabilize `D_u` and `D_v` by maps `ιᵢ : Sᵢ → L^q` whose sections vanish for `s > T` and
-for `s < -T` respectively, so that the stabilized operators `(ξ, σ) ↦ D_u ξ + ι₁ σ` and
-`(ξ, σ) ↦ D_v ξ + ι₂ σ` have bounded linear right inverses and finite-dimensional kernels `E₁` and
-`E₂`. Then for every bound `C` and every large gluing parameter `R`, the kernel of the stabilized
-operator `A'_R` along the pre-glued map `w_R`, for the translated data
-`(J_u, K_s^u, K_t^u)(s + R, t)`, is a copy of `E₁ × E₂`: through the gluing map
-`TauCeti.StripSobolev.gluingKerMap` of a right inverse `Q` of the stabilized operator `A_R` of the
-glued coefficient field, followed by the projection `ξ ↦ ξ - Q' (A'_R ξ)` for a right inverse `Q'`
-of `A'_R`, both of norm at most `C`. -/
+/-- *The kernel along a Floer cylinder glued to the positive end of domain-dependent data, from the
+kernels of the pieces.* Under the hypotheses of
+{name}`eventually_exists_rightInverse_floerSobolevOperator_preglue_comp_add` on {lean}`u` and
+{lean}`v`, for a finite exponent $`1 \le q`, if the coefficients of the linearized operators along
+{lean}`u` and {lean}`v` are essentially bounded, stabilize $`D_u` and $`D_v` by maps
+$`\iota_i : S_i \to L^q` whose sections vanish for $`s > T` and for $`s < -T` respectively, so that
+the stabilized operators $`(\xi, \sigma) \mapsto D_u \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_v \xi + \iota_2 \sigma` have bounded linear right inverses and
+finite-dimensional kernels $`E_1` and $`E_2`. Then for every bound {lean}`C` and every large gluing
+parameter $`R`, the kernel of the stabilized operator $`A'_R` along the pre-glued map $`w_R`, for
+the translated data $`(J_u, K_s^u, K_t^u)(s + R, t)`, is a copy of $`E_1 \times E_2`: through the
+gluing map {name}`TauCeti.StripSobolev.gluingKerMap` of a right inverse $`Q` of the stabilized
+operator $`A_R` of the glued coefficient field, followed by the projection
+$`\xi \mapsto \xi - Q' (A'_R \xi)` for a right inverse $`Q'` of $`A'_R`, both of norm at most
+{lean}`C`. -/
 theorem eventually_forall_projGluingKerMap_bijective_preglue_comp_add
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (ω : SymplecticForm V) (hq : q ≠ ∞)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)

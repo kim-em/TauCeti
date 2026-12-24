@@ -7,37 +7,43 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Breaking
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.BrokenLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Breaking PSS planes in a closed manifold converge to a chain of levels along their end
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic
-manifold, and let `K` be the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a PSS plane `p`
-with end sign `ε`, given by a period-one Hamiltonian `H`. The Piunikhin–Salamon–Schwarz maps, and
-the unit cycle of the pair-of-pants product, count solutions `u : ℂ → M` of `(du - X_K)^{0,1} = 0`
-which converge along the end to a one-periodic orbit `x₁` of the end Hamiltonian `ε H(ε t)`. A
-sequence `uₖ` of such solutions with bounded energy converges, off finitely many bubbling points,
-to a solution `v` on the plane, which converges along the end to an orbit `x₀`
-(`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.LimitOrbit`), and read along the end at any
-heights tending to infinity it converges to a Floer cylinder of the end data
-(`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Breaking`). This file assembles all the
-Floer cylinders that break off along the end into one chain of levels from `x₀` to `x₁`.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`K` be the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS
+plane $`p` with end sign $`\varepsilon`, given by a period-one Hamiltonian $`H`. The
+Piunikhin–Salamon–Schwarz maps, and the unit cycle of the pair-of-pants product, count solutions
+$`u : \mathbb{C} \to M` of $`(du - X_K)^{0,1} = 0` which converge along the end to a one-periodic
+orbit $`x_1` of the end Hamiltonian $`\varepsilon H(\varepsilon t)`. A sequence $`u_k` of such
+solutions with bounded energy converges, off finitely many bubbling points, to a solution $`v` on
+the plane, which converges along the end to an orbit $`x_0`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.LimitOrbit`), and read along
+the end at any heights tending to infinity it converges to a Floer cylinder of the end data
+({module}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Breaking`). This file assembles all
+the Floer cylinders that break off along the end into one chain of levels from $`x_0` to $`x_1`.
 
-Read the end in the coordinates `ℓ(s, t) = exp (2π (s + i t))` of the positive plane, in which the
-perturbation is `ε H(ε t) dt` far out on the end for both signs `ε`
-(`TauCeti.Floer.PSSPlane.perturbation_eq_positive`). Beyond the height `max T₀ 2`, where the
-structures are a family `J_∞(t)`, the readings `uₖ ∘ ℓ` are Floer half-cylinders of these end
-data, with energy at most that of `uₖ` (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive`). The multi-level breaking
-of Floer half-cylinders along their end,
-`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`,
+Read the end in the coordinates $`\ell(s, t) = \exp(2\pi (s + i t))` of the positive plane, in which
+the perturbation is $`\varepsilon H(\varepsilon t) dt` far out on the end for both signs
+$`\varepsilon` ({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`). Beyond the height
+$`\max T_0 2`, where the structures are a family $`J_{\infty}(t)`, the readings
+$`u_k \circ \mathcal{l}` are Floer half-cylinders of these end data, with energy at most that of
+$`u_k` (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive)}`isComplexLinearMap_and_integrableOn_Ici_comp_realChart_positive`).
+The multi-level breaking of Floer half-cylinders along their end,
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioi`,
 therefore applies to the readings, with constants that depend only on the end data. Along a
-subsequence there are finitely many heights `σ i n`, escaping along the end and drifting apart,
-at which the energy concentrates, while every window far from the base and from all the heights
-carries less than a fixed energy `δ`. The translates of the readings at the heights converge, off
-finitely many bubbling points, to levels `v i` running between orbits `γ 0, …, γ m = x₁`, and the
-chain starts at the end orbit of any limit of the solutions on the plane, so `γ 0 = x₀` (in the
-same namespace, `exists_pos_forall_exists_strictMono_levels_comp_realChart_positive`).
+subsequence there are finitely many heights $`\sigma i n`, escaping along the end and drifting
+apart, at which the energy concentrates, while every window far from the base and from all the
+heights carries less than a fixed energy $`\delta`. The translates of the readings at the heights
+converge, off finitely many bubbling points, to levels $`v_i` running between orbits
+$`\gamma 0, \ldots, \gamma m = x_1`, and the chain starts at the end orbit of any limit of the
+solutions on the plane, so $`\gamma 0 = x_0` (in the same namespace,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_comp_realChart_positive)}`exists_pos_forall_exists_strictMono_levels_comp_realChart_positive`).
 
 So, up to the bubbles, a sequence of PSS planes with a fixed asymptotic orbit breaks into the limit
 plane followed by the chain of levels: a plane and Floer cylinders, the broken configurations at
@@ -48,17 +54,17 @@ treated here.
 
 ## Main results
 
-* `exists_pos_forall_exists_strictMono_levels_comp_realChart_positive`, in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`: the multi-level breaking limit along the end of PSS
-  planes in a closed manifold.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_comp_realChart_positive)}`exists_pos_forall_exists_strictMono_levels_comp_realChart_positive`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: the multi-level breaking limit
+  along the end of PSS planes in a closed manifold.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Chapter 12
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Chapter 12
   (the PSS isomorphism).
 -/
 
@@ -78,46 +84,54 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {H : ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
 
-/-- **Breaking PSS planes in a closed manifold converge to a chain of levels along their end.** Let
-`ω` be a nondegenerate two-form on a closed manifold `M`, let `p` be a PSS plane with end sign `ε`,
-`H` a period-one Hamiltonian which is `C⁴` on `ℝ × M`, with every one-periodic orbit of the end
-Hamiltonian `ε H(ε t)` nondegenerate, and `J(z, x)` structures on the tangent spaces of `M` which
-are cylindrical far out on the end, `J(ℓ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `ℓ` is the end
-lift of the positive plane in real coordinates, for structures `J_∞(t, x)` tamed by `ω` which are
-`C³` read in the chart at every point of `M`. Let `e : M → F` be an injective `C¹` map with
-injective differential into a finite-dimensional normed space, such as the Whitney embedding. Then
-there are `δ > 0`, `L > 0` and `κ > 0` with the following property.
+/-- *Breaking PSS planes in a closed manifold converge to a chain of levels along their end.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`p` be a PSS plane
+with end sign $`\varepsilon`, {lean}`H` a period-one Hamiltonian which is $`C^4` on
+$`\mathbb{R} \times M`, with every one-periodic orbit of the end Hamiltonian
+$`\varepsilon H(\varepsilon t)` nondegenerate, and $`J(z, x)` structures on the tangent spaces of
+{lean}`M` which are cylindrical far out on the end, $`J(\mathcal{l}(s, t), x) = J_{\infty}(t, x)`
+for $`s \ge T_0`, where $`\mathcal{l}` is the end lift of the positive plane in real coordinates,
+for structures $`J_{\infty}(t, x)` tamed by {lean}`ω` which are $`C^3` read in the chart at every
+point of {lean}`M`. Let $`e : M \to F` be an injective $`C^1` map with injective differential into a
+finite-dimensional normed space, such as the Whitney embedding. Then there are $`\delta > 0`,
+$`L > 0` and $`\kappa > 0` with the following property.
 
-Let `uₖ` be smooth solutions on the plane of the Floer equation for `J(z, u)` and the perturbation
-of `p` given by `H`, with energy at most `E ≥ 0`, whose readings `uₖ(ℓ(s, 0))` converge, measured
-through `e`, to a one-periodic orbit `x₁` of `ε H(ε t)` as `s → ∞`. Write `b = max T₀ 2 + 1`. Then
-along a subsequence `φ` there are heights `σ i n`, `i < m`, such that:
+Let $`u_k` be smooth solutions on the plane of the Floer equation for $`J(z, u)` and the
+perturbation of {lean}`p` given by {lean}`H`, with energy at most $`E \ge 0`, whose readings
+$`u_k(\mathcal{l}(s, 0))` converge, measured through {lean}`e`, to a one-periodic orbit $`x_1` of
+$`\varepsilon H(\varepsilon t)` as $`s \to \infty`. Write $`b = \max T_0 2 + 1`. Then along a
+subsequence $`\varphi` there are heights $`\sigma i n`, $`i < m`, such that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j`, and escape along the end, `σ i n → ∞`,
-  all of them above `b`;
-* at every height the energy concentrates: the window `(σ i n, σ i n + L)` of the reading
-  `u_(φ n) ∘ ℓ` carries energy at least `δ` for the end datum `ε H(ε t) dt`;
-* away from the heights and from the base no energy concentrates: for some `D`, every window
-  `(s, s + L)` of `u_(φ n) ∘ ℓ` with `s ≥ b + D` and `s` more than `D` from every height carries
-  energy less than `δ`;
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j`, and escape along the
+  end, $`\sigma i n \to \infty`, all of them above $`b`;
+* at every height the energy concentrates: the window $`(\sigma i n, \sigma i n + L)` of the reading
+  $`u_{\varphi n} \circ \mathcal{l}` carries energy at least $`\delta` for the end datum
+  $`\varepsilon H(\varepsilon t) dt`;
+* away from the heights and from the base no energy concentrates: for some $`D`, every window
+  $`(s, s + L)` of $`u_{\varphi n} \circ \mathcal{l}` with $`s \ge b + D` and $`s` more than $`D`
+  from every height carries energy less than $`\delta`;
 
-and there are one-periodic orbits `γ 0, γ 1, …, γ m = x₁` of `ε H(ε t)`, finite sets `Z i` of the
-strip `ℝ × [0, 1)` with `#(Z i) * κ ≤ E`, and levels `v i` of period one in `t` such that, writing
-`G i` for the complement of the translates `Z i + (0, n)`:
+and there are one-periodic orbits $`\gamma 0, \gamma 1, \ldots, \gamma m = x_1` of
+$`\varepsilon H(\varepsilon t)`, finite sets $`Z_i` of the strip $`\mathbb{R} \times [0, 1)` with
+$`\#(Z_i) \cdot \kappa \le E`, and levels $`v_i` of period one in $`t` such that, writing $`G_i` for
+the complement of the translates $`Z_i + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves there the Floer equation of `ε H(ε t) dt` and `J_∞(t)`;
-* the translated readings `z ↦ u_(φ n)(ℓ(z + (σ i n, 0)))` converge to `v i` on `G i`, locally
-  uniformly after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`;
+* $`v_i` is $`C^1` on $`G_i` and solves there the Floer equation of
+  $`\varepsilon H(\varepsilon t) dt` and $`J_{\infty}(t)`;
+* the translated readings $`z \mapsto u_{\varphi n}(\mathcal{l}(z + (\sigma i n, 0)))` converge to
+  $`v_i` on $`G_i`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v_i` is integrable over the strip, with energy at most {lean}`E`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`;
 * the chain starts at the end orbit of the limit on the plane: along every further subsequence
-  `χ`, if the solutions `u_(φ (χ n))` converge at the points `ℓ(s, 0)`, for all large `s`, to a map
-  `v` on the plane whose readings `v(ℓ(s, 0))` converge to a one-periodic orbit `x` of
-  `ε H(ε t)` as `s → ∞`, measured through `e`, then `γ 0 = x`.
+  $`\chi`, if the solutions $`u_{\varphi(\chi(n))}` converge at the points $`\mathcal{l}(s, 0)`, for
+  all large $`s`, to a map $`v` on the plane whose readings $`v(\mathcal{l}(s, 0))` converge to a
+  one-periodic orbit $`x` of $`\varepsilon H(\varepsilon t)` as $`s \to \infty`, measured through
+  {lean}`e`, then $`\gamma 0 = x`.
 
-With no heights, `γ 0 = x₁`: no Floer cylinder breaks off, and the limit plane converges to the
-orbit `x₁` of the solutions. -/
+With no heights, $`\gamma 0 = x_1`: no Floer cylinder breaks off, and the limit plane converges to
+the orbit $`x_1` of the solutions. -/
 theorem exists_pos_forall_exists_strictMono_levels_comp_realChart_positive
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H)) {T₀ : ℝ}

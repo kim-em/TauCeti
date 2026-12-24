@@ -7,72 +7,80 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Breaking
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching the levels along the free ends of plumbed four-punctured spheres with their end orbits
 
-Plumb the output end at `∞` of a pair of pants `S'`, with Hamiltonians `Ha`, into the input end
-`q ≠ ∞` of a pair of pants `S`, with Hamiltonians `Hb q = Ha ∞`, along a neck of length `L`. The
-result is the four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ_L(1)}`, for the plumbing map
-`ψ_L = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, `ψ_L(w) = c_q + f_L w`, with the
-plumbed perturbation `TauCeti.Floer.plumbedPerturbation`. As `L → ∞` these domains break into the
-two pairs of pants: this is the broken-product end of the one-parameter families of
-four-punctured spheres behind the associativity of the pair-of-pants product. Let `uₖ` be Floer
-solutions on `Σ_{Lₖ}` in a closed manifold `M`. Along the four free ends of `Σ_{Lₖ}` energy may
-escape, and Floer cylinders break off: read at heights `Rₖ → ∞` of a free end, the solutions
-converge to a level `g`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Breaking`). For the limit
-configuration to be a broken solution, the levels must be joined at orbits. This file proves the
-matching conditions along the four free ends, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`, assuming that every one-periodic orbit of the end
+Plumb the output end at $`\infty` of a pair of pants $`S'`, with Hamiltonians $`\mathit{Ha}`, into
+the input end $`q \ne \infty` of a pair of pants $`S`, with Hamiltonians
+$`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, along a neck of length $`L`. The result is the
+four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi_L(1)\}`, for the plumbing map
+$`\psi_L` given by {name}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap` applied to $`q` and
+$`L`, $`\psi_L(w) = c_q + f_L w`, with the plumbed perturbation
+{name}`TauCeti.Floer.plumbedPerturbation`. As $`L \to \infty` these domains break into the two pairs
+of pants: this is the broken-product end of the one-parameter families of four-punctured spheres
+behind the associativity of the pair-of-pants product. Let $`u_k` be Floer solutions on
+$`\Sigma_{L_k}` in a closed manifold $`M`. Along the four free ends of $`\Sigma_{L_k}` energy may
+escape, and Floer cylinders break off: read at heights $`R_k \to \infty` of a free end, the
+solutions converge to a level $`g`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Breaking`). For the
+limit configuration to be a broken solution, the levels must be joined at orbits. This file proves
+the matching conditions along the four free ends, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`, assuming that every one-periodic orbit of the end
 Hamiltonian is nondegenerate. The matching along the neck between the two pieces is
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Neck`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Neck`.
 
-* **The free ends of the receiving pair of pants.** These are the ends `r ≠ q` of `S`, read in the
-  positive end chart `φ'_r`. They do not move with `L`, and the limit along such an end is a map `v`
-  on the receiving pair of pants, such as the limit of
-  `exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`, read
-  through `φ'_r`.
-  - If no energy is lost along the neck between the heights `ρ` and `Rₖ - ρ` and the loops of `v`
-    along the end converge to an orbit `x` as `s → ∞`, then the loops of the level `g` at the
-    heights `Rₖ` converge to `x` as `s → -∞`
-    (`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation`), and
-    conversely
-    (`tendstoUniformlyOn_positiveEndChart_plumbedPerturbation_of_tendstoUniformlyOn_atBot`).
-  - If every `uₖ` converges along the end to the same orbit `x`, and no energy is lost beyond the
-    heights `Rₖ`, then the loops of `g` converge to `x` as `s → ∞`
-    (`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation`).
-  - If every `uₖ` converges along the end to the same orbit `x`, and no energy is lost along the
-    whole end, then the loops of `v` converge to `x`
-    (`tendstoUniformlyOn_positiveEndChart_plumbedPerturbation_of_forall_tendstoUniformlyOn`).
-* **The inputs of the inserted pair of pants.** These are the ends `p ≠ ∞` of `S'`, read through
-  the plumbing maps as `uₖ ∘ ψ_{Lₖ} ∘ φ'_p`. They move with `Lₖ`, so the limit along such an input
-  is a map `v` of the half-cylinder, the limit of these readings, and the same four conditions hold
-  (`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation`,
-  `tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation_of_tendstoUniformlyOn_atBot`,
-  `tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation`
+* *The free ends of the receiving pair of pants.* These are the ends $`r \ne q` of $`S`, read in the
+  positive end chart $`\varphi'_r`. They do not move with $`L`, and the limit along such an end is a
+  map $`v` on the receiving pair of pants, such as the limit of
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.LimitOrbit")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`,
+  read through $`\varphi'_r`.
+  - If no energy is lost along the neck between the heights $`\rho` and $`R_k - \rho` and the loops
+    of $`v` along the end converge to an orbit $`x` as $`s \to \infty`, then the loops of the level
+    $`g` at the heights $`R_k` converge to $`x` as $`s \to -\infty`
+    ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation)}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation`),
+    and conversely
+    ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_positiveEndChart_plumbedPerturbation_of_tendstoUniformlyOn_atBot)}`tendstoUniformlyOn_positiveEndChart_plumbedPerturbation_of_tendstoUniformlyOn_atBot`).
+  - If every $`u_k` converges along the end to the same orbit $`x`, and no energy is lost beyond the
+    heights $`R_k`, then the loops of $`g` converge to $`x` as $`s \to \infty`
+    ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation`).
+  - If every $`u_k` converges along the end to the same orbit $`x`, and no energy is lost along the
+    whole end, then the loops of $`v` converge to $`x`
+    ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_positiveEndChart_plumbedPerturbation_of_forall_tendstoUniformlyOn)}`tendstoUniformlyOn_positiveEndChart_plumbedPerturbation_of_forall_tendstoUniformlyOn`).
+* *The inputs of the inserted pair of pants.* These are the ends $`p \ne \infty` of $`S'`, read
+  through the plumbing maps as $`u_k \circ \psi_{L_k} \circ \varphi'_p`. They move with $`L_k`, so
+  the limit along such an input is a map $`v` of the half-cylinder, the limit of these readings, and
+  the same four conditions hold
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation)}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation_of_tendstoUniformlyOn_atBot)}`tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation_of_tendstoUniformlyOn_atBot`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation`
   and
-  `tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation_of_forall_tendstoUniformlyOn`).
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation_of_forall_tendstoUniformlyOn)}`tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation_of_forall_tendstoUniformlyOn`).
 
-Convergence is uniform in `t ∈ [0, 1]` after applying an injective immersion `e : M → F` into a
-finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
-to `v` and to `g` is only assumed pointwise at heights far enough out, as for the limits of
+Convergence is uniform in $`t \in [0, 1]` after applying an injective immersion $`e : M \to F` into
+a finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
+to $`v` and to $`g` is only assumed pointwise at heights far enough out, as for the limits of
 Gromov–Floer compactness off their finitely many bubbling points. Neither the neck lengths nor the
-energies of the solutions need to be bounded: beyond the height `max T₀ 2` of a free end every
+energies of the solutions need to be bounded: beyond the height $`\max T_0 2` of a free end every
 plumbed perturbation is the end datum. These are the matching conditions along ends read through
-affine maps (`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart`
-and its companions in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching`),
-applied to the identity `w ↦ 0 + 1 w` on the free ends of the receiving pair of pants
-(`plumbedPerturbation_zero_add_one_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem`) and to
-the plumbing maps on the inputs of the inserted one
-(`plumbedPerturbation_endCenter_add_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem`), both
-in the namespace `TauCeti.Floer`.
+affine maps
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart)}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_add_mul_positiveEndChart`
+and its companions in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching`), applied to the
+identity $`w \mapsto 0 + 1 w` on the free ends of the receiving pair of pants
+({name (full := TauCeti.Floer.plumbedPerturbation_zero_add_one_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem)}`plumbedPerturbation_zero_add_one_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem`)
+and to the plumbing maps on the inputs of the inserted one
+({name (full := TauCeti.Floer.plumbedPerturbation_endCenter_add_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem)}`plumbedPerturbation_endCenter_add_mul_comp_eq_and_eq_and_realChart_positiveEndChart_mem`),
+both in the namespace TauCeti.Floer.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking and the behaviour of necks.
 -/
 
@@ -96,24 +104,28 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 /-! ### The free ends of the receiving pair of pants -/
 
-/-- **The first level along a free end of the receiving pair of pants starts at the end orbit of the
-limit.** Let `ω` be a nondegenerate two-form on a closed manifold `M`. Plumb the output end of a
-pair of pants with Hamiltonians `Ha` into the input end `q ≠ ∞` of a pair of pants with
-Hamiltonians `Hb`, and let `r ≠ q` be one of the other ends of the receiving pair of pants, with
-`Hb r` of period one and `C³` and every one-periodic orbit of the Hamiltonian `H'_r` of the positive
-end chart `φ'_r` nondegenerate. Let `J_r(t)` be structures on the tangent spaces of `M`, of period
-one, tamed by `ω` and `C²` in the charts of `M`, and `e : M → F` an injective `C¹` map with
-injective differential into a finite-dimensional normed space.
+/-- *The first level along a free end of the receiving pair of pants starts at the end orbit of the
+limit.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`. Plumb the output
+end of a pair of pants with Hamiltonians {lean}`Ha` into the input end $`q \ne \infty` of a pair of
+pants with Hamiltonians {lean}`Hb`, and let $`r \ne q` be one of the other ends of the receiving
+pair of pants, with {lean}`Hb r` of period one and $`C^3` and every one-periodic orbit of the
+Hamiltonian $`H'_r` of the positive end chart $`\varphi'_r` nondegenerate. Let $`J_r(t)` be
+structures on the tangent spaces of {lean}`M`, of period one, tamed by {lean}`ω` and $`C^2` in the
+charts of {lean}`M`, and $`e : M \to F` an injective $`C^1` map with injective differential into a
+finite-dimensional normed space.
 
-Let `uₖ` be `C³` solutions on the plumbed spheres `Σ_{Lₖ} = ℂ ∖ {0, 1, ψ_{Lₖ}(1)}`, `Lₖ ≥ 0`, of
-the Floer equation of the plumbed perturbation for structures `Jₖ` equal to `J_r(t)` beyond the
-height `T₀` in `φ'_r`. No bound on the energy of the `uₖ` is assumed. Let `Rₖ → ∞`, and suppose
-that no energy is lost along the necks between the heights `ρ` and `Rₖ - ρ` of the end: for every
-`δ > 0` there is `ρ` such that the energy of `uₖ ∘ φ'_r` for the datum `H'_r(t) dt` over
-`(ρ, Rₖ - ρ) × [0, 1]` is eventually less than `δ`. Let `e(uₖ(φ'_r(s, t))) → e(v(φ'_r(s, t)))` for
-all large `s`, and `e(uₖ(φ'_r(s + Rₖ, t))) → e(g(s, t))` for all `s` close enough to `-∞`, for
-`t ∈ [0, 1]`. If the loops of `v` along the end converge uniformly to `e ∘ x` as `s → ∞`, then the
-loops of the level `g` converge uniformly to `e ∘ x` as `s → -∞`. -/
+Let $`u_k` be $`C^3` solutions on the plumbed spheres
+$`\Sigma_{L_k} = \mathbb{C} \setminus \{0, 1, \psi_{L_k}(1)\}`, $`L_k \ge 0`, of the Floer equation
+of the plumbed perturbation for structures $`J_k` equal to $`J_r(t)` beyond the height {lean}`T₀` in
+$`\varphi'_r`. No bound on the energy of the $`u_k` is assumed. Let $`R_k \to \infty`, and suppose
+that no energy is lost along the necks between the heights $`\rho` and $`R_k - \rho` of the end: for
+every $`\delta > 0` there is $`\rho` such that the energy of $`u_k \circ \varphi'_r` for the datum
+$`H'_r(t) dt` over $`(\rho, R_k - \rho) \times [0, 1]` is eventually less than $`\delta`. Let
+$`e(u_k(\varphi'_r(s, t))) \to e(v(\varphi'_r(s, t)))` for all large $`s`, and
+$`e(u_k(\varphi'_r(s + R_k, t))) \to e(g(s, t))` for all $`s` close enough to $`-\infty`, for
+$`t \in [0, 1]`. If the loops of {lean}`v` along the end converge uniformly to $`e \circ x` as
+$`s \to \infty`, then the loops of the level {lean}`g` converge uniformly to $`e \circ x` as
+$`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q)
     (hH : Periodic (Hb r) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -167,11 +179,12 @@ theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_plumbedP
   · simpa only [realChart_zero_add_one_mul] using hv
   · simpa only [realChart_zero_add_one_mul] using hg
 
-/-- **The limit along a free end of the receiving pair of pants ends at the start of the first
-level.** Under the hypotheses of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation`, if the loops
-of the level `g` converge uniformly to `e ∘ x` as `s → -∞`, then the loops of the limit `v` along
-the end `r` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The limit along a free end of the receiving pair of pants ends at the start of the first
+level.* Under the hypotheses of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation`, if the
+loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`, then the loops
+of the limit {lean}`v` along the end {lean}`r` converge uniformly to $`e \circ x` as
+$`s \to \infty`. -/
 theorem tendstoUniformlyOn_positiveEndChart_plumbedPerturbation_of_tendstoUniformlyOn_atBot
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q)
     (hH : Periodic (Hb r) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -225,14 +238,15 @@ theorem tendstoUniformlyOn_positiveEndChart_plumbedPerturbation_of_tendstoUnifor
   · simpa only [realChart_zero_add_one_mul] using hv
   · simpa only [realChart_zero_add_one_mul] using hg
 
-/-- **The last level along a free end of the receiving pair of pants ends at the end orbit of the
-solutions.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation`, let the loops
-`t ↦ uₖ(φ'_r(s, t))` of every solution converge uniformly to `e ∘ x` as `s → ∞`. Let `Rₖ → ∞`, and
-suppose that no energy is lost beyond the heights `Rₖ`: for every `δ > 0` there is `ρ` such that
-the energy of `uₖ ∘ φ'_r` over `(Rₖ + ρ, ∞) × [0, 1]` is eventually less than `δ`. If
-`e(uₖ(φ'_r(s + Rₖ, t))) → e(g(s, t))` for all large `s` and `t ∈ [0, 1]`, then the loops of the
-level `g` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The last level along a free end of the receiving pair of pants ends at the end orbit of the
+solutions.* Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation`, let the
+loops $`t \mapsto u_k(\varphi'_r(s, t))` of every solution converge uniformly to $`e \circ x` as
+$`s \to \infty`. Let $`R_k \to \infty`, and suppose that no energy is lost beyond the heights
+$`R_k`: for every $`\delta > 0` there is $`\rho` such that the energy of $`u_k \circ \varphi'_r`
+over $`(R_k + \rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(u_k(\varphi'_r(s + R_k, t))) \to e(g(s, t))` for all large $`s` and $`t \in [0, 1]`, then the
+loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q)
     (hH : Periodic (Hb r) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -281,14 +295,15 @@ theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_positiveEndChart_p
   · simpa only [realChart_zero_add_one_mul_eq_id, comp_id] using hE
   · simpa only [realChart_zero_add_one_mul] using hg
 
-/-- **Without breaking along a free end of the receiving pair of pants, the limit keeps the end
-orbit.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation`, let the loops
-`t ↦ uₖ(φ'_r(s, t))` of every solution converge uniformly to `e ∘ x` as `s → ∞`. Suppose that no
-energy is lost along the end: for every `δ > 0` there is `ρ` such that the energy of `uₖ ∘ φ'_r`
-over `(ρ, ∞) × [0, 1]` is eventually less than `δ`. If `e(uₖ(φ'_r(s, t))) → e(v(φ'_r(s, t)))` for
-all large `s` and `t ∈ [0, 1]`, then the loops of `v` along the end converge uniformly to `e ∘ x`
-as `s → ∞`. -/
+/-- *Without breaking along a free end of the receiving pair of pants, the limit keeps the end
+orbit.* Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_positiveEndChart_plumbedPerturbation`, let the
+loops $`t \mapsto u_k(\varphi'_r(s, t))` of every solution converge uniformly to $`e \circ x` as
+$`s \to \infty`. Suppose that no energy is lost along the end: for every $`\delta > 0` there is
+$`\rho` such that the energy of $`u_k \circ \varphi'_r` over $`(\rho, \infty) \times [0, 1]` is
+eventually less than $`\delta`. If $`e(u_k(\varphi'_r(s, t))) \to e(v(\varphi'_r(s, t)))` for all
+large $`s` and $`t \in [0, 1]`, then the loops of {lean}`v` along the end converge uniformly to
+$`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_positiveEndChart_plumbedPerturbation_of_forall_tendstoUniformlyOn
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q)
     (hH : Periodic (Hb r) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb r)))
@@ -341,25 +356,27 @@ theorem tendstoUniformlyOn_positiveEndChart_plumbedPerturbation_of_forall_tendst
 
 /-! ### The inputs of the inserted pair of pants -/
 
-/-- **The first level along an input of the inserted pair of pants starts at the end orbit of the
-limit.** Let `ω` be a nondegenerate two-form on a closed manifold `M`. Plumb the output end of a
-pair of pants with Hamiltonians `Ha` into the input end `q ≠ ∞` of a pair of pants with
-Hamiltonians `Hb`, and let `p ≠ ∞` be an input of the inserted pair of pants, with `Ha p` of
-period one and `C³` and every one-periodic orbit of `Ha p` nondegenerate. Let `J_p(t)` be
-structures on the tangent spaces of `M`, of period one, tamed by `ω` and `C²` in the charts of `M`,
-and `e : M → F` an injective `C¹` map with injective differential into a finite-dimensional normed
-space.
+/-- *The first level along an input of the inserted pair of pants starts at the end orbit of the
+limit.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`. Plumb the output
+end of a pair of pants with Hamiltonians {lean}`Ha` into the input end $`q \ne \infty` of a pair of
+pants with Hamiltonians {lean}`Hb`, and let $`p \ne \infty` be an input of the inserted pair of
+pants, with {lean}`Ha p` of period one and $`C^3` and every one-periodic orbit of {lean}`Ha p`
+nondegenerate. Let $`J_p(t)` be structures on the tangent spaces of {lean}`M`, of period one, tamed
+by {lean}`ω` and $`C^2` in the charts of {lean}`M`, and $`e : M \to F` an injective $`C^1` map with
+injective differential into a finite-dimensional normed space.
 
-Let `uₖ` be `C³` solutions on the plumbed spheres `Σ_{Lₖ} = ℂ ∖ {0, 1, ψ_{Lₖ}(1)}`, `Lₖ > 0`, of
-the Floer equation of the plumbed perturbation for structures `Jₖ` equal to `J_p(t)` beyond the
-height `T₀` in the chart `ψ_{Lₖ} ∘ φ'_p`, and write `wₖ = uₖ ∘ ψ_{Lₖ} ∘ φ'_p` for the readings of
-the input. No bound on the energy of the `uₖ` is assumed. Let `Rₖ → ∞`, and suppose that no energy
-is lost along the necks between the heights `ρ` and `Rₖ - ρ` of the input: for every `δ > 0` there
-is `ρ` such that the energy of `wₖ` for the datum `Ha p (t) dt` over `(ρ, Rₖ - ρ) × [0, 1]` is
-eventually less than `δ`. Let `e(wₖ(s, t)) → e(v(s, t))` for all large `s`, and
-`e(wₖ(s + Rₖ, t)) → e(g(s, t))` for all `s` close enough to `-∞`, for `t ∈ [0, 1]`. If the loops of
-`v` converge uniformly to `e ∘ x` as `s → ∞`, then the loops of the level `g` converge uniformly to
-`e ∘ x` as `s → -∞`. -/
+Let $`u_k` be $`C^3` solutions on the plumbed spheres
+$`\Sigma_{L_k} = \mathbb{C} \setminus \{0, 1, \psi_{L_k}(1)\}`, $`L_k > 0`, of the Floer equation of
+the plumbed perturbation for structures $`J_k` equal to $`J_p(t)` beyond the height {lean}`T₀` in
+the chart $`\psi_{L_k} \circ \varphi'_p`, and write $`w_k = u_k \circ \psi_{L_k} \circ \varphi'_p`
+for the readings of the input. No bound on the energy of the $`u_k` is assumed. Let
+$`R_k \to \infty`, and suppose that no energy is lost along the necks between the heights $`\rho`
+and $`R_k - \rho` of the input: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`w_k` for the datum $`\mathit{Ha}(p)(t)\, dt` over $`(\rho, R_k - \rho) \times [0, 1]` is
+eventually less than $`\delta`. Let $`e(w_k(s, t)) \to e(v(s, t))` for all large $`s`, and
+$`e(w_k(s + R_k, t)) \to e(g(s, t))` for all $`s` close enough to $`-\infty`, for $`t \in [0, 1]`.
+If the loops of {lean}`v` converge uniformly to $`e \circ x` as $`s \to \infty`, then the loops of
+the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {p : Puncture} (hp : p ≠ inf)
     (hH : Periodic (Ha p) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Ha p)))
@@ -415,11 +432,12 @@ theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_plumbingMap_plu
   · simpa only [← plumbingMap_eq_endCenter_add_mul] using hv
   · simpa only [← plumbingMap_eq_endCenter_add_mul] using hg
 
-/-- **The limit along an input of the inserted pair of pants ends at the start of the first
-level.** Under the hypotheses of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation`, if the
-loops of the level `g` converge uniformly to `e ∘ x` as `s → -∞`, then the loops of the limit `v`
-of the readings `uₖ ∘ ψ_{Lₖ} ∘ φ'_p` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The limit along an input of the inserted pair of pants ends at the start of the first level.*
+Under the hypotheses of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation`, if
+the loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`, then the
+loops of the limit {lean}`v` of the readings $`u_k \circ \psi_{L_k} \circ \varphi'_p` converge
+uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation_of_tendstoUniformlyOn_atBot
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {p : Puncture} (hp : p ≠ inf)
     (hH : Periodic (Ha p) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Ha p)))
@@ -475,14 +493,16 @@ theorem tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation_of_tendstoU
   · simpa only [← plumbingMap_eq_endCenter_add_mul] using hv
   · simpa only [← plumbingMap_eq_endCenter_add_mul] using hg
 
-/-- **The last level along an input of the inserted pair of pants ends at the end orbit of the
-solutions.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation`, let the
-loops `t ↦ uₖ(ψ_{Lₖ}(φ'_p(s, t)))` of every solution converge uniformly to `e ∘ x` as `s → ∞`. Let
-`Rₖ → ∞`, and suppose that no energy is lost beyond the heights `Rₖ`: for every `δ > 0` there is
-`ρ` such that the energy of `uₖ ∘ ψ_{Lₖ} ∘ φ'_p` over `(Rₖ + ρ, ∞) × [0, 1]` is eventually less
-than `δ`. If `e(uₖ(ψ_{Lₖ}(φ'_p(s + Rₖ, t)))) → e(g(s, t))` for all large `s` and `t ∈ [0, 1]`, then
-the loops of the level `g` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The last level along an input of the inserted pair of pants ends at the end orbit of the
+solutions.* Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation`,
+let the loops $`t \mapsto u_k(\psi_{L_k}(\varphi'_p(s, t)))` of every solution converge uniformly to
+$`e \circ x` as $`s \to \infty`. Let $`R_k \to \infty`, and suppose that no energy is lost beyond
+the heights $`R_k`: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`u_k \circ \psi_{L_k} \circ \varphi'_p` over $`(R_k + \rho, \infty) \times [0, 1]` is eventually
+less than $`\delta`. If $`e(u_k(\psi_{L_k}(\varphi'_p(s + R_k, t)))) \to e(g(s, t))` for all large
+$`s` and $`t \in [0, 1]`, then the loops of the level {lean}`g` converge uniformly to $`e \circ x`
+as $`s \to \infty`. -/
 theorem
     tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {p : Puncture} (hp : p ≠ inf)
@@ -537,14 +557,15 @@ theorem
         positiveEndHamiltonian_of_endSign_eq_one Ha (endSign_eq_one hp)] using hE
   · simpa only [← plumbingMap_eq_endCenter_add_mul] using hg
 
-/-- **Without breaking along an input of the inserted pair of pants, the limit keeps the end
-orbit.** Under the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation`, let the
-loops `t ↦ uₖ(ψ_{Lₖ}(φ'_p(s, t)))` of every solution converge uniformly to `e ∘ x` as `s → ∞`.
-Suppose that no energy is lost along the input: for every `δ > 0` there is `ρ` such that the energy
-of `uₖ ∘ ψ_{Lₖ} ∘ φ'_p` over `(ρ, ∞) × [0, 1]` is eventually less than `δ`. If
-`e(uₖ(ψ_{Lₖ}(φ'_p(s, t)))) → e(v(s, t))` for all large `s` and `t ∈ [0, 1]`, then the loops of `v`
-converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *Without breaking along an input of the inserted pair of pants, the limit keeps the end orbit.*
+Under the hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation`,
+let the loops $`t \mapsto u_k(\psi_{L_k}(\varphi'_p(s, t)))` of every solution converge uniformly to
+$`e \circ x` as $`s \to \infty`. Suppose that no energy is lost along the input: for every
+$`\delta > 0` there is $`\rho` such that the energy of $`u_k \circ \psi_{L_k} \circ \varphi'_p` over
+$`(\rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(u_k(\psi_{L_k}(\varphi'_p(s, t)))) \to e(v(s, t))` for all large $`s` and $`t \in [0, 1]`, then
+the loops of {lean}`v` converge uniformly to $`e \circ x` as $`s \to \infty`. -/
 theorem tendstoUniformlyOn_realChart_plumbingMap_plumbedPerturbation_of_forall_tendstoUniformlyOn
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {p : Puncture} (hp : p ≠ inf)
     (hH : Periodic (Ha p) 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Ha p)))

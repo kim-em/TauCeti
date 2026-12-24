@@ -10,95 +10,104 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 public import TauCeti.Analysis.Sobolev.Cylinder.Morrey
 import TauCeti.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.Analysis.Calculus.FDeriv.Remainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic estimate for the Floer operator
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `J(z, y)` a domain-dependent family
-of endomorphisms and `K = Ks ds + Kt dt` a domain-dependent Hamiltonian perturbation. The Floer
-operator `F(u) = ∂s u - X_Ks(u) + J(u)(∂t u - X_Kt(u))` (`TauCeti.SymplecticForm.floerOperator`)
-has linearization `D_w` at a map `w` (`TauCeti.SymplecticForm.floerLinearization`), and
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`J(z, y)` a domain-dependent
+family of endomorphisms and $`K = Ks \, ds + Kt \, dt` a domain-dependent Hamiltonian perturbation.
+The Floer operator $`F(u) = \partial s u - X_{Ks}(u) + J(u)(\partial t u - X_{Kt}(u))`
+({name}`TauCeti.SymplecticForm.floerOperator`) has linearization $`D_w` at a map $`w`
+({name}`TauCeti.SymplecticForm.floerLinearization`), and
 
-`F(w + ξ) = F(w) + D_w ξ + N_w(ξ)`.
+$`F(w + \xi) = F(w) + D_w \xi + N_w(\xi)`.
 
-Gluing and transversality solve `F(w + ξ) = 0` near an approximate solution `w` by a Newton
-iteration: with a right inverse `Q` of `D_w`, a solution is a fixed point of
-`ξ ↦ -Q (F(w) + N_w(ξ))`. The iteration contracts once `N_w` is quadratically small in the sense
-`‖N_w(ξ₁) - N_w(ξ₂)‖ ≲ (‖ξ₁‖ + ‖ξ₂‖) ‖ξ₁ - ξ₂‖`, which is the hypothesis of the abstract
-theorem `TauCeti.exists_mem_range_norm_le_add_add_eq_zero`. This file proves the pointwise form of
-that estimate, its `Lᵖ` form, and its `W^{1,p}` form on the cylinder for `p > 2`.
+Gluing and transversality solve $`F(w + \xi) = 0` near an approximate solution $`w` by a Newton
+iteration: with a right inverse $`Q` of $`D_w`, a solution is a fixed point of
+$`\xi \mapsto -Q (F(w) + N_w(\xi))`. The iteration contracts once $`N_w` is quadratically small in
+the sense $`\|N_w(\xi_1) - N_w(\xi_2)\| \lesssim (\|\xi_1\| + \|\xi_2\|) \|\xi_1 - \xi_2\|`, which
+is the hypothesis of the abstract theorem
+{name (scope := "TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic")}`TauCeti.exists_mem_range_norm_le_add_add_eq_zero`.
+This file proves the pointwise form of that estimate, its $`L^p` form, and its $`W^{1,p}` form on
+the cylinder for $`p > 2`.
 
-**The remainder depends only on first-order data.** The `∂s` terms of `F` are linear and cancel
-from `N_w`, so at a domain point `z` the remainder is a function
-`TauCeti.SymplecticForm.floerRemainder ω (J z) (Ks z) (Kt z) y v e d` of the coefficients frozen at
-`z`, the value `y = w(z)` and slice velocity `v = ∂t w(z)` of the base map, and the value
-`e = ξ(z)` and slice velocity `d = ∂t ξ(z)` of the increment
-(`SymplecticForm.floerOperator_add_sub_floerOperator_sub_floerLinearization`). It vanishes for
-`e = 0` (`TauCeti.SymplecticForm.floerRemainder_zero`). Being a function of values and slice
-velocities, it also makes sense for increments with weak derivatives, and the estimates are
-stated for it. The difference of two remainders splits into Taylor remainders of `X_Ks`, `J` and
-`X_Kt` at `y`, and differences of `J` multiplied by first-order terms
-(`TauCeti.SymplecticForm.floerRemainder_sub_floerRemainder`).
+*The remainder depends only on first-order data.* The $`\partial s` terms of $`F` are linear and
+cancel from $`N_w`, so at a domain point $`z` the remainder is a function
+{name}`TauCeti.SymplecticForm.floerRemainder` applied to ω, $`J(z)`, $`Ks(z)`, $`Kt(z)`, $`y`, $`v`,
+$`e`, $`d` of the coefficients frozen at $`z`, the value $`y = w(z)` and slice velocity
+$`v = \partial t w(z)` of the base map, and the value $`e = \xi(z)` and slice velocity
+$`d = \partial t \xi(z)` of the increment
+({forward (full := TauCeti.SymplecticForm.floerOperator_add_sub_floerOperator_sub_floerLinearization)}`SymplecticForm.floerOperator_add_sub_floerOperator_sub_floerLinearization`).
+It vanishes for $`e = 0` ({forward}`TauCeti.SymplecticForm.floerRemainder_zero`). Being a function
+of values and slice velocities, it also makes sense for increments with weak derivatives, and the
+estimates are stated for it. The difference of two remainders splits into Taylor remainders of
+$`X_{Ks}`, $`J` and $`X_{Kt}` at $`y`, and differences of $`J` multiplied by first-order terms
+({forward}`TauCeti.SymplecticForm.floerRemainder_sub_floerRemainder`).
 
-**The estimate.** Let the coefficients `J p`, `Ks p`, `Kt p` depend on a parameter `p` in a normed
-space `P`. If `J` is jointly `C²` and `Ks`, `Kt` are jointly `C³` at the points of a compact set
-`K` of pairs `(p, y)`, then there are `δ > 0` and `C` such that, whenever `(p, y) ∈ K` and
-`‖e₁‖, ‖e₂‖ ≤ δ`,
+*The estimate.* Let the coefficients $`J(p)`, $`Ks(p)`, $`Kt(p)` depend on a parameter $`p` in a
+normed space $`P`. If $`J` is jointly $`C^2` and $`Ks`, $`Kt` are jointly $`C^3` at the points of a
+compact set $`K` of pairs $`(p, y)`, then there are $`\delta > 0` and $`C` such that, whenever
+$`(p, y) \in K` and $`\|e_1\|, \|e_2\| \le \delta`,
 
-`‖N(e₁, d₁) - N(e₂, d₂)‖ ≤ C (m (1 + ‖v - X_Kt(y)‖) ‖e₁ - e₂‖ + ‖e₁ - e₂‖ ‖d₁‖ + ‖e₂‖ ‖d₁ - d₂‖)`,
+$`\|N(e_1, d_1) - N(e_2, d_2)\| \le C (m (1 + \|v - X_{Kt}(y)\|) \|e_1 - e_2\| + \|e_1 - e_2\| \|d_1\| + \|e_2\| \|d_1 - d_2\|)`,
 
-where `m = max ‖e₁‖ ‖e₂‖`
-(`TauCeti.SymplecticForm.exists_pos_forall_norm_floerRemainder_sub_le`). Here `v - X_Kt(y)` is the
-slice defect of the base map; for a Floer solution with `Ks = 0` and `J² = -1` it is `J ∂s w`.
-For maps, and coefficients pulled back to the domain along any `φ : ℝ × ℝ → P`, this bounds
-`F(w + ξ₁) - F(w + ξ₂) - D_w(ξ₁ - ξ₂)` at every point where `(φ z, w(z)) ∈ K`
-(`exists_pos_forall_norm_floerOperator_sub_floerOperator_sub_floerLinearization_le`),
-and for `ξ₂ = 0` it is the quadratic estimate
-`‖F(w + ξ) - F(w) - D_w ξ‖ ≤ C (‖ξ‖² (1 + ‖∂t w - X_Kt(w)‖) + ‖ξ‖ ‖∂t ξ‖)`
-(`exists_pos_forall_norm_floerOperator_add_sub_floerOperator_sub_floerLinearization_le`).
-Taking `φ = id` gives domain-dependent coefficients over a compact part of the domain; taking
-`φ z = z.2` gives `t`-dependent coefficients with constants uniform over a whole strip
-`ℝ × [0, 1]`, as on the cylindrical ends used in gluing.
+where $`m = \max \|e_1\| \|e_2\|`
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_floerRemainder_sub_le`). Here
+$`v - X_{Kt}(y)` is the slice defect of the base map; for a Floer solution with $`Ks = 0` and
+$`J^2 = -1` it is $`J \partial s w`. For maps, and coefficients pulled back to the domain along any
+$`\varphi : \mathbb{R} \times \mathbb{R} \to P`, this bounds
+$`F(w + \xi_1) - F(w + \xi_2) - D_w(\xi_1 - \xi_2)` at every point where $`(\varphi z, w(z)) \in K`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_norm_floerOperator_sub_floerOperator_sub_floerLinearization_le)}`exists_pos_forall_norm_floerOperator_sub_floerOperator_sub_floerLinearization_le`),
+and for $`\xi_2 = 0` it is the quadratic estimate
+$`\|F(w + \xi) - F(w) - D_w \xi\| \le C (\|\xi\|^2 (1 + \|\partial t w - X_{Kt}(w)\|) + \|\xi\| \|\partial t \xi\|)`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_norm_floerOperator_add_sub_floerOperator_sub_floerLinearization_le)}`exists_pos_forall_norm_floerOperator_add_sub_floerOperator_sub_floerLinearization_le`).
+Taking $`\varphi = id` gives domain-dependent coefficients over a compact part of the domain; taking
+$`\varphi(z) = z_2` gives $`t`-dependent coefficients with constants uniform over a whole strip
+$`\mathbb{R} \times [0, 1]`, as on the cylindrical ends used in gluing.
 
-**The estimate in `Lᵖ`.** For `J` jointly `C¹` and `Ks`, `Kt` jointly `C²`, the remainder is
-jointly continuous in all its arguments (`TauCeti.SymplecticForm.continuous_floerRemainder`), so
-it is measurable along measurable fields. For `J` jointly `C²` and `Ks`, `Kt` jointly `C³` the
-pointwise bound then integrates. If the increments
-satisfy `‖e₁‖, ‖e₂‖ ≤ a ≤ δ` and `‖e₁ - e₂‖ ≤ b`, and the slice defect is at most `A`, almost
-everywhere, then for `1 ≤ p`
+*The estimate in $`L^p`.* For $`J` jointly $`C^1` and $`Ks`, $`Kt` jointly $`C^2`, the remainder is
+jointly continuous in all its arguments
+({forward}`TauCeti.SymplecticForm.continuous_floerRemainder`), so it is measurable along measurable
+fields. For $`J` jointly $`C^2` and $`Ks`, $`Kt` jointly $`C^3` the pointwise bound then integrates.
+If the increments satisfy $`\|e_1\|, \|e_2\| \le a \le \delta` and $`\|e_1 - e_2\| \le b`, and the
+slice defect is at most $`A`, almost everywhere, then for $`1 \le p`
 
-`‖N(e₁, d₁) - N(e₂, d₂)‖_p ≤ C (a (1 + A) ‖e₁ - e₂‖_p + b ‖d₁‖_p + a ‖d₁ - d₂‖_p)`
+$`\|N(e_1, d_1) - N(e_2, d_2)\|_p \le C (a (1 + A) \|e_1 - e_2\|_p + b \|d_1\|_p + a \|d_1 - d_2\|_p)`
 
-on any measure space (`TauCeti.SymplecticForm.exists_pos_forall_eLpNorm_floerRemainder_sub_le`).
-Here `e` and `d` are arbitrary measurable fields, such as a Sobolev map and its weak slice
-derivative. For maps differentiable on a measurable subset of the domain this is the `Lᵖ` bound on
-`F(w + ξ₁) - F(w + ξ₂) - D_w(ξ₁ - ξ₂)`
-(`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le`), and
-for `ξ₂ = 0` the `Lᵖ` quadratic estimate
-(`exists_pos_forall_eLpNorm_floerOperator_add_sub_floerOperator_sub_floerLinearization_le`).
-**The estimate in `W^{1,p}` on the cylinder.** For `p > 2`, Morrey's estimate on the cylinder
-(`TauCeti.CylinderSobolev.exists_enorm_le_mul_eLpNorm_jet`) bounds the sup norm of a `C¹` map of
-period one in `t` by the `Lᵖ` norm on the strip `ℝ × [0, 1]` of its jet `(ξ, ∂s ξ, ∂t ξ)`, which is
-its `W^{1,p}` norm up to a constant. Bounding `a` and `b` this way, the `Lᵖ` estimate on the strip
-becomes the `W^{1,p} → Lᵖ` estimate
-`‖F(w + ξ₁) - F(w + ξ₂) - D_w(ξ₁ - ξ₂)‖_p ≤ C (1 + A) (‖jet ξ₁‖_p + ‖jet ξ₂‖_p) ‖jet (ξ₁ - ξ₂)‖_p`
-for increments with `‖jet ξᵢ‖_p ≤ δ`
-(`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_jet`). This
-is the hypothesis `‖N x - N y‖ ≤ (L / 2) (‖x‖ + ‖y‖) ‖x - y‖` of the Newton iteration, provided the
-slice defect `A` of `w` is bounded on the strip.
+on any measure space
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_eLpNorm_floerRemainder_sub_le`). Here $`e` and
+$`d` are arbitrary measurable fields, such as a Sobolev map and its weak slice derivative. For maps
+differentiable on a measurable subset of the domain this is the $`L^p` bound on
+$`F(w + \xi_1) - F(w + \xi_2) - D_w(\xi_1 - \xi_2)`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le)}`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le`),
+and for $`\xi_2 = 0` the $`L^p` quadratic estimate
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_eLpNorm_floerOperator_add_sub_floerOperator_sub_floerLinearization_le)}`exists_pos_forall_eLpNorm_floerOperator_add_sub_floerOperator_sub_floerLinearization_le`).
+*The estimate in $`W^{1,p}` on the cylinder.* For $`p > 2`, Morrey's estimate on the cylinder
+({name}`TauCeti.CylinderSobolev.exists_enorm_le_mul_eLpNorm_jet`) bounds the sup norm of a $`C^1`
+map of period one in $`t` by the $`L^p` norm on the strip $`\mathbb{R} \times [0, 1]` of its jet
+$`(\xi, \partial s \xi, \partial t \xi)`, which is its $`W^{1,p}` norm up to a constant. Bounding
+$`a` and $`b` this way, the $`L^p` estimate on the strip becomes the $`W^{1,p} \to L^p` estimate
+$`\|F(w + \xi_1) - F(w + \xi_2) - D_w(\xi_1 - \xi_2)\|_p \le C (1 + A) (\|\operatorname{jet} \xi_1\|_p + \|\operatorname{jet} \xi_2\|_p) \|\operatorname{jet} (\xi_1 - \xi_2)\|_p`
+for increments with $`\|\operatorname{jet} \xi_i\|_p \le \delta`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_jet)}`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_jet`).
+This is the hypothesis $`\|N x - N y\| \le (L / 2) (\|x\| + \|y\|) \|x - y\|` of the Newton
+iteration, provided the slice defect $`A` of $`w` is bounded on the strip.
 
 The constants come from Taylor's theorem and the mean value inequality with uniform constants
-over compact parameter sets (`IsCompact.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul`,
-`IsCompact.exists_pos_forall_norm_sub_le_mul_norm_sub`). The domain is a coordinate patch
-and the target a vector space. The `W^{1,p}` estimate is stated for `C¹` increments; no Sobolev
-space of the cylinder for `p ≠ 2`, and no right inverse of `D_w` on it, is constructed here.
+over compact parameter sets ({name}`IsCompact.exists_pos_forall_norm_sub_sub_fderiv_sub_le_mul`,
+{name}`IsCompact.exists_pos_forall_norm_sub_le_mul_norm_sub`). The domain is a coordinate patch
+and the target a vector space. The $`W^{1,p}` estimate is stated for $`C^1` increments; no Sobolev
+space of the cylinder for $`p \ne 2`, and no right inverse of $`D_w` on it, is constructed here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.5, on the quadratic estimate and the implicit function theorem, and Chapter 10, on
   gluing.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), on gluing Floer trajectories.
 -/
 
@@ -119,11 +128,12 @@ section Remainder
 
 variable (J : V → V →L[ℝ] V) (Ks Kt : V → ℝ)
 
-/-- The nonlinear remainder of the Floer operator with coefficients `J`, `Ks`, `Kt` frozen at a
-domain point, as a function of the value `y` and slice velocity `v` of the base map and the value
-`e` and slice velocity `d` of the increment: the pointwise Floer operator at `(y + e, v + d)`,
-minus its value at `(y, v)`, minus the linearization at `y` applied to `(e, d)`. The `∂s` terms of
-the operator are linear and do not appear. -/
+/-- The nonlinear remainder of the Floer operator with coefficients {lean}`J`, {lean}`Ks`,
+{lean}`Kt` frozen at a domain point, as a function of the value {lean}`y` and slice velocity
+{lean}`v` of the base map and the value {lean}`e` and slice velocity {lean}`d` of the increment: the
+pointwise Floer operator at $`(y + e, v + d)`, minus its value at $`(y, v)`, minus the linearization
+at {lean}`y` applied to $`(e, d)`. The $`\partial s` terms of the operator are linear and do not
+appear. -/
 noncomputable def floerRemainder (y v e d : V) : V :=
   (-ω.hamiltonianVectorField Ks (y + e) +
       J (y + e) (v + d - ω.hamiltonianVectorField Kt (y + e))) -
@@ -150,10 +160,10 @@ theorem floerRemainder_zero (y v d : V) :
   simp only [floerRemainder_def, add_zero, map_zero, zero_apply, sub_zero, map_add, map_sub]
   abel
 
-/-- **The remainder of the Floer operator depends only on first-order data.** For maps `w` and
-`ξ` differentiable at `z`, `F(w + ξ) - F(w) - D_w ξ` at `z` is the remainder, with the
-coefficients frozen at `z`, at the values and slice velocities `∂t w(z)`, `∂t ξ(z)` of `w`
-and `ξ`. -/
+/-- *The remainder of the Floer operator depends only on first-order data.* For maps {lean}`w` and
+{lean}`ξ` differentiable at {lean}`z`, $`F(w + \xi) - F(w) - D_w \xi` at {lean}`z` is the remainder,
+with the coefficients frozen at {lean}`z`, at the values and slice velocities $`\partial t w(z)`,
+$`\partial t \xi(z)` of {lean}`w` and {lean}`ξ`. -/
 theorem floerOperator_add_sub_floerOperator_sub_floerLinearization
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (w ξ : ℝ × ℝ → V) {z : ℝ × ℝ}
     (hw : DifferentiableAt ℝ w z) (hξ : DifferentiableAt ℝ ξ z) :
@@ -165,14 +175,14 @@ theorem floerOperator_add_sub_floerOperator_sub_floerLinearization
     add_apply, Pi.add_apply]
   abel
 
-/-- **The difference of two remainders.** At a base point `y` with slice velocity `v`, the
-difference of the remainders at `(e₁, d₁)` and `(e₂, d₂)` is the sum of
+/-- *The difference of two remainders.* At a base point {lean}`y` with slice velocity {lean}`v`, the
+difference of the remainders at $`(e_1, d_1)` and $`(e_2, d_2)` is the sum of
 
-* minus the Taylor remainder of `X_Ks`, plus the Taylor remainder of `J` (applied to the slice
-  defect `v - X_Kt(y)`), and minus `J(y)` applied to the Taylor remainder of `X_Kt`, all between
-  `y + e₂` and `y + e₁`;
-* `J(y + e₁) - J(y + e₂)` applied to `d₁ - (X_Kt(y + e₁) - X_Kt(y))`;
-* `J(y + e₂) - J(y)` applied to `d₁ - d₂ - (X_Kt(y + e₁) - X_Kt(y + e₂))`.
+* minus the Taylor remainder of $`X_{Ks}`, plus the Taylor remainder of {lean}`J` (applied to the
+  slice defect $`v - X_{Kt}(y)`), and minus $`J(y)` applied to the Taylor remainder of $`X_{Kt}`,
+  all between $`y + e_2` and $`y + e_1`;
+* $`J(y + e_1) - J(y + e_2)` applied to $`d_1 - (X_{Kt}(y + e_1) - X_{Kt}(y))`;
+* $`J(y + e_2) - J(y)` applied to $`d_1 - d_2 - (X_{Kt}(y + e_1) - X_{Kt}(y + e_2))`.
 
 Each of these is quadratically small in the increments and their slice velocities. -/
 theorem floerRemainder_sub_floerRemainder (y v e₁ e₂ d₁ d₂ : V) :
@@ -273,13 +283,14 @@ end Remainder
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 variable {J : P → V → V →L[ℝ] V} {Ks Kt : P → V → ℝ} {K : Set (P × V)}
 
-/-- **The quadratic estimate for the Floer remainder.** Let the coefficients depend on a parameter
-`p`, and let `K` be a compact set of pairs `(p, y)` of a parameter and a target point at which `J`
-is jointly `C²` and the Hamiltonians `Ks`, `Kt` are jointly `C³`. There are `δ > 0` and `C` such
-that for every `(p, y) ∈ K`, every slice velocity `v` and all increments `e₁`, `e₂` of norm at
-most `δ` with slice velocities `d₁`, `d₂`, the remainders with coefficients `J p`, `Ks p`, `Kt p`
-differ by at most
-`C (max ‖e₁‖ ‖e₂‖ (1 + ‖v - X_Kt(y)‖) ‖e₁ - e₂‖ + ‖e₁ - e₂‖ ‖d₁‖ + ‖e₂‖ ‖d₁ - d₂‖)`. -/
+/-- *The quadratic estimate for the Floer remainder.* Let the coefficients depend on a parameter
+$`p`, and let {lean}`K` be a compact set of pairs $`(p, y)` of a parameter and a target point at
+which {lean}`J` is jointly $`C^2` and the Hamiltonians {lean}`Ks`, {lean}`Kt` are jointly $`C^3`.
+There are $`\delta > 0` and $`C` such that for every $`(p, y) \in K`, every slice velocity $`v` and
+all increments $`e_1`, $`e_2` of norm at most $`\delta` with slice velocities $`d_1`, $`d_2`, the
+remainders with coefficients $`J(p)`, $`Ks(p)`, $`Kt(p)` differ by at most
+$`C (\max(\|e_1\|, \|e_2\|) (1 + \|v - X_{Kt}(y)\|) \|e_1 - e_2\| + \|e_1 - e_2\| \|d_1\| + \|e_2\| \|d_1 - d_2\|)`.
+-/
 theorem exists_pos_forall_norm_floerRemainder_sub_le (hK : IsCompact K)
     (hJ : ∀ q ∈ K, ContDiffAt ℝ 2 (Function.uncurry J) q)
     (hKs : ∀ q ∈ K, ContDiffAt ℝ 3 (Function.uncurry Ks) q)
@@ -352,15 +363,16 @@ theorem exists_pos_forall_norm_floerRemainder_sub_le (hK : IsCompact K)
       simpa using hΛT (p, y) hpy e₁ 0 (h₁.trans hδT₂) (h0.trans hδT₂)))
     (hlip hΛT₀ (norm_nonneg _) (hΛT (p, y) hpy e₁ e₂ (h₁.trans hδT₂) (h₂.trans hδT₂)))
 
-/-- **The quadratic estimate for the Floer operator.** Let `K` be a compact set of pairs `(p, y)`
-of a parameter and a target point at which `J` is jointly `C²` and the Hamiltonians `Ks`, `Kt`
-are jointly `C³`. There are `δ > 0` and `C` such that for every parameter map `φ : ℝ × ℝ → P` and
-maps `w`, `ξ₁`, `ξ₂` differentiable at a domain point `z` with `(φ z, w z) ∈ K` and
-`‖ξ₁ z‖, ‖ξ₂ z‖ ≤ δ`, the Floer operator with coefficients `J (φ z)`, `Ks (φ z)`, `Kt (φ z)`
-satisfies
-`‖F(w + ξ₁) - F(w + ξ₂) - D_w(ξ₁ - ξ₂)‖ ≤ C (max ‖ξ₁‖ ‖ξ₂‖ (1 + ‖∂t w - X_Kt(w)‖) ‖ξ₁ - ξ₂‖
-  + ‖ξ₁ - ξ₂‖ ‖∂t ξ₁‖ + ‖ξ₂‖ ‖∂t ξ₁ - ∂t ξ₂‖)` at `z`. This is the Lipschitz bound on the
-nonlinear part of the Floer operator used by the Newton iteration. -/
+/-- *The quadratic estimate for the Floer operator.* Let {lean}`K` be a compact set of pairs
+$`(p, y)` of a parameter and a target point at which {lean}`J` is jointly $`C^2` and the
+Hamiltonians {lean}`Ks`, {lean}`Kt` are jointly $`C^3`. There are $`\delta > 0` and $`C` such that
+for every parameter map $`\varphi : \mathbb{R} \times \mathbb{R} \to P` and maps $`w`, $`\xi_1`,
+$`\xi_2` differentiable at a domain point $`z` with $`(\varphi z, w z) \in K` and
+$`\|\xi_1 z\|, \|\xi_2 z\| \le \delta`, the Floer operator with coefficients $`J(\varphi(z))`,
+$`Ks(\varphi(z))`, $`Kt(\varphi(z))` satisfies
+$`\|F(w + \xi_1) - F(w + \xi_2) - D_w(\xi_1 - \xi_2)\| \le C (\max(\|\xi_1\|, \|\xi_2\|) (1 + \|\partial t w - X_{Kt}(w)\|) \|\xi_1 - \xi_2\| + \|\xi_1 - \xi_2\| \|\partial t \xi_1\| + \|\xi_2\| \|\partial t \xi_1 - \partial t \xi_2\|)`
+at $`z`. This is the Lipschitz bound on the nonlinear part of the Floer operator used by the Newton
+iteration. -/
 theorem exists_pos_forall_norm_floerOperator_sub_floerOperator_sub_floerLinearization_le
     (hK : IsCompact K) (hJ : ∀ q ∈ K, ContDiffAt ℝ 2 (Function.uncurry J) q)
     (hKs : ∀ q ∈ K, ContDiffAt ℝ 3 (Function.uncurry Ks) q)
@@ -388,12 +400,15 @@ theorem exists_pos_forall_norm_floerOperator_sub_floerOperator_sub_floerLineariz
   rw [← h₁, ← h₂]
   abel
 
-/-- **The quadratic estimate for the Floer operator at a map.** Let `K` be a compact set of pairs
-`(p, y)` of a parameter and a target point at which `J` is jointly `C²` and the Hamiltonians `Ks`,
-`Kt` are jointly `C³`. There are `δ > 0` and `C` such that for every parameter map
-`φ : ℝ × ℝ → P` and maps `w`, `ξ` differentiable at a domain point `z` with `(φ z, w z) ∈ K` and
-`‖ξ z‖ ≤ δ`, the Floer operator with coefficients `J (φ z)`, `Ks (φ z)`, `Kt (φ z)` satisfies
-`‖F(w + ξ) - F(w) - D_w ξ‖ ≤ C (‖ξ‖² (1 + ‖∂t w - X_Kt(w)‖) + ‖ξ‖ ‖∂t ξ‖)` at `z`. -/
+/-- *The quadratic estimate for the Floer operator at a map.* Let {lean}`K` be a compact set of
+pairs $`(p, y)` of a parameter and a target point at which {lean}`J` is jointly $`C^2` and the
+Hamiltonians {lean}`Ks`, {lean}`Kt` are jointly $`C^3`. There are $`\delta > 0` and $`C` such that
+for every parameter map $`\varphi : \mathbb{R} \times \mathbb{R} \to P` and maps $`w`, $`\xi`
+differentiable at a domain point $`z` with $`(\varphi z, w z) \in K` and $`\|\xi z\| \le \delta`,
+the Floer operator with coefficients $`J(\varphi(z))`, $`Ks(\varphi(z))`, $`Kt(\varphi(z))`
+satisfies
+$`\|F(w + \xi) - F(w) - D_w \xi\| \le C (\|\xi\|^2 (1 + \|\partial t w - X_{Kt}(w)\|) + \|\xi\| \|\partial t \xi\|)`
+at $`z`. -/
 theorem exists_pos_forall_norm_floerOperator_add_sub_floerOperator_sub_floerLinearization_le
     (hK : IsCompact K) (hJ : ∀ q ∈ K, ContDiffAt ℝ 2 (Function.uncurry J) q)
     (hKs : ∀ q ∈ K, ContDiffAt ℝ 3 (Function.uncurry Ks) q)
@@ -417,17 +432,17 @@ theorem exists_pos_forall_norm_floerOperator_add_sub_floerOperator_sub_floerLine
   simp only [norm_zero, max_eq_left (norm_nonneg _), sub_zero, zero_mul, add_zero]
   ring
 
-/-! ### The quadratic estimate in `Lᵖ` -/
+/-! ### The quadratic estimate in $`L^p` -/
 
 section Lp
 
 open MeasureTheory
 open scoped NNReal ENNReal
 
-/-- **Continuity of the remainder.** If `J` is jointly `C¹` and the Hamiltonians `Ks`, `Kt` are
-jointly `C²` in the parameter and the target point, then the remainder with coefficients
-`J p`, `Ks p`, `Kt p` is jointly continuous in `p`, the base point and slice velocity, and the
-increment and its slice velocity. -/
+/-- *Continuity of the remainder.* If {lean}`J` is jointly $`C^1` and the Hamiltonians {lean}`Ks`,
+{lean}`Kt` are jointly $`C^2` in the parameter and the target point, then the remainder with
+coefficients $`J(p)`, $`Ks(p)`, $`Kt(p)` is jointly continuous in $`p`, the base point and slice
+velocity, and the increment and its slice velocity. -/
 theorem continuous_floerRemainder (hJ : ContDiff ℝ 1 (Function.uncurry J))
     (hKs : ContDiff ℝ 2 (Function.uncurry Ks)) (hKt : ContDiff ℝ 2 (Function.uncurry Kt)) :
     Continuous fun q : P × V × V × V × V ↦
@@ -484,20 +499,23 @@ private theorem norm_floerRemainder_sub_le_of_le {j : V → V →L[ℝ] V} {ks k
   exact hC.trans ((mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)).trans
     (mul_le_mul_of_nonneg_left hS (le_max_right _ _)))
 
-/-- **The quadratic estimate for the Floer remainder in `Lᵖ`.** Let `J` be jointly `C²` and the
-Hamiltonians `Ks`, `Kt` jointly `C³` in the parameter and the target point, and let `K` be a
-compact set of pairs `(p, y)`. There are `δ > 0` and `C` with the following property. Let
-`φ`, `y`, `v`, `e₁`, `e₂`, `d₁`, `d₂` be almost everywhere strongly measurable fields of
-parameters, base points, base slice velocities, increments and their slice velocities on a measure
-space, with `(φ, y) ∈ K`, `‖e₁‖, ‖e₂‖ ≤ a ≤ δ`, `‖e₁ - e₂‖ ≤ b` and slice defect
-`‖v - X_Kt(y)‖ ≤ A` almost everywhere. Then for `1 ≤ p` the `Lᵖ` norm of the difference of the
-remainders `N(e₁, d₁) - N(e₂, d₂)` is at most
-`C (a (1 + A) ‖e₁ - e₂‖_p + b ‖d₁‖_p + a ‖d₁ - d₂‖_p)`.
+/-- *The quadratic estimate for the Floer remainder in $`L^p`.* Let {lean}`J` be jointly $`C^2` and
+the Hamiltonians {lean}`Ks`, {lean}`Kt` jointly $`C^3` in the parameter and the target point, and
+let {lean}`K` be a compact set of pairs $`(p, y)`. There are $`\delta > 0` and $`C` with the
+following property. Let $`\varphi`, $`y`, $`v`, $`e_1`, $`e_2`, $`d_1`, $`d_2` be almost everywhere
+strongly measurable fields of parameters, base points, base slice velocities, increments and their
+slice velocities on a measure space, with $`(\varphi, y) \in K`,
+$`\|e_1\|, \|e_2\| \le a \le \delta`, $`\|e_1 - e_2\| \le b` and slice defect
+$`\|v - X_{Kt}(y)\| \le A` almost everywhere. Then for $`1 \le p` the $`L^p` norm of the difference
+of the remainders $`N(e_1, d_1) - N(e_2, d_2)` is at most
+$`C (a (1 + A) \|e_1 - e_2\|_p + b \|d_1\|_p + a \|d_1 - d_2\|_p)`.
 
 The fields need not be derivatives: the increments may be Sobolev maps with their weak slice
-derivatives. When `a` and `b` are sup norms dominated by a `W^{1,p}` norm, as for `p > 2` on a
-two-dimensional domain, this is the hypothesis `‖N x - N y‖ ≤ (L / 2) (‖x‖ + ‖y‖) ‖x - y‖` of
-`TauCeti.exists_mem_range_norm_le_add_add_eq_zero`. -/
+derivatives. When $`a` and $`b` are sup norms dominated by a $`W^{1,p}` norm, as for $`p > 2` on a
+two-dimensional domain, this is the hypothesis
+$`\|N x - N y\| \le (L / 2) (\|x\| + \|y\|) \|x - y\|` of
+{name (scope := "TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic")}`TauCeti.exists_mem_range_norm_le_add_add_eq_zero`.
+-/
 theorem exists_pos_forall_eLpNorm_floerRemainder_sub_le (hK : IsCompact K)
     (hJ : ContDiff ℝ 2 (Function.uncurry J)) (hKs : ContDiff ℝ 3 (Function.uncurry Ks))
     (hKt : ContDiff ℝ 3 (Function.uncurry Kt)) :
@@ -557,15 +575,17 @@ theorem exists_pos_forall_eLpNorm_floerRemainder_sub_le (hK : IsCompact K)
       exact (eLpNorm_add_le hp).trans (add_le_add_left (eLpNorm_add_le hp) _)
     _ ≤ _ := by gcongr
 
-/-- **The quadratic estimate for the Floer operator in `Lᵖ`.** Let `J` be jointly `C²` and the
-Hamiltonians `Ks`, `Kt` jointly `C³` in the parameter and the target point, and let `K` be a
-compact set of pairs `(p, y)`. There are `δ > 0` and `C` with the following property. Let `μ` be a
-measure on `ℝ × ℝ`, `s` a measurable set, `φ : ℝ × ℝ → P` a parameter map, measurable for `μ` on
-`s`, and `w`, `ξ₁`, `ξ₂` maps differentiable at every point of `s`, with `(φ, w) ∈ K`,
-`‖ξ₁‖, ‖ξ₂‖ ≤ a ≤ δ`, `‖ξ₁ - ξ₂‖ ≤ b` and slice defect `‖∂t w - X_Kt(w)‖ ≤ A` on `s`. Then for
-`1 ≤ p` the Floer operator with coefficients `J (φ z)`, `Ks (φ z)`, `Kt (φ z)` satisfies
-`‖F(w + ξ₁) - F(w + ξ₂) - D_w(ξ₁ - ξ₂)‖_p ≤ C (a (1 + A) ‖ξ₁ - ξ₂‖_p + b ‖∂t ξ₁‖_p +
-  a ‖∂t ξ₁ - ∂t ξ₂‖_p)`, all norms in `Lᵖ(s, μ)`. -/
+/-- *The quadratic estimate for the Floer operator in $`L^p`.* Let {lean}`J` be jointly $`C^2` and
+the Hamiltonians {lean}`Ks`, {lean}`Kt` jointly $`C^3` in the parameter and the target point, and
+let {lean}`K` be a compact set of pairs $`(p, y)`. There are $`\delta > 0` and $`C` with the
+following property. Let $`\mu` be a measure on $`\mathbb{R} \times \mathbb{R}`, $`s` a measurable
+set, $`\varphi : \mathbb{R} \times \mathbb{R} \to P` a parameter map, measurable for $`\mu` on $`s`,
+and $`w`, $`\xi_1`, $`\xi_2` maps differentiable at every point of $`s`, with $`(\varphi, w) \in K`,
+$`\|\xi_1\|, \|\xi_2\| \le a \le \delta`, $`\|\xi_1 - \xi_2\| \le b` and slice defect
+$`\|\partial t w - X_{Kt}(w)\| \le A` on $`s`. Then for $`1 \le p` the Floer operator with
+coefficients $`J(\varphi(z))`, $`Ks(\varphi(z))`, $`Kt(\varphi(z))` satisfies
+$`\|F(w + \xi_1) - F(w + \xi_2) - D_w(\xi_1 - \xi_2)\|_p \le C (a (1 + A) \|\xi_1 - \xi_2\|_p + b \|\partial t \xi_1\|_p + a \|\partial t \xi_1 - \partial t \xi_2\|_p)`,
+all norms in $`L^p(s, \mu)`. -/
 theorem exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le
     (hK : IsCompact K) (hJ : ContDiff ℝ 2 (Function.uncurry J))
     (hKs : ContDiff ℝ 3 (Function.uncurry Ks)) (hKt : ContDiff ℝ 3 (Function.uncurry Kt)) :
@@ -609,14 +629,17 @@ theorem exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinea
   rw [floerLinearization_sub ω _ _ _ w ξ₁ ξ₂ z (hξ₁ z hz) (hξ₂ z hz), ← h₁, ← h₂]
   abel
 
-/-- **The quadratic estimate for the Floer operator at a map, in `Lᵖ`.** Let `J` be jointly `C²`
-and the Hamiltonians `Ks`, `Kt` jointly `C³` in the parameter and the target point, and let `K` be
-a compact set of pairs `(p, y)`. There are `δ > 0` and `C` with the following property. Let `μ` be
-a measure on `ℝ × ℝ`, `s` a measurable set, `φ : ℝ × ℝ → P` a parameter map, measurable for `μ` on
-`s`, and `w`, `ξ` maps differentiable at every point of `s`, with `(φ, w) ∈ K`, `‖ξ‖ ≤ a ≤ δ` and
-slice defect `‖∂t w - X_Kt(w)‖ ≤ A` on `s`. Then for `1 ≤ p` the Floer operator with
-coefficients `J (φ z)`, `Ks (φ z)`, `Kt (φ z)` satisfies
-`‖F(w + ξ) - F(w) - D_w ξ‖_p ≤ C (a (1 + A) ‖ξ‖_p + a ‖∂t ξ‖_p)`, all norms in `Lᵖ(s, μ)`. -/
+/-- *The quadratic estimate for the Floer operator at a map, in $`L^p`.* Let {lean}`J` be jointly
+$`C^2` and the Hamiltonians {lean}`Ks`, {lean}`Kt` jointly $`C^3` in the parameter and the target
+point, and let {lean}`K` be a compact set of pairs $`(p, y)`. There are $`\delta > 0` and $`C` with
+the following property. Let $`\mu` be a measure on $`\mathbb{R} \times \mathbb{R}`, $`s` a
+measurable set, $`\varphi : \mathbb{R} \times \mathbb{R} \to P` a parameter map, measurable for
+$`\mu` on $`s`, and $`w`, $`\xi` maps differentiable at every point of $`s`, with
+$`(\varphi, w) \in K`, $`\|\xi\| \le a \le \delta` and slice defect
+$`\|\partial t w - X_{Kt}(w)\| \le A` on $`s`. Then for $`1 \le p` the Floer operator with
+coefficients $`J(\varphi(z))`, $`Ks(\varphi(z))`, $`Kt(\varphi(z))` satisfies
+$`\|F(w + \xi) - F(w) - D_w \xi\|_p \le C (a (1 + A) \|\xi\|_p + a \|\partial t \xi\|_p)`, all norms
+in $`L^p(s, \mu)`. -/
 theorem exists_pos_forall_eLpNorm_floerOperator_add_sub_floerOperator_sub_floerLinearization_le
     (hK : IsCompact K) (hJ : ContDiff ℝ 2 (Function.uncurry J))
     (hKs : ContDiff ℝ 3 (Function.uncurry Ks)) (hKt : ContDiff ℝ 3 (Function.uncurry Kt)) :
@@ -655,7 +678,7 @@ theorem exists_pos_forall_eLpNorm_floerOperator_add_sub_floerOperator_sub_floerL
 
 end Lp
 
-/-! ### The estimate in `W^{1,p}` on the cylinder -/
+/-! ### The estimate in $`W^{1,p}` on the cylinder -/
 
 section Jet
 
@@ -665,8 +688,8 @@ open StripSobolev (jet stripMeasure jet_sub eLpNorm_le_eLpNorm_jet
 open scoped NNReal ENNReal
 
 omit [FiniteDimensional ℝ V] in
-/-- Morrey's estimate on the cylinder with constant `M`, as a bound on the norm by the constant
-`M + 1` times the real `Lᵖ` norm of the jet. -/
+/-- Morrey's estimate on the cylinder with constant {lean}`M`, as a bound on the norm by the
+constant $`M + 1` times the real $`L^p` norm of the jet. -/
 private theorem norm_le_mul_toReal_eLpNorm_jet {M p : ℝ≥0} {η : ℝ × ℝ → V}
     (hM : ∀ z, ‖η z‖ₑ ≤ M * eLpNorm (jet η) p stripMeasure)
     (hfin : eLpNorm (jet η) p stripMeasure ≠ ∞) (z : ℝ × ℝ) :
@@ -679,7 +702,7 @@ private theorem norm_le_mul_toReal_eLpNorm_jet {M p : ℝ≥0} {η : ℝ × ℝ 
         gcongr
         exact_mod_cast le_add_of_nonneg_right zero_le_one
 
-/-- The arithmetic combining the three terms of the `Lᵖ` quadratic estimate into a product of
+/-- The arithmetic combining the three terms of the $`L^p` quadratic estimate into a product of
 norms of jets. -/
 private theorem mul_add_add_le_of_ofReal_le {C c : ℝ≥0} {a b A : ℝ} {E₁ E₂ E T₁ T₂ T₃ : ℝ≥0∞}
     (ha0 : 0 ≤ a) (hA0 : 0 ≤ A) (ha : ENNReal.ofReal a ≤ c * (E₁ + E₂))
@@ -703,23 +726,27 @@ private theorem mul_add_add_le_of_ofReal_le {C c : ℝ≥0} {a b A : ℝ} {E₁ 
         · exact ha.trans (by gcongr)
     _ = ((3 * C * c : ℝ≥0) : ℝ≥0∞) * R * X * E := by push_cast; ring
 
-/-- **The quadratic estimate for the Floer operator in `W^{1,p}` on the cylinder.** Let `J` be
-jointly `C²` and the Hamiltonians `Ks`, `Kt` jointly `C³` in the parameter and the target point,
-let `K` be a compact set of pairs `(p, y)`, and let `p > 2`. There are `δ > 0` and `C` with the
-following property. Let `φ : ℝ × ℝ → P` be a parameter map, measurable on the strip
-`ℝ × [0, 1]`, let `w` be differentiable on the strip, with `(φ, w) ∈ K` and slice defect
-`‖∂t w - X_Kt(w)‖ ≤ A` there, and let `ξ₁`, `ξ₂` be `C¹` maps of period one in `t` whose jets
-`(ξ, ∂s ξ, ∂t ξ)` have `Lᵖ` norm at most `δ` on the strip. Then, all norms on the strip,
+/-- *The quadratic estimate for the Floer operator in $`W^{1,p}` on the cylinder.* Let {lean}`J` be
+jointly $`C^2` and the Hamiltonians {lean}`Ks`, {lean}`Kt` jointly $`C^3` in the parameter and the
+target point, let {lean}`K` be a compact set of pairs $`(p, y)`, and let $`p > 2`. There are
+$`\delta > 0` and $`C` with the following property. Let
+$`\varphi : \mathbb{R} \times \mathbb{R} \to P` be a parameter map, measurable on the strip
+$`\mathbb{R} \times [0, 1]`, let $`w` be differentiable on the strip, with $`(\varphi, w) \in K` and
+slice defect $`\|\partial t w - X_{Kt}(w)\| \le A` there, and let $`\xi_1`, $`\xi_2` be $`C^1` maps
+of period one in $`t` whose jets $`(\xi, \partial s \xi, \partial t \xi)` have $`L^p` norm at most
+$`\delta` on the strip. Then, all norms on the strip,
 
-`‖F(w + ξ₁) - F(w + ξ₂) - D_w(ξ₁ - ξ₂)‖_p ≤ C (1 + A) (‖jet ξ₁‖_p + ‖jet ξ₂‖_p) ‖jet (ξ₁ - ξ₂)‖_p`,
+$`\|F(w + \xi_1) - F(w + \xi_2) - D_w(\xi_1 - \xi_2)\|_p \le C (1 + A) (\|\operatorname{jet} \xi_1\|_p + \|\operatorname{jet} \xi_2\|_p) \|\operatorname{jet} (\xi_1 - \xi_2)\|_p`,
 
-where `F` is the Floer operator with coefficients `J (φ z)`, `Ks (φ z)`, `Kt (φ z)`. This is the
-estimate `‖N x - N y‖ ≤ (L / 2) (‖x‖ + ‖y‖) ‖x - y‖` of
-`TauCeti.exists_mem_range_norm_le_add_add_eq_zero` for the remainder `N` of `F` at `w`, in the
-`W^{1,p}` norm of the cylinder. It follows from the `Lᵖ` estimate
-`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le` and
-Morrey's estimate on the cylinder (`TauCeti.CylinderSobolev.exists_enorm_le_mul_eLpNorm_jet`),
-which bounds the sup norms of `ξ₁`, `ξ₂` and `ξ₁ - ξ₂` by the `Lᵖ` norms of their jets. -/
+where $`F` is the Floer operator with coefficients $`J(\varphi(z))`, $`Ks(\varphi(z))`,
+$`Kt(\varphi(z))`. This is the estimate $`\|N x - N y\| \le (L / 2) (\|x\| + \|y\|) \|x - y\|` of
+{name (scope := "TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic")}`TauCeti.exists_mem_range_norm_le_add_add_eq_zero`
+for the remainder $`N` of $`F` at $`w`, in the $`W^{1,p}` norm of the cylinder. It follows from the
+$`L^p` estimate
+{name}`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le` and
+Morrey's estimate on the cylinder ({name}`TauCeti.CylinderSobolev.exists_enorm_le_mul_eLpNorm_jet`),
+which bounds the sup norms of $`\xi_1`, $`\xi_2` and $`\xi_1 - \xi_2` by the $`L^p` norms of their
+jets. -/
 theorem exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_jet
     (hK : IsCompact K) (hJ : ContDiff ℝ 2 (Function.uncurry J))
     (hKs : ContDiff ℝ 3 (Function.uncurry Ks)) (hKt : ContDiff ℝ 3 (Function.uncurry Kt))

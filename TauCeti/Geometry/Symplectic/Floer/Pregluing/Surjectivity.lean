@@ -12,87 +12,93 @@ import TauCeti.Analysis.Normed.Operator.ApproximateInverse
 import TauCeti.Analysis.Sobolev.Cylinder.Regularity
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Regularity
 import TauCeti.Topology.UniformSpace.UniformConvergence.Rate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders converging to a broken trajectory are glued solutions
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `H_t` a Hamiltonian and `J_t(y)` a
-family of endomorphisms, both of period one in `t`, and let `u` and `v` be regular Floer
-cylinders of the datum `K = H_t dt` forming a trajectory broken once at a one-periodic orbit `x`:
-`u` converges to `x` as `s → +∞` and `v` as `s → -∞`, in `C¹` at the rate `e^{-κ |s|}`. The
-gluing theorem (`TauCeti.Geometry.Symplectic.Floer.Pregluing.Gluing`) shows that near the
-pre-glued map `w_R = TauCeti.Floer.preglue x u v R` the Floer cylinders form a graph over the
-kernel of the linearized operator `D_{w_R}`, uniformly in `R`: there is `r > 0` such that the weak
-solutions `w_R + ξ`, `ξ ∈ W^{1,p}(ℝ × S¹, V)` with `‖ξ‖ ≤ r`, are determined by their kernel
-components `ξ - Q (D_{w_R} ξ)`, and each kernel element of norm at most `r / 2` is reached
-(`TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_ae_floer_preglue_add_sub_apply_eq`). This file
-proves that a sequence of Floer cylinders converging to the broken trajectory enters that graph:
-it is eventually in the image of the gluing construction.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`H_t` a Hamiltonian and
+$`J_t(y)` a family of endomorphisms, both of period one in $`t`, and let $`u` and $`v` be regular
+Floer cylinders of the datum $`K = H_t dt` forming a trajectory broken once at a one-periodic orbit
+$`x`: $`u` converges to $`x` as $`s \to +\infty` and $`v` as $`s \to -\infty`, in $`C^1` at the rate
+$`e^{-\kappa |s|}`. The gluing theorem
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Pregluing.Gluing`) shows that near the
+pre-glued map $`w_R`, given by {name}`TauCeti.Floer.preglue` applied to $`x`, $`u`, $`v` and $`R`,
+the Floer cylinders form a graph over the kernel of the linearized operator $`D_{w_R}`, uniformly in
+$`R`: there is $`r > 0` such that the weak solutions $`w_R + \xi`,
+$`\xi \in W^{1,p}(\mathbb{R} \times S^1, V)` with $`\|\xi\| \le r`, are determined by their kernel
+components $`\xi - Q (D_{w_R} \xi)`, and each kernel element of norm at most $`r / 2` is reached
+({name}`TauCeti.SymplecticForm`
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_floer_preglue_add_sub_apply_eq`).
+This file proves that a sequence of Floer cylinders converging to the broken trajectory enters that
+graph: it is eventually in the image of the gluing construction.
 
-Let `w_k` be `C²` Floer cylinders of period one in `t` and `R_k → ∞` gluing parameters such that
-the translates `w_k(s ∓ R_k, t)` converge to `u` and to `v` in `C¹`, locally uniformly, and `w_k`
-is exponentially close in `C¹` to the stationary cylinder over `x` on the neck `|s| ≤ R_k - ρ` and
-to those over the outer orbits `x₋` of `u` and `x₊` of `v` beyond `∓(R_k + ρ)`, with constants
-independent of `k`. These are the hypotheses of
-`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue`, under which the jets of
-`w_k - w_{R_k}` tend to zero in `Lᵖ` of the strip.
+Let $`w_k` be $`C^2` Floer cylinders of period one in $`t` and $`R_k \to \infty` gluing parameters
+such that the translates $`w_k(s \mp R_k, t)` converge to $`u` and to $`v` in $`C^1`, locally
+uniformly, and $`w_k` is exponentially close in $`C^1` to the stationary cylinder over $`x` on the
+neck $`|s| \le R_k - \rho` and to those over the outer orbits $`x_-` of $`u` and $`x_+` of $`v`
+beyond $`\mp(R_k + \rho)`, with constants independent of $`k`. These are the hypotheses of
+{name}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue`, under which the jets of
+$`w_k - w_{R_k}` tend to zero in $`L^p` of the strip.
 
-* **The a priori estimate in `W^{1,p}`.** The differences `w_k - w_{R_k}` are `C²` and of period
-  one in `t`, so for `1 ≤ p < ∞` the classes `ξ_k` of their jets lie in `W^{1,p}`
-  (`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`), and `‖ξ_k‖ → 0`
-  (`TauCeti.Floer.exists_tendsto_norm_and_eventually_ae_eq_jet_sub_preglue`).
-* **The kernel components tend to zero.** The linearized operators `D_{w_R}` are bounded
-  uniformly in `R` (`TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_le`) and
-  the right inverses `Q` of the gluing theorem have norm at most `8 (‖Q_u‖ + ‖Q_v‖)`, so the kernel
-  components `ξ_k - Q (D_{w_{R_k}} ξ_k)` tend to zero as well.
-* **Surjectivity of the gluing construction.** Each `w_k` is a weak solution `w_{R_k} + ξ_k`
-  (`TauCeti.SymplecticForm.ae_floer_add_of_floerOperator_eq_zero`). So for every `ε > 0` and every
-  large `k`, `ξ_k` has norm at most `ε`, its kernel component has norm at most `ε`, and it is the
-  only weak solution in the ball of radius `r` with that kernel component
-  (`TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue`).
-  For `ε ≤ r / 2` this says that `w_k` is the solution which the gluing theorem attaches to a
-  kernel element of norm at most `r / 2`.
+* *The a priori estimate in $`W^{1,p}`.* The differences $`w_k - w_{R_k}` are $`C^2` and of period
+  one in $`t`, so for $`1 \le p < \infty` the classes $`\xi_k` of their jets lie in $`W^{1,p}`
+  ({name}`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`), and $`\|\xi_k\| \to 0`
+  ({forward}`TauCeti.Floer.exists_tendsto_norm_and_eventually_ae_eq_jet_sub_preglue`).
+* *The kernel components tend to zero.* The linearized operators $`D_{w_R}` are bounded uniformly in
+  $`R` ({name}`TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_le`) and the
+  right inverses $`Q` of the gluing theorem have norm at most $`8 (\|Q_u\| + \|Q_v\|)`, so the
+  kernel components $`\xi_k - Q(D_{w_{R_k}} \xi_k)` tend to zero as well.
+* *Surjectivity of the gluing construction.* Each $`w_k` is a weak solution $`w_{R_k} + \xi_k`
+  ({name}`TauCeti.SymplecticForm.ae_floer_add_of_floerOperator_eq_zero`). So for every
+  $`\varepsilon > 0` and every large $`k`, $`\xi_k` has norm at most $`\varepsilon`, its kernel
+  component has norm at most $`\varepsilon`, and it is the only weak solution in the ball of radius
+  $`r` with that kernel component
+  ({forward}`TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue`).
+  For $`\varepsilon \le r / 2` this says that $`w_k` is the solution which the gluing theorem
+  attaches to a kernel element of norm at most $`r / 2`.
 
 The same holds for domain-dependent Floer data, as in
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.DomainDependent.Gluing`: `u` and `v` solve the Floer
-equations of data that are the cylindrical data `(J_t, 0, H_t)` near the glued ends, such as a
-continuation cylinder or the capped pair of pants read on the cylinder, and `w_k` solves that of
-the data `(J_{R_k}, K_s^{R_k}, K_t^{R_k})` which are those of `u` and of `v` translated by `±R_k`
-on the two halves of the strip
-(`TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_of_eventually_eq`). The
-statement for the datum `K = H_t dt` is its case of constant data. When `u` is a Floer cylinder of
-`K = H_t dt` and `v` carries data `D` that are cylindrical for large `-s`, the data along `w_k` can
-be taken to be the translate `D(s - R_k, t)`, and the hypotheses are then on `u`, `v` and `D` alone
-(`TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_sub`), as for the
-existence of the glued cylinders,
-`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglue_comp_sub`.
-Symmetrically, when `v` is a Floer cylinder of `K = H_t dt` and `u` carries data `D` that are
-cylindrical for large `s`, the data along `w_k` can be taken to be the translate `D(s + R_k, t)`
-(`TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_add`), as for
-`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglue_comp_add`.
-The operators `D_{w_R}` of these data are bounded uniformly in `R` by
-`TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_le_of_eventually_eq`.
+{module}`TauCeti.Geometry.Symplectic.Floer.Pregluing.DomainDependent.Gluing`: $`u` and $`v` solve
+the Floer equations of data that are the cylindrical data $`(J_t, 0, H_t)` near the glued ends, such
+as a continuation cylinder or the capped pair of pants read on the cylinder, and $`w_k` solves that
+of the data $`(J_{R_k}, K_s^{R_k}, K_t^{R_k})` which are those of $`u` and of $`v` translated by
+$`\pm R_k` on the two halves of the strip ({name}`TauCeti.SymplecticForm`
+{forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_of_eventually_eq)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_of_eventually_eq`).
+The statement for the datum $`K = H_t dt` is its case of constant data. When $`u` is a Floer
+cylinder of $`K = H_t dt` and $`v` carries data $`D` that are cylindrical for large $`-s`, the data
+along $`w_k` can be taken to be the translate $`D(s - R_k, t)`, and the hypotheses are then on $`u`,
+$`v` and $`D` alone ({name}`TauCeti.SymplecticForm`
+{forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_sub)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_sub`),
+as for the existence of the glued cylinders,
+{name}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglue_comp_sub`.
+Symmetrically, when $`v` is a Floer cylinder of $`K = H_t dt` and $`u` carries data $`D` that are
+cylindrical for large $`s`, the data along $`w_k` can be taken to be the translate $`D(s + R_k, t)`
+({name}`TauCeti.SymplecticForm`
+{forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_add)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_add`),
+as for
+{name}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglue_comp_add`. The
+operators $`D_{w_R}` of these data are bounded uniformly in $`R` by
+{name}`TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_le_of_eventually_eq`.
 
-The neck and end bounds are assumed here. For Floer cylinders of small energy on the necks they
-have the form of the exponential decay near a nondegenerate orbit
-(`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`).
+The neck and end bounds are assumed here. For Floer cylinders of small energy on the necks they have
+the form of the exponential decay near a nondegenerate orbit
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Neck")}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`).
 That the necks and ends of a sequence converging to a broken trajectory have small energy and stay
 near the orbits, which gives these bounds, is proved in
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck`, together with the resulting a priori
-estimate
-`SymplecticForm.eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction`.
-Identifying the kernel of `D_{w_R}` with the gluing parameter and the translations is not treated
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck`, together with the resulting
+a priori estimate
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck")}`TauCeti.SymplecticForm.eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction`.
+Identifying the kernel of $`D_{w_R}` with the gluing parameter and the translations is not treated
 here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on the surjectivity of the gluing map.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the surjectivity of the gluing map and the a
   priori estimates behind it.
 -/
@@ -108,11 +114,11 @@ open StripSobolev (stripMeasure jet)
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The a priori estimate near a broken trajectory, in `W^{1,p}`.** Under the hypotheses of
-`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue`, with `x`, `u`, `v` and the
-`w_k` of class `C²` and of period one in `t`, and `1 ≤ p < ∞`, there are elements `ξ_k` of
-`W^{1,p}(ℝ × S¹, V)` whose norms tend to zero and which, for all large `k`, are the classes of the
-jets of `w_k - w_{R_k}`. -/
+/-- *The a priori estimate near a broken trajectory, in $`W^{1,p}`.* Under the hypotheses of
+{name}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue`, with {lean}`x`,
+{lean}`u`, {lean}`v` and the $`w_k` of class $`C^2` and of period one in $`t`, and
+$`1 \le p < \infty`, there are elements $`\xi_k` of $`W^{1,p}(\mathbb{R} \times S^1, V)` whose norms
+tend to zero and which, for all large $`k`, are the classes of the jets of $`w_k - w_{R_k}`. -/
 theorem exists_tendsto_norm_and_eventually_ae_eq_jet_sub_preglue {ι : Type*} {l : Filter ι}
     {x xm xp : ℝ → V} {u v : ℝ × ℝ → V} {w : ι → ℝ × ℝ → V} {R : ι → ℝ} {C κ ρ : ℝ}
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hpt : p ≠ ∞) (hκ : 0 < κ) (hR : Tendsto R l atTop)
@@ -179,7 +185,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {Jg : ℝ → ℝ × ℝ → V → V →L[ℝ] V} {Ksg Ktg : ℝ → ℝ × ℝ → V → ℝ} {C κ : ℝ}
 
 /-- The linearized operators along the pre-glued maps of trajectories converging at an
-exponential rate are bounded uniformly in `R`, also when `Lᵖ` is trivial. -/
+exponential rate are bounded uniformly in $`R`, also when $`L^p` is trivial. -/
 private theorem exists_nonneg_eventually_norm_floerSobolevOperator_preglue_apply_le
     (ω : SymplecticForm V) (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H))
     (hJp : Periodic J 1) (hHp : Periodic H 1)
@@ -216,10 +222,10 @@ private theorem exists_nonneg_eventually_norm_floerSobolevOperator_preglue_apply
       (memLp_floerJetCoeff_of_comp_eq_id ω hQv)).mono
       fun R' hR' y ↦ (le_opNorm _ y).trans (mul_le_mul_of_nonneg_right hR' (norm_nonneg _))⟩
 
-/-- The a priori estimate near a broken trajectory in `W^{1,p}`
-(`TauCeti.Floer.exists_tendsto_norm_and_eventually_ae_eq_jet_sub_preglue`), with the convergence of
-`u` and `v` to the orbit `x` at the glued ends given as in the gluing theorem, through the
-Hamiltonian vector field of `H`. -/
+/-- The a priori estimate near a broken trajectory in $`W^{1,p}`
+({name}`TauCeti.Floer.exists_tendsto_norm_and_eventually_ae_eq_jet_sub_preglue`), with the
+convergence of {lean}`u` and {lean}`v` to the orbit {lean}`x` at the glued ends given as in the
+gluing theorem, through the Hamiltonian vector field of {lean}`H`. -/
 private theorem exists_tendsto_norm_and_eventually_ae_eq_jet_sub_preglue_of_exp
     (ω : SymplecticForm V) (hpt : p ≠ ∞) {xm xp : ℝ → V} {ι : Type*} {l : Filter ι}
     {w : ι → ℝ × ℝ → V} {R : ι → ℝ} {ρ : ℝ} (hH : ContDiff ℝ 2 (uncurry H))
@@ -272,26 +278,29 @@ private theorem exists_tendsto_norm_and_eventually_ae_eq_jet_sub_preglue_of_exp
     (hwm.mono fun k h s hs t ht ↦ (h s hs t ht).trans (hW _))
     (hwp.mono fun k h s hs t ht ↦ (h s hs t ht).trans (hW _))
 
-/-- **Floer cylinders of domain-dependent data converging to a broken trajectory are glued
-solutions.** Let `2 < p < ∞`. Let `u` and `v` be `C²` cylinders of period one in `t`, solving the
-Floer equations of data `(J_u, K_s^u, K_t^u)` and `(J_v, K_s^v, K_t^v)` and forming a regular
-trajectory broken once at the orbit `x`, under the hypotheses of `TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_ae_floer_preglue_add_sub_apply_eq_of_eventually_eq`, and
-let `u` converge to `x₋` as `s → -∞` and `v` to `x₊` as `s → +∞`, in `C¹` at the rate
-`e^{-κ |s|}`. Let `R_k → ∞` be gluing parameters and `w_k` be `C²` cylinders of period one in `t`
-solving the Floer equation of the data `(J_{R_k}, K_s^{R_k}, K_t^{R_k})`, such that the
-translates `w_k(s ∓ R_k, t)` converge to `u` and to `v` in `C¹`, locally uniformly, and `w_k` is
-within `C e^{-κ (R_k - |s|)}` in `C¹` of the stationary cylinder over `x` on the neck
-`|s| ≤ R_k - ρ` and within `C e^{-κ (|s| - R_k)}` of those over `x₋` and `x₊` beyond `∓(R_k + ρ)`.
+/-- *Floer cylinders of domain-dependent data converging to a broken trajectory are glued
+solutions.* Let $`2 < p < \infty`. Let {lean}`u` and {lean}`v` be $`C^2` cylinders of period one in
+$`t`, solving the Floer equations of data $`(J_u, K_s^u, K_t^u)` and $`(J_v, K_s^v, K_t^v)` and
+forming a regular trajectory broken once at the orbit {lean}`x`, under the hypotheses of
+{name}`TauCeti.SymplecticForm`
+{name}`exists_pos_eventually_exists_rightInverse_ae_floer_preglue_add_sub_apply_eq_of_eventually_eq`,
+and let {lean}`u` converge to $`x_-` as $`s \to -\infty` and {lean}`v` to $`x_+` as
+$`s \to +\infty`, in $`C^1` at the rate $`e^{-\kappa |s|}`. Let $`R_k \to \infty` be gluing
+parameters and $`w_k` be $`C^2` cylinders of period one in $`t` solving the Floer equation of the
+data $`(J_{R_k}, K_s^{R_k}, K_t^{R_k})`, such that the translates $`w_k(s \mp R_k, t)` converge to
+{lean}`u` and to {lean}`v` in $`C^1`, locally uniformly, and $`w_k` is within
+$`C e^{-\kappa (R_k - |s|)}` in $`C^1` of the stationary cylinder over {lean}`x` on the neck
+$`|s| \le R_k - \rho` and within $`C e^{-\kappa (|s| - R_k)}` of those over $`x_-` and $`x_+` beyond
+$`\mp(R_k + \rho)`.
 
-Then there is `r > 0`, the radius of the gluing theorem, such that for every `ε > 0` and every large
-`k` the following holds for some right inverse `Q` of the linearized operator `D_{w_{R_k}}` of
-these data along the pre-glued map, of norm at most `8 (‖Q_u‖ + ‖Q_v‖)`. The class
-`ξ ∈ W^{1,p}(ℝ × S¹, V)` of the jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel component
-`ξ - Q (D_{w_{R_k}} ξ)` has norm at most `ε`, `w_{R_k} + ξ` is a weak solution of the Floer
-equation, and `ξ` is the only weak solution of norm at most `r` with that kernel component. For
-`ε ≤ r / 2`, `w_k` is thus the solution that the gluing theorem attaches to a kernel element of norm
-at most `r / 2`. -/
+Then there is $`r > 0`, the radius of the gluing theorem, such that for every $`\varepsilon > 0` and
+every large $`k` the following holds for some right inverse $`Q` of the linearized operator
+$`D_{w_{R_k}}` of these data along the pre-glued map, of norm at most $`8 (\|Q_u\| + \|Q_v\|)`. The
+class $`\xi \in W^{1,p}(\mathbb{R} \times S^1, V)` of the jet of $`w_k - w_{R_k}` has norm at most
+$`\varepsilon`, its kernel component $`\xi - Q(D_{w_{R_k}} \xi)` has norm at most $`\varepsilon`,
+$`w_{R_k} + \xi` is a weak solution of the Floer equation, and $`\xi` is the only weak solution of
+norm at most $`r` with that kernel component. For $`\varepsilon \le r / 2`, $`w_k` is thus the
+solution that the gluing theorem attaches to a kernel element of norm at most $`r / 2`. -/
 theorem exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_of_eventually_eq
     (ω : SymplecticForm V) (hp : 2 < p) (hpt : p ≠ ∞) {xm xp : ℝ → V} {ι : Type*} {l : Filter ι}
     {w : ι → ℝ × ℝ → V} {R : ι → ℝ} {ρ : ℝ} (hJp : Periodic J 1) (hHp : Periodic H 1)
@@ -433,26 +442,29 @@ theorem exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_o
     rw [hηk, sub_self, norm_zero, mul_zero] at hle
     exact sub_eq_zero.1 (norm_le_zero_iff.1 hle)
 
-/-- **Floer cylinders converging to a broken trajectory are glued solutions.** Let `2 < p < ∞`.
-Let `u` and `v` be `C²` Floer cylinders of period one in `t` forming a regular trajectory broken
-once at the orbit `x`, under the hypotheses of `TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_ae_floer_preglue_add_sub_apply_eq`, and let `u`
-converge to `x₋` as `s → -∞` and `v` to `x₊` as `s → +∞`, in `C¹` at the rate `e^{-κ |s|}`.
-Let `w_k` be `C²` Floer cylinders of period one in `t` and `R_k → ∞` gluing
-parameters such that the translates `w_k(s ∓ R_k, t)` converge to `u` and to `v` in `C¹`, locally
-uniformly, and `w_k` is within `C e^{-κ (R_k - |s|)}` in `C¹` of the stationary cylinder over `x` on
-the neck `|s| ≤ R_k - ρ` and within `C e^{-κ (|s| - R_k)}` of those over `x₋` and `x₊` beyond
-`∓(R_k + ρ)`.
+/-- *Floer cylinders converging to a broken trajectory are glued solutions.* Let $`2 < p < \infty`.
+Let {lean}`u` and {lean}`v` be $`C^2` Floer cylinders of period one in $`t` forming a regular
+trajectory broken once at the orbit {lean}`x`, under the hypotheses of
+{name}`TauCeti.SymplecticForm`
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_floer_preglue_add_sub_apply_eq`,
+and let {lean}`u` converge to $`x_-` as $`s \to -\infty` and {lean}`v` to $`x_+` as
+$`s \to +\infty`, in $`C^1` at the rate $`e^{-\kappa |s|}`. Let $`w_k` be $`C^2` Floer cylinders of
+period one in $`t` and $`R_k \to \infty` gluing parameters such that the translates
+$`w_k(s \mp R_k, t)` converge to {lean}`u` and to {lean}`v` in $`C^1`, locally uniformly, and $`w_k`
+is within $`C e^{-\kappa (R_k - |s|)}` in $`C^1` of the stationary cylinder over {lean}`x` on the
+neck $`|s| \le R_k - \rho` and within $`C e^{-\kappa (|s| - R_k)}` of those over $`x_-` and $`x_+`
+beyond $`\mp(R_k + \rho)`.
 
-Then there is `r > 0`, the radius of the gluing theorem, such that for every `ε > 0` and every large
-`k` the following holds for some right inverse `Q` of the linearized operator `D_{w_{R_k}}` along
-the pre-glued map, of norm at most `8 (‖Q_u‖ + ‖Q_v‖)`. The class `ξ ∈ W^{1,p}(ℝ × S¹, V)` of the
-jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel component `ξ - Q (D_{w_{R_k}} ξ)` has norm
-at most `ε`, `w_{R_k} + ξ` is a weak solution of the Floer equation, and `ξ` is the only weak
-solution of norm at most `r` with that kernel component. For `ε ≤ r / 2`, `w_k` is thus the
-solution that the gluing theorem attaches to a kernel element of norm at most `r / 2`. This is the
-case of data `(J_t, 0, H_t)` at every point of `TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_of_eventually_eq`. -/
+Then there is $`r > 0`, the radius of the gluing theorem, such that for every $`\varepsilon > 0` and
+every large $`k` the following holds for some right inverse $`Q` of the linearized operator
+$`D_{w_{R_k}}` along the pre-glued map, of norm at most $`8 (\|Q_u\| + \|Q_v\|)`. The class
+$`\xi \in W^{1,p}(\mathbb{R} \times S^1, V)` of the jet of $`w_k - w_{R_k}` has norm at most
+$`\varepsilon`, its kernel component $`\xi - Q(D_{w_{R_k}} \xi)` has norm at most $`\varepsilon`,
+$`w_{R_k} + \xi` is a weak solution of the Floer equation, and $`\xi` is the only weak solution of
+norm at most $`r` with that kernel component. For $`\varepsilon \le r / 2`, $`w_k` is thus the
+solution that the gluing theorem attaches to a kernel element of norm at most $`r / 2`. This is the
+case of data $`(J_t, 0, H_t)` at every point of {name}`TauCeti.SymplecticForm`
+{name}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_of_eventually_eq`. -/
 theorem exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue
     (ω : SymplecticForm V) (hp : 2 < p) (hpt : p ≠ ∞) {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ}
     {x xm xp : ℝ → V} {u v : ℝ × ℝ → V} {ι : Type*} {l : Filter ι} {w : ι → ℝ × ℝ → V}
@@ -562,30 +574,33 @@ theorem exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue
       fun η hη hηF hηk ↦ huniq η hη
         (hηF.mono fun z hz ↦ by
           simpa only [hamiltonianVectorField_const, Pi.zero_apply, sub_zero] using hz) hηk⟩⟩
-/-- **Floer cylinders converging to a Floer cylinder broken off the negative end of
-domain-dependent data are glued solutions.** Let `2 < p < ∞`. Let `u` be a `C²` Floer cylinder of
-the datum `K = H_t dt` and `v` a `C²` solution of the Floer equation of data
-`D = (J_v, K_s^v, K_t^v)` that are the cylindrical data `(J_t, 0, H_t)` for large `-s`, such as a
-continuation cylinder or the capped pair of pants read on the cylinder, both of period one in `t`,
-forming a regular trajectory broken once at the orbit `x` under the hypotheses of
-`TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_comp_sub`, and let
-`u` converge to `x₋` as `s → -∞` and `v` to `x₊` as `s → +∞`, in `C¹` at the rate `e^{-κ |s|}`.
-Let `R_k → ∞` be gluing parameters and `w_k` be `C²` cylinders of period one in `t` solving the
-Floer equation of the translated data `D(s - R_k, t)`, such that the translates `w_k(s ∓ R_k, t)`
-converge to `u` and to `v` in `C¹`, locally uniformly, and `w_k` is within `C e^{-κ (R_k - |s|)}`
-in `C¹` of the stationary cylinder over `x` on the neck `|s| ≤ R_k - ρ` and within
-`C e^{-κ (|s| - R_k)}` of those over `x₋` and `x₊` beyond `∓(R_k + ρ)`.
+/-- *Floer cylinders converging to a Floer cylinder broken off the negative end of domain-dependent
+data are glued solutions.* Let $`2 < p < \infty`. Let {lean}`u` be a $`C^2` Floer cylinder of the
+datum $`K = H_t dt` and {lean}`v` a $`C^2` solution of the Floer equation of data
+$`D = (J_v, K_s^v, K_t^v)` that are the cylindrical data $`(J_t, 0, H_t)` for large $`-s`, such as a
+continuation cylinder or the capped pair of pants read on the cylinder, both of period one in $`t`,
+forming a regular trajectory broken once at the orbit {lean}`x` under the hypotheses of
+{name}`TauCeti.SymplecticForm`
+{name}`exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_comp_sub`, and
+let {lean}`u` converge to $`x_-` as $`s \to -\infty` and {lean}`v` to $`x_+` as $`s \to +\infty`, in
+$`C^1` at the rate $`e^{-\kappa |s|}`. Let $`R_k \to \infty` be gluing parameters and $`w_k` be
+$`C^2` cylinders of period one in $`t` solving the Floer equation of the translated data
+$`D(s - R_k, t)`, such that the translates $`w_k(s \mp R_k, t)` converge to {lean}`u` and to
+{lean}`v` in $`C^1`, locally uniformly, and $`w_k` is within $`C e^{-\kappa (R_k - |s|)}` in $`C^1`
+of the stationary cylinder over {lean}`x` on the neck $`|s| \le R_k - \rho` and within
+$`C e^{-\kappa (|s| - R_k)}` of those over $`x_-` and $`x_+` beyond $`\mp(R_k + \rho)`.
 
-Then there is `r > 0`, the radius of the gluing theorem, such that for every `ε > 0` and every large
-`k` the following holds for some right inverse `Q` of the linearized operator `D_{w_{R_k}}` of the
-translated data along the pre-glued map, of norm at most `8 (‖Q_u‖ + ‖Q_v‖)`. The class
-`ξ ∈ W^{1,p}(ℝ × S¹, V)` of the jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel component
-`ξ - Q (D_{w_{R_k}} ξ)` has norm at most `ε`, `w_{R_k} + ξ` is a weak solution of the Floer
-equation, and `ξ` is the only weak solution of norm at most `r` with that kernel component. This is
-`TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_of_eventually_eq` for the
-translated data `D(s - R, t)`, which are the cylindrical data on `s < 0` for large `R`. -/
+Then there is $`r > 0`, the radius of the gluing theorem, such that for every $`\varepsilon > 0` and
+every large $`k` the following holds for some right inverse $`Q` of the linearized operator
+$`D_{w_{R_k}}` of the translated data along the pre-glued map, of norm at most
+$`8 (\|Q_u\| + \|Q_v\|)`. The class $`\xi \in W^{1,p}(\mathbb{R} \times S^1, V)` of the jet of
+$`w_k - w_{R_k}` has norm at most $`\varepsilon`, its kernel component $`\xi - Q(D_{w_{R_k}} \xi)`
+has norm at most $`\varepsilon`, $`w_{R_k} + \xi` is a weak solution of the Floer equation, and
+$`\xi` is the only weak solution of norm at most $`r` with that kernel component. This is
+{name}`TauCeti.SymplecticForm`
+{name}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_of_eventually_eq` for
+the translated data $`D(s - R, t)`, which are the cylindrical data on $`s < 0` for large {lean}`R`.
+-/
 theorem exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_sub
     (ω : SymplecticForm V) (hp : 2 < p) (hpt : p ≠ ∞) {xm xp : ℝ → V} {ι : Type*} {l : Filter ι}
     {w : ι → ℝ × ℝ → V} {R : ι → ℝ} {ρ : ℝ} (hJp : Periodic J 1) (hHp : Periodic H 1)
@@ -690,34 +705,38 @@ theorem exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_c
     (.of_forall fun _ _ _ ↦ ⟨rfl, rfl, rfl⟩) huF hvF hQu hQv huB hvB hJuC hJvC hJu'K hJv'K
     hJu'L hJv'L hGu'K hGv'K hGu'L hGv'L hR hw hwper hwF hwu hdwu hwv hdwv hwx hwm hwp
 
-/-- **Floer cylinders converging to a Floer cylinder broken off the positive end of
-domain-dependent data are glued solutions.** Let `2 < p < ∞`. Let `u` be a `C²` solution of the
-Floer equation of data `D = (J_u, K_s^u, K_t^u)` that are the cylindrical data `(J_t, 0, H_t)` for
-large `s`, such as a continuation cylinder or the capped pair of pants read on the cylinder, and
-`v` a `C²` Floer cylinder of the datum `K = H_t dt`, both of period one in `t`, forming a regular
-trajectory broken once at the orbit `x`: `u` converges to `x` as `s → +∞` and `v` as `s → -∞`, in
-`C¹` at the rate `e^{-κ |s|}`, and the linearized operators
-`D_u, D_v : W^{1,p}(ℝ × S¹, V) → Lᵖ(ℝ × S¹, V)` have bounded right inverses `Q_u`, `Q_v`. Let `u`
-converge to `x₋` as `s → -∞` and `v` to `x₊` as `s → +∞`, in `C¹` at the same rate. Suppose that
-`J_u` is bounded, with derivatives in the target point of `J_u` and of the zeroth-order term of `D`
-that are bounded and Lipschitz. Let `R_k → ∞` be gluing parameters and `w_k` be `C²` cylinders of
-period one in `t` solving the Floer equation of the translated data `D(s + R_k, t)`, such that the
-translates `w_k(s ∓ R_k, t)` converge to `u` and to `v` in `C¹`, locally uniformly, and `w_k` is
-within `C e^{-κ (R_k - |s|)}` in `C¹` of the stationary cylinder over `x` on the neck
-`|s| ≤ R_k - ρ` and within `C e^{-κ (|s| - R_k)}` of those over `x₋` and `x₊` beyond `∓(R_k + ρ)`.
+/-- *Floer cylinders converging to a Floer cylinder broken off the positive end of domain-dependent
+data are glued solutions.* Let $`2 < p < \infty`. Let {lean}`u` be a $`C^2` solution of the Floer
+equation of data $`D = (J_u, K_s^u, K_t^u)` that are the cylindrical data $`(J_t, 0, H_t)` for large
+$`s`, such as a continuation cylinder or the capped pair of pants read on the cylinder, and
+{lean}`v` a $`C^2` Floer cylinder of the datum $`K = H_t dt`, both of period one in $`t`, forming a
+regular trajectory broken once at the orbit {lean}`x`: {lean}`u` converges to {lean}`x` as
+$`s \to +\infty` and {lean}`v` as $`s \to -\infty`, in $`C^1` at the rate $`e^{-\kappa |s|}`, and
+the linearized operators
+$`D_u, D_v : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p(\mathbb{R} \times S^1, V)` have bounded right
+inverses $`Q_u`, $`Q_v`. Let {lean}`u` converge to $`x_-` as $`s \to -\infty` and {lean}`v` to
+$`x_+` as $`s \to +\infty`, in $`C^1` at the same rate. Suppose that $`J_u` is bounded, with
+derivatives in the target point of $`J_u` and of the zeroth-order term of $`D` that are bounded and
+Lipschitz. Let $`R_k \to \infty` be gluing parameters and $`w_k` be $`C^2` cylinders of period one
+in $`t` solving the Floer equation of the translated data $`D(s + R_k, t)`, such that the translates
+$`w_k(s \mp R_k, t)` converge to {lean}`u` and to {lean}`v` in $`C^1`, locally uniformly, and $`w_k`
+is within $`C e^{-\kappa (R_k - |s|)}` in $`C^1` of the stationary cylinder over {lean}`x` on the
+neck $`|s| \le R_k - \rho` and within $`C e^{-\kappa (|s| - R_k)}` of those over $`x_-` and $`x_+`
+beyond $`\mp(R_k + \rho)`.
 
-Then there is `r > 0`, the radius of the gluing theorem, such that for every `ε > 0` and every large
-`k` the following holds for some right inverse `Q` of the linearized operator `D_{w_{R_k}}` of the
-translated data along the pre-glued map, of norm at most `8 (‖Q_u‖ + ‖Q_v‖)`. The class
-`ξ ∈ W^{1,p}(ℝ × S¹, V)` of the jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel component
-`ξ - Q (D_{w_{R_k}} ξ)` has norm at most `ε`, `w_{R_k} + ξ` is a weak solution of the Floer
-equation, and `ξ` is the only weak solution of norm at most `r` with that kernel component. This is
-`TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_of_eventually_eq` for the
-translated data `D(s + R, t)`, which are the cylindrical data on `s ≥ 0` for large `R`, as in the
-existence theorem `TauCeti.SymplecticForm.`
-`exists_eventually_exists_floerOperator_eq_zero_preglue_comp_add`. The cylindrical data
-`(J_t, 0, H_t)` inherit their smoothness and bounds from `D`. -/
+Then there is $`r > 0`, the radius of the gluing theorem, such that for every $`\varepsilon > 0` and
+every large $`k` the following holds for some right inverse $`Q` of the linearized operator
+$`D_{w_{R_k}}` of the translated data along the pre-glued map, of norm at most
+$`8 (\|Q_u\| + \|Q_v\|)`. The class $`\xi \in W^{1,p}(\mathbb{R} \times S^1, V)` of the jet of
+$`w_k - w_{R_k}` has norm at most $`\varepsilon`, its kernel component $`\xi - Q(D_{w_{R_k}} \xi)`
+has norm at most $`\varepsilon`, $`w_{R_k} + \xi` is a weak solution of the Floer equation, and
+$`\xi` is the only weak solution of norm at most $`r` with that kernel component. This is
+{name}`TauCeti.SymplecticForm`
+{name}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_of_eventually_eq` for
+the translated data $`D(s + R, t)`, which are the cylindrical data on $`s \ge 0` for large
+{lean}`R`, as in the existence theorem {name}`TauCeti.SymplecticForm`
+{name}`exists_eventually_exists_floerOperator_eq_zero_preglue_comp_add`. The cylindrical data
+$`(J_t, 0, H_t)` inherit their smoothness and bounds from $`D`. -/
 theorem exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_add
     (ω : SymplecticForm V) (hp : 2 < p) (hpt : p ≠ ∞) {xm xp : ℝ → V} {ι : Type*} {l : Filter ι}
     {w : ι → ℝ × ℝ → V} {R : ι → ℝ} {ρ : ℝ} (hJp : Periodic J 1) (hHp : Periodic H 1)

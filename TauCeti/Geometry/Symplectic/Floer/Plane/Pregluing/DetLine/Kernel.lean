@@ -9,51 +9,58 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.DetLine
 import TauCeti.LinearAlgebra.Determinant.DirectSum.Bijective
 import TauCeti.LinearAlgebra.Determinant.Surjective
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The glued orientation along the pre-glued PSS plane, read through the kernels
 
-Let `u` be a map of the positive PSS plane `ℂ` whose end converges exponentially to a one-periodic
-orbit `x`, `v` a cylinder breaking off that end at `x`, a solution of the Floer equation of a
-Hamiltonian `H_{(s, t)}` such as a Floer cylinder or a continuation cylinder, and `w_R` a glued
-plane, such as the pre-glued plane `preglueEnd x u v R`. For regular pieces, `D_u` and `D_v` onto,
-the gluing isomorphism `det D_u ⊗ det D_v ≃ det D_{w_R}`
-(`TauCeti.Floer.PSSPlane.preglueEndDetLineEquiv`) gives the orientation of the glued planes near the
-broken plane `(u, v)`. Since the three operators are onto,
-their determinant lines are those of their kernels (`LinearMap.detLineEquivOfSurjective`). This file
-reads the gluing isomorphism through the kernels, in the namespace `TauCeti.Floer.PSSPlane`.
+Let $`u` be a map of the positive PSS plane $`\mathbb{C}` whose end converges exponentially to a
+one-periodic orbit $`x`, $`v` a cylinder breaking off that end at $`x`, a solution of the Floer
+equation of a Hamiltonian $`H_{(s, t)}` such as a Floer cylinder or a continuation cylinder, and
+$`w_R` a glued plane, such as the pre-glued plane $`\operatorname{preglueEnd}(x, u, v, R)`. For
+regular pieces, $`D_u` and $`D_v` onto, the gluing isomorphism
+$`\det D_u \otimes \det D_v \simeq \det D_{w_R}`
+({name}`TauCeti.Floer.PSSPlane.preglueEndDetLineEquiv`) gives the orientation of the glued planes
+near the broken plane $`(u, v)`. Since the three operators are onto, their determinant lines are
+those of their kernels ({name}`LinearMap.detLineEquivOfSurjective`). This file reads the gluing
+isomorphism through the kernels, in the namespace {name}`TauCeti.Floer.PSSPlane`.
 
-* **The kernels** (`TauCeti.ConformalBandChart.endPreglueKerEquiv`). When the pregluing of the
-  kernels followed by the projection `p ↦ p - Q (D_{w_R} p)` along a right inverse `Q` of
-  `D_{w_R}` is a bijection, as for long necks, it is a linear isomorphism
-  `ker D_u × ker D_v ≃ ker D_{w_R}`.
-* **No sign** (`TauCeti.Floer.PSSPlane.detLineEquivOfSurjective_preglueEndDetLineEquiv`). Read
-  through the kernels, the gluing isomorphism sends `a ⊗ b` to the exterior product of `a` and `b`
-  transported along this isomorphism of kernels. So it sends `a₁ ∧ ⋯ ∧ aₙ` tensored with
-  `b₁ ∧ ⋯ ∧ bₘ`, for kernel bases of `D_u` and `D_v`, to the exterior product of the glued basis
-  (`coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_detLineEquivOfSurjective_symm_tmul`).
-* **A rigid plane**
-  (`TauCeti.Floer.PSSPlane.coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_eq_ι`,
-  `coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_of_finrank_eq_zero`). For `D_u` bijective
-  and `ker D_v` a line, the isomorphism sends the canonical orientation of `det D_u` tensored with
-  `ξ ∈ ker D_v` to the glued vector of `ξ`. For a regular cylinder of index one, `ξ = ∂s v` and its
-  glued vector spans `ker D_{w_R}`
-  (`exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton`), so
-  the glued orientation is that of the glued translation.
+* *The kernels* ({name}`TauCeti.ConformalBandChart.endPreglueKerEquiv`). When the pregluing of the
+  kernels followed by the projection $`p \mapsto p - Q (D_{w_R} p)` along a right inverse $`Q` of
+  $`D_{w_R}` is a bijection, as for long necks, it is a linear isomorphism
+  $`\ker D_u \times \ker D_v \simeq \ker D_{w_R}`.
+* *No sign* ({forward}`TauCeti.Floer.PSSPlane.detLineEquivOfSurjective_preglueEndDetLineEquiv`).
+  Read through the kernels, the gluing isomorphism sends $`a \otimes b` to the exterior product of
+  $`a` and $`b` transported along this isomorphism of kernels. So it sends
+  $`a_1 \land \cdots \land a_n` tensored with $`b_1 \land \cdots \land b_m`, for kernel bases of
+  $`D_u` and $`D_v`, to the exterior product of the glued basis
+  ({forward (full := TauCeti.Floer.PSSPlane.coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_detLineEquivOfSurjective_symm_tmul)}`coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_detLineEquivOfSurjective_symm_tmul`).
+* *A rigid plane*
+  ({forward}`TauCeti.Floer.PSSPlane.coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_eq_ι`,
+  {forward (full := TauCeti.Floer.PSSPlane.coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_of_finrank_eq_zero)}`coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_of_finrank_eq_zero`).
+  For $`D_u` bijective and $`\ker D_v` a line, the isomorphism sends the canonical orientation of
+  $`\det D_u` tensored with $`\xi \in \ker D_v` to the glued vector of $`\xi`. For a regular
+  cylinder of index one, $`\xi = \partial s v` and its glued vector spans $`\ker D_{w_R}`
+  ({name (full := TauCeti.Floer.PSSPlane.exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton)}`exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton`),
+  so the glued orientation is that of the glued translation.
 
 The comparison of the glued translation with the derivative of the glued planes in the neck length,
 the boundary orientation of the moduli space, is not treated here.
 
-These statements adapt those that `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.DetLine`
-proves at an end of the pair of pants (the readings of
-`TauCeti.SymplecticForm.preglueEndDetLineEquiv` through the kernels) to the end of the plane. Both
-use the same isomorphism of kernels, `TauCeti.ConformalBandChart.endPreglueKerEquiv`.
+These statements adapt those that
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.DetLine` proves at an end
+of the pair of pants (the readings of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.DetLine")}`TauCeti.SymplecticForm.preglueEndDetLineEquiv`
+through the kernels) to the end of the plane. Both use the same isomorphism of kernels,
+{name}`TauCeti.ConformalBandChart.endPreglueKerEquiv`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section A.2
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section A.2
   (determinant line bundles).
 -/
 
@@ -69,15 +76,16 @@ open StripSobolev (stripMeasure)
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The glued orientation of regular pieces, read through the kernels.** Under the hypotheses of
-`TauCeti.Floer.PSSPlane.preglueEndDetLineEquiv`, read the determinant lines of the surjective
-operators `D_u`, `D_v` and `D_{w_R}` as the determinant lines of their kernels
-(`LinearMap.detLineEquivOfSurjective`). Then the gluing isomorphism
-`det D_u ⊗ det D_v ≃ det D_{w_R}` sends `a ⊗ b` to the exterior product of `a` and `b`
-(`TauCeti.detLineProdEquiv`) transported along the gluing isomorphism of the kernels
-`ker D_u × ker D_v ≃ ker D_{w_R}` (`TauCeti.ConformalBandChart.endPreglueKerEquiv`), with no sign.
-So the glued orientation of `ker D_{w_R}` is that of the glued images of an oriented basis of
-`ker D_u` followed by an oriented basis of `ker D_v`. -/
+/-- *The glued orientation of regular pieces, read through the kernels.* Under the hypotheses of
+{name}`TauCeti.Floer.PSSPlane.preglueEndDetLineEquiv`, read the determinant lines of the surjective
+operators $`D_u`, $`D_v` and $`D_{w_R}` as the determinant lines of their kernels
+({name}`LinearMap.detLineEquivOfSurjective`). Then the gluing isomorphism
+$`\det D_u \otimes \det D_v \simeq \det D_{w_R}` sends $`a \otimes b` to the exterior product of
+{lean}`a` and {lean}`b` ({name}`TauCeti.detLineProdEquiv`) transported along the gluing isomorphism
+of the kernels $`\ker D_u \times \ker D_v \simeq \ker D_{w_R}`
+({name}`TauCeti.ConformalBandChart.endPreglueKerEquiv`), with no sign. So the glued orientation of
+$`\ker D_{w_R}` is that of the glued images of an oriented basis of $`\ker D_u` followed by an
+oriented basis of $`\ker D_v`. -/
 theorem detLineEquivOfSurjective_preglueEndDetLineEquiv (ω : SymplecticForm V)
     {Hv : ℝ × ℝ → V → ℝ}
     (hHv : ContDiff ℝ 2 (uncurry Hv)) {Je : ℝ → V → AlmostComplexStructure V}
@@ -173,18 +181,20 @@ theorem detLineEquivOfSurjective_preglueEndDetLineEquiv (ω : SymplecticForm V)
     LinearEquiv.refl_apply, ConformalBandChart.endPreglueKerEquiv_apply,
     coe_projKerOfRightInverse_apply]
 
-/-- **Gluing a rigid PSS plane to a cylinder.** Under the hypotheses of
-`TauCeti.Floer.PSSPlane.preglueEndDetLineEquiv`, suppose that `D_u` has zero kernel, as for a rigid
-regular PSS plane, so that `det D_u` has the canonical generator `1`. Then for every family
-`ξ₁, …, ξₙ` in the kernel of `D_v`, `n = dim ker D_v`, the gluing isomorphism sends
-`1 ⊗ (ξ₁ ∧ ⋯ ∧ ξₙ)`, read through the kernels, to the exterior product of the glued vectors
-`endPreglueKerEquiv farEndTransfer R hQ h (0, ξᵢ)`, the projections `p - Q (D_{w_R} p)` of the
-pregluings `p` of `(0, ξᵢ)`, as elements of the exterior algebra of `ker D_{w_R}`. For a Floer
-cylinder `v` of index one, `n = 1` and `ker D_v` is the line spanned by its translation `ξ = ∂s v`
-(`exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one`), and `ker D_{w_R}` is
-spanned by the glued translation
-(`exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton`): the
-glued orientation of `ker D_{w_R}` is the one given by the glued translation of `v`. -/
+/-- *Gluing a rigid PSS plane to a cylinder.* Under the hypotheses of
+{name}`TauCeti.Floer.PSSPlane.preglueEndDetLineEquiv`, suppose that $`D_u` has zero kernel, as for a
+rigid regular PSS plane, so that $`\det D_u` has the canonical generator $`1`. Then for every family
+$`\xi_1, \ldots, \xi_n` in the kernel of $`D_v`, $`n = \dim \ker D_v`, the gluing isomorphism sends
+$`1 \otimes (\xi_1 \land \cdots \land \xi_n)`, read through the kernels, to the exterior product of
+the glued vectors
+$`\operatorname{endPreglueKerEquiv}(\operatorname{farEndTransfer}, R, hQ, h, (0, \xi_i))`, the
+projections $`p - Q (D_{w_R} p)` of the pregluings $`p` of $`(0, \xi_i)`, as elements of the
+exterior algebra of $`\ker D_{w_R}`. For a Floer cylinder {lean}`v` of index one, $`n = 1` and
+$`\ker D_v` is the line spanned by its translation $`\xi = \partial s v`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Translation.Sobolev")}`TauCeti.SymplecticForm.exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one`),
+and $`\ker D_{w_R}` is spanned by the glued translation
+({name}`exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton`):
+the glued orientation of $`\ker D_{w_R}` is the one given by the glued translation of {lean}`v`. -/
 theorem coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_of_finrank_eq_zero
     (ω : SymplecticForm V) {Hv : ℝ × ℝ → V → ℝ}
     (hHv : ContDiff ℝ 2 (uncurry Hv)) {Je : ℝ → V → AlmostComplexStructure V}
@@ -252,14 +262,15 @@ theorem coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_of_finrank_eq_zero
   rw [Function.comp_apply, LinearEquiv.trans_apply]
   exact congrArg _ (Prod.ext (Subsingleton.elim _ _) (he _))
 
-/-- **The glued orientation of regular pieces is the orientation of the glued kernel basis.**
-Under the hypotheses of `TauCeti.Floer.PSSPlane.preglueEndDetLineEquiv`, the operators `D_u`, `D_v`
-and `D_{w_R}` are onto, so their determinant lines are those of their kernels
-(`LinearMap.detLineEquivOfSurjective`), oriented by ordered bases. Let `a` and `b` be families of
-`dim ker D_u` and `dim ker D_v` kernel elements, and let `c` be their gluing: `c i` is the pregluing
-of `(a i, 0)`, for the first `dim ker D_u` indices, and of `(0, b i)` for the others, projected to
-`ker D_{w_R}` along the range of `Q`. Then the gluing isomorphism sends `a₁ ∧ ⋯ ∧ aₙ` tensored with
-`b₁ ∧ ⋯ ∧ bₘ` to `c₁ ∧ ⋯ ∧ cₙ₊ₘ`, with no sign. -/
+/-- *The glued orientation of regular pieces is the orientation of the glued kernel basis.* Under
+the hypotheses of {name}`TauCeti.Floer.PSSPlane.preglueEndDetLineEquiv`, the operators $`D_u`,
+$`D_v` and $`D_{w_R}` are onto, so their determinant lines are those of their kernels
+({name}`LinearMap.detLineEquivOfSurjective`), oriented by ordered bases. Let {lean}`a` and {lean}`b`
+be families of $`\dim \ker D_u` and $`\dim \ker D_v` kernel elements, and let {lean}`c` be their
+gluing: $`c(i)` is the pregluing of $`(a(i), 0)`, for the first $`\dim \ker D_u` indices, and of
+$`(0, b(i))` for the others, projected to $`\ker D_{w_R}` along the range of {lean}`Q`. Then the
+gluing isomorphism sends $`a_1 \land \cdots \land a_n` tensored with $`b_1 \land \cdots \land b_m`
+to $`c_1 \land \cdots \land c_{n+m}`, with no sign. -/
 theorem coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_detLineEquivOfSurjective_symm_tmul
     (ω : SymplecticForm V) {Hv : ℝ × ℝ → V → ℝ}
     (hHv : ContDiff ℝ 2 (uncurry Hv)) {Je : ℝ → V → AlmostComplexStructure V}
@@ -332,19 +343,20 @@ theorem coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_detLineEquivOfSurjec
     simp only [Fin.append_left, Fin.append_right, Function.comp_apply, LinearMap.inl_apply,
       LinearMap.inr_apply]
 
-/-- **The gluing isomorphism along a rigid PSS plane and a cylinder with a line of kernel.**
-Let `u` be a PSS plane with `D_u` bijective and `v` a cylinder at its end with `D_v` onto
-and `ker D_v` one-dimensional, and let `ξ ∈ ker D_v` be arbitrary. Then the gluing isomorphism sends
-the canonical orientation of `det D_u` (`LinearMap.detLineEquivOfBijective`) tensored with `ξ`, read
-in `det D_v` through `LinearMap.detLineEquivOfSurjective`, to the glued vector
-`p - Q (D_{w_R} p)` in the line `ker D_{w_R}`, where `p` is the pregluing of `(0, ξ)`. When
-`ξ ≠ 0` both sides are orientations. This is
-`coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_detLineEquivOfSurjective_symm_tmul`
-for the empty family in `ker D_u` and the family `ξ` in `ker D_v`.
+/-- *The gluing isomorphism along a rigid PSS plane and a cylinder with a line of kernel.* Let
+{lean}`u` be a PSS plane with $`D_u` bijective and {lean}`v` a cylinder at its end with $`D_v` onto
+and $`\ker D_v` one-dimensional, and let $`\xi \in \ker D_v` be arbitrary. Then the gluing
+isomorphism sends the canonical orientation of $`\det D_u`
+({name}`LinearMap.detLineEquivOfBijective`) tensored with {lean}`ξ`, read in $`\det D_v` through
+{name}`LinearMap.detLineEquivOfSurjective`, to the glued vector $`p - Q (D_{w_R} p)` in the line
+$`\ker D_{w_R}`, where $`p` is the pregluing of $`(0, \xi)`. When $`\xi \ne 0` both sides are
+orientations. This is
+{name}`coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_detLineEquivOfSurjective_symm_tmul` for
+the empty family in $`\ker D_u` and the family {lean}`ξ` in $`\ker D_v`.
 
-The intended application, not proved here, is the boundary of a one-dimensional moduli space of
-PSS planes: for `u` rigid, `v` of index one and `ξ` the translation vector `∂s v`, it compares
-the glued orientation with the glued infinitesimal translation. -/
+The intended application, not proved here, is the boundary of a one-dimensional moduli space of PSS
+planes: for {lean}`u` rigid, {lean}`v` of index one and {lean}`ξ` the translation vector
+$`\partial s v`, it compares the glued orientation with the glued infinitesimal translation. -/
 theorem coe_detLineEquivOfSurjective_preglueEndDetLineEquiv_eq_ι
     (ω : SymplecticForm V) {Hv : ℝ × ℝ → V → ℝ}
     (hHv : ContDiff ℝ 2 (uncurry Hv)) {Je : ℝ → V → AlmostComplexStructure V}

@@ -7,46 +7,51 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Fredholm
 public import TauCeti.Geometry.Symplectic.Floer.Transversality.Conformal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian variations make the linearized operator of a PSS plane onto
 
-Let `u` be a finite-energy PSS plane in a finite-dimensional symplectic vector space `(V, ω)`:
-a map of the plane `ℂ ≅ ℝ × ℝ` solving the Floer equation of the positive PSS plane for a
-Hamiltonian `H` on the end `‖w‖ > r`, whose one-periodic orbits are nondegenerate. Let
-`D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` be the realization of its linearized Floer operator for the
-cylindrical weight of the plane (`TauCeti.SymplecticForm.floerConformalSobolevOperator` with
-`TauCeti.Floer.PSSPlane.cylindricalWeight`). The moduli spaces of PSS planes are made regular by
-varying the Hamiltonian perturbation, which is free on the plane: adding a smooth compactly
-supported `δK` to its `ds` component moves the Floer operator at `u` by `-X_{δK}(u)`, the
-Hamiltonian variation of `TauCeti.SymplecticForm.hamiltonianVariationsOn`.
+Let $`u` be a finite-energy PSS plane in a finite-dimensional symplectic vector space
+$`(V, \omega)`: a map of the plane $`\mathbb{C} \cong \mathbb{R} \times \mathbb{R}` solving the
+Floer equation of the positive PSS plane for a Hamiltonian $`H` on the end $`\|w\| > r`, whose
+one-periodic orbits are nondegenerate. Let $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` be
+the realization of its linearized Floer operator for the cylindrical weight of the plane
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` with
+{name}`TauCeti.Floer.PSSPlane.cylindricalWeight`). The moduli spaces of PSS planes are made regular
+by varying the Hamiltonian perturbation, which is free on the plane: adding a smooth compactly
+supported $`\delta K` to its $`ds` component moves the Floer operator at $`u` by
+$`-X_{\delta K}(u)`, the Hamiltonian variation of
+{name}`TauCeti.SymplecticForm.hamiltonianVariationsOn`.
 
-This file proves that finitely many such variations, supported near the graph of `u` over any
-nonempty open set `O` of the plane, span `L²(ℂ, V)` together with the range of `D_u`
-(`exists_finset_subset_hamiltonianVariationsOn_range_sup_span_eq_top_of_finite_energy_positive`,
-in the namespace `TauCeti.SymplecticForm`).
-This is the surjectivity of the universal linearized operator of the finite-dimensional family of
-perturbations `K_s + ∑ cᵢ δKᵢ`, the linear input of the Sard–Smale argument for regular moduli
-spaces of PSS planes. No hypothesis is placed on `u` over `O`, which may be constant there.
+This file proves that finitely many such variations, supported near the graph of $`u` over any
+nonempty open set $`O` of the plane, span $`L^2(\mathbb{C}, V)` together with the range of $`D_u`
+({forward (full := TauCeti.SymplecticForm.exists_finset_subset_hamiltonianVariationsOn_range_sup_span_eq_top_of_finite_energy_positive)}`exists_finset_subset_hamiltonianVariationsOn_range_sup_span_eq_top_of_finite_energy_positive`,
+in the namespace {name}`TauCeti.SymplecticForm`). This is the surjectivity of the universal
+linearized operator of the finite-dimensional family of perturbations
+$`K_s + \sum c_i \, \delta K_i`, the linear input of the Sard–Smale argument for regular moduli
+spaces of PSS planes. No hypothesis is placed on $`u` over $`O`, which may be constant there.
 
-The proof combines three facts. The variations detect the cokernel of `D_u` on any connected
-open set with a conformal weight
-(`TauCeti.SymplecticForm.exists_finset_subset_hamiltonianVariationsOn_range_sup_span_eq_top`), here
-the whole plane; this needs the coefficient field of `D_u` on conformal jets to be bounded, which
-holds along a finite-energy plane
-(`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_finite_energy_positive`); and `D_u` is
-Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`), so
-its range is closed of finite codimension. Every PSS plane is the positive plane for a rescaled
-Hamiltonian (`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the theorem covers the
+The proof combines three facts. The variations detect the cokernel of $`D_u` on any connected open
+set with a conformal weight
+({name}`TauCeti.SymplecticForm.exists_finset_subset_hamiltonianVariationsOn_range_sup_span_eq_top`),
+here the whole plane; this needs the coefficient field of $`D_u` on conformal jets to be bounded,
+which holds along a finite-energy plane
+({name}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_finite_energy_positive`); and $`D_u`
+is Fredholm
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`),
+so its range is closed of finite codimension. Every PSS plane is the positive plane for a rescaled
+Hamiltonian ({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the theorem covers the
 negative plane as well.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   transversality of the moduli spaces of perturbed planes.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Proposition 3.2.1 and Section 8.1, on the surjectivity of the
   universal linearized operator and on Hamiltonian perturbations.
 -/
@@ -64,15 +69,17 @@ open Floer Floer.PSSPlane
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Finitely many Hamiltonian variations make the linearized operator of a PSS plane onto.** Let
-`H` be a `C⁴` Hamiltonian of period one in time, with globally Lipschitz suspended vector field,
-whose one-periodic orbits in a compact set `K` are nondegenerate. Let `u` be a `C³` map of the plane
-that solves the Floer equation of the positive PSS plane for `H` on the end `‖w‖ > r`, with finite
-energy there and values in `K`, for almost complex structures `J` that are `C³` along `u`, equal on
-the end to a `C²` family `J_q(t)` of period one compatible with `ω` on `K`, and compatible along `u`
-on the disc `‖w‖ ≤ r`. Then for every nonempty open set `O` of the plane and every neighbourhood `W`
-of the graph of `u` over `O`, finitely many Hamiltonian variations supported in `W` span
-`L²(ℂ, V)` together with the range of `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)`. -/
+/-- *Finitely many Hamiltonian variations make the linearized operator of a PSS plane onto.* Let
+{lean}`H` be a $`C^4` Hamiltonian of period one in time, with globally Lipschitz suspended vector
+field, whose one-periodic orbits in a compact set {lean}`K` are nondegenerate. Let {lean}`u` be a
+$`C^3` map of the plane that solves the Floer equation of the positive PSS plane for {lean}`H` on
+the end $`\|w\| > r`, with finite energy there and values in {lean}`K`, for almost complex
+structures {lean}`J` that are $`C^3` along {lean}`u`, equal on the end to a $`C^2` family $`J_q(t)`
+of period one compatible with {lean}`ω` on {lean}`K`, and compatible along {lean}`u` on the disc
+$`\|w\| \le r`. Then for every nonempty open set {lean}`O` of the plane and every neighbourhood
+{lean}`W` of the graph of {lean}`u` over {lean}`O`, finitely many Hamiltonian variations supported
+in {lean}`W` span $`L^2(\mathbb{C}, V)` together with the range of
+$`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)`. -/
 theorem exists_finset_subset_hamiltonianVariationsOn_range_sup_span_eq_top_of_finite_energy_positive
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H))
     {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}

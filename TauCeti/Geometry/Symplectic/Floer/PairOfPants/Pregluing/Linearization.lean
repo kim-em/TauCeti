@@ -15,108 +15,120 @@ import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator along the pre-glued pair of pants
 
-Let `u` be a Floer pair of pants on `S = ℂ ∖ {0, 1}`, in the real coordinates `ℝ × ℝ ≃ ℂ`, and let
-`v` be a Floer cylinder breaking off its end `q` at a one-periodic orbit `x`, read in the positive
-end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`): `U = u ∘ φ'_q` converges to `x` as `s → ∞`
-and `v` converges to `x` as `s → -∞`, both in `C¹` at an exponential rate. Gluing the broken
-configuration `(u, v)` starts from the pre-glued pair of pants `w_R = preglueEnd q x u v R`
-(`TauCeti.Floer.preglueEnd`), which is `u` up to the height `R - 1` of the end `q` and the
-translate `v(s - 2R, t)` beyond `R + 1`. The Newton iteration that corrects `w_R` to a solution
-works on `W^{1,p}` for `p > 2`, and needs a right inverse of the linearized operator
-`D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` of the cylindrical metric
-(`TauCeti.SymplecticForm.floerConformalW1pOperator`) whose norm does not depend on `R`.
+Let $`u` be a Floer pair of pants on $`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, and let $`v` be a Floer cylinder breaking off its
+end $`q` at a one-periodic orbit $`x`, read in the positive end chart $`\varphi'_q`
+({name}`TauCeti.Floer.positiveEndChart`): $`U = u \circ \varphi'_q` converges to $`x` as
+$`s \to \infty` and $`v` converges to $`x` as $`s \to -\infty`, both in $`C^1` at an exponential
+rate. Gluing the broken configuration $`(u, v)` starts from the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`), which is $`u`
+up to the height $`R - 1` of the end $`q` and the translate $`v(s - 2R, t)` beyond $`R + 1`. The
+Newton iteration that corrects $`w_R` to a solution works on $`W^{1,p}` for $`p > 2`, and needs a
+right inverse of the linearized operator $`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` of the
+cylindrical metric ({name}`TauCeti.SymplecticForm.floerConformalW1pOperator`) whose norm does not
+depend on $`R`.
 
-This file first develops the `L²` theory of the linearized operator
-`D_{w_R} : W^{1,2}_0(S) → L²(S)` of the cylindrical weight
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator`): its right inverses, index and kernel.
-It proves that if `D_u` and the linearized operator `D_v : W^{1,2}(ℝ × S¹) → L²` of the
-end datum along `v` (`TauCeti.SymplecticForm.floerSobolevOperator`) have bounded right inverses,
-as they do for regular `u` and `v`, then so does `D_{w_R}` for every large `R`, with a bound
-independent of `R`
-(`SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`).
-It also proves that the Fredholm index is additive: if `D_u` and `D_v` are Fredholm, then so is
-`D_{w_R}` for every large `R`, and `ind D_{w_R} = ind D_u + ind D_v`
-(`SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`). When
-`D_u` and `D_v` have bounded right inverses and finite-dimensional kernels, `D_{w_R}` is onto and
-`dim ker D_{w_R} = dim ker D_u + dim ker D_v`
-(`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`, in the
-namespace `TauCeti.SymplecticForm`). These are the linear gluing estimate
-`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing` and the additivity of
-the index under gluing at an end,
-`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`, applied to the
+This file first develops the $`L^2` theory of the linearized operator
+$`D_{w_R} : W^{1,2}_0(S) \to L^2(S)` of the cylindrical weight
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`): its right inverses, index and
+kernel. It proves that if $`D_u` and the linearized operator
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` of the end datum along $`v`
+({name}`TauCeti.SymplecticForm.floerSobolevOperator`) have bounded right inverses, as they do for
+regular $`u` and $`v`, then so does $`D_{w_R}` for every large $`R`, with a bound independent of
+$`R`
+({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd)}`SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`).
+It also proves that the Fredholm index is additive: if $`D_u` and $`D_v` are Fredholm, then so is
+$`D_{w_R}` for every large $`R`, and
+$`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`
+({forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd)}`SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`).
+When $`D_u` and $`D_v` have bounded right inverses and finite-dimensional kernels, $`D_{w_R}` is
+onto and $`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`
+({forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd)}`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`,
+in the namespace {name}`TauCeti.SymplecticForm`). These are the linear gluing estimate
+{name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing` and the additivity
+of the index under gluing at an end,
+{name}`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`, applied to the
 coefficient fields of these operators. Their common hypotheses, that the coefficient field of
-`D_{w_R}` is glued from those of `D_u` and of `D_v`, are checked in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Coefficient`
-(`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`, in the namespace
-`TauCeti.SymplecticForm`). There the cylinder piece is the coefficient field of `D_v` followed by
-the rotation `a' + b' J_t(v)` of the end chart (`TauCeti.Floer.endModelRotation`). The rotated
-operator has the right inverse of `D_v` preceded by multiplication by the inverse rotation
-`a' - b' J_t(v)` (`TauCeti.Floer.endModelRotation_comp_endModelRotation_neg`). Since the rotation
-is invertible on both sides (`TauCeti.Floer.endModelRotation_neg_comp_endModelRotation`), the
-rotated operator is Fredholm of the same index as `D_v` when `D_v` is Fredholm
-(`TauCeti.Floer.isFredholm_and_index_jetOperator_endModelRotation_comp`).
+$`D_{w_R}` is glued from those of $`D_u` and of $`D_v`, are checked in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Coefficient`
+({name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`,
+in the namespace {name}`TauCeti.SymplecticForm`). There the cylinder piece is the coefficient field
+of $`D_v` followed by the rotation $`a' + b' J_t(v)` of the end chart
+({name}`TauCeti.Floer.endModelRotation`). The rotated operator has the right inverse of $`D_v`
+preceded by multiplication by the inverse rotation $`a' - b' J_t(v)`
+({name}`TauCeti.Floer.endModelRotation_comp_endModelRotation_neg`). Since the rotation is invertible
+on both sides ({name}`TauCeti.Floer.endModelRotation_neg_comp_endModelRotation`), the rotated
+operator is Fredholm of the same index as $`D_v` when $`D_v` is Fredholm
+({name}`TauCeti.Floer.isFredholm_and_index_jetOperator_endModelRotation_comp`).
 
-The right inverses on `W^{1,2}`, the additivity of the index and the dimension of the kernel are
-proved once, for any family of data and maps whose coefficient fields are glued from those of
-`D_u` and of the rotated operator of the linearized operator along a cylinder of an `s`-dependent
+The right inverses on $`W^{1,2}`, the additivity of the index and the dimension of the kernel are
+proved once, for any family of data and maps whose coefficient fields are glued from those of $`D_u`
+and of the rotated operator of the linearized operator along a cylinder of an $`s`-dependent
 Hamiltonian
-(`SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`,
-`SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_of_glued`,
-`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_of_glued`, in the
-namespace `TauCeti.SymplecticForm`). The
-pre-glued pair of pants with fixed data is one instance; a pair of pants glued to a continuation
-cylinder is another (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing`).
+({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued)}`SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`,
+{forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_of_glued)}`SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_of_glued`,
+{forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_of_glued)}`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_of_glued`,
+in the namespace {name}`TauCeti.SymplecticForm`). The pre-glued pair of pants with fixed data is one
+instance; a pair of pants glued to a continuation cylinder is another
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing`).
 
 The file then proves the uniformly bounded right inverses that the Newton iteration uses, on
-`W^{1,p}` for `2 ≤ p < ∞`: if the realizations `D_u : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` of the
-cylindrical metric and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have bounded right inverses, then so does
-`D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` for every large `R`, with a bound independent of `R`
-(`SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`). These
-are the right inverses that the conditional gluing theorem
-`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add` takes as
-its hypothesis. The proof applies the linear gluing estimate on `W^{1,p}`,
-`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing_w1p`, to the same glued
-coefficient fields. That estimate compares the ends through the jet coefficient of the `W^{1,p}`
-transfer (`TauCeti.ConformalBandChart.areaTransferCoeff`), which is `(r √ρ) ^ (2 / p - 1)` times the
-jet coefficient of the `W^{1,2}` transfer, for the conformal factor `r √ρ` of the cylindrical metric
-read in the end chart. Far out on the end `r √ρ` tends to a constant
-(`TauCeti.Floer.tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_of_ne_inf`,
-`TauCeti.Floer.tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_inf`), so the
-comparison on `W^{1,2}` gives the one on `W^{1,p}` with the cylinder piece multiplied by the
-limit of `(r √ρ) ^ (2 / p - 1)`. These right inverses are likewise proved for any family with
+$`W^{1,p}` for $`2 \le p < \infty`: if the realizations $`D_u : W^{1,p}_0(S) \to L^p(S, \rho ds dt)`
+of the cylindrical metric and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` have bounded right
+inverses, then so does $`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` for every large $`R`, with a
+bound independent of $`R`
+({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd)}`SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`).
+These are the right inverses that the conditional gluing theorem
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`
+takes as its hypothesis. The proof applies the linear gluing estimate on $`W^{1,p}`,
+{name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing_w1p`, to the same
+glued coefficient fields. That estimate compares the ends through the jet coefficient of the
+$`W^{1,p}` transfer ({name}`TauCeti.ConformalBandChart.areaTransferCoeff`), which is
+$`(r \sqrt{\rho})^{2 / p - 1}` times the jet coefficient of the $`W^{1,2}` transfer, for the
+conformal factor $`r \sqrt{\rho}` of the cylindrical metric read in the end chart. Far out on the
+end $`r \sqrt{\rho}` tends to a constant
+({name}`TauCeti.Floer.tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_of_ne_inf`,
+{name}`TauCeti.Floer.tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_inf`), so the
+comparison on $`W^{1,2}` gives the one on $`W^{1,p}` with the cylinder piece multiplied by the limit
+of $`(r \sqrt{\rho})^{2 / p - 1}`. These right inverses are likewise proved for any family with
 glued coefficient fields
-(`SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued`).
+({forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued)}`SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued`).
 
 ## Main results
 
-* `SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`,
-  `SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_of_glued` and
-  `eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_of_glued`, in the
-  namespace `TauCeti.SymplecticForm`: uniformly bounded right inverses, additivity of the index
-  and of the dimension of the kernel for glued coefficient fields.
-* `SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`:
-  for every large `R` the linearized operator along the pre-glued pair of pants has a right
-  inverse of norm at most a constant independent of `R`.
-* `SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`: for
-  every large `R` the linearized operator along the pre-glued pair of pants is Fredholm, with
-  index `ind D_u + ind D_v`.
-* `eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`, in the
-  namespace `TauCeti.SymplecticForm`: for regular `u` and `v` and every large `R`, the kernel
-  along the pre-glued pair of pants has dimension `dim ker D_u + dim ker D_v`.
-* `SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued` and
-  `SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`: the
-  uniformly bounded right inverses on `W^{1,p}`, `2 ≤ p < ∞`.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued)}`SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`,
+  {forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_of_glued)}`SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_of_glued`
+  and
+  {forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_of_glued)}`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_of_glued`,
+  in the namespace {name}`TauCeti.SymplecticForm`: uniformly bounded right inverses, additivity of
+  the index and of the dimension of the kernel for glued coefficient fields.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd)}`SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`:
+  for every large $`R` the linearized operator along the pre-glued pair of pants has a right inverse
+  of norm at most a constant independent of $`R`.
+* {forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd)}`SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd`:
+  for every large $`R` the linearized operator along the pre-glued pair of pants is Fredholm, with
+  index $`\operatorname{ind}(D_u) + \operatorname{ind}(D_v)`.
+* {forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd)}`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`,
+  in the namespace {name}`TauCeti.SymplecticForm`: for regular $`u` and $`v` and every large $`R`,
+  the kernel along the pre-glued pair of pants has dimension $`\dim \ker D_u + \dim \ker D_v`.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued)}`SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued`
+  and
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd)}`SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`:
+  the uniformly bounded right inverses on $`W^{1,p}`, $`2 \le p < \infty`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators and the kernels of
   glued operators.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of the pair of pants.
 -/
 
@@ -131,9 +143,9 @@ open Floer ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The rotated cylinder field is essentially bounded.** Along a `C¹` map `v` along which the
-coefficient field `D_v` on jets of the end datum is bounded, the rotation `a' + b' J_t(v)` of the
-end chart, its inverse `a' - b' J_t(v)` and the coefficient field of `D_v` are essentially
+/-- *The rotated cylinder field is essentially bounded.* Along a $`C^1` map {lean}`v` along which
+the coefficient field $`D_v` on jets of the end datum is bounded, the rotation $`a' + b' J_t(v)` of
+the end chart, its inverse $`a' - b' J_t(v)` and the coefficient field of $`D_v` are essentially
 bounded on the cylinder. -/
 theorem memLp_endModelRotation_and_floerJetCoeff (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} {q : Puncture} (hHs : ContDiff ℝ 2 (uncurry (H q)))
@@ -153,18 +165,18 @@ theorem memLp_endModelRotation_and_floerJetCoeff (ω : SymplecticForm V)
     (contDiff_uncurry_positiveEndHamiltonian_snd hHs)
     hJq hv hvB
 
-/-- **Uniformly bounded right inverses from a glued coefficient field.** Let `v` be a `C¹` map of
-the cylinder along which the coefficient field `D_v` on jets of the Floer data
-`(J_t, 0, H_{(s, t)})` is bounded, for a jointly `C²` Hamiltonian `H_{(s, t)}`, and let `N` be its
-rotation `(a' + b' J_t(v)) D_v` by the end chart. Suppose that the coefficient field of the
-linearized operator `D_u : W^{1,2}_0(S) → L²(S)` of the cylindrical weight is essentially bounded,
-that it and `N` converge to the same limit along the end `q` and at `s = -∞`, and that for a family
-of data `(J, K'_s(R), K'_t(R))` and of maps `w_R` the coefficient field of `D_{w_R}` is glued from
-those of `D_u` and `N` at the end `q`, as
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate` proves along the
-pre-glued pair of pants. If `D_u` and `D_v : W^{1,2}(ℝ × S¹) → L²` have bounded right inverses, then
-there is a constant `C₁` such that for every large `R` the operator `D_{w_R}` has a right inverse of
-norm at most `C₁`. -/
+/-- *Uniformly bounded right inverses from a glued coefficient field.* Let {lean}`v` be a $`C^1` map
+of the cylinder along which the coefficient field $`D_v` on jets of the Floer data
+$`(J_t, 0, H_{(s, t)})` is bounded, for a jointly $`C^2` Hamiltonian $`H_{(s, t)}`, and let $`N` be
+its rotation $`(a' + b' J_t(v)) D_v` by the end chart. Suppose that the coefficient field of the
+linearized operator $`D_u : W^{1,2}_0(S) \to L^2(S)` of the cylindrical weight is essentially
+bounded, that it and $`N` converge to the same limit along the end {lean}`q` and at $`s = -\infty`,
+and that for a family of data $`(J, K'_s(R), K'_t(R))` and of maps $`w_R` the coefficient field of
+$`D_{w_R}` is glued from those of $`D_u` and $`N` at the end {lean}`q`, as
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate` proves
+along the pre-glued pair of pants. If $`D_u` and $`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2`
+have bounded right inverses, then there is a constant $`C_1` such that for every large $`R` the
+operator $`D_{w_R}` has a right inverse of norm at most $`C_1`. -/
 theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued
     (ω : SymplecticForm V) (q : Puncture) {Jq : ℝ → V → AlmostComplexStructure V}
     (hJq : ContDiff ℝ 1 fun p : ℝ × V ↦ (Jq p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -233,10 +245,11 @@ theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_g
   obtain ⟨Q, hQ, hQn⟩ := hglue R hR _ hM' hM'B hcore hend
   exact ⟨Q, by rwa [floerConformalSobolevOperator_def], hQn⟩
 
-/-- **The index is additive for a glued coefficient field.** Under the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`, with `D_u` and
-`D_v` Fredholm instead of having bounded right inverses, for every large `R` the operator
-`D_{w_R}` is Fredholm, and `ind D_{w_R} = ind D_u + ind D_v`. -/
+/-- *The index is additive for a glued coefficient field.* Under the hypotheses of
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`, with $`D_u`
+and $`D_v` Fredholm instead of having bounded right inverses, for every large $`R` the operator
+$`D_{w_R}` is Fredholm, and
+$`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_of_glued
     (ω : SymplecticForm V) (q : Puncture) {Jq : ℝ → V → AlmostComplexStructure V}
     (hJq : ContDiff ℝ 1 fun p : ℝ × V ↦ (Jq p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -311,11 +324,11 @@ theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_of_glued
   simp only [floerConformalSobolevOperator_def, floerSobolevOperator_def]
   exact ⟨hF, hind⟩
 
-/-- **The kernel dimension is additive for a glued coefficient field.** Under the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`, suppose moreover
-that the kernels of `D_u` and `D_v` are finite-dimensional, as they are along regular pieces. Then
-for every large `R` the kernel of `D_{w_R}` is finite-dimensional, and
-`dim ker D_{w_R} = dim ker D_u + dim ker D_v`. -/
+/-- *The kernel dimension is additive for a glued coefficient field.* Under the hypotheses of
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`, suppose
+moreover that the kernels of $`D_u` and $`D_v` are finite-dimensional, as they are along regular
+pieces. Then for every large $`R` the kernel of $`D_{w_R}` is finite-dimensional, and
+$`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. -/
 theorem eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_of_glued
     (ω : SymplecticForm V) (q : Puncture) {Jq : ℝ → V → AlmostComplexStructure V}
     (hJq : ContDiff ℝ 1 fun p : ℝ × V ↦ (Jq p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -395,16 +408,18 @@ theorem eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperat
     index_of_surjective _ hsv] at hind
   exact_mod_cast hind
 
-/-- **Uniformly bounded right inverses along the pre-glued pair of pants.** Let `u` be a map of the
-pair of pants `S = ℂ ∖ {0, 1}`, `C¹` on `S`, which beyond the height `T₀ ≥ 2` of its end `q` solves
-the Floer equation for structures `J_q(t)` and the pair-of-pants perturbation of period-one `C²`
-Hamiltonians `H_q`, and let `v` be a `C¹` Floer cylinder of the end datum `H'_q(t) dt`, of period
-one in `t`, with essentially bounded coefficients. Suppose that `U = u ∘ φ'_q` converges to an orbit
-`x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`. If the linearized
-operators `D_u : W^{1,2}_0(S) → L²(S)` of the cylindrical weight and
-`D_v : W^{1,2}(ℝ × S¹) → L²` have bounded right inverses, then there is a constant `C₁` such that
-for every large gluing parameter `R` the linearized operator along the pre-glued pair of pants
-`w_R = preglueEnd q x u v R` has a right inverse of norm at most `C₁`. -/
+/-- *Uniformly bounded right inverses along the pre-glued pair of pants.* Let {lean}`u` be a map of
+the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, $`C^1` on $`S`, which beyond the height
+$`T_0 \ge 2` of its end {lean}`q` solves the Floer equation for structures $`J_q(t)` and the
+pair-of-pants perturbation of period-one $`C^2` Hamiltonians $`H_q`, and let {lean}`v` be a $`C^1`
+Floer cylinder of the end datum $`H'_q(t) dt`, of period one in $`t`, with essentially bounded
+coefficients. Suppose that $`U = u \circ \varphi'_q` converges to an orbit {lean}`x` in $`C^1` at
+the exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`. If the
+linearized operators $`D_u : W^{1,2}_0(S) \to L^2(S)` of the cylindrical weight and
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` have bounded right inverses, then there is a
+constant $`C_1` such that for every large gluing parameter $`R` the linearized operator along the
+pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` has a right inverse of
+norm at most $`C_1`. -/
 theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (q : Puncture) (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -470,16 +485,18 @@ theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preg
     hv hvB hM hMG hNG (Ks' := fun _ ↦ Ks) (Kt' := fun _ ↦ Kt) (w := preglueEnd q x u v) hglued
     hQu hQv
 
-/-- **The index along the pre-glued pair of pants is additive.** Let `u` be a map of the pair of
-pants `S = ℂ ∖ {0, 1}`, `C¹` on `S`, which beyond the height `T₀ ≥ 2` of its end `q` solves the
-Floer equation for structures `J_q(t)` and the pair-of-pants perturbation of period-one `C²`
-Hamiltonians `H_q`, and let `v` be a `C¹` Floer cylinder of the end datum `H'_q(t) dt`, of period
-one in `t`, with essentially bounded coefficients. Suppose that `U = u ∘ φ'_q` converges to an orbit
-`x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`. If the linearized
-operators `D_u : W^{1,2}_0(S) → L²(S)` of the cylindrical weight and
-`D_v : W^{1,2}(ℝ × S¹) → L²` are Fredholm, then for every large gluing parameter `R` the
-linearized operator `D_{w_R}` along the pre-glued pair of pants `w_R = preglueEnd q x u v R` is
-Fredholm, and `ind D_{w_R} = ind D_u + ind D_v`. -/
+/-- *The index along the pre-glued pair of pants is additive.* Let {lean}`u` be a map of the pair of
+pants $`S = \mathbb{C} \setminus \{0, 1\}`, $`C^1` on $`S`, which beyond the height $`T_0 \ge 2` of
+its end {lean}`q` solves the Floer equation for structures $`J_q(t)` and the pair-of-pants
+perturbation of period-one $`C^2` Hamiltonians $`H_q`, and let {lean}`v` be a $`C^1` Floer cylinder
+of the end datum $`H'_q(t) dt`, of period one in $`t`, with essentially bounded coefficients.
+Suppose that $`U = u \circ \varphi'_q` converges to an orbit {lean}`x` in $`C^1` at the exponential
+rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`. If the linearized
+operators $`D_u : W^{1,2}_0(S) \to L^2(S)` of the cylindrical weight and
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` are Fredholm, then for every large gluing parameter
+$`R` the linearized operator $`D_{w_R}` along the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` is Fredholm, and
+$`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (q : Puncture) (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -546,13 +563,13 @@ theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd
     hv hvB hM hMG hNG (Ks' := fun _ ↦ Ks) (Kt' := fun _ ↦ Kt) (w := preglueEnd q x u v) hglued
     hDu hDv
 
-/-- **The kernel along the pre-glued pair of pants.** Under the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, suppose moreover
-that the kernels of `D_u` and `D_v` are finite-dimensional, as they are along regular Floer pairs
-of pants and cylinders between nondegenerate orbits. Then for every large gluing parameter `R` the
-kernel of the linearized operator `D_{w_R}` along the pre-glued pair of pants
-`w_R = preglueEnd q x u v R` is finite-dimensional, and
-`dim ker D_{w_R} = dim ker D_u + dim ker D_v`. -/
+/-- *The kernel along the pre-glued pair of pants.* Under the hypotheses of
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, suppose
+moreover that the kernels of $`D_u` and $`D_v` are finite-dimensional, as they are along regular
+Floer pairs of pants and cylinders between nondegenerate orbits. Then for every large gluing
+parameter $`R` the kernel of the linearized operator $`D_{w_R}` along the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` is finite-dimensional, and
+$`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. -/
 theorem eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (q : Puncture) (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -630,10 +647,10 @@ theorem eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperat
     hv hvB hM hMG hNG (Ks' := fun _ ↦ Ks) (Kt' := fun _ ↦ Kt) (w := preglueEnd q x u v) hglued
     hQu hQv
 
-/-! ### Uniformly bounded right inverses on `W^{1,p}` -/
+/-! ### Uniformly bounded right inverses on $`W^{1,p}` -/
 
-/-- Along the end `q`, the conformal factor `r √ρ` of the cylindrical metric read in the end chart
-tends to a positive limit as the height `s` of the chart tends to `∞`. -/
+/-- Along the end {lean}`q`, the conformal factor $`r \sqrt{\rho}` of the cylindrical metric read in
+the end chart tends to a positive limit as the height $`s` of the chart tends to $`\infty`. -/
 private theorem exists_pos_tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight
     (q : Puncture) :
     ∃ c > 0, Tendsto (fun ζ ↦ (positiveEndBandChart q).scale ζ *
@@ -644,19 +661,19 @@ private theorem exists_pos_tendsto_positiveEndBandChart_scale_mul_sqrt_cylindric
   · exact ⟨_, by positivity,
       tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_of_ne_inf hq⟩
 
-/-- **Uniformly bounded right inverses on `W^{1,p}` from a glued coefficient field.** Let
-`2 ≤ p < ∞`. Under the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`, with the linearized
-operators `D_u : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` of the cylindrical metric and
-`D_v : W^{1,p}(ℝ × S¹) → Lᵖ` having bounded right inverses instead of their `W^{1,2}` realizations,
-there is a constant `C₁` such that for every large `R` the operator
-`D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` has a right inverse of norm at most `C₁`.
+/-- *Uniformly bounded right inverses on $`W^{1,p}` from a glued coefficient field.* Let
+$`2 \le p < \infty`. Under the hypotheses of
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`, with the
+linearized operators $`D_u : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` of the cylindrical metric and
+$`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` having bounded right inverses instead of their
+$`W^{1,2}` realizations, there is a constant $`C_1` such that for every large $`R` the operator
+$`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` has a right inverse of norm at most $`C_1`.
 
-The coefficient fields are compared through the jet coefficient of the `W^{1,2}` transfer, as
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate` provides them.
-The `W^{1,p}` jet coefficient of the transfer is that one times `(r √ρ) ^ (2 / p - 1)`, which tends
-to a positive constant `l` along the end, so the cylinder piece on `W^{1,p}` is `l` times the
-rotated operator of `D_v`. -/
+The coefficient fields are compared through the jet coefficient of the $`W^{1,2}` transfer, as
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate` provides
+them. The $`W^{1,p}` jet coefficient of the transfer is that one times
+$`(r \sqrt{\rho})^{2 / p - 1}`, which tends to a positive constant $`l` along the end, so the
+cylinder piece on $`W^{1,p}` is $`l` times the rotated operator of $`D_v`. -/
 theorem exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued
     (ω : SymplecticForm V) (q : Puncture) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 2 ≤ p) (hpt : p ≠ ∞)
     {Jq : ℝ → V → AlmostComplexStructure V}
@@ -752,16 +769,17 @@ theorem exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued
       exact hS ζ (hRS.trans hζ) _ _ (hNB _) ((h hζ).trans (min_le_left _ _)))
   exact ⟨Q, by rwa [floerConformalW1pOperator_def], hQn⟩
 
-/-- **Uniformly bounded right inverses on `W^{1,p}` along the pre-glued pair of pants.** Let
-`2 ≤ p < ∞`. Under the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, with the
-linearized operators `D_u : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` of the cylindrical metric and
-`D_v : W^{1,p}(ℝ × S¹) → Lᵖ` having bounded right inverses, there is a constant `C₁` such that for
-every large gluing parameter `R` the linearized operator
-`D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)` along the pre-glued pair of pants
-`w_R = preglueEnd q x u v R` has a right inverse of norm at most `C₁`. For `p > 2` these are the
-right inverses that the Newton iteration of gluing takes as its hypothesis
-(`exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`). -/
+/-- *Uniformly bounded right inverses on $`W^{1,p}` along the pre-glued pair of pants.* Let
+$`2 \le p < \infty`. Under the hypotheses of
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, with the
+linearized operators $`D_u : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` of the cylindrical metric and
+$`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` having bounded right inverses, there is a constant
+$`C_1` such that for every large gluing parameter $`R` the linearized operator
+$`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)` along the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` has a right inverse of norm at most $`C_1`. For
+$`p > 2` these are the right inverses that the Newton iteration of gluing takes as its hypothesis
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`).
+-/
 theorem exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (q : Puncture) (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}

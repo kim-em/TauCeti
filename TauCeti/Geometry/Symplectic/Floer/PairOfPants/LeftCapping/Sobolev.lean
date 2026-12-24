@@ -11,80 +11,91 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.SemiFred
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The linearized operator along the input-exchange family capped at `0` on `W^{1,2}`
+# The linearized operator along the input-exchange family capped at $`0` on $`W^{1,2}`
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c` for
-`0 ≤ c ≤ 1`, on a finite-dimensional symplectic vector space `(V, ω)`. Its domain is the capped
-surface `ℂ ∖ {1}`: the input end at `1` carries `H_1`, the output end, recentred at `c`, carries
-`H_∞`, and the capped puncture `0` is an interior point. This file realizes the linearized operator
-`D_u` of such data on a Sobolev space `W^{1,2}` of `ℂ ∖ {1}` and proves that it has
-finite-dimensional kernel and closed range, as
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Sobolev` does for the uncapped family on
-`S = ℂ ∖ {0, 1}`.
+input-exchange family capped at $`0`, $`K_c`, given by
+{name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and $`c` for
+$`0 \le c \le 1`, on a finite-dimensional symplectic vector space $`(V, \omega)`. Its domain is the
+capped surface $`\mathbb{C} \setminus \{1\}`: the input end at $`1` carries $`H_1`, the output end,
+recentred at $`c`, carries $`H_{\infty}`, and the capped puncture $`0` is an interior point. This
+file realizes the linearized operator $`D_u` of such data on a Sobolev space $`W^{1,2}` of
+$`\mathbb{C} \setminus \{1\}` and proves that it has finite-dimensional kernel and closed range, as
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Sobolev` does for the uncapped
+family on $`S = \mathbb{C} \setminus \{0, 1\}`.
 
-* **The weight.** The Sobolev space is `TauCeti.ConformalSobolev.H1` on `ℂ ∖ {1}` for the conformal
-  weight `TauCeti.Floer.cappedCylindricalWeight`,
-  `ρ(w) = max(|w|², 1/4)⁻¹ + |w - 1|⁻²`.
-  It is a conformal weight on `ℂ ∖ {1}` (`TauCeti.Floer.isWeight_cappedCylindricalWeight`):
-  bounded near the filled-in point `0`, so the metric `ρ |dw|²` is Euclidean up to constants
-  there, and equal to the cylindrical weight `TauCeti.Floer.cylindricalWeight` of the pair of pants
-  off the disc `|w| < 1/2` (`TauCeti.Floer.cappedCylindricalWeight_eq_cylindricalWeight`), so it
-  is cylindrical on the two remaining ends. Beyond the height `0` of the input end at `1` and of
-  the output end recentred at `c ∈ [0, 1]`, it dominates the weights `|w - 1|²` and `|w - c|²` of
-  the ends: `|w - 1|² ≤ 5 ρ⁻¹` and `|w - c|² ≤ 8 ρ⁻¹`
-  (`TauCeti.Floer.norm_sub_one_sq_le_inv_cappedCylindricalWeight`,
-  `TauCeti.Floer.norm_sub_sq_le_inv_cappedCylindricalWeight`). There `ρ⁻¹` is also at most the
-  Jacobian of the chart of the end
-  (`TauCeti.Floer.inv_cappedCylindricalWeight_le_det_fderiv_cappedEndChart`).
-* **Comparison with the pair of pants.** The weight `ρ` is at most the cylindrical weight of the
-  pair of pants (`TauCeti.Floer.cappedCylindricalWeight_le_cylindricalWeight`), so an essential
-  bound for `ρ` on the coefficient field of `D_u` gives one for the cylindrical weight on the pair
-  of pants (`memLp_floerConformalJetCoeff_cylindricalWeight_of_cappedCylindricalWeight`).
-  Conversely, bounds for the cylindrical weight on the pair of pants give bounds for `ρ` on the
-  capped surface for any map whose coefficient field agrees, on the disc `|w| < 1/2`, with that of
-  a map bounded there (`ae_floerConformalJetCoeff_cappedCylindricalWeight_of_cylindricalWeight`).
-  Both lemmas are in the namespace `TauCeti.SymplecticForm`, and serve the pre-gluing at the input
-  end and at the recentred output end of the capped surface.
-* **Comparing the energies.** For `T ≥ 1`, the capped surface is covered by the compact set
-  `S_T ∪ {|w| ≤ 1/4}` and the bands `(T, ∞) × [0, 1)` of the input end at `1` and of the output
-  end, read in the positive end charts `φ'_q`: the band of the end at `0` lies in the disc
-  `|w| < 1/4`. On the two bands the weight is the cylindrical weight of the pair of pants, so the
-  change of variables of `TauCeti.Floer.setLIntegral_image_positiveEndChart_le` applies, and the
-  weighted energy `∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)` over `ℂ ∖ {1}` is controlled by the energy that
-  the semi-Fredholm estimate of the capped family bounds
-  (`TauCeti.Floer.exists_forall_setIntegral_le_mul_sum_setIntegral_sobolevDensity_add_capped`).
-* **Boundedness of the coefficients.** On the input end at `1` and on the output end the
-  coefficient field of `D_u` on the conformal jets of `ρ` is that of the cylindrical weight, which
-  the end data bound (`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_le`,
-  `TauCeti.SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_inf_le_of_recentered`).
-  The remaining points of `ℂ ∖ {1}` up to a null set lie in a compact subset of `ℂ ∖ {1}`, where
-  the coefficient field is continuous. So it is essentially bounded
-  (`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_cappedExchangePerturbation`), and the
-  realization `TauCeti.SymplecticForm.floerConformalSobolevOperator` is the linearized operator on
-  the jets of test sections.
-* **Peetre's argument.** With the semi-Fredholm estimate of the capped family
-  (`exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add`), this gives
-  Peetre's estimate `‖x‖ ≤ C (‖D_u x‖ + ‖√ρ ξ‖_{L²(K)})` on the jets `x` of test sections, for a
-  compact `K ⊆ ℂ ∖ {1}`
-  (`exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_cappedExchangePerturbation_add`),
+* *The weight.* The Sobolev space is {name}`TauCeti.ConformalSobolev.H1` on
+  $`\mathbb{C} \setminus \{1\}` for the conformal weight
+  {forward}`TauCeti.Floer.cappedCylindricalWeight`,
+  $`\rho(w) = \max(|w|^2, 1/4)^{-1} + |w - 1|^{-2}`. It is a conformal weight on
+  $`\mathbb{C} \setminus \{1\}` ({forward}`TauCeti.Floer.isWeight_cappedCylindricalWeight`): bounded
+  near the filled-in point $`0`, so the metric $`\rho \, |dw|^2` is Euclidean up to constants there,
+  and equal to the cylindrical weight {name}`TauCeti.Floer.cylindricalWeight` of the pair of pants
+  off the disc $`|w| < 1/2` ({forward}`TauCeti.Floer.cappedCylindricalWeight_eq_cylindricalWeight`),
+  so it is cylindrical on the two remaining ends. Beyond the height $`0` of the input end at $`1`
+  and of the output end recentred at $`c \in [0, 1]`, it dominates the weights $`|w - 1|^2` and
+  $`|w - c|^2` of the ends: $`|w - 1|^2 \le 5 \rho^{-1}` and $`|w - c|^2 \le 8 \rho^{-1}`
+  ({forward}`TauCeti.Floer.norm_sub_one_sq_le_inv_cappedCylindricalWeight`,
+  {forward}`TauCeti.Floer.norm_sub_sq_le_inv_cappedCylindricalWeight`). There $`\rho^{-1}` is also
+  at most the Jacobian of the chart of the end
+  ({forward}`TauCeti.Floer.inv_cappedCylindricalWeight_le_det_fderiv_cappedEndChart`).
+* *Comparison with the pair of pants.* The weight $`\rho` is at most the cylindrical weight of the
+  pair of pants ({forward}`TauCeti.Floer.cappedCylindricalWeight_le_cylindricalWeight`), so an
+  essential bound for $`\rho` on the coefficient field of $`D_u` gives one for the cylindrical
+  weight on the pair of pants
+  ({forward (full := TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_cylindricalWeight_of_cappedCylindricalWeight)}`memLp_floerConformalJetCoeff_cylindricalWeight_of_cappedCylindricalWeight`).
+  Conversely, bounds for the cylindrical weight on the pair of pants give bounds for $`\rho` on the
+  capped surface for any map whose coefficient field agrees, on the disc $`|w| < 1/2`, with that of
+  a map bounded there
+  ({forward (full := TauCeti.SymplecticForm.ae_floerConformalJetCoeff_cappedCylindricalWeight_of_cylindricalWeight)}`ae_floerConformalJetCoeff_cappedCylindricalWeight_of_cylindricalWeight`).
+  Both lemmas are in the namespace {name}`TauCeti.SymplecticForm`, and serve the pre-gluing at the
+  input end and at the recentred output end of the capped surface.
+* *Comparing the energies.* For $`T \ge 1`, the capped surface is covered by the compact set
+  $`S_T \cup \{|w| \le 1/4\}` and the bands $`(T, \infty) \times [0, 1)` of the input end at $`1`
+  and of the output end, read in the positive end charts $`\varphi'_q`: the band of the end at $`0`
+  lies in the disc $`|w| < 1/4`. On the two bands the weight is the cylindrical weight of the pair
+  of pants, so the change of variables of
+  {name}`TauCeti.Floer.setLIntegral_image_positiveEndChart_le` applies, and the weighted energy
+  $`\int (\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2)` over
+  $`\mathbb{C} \setminus \{1\}` is controlled by the energy that the semi-Fredholm estimate of the
+  capped family bounds
+  ({forward}`TauCeti.Floer.exists_forall_setIntegral_le_mul_sum_setIntegral_sobolevDensity_add_capped`).
+* *Boundedness of the coefficients.* On the input end at $`1` and on the output end the coefficient
+  field of $`D_u` on the conformal jets of $`\rho` is that of the cylindrical weight, which the end
+  data bound ({name}`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_le`,
+  {name}`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_inf_le_of_recentered`).
+  The remaining points of $`\mathbb{C} \setminus \{1\}` up to a null set lie in a compact subset of
+  $`\mathbb{C} \setminus \{1\}`, where the coefficient field is continuous. So it is essentially
+  bounded
+  ({forward}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_cappedExchangePerturbation`), and
+  the realization {name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` is the linearized
+  operator on the jets of test sections.
+* *Peetre's argument.* With the semi-Fredholm estimate of the capped family
+  ({name (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add)}`exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add`),
+  this gives Peetre's estimate $`\|x\| \le C (\|D_u x\| + \|\sqrt{\rho} \xi\|_{L^2(K)})` on the jets
+  $`x` of test sections, for a compact $`K \subseteq \mathbb{C} \setminus \{1\}`
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_cappedExchangePerturbation_add)}`exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_cappedExchangePerturbation_add`),
   hence finite-dimensional kernel
-  (`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`) and closed
-  range (`isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation`), all in the
-  namespace `TauCeti.SymplecticForm`.
+  ({forward (full := TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation)}`finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation`)
+  and closed range
+  ({forward (full := TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation)}`isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation`),
+  all in the namespace {name}`TauCeti.SymplecticForm`.
 
 The finiteness of the cokernel and the Fredholm index are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on Sobolev spaces on punctured Riemann surfaces with cylindrical ends.
 -/
 
@@ -100,11 +111,12 @@ namespace Floer
 
 /-! ### The weight -/
 
-/-- The **cylindrical weight of the capped surface** `ℂ ∖ {1}`, in the real coordinates
-`ℝ × ℝ ≃ ℂ`: `ρ(w) = max(|w|², 1/4)⁻¹ + |w - 1|⁻²`. It agrees with the cylindrical weight of the
-pair of pants off the disc `|w| < 1/2`
-(`TauCeti.Floer.cappedCylindricalWeight_eq_cylindricalWeight`), and it is bounded near the capped
-puncture `0`. -/
+/-- The *cylindrical weight of the capped surface* $`\mathbb{C} \setminus \{1\}`, in the real
+coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`:
+$`\rho(w) = \max(|w|^2, 1/4)^{-1} + |w - 1|^{-2}`. It agrees with the cylindrical weight of the pair
+of pants off the disc $`|w| < 1/2`
+({forward}`TauCeti.Floer.cappedCylindricalWeight_eq_cylindricalWeight`), and it is bounded near the
+capped puncture $`0`. -/
 noncomputable def cappedCylindricalWeight (z : ℝ × ℝ) : ℝ :=
   (max (Complex.normSq (Complex.equivRealProdCLM.symm z)) (1 / 4))⁻¹ +
     (Complex.normSq (Complex.equivRealProdCLM.symm z - 1))⁻¹
@@ -120,15 +132,16 @@ theorem cappedCylindricalWeight_nonneg (z : ℝ × ℝ) : 0 ≤ cappedCylindrica
   add_nonneg (inv_nonneg.2 ((Complex.normSq_nonneg _).trans (le_max_left _ _)))
     (inv_nonneg.2 (Complex.normSq_nonneg _))
 
-/-- The cylindrical weight of the capped surface is measurable on all of `ℝ × ℝ`, including the
-puncture `1`, where it takes the junk value of the inverse at `0`. -/
+/-- The cylindrical weight of the capped surface is measurable on all of
+$`\mathbb{R} \times \mathbb{R}`, including the puncture $`1`, where it takes the junk value of the
+inverse at $`0`. -/
 @[fun_prop]
 theorem measurable_cappedCylindricalWeight : Measurable cappedCylindricalWeight := by
   rw [funext cappedCylindricalWeight_apply]
   fun_prop
 
-/-- The cylindrical weight of the capped surface is a conformal weight on `ℂ ∖ {1}`: it is
-continuous and positive there. -/
+/-- The cylindrical weight of the capped surface is a conformal weight on
+$`\mathbb{C} \setminus \{1\}`: it is continuous and positive there. -/
 theorem isWeight_cappedCylindricalWeight :
     ConformalSobolev.IsWeight {z | Complex.equivRealProdCLM.symm z ≠ 1}
       cappedCylindricalWeight where
@@ -141,14 +154,14 @@ theorem isWeight_cappedCylindricalWeight :
   pos z _ := add_pos_of_pos_of_nonneg (inv_pos.2 (lt_max_of_lt_right (by norm_num)))
     (inv_nonneg.2 (Complex.normSq_nonneg _))
 
-/-- The inverse `ρ⁻¹` of the cylindrical weight of the capped surface is continuous there. -/
+/-- The inverse $`\rho^{-1}` of the cylindrical weight of the capped surface is continuous there. -/
 theorem continuousOn_inv_cappedCylindricalWeight :
     ContinuousOn (fun z ↦ (cappedCylindricalWeight z)⁻¹)
       {z | Complex.equivRealProdCLM.symm z ≠ 1} :=
   isWeight_cappedCylindricalWeight.continuousOn.inv₀
     fun z hz ↦ (isWeight_cappedCylindricalWeight.pos z hz).ne'
 
-/-- Off the disc `|w| < 1/2`, the cylindrical weight of the capped surface is the cylindrical
+/-- Off the disc $`|w| < 1/2`, the cylindrical weight of the capped surface is the cylindrical
 weight of the pair of pants. -/
 theorem cappedCylindricalWeight_eq_cylindricalWeight {z : ℝ × ℝ}
     (hz : 1 / 2 ≤ ‖Complex.equivRealProdCLM.symm z‖) :
@@ -157,7 +170,7 @@ theorem cappedCylindricalWeight_eq_cylindricalWeight {z : ℝ × ℝ}
   rw [Complex.normSq_eq_norm_sq]
   nlinarith
 
-/-- Away from `0`, the cylindrical weight of the capped surface is at most the cylindrical weight
+/-- Away from $`0`, the cylindrical weight of the capped surface is at most the cylindrical weight
 of the pair of pants. -/
 theorem cappedCylindricalWeight_le_cylindricalWeight {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ 0) :
@@ -167,16 +180,16 @@ theorem cappedCylindricalWeight_le_cylindricalWeight {z : ℝ × ℝ}
 
 /-! ### The ends of the capped surface -/
 
-/-- Beyond the height `0` of the input end at `1` or of the output end, the cylindrical weight of
+/-- Beyond the height $`0` of the input end at $`1` or of the output end, the cylindrical weight of
 the capped surface is the cylindrical weight of the pair of pants. -/
 theorem cappedCylindricalWeight_positiveEndChart {q : Puncture} (hq : q ≠ zero) {ζ : ℝ × ℝ}
     (hζ : 0 < ζ.1) :
     cappedCylindricalWeight (positiveEndChart q ζ) = cylindricalWeight (positiveEndChart q ζ) :=
   cappedCylindricalWeight_eq_cylindricalWeight (half_le_norm_positiveEndChart hq hζ)
 
-/-- Beyond the height `0` of the output end recentred at `c ∈ [0, 1]`, the cylindrical weight of
+/-- Beyond the height $`0` of the output end recentred at $`c \in [0, 1]`, the cylindrical weight of
 the capped surface is the cylindrical weight of the pair of pants: the point lies off the disc
-`|w| < 1/2`. -/
+$`|w| < 1/2`. -/
 theorem cappedCylindricalWeight_positiveEndChart_inf_add {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {ζ : ℝ × ℝ} (hζ : 0 ≤ ζ.1) :
     cappedCylindricalWeight (positiveEndChart inf ζ + (c, 0)) =
@@ -188,8 +201,8 @@ theorem cappedCylindricalWeight_positiveEndChart_inf_add {c : ℝ} (hc₀ : 0 �
   rw [TauCeti.Complex.equivRealProdCLM_symm_add_prodMk_zero]
   linarith
 
-/-- Beyond the height `0` of the input end, `|w - 1|² ≤ 5 ρ⁻¹` for the cylindrical weight `ρ` of the
-capped surface. -/
+/-- Beyond the height $`0` of the input end, $`|w - 1|^2 \le 5 \rho^{-1}` for the cylindrical weight
+$`\rho` of the capped surface. -/
 theorem norm_sub_one_sq_le_inv_cappedCylindricalWeight {z : ℝ × ℝ}
     (h : 0 < (positiveEndCoord one z).1) :
     ‖Complex.equivRealProdCLM.symm z - 1‖ ^ 2 ≤ 5 * (cappedCylindricalWeight z)⁻¹ := by
@@ -204,8 +217,8 @@ theorem norm_sub_one_sq_le_inv_cappedCylindricalWeight {z : ℝ × ℝ}
   have h₂ := norm_sub_endCenter_sq_mul_cylindricalWeight_le one hzS h.le
   rwa [endCenter_one] at h₂
 
-/-- Beyond the height `0` of the output end recentred at `c ∈ [0, 1]`, `|w - c|² ≤ 8 ρ⁻¹` for the
-cylindrical weight `ρ` of the capped surface. -/
+/-- Beyond the height $`0` of the output end recentred at $`c \in [0, 1]`,
+$`|w - c|^2 \le 8 \rho^{-1}` for the cylindrical weight $`\rho` of the capped surface. -/
 theorem norm_sub_sq_le_inv_cappedCylindricalWeight {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {z : ℝ × ℝ} (h : 0 < (positiveEndCoord inf (z - (c, 0))).1) :
     ‖Complex.equivRealProdCLM.symm z - c‖ ^ 2 ≤ 8 * (cappedCylindricalWeight z)⁻¹ := by
@@ -234,7 +247,7 @@ theorem norm_sub_sq_le_inv_cappedCylindricalWeight {c : ℝ} (hc₀ : 0 ≤ c) (
     linarith
   linarith
 
-/-- The cylindrical weight `ρ` of the capped surface satisfies `ρ^{-1/2} ≤ 1 + |w|`. -/
+/-- The cylindrical weight $`\rho` of the capped surface satisfies $`\rho^{-1/2} \le 1 + |w|`. -/
 theorem inv_sqrt_cappedCylindricalWeight_le (z : ℝ × ℝ) :
     (√(cappedCylindricalWeight z))⁻¹ ≤ 1 + ‖Complex.equivRealProdCLM.symm z‖ := by
   set w := Complex.equivRealProdCLM.symm z
@@ -247,7 +260,7 @@ theorem inv_sqrt_cappedCylindricalWeight_le (z : ℝ × ℝ) :
   rw [inv_inv, Complex.normSq_eq_norm_sq]
   exact max_le (by nlinarith [norm_nonneg w]) (by nlinarith [norm_nonneg w])
 
-/-- On the capped surface, the cylindrical weight `ρ` satisfies `ρ^{-1/2} ≤ |w - 1|`. -/
+/-- On the capped surface, the cylindrical weight $`\rho` satisfies $`\rho^{-1/2} \le |w - 1|`. -/
 theorem inv_sqrt_cappedCylindricalWeight_le_norm_sub_one {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ 1) :
     (√(cappedCylindricalWeight z))⁻¹ ≤ ‖Complex.equivRealProdCLM.symm z - 1‖ := by
@@ -260,10 +273,11 @@ theorem inv_sqrt_cappedCylindricalWeight_le_norm_sub_one {z : ℝ × ℝ}
   refine (inv_anti₀ (inv_pos.2 hpos) hle).trans ?_
   rw [inv_inv, Complex.normSq_eq_norm_sq]
 
-/-- Beyond the height `0` of either end, the inverse of the cylindrical weight `ρ` of the capped
-surface is at most the Jacobian of the chart of that end, for `c ∈ [0, 1]`. On the input end the
-Jacobian is `4π² |z - 1|² ≥ |z - 1|² ≥ ρ⁻¹`. On the output end it is `4π² |z - c|²`, and there
-`|z - c| ≥ 2`, so `ρ⁻¹ ≤ max (|z|², 1/4) ≤ 4 |z - c|²`. -/
+/-- Beyond the height $`0` of either end, the inverse of the cylindrical weight $`\rho` of the
+capped surface is at most the Jacobian of the chart of that end, for $`c \in [0, 1]`. On the input
+end the Jacobian is $`4\pi^2 |z - 1|^2 \ge |z - 1|^2 \ge \rho^{-1}`. On the output end it is
+$`4\pi^2 |z - c|^2`, and there $`|z - c| \ge 2`, so
+$`\rho^{-1} \le \max(|z|^2, 1/4) \le 4 |z - c|^2`. -/
 theorem inv_cappedCylindricalWeight_le_det_fderiv_cappedEndChart {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) (e : Bool) {ζ : ℝ × ℝ} (hζ : 0 ≤ ζ.1) :
     (cappedCylindricalWeight (cappedEndChart c e ζ))⁻¹ ≤
@@ -304,8 +318,8 @@ theorem inv_cappedCylindricalWeight_le_det_fderiv_cappedEndChart {c : ℝ} (hc�
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- A function with compact support in `ℂ ∖ {1}` vanishes, in the positive end chart of the input
-end at `1` or of the output end, near every point beyond some height. -/
+/-- A function with compact support in $`\mathbb{C} \setminus \{1\}` vanishes, in the positive end
+chart of the input end at $`1` or of the output end, near every point beyond some height. -/
 private theorem exists_forall_comp_positiveEndChart_eventuallyEq_zero_of_ne_zero {M : Type*}
     [Zero M] {f : ℝ × ℝ → M} (hfc : HasCompactSupport f)
     (hfU : tsupport f ⊆ {z | Complex.equivRealProdCLM.symm z ≠ 1}) {q : Puncture}
@@ -319,8 +333,8 @@ private theorem exists_forall_comp_positiveEndChart_eventuallyEq_zero_of_ne_zero
       exact hfU hz
   | inf => exact exists_forall_comp_positiveEndChart_inf_eventuallyEq_zero hfc
 
-/-- For `r < 1`, the truncation `S_T` of the pair of pants and the disc `|w| ≤ r` lie in the capped
-surface `ℂ ∖ {1}`. -/
+/-- For $`r < 1`, the truncation $`S_T` of the pair of pants and the disc $`|w| \le r` lie in the
+capped surface $`\mathbb{C} \setminus \{1\}`. -/
 private theorem preimage_truncation_union_subset {T r : ℝ} (hr : r < 1) :
     Complex.equivRealProdCLM.symm ⁻¹' truncation T ∪
         {z | ‖Complex.equivRealProdCLM.symm z‖ ≤ r} ⊆
@@ -331,11 +345,13 @@ private theorem preimage_truncation_union_subset {T r : ℝ} (hr : r < 1) :
       rw [mem_ofPred_eq, h1, norm_one] at hz
       linarith
 
-/-- **The weighted energy on the band of an end of the capped surface.** For `T ≥ 0`, a `C¹`
-section `ξ` with compact support in `ℂ ∖ {1}` and the input end at `1` or the output end, the
-weighted energy `∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)` of `ξ` for the cylindrical weight `ρ` of the
-capped surface over the image of the band `(T, ∞) × [0, 1)` under the positive end chart `φ'_q` is
-at most `20π²` times the `W^{1,2}` energy of `ξ ∘ φ'_q` over `(T, ∞) × [0, 1]`. -/
+/-- *The weighted energy on the band of an end of the capped surface.* For $`T \ge 0`, a $`C^1`
+section {lean}`ξ` with compact support in $`\mathbb{C} \setminus \{1\}` and the input end at $`1` or
+the output end, the weighted energy
+$`\int (\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2)` of {lean}`ξ` for the
+cylindrical weight $`\rho` of the capped surface over the image of the band
+$`(T, \infty) \times [0, 1)` under the positive end chart $`\varphi'_q` is at most $`20\pi^2` times
+the $`W^{1,2}` energy of $`\xi \circ \varphi'_q` over $`(T, \infty) \times [0, 1]`. -/
 private theorem setLIntegral_image_positiveEndChart_le_of_ne_zero {T : ℝ} (hT : 0 ≤ T)
     {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ) (hξc : HasCompactSupport ξ)
     (hξU : tsupport ξ ⊆ {z | Complex.equivRealProdCLM.symm z ≠ 1}) {q : Puncture}
@@ -362,17 +378,17 @@ private theorem setLIntegral_image_positiveEndChart_le_of_ne_zero {T : ℝ} (hT 
   obtain ⟨ζ, hζ, rfl⟩ := hw
   rw [cappedCylindricalWeight_positiveEndChart hq (by linarith [mem_Ioi.1 hζ.1])]
 
-/-- **The weighted energy on the capped surface, from the energy of the semi-Fredholm estimate.**
-For `T ≥ 1` there is `A ≥ 0` such that every `C¹` section `ξ` with compact support in `ℂ ∖ {1}`
-satisfies
+/-- *The weighted energy on the capped surface, from the energy of the semi-Fredholm estimate.* For
+$`T \ge 1` there is $`A \ge 0` such that every $`C^1` section $`\xi` with compact support in
+$`\mathbb{C} \setminus \{1\}` satisfies
 
-`∫_{ℂ ∖ {1}} (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)`
-`  ≤ A (∑_{q = 1, ∞} ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²)`
-`    + ∫_{S_T ∪ {|w| ≤ 1/4}} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²))`
+$`\int_{\mathbb{C} \setminus \{1\}} (\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2)`
+$`\le A \left(\sum_{q = 1, \infty} \int_{(T, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \varphi'_q)\|^2 + \|\partial_t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2)\right.`
+$`\left. + \int_{S_T \cup \{|w| \le 1/4\}} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2)\right)`
 
-for the cylindrical weight `ρ` of the capped surface: the square of the norm of the jet of `ξ` in
-`W^{1,2}` of `ℂ ∖ {1}` is controlled by the energy that the semi-Fredholm estimate along the
-input-exchange family capped at `0` bounds. -/
+for the cylindrical weight $`\rho` of the capped surface: the square of the norm of the jet of
+$`\xi` in $`W^{1,2}` of $`\mathbb{C} \setminus \{1\}` is controlled by the energy that the
+semi-Fredholm estimate along the input-exchange family capped at $`0` bounds. -/
 theorem exists_forall_setIntegral_le_mul_sum_setIntegral_sobolevDensity_add_capped {T : ℝ}
     (hT : 1 ≤ T) :
     ∃ A, 0 ≤ A ∧ ∀ ⦃ξ : ℝ × ℝ → V⦄, ContDiff ℝ 1 ξ → HasCompactSupport ξ →
@@ -434,11 +450,12 @@ theorem exists_forall_setIntegral_le_mul_sum_setIntegral_sobolevDensity_add_capp
   nlinarith [mul_nonneg (by positivity : (0 : ℝ) ≤ 20 * π ^ 2) hE₀0,
     mul_nonneg (by positivity : (0 : ℝ) ≤ |B| + 1) (add_nonneg (hEq one) (hEq inf))]
 
-/-- A function continuous on the capped surface `ℂ ∖ {1}` and bounded far out on the input end at
-`1` and on the output end, on the images `φ'_q((T, ∞) × [0, 1))` of their positive end charts for
-some `T ≥ 1`, is essentially bounded on `ℂ ∖ {1}`: the capped surface is the pair of pants up to
-the null set `{0}`, the band of the end at `0` lies in the compact disc `|w| ≤ 1/4`, and on the
-compact truncation `S_T` the function is bounded by continuity. -/
+/-- A function continuous on the capped surface $`\mathbb{C} \setminus \{1\}` and bounded far out on
+the input end at $`1` and on the output end, on the images $`\varphi'_q((T, \infty) \times [0, 1))`
+of their positive end charts for some $`T \ge 1`, is essentially bounded on
+$`\mathbb{C} \setminus \{1\}`: the capped surface is the pair of pants up to the null set $`\{0\}`,
+the band of the end at $`0` lies in the compact disc $`|w| \le 1/4`, and on the compact truncation
+$`S_T` the function is bounded by continuity. -/
 theorem memLp_top_of_continuousOn_of_norm_positiveEndChart_le_capped {E : Type*}
     [NormedAddCommGroup E] {f : ℝ × ℝ → E}
     (hf : ContinuousOn f {z | Complex.equivRealProdCLM.symm z ≠ 1}) {T M : ℝ} (hT : 1 ≤ T)
@@ -473,10 +490,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### Comparison with the weight of the pair of pants -/
 
-/-- **The bound on `D_u` for the weight of the pair of pants.** On the pair of pants, the
-coefficient field on the conformal jets of its cylindrical weight, of a `C¹` map along `C¹` data,
-is essentially bounded if that of the cylindrical weight of the capped surface is essentially
-bounded on the capped surface. -/
+/-- *The bound on $`D_u` for the weight of the pair of pants.* On the pair of pants, the coefficient
+field on the conformal jets of its cylindrical weight, of a $`C^1` map along $`C^1` data, is
+essentially bounded if that of the cylindrical weight of the capped surface is essentially bounded
+on the capped surface. -/
 theorem memLp_floerConformalJetCoeff_cylindricalWeight_of_cappedCylindricalWeight
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     (hJ : ∀ z ∈ thricePuncturedSphereReal, ContDiffAt ℝ 1 (uncurry J) (z, u z))
@@ -500,14 +517,15 @@ theorem memLp_floerConformalJetCoeff_cylindricalWeight_of_cappedCylindricalWeigh
     (cappedCylindricalWeight_le_cylindricalWeight (mem_thricePuncturedSphereReal_iff.1 hz).1)).trans
     hzM
 
-/-- **From the weight of the pair of pants to that of the capped surface.** Let `M'` and `M` be
-the coefficient fields on conformal jets along maps `w` and `u`, and suppose that `M' = M` at the
-points `z` of the capped surface in the disc `|z| < 1/2` (reading `z` in `ℂ`) for the cylindrical
-weight of the capped surface. Essential bounds on the pair of pants, for its cylindrical weight, on
-`M'` and on `M' - M` where a condition `P` holds, together with an essential bound on `M` for the
-cylindrical weight of the capped surface, give the same bounds on the capped surface for its
-cylindrical weight. Off the disc `|z| < 1/2` the two weights agree. This applies to a map `w`
-pre-glued at an end of the capped surface, which is `u` on that disc. -/
+/-- *From the weight of the pair of pants to that of the capped surface.* Let $`M'` and $`M` be the
+coefficient fields on conformal jets along maps {lean}`w` and {lean}`u`, and suppose that $`M' = M`
+at the points $`z` of the capped surface in the disc $`|z| < 1/2` (reading $`z` in $`\mathbb{C}`)
+for the cylindrical weight of the capped surface. Essential bounds on the pair of pants, for its
+cylindrical weight, on $`M'` and on $`M' - M` where a condition {lean}`P` holds, together with an
+essential bound on $`M` for the cylindrical weight of the capped surface, give the same bounds on
+the capped surface for its cylindrical weight. Off the disc $`|z| < 1/2` the two weights agree. This
+applies to a map {lean}`w` pre-glued at an end of the capped surface, which is {lean}`u` on that
+disc. -/
 theorem ae_floerConformalJetCoeff_cappedCylindricalWeight_of_cylindricalWeight
     (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) {u w : ℝ × ℝ → V}
     (P : ℝ × ℝ → Prop) {B BM δ : ℝ} (hδ : 0 ≤ δ)
@@ -547,7 +565,7 @@ theorem ae_floerConformalJetCoeff_cappedCylindricalWeight_of_cylindricalWeight
 
 /-! ### The coefficient field of the capped family -/
 
-/-- Beyond the height `0` of the input end at `1` or of the output end, the coefficient field on
+/-- Beyond the height $`0` of the input end at $`1` or of the output end, the coefficient field on
 the conformal jets of the cylindrical weight of the capped surface is that of the cylindrical
 weight of the pair of pants. -/
 private theorem floerConformalJetCoeff_cappedCylindricalWeight_positiveEndChart
@@ -558,9 +576,10 @@ private theorem floerConformalJetCoeff_cappedCylindricalWeight_positiveEndChart
   rw [floerConformalJetCoeff_def, floerConformalJetCoeff_def,
     cappedCylindricalWeight_positiveEndChart hq hζ]
 
-/-- Along a map `u` that is `C¹` on `ℂ ∖ {1}`, with `J` `C¹` along `u`, the coefficient field of the
-linearized operator of `(J, K_c)` on the conformal jets of the cylindrical weight of the capped
-surface is continuous on `ℂ ∖ {1}`. -/
+/-- Along a map {lean}`u` that is $`C^1` on $`\mathbb{C} \setminus \{1\}`, with {lean}`J` $`C^1`
+along {lean}`u`, the coefficient field of the linearized operator of $`(J, K_c)` on the conformal
+jets of the cylindrical weight of the capped surface is continuous on $`\mathbb{C} \setminus \{1\}`.
+-/
 private theorem continuousOn_floerConformalJetCoeff_cappedExchangePerturbation
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : ℝ} (hL : 4 < L) (c : ℝ)
@@ -578,11 +597,12 @@ private theorem continuousOn_floerConformalJetCoeff_cappedExchangePerturbation
     (fun z hz ↦ contDiffAt_uncurry_cappedExchangePerturbation hH hHs hL c hz (u z) Complex.I)
     fun z hz ↦ (hu z hz).contDiffWithinAt
 
-/-- **The coefficient field along the capped family on the input end at `1`.** Let `ζ = (s, t)`
-with `s ≥ 2`, let the structures at `w = φ'_1(ζ)` be `J(w, ·) = J_1(t)` and let `u` solve the
-Floer equation for the capped datum `K_c` at `w`. If `B` bounds the coefficient field on jets of the
-end datum `H_1(t) dt` along `u ∘ φ'_1` at `ζ`, then the coefficient field on the conformal jets of
-the cylindrical weight of the capped surface is at most `1 + B + (1 + B) B / 2π` at `w`. -/
+/-- *The coefficient field along the capped family on the input end at $`1`.* Let $`\zeta = (s, t)`
+with $`s \ge 2`, let the structures at $`w = \varphi'_1(\zeta)` be $`J(w, \cdot) = J_1(t)` and let
+{lean}`u` solve the Floer equation for the capped datum $`K_c` at $`w`. If {lean}`B` bounds the
+coefficient field on jets of the end datum $`H_1(t) dt` along $`u \circ \varphi'_1` at {lean}`ζ`,
+then the coefficient field on the conformal jets of the cylindrical weight of the capped surface is
+at most $`1 + B + (1 + B) B / 2\pi` at $`w`. -/
 private theorem norm_floerConformalJetCoeff_cappedExchangePerturbation_positiveEndChart_one_le
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H one))) {L c : ℝ} (hL : 0 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -614,18 +634,20 @@ private theorem norm_floerConformalJetCoeff_cappedExchangePerturbation_positiveE
     (funext fun y ↦ by rw [cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one (H := H)
       (L := L) hL hc₀ hc₁ hpos]) hu hfl hB
 
-/-- **The coefficients of the linearized operator along the capped family are bounded on the jets
-of `W^{1,2}`.** Let `H_q` be jointly `C²` period-one Hamiltonians, `L > 4` and `c ∈ [0, 1]`, and let
-`K_c` be the member `c` of the input-exchange family capped at `0`,
-`TauCeti.Floer.cappedExchangePerturbation H L c`, with components `K_s`, `K_t`, on the capped
-surface `ℂ ∖ {1}`. Let `J` be almost complex structures on `ℂ ∖ {1}` that far out on the input end
-at `1` and on the output end, beyond a height `R₁`, are `C¹` families `J_q(t)`, in the positive end
-chart `φ'_1` and in the recentred end chart `c + φ'_∞`. Let `u` be `C¹` on `ℂ ∖ {1}`, along which
-`J` is `C¹`, solve the Floer equation for `(J, K_c)` beyond `R₁` on these two ends, and have loops
-in these end charts converging uniformly on `[0, 1]` to loops `x_q` continuous on `[0, 1]`, while
-the slice defects tend uniformly to zero. Then the coefficient field of the linearized Floer
-operator on the conformal jets of the cylindrical weight of the capped surface is essentially
-bounded on `ℂ ∖ {1}`. -/
+/-- *The coefficients of the linearized operator along the capped family are bounded on the jets of
+$`W^{1,2}`.* Let $`H_q` be jointly $`C^2` period-one Hamiltonians, $`L > 4` and $`c \in [0, 1]`, and
+let $`K_c` be the member {lean}`c` of the input-exchange family capped at $`0`,
+{lean}`TauCeti.Floer.cappedExchangePerturbation H L c`, with components $`K_s`, $`K_t`, on the
+capped surface $`\mathbb{C} \setminus \{1\}`. Let {lean}`J` be almost complex structures on
+$`\mathbb{C} \setminus \{1\}` that far out on the input end at $`1` and on the output end, beyond a
+height {lean}`R₁`, are $`C^1` families $`J_q(t)`, in the positive end chart $`\varphi'_1` and in the
+recentred end chart $`c + \varphi'_{\infty}`. Let {lean}`u` be $`C^1` on
+$`\mathbb{C} \setminus \{1\}`, along which {lean}`J` is $`C^1`, solve the Floer equation for
+$`(J, K_c)` beyond {lean}`R₁` on these two ends, and have loops in these end charts converging
+uniformly on $`[0, 1]` to loops $`x_q` continuous on $`[0, 1]`, while the slice defects tend
+uniformly to zero. Then the coefficient field of the linearized Floer operator on the conformal jets
+of the cylindrical weight of the capped surface is essentially bounded on
+$`\mathbb{C} \setminus \{1\}`. -/
 theorem memLp_floerConformalJetCoeff_cappedExchangePerturbation (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L c : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -716,16 +738,17 @@ theorem memLp_floerConformalJetCoeff_cappedExchangePerturbation (ω : Symplectic
       (by rwa [← max_assoc, max_self])
       (fun ζ' hζ' ht ↦ ((hT ζ'.1 hζ').2.1 ζ'.2 ht).trans hB₀B) hζ1
 
-/-- **Peetre's estimate along the input-exchange family capped at `0`.** Under the hypotheses of the
+/-- *Peetre's estimate along the input-exchange family capped at $`0`.* Under the hypotheses of the
 semi-Fredholm estimate
-`exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add` (Floer data
-`(J, K_c)` on `ℂ ∖ {1}` for the member `c ∈ [0, 1]` of the family, with `J` cylindrical far out on
-the input end at `1` and on the output end, and a map `u` that solves the Floer equation there and
-whose ends converge to nondegenerate one-periodic orbits of the end Hamiltonians), there are a
-compact set `K ⊆ ℂ ∖ {1}` and `C` such that the jet `x` in `W^{1,2}` of `ℂ ∖ {1}` of every test
-section `ξ` satisfies `‖x‖ ≤ C (‖D_u x‖ + ‖√ρ ξ‖_{L²(K)})` for the realization
-`D_u = TauCeti.SymplecticForm.floerConformalSobolevOperator` of the linearized Floer operator and
-the cylindrical weight `ρ` of the capped surface. -/
+{name}`exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add` (Floer data
+$`(J, K_c)` on $`\mathbb{C} \setminus \{1\}` for the member $`c \in [0, 1]` of the family, with
+{lean}`J` cylindrical far out on the input end at $`1` and on the output end, and a map {lean}`u`
+that solves the Floer equation there and whose ends converge to nondegenerate one-periodic orbits of
+the end Hamiltonians), there are a compact set $`K \subseteq \mathbb{C} \setminus \{1\}` and $`C`
+such that the jet {lean}`x` in $`W^{1,2}` of $`\mathbb{C} \setminus \{1\}` of every test section
+$`\xi` satisfies $`\|x\| \le C (\|D_u x\| + \|\sqrt{\rho} \xi\|_{L^2(K)})` for the realization
+$`D_u` = {name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` of the linearized Floer
+operator and the cylindrical weight $`\rho` of the capped surface. -/
 theorem exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_cappedExchangePerturbation_add
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L c : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -805,11 +828,12 @@ theorem exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_cappedExcha
   exact (hW (hξ2.of_le one_le_two) hξc hξU).trans
     (mul_le_mul_of_nonneg_left (hest hξ2 hξc hξU) hA)
 
-/-- **The linearized operator along the input-exchange family capped at `0` has finite-dimensional
-kernel on `W^{1,2}`.** Under the hypotheses of the semi-Fredholm estimate
-`exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add` along the member
-`c ∈ [0, 1]` of the family, the realization `D_u : W^{1,2}(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` of the
-linearized Floer operator of `(J, K_c)`, for the cylindrical weight of the capped surface, has
+/-- *The linearized operator along the input-exchange family capped at $`0` has finite-dimensional
+kernel on $`W^{1,2}`.* Under the hypotheses of the semi-Fredholm estimate
+{name}`exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add` along the
+member $`c \in [0, 1]` of the family, the realization
+$`D_u : W^{1,2}(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` of the
+linearized Floer operator of $`(J, K_c)`, for the cylindrical weight of the capped surface, has
 finite-dimensional kernel. -/
 theorem finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePerturbation
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -868,11 +892,12 @@ theorem finiteDimensional_ker_floerConformalSobolevOperator_cappedExchangePertur
   exact finiteDimensional_ker_of_estimate isWeight_cappedCylindricalWeight hK hKU _ hest
 
 omit [FiniteDimensional ℝ V] in
-/-- **The end structures of the capped surface are compatible when `J` is.** If the structures
-`J` are compatible with `ω` on the capped surface `ℂ ∖ {1}` and are `J_e,1(t)` beyond the height
-`R₁` of the input end at `1` and `J_e,∞(t)` beyond the height `R₁` of the output end recentred at
-`c ∈ [0, 1]`, then the end structures `J_e,q(t)` of both ends are compatible with `ω`: they are
-values of `J` on the capped surface. -/
+/-- *The end structures of the capped surface are compatible when {lean}`J` is.* If the structures
+{lean}`J` are compatible with {lean}`ω` on the capped surface $`\mathbb{C} \setminus \{1\}` and are
+$`J_e,1(t)` beyond the height {lean}`R₁` of the input end at $`1` and $`J_e,\infty(t)` beyond the
+height {lean}`R₁` of the output end recentred at $`c \in [0, 1]`, then the end structures
+$`J_e,q(t)` of both ends are compatible with {lean}`ω`: they are values of {lean}`J` on the capped
+surface. -/
 theorem compatible_of_forall_compatible_cappedDomain (ω : SymplecticForm V) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {J : ℝ × ℝ → V → AlmostComplexStructure V}
     {Je : Puncture → ℝ → V → AlmostComplexStructure V} {R₁ : ℝ}
@@ -889,11 +914,12 @@ theorem compatible_of_forall_compatible_cappedDomain (ω : SymplecticForm V) {c 
       (ζ := (max R₁ 1, t)) hc₀ hc₁ (zero_lt_one.trans_le (le_max_right R₁ 1)))) y
     rwa [hJeq_inf (max R₁ 1, t) (le_max_left _ _)] at h
 
-/-- **The linearized operator along the input-exchange family capped at `0` has closed range on
-`W^{1,2}`.** Under the hypotheses of the semi-Fredholm estimate
-`exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add` along the member
-`c ∈ [0, 1]` of the family, the realization `D_u : W^{1,2}(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` of the
-linearized Floer operator of `(J, K_c)`, for the cylindrical weight of the capped surface, has
+/-- *The linearized operator along the input-exchange family capped at $`0` has closed range on
+$`W^{1,2}`.* Under the hypotheses of the semi-Fredholm estimate
+{name}`exists_forall_le_mul_integral_floerLinearization_cappedExchangePerturbation_add` along the
+member $`c \in [0, 1]` of the family, the realization
+$`D_u : W^{1,2}(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` of the
+linearized Floer operator of $`(J, K_c)`, for the cylindrical weight of the capped surface, has
 closed range. -/
 theorem isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)

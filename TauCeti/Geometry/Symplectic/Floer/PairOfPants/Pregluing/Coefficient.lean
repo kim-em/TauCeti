@@ -14,68 +14,75 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.FloerOperator
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex.EquivRealProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient field of the linearized operator along the pre-glued pair of pants
 
-Let `u` be a Floer pair of pants on `S = ℂ ∖ {0, 1}`, in the real coordinates `ℝ × ℝ ≃ ℂ`, and let
-`v` be a Floer cylinder breaking off its end `q` at a one-periodic orbit `x`, read in the positive
-end chart `φ'_q` (`TauCeti.Floer.positiveEndChart`): `U = u ∘ φ'_q` converges to `x` as `s → ∞`
-and `v` converges to `x` as `s → -∞`, both in `C¹` at an exponential rate. The pre-glued pair of
-pants `w_R = preglueEnd q x u v R` (`TauCeti.Floer.preglueEnd`) is `u` up to the height `R - 1` of
-the end `q` and `v(s - 2R, t)` beyond `R + 1`. This file checks that the coefficient field on
-conformal jets of `D_{w_R}` (`TauCeti.SymplecticForm.floerConformalJetCoeff`, cylindrical weight)
-is *glued* from those of `D_u` and of `D_v`, the hypothesis of the linear gluing theorems at the
-end `q` (`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`,
-`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`): for every
-`δ > 0` and every large `R`, it is essentially bounded independently of `R`, within `δ` of that of
-`D_u` below the height `R`, and, read in the end chart, within `δ` of the rotated coefficient field
-of `D_v` translated by `2R` beyond it.
+Let $`u` be a Floer pair of pants on $`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, and let $`v` be a Floer cylinder breaking off its
+end $`q` at a one-periodic orbit $`x`, read in the positive end chart $`\varphi'_q`
+({name}`TauCeti.Floer.positiveEndChart`): $`U = u \circ \varphi'_q` converges to $`x` as
+$`s \to \infty` and $`v` converges to $`x` as $`s \to -\infty`, both in $`C^1` at an exponential
+rate. The pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`
+({name}`TauCeti.Floer.preglueEnd`) is $`u` up to the height $`R - 1` of the end $`q` and
+$`v(s - 2R, t)` beyond $`R + 1`. This file checks that the coefficient field on conformal jets of
+$`D_{w_R}` ({name}`TauCeti.SymplecticForm.floerConformalJetCoeff`, cylindrical weight) is _glued_
+from those of $`D_u` and of $`D_v`, the hypothesis of the linear gluing theorems at the end $`q`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing")}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing.Index")}`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`):
+for every $`\delta > 0` and every large $`R`, it is essentially bounded independently of $`R`,
+within $`\delta` of that of $`D_u` below the height $`R`, and, read in the end chart, within
+$`\delta` of the rotated coefficient field of $`D_v` translated by $`2R` beyond it.
 
-The data along `w_R` may move with the neck: they may be a family `(J, K'_s(R), K'_t(R))` which
-agrees with the data of `u` below the height `2R` and reads, beyond the collar of the end `q`, as a
-cylinder datum `H_{(s - 2R, t)} dt` whose Hamiltonian is the end Hamiltonian `H'_q` for `s ≤ 0`
-(`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate`, in the
-namespace `TauCeti.SymplecticForm`). Then `v` is a Floer cylinder of `H`. For fixed data and
-`H = H'_q` this is the gluing of a Floer cylinder of the same Hamiltonian
-(`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`, in the namespace
-`TauCeti.SymplecticForm`); for the pair-of-pants perturbation with a continuation neck at `2R`,
-`H` is the continuation homotopy and `v` a continuation cylinder.
+The data along $`w_R` may move with the neck: they may be a family $`(J, K'_s(R), K'_t(R))` which
+agrees with the data of $`u` below the height $`2R` and reads, beyond the collar of the end $`q`, as
+a cylinder datum $`H_{(s - 2R, t)} dt` whose Hamiltonian is the end Hamiltonian $`H'_q` for
+$`s \le 0`
+({forward (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate`,
+in the namespace {name}`TauCeti.SymplecticForm`). Then $`v` is a Floer cylinder of $`H`. For fixed
+data and $`H = H'_q` this is the gluing of a Floer cylinder of the same Hamiltonian
+({forward (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`,
+in the namespace {name}`TauCeti.SymplecticForm`); for the pair-of-pants perturbation with a
+continuation neck at $`2R`, $`H` is the continuation homotopy and $`v` a continuation cylinder.
 
-* **Beyond the neck**, read in the positive end chart, the coefficient field of `D_{w_R}` composed
-  with the jet coefficient of the transfer (`TauCeti.ConformalBandChart.transferCoeff`) is that of
-  `D_v` at `(s - 2R, t)`, followed by the rotation `a' + b' J_t(v)` of the chart
-  (`TauCeti.Floer.endModelRotation`), since `w_R` solves the Floer equation there
-  (`TauCeti.SymplecticForm.floerConformalJetCoeff_positiveEndChart_comp_transferCoeff`).
-* **On the neck** `R - 1 ≤ s ≤ R + 1` the map `w_R` interpolates through `x`. Off solutions the
+* *Beyond the neck*, read in the positive end chart, the coefficient field of $`D_{w_R}` composed
+  with the jet coefficient of the transfer ({name}`TauCeti.ConformalBandChart.transferCoeff`) is
+  that of $`D_v` at $`(s - 2R, t)`, followed by the rotation $`a' + b' J_t(v)` of the chart
+  ({name}`TauCeti.Floer.endModelRotation`), since $`w_R` solves the Floer equation there
+  ({name}`TauCeti.SymplecticForm.floerConformalJetCoeff_positiveEndChart_comp_transferCoeff`).
+* *On the neck* $`R - 1 \le s \le R + 1` the map $`w_R` interpolates through $`x`. Off solutions the
   coefficient field read in the chart differs from the rotated one of the end datum by at most
-  `(1 + ‖J‖)² ‖dJ‖` times the Floer operator
-  (`SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_comp_transferCoeff_sub_le`), which
-  is exponentially small there
-  (`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_eqOn`), and
-  the coefficient field of the end datum along `w_R` is uniformly close to those along `U` and
-  along the translate of `v`
-  (`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_preglue_sub_le`). Only the part
-  `s ≤ 0` of `v` enters here.
-* **Below the height `R - 1`** the map `w_R` is `u`. Along the end `q` the coefficient field of
-  `D_u`, and that of `D_v` at `-∞`, converge to the end model of `x`
-  (`TauCeti.Floer.endModelCoeff`). The jet coefficient of the transfer has an inverse of norm at
-  most `2` (`TauCeti.ConformalBandChart.norm_le_two_mul_norm_comp_transferCoeff_one`), which turns
-  closeness in the chart into closeness on `S`.
+  $`(1 + \|J\|)^2 \|dJ\|` times the Floer operator
+  ({name (full := TauCeti.SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_comp_transferCoeff_sub_le)}`SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_comp_transferCoeff_sub_le`),
+  which is exponentially small there
+  ({name}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_le_of_eqOn`),
+  and the coefficient field of the end datum along $`w_R` is uniformly close to those along $`U` and
+  along the translate of $`v`
+  ({name}`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_preglue_sub_le`). Only the
+  part $`s \le 0` of $`v` enters here.
+* *Below the height $`R - 1`* the map $`w_R` is $`u`. Along the end $`q` the coefficient field of
+  $`D_u`, and that of $`D_v` at $`-\infty`, converge to the end model of $`x`
+  ({name}`TauCeti.Floer.endModelCoeff`). The jet coefficient of the transfer has an inverse of norm
+  at most $`2` ({name}`TauCeti.ConformalBandChart.norm_le_two_mul_norm_comp_transferCoeff_one`),
+  which turns closeness in the chart into closeness on $`S`.
 
 ## Main results
 
-* `exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate`, in the
-  namespace `TauCeti.SymplecticForm`: the coefficient field along the pre-glued pair of pants is
-  glued, for data moving with the neck and a cylinder datum depending on `s`.
-* `exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`, in the namespace
-  `TauCeti.SymplecticForm`: the case of fixed data and a Floer cylinder of the end datum.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate`,
+  in the namespace {name}`TauCeti.SymplecticForm`: the coefficient field along the pre-glued pair of
+  pants is glued, for data moving with the neck and a cylinder datum depending on $`s`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`,
+  in the namespace {name}`TauCeti.SymplecticForm`: the case of fixed data and a Floer cylinder of
+  the end datum.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on glued Cauchy–Riemann operators.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of the pair of pants.
 -/
 
@@ -90,12 +97,13 @@ open Floer ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The coefficient field on an end, in terms of the end datum.** At the point `φ'_q(ζ)` of the
-end `q` with `ζ.1 ≥ 2`, where the structures are `J_q(t)` and the perturbation is the pair-of-pants
-perturbation, the coefficient field on conformal jets along a map `f` differentiable there, composed
-with the jet coefficient of the transfer, differs from the rotated coefficient field on jets of the
-end datum along `f ∘ φ'_q` by at most `(1 + ‖J‖)² ‖dJ‖` times the Floer operator of the end datum
-along `f ∘ φ'_q` at `ζ`. -/
+/-- *The coefficient field on an end, in terms of the end datum.* At the point $`\varphi'_q(\zeta)`
+of the end {lean}`q` with {lean}`ζ.1 ≥ 2`, where the structures are $`J_q(t)` and the perturbation
+is the pair-of-pants perturbation, the coefficient field on conformal jets along a map {lean}`f`
+differentiable there, composed with the jet coefficient of the transfer, differs from the rotated
+coefficient field on jets of the end datum along $`f \circ \varphi'_q` by at most
+$`(1 + \|J\|)^2 \|dJ\|` times the Floer operator of the end datum along $`f \circ \varphi'_q` at
+{lean}`ζ`. -/
 theorem norm_floerConformalJetCoeff_comp_sub_le_of_end (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1) {q : Puncture}
     (hHs : ∀ t, ContDiff ℝ 2 (H q t)) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -127,10 +135,11 @@ theorem norm_floerConformalJetCoeff_comp_sub_le_of_end (ω : SymplecticForm V)
     (ω.norm_floerConformalJetCoeff_positiveEndChart_comp_transferCoeff_sub_le
       (J := J) (β := fun _ ↦ 1) (hH q) hHs hζ hf rfl (fderiv_const_apply _))
 
-/-- **The rotated coefficient field along a map converging to an orbit.** If `f(s, ·)` converges
-in `C¹` to an orbit `x` of the end Hamiltonian along `l`, uniformly in `t`, then the coefficient
-field on jets of the end datum along `f`, followed by the rotation `a' + b' J_t(f)` of the end
-chart, converges uniformly on `[0, 1]` to the end model of `x` (`TauCeti.Floer.endModelCoeff`). -/
+/-- *The rotated coefficient field along a map converging to an orbit.* If $`f(s, \cdot)` converges
+in $`C^1` to an orbit {lean}`x` of the end Hamiltonian along {lean}`l`, uniformly in $`t`, then the
+coefficient field on jets of the end datum along {lean}`f`, followed by the rotation
+$`a' + b' J_t(f)` of the end chart, converges uniformly on $`[0, 1]` to the end model of {lean}`x`
+({name}`TauCeti.Floer.endModelCoeff`). -/
 theorem tendstoUniformlyOn_endModelRotation_comp_floerJetCoeff (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1) {q : Puncture}
     (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -156,12 +165,13 @@ theorem tendstoUniformlyOn_endModelRotation_comp_floerJetCoeff (ω : SymplecticF
     rw [endModelRotation_eq, endUnitTangent_eq_of_snd_eq q (show (s, t).2 = (0, t).2 from rfl)]
   · rw [endModelCoeff_def, endModelRotation_eq]
 
-/-- **The pre-gluing error on the neck.** Under the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, except that `v`
-need only solve the Floer equation of the end datum for `s ≤ 0`, for every `ε > 0` and every large
-`R`, at every point `(s, t)` of the neck `R - 1 ≤ s ≤ R + 1` with `t ∈ [0, 1]`, the Floer operator
-of the end datum along `w_R ∘ φ'_q`, times `(1 + ‖J‖)² ‖dJ‖` at `w_R(φ'_q(s, t))`, is at most
-`ε`: there `w_R` is close to the orbit and its Floer operator is exponentially small. -/
+/-- *The pre-gluing error on the neck.* Under the hypotheses of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Linearization")}`TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`,
+except that {lean}`v` need only solve the Floer equation of the end datum for $`s \le 0`, for every
+$`\varepsilon > 0` and every large $`R`, at every point $`(s, t)` of the neck
+$`R - 1 \le s \le R + 1` with $`t \in [0, 1]`, the Floer operator of the end datum along
+$`w_R \circ \varphi'_q`, times $`(1 + \|J\|)^2 \|dJ\|` at $`w_R(\varphi'_q(s, t))`, is at most
+{lean}`ε`: there $`w_R` is close to the orbit and its Floer operator is exponentially small. -/
 private theorem eventually_forall_mul_norm_floerOperator_preglueEnd_le (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} {q : Puncture} (hHs : ContDiff ℝ 2 (uncurry (H q)))
     {Jq : ℝ → V → AlmostComplexStructure V}
@@ -264,14 +274,15 @@ private theorem eventually_forall_mul_norm_floerOperator_preglueEnd_le (ω : Sym
   gcongr
   exact hFop.trans (by gcongr; exact le_abs_self C')
 
-/-- **The coefficient field along the pre-glued pair of pants on the neck.** Under the hypotheses
-of `exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, except that `u`
-need only be `C¹` beyond the height `T₀` of the end `q` and `v` need only solve the Floer equation
-of the end datum, with a bounded coefficient field, for `s ≤ 0`,
-for every `ε > 0` and every large `R`, at every point `ζ = (s, t)` of the neck `R - 1 ≤ s ≤ R + 1`
-with `t ∈ [0, 1]`, the coefficient field on conformal jets along `w_R = preglueEnd q x u v R` at
-`φ'_q(ζ)`, composed with the jet coefficient of the transfer, is within `ε` of that along `u` if
-`s < R`, and of the rotated coefficient field of `D_v` at `(s - 2R, t)` if `s ≥ R`. -/
+/-- *The coefficient field along the pre-glued pair of pants on the neck.* Under the hypotheses of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Linearization")}`TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`,
+except that {lean}`u` need only be $`C^1` beyond the height {lean}`T₀` of the end {lean}`q` and
+{lean}`v` need only solve the Floer equation of the end datum, with a bounded coefficient field, for
+$`s \le 0`, for every $`\varepsilon > 0` and every large $`R`, at every point $`\zeta = (s, t)` of
+the neck $`R - 1 \le s \le R + 1` with $`t \in [0, 1]`, the coefficient field on conformal jets
+along $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` at $`\varphi'_q(\zeta)`, composed with the
+jet coefficient of the transfer, is within {lean}`ε` of that along {lean}`u` if $`s < R`, and of the
+rotated coefficient field of $`D_v` at $`(s - 2R, t)` if $`s \ge R`. -/
 theorem eventually_forall_norm_floerConformalJetCoeff_preglueEnd_comp_sub_le
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     {q : Puncture} (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -431,11 +442,11 @@ theorem eventually_forall_norm_floerConformalJetCoeff_preglueEnd_comp_sub_le
         (by linarith [le_abs_self Bv, abs_nonneg BU]))
     linarith
 
-/-- **The rotated cylinder field is essentially bounded.** Let `v` be a `C¹` map of the cylinder,
-along which the coefficient field `D_v` on jets of the Floer data `(J_t, 0, H_{(s, t)})` is bounded,
-for a jointly `C²` Hamiltonian `H_{(s, t)}`. Then the rotation `a' + b' J_t(v)` of the end chart of
-`q`, its inverse `a' - b' J_t(v)` and the coefficient field of `D_v` are essentially bounded on the
-cylinder. -/
+/-- *The rotated cylinder field is essentially bounded.* Let {lean}`v` be a $`C^1` map of the
+cylinder, along which the coefficient field $`D_v` on jets of the Floer data $`(J_t, 0, H_{(s, t)})`
+is bounded, for a jointly $`C^2` Hamiltonian $`H_{(s, t)}`. Then the rotation $`a' + b' J_t(v)` of
+the end chart of {lean}`q`, its inverse $`a' - b' J_t(v)` and the coefficient field of $`D_v` are
+essentially bounded on the cylinder. -/
 theorem memLp_endModelRotation_and_floerJetCoeff_of_contDiff (ω : SymplecticForm V)
     (q : Puncture) {Hv : ℝ × ℝ → V → ℝ} (hHv : ContDiff ℝ 2 (uncurry Hv))
     {Jq : ℝ → V → AlmostComplexStructure V}
@@ -474,17 +485,19 @@ theorem memLp_endModelRotation_and_floerJetCoeff_of_contDiff (ω : SymplecticFor
       (continuous_endUnitTangent q)).aestronglyMeasurable
   · linarith [hJb ζ]
 
-/-- **Closeness on a domain from closeness in the end chart.** Let `U` be a set of the plane and
-`ρ` a weight with `r √ρ ≥ 1` on the end chart beyond the height `R - 1` of the end `q`. Let
-`ε ≥ 0`, let `(K'_s, K'_t)` be data agreeing with `(K_s, K_t)` on `U` below the height `R` of the
-end `q`, and suppose that at every point `ζ = (s, t)` with `s ≥ R - 1` and `t ∈ [0, 1]` the
-coefficient field on conformal jets for `ρ` of the data `(J, K'_s, K'_t)` along
-`w_R = preglueEnd q x u v R` at `φ'_q(ζ)`, composed with the jet coefficient of the transfer, is
-within `ε` of that of `(J, K_s, K_t)` along `u` if `s < R`, and of `N(s - 2R, t)` if `s ≥ R`,
-where `‖N‖ ≤ B`. Then at a point `z` of `U` other than the center of the end and below the height
-`R` of the end `q` the two coefficient fields along `w_R` and along `u` are within `2 ε` of each
-other, and beyond that height the one along `w_R` has norm at most `2 (B + ε)`, since the jet
-coefficient of the transfer has an inverse of norm at most `2`. -/
+/-- *Closeness on a domain from closeness in the end chart.* Let {lean}`U` be a set of the plane and
+{lean}`ρ` a weight with $`r \sqrt{\rho} \ge 1` on the end chart beyond the height $`R - 1` of the
+end {lean}`q`. Let $`\varepsilon \ge 0`, let $`(K'_s, K'_t)` be data agreeing with $`(K_s, K_t)` on
+{lean}`U` below the height {lean}`R` of the end {lean}`q`, and suppose that at every point
+$`\zeta = (s, t)` with $`s \ge R - 1` and $`t \in [0, 1]` the coefficient field on conformal jets
+for {lean}`ρ` of the data $`(J, K'_s, K'_t)` along $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`
+at $`\varphi'_q(\zeta)`, composed with the jet coefficient of the transfer, is within {lean}`ε` of
+that of $`(J, K_s, K_t)` along {lean}`u` if $`s < R`, and of $`N(s - 2R, t)` if $`s \ge R`, where
+$`\|N\| \le B`. Then at a point {lean}`z` of {lean}`U` other than the center of the end and below
+the height {lean}`R` of the end {lean}`q` the two coefficient fields along $`w_R` and along
+{lean}`u` are within $`2 \varepsilon` of each other, and beyond that height the one along $`w_R` has
+norm at most $`2 (B + \varepsilon)`, since the jet coefficient of the transfer has an inverse of
+norm at most $`2`. -/
 private theorem norm_floerConformalJetCoeff_preglueEnd_le_of_chart (ω : SymplecticForm V)
     {q : Puncture} {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V}
     {Ks Kt Ks' Kt' : ℝ × ℝ → V → ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V}
@@ -550,12 +563,12 @@ private theorem norm_floerConformalJetCoeff_preglueEnd_le_of_chart (ω : Symplec
       (N ((positiveEndCoord q z).1 - 2 * R, Int.fract (positiveEndCoord q z).2))
     linarith
 
-/-- **The coefficient field of `D_u` along the end.** If, beyond the height `T₀` of its end `q`, a
-map `u`, `C¹` there, solves the Floer equation for structures `J_q(t)` and the pair-of-pants
-perturbation, and `U = u ∘ φ'_q` converges in `C¹` to an orbit `x` of the end Hamiltonian as
-`s → ∞`, uniformly in `t`, then the coefficient field on conformal jets of `D_u` for the
-cylindrical weight, read in the end chart, converges uniformly on `[0, 1]` to the end model of `x`
-(`TauCeti.Floer.endModelCoeff`). -/
+/-- *The coefficient field of $`D_u` along the end.* If, beyond the height {lean}`T₀` of its end
+{lean}`q`, a map {lean}`u`, $`C^1` there, solves the Floer equation for structures $`J_q(t)` and the
+pair-of-pants perturbation, and $`U = u \circ \varphi'_q` converges in $`C^1` to an orbit {lean}`x`
+of the end Hamiltonian as $`s \to \infty`, uniformly in $`t`, then the coefficient field on
+conformal jets of $`D_u` for the cylindrical weight, read in the end chart, converges uniformly on
+$`[0, 1]` to the end model of {lean}`x` ({name}`TauCeti.Floer.endModelCoeff`). -/
 theorem tendstoUniformlyOn_floerConformalJetCoeff_comp_transferCoeff
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     {q : Puncture} (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -604,9 +617,9 @@ theorem tendstoUniformlyOn_floerConformalJetCoeff_comp_transferCoeff
     endModelCoeff_eq_of_snd_eq q _ _ (show (0, t).2 = (s, t).2 from rfl)]
   exact hs t ht
 
-/-- The rotated coefficient field `(a' + b' J_t(v)) ∘ D_v` of the end chart along a map `v`, along
-which the coefficient field `D_v` on jets of the cylinder data `(J_t, 0, H_{(s, t)})` is bounded by
-`B_v`, is bounded by `(1 + B_v) B_v`. -/
+/-- The rotated coefficient field $`(a' + b' J_t(v)) \circ D_v` of the end chart along a map
+{lean}`v`, along which the coefficient field $`D_v` on jets of the cylinder data
+$`(J_t, 0, H_{(s, t)})` is bounded by $`B_v`, is bounded by $`(1 + B_v) B_v`. -/
 theorem norm_endModelRotation_comp_floerJetCoeff_le (ω : SymplecticForm V)
     {q : Puncture} {Hv : ℝ × ℝ → V → ℝ} {Jq : ℝ → V → AlmostComplexStructure V}
     {v : ℝ × ℝ → V}
@@ -623,12 +636,13 @@ theorem norm_endModelRotation_comp_floerJetCoeff_le (ω : SymplecticForm V)
   simp only [Prod.mk.eta]
   linarith
 
-/-- **The rescaled rotated cylinder operator has a right inverse.** Let `v` be a `C¹` map of the
-cylinder, along which the coefficient field `D_v` on jets of the Floer data `(J_t, 0, H_{(s, t)})`
-is bounded, for a jointly `C²` Hamiltonian `H_{(s, t)}`. If `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` has a
-bounded right inverse `Q_v`, then for `k ≠ 0` so does the operator whose coefficient field is `k`
-times the rotation `a' + b' J_t(v)` of the end chart of `q` composed with `D_v`: `Q_v` preceded by
-multiplication by `k⁻¹` times the inverse rotation `a' - b' J_t(v)`. -/
+/-- *The rescaled rotated cylinder operator has a right inverse.* Let {lean}`v` be a $`C^1` map of
+the cylinder, along which the coefficient field $`D_v` on jets of the Floer data
+$`(J_t, 0, H_{(s, t)})` is bounded, for a jointly $`C^2` Hamiltonian $`H_{(s, t)}`. If
+$`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` has a bounded right inverse $`Q_v`, then for
+$`k \ne 0` so does the operator whose coefficient field is {lean}`k` times the rotation
+$`a' + b' J_t(v)` of the end chart of {lean}`q` composed with $`D_v`: $`Q_v` preceded by
+multiplication by $`k^{-1}` times the inverse rotation $`a' - b' J_t(v)`. -/
 theorem exists_jetOperator_smul_endModelRotation_comp_floerJetCoeff_comp_eq_id
     (ω : SymplecticForm V) (q : Puncture) {p : ℝ≥0∞} [Fact (1 ≤ p)] {Hv : ℝ × ℝ → V → ℝ}
     (hHv : ContDiff ℝ 2 (uncurry Hv)) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -653,17 +667,18 @@ theorem exists_jetOperator_smul_endModelRotation_comp_floerJetCoeff_comp_eq_id
         one_smul, endModelRotation_comp_endModelRotation_neg])
     (by rwa [floerSobolevOperator_def] at hQv)⟩
 
-/-- **The glued coefficient field on a domain, from closeness in the end chart.** Let `ρ` be a
-weight on a set `U` of the plane with `r √ρ ≥ 1` on the end chart beyond the height `R - 1` of the
-end `q`, such as the cylindrical weight on `S`. Let `(J, K'_s, K'_t)` be `C²` data on `U` agreeing
-with `(K_s, K_t)` below the height `R` of the end `q`, let the map `w_R = preglueEnd q x u v R` be
-`C¹` on `U`, let the coefficient field for `ρ` of `(J, K_s, K_t)` along `u` be essentially bounded
-by `B_M` on `U`, and let `‖N‖ ≤ B_N`. If, at
-every point `ζ = (s, t)` with `s ≥ R - 1` and `t ∈ [0, 1]`, the coefficient field of
-`(J, K'_s, K'_t)` along `w_R` read in the chart is within `min δ 1 / 2` of that of
-`(J, K_s, K_t)` along `u` if `s < R` and of `N(s - 2R, t)` if `s ≥ R`, then the former is
-essentially bounded on `U` by `max (B_M + 1) (2 (B_N + 1))`, within `δ` of the latter below the
-height `R`, and within `δ` of `N(s - 2R, t)` in the chart beyond it. -/
+/-- *The glued coefficient field on a domain, from closeness in the end chart.* Let {lean}`ρ` be a
+weight on a set {lean}`U` of the plane with $`r \sqrt{\rho} \ge 1` on the end chart beyond the
+height $`R - 1` of the end {lean}`q`, such as the cylindrical weight on $`S`. Let $`(J, K'_s, K'_t)`
+be $`C^2` data on {lean}`U` agreeing with $`(K_s, K_t)` below the height {lean}`R` of the end
+{lean}`q`, let the map $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` be $`C^1` on {lean}`U`, let
+the coefficient field for {lean}`ρ` of $`(J, K_s, K_t)` along {lean}`u` be essentially bounded by
+$`B_M` on {lean}`U`, and let $`\|N\| \le B_N`. If, at every point $`\zeta = (s, t)` with
+$`s \ge R - 1` and $`t \in [0, 1]`, the coefficient field of $`(J, K'_s, K'_t)` along $`w_R` read in
+the chart is within {lean}`min δ 1 / 2` of that of $`(J, K_s, K_t)` along {lean}`u` if $`s < R` and
+of $`N(s - 2R, t)` if $`s \ge R`, then the former is essentially bounded on {lean}`U` by
+$`\max (B_M + 1) (2 (B_N + 1))`, within {lean}`δ` of the latter below the height {lean}`R`, and
+within {lean}`δ` of $`N(s - 2R, t)` in the chart beyond it. -/
 theorem memLp_and_ae_floerConformalJetCoeff_preglueEnd_of_chart (ω : SymplecticForm V)
     {q : Puncture} {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ} (hρ : ConformalSobolev.IsWeight U ρ)
     {J : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -731,10 +746,11 @@ theorem memLp_and_ae_floerConformalJetCoeff_preglueEnd_of_chart (ω : Symplectic
     (ae_restrict_mem (MeasurableSet.univ.prod measurableSet_Icc)).mono fun ζ hζ hζR ↦
       ((hRn ζ (by linarith) hζ.2).2 hζR).trans (by linarith [min_le_left δ 1])⟩
 
-/-- **Beyond the neck the pre-glued pair of pants reads as the translated cylinder.** If `x` and
-`v` have period one in `t`, `R ≥ 0` and `ζ.1 > R + 1`, then along `w_R = preglueEnd q x u v R`
-read in the positive end chart, the coefficient field on jets and the Floer operator at `ζ` of the
-cylinder data `(J_t, 0, H_{(s - 2R, t)})` are those of `(J_t, 0, H)` along `v` at `(ζ.1 - 2R, ζ.2)`.
+/-- *Beyond the neck the pre-glued pair of pants reads as the translated cylinder.* If {lean}`x` and
+{lean}`v` have period one in $`t`, $`R \ge 0` and {lean}`ζ.1 > R + 1`, then along
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` read in the positive end chart, the coefficient
+field on jets and the Floer operator at {lean}`ζ` of the cylinder data $`(J_t, 0, H_{(s - 2R, t)})`
+are those of $`(J_t, 0, H)` along {lean}`v` at {lean}`(ζ.1 - 2 * R, ζ.2)`.
 -/
 private theorem floerJetCoeff_and_floerOperator_preglueEnd_comp_of_add_one_lt
     (ω : SymplecticForm V) {q : Puncture} (Jq : ℝ → V → AlmostComplexStructure V)
@@ -757,14 +773,15 @@ private theorem floerJetCoeff_and_floerOperator_preglueEnd_comp_of_add_one_lt
       (ω.floerOperator_translate_comp_sub (fun t y ↦ (Jq t y).toLinearMap.toContinuousLinearMap)
         Hv v (2 * R) ζ)⟩
 
-/-- **Beyond the neck the glued coefficient field is the translated cylinder field.** Let the data
-`(J, K'_s, K'_t)`, read in the end chart beyond the height `T₀` of the end `q`, differ from the
-cylinder datum `H_{(s - 2R, t)} dt` with the structures `J_q(t)` by at most `(1 + ‖J‖)² ‖dJ‖` times
-its Floer operator, as in
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate`, and let `v`
-be a Floer cylinder of `(J_t, 0, H)`. Then at every point `ζ` with `ζ.1 ≥ T₀` and
-`ζ.1 > R + 1 ≥ 2`, the coefficient field of `(J, K'_s, K'_t)` along `w_R = preglueEnd q x u v R`,
-read in the chart, is the rotated coefficient field of `D_v` at `(ζ.1 - 2R, ζ.2)`. -/
+/-- *Beyond the neck the glued coefficient field is the translated cylinder field.* Let the data
+$`(J, K'_s, K'_t)`, read in the end chart beyond the height {lean}`T₀` of the end {lean}`q`, differ
+from the cylinder datum $`H_{(s - 2R, t)} dt` with the structures $`J_q(t)` by at most
+$`(1 + \|J\|)^2 \|dJ\|` times its Floer operator, as in
+{forward}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate`, and
+let {lean}`v` be a Floer cylinder of $`(J_t, 0, H)`. Then at every point {lean}`ζ` with
+{lean}`ζ.1 ≥ T₀` and {lean}`R + 1 < ζ.1 ∧ 2 ≤ R + 1`, the coefficient field of $`(J, K'_s, K'_t)`
+along $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`, read in the chart, is the rotated
+coefficient field of $`D_v` at {lean}`(ζ.1 - 2 * R, ζ.2)`. -/
 theorem floerConformalJetCoeff_preglueEnd_comp_eq_of_add_one_lt (ω : SymplecticForm V)
     {q : Puncture} {Jq : ℝ → V → AlmostComplexStructure V}
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks' Kt' : ℝ × ℝ → V → ℝ}
@@ -814,29 +831,32 @@ theorem floerConformalJetCoeff_preglueEnd_comp_eq_of_add_one_lt (ω : Symplectic
   rw [hrot] at h
   exact sub_eq_zero.1 (norm_le_zero_iff.1 h)
 
-/-- **The linearized operator along the pre-glued pair of pants is glued, for data moving with the
-neck.** Let `(J, K_s, K_t)`, `u`, `x` and the end datum `H'_q(t) dt` be as in
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`. Let
-`(J, K'_s(R), K'_t(R))` be a family of `C²` data on `S`, indexed by the gluing parameter `R`, which
-agrees with `(J, K_s, K_t)` below the height `2R` of the end `q`, and which beyond the height `T₀`
-of the end `q`, read in the positive end chart, is the cylinder datum `H_{(s - 2R, t)} dt` of a
-jointly `C²` Hamiltonian `H_{(s, t)}` equal to `H'_q(t)` for `s ≤ 0`: its coefficient field on
-conformal jets composed with the jet coefficient of the transfer differs from the rotated
-coefficient field on jets of `(J_t, 0, H_{(s - 2R, t)})` by at most `(1 + ‖J‖)² ‖dJ‖` times the
-Floer operator of that datum, as for the pair-of-pants perturbation
-(`SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_comp_transferCoeff_sub_le`). Let `v`
-be a `C¹` Floer cylinder of `(J_t, 0, H)`, of period one in `t`, with bounded coefficients,
-converging to `x` as `s → -∞` at the exponential rate `κ`.
+/-- *The linearized operator along the pre-glued pair of pants is glued, for data moving with the
+neck.* Let $`(J, K_s, K_t)`, {lean}`u`, {lean}`x` and the end datum $`H'_q(t) dt` be as in
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Linearization")}`TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`.
+Let $`(J, K'_s(R), K'_t(R))` be a family of $`C^2` data on $`S`, indexed by the gluing parameter
+$`R`, which agrees with $`(J, K_s, K_t)` below the height $`2R` of the end {lean}`q`, and which
+beyond the height {lean}`T₀` of the end {lean}`q`, read in the positive end chart, is the cylinder
+datum $`H_{(s - 2R, t)} dt` of a jointly $`C^2` Hamiltonian $`H_{(s, t)}` equal to $`H'_q(t)` for
+$`s \le 0`: its coefficient field on conformal jets composed with the jet coefficient of the
+transfer differs from the rotated coefficient field on jets of $`(J_t, 0, H_{(s - 2R, t)})` by at
+most $`(1 + \|J\|)^2 \|dJ\|` times the Floer operator of that datum, as for the pair-of-pants
+perturbation
+({name}`SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_comp_transferCoeff_sub_le`). Let
+{lean}`v` be a $`C^1` Floer cylinder of $`(J_t, 0, H)`, of period one in $`t`, with bounded
+coefficients, converging to {lean}`x` as $`s \to -\infty` at the exponential rate {lean}`κ`.
 
-Then the coefficient fields of `D_u` and of the rotated operator `N` of `D_v` are essentially
-bounded and converge to the end model of `x` along the end `q` and at `s = -∞`, and there is a
-bound `B` such that, for every `δ > 0` and every large `R`, the coefficient field of the
-linearized operator of `(J, K'_s(R), K'_t(R))` along `w_R = preglueEnd q x u v R` is essentially
-bounded by `B`, within `δ` of that of `D_u` below the height `R` of the end `q`, and, read in the
-end chart, within `δ` of the translate `N(s - 2R, t)` beyond it: the hypotheses of the linear
-gluing theorems at the end `q`. For `K'(R) = K` and the end datum `H = H'_q` this is
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`; for the pair-of-pants
-perturbation with a continuation neck at `2R`, `H` is the continuation homotopy. -/
+Then the coefficient fields of $`D_u` and of the rotated operator $`N` of $`D_v` are essentially
+bounded and converge to the end model of {lean}`x` along the end {lean}`q` and at $`s = -\infty`,
+and there is a bound $`B` such that, for every $`\delta > 0` and every large $`R`, the coefficient
+field of the linearized operator of $`(J, K'_s(R), K'_t(R))` along
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` is essentially bounded by $`B`, within $`\delta`
+of that of $`D_u` below the height $`R` of the end {lean}`q`, and, read in the end chart, within
+$`\delta` of the translate $`N(s - 2R, t)` beyond it: the hypotheses of the linear gluing theorems
+at the end {lean}`q`. For $`K'(R) = K` and the end datum $`H = H'_q` this is
+{forward}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`; for the
+pair-of-pants perturbation with a continuation neck at $`2R`, {lean}`H` is the continuation
+homotopy. -/
 theorem exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (q : Puncture) (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -997,14 +1017,15 @@ theorem exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_
       hR1 (by linarith) hζN, sub_self, norm_zero]
     positivity
 
-/-- **The linearized operator along the pre-glued pair of pants is glued.** Under the hypotheses of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, without its
-right inverses, the coefficient fields of `D_u` and of the rotated operator `N` of `D_v` are
-essentially bounded and converge to the end model of `x` along the end `q` and at `s = -∞`, and
-there is a bound `B` such that, for every `δ > 0` and every large `R`, the coefficient field of
-`D_{w_R}` is essentially bounded by `B`, within `δ` of that of `D_u` below the height `R` of the
-end `q`, and, read in the end chart, within `δ` of the translate `N(s - 2R, t)` beyond it: the
-hypotheses of the linear gluing theorems at the end `q`. -/
+/-- *The linearized operator along the pre-glued pair of pants is glued.* Under the hypotheses of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Linearization")}`TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`,
+without its right inverses, the coefficient fields of $`D_u` and of the rotated operator $`N` of
+$`D_v` are essentially bounded and converge to the end model of {lean}`x` along the end {lean}`q`
+and at $`s = -\infty`, and there is a bound $`B` such that, for every $`\delta > 0` and every large
+$`R`, the coefficient field of $`D_{w_R}` is essentially bounded by $`B`, within $`\delta` of that
+of $`D_u` below the height $`R` of the end {lean}`q`, and, read in the end chart, within $`\delta`
+of the translate $`N(s - 2R, t)` beyond it: the hypotheses of the linear gluing theorems at the end
+{lean}`q`. -/
 theorem exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (q : Puncture) (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}

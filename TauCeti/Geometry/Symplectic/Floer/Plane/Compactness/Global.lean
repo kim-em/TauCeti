@@ -15,69 +15,75 @@ import TauCeti.MeasureTheory.Measure.BubblingSet
 import TauCeti.Topology.Compactness.LocallyCompact
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of PSS planes on the whole plane in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic
-manifold, and let `K` be the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a PSS plane `p`
-with end sign `ε`, given by a period-one `C³` Hamiltonian `H` with `|H| ≤ B`. Let `J(z, x)` be
-structures on the tangent spaces of `M`, tamed by `ω` and `C²` read in the chart at every point of
-`M`, which far out on the end are structures `J_∞(t, x)` in the end coordinates. The
-Piunikhin–Salamon–Schwarz maps, and the unit cycle of the pair-of-pants product, count solutions
-`u : ℂ → M` of `(du - X_K)^{0,1} = 0`.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`K` be the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS
+plane $`p` with end sign $`\varepsilon`, given by a period-one $`C^3` Hamiltonian $`H` with
+$`|H| \le B`. Let $`J(z, x)` be structures on the tangent spaces of $`M`, tamed by $`\omega` and
+$`C^2` read in the chart at every point of $`M`, which far out on the end are structures
+$`J_{\infty}(t, x)` in the end coordinates. The Piunikhin–Salamon–Schwarz maps, and the unit cycle
+of the pair-of-pants product, count solutions $`u : \mathbb{C} \to M` of $`(du - X_K)^{0,1} = 0`.
 
 Gromov–Floer compactness off finitely many bubbling points is known for these solutions on one
 compact window of the plane at a time, and on the translates of one window of the end, with a
 threshold that does not depend on the translation
-(`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Closed`). This file assembles them into the
-statement on the whole plane,
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pssPlanePerturbation_univ` in
-the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`: there is a threshold `δ > 0` such that every
-sequence of solutions whose capped end actions `aₖ` satisfy `ε aₖ ≤ A` has a subsequence converging
-off a finite set `Z` of the plane with `#Z * δ ≤ A + B`, every disc about a point of `Z` eventually
-carrying energy at least `δ`, and the energy densities eventually bounded near every point off `Z`.
-The solutions converge locally uniformly off `Z` after applying an injective `C¹` map `e : M → F`
-into a normed space, such as the Whitney embedding, and pointwise in `M`.
+({module}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Closed`). This file assembles them
+into the statement on the whole plane,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pssPlanePerturbation_univ)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pssPlanePerturbation_univ`
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: there is a threshold $`\delta > 0`
+such that every sequence of solutions whose capped end actions $`a_k` satisfy
+$`\varepsilon a_k \le A` has a subsequence converging off a finite set $`Z` of the plane with
+$`\#Z \cdot \delta \le A + B`, every disc about a point of $`Z` eventually carrying energy at least
+$`\delta`, and the energy densities eventually bounded near every point off $`Z`. The solutions
+converge locally uniformly off $`Z` after applying an injective $`C^1` map $`e : M \to F` into a
+normed space, such as the Whitney embedding, and pointwise in $`M`.
 
-The plane is covered by countably many windows: the disc `‖w‖ < exp (2π (T + 2))`, where
-`T = max T₀ 2` and the structures are cylindrical beyond `T₀`, and the images under
-`y ↦ φ(y + (m, 0))`, for `m ∈ ℕ`, of the two windows `(T + 1, T + 3) × (-2/5, 2/5)` and
-`(T + 1, T + 3) × (1/10, 9/10)` of the end coordinates, where `φ(s, t) = exp (2π (s + i t))` is the
-end lift of the positive plane. Since `φ` is an open map, injective on bands of angular width one,
-locally uniform convergence of the translated ends on a window is locally uniform convergence of the
-solutions on its image, and the energy of a translated end over part of a window is the energy of
-the solution over its image
-(`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_realChart_positive_add_eq`), while
-its energy density is that of the solution times the Jacobian of the end lift
-(`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_realChart_positive`), so bounds on the energy
-densities of the translated ends are bounds near the image. On each end window the threshold is
-that of one of two fixed windows, so the thresholds are bounded below, and the diagonal argument of
-`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le` applies with the energy
-measures and the energy densities of the solutions.
+The plane is covered by countably many windows: the disc $`\|w\| < \exp (2\pi (T + 2))`, where
+$`T = \max T_0 2` and the structures are cylindrical beyond $`T_0`, and the images under
+$`y \mapsto \varphi(y + (m, 0))`, for $`m \in \mathbb{N}`, of the two windows
+$`(T + 1, T + 3) \times (-2/5, 2/5)` and $`(T + 1, T + 3) \times (1/10, 9/10)` of the end
+coordinates, where $`\varphi(s, t) = \exp(2\pi (s + i t))` is the end lift of the positive plane.
+Since $`\varphi` is an open map, injective on bands of angular width one, locally uniform
+convergence of the translated ends on a window is locally uniform convergence of the solutions on
+its image, and the energy of a translated end over part of a window is the energy of the solution
+over its image
+({name}`TauCeti.SmoothTwoForm.setLIntegral_floerEnergyDensity_comp_realChart_positive_add_eq`),
+while its energy density is that of the solution times the Jacobian of the end lift
+({name}`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_realChart_positive`), so bounds on the energy
+densities of the translated ends are bounds near the image. On each end window the threshold is that
+of one of two fixed windows, so the thresholds are bounded below, and the diagonal argument of
+{name}`TauCeti.exists_tendstoLocallyUniformlyOn_subseq_off_finset_iUnion_of_le` applies with the
+energy measures and the energy densities of the solutions.
 
-The constants that the window theorems take are derived here. One constant `c > 0` with
-`c ‖d e v‖² ≤ ω(v, J v)` serves the closed disc `‖w‖ ≤ exp (2π (T + 2))` and the end, since beyond
-`T₀` the structures are those of the circle `t ↦ φ(T, t)`, which lies in that disc
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le`). The
-pushforwards through `e` of the Hamiltonian vector fields of the perturbation are bounded on the
-closed disc, by compactness, and those of the end Hamiltonian `ε H(ε t)` by compactness of `M` and
-periodicity.
+The constants that the window theorems take are derived here. One constant $`c > 0` with
+$`c \|d e(v)\|^2 \le \omega(v, J v)` serves the closed disc $`\|w\| \le \exp (2\pi (T + 2))` and the
+end, since beyond $`T_0` the structures are those of the circle $`t \mapsto \varphi(T, t)`, which
+lies in that disc
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Tameness")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le`).
+The pushforwards through $`e` of the Hamiltonian vector fields of the perturbation are bounded on
+the closed disc, by compactness, and those of the end Hamiltonian $`\varepsilon H(\varepsilon t)` by
+compactness of $`M` and periodicity.
 
 The window cover, the diagonal assembly and the derivation of the window constants follow the
 whole-domain theorem for pairs of pants in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Global`, with the end charts of the pair
-of pants replaced by the end lift of the positive plane.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Global`, with the end
+charts of the pair of pants replaced by the end lift of the positive plane.
 
-Energy that escapes along the end is not seen by the limit: this is the breaking of Floer
-cylinders off the end, which is not treated here, nor are the bubbles at the points of `Z`. The
-regularity of the limit is in `TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Regularity`.
+Energy that escapes along the end is not seen by the limit: this is the breaking of Floer cylinders
+off the end, which is not treated here, nor are the bubbles at the points of $`Z`. The regularity of
+the limit is in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Regularity`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points on a noncompact domain) and Chapter 12 (the PSS isomorphism).
 -/
 
@@ -93,21 +99,23 @@ open Floer Floer.PSSPlane
 
 /-! ### The windows of the plane -/
 
-/-- The windows covering the plane: the disc `‖w‖ < exp (2π (T + 2))`, and the images of the end
-windows under `y ↦ φ(y + (m, 0))`, for `m ∈ ℕ`, where `φ` is the end lift of the positive plane. -/
+/-- The windows covering the plane: the disc $`\|w\| < \exp (2\pi (T + 2))`, and the images of the
+end windows under $`y \mapsto \varphi(y + (m, 0))`, for $`m \in \mathbb{N}`, where $`\varphi` is the
+end lift of the positive plane. -/
 private noncomputable def window (T : ℝ) : Option (ℕ × Bool) → Set (ℝ × ℝ)
   | none => {z | ‖equivRealProdCLM.symm z‖ < Real.exp (2 * π * (T + 2))}
   | some (m, b) =>
     (fun y ↦ realChart positive.cylindricalEndLift (y + ((m : ℝ), 0))) '' endWindow T b
 
-/-- The translated end lift `y ↦ φ(y + (m, 0))` of the positive plane is an open map. -/
+/-- The translated end lift $`y \mapsto \varphi(y + (m, 0))` of the positive plane is an open map.
+-/
 private theorem isOpenMap_realChart_positive_add (m : ℝ) :
     IsOpenMap fun y ↦ realChart positive.cylindricalEndLift (y + (m, 0)) :=
   positive.isOpenMap_realChart_cylindricalEndLift.comp
     (Homeomorph.addRight (m, (0 : ℝ))).isOpenMap
 
-/-- A point of the plane with `‖w‖ ≥ exp (2π (T + 2))` lies in the image of an end window under
-`y ↦ φ(y + (m, 0))` for some `m ∈ ℕ`. -/
+/-- A point of the plane with $`\|w\| \ge \exp (2\pi (T + 2))` lies in the image of an end window
+under $`y \mapsto \varphi(y + (m, 0))` for some $`m \in \mathbb{N}`. -/
 private theorem exists_mem_image_realChart_positive_add {T : ℝ} {z : ℝ × ℝ}
     (hz : Real.exp (2 * π * (T + 2)) ≤ ‖equivRealProdCLM.symm z‖) :
     ∃ (m : ℕ) (b : Bool),
@@ -127,7 +135,7 @@ private theorem isOpen_window (T : ℝ) (i : Option (ℕ × Bool)) : IsOpen (win
   · exact isOpen_lt (continuous_norm.comp equivRealProdCLM.symm.continuous) continuous_const
   · exact isOpenMap_realChart_positive_add m _ (isOpen_endWindow T b)
 
-/-- The disc window lies in the closed disc `‖w‖ ≤ exp (2π (T + 2))`. -/
+/-- The disc window lies in the closed disc $`\|w\| \le \exp (2\pi (T + 2))`. -/
 private theorem window_none_subset (T : ℝ) :
     window T none ⊆ {z | ‖equivRealProdCLM.symm z‖ ≤ Real.exp (2 * π * (T + 2))} := by
   rw [window]
@@ -141,10 +149,11 @@ private theorem iUnion_window (T : ℝ) : ⋃ i, window T i = univ := by
   · obtain ⟨m, b, hzm⟩ := exists_mem_image_realChart_positive_add (not_lt.1 hz)
     exact mem_iUnion.2 ⟨some (m, b), hzm⟩
 
-/-- **Convergence on a window of the end, read on the plane.** Let `g(y) = φ(y + (m, 0))` be the
-translated end lift of the positive plane, and let `Ω` be an open window whose translate by
-`(m, 0)` lies in a band of angular width one. If the readings `fₙ ∘ g` converge locally uniformly on
-`Ω \ Z`, then the `fₙ` converge locally uniformly on `g(Ω) \ g(Z)`. -/
+/-- *Convergence on a window of the end, read on the plane.* Let $`g(y) = \varphi(y + (m, 0))` be
+the translated end lift of the positive plane, and let {lean}`Ω` be an open window whose translate
+by $`(m, 0)` lies in a band of angular width one. If the readings $`f_n \circ g` converge locally
+uniformly on {lean}`Ω \ Z`, then the $`f_n` converge locally uniformly on
+$`g(\Omega) \setminus g(Z)`. -/
 private theorem exists_tendstoLocallyUniformlyOn_image_realChart_positive_add {α : Type*}
     [UniformSpace α] {m : ℕ} {T t₀ : ℝ} {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω)
     (hΩT : ∀ z ∈ Ω, z + ((m : ℝ), 0) ∈ Ioi T ×ˢ Ioo t₀ (t₀ + 1)) {Z : Finset (ℝ × ℝ)}
@@ -170,12 +179,13 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **Energy concentration on a window of the end, read on the plane.** Let `g(y) = φ(y + (m, 0))`
-be the translated end lift of the positive plane, and let `Ω` be an open window whose translate by
-`(m, 0)` lies beyond `T ≥ 2` in a band of angular width one. If the energy `δ` of the translated
-ends `uₖ ∘ g`, for the cylindrical datum `ε H(ε t) dt`, concentrates in every disc about a point of
-`Z ⊆ Ω`, then every neighbourhood of a point of `g(Z)` eventually carries energy at least `δ` for
-the energy measure of `uₖ` on the plane. -/
+/-- *Energy concentration on a window of the end, read on the plane.* Let
+$`g(y) = \varphi(y + (m, 0))` be the translated end lift of the positive plane, and let {lean}`Ω` be
+an open window whose translate by $`(m, 0)` lies beyond $`T \ge 2` in a band of angular width one.
+If the energy {lean}`δ` of the translated ends $`u_k \circ g`, for the cylindrical datum
+$`\varepsilon H(\varepsilon t) dt`, concentrates in every disc about a point of
+$`Z \subseteq \Omega`, then every neighbourhood of a point of $`g(Z)` eventually carries energy at
+least {lean}`δ` for the energy measure of $`u_k` on the plane. -/
 private theorem eventually_ofReal_le_withDensity_image_realChart_positive_add (p : PSSPlane)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
     {u : ℕ → ℝ × ℝ → M} (hu : ∀ k, MDifferentiable 𝓘(ℝ, ℝ × ℝ) I (u k)) {m : ℕ} {T t₀ : ℝ}
@@ -210,13 +220,14 @@ private theorem eventually_ofReal_le_withDensity_image_realChart_positive_add (p
     TauCeti.MeasureTheory.ofReal_integral_le_lintegral_ofReal
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **Bounds on the energy densities on a window of the end, read on the plane.** Let
-`g(y) = φ(y + (m, 0))` be the translated end lift of the positive plane, and let `Ω` be an open
-window whose translate by `(m, 0)` lies beyond `T ≥ 2` in a band of angular width one. If along `φ`
-the energy densities of the translated ends `uₖ ∘ g`, for the cylindrical datum `ε H(ε t) dt`, are
-uniformly bounded on every compact subset of `Ω \ Z`, then the energy densities of the `uₖ` are
-uniformly bounded near every point of `g(Ω) \ g(Z)`, since the energy density of `uₖ ∘ g` is that of
-`uₖ` times the Jacobian of `g`. -/
+/-- *Bounds on the energy densities on a window of the end, read on the plane.* Let
+$`g(y) = \varphi(y + (m, 0))` be the translated end lift of the positive plane, and let {lean}`Ω` be
+an open window whose translate by $`(m, 0)` lies beyond $`T \ge 2` in a band of angular width one.
+If along {lean}`φ` the energy densities of the translated ends $`u_k \circ g`, for the cylindrical
+datum $`\varepsilon H(\varepsilon t) dt`, are uniformly bounded on every compact subset of
+{lean}`Ω \ Z`, then the energy densities of the $`u_k` are uniformly bounded near every point of
+$`g(\Omega) \setminus g(Z)`, since the energy density of $`u_k \circ g` is that of $`u_k` times the
+Jacobian of $`g`. -/
 private theorem exists_mem_nhds_forall_floerEnergyDensity_le_image_realChart_positive_add
     (p : PSSPlane) (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
     {u : ℕ → ℝ × ℝ → M} (hu : ∀ k, MDifferentiable 𝓘(ℝ, ℝ × ℝ) I (u k)) {m : ℕ} {T t₀ : ℝ}
@@ -256,13 +267,14 @@ private theorem exists_mem_nhds_forall_floerEnergyDensity_le_image_realChart_pos
 /-! ### The constants and thresholds of the windows -/
 
 omit [I.Boundaryless] in
-/-- **The data of the windows.** Under the hypotheses of the main theorem below, with
-`T = max T₀ 2`, there are constants `c > 0` and `L` such that on the closed disc
-`‖w‖ ≤ exp (2π (T + 2))` the structures are uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J v)`, and the pushforwards through `e` of the Hamiltonian vector fields of the
-two components of the perturbation are at most `L`, and such that on the end the structures `J_∞`
-are `C²` in the charts of `M`, tame, and uniformly tame with the same constant `c`, and the
-pushforwards of the Hamiltonian vector fields of the end Hamiltonian `ε H(ε t)` are bounded. -/
+/-- *The data of the windows.* Under the hypotheses of the main theorem below, with
+$`T = \max T_0 2`, there are constants $`c > 0` and $`L` such that on the closed disc
+$`\|w\| \le \exp (2\pi (T + 2))` the structures are uniformly tame with respect to {lean}`e`,
+$`c \|d e(v)\|^2 \le \omega(v, J v)`, and the pushforwards through {lean}`e` of the Hamiltonian
+vector fields of the two components of the perturbation are at most $`L`, and such that on the end
+the structures $`J_{\infty}` are $`C^2` in the charts of {lean}`M`, tame, and uniformly tame with
+the same constant $`c`, and the pushforwards of the Hamiltonian vector fields of the end Hamiltonian
+$`\varepsilon H(\varepsilon t)` are bounded. -/
 private theorem exists_pos_window_data (hω : ω.IsNondegenerate) (p : PSSPlane)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
     (hJ : ∀ α, ContDiffOn ℝ 2 (almostComplexInChartAt I α J) (univ ×ˢ (extChartAt I α).target))
@@ -305,11 +317,11 @@ private theorem exists_pos_window_data (hω : ω.IsNondegenerate) (p : PSSPlane)
   exact hω.exists_forall_norm_mvfderiv_hamiltonianVectorField_le
     (contMDiff_uncurry_const_mul_comp_const_mul p.endSign hHs) (p.periodic_endSign_mul hH) he
 
-/-- **The windows of the plane, with one threshold.** Under the hypotheses of the main theorem
-below, there is a threshold `δ > 0` such that on every window, every subsequence of a sequence of
-solutions has a further subsequence along which the solutions read through `e` converge off a set
-at each point of which the energy measure of every neighbourhood is eventually at least `δ`, and
-near every other point of the window the energy densities are eventually bounded. -/
+/-- *The windows of the plane, with one threshold.* Under the hypotheses of the main theorem below,
+there is a threshold $`\delta > 0` such that on every window, every subsequence of a sequence of
+solutions has a further subsequence along which the solutions read through {lean}`e` converge off a
+set at each point of which the energy measure of every neighbourhood is eventually at least
+$`\delta`, and near every other point of the window the energy densities are eventually bounded. -/
 private theorem exists_pos_forall_window (hω : ω.IsNondegenerate) (p : PSSPlane)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) {B : ℝ}
     (hB : ∀ t x, |H t x| ≤ B)
@@ -394,21 +406,23 @@ private theorem exists_pos_forall_window (hω : ω.IsNondegenerate) (p : PSSPlan
 
 /-! ### The whole plane -/
 
-/-- **PSS planes in a closed manifold converge off finitely many bubbling points on the whole
-plane.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic
-manifold, let `K` be the perturbation of a PSS plane `p` with end sign `ε` given by a period-one
-`C³` Hamiltonian `H` with `|H| ≤ B`, and let `J(z, x)` be structures on the tangent spaces of `M`,
-tamed by `ω` and `C²` read in the chart at every point of `M`, which far out on the end are
-structures `J_∞(t, x)` in the end coordinates: `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `φ`
-is the end lift of the positive plane in real coordinates. Let `e : M → F` be an injective `C¹` map
-into a normed space, such as the Whitney embedding. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be `C³` solutions of `(du - X_K)^{0,1} = 0` on the plane for `J(z, u)`, whose
-end loops along the circles `‖w‖ = exp (2πR)`, each capped by the disc `uₖ ∘ endDisc R` of the
-plane that it bounds, have capped actions converging to `aₖ` as `R → ∞`, with `ε aₖ ≤ A`. Then
-there are a subsequence `φ`, a finite set `Z` of the plane with `#Z * δ ≤ A + B` and a map `v`,
-continuous off `Z`, such that along `φ` every disc about a point of `Z` eventually carries energy at
-least `δ`, the energy densities are eventually bounded near every point off `Z`, and the solutions
-converge to `v` off `Z`, locally uniformly after applying `e` and pointwise in `M`. -/
+/-- *PSS planes in a closed manifold converge off finitely many bubbling points on the whole plane.*
+Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, such as a closed
+symplectic manifold, let $`K` be the perturbation of a PSS plane {lean}`p` with end sign
+$`\varepsilon` given by a period-one $`C^3` Hamiltonian {lean}`H` with $`|H| \le B`, and let
+$`J(z, x)` be structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` and $`C^2` read in
+the chart at every point of {lean}`M`, which far out on the end are structures $`J_{\infty}(t, x)`
+in the end coordinates: $`J(\varphi(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`, where $`\varphi`
+is the end lift of the positive plane in real coordinates. Let $`e : M \to F` be an injective $`C^1`
+map into a normed space, such as the Whitney embedding. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be $`C^3` solutions of $`(du - X_K)^{0,1} = 0` on the plane for
+$`J(z, u)`, whose end loops along the circles $`\|w\| = \exp(2\pi R)`, each capped by the disc
+{forward_lean}`uₖ ∘ endDisc R` of the plane that it bounds, have capped actions converging to $`a_k`
+as $`R \to \infty`, with $`\varepsilon a_k \le A`. Then there are a subsequence $`\varphi`, a finite
+set $`Z` of the plane with $`\#Z \cdot \delta \le A + B` and a map $`v`, continuous off $`Z`, such
+that along $`\varphi` every disc about a point of $`Z` eventually carries energy at least $`\delta`,
+the energy densities are eventually bounded near every point off $`Z`, and the solutions converge to
+$`v` off $`Z`, locally uniformly after applying {lean}`e` and pointwise in {lean}`M`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pssPlanePerturbation_univ
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) {B : ℝ}

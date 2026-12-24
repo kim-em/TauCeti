@@ -10,52 +10,59 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.LimitOrbit
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Neck
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plumbed four-punctured spheres converge to a broken configuration at the long-neck end
 
-Plumb the output end at `∞` of a pair of pants `S'`, with Hamiltonians `Ha`, into the input end
-`q ≠ ∞` of a pair of pants `S`, with Hamiltonians `Hb q = Ha ∞`, along a neck of length `L`. The
-result is the four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ_L(1)}`, for the plumbing map
-`ψ_L = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, with the plumbed perturbation
-`TauCeti.Floer.plumbedPerturbation`. As `L → ∞` these domains break into the two pairs of pants:
-this is the broken-product end of the one-parameter family of four-punctured spheres behind the
-associativity of the pair-of-pants product.
+Plumb the output end at $`\infty` of a pair of pants $`S'`, with Hamiltonians $`\mathit{Ha}`, into
+the input end $`q \ne \infty` of a pair of pants $`S`, with Hamiltonians
+$`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, along a neck of length $`L`. The result is the
+four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi_L(1)\}`, for the plumbing map
+$`\psi_L = {}` {name}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap` applied to $`q` and $`L`,
+with the plumbed perturbation {name}`TauCeti.Floer.plumbedPerturbation`. As $`L \to \infty` these
+domains break into the two pairs of pants: this is the broken-product end of the one-parameter
+family of four-punctured spheres behind the associativity of the pair-of-pants product.
 
-This file assembles the broken configuration at that end in a closed manifold `M`
-(`exists_pos_forall_exists_strictMono_levels_and_tendsto_plumbedPerturbation_longNeck`, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`), the plumbed counterpart of the broken limits
-of the capping and comparison families at their long-neck ends. Let `uₖ` be smooth solutions on
-`Σ_{Lₖ}`, `Lₖ → ∞`, of Floer energy at most `E₀`. Along one subsequence:
+This file assembles the broken configuration at that end in a closed manifold $`M`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_plumbedPerturbation_longNeck)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_plumbedPerturbation_longNeck`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), the plumbed counterpart of the
+broken limits of the capping and comparison families at their long-neck ends. Let $`u_k` be smooth
+solutions on $`\Sigma_{L_k}`, $`L_k \to \infty`, of Floer energy at most $`E_0`. Along one
+subsequence:
 
-* **The two pieces.** The solutions converge off a finite set `Z ⊆ S` of bubbling points to a `C¹`
-  Floer pair of pants `v` of the data of `S`, and, read through the plumbing maps, off a finite set
-  `Z' ⊆ S` to a `C¹` Floer pair of pants `v'` of the data of `S'`, and the loops of `v` and `v'`
-  along each of their ends converge to one-periodic orbits `y r` of `Hb r` and `y' r` of `Ha r`
-  (`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`).
-* **The neck.** The neck between the pieces breaks into a chain of Floer cylinders of `Hb q`
-  (`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`), which runs from the
-  orbit `y q` of `v` at the end `q` to the orbit `y' ∞` of `v'` at its output end; without levels,
-  `y q = y' ∞`.
+* *The two pieces.* The solutions converge off a finite set $`Z \subseteq S` of bubbling points to a
+  $`C^1` Floer pair of pants $`v` of the data of $`S`, and, read through the plumbing maps, off a
+  finite set $`Z' \subseteq S` to a $`C^1` Floer pair of pants $`v'` of the data of $`S'`, and the
+  loops of $`v` and $`v'` along each of their ends converge to one-periodic orbits $`y(r)` of
+  $`\mathit{Hb}(r)` and $`y'(r)` of $`\mathit{Ha}(r)`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces)}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`).
+* *The neck.* The neck between the pieces breaks into a chain of Floer cylinders of
+  $`\mathit{Hb}(q)`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck)}`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`),
+  which runs from the orbit $`y(q)` of $`v` at the end $`q` to the orbit $`y' \infty` of $`v'` at
+  its output end; without levels, $`y q = y' \infty`.
 
 The chain along the neck is matched to the limits on the pieces through its matching clause: the
 solutions converge to the limits pointwise off finite sets, which the neck leaves far out, at the
-points `φ'_q(s, 0)` of the receiving pair of pants for `s → ∞` and at the points `ψ_{Lₖ}(φ_∞(s, 0))`
-of the inserted one for `s → -∞`.
+points $`\varphi'_q(s, 0)` of the receiving pair of pants for $`s \to \infty` and at the points
+$`\psi_{L_k}(\varphi_{\infty}(s, 0))` of the inserted one for $`s \to -\infty`.
 
-The chains of levels along the four free ends, the ends `r ≠ q` of `S` and the inputs `p ≠ ∞` of
-`S'` read through `ψ_{Lₖ}`, are those of
-`exists_pos_forall_exists_strictMono_forall_levels_plumbedPerturbation`, which needs more
-hypotheses: the solutions converge along every free end to given orbits, and `Jₖ` is the end
-structure along every free end. Under these hypotheses the full configuration, with the pieces
-stated through `TauCeti.SmoothTwoForm.IsFloerLimitOn` and the chains through
-`TauCeti.SmoothTwoForm.IsLevelChain`, is
-`exists_pos_forall_exists_strictMono_forall_levels_and_tendsto_plumbedPerturbation_longNeck`:
+The chains of levels along the four free ends, the ends $`r \ne q` of $`S` and the inputs
+$`p \ne \infty` of $`S'` read through $`\psi_{L_k}`, are those of
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_plumbedPerturbation)}`exists_pos_forall_exists_strictMono_forall_levels_plumbedPerturbation`,
+which needs more hypotheses: the solutions converge along every free end to given orbits, and $`J_k`
+is the end structure along every free end. Under these hypotheses the full configuration, with the
+pieces stated through {name}`TauCeti.SmoothTwoForm.IsFloerLimitOn` and the chains through
+{name}`TauCeti.SmoothTwoForm.IsLevelChain`, is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_forall_levels_and_tendsto_plumbedPerturbation_longNeck)}`exists_pos_forall_exists_strictMono_forall_levels_and_tendsto_plumbedPerturbation_longNeck`:
 
-* **The free ends.** Along each free end `r ≠ q` of the receiving pair of pants, read in its
-  positive end chart `φ'_r`, and each input `p` of the inserted one, read through `ψ_{Lₖ} ∘ φ'_p`,
-  the solutions converge to a chain of Floer cylinders of the end data, which runs from the end
-  orbit of `v` or `v'` there to the orbit of the solutions there.
+* *The free ends.* Along each free end $`r \ne q` of the receiving pair of pants, read in its
+  positive end chart $`\varphi'_r`, and each input $`p` of the inserted one, read through
+  $`\psi_{L_k} \circ \varphi'_p`, the solutions converge to a chain of Floer cylinders of the end
+  data, which runs from the end orbit of $`v` or $`v'` there to the orbit of the solutions there.
 
 Those chains persist along every further subsequence, so they are extracted first, and the first
 theorem is applied to the solutions along the subsequence they give. The bubble trees at the
@@ -64,9 +71,9 @@ treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
 -/
 
@@ -88,17 +95,19 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {e : M → F}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [NormedSpace ℝ F] in
-/-- **The limits on the two pieces fix the ends of the chain along the neck.** Let maps `uₙ`
-converge pointwise to `v` on `S` off a finite set `Z`, with the loops of `v` along the input end
-`q` converging to `y`, and let their readings `uₙ ∘ ψ_{Lₙ}` through the plumbing maps converge
-pointwise to `v'` on `S` off a finite set `Z'`, with the loops of `v'` along the output end `∞`
-converging to `y'`, as in
-`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`. Then
-every conclusion `P` that holds for all maps `g` on the receiving pair of pants and `g'` on the
-inserted one which are limits of the `uₙ` far out along the neck, at the points `φ'_q(s, 0)` and
-`ψ_{Lₙ}(φ_∞(s, 0))`, with end orbits `y` and `y'`, holds. This is the form of the matching clause of
-`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`, in which the output end of
-the inserted pair of pants is read in `φ_∞(s, t)` with `s → -∞`. -/
+/-- *The limits on the two pieces fix the ends of the chain along the neck.* Let maps $`u_n`
+converge pointwise to {lean}`v` on $`S` off a finite set {lean}`Z`, with the loops of {lean}`v`
+along the input end {lean}`q` converging to {lean}`y`, and let their readings
+$`u_n \circ \psi_{L_n}` through the plumbing maps converge pointwise to {lean}`v'` on $`S` off a
+finite set {lean}`Z'`, with the loops of {lean}`v'` along the output end $`\infty` converging to
+{lean}`y'`, as in
+{name}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`.
+Then every conclusion {lean}`P` that holds for all maps $`g` on the receiving pair of pants and
+$`g'` on the inserted one which are limits of the $`u_n` far out along the neck, at the points
+$`\varphi'_q(s, 0)` and $`\psi_{L_n}(\varphi_{\infty}(s, 0))`, with end orbits {lean}`y` and
+{lean}`y'`, holds. This is the form of the matching clause of
+{name}`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`, in which the output end
+of the inserted pair of pants is read in $`\varphi_{\infty}(s, t)` with $`s \to -\infty`. -/
 private theorem of_tendsto_plumbed_pieces (he : Continuous e) (hq : q ≠ inf) {L : ℕ → ℝ}
     {u : ℕ → ℝ × ℝ → M} {v v' : ℝ × ℝ → M} {Z Z' : Finset (ℝ × ℝ)} {y y' : ℝ → M}
     (hpt : ∀ z ∈ thricePuncturedSphereReal \ ↑Z, Tendsto (fun n ↦ u n z) atTop (𝓝 (v z)))
@@ -129,40 +138,45 @@ private theorem of_tendsto_plumbed_pieces (he : Continuous e) (hq : q ≠ inf) {
       (he.tendsto _).comp (hyp 0)
   · simpa [comp_def] using (he.tendsto _).comp ((hy'p 0).comp tendsto_neg_atBot_atTop)
 
-/-- **Solutions on plumbed four-punctured spheres converge to a broken configuration at the
-long-neck end.** Let `ω` be a nondegenerate two-form on a closed manifold `M`. Plumb the output end
-of a pair of pants with Hamiltonians `Ha` into the input end `q ≠ ∞` of a pair of pants with
-Hamiltonians `Hb`, with `Hb q = Ha ∞`. Let all `Ha r` and `Hb r` be `C⁴`, of period one and with
-every one-periodic orbit nondegenerate. Let `J`, `J'` be structures over the two pieces and `Jq`,
-`Jq'` end structures as in
-`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`, with
-`Jq q` moreover `C³` on `ℝ × M`, and let `e : M → F` be a `C¹` injective map with injective
-differential into a finite-dimensional normed space, such as a Whitney embedding. Then there are a
-threshold `δ > 0` of the pieces and constants `δ'`, `ℓ`, `κ > 0` of the neck with the following
-property.
+/-- *Solutions on plumbed four-punctured spheres converge to a broken configuration at the long-neck
+end.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`. Plumb the output end
+of a pair of pants with Hamiltonians {lean}`Ha` into the input end $`q \ne \infty` of a pair of
+pants with Hamiltonians {lean}`Hb`, with $`\mathit{Hb}(q) = \mathit{Ha}(\infty)`. Let all
+$`\mathit{Ha}(r)` and $`\mathit{Hb}(r)` be $`C^4`, of period one and with every one-periodic orbit
+nondegenerate. Let {lean}`J`, {lean}`J'` be structures over the two pieces and {lean}`Jq`,
+{lean}`Jq'` end structures as in
+{name}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`,
+with {lean}`Jq q` moreover $`C^3` on $`\mathbb{R} \times M`, and let $`e : M \to F` be a $`C^1`
+injective map with injective differential into a finite-dimensional normed space, such as a Whitney
+embedding. Then there are a threshold $`\delta > 0` of the pieces and constants $`\delta'`,
+$`\mathcal{l}`, $`\kappa > 0` of the neck with the following property.
 
-Let `uₖ` be smooth solutions on the plumbed spheres `Σ_{Lₖ}` of the Floer equation of the plumbed
-perturbation for structures `Jₖ`, with `4 < Lₖ → ∞` and Floer energy at most `E₀`. Let `Jₖ` be `J`
-on the truncation `S_{(Lₖ - 2)/2}`, `J'` on its image under `ψ_{Lₖ}`, and the end structure `J_q(t)`
-on the neck `φ'_q(s, t)`, `2 ≤ s ≤ Lₖ - 2`. Then along a subsequence `φ`:
+Let $`u_k` be smooth solutions on the plumbed spheres $`\Sigma_{L_k}` of the Floer equation of the
+plumbed perturbation for structures $`J_k`, with $`4 < L_k \to \infty` and Floer energy at most
+$`E_0`. Let $`J_k` be {lean}`J` on the truncation $`S_{(L_k - 2)/2}`, {lean}`J'` on its image under
+$`\psi_{L_k}`, and the end structure $`J_q(t)` on the neck $`\varphi'_q(s, t)`,
+$`2 \le s \le L_k - 2`. Then along a subsequence $`\varphi`:
 
-* the solutions converge off a finite set `Z ⊆ S` with `#Z * δ ≤ E₀`, at whose points energy
-  at least `δ` concentrates, to a `C¹` solution `v` of the pair-of-pants data of `Hb` and `J`, and,
-  read through the plumbing maps, off a finite set `Z' ⊆ S` with `#Z' * δ ≤ E₀` to a `C¹` solution
-  `v'` of the pair-of-pants data of `Ha` and `J'`, locally uniformly after applying `e` and
-  pointwise in `M`, the energies of `v` and `v'` adding up to at most `E₀`;
-* the loops of `v` along each end `r` converge to a one-periodic orbit `y r` of `Hb r`, and those
-  of `v'` to a one-periodic orbit `y' r` of `Ha r`, pointwise in `M` and uniformly after applying
-  `e`;
-* along the neck, the readings `u_(φ n) ∘ φ'_q` converge to a chain of levels with the properties
-  of `exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`, which runs from
-  `y q` to `y' ∞`: its orbits `γ 0, …, γ m` satisfy `γ 0 = y q` and `γ m = y' ∞` when `m > 0`,
-  and `y q = y' ∞` when there is no level.
+* the solutions converge off a finite set $`Z \subseteq S` with $`\#Z \cdot \delta \le E_0`, at
+  whose points energy at least $`\delta` concentrates, to a $`C^1` solution $`v` of the
+  pair-of-pants data of {lean}`Hb` and {lean}`J`, and, read through the plumbing maps, off a finite
+  set $`Z' \subseteq S` with $`\#Z' \cdot \delta \le E_0` to a $`C^1` solution $`v'` of the
+  pair-of-pants data of {lean}`Ha` and {lean}`J'`, locally uniformly after applying {lean}`e` and
+  pointwise in {lean}`M`, the energies of $`v` and $`v'` adding up to at most $`E_0`;
+* the loops of $`v` along each end $`r` converge to a one-periodic orbit $`y(r)` of
+  $`\mathit{Hb}(r)`, and those of $`v'` to a one-periodic orbit $`y'(r)` of $`\mathit{Ha}(r)`,
+  pointwise in {lean}`M` and uniformly after applying {lean}`e`;
+* along the neck, the readings $`u_{\varphi n} \circ \varphi'_q` converge to a chain of levels with
+  the properties of {name}`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`,
+  which runs from $`y(q)` to $`y' \infty`: its orbits $`\gamma 0, \ldots, \gamma m` satisfy
+  $`\gamma 0 = y q` and $`\gamma m = y' \infty` when $`m > 0`, and $`y q = y' \infty` when there is
+  no level.
 
 The chains of levels along the free ends are not part of this statement; under the further
-hypotheses of `exists_pos_forall_exists_strictMono_forall_levels_plumbedPerturbation` they are added
-on the same subsequence by
-`exists_pos_forall_exists_strictMono_forall_levels_and_tendsto_plumbedPerturbation_longNeck`. -/
+hypotheses of {name}`exists_pos_forall_exists_strictMono_forall_levels_plumbedPerturbation` they are
+added on the same subsequence by
+{forward}`exists_pos_forall_exists_strictMono_forall_levels_and_tendsto_plumbedPerturbation_longNeck`.
+-/
 theorem exists_pos_forall_exists_strictMono_levels_and_tendsto_plumbedPerturbation_longNeck
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -400,46 +414,52 @@ variable [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (
 
 include hω hq hab hHa hHb hHas hHbs hnda hndb hndinf hJ hJ' hJt hJ't hJq hJq' hJqp hJqp' hJqs
   hJqs' hJqs₃' hJend hJend' he he_inj hde hJc hJ'c in
-/-- **Plumbed four-punctured spheres converge to a broken configuration at the long-neck end, with
-the chains along the free ends.** Let `ω` be a nondegenerate two-form on a closed manifold `M`.
-Plumb the output end of a pair of pants with Hamiltonians `Ha` into the input end `q ≠ ∞` of a pair
-of pants with Hamiltonians `Hb`, with `Hb q = Ha ∞`. Let all `Ha r` and `Hb r` be period-one and
-`C⁴`, with all one-periodic orbits of every `Ha r`, every `Hb r` and of the reversed output
-Hamiltonian `H'_∞ = positiveEndHamiltonian Hb ∞` nondegenerate. Let `J` and `J'` be structures
-over the two pairs of pants and `Jq r`, `Jq' r` end structures as in
-`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`, with
-every `Jq r` and the input structures `Jq' p`, `p ≠ ∞`, moreover `C³` on `ℝ × M`, and let
-`e : M → F` be a `C¹` injective map with injective differential into a finite-dimensional normed
-space, such as a Whitney embedding. Then there are a threshold `δ > 0` of the pieces, constants
-`δn`, `ℓn`, `κn > 0` of the neck, and constants `δb r`, `ℓb r`, `κb r > 0` of each free end `r ≠ q`
-of the receiving pair of pants and `δa p`, `ℓa p`, `κa p > 0` of each input `p ≠ ∞` of the
-inserted one, with the following property.
+/-- *Plumbed four-punctured spheres converge to a broken configuration at the long-neck end, with
+the chains along the free ends.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`. Plumb the output end of a pair of pants with Hamiltonians {lean}`Ha` into the input end
+$`q \ne \infty` of a pair of pants with Hamiltonians {lean}`Hb`, with
+$`\mathit{Hb}(q) = \mathit{Ha}(\infty)`. Let all $`\mathit{Ha}(r)` and $`\mathit{Hb}(r)` be
+period-one and $`C^4`, with all one-periodic orbits of every $`\mathit{Ha}(r)`, every
+$`\mathit{Hb}(r)` and of the reversed output Hamiltonian $`H'_\infty`, that is
+{lean}`positiveEndHamiltonian Hb inf` nondegenerate. Let {lean}`J` and {lean}`J'` be structures over
+the two pairs of pants and $`\mathit{Jq}(r)`, $`\mathit{Jq}'(r)` end structures as in
+{name}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`,
+with every $`\mathit{Jq}(r)` and the input structures $`\mathit{Jq}'(p)`, $`p \ne \infty`, moreover
+$`C^3` on $`\mathbb{R} \times M`, and let $`e : M \to F` be a $`C^1` injective map with injective
+differential into a finite-dimensional normed space, such as a Whitney embedding. Then there are a
+threshold $`\delta > 0` of the pieces, constants $`\delta_n`, $`\ell_n`, $`\kappa_n > 0` of the
+neck, and constants $`\delta_b(r)`, $`\ell_b(r)`, $`\kappa_b(r) > 0` of each free end $`r \ne q` of
+the receiving pair of pants and $`\delta_a(p)`, $`\ell_a(p)`, $`\kappa_a(p) > 0` of each input
+$`p \ne \infty` of the inserted one, with the following property.
 
-Let `uₖ` be smooth maps on the plumbed spheres `Σ_{Lₖ}` solving the Floer equation of the plumbed
-perturbation for structures `Jₖ`, with `4 < Lₖ → ∞` and Floer energy at most `E₀`. Let `Jₖ` be `J`
-on the truncation `S_{(Lₖ - 2)/2}` and `J'` on its image under `ψ_{Lₖ}`, the end structure `J_q(t)`
-on the neck `φ'_q(s, t)`, `2 ≤ s ≤ Lₖ - 2`, the end structure `J_r(±t)` at `φ'_r(s, t)`, `s ≥ 2`,
-for each free end `r`, and `J'_p(t)` at `ψ_{Lₖ}(φ'_p(s, t))`, `s ≥ 2`, for each input `p`. Let the
-solutions converge at `t = 0`, after applying `e`, to a one-periodic orbit `x r` of `H'_r` along
-each free end `r`, and to a one-periodic orbit `x' p` of `Ha p` along each input `p`. Then along a
-subsequence `φ`:
+Let $`u_k` be smooth maps on the plumbed spheres $`\Sigma_{L_k}` solving the Floer equation of the
+plumbed perturbation for structures $`J_k`, with $`4 < L_k \to \infty` and Floer energy at most
+$`E_0`. Let $`J_k` be {lean}`J` on the truncation $`S_{(L_k - 2)/2}` and {lean}`J'` on its image
+under $`\psi_{L_k}`, the end structure $`J_q(t)` on the neck $`\varphi'_q(s, t)`,
+$`2 \le s \le L_k - 2`, the end structure $`J_r(\pm t)` at $`\varphi'_r(s, t)`, $`s \ge 2`, for each
+free end $`r`, and $`J'_p(t)` at $`\psi_{L_k}(\varphi'_p(s, t))`, $`s \ge 2`, for each input $`p`.
+Let the solutions converge at $`t = 0`, after applying {lean}`e`, to a one-periodic orbit $`x(r)` of
+$`H'_r` along each free end $`r`, and to a one-periodic orbit $`x'(p)` of $`\mathit{Ha}(p)` along
+each input $`p`. Then along a subsequence $`\varphi`:
 
-* the solutions converge on `S`, off a finite set `Z ⊆ S` with `#Z * δ ≤ E₀` at whose points energy
-  at least `δ` concentrates, to a solution `v` of the pair-of-pants data of `Hb` and `J`, and read
-  through `ψ_{L_(φ n)}`, off a finite set `Z' ⊆ S` with `#Z' * δ ≤ E₀`, to a solution `v'` of the
-  pair-of-pants data of `Ha` and `J'`, in the sense of `TauCeti.SmoothTwoForm.IsFloerLimitOn`, and
-  the energies of `v` and `v'` add up to at most `E₀`;
-* the loops of `v` along each end `r` converge to a one-periodic orbit `y r` of `Hb r`, and those of
-  `v'` to a one-periodic orbit `y' r` of `Ha r`;
-* along each free end `r`, the readings `u_(φ n) ∘ φ'_r` converge to a chain of levels
-  (`TauCeti.SmoothTwoForm.IsLevelChain`) at heights above `3`, with no energy concentrating far
-  from the heights, from the orbit `t ↦ y r (±t)` to `x r`;
-* along each input `p`, the readings `u_(φ n) ∘ ψ_{L_(φ n)} ∘ φ'_p` converge to such a chain from
-  `y' p` to `x' p`;
-* along the neck, the readings `u_(φ n) ∘ φ'_q` converge to a chain of levels with the properties
-  of `exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`, which runs from `y q`
-  to `y' ∞`: its orbits `γ 0, …, γ m` satisfy `γ 0 = y q` and `γ m = y' ∞` when `m > 0`, and
-  `y q = y' ∞` when there is no level. -/
+* the solutions converge on $`S`, off a finite set $`Z \subseteq S` with $`\#Z \cdot \delta \le E_0`
+  at whose points energy at least $`\delta` concentrates, to a solution $`v` of the pair-of-pants
+  data of {lean}`Hb` and {lean}`J`, and read through $`\psi_{L_{\varphi n}}`, off a finite set
+  $`Z' \subseteq S` with $`\#Z' \cdot \delta \le E_0`, to a solution $`v'` of the pair-of-pants data
+  of {lean}`Ha` and {lean}`J'`, in the sense of {name}`TauCeti.SmoothTwoForm.IsFloerLimitOn`, and
+  the energies of $`v` and $`v'` add up to at most $`E_0`;
+* the loops of $`v` along each end $`r` converge to a one-periodic orbit $`y(r)` of
+  $`\mathit{Hb}(r)`, and those of $`v'` to a one-periodic orbit $`y'(r)` of $`\mathit{Ha}(r)`;
+* along each free end $`r`, the readings $`u_{\varphi n} \circ \varphi'_r` converge to a chain of
+  levels ({name}`TauCeti.SmoothTwoForm.IsLevelChain`) at heights above $`3`, with no energy
+  concentrating far from the heights, from the orbit $`t \mapsto y r (\pm t)` to $`x(r)`;
+* along each input $`p`, the readings $`u_{\varphi n} \circ \psi_{L_{\varphi n}} \circ \varphi'_p`
+  converge to such a chain from $`y'(p)` to $`x'(p)`;
+* along the neck, the readings $`u_{\varphi n} \circ \varphi'_q` converge to a chain of levels with
+  the properties of {name}`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`,
+  which runs from $`y(q)` to $`y' \infty`: its orbits $`\gamma 0, \ldots, \gamma m` satisfy
+  $`\gamma 0 = y q` and $`\gamma m = y' \infty` when $`m > 0`, and $`y q = y' \infty` when there is
+  no level. -/
 theorem exists_pos_forall_exists_strictMono_forall_levels_and_tendsto_plumbedPerturbation_longNeck :
     ∃ δ > (0 : ℝ), ∃ δn > (0 : ℝ), ∃ ℓn > (0 : ℝ), ∃ κn > (0 : ℝ),
     ∃ δb ℓb κb : {r : Puncture // r ≠ q} → ℝ, (∀ r, 0 < δb r ∧ 0 < ℓb r ∧ 0 < κb r) ∧

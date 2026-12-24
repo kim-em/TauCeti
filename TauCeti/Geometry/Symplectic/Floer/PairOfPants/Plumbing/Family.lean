@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Defs
 
+set_option doc.verso true
+
 /-!
 # Smooth Hamiltonian data along a plumbing family
 
 The Hamiltonian perturbation on a plumbed four-punctured sphere varies smoothly with the
-neck length, not merely on each fixed domain. More precisely, it is jointly `C^n` in length,
-domain point and target point on the total space with `L > 4` and with the moving punctures
+neck length, not merely on each fixed domain. More precisely, it is jointly $`C^n` in length,
+domain point and target point on the total space with $`L > 4` and with the moving punctures
 removed. The target can be an arbitrary manifold, including a product carrying external
 parameters. This gives the coefficient regularity needed to differentiate a family of
 inhomogeneous Cauchy–Riemann equations before selecting regular perturbations.
@@ -23,9 +25,10 @@ plumbing coordinate and the inverse plumbing scale acting on covectors; both var
 every finite length. No smooth extension to the broken domain at infinite length is asserted.
 
 The open-overlap argument is the Hamiltonian counterpart of
-`TauCeti.Floer.contMDiffAt_plumbedAlmostComplex`. The underlying plumbing and perturbation
-conventions follow McDuff–Salamon, *J-holomorphic curves and symplectic topology*, Section 10.9,
-and Seidel, *Fukaya categories and Picard–Lefschetz theory*, Section 9.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.AlmostComplex.Plumbing")}`TauCeti.Floer.contMDiffAt_plumbedAlmostComplex`.
+The underlying plumbing and perturbation conventions follow McDuff–Salamon, _J-holomorphic curves
+and symplectic topology_, Section 10.9, and Seidel, _Fukaya categories and Picard–Lefschetz theory_,
+Section 9.
 -/
 
 public noncomputable section
@@ -39,7 +42,7 @@ variable {M E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
   {Ha Hb : Puncture → ℝ → M → ℝ} {q : Puncture} {L : ℝ}
 
-/-- The plumbed Hamiltonian one-form is jointly `C^n` in neck length, domain point and target
+/-- The plumbed Hamiltonian one-form is jointly $`C^n` in neck length, domain point and target
 point, including across the moving half-neck. The four punctures are excluded at the given
 length; no compactness, nondegeneracy or symplectic structure on the target is needed. -/
 theorem contMDiffAt_plumbedPerturbation_family {n : ℕ∞} (hq : q ≠ inf)

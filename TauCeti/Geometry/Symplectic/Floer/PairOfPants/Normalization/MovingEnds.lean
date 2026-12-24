@@ -9,64 +9,70 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.MovingEnds
 import TauCeti.Geometry.Symplectic.Complex.Line
 import TauCeti.Topology.Separation.Basic
 import TauCeti.Topology.Instances.Real.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing the Hamiltonians of a sphere with moving input ends
 
 A Hamiltonian is determined by its Hamiltonian vector field only up to a function of time:
-`H(t, x)` and `H(t, x) + k(t)` generate the same flow, have the same one-periodic orbits and give
+$`H(t, x)` and $`H(t, x) + k(t)` generate the same flow, have the same one-periodic orbits and give
 the same Floer equation. This file shows how the energy identity of a sphere with moving input
 ends,
 
-`∫ E = ∫ u^*ω + (∑ i, ∫₀¹ H_i(t, x_i(t)) dt - ∫₀¹ Hout(t, xout(t)) dt) - ∫ R_K(u)`
+$`\int E = \int u^*\omega + \left(\sum_i \int_0^1 H_i(t, x_i(t))\,dt - \int_0^1 \operatorname{Hout}(t, \operatorname{xout}(t))\,dt\right) - \int R_K(u)`
 
-(`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation`),
-absorbs a change of normalization of the input Hamiltonians `H i` and of the output Hamiltonian
-`Hout`, for a manifold target with a two-form `ω`, such as a closed symplectic manifold. The
-spheres with moving input ends carry the family of four-punctured spheres that compares the two
-compositions of the pair-of-pants product, so this is the normalization bookkeeping of that
-family's energy identity.
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation`),
+absorbs a change of normalization of the input Hamiltonians $`H_i` and of the output Hamiltonian
+$`\operatorname{Hout}`, for a manifold target with a two-form $`\omega`, such as a closed symplectic
+manifold. The spheres with moving input ends carry the family of four-punctured spheres that
+compares the two compositions of the pair-of-pants product, so this is the normalization bookkeeping
+of that family's energy identity.
 
-The datum `TauCeti.Floer.puncturedSpherePerturbation c a H Hout` is additive in the Hamiltonians,
-so normalizing `H i` by `k i` and `Hout` by `kout` adds to it the datum `κ` of the
-target-independent Hamiltonians `k i` and `kout`, which has no Hamiltonian vector field
-(`TauCeti.Floer.puncturedSpherePerturbation_add_const`). Consequently:
+The datum {name}`TauCeti.Floer.puncturedSpherePerturbation` of $`c`, $`a`, $`H` and
+$`\operatorname{Hout}` is additive in the Hamiltonians, so normalizing $`H_i` by $`k_i` and
+$`\operatorname{Hout}` by $`\operatorname{kout}` adds to it the datum $`\kappa` of the
+target-independent Hamiltonians $`k_i` and $`\operatorname{kout}`, which has no Hamiltonian vector
+field ({name}`TauCeti.Floer.puncturedSpherePerturbation_add_const`). Consequently:
 
-* the perturbed derivative `du - X_K`, hence the Floer equation, and the Floer energy density are
+* the perturbed derivative $`du - X_K`, hence the Floer equation, and the Floer energy density are
   unchanged
-  (`TauCeti.SmoothTwoForm.perturbedMFDeriv_puncturedSpherePerturbation_add_const`,
-  `TauCeti.SmoothTwoForm.floerEnergyDensity_puncturedSpherePerturbation_add_const`);
-* off the centers of the input ends, the curvature changes by the curvature of `κ`, which does not
-  depend on the target point
-  (`TauCeti.SmoothTwoForm.hamiltonianCurvature_puncturedSpherePerturbation_add_const`,
-  `TauCeti.SmoothTwoForm.hamiltonianCurvature_puncturedSpherePerturbation_const_target`);
-* for nonzero scales and pairwise disjoint end discs inside the disc of radius `2 exp(2π)`, the
-  hypotheses of the moving-ends energy identity, and period-one `C¹` functions `k i` and `kout`,
-  the curvature of `κ` integrates over the sphere minus its punctures to
-  `∑ i, ∫₀¹ k i - ∫₀¹ kout`
-  (`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_puncturedSpherePerturbation_const`).
+  ({forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_puncturedSpherePerturbation_add_const`,
+  {forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_puncturedSpherePerturbation_add_const`);
+* off the centers of the input ends, the curvature changes by the curvature of $`\kappa`, which does
+  not depend on the target point
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_puncturedSpherePerturbation_add_const`,
+  {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_puncturedSpherePerturbation_const_target`);
+* for nonzero scales and pairwise disjoint end discs inside the disc of radius $`2 \exp(2\pi)`, the
+  hypotheses of the moving-ends energy identity, and period-one $`C^1` functions $`k_i` and
+  $`\operatorname{kout}`, the curvature of $`\kappa` integrates over the sphere minus its punctures
+  to $`\sum_i \int_0^1 k_i - \int_0^1 \operatorname{kout}`
+  ({forward}`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_puncturedSpherePerturbation_const`).
 
-So, under the same hypotheses on the input ends, for period-one `C¹` Hamiltonians `H i`, `Hout`
-and normalizations `k i`, `kout`, along every map whose curvature for `H` and `Hout` is
-integrable, the integrated curvature changes by `∑ i, ∫₀¹ k i - ∫₀¹ kout`
-(`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_puncturedSpherePerturbation_add_const`),
-which is exactly the change of the Hamiltonian terms at the asymptotic loops. The two changes
-cancel in the energy identity, as they must, since the energy itself is unchanged.
+So, under the same hypotheses on the input ends, for period-one $`C^1` Hamiltonians $`H_i`,
+$`\operatorname{Hout}` and normalizations $`k_i`, $`\operatorname{kout}`, along every map whose
+curvature for $`H` and $`\operatorname{Hout}` is integrable, the integrated curvature changes by
+$`\sum_i \int_0^1 k_i - \int_0^1 \operatorname{kout}`
+({forward}`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_puncturedSpherePerturbation_add_const`),
+which is exactly the change of the Hamiltonian terms at the asymptotic loops. The two changes cancel
+in the energy identity, as they must, since the energy itself is unchanged.
 
-The curvature of `κ` is the exterior derivative `∂_s κ_t - ∂_t κ_s` of a one-form on the domain,
-the same for every target. Its integral is computed once, on `ℂ` with its standard symplectic
-form, by the energy identity along the constant map `0`, whose energy and area vanish.
+The curvature of $`\kappa` is the exterior derivative $`\partial_s \kappa_t - \partial_t \kappa_s`
+of a one-form on the domain, the same for every target. Its integral is computed once, on
+$`\mathbb{C}` with its standard symplectic form, by the energy identity along the constant map $`0`,
+whose energy and area vanish.
 
 This file adapts the normalization bookkeeping of the pair of pants,
-`TauCeti/Geometry/Symplectic/Floer/PairOfPants/Normalization/Basic.lean`, with the same structure
-and proof method, to the `ι`-indexed datum `TauCeti.Floer.puncturedSpherePerturbation`; the pair
-of pants is its case of two input ends
-(`TauCeti.Floer.puncturedSpherePerturbation_eq_pairOfPantsPerturbation`), and the integrated
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Normalization.Basic`, with the same
+structure and proof method, to the $`\iota`-indexed datum
+{name}`TauCeti.Floer.puncturedSpherePerturbation`; the pair of pants is its case of two input ends
+({name}`TauCeti.Floer.puncturedSpherePerturbation_eq_pairOfPantsPerturbation`), and the integrated
 curvature statements of that file are derived from the ones here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the energy identity.
 -/
 
@@ -83,7 +89,7 @@ namespace Floer
 variable {M ι : Type*} [Fintype ι]
 
 /-- The components of the datum of target-independent Hamiltonians, as functions of the domain
-point alone: their values at any target point `y`. -/
+point alone: their values at any target point {lean}`y`. -/
 private theorem puncturedSpherePerturbation_const_target_fun (c a : ι → ℂ) (k : ι → ℝ → ℝ)
     (kout : ℝ → ℝ) (y : M) (v : ℂ) :
     (fun z (x : M) ↦ puncturedSpherePerturbation c a (fun i t (_ : M) ↦ k i t)
@@ -94,7 +100,7 @@ private theorem puncturedSpherePerturbation_const_target_fun (c a : ι → ℂ) 
   rw [puncturedSpherePerturbation_const_target c a k kout _ x y]
 
 /-- The components of the normalized datum are the components of the original one plus those of
-the datum of the normalizing functions, evaluated at any target point `y`. -/
+the datum of the normalizing functions, evaluated at any target point {lean}`y`. -/
 private theorem puncturedSpherePerturbation_add_const_fun (c a : ι → ℂ) (H : ι → ℝ → M → ℝ)
     (Hout : ℝ → M → ℝ) (k : ι → ℝ → ℝ) (kout : ℝ → ℝ) (y : M) (v : ℂ) :
     (fun z x ↦ puncturedSpherePerturbation c a (fun i t y ↦ H i t y + k i t)
@@ -117,9 +123,9 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {ι : Type*} [Fintype ι] {c a : ι → ℂ} {H : ι → ℝ → M → ℝ} {Hout : ℝ → M → ℝ}
   {k : ι → ℝ → ℝ} {kout : ℝ → ℝ}
 
-/-- **Normalizing the Hamiltonians does not change the Floer equation.** The perturbed derivative
-`du - X_K` of any map into `M` is the same for the Hamiltonians `H i`, `Hout` and for
-`H i + k i`, `Hout + kout`. -/
+/-- *Normalizing the Hamiltonians does not change the Floer equation.* The perturbed derivative
+$`du - X_K` of any map into {lean}`M` is the same for the Hamiltonians $`H_i`, {lean}`Hout` and for
+$`H_i + k_i`, $`\operatorname{Hout} + \operatorname{kout}`. -/
 @[simp]
 theorem perturbedMFDeriv_puncturedSpherePerturbation_add_const (ω : SmoothTwoForm I M)
     (c a : ι → ℂ) (H : ι → ℝ → M → ℝ) (Hout : ℝ → M → ℝ) (k : ι → ℝ → ℝ) (kout : ℝ → ℝ)
@@ -136,7 +142,7 @@ theorem perturbedMFDeriv_puncturedSpherePerturbation_add_const (ω : SmoothTwoFo
   rw [puncturedSpherePerturbation_add_const_fun c a H Hout k kout (u 0),
     puncturedSpherePerturbation_add_const_fun c a H Hout k kout (u 0), perturbedMFDeriv_add_const]
 
-/-- **Normalizing the Hamiltonians does not change the energy density.** -/
+/-- *Normalizing the Hamiltonians does not change the energy density.* -/
 @[simp]
 theorem floerEnergyDensity_puncturedSpherePerturbation_add_const (ω : SmoothTwoForm I M)
     (c a : ι → ℂ) (H : ι → ℝ → M → ℝ) (Hout : ℝ → M → ℝ) (k : ι → ℝ → ℝ) (kout : ℝ → ℝ)
@@ -171,9 +177,10 @@ theorem hamiltonianCurvature_puncturedSpherePerturbation_const_target (ω : Smoo
     puncturedSpherePerturbation_const_target_fun c a k kout x, hamiltonianCurvature_const,
     hamiltonianCurvature_const]
 
-/-- **The curvature of the normalized datum.** Off the centers of the input ends, the curvature of
-the datum of the Hamiltonians `H i + k i` and `Hout + kout` is the curvature for `H i` and `Hout`
-plus the curvature of the datum of the target-independent Hamiltonians `k i` and `kout`. -/
+/-- *The curvature of the normalized datum.* Off the centers of the input ends, the curvature of the
+datum of the Hamiltonians $`H_i + k_i` and $`\operatorname{Hout} + \operatorname{kout}` is the
+curvature for $`H_i` and {lean}`Hout` plus the curvature of the datum of the target-independent
+Hamiltonians $`k_i` and {lean}`kout`. -/
 theorem hamiltonianCurvature_puncturedSpherePerturbation_add_const
     (ω : SmoothTwoForm I M) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -208,8 +215,8 @@ theorem hamiltonianCurvature_puncturedSpherePerturbation_add_const
     puncturedSpherePerturbation_const_target_fun c a k kout x]
 
 /-- The curvature of a datum of target-independent Hamiltonians is the exterior derivative of a
-one-form on the domain, whatever the target, so it is the curvature computed on `ℂ` with its
-standard symplectic form, at `0`. -/
+one-form on the domain, whatever the target, so it is the curvature computed on $`\mathbb{C}` with
+its standard symplectic form, at $`0`. -/
 private theorem hamiltonianCurvature_puncturedSpherePerturbation_const_eq_complex
     (ω : SmoothTwoForm I M) (c a : ι → ℂ) (k : ι → ℝ → ℝ) (kout : ℝ → ℝ) (z : ℝ × ℝ) (x : M) :
     ω.hamiltonianCurvature
@@ -230,11 +237,12 @@ private theorem hamiltonianCurvature_puncturedSpherePerturbation_const_eq_comple
   simp only [puncturedSpherePerturbation_def, add_apply, sum_apply, inputEndPerturbation_apply,
     positivePlanePerturbation_def, negativePlanePerturbation_def]
 
-/-- **The integrated curvature of a normalization.** For period-one `C¹` functions `k i` and
-`kout` of time, nonzero scales, and discs `‖w - c i‖ < ‖a i‖ / 2` pairwise disjoint and in the
-disc `‖w‖ ≤ 2 exp (2π)`, the curvature of the datum of the target-independent Hamiltonians `k i`
-and `kout` on `M` integrates over the sphere minus its punctures to `∑ i, ∫₀¹ k i - ∫₀¹ kout`,
-along any map `u`, whatever the configuration of the input ends. -/
+/-- *The integrated curvature of a normalization.* For period-one $`C^1` functions $`k_i` and
+{lean}`kout` of time, nonzero scales, and discs $`\|w - c i\| < \|a i\| / 2` pairwise disjoint and
+in the disc $`\|w\| \le 2 \exp (2\pi)`, the curvature of the datum of the target-independent
+Hamiltonians $`k_i` and {lean}`kout` on {lean}`M` integrates over the sphere minus its punctures to
+$`\sum_i \int_0^1 k_i - \int_0^1 \operatorname{kout}`, along any map {lean}`u`, whatever the
+configuration of the input ends. -/
 theorem setIntegral_hamiltonianCurvature_puncturedSpherePerturbation_const (ω : SmoothTwoForm I M)
     (hk : ∀ i, Periodic (k i) 1) (hks : ∀ i, ContDiff ℝ 1 (k i)) (hkout : Periodic kout 1)
     (hkouts : ContDiff ℝ 1 kout) (ha : ∀ i, a i ≠ 0)
@@ -284,14 +292,17 @@ theorem setIntegral_hamiltonianCurvature_puncturedSpherePerturbation_const (ω :
   simp only [integral_zero', zero_add] at hid
   linarith
 
-/-- **Normalizing the Hamiltonians shifts the integrated curvature.** Along a map whose curvature
-for `H i` and `Hout` is integrable over the sphere minus its punctures, the integrated curvature of
-the datum of the Hamiltonians `H i + k i` and `Hout + kout` is the integrated curvature for `H i`
-and `Hout` plus `∑ i, ∫₀¹ k i - ∫₀¹ kout`. This is also the change of the Hamiltonian terms
-`∑ i, ∫₀¹ H_i(t, x_i(t)) dt - ∫₀¹ Hout(t, xout(t)) dt` of the energy identity
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation`, so the two
-changes cancel and the energy identity for the normalized Hamiltonians is the one for `H i` and
-`Hout`. -/
+/-- *Normalizing the Hamiltonians shifts the integrated curvature.* Along a map whose curvature for
+$`H_i` and {lean}`Hout` is integrable over the sphere minus its punctures, the integrated curvature
+of the datum of the Hamiltonians $`H_i + k_i` and $`\operatorname{Hout} + \operatorname{kout}` is
+the integrated curvature for $`H_i` and {lean}`Hout` plus
+$`\sum_i \int_0^1 k_i - \int_0^1 \operatorname{kout}`. This is also the change of the Hamiltonian
+terms
+$`\sum_i \int_0^1 H_i(t, x_i(t))\,dt - \int_0^1 \operatorname{Hout}(t, \operatorname{xout}(t))\,dt`
+of the energy identity
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_puncturedSpherePerturbation`, so
+the two changes cancel and the energy identity for the normalized Hamiltonians is the one for $`H_i`
+and {lean}`Hout`. -/
 theorem setIntegral_hamiltonianCurvature_puncturedSpherePerturbation_add_const
     (ω : SmoothTwoForm I M) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H i))) (hHout : Periodic Hout 1)

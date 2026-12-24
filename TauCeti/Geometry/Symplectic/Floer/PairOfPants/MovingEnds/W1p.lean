@@ -10,52 +10,59 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Sobolev
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Analysis.Normed.Group.NearbyNorm
 import TauCeti.Analysis.Sobolev.Conformal.Exhaustion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev spaces `W^{1,p}` of a sphere with moving input ends and their Sobolev embedding
+# The Sobolev spaces $`W^{1,p}` of a sphere with moving input ends and their Sobolev embedding
 
 The associativity of the pair-of-pants product is proved with a family of spheres whose input
-punctures move in `ℂ` while the output stays at `∞` (`TauCeti.Floer.associativityPerturbation`).
-For centers `c i`, the sphere with moving input ends is the plane minus the centers, with the
-conformal metric `ρ |dw|²` for the cylindrical weight `ρ(w) = ∑ i |w - c i|⁻² + (1 + |w|²)⁻¹`
-(`TauCeti.Floer.movingEndsWeight`). Gluing a Floer cylinder to an end of a member of the family
-corrects an approximate solution by the Newton iteration of the nonlinear Floer operator, which is
-defined on increments that are continuous, so that they can be inserted into the nonlinear
-coefficients `J(u)` and `X_K(u)`; its Sobolev setting is therefore `W^{1,p}` with `p > 2`.
+punctures move in $`\mathbb{C}` while the output stays at $`\infty`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity")}`TauCeti.Floer.associativityPerturbation`).
+For centers $`c(i)`, the sphere with moving input ends is the plane minus the centers, with the
+conformal metric $`\rho \, |dw|^2` for the cylindrical weight
+$`\rho(w) = \sum_i |w - c(i)|^{-2} + (1 + |w|^2)^{-1}` ({name}`TauCeti.Floer.movingEndsWeight`).
+Gluing a Floer cylinder to an end of a member of the family corrects an approximate solution by the
+Newton iteration of the nonlinear Floer operator, which is defined on increments that are
+continuous, so that they can be inserted into the nonlinear coefficients $`J(u)` and $`X_K(u)`; its
+Sobolev setting is therefore $`W^{1,p}` with $`p > 2`.
 
 This file proves that this weight has bounded geometry for every choice of centers
-(`TauCeti.Floer.hasBoundedGeometry_movingEndsWeight`): the ball of radius `1 / (4 √(ρ z))` about a
-point `z` of the plane minus the centers stays off the centers, and on it `ρ` stays within the
-factor `8` of `ρ z`. Indeed `1 / √(ρ z)` is at most the distance `|w - c i|` to each center
-(`TauCeti.Floer.inv_sqrt_movingEndsWeight_le_norm_sub`), so on the ball each of these distances
-changes by at most half, and at most `1 + |w|` (`TauCeti.Floer.inv_sqrt_movingEndsWeight_le`), so on
-the ball `1 + |w|²` changes by at most the factor `8`. Consequently the Sobolev space
-`TauCeti.ConformalSobolev.W1p` of the sphere with moving input ends embeds continuously into the
-bounded continuous functions for `2 < p < ∞` (`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`).
-The constants `1 / 4` and `8` do not depend on the centers
-(`TauCeti.Floer.forall_ne_and_movingEndsWeight_le_and_le_of_mem_ball`), so neither does the bound
-on the norm of the embedding
-(`TauCeti.Floer.exists_forall_norm_continuousValue_movingEndsWeight_le`), which the Newton
+({forward}`TauCeti.Floer.hasBoundedGeometry_movingEndsWeight`): the ball of radius
+$`1 / (4 \sqrt{\rho z})` about a point $`z` of the plane minus the centers stays off the centers,
+and on it $`\rho` stays within the factor $`8` of $`\rho z`. Indeed $`1 / \sqrt{\rho z}` is at most
+the distance $`|w - c(i)|` to each center
+({name}`TauCeti.Floer.inv_sqrt_movingEndsWeight_le_norm_sub`), so on the ball each of these
+distances changes by at most half, and at most $`1 + |w|`
+({name}`TauCeti.Floer.inv_sqrt_movingEndsWeight_le`), so on the ball $`1 + |w|^2` changes by at most
+the factor $`8`. Consequently the Sobolev space {name}`TauCeti.ConformalSobolev.W1p` of the sphere
+with moving input ends embeds continuously into the bounded continuous functions for
+$`2 < p < \infty` ({name}`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`). The constants
+$`1 / 4` and $`8` do not depend on the centers
+({forward}`TauCeti.Floer.forall_ne_and_movingEndsWeight_le_and_le_of_mem_ball`), so neither does the
+bound on the norm of the embedding
+({forward}`TauCeti.Floer.exists_forall_norm_continuousValue_movingEndsWeight_le`), which the Newton
 iteration uses along families of spheres whose input ends move.
 
 The sphere with moving input ends is the plane minus finitely many points
-(`TauCeti.finite_compl_setOf_forall_equivRealProdCLM_symm_ne`), so the Newton iteration of a
+({name}`TauCeti.finite_compl_setOf_forall_equivRealProdCLM_symm_ne`), so the Newton iteration of a
 conformal metric applies on it with the bound on the reference map required off the centers only
-(`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`).
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Puncture")}`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`).
 
 A solution near a configuration broken at an end is compared with a pre-glued map through their
-difference, which is `C²` off the centers but not compactly supported there. Since
-`ρ^(-1/2) ≤ |w - c i|` and `ρ^(-1/2) ≤ 1 + |w|`, the metric `ρ |dw|²` is at least that of a
-cylinder near every center and near `∞`, and every map that is `C²` on the plane minus the centers
-with orthonormal jet in `Lᵖ(ρ ds dt)`, `1 ≤ p < ∞`, has the class of that jet in `W^{1,p}_0`
-(`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_movingEnds`, from
-`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_puncturedPlane`).
+difference, which is $`C^2` off the centers but not compactly supported there. Since
+$`\rho^{-1/2} \le |w - c i|` and $`\rho^{-1/2} \le 1 + |w|`, the metric $`\rho \, |dw|^2` is at
+least that of a cylinder near every center and near $`\infty`, and every map that is $`C^2` on the
+plane minus the centers with orthonormal jet in $`L^p(\rho ds dt)`, $`1 \le p < \infty`, has the
+class of that jet in $`W^{1,p}_0` ({forward}`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_movingEnds`,
+from {name}`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_puncturedPlane`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.1,
-  on the Sobolev embedding `W^{1,p} ⊂ C⁰` for `p > 2` on surfaces, and Section 3.1, on Sobolev
-  spaces on punctured Riemann surfaces with cylindrical ends.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.1,
+  on the Sobolev embedding $`W^{1,p} \subset C^0` for $`p > 2` on surfaces, and Section 3.1, on
+  Sobolev spaces on punctured Riemann surfaces with cylindrical ends.
 -/
 
 public section
@@ -67,10 +74,10 @@ namespace TauCeti.Floer
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The balls of bounded geometry of a sphere with moving input ends**: the ball of radius
-`1 / (4 √(ρ z))` about a point `z` of the plane minus the centers `c i` lies off the centers, and on
-it the weight `ρ(w) = ∑ i |w - c i|⁻² + (1 + |w|²)⁻¹` stays within the factor `8` of `ρ z`. The
-constants `1 / 4` and `8` do not depend on the centers. -/
+/-- *The balls of bounded geometry of a sphere with moving input ends*: the ball of radius
+$`1 / (4 \sqrt{\rho z})` about a point {lean}`z` of the plane minus the centers $`c(i)` lies off the
+centers, and on it the weight $`\rho(w) = \sum_i |w - c(i)|^{-2} + (1 + |w|^2)^{-1}` stays within
+the factor $`8` of $`\rho z`. The constants $`1 / 4` and $`8` do not depend on the centers. -/
 theorem forall_ne_and_movingEndsWeight_le_and_le_of_mem_ball (c : ι → ℂ) {z y : ℝ × ℝ}
     (hz : ∀ i, Complex.equivRealProdCLM.symm z ≠ c i)
     (hy : y ∈ ball z (1 / 4 / √(movingEndsWeight c z))) :
@@ -106,10 +113,11 @@ theorem forall_ne_and_movingEndsWeight_le_and_le_of_mem_ball (c : ι → ℂ) {z
     (half_norm_le_norm_of_norm_sub_le_half (hdi i))
   exact sub_ne_zero.1 (norm_pos_iff.1 hp)
 
-/-- **The cylindrical weight of a sphere with moving input ends has bounded geometry**: the ball
-of radius `1 / (4 √(ρ z))` about a point `z` of the plane minus the centers `c i` lies off the
-centers, and on it the weight `ρ(w) = ∑ i |w - c i|⁻² + (1 + |w|²)⁻¹` stays within the factor `8` of
-`ρ z` (`TauCeti.Floer.forall_ne_and_movingEndsWeight_le_and_le_of_mem_ball`). -/
+/-- *The cylindrical weight of a sphere with moving input ends has bounded geometry*: the ball of
+radius $`1 / (4 \sqrt{\rho z})` about a point $`z` of the plane minus the centers $`c(i)` lies off
+the centers, and on it the weight $`\rho(w) = \sum_i |w - c(i)|^{-2} + (1 + |w|^2)^{-1}` stays
+within the factor $`8` of $`\rho z`
+({name}`TauCeti.Floer.forall_ne_and_movingEndsWeight_le_and_le_of_mem_ball`). -/
 theorem hasBoundedGeometry_movingEndsWeight (c : ι → ℂ) :
     ConformalSobolev.HasBoundedGeometry {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i}
       (movingEndsWeight c) where
@@ -117,13 +125,13 @@ theorem hasBoundedGeometry_movingEndsWeight (c : ι → ℂ) :
   exists_ball := ⟨1 / 4, by norm_num, 8, fun _ hz _ hy ↦
     forall_ne_and_movingEndsWeight_le_and_le_of_mem_ball c hz hy⟩
 
-/-- **The Sobolev embedding of a sphere with moving input ends is bounded independently of the
-centers.** For `2 < p < ∞` there is a bound `E` on the norm of the Sobolev embedding
-`W^{1,p}_0 → C⁰_b` (`TauCeti.ConformalSobolev.continuousValue`) of the plane minus the centers
-`c i` with the cylindrical weight `TauCeti.Floer.movingEndsWeight c`, the same for all centers: the
-weights have bounded geometry with the common constants `1 / 4` and `8`. So the Newton iteration
-applies uniformly along a family of spheres whose input ends move, such as the plumbed spheres of
-growing neck length. -/
+/-- *The Sobolev embedding of a sphere with moving input ends is bounded independently of the
+centers.* For $`2 < p < \infty` there is a bound $`E` on the norm of the Sobolev embedding
+$`W^{1,p}_0 \to C^0_b` ({name}`TauCeti.ConformalSobolev.continuousValue`) of the plane minus the
+centers $`c(i)` with the cylindrical weight $`\operatorname{movingEndsWeight}(c)`, the same for all
+centers: the weights have bounded geometry with the common constants $`1 / 4` and $`8`. So the
+Newton iteration applies uniformly along a family of spheres whose input ends move, such as the
+plumbed spheres of growing neck length. -/
 theorem exists_forall_norm_continuousValue_movingEndsWeight_le {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 2 < p) (hpt : p ≠ ∞) :
@@ -135,11 +143,12 @@ theorem exists_forall_norm_continuousValue_movingEndsWeight_le {V : Type*}
   exact ⟨E, fun c ↦ hE _ fun _ hz _ hy ↦
     forall_ne_and_movingEndsWeight_le_and_le_of_mem_ball c hz hy⟩
 
-/-- **Maps with `Lᵖ` orthonormal jets lie in `W^{1,p}_0` of a sphere with moving input ends.** For
-`1 ≤ p < ∞` and centers `c i`, if a map `ξ` is `C²` on the plane minus the centers and its
-orthonormal jet `(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` for the cylindrical weight
-`ρ = TauCeti.Floer.movingEndsWeight c` lies in `Lᵖ(ρ ds dt)`, then the class of that jet lies in
-`W^{1,p}_0`, although `ξ` need not be compactly supported off the centers. -/
+/-- *Maps with $`L^p` orthonormal jets lie in $`W^{1,p}_0` of a sphere with moving input ends.* For
+$`1 \le p < \infty` and centers $`c(i)`, if a map {lean}`ξ` is $`C^2` on the plane minus the centers
+and its orthonormal jet $`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)` for the
+cylindrical weight $`\rho =` {lean}`TauCeti.Floer.movingEndsWeight c` lies in $`L^p(\rho ds dt)`,
+then the class of that jet lies in $`W^{1,p}_0`, although {lean}`ξ` need not be compactly supported
+off the centers. -/
 theorem toLp_orthonormalJet_mem_W1p_movingEnds {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {p : ℝ≥0∞} [Fact (1 ≤ p)] {c : ι → ℂ} (hpt : p ≠ ∞) {ξ : ℝ × ℝ → V}
     (hξ : ContDiffOn ℝ 2 ξ {z | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i})

@@ -7,47 +7,54 @@ module
 
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing.DetLine
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a cylinder operator glued into an end of a sphere with moving input ends
 
-A sphere with moving input ends is the plane minus the centers `c i` of its input ends, with
-nonzero scales `a i`, and an output end at `∞`; the associativity family of the pair-of-pants
+A sphere with moving input ends is the plane minus the centers $`c_i` of its input ends, with
+nonzero scales $`a_i`, and an output end at $`\infty`; the associativity family of the pair-of-pants
 product lives on such spheres. Its moduli spaces are oriented through the determinant lines of
 their linearized operators, and at the boundary of a one-dimensional moduli space, where a member
 breaks off a Floer cylinder at one of its ends, the orientation of the glued solutions must be the
 product of the orientations of the pieces. The isomorphism of determinant lines behind that
 product,
 
-`det D ⊗ det D_N ≃ det D'`,
+$`\det D \otimes \det D_N \simeq \det D'`,
 
-is the gluing isomorphism `TauCeti.ConformalBandChart.endGluingDetLineEquiv` of the chart of the
-end `e` as a band chart of the sphere minus the centers (`TauCeti.Floer.movingEndBandChart`),
-along the far-end transfer `TauCeti.Floer.movingEndFarTransfer`. This file proves that for long
-necks the orientation it transports depends neither on the right inverse nor on the stabilizers,
-as instances of the band-chart results
-`TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul` and
-`ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers`,
-stated with the end coordinates `TauCeti.Floer.movingEndChart` and `TauCeti.Floer.movingEndCoord`.
-The setting and the hypotheses on the chart and the transfer are those of the gluing of kernels at
-an end (`TauCeti.Floer.exists_forall_ge_forall_endGluingKerMap_bijective_of_movingEnds`). These
-are the counterparts for spheres with moving input ends of the statements for the pair of pants
-(`TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`).
+is the gluing isomorphism {name}`TauCeti.ConformalBandChart.endGluingDetLineEquiv` of the chart of
+the end $`e` as a band chart of the sphere minus the centers
+({name}`TauCeti.Floer.movingEndBandChart`), along the far-end transfer
+{name}`TauCeti.Floer.movingEndFarTransfer`. This file proves that for long necks the orientation it
+transports depends neither on the right inverse nor on the stabilizers, as instances of the
+band-chart results
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`
+and
+{name (full := TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers)}`ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers`,
+stated with the end coordinates {name}`TauCeti.Floer.movingEndChart` and
+{name}`TauCeti.Floer.movingEndCoord`. The setting and the hypotheses on the chart and the transfer
+are those of the gluing of kernels at an end
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Gluing.Index")}`TauCeti.Floer.exists_forall_ge_forall_endGluingKerMap_bijective_of_movingEnds`).
+These are the counterparts for spheres with moving input ends of the statements for the pair of
+pants
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing.DetLine")}`TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`).
 
 ## Main results
 
-* `TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_movingEnds`:
+* {forward}`TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_movingEnds`:
   for long necks, any two right inverses of norm at most a given bound give gluing isomorphisms
   differing by a positive factor.
-* `exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers_of_movingEnds`,
-  in the namespace `TauCeti.Floer`: for long necks, the gluing isomorphisms of any two choices of
+* {forward (full := TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers_of_movingEnds)}`exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers_of_movingEnds`,
+  in the namespace TauCeti.Floer: for long necks, the gluing isomorphisms of any two choices of
   stabilizers differ by a positive factor.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Sections 3.3
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Sections 3.3
   and A.2 (linear gluing, stabilization and determinant line bundles).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends, and on gluing Floer cylinders to their ends.
 -/
@@ -68,19 +75,19 @@ attribute [local instance] finiteDimensional_ker_coprod
 -- unused section variables walks the whole proof term once per section variable, without sharing,
 -- which on gluing proofs of this kind takes minutes.
 
-/-- **For long necks the glued orientation at an end of a sphere with moving input ends does not
-depend on the right inverse.** Let the discs `|w - c i| < |a i| / 2` of the input ends be pairwise
-disjoint and contained in the disc `|w| ≤ 2 exp (2π)`. Let `D` be a first-order operator on the
-sphere minus the centers `c i`, from `W^{1,2}_0` to `L²` of the cylindrical weight
-`TauCeti.Floer.movingEndsWeight c`, and `D_N` one on the cylinder, with essentially bounded
-coefficient fields whose ends match at the end `e`, and let `ι₁`, `ι₂` be finite-dimensional
-stabilizers supported away from the glued ends, such that the stabilized operators have bounded
-right inverses. Fix bounds `B` and `C`. Then there are `δ > 0` and `R₀` such that for every
-`R ≥ R₀`, every operator `D'` glued from `D` and `D_N` along the neck `R` up to `δ` with
-coefficient field bounded by `B`, and any two right inverses `Q`, `Q'` of the stabilized operator
-`A'` of norm at most `C`, the gluing maps along `Q` and `Q'` are isomorphisms `E₁ × E₂ ≃ E'`, and
-the gluing isomorphisms `det D ⊗ det D_N ≃ det D'` that they induce differ by a positive
-factor. -/
+/-- *For long necks the glued orientation at an end of a sphere with moving input ends does not
+depend on the right inverse.* Let the discs $`|w - c_i| < |a_i| / 2` of the input ends be pairwise
+disjoint and contained in the disc $`|w| \le 2 \exp (2\pi)`. Let $`D` be a first-order operator on
+the sphere minus the centers $`c_i`, from $`W^{1,2}_0` to $`L^2` of the cylindrical weight
+{lean}`TauCeti.Floer.movingEndsWeight c`, and $`D_N` one on the cylinder, with essentially bounded
+coefficient fields whose ends match at the end {lean}`e`, and let {lean}`ι₁`, {lean}`ι₂` be
+finite-dimensional stabilizers supported away from the glued ends, such that the stabilized
+operators have bounded right inverses. Fix bounds {lean}`B` and {lean}`C`. Then there are
+$`\delta > 0` and $`R_0` such that for every $`R \ge R_0`, every operator $`D'` glued from $`D` and
+$`D_N` along the neck $`R` up to $`\delta` with coefficient field bounded by {lean}`B`, and any two
+right inverses $`Q`, $`Q'` of the stabilized operator $`A'` of norm at most {lean}`C`, the gluing
+maps along $`Q` and $`Q'` are isomorphisms $`E_1 \times E_2 \simeq E'`, and the gluing isomorphisms
+$`\det D \otimes \det D_N \simeq \det D'` that they induce differ by a positive factor. -/
 theorem exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_movingEnds
     {ι : Type*} [Fintype ι] {c a : ι → ℂ}
     {V W S₁ S₂ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -171,18 +178,19 @@ theorem exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_movin
       (fun _ hζ ↦ by rw [hc]; exact one_le_movingEndBandChart_scale_mul_sqrt e _ (by linarith))
       hM hN (by rwa [hc]) hNG (by simpa only [hb] using hι₁) hι₂ hQ₁ hQ₂ B C
 
-/-- **For long necks the glued orientation at an end of a sphere with moving input ends does not
-depend on the stabilizers.** In the setting of
-`TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_movingEnds`,
-let `(ι₁, ι₂)` and `(ι₁', ι₂')` be two choices of finite-dimensional stabilizers supported away
-from the glued ends, each making the stabilized pieces onto with bounded right inverses. Fix bounds
-`B` and `C`. Then there are `δ > 0` and `R₀` such that for every `R ≥ R₀`, every operator `D'`
-glued along the neck `R` up to `δ` with coefficient field bounded by `B`, and any right inverses
-`Q` and `Q'` of norm at most `C` of `D'` stabilized by the glued stabilizers of the first and of
-the second choice, the gluing maps along `Q` and `Q'` are isomorphisms, and the gluing
-isomorphisms `det D ⊗ det D_N ≃ det D'` that they induce differ by a positive factor. So the
-orientation of `det D'` glued from orientations of `det D` and `det D_N` depends neither on the
-stabilizers nor on the right inverses. -/
+/-- *For long necks the glued orientation at an end of a sphere with moving input ends does not
+depend on the stabilizers.* In the setting of
+{name}`TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_movingEnds`,
+let $`(\iota_1, \iota_2)` and $`(\iota_1', \iota_2')` be two choices of finite-dimensional
+stabilizers supported away from the glued ends, each making the stabilized pieces onto with bounded
+right inverses. Fix bounds {lean}`B` and {lean}`C`. Then there are $`\delta > 0` and $`R_0` such
+that for every $`R \ge R_0`, every operator $`D'` glued along the neck $`R` up to $`\delta` with
+coefficient field bounded by {lean}`B`, and any right inverses $`Q` and $`Q'` of norm at most
+{lean}`C` of $`D'` stabilized by the glued stabilizers of the first and of the second choice, the
+gluing maps along $`Q` and $`Q'` are isomorphisms, and the gluing isomorphisms
+$`\det D \otimes \det D_N \simeq \det D'` that they induce differ by a positive factor. So the
+orientation of $`\det D'` glued from orientations of $`\det D` and $`\det D_N` depends neither on
+the stabilizers nor on the right inverses. -/
 theorem exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers_of_movingEnds
     {ι : Type*} [Fintype ι] {c a : ι → ℂ}
     {V W S₁ S₂ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]

@@ -10,52 +10,56 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing
 
 import TauCeti.Geometry.Symplectic.Floer.Plane.End.Lift
 import TauCeti.MeasureTheory.Group.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator along a pre-glued PSS plane is Fredholm
 
-Let `u` be a map on the positive PSS plane `ℂ`, in the real coordinates `ℝ × ℝ ≃ ℂ`, and let `v`
-be a Floer cylinder for a period-one Hamiltonian `H` and a family `J_q(t)` of almost complex
-structures, of finite energy and with values in a compact set `K`. Read in the end lift
-`φ(s, t) = exp (2π (s + i t))` of the plane, the pre-glued plane
-`w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R` of `u` and `v` through a loop `x` is `u` up to
-the height `R - 1` and the translate `v(s - 2R, t)` beyond the height `R + 1`
-(`TauCeti.Floer.PSSPlane.preglueEnd_realChart_of_add_one_le`). This file proves that the
-realization `D_{w_R} : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized Floer operator of the PSS
-plane along `w_R` (`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical
-weight) is Fredholm for every `R ≥ 1`
-(`TauCeti.Floer.PSSPlane.isFredholm_floerConformalSobolevOperator_preglueEnd`), when the
-one-periodic orbits of `H` in `K` are nondegenerate.
+Let $`u` be a map on the positive PSS plane $`\mathbb{C}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, and let $`v` be a Floer cylinder for a period-one
+Hamiltonian $`H` and a family $`J_q(t)` of almost complex structures, of finite energy and with
+values in a compact set $`K`. Read in the end lift $`\varphi(s, t) = \exp(2\pi (s + i t))` of the
+plane, the pre-glued plane $`w_R`, that is {name}`TauCeti.Floer.PSSPlane.preglueEnd` applied to
+$`x`, $`u`, $`v` and $`R` of $`u` and $`v` through a loop $`x` is $`u` up to the height $`R - 1` and
+the translate $`v(s - 2R, t)` beyond the height $`R + 1`
+({name}`TauCeti.Floer.PSSPlane.preglueEnd_realChart_of_add_one_le`). This file proves that the
+realization $`D_{w_R} : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of the linearized Floer
+operator of the PSS plane along $`w_R` ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`
+for the cylindrical weight) is Fredholm for every $`R \ge 1`
+({forward}`TauCeti.Floer.PSSPlane.isFredholm_floerConformalSobolevOperator_preglueEnd`), when the
+one-periodic orbits of $`H` in $`K` are nondegenerate.
 
 The Fredholm property of the operator of a PSS plane only involves the end of the plane
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`), and
-the end of `w_R` is the end of the cylinder `v`. So the plane `u` need not solve the Floer
-equation, and `x` need not be an orbit: they only enter through the smoothness of `w_R`
-(`TauCeti.Floer.PSSPlane.contDiff_preglueEnd`). On the part `‖z‖ > exp (2π (R + 1))` of the plane:
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`),
+and the end of $`w_R` is the end of the cylinder $`v`. So the plane $`u` need not solve the Floer
+equation, and $`x` need not be an orbit: they only enter through the smoothness of $`w_R`
+({name}`TauCeti.Floer.PSSPlane.contDiff_preglueEnd`). On the part $`\|z\| > \exp (2\pi (R + 1))` of
+the plane:
 
-* `w_R` solves the Floer equation of the PSS plane
-  (`TauCeti.Floer.PSSPlane.isComplexLinearMap_perturbedFDeriv_preglueEnd`): read in the end lift it
-  is a translate of `v`, which solves the Floer equation of the cylinder, and the end lift carries
-  the Floer equation of the cylinder back to the plane
-  (`TauCeti.SymplecticForm.`
-  `isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift`);
-* the energy of `w_R` is at most that of `v`
-  (`TauCeti.Floer.PSSPlane.setLIntegral_floerEnergyDensity_preglueEnd_le`), by the invariance of the
-  energy under the end lift and under translations of the cylinder.
+* $`w_R` solves the Floer equation of the PSS plane
+  ({forward}`TauCeti.Floer.PSSPlane.isComplexLinearMap_perturbedFDeriv_preglueEnd`): read in the end
+  lift it is a translate of $`v`, which solves the Floer equation of the cylinder, and the end lift
+  carries the Floer equation of the cylinder back to the plane ({name}`TauCeti.SymplecticForm`.
+  {name (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift)}`isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift`);
+* the energy of $`w_R` is at most that of $`v`
+  ({forward}`TauCeti.Floer.PSSPlane.setLIntegral_floerEnergyDensity_preglueEnd_le`), by the
+  invariance of the energy under the end lift and under translations of the cylinder.
 
-The same two facts show that the coefficient field of `D_{w_R}` on conformal jets is essentially
-bounded (`TauCeti.Floer.PSSPlane.memLp_floerConformalJetCoeff_preglueEnd`), the hypothesis under
-which the cokernel of `D_{w_R}` vanishes for long necks.
+The same two facts show that the coefficient field of $`D_{w_R}` on conformal jets is essentially
+bounded ({forward}`TauCeti.Floer.PSSPlane.memLp_floerConformalJetCoeff_preglueEnd`), the hypothesis
+under which the cokernel of $`D_{w_R}` vanishes for long necks.
 
-This supplies the closed range of `D_{w_R}`, which together with a vanishing cokernel gives its
+This supplies the closed range of $`D_{w_R}`, which together with a vanishing cokernel gives its
 surjectivity, the linear step of gluing a Floer cylinder to the end of a PSS plane.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   gluing of Floer cylinders to the ends of the PSS planes.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10
   and Appendix B, on pre-glued maps and the Fredholm theory of Cauchy–Riemann operators on
   surfaces with cylindrical ends.
 -/
@@ -77,12 +81,14 @@ section End
 variable [NormedSpace ℝ V] [FiniteDimensional ℝ V] {ω : SymplecticForm V} {H : ℝ → V → ℝ}
   {Jq : ℝ → V → AlmostComplexStructure V} {x : ℝ → V} {u v : ℝ × ℝ → V} {R : ℝ}
 
-/-- **The pre-glued plane solves the Floer equation on its end.** Let `v` be a `C¹` map of period
-one in `t` solving the Floer equation `∂_s v + J_q(t) (∂_t v - X_{H_t}(v)) = 0` of the cylinder on
-`ℝ × [0, 1]`, for a `C¹` Hamiltonian `H` and a family `J_q` of almost complex structures, both of
-period one in time. If `x`, of period one, and `u` are `C¹` and `R ≥ 1`, then the pre-glued plane
-`w_R` solves the Floer equation of the positive PSS plane for `H` and the structure `J_q(t)`,
-with `t` the angular coordinate, at every point `z` with `‖z‖ > exp (2π (R + 1))`. -/
+/-- *The pre-glued plane solves the Floer equation on its end.* Let {lean}`v` be a $`C^1` map of
+period one in $`t` solving the Floer equation
+$`\partial_s v + J_q(t) (\partial_t v - X_{H_t}(v)) = 0` of the cylinder on
+$`\mathbb{R} \times [0, 1]`, for a $`C^1` Hamiltonian {lean}`H` and a family $`J_q` of almost
+complex structures, both of period one in time. If {lean}`x`, of period one, and {lean}`u` are
+$`C^1` and $`R \ge 1`, then the pre-glued plane $`w_R` solves the Floer equation of the positive PSS
+plane for {lean}`H` and the structure $`J_q(t)`, with $`t` the angular coordinate, at every point
+{lean}`z` with $`\|z\| > \exp (2\pi (R + 1))`. -/
 theorem isComplexLinearMap_perturbedFDeriv_preglueEnd (hH : Periodic H 1)
     (hHs : ContDiff ℝ 1 (uncurry H)) (hJqper : Periodic Jq 1) (hx : ContDiff ℝ 1 x)
     (hxper : Periodic x 1) (hu : ContDiff ℝ 1 u) (hv : ContDiff ℝ 1 v)
@@ -118,11 +124,12 @@ theorem isComplexLinearMap_perturbedFDeriv_preglueEnd (hH : Periodic H 1)
   rw [show ζ + (-(2 * R), 0) = (ζ.1 - 2 * R, ζ.2) by ext <;> simp [sub_eq_add_neg]]
   exact hvF _ ⟨mem_univ _, Ico_subset_Icc_self hζt⟩
 
-/-- **The energy of the end of the pre-glued plane.** Let `v` be a `C¹` map of period one in `t`,
-for a `C¹` Hamiltonian `H` of period one. If `x`, of period one, and `u` are `C¹` and `R ≥ 1`, the
-energy of the pre-glued plane `w_R` for the perturbation of the positive PSS plane over the part
-`‖z‖ > exp (2π (R + 1))` of the plane is at most the energy of `v` over the cylinder
-`ℝ × [0, 1]` for the cylindrical datum `H(t) dt`. -/
+/-- *The energy of the end of the pre-glued plane.* Let {lean}`v` be a $`C^1` map of period one in
+$`t`, for a $`C^1` Hamiltonian {lean}`H` of period one. If {lean}`x`, of period one, and {lean}`u`
+are $`C^1` and $`R \ge 1`, the energy of the pre-glued plane $`w_R` for the perturbation of the
+positive PSS plane over the part $`\|z\| > \exp (2\pi (R + 1))` of the plane is at most the energy
+of {lean}`v` over the cylinder $`\mathbb{R} \times [0, 1]` for the cylindrical datum $`H(t)\, dt`.
+-/
 theorem setLIntegral_floerEnergyDensity_preglueEnd_le (hH : Periodic H 1)
     (hHs : ContDiff ℝ 1 (uncurry H)) (hx : ContDiff ℝ 1 x) (hxper : Periodic x 1)
     (hu : ContDiff ℝ 1 u) (hv : ContDiff ℝ 1 v) (hvper : ∀ s, Periodic (fun t ↦ v (s, t)) 1)
@@ -172,8 +179,8 @@ variable [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {H : ℝ → V → 
   {Jq : ℝ → V → AlmostComplexStructure V} {x : ℝ → V} {u v : ℝ × ℝ → V} {R : ℝ}
 
 omit [FiniteDimensional ℝ V] in
-/-- On the part `‖z‖ > exp (2π (R + 1))` of the plane the pre-glued plane is a translate of `v`, so
-it takes values in every set containing the values of `v`. -/
+/-- On the part $`\|z\| > \exp (2\pi (R + 1))` of the plane the pre-glued plane is a translate of
+{lean}`v`, so it takes values in every set containing the values of {lean}`v`. -/
 private theorem preglueEnd_mem_of_exp_lt {K : Set V} (hxper : Periodic x 1)
     (hvper : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (hvK : ∀ z, v z ∈ K) (hR : 1 ≤ R) {z : ℝ × ℝ}
     (hz : Real.exp (2 * π * (R + 1)) < ‖Complex.equivRealProdCLM.symm z‖) :
@@ -183,16 +190,17 @@ private theorem preglueEnd_mem_of_exp_lt {K : Set V} (hxper : Periodic x 1)
   rw [preglueEnd_realChart_of_add_one_le hxper hvper (by linarith) hζ.le]
   exact hvK _
 
-/-- **The coefficient field along a pre-glued PSS plane is essentially bounded.** Let `H` be a `C³`
-Hamiltonian of period one in time, with globally Lipschitz suspended vector field, whose
-one-periodic orbits in a compact set `K` are nondegenerate. Let `J` be a `C¹` family of almost
-complex structures on the plane, equal beyond the radius `r₀` to a `C²` family `J_q(t)` of period
-one in the angular coordinate, taming `ω` on `K`. Let `v` be a `C³` Floer cylinder for `H` and
-`J_q`, of period one in `t`, with finite energy on `ℝ × [0, 1]` and values in `K`. Then for every
-`C³` map `u` of the plane, every `C³` loop `x` of period one and every `R ≥ 1`, the coefficient
-field on conformal jets of the linearized Floer operator of the positive PSS plane for `H`, for the
+/-- *The coefficient field along a pre-glued PSS plane is essentially bounded.* Let {lean}`H` be a
+$`C^3` Hamiltonian of period one in time, with globally Lipschitz suspended vector field, whose
+one-periodic orbits in a compact set {lean}`K` are nondegenerate. Let {lean}`J` be a $`C^1` family
+of almost complex structures on the plane, equal beyond the radius {lean}`r₀` to a $`C^2` family
+$`J_q(t)` of period one in the angular coordinate, taming {lean}`ω` on {lean}`K`. Let {lean}`v` be a
+$`C^3` Floer cylinder for {lean}`H` and $`J_q`, of period one in $`t`, with finite energy on
+$`\mathbb{R} \times [0, 1]` and values in {lean}`K`. Then for every $`C^3` map {lean}`u` of the
+plane, every $`C^3` loop {lean}`x` of period one and every $`R \ge 1`, the coefficient field on
+conformal jets of the linearized Floer operator of the positive PSS plane for {lean}`H`, for the
 cylindrical weight of the plane, along the pre-glued plane
-`w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R` is essentially bounded. -/
+$`w_R`, that is {lean}`TauCeti.Floer.PSSPlane.preglueEnd x u v R`, is essentially bounded. -/
 theorem memLp_floerConformalJetCoeff_preglueEnd (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 3 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -238,16 +246,17 @@ theorem memLp_floerConformalJetCoeff_preglueEnd (ω : SymplecticForm V)
       hR))
     exact lintegral_mono_set fun z hz ↦ hrR hz
 
-/-- **The linearized operator along a pre-glued PSS plane is Fredholm.** Let `H` be a `C⁴`
+/-- *The linearized operator along a pre-glued PSS plane is Fredholm.* Let {lean}`H` be a $`C^4`
 Hamiltonian of period one in time, with globally Lipschitz suspended vector field, whose
-one-periodic orbits in a compact set `K` are nondegenerate. Let `J` be a `C³` family of almost
-complex structures on the plane, compatible with `ω` on the disc `‖z‖ ≤ r₀` and equal beyond it to
-a `C²` family `J_q(t)` of period one in the angular coordinate, compatible with `ω`. Let `v` be a
-`C³` Floer cylinder for `H` and `J_q`, of period one in `t`, with finite energy on `ℝ × [0, 1]`
-and values in `K`. Then for every `C³` map `u` of the plane, every `C³` loop `x` of period one and
-every `R ≥ 1`, the realization `D_{w_R} : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized Floer
-operator of the positive PSS plane for `H` along the pre-glued plane
-`w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R` is Fredholm. -/
+one-periodic orbits in a compact set {lean}`K` are nondegenerate. Let {lean}`J` be a $`C^3` family
+of almost complex structures on the plane, compatible with {lean}`ω` on the disc $`\|z\| \le r_0`
+and equal beyond it to a $`C^2` family $`J_q(t)` of period one in the angular coordinate, compatible
+with {lean}`ω`. Let {lean}`v` be a $`C^3` Floer cylinder for {lean}`H` and $`J_q`, of period one in
+$`t`, with finite energy on $`\mathbb{R} \times [0, 1]` and values in {lean}`K`. Then for every
+$`C^3` map {lean}`u` of the plane, every $`C^3` loop {lean}`x` of period one and every $`R \ge 1`,
+the realization $`D_{w_R} : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of the linearized Floer
+operator of the positive PSS plane for {lean}`H` along the pre-glued plane
+$`w_R`, that is {lean}`TauCeti.Floer.PSSPlane.preglueEnd x u v R`, is Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_preglueEnd (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}

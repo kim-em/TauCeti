@@ -12,67 +12,71 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds
 import TauCeti.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Patching the estimate of the formal adjoint on a sphere with moving input ends at a long neck
 
-A sphere with moving input ends is the plane minus the centers `c i` of its input ends, with
-nonzero scales `a i`, and an output end at `∞`; its ends `e` are charted by
-`TauCeti.Floer.movingEndChart c a e`, with longitudinal coordinate
-`TauCeti.Floer.movingEndCoord c a e`. The associativity family of the pair-of-pants product lives
-on such spheres. Gluing a Floer cylinder `v` that breaks off an end `e` of a solution `u` starts
-from a pre-glued map `w`, which is `u` up to some height of the end and close to the translate of
-`v` far out. The Newton iteration that corrects `w` to a solution needs a right inverse of the
-linearized operator along `w` whose norm does not depend on the gluing parameter, and for regular
-`u` and `v` it comes from an injectivity estimate for the formal adjoint `D^*_w`
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant independent of the gluing
-parameter.
+A sphere with moving input ends is the plane minus the centers $`c_i` of its input ends, with
+nonzero scales $`a_i`, and an output end at $`\infty`; its ends $`e` are charted by
+{forward_lean}`TauCeti.Floer.movingEndChart c a e`, with longitudinal coordinate
+{forward_lean}`TauCeti.Floer.movingEndCoord c a e`. The associativity family of the pair-of-pants
+product lives on such spheres. Gluing a Floer cylinder $`v` that breaks off an end $`e` of a
+solution $`u` starts from a pre-glued map $`w`, which is $`u` up to some height of the end and close
+to the translate of $`v` far out. The Newton iteration that corrects $`w` to a solution needs a
+right inverse of the linearized operator along $`w` whose norm does not depend on the gluing
+parameter, and for regular $`u` and $`v` it comes from an injectivity estimate for the formal
+adjoint $`D^*_w` ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant
+independent of the gluing parameter.
 
-The energy of a covector field `η` is `TauCeti.SymplecticForm.adjointEnergy` for the end charts
-`movingEndChart c a` beyond a height `T` and the truncation `Σ_T`
-(`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`) as core, as in the semi-Fredholm
-estimate of the adjoint on spheres with moving input ends. The adjoint is measured by
-`∫ ρ⁻¹ ‖D^* η‖²` for the cylindrical weight `ρ` of the sphere
-(`TauCeti.Floer.movingEndsWeight`). This file patches the injectivity estimate along `w` together
-from two pieces:
+The energy of a covector field $`\eta` is {name}`TauCeti.SymplecticForm.adjointEnergy` for the end
+charts {forward_lean (ns := TauCeti.Floer)}`movingEndChart c a` beyond a height $`T` and the
+truncation $`\Sigma_T` ({name}`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`) as core, as
+in the semi-Fredholm estimate of the adjoint on spheres with moving input ends. The adjoint is
+measured by $`\int \rho^{-1} \|D^* \eta\|^2` for the cylindrical weight $`\rho` of the sphere
+({name}`TauCeti.Floer.movingEndsWeight`). This file patches the injectivity estimate along $`w`
+together from two pieces:
 
-* **the near part**, where `w = u`, from the injectivity estimate for `D^*_u` on all of the sphere,
-  which expresses that `u` is regular;
-* **the far part** of the end `e`, from an estimate for covector fields supported beyond a height
-  `r` of the end, which is a hypothesis here.
+* *the near part*, where $`w = u`, from the injectivity estimate for $`D^*_u` on all of the sphere,
+  which expresses that $`u` is regular;
+* *the far part* of the end $`e`, from an estimate for covector fields supported beyond a height
+  $`r` of the end, which is a hypothesis here.
 
-The covector field is cut as `η = f η + (1 - f) η` by the cutoff `f = ψ((s_e - s₀) / (s₁ - s₀))`
-(`TauCeti.Floer.movingEndCutoff`) of the longitudinal coordinate `s_e` of the end, for the smooth
-transition function `ψ`, rising from `0` to `1` on a neck `[s₀, s₁]`. Read in the end chart, the
-error `D^*(f η) - f D^* η` is `-(ψ' / det dψ_e) η'` for `η` read in the chart, and in
-`∫ ρ⁻¹ ‖·‖²` one Jacobian is absorbed by the change of variables and the other by
-`ρ⁻¹ ≤ det dψ_e`: on the input end `i`,
-`ρ⁻¹ ≤ |z - c i|²` and `det dψ_i = 4π² |z - c i|²`, and on the output end, beyond the height `0`,
-`ρ⁻¹ ≤ 1 + |z|² ≤ 2 |z|²` and `det dφ'_∞ = 4π² |z|²`
-(`TauCeti.Floer.inv_movingEndsWeight_le_det_fderiv_movingEndChart`). The ends of the sphere
-overlap below the height `1`, so the patching runs at heights `T ≥ 1`, beyond which they are
-disjoint (`TauCeti.Floer.movingEndCoord_le_one_of_ne`). The splitting of the energy, the absorption
-of the error at a long neck and the transfer of the estimate of the near piece from `u` to `w` are
-those of `TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching`.
+The covector field is cut as $`\eta = f \eta + (1 - f) \eta` by the cutoff
+$`f = \psi((s_e - s_0) / (s_1 - s_0))` ({name}`TauCeti.Floer.movingEndCutoff`) of the longitudinal
+coordinate $`s_e` of the end, for the smooth transition function $`\psi`, rising from $`0` to $`1`
+on a neck $`[s_0, s_1]`. Read in the end chart, the error $`D^*(f \eta) - f D^* \eta` is
+$`-(\psi' / \det d\psi_e) \eta'` for $`\eta` read in the chart, and in $`\int \rho^{-1} \|\cdot\|^2`
+one Jacobian is absorbed by the change of variables and the other by $`\rho^{-1} \le \det d\psi_e`:
+on the input end $`i`, $`\rho^{-1} \le |z - c_i|^2` and $`\det d\psi_i = 4\pi^2 |z - c_i|^2`, and on
+the output end, beyond the height $`0`, $`\rho^{-1} \le 1 + |z|^2 \le 2 |z|^2` and
+$`\det d\varphi'_\infty = 4\pi^2 |z|^2`
+({name}`TauCeti.Floer.inv_movingEndsWeight_le_det_fderiv_movingEndChart`). The ends of the sphere
+overlap below the height $`1`, so the patching runs at heights $`T \ge 1`, beyond which they are
+disjoint ({name}`TauCeti.Floer.movingEndCoord_le_one_of_ne`). The splitting of the energy, the
+absorption of the error at a long neck and the transfer of the estimate of the near piece from $`u`
+to $`w` are those of {module}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching`.
 
 ## Main results
 
-* `adjointEnergy_movingEndChart_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`, in the
-  namespace `TauCeti.SymplecticForm`: if `w` agrees with `u` near the part `s_e ≤ s₁` of the
-  sphere, `D^*_u` satisfies the injectivity estimate with constant `C₀`, `D^*_w` controls with
-  constant `C₁` the energy in the chart of the end `e` of covector fields supported in `s_e > r`,
-  and `8 (C₀ + C₁) M² ≤ (s₁ - s₀)²` with `1 ≤ T ≤ r < s₀`, then `D^*_w` satisfies the injectivity
-  estimate with constant `8 (C₀ + C₁)`.
+* {forward (full := TauCeti.SymplecticForm.adjointEnergy_movingEndChart_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq)}`adjointEnergy_movingEndChart_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`,
+  in the namespace {name}`TauCeti.SymplecticForm`: if $`w` agrees with $`u` near the part
+  $`s_e \le s_1` of the sphere, $`D^*_u` satisfies the injectivity estimate with constant $`C_0`,
+  $`D^*_w` controls with constant $`C_1` the energy in the chart of the end $`e` of covector fields
+  supported in $`s_e > r`, and $`8 (C_0 + C_1) M^2 \le (s_1 - s_0)^2` with $`1 \le T \le r < s_0`,
+  then $`D^*_w` satisfies the injectivity estimate with constant $`8 (C_0 + C_1)`.
 
 The target is a symplectic vector space. The estimate on the far part, the Sobolev completion and
-the right inverse along `w` are not treated here.
+the right inverse along $`w` are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on spheres with moving punctures in the associativity of the pair-of-pants
   product, and on gluing Floer cylinders to their ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -88,7 +92,7 @@ namespace Floer
 
 variable {ι : Type*} {c a : ι → ℂ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The far piece `f η` is supported where `s_e > r`, for `r < s₀`. -/
+/-- The far piece $`f \eta` is supported where $`s_e > r`, for $`r < s_0`. -/
 private theorem tsupport_movingEndCutoff_smul_subset {e : Option ι} {r s₀ s₁ : ℝ}
     (hs₀ : 0 < s₀) (hrs : r < s₀) (hs : s₀ < s₁) {η : ℝ × ℝ → V →L[ℝ] ℝ}
     (hηS : tsupport η ⊆ {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i}) :
@@ -100,7 +104,7 @@ private theorem tsupport_movingEndCutoff_smul_subset {e : Option ι} {r s₀ s�
   filter_upwards [movingEndCutoff_eventuallyEq_zero hs₀ hs hzS (h.trans_lt hrs)] with y hy
   simp [hy]
 
-/-- The near piece `(1 - f) η` is supported where `s_e ≤ s₁`. -/
+/-- The near piece $`(1 - f) \eta` is supported where $`s_e \le s_1`. -/
 private theorem tsupport_one_sub_movingEndCutoff_smul_subset {e : Option ι} {s₀ s₁ : ℝ}
     (hs₁ : 0 ≤ s₁) (hs : s₀ < s₁) {η : ℝ × ℝ → V →L[ℝ] ℝ}
     (hηS : tsupport η ⊆ {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i}) :
@@ -124,11 +128,12 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 /-! ### The energy of the far piece -/
 
 omit [FiniteDimensional ℝ V] in
-/-- **A field beyond a height of one end only sees that end.** On a sphere with moving input ends
-whose discs `|w - c i| < |a i| / 2` are pairwise disjoint and lie in the disc `|w| ≤ 2 exp (2π)`,
-a covector field supported in the part `s_e > r` of the end `e`, with `1 ≤ T ≤ r`, vanishes on the
-truncation `Σ_T` and, read in their charts, on the other ends beyond the height `1`, so its energy
-is at most that of its pullback to the chart of `e` beyond the height `0`. -/
+/-- *A field beyond a height of one end only sees that end.* On a sphere with moving input ends
+whose discs $`|w - c_i| < |a_i| / 2` are pairwise disjoint and lie in the disc
+$`|w| \le 2 \exp (2\pi)`, a covector field supported in the part $`s_e > r` of the end {lean}`e`,
+with $`1 \le T \le r`, vanishes on the truncation $`\Sigma_T` and, read in their charts, on the
+other ends beyond the height $`1`, so its energy is at most that of its pullback to the chart of
+{lean}`e` beyond the height $`0`. -/
 private theorem adjointEnergy_movingEndChart_le_of_tsupport_subset (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) {J : ℝ × ℝ → V → V →L[ℝ] V}
@@ -158,26 +163,28 @@ private theorem adjointEnergy_movingEndChart_le_of_tsupport_subset (ha : ∀ i, 
     (ae_of_all _ fun _ ↦ sobolevDensity_nonneg _ _)
     (ae_of_all _ fun _ hx ↦ prod_mono (Ioi_subset_Ioi (by linarith)) subset_rfl hx)
 
-/-- **Patching the estimate of the formal adjoint at a long neck of a sphere with moving input
-ends.** Let the sphere have nonzero scales `a i`, with the discs `|w - c i| < |a i| / 2` pairwise
-disjoint and in the disc `|w| ≤ 2 exp (2π)`. Let `(J, K_s, K_t)` be data on the plane minus the
-centers with `J` `C¹` and `K_s`, `K_t` `C²` along a map `w` that is `C¹` there, and let `u` be a
-map that agrees with `w` near every point whose longitudinal coordinate `s_e` on the end `e` is at
-most `s₁`. Suppose that
+/-- *Patching the estimate of the formal adjoint at a long neck of a sphere with moving input ends.*
+Let the sphere have nonzero scales $`a_i`, with the discs $`|w - c_i| < |a_i| / 2` pairwise disjoint
+and in the disc $`|w| \le 2 \exp (2\pi)`. Let $`(J, K_s, K_t)` be data on the plane minus the
+centers with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` along a map {lean}`w` that is $`C^1` there,
+and let {lean}`u` be a map that agrees with {lean}`w` near every point whose longitudinal coordinate
+$`s_e` on the end {lean}`e` is at most {lean}`s₁`. Suppose that
 
-* **along `u`** the formal adjoint satisfies the injectivity estimate
-  `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²` covector field `η` with compact support in the
-  plane minus the centers, where `E_u(η)` is the energy `TauCeti.SymplecticForm.adjointEnergy` of
-  `η` read beyond the height `T` in the end charts `TauCeti.Floer.movingEndChart c a` plus its
-  energy on the truncation `Σ_T`, and `ρ` is the cylindrical weight
-  `TauCeti.Floer.movingEndsWeight c`;
-* **along `w`, far out on the end `e`**, every such `η` supported in the part `s_e > r` satisfies
-  `∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ C₁ ∫ ρ⁻¹ ‖D^*_w η‖²`, with `η'` read in the
-  chart of `e` (`TauCeti.Floer.covectorPullback`).
+* *along {lean}`u`* the formal adjoint satisfies the injectivity estimate
+  $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2` for every $`C^2` covector field {lean}`η`
+  with compact support in the plane minus the centers, where $`E_u(\eta)` is the energy
+  {name}`TauCeti.SymplecticForm.adjointEnergy` of {lean}`η` read beyond the height {lean}`T` in the
+  end charts {lean}`TauCeti.Floer.movingEndChart c a` plus its energy on the truncation $`\Sigma_T`,
+  and $`\rho` is the cylindrical weight {lean}`TauCeti.Floer.movingEndsWeight c`;
+* *along {lean}`w`, far out on the end {lean}`e`*, every such {lean}`η` supported in the part
+  $`s_e > r` satisfies
+  $`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le C_1 \int \rho^{-1} \|D^*_w \eta\|^2`,
+  with $`\eta'` read in the chart of {lean}`e` ({name}`TauCeti.Floer.covectorPullback`).
 
-If `1 ≤ T ≤ r < s₀ < s₁` and the neck `[s₀, s₁]` is long, `8 (C₀ + C₁) M² ≤ (s₁ - s₀)²` for the
-supremum `M` of the derivative of the smooth transition function, then `D^*_w` satisfies the
-injectivity estimate `E_w(η) ≤ 8 (C₀ + C₁) ∫ ρ⁻¹ ‖D^*_w η‖²` on the whole sphere. -/
+If $`1 \le T \le r < s_0 < s_1` and the neck $`[s_0, s_1]` is long,
+$`8 (C_0 + C_1) M^2 \le (s_1 - s_0)^2` for the supremum $`M` of the derivative of the smooth
+transition function, then $`D^*_w` satisfies the injectivity estimate
+$`E_w(\eta) \le 8 (C_0 + C_1) \int \rho^{-1} \|D^*_w \eta\|^2` on the whole sphere. -/
 theorem adjointEnergy_movingEndChart_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq
     (ω : SymplecticForm V) (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)

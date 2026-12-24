@@ -9,47 +9,52 @@ public import TauCeti.Geometry.Symplectic.Floer.RemovableSingularity
 import TauCeti.Analysis.Calculus.FDeriv.Puncture
 import TauCeti.Analysis.Complex.CauchyRiemann.Weak.Puncture
 import TauCeti.LinearAlgebra.Complex.LinearPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removal of finite-energy punctures of Floer solutions: regularity of the filling
 
-Let `J(z, x)` and the Hamiltonian one-form `X(z, x)` be of class `C^ℓ`, `2 ≤ ℓ ≤ ∞`, on an open set
-containing `B(z₀, R) × K` for a compact `K ⊆ V`, with `J² = -1` there. A `C³` solution `u` of the
-inhomogeneous Cauchy–Riemann equation
+Let $`J(z, x)` and the Hamiltonian one-form $`X(z, x)` be of class $`C^{\mathcal{l}}`,
+$`2 \le \mathcal{l} \le \infty`, on an open set containing $`B(z_0, R) \times K` for a compact
+$`K \subseteq V`, with $`J^2 = -1` there. A $`C^3` solution $`u` of the inhomogeneous Cauchy–Riemann
+equation
 
-`∂ₜu - X(z, u) i = J(z, u) (∂ₛu - X(z, u) 1)`
+$`\partial_t u - X(z, u)\, i = J(z, u)\,(\partial_s u - X(z, u)\, 1)`
 
-on the punctured disc `B(z₀, R) \ {z₀}`, with image in `K`, tamed by a symplectic form and of
-finite energy, extends continuously across the puncture
-(`TauCeti.Floer.exists_continuousOn_update_of_finite_energy`). This file proves that the extension
-is of class `C^ℓ` on the whole disc and solves the equation at every point of it, the puncture
-included (`TauCeti.Floer.exists_contDiffOn_update_of_finite_energy`); it is smooth when `J` and `X`
-are. Together with the continuous extension this is removal of singularities for Floer solutions
-in a coordinate disc (McDuff–Salamon, Section 4.5, and Section 8.1 for the inhomogeneous
-equation), the step that extends a finite-energy solution, such as a limit of Floer solutions off
-its finitely many bubbling points, across an isolated puncture.
+on the punctured disc $`B(z_0, R) \setminus \{z_0\}`, with image in $`K`, tamed by a symplectic form
+and of finite energy, extends continuously across the puncture
+({name}`TauCeti.Floer.exists_continuousOn_update_of_finite_energy`). This file proves that the
+extension is of class $`C^{\mathcal{l}}` on the whole disc and solves the equation at every point of
+it, the puncture included ({forward}`TauCeti.Floer.exists_contDiffOn_update_of_finite_energy`); it
+is smooth when $`J` and $`X` are. Together with the continuous extension this is removal of
+singularities for Floer solutions in a coordinate disc (McDuff–Salamon, Section 4.5, and Section 8.1
+for the inhomogeneous equation), the step that extends a finite-energy solution, such as a limit of
+Floer solutions off its finitely many bubbling points, across an isolated puncture.
 
-In the form `∂ₛu + J(z, u) ∂ₜu = X(z, u) 1 + J(z, u) X(z, u) i` of the equation
-(`TauCeti.add_apply_eq_add_apply_iff_sub_eq_apply_sub`), the extension is a weak solution across
-the puncture (`TauCeti.Floer.exists_isWeakCauchyRiemannOn_update_of_finite_energy`): its
-weak derivative is the classical derivative of `u`
-(`TauCeti.Floer.exists_hasWeakFDerivOn_update_of_finite_energy`), which lies in `Lᵖ` for some
-`p > 2` near the puncture
-(`TauCeti.Floer.exists_continuousOn_update_memLp_fderiv_of_finite_energy`). Interior regularity of
-the nonlinear Cauchy–Riemann equation across a point then gives the regularity, and the classical
-equation at the puncture follows by continuity
-(`TauCeti.contDiffOn_ball_and_fderiv_apply_one_add_eq_of_isWeakCauchyRiemannOn`).
+In the form $`\partial_s u + J(z, u)\, \partial_t u = X(z, u)\, 1 + J(z, u)\, X(z, u)\, i` of the
+equation ({name}`TauCeti.add_apply_eq_add_apply_iff_sub_eq_apply_sub`), the extension is a weak
+solution across the puncture
+({forward}`TauCeti.Floer.exists_isWeakCauchyRiemannOn_update_of_finite_energy`): its weak derivative
+is the classical derivative of $`u`
+({name}`TauCeti.Floer.exists_hasWeakFDerivOn_update_of_finite_energy`), which lies in $`L^p` for
+some $`p > 2` near the puncture
+({name}`TauCeti.Floer.exists_continuousOn_update_memLp_fderiv_of_finite_energy`). Interior
+regularity of the nonlinear Cauchy–Riemann equation across a point then gives the regularity, and
+the classical equation at the puncture follows by continuity
+({name}`TauCeti.contDiffOn_ball_and_fderiv_apply_one_add_eq_of_isWeakCauchyRiemannOn`).
 
 ## Main results
 
-* `TauCeti.Floer.exists_isWeakCauchyRiemannOn_update_of_finite_energy`: the filling is a weak
-  solution across the puncture, with an exponent `p > 2`.
-* `TauCeti.Floer.exists_contDiffOn_update_of_finite_energy`: the filling is a `C^ℓ` solution of
-  the equation on the whole disc.
+* {forward}`TauCeti.Floer.exists_isWeakCauchyRiemannOn_update_of_finite_energy`: the filling is a
+  weak solution across the puncture, with an exponent $`p > 2`.
+* {forward}`TauCeti.Floer.exists_contDiffOn_update_of_finite_energy`: the filling is a
+  $`C^{\mathcal{l}}` solution of the equation on the whole disc.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5 (removal of singularities), Section 8.1 (the inhomogeneous equation) and
   Appendix B.4 (elliptic bootstrapping).
 -/
@@ -66,11 +71,12 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ℓ : ℕ∞}
 
 open Classical in
-/-- **The filled Floer solution is a weak solution.** Under the hypotheses of
-`TauCeti.Floer.exists_continuousOn_update_of_finite_energy`, the continuous filling of `u` at `z₀`
-by its limit `q` solves `∂ₛu + J(z, u) ∂ₜu = X(z, u) 1 + J(z, u) X(z, u) i`, the inhomogeneous
-Cauchy–Riemann form of the equation, weakly on a smaller disc about `z₀`, with weak derivative in
-`Lᵖ` for some `p > 2`. -/
+/-- *The filled Floer solution is a weak solution.* Under the hypotheses of
+{name}`TauCeti.Floer.exists_continuousOn_update_of_finite_energy`, the continuous filling of
+{lean}`u` at {lean}`z₀` by its limit $`q` solves
+$`\partial_s u + J(z, u)\, \partial_t u = X(z, u)\, 1 + J(z, u)\, X(z, u)\, i`, the inhomogeneous
+Cauchy–Riemann form of the equation, weakly on a smaller disc about {lean}`z₀`, with weak derivative
+in $`L^p` for some $`p > 2`. -/
 theorem exists_isWeakCauchyRiemannOn_update_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c) (hR : 0 < R)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hX : ContDiffOn ℝ 2 X W) (hK : IsCompact K)
@@ -119,14 +125,17 @@ theorem exists_isWeakCauchyRiemannOn_update_of_finite_energy
     exact hF z hz
 
 open Classical in
-/-- **Removal of finite-energy punctures of Floer solutions.** Let `J(z, x)` and the Hamiltonian
-one-form `X(z, x)` be `C^ℓ`, `2 ≤ ℓ ≤ ∞`, on an open set `W` containing `B(z₀, R) × K` for a
-compact `K ⊆ V`, with `J² = -1` on `B(z₀, R) × K`, and let `u` be a `C³` solution of
-`∂ₜu - X(z, u) i = J(z, u) (∂ₛu - X(z, u) 1)` on `B(z₀, R) \ {z₀}`, with image in `K`, tamed by `ω`
-with a uniform constant, and of finite energy. The fixed structure `J₀` identifies the given inner
-product with a symplectic metric. Then `u` has a limit `q ∈ K` at `z₀`, and the filling
-`Function.update u z₀ q` is of class `C^ℓ` on `B(z₀, R)`, with image in `K`, and solves the
-equation at every point of `B(z₀, R)`, the puncture included. -/
+/-- *Removal of finite-energy punctures of Floer solutions.* Let $`J(z, x)` and the Hamiltonian
+one-form $`X(z, x)` be $`C^{\mathcal{l}}`, $`2 \le \mathcal{l} \le \infty`, on an open set {lean}`W`
+containing $`B(z_0, R) \times K` for a compact $`K \subseteq V`, with $`J^2 = -1` on
+$`B(z_0, R) \times K`, and let {lean}`u` be a $`C^3` solution of
+$`\partial_t u - X(z, u)\, i = J(z, u)\,(\partial_s u - X(z, u)\, 1)` on
+$`B(z_0, R) \setminus \{z_0\}`, with image in {lean}`K`, tamed by {lean}`ω` with a uniform constant,
+and of finite energy. The fixed structure {lean}`J₀` identifies the given inner product with a
+symplectic metric. Then {lean}`u` has a limit $`q \in K` at {lean}`z₀`, and the filling
+{name}`Function.update` of {lean}`u` at {lean}`z₀` with value $`q` is of class $`C^{\mathcal{l}}` on
+$`B(z_0, R)`, with image in {lean}`K`, and solves the equation at every point of $`B(z_0, R)`, the
+puncture included. -/
 theorem exists_contDiffOn_update_of_finite_energy (hℓ : 2 ≤ ℓ)
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c) (hR : 0 < R)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ J W) (hX : ContDiffOn ℝ ℓ X W) (hK : IsCompact K)

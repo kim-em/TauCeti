@@ -9,40 +9,48 @@ public import TauCeti.Analysis.Sobolev.Conformal.W1p
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Sobolev
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Analysis.Normed.Group.NearbyNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev spaces `W^{1,p}` of the capped surface and their Sobolev embedding
+# The Sobolev spaces $`W^{1,p}` of the capped surface and their Sobolev embedding
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0` (`TauCeti.Floer.cappedExchangePerturbation`), whose domain is
-the capped surface `ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`). Gluing a Floer cylinder to an end of
-a member of this family corrects an approximate solution by the Newton iteration of the nonlinear
-Floer operator, which is defined on increments that are continuous, so that they can be inserted
-into the nonlinear coefficients `J(u)` and `X_K(u)`; its Sobolev setting is therefore `W^{1,p}`
-with `p > 2`, in the metric `ρ |dw|²` for the cylindrical weight of the capped surface
-`ρ(w) = max(|w|², 1/4)⁻¹ + |w - 1|⁻²` (`TauCeti.Floer.cappedCylindricalWeight`).
+input-exchange family capped at $`0` ({name}`TauCeti.Floer.cappedExchangePerturbation`), whose
+domain is the capped surface $`\mathbb{C} \setminus \{1\}` ({name}`TauCeti.Floer.cappedDomain`).
+Gluing a Floer cylinder to an end of a member of this family corrects an approximate solution by the
+Newton iteration of the nonlinear Floer operator, which is defined on increments that are
+continuous, so that they can be inserted into the nonlinear coefficients $`J(u)` and $`X_K(u)`; its
+Sobolev setting is therefore $`W^{1,p}` with $`p > 2`, in the metric $`\rho \, |dw|^2` for the
+cylindrical weight of the capped surface $`\rho(w) = \max(|w|^2, 1/4)^{-1} + |w - 1|^{-2}`
+({name}`TauCeti.Floer.cappedCylindricalWeight`).
 
 This file proves that this weight has bounded geometry
-(`TauCeti.Floer.hasBoundedGeometry_cappedCylindricalWeight`): the ball of radius `1 / (4 √(ρ z))`
-about a point `z` of `ℂ ∖ {1}` stays in `ℂ ∖ {1}`, and on it `ρ` stays within the factor `16` of
-`ρ z`. Indeed `1 / √(ρ z)` is at most the distance `|w - 1|` from `z` to the puncture
-(`TauCeti.Floer.inv_sqrt_cappedCylindricalWeight_le_norm_sub_one`), so on the ball this distance
-changes by at most half, and at most `1 + |w|`
-(`TauCeti.Floer.inv_sqrt_cappedCylindricalWeight_le`), so on the ball `max(|w|², 1/4)` changes by
-at most the factor `16`. Consequently the Sobolev space
-`TauCeti.ConformalSobolev.W1p V cappedDomain cappedCylindricalWeight p` embeds continuously into
-the bounded continuous functions for `2 < p < ∞`
-(`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`).
+({forward}`TauCeti.Floer.hasBoundedGeometry_cappedCylindricalWeight`): the ball of radius
+$`1 / (4 \sqrt{\rho z})` about a point $`z` of $`\mathbb{C} \setminus \{1\}` stays in
+$`\mathbb{C} \setminus \{1\}`, and on it $`\rho` stays within the factor $`16` of $`\rho z`. Indeed
+$`1 / \sqrt{\rho z}` is at most the distance $`|w - 1|` from $`z` to the puncture
+({name}`TauCeti.Floer.inv_sqrt_cappedCylindricalWeight_le_norm_sub_one`), so on the ball this
+distance changes by at most half, and at most $`1 + |w|`
+({name}`TauCeti.Floer.inv_sqrt_cappedCylindricalWeight_le`), so on the ball $`\max(|w|^2, 1/4)`
+changes by at most the factor $`16`. Consequently the Sobolev space
+{name}`TauCeti.ConformalSobolev.W1p` applied to $`V`,
+{name (full := TauCeti.Floer.cappedDomain)}`cappedDomain`,
+{name (full := TauCeti.Floer.cappedCylindricalWeight)}`cappedCylindricalWeight` and $`p` embeds
+continuously into the bounded continuous functions for $`2 < p < \infty`
+({name}`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`).
 
-The capped surface is the plane minus one point (`TauCeti.Floer.finite_compl_cappedDomain`), so the
-Newton iteration of a conformal metric applies on it with the bound on the reference map required
-on `ℂ ∖ {1}` only (`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`).
+The capped surface is the plane minus one point ({name}`TauCeti.Floer.finite_compl_cappedDomain`),
+so the Newton iteration of a conformal metric applies on it with the bound on the reference map
+required on $`\mathbb{C} \setminus \{1\}` only
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Puncture")}`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.1,
-  on the Sobolev embedding `W^{1,p} ⊂ C⁰` for `p > 2` on surfaces, and Section 3.1, on Sobolev
-  spaces on punctured Riemann surfaces with cylindrical ends.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.1,
+  on the Sobolev embedding $`W^{1,p} \subset C^0` for $`p > 2` on surfaces, and Section 3.1, on
+  Sobolev spaces on punctured Riemann surfaces with cylindrical ends.
 -/
 
 public section
@@ -51,9 +59,10 @@ open Metric Set
 
 namespace TauCeti.Floer
 
-/-- **The cylindrical weight of the capped surface has bounded geometry**: the ball of radius
-`1 / (4 √(ρ z))` about a point `z` of `ℂ ∖ {1}` lies in `ℂ ∖ {1}`, and on it the weight
-`ρ(w) = max(|w|², 1/4)⁻¹ + |w - 1|⁻²` stays within the factor `16` of `ρ z`. -/
+/-- *The cylindrical weight of the capped surface has bounded geometry*: the ball of radius
+$`1 / (4 \sqrt{\rho z})` about a point $`z` of $`\mathbb{C} \setminus \{1\}` lies in
+$`\mathbb{C} \setminus \{1\}`, and on it the weight
+$`\rho(w) = \max(|w|^2, 1/4)^{-1} + |w - 1|^{-2}` stays within the factor $`16` of $`\rho z`. -/
 theorem hasBoundedGeometry_cappedCylindricalWeight :
     ConformalSobolev.HasBoundedGeometry cappedDomain cappedCylindricalWeight where
   isWeight := by

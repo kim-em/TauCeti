@@ -9,40 +9,43 @@ public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Basic
 import TauCeti.Geometry.Symplectic.Floer.Compactness.Limit
 import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bubble at a bubbling point of Floer solutions
 
-Let `uₙ` be smooth solutions of the Floer equation `(du - X_K)^{0,1} = 0` on an open set `U` of the
-domain `ℝ × ℝ`, for a `C²` perturbation `K = K_s ds + K_t dt` and a `C¹` domain-dependent almost
-complex structure `J(z, x)` on a finite-dimensional symplectic vector space `(V, ω)`, with values
-in a compact set `K`. Suppose their derivatives blow up along points `zₙ → z₀ ∈ U`. Rescaling at
-the points chosen by Hofer's lemma
-(`TauCeti.SymplecticForm.exists_rescale_isComplexLinearMap_perturbedFDeriv`) gives centres
-`cₙ → z₀` and scales `εₙ → 0` for which the maps `vₙ(w) = uₙ(cₙ + εₙ w)` solve the rescaled Floer
-equation on squares of radii tending to infinity, with derivative of norm one at the origin and
-of norm at most two on the squares.
+Let $`u_n` be smooth solutions of the Floer equation $`(du - X_K)^{0,1} = 0` on an open set $`U` of
+the domain $`\mathbb{R} \times \mathbb{R}`, for a $`C^2` perturbation $`K = K_s ds + K_t dt` and a
+$`C^1` domain-dependent almost complex structure $`J(z, x)` on a finite-dimensional symplectic
+vector space $`(V, \omega)`, with values in a compact set $`K`. Suppose their derivatives blow up
+along points $`z_n \to z_0 \in U`. Rescaling at the points chosen by Hofer's lemma
+({name}`TauCeti.SymplecticForm.exists_rescale_isComplexLinearMap_perturbedFDeriv`) gives centres
+$`c_n \to z_0` and scales $`\varepsilon_n \to 0` for which the maps
+$`v_n(w) = u_n(c_n + \varepsilon_n w)` solve the rescaled Floer equation on squares of radii tending
+to infinity, with derivative of norm one at the origin and of norm at most two on the squares.
 
 This file extracts the bubble from the rescaled maps
-(`TauCeti.SymplecticForm.exists_tendstoLocallyUniformly_rescale_of_tendsto_norm_fderiv`). Along a
-subsequence, the `vₙ` converge locally uniformly on the whole plane to a `C¹` map
-`v : ℝ × ℝ → K`, and so do their derivatives. The limit is
+({forward}`TauCeti.SymplecticForm.exists_tendstoLocallyUniformly_rescale_of_tendsto_norm_fderiv`).
+Along a subsequence, the $`v_n` converge locally uniformly on the whole plane to a $`C^1` map
+$`v : \mathbb{R} \times \mathbb{R} \to K`, and so do their derivatives. The limit is
 
-* holomorphic for the structure `J(z₀, ·)` frozen at the bubbling point;
-* nonconstant, since `‖dv(0)‖ = 1`, with `‖dv‖ ≤ 2` everywhere;
-* of symplectic area `∫ ω(∂ₛv, ∂ₜv)` at most the energy that concentrates at `z₀`: for every
-  `δ > 0`, at most the lower limit of the Floer energies of the `uₙ` over the disc of radius `δ`
-  about `z₀`.
+* holomorphic for the structure $`J(z_0, \cdot)` frozen at the bubbling point;
+* nonconstant, since $`\|dv(0)\| = 1`, with $`\|dv\| \le 2` everywhere;
+* of symplectic area $`\int \omega(\partial_s v, \partial_t v)` at most the energy that concentrates
+  at $`z_0`: for every $`\delta > 0`, at most the lower limit of the Floer energies of the $`u_n`
+  over the disc of radius $`\delta` about $`z_0`.
 
-This is a nonconstant `J(z₀, ·)`-holomorphic plane at the interior bubbling point, whose area is
-bounded by the energy concentrating there; its identification with a sphere of the stable limit
+This is a nonconstant $`J(z_0, \cdot)`-holomorphic plane at the interior bubbling point, whose area
+is bounded by the energy concentrating there; its identification with a sphere of the stable limit
 needs the removal of singularities below. The locally uniform convergence of the maps is
 Arzelà–Ascoli on exhausting discs
-(`TauCeti.exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith_closedBall`), and the
+({name}`TauCeti.exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith_closedBall`), and the
 convergence of the derivatives is the interior estimate for the Floer equation, applied to the
-rescaled equations as one family over the parameters `(cₙ, εₙ)`
-(`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric`). The
-limit is only shown to be `C¹`; its smoothness, the removal of its singularity at infinity, which
+rescaled equations as one family over the parameters $`(c_n, \varepsilon_n)`
+({name}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric`). The
+limit is only shown to be $`C^1`; its smoothness, the removal of its singularity at infinity, which
 makes it a sphere, and the lower bound on its energy by the minimal energy of nonconstant spheres
 need elliptic regularity of the limit.
 
@@ -51,7 +54,7 @@ need elliptic regularity of the limit.
 * H. Hofer, *Pseudoholomorphic curves in symplectizations with applications to the Weinstein
   conjecture in dimension three*, Invent. Math. 114 (1993), 515–563, for the choice of the
   rescaling points.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 4.2
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 4.2
   (rescaling where the derivatives blow up), Section 4.6 (bubbling) and Section 8.1 (bubbles of
   inhomogeneous equations are holomorphic for the frozen structure).
 -/
@@ -72,12 +75,14 @@ variable [FiniteDimensional ℝ V]
 
 /-! ### Convergence of the derivatives -/
 
-/-- The derivatives of rescaled Floer solutions converge on an open set `B` of `ℝ × ℝ`. Let `uₙ`
-be smooth on an open `U ∋ z₀`, and let the rescaled maps `vₙ(w) = uₙ(cₙ + εₙ w)`, with `cₙ → z₀`
-and `εₙ → 0`, solve the rescaled Floer equation on `B` with derivatives of norm at most `M` there,
-and converge pointwise there to `v`. Then `v` is `C¹` on `B` and `dvₙ → dv` locally uniformly on
-`B`. The rescaled equations form one family of data `J(c + ε w, x)` and `ε X_K(c + ε w, x)` over
-the parameter `(c, ε)`, jointly `C¹` in the parameter and the point `(w, x)`. -/
+/-- The derivatives of rescaled Floer solutions converge on an open set {lean}`B` of
+$`\mathbb{R} \times \mathbb{R}`. Let $`u_n` be smooth on an open $`U \ni z_0`, and let the rescaled
+maps $`v_n(w) = u_n(c_n + \varepsilon_n w)`, with $`c_n \to z_0` and $`\varepsilon_n \to 0`, solve
+the rescaled Floer equation on {lean}`B` with derivatives of norm at most {lean}`M` there, and
+converge pointwise there to {lean}`v`. Then {lean}`v` is $`C^1` on {lean}`B` and $`dv_n \to dv`
+locally uniformly on {lean}`B`. The rescaled equations form one family of data
+$`J(c + \varepsilon w, x)` and $`\varepsilon X_K(c + \varepsilon w, x)` over the parameter
+$`(c, \varepsilon)`, jointly $`C^1` in the parameter and the point $`(w, x)`. -/
 private theorem tendstoLocallyUniformlyOn_fderiv_rescale (ω : SymplecticForm V) (hU : IsOpen U)
     (hz₀ : z₀ ∈ U) (hKs : ContDiffOn ℝ 2 (uncurry Ks) (U ×ˢ univ))
     (hKt : ContDiffOn ℝ 2 (uncurry Kt) (U ×ˢ univ))
@@ -128,10 +133,11 @@ private theorem tendstoLocallyUniformlyOn_fderiv_rescale (ω : SymplecticForm V)
     (fun C _ hCB ↦ ⟨M, fun n w hw ↦ hbd n w (hCB hw)⟩) hlim
   exact ⟨hvc, hconv⟩
 
-/-- The rescaled Floer solutions `vₙ(w) = uₙ(cₙ + εₙ w)` of a sequence of smooth solutions `uₙ`
-on `U ∋ z₀`, with `cₙ → z₀` and `εₙ → 0`, that eventually solve the rescaled equation with
-derivatives of norm at most `2` on squares of radii `Rₙ → ∞`, and that converge pointwise to `g`:
-then `g` is `C¹` and `J(z₀, ·)`-holomorphic, and `dvₙ → dg` locally uniformly on the plane. -/
+/-- The rescaled Floer solutions $`v_n(w) = u_n(c_n + \varepsilon_n w)` of a sequence of smooth
+solutions $`u_n` on $`U \ni z_0`, with $`c_n \to z_0` and $`\varepsilon_n \to 0`, that eventually
+solve the rescaled equation with derivatives of norm at most $`2` on squares of radii
+$`R_n \to \infty`, and that converge pointwise to {lean}`g`: then {lean}`g` is $`C^1` and
+$`J(z_0, \cdot)`-holomorphic, and $`dv_n \to dg` locally uniformly on the plane. -/
 private theorem contDiff_and_tendstoLocallyUniformly_fderiv_rescale (ω : SymplecticForm V)
     (hU : IsOpen U) (hz₀ : z₀ ∈ U) (hKs : ContDiffOn ℝ 2 (uncurry Ks) (U ×ˢ univ))
     (hKt : ContDiffOn ℝ 2 (uncurry Kt) (U ×ˢ univ))
@@ -195,18 +201,21 @@ private theorem contDiff_and_tendstoLocallyUniformly_fderiv_rescale (ω : Symple
 
 /-! ### The bubble -/
 
-/-- **The bubble at a bubbling point of Floer solutions.** Let `K = K_s ds + K_t dt` be `C²` and
-`J(z, x)` be `C¹` on `U × V` for an open set `U ⊆ ℝ × ℝ`, and let `uₙ` be smooth solutions of the
-Floer equation `(du - X_K)^{0,1} = 0` for `J(z, u)` on `U` with values in a compact set `K`. If
-the derivatives blow up along points `zₙ → z₀ ∈ U`, then there are a subsequence `φ`, centres
-`cₙ → z₀`, scales `εₙ > 0` with `εₙ → 0`, and a `C¹` map `v : ℝ × ℝ → K` such that
+/-- *The bubble at a bubbling point of Floer solutions.* Let $`K = K_s ds + K_t dt` be $`C^2` and
+$`J(z, x)` be $`C^1` on $`U \times V` for an open set $`U \subseteq \mathbb{R} \times \mathbb{R}`,
+and let $`u_n` be smooth solutions of the Floer equation $`(du - X_K)^{0,1} = 0` for $`J(z, u)` on
+{lean}`U` with values in a compact set {lean}`K`. If the derivatives blow up along points
+$`z_n \to z_0 \in U`, then there are a subsequence $`\varphi`, centres $`c_n \to z_0`, scales
+$`\varepsilon_n > 0` with $`\varepsilon_n \to 0`, and a $`C^1` map
+$`v : \mathbb{R} \times \mathbb{R} \to K` such that
 
-* the rescaled maps `w ↦ u_{φ n}(cₙ + εₙ w)` and their derivatives converge to `v` and its
-  derivative, locally uniformly on `ℝ × ℝ`;
-* `v` is holomorphic for the structure `J(z₀, ·)` frozen at `z₀`;
-* `‖dv(0)‖ = 1`, so `v` is not constant, and `‖dv‖ ≤ 2` everywhere;
-* for every `δ > 0`, the symplectic area `∫ ω(∂ₛv, ∂ₜv)` of `v` is at most the lower limit of the
-  Floer energies of the `u_{φ n}` over the disc of radius `δ` about `z₀`. -/
+* the rescaled maps $`w \mapsto u_{\varphi n}(c_n + \varepsilon_n w)` and their derivatives converge
+  to $`v` and its derivative, locally uniformly on $`\mathbb{R} \times \mathbb{R}`;
+* $`v` is holomorphic for the structure $`J(z_0, \cdot)` frozen at {lean}`z₀`;
+* $`\|dv(0)\| = 1`, so $`v` is not constant, and $`\|dv\| \le 2` everywhere;
+* for every $`\delta > 0`, the symplectic area $`\int \omega(\partial_s v, \partial_t v)` of $`v` is
+  at most the lower limit of the Floer energies of the $`u_{\varphi n}` over the disc of radius
+  $`\delta` about {lean}`z₀`. -/
 theorem exists_tendstoLocallyUniformly_rescale_of_tendsto_norm_fderiv (ω : SymplecticForm V)
     {K : Set V} {u : ℕ → ℝ × ℝ → V} {z : ℕ → ℝ × ℝ} (hU : IsOpen U) (hz₀ : z₀ ∈ U)
     (hK : IsCompact K) (hKs : ContDiffOn ℝ 2 (uncurry Ks) (U ×ˢ univ))

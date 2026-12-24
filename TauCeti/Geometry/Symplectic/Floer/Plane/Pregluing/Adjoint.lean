@@ -12,60 +12,65 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Density
 
 import TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart.Adjoint
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint along a PSS plane pre-glued to a Floer cylinder
 
-Let `u` be a map on the positive PSS plane `ℂ`, in the real coordinates `ℝ × ℝ ≃ ℂ`, solving the
-Floer equation of the perturbation of a period-one Hamiltonian `H` on the part `‖w‖ > exp (2π r)`
-of its end, and let `v` be a Floer cylinder for the end data. Read in the end lift
-`φ(s, t) = exp (2π (s + i t))`, suppose that `u ∘ φ` converges to an orbit `x` of `H` as `s → ∞`
-and `v` as `s → -∞`. The boundary of the one-dimensional moduli spaces of PSS planes, such as those
-whose count is the unit of the pair-of-pants product, consists of such broken planes `(u, v)`.
-Gluing them starts from the pre-glued plane `w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R`,
-which is `u` up to the height `R - 1` of the end and the translate `v(s - 2R, t)` beyond `R + 1`.
-The Newton iteration that corrects `w_R` to a solution needs a right inverse of the linearized
-operator along `w_R` whose norm does not depend on `R`; for regular `u` and `v` it comes from an
-injectivity estimate for the formal adjoint `D^*_{w_R}`
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant independent of `R`.
+Let $`u` be a map on the positive PSS plane $`\mathbb{C}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, solving the Floer equation of the perturbation of
+a period-one Hamiltonian $`H` on the part $`\|w\| > \exp (2\pi r)` of its end, and let $`v` be a
+Floer cylinder for the end data. Read in the end lift $`\varphi(s, t) = \exp (2\pi (s + i t))`,
+suppose that $`u \circ \varphi` converges to an orbit $`x` of $`H` as $`s \to \infty` and $`v` as
+$`s \to -\infty`. The boundary of the one-dimensional moduli spaces of PSS planes, such as those
+whose count is the unit of the pair-of-pants product, consists of such broken planes $`(u, v)`.
+Gluing them starts from the pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)`
+({name}`TauCeti.Floer.PSSPlane.preglueEnd`), which is $`u` up to the height $`R - 1` of the end and
+the translate $`v(s - 2R, t)` beyond $`R + 1`. The Newton iteration that corrects $`w_R` to a
+solution needs a right inverse of the linearized operator along $`w_R` whose norm does not depend on
+$`R`; for regular $`u` and $`v` it comes from an injectivity estimate for the formal adjoint
+$`D^*_{w_R}` ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant independent
+of $`R`.
 
-This file proves that estimate on the far part of the end, where `w_R` is close to the translate
-of `v`. If `u ∘ φ` and `v` converge to `x` exponentially in `C¹` and `D^*_v` satisfies the
-injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on the cylinder, then for every large
-`R` every `C²` covector field `η` with compact support in the part `‖w‖ > exp (π R)` of the plane,
-which is the part `s > R / 2` of the end, satisfies
+This file proves that estimate on the far part of the end, where $`w_R` is close to the translate of
+$`v`. If $`u \circ \varphi` and $`v` converge to $`x` exponentially in $`C^1` and $`D^*_v` satisfies
+the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}` on the cylinder,
+then for every large $`R` every $`C^2` covector field $`\eta` with compact support in the part
+$`\|w\| > \exp (\pi R)` of the plane, which is the part $`s > R / 2` of the end, satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ 64 π² Cv ∫ ‖w‖² ‖D^*_{w_R} η (w)‖²`
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le 64 \pi^2 C_v \int \|w\|^2 \|D^*_{w_R} \eta (w)\|^2`
 
-(in the namespace `TauCeti.Floer.PSSPlane`,
-`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd`),
-where `η' = η (φ ·) ∘ (a + b J)` is `η` read in the end lift (`TauCeti.Floer.covectorPullback`).
-The constant does not depend on `R`. In the namespace `TauCeti.SymplecticForm`, this is the
-counterpart along `w_R` of the end estimate of the adjoint along a PSS plane,
-`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_positive`,
-and the plane counterpart of the estimate along a pair of pants pre-glued at an end,
-`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd`.
+(in the namespace {name}`TauCeti.Floer.PSSPlane`,
+{forward (full := TauCeti.Floer.PSSPlane.eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd)}`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd`),
+where $`\eta' = \eta (\varphi \cdot) \circ (a + b J)` is $`\eta` read in the end lift
+({name}`TauCeti.Floer.covectorPullback`). The constant does not depend on $`R`. In the namespace
+{name}`TauCeti.SymplecticForm`, this is the counterpart along $`w_R` of the end estimate of the
+adjoint along a PSS plane, the corresponding end estimate for PSS planes, and the plane counterpart
+of the estimate along a pair of pants pre-glued at an end,
+{forward (full := TauCeti.Floer.PSSPlane.eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd)}`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd`.
 
 Both are cases of the estimate along a map pre-glued at a holomorphic end, of
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart.Adjoint`, here for the end lift `φ`, whose
-Jacobian `(2π ‖w‖)²` is the weight
-(`TauCeti.Floer.PSSPlane.det_fderiv_realChart_cylindricalEndLift`): beyond the height `2` the
-perturbation of the plane pulls back to the cylindrical datum `H(t) dt`
-(`TauCeti.Floer.PSSPlane.perturbationPullback_realChart_cylindricalEndLift_stdComplexLineImag`),
-and beyond the height `r` the structures are the end structures `J_e(t)`.
+{module}`TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart.Adjoint`, here for the end lift
+$`\varphi`, whose Jacobian $`(2\pi \|w\|)^2` is the weight
+({name}`TauCeti.Floer.PSSPlane.det_fderiv_realChart_cylindricalEndLift`): beyond the height $`2` the
+perturbation of the plane pulls back to the cylindrical datum $`H(t)\, dt`
+({name}`TauCeti.Floer.PSSPlane.perturbationPullback_realChart_cylindricalEndLift_stdComplexLineImag`),
+and beyond the height $`r` the structures are the end structures $`J_e(t)`.
 
-Every PSS plane is the positive plane for the Hamiltonian `ε H(ε t)`
-(`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the estimate covers the negative plane as
-well. The target is a symplectic vector space. The estimate on the rest of the plane, where
-`w_R = u`, and the patching of the two into an injectivity estimate on the whole plane, are not
+Every PSS plane is the positive plane for the Hamiltonian $`\varepsilon H(\varepsilon t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the estimate covers the negative plane
+as well. The target is a symplectic vector space. The estimate on the rest of the plane, where
+$`w_R = u`, and the patching of the two into an injectivity estimate on the whole plane, are not
 treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   gluing of Floer cylinders to the ends of the PSS planes.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -81,9 +86,10 @@ open SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- On covector fields supported in the part `‖w‖ > exp (2π (R / 2))` of the plane, for `R ≥ 1`
-and `R / 2 > r`, the formal adjoint along the pre-glued plane is continuous: there `J` is the `C²`
-end structure, the perturbation is smooth and the pre-glued plane is `C²`. -/
+/-- On covector fields supported in the part $`\|w\| > \exp (2\pi (R / 2))` of the plane, for
+$`R \ge 1` and $`R / 2 > r`, the formal adjoint along the pre-glued plane is continuous: there
+{lean}`J` is the $`C^2` end structure, the perturbation is smooth and the pre-glued plane is $`C^2`.
+-/
 private theorem continuous_floerLinearizationAdjoint_preglueEnd (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V}
@@ -118,24 +124,27 @@ private theorem continuous_floerLinearizationAdjoint_preglueEnd (ω : Symplectic
     ((hu _ (hU _ hz)).comp ζ (hφ.of_le (by simp)).contDiffAt) hv.contDiffAt hvp hR).of_le
     one_le_two
 
-/-- **The end estimate of the formal adjoint along the pre-glued PSS plane.** Let `H` be a jointly
-`C²` period-one Hamiltonian, and let `J` be almost complex structures on the positive PSS plane
-which, beyond the height `r` of the end lift `φ(s, t) = exp (2π (s + i t))`, are a `C²` family
-`J_e(t)`. Let `x` be a one-periodic orbit of `H`. Let `u` be a map on the plane which is `C²` and
-solves the Floer equation of the perturbation of the plane on the part `‖w‖ > exp (2π r)` of the
-end, and let `v` be a `C²` Floer cylinder for `J_e(t)` and `H(t) dt`, of period one in `t`. Suppose
-that `u ∘ φ` converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as
-`s → -∞`, and that the formal adjoint `D^*_v` satisfies the injectivity estimate
-`‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector fields of period one in `t` vanishing outside
-a strip. Then for every large gluing parameter `R`, every `C²` covector field `η` with compact
-support in the part `‖w‖ > exp (2π (R / 2))` of the plane satisfies
+/-- *The end estimate of the formal adjoint along the pre-glued PSS plane.* Let {lean}`H` be a
+jointly $`C^2` period-one Hamiltonian, and let {lean}`J` be almost complex structures on the
+positive PSS plane which, beyond the height {lean}`r` of the end lift
+$`\varphi(s, t) = \exp (2\pi (s + i t))`, are a $`C^2` family $`J_e(t)`. Let {lean}`x` be a
+one-periodic orbit of {lean}`H`. Let {lean}`u` be a map on the plane which is $`C^2` and solves the
+Floer equation of the perturbation of the plane on the part $`\|w\| > \exp (2\pi r)` of the end, and
+let {lean}`v` be a $`C^2` Floer cylinder for $`J_e(t)` and $`H(t)\, dt`, of period one in $`t`.
+Suppose that $`u \circ \varphi` converges to {lean}`x` in $`C^1` at the exponential rate
+$`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that the formal adjoint
+$`D^*_v` satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}`
+on $`C^2` covector fields of period one in $`t` vanishing outside a strip. Then for every large
+gluing parameter $`R`, every $`C^2` covector field $`\eta` with compact support in the part
+$`\|w\| > \exp (2\pi (R / 2))` of the plane satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ 64 π² Cv ∫ ‖w‖² ‖D^*_{w_R} η (w)‖²`
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le 64 \pi^2 C_v \int \|w\|^2 \|D^*_{w_R} \eta (w)\|^2`
 
-for the formal adjoint `D^*_{w_R}` of the linearized Floer operator of the perturbation of the
-plane along the pre-glued plane `w_R = preglueEnd x u v R`, where `η' = η (φ ·) ∘ (a + b J)` is `η`
-read in the end lift as a `(0, 1)`-form (`TauCeti.Floer.covectorPullback`), the integral on the
-right being over the plane. The constant does not depend on `R`. -/
+for the formal adjoint $`D^*_{w_R}` of the linearized Floer operator of the perturbation of the
+plane along the pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)`, where
+$`\eta' = \eta (\varphi \cdot) \circ (a + b J)` is $`\eta` read in the end lift as a $`(0, 1)`-form
+({name}`TauCeti.Floer.covectorPullback`), the integral on the right being over the plane. The
+constant does not depend on $`R`. -/
 theorem
 eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))

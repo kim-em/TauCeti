@@ -9,43 +9,53 @@ public import TauCeti.Geometry.Symplectic.Floer.Chart
 public import TauCeti.Geometry.Symplectic.Floer.Plane.ExponentialDecay
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential convergence at the end of a PSS plane in a symplectic chart of a manifold
 
-Let `ω` be a nondegenerate two-form on a finite-dimensional manifold `M`, such as a closed
-symplectic manifold, and let `𝔎` be the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a
-PSS plane `p` given by a Hamiltonian `H` on `M`. Let `u` be a `C³` solution of the Floer equation
-`(du - X_𝔎)^{0,1} = 0` on a part `‖w‖ > r` of the end of the plane, with finite energy there, for
-an almost complex structure which is cylindrical there: `J_t(u(w))`, where `t = (p.endCoord w).im`
-is the angular coordinate of `w`. On a manifold the loops of `u` along the end converge to a
-one-periodic orbit (`TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Manifold`). This file shows
-that, when the end of `u` stays in a compact set `B` inside a symplectic chart, the convergence is
-exponentially fast in `C¹`, as it is for a symplectic vector space target
-(`TauCeti.Geometry.Symplectic.Floer.Plane.ExponentialDecay`).
+Let $`\omega` be a nondegenerate two-form on a finite-dimensional manifold $`M`, such as a closed
+symplectic manifold, and let $`\mathfrak{K}` be the perturbation
+{name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS plane $`p` given by a Hamiltonian $`H` on $`M`.
+Let $`u` be a $`C^3` solution of the Floer equation $`(du - X_{\mathfrak{K}})^{0,1} = 0` on a part
+$`\|w\| > r` of the end of the plane, with finite energy there, for an almost complex structure
+which is cylindrical there: $`J_t(u(w))`, where
+$`t = \operatorname{Im}(\operatorname{endCoord}(p, w))` is the angular coordinate of $`w`. On a
+manifold the loops of $`u` along the end converge to a one-periodic orbit
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Manifold`). This file shows that,
+when the end of $`u` stays in a compact set $`B` inside a symplectic chart, the convergence is
+exponentially fast in $`C^1`, as it is for a symplectic vector space target
+({module}`TauCeti.Geometry.Symplectic.Floer.Plane.ExponentialDecay`).
 
-The chart is a smooth partial diffeomorphism `φ` from `M` onto an open subset of a
-finite-dimensional real inner product space `V` with a constant symplectic form `ω₀`, pulling `ω₀`
-back to `ω` at the points of `B ⊆ φ.source`; a Darboux chart
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_of_isInteriorPoint`) has this property on
-its whole source. The Hamiltonian is read in the chart through a period-one `C³` Hamiltonian `H'`
-on `V`, whose suspended Hamiltonian vector field is globally Lipschitz, with `H t = H' t ∘ φ` near
-every point of `B`, and the structures through structures `J'_t` on `V` with
-`dφ ∘ J_t = J'_t ∘ dφ`. The perturbation of the plane is `H` times a one-form on the domain, so it
-is read in the chart as the perturbation of the plane given by `H'`
-(`TauCeti.Floer.PSSPlane.perturbation_eventuallyEq_comp`). By
-`TauCeti.Geometry.Symplectic.Floer.Chart`, the coordinate map `φ ∘ u` is then a solution of the
-Floer equation of the plane in `(V, ω₀)` for `H'` and the cylindrical structure `J'_t`, with the
-energy density of `u`, and `J'_t` is tamed by `ω₀` where `J_t` is tamed by `ω`. The vector-space
-theorem, `exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation` in the
-namespace `TauCeti.SymplecticForm`, therefore applies to `φ ∘ u`: if every one-periodic orbit of
-`H'` in `φ(B)` is nondegenerate, there are such an orbit `x` and `κ > 0`, `C` with
+The chart is a smooth partial diffeomorphism $`\varphi` from $`M` onto an open subset of a
+finite-dimensional real inner product space $`V` with a constant symplectic form $`\omega_0`,
+pulling $`\omega_0` back to $`\omega` at the points of
+$`B \subseteq \operatorname{source}(\varphi)`; a Darboux chart
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Darboux")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_of_isInteriorPoint`)
+has this property on its whole source. The Hamiltonian is read in the chart through a period-one
+$`C^3` Hamiltonian $`H'` on $`V`, whose suspended Hamiltonian vector field is globally Lipschitz,
+with $`H t = H' t \circ \varphi` near every point of $`B`, and the structures through structures
+$`J'_t` on $`V` with $`d\varphi \circ J_t = J'_t \circ d\varphi`. The perturbation of the plane is
+$`H` times a one-form on the domain, so it is read in the chart as the perturbation of the plane
+given by $`H'` ({name}`TauCeti.Floer.PSSPlane.perturbation_eventuallyEq_comp`). By
+{module}`TauCeti.Geometry.Symplectic.Floer.Chart`, the coordinate map $`\varphi \circ u` is then a
+solution of the Floer equation of the plane in $`(V, \omega_0)` for $`H'` and the cylindrical
+structure $`J'_t`, with the energy density of $`u`, and $`J'_t` is tamed by $`\omega_0` where $`J_t`
+is tamed by $`\omega`. The vector-space theorem,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`
+in the namespace {name}`TauCeti.SymplecticForm`, therefore applies to $`\varphi \circ u`: if every
+one-periodic orbit of $`H'` in $`\varphi(B)` is nondegenerate, there are such an orbit $`x` and
+$`\kappa > 0`, $`C` with
 
-`‖φ(u(φ_e(ε s + i t))) - x(t)‖ + ‖d(φ ∘ u ∘ φ_e)(ε s, t) - dt ⊗ X_{H'_t}(x(t))‖ ≤ C exp (-κ s)`
+$`\|\varphi(u(\varphi_e(\varepsilon s + i t))) - x(t)\| + \|d(\varphi \circ u \circ \varphi_e)(\varepsilon s, t) - dt \otimes X_{H'_t}(x(t))\| \le C \exp (-\kappa s)`
 
-for all large `s` and all `t`, where `φ_e` is the end lift `p.cylindricalEndLift` and
-`ε = p.endSign`. In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate` this is
-`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`.
+for all large $`s` and all $`t`, where $`\varphi_e` is the end lift
+{name}`TauCeti.Floer.PSSPlane.cylindricalEndLift` of $`p` and $`\varepsilon` the sign
+{name}`TauCeti.Floer.PSSPlane.endSign` of $`p`. In the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate` this is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`.
 
 This is the asymptotic condition under which a PSS plane in a manifold with a nondegenerate end
 lies, in the chart, in the exponentially weighted function spaces of its linearized Floer
@@ -54,19 +64,20 @@ pants. A chart-free form, for an orbit that does not lie in a single chart, is n
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`: exponential
-  `C¹` convergence of the end of a PSS plane, read in a symplectic chart, to the stationary
-  cylinder of an orbit;
-* `exists_pos_eventually_norm_sub_le_exp_pssPlanePerturbation`: its `C⁰` part.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`:
+  exponential $`C^1` convergence of the end of a PSS plane, read in a symplectic chart, to the
+  stationary cylinder of an orbit;
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_le_exp_pssPlanePerturbation)}`exists_pos_eventually_norm_sub_le_exp_pssPlanePerturbation`:
+  its $`C^0` part.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   asymptotics of the perturbed planes of the PSS maps.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on exponential decay at nondegenerate ends.
 -/
 
@@ -90,10 +101,11 @@ section NormedSpace
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω₀ : SymplecticForm V} {H' : ℝ → V → ℝ}
 
-/-- At a point `z` of an open set `U` of the domain on which `u` is `Cⁿ`, `n ≠ 0`, with values in
-`B ⊆ φ.source`, the coordinate map `φ ∘ u` has the energy density of `u` for the perturbations of
-the plane given by `H'` and by `H`, and solves the Floer equation of the plane for `H'` and the
-structure `J'` read in the chart wherever `u` solves it for `H` and `J`. -/
+/-- At a point {lean}`z` of an open set {lean}`U` of the domain on which {lean}`u` is $`C^n`,
+$`n \ne 0`, with values in {lean}`B ⊆ φ.source`, the coordinate map $`\varphi \circ u` has the
+energy density of {lean}`u` for the perturbations of the plane given by {lean}`H'` and by {lean}`H`,
+and solves the Floer equation of the plane for {lean}`H'` and the structure $`J'` read in the chart
+wherever {lean}`u` solves it for {lean}`H` and $`J`. -/
 private theorem floerEnergyDensity_comp_and_isComplexLinearMap_perturbation (hω : ω.IsNondegenerate)
     (p : PSSPlane) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     (hφ : ∀ y ∈ B, ∀ v w : TangentSpace I y,
@@ -142,24 +154,27 @@ end NormedSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω₀ : SymplecticForm V} {H' : ℝ → V → ℝ}
 
-/-- **Exponential `C¹` convergence at the end of a PSS plane in a symplectic chart.** Let `φ` be a
-smooth partial diffeomorphism from `M` onto an open subset of `V`, pulling the symplectic form `ω₀`
-back to the nondegenerate form `ω` at the points of a compact set `B ⊆ φ.source`. Let `H'` be a
-`C³`, period-one Hamiltonian on `V` whose suspended Hamiltonian vector field is globally
-Lipschitz, with `H t = H' t ∘ φ` near every point of `B`, and let `J'_t(y)` be a period-one family
-of almost complex structures on `V`, `C²` on an open set `W` containing `ℝ × φ(B)`, which reads
-`J` in the chart: `dφ_y ∘ J_t(y) = J'_t(φ y) ∘ dφ_y` for `y ∈ B`, with `J_t(y)` tamed by `ω` there.
-Let `u` be `C³` on a part `‖w‖ > r` of the end of a PSS plane `p`, with values in `B` there,
-solving the Floer equation `(du - X_𝔎)^{0,1} = 0` of the plane given by `H` there for the
-cylindrical structure `J_t(u(w))`, `t = (p.endCoord w).im`, with finite energy there. Suppose that
-every one-periodic orbit `x` of `H'` in `φ(B)` is nondegenerate: `x(0)` is a nondegenerate fixed
-point of the time-one map. Then the end of `u`, read in the chart, converges exponentially fast in
-`C¹` to the stationary cylinder of a one-periodic orbit `x` of `H'`: with `φ_e` the end lift
-`p.cylindricalEndLift` and `ε = p.endSign`, for some `κ > 0` and `C`, eventually
+/-- *Exponential $`C^1` convergence at the end of a PSS plane in a symplectic chart.* Let {lean}`φ`
+be a smooth partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V`, pulling the
+symplectic form {lean}`ω₀` back to the nondegenerate form {lean}`ω` at the points of a compact set
+{lean}`B ⊆ φ.source`. Let {lean}`H'` be a $`C^3`, period-one Hamiltonian on {lean}`V` whose
+suspended Hamiltonian vector field is globally Lipschitz, with $`H t = H' t \circ \varphi` near
+every point of {lean}`B`, and let $`J'_t(y)` be a period-one family of almost complex structures on
+{lean}`V`, $`C^2` on an open set {lean}`W` containing $`\mathbb{R} \times \varphi(B)`, which reads
+{lean}`J` in the chart: $`d\varphi_y \circ J_t(y) = J'_t(\varphi(y)) \circ d\varphi_y` for
+$`y \in B`, with $`J_t(y)` tamed by {lean}`ω` there. Let {lean}`u` be $`C^3` on a part $`\|w\| > r`
+of the end of a PSS plane {lean}`p`, with values in {lean}`B` there, solving the Floer equation
+$`(du - X_{\mathfrak{K}})^{0,1} = 0` of the plane given by {lean}`H` there for the cylindrical
+structure $`J_t(u(w))`, $`t = \operatorname{Im}(\operatorname{endCoord}(p, w))`, with finite energy
+there. Suppose that every one-periodic orbit $`x` of {lean}`H'` in $`\varphi(B)` is nondegenerate:
+$`x(0)` is a nondegenerate fixed point of the time-one map. Then the end of {lean}`u`, read in the
+chart, converges exponentially fast in $`C^1` to the stationary cylinder of a one-periodic orbit
+$`x` of {lean}`H'`: with $`\varphi_e` the end lift {lean}`p.cylindricalEndLift` and $`\varepsilon`
+the sign {name}`TauCeti.Floer.PSSPlane.endSign` of $`p`, for some $`\kappa > 0` and $`C`, eventually
 
-`‖φ(u(φ_e(ε s + i t))) - x(t)‖ + ‖d(φ ∘ u ∘ φ_e)(ε s, t) - dt ⊗ X_{H'_t}(x(t))‖ ≤ C exp (-κ s)`
+$`\|\varphi(u(\varphi_e(\varepsilon s + i t))) - x(t)\| + \|d(\varphi \circ u \circ \varphi_e)(\varepsilon s, t) - dt \otimes X_{H'_t}(x(t))\| \le C \exp (-\kappa s)`
 
-for every `t`. -/
+for every $`t`. -/
 theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (p : PSSPlane) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     {J : ℝ → (y : M) → AlmostComplexStructure (TangentSpace I y)}
@@ -226,12 +241,12 @@ theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePertur
     (fun z hz ↦ (hchart z hz).2 (hJJ' _ _ (huB z hz)) (hfloer z hz)) hE' hW hJ' hJ'per hBW hJ't
     (fun _ _ ↦ rfl) hL hnd
 
-/-- **Exponential convergence at the end of a PSS plane in a symplectic chart.** Under the
-hypotheses of the `C¹` convergence theorem
-`IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`,
-the loops `ℓ_s(t) = u(φ_e(ε s + i t))` along the end, read in the chart, converge exponentially
-fast to a one-periodic orbit `x` of `H'`: for some `κ > 0` and `C`, eventually
-`‖φ(ℓ_s(t)) - x(t)‖ ≤ C exp (-κ s)` for every `t`. -/
+/-- *Exponential convergence at the end of a PSS plane in a symplectic chart.* Under the hypotheses
+of the $`C^1` convergence theorem
+{name}`IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`,
+the loops $`\mathcal{l}_s(t) = u(\varphi_e(\varepsilon s + i t))` along the end, read in the chart,
+converge exponentially fast to a one-periodic orbit $`x` of {lean}`H'`: for some $`\kappa > 0` and
+$`C`, eventually $`\|\varphi(\mathcal{l}_s(t)) - x(t)\| \le C \exp (-\kappa s)` for every $`t`. -/
 theorem exists_pos_eventually_norm_sub_le_exp_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (p : PSSPlane) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     {J : ℝ → (y : M) → AlmostComplexStructure (TangentSpace I y)}

@@ -9,82 +9,91 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Bubble.Tree
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Levels
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.LimitOrbit
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PSS planes in a closed manifold converge to a broken configuration
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic
-manifold, and let `K` be the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a PSS plane `p`
-with end sign `ε`, given by a period-one Hamiltonian `H` with `|H| ≤ B`. The
-Piunikhin–Salamon–Schwarz maps, and the unit cycle of the pair-of-pants product, count solutions
-`u : ℂ → M` of `(du - X_K)^{0,1} = 0` that converge along the end to a one-periodic orbit `x₁` of
-the end Hamiltonian `ε H(ε t)`. This file proves that a sequence `uₖ` of such solutions, with
-capped end actions `aₖ` bounded by `ε aₖ ≤ A`, converges along one subsequence to a broken
-configuration: a solution `v` on the plane, off finitely many bubbling points, followed along the
-end by a chain of Floer cylinders of the end data running from the end orbit of `v` to `x₁`
-(in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_exists_strictMono_levels_and_tendsto_comp_realChart_positive`).
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`K` be the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS
+plane $`p` with end sign $`\varepsilon`, given by a period-one Hamiltonian $`H` with $`|H| \le B`.
+The Piunikhin–Salamon–Schwarz maps, and the unit cycle of the pair-of-pants product, count solutions
+$`u : \mathbb{C} \to M` of $`(du - X_K)^{0,1} = 0` that converge along the end to a one-periodic
+orbit $`x_1` of the end Hamiltonian $`\varepsilon H(\varepsilon t)`. This file proves that a
+sequence $`u_k` of such solutions, with capped end actions $`a_k` bounded by
+$`\varepsilon a_k \le A`, converges along one subsequence to a broken configuration: a solution $`v`
+on the plane, off finitely many bubbling points, followed along the end by a chain of Floer
+cylinders of the end data running from the end orbit of $`v` to $`x_1` (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_comp_realChart_positive)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_comp_realChart_positive`).
 
 Two theorems supply the pieces, each along its own subsequence.
 
-* **The limit on the plane.** Along a subsequence the solutions converge in `C¹` off a finite set
-  `Z` of bubbling points to a solution `v` of the same equation, with masses at the points of `Z`,
-  and the loops of `v` along the end converge to one orbit `x` of `H`
-  (`exists_pos_forall_exists_mem_periodicSolutions_atTop_subseq_off_finset_pssPlanePerturbation`,
-  in `TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.LimitOrbit`).
-* **The chain of levels along the end.** Read in the coordinates `ℓ(s, t) = exp (2π (s + i t))` of
-  the positive plane, along a subsequence the solutions break into levels at heights where the
-  energy concentrates, running between orbits `γ 0, …, γ m = x₁` of `ε H(ε t)`, and the chain
-  starts at the end orbit of every limit of the solutions on the plane
-  (`exists_pos_forall_exists_strictMono_levels_comp_realChart_positive`, in
-  `TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Levels`).
+* *The limit on the plane.* Along a subsequence the solutions converge in $`C^1` off a finite set
+  $`Z` of bubbling points to a solution $`v` of the same equation, with masses at the points of
+  $`Z`, and the loops of $`v` along the end converge to one orbit $`x` of $`H`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_atTop_subseq_off_finset_pssPlanePerturbation)}`exists_pos_forall_exists_mem_periodicSolutions_atTop_subseq_off_finset_pssPlanePerturbation`,
+  in {module}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.LimitOrbit`).
+* *The chain of levels along the end.* Read in the coordinates $`\ell(s, t) = \exp(2\pi (s + i t))`
+  of the positive plane, along a subsequence the solutions break into levels at heights where the
+  energy concentrates, running between orbits $`\gamma 0, \ldots, \gamma m = x_1` of
+  $`\varepsilon H(\varepsilon t)`, and the chain starts at the end orbit of every limit of the
+  solutions on the plane
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_comp_realChart_positive)}`exists_pos_forall_exists_strictMono_levels_comp_realChart_positive`,
+  in {module}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Levels`).
 
-The assembly takes the chain first, along `φ`, and then the limit on the plane along a further
-subsequence `ψ` of `u ∘ φ`. The heights, the window conditions and the convergence of the levels
-pass to `φ ∘ ψ`, with heights `σ i (ψ n)`. The energy bound of the chain is `A + B`, the energy
-bound of PSS planes with bounded end action (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`nonneg_and_lintegral_floerEnergyDensity_pssPlanePerturbation_le`).
-Far out along the end, the points `ℓ(s, 0)` avoid the finite set `Z`, so the solutions converge
-there to `v`, and the first orbit of the chain is the end orbit of `v`. Read in `ℓ`, that end orbit
-is `t ↦ x(ε t)` (`TauCeti.Floer.PSSPlane.tendstoUniformly_comp_realChart_positive`): the loop of
-the negative plane at angle `t` is the loop of the positive plane at angle `-t`, and reversing time
-carries the orbits of `H` to those of `-H(-t)`
-(`TauCeti.Floer.PSSPlane.mem_periodicSolutions_comp_endSign_mul`).
+The assembly takes the chain first, along $`\varphi`, and then the limit on the plane along a
+further subsequence $`\psi` of $`u \circ \varphi`. The heights, the window conditions and the
+convergence of the levels pass to $`\varphi \circ \psi`, with heights $`\sigma i (\psi n)`. The
+energy bound of the chain is $`A + B`, the energy bound of PSS planes with bounded end action (in
+the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.nonneg_and_lintegral_floerEnergyDensity_pssPlanePerturbation_le)}`nonneg_and_lintegral_floerEnergyDensity_pssPlanePerturbation_le`).
+Far out along the end, the points $`\mathcal{l}(s, 0)` avoid the finite set $`Z`, so the solutions
+converge there to $`v`, and the first orbit of the chain is the end orbit of $`v`. Read in
+$`\mathcal{l}`, that end orbit is $`t \mapsto x(\varepsilon t)`
+({name}`TauCeti.Floer.PSSPlane.tendstoUniformly_comp_realChart_positive`): the loop of the negative
+plane at angle $`t` is the loop of the positive plane at angle $`-t`, and reversing time carries the
+orbits of $`H` to those of $`-H(-t)`
+({name}`TauCeti.Floer.PSSPlane.mem_periodicSolutions_comp_endSign_mul`).
 
-The orbits of `H` and of `ε H(ε t)` coincide for the positive plane and are each other's time
-reversals for the negative plane. The statement assumes the nondegeneracy of both, since the limit
-on the plane uses the first and the chain the second.
+The orbits of $`H` and of $`\varepsilon H(\varepsilon t)` coincide for the positive plane and are
+each other's time reversals for the negative plane. The statement assumes the nondegeneracy of both,
+since the limit on the plane uses the first and the chain the second.
 
-When every frozen structure `J(z, ·)` is a smooth almost complex structure, the broken limit also
-carries the sphere bubbles at the bubbling points of the plane
-(`exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_pssPlanePerturbation`, in the same
-namespace): along one subsequence, the limit plane `v` on the complement of `Z`, the masses
-`μ z ≥ δ` lost at the points of `Z`, with `∫_{ℂ \ Z} ρ(v) + ∑ μ z ≤ A + B`, a bubble tree of mass
-`μ z` at every `z ∈ Z` for the structure frozen at `z` (`TauCeti.SmoothTwoForm.IsBubbleTree`), and
-the chain of levels along the end, starting at the end orbit of `v`. The trees are found along a
+When every frozen structure $`J(z, \cdot)` is a smooth almost complex structure, the broken limit
+also carries the sphere bubbles at the bubbling points of the plane
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_pssPlanePerturbation)}`exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_pssPlanePerturbation`,
+in the same namespace): along one subsequence, the limit plane $`v` on the complement of $`Z`, the
+masses $`\mu z \ge \delta` lost at the points of $`Z`, with
+$`\int_{\mathbb{C} \setminus Z} \rho(v) + \sum \mu z \le A + B`, a bubble tree of mass $`\mu z` at
+every $`z \in Z` for the structure frozen at $`z` ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`), and
+the chain of levels along the end, starting at the end orbit of $`v`. The trees are found along a
 further subsequence of the broken limit
-(`exists_strictMono_forall_mem_exists_isBubbleTree_pssPlanePerturbation`, in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Bubble.Tree`), to which the limit plane, its
-masses and the levels pass. The bubbling points of the levels are not given bubble trees here.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_forall_mem_exists_isBubbleTree_pssPlanePerturbation)}`exists_strictMono_forall_mem_exists_isBubbleTree_pssPlanePerturbation`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Bubble.Tree`), to which the limit
+plane, its masses and the levels pass. The bubbling points of the levels are not given bubble trees
+here.
 
 ## Main results
 
-* `exists_pos_forall_exists_strictMono_levels_and_tendsto_comp_realChart_positive`, in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`: PSS planes in a closed manifold converge to a
-  broken configuration, a limit plane followed by a chain of Floer cylinders along the end.
-* `exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_pssPlanePerturbation`, in the same
-  namespace: the same broken limit, with a bubble tree at every bubbling point of the limit plane,
-  all along one subsequence.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_tendsto_comp_realChart_positive)}`exists_pos_forall_exists_strictMono_levels_and_tendsto_comp_realChart_positive`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: PSS planes in a closed manifold
+  converge to a broken configuration, a limit plane followed by a chain of Floer cylinders along the
+  end.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_pssPlanePerturbation)}`exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_pssPlanePerturbation`,
+  in the same namespace: the same broken limit, with a bubble tree at every bubbling point of the
+  limit plane, all along one subsequence.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.6 and the proof of Theorem 5.3.1 (the bubble
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.6 and the proof of Theorem 5.3.1 (the bubble
   tree at a point where energy concentrates) and Chapter 12 (the PSS isomorphism).
 -/
 
@@ -104,44 +113,47 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {ω : SmoothTwoForm I M} {H : ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
 
-/-- **PSS planes in a closed manifold converge to a broken configuration.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `p` be a PSS plane with end sign `ε`, `H` a
-period-one Hamiltonian which is `C⁴` on `ℝ × M` with `|H| ≤ B`, with every one-periodic orbit of
-`H` and of the end Hamiltonian `ε H(ε t)` nondegenerate, and let `J(z, x)` be structures on the
-tangent spaces of `M`, tamed by `ω` and `C³` read in the chart at every point of `M`, which are
-cylindrical far out on the end, `J(ℓ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `ℓ` is the end lift
-of the positive plane in real coordinates. Let `e : M → F` be an injective `C¹` map with injective
-differential into a finite-dimensional normed space, such as the Whitney embedding. Then there are
-a bubbling threshold `δ > 0` and constants `δ' > 0`, `L > 0` and `κ > 0` of the end data with the
-following property.
+/-- *PSS planes in a closed manifold converge to a broken configuration.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`p` be a PSS plane with end sign
+$`\varepsilon`, {lean}`H` a period-one Hamiltonian which is $`C^4` on $`\mathbb{R} \times M` with
+$`|H| \le B`, with every one-periodic orbit of {lean}`H` and of the end Hamiltonian
+$`\varepsilon H(\varepsilon t)` nondegenerate, and let $`J(z, x)` be structures on the tangent
+spaces of {lean}`M`, tamed by {lean}`ω` and $`C^3` read in the chart at every point of {lean}`M`,
+which are cylindrical far out on the end, $`J(\mathcal{l}(s, t), x) = J_{\infty}(t, x)` for
+$`s \ge T_0`, where $`\mathcal{l}` is the end lift of the positive plane in real coordinates. Let
+$`e : M \to F` be an injective $`C^1` map with injective differential into a finite-dimensional
+normed space, such as the Whitney embedding. Then there are a bubbling threshold $`\delta > 0` and
+constants $`\delta' > 0`, $`L > 0` and $`\kappa > 0` of the end data with the following property.
 
-Let `uₖ` be smooth solutions on the plane of the Floer equation for `J(z, u)` and the perturbation
-of `p` given by `H`, whose end loops, each capped by the disc of the plane that it bounds, have
-capped actions converging to `aₖ` with `ε aₖ ≤ A`, and whose readings `uₖ(ℓ(s, 0))` converge,
-measured through `e`, to a one-periodic orbit `x₁` of `ε H(ε t)` as `s → ∞`. Then along one
-subsequence `φ`:
+Let $`u_k` be smooth solutions on the plane of the Floer equation for $`J(z, u)` and the
+perturbation of {lean}`p` given by {lean}`H`, whose end loops, each capped by the disc of the plane
+that it bounds, have capped actions converging to $`a_k` with $`\varepsilon a_k \le A`, and whose
+readings $`u_k(\mathcal{l}(s, 0))` converge, measured through {lean}`e`, to a one-periodic orbit
+$`x_1` of $`\varepsilon H(\varepsilon t)` as $`s \to \infty`. Then along one subsequence $`\varphi`:
 
-* **the limit plane:** the solutions converge off a finite set `Z` of bubbling points to a solution
-  `v` with masses `μ`, with all the conclusions of
-  `exists_pos_forall_exists_mem_periodicSolutions_atTop_subseq_off_finset_pssPlanePerturbation`:
-  every disc about a point of `Z` eventually carries energy at least `δ`; `v` is `C¹` off `Z`, and
-  the solutions converge to it there locally uniformly after applying `e`, pointwise, and in `C¹`
-  in every chart of `M`; `v` solves the Floer equation off `Z` with integrable energy density;
-  every point of `Z` carries a mass `μ z ≥ δ`, the limit of the energies over small discs about `z`
-  minus the energy of `v` over the punctured disc; and the energy of `v` off `Z` and the masses
-  together are at most `A + B`;
-* **the levels:** there are heights `σ i n`, `i < m`, above `max T₀ 2 + 1`, escaping along the end
-  and drifting apart, at which the energy of `u_(φ n) ∘ ℓ` concentrates, with the window conditions
-  of `exists_pos_forall_exists_strictMono_levels_comp_realChart_positive` for `δ'` and `L`, and
-  levels `w i`, Floer cylinders of `ε H(ε t) dt` and `J_∞(t)` off finite sets `Zₗ i` with
-  `#(Zₗ i) * κ ≤ A + B` and of energy at most `A + B`, to which the readings translated by the
-  heights converge;
-* **the matching:** the levels run between orbits `γ 0, …, γ m = x₁` of `ε H(ε t)`, and the chain
-  starts at the end orbit of the limit plane: the loops `t ↦ v(ℓ(s, t))` converge to `γ 0` as
-  `s → ∞`, pointwise in `M` and uniformly after applying `e`.
+* *the limit plane:* the solutions converge off a finite set $`Z` of bubbling points to a solution
+  $`v` with masses $`\mu`, with all the conclusions of
+  {name}`exists_pos_forall_exists_mem_periodicSolutions_atTop_subseq_off_finset_pssPlanePerturbation`:
+  every disc about a point of $`Z` eventually carries energy at least $`\delta`; $`v` is $`C^1` off
+  $`Z`, and the solutions converge to it there locally uniformly after applying {lean}`e`,
+  pointwise, and in $`C^1` in every chart of {lean}`M`; $`v` solves the Floer equation off $`Z` with
+  integrable energy density; every point of $`Z` carries a mass $`\mu z \ge \delta`, the limit of
+  the energies over small discs about $`z` minus the energy of $`v` over the punctured disc; and the
+  energy of $`v` off $`Z` and the masses together are at most $`A + B`;
+* *the levels:* there are heights $`\sigma i n`, $`i < m`, above {lean}`max T₀ 2 + 1`, escaping
+  along the end and drifting apart, at which the energy of $`u_{\varphi n} \circ \mathcal{l}`
+  concentrates, with the window conditions of
+  {name}`exists_pos_forall_exists_strictMono_levels_comp_realChart_positive` for $`\delta'` and
+  $`L`, and levels $`w i`, Floer cylinders of $`\varepsilon H(\varepsilon t) dt` and
+  $`J_{\infty}(t)` off finite sets $`Z_l i` with $`\#(Z_l i) \cdot \kappa \le A + B` and of energy
+  at most $`A + B`, to which the readings translated by the heights converge;
+* *the matching:* the levels run between orbits $`\gamma 0, \ldots, \gamma m = x_1` of
+  $`\varepsilon H(\varepsilon t)`, and the chain starts at the end orbit of the limit plane: the
+  loops $`t \mapsto v(\mathcal{l}(s, t))` converge to $`\gamma 0` as $`s \to \infty`, pointwise in
+  {lean}`M` and uniformly after applying {lean}`e`.
 
-With no heights, `γ 0 = x₁`: the limit plane converges along its end to the orbit `x₁` of the
-solutions. -/
+With no heights, $`\gamma 0 = x_1`: the limit plane converges along its end to the orbit $`x_1` of
+the solutions. -/
 theorem exists_pos_forall_exists_strictMono_levels_and_tendsto_comp_realChart_positive
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H)) {B : ℝ}
@@ -283,45 +295,50 @@ theorem exists_pos_forall_exists_strictMono_levels_and_tendsto_comp_realChart_po
   · rw [hγ0]
     simpa only [realChart_positive_cylindricalEndLift_eq p] using hxp (p.endSign * t)
 
-/-- **PSS planes in a closed manifold converge to a broken configuration with a bubble tree at
-every bubbling point of the plane.** Let `ω` be a nondegenerate two-form on a closed manifold `M`,
-let `p` be a PSS plane with end sign `ε`, `H` a period-one Hamiltonian which is `C⁴` on `ℝ × M`
-with `|H| ≤ B`, with every one-periodic orbit of `H` and of the end Hamiltonian `ε H(ε t)`
-nondegenerate, and let `J(z, x)` be structures on the tangent spaces of `M`, tamed by `ω` and `C³`
-read in the chart at every point of `M`, which are cylindrical far out on the end,
-`J(ℓ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `ℓ` is the end lift of the positive plane in real
-coordinates, and such that every frozen structure `J(z, ·)` is a smooth almost complex structure.
-Let `e : M → F` be an injective `C¹` map with injective differential into a finite-dimensional
-normed space, such as the Whitney embedding. Then there are a bubbling threshold `δ > 0` and
-constants `δ' > 0`, `L > 0` and `κ > 0` of the end data with the following property.
+/-- *PSS planes in a closed manifold converge to a broken configuration with a bubble tree at every
+bubbling point of the plane.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold
+{lean}`M`, let {lean}`p` be a PSS plane with end sign $`\varepsilon`, {lean}`H` a period-one
+Hamiltonian which is $`C^4` on $`\mathbb{R} \times M` with $`|H| \le B`, with every one-periodic
+orbit of {lean}`H` and of the end Hamiltonian $`\varepsilon H(\varepsilon t)` nondegenerate, and let
+$`J(z, x)` be structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` and $`C^3` read in
+the chart at every point of {lean}`M`, which are cylindrical far out on the end,
+$`J(\mathcal{l}(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`, where $`\mathcal{l}` is the end lift
+of the positive plane in real coordinates, and such that every frozen structure $`J(z, \cdot)` is a
+smooth almost complex structure. Let $`e : M \to F` be an injective $`C^1` map with injective
+differential into a finite-dimensional normed space, such as the Whitney embedding. Then there are a
+bubbling threshold $`\delta > 0` and constants $`\delta' > 0`, $`L > 0` and $`\kappa > 0` of the end
+data with the following property.
 
-Let `uₖ` be smooth solutions on the plane of the Floer equation for `J(z, u)` and the perturbation
-of `p` given by `H`, whose end loops, each capped by the disc of the plane that it bounds, have
-capped actions converging to `aₖ` with `ε aₖ ≤ A`, and whose readings `uₖ(ℓ(s, 0))` converge,
-measured through `e`, to a one-periodic orbit `x₁` of `ε H(ε t)` as `s → ∞`. Then along one
-subsequence `φ`:
+Let $`u_k` be smooth solutions on the plane of the Floer equation for $`J(z, u)` and the
+perturbation of {lean}`p` given by {lean}`H`, whose end loops, each capped by the disc of the plane
+that it bounds, have capped actions converging to $`a_k` with $`\varepsilon a_k \le A`, and whose
+readings $`u_k(\mathcal{l}(s, 0))` converge, measured through {lean}`e`, to a one-periodic orbit
+$`x_1` of $`\varepsilon H(\varepsilon t)` as $`s \to \infty`. Then along one subsequence $`\varphi`:
 
-* **the limit plane:** the solutions converge off a finite set `Z` of bubbling points to a solution
-  `v` with masses `μ`, with all the conclusions of
-  `exists_pos_forall_exists_strictMono_levels_and_tendsto_comp_realChart_positive`: every disc
-  about a point of `Z` eventually carries energy at least `δ`; `v` is `C¹` off `Z`, and the
-  solutions converge to it there locally uniformly after applying `e`, pointwise, and in `C¹` in
-  every chart of `M`; `v` solves the Floer equation off `Z` with integrable energy density; every
-  point of `Z` carries a mass `μ z ≥ δ`, the limit of the energies over small discs about `z` minus
-  the energy of `v` over the punctured disc; and the energy of `v` off `Z` and the masses together
-  are at most `A + B`;
-* **the bubble trees:** every point `z ∈ Z` carries a bubble tree of mass `μ z` along `u ∘ φ`, for
-  the smooth structure `J₀ = J(z, ·)` frozen at `z`, with a mass gap `η > 0`
-  (`TauCeti.SmoothTwoForm.IsBubbleTree`, for the trivial rescaling `w ↦ u_{φ n}(0 + 1 • w)`);
-* **the levels:** there are heights `σ i n`, `i < m`, above `max T₀ 2 + 1`, escaping along the end
-  and drifting apart, at which the energy of `u_(φ n) ∘ ℓ` concentrates, with the window conditions
-  of `exists_pos_forall_exists_strictMono_levels_comp_realChart_positive` for `δ'` and `L`, and
-  levels `w i`, Floer cylinders of `ε H(ε t) dt` and `J_∞(t)` off finite sets `Zₗ i` with
-  `#(Zₗ i) * κ ≤ A + B` and of energy at most `A + B`, to which the readings translated by the
-  heights converge;
-* **the matching:** the levels run between orbits `γ 0, …, γ m = x₁` of `ε H(ε t)`, and the chain
-  starts at the end orbit of the limit plane: the loops `t ↦ v(ℓ(s, t))` converge to `γ 0` as
-  `s → ∞`, pointwise in `M` and uniformly after applying `e`.
+* *the limit plane:* the solutions converge off a finite set $`Z` of bubbling points to a solution
+  $`v` with masses $`\mu`, with all the conclusions of
+  {name}`exists_pos_forall_exists_strictMono_levels_and_tendsto_comp_realChart_positive`: every disc
+  about a point of $`Z` eventually carries energy at least $`\delta`; $`v` is $`C^1` off $`Z`, and
+  the solutions converge to it there locally uniformly after applying {lean}`e`, pointwise, and in
+  $`C^1` in every chart of {lean}`M`; $`v` solves the Floer equation off $`Z` with integrable energy
+  density; every point of $`Z` carries a mass $`\mu z \ge \delta`, the limit of the energies over
+  small discs about $`z` minus the energy of $`v` over the punctured disc; and the energy of $`v`
+  off $`Z` and the masses together are at most $`A + B`;
+* *the bubble trees:* every point $`z \in Z` carries a bubble tree of mass $`\mu z` along
+  $`u \circ \varphi`, for the smooth structure $`J_0 = J(z, \cdot)` frozen at $`z`, with a mass gap
+  $`\eta > 0` ({name}`TauCeti.SmoothTwoForm.IsBubbleTree`, for the trivial rescaling
+  $`w \mapsto u_{\varphi n}(0 + 1 \cdot w)`);
+* *the levels:* there are heights $`\sigma i n`, $`i < m`, above {lean}`max T₀ 2 + 1`, escaping
+  along the end and drifting apart, at which the energy of $`u_{\varphi n} \circ \mathcal{l}`
+  concentrates, with the window conditions of
+  {name}`exists_pos_forall_exists_strictMono_levels_comp_realChart_positive` for $`\delta'` and
+  $`L`, and levels $`w i`, Floer cylinders of $`\varepsilon H(\varepsilon t) dt` and
+  $`J_{\infty}(t)` off finite sets $`Z_l i` with $`\#(Z_l i) \cdot \kappa \le A + B` and of energy
+  at most $`A + B`, to which the readings translated by the heights converge;
+* *the matching:* the levels run between orbits $`\gamma 0, \ldots, \gamma m = x_1` of
+  $`\varepsilon H(\varepsilon t)`, and the chain starts at the end orbit of the limit plane: the
+  loops $`t \mapsto v(\mathcal{l}(s, t))` converge to $`\gamma 0` as $`s \to \infty`, pointwise in
+  {lean}`M` and uniformly after applying {lean}`e`.
 
 The bubbling points of the levels are not given bubble trees here. -/
 theorem exists_pos_forall_exists_strictMono_levels_and_isBubbleTree_pssPlanePerturbation

@@ -20,7 +20,7 @@ set_option doc.verso true
 # The kernel of the linearized operator on the capped surface pre-glued at its input end
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at $`0` on the capped surface `ℂ ∖ {1}`
+input-exchange family capped at $`0` on the capped surface $`\mathbb{C} \setminus \{1\}`
 ({name}`TauCeti.Floer.cappedDomain`), in the real coordinates
 $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, with the cylindrical weight of the capped surface
 ({name}`TauCeti.Floer.cappedCylindricalWeight`). The boundary of its one-dimensional moduli spaces
@@ -28,9 +28,9 @@ at the input end at $`1` consists of a member $`u` with a Floer cylinder $`v` br
 Gluing the broken configuration starts from the pre-glued map
 $`w_R = \operatorname{preglueEnd}(1, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`), and the
 expected tangent space of the glued solutions near $`w_R` is the kernel of the realization
-`D_{w_R} : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` of the linearized Floer operator along $`w_R`.
-When $`D_u` and $`D_v` have bounded right inverses, so do the operators $`D_{w_R}` for long necks,
-with norms bounded independently of $`R`, and
+$`D_{w_R} : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` of the
+linearized Floer operator along $`w_R`. When $`D_u` and $`D_v` have bounded right inverses, so do
+the operators $`D_{w_R}` for long necks, with norms bounded independently of $`R`, and
 $`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`
 ({name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_cappedDomain)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_cappedDomain`,
 {name (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_of_cappedDomain)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_of_cappedDomain`,
@@ -42,7 +42,8 @@ namespace.
   ({forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_preglueEnd_of_cappedDomain)}`eventually_finiteDimensional_and_finrank_ker_preglueEnd_of_cappedDomain`):
   the operators are onto, so their indices are the dimensions of their kernels.
 * *The kernel is glued from the kernels of the pieces.* Pregluing $`\xi_1 \in \ker D_u` and
-  $`\xi_2 \in \ker D_v` gives `ξ₁ + transfer (β_R ξ₂(· - 2R, ·))`
+  $`\xi_2 \in \ker D_v` gives
+  $`\xi_1 + \operatorname{transfer}(\beta_R \, \xi_2(\cdot - 2R, \cdot))`
   ({name}`TauCeti.ConformalBandChart.endPreglue` along {name}`TauCeti.Floer.cappedFarEndTransfer`,
   with the zero stabilizers), the cylinder section translated along the neck, cut off and
   transferred to the input end. Its projection $`p \mapsto p - Q (D_{w_R} p)` to the kernel along
@@ -52,8 +53,8 @@ namespace.
   ({forward (full := TauCeti.SymplecticForm.eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd_of_cappedDomain)}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd_of_cappedDomain`).
   This is the gluing isomorphism of the kernels at the input end of the capped surface
   ({name (full := TauCeti.Floer.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedEndGluing)}`exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_cappedEndGluing`,
-  in the namespace `TauCeti.Floer`) applied to the coefficient fields of $`D_u`, of $`D_v` read in
-  the end chart and of $`D_{w_R}`, which satisfy its hypotheses by
+  in the namespace TauCeti.Floer) applied to the coefficient fields of $`D_u`, of $`D_v` read in the
+  end chart and of $`D_{w_R}`, which satisfy its hypotheses by
   {name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_cappedDomain)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_cappedDomain`.
   Read in the end chart, $`D_v` is followed by the invertible multiplication by a rotation, which
   does not change its kernel
@@ -100,8 +101,8 @@ hypotheses of
 suppose moreover that the kernels of $`D_u` and $`D_v` are finite-dimensional, as they are along
 regular members and Floer cylinders between nondegenerate orbits. Then for every large gluing
 parameter $`R` the kernel of the linearized operator $`D_{w_R}` along the pre-glued map
-`w_R = TauCeti.Floer.preglueEnd 1 x u v R` is finite-dimensional, and
-$`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. -/
+$`w_R = \operatorname{preglueEnd}(1, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`) is
+finite-dimensional, and $`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. -/
 theorem eventually_finiteDimensional_and_finrank_ker_preglueEnd_of_cappedDomain
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H one))) {J₁ : ℝ → V → AlmostComplexStructure V}
@@ -189,10 +190,11 @@ theorem eventually_finiteDimensional_and_finrank_ker_preglueEnd_of_cappedDomain
 pieces.* Under the hypotheses of
 {name}`eventually_finiteDimensional_and_finrank_ker_preglueEnd_of_cappedDomain`, for every bound
 {lean}`C₁`, every large gluing parameter $`R` and every right inverse $`Q` of the linearized
-operator $`D_{w_R}` along the pre-glued map `w_R = TauCeti.Floer.preglueEnd 1 x u v R` with
-$`\|Q\| \le C_1`, the map sending $`(\xi_1, \xi_2) \in \ker D_u \times \ker D_v` to
-$`p - Q (D_{w_R} p)`, where `p = ξ₁ + transfer (β_R ξ₂(· - 2R, ·))` is their pregluing at the input
-end ({name}`TauCeti.ConformalBandChart.endPreglue` along
+operator $`D_{w_R}` along the pre-glued map $`w_R = \operatorname{preglueEnd}(1, x, u, v, R)`
+({name}`TauCeti.Floer.preglueEnd`) with $`\|Q\| \le C_1`, the map sending
+$`(\xi_1, \xi_2) \in \ker D_u \times \ker D_v` to $`p - Q (D_{w_R} p)`, where
+$`p = \xi_1 + \operatorname{transfer}(\beta_R \, \xi_2(\cdot - 2R, \cdot))` is their pregluing at
+the input end ({name}`TauCeti.ConformalBandChart.endPreglue` along
 {name}`TauCeti.Floer.cappedFarEndTransfer`), is a bijection onto $`\ker D_{w_R}`. Right inverses of
 norm bounded independently of $`R` exist
 ({name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_cappedDomain`).
@@ -312,7 +314,7 @@ $`\partial s v` is square integrable on the cylinder. Then the class $`\xi` of t
 $`\partial s v` is a nonzero element of $`W^{1,2}`, and for every bound $`C_1`, every large gluing
 parameter $`R` and every right inverse $`Q` of $`D_{w_R}` with $`\|Q\| \le C_1`, the kernel of
 $`D_{w_R}` is the line spanned by the glued translation $`p - Q (D_{w_R} p)`,
-`p = transfer (β_R ξ(· - 2R, ·))` the pregluing of $`(0, \xi)`. -/
+$`p = \operatorname{transfer}(\beta_R \, \xi(\cdot - 2R, \cdot))` the pregluing of $`(0, \xi)`. -/
 theorem exists_forall_eventually_ker_preglueEnd_eq_span_singleton_of_cappedDomain
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H one))) {J₁ : ℝ → V → AlmostComplexStructure V}

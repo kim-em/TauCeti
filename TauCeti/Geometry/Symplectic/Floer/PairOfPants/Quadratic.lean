@@ -14,70 +14,78 @@ import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Complex.ThricePuncturedSphere.End.SmoothTransition
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition.Integral
 import TauCeti.MeasureTheory.Function.L2Space.InnerSL
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator of the quadratic model pair of pants is onto
 
-Let `F` be a finite-dimensional complex inner product space, with the symplectic form
-`ω = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`) and the complex structure `i`. Put on the three
-ends `q` of the pair of pants `S = ℂ ∖ {0, 1}` the quadratic Hamiltonians `(c_q / 2) ‖y‖²`, with
-vector fields `-c_q i y`. For `c_q ∉ 2π ℤ` the only one-periodic orbit of each is the constant
-orbit at the origin, nondegenerate, and the constant map `0` of `S` solves the Floer equation of
-the pair-of-pants perturbation `TauCeti.Floer.pairOfPantsPerturbation` of these Hamiltonians
-(`TauCeti.SymplecticForm.perturbedFDeriv_pairOfPants_div_two_mul_norm_sq`). This file studies
-the realization `D : W^{1,2}_0(S, F) → L²(S, F)`
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
-`TauCeti.Floer.cylindricalWeight`) of its linearized operator along
-`0`, the model operator for the index of the pair-of-pants operator in terms of the asymptotic
-operators at its ends.
+Let $`F` be a finite-dimensional complex inner product space, with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` ({name}`TauCeti.imInnerSymplecticForm`)
+and the complex structure $`i`. Put on the three ends $`q` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` the quadratic Hamiltonians $`(c_q / 2) \|y\|^2`, with vector
+fields $`-c_q i y`. For $`c_q \notin 2\pi \mathbb{Z}` the only one-periodic orbit of each is the
+constant orbit at the origin, nondegenerate, and the constant map $`0` of $`S` solves the Floer
+equation of the pair-of-pants perturbation {name}`TauCeti.Floer.pairOfPantsPerturbation` of these
+Hamiltonians ({forward}`TauCeti.SymplecticForm.perturbedFDeriv_pairOfPants_div_two_mul_norm_sq`).
+This file studies the realization $`D : W^{1,2}_0(S, F) \to L^2(S, F)`
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
+{name}`TauCeti.Floer.cylindricalWeight`) of its linearized operator along $`0`, the model operator
+for the index of the pair-of-pants operator in terms of the asymptotic operators at its ends.
 
-* **The coefficient.** The zeroth-order part of `D` is multiplication by the complex scalar
-  `-∑ q, c_q β(±s_q - 1) conj (1 / (-2π (w - p_q)))`, where `s_q` is the longitudinal coordinate of
-  the end `q`, `p_q` its center and `β` the smooth transition
-  (`TauCeti.SymplecticForm.floerLinearizationCoeff_pairOfPants_div_two_mul_norm_sq`). Far out on
-  the end `q` it is the operator `∂s + i ∂t - c_q` read in the coordinate `w`.
-* **The cokernel vanishes.** If `c_q ≤ 0` on the two input ends and `c_q ≥ -2π` on the output end,
-  the range of `D` is dense
-  (`denseRange_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq` in the namespace
-  `TauCeti.SymplecticForm`). If moreover no `c_q` lies in `2π ℤ`, the operator is
-  Fredholm (`isFredholm_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`) and hence
-  onto (`surjective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`), so its index
-  is the dimension of its kernel.
-* **The end data.** In the positive end chart of the end `q` the end Hamiltonian is
-  `(±c_q / 2) ‖y‖²` (`TauCeti.SymplecticForm.positiveEndHamiltonian_div_two_mul_norm_sq`), with
-  the constant orbit `0`, nondegenerate for `c_q ∉ 2πℤ`
-  (`TauCeti.SymplecticForm.isNondegenerateFixedPt_zero_positiveEndHamiltonian_div_two_mul_norm_sq`),
-  of Conley–Zehnder index `-n (⌊±c_q / 2π⌋ + ⌈±c_q / 2π⌉)`
-  (`orbitConleyZehnderIndex_zero_positiveEndHamiltonian_div_two_mul_norm_sq` in the namespace
-  `TauCeti.SymplecticForm`), which is `±n` for `-2π < c_q < 0`; and a map vanishing near a point
-  solves there the Floer equation of the model
-  (`isComplexLinearMap_perturbedFDeriv_pairOfPants_div_two_mul_norm_sq_of_eventuallyEq_zero` in
-  the namespace `TauCeti.SymplecticForm`). These are the end hypotheses of the invariance of the
-  index under the data over the core, for data that agree with the model on the ends.
+* *The coefficient.* The zeroth-order part of $`D` is multiplication by the complex scalar
+  $`-\sum_q c_q \beta(\pm s_q - 1) \operatorname{conj}(1 / (-2\pi (w - p_q)))`, where $`s_q` is the
+  longitudinal coordinate of the end $`q`, $`p_q` its center and $`\beta` the smooth transition
+  ({forward}`TauCeti.SymplecticForm.floerLinearizationCoeff_pairOfPants_div_two_mul_norm_sq`). Far
+  out on the end $`q` it is the operator $`\partial s + i \partial t - c_q` read in the coordinate
+  $`w`.
+* *The cokernel vanishes.* If $`c_q \le 0` on the two input ends and $`c_q \ge -2\pi` on the output
+  end, the range of $`D` is dense
+  ({forward (full := TauCeti.SymplecticForm.denseRange_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq)}`denseRange_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`
+  in the namespace {name}`TauCeti.SymplecticForm`). If moreover no $`c_q` lies in
+  $`2\pi \mathbb{Z}`, the operator is Fredholm
+  ({forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq)}`isFredholm_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`)
+  and hence onto
+  ({forward (full := TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq)}`surjective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`),
+  so its index is the dimension of its kernel.
+* *The end data.* In the positive end chart of the end $`q` the end Hamiltonian is
+  $`(\pm c_q / 2) \|y\|^2`
+  ({forward}`TauCeti.SymplecticForm.positiveEndHamiltonian_div_two_mul_norm_sq`), with the constant
+  orbit $`0`, nondegenerate for $`c_q \notin 2\pi\mathbb{Z}`
+  ({forward}`TauCeti.SymplecticForm.isNondegenerateFixedPt_zero_positiveEndHamiltonian_div_two_mul_norm_sq`),
+  of Conley–Zehnder index $`-n (\lfloor\pm c_q / 2\pi\rfloor + \lceil\pm c_q / 2\pi\rceil)`
+  ({forward (full := TauCeti.SymplecticForm.orbitConleyZehnderIndex_zero_positiveEndHamiltonian_div_two_mul_norm_sq)}`orbitConleyZehnderIndex_zero_positiveEndHamiltonian_div_two_mul_norm_sq`
+  in the namespace {name}`TauCeti.SymplecticForm`), which is $`\pm n` for $`-2\pi < c_q < 0`; and a
+  map vanishing near a point solves there the Floer equation of the model
+  ({forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_pairOfPants_div_two_mul_norm_sq_of_eventuallyEq_zero)}`isComplexLinearMap_perturbedFDeriv_pairOfPants_div_two_mul_norm_sq_of_eventuallyEq_zero`
+  in the namespace {name}`TauCeti.SymplecticForm`). These are the end hypotheses of the invariance
+  of the index under the data over the core, for data that agree with the model on the ends.
 
-**Proof of the vanishing.** An element of `L²` orthogonal to the range of `D` is a covector field
-`η` on `S`, of class `C²`, annihilated by the formal adjoint `D^*`
-(`TauCeti.SymplecticForm.exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero`). The
-zeroth-order coefficient of `D` is `-(∂s g + ∂t g i)` for the exponent
-`g = ∑ q, ±c_q G(±s_q - 1)`, with `G` the primitive of the smooth transition vanishing on
-`(-∞, 0]` (`TauCeti.smoothTransitionIntegral`): the derivative of the longitudinal coordinate
-is the real part of that of the end coordinate
-(`TauCeti.ThricePuncturedSphere.Puncture.hasFDerivAt_re_endCoord`), whose imaginary
-part is the angular form `dt_q` carrying the perturbation. So the weighted field `θ = e^g η`
-satisfies the Cauchy–Riemann equation `∂s θ + (∂t θ) ∘ i = 0` on `S`. On the input ends `g ≤ 0`,
-since `c_q ≤ 0`, and on the output end `g ≤ log (1 + |w|)`, since `c_q ≥ -2π`
-(`TauCeti.ThricePuncturedSphere.Puncture.neg_mul_smoothTransitionIntegral_endCoord_inf_le_log`);
-so `η = 0` by Liouville's theorem in weighted `L²` for such covector fields
-(`TauCeti.HolomorphicFunctions.eqOn_zero_preimage_of_integrableOn_sq_norm_of_le_log`).
+*Proof of the vanishing.* An element of $`L^2` orthogonal to the range of $`D` is a covector field
+$`\eta` on $`S`, of class $`C^2`, annihilated by the formal adjoint $`D^*`
+({name}`TauCeti.SymplecticForm.exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero`).
+The zeroth-order coefficient of $`D` is $`-(\partial s g + \partial t g i)` for the exponent
+$`g = \sum_q \pm c_q G(\pm s_q - 1)`, with $`G` the primitive of the smooth transition vanishing on
+$`(-\infty, 0]` ({name}`TauCeti.smoothTransitionIntegral`): the derivative of the longitudinal
+coordinate is the real part of that of the end coordinate
+({name}`TauCeti.ThricePuncturedSphere.Puncture.hasFDerivAt_re_endCoord`), whose imaginary part is
+the angular form $`dt_q` carrying the perturbation. So the weighted field $`\theta = e^g \eta`
+satisfies the Cauchy–Riemann equation $`\partial s \theta + (\partial t \theta) \circ i = 0` on
+$`S`. On the input ends $`g \le 0`, since $`c_q \le 0`, and on the output end
+$`g \le \log (1 + |w|)`, since $`c_q \ge -2\pi`
+({name}`TauCeti.ThricePuncturedSphere.Puncture.neg_mul_smoothTransitionIntegral_endCoord_inf_le_log`);
+so $`\eta = 0` by Liouville's theorem in weighted $`L^2` for such covector fields
+({name}`TauCeti.HolomorphicFunctions.eqOn_zero_preimage_of_integrableOn_sq_norm_of_le_log`).
 
-The kernel of `D`, which then determines its index, is not computed here.
+The kernel of $`D`, which then determines its index, is not computed here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   pair-of-pants product and its Fredholm theory.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the index of the pair-of-pants operator.
 -/
 
@@ -97,8 +105,8 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
 /-! ### The perturbation -/
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The pair-of-pants perturbation of the Hamiltonians `(c_q / 2) ‖y‖²`, evaluated on a tangent
-vector `v` of `S`, is `a ‖y‖²` for a scalar `a` depending on the point of `S`. -/
+/-- The pair-of-pants perturbation of the Hamiltonians $`(c_q / 2) \|y\|^2`, evaluated on a tangent
+vector {lean}`v` of $`S`, is $`a \|y\|^2` for a scalar $`a` depending on the point of $`S`. -/
 private theorem pairOfPantsPerturbation_div_two_mul_norm_sq (c : Puncture → ℝ) (w v : ℂ) :
     (fun y : F ↦ pairOfPantsPerturbation (fun q _ y ↦ c q / 2 * ‖y‖ ^ 2) w y v) = fun y ↦
       (∑ q, smoothTransition (q.endSign * (q.endCoord w).re - 1) * (c q / 2) *
@@ -110,19 +118,20 @@ private theorem pairOfPantsPerturbation_div_two_mul_norm_sq (c : Puncture → �
 
 /-! ### The weight conjugating the model operator to the Cauchy–Riemann operator -/
 
-/-- The exponent `g = ∑ q, ±c_q G(±s_q - 1)` of the weight `e^g` that conjugates the model operator
-to the Cauchy–Riemann operator, in the coordinate `w` of `S`, where `s_q` is the longitudinal
-coordinate of the end `q` and `G` the primitive of the smooth transition vanishing on `(-∞, 0]`. -/
+/-- The exponent $`g = \sum_q \pm c_q G(\pm s_q - 1)` of the weight $`e^g` that conjugates the model
+operator to the Cauchy–Riemann operator, in the coordinate {lean}`w` of $`S`, where $`s_q` is the
+longitudinal coordinate of the end $`q` and $`G` the primitive of the smooth transition vanishing on
+$`(-\infty, 0]`. -/
 private def modelWeight (c : Puncture → ℝ) (w : ℂ) : ℝ :=
   ∑ q, q.endSign * c q * smoothTransitionIntegral (q.endSign * (q.endCoord w).re - 1)
 
-/-- The derivative `∑ q, c_q β(±s_q - 1) ds_q` of the exponent `g`, where `ds_q` is the real part
-of the differential of the end coordinate. -/
+/-- The derivative $`\sum_q c_q \beta(\pm s_q - 1) \, ds_q` of the exponent $`g`, where $`ds_q` is
+the real part of the differential of the end coordinate. -/
 private def modelSlope (c : Puncture → ℝ) (w : ℂ) : ℂ →L[ℝ] ℝ :=
   ∑ q, (c q * smoothTransition (q.endSign * (q.endCoord w).re - 1)) •
     (reCLM ∘L ContinuousLinearMap.mul ℝ ℂ (-(2 * π * (w - q.endCenter)))⁻¹)
 
-/-- On `S` the exponent `g` has derivative `dg = ∑ q, c_q β(±s_q - 1) ds_q`. -/
+/-- On $`S` the exponent $`g` has derivative $`dg = \sum_q c_q \beta(\pm s_q - 1) \, ds_q`. -/
 private theorem hasFDerivAt_modelWeight (c : Puncture → ℝ) {w : ℂ} (hw : w ≠ 0 ∧ w ≠ 1) :
     HasFDerivAt (modelWeight c) (modelSlope c w) w := by
   have hq (q : Puncture) : HasFDerivAt (fun w ↦ q.endSign * c q *
@@ -138,8 +147,8 @@ private theorem hasFDerivAt_modelWeight (c : Puncture → ℝ) {w : ℂ} (hw : w
       q.endSign_mul_self
   exact HasFDerivAt.fun_sum fun q _ ↦ hq q
 
-/-- **The weight on the input ends and at the output end.** If `c_q ≤ 0` on the input ends and
-`c_q ≥ -2π` on the output end, then `g ≤ log (1 + |w|)`. -/
+/-- *The weight on the input ends and at the output end.* If $`c_q \le 0` on the input ends and
+$`c_q \ge -2\pi` on the output end, then $`g \le \log (1 + |w|)`. -/
 private theorem modelWeight_le_log {c : Puncture → ℝ} (hc₀ : c zero ≤ 0)
     (hc₁ : c one ≤ 0) (hc : -(2 * π) ≤ c inf) (w : ℂ) :
     modelWeight c w ≤ Real.log (1 + ‖w‖) := by
@@ -155,11 +164,11 @@ attribute [local instance] InnerProductSpace.complexToReal
 
 /-! ### The coefficient -/
 
-/-- **The zeroth-order coefficient of the quadratic model pair of pants.** Along the constant map
-`0`, for the standard complex structure and the pair-of-pants perturbation of the Hamiltonians
-`(c_q / 2) ‖y‖²`, the zeroth-order part of the linearized operator is multiplication by the
-complex scalar `-∑ q, c_q β(±s_q - 1) conj (1 / (-2π (w - p_q)))`, for the longitudinal
-coordinate `s_q` and the center `p_q` of the end `q`. -/
+/-- *The zeroth-order coefficient of the quadratic model pair of pants.* Along the constant map
+$`0`, for the standard complex structure and the pair-of-pants perturbation of the Hamiltonians
+$`(c_q / 2) \|y\|^2`, the zeroth-order part of the linearized operator is multiplication by the
+complex scalar $`-\sum_q c_q \beta(\pm s_q - 1) \operatorname{conj}(1 / (-2\pi (w - p_q)))`, for the
+longitudinal coordinate $`s_q` and the center $`p_q` of the end $`q`. -/
 theorem floerLinearizationCoeff_pairOfPants_div_two_mul_norm_sq (c : Puncture → ℝ) (z : ℝ × ℝ)
     (v : F) :
     (imInnerSymplecticForm F).floerLinearizationCoeff
@@ -184,26 +193,26 @@ theorem floerLinearizationCoeff_pairOfPants_div_two_mul_norm_sq (c : Puncture �
 
 /-! ### The data of the model operator -/
 
-/-- The constant complex structure `i` of the model operator. -/
+/-- The constant complex structure $`i` of the model operator. -/
 private abbrev modelComplexStructure : ℝ × ℝ → F → F →L[ℝ] F :=
   fun _ _ ↦ (AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The pair-of-pants perturbation of the Hamiltonians `(c_q / 2) ‖y‖²`, evaluated on the tangent
-vector `v` of `S`, in the real coordinates of `ℂ`. -/
+/-- The pair-of-pants perturbation of the Hamiltonians $`(c_q / 2) \|y\|^2`, evaluated on the
+tangent vector {lean}`v` of $`S`, in the real coordinates of $`\mathbb{C}`. -/
 private abbrev modelPerturbation (c : Puncture → ℝ) (v : ℂ) : ℝ × ℝ → F → ℝ :=
   fun z x ↦ pairOfPantsPerturbation (fun q _ y ↦ c q / 2 * ‖y‖ ^ 2) (equivRealProdCLM.symm z) x v
 
 variable (F) in
-/-- The realization `D : W^{1,2}_0(S, F) → L²(S, F)` of the linearized operator of the quadratic
-model pair of pants along the constant map `0`. -/
+/-- The realization $`D : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized operator of the quadratic
+model pair of pants along the constant map $`0`. -/
 private abbrev modelOperator (c : Puncture → ℝ) :=
   (imInnerSymplecticForm F).floerConformalSobolevOperator thricePuncturedSphereReal
     cylindricalWeight modelComplexStructure (modelPerturbation c 1) (modelPerturbation c I)
     (fun _ ↦ 0)
 
-/-- The derivative of the exponent `g` is the zeroth-order coefficient of the model operator:
-`C v = -(∂s g + ∂t g i) v`. -/
+/-- The derivative of the exponent $`g` is the zeroth-order coefficient of the model operator:
+$`C v = -(\partial s g + \partial t g i) v`. -/
 private theorem floerLinearizationCoeff_eq_modelSlope (c : Puncture → ℝ) (z : ℝ × ℝ) (v : F) :
     (imInnerSymplecticForm F).floerLinearizationCoeff modelComplexStructure
         (modelPerturbation c 1) (modelPerturbation c I) (fun _ ↦ 0) z v =
@@ -223,9 +232,9 @@ private theorem floerLinearizationCoeff_eq_modelSlope (c : Puncture → ℝ) (z 
 
 /-! ### The cokernel of the model operator -/
 
-/-- **Square-integrable cokernel fields vanish.** A differentiable covector field on `S`,
+/-- *Square-integrable cokernel fields vanish.* A differentiable covector field on $`S`,
 square integrable there and annihilated by the formal adjoint of the quadratic model operator with
-`c_q ≤ 0` on the input ends and `c_q ≥ -2π` on the output end, vanishes on `S`. -/
+$`c_q \le 0` on the input ends and $`c_q \ge -2\pi` on the output end, vanishes on $`S`. -/
 private theorem eqOn_zero_of_floerLinearizationAdjoint_pairOfPants_div_two_mul_norm_sq_eq_zero
     {c : Puncture → ℝ} (hc₀ : c zero ≤ 0) (hc₁ : c one ≤ 0) (hc : -(2 * π) ≤ c inf)
     {η : ℝ × ℝ → F →L[ℝ] ℝ} (hη : ∀ z ∈ thricePuncturedSphereReal, DifferentiableAt ℝ η z)
@@ -248,8 +257,8 @@ private theorem eqOn_zero_of_floerLinearizationAdjoint_pairOfPants_div_two_mul_n
 /-! ### The model operator -/
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- In the positive end chart of the end `q`, the end Hamiltonian of the quadratic Hamiltonians
-`(c_q / 2) ‖y‖²` is `(±c_q / 2) ‖y‖²`, with the sign of the end. -/
+/-- In the positive end chart of the end {lean}`q`, the end Hamiltonian of the quadratic
+Hamiltonians $`(c_q / 2) \|y\|^2` is $`(\pm c_q / 2) \|y\|^2`, with the sign of the end. -/
 theorem positiveEndHamiltonian_div_two_mul_norm_sq (c : Puncture → ℝ) (q : Puncture) :
     positiveEndHamiltonian (fun q _ (y : F) ↦ c q / 2 * ‖y‖ ^ 2) q =
       fun _ y ↦ q.endSign * c q / 2 * ‖y‖ ^ 2 := by
@@ -258,8 +267,9 @@ theorem positiveEndHamiltonian_div_two_mul_norm_sq (c : Puncture → ℝ) (q : P
   ring
 
 omit [FiniteDimensional ℂ F] in
-/-- The pair-of-pants perturbation of the quadratic Hamiltonians `(c_q / 2) ‖y‖²`, evaluated on a
-tangent vector `v` of `S`, is smooth on `S`, jointly in the point of `S` and the target point. -/
+/-- The pair-of-pants perturbation of the quadratic Hamiltonians $`(c_q / 2) \|y\|^2`, evaluated on
+a tangent vector {lean}`v` of $`S`, is smooth on $`S`, jointly in the point of $`S` and the target
+point. -/
 theorem contDiffAt_uncurry_pairOfPantsPerturbation_div_two_mul_norm_sq (c : Puncture → ℝ) (v : ℂ)
     {n : ℕ∞} {z : ℝ × ℝ} (hz : z ∈ thricePuncturedSphereReal) (x : F) :
     ContDiffAt ℝ n (uncurry fun z x ↦ pairOfPantsPerturbation (fun q _ y ↦ c q / 2 * ‖y‖ ^ 2)
@@ -274,8 +284,8 @@ theorem contDiffAt_uncurry_pairOfPantsPerturbation_div_two_mul_norm_sq (c : Punc
       (fun q _ (y : F) ↦ c q / 2 * ‖y‖ ^ 2) p.1 p.2) (z, x) hP hm
   exact (ContinuousLinearMap.apply ℝ ℝ v).contDiff.contDiffAt.comp (z, x) h2
 
-/-- The constant map `0` solves the Floer equation of the pair-of-pants perturbation of the
-Hamiltonians `(c_q / 2) ‖y‖²`: its perturbed derivative vanishes. -/
+/-- The constant map $`0` solves the Floer equation of the pair-of-pants perturbation of the
+Hamiltonians $`(c_q / 2) \|y\|^2`: its perturbed derivative vanishes. -/
 theorem perturbedFDeriv_pairOfPants_div_two_mul_norm_sq (c : Puncture → ℝ) (z : ℝ × ℝ) :
     (imInnerSymplecticForm F).perturbedFDeriv
       (fun z x ↦ pairOfPantsPerturbation (fun q _ y ↦ c q / 2 * ‖y‖ ^ 2)
@@ -293,8 +303,8 @@ theorem perturbedFDeriv_pairOfPants_div_two_mul_norm_sq (c : Puncture → ℝ) (
   ext <;> simp [hamiltonianOneForm_apply, h]
 
 /-- A map that vanishes near a point solves there the Floer equation of the pair-of-pants
-perturbation of the Hamiltonians `(c_q / 2) ‖y‖²`, for the standard complex structure, as the
-constant map `0` does. -/
+perturbation of the Hamiltonians $`(c_q / 2) \|y\|^2`, for the standard complex structure, as the
+constant map $`0` does. -/
 theorem isComplexLinearMap_perturbedFDeriv_pairOfPants_div_two_mul_norm_sq_of_eventuallyEq_zero
     (c : Puncture → ℝ) {u : ℝ × ℝ → F} {z : ℝ × ℝ} (h : u =ᶠ[𝓝 z] fun _ ↦ 0) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -311,8 +321,8 @@ theorem isComplexLinearMap_perturbedFDeriv_pairOfPants_div_two_mul_norm_sq_of_ev
 
 /-! ### The end data of the model -/
 
-/-- The constant orbit `0` is a one-periodic orbit of the end Hamiltonian `(±c_q / 2) ‖y‖²` of
-the quadratic Hamiltonians at every end `q`. -/
+/-- The constant orbit $`0` is a one-periodic orbit of the end Hamiltonian $`(\pm c_q / 2) \|y\|^2`
+of the quadratic Hamiltonians at every end {lean}`q`. -/
 theorem hasDerivAt_zero_positiveEndHamiltonian_div_two_mul_norm_sq (c : Puncture → ℝ)
     (q : Puncture) (t : ℝ) :
     HasDerivAt (fun _ ↦ (0 : F)) ((imInnerSymplecticForm F).hamiltonianVectorField
@@ -321,7 +331,7 @@ theorem hasDerivAt_zero_positiveEndHamiltonian_div_two_mul_norm_sq (c : Puncture
     hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq]
   simpa using hasDerivAt_const t (0 : F)
 
-/-- The end Hamiltonians `(±c_q / 2) ‖y‖²` of the quadratic Hamiltonians have Lipschitz
+/-- The end Hamiltonians $`(\pm c_q / 2) \|y\|^2` of the quadratic Hamiltonians have Lipschitz
 suspensions. -/
 theorem lipschitzWith_timeDependentHamiltonianSuspension_positiveEndHamiltonian_div_two_mul_norm_sq
     (c : Puncture → ℝ) (q : Puncture) :
@@ -331,8 +341,8 @@ theorem lipschitzWith_timeDependentHamiltonianSuspension_positiveEndHamiltonian_
   rw [positiveEndHamiltonian_div_two_mul_norm_sq]
   exact lipschitzWith_timeDependentHamiltonianSuspension_mul_norm_sq _
 
-/-- If `c_q ∉ 2πℤ`, the constant orbit `0` of the end Hamiltonian `(±c_q / 2) ‖y‖²` of the
-quadratic Hamiltonians at the end `q` is nondegenerate. -/
+/-- If $`c_q \notin 2\pi\mathbb{Z}`, the constant orbit $`0` of the end Hamiltonian
+$`(\pm c_q / 2) \|y\|^2` of the quadratic Hamiltonians at the end {lean}`q` is nondegenerate. -/
 theorem isNondegenerateFixedPt_zero_positiveEndHamiltonian_div_two_mul_norm_sq
     {c : Puncture → ℝ} (hc' : ∀ q (k : ℤ), c q ≠ 2 * π * k) (q : Puncture) :
     IsNondegenerateFixedPt 𝓘(ℝ, F)
@@ -349,10 +359,11 @@ theorem isNondegenerateFixedPt_zero_positiveEndHamiltonian_div_two_mul_norm_sq
   convert h using 3
   rw [positiveEndHamiltonian_div_two_mul_norm_sq]
 
-/-- **The Conley–Zehnder index of the model end orbits.** In the positive end chart of the end `q`,
-the constant orbit `0` of the end Hamiltonian `(±c_q / 2) ‖y‖²` of the quadratic Hamiltonians has
-Conley–Zehnder index `-n (⌊±c_q / 2π⌋ + ⌈±c_q / 2π⌉)`, where `n` is the complex dimension of `F`
-and `±` the sign of the end. -/
+/-- *The Conley–Zehnder index of the model end orbits.* In the positive end chart of the end
+{lean}`q`, the constant orbit $`0` of the end Hamiltonian $`(\pm c_q / 2) \|y\|^2` of the quadratic
+Hamiltonians has Conley–Zehnder index
+$`-n (\lfloor\pm c_q / 2\pi\rfloor + \lceil\pm c_q / 2\pi\rceil)`, where $`n` is the complex
+dimension of {lean}`F` and $`\pm` the sign of the end. -/
 theorem orbitConleyZehnderIndex_zero_positiveEndHamiltonian_div_two_mul_norm_sq
     (c : Puncture → ℝ) (q : Puncture)
     (hH : ContDiff ℝ 2 (uncurry (positiveEndHamiltonian (fun q _ (y : F) ↦ c q / 2 * ‖y‖ ^ 2) q))) :
@@ -365,10 +376,10 @@ theorem orbitConleyZehnderIndex_zero_positiveEndHamiltonian_div_two_mul_norm_sq
     (positiveEndHamiltonian_div_two_mul_norm_sq c q) rfl, orbitConleyZehnderIndex_mul_norm_sq,
     div_div]
 
-/-- **The model end orbits in the bijective range.** For `-2π < c_q < 0`, the range in which the
-model operator is bijective, the constant orbit `0` of the end Hamiltonian `(±c_q / 2) ‖y‖²` in
-the positive end chart of the end `q` has Conley–Zehnder index `±n`: `n` on the input ends and
-`-n` on the output end. -/
+/-- *The model end orbits in the bijective range.* For $`-2\pi < c_q < 0`, the range in which the
+model operator is bijective, the constant orbit $`0` of the end Hamiltonian $`(\pm c_q / 2) \|y\|^2`
+in the positive end chart of the end {lean}`q` has Conley–Zehnder index $`\pm n`: $`n` on the input
+ends and $`-n` on the output end. -/
 theorem orbitConleyZehnderIndex_zero_positiveEndHamiltonian_div_two_mul_norm_sq_of_mem_Ioo
     {c : Puncture → ℝ} {q : Puncture} (hc : c q ∈ Set.Ioo (-(2 * π)) 0)
     (hH : ContDiff ℝ 2 (uncurry (positiveEndHamiltonian (fun q _ (y : F) ↦ c q / 2 * ‖y‖ ^ 2) q))) :
@@ -392,7 +403,7 @@ theorem orbitConleyZehnderIndex_zero_positiveEndHamiltonian_div_two_mul_norm_sq_
       constructor <;> push_cast <;> linarith [hc.1, hc.2]
 
 /-- A map of the end cylinder that vanishes near a point has vanishing slice defect there for the
-end Hamiltonian `(±c_q / 2) ‖y‖²` of the quadratic Hamiltonians. -/
+end Hamiltonian $`(\pm c_q / 2) \|y\|^2` of the quadratic Hamiltonians. -/
 theorem sliceDefect_positiveEndHamiltonian_div_two_mul_norm_sq_eq_zero_of_eventuallyEq_zero
     (c : Puncture → ℝ) (q : Puncture) {v : ℝ × ℝ → F} {ζ : ℝ × ℝ} (h : v =ᶠ[𝓝 ζ] fun _ ↦ 0) :
     sliceDefect (fun t ↦ (imInnerSymplecticForm F).hamiltonianVectorField
@@ -401,8 +412,9 @@ theorem sliceDefect_positiveEndHamiltonian_div_two_mul_norm_sq_eq_zero_of_eventu
     (hasDerivAt_zero_positiveEndHamiltonian_div_two_mul_norm_sq c q ζ.2) h
 
 /-- The coefficient field on conformal jets of the linearized operator of the pair-of-pants
-perturbation of the quadratic Hamiltonians `(c_q / 2) ‖y‖²`, along the constant map `0`, is
-essentially bounded, so that `TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes it. -/
+perturbation of the quadratic Hamiltonians $`(c_q / 2) \|y\|^2`, along the constant map $`0`, is
+essentially bounded, so that {name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes
+it. -/
 theorem memLp_floerConformalJetCoeff_pairOfPants_div_two_mul_norm_sq (c : Puncture → ℝ) :
     MemLp ((imInnerSymplecticForm F).floerConformalJetCoeff cylindricalWeight
       (fun _ _ ↦ (AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap)
@@ -427,12 +439,13 @@ theorem memLp_floerConformalJetCoeff_pairOfPants_div_two_mul_norm_sq (c : Punctu
       rw [sliceDefect_positiveEndHamiltonian_div_two_mul_norm_sq_eq_zero_of_eventuallyEq_zero c q
         (v := (fun _ ↦ (0 : F)) ∘ positiveEndChart q) EventuallyEq.rfl, norm_zero])
 
-/-- **The cokernel of the quadratic model pair of pants vanishes.** Let `F` be a
-finite-dimensional complex inner product space with the symplectic form `Im ⟪·, ·⟫` and the complex
-structure `i`. If `c_q ≤ 0` on the input ends at `0` and `1` and `c_q ≥ -2π` on the output end at
-`∞`, the realization `D : W^{1,2}_0(S, F) → L²(S, F)` of the linearized operator of the
-pair-of-pants perturbation of the Hamiltonians `(c_q / 2) ‖y‖²`, along the constant map `0`, has
-dense range: every element of `L²` orthogonal to its range vanishes. -/
+/-- *The cokernel of the quadratic model pair of pants vanishes.* Let {lean}`F` be a
+finite-dimensional complex inner product space with the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` and the complex structure $`i`. If $`c_q \le 0` on
+the input ends at $`0` and $`1` and $`c_q \ge -2\pi` on the output end at $`\infty`, the realization
+$`D : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized operator of the pair-of-pants perturbation of
+the Hamiltonians $`(c_q / 2) \|y\|^2`, along the constant map $`0`, has dense range: every element
+of $`L^2` orthogonal to its range vanishes. -/
 theorem denseRange_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq
     {c : Puncture → ℝ} (hc₀ : c zero ≤ 0) (hc₁ : c one ≤ 0) (hc : -(2 * π) ≤ c inf) :
     DenseRange ((imInnerSymplecticForm F).floerConformalSobolevOperator thricePuncturedSphereReal
@@ -471,10 +484,10 @@ theorem denseRange_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq
   rw [DenseRange, dense_iff_closure_eq, ← ContinuousLinearMap.coe_coe, ← LinearMap.coe_range,
     ← Submodule.topologicalClosure_coe, htop, Submodule.top_coe]
 
-/-- **The quadratic model pair of pants is Fredholm.** If no `c_q` is a multiple of `2π`, so that
-the origin is a nondegenerate one-periodic orbit of each `(c_q / 2) ‖y‖²`, the realization
-`D : W^{1,2}_0(S, F) → L²(S, F)` of the linearized operator of the pair-of-pants perturbation of
-these Hamiltonians, along the constant map `0`, is Fredholm. -/
+/-- *The quadratic model pair of pants is Fredholm.* If no $`c_q` is a multiple of $`2\pi`, so that
+the origin is a nondegenerate one-periodic orbit of each $`(c_q / 2) \|y\|^2`, the realization
+$`D : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized operator of the pair-of-pants perturbation of
+these Hamiltonians, along the constant map $`0`, is Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq
     {c : Puncture → ℝ} (hc' : ∀ q (k : ℤ), c q ≠ 2 * π * k) :
     ((imInnerSymplecticForm F).floerConformalSobolevOperator thricePuncturedSphereReal
@@ -509,10 +522,10 @@ theorem isFredholm_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq
   simp only [h]
   exact tendsto_const_nhds.tendstoUniformlyOn_const _
 
-/-- **The quadratic model pair of pants is onto.** If `c_q ≤ 0` on the input ends at `0` and `1`,
-`c_q ≥ -2π` on the output end at `∞`, and no `c_q` is a multiple of `2π`, the realization
-`D : W^{1,2}_0(S, F) → L²(S, F)` of the linearized operator of the pair-of-pants perturbation of
-the Hamiltonians `(c_q / 2) ‖y‖²`, along the constant map `0`, is onto. -/
+/-- *The quadratic model pair of pants is onto.* If $`c_q \le 0` on the input ends at $`0` and $`1`,
+$`c_q \ge -2\pi` on the output end at $`\infty`, and no $`c_q` is a multiple of $`2\pi`, the
+realization $`D : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized operator of the pair-of-pants
+perturbation of the Hamiltonians $`(c_q / 2) \|y\|^2`, along the constant map $`0`, is onto. -/
 theorem surjective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq
     {c : Puncture → ℝ} (hc₀ : c zero ≤ 0) (hc₁ : c one ≤ 0) (hc : -(2 * π) ≤ c inf)
     (hc' : ∀ q (k : ℤ), c q ≠ 2 * π * k) :

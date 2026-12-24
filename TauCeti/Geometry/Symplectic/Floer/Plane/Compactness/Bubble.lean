@@ -10,68 +10,73 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Regularity
 public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Closed
 import TauCeti.MeasureTheory.Integral.EnergyConcentration
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bubbles at the bubbling points of PSS planes in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold,
-and let `K` be the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a PSS plane `p` with end
-sign `ε`, given by a period-one `C³` Hamiltonian `H` with `|H| ≤ B`. Gromov–Floer compactness for
-smooth solutions `uₖ : ℂ → M` of `(du - X_K)^{0,1} = 0` whose capped end actions `aₖ` satisfy
-`ε aₖ ≤ A` gives a subsequence converging in `C¹` off a finite set `Z` of bubbling points, to a PSS
-plane `v` of finite energy, with a mass `m z ≥ δ` lost at each `z ∈ Z` (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`…_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation`, in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Regularity`). This file proves that every
-bubbling point carries a bubble: a smooth plane in `M`, holomorphic for the structure `J(z, ·)`
-frozen at the bubbling point, whose area is at least a quantum `κ z > 0` fixed before the sequence
-and at most the mass `m z`.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`K` be the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS
+plane $`p` with end sign $`\varepsilon`, given by a period-one $`C^3` Hamiltonian $`H` with
+$`|H| \le B`. Gromov–Floer compactness for smooth solutions $`u_k : \mathbb{C} \to M` of
+$`(du - X_K)^{0,1} = 0` whose capped end actions $`a_k` satisfy $`\varepsilon a_k \le A` gives a
+subsequence converging in $`C^1` off a finite set $`Z` of bubbling points, to a PSS plane $`v` of
+finite energy, with a mass $`m z \ge \delta` lost at each $`z \in Z` (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Regularity`). This file proves that
+every bubbling point carries a bubble: a smooth plane in $`M`, holomorphic for the structure
+$`J(z, \cdot)` frozen at the bubbling point, whose area is at least a quantum $`\kappa z > 0` fixed
+before the sequence and at most the mass $`m z`.
 
-* **A bubble at every energy concentration point** (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_pssPlanePerturbation`).
-  Where energy at least `δ > 0` concentrates at a point `z₀` of the plane along smooth solutions,
-  a subsequence rescaled at points `cₙ → z₀` by factors `εₙ → 0` converges, after applying an
-  injective `C¹` map `e : M → F` such as the Whitney embedding, locally uniformly to a smooth plane
-  `w`, holomorphic for `J(z₀, ·)`, of area at least `κ z₀` and at most the lower limit of the
-  energies of the solutions over every disc about `z₀`.
-* **Compactness with bubbles** (in the same namespace,
-  `exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_pssPlanePerturbation`).
-  In the compactness theorem with masses, every bubbling point `z ∈ Z` carries such a bubble along
-  a further subsequence, and its area is at most the mass `m z`: the energies of the solutions
-  over small discs about `z` converge to `m z` plus the energy of the limit on the punctured disc,
-  which tends to `0` with the radius, so the lower limits bounding the area tend to `m z`
-  (`TauCeti.le_ofReal_of_tendsto_setIntegral_ball`).
-* **Compactness with sphere bubbles** (in the same namespace,
-  `exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_pssPlanePerturbation`).
-  When `ω` is closed and `M` Hausdorff, each bubble extends to a smooth map `b` of the Riemann
-  sphere, pseudoholomorphic for the frozen structure `J(z, ·)`, and the symplectic area `ω(B)` of
-  its class `B = b_*[S²] ∈ π₂(M)` is the area of the bubble (in the namespace
-  `TauCeti.SmoothTwoForm`,
-  `IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_exists_rescale_lintegral_eval₂_le`, in
-  `TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere`). So every bubbling point `z` carries
-  a pseudoholomorphic sphere whose class has area between the quantum `κ z` and the mass `m z`,
-  so positive.
+* *A bubble at every energy concentration point* (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_pssPlanePerturbation)}`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_pssPlanePerturbation`).
+  Where energy at least $`\delta > 0` concentrates at a point $`z_0` of the plane along smooth
+  solutions, a subsequence rescaled at points $`c_n \to z_0` by factors $`\varepsilon_n \to 0`
+  converges, after applying an injective $`C^1` map $`e : M \to F` such as the Whitney embedding,
+  locally uniformly to a smooth plane $`w`, holomorphic for $`J(z_0, \cdot)`, of area at least
+  $`\kappa z_0` and at most the lower limit of the energies of the solutions over every disc about
+  $`z_0`.
+* *Compactness with bubbles* (in the same namespace,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_pssPlanePerturbation)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_pssPlanePerturbation`).
+  In the compactness theorem with masses, every bubbling point $`z \in Z` carries such a bubble
+  along a further subsequence, and its area is at most the mass $`m z`: the energies of the
+  solutions over small discs about $`z` converge to $`m z` plus the energy of the limit on the
+  punctured disc, which tends to $`0` with the radius, so the lower limits bounding the area tend to
+  $`m z` ({name}`TauCeti.le_ofReal_of_tendsto_setIntegral_ball`).
+* *Compactness with sphere bubbles* (in the same namespace,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_pssPlanePerturbation)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_pssPlanePerturbation`).
+  When $`\omega` is closed and $`M` Hausdorff, each bubble extends to a smooth map $`b` of the
+  Riemann sphere, pseudoholomorphic for the frozen structure $`J(z, \cdot)`, and the symplectic area
+  $`\omega(B)` of its class $`B = b_*[S^2] \in \pi_2(M)` is the area of the bubble (in the namespace
+  {name}`TauCeti.SmoothTwoForm`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_exists_rescale_lintegral_eval₂_le)}`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_exists_rescale_lintegral_eval₂_le`,
+  in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere`). So every bubbling point $`z`
+  carries a pseudoholomorphic sphere whose class has area between the quantum $`\kappa z` and the
+  mass $`m z`, so positive.
 
-The bubble at `z₀` is the bubble at an energy concentration point for Floer data on the whole
-plane (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂`, in
-`TauCeti.Geometry.Symplectic.Floer.Rescaling.Closed`), applied to the two components of `K` read
-in real coordinates, which are `C²` when `H` is
-(`TauCeti.Floer.PSSPlane.contMDiff_uncurry_perturbation`). The quantum `κ z₀` comes from energy
-quantization for the frozen structure `J(z₀, ·)` on the compact manifold `M`, so it is chosen
-before the sequence.
+The bubble at $`z_0` is the bubble at an energy concentration point for Floer data on the whole
+plane (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂)}`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Closed`), applied to the two components of
+$`K` read in real coordinates, which are $`C^2` when $`H` is
+({name}`TauCeti.Floer.PSSPlane.contMDiff_uncurry_perturbation`). The quantum $`\kappa z_0` comes
+from energy quantization for the frozen structure $`J(z_0, \cdot)` on the compact manifold $`M`, so
+it is chosen before the sequence.
 
-The frozen structure `J(z, ·)` is a smooth almost complex structure tamed by `ω`, hence uniformly
-tame on the compact manifold `M`, which is what the removal of the singularity of the bubble at
-infinity needs. Iterating to sphere trees and the breaking of Floer cylinders off the end are not
-treated here.
+The frozen structure $`J(z, \cdot)` is a smooth almost complex structure tamed by $`\omega`, hence
+uniformly tame on the compact manifold $`M`, which is what the removal of the singularity of the
+bubble at infinity needs. Iterating to sphere trees and the breaking of Floer cylinders off the end
+are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates), Section 8.1 (bubbles of inhomogeneous
   equations for the frozen structure) and Chapter 12 (the PSS isomorphism).
 -/
@@ -92,19 +97,22 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
 
-/-- **A bubble at every energy concentration point of PSS planes in a closed manifold.** Let `ω` be
-a nondegenerate two-form on a closed manifold `M`, let `K` be the perturbation of a PSS plane `p`
-given by a period-one `C²` Hamiltonian `H`, and let `J(z, x)` be structures on the tangent spaces
-of `M`, tamed by `ω` and `C¹` read in the chart at every point of `M`, with every frozen structure
-`J(z, ·)` a smooth almost complex structure. Let `e : M → F` be an injective `C¹` map into a normed
-space, such as the Whitney embedding. There are quanta `κ z > 0` with the following property. Let
-`uₙ` be smooth solutions of `(du - X_K)^{0,1} = 0` on the plane for `J(z, u)`, and suppose that
-energy at least `δ > 0` concentrates at a point `z₀` of the plane: every disc about `z₀` eventually
-carries energy at least `δ`. Then there are a subsequence `φ`, centres `cₙ → z₀`, scales `εₙ > 0`
-with `εₙ → 0`, and a smooth plane `w : ℝ × ℝ → M`, holomorphic for `J(z₀, ·)`, such that the
-rescaled maps `y ↦ u_{φ n}(cₙ + εₙ y)` converge to `w` locally uniformly through `e`, and the area
-`∫ ω(∂ₛw, ∂ₜw)` of `w` is at least `κ z₀` and, for every `r > 0`, at most the lower limit of the
-energies of the `u_{φ n}` over the disc of radius `r` about `z₀`. -/
+/-- *A bubble at every energy concentration point of PSS planes in a closed manifold.* Let {lean}`ω`
+be a nondegenerate two-form on a closed manifold {lean}`M`, let $`K` be the perturbation of a PSS
+plane {lean}`p` given by a period-one $`C^2` Hamiltonian {lean}`H`, and let $`J(z, x)` be structures
+on the tangent spaces of {lean}`M`, tamed by {lean}`ω` and $`C^1` read in the chart at every point
+of {lean}`M`, with every frozen structure $`J(z, \cdot)` a smooth almost complex structure. Let
+$`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney embedding. There
+are quanta $`\kappa z > 0` with the following property. Let $`u_n` be smooth solutions of
+$`(du - X_K)^{0,1} = 0` on the plane for $`J(z, u)`, and suppose that energy at least $`\delta > 0`
+concentrates at a point $`z_0` of the plane: every disc about $`z_0` eventually carries energy at
+least $`\delta`. Then there are a subsequence $`\varphi`, centres $`c_n \to z_0`, scales
+$`\varepsilon_n > 0` with $`\varepsilon_n \to 0`, and a smooth plane
+$`w : \mathbb{R} \times \mathbb{R} \to M`, holomorphic for $`J(z_0, \cdot)`, such that the rescaled
+maps $`y \mapsto u_{\varphi n}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly through
+{lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` is at least $`\kappa z_0`
+and, for every $`r > 0`, at most the lower limit of the energies of the $`u_{\varphi n}` over the
+disc of radius $`r` about $`z_0`. -/
 theorem exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2 (uncurry H))
@@ -143,26 +151,31 @@ theorem exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_pssP
     (contMDiff_uncurry_perturbation (p := p) hH hHs 1)
     (contMDiff_uncurry_perturbation (p := p) hH hHs Complex.I) hJ hJt hJ₀ he he_inj
 
-/-- **Gromov–Floer compactness of PSS planes in a closed manifold, with a bubble at every bubbling
-point.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `K` be the perturbation
-of a PSS plane `p` with end sign `ε` given by a period-one `C³` Hamiltonian `H` with `|H| ≤ B`, and
-let `J(z, x)` be structures on the tangent spaces of `M`, tamed by `ω` and `C²` read in the chart at
-every point of `M`, which far out on the end are structures `J_∞(t, x)` in the end coordinates,
-`J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀` where `φ` is the end lift of the positive plane, and with
-every frozen structure `J(z, ·)` a smooth almost complex structure. Let `e : M → F` be an injective
-`C¹` map into a normed space, such as the Whitney embedding. There are a threshold `δ > 0` and
-quanta `κ z > 0` with the following property. Let `uₖ` be smooth solutions of
-`(du - X_K)^{0,1} = 0` on the plane for `J(z, u)`, whose end loops along the circles
-`‖w‖ = exp (2πR)`, each capped by the disc `uₖ ∘ endDisc R` of the plane that it bounds, have capped
-actions converging to `aₖ` as `R → ∞`, with `ε aₖ ≤ A`. Then the subsequence `φ`, the bubbling
-points `Z`, the limit `v` and the masses `m` of the compactness theorem with masses (in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`…_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation`) can be
-chosen so that, besides its conclusions, every bubbling point `z ∈ Z` carries a bubble:
-there are a further subsequence `ψ`, centres `cₙ → z`, scales `εₙ > 0` with `εₙ → 0` and a smooth
-plane `w : ℝ × ℝ → M`, holomorphic for the frozen structure `J(z, ·)`, such that the rescaled maps
-`y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge to `w` locally uniformly through `e`, and the area
-`∫ ω(∂ₛw, ∂ₜw)` of `w` lies between `κ z` and the mass `m z` lost at `z`. -/
+/-- *Gromov–Floer compactness of PSS planes in a closed manifold, with a bubble at every bubbling
+point.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let $`K` be the
+perturbation of a PSS plane {lean}`p` with end sign $`\varepsilon` given by a period-one $`C^3`
+Hamiltonian {lean}`H` with $`|H| \le B`, and let $`J(z, x)` be structures on the tangent spaces of
+{lean}`M`, tamed by {lean}`ω` and $`C^2` read in the chart at every point of {lean}`M`, which far
+out on the end are structures $`J_{\infty}(t, x)` in the end coordinates,
+$`J(\varphi(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0` where $`\varphi` is the end lift of the
+positive plane, and with every frozen structure $`J(z, \cdot)` a smooth almost complex structure.
+Let $`e : M \to F` be an injective $`C^1` map into a normed space, such as the Whitney embedding.
+There are a threshold $`\delta > 0` and quanta $`\kappa z > 0` with the following property. Let
+$`u_k` be smooth solutions of $`(du - X_K)^{0,1} = 0` on the plane for $`J(z, u)`, whose end loops
+along the circles $`\|w\| = \exp(2\pi R)`, each capped by the disc {forward_lean}`uₖ ∘ endDisc R` of
+the plane that it bounds, have capped actions converging to $`a_k` as $`R \to \infty`, with
+$`\varepsilon a_k \le A`. Then the subsequence $`\varphi`, the bubbling points $`Z`, the limit $`v`
+and the masses $`m` of the compactness theorem with masses (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation`)
+can be
+chosen so that, besides its conclusions, every bubbling point $`z \in Z` carries a bubble: there are
+a further subsequence $`\psi`, centres $`c_n \to z`, scales $`\varepsilon_n > 0` with
+$`\varepsilon_n \to 0` and a smooth plane $`w : \mathbb{R} \times \mathbb{R} \to M`, holomorphic for
+the frozen structure $`J(z, \cdot)`, such that the rescaled maps
+$`y \mapsto u_{\varphi(\psi(n))}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly through
+{lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies between $`\kappa z`
+and the mass $`m z` lost at $`z`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) {B : ℝ}
@@ -258,15 +271,17 @@ exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_
     (fun n y _ ↦ floerEnergyDensity_nonneg hω (hJt y _) (hfl _ y))
     ((hm z hz).mono fun ρ h ↦ h.comp hψ.tendsto_atTop) hwle
 
-/-- **Gromov–Floer compactness of PSS planes in a closed manifold, with a pseudoholomorphic sphere
-at every bubbling point.** Under the hypotheses of
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_pssPlanePerturbation`, with
-`ω` moreover closed and `M` Hausdorff, its conclusions hold with spheres in place of planes: every
-bubbling point `z ∈ Z` carries a smooth map `b` of the Riemann sphere, pseudoholomorphic for the
-frozen structure `J(z, ·)`, to which the rescaled maps `y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge
-locally uniformly through `e` on the plane, read in the real coordinates `y = (Re ζ, Im ζ)`, and
-the symplectic area `ω(B)` of its class `B = b_*[S²] ∈ π₂(M, b ∞)` lies between the quantum `κ z`
-and the mass `m z` lost at `z`. In particular `B` has positive area. -/
+/-- *Gromov–Floer compactness of PSS planes in a closed manifold, with a pseudoholomorphic sphere at
+every bubbling point.* Under the hypotheses of
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_pssPlanePerturbation`,
+with {lean}`ω` moreover closed and {lean}`M` Hausdorff, its conclusions hold with spheres in place
+of planes: every bubbling point $`z \in Z` carries a smooth map $`b` of the Riemann sphere,
+pseudoholomorphic for the frozen structure $`J(z, \cdot)`, to which the rescaled maps
+$`y \mapsto u_{\varphi(\psi(n))}(c_n + \varepsilon_n y)` converge locally uniformly through
+{lean}`e` on the plane, read in the real coordinates
+$`y = (\operatorname{Re} \zeta, \operatorname{Im} \zeta)`, and the symplectic area $`\omega(B)` of
+its class $`B = b_*[S^2] \in \pi_2(M, b(\infty))` lies between the quantum $`\kappa z` and the mass
+$`m z` lost at $`z`. In particular {lean}`B` has positive area. -/
 theorem exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_pssPlanePerturbation
     [T2Space M] (hω : ω.IsNondegenerate) (hωc : ω.IsClosed) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) {B : ℝ}

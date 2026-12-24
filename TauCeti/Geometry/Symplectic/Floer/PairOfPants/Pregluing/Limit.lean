@@ -11,75 +11,82 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.ThinNeck
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.FloerOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairs of pants converging to a broken pair of pants are glued solutions
 
-Let `w_k` be Floer pairs of pants on `S = ℂ ∖ {0, 1}`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose
-ends, read in the positive end charts `φ'_r` (`TauCeti.Floer.positiveEndChart`), solve the Floer
-equation of the end data beyond a height `R₁`, with values there in a compact set `K` on which every
-one-periodic orbit of the end Hamiltonians is nondegenerate. Suppose that the `w_k` converge to a
-pair of pants `u` broken at its end `q` at an orbit `x` into a Floer cylinder `v` from `x` to `x₊`,
-with gluing parameters `R_k → ∞`: `w_k → u` in `C¹` locally uniformly on `S`, the translates
-`w_k(φ'_q(s + 2R_k, t))` converge to `v` in `C¹` locally uniformly, and no energy is lost at the
-ends of the `w_k`, whose loops have actions tending to `A_H(x₊)` along `q` and to `A_H(y_r)` along
-every other end `r`. Suppose finally that `u` and `v` converge exponentially in `C¹` to their
-asymptotic orbits, as Floer solutions with nondegenerate asymptotic orbits do. This is how a
-sequence of Floer pairs of pants converges to a pair of pants with a Floer cylinder broken off one
-of its ends, the boundary points of the one-dimensional moduli spaces of pairs of pants.
+Let $`w_k` be Floer pairs of pants on $`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose ends, read in the positive end charts
+$`\varphi'_r` ({name}`TauCeti.Floer.positiveEndChart`), solve the Floer equation of the end data
+beyond a height $`R_1`, with values there in a compact set $`K` on which every one-periodic orbit of
+the end Hamiltonians is nondegenerate. Suppose that the $`w_k` converge to a pair of pants $`u`
+broken at its end $`q` at an orbit $`x` into a Floer cylinder $`v` from $`x` to $`x_+`, with gluing
+parameters $`R_k \to \infty`: $`w_k \to u` in $`C^1` locally uniformly on $`S`, the translates
+$`w_k(\varphi'_q(s + 2R_k, t))` converge to $`v` in $`C^1` locally uniformly, and no energy is lost
+at the ends of the $`w_k`, whose loops have actions tending to $`A_H(x_+)` along $`q` and to
+$`A_H(y_r)` along every other end $`r`. Suppose finally that $`u` and $`v` converge exponentially in
+$`C^1` to their asymptotic orbits, as Floer solutions with nondegenerate asymptotic orbits do. This
+is how a sequence of Floer pairs of pants converges to a pair of pants with a Floer cylinder broken
+off one of its ends, the boundary points of the one-dimensional moduli spaces of pairs of pants.
 
-**The a priori estimate.** For `1 ≤ p < ∞` the orthonormal jets of the differences
-`w_k - w_{R_k}`, for the pre-glued pairs of pants `w_{R_k} = TauCeti.Floer.preglueEnd q x u v R_k`,
-eventually lie in `Lᵖ(S, ρ ds dt)` for the cylindrical weight `ρ`, and their `Lᵖ` norms tend to
-zero (in the namespace `TauCeti.SymplecticForm`,
-`eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_tendsto`). This is the
-counterpart for pairs of pants of the estimate for Floer cylinders (`TauCeti.SymplecticForm.`
-`eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction`). It combines
-three steps.
+*The a priori estimate.* For $`1 \le p < \infty` the orthonormal jets of the differences
+$`w_k - w_{R_k}`, for the pre-glued pairs of pants
+$`w_{R_k} = \operatorname{preglueEnd}(q, x, u, v, R_k)` ({name}`TauCeti.Floer.preglueEnd`),
+eventually lie in $`L^p(S, \rho ds dt)` for the cylindrical weight $`\rho`, and their $`L^p` norms
+tend to zero (in the namespace {name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_tendsto)}`eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_tendsto`).
+This is the counterpart for pairs of pants of the estimate for Floer cylinders (in the namespace
+{name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction)}`eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction`).
+It combines three steps.
 
-* **The limits of `u` and `v`.** Exponential convergence in `C¹` gives the convergence of the loops
-  of `u` along its ends and of `v` at its two ends, at the time `0` and in action
-  (`TauCeti.SymplecticForm.`
-  `tendsto_and_tendsto_hamiltonianAction_of_norm_sub_add_norm_fderiv_sub_le_of_contDiffOn`, applied
-  to the readings `u ∘ φ'_r`, which are only `C¹` beyond the height `0`).
-* **Thin necks and ends.** These limits and the convergence of the `w_k` make the neck and the ends
-  of `w_k` thin, so that `w_k` is exponentially close to the stationary cylinders over `x` on the
-  neck, over `x₊` beyond it and over the `y_r` on the other ends, with constants independent of `k`
-  (in the namespace `TauCeti.SymplecticForm`,
-  `exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`
+* *The limits of $`u` and $`v`.* Exponential convergence in $`C^1` gives the convergence of the
+  loops of $`u` along its ends and of $`v` at its two ends, at the time $`0` and in action (in the
+  namespace {name}`TauCeti.SymplecticForm`,
+  {name (full := TauCeti.SymplecticForm.tendsto_and_tendsto_hamiltonianAction_of_norm_sub_add_norm_fderiv_sub_le_of_contDiffOn)}`tendsto_and_tendsto_hamiltonianAction_of_norm_sub_add_norm_fderiv_sub_le_of_contDiffOn`,
+  applied to the readings $`u \circ \varphi'_r`, which are only $`C^1` beyond the height $`0`).
+* *Thin necks and ends.* These limits and the convergence of the $`w_k` make the neck and the ends
+  of $`w_k` thin, so that $`w_k` is exponentially close to the stationary cylinders over $`x` on the
+  neck, over $`x_+` beyond it and over the $`y_r` on the other ends, with constants independent of
+  $`k` (in the namespace {name}`TauCeti.SymplecticForm`,
+  {name (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto)}`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`
   ).
-* **Convergence of the jets.** With one constant and one rate for these bounds and for the
-  convergence of `u` and `v`, the orthonormal jets of `w_k - w_{R_k}` tend to zero in `Lᵖ`
-  (`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`).
+* *Convergence of the jets.* With one constant and one rate for these bounds and for the
+  convergence of $`u` and $`v`, the orthonormal jets of $`w_k - w_{R_k}` tend to zero in $`L^p`
+  ({name}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`).
 
-**Surjectivity of gluing.** For Floer data `(J, K_s, K_t)` on `S` which far out on every end are the
-structures `J_r(t)` and the pair-of-pants perturbation of Hamiltonians `H`, the ends of the Floer
-pairs of pants `w_k` solve the Floer equation of the end data `(J_r, H'_r)`
-(`TauCeti.SymplecticForm.floerOperator_comp_positiveEndChart_eq_zero_of_le`). So the a priori
-estimate applies, and with right inverses of the linearized operators along `w_R` bounded uniformly
-in `R`, the surjectivity of gluing for pairs of pants (`TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`) says that
-the `w_k` are eventually the solutions that the gluing construction attaches to small kernel
-elements (`TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_tendsto`).
+*Surjectivity of gluing.* For Floer data $`(J, K_s, K_t)` on $`S` which far out on every end are the
+structures $`J_r(t)` and the pair-of-pants perturbation of Hamiltonians $`H`, the ends of the Floer
+pairs of pants $`w_k` solve the Floer equation of the end data $`(J_r, H'_r)`
+({name}`TauCeti.SymplecticForm.floerOperator_comp_positiveEndChart_eq_zero_of_le`). So the a priori
+estimate applies, and with right inverses of the linearized operators along $`w_R` bounded uniformly
+in $`R`, the surjectivity of gluing for pairs of pants (in the namespace
+{name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`)
+says that the $`w_k` are eventually the solutions that the gluing construction attaches to small
+kernel elements (in the namespace {name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_tendsto)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_tendsto`).
 
 The target is a symplectic vector space.
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_tendsto`: the
-  orthonormal jets of `w_k - w_{R_k}` tend to zero in `Lᵖ(S, ρ ds dt)`.
-* `exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_tendsto`:
+* {forward (full := TauCeti.SymplecticForm.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_tendsto)}`eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_tendsto`:
+  the orthonormal jets of $`w_k - w_{R_k}` tend to zero in $`L^p(S, \rho ds dt)`.
+* {forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_tendsto)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_tendsto`:
   Floer pairs of pants converging to a broken pair of pants are eventually glued solutions.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 1 and 3, on the behaviour of necks under breaking and on the
   surjectivity of the gluing map.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants.
 -/
 
@@ -98,8 +105,9 @@ section EndLimit
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V}
 
-/-- If the reading of a map `u`, `C¹` on `S`, along an end `r` converges exponentially in `C¹` to
-an orbit `y`, then its loops converge to `y` at the time `0` and in action. -/
+/-- If the reading of a map {lean}`u`, $`C^1` on $`S`, along an end {lean}`r` converges
+exponentially in $`C^1` to an orbit {lean}`y`, then its loops converge to {lean}`y` at the time $`0`
+and in action. -/
 private theorem tendsto_comp_positiveEndChart_and_tendsto_hamiltonianAction_of_le
     {H : ℝ → V → ℝ} (hH : Continuous (uncurry H)) {u : ℝ × ℝ → V}
     (hu : ContDiffOn ℝ 1 u thricePuncturedSphereReal) (r : Puncture) {y : ℝ → V}
@@ -123,23 +131,25 @@ end EndLimit
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {W : Set (ℝ × V)} {K : Set V}
 
-/-- **The a priori estimate for pairs of pants converging to a broken pair of pants.** Let the end
-data `(J_r, H_r)`, the compact set `K`, the orbits `x`, `x₊` of `H_q` and `y_r` of `H_r`, and the
-maps `w_k` and gluing parameters `R_k → ∞` be as in
-`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`:
-the readings of `w_k` in the end charts solve the Floer equation of the end data beyond a height
-`R₁`, with values there in `K`, their loops have actions tending to `A_H(x₊)` along `q` and to
-`A_H(y_r)` along every other end `r`, `w_k → u` in `C¹` locally uniformly on `S`, and the translates
-`w_k(φ'_q(s + 2R_k, t))` converge to `v` in `C¹` locally uniformly. Let `u`, `C¹` on `S`, converge
-exponentially in `C¹` along the end `q`, read in `φ'_q`, to `x` and along every other end `r` to
-`y_r`, and let `v`, `C¹` and of period one in `t`, converge exponentially in `C¹` to `x` as
-`s → -∞` and to `x₊` as `s → ∞`.
+/-- *The a priori estimate for pairs of pants converging to a broken pair of pants.* Let the end
+data $`(J_r, H_r)`, the compact set {lean}`K`, the orbits {lean}`x`, $`x_+` of $`H_q` and $`y_r` of
+$`H_r`, and the maps $`w_k` and gluing parameters $`R_k \to \infty` be as in
+{name}`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`:
+the readings of $`w_k` in the end charts solve the Floer equation of the end data beyond a height
+{lean}`R₁`, with values there in {lean}`K`, their loops have actions tending to $`A_H(x_+)` along
+{lean}`q` and to $`A_H(y_r)` along every other end $`r`, $`w_k \to u` in $`C^1` locally uniformly on
+$`S`, and the translates $`w_k(\varphi'_q(s + 2R_k, t))` converge to {lean}`v` in $`C^1` locally
+uniformly. Let {lean}`u`, $`C^1` on $`S`, converge exponentially in $`C^1` along the end {lean}`q`,
+read in $`\varphi'_q`, to {lean}`x` and along every other end $`r` to $`y_r`, and let {lean}`v`,
+$`C^1` and of period one in $`t`, converge exponentially in $`C^1` to {lean}`x` as $`s \to -\infty`
+and to $`x_+` as $`s \to \infty`.
 
-Then for `1 ≤ p < ∞` the orthonormal jets of `w_k - w_{R_k}`, for the pre-glued pairs of pants
-`w_{R_k} = preglueEnd q x u v R_k`, eventually lie in `Lᵖ(S, ρ ds dt)` for the cylindrical weight
-`ρ`, and their `Lᵖ` norms tend to zero. Unlike
-`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`, no bound on the
-necks and ends of `w_k` is assumed: it follows from the convergence and the actions at the ends. -/
+Then for $`1 \le p < \infty` the orthonormal jets of $`w_k - w_{R_k}`, for the pre-glued pairs of
+pants $`w_{R_k} = \operatorname{preglueEnd}(q, x, u, v, R_k)`, eventually lie in
+$`L^p(S, \rho ds dt)` for the cylindrical weight $`\rho`, and their $`L^p` norms tend to zero.
+Unlike {name}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`, no
+bound on the necks and ends of $`w_k` is assumed: it follows from the convergence and the actions at
+the ends. -/
 theorem eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_tendsto
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated] {H : Puncture → ℝ → V → ℝ}
     {J : Puncture → ℝ → V → AlmostComplexStructure V}
@@ -259,32 +269,36 @@ theorem eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_te
         (hk s hs t ht).trans
           (mul_exp_neg_mul_le_mul_exp_neg_mul hC hC' (min_le_left _ _) (by linarith)))
 
-/-- **Floer pairs of pants converging to a broken pair of pants are glued solutions.** Let `H` be
-period-one Hamiltonians with `H_r` jointly `C³`, and let `(J, K_s, K_t)` be Floer data on `S` which
-beyond the height `R₁` of every end `r`, read in its positive end chart `φ'_r`, are the structures
-`J_r(t)` and the pair-of-pants perturbation of `H`. Let the end data `(J_r, H'_r)`, for the end
-Hamiltonians `H'_r` (`TauCeti.Floer.positiveEndHamiltonian`), and the compact set `K` be as in
-`eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_tendsto`, with every
-one-periodic orbit of every `H'_r` in `K` nondegenerate. Let `u` be a Floer pair of pants and `v` a
-Floer cylinder of the end `q` breaking off it at an orbit `x`, both `C²`, converging exponentially
-in `C¹` to their asymptotic orbits `x`, `y_r` and `x`, `x₊` in `K`, and assume the further
-hypotheses of
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`,
-among them right inverses of the linearized operators `D_{w_R}` along the pre-glued pairs of pants
-`w_R = preglueEnd q x u v R`, of norm at most `C₁` for every large `R`.
+/-- *Floer pairs of pants converging to a broken pair of pants are glued solutions.* Let {lean}`H`
+be period-one Hamiltonians with $`H_r` jointly $`C^3`, and let $`(J, K_s, K_t)` be Floer data on
+$`S` which beyond the height {lean}`R₁` of every end $`r`, read in its positive end chart
+$`\varphi'_r`, are the structures $`J_r(t)` and the pair-of-pants perturbation of {lean}`H`. Let the
+end data $`(J_r, H'_r)`, for the end Hamiltonians $`H'_r`
+({name}`TauCeti.Floer.positiveEndHamiltonian`), and the compact set {lean}`K` be as in
+{name}`eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd_of_tendsto`, with every
+one-periodic orbit of every $`H'_r` in {lean}`K` nondegenerate. Let {lean}`u` be a Floer pair of
+pants and {lean}`v` a Floer cylinder of the end {lean}`q` breaking off it at an orbit {lean}`x`,
+both $`C^2`, converging exponentially in $`C^1` to their asymptotic orbits {lean}`x`, $`y_r` and
+{lean}`x`, $`x_+` in {lean}`K`, and assume the further hypotheses of
+{name}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`, among
+them right inverses of the linearized operators $`D_{w_R}` along the pre-glued pairs of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`, of norm at most {lean}`C₁` for every large
+{lean}`R`.
 
-Let `w_k` be Floer pairs of pants, `C³` on `S` with values in `K` beyond the height `R₁` of every
-end, and `R_k → ∞` gluing parameters, such that the loops of `w_k` have actions tending to `A(x₊)`
-along `q` and to `A(y_r)` along every other end `r`, `w_k → u` in `C¹` locally uniformly on `S`, and
-the translates `w_k(φ'_q(s + 2R_k, t))` converge to `v` in `C¹` locally uniformly.
+Let $`w_k` be Floer pairs of pants, $`C^3` on $`S` with values in {lean}`K` beyond the height
+{lean}`R₁` of every end, and $`R_k \to \infty` gluing parameters, such that the loops of $`w_k` have
+actions tending to $`A(x_+)` along {lean}`q` and to $`A(y_r)` along every other end $`r`,
+$`w_k \to u` in $`C^1` locally uniformly on $`S`, and the translates $`w_k(\varphi'_q(s + 2R_k, t))`
+converge to {lean}`v` in $`C^1` locally uniformly.
 
-Then there is `r > 0`, the radius of the gluing theorem, such that for every `ε > 0` and every
-large `k` the following holds for some right inverse `Q` of `D_{w_{R_k}}` of norm at most `C₁`. The
-class `ξ ∈ W^{1,p}_0(S)` of the orthonormal jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel
-component `ξ - Q (D_{w_{R_k}} ξ)` has norm at most `ε`, `w_{R_k} + ξ` solves the Floer equation in
-the orthonormal frame, and `ξ` is the only such solution of norm at most `r` with that kernel
-component. For `ε ≤ r / 2`, `w_k` is thus the solution that the gluing construction attaches to a
-kernel element of norm at most `r / 2`. -/
+Then there is $`r > 0`, the radius of the gluing theorem, such that for every $`\varepsilon > 0` and
+every large $`k` the following holds for some right inverse $`Q` of $`D_{w_{R_k}}` of norm at most
+{lean}`C₁`. The class $`\xi \in W^{1,p}_0(S)` of the orthonormal jet of $`w_k - w_{R_k}` has norm at
+most $`\varepsilon`, its kernel component $`\xi - Q(D_{w_{R_k}}(\xi))` has norm at most
+$`\varepsilon`, $`w_{R_k} + \xi` solves the Floer equation in the orthonormal frame, and $`\xi` is
+the only such solution of norm at most $`r` with that kernel component. For
+$`\varepsilon \le r / 2`, $`w_k` is thus the solution that the gluing construction attaches to a
+kernel element of norm at most $`r / 2`. -/
 theorem
     exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_tendsto
     (q : Puncture) {H : Puncture → ℝ → V → ℝ} (hH : ∀ r, ContDiff ℝ 3 (uncurry (H r)))

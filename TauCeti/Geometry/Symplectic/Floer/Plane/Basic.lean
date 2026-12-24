@@ -14,76 +14,84 @@ import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Geometry.Manifold.Algebra.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian perturbation data on the planes of the PSS maps
 
-The Piunikhin–Salamon–Schwarz (PSS) maps between Morse and Hamiltonian Floer theory count
-solutions of the perturbed Cauchy–Riemann equation `(du - X_K)^{0,1} = 0` on the complex plane
-`ℂ`, with a Morse incidence condition at the pole `0` and a Floer cylindrical end at `∞`. There are
-two planes (`TauCeti.Floer.PSSPlane`):
+The Piunikhin–Salamon–Schwarz (PSS) maps between Morse and Hamiltonian Floer theory count solutions
+of the perturbed Cauchy–Riemann equation $`(du - X_K)^{0,1} = 0` on the complex plane $`\mathbb{C}`,
+with a Morse incidence condition at the pole $`0` and a Floer cylindrical end at $`\infty`. There
+are two planes ({forward}`TauCeti.Floer.PSSPlane`):
 
-* the *positive* plane, whose end at `∞` is a positive (input) end, with end coordinates
-  `w = exp (2π (s + i t))`, so that `s → +∞` at `∞`;
-* the *negative* plane, whose end at `∞` is a negative (output) end, with end coordinates
-  `w = exp (-2π (s + i t))`, so that `s → -∞` at `∞`.
+* the _positive_ plane, whose end at $`\infty` is a positive (input) end, with end coordinates
+  $`w = \exp(2\pi (s + i t))`, so that $`s \to +\infty` at $`\infty`;
+* the _negative_ plane, whose end at $`\infty` is a negative (output) end, with end coordinates
+  $`w = \exp(-2\pi (s + i t))`, so that $`s \to -\infty` at $`\infty`.
 
-Writing `ε = ±1` for the sign of the end, the end lift is `φ(z) = exp (2π ε z)`
-(`TauCeti.Floer.PSSPlane.cylindricalEndLift`), which is holomorphic and preserves the orientation
-`ds ∧ dt`.
-It is inverted on `ℂ ∖ {0}` by the end coordinate `ζ(w) = ε log w / (2π)`
-(`TauCeti.Floer.PSSPlane.endCoord`), up to an integer shift of the angular coordinate `t`. The
-signed longitudinal coordinate is `ε s = log ‖w‖ / (2π)` for both planes
-(`TauCeti.Floer.PSSPlane.endSign_mul_re_endCoord`), and the angular one-form `dt` is
-`v ↦ Im (v / (2π ε w))` (`TauCeti.Floer.PSSPlane.endAngularForm`). The angular coordinate and the
-angular form are those of the end at `0` of the thrice-punctured sphere, up to the sign `-ε`
-(`TauCeti.Floer.PSSPlane.im_endCoord_eq_neg_endSign_mul` and
-`TauCeti.Floer.PSSPlane.endAngularForm_eq_neg_endSign_smul`).
+Writing $`\varepsilon = \pm1` for the sign of the end, the end lift is
+$`\varphi(z) = \exp(2\pi \varepsilon z)` ({forward}`TauCeti.Floer.PSSPlane.cylindricalEndLift`),
+which is holomorphic and preserves the orientation $`ds \land dt`. It is inverted on
+$`\mathbb{C} \setminus \{0\}` by the end coordinate $`\zeta(w) = \varepsilon \log w / (2\pi)`
+({forward}`TauCeti.Floer.PSSPlane.endCoord`), up to an integer shift of the angular coordinate $`t`.
+The signed longitudinal coordinate is $`\varepsilon s = \log \|w\| / (2\pi)` for both planes
+({forward}`TauCeti.Floer.PSSPlane.endSign_mul_re_endCoord`), and the angular one-form $`dt` is
+$`v \mapsto \operatorname{Im} (v / (2\pi \varepsilon w))`
+({forward}`TauCeti.Floer.PSSPlane.endAngularForm`). The angular coordinate and the angular form are
+those of the end at $`0` of the thrice-punctured sphere, up to the sign $`-\varepsilon`
+({forward}`TauCeti.Floer.PSSPlane.im_endCoord_eq_neg_endSign_mul` and
+{forward}`TauCeti.Floer.PSSPlane.endAngularForm_eq_neg_endSign_smul`).
 
-Given a period-one Hamiltonian `H`, the perturbation `TauCeti.Floer.PSSPlane.perturbation` is
-`β(ε s - 1) H(t) dt` in end coordinates, for the smooth transition `β` from `0` on `(-∞, 0]` to
-`1` on `[1, ∞)`. The results are:
+Given a period-one Hamiltonian $`H`, the perturbation {forward}`TauCeti.Floer.PSSPlane.perturbation`
+is $`\beta(\varepsilon s - 1) H(t) dt` in end coordinates, for the smooth transition $`\beta` from
+$`0` on $`(-\infty, 0]` to $`1` on $`[1, \infty)`. The results are:
 
-* `TauCeti.Floer.PSSPlane.perturbation_eq_zero_of_norm_le`: the perturbation vanishes on the
-  closed pole disc `‖w‖ ≤ exp (2π)`, where the Morse incidence condition is imposed, and so do its
-  components on a set of real coordinates inside that disc
-  (`TauCeti.Floer.PSSPlane.perturbation_eq_zero_of_forall_norm_le`);
-* `TauCeti.Floer.PSSPlane.contMDiff_perturbation`: it is smooth on the whole of `ℂ × M`,
-  including across the pole, and its components in the real coordinates `ℝ × ℝ ≃ ℂ` are `C^n`
-  for a `C^n` Hamiltonian (`TauCeti.Floer.PSSPlane.contDiff_uncurry_perturbation`, and
-  `TauCeti.Floer.PSSPlane.contMDiff_uncurry_perturbation` for a manifold target), jointly in a
-  parameter for a family of Hamiltonians
-  (`TauCeti.Floer.PSSPlane.contDiff_uncurry_perturbation_family`);
-* `TauCeti.Floer.PSSPlane.perturbation_cylindricalEndLift`: its pullback along the end lift is the
-  continuation datum `β(ε s - 1) H(t) dt` at every point of the cylinder;
-* `TauCeti.Floer.PSSPlane.perturbation_cylindricalEndLift_of_two_le` and
-  `TauCeti.Floer.PSSPlane.perturbation_eq_smul_endAngularForm`: on the part `ε s ≥ 2` of the end
-  it is `H(t) dt`, so it agrees there with the Floer datum of the end;
-* `TauCeti.Floer.PSSPlane.endComponent_one` and `TauCeti.Floer.PSSPlane.endComponent_I`: its
-  components in end coordinates are `K_s = 0` and `K_t = β(ε s - 1) H(t)`.
-* `TauCeti.Floer.PSSPlane.perturbation_negative`: the perturbation of the negative plane given
-  by `H` is that of the positive plane given by the reversed Hamiltonian `-H(-t)`; correspondingly
-  the end lift of the negative plane is that of the positive plane composed with `z ↦ -z`
-  (`TauCeti.Floer.PSSPlane.cylindricalEndLift_negative`), so the loops of the negative plane are
-  those of the positive plane traversed backwards
-  (`TauCeti.Floer.PSSPlane.cylindricalEndLift_negative_endSign_mul`), and its angular coordinate
-  is the negative of that of the positive plane (`TauCeti.Floer.PSSPlane.im_endCoord_negative`).
-  The end lift of the negative plane is also the end lift `z ↦ 2 exp (-2πz)` of the output end at
-  `∞` of the thrice-punctured sphere, shifted by `log 2 / (2π)`
-  (`TauCeti.Floer.PSSPlane.cylindricalEndLift_negative_eq_inf_add`). The inversion `w ↦ 2 / w`
-  carries the end lift of the positive plane onto that output end lift
-  (`TauCeti.Floer.PSSPlane.coordInv_inf_cylindricalEndLift_positive`).
+* {forward}`TauCeti.Floer.PSSPlane.perturbation_eq_zero_of_norm_le`: the perturbation vanishes on
+  the closed pole disc $`\|w\| \le \exp (2\pi)`, where the Morse incidence condition is imposed, and
+  so do its components on a set of real coordinates inside that disc
+  ({forward}`TauCeti.Floer.PSSPlane.perturbation_eq_zero_of_forall_norm_le`);
+* {forward}`TauCeti.Floer.PSSPlane.contMDiff_perturbation`: it is smooth on the whole of
+  $`\mathbb{C} \times M`, including across the pole, and its components in the real coordinates
+  $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` are $`C^n` for a $`C^n` Hamiltonian
+  ({forward}`TauCeti.Floer.PSSPlane.contDiff_uncurry_perturbation`, and
+  {forward}`TauCeti.Floer.PSSPlane.contMDiff_uncurry_perturbation` for a manifold target), jointly
+  in a parameter for a family of Hamiltonians
+  ({forward}`TauCeti.Floer.PSSPlane.contDiff_uncurry_perturbation_family`);
+* {forward}`TauCeti.Floer.PSSPlane.perturbation_cylindricalEndLift`: its pullback along the end lift
+  is the continuation datum $`\beta(\varepsilon s - 1) H(t) dt` at every point of the cylinder;
+* {forward}`TauCeti.Floer.PSSPlane.perturbation_cylindricalEndLift_of_two_le` and
+  {forward}`TauCeti.Floer.PSSPlane.perturbation_eq_smul_endAngularForm`: on the part
+  $`\varepsilon s \ge 2` of the end it is $`H(t) dt`, so it agrees there with the Floer datum of the
+  end;
+* {forward}`TauCeti.Floer.PSSPlane.endComponent_one` and
+  {forward}`TauCeti.Floer.PSSPlane.endComponent_I`: its components in end coordinates are $`K_s = 0`
+  and $`K_t = \beta(\varepsilon s - 1) H(t)`.
+* {forward}`TauCeti.Floer.PSSPlane.perturbation_negative`: the perturbation of the negative plane
+  given by $`H` is that of the positive plane given by the reversed Hamiltonian $`-H(-t)`;
+  correspondingly the end lift of the negative plane is that of the positive plane composed with
+  $`z \mapsto -z` ({forward}`TauCeti.Floer.PSSPlane.cylindricalEndLift_negative`), so the loops of
+  the negative plane are those of the positive plane traversed backwards
+  ({forward}`TauCeti.Floer.PSSPlane.cylindricalEndLift_negative_endSign_mul`), and its angular
+  coordinate is the negative of that of the positive plane
+  ({forward}`TauCeti.Floer.PSSPlane.im_endCoord_negative`). The end lift of the negative plane is
+  also the end lift $`z \mapsto 2 \exp(-2\pi z)` of the output end at $`\infty` of the
+  thrice-punctured sphere, shifted by $`\log 2 / (2\pi)`
+  ({forward}`TauCeti.Floer.PSSPlane.cylindricalEndLift_negative_eq_inf_add`). The inversion
+  $`w \mapsto 2 / w` carries the end lift of the positive plane onto that output end lift
+  ({forward}`TauCeti.Floer.PSSPlane.coordInv_inf_cylindricalEndLift_positive`).
 
-The angular coordinate is defined only modulo `1`, which is why `H` is required to have period
+The angular coordinate is defined only modulo $`1`, which is why $`H` is required to have period
 one. Smoothness across the ray where it jumps reuses the corresponding statement for the end at
-`0` of the thrice-punctured sphere, whose angular coordinate is that of the plane up to sign
-(`TauCeti.Floer.PSSPlane.im_endCoord_eq_neg_endSign_mul`).
+$`0` of the thrice-punctured sphere, whose angular coordinate is that of the plane up to sign
+({forward}`TauCeti.Floer.PSSPlane.im_endCoord_eq_neg_endSign_mul`).
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Chapter 12, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Chapter 12, on
   Floer homology and the PSS isomorphism.
 -/
 
@@ -93,13 +101,13 @@ open Set Real Manifold Topology
 
 namespace TauCeti.Floer
 
-/-- The two planes of the Piunikhin–Salamon–Schwarz maps: each is `ℂ`, with its Morse pole at
-`0` and a Floer cylindrical end at `∞`, which is a positive (input) end on the positive plane and
-a negative (output) end on the negative plane. -/
+/-- The two planes of the Piunikhin–Salamon–Schwarz maps: each is $`\mathbb{C}`, with its Morse pole
+at $`0` and a Floer cylindrical end at $`\infty`, which is a positive (input) end on the positive
+plane and a negative (output) end on the negative plane. -/
 inductive PSSPlane
-  /-- The plane whose Floer end at `∞` is a positive (input) end. -/
+  /-- The plane whose Floer end at $`\infty` is a positive (input) end. -/
   | positive
-  /-- The plane whose Floer end at `∞` is a negative (output) end. -/
+  /-- The plane whose Floer end at $`\infty` is a negative (output) end. -/
   | negative
   deriving DecidableEq
 
@@ -107,8 +115,8 @@ namespace PSSPlane
 
 /-! ### End coordinates -/
 
-/-- The sign of the end at `∞`: `1` on the positive plane, parameterized near `∞` by `s > 0`,
-and `-1` on the negative plane, parameterized near `∞` by `s < 0`. -/
+/-- The sign of the end at $`\infty`: $`1` on the positive plane, parameterized near $`\infty` by
+$`s > 0`, and $`-1` on the negative plane, parameterized near $`\infty` by $`s < 0`. -/
 def endSign : PSSPlane → ℝ
   | positive => 1
   | negative => -1
@@ -126,8 +134,8 @@ def endSign : PSSPlane → ℝ
 theorem endSign_ne_zero (p : PSSPlane) : p.endSign ≠ 0 := by
   cases p <;> norm_num
 
-/-- The end lift `z ↦ exp (2π ε z)`, from the cylinder coordinates `z = s + i t` of the end to the
-plane. -/
+/-- The end lift $`z \mapsto \exp(2\pi \varepsilon z)`, from the cylinder coordinates $`z = s + i t`
+of the end to the plane. -/
 def cylindricalEndLift (p : PSSPlane) (z : ℂ) : ℂ :=
   Complex.exp ((2 * π * p.endSign : ℝ) * z)
 
@@ -135,11 +143,11 @@ theorem cylindricalEndLift_def (p : PSSPlane) (z : ℂ) :
     p.cylindricalEndLift z = Complex.exp ((2 * π * p.endSign : ℝ) * z) :=
   (rfl)
 
-/-- The end lift never takes the value `0`, the pole of the plane. -/
+/-- The end lift never takes the value $`0`, the pole of the plane. -/
 theorem cylindricalEndLift_ne_zero (p : PSSPlane) (z : ℂ) : p.cylindricalEndLift z ≠ 0 :=
   Complex.exp_ne_zero _
 
-/-- The end lift is holomorphic, with derivative `2π ε exp (2π ε z)`. -/
+/-- The end lift is holomorphic, with derivative $`2\pi \varepsilon \exp(2\pi \varepsilon z)`. -/
 theorem hasDerivAt_cylindricalEndLift (p : PSSPlane) (z : ℂ) :
     HasDerivAt p.cylindricalEndLift ((2 * π * p.endSign : ℝ) * p.cylindricalEndLift z) z := by
   have h := ((hasDerivAt_id z).const_mul ((2 * π * p.endSign : ℝ) : ℂ)).cexp
@@ -168,8 +176,8 @@ theorem periodic_cylindricalEndLift (p : PSSPlane) (s : ℝ) :
   simp only [cylindricalEndLift_def, h, Complex.exp_add]
   cases p <;> simp [Complex.exp_neg]
 
-/-- The two end lifts are related by the reflection `z ↦ -z` of the cylinder: the negative plane
-reads its end through the coordinates `(-s, -t)` of the positive plane. -/
+/-- The two end lifts are related by the reflection $`z \mapsto -z` of the cylinder: the negative
+plane reads its end through the coordinates $`(-s, -t)` of the positive plane. -/
 theorem cylindricalEndLift_negative (z : ℂ) :
     negative.cylindricalEndLift z = positive.cylindricalEndLift (-z) := by
   simp only [cylindricalEndLift_def, endSign_negative, endSign_positive]
@@ -178,8 +186,8 @@ theorem cylindricalEndLift_negative (z : ℂ) :
   ring
 
 /-- The loops of the negative plane along its end are those of the positive plane traversed
-backwards: the point at angle `t` on the circle `s = -R` of the negative plane is the point at
-angle `-t` on the circle `s = R` of the positive plane. -/
+backwards: the point at angle {lean}`t` on the circle $`s = -R` of the negative plane is the point
+at angle $`-t` on the circle $`s = R` of the positive plane. -/
 theorem cylindricalEndLift_negative_endSign_mul (R t : ℝ) :
     negative.cylindricalEndLift (↑(negative.endSign * R) + ↑t * Complex.I) =
       positive.cylindricalEndLift (↑(positive.endSign * R) + ↑(-t) * Complex.I) := by
@@ -189,9 +197,9 @@ theorem cylindricalEndLift_negative_endSign_mul (R t : ℝ) :
   push_cast
   ring
 
-/-- **The end of the negative plane is the output end of the pair of pants, shifted.** The end
-lift `z ↦ exp (-2πz)` of the negative plane is the end lift `z ↦ 2 exp (-2πz)` of the output end
-at `∞` of the pair of pants shifted by `log 2 / (2π)`. -/
+/-- *The end of the negative plane is the output end of the pair of pants, shifted.* The end lift
+$`z \mapsto \exp(-2\pi z)` of the negative plane is the end lift $`z \mapsto 2 \exp(-2\pi z)` of the
+output end at $`\infty` of the pair of pants shifted by $`\log 2 / (2\pi)`. -/
 theorem cylindricalEndLift_negative_eq_inf_add (z : ℂ) :
     negative.cylindricalEndLift z =
       ThricePuncturedSphere.Puncture.inf.cylindricalEndLift (z + (Real.log 2 / (2 * π) : ℝ)) := by
@@ -209,9 +217,9 @@ theorem cylindricalEndLift_negative_eq_inf_add (z : ℂ) :
   rw [he, Complex.exp_add, h2]
   ring
 
-/-- **The end of the positive plane is the output end of the pair of pants, inverted.** The
-inversion `w ↦ 2 / w` carries the end lift `z ↦ exp (2πz)` of the positive plane onto the end lift
-`z ↦ 2 exp (-2πz)` of the output end at `∞` of the pair of pants. -/
+/-- *The end of the positive plane is the output end of the pair of pants, inverted.* The inversion
+$`w \mapsto 2 / w` carries the end lift $`z \mapsto \exp(2\pi z)` of the positive plane onto the end
+lift $`z \mapsto 2 \exp(-2\pi z)` of the output end at $`\infty` of the pair of pants. -/
 theorem coordInv_inf_cylindricalEndLift_positive (z : ℂ) :
     ThricePuncturedSphere.Puncture.inf.coordInv (positive.cylindricalEndLift z) =
       ThricePuncturedSphere.Puncture.inf.cylindricalEndLift z := by
@@ -220,8 +228,8 @@ theorem coordInv_inf_cylindricalEndLift_positive (z : ℂ) :
   push_cast
   ring_nf
 
-/-- The end lift sends the circle `s = ε R` of the end to the circle of radius `exp (2πR)`,
-run through with angle `2π ε t`. -/
+/-- The end lift sends the circle $`s = \varepsilon R` of the end to the circle of radius
+$`\exp(2\pi R)`, run through with angle $`2\pi \varepsilon t`. -/
 theorem cylindricalEndLift_eq_circleMap (p : PSSPlane) (R t : ℝ) :
     p.cylindricalEndLift (↑(p.endSign * R) + ↑t * Complex.I) =
       circleMap 0 (Real.exp (2 * π * R)) (p.endSign * (2 * π * t)) := by
@@ -229,9 +237,10 @@ theorem cylindricalEndLift_eq_circleMap (p : PSSPlane) (R t : ℝ) :
   congr 1
   cases p <;> push_cast [endSign_positive, endSign_negative] <;> ring
 
-/-- The end coordinate `ζ(w) = ε log w / (2π)`. It inverts the end lift on `ℂ ∖ {0}`
-(`cylindricalEndLift_endCoord`); its real part is the longitudinal coordinate `s` and its imaginary
-part an angular coordinate `t`, determined by the point only modulo `1`. -/
+/-- The end coordinate $`\zeta(w) = \varepsilon \log w / (2\pi)`. It inverts the end lift on
+$`\mathbb{C} \setminus \{0\}` ({forward}`cylindricalEndLift_endCoord`); its real part is the
+longitudinal coordinate $`s` and its imaginary part an angular coordinate $`t`, determined by the
+point only modulo $`1`. -/
 def endCoord (p : PSSPlane) (w : ℂ) : ℂ :=
   (p.endSign / (2 * π) : ℝ) * Complex.log w
 
@@ -249,19 +258,20 @@ theorem im_endCoord (p : PSSPlane) (w : ℂ) :
     (p.endCoord w).im = p.endSign / (2 * π) * Complex.arg w := by
   rw [endCoord_def, Complex.im_ofReal_mul, Complex.log_im]
 
-/-- **The signed longitudinal coordinate is radial.** On both planes `ε s = log ‖w‖ / (2π)`. -/
+/-- *The signed longitudinal coordinate is radial.* On both planes
+$`\varepsilon s = \log \|w\| / (2\pi)`. -/
 @[simp]
 theorem endSign_mul_re_endCoord (p : PSSPlane) (w : ℂ) :
     p.endSign * (p.endCoord w).re = Real.log ‖w‖ / (2 * π) := by
   rw [re_endCoord, ← mul_assoc, mul_div_assoc', endSign_mul_endSign, one_div_mul_eq_div]
 
-/-- The longitudinal coordinate of a point of the positive plane is `log ‖w‖ / 2π`. -/
+/-- The longitudinal coordinate of a point of the positive plane is $`\log \|w\| / 2\pi`. -/
 theorem re_endCoord_positive (w : ℂ) : (positive.endCoord w).re = Real.log ‖w‖ / (2 * π) := by
   rw [re_endCoord, endSign_positive]
   ring
 
-/-- A point with `‖w‖ ≤ exp (2π c)`, for `c ≥ 0`, has longitudinal coordinate at most `c` on the
-positive plane. -/
+/-- A point with $`\|w\| \le \exp (2\pi c)`, for $`c \ge 0`, has longitudinal coordinate at most
+{lean}`c` on the positive plane. -/
 theorem re_endCoord_positive_le_of_norm_le {c : ℝ} (hc : 0 ≤ c) {w : ℂ}
     (h : ‖w‖ ≤ Real.exp (2 * π * c)) : (positive.endCoord w).re ≤ c := by
   rw [re_endCoord_positive, div_le_iff₀ Real.two_pi_pos]
@@ -271,8 +281,8 @@ theorem re_endCoord_positive_le_of_norm_le {c : ℝ} (hc : 0 ≤ c) {w : ℂ}
   · rw [Real.log_le_iff_le_exp h0, mul_comm c]
     exact h
 
-/-- A point with `‖w‖ < exp (2π c)`, for `c > 0`, has longitudinal coordinate less than `c` on the
-positive plane. -/
+/-- A point with $`\|w\| < \exp (2\pi c)`, for $`c > 0`, has longitudinal coordinate less than
+{lean}`c` on the positive plane. -/
 theorem re_endCoord_positive_lt_of_norm_lt {c : ℝ} (hc : 0 < c) {w : ℂ}
     (h : ‖w‖ < Real.exp (2 * π * c)) : (positive.endCoord w).re < c := by
   rw [re_endCoord_positive, div_lt_iff₀ Real.two_pi_pos]
@@ -282,21 +292,22 @@ theorem re_endCoord_positive_lt_of_norm_lt {c : ℝ} (hc : 0 < c) {w : ℂ}
   · rw [Real.log_lt_iff_lt_exp h0, mul_comm c]
     exact h
 
-/-- A point with `exp (2π c) ≤ ‖w‖` has longitudinal coordinate at least `c` on the positive
-plane. -/
+/-- A point with $`\exp (2\pi c) \le \|w\|` has longitudinal coordinate at least {lean}`c` on the
+positive plane. -/
 theorem le_re_endCoord_positive_of_le_norm {c : ℝ} {w : ℂ} (h : Real.exp (2 * π * c) ≤ ‖w‖) :
     c ≤ (positive.endCoord w).re := by
   rw [re_endCoord_positive, le_div_iff₀ Real.two_pi_pos,
     Real.le_log_iff_exp_le ((Real.exp_pos _).trans_le h), mul_comm c]
   exact h
 
-/-- **The signed angular coordinate is the argument.** On both planes `ε t = arg w / (2π)`. -/
+/-- *The signed angular coordinate is the argument.* On both planes
+$`\varepsilon t = \arg w / (2\pi)`. -/
 @[simp]
 theorem endSign_mul_im_endCoord (p : PSSPlane) (w : ℂ) :
     p.endSign * (p.endCoord w).im = Complex.arg w / (2 * π) := by
   rw [im_endCoord, ← mul_assoc, mul_div_assoc', endSign_mul_endSign, one_div_mul_eq_div]
 
-/-- The pole `0` has longitudinal coordinate `0`, the junk value of the logarithm of `0`. -/
+/-- The pole $`0` has longitudinal coordinate $`0`, the junk value of the logarithm of $`0`. -/
 @[simp]
 theorem endCoord_zero (p : PSSPlane) : p.endCoord 0 = 0 := by
   simp [endCoord_def]
@@ -326,8 +337,8 @@ theorem exists_endCoord_cylindricalEndLift (p : PSSPlane) (z : ℂ) :
     field_simp
     ring
 
-/-- The end lift is injective on every band `t₀ ≤ t < t₀ + 1` of angular width one: two points
-with the same image differ by an integer multiple of `i`. -/
+/-- The end lift is injective on every band $`t_0 \le t < t_0 + 1` of angular width one: two points
+with the same image differ by an integer multiple of $`i`. -/
 theorem injOn_cylindricalEndLift (p : PSSPlane) (t₀ : ℝ) :
     InjOn p.cylindricalEndLift {z | z.im ∈ Ico t₀ (t₀ + 1)} :=
   TauCeti.Complex.injOn_of_exists_eq_add_intCast_mul_I
@@ -351,7 +362,7 @@ theorem apply_im_endCoord_cylindricalEndLift {α : Type*} {f : ℝ → α} (hf :
   rw [hk]
   simpa using hf.int_mul k z.im
 
-/-- The norm of the image of a cylinder point is `exp (2π ε s)`. -/
+/-- The norm of the image of a cylinder point is $`\exp(2\pi \varepsilon s)`. -/
 theorem norm_cylindricalEndLift (p : PSSPlane) (z : ℂ) :
     ‖p.cylindricalEndLift z‖ = Real.exp (2 * π * (p.endSign * z.re)) := by
   rw [cylindricalEndLift_def, Complex.norm_exp, Complex.re_ofReal_mul, mul_assoc]
@@ -363,8 +374,8 @@ theorem contDiffAt_re_endCoord (p : PSSPlane) {w : ℂ} (hw : w ≠ 0) {n : With
   have hid : ContDiffAt ℝ n (fun w : ℂ ↦ w) w := contDiffAt_id
   exact contDiffAt_const.mul ((hid.norm ℝ hw).log (norm_ne_zero_iff.2 hw))
 
-/-- The angular coordinate of the plane is that of the end at `0` of the thrice-punctured sphere,
-up to the sign `-ε`. -/
+/-- The angular coordinate of the plane is that of the end at $`0` of the thrice-punctured sphere,
+up to the sign $`-\varepsilon`. -/
 theorem im_endCoord_eq_neg_endSign_mul (p : PSSPlane) (w : ℂ) :
     (p.endCoord w).im =
       -p.endSign * (ThricePuncturedSphere.Puncture.zero.endCoord w).im := by
@@ -384,9 +395,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A smooth family `f t x` of period one in `t`, evaluated at the angular coordinate of the
-plane, is smooth away from the pole, jointly with the parameter `x` in a manifold. The angular
-coordinate itself jumps by `1` across a ray; periodicity removes the jump. -/
+/-- A smooth family $`f(t, x)` of period one in $`t`, evaluated at the angular coordinate of the
+plane, is smooth away from the pole, jointly with the parameter {lean}`x` in a manifold. The angular
+coordinate itself jumps by $`1` across a ray; periodicity removes the jump. -/
 theorem contMDiffAt_comp_im_endCoord (p : PSSPlane) {n : WithTop ℕ∞} {f : ℝ → M → F}
     (hf : Function.Periodic f 1)
     (hfs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F) n (Function.uncurry f)) {w : ℂ} (hw : w ≠ 0)
@@ -414,8 +425,9 @@ theorem contMDiffAt_comp_im_endCoord (p : PSSPlane) {n : WithTop ℕ∞} {f : �
 
 end Periodic
 
-/-- The angular one-form `dt` of the end, as a covector at `w`: `v ↦ Im (v / (2π ε w))`, the
-imaginary part of the differential of the end coordinate. -/
+/-- The angular one-form $`dt` of the end, as a covector at {lean}`w`:
+$`v \mapsto \operatorname{Im} (v / (2\pi \varepsilon w))`, the imaginary part of the differential of
+the end coordinate. -/
 def endAngularForm (p : PSSPlane) (w : ℂ) : ℂ →L[ℝ] ℝ :=
   Complex.imCLM ∘L ContinuousLinearMap.mul ℝ ℂ (((2 * π * p.endSign : ℝ) : ℂ) * w)⁻¹
 
@@ -423,8 +435,8 @@ theorem endAngularForm_apply (p : PSSPlane) (w v : ℂ) :
     p.endAngularForm w v = ((((2 * π * p.endSign : ℝ) : ℂ) * w)⁻¹ * v).im :=
   (rfl)
 
-/-- The angular form pulls back to `dt` along the end lift: it sends the image `φ'(z) v` of a
-tangent vector `v` of the cylinder to `Im v`. -/
+/-- The angular form pulls back to $`dt` along the end lift: it sends the image $`\varphi'(z) v` of
+a tangent vector {lean}`v` of the cylinder to $`\operatorname{Im} v`. -/
 @[simp]
 theorem endAngularForm_cylindricalEndLift (p : PSSPlane) (z v : ℂ) :
     p.endAngularForm (p.cylindricalEndLift z) (deriv p.cylindricalEndLift z * v) = v.im := by
@@ -432,8 +444,8 @@ theorem endAngularForm_cylindricalEndLift (p : PSSPlane) (z v : ℂ) :
     mul_ne_zero (by simp [Real.pi_ne_zero, p.endSign_ne_zero]) (p.cylindricalEndLift_ne_zero z)
   rw [endAngularForm_apply, deriv_cylindricalEndLift, ← mul_assoc, inv_mul_cancel₀ hc, one_mul]
 
-/-- The angular form of the plane is that of the end at `0` of the thrice-punctured sphere, up to
-the sign `-ε`. -/
+/-- The angular form of the plane is that of the end at $`0` of the thrice-punctured sphere, up to
+the sign $`-\varepsilon`. -/
 theorem endAngularForm_eq_neg_endSign_smul (p : PSSPlane) (w : ℂ) :
     p.endAngularForm w =
       (-p.endSign) • ThricePuncturedSphere.Puncture.zero.endAngularForm w := by
@@ -451,10 +463,11 @@ theorem contDiffAt_endAngularForm (p : PSSPlane) {w : ℂ} (hw : w ≠ 0) {n : W
 
 variable {M : Type*}
 
-/-- The Hamiltonian perturbation one-form on a PSS plane given by a period-one Hamiltonian `H`.
-At `w ∈ ℂ` and `x ∈ M` it is the covector `β(ε s(w) - 1) H(t(w), x) dt`, where `(s, t)` are the
-end coordinates of the plane, `ε` is the sign of its end and `β` is the smooth transition from
-`0` on `(-∞, 0]` to `1` on `[1, ∞)`. -/
+/-- The Hamiltonian perturbation one-form on a PSS plane given by a period-one Hamiltonian
+{lean}`H`. At $`w \in \mathbb{C}` and $`x \in M` it is the covector
+$`\beta(\varepsilon s(w) - 1) H(t(w), x) dt`, where $`(s, t)` are the end coordinates of the plane,
+$`\varepsilon` is the sign of its end and $`\beta` is the smooth transition from $`0` on
+$`(-\infty, 0]` to $`1` on $`[1, \infty)`. -/
 def perturbation (p : PSSPlane) (H : ℝ → M → ℝ) (w : ℂ) (x : M) : ℂ →L[ℝ] ℝ :=
   (smoothTransition (p.endSign * (p.endCoord w).re - 1) * H (p.endCoord w).im x) •
     p.endAngularForm w
@@ -465,9 +478,10 @@ theorem perturbation_def (p : PSSPlane) (H : ℝ → M → ℝ) (w : ℂ) (x : M
         p.endAngularForm w :=
   (rfl)
 
-/-- **The perturbation read through a map.** Where `H t` agrees near `y` with `H' t ∘ φ` for every
-`t`, the perturbation of a PSS plane given by `H`, evaluated on a tangent vector `v` of the domain,
-agrees near `y` with the perturbation given by `H'` composed with `φ`. -/
+/-- *The perturbation read through a map.* Where $`H(t)` agrees near {lean}`y` with
+$`H' t \circ \varphi` for every $`t`, the perturbation of a PSS plane given by {lean}`H`, evaluated
+on a tangent vector {lean}`v` of the domain, agrees near {lean}`y` with the perturbation given by
+{lean}`H'` composed with {lean}`φ`. -/
 theorem perturbation_eventuallyEq_comp [TopologicalSpace M] {V : Type*} (p : PSSPlane)
     {H : ℝ → M → ℝ} {H' : ℝ → V → ℝ} {φ : M → V} {y : M} (hHH' : ∀ t, H t =ᶠ[𝓝 y] H' t ∘ φ)
     (w v : ℂ) :
@@ -476,9 +490,9 @@ theorem perturbation_eventuallyEq_comp [TopologicalSpace M] {V : Type*} (p : PSS
     simp only [Function.comp_apply, perturbation_def] at hx ⊢
     rw [hx]
 
-/-- **The negative plane is the positive plane for the reversed Hamiltonian.** The perturbation
-of the negative plane given by `H` is the perturbation of the positive plane given by the
-Hamiltonian `-H(-t)`: the two planes have the same signed longitudinal coordinate, while their
+/-- *The negative plane is the positive plane for the reversed Hamiltonian.* The perturbation
+of the negative plane given by {lean}`H` is the perturbation of the positive plane given by the
+Hamiltonian $`-H(-t)`: the two planes have the same signed longitudinal coordinate, while their
 angular coordinates, and their angular forms, differ by sign. -/
 theorem perturbation_negative (H : ℝ → M → ℝ) :
     negative.perturbation H = positive.perturbation (fun t x ↦ -H (-t) x) := by
@@ -496,8 +510,8 @@ theorem perturbation_negative (H : ℝ → M → ℝ) :
   congr 1
   ring
 
-/-- **Normalizing the Hamiltonian.** Adding a function `c` of time to the Hamiltonian adds the
-perturbation of the target-independent Hamiltonian `c`. -/
+/-- *Normalizing the Hamiltonian.* Adding a function {lean}`c` of time to the Hamiltonian adds the
+perturbation of the target-independent Hamiltonian {lean}`c`. -/
 theorem perturbation_add_const (p : PSSPlane) (H : ℝ → M → ℝ) (c : ℝ → ℝ) (w : ℂ) (x : M) :
     p.perturbation (fun t y ↦ H t y + c t) w x =
       p.perturbation H w x + p.perturbation (fun t (_ : M) ↦ c t) w x := by
@@ -508,19 +522,20 @@ theorem perturbation_const_target (p : PSSPlane) (c : ℝ → ℝ) (w : ℂ) (x 
     p.perturbation (fun t (_ : M) ↦ c t) w x = p.perturbation (fun t (_ : M) ↦ c t) w y := by
   simp only [perturbation_def]
 
-/-- **Every PSS plane is the positive plane for a reflected Hamiltonian.** The perturbation of a
-PSS plane `p` with end sign `ε` given by `H` is the perturbation of the positive plane given by the
-Hamiltonian `ε H(ε t)`: this is `H` for the positive plane, and `-H(-t)` for the negative plane
-(`TauCeti.Floer.PSSPlane.perturbation_negative`). -/
+/-- *Every PSS plane is the positive plane for a reflected Hamiltonian.* The perturbation of a PSS
+plane {lean}`p` with end sign $`\varepsilon` given by {lean}`H` is the perturbation of the positive
+plane given by the Hamiltonian $`\varepsilon H(\varepsilon t)`: this is {lean}`H` for the positive
+plane, and $`-H(-t)` for the negative plane ({name}`TauCeti.Floer.PSSPlane.perturbation_negative`).
+-/
 theorem perturbation_eq_positive (p : PSSPlane) (H : ℝ → M → ℝ) :
     p.perturbation H = positive.perturbation (fun t x ↦ p.endSign * H (p.endSign * t) x) := by
   cases p
   · simp only [endSign_positive, one_mul]
   · simp only [endSign_negative, neg_one_mul, perturbation_negative]
 
-/-- The reflected Hamiltonian `ε H(ε t)` of a plane with end sign `ε`, for which the perturbation
-of the plane is that of the positive plane (`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), is
-of period one when `H` is. -/
+/-- The reflected Hamiltonian $`\varepsilon H(\varepsilon t)` of a plane with end sign
+$`\varepsilon`, for which the perturbation of the plane is that of the positive plane
+({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), is of period one when {lean}`H` is. -/
 theorem periodic_endSign_mul (p : PSSPlane) {H : ℝ → M → ℝ} (hH : Function.Periodic H 1) :
     Function.Periodic (fun t x ↦ p.endSign * H (p.endSign * t) x) 1 := by
   intro t
@@ -531,8 +546,8 @@ theorem periodic_endSign_mul (p : PSSPlane) {H : ℝ → M → ℝ} (hH : Functi
 
 variable {p : PSSPlane} {H : ℝ → M → ℝ}
 
-/-- **The perturbation vanishes on the pole disc.** On the closed disc `‖w‖ ≤ exp (2π)` about the
-pole, where `ε s ≤ 1`, the perturbation is zero. -/
+/-- *The perturbation vanishes on the pole disc.* On the closed disc $`\|w\| \le \exp (2\pi)` about
+the pole, where $`\varepsilon s \le 1`, the perturbation is zero. -/
 theorem perturbation_eq_zero_of_norm_le {w : ℂ} (hw : ‖w‖ ≤ Real.exp (2 * π)) (x : M) :
     p.perturbation H w x = 0 := by
   have hlog : Real.log ‖w‖ ≤ 2 * π := by
@@ -545,24 +560,26 @@ theorem perturbation_eq_zero_of_norm_le {w : ℂ} (hw : ‖w‖ ≤ Real.exp (2 
     exact hlog
   rw [perturbation_def, smoothTransition.zero_of_nonpos hs, zero_mul, zero_smul]
 
-/-- Near every point of the open pole disc `‖w‖ < exp (2π)`, the perturbation vanishes
+/-- Near every point of the open pole disc $`\|w\| < \exp (2\pi)`, the perturbation vanishes
 identically. -/
 theorem eventually_perturbation_eq_zero {w : ℂ} (hw : ‖w‖ < Real.exp (2 * π)) :
     ∀ᶠ w' in 𝓝 w, ∀ x : M, p.perturbation H w' x = 0 := by
   filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hw] with w' hw' x
   exact perturbation_eq_zero_of_norm_le (le_of_lt hw') x
 
-/-- The components of the perturbation, in the real coordinates `ℝ × ℝ ≃ ℂ`, vanish at every
-point of a set `U` of the closed pole disc `‖w‖ ≤ exp (2π)`. -/
+/-- The components of the perturbation, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, vanish at every point of a set {lean}`U` of the
+closed pole disc $`\|w\| \le \exp (2\pi)`. -/
 theorem perturbation_eq_zero_of_forall_norm_le {U : Set (ℝ × ℝ)}
     (hcore : ∀ z ∈ U, ‖Complex.equivRealProdCLM.symm z‖ ≤ Real.exp (2 * π)) (v : ℂ) {z : ℝ × ℝ}
     (hz : z ∈ U) : (fun x : M ↦ p.perturbation H (Complex.equivRealProdCLM.symm z) x v) = 0 := by
   funext x
   simp [perturbation_eq_zero_of_norm_le (hcore z hz) x]
 
-/-- **The perturbation on the end.** At every point of the cylinder, the pullback of the
-perturbation along the end lift `φ` is the continuation datum `β(ε s - 1) H(t) dt`: it sends a
-tangent vector `v` of the cylinder to `Im v · β(ε s - 1) H(t)`. -/
+/-- *The perturbation on the end.* At every point of the cylinder, the pullback of the perturbation
+along the end lift $`\varphi` is the continuation datum $`\beta(\varepsilon s - 1) H(t) dt`: it
+sends a tangent vector {lean}`v` of the cylinder to
+$`\operatorname{Im} v \cdot \beta(\varepsilon s - 1) H(t)`. -/
 theorem perturbation_cylindricalEndLift (hH : Function.Periodic H 1) (z : ℂ) (x : M) (v : ℂ) :
     p.perturbation H (p.cylindricalEndLift z) x (deriv p.cylindricalEndLift z * v) =
       v.im * (smoothTransition (p.endSign * z.re - 1) * H z.im x) := by
@@ -572,31 +589,33 @@ theorem perturbation_cylindricalEndLift (hH : Function.Periodic H 1) (z : ℂ) (
     re_endCoord_cylindricalEndLift, hk]
   simp [hp, mul_comm]
 
-/-- **The perturbation is `H(t) dt` far out on the end.** On the part `ε s ≥ 2` of the end, the
-pullback of the perturbation along the end lift `φ` sends a tangent vector `v` of the cylinder to
-`Im v · H(t)`: its `ds` component vanishes and its `dt` component is `H(t)`. -/
+/-- *The perturbation is $`H(t) dt` far out on the end.* On the part $`\varepsilon s \ge 2` of the
+end, the pullback of the perturbation along the end lift $`\varphi` sends a tangent vector {lean}`v`
+of the cylinder to $`\operatorname{Im} v \cdot H(t)`: its $`ds` component vanishes and its $`dt`
+component is $`H(t)`. -/
 theorem perturbation_cylindricalEndLift_of_two_le (hH : Function.Periodic H 1) {z : ℂ}
     (hz : 2 ≤ p.endSign * z.re) (x : M) (v : ℂ) :
     p.perturbation H (p.cylindricalEndLift z) x (deriv p.cylindricalEndLift z * v) =
       v.im * H z.im x := by
   rw [perturbation_cylindricalEndLift hH, smoothTransition.one_of_one_le (by linarith), one_mul]
 
-/-- **The perturbation is `H(t) dt` far out on the end.** At a point `w` of the part `ε s ≥ 2` of
-the end, the perturbation is the angular form scaled by `H` at the angular coordinate of `w`. -/
+/-- *The perturbation is $`H(t) dt` far out on the end.* At a point {lean}`w` of the part
+$`\varepsilon s \ge 2` of the end, the perturbation is the angular form scaled by {lean}`H` at the
+angular coordinate of {lean}`w`. -/
 theorem perturbation_eq_smul_endAngularForm {w : ℂ} (hw : 2 ≤ p.endSign * (p.endCoord w).re)
     (x : M) : p.perturbation H w x = H (p.endCoord w).im x • p.endAngularForm w := by
   rw [perturbation_def, smoothTransition.one_of_one_le (by linarith), one_mul]
 
 /-- The perturbation is supported outside the closed pole disc: where it is nonzero,
-`exp (2π) < ‖w‖`. -/
+$`\exp (2\pi) < \|w\|`. -/
 theorem exp_lt_norm_of_perturbation_ne_zero {w : ℂ} {x : M} (h : p.perturbation H w x ≠ 0) :
     Real.exp (2 * π) < ‖w‖ :=
   lt_of_not_ge fun hw ↦ h (perturbation_eq_zero_of_norm_le hw x)
 
-/-- The component of the perturbation along the tangent vector `v` of the cylinder, in the end
-coordinates `z = (s, t)`: the pullback of the perturbation along the end lift `φ`, evaluated at the
-point `s + i t` on `v`. The components `K_s` and `K_t` of the pulled-back datum `K_s ds + K_t dt`
-are those along `v = 1` and `v = i`. -/
+/-- The component of the perturbation along the tangent vector {lean}`v` of the cylinder, in the end
+coordinates $`z = (s, t)`: the pullback of the perturbation along the end lift $`\varphi`, evaluated
+at the point $`s + i t` on {lean}`v`. The components $`K_s` and $`K_t` of the pulled-back datum
+$`K_s ds + K_t dt` are those along $`v = 1` and $`v = i`. -/
 def endComponent (p : PSSPlane) (H : ℝ → M → ℝ) (v : ℂ) (z : ℝ × ℝ) (x : M) : ℝ :=
   p.perturbation H (p.cylindricalEndLift ⟨z.1, z.2⟩) x (deriv p.cylindricalEndLift ⟨z.1, z.2⟩ * v)
 
@@ -606,20 +625,22 @@ theorem endComponent_def (p : PSSPlane) (H : ℝ → M → ℝ) (v : ℂ) (z : �
         (deriv p.cylindricalEndLift ⟨z.1, z.2⟩ * v) :=
   (rfl)
 
-/-- The component of the perturbation along `v` in end coordinates is `Im v · β(ε s - 1) H(t)`. -/
+/-- The component of the perturbation along {lean}`v` in end coordinates is
+$`\operatorname{Im} v \cdot \beta(\varepsilon s - 1) H(t)`. -/
 theorem endComponent_eq (hH : Function.Periodic H 1) (v : ℂ) :
     p.endComponent H v = fun z x ↦ v.im * (smoothTransition (p.endSign * z.1 - 1) * H z.2 x) := by
   funext z x
   exact perturbation_cylindricalEndLift hH _ x v
 
-/-- The `ds` component of the perturbation in end coordinates vanishes. -/
+/-- The $`ds` component of the perturbation in end coordinates vanishes. -/
 @[simp]
 theorem endComponent_one : p.endComponent H 1 = fun _ _ ↦ 0 := by
   funext z x
   rw [endComponent_def, perturbation_def, smul_apply, endAngularForm_cylindricalEndLift]
   simp
 
-/-- The `dt` component of the perturbation in end coordinates is `β(ε s - 1) H(t)`. -/
+/-- The $`dt` component of the perturbation in end coordinates is $`\beta(\varepsilon s - 1) H(t)`.
+-/
 theorem endComponent_I (hH : Function.Periodic H 1) :
     p.endComponent H Complex.I = fun z x ↦ smoothTransition (p.endSign * z.1 - 1) * H z.2 x := by
   simp [endComponent_eq hH]
@@ -627,9 +648,9 @@ theorem endComponent_I (hH : Function.Periodic H 1) :
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- **The perturbation is smooth.** For a Hamiltonian of period one which is `C^n` on `ℝ × M`, the
-perturbation is `C^n` on the whole of `ℂ × M`, including across the pole, near which it
-vanishes. -/
+/-- *The perturbation is smooth.* For a Hamiltonian of period one which is $`C^n` on
+$`\mathbb{R} \times M`, the perturbation is $`C^n` on the whole of $`\mathbb{C} \times M`, including
+across the pole, near which it vanishes. -/
 theorem contMDiff_perturbation {n : ℕ∞} (hH : Function.Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (Function.uncurry H)) :
     ContMDiff (𝓘(ℝ, ℂ).prod I) 𝓘(ℝ, ℂ →L[ℝ] ℝ) n
@@ -655,9 +676,9 @@ theorem contMDiff_perturbation {n : ℕ∞} (hH : Function.Periodic H 1)
         (p.contDiffAt_endAngularForm hw₀).contMDiffAt contMDiffAt_fst
     exact (hβ.smul (p.contMDiffAt_comp_im_endCoord hH hHs hw₀ x)).smul hf
 
-/-- In the real coordinates `ℝ × ℝ ≃ ℂ` of the plane, the component of the perturbation of a PSS
-plane along a tangent vector `v` is `C^n` jointly in the domain point and the target point, for a
-period-one `C^n` Hamiltonian. -/
+/-- In the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` of the plane, the
+component of the perturbation of a PSS plane along a tangent vector {lean}`v` is $`C^n` jointly in
+the domain point and the target point, for a period-one $`C^n` Hamiltonian. -/
 theorem contDiff_uncurry_perturbation {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {n : ℕ∞} {H : ℝ → V → ℝ} (hH : Function.Periodic H 1)
     (hHs : ContDiff ℝ n (Function.uncurry H)) (v : ℂ) :
@@ -668,10 +689,11 @@ theorem contDiff_uncurry_perturbation {V : Type*} [NormedAddCommGroup V] [Normed
     ((Complex.equivRealProdCLM.symm.contDiff.comp contDiff_fst).prodMk contDiff_snd)).clm_apply
     contDiff_const
 
-/-- **The perturbations of a family of Hamiltonians.** For period-one Hamiltonians `H_a` jointly
-`C^n` in the parameter `a`, the time and the point, the component of the perturbation of a PSS
-plane given by `H_a` along a tangent vector `v`, in the real coordinates `ℝ × ℝ ≃ ℂ` of the plane,
-is `C^n` jointly in the parameter, the domain point and the target point. -/
+/-- *The perturbations of a family of Hamiltonians.* For period-one Hamiltonians $`H_a` jointly
+$`C^n` in the parameter $`a`, the time and the point, the component of the perturbation of a PSS
+plane given by $`H_a` along a tangent vector {lean}`v`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` of the plane, is $`C^n` jointly in the parameter,
+the domain point and the target point. -/
 theorem contDiff_uncurry_perturbation_family {V P : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [NormedAddCommGroup P] [NormedSpace ℝ P] {n : ℕ∞} {H : P → ℝ → V → ℝ}
     (hH : ∀ a, Function.Periodic (H a) 1)
@@ -694,8 +716,8 @@ theorem contDiff_uncurry_perturbation_family {V P : Type*} [NormedAddCommGroup V
     (contDiff_fst.snd.prodMk (contDiff_fst.fst.prodMk contDiff_snd))
 
 /-- In the end coordinates of the plane, the component of the perturbation of a PSS plane along a
-tangent vector `v` is `C^n` jointly in the domain point and the target point, for a period-one
-`C^n` Hamiltonian. -/
+tangent vector {lean}`v` is $`C^n` jointly in the domain point and the target point, for a
+period-one $`C^n` Hamiltonian. -/
 theorem contDiff_uncurry_endComponent {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {H : ℝ → V → ℝ} {n : ℕ∞} (hH : Function.Periodic H 1)
     (hHs : ContDiff ℝ n (Function.uncurry H)) (v : ℂ) :
@@ -705,9 +727,9 @@ theorem contDiff_uncurry_endComponent {V : Type*} [NormedAddCommGroup V] [Normed
     ((contDiff_const.mul (contDiff_fst.comp contDiff_fst)).sub contDiff_const)).mul
     (hHs.comp ((contDiff_snd.comp contDiff_fst).prodMk contDiff_snd)))
 
-/-- In the real coordinates `ℝ × ℝ ≃ ℂ` of the plane, the component of the perturbation of a PSS
-plane along a tangent vector `v` is `C^n` jointly in the domain point and the point of the
-manifold, for a period-one `C^n` Hamiltonian. -/
+/-- In the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` of the plane, the
+component of the perturbation of a PSS plane along a tangent vector {lean}`v` is $`C^n` jointly in
+the domain point and the point of the manifold, for a period-one $`C^n` Hamiltonian. -/
 theorem contMDiff_uncurry_perturbation {n : ℕ∞} (hH : Function.Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (Function.uncurry H)) (v : ℂ) :
     ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) n
@@ -717,8 +739,8 @@ theorem contMDiff_uncurry_perturbation {n : ℕ∞} (hH : Function.Periodic H 1)
       contMDiff_snd)).clm_apply contMDiff_const
 
 /-- In the end coordinates of the plane, the component of the perturbation of a PSS plane along a
-tangent vector `v` is `C^n` jointly in the domain point and the point of the manifold, for a
-period-one `C^n` Hamiltonian. -/
+tangent vector {lean}`v` is $`C^n` jointly in the domain point and the point of the manifold, for a
+period-one $`C^n` Hamiltonian. -/
 theorem contMDiff_uncurry_endComponent {n : ℕ∞} (hH : Function.Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (Function.uncurry H)) (v : ℂ) :
     ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) 𝓘(ℝ) n (Function.uncurry (p.endComponent H v)) := by
@@ -732,9 +754,9 @@ theorem contMDiff_uncurry_endComponent {n : ℕ∞} (hH : Function.Periodic H 1)
   -- Products of real-valued functions are scalar multiplications.
   exact (contMDiff_const (I' := 𝓘(ℝ)) (c := v.im)).smul (hβ.smul hHq)
 
-/-- In the real coordinates `ℝ × ℝ ≃ ℂ` of the plane, the component of the perturbation of a PSS
-plane along a tangent vector `v` is differentiable in the domain point, for a period-one `C¹`
-Hamiltonian. -/
+/-- In the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` of the plane, the
+component of the perturbation of a PSS plane along a tangent vector {lean}`v` is differentiable in
+the domain point, for a period-one $`C^1` Hamiltonian. -/
 theorem differentiableAt_perturbation_domain (hH : Function.Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (Function.uncurry H)) (z : ℝ × ℝ)
     (x : M) (v : ℂ) :
@@ -742,8 +764,8 @@ theorem differentiableAt_perturbation_domain (hH : Function.Periodic H 1)
   (((contMDiff_uncurry_perturbation hH hHs v).comp
     (contMDiff_id.prodMk contMDiff_const)).contDiff.differentiable one_ne_zero) z
 
-/-- The component of the perturbation of a PSS plane along a tangent vector `v` is differentiable
-in the point of the manifold, for a period-one `C¹` Hamiltonian. -/
+/-- The component of the perturbation of a PSS plane along a tangent vector {lean}`v` is
+differentiable in the point of the manifold, for a period-one $`C^1` Hamiltonian. -/
 theorem mdifferentiableAt_perturbation_target (hH : Function.Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (Function.uncurry H)) (w : ℂ)
     (x : M) (v : ℂ) :
@@ -751,8 +773,8 @@ theorem mdifferentiableAt_perturbation_target (hH : Function.Periodic H 1)
   ((((contMDiff_perturbation hH hHs).comp (contMDiff_const.prodMk contMDiff_id)).clm_apply
     contMDiff_const) x).mdifferentiableAt one_ne_zero
 
-/-- The component of the perturbation of a PSS plane along a tangent vector `v` is differentiable
-in the target point of a normed space, for a period-one `C¹` Hamiltonian. -/
+/-- The component of the perturbation of a PSS plane along a tangent vector {lean}`v` is
+differentiable in the target point of a normed space, for a period-one $`C^1` Hamiltonian. -/
 theorem differentiableAt_perturbation_target {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {H : ℝ → V → ℝ} (hH : Function.Periodic H 1) (hHs : ContDiff ℝ 1 (Function.uncurry H))
     (w : ℂ) (x : V) (v : ℂ) :

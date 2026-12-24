@@ -16,90 +16,105 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
 import TauCeti.Topology.UniformSpace.HeineCantor
 import TauCeti.Topology.UniformSpace.UniformConvergence.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator along a pre-glued map
 
-Let `(V, ω)` be a symplectic vector space, `H_t` a Hamiltonian and `J_t(y)` a family of
-endomorphisms, both of period one in `t`, and let `x` be a one-periodic orbit of `X_{H_t}`. Let `u`
-be a map converging to `x` in `C¹` as `s → +∞` and `v` a map converging to `x` in `C¹` as
-`s → -∞`, uniformly in `t`. The pre-glued map `w_R` (`TauCeti.Floer.preglue`) is `u(s + R, t)` for
-`s ≤ -1` and `v(s - R, t)` for `s ≥ 1`, and interpolates between them through `x` on the neck. This
-file compares the linearized Floer operator `D_{w_R} ξ = ∂s ξ + J_t(w_R) ∂t ξ + C_{w_R} ξ` of the
-cylindrical datum `K = H_t dt` (`TauCeti.SymplecticForm.floerLinearization`, with zeroth-order part
-`C = TauCeti.SymplecticForm.floerLinearizationCoeff`) with the operators along the two translates
-`u_R = u(· + R, ·)` and `v_R = v(· - R, ·)`.
+Let $`(V, \omega)` be a symplectic vector space, $`H_t` a Hamiltonian and $`J_t(y)` a family of
+endomorphisms, both of period one in $`t`, and let $`x` be a one-periodic orbit of $`X_{H_t}`. Let
+$`u` be a map converging to $`x` in $`C^1` as $`s \to +\infty` and $`v` a map converging to $`x` in
+$`C^1` as $`s \to -\infty`, uniformly in $`t`. The pre-glued map $`w_R`
+({name}`TauCeti.Floer.preglue`) is $`u(s + R, t)` for $`s \le -1` and $`v(s - R, t)` for $`s \ge 1`,
+and interpolates between them through $`x` on the neck. This file compares the linearized Floer
+operator $`D_{w_R} \xi = \partial s \xi + J_t(w_R) \partial t \xi + C_{w_R} \xi` of the cylindrical
+datum $`K = H_t dt` ({name}`TauCeti.SymplecticForm.floerLinearization`, with zeroth-order part $`C`
+= {name}`TauCeti.SymplecticForm.floerLinearizationCoeff`) with the operators along the two
+translates $`u_R = u(\cdot + R, \cdot)` and $`v_R = v(\cdot - R, \cdot)`.
 
-* **Closeness of the coefficients.** For every `ε > 0` and every large `R`, the coefficients
-  `J_t(w_R)` and `C_{w_R}` of `D_{w_R}` are within `ε` of those of `D_{u_R}` on the half-cylinder
-  `s ≤ R / 2`, and within `ε` of those of `D_{v_R}` on `s ≥ -R / 2`
-  (`TauCeti.SymplecticForm.eventually_norm_floerLinearizationCoeff_preglue_sub_le`). Away from the
-  neck `w_R` is a translate, so the coefficients agree. On the rest of the half-cylinder both maps
-  are `C¹`-close to the stationary cylinder over `x`. The coefficients are continuous functions of
-  the time `t`, the value and the slice velocity `∂t w`, so they are close too. Periodicity in `t`
-  makes the continuity uniform over all times, since the times then range over the compact
-  interval `[0, 1]`. The argument runs at the times of any set on which this continuity is
-  uniform; for strips, with no periodicity, these are the times `t ∈ [0, 1]` of the strip.
-* **Convergence of the coefficients.** Along a map converging to `x` in `C¹` at an end, the
-  coefficients converge uniformly to those `J_t(x t)` and `-J_t(x t) dX_{H_t}(x t)` of the
-  stationary cylinder over `x` (`TauCeti.SymplecticForm.tendstoUniformly_floerLinearizationCoeff`),
-  so the coefficient field on jets converges uniformly to that of the stationary cylinder operator
-  (`TauCeti.SymplecticForm.tendstoUniformly_floerJetCoeff_stationaryJetCoeff`). Convergence at the
-  times `t ∈ [0, 1]` alone gives the convergence of the coefficient fields there
-  (`TauCeti.SymplecticForm.tendstoUniformlyOn_curry_floerJetCoeff`), the form in which the linear
-  gluing estimates consume it, for cylinders and strips alike. For maps of period one in `t`,
-  exponential bounds on `t ∈ [0, 1]` give this convergence
-  (`TauCeti.SymplecticForm.tendstoUniformly_atTop_and_atBot_of_exp_bounds`). Coefficient fields
-  followed by a rotation of `J_t` by a unit vector are compared through the unrotated ones
-  (`TauCeti.SymplecticForm.norm_sub_le_of_rotation_comp_floerJetCoeff`).
-* **The uniform estimate.** These are the closeness hypotheses of the splicing estimate
-  `TauCeti.SymplecticForm.setIntegral_sobolev_le_mul_setIntegral_floerLinearization_of_splice`,
-  on the half-cylinders `s ≤ T` and `s ≥ -T` for the neck length `T = R / 2`, which grows with
-  `R`. Hence if `D_u` and `D_v` satisfy the injectivity estimate `‖ξ‖²_{W^{1,2}} ≤ C ‖D ξ‖²_{L²}`
-  on `C²` maps of period one in `t` vanishing outside a strip, then for every large `R` so does
-  `D_{w_R}`, with the constant `64 C`, independent of `R`
-  (`eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearization_preglue`).
-* **Comparison with the glued operator.** Gluing the positive end of the coefficient field on jets
-  of `D_u` to the negative end of that of `D_v` along a neck of length `2 R` gives the glued
-  coefficient field `TauCeti.gluedCoeff`, equal to that of `D_u` at `(s + R, t)` for `s < 0` and to
-  that of `D_v` at `(s - R, t)` for `s ≥ 0`. For every `ε > 0` and every large `R`, the
-  coefficient field of `D_{w_R}` is within `ε` of it at every point of the cylinder
-  (`eventually_forall_norm_floerJetCoeff_preglue_sub_le`). For strips broken at a chord, converging
-  uniformly in `t ∈ [0, 1]` and with no periodicity, the same holds at every point of the strip
-  `ℝ × [0, 1]` (`eventually_forall_mem_norm_floerJetCoeff_preglue_sub_le`), which
-  `TauCeti.Geometry.Symplectic.Floer.Gluing.Strip` turns into the linear and nonlinear gluing of
-  strips. Hence, when the coefficients of `D_u`
-  and `D_v` are essentially bounded, so are those of `D_{w_R}`
-  (`eventually_memLp_floerJetCoeff_preglue`), and on the Sobolev completions
-  `W^{1,q}(ℝ × S¹, V) → L^q(ℝ × S¹, V)` (`TauCeti.SymplecticForm.floerSobolevOperator q`), for
-  every exponent `1 ≤ q`, the operator `D_{w_R}` is within `ε` in operator norm of the operator of
-  the glued coefficient field (`eventually_norm_floerSobolevOperator_preglue_sub_le`). In
-  particular the operators `D_{w_R}` are bounded uniformly in `R`
-  (`eventually_norm_floerSobolevOperator_preglue_le`).
-* **The pre-gluing error beyond the neck.** Read in an end chart, the pre-glued map is translated
-  by `R`. If its Floer operator is exponentially small in `R` on the end and `v` solves the Floer
-  equation, then for every large `R` that operator times `(1 + ‖J_t‖)² ‖dJ_t‖` is uniformly small
-  at every `s ≥ R - 1`
-  (`eventually_forall_mul_norm_floerOperator_preglue_comp_sub_le`).
-* **Domain-dependent data.** The comparison holds more generally along `u` and `v` with
-  domain-dependent data `(J', K_s, K_t)` that are the cylindrical data `(J_t, 0, H_t)` near the
-  glued ends, with data along `w_R` that are those of `u` translated by `R` on `s < 0` and those of
-  `v` translated by `-R` on `s ≥ 0`: where the data are cylindrical the differences of the
-  coefficients are those of the cylindrical datum, and elsewhere `w_R` is a translate and they
-  vanish (`eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_eventually_eq`,
-  `eventually_memLp_floerJetCoeff_preglue_of_eventually_eq`,
-  `eventually_norm_floerSobolevOperator_preglue_sub_le_of_eventually_eq`,
-  `eventually_norm_floerSobolevOperator_preglue_le_of_eventually_eq`). The statements for the
-  datum `K = H_t dt` are the case of constant data. From this comparison,
-  `TauCeti.Geometry.Symplectic.Floer.Pregluing.DomainDependent.Basic` deduces right inverses of
-  `D_{w_R}` bounded independently of `R`, the additivity of the Fredholm index, and the
-  identification of the kernel of `D_{w_R}` with the product of the kernels of `D_u` and `D_v`.
+* *Closeness of the coefficients.* For every $`\varepsilon > 0` and every large $`R`, the
+  coefficients $`J_t(w_R)` and $`C_{w_R}` of $`D_{w_R}` are within $`\varepsilon` of those of
+  $`D_{u_R}` on the half-cylinder $`s \le R / 2`, and within $`\varepsilon` of those of $`D_{v_R}`
+  on $`s \ge -R / 2`
+  ({forward}`TauCeti.SymplecticForm.eventually_norm_floerLinearizationCoeff_preglue_sub_le`). Away
+  from the neck $`w_R` is a translate, so the coefficients agree. On the rest of the half-cylinder
+  both maps are $`C^1`-close to the stationary cylinder over $`x`. The coefficients are continuous
+  functions of the time $`t`, the value and the slice velocity $`\partial t w`, so they are close
+  too. Periodicity in $`t` makes the continuity uniform over all times, since the times then range
+  over the compact interval $`[0, 1]`. The argument runs at the times of any set on which this
+  continuity is uniform; for strips, with no periodicity, these are the times $`t \in [0, 1]` of the
+  strip.
+* *Convergence of the coefficients.* Along a map converging to $`x` in $`C^1` at an end, the
+  coefficients converge uniformly to those $`J_t(x t)` and $`-J_t(x(t))\, dX_{H_t}(x(t))` of the
+  stationary cylinder over $`x`
+  ({forward}`TauCeti.SymplecticForm.tendstoUniformly_floerLinearizationCoeff`), so the coefficient
+  field on jets converges uniformly to that of the stationary cylinder operator
+  ({forward}`TauCeti.SymplecticForm.tendstoUniformly_floerJetCoeff_stationaryJetCoeff`). Convergence
+  at the times $`t \in [0, 1]` alone gives the convergence of the coefficient fields there
+  ({forward}`TauCeti.SymplecticForm.tendstoUniformlyOn_curry_floerJetCoeff`), the form in which the
+  linear gluing estimates consume it, for cylinders and strips alike. For maps of period one in
+  $`t`, exponential bounds on $`t \in [0, 1]` give this convergence
+  ({forward}`TauCeti.SymplecticForm.tendstoUniformly_atTop_and_atBot_of_exp_bounds`). Coefficient
+  fields followed by a rotation of $`J_t` by a unit vector are compared through the unrotated ones
+  ({forward}`TauCeti.SymplecticForm.norm_sub_le_of_rotation_comp_floerJetCoeff`).
+* *The uniform estimate.* These are the closeness hypotheses of the splicing estimate
+  {name}`TauCeti.SymplecticForm.setIntegral_sobolev_le_mul_setIntegral_floerLinearization_of_splice`,
+  on the half-cylinders $`s \le T` and $`s \ge -T` for the neck length $`T = R / 2`, which grows
+  with $`R`. Hence if $`D_u` and $`D_v` satisfy the injectivity estimate
+  $`\|\xi\|^2_{W^{1,2}} \le C \|D \xi\|^2_{L^2}` on $`C^2` maps of period one in $`t` vanishing
+  outside a strip, then for every large $`R` so does $`D_{w_R}`, with the constant $`64 C`,
+  independent of $`R`
+  ({forward (full := TauCeti.SymplecticForm.eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearization_preglue)}`eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearization_preglue`).
+* *Comparison with the glued operator.* Gluing the positive end of the coefficient field on jets of
+  $`D_u` to the negative end of that of $`D_v` along a neck of length $`2 R` gives the glued
+  coefficient field {name}`TauCeti.gluedCoeff`, equal to that of $`D_u` at $`(s + R, t)` for
+  $`s < 0` and to that of $`D_v` at $`(s - R, t)` for $`s \ge 0`. For every $`\varepsilon > 0` and
+  every large $`R`, the coefficient field of $`D_{w_R}` is within $`\varepsilon` of it at every
+  point of the cylinder
+  ({forward (full := TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_preglue_sub_le)}`eventually_forall_norm_floerJetCoeff_preglue_sub_le`).
+  For strips broken at a chord, converging uniformly in $`t \in [0, 1]` and with no periodicity, the
+  same holds at every point of the strip $`\mathbb{R} \times [0, 1]`
+  ({forward (full := TauCeti.SymplecticForm.eventually_forall_mem_norm_floerJetCoeff_preglue_sub_le)}`eventually_forall_mem_norm_floerJetCoeff_preglue_sub_le`),
+  which {module -checked}`TauCeti.Geometry.Symplectic.Floer.Gluing.Strip` turns into the linear and
+  nonlinear gluing of strips. Hence, when the coefficients of $`D_u` and $`D_v` are essentially
+  bounded, so are those of $`D_{w_R}`
+  ({forward (full := TauCeti.SymplecticForm.eventually_memLp_floerJetCoeff_preglue)}`eventually_memLp_floerJetCoeff_preglue`),
+  and on the Sobolev completions
+  $`W^{1,q}(\mathbb{R} \times S^1, V) \to L^q(\mathbb{R} \times S^1, V)`
+  ({name}`TauCeti.SymplecticForm.floerSobolevOperator` at the exponent $`q`), for every exponent
+  $`1 \le q`, the operator $`D_{w_R}` is within $`\varepsilon` in operator norm of the operator of
+  the glued coefficient field
+  ({forward (full := TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_sub_le)}`eventually_norm_floerSobolevOperator_preglue_sub_le`).
+  In particular the operators $`D_{w_R}` are bounded uniformly in $`R`
+  ({forward (full := TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_le)}`eventually_norm_floerSobolevOperator_preglue_le`).
+* *The pre-gluing error beyond the neck.* Read in an end chart, the pre-glued map is translated by
+  $`R`. If its Floer operator is exponentially small in $`R` on the end and $`v` solves the Floer
+  equation, then for every large $`R` that operator times $`(1 + \|J_t\|)^2 \|dJ_t\|` is uniformly
+  small at every $`s \ge R - 1`
+  ({forward (full := TauCeti.SymplecticForm.eventually_forall_mul_norm_floerOperator_preglue_comp_sub_le)}`eventually_forall_mul_norm_floerOperator_preglue_comp_sub_le`).
+* *Domain-dependent data.* The comparison holds more generally along $`u` and $`v` with
+  domain-dependent data $`(J', K_s, K_t)` that are the cylindrical data $`(J_t, 0, H_t)` near the
+  glued ends, with data along $`w_R` that are those of $`u` translated by $`R` on $`s < 0` and those
+  of $`v` translated by $`-R` on $`s \ge 0`: where the data are cylindrical the differences of the
+  coefficients are those of the cylindrical datum, and elsewhere $`w_R` is a translate and they
+  vanish
+  ({forward (full := TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_eventually_eq)}`eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_eventually_eq`,
+  {forward (full := TauCeti.SymplecticForm.eventually_memLp_floerJetCoeff_preglue_of_eventually_eq)}`eventually_memLp_floerJetCoeff_preglue_of_eventually_eq`,
+  {forward (full := TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_sub_le_of_eventually_eq)}`eventually_norm_floerSobolevOperator_preglue_sub_le_of_eventually_eq`,
+  {forward (full := TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_le_of_eventually_eq)}`eventually_norm_floerSobolevOperator_preglue_le_of_eventually_eq`).
+  The statements for the datum $`K = H_t dt` are the case of constant data. From this comparison,
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.Pregluing.DomainDependent.Basic` deduces right
+  inverses of $`D_{w_R}` bounded independently of $`R`, the additivity of the Fredholm index, and
+  the identification of the kernel of $`D_{w_R}` with the product of the kernels of $`D_u` and
+  $`D_v`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the linearized operator along a pre-glued curve and its uniformly bounded right inverse.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), on gluing Floer trajectories.
 -/
 
@@ -116,14 +131,16 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {u v : ℝ × ℝ → V}
 
 /-- The zeroth-order coefficient of the linearized Floer operator for the cylindrical datum
-`K = H_t dt`, as a function of the time `t`, the value `y` and the slice velocity `η`. -/
+$`K = H_t dt`, as a function of the time {lean}`t`, the value {lean}`y` and the slice velocity
+{lean}`η`. -/
 private noncomputable def cylCoeff (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V)
     (H : ℝ → V → ℝ) (t : ℝ) (y η : V) : V →L[ℝ] V :=
   (fderiv ℝ (J t) y).flip (η - ω.hamiltonianVectorField (H t) y) -
     (J t y).comp (fderiv ℝ (ω.hamiltonianVectorField (H t)) y)
 
-/-- The zeroth-order coefficient of the linearized operator along `w` at `z`, for the datum
-`K = H_t dt`, depends only on the time `z.2`, the value `w z` and the slice velocity `∂t w z`. -/
+/-- The zeroth-order coefficient of the linearized operator along {lean}`w` at {lean}`z`, for the
+datum $`K = H_t dt`, depends only on the time {lean}`z.2`, the value {lean}`w z` and the slice
+velocity $`\partial t w z`. -/
 private theorem floerLinearizationCoeff_eq_cylCoeff (ω : SymplecticForm V)
     (J : ℝ → V → V →L[ℝ] V) (H : ℝ → V → ℝ) (w : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ω.floerLinearizationCoeff (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H p.2) w z =
@@ -131,9 +148,10 @@ private theorem floerLinearizationCoeff_eq_cylCoeff (ω : SymplecticForm V)
   ext y
   simp [floerLinearizationCoeff_apply, cylCoeff]
 
-/-- **The coefficients near a curve.** For a map `x` continuous on a compact set `T` of times, the
-coefficients `J_t(y)` and `C(t, y, η)` of the linearized operator are uniformly close to their
-values at the jet `(x t, X_{H_t}(x t))` of `x`, at every jet `(y, η)` close enough to it. -/
+/-- *The coefficients near a curve.* For a map {lean}`x` continuous on a compact set {lean}`T` of
+times, the coefficients $`J_t(y)` and $`C(t, y, \eta)` of the linearized operator are uniformly
+close to their values at the jet $`(x t, X_{H_t}(x t))` of {lean}`x`, at every jet $`(y, \eta)`
+close enough to it. -/
 private theorem exists_pos_forall_cylCoeff_sub_lt_of_mem (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) {T : Set ℝ}
     (hT : IsCompact T) (hx : ContinuousOn x T) {ε : ℝ} (hε : 0 < ε) :
@@ -188,10 +206,10 @@ private theorem exists_pos_forall_cylCoeff_sub_lt_of_mem (ω : SymplecticForm V)
   rw [hc]
   exact (norm_sub_le _ _).trans_lt (by linarith)
 
-/-- **Closeness of the coefficients near a curve, at two jets.** For a map `x` continuous on a
-compact set `T` of times, the coefficients `J_t(y)` and `C(t, y, η)` of the linearized operator are
-uniformly close at any two jets `(y, η)`, `(y', η')` close enough to the jet `(x t, X_{H_t}(x t))`
-of `x`, at every time `t ∈ T`. -/
+/-- *Closeness of the coefficients near a curve, at two jets.* For a map {lean}`x` continuous on a
+compact set {lean}`T` of times, the coefficients $`J_t(y)` and $`C(t, y, \eta)` of the linearized
+operator are uniformly close at any two jets $`(y, \eta)`, $`(y', \eta')` close enough to the jet
+$`(x t, X_{H_t}(x t))` of {lean}`x`, at every time $`t \in T`. -/
 private theorem exists_pos_forall_mem_cylCoeff_sub_lt (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) {T : Set ℝ}
     (hT : IsCompact T) (hx : ContinuousOn x T) {ε : ℝ} (hε : 0 < ε) :
@@ -212,10 +230,10 @@ private theorem exists_pos_forall_mem_cylCoeff_sub_lt (ω : SymplecticForm V)
   · rw [norm_sub_rev (cylCoeff ω J H t (x t) _)]
     linarith
 
-/-- **Closeness of the coefficients near a periodic orbit.** For `J` and `H` of period one in `t`
-and a continuous loop `x` of period one, the coefficients `J_t(y)` and `C(t, y, η)` of the
-linearized operator are uniformly close at any two jets `(y, η)`, `(y', η')` close enough to the jet
-`(x t, X_{H_t}(x t))` of `x`, at every time `t`. -/
+/-- *Closeness of the coefficients near a periodic orbit.* For {lean}`J` and {lean}`H` of period one
+in $`t` and a continuous loop {lean}`x` of period one, the coefficients $`J_t(y)` and
+$`C(t, y, \eta)` of the linearized operator are uniformly close at any two jets $`(y, \eta)`,
+$`(y', \eta')` close enough to the jet $`(x t, X_{H_t}(x t))` of {lean}`x`, at every time $`t`. -/
 private theorem exists_pos_forall_cylCoeff_sub_lt (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
     (hHp : Periodic H 1) (hx : Continuous x) (hxp : Periodic x 1) {ε : ℝ} (hε : 0 < ε) :
@@ -237,12 +255,13 @@ private theorem exists_pos_forall_cylCoeff_sub_lt (ω : SymplecticForm V)
   simp only [hxt, hHt] at hy hy' hη hη'
   exact h t' (Ico_subset_Icc_self ht') y y' η η' hy hy' hη hη'
 
-/-- **The coefficients along a map converging to an orbit.** Let `J` be a `C¹` family and `H` a
-`C²` Hamiltonian, both of period one in `t`, and let `x` be a continuous loop of period one. If
-`u(s, ·)` converges to `x` in `C¹` along a filter `l`, uniformly in `t`, with slice velocity
-tending to `X_{H_t}(x t)`, then the coefficients `J_t(u)` and `C_u` of the linearized operator of
-the datum `K = H_t dt` along `u` converge uniformly to those of the stationary cylinder over `x`,
-`J_t(x t)` and `-J_t(x t) dX_{H_t}(x t)`. -/
+/-- *The coefficients along a map converging to an orbit.* Let {lean}`J` be a $`C^1` family and
+{lean}`H` a $`C^2` Hamiltonian, both of period one in $`t`, and let {lean}`x` be a continuous loop
+of period one. If $`u(s, \cdot)` converges to {lean}`x` in $`C^1` along a filter {lean}`l`,
+uniformly in $`t`, with slice velocity tending to $`X_{H_t}(x t)`, then the coefficients $`J_t(u)`
+and $`C_u` of the linearized operator of the datum $`K = H_t dt` along {lean}`u` converge uniformly
+to those of the stationary cylinder over {lean}`x`, $`J_t(x t)` and $`-J_t(x(t))\, dX_{H_t}(x(t))`.
+-/
 theorem tendstoUniformly_floerLinearizationCoeff (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
     (hHp : Periodic H 1) (hx : Continuous x) (hxp : Periodic x 1) {l : Filter ℝ}
@@ -279,11 +298,12 @@ theorem tendstoUniformly_floerLinearizationCoeff (ω : SymplecticForm V)
   · rw [dist_comm, dist_eq_norm]
     exact (hs t).2
 
-/-- **The coefficient field along a map converging to an orbit.** For a `C¹` loop `J_t` of
-almost complex structures and a `C²` Hamiltonian `H_t`, both of period one, if `u(s, ·)` converges
-in `C¹` to an orbit `x` of `X_{H_t}` along `l`, uniformly in `t`, then the coefficient field on jets
-of the linearized operator along `u` of the datum `H_t dt` converges uniformly to that of the
-stationary cylinder operator `∂s + J_t(x) (∂t - dX_{H_t}(x))`. -/
+/-- *The coefficient field along a map converging to an orbit.* For a $`C^1` loop $`J_t` of almost
+complex structures and a $`C^2` Hamiltonian $`H_t`, both of period one, if $`u(s, \cdot)` converges
+in $`C^1` to an orbit {lean}`x` of $`X_{H_t}` along {lean}`l`, uniformly in $`t`, then the
+coefficient field on jets of the linearized operator along {lean}`u` of the datum $`H_t dt`
+converges uniformly to that of the stationary cylinder operator
+$`\partial_s + J_t(x) (\partial_t - dX_{H_t}(x))`. -/
 theorem tendstoUniformly_floerJetCoeff_stationaryJetCoeff (ω : SymplecticForm V)
     {Jq : ℝ → V → AlmostComplexStructure V}
     (hJq : ContDiff ℝ 1 fun p : ℝ × V ↦ (Jq p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -309,8 +329,9 @@ theorem tendstoUniformly_floerJetCoeff_stationaryJetCoeff (ω : SymplecticForm V
   rw [floerJetCoeff_def, stationaryJetCoeff_eq_firstOrderJetCoeff]
   exact (norm_firstOrderJetCoeff_sub_le _ _ _ _).trans_lt (by linarith)
 
-/-- The stationary cylinder operator of a continuous loop `x`, for a jointly `C²` Hamiltonian `H_t`
-and a continuous family `J_t` of almost complex structures, is bounded on `[0, 1]`. -/
+/-- The stationary cylinder operator of a continuous loop {lean}`x`, for a jointly $`C^2`
+Hamiltonian $`H_t` and a continuous family $`J_t` of almost complex structures, is bounded on
+$`[0, 1]`. -/
 theorem exists_forall_mem_Icc_norm_stationaryJetCoeff_le (ω : SymplecticForm V)
     (hHs : ContDiff ℝ 2 (uncurry H)) {Jq : ℝ → V → AlmostComplexStructure V}
     (hJq : Continuous fun p : ℝ × V ↦ (Jq p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -325,11 +346,12 @@ theorem exists_forall_mem_Icc_norm_stationaryJetCoeff_le (ω : SymplecticForm V)
       (continuous_const.prodMk continuous_id) (f := fun t : ℝ ↦ ((0 : ℝ), t))).continuousOn
   exact ⟨Bst, fun t ht ↦ by simpa only [Function.comp_apply, id_eq] using hBst t ht⟩
 
-/-- **The rotated coefficient field along a map converging to an orbit.** Let `c_t` be unit
-vectors. If `u(s, ·)` converges in `C¹` to an orbit `x` of `X_{H_t}` along `l`, uniformly in `t`,
-then the coefficient field on jets of the datum `H_t dt` along `u`, followed by the rotation
-`c_t.1 + c_t.2 J_t(u)` (`TauCeti.AlmostComplexStructure.rotation`), converges uniformly on `[0, 1]`
-to the stationary cylinder operator of `x` followed by the rotation of `J_t(x(t))` by `c_t`. -/
+/-- *The rotated coefficient field along a map converging to an orbit.* Let $`c_t` be unit vectors.
+If $`u(s, \cdot)` converges in $`C^1` to an orbit {lean}`x` of $`X_{H_t}` along {lean}`l`, uniformly
+in $`t`, then the coefficient field on jets of the datum $`H_t dt` along {lean}`u`, followed by the
+rotation $`c_{t,1} + c_{t,2} J_t(u)` ({name}`TauCeti.AlmostComplexStructure.rotation`), converges
+uniformly on $`[0, 1]` to the stationary cylinder operator of {lean}`x` followed by the rotation of
+$`J_t(x(t))` by $`c_t`. -/
 theorem tendstoUniformlyOn_rotation_comp_floerJetCoeff (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H)) {Jq : ℝ → V → AlmostComplexStructure V}
     (hJq : ContDiff ℝ 1 fun p : ℝ × V ↦ (Jq p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -378,9 +400,10 @@ theorem tendstoUniformlyOn_rotation_comp_floerJetCoeff (ω : SymplecticForm V)
     ((hBst t ht).trans (le_abs_self Bst))
   linarith
 
-/-- At a point `ζ` where the coefficient field on jets of the datum `Hv(s, t) dt` along a map `v`
-is bounded by `B_v`, for any Hamiltonian field `Hv`, the structure `J_t(v(ζ))` is bounded by
-`B_v`: it is the leading coefficient. -/
+/-- At a point {lean}`ζ` where the coefficient field on jets of the datum
+$`\operatorname{Hv}(s, t)\, dt` along a map {lean}`v` is bounded by $`B_v`, for any Hamiltonian
+field {lean}`Hv`, the structure $`J_t(v(\zeta))` is bounded by $`B_v`: it is the leading
+coefficient. -/
 theorem norm_toContinuousLinearMap_le_of_norm_floerJetCoeff_le (ω : SymplecticForm V)
     {Jq : ℝ → V → AlmostComplexStructure V} {Hv : ℝ × ℝ → V → ℝ} {Bv : ℝ} {ζ : ℝ × ℝ}
     (hvB : ‖ω.floerJetCoeff (fun p y ↦ (Jq p.2 y).toLinearMap.toContinuousLinearMap)
@@ -388,10 +411,10 @@ theorem norm_toContinuousLinearMap_le_of_norm_floerJetCoeff_le (ω : SymplecticF
     ‖(Jq ζ.2 (v ζ)).toLinearMap.toContinuousLinearMap‖ ≤ Bv :=
   (norm_le_norm_firstOrderJetCoeff_left _ _).trans (ω.floerJetCoeff_def _ _ _ v ζ ▸ hvB)
 
-/-- At a point `ζ` where the coefficient field on jets of the datum `Hv(s, t) dt` along a map `v`
-is bounded by `B_v`, for any Hamiltonian field `Hv`, its composite with the rotation of
-`J_t(v(ζ))` by a unit vector `c` (`TauCeti.AlmostComplexStructure.rotation`) is bounded by
-`(1 + B_v) B_v`. -/
+/-- At a point {lean}`ζ` where the coefficient field on jets of the datum
+$`\operatorname{Hv}(s, t)\, dt` along a map {lean}`v` is bounded by $`B_v`, for any Hamiltonian
+field {lean}`Hv`, its composite with the rotation of $`J_t(v(\zeta))` by a unit vector {lean}`c`
+({name}`TauCeti.AlmostComplexStructure.rotation`) is bounded by $`(1 + B_v) B_v`. -/
 theorem norm_rotation_comp_floerJetCoeff_le (ω : SymplecticForm V)
     {Jq : ℝ → V → AlmostComplexStructure V} {Hv : ℝ × ℝ → V → ℝ} {Bv : ℝ} {ζ c : ℝ × ℝ}
     (hc : c.1 ^ 2 + c.2 ^ 2 = 1)
@@ -405,10 +428,12 @@ theorem norm_rotation_comp_floerJetCoeff_le (ω : SymplecticForm V)
   exact (opNorm_comp_le _ _).trans (mul_le_mul (((Jq ζ.2 (v ζ)).norm_rotation_le hc).trans
     (by linarith)) hvB (norm_nonneg _) (by positivity))
 
-/-- **Exponential bounds on `[0, 1]` give uniform convergence.** If maps `U` and `v` of period one
-in `t` converge in `C¹` to an orbit `x` of a Hamiltonian `H` of period one, at the exponential rate
-`κ > 0` on `t ∈ [0, 1]`, as `s → ∞` and `s → -∞` respectively, then they and their derivatives
-converge uniformly in `t ∈ ℝ`. Typically `U` is a map read in an end chart, such as `u ∘ φ'_q`. -/
+/-- *Exponential bounds on $`[0, 1]` give uniform convergence.* If maps {lean}`U` and {lean}`v` of
+period one in $`t` converge in $`C^1` to an orbit {lean}`x` of a Hamiltonian {lean}`H` of period
+one, at the exponential rate $`\kappa > 0` on $`t \in [0, 1]`, as $`s \to \infty` and
+$`s \to -\infty` respectively, then they and their derivatives converge uniformly in
+$`t \in \mathbb{R}`. Typically {lean}`U` is a map read in an end chart, such as
+$`u \circ \varphi'_q`. -/
 theorem tendstoUniformly_atTop_and_atBot_of_exp_bounds (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} (hH : Periodic H 1) {x : ℝ → V} (hxp : Periodic x 1) {U v : ℝ × ℝ → V}
     (hUp : ∀ s, Periodic (fun t ↦ U (s, t)) 1) (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1)
@@ -438,13 +463,13 @@ theorem tendstoUniformly_atTop_and_atBot_of_exp_bounds (ω : SymplecticForm V)
     Periodic.tendstoUniformly_of_forall_mem_Icc_norm_sub_le one_pos
       (fderiv_add_snd_of_periodic_snd hvp) hgp hcbot hdvx'⟩
 
-/-- **Comparing rotated coefficient fields of the end datum.** Let `X` be within `e` of the
-coefficient field on jets of the datum `H_t dt` with the structures `J_t` along `w` at `ζ`,
-followed by the rotation of `J_t` along `w` by a unit vector `τ`
-(`TauCeti.AlmostComplexStructure.rotation`), and let `Y` be within `e'` of the same for `w'` at a
-point `ζ'` with the same angular coordinate. If the two coefficient fields are within
-`η ≤ 1` of each other and the second is bounded by `B`, then `X` and `Y` are within
-`e + e' + (2 B + 2) η`. -/
+/-- *Comparing rotated coefficient fields of the end datum.* Let {lean}`X` be within {lean}`e` of
+the coefficient field on jets of the datum $`H_t dt` with the structures $`J_t` along {lean}`w` at
+{lean}`ζ`, followed by the rotation of $`J_t` along {lean}`w` by a unit vector {lean}`τ`
+({name}`TauCeti.AlmostComplexStructure.rotation`), and let {lean}`Y` be within {lean}`e'` of the
+same for {lean}`w'` at a point {lean}`ζ'` with the same angular coordinate. If the two coefficient
+fields are within $`\eta \le 1` of each other and the second is bounded by {lean}`B`, then {lean}`X`
+and {lean}`Y` are within $`e + e' + (2 B + 2) \eta`. -/
 theorem norm_sub_le_of_rotation_comp_floerJetCoeff (ω : SymplecticForm V)
     {Ji : ℝ → V → AlmostComplexStructure V} {H : ℝ → V → ℝ} {w w' : ℝ × ℝ → V} {ζ ζ' : ℝ × ℝ}
     (ht : ζ.2 = ζ'.2) {τ : ℝ × ℝ} (hτ : τ.1 ^ 2 + τ.2 ^ 2 = 1) {X Y : V × V × V →L[ℝ] V}
@@ -467,9 +492,10 @@ theorem norm_sub_le_of_rotation_comp_floerJetCoeff (ω : SymplecticForm V)
       rw [← ht]
       exact (Ji ζ.2 (w ζ)).norm_rotation_comp_sub_comp_le (Ji ζ.2 (w' ζ')) hτ _ _) hX hY hδ hη hB
 
-/-- **Bounded coefficients along a map converging to an orbit.** If `u(s, ·)` converges in `C¹` to
-an orbit `x` of `X_{H_t}` along `l`, uniformly in `t`, then the coefficient field on jets of the
-datum `H_t dt` along `u` is eventually bounded along `l`, uniformly in `t ∈ [0, 1]`. -/
+/-- *Bounded coefficients along a map converging to an orbit.* If $`u(s, \cdot)` converges in $`C^1`
+to an orbit {lean}`x` of $`X_{H_t}` along {lean}`l`, uniformly in $`t`, then the coefficient field
+on jets of the datum $`H_t dt` along {lean}`u` is eventually bounded along {lean}`l`, uniformly in
+$`t \in [0, 1]`. -/
 theorem exists_eventually_forall_norm_floerJetCoeff_le (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H)) {Jq : ℝ → V → AlmostComplexStructure V}
     (hJq : ContDiff ℝ 1 fun p : ℝ × V ↦ (Jq p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -494,11 +520,12 @@ theorem exists_eventually_forall_norm_floerJetCoeff_le (ω : SymplecticForm V)
         (fun t ↦ fderiv ℝ (ω.hamiltonianVectorField (H t)) (x t)) (0, t))]
 
 omit [FiniteDimensional ℝ V] in
-/-- **The jet of the pre-glued map on the neck.** If the map `u` is within `δ` of the loop `x` at
-`(s + R, t)`, and `v` at `(s - R, t)`, both in value and in derivative measured against the
-derivative `(σ, τ) ↦ τ x'` of the stationary cylinder, then at `z = (s, t)` the value and the slice
-velocity of the pre-glued map at `z` are within `2 (B + 1) δ` of `x t` and `x'`, where `B` bounds
-the derivative of the cutoff, and so are those of the translates `u(· + R, ·)` and `v(· - R, ·)`. -/
+/-- *The jet of the pre-glued map on the neck.* If the map {lean}`u` is within {lean}`δ` of the loop
+{lean}`x` at $`(s + R, t)`, and {lean}`v` at $`(s - R, t)`, both in value and in derivative measured
+against the derivative $`(\sigma, \tau) \mapsto \tau x'` of the stationary cylinder, then at
+$`z = (s, t)` the value and the slice velocity of the pre-glued map at {lean}`z` are within
+$`2 (B + 1) \delta` of $`x(t)` and {lean}`x'`, where {lean}`B` bounds the derivative of the cutoff,
+and so are those of the translates $`u(\cdot + R, \cdot)` and $`v(\cdot - R, \cdot)`. -/
 private theorem norm_preglue_sub_lt_and_norm_fderiv_preglue_sub_lt {R δ B : ℝ} {z : ℝ × ℝ}
     {x' : V} (hB : ∀ s, |deriv pregluingCutoff s| ≤ B) (hB0 : 0 ≤ B) (hx : HasDerivAt x x' z.2)
     (hud : DifferentiableAt ℝ u (z.1 + R, z.2)) (hvd : DifferentiableAt ℝ v (z.1 - R, z.2))
@@ -531,14 +558,16 @@ private theorem norm_preglue_sub_lt_and_norm_fderiv_preglue_sub_lt {R δ B : ℝ
   have h₂ := mul_le_mul (hB (-z.1)) hc.le (norm_nonneg _) hB0
   nlinarith
 
-/-- **The coefficients along the pre-glued map, at a set of times.** Let `T` be a set of times at
-which the coefficients `J_t(y)` and `C(t, y, η)` are uniformly close at any two jets close enough
-to the jet `(x t, X_{H_t}(x t))` of the orbit `x`. Let `u` be differentiable on a positive end,
-converging to `x` in `C¹` as `s → +∞`, and `v` differentiable on a negative end, converging to `x`
-in `C¹` as `s → -∞`, both uniformly in `t ∈ T`. Then for every `ε > 0` and every large `R`, at the
-points `z` with `z.2 ∈ T`, the coefficients `J_t(w_R)` and `C_{w_R}` of the linearized operator
-along the pre-glued map `w_R` are within `ε` of those along the translate `u(· + R, ·)` for
-`s ≤ R / 2`, and within `ε` of those along the translate `v(· - R, ·)` for `s ≥ -R / 2`. -/
+/-- *The coefficients along the pre-glued map, at a set of times.* Let {lean}`T` be a set of times
+at which the coefficients $`J_t(y)` and $`C(t, y, \eta)` are uniformly close at any two jets close
+enough to the jet $`(x t, X_{H_t}(x t))` of the orbit {lean}`x`. Let {lean}`u` be differentiable on
+a positive end, converging to {lean}`x` in $`C^1` as $`s \to +\infty`, and {lean}`v` differentiable
+on a negative end, converging to {lean}`x` in $`C^1` as $`s \to -\infty`, both uniformly in
+$`t \in T`. Then for every $`\varepsilon > 0` and every large $`R`, at the points $`z` with
+$`z_2 \in T`, the coefficients $`J_t(w_R)` and $`C_{w_R}` of the linearized operator along the
+pre-glued map $`w_R` are within {lean}`ε` of those along the translate $`u(\cdot + R, \cdot)` for
+$`s \le R / 2`, and within {lean}`ε` of those along the translate $`v(\cdot - R, \cdot)` for
+$`s \ge -R / 2`. -/
 private theorem eventually_norm_floerLinearizationCoeff_preglue_sub_le_of_forall_mem
     (ω : SymplecticForm V) {T : Set ℝ} {ε : ℝ} (hε : 0 < ε)
     (hjet : ∃ δ > 0, ∀ t ∈ T, ∀ y y' η η', ‖y - x t‖ < δ → ‖y' - x t‖ < δ →
@@ -613,14 +642,15 @@ private theorem eventually_norm_floerLinearizationCoeff_preglue_sub_le_of_forall
     · obtain ⟨⟨hw, hdw⟩, -, ⟨hv, hdv⟩⟩ := hneck z hzT hz (by linarith)
       exact (hjet z.2 hzT _ _ _ _ hw hv hdw hdv).imp le_of_lt le_of_lt
 
-/-- **The coefficients along the pre-glued map.** Let `J` be a `C¹` family and `H` a `C²`
-Hamiltonian, both of period one in `t`, and let `x` be an orbit of `X_{H_t}` of period one. Let
-`u` be differentiable on a positive end, converging to `x` in `C¹` as `s → +∞`, and `v`
-differentiable on a negative end, converging to `x` in `C¹` as `s → -∞`, both uniformly in `t`.
-Then for every `ε > 0` and every large `R`, the coefficients `J_t(w_R)` and `C_{w_R}` of the
-linearized operator along the pre-glued map `w_R`, for the datum `K = H_t dt`, are within `ε`
-of those along the translate `u(· + R, ·)` on the half-cylinder `s ≤ R / 2`, and within `ε` of
-those along the translate `v(· - R, ·)` on `s ≥ -R / 2`. -/
+/-- *The coefficients along the pre-glued map.* Let {lean}`J` be a $`C^1` family and {lean}`H` a
+$`C^2` Hamiltonian, both of period one in $`t`, and let {lean}`x` be an orbit of $`X_{H_t}` of
+period one. Let {lean}`u` be differentiable on a positive end, converging to {lean}`x` in $`C^1` as
+$`s \to +\infty`, and {lean}`v` differentiable on a negative end, converging to {lean}`x` in $`C^1`
+as $`s \to -\infty`, both uniformly in $`t`. Then for every $`\varepsilon > 0` and every large $`R`,
+the coefficients $`J_t(w_R)` and $`C_{w_R}` of the linearized operator along the pre-glued map
+$`w_R`, for the datum $`K = H_t dt`, are within {lean}`ε` of those along the translate
+$`u(\cdot + R, \cdot)` on the half-cylinder $`s \le R / 2`, and within {lean}`ε` of those along the
+translate $`v(\cdot - R, \cdot)` on $`s \ge -R / 2`. -/
 theorem eventually_norm_floerLinearizationCoeff_preglue_sub_le (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
     (hHp : Periodic H 1) (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -654,13 +684,14 @@ theorem eventually_norm_floerLinearizationCoeff_preglue_sub_le (ω : SymplecticF
     (hvd.mono fun _ h t _ ↦ h t) hvx.tendstoUniformlyOn hdvx.tendstoUniformlyOn] with R ⟨h₁, h₂⟩
   exact ⟨fun z ↦ h₁ z (mem_univ _), fun z ↦ h₂ z (mem_univ _)⟩
 
-/-- **The uniform estimate along the pre-glued map.** Under the hypotheses of
-`TauCeti.SymplecticForm.eventually_norm_floerLinearizationCoeff_preglue_sub_le`, with `u` and `v`
-of class `C¹`, suppose that the linearized operators `D_u` and `D_v` of the datum `K = H_t dt`
-satisfy the injectivity estimate `‖ξ‖²_{W^{1,2}} ≤ C ‖D ξ‖²_{L²}` on `C²` maps of period one in `t`
-vanishing outside a strip `(a, b) × ℝ`, the norms being over `[a, b] × [0, 1]`. Then for every large
-gluing parameter `R`, the linearized operator along the pre-glued map `w_R` satisfies the
-injectivity estimate with the constant `64 C`, independent of `R`. -/
+/-- *The uniform estimate along the pre-glued map.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eventually_norm_floerLinearizationCoeff_preglue_sub_le`, with
+{lean}`u` and {lean}`v` of class $`C^1`, suppose that the linearized operators $`D_u` and $`D_v` of
+the datum $`K = H_t dt` satisfy the injectivity estimate
+$`\|\xi\|^2_{W^{1,2}} \le C \|D \xi\|^2_{L^2}` on $`C^2` maps of period one in $`t` vanishing
+outside a strip $`(a, b) \times \mathbb{R}`, the norms being over $`[a, b] \times [0, 1]`. Then for
+every large gluing parameter $`R`, the linearized operator along the pre-glued map $`w_R` satisfies
+the injectivity estimate with the constant $`64 C`, independent of $`R`. -/
 theorem eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearization_preglue
     (ω : SymplecticForm V) (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H))
     (hJp : Periodic J 1) (hHp : Periodic H 1)
@@ -746,8 +777,8 @@ open scoped ENNReal Topology
 variable {Ju Jv : ℝ × ℝ → V → V →L[ℝ] V} {Ksu Ktu Ksv Ktv : ℝ × ℝ → V → ℝ}
   {Jg : ℝ → ℝ × ℝ → V → V →L[ℝ] V} {Ksg Ktg : ℝ → ℝ × ℝ → V → ℝ}
 
-/-- The coefficient field on jets of the linearized operator of the datum `K = H_t dt` along `w`,
-through the time, the value and the slice velocity of `w`. -/
+/-- The coefficient field on jets of the linearized operator of the datum $`K = H_t dt` along
+{lean}`w`, through the time, the value and the slice velocity of {lean}`w`. -/
 private theorem floerJetCoeff_eq_cylCoeff (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V)
     (H : ℝ → V → ℝ) (w : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ω.floerJetCoeff (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H p.2) w z =
@@ -755,8 +786,8 @@ private theorem floerJetCoeff_eq_cylCoeff (ω : SymplecticForm V) (J : ℝ → V
         (cylCoeff ω J H z.2 (w z) (fderiv ℝ w z stdComplexLineImag)) := by
   simp only [floerJetCoeff_def, floerLinearizationCoeff_eq_cylCoeff]
 
-/-- For the datum `K = H_t dt`, the coefficient field along the translate `w(· + R, ·)` at `(s, t)`
-is that along `w` at `(s + R, t)`. -/
+/-- For the datum $`K = H_t dt`, the coefficient field along the translate $`w(\cdot + R, \cdot)` at
+$`(s, t)` is that along {lean}`w` at $`(s + R, t)`. -/
 private theorem floerJetCoeff_comp_add_eq (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V)
     (H : ℝ → V → ℝ) (w : ℝ × ℝ → V) (R s t : ℝ) :
     ω.floerJetCoeff (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H p.2) (fun p ↦ w (p + (R, 0)))
@@ -765,9 +796,9 @@ private theorem floerJetCoeff_comp_add_eq (ω : SymplecticForm V) (J : ℝ → V
   simpa using ω.floerJetCoeff_comp_add_right (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H p.2) w
     (R, 0) (s, t)
 
-/-- **The coefficient field of a translate in `s`.** For structures `J_t` and the datum
-`K = H_{(s - a, t)} dt`, the coefficient field on jets along the translate `w(· - a, ·)` at `ζ` is
-that of the datum `H_{(s, t)} dt` along `w` at `(ζ.1 - a, ζ.2)`. -/
+/-- *The coefficient field of a translate in $`s`.* For structures $`J_t` and the datum
+$`K = H_{(s - a, t)} dt`, the coefficient field on jets along the translate $`w(\cdot - a, \cdot)`
+at {lean}`ζ` is that of the datum $`H_{(s, t)} dt` along {lean}`w` at {lean}`(ζ.1 - a, ζ.2)`. -/
 theorem floerJetCoeff_translate_comp_sub (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V)
     (H : ℝ × ℝ → V → ℝ) (w : ℝ × ℝ → V) (a : ℝ) (ζ : ℝ × ℝ) :
     ω.floerJetCoeff (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H (p.1 - a, p.2))
@@ -781,8 +812,8 @@ theorem floerJetCoeff_translate_comp_sub (ω : SymplecticForm V) (J : ℝ → V 
   simpa only [Prod.snd_add, add_zero] using
     ω.floerJetCoeff_comp_add_right (fun p ↦ J p.2) (fun _ _ ↦ 0) H w (-a, 0) ζ
 
-/-- For the datum `K = H_t dt`, the coefficient field along the translate `w(· - R, ·)` at `(s, t)`
-is that along `w` at `(s - R, t)`. -/
+/-- For the datum $`K = H_t dt`, the coefficient field along the translate $`w(\cdot - R, \cdot)` at
+$`(s, t)` is that along {lean}`w` at $`(s - R, t)`. -/
 theorem floerJetCoeff_comp_sub_eq (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V)
     (H : ℝ → V → ℝ) (w : ℝ × ℝ → V) (R s t : ℝ) :
     ω.floerJetCoeff (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H p.2) (fun p ↦ w (p - (R, 0)))
@@ -790,12 +821,12 @@ theorem floerJetCoeff_comp_sub_eq (ω : SymplecticForm V) (J : ℝ → V → V �
       ω.floerJetCoeff (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H p.2) w (s - R, t) :=
   ω.floerJetCoeff_translate_comp_sub J (fun p ↦ H p.2) w R (s, t)
 
-/-- **The coefficients on an end converge to those along the orbit.** If `u` converges in `C¹` to
-the stationary cylinder `(s, t) ↦ x t` over the orbit `x` along a filter `l` of `s`, uniformly in
-`t ∈ [0, 1]`, then the coefficient field on jets of the linearized operator of the datum
-`K = H_t dt` along `u` at `(s, t)` converges along `l`, uniformly in `t ∈ [0, 1]`, to that along the
-stationary cylinder at `(0, t)`. Neither periodicity in `t` nor convergence at other times is
-needed, so this applies to strips as well as to cylinders. -/
+/-- *The coefficients on an end converge to those along the orbit.* If {lean}`u` converges in $`C^1`
+to the stationary cylinder $`(s, t) \mapsto x t` over the orbit {lean}`x` along a filter {lean}`l`
+of $`s`, uniformly in $`t \in [0, 1]`, then the coefficient field on jets of the linearized operator
+of the datum $`K = H_t dt` along {lean}`u` at $`(s, t)` converges along {lean}`l`, uniformly in
+$`t \in [0, 1]`, to that along the stationary cylinder at $`(0, t)`. Neither periodicity in $`t` nor
+convergence at other times is needed, so this applies to strips as well as to cylinders. -/
 theorem tendstoUniformlyOn_curry_floerJetCoeff (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) {l : Filter ℝ}
@@ -825,13 +856,13 @@ theorem tendstoUniformlyOn_curry_floerJetCoeff (ω : SymplecticForm V)
   dsimp only
   exact (norm_firstOrderJetCoeff_sub_le _ _ _ _).trans_lt (by linarith)
 
-/-- **The coefficients along the pre-glued map are close to the glued ones, at a set of times.**
-Under the hypotheses of
-`eventually_norm_floerLinearizationCoeff_preglue_sub_le_of_forall_mem`, with the closeness of the
-coefficients at the times of `T` for every tolerance, for every `ε > 0` and every large `R`, at
-every point `z` with `z.2 ∈ T`, the coefficient field on jets of the
-linearized operator along the pre-glued map `w_R` is within `ε` of the glued coefficient field
-`TauCeti.gluedCoeff` of the linearized operators along `u` and `v`. -/
+/-- *The coefficients along the pre-glued map are close to the glued ones, at a set of times.* Under
+the hypotheses of {name}`eventually_norm_floerLinearizationCoeff_preglue_sub_le_of_forall_mem`, with
+the closeness of the coefficients at the times of {lean}`T` for every tolerance, for every
+$`\varepsilon > 0` and every large $`R`, at every point $`z` with $`z_2 \in T`, the coefficient
+field on jets of the linearized operator along the pre-glued map $`w_R` is within {lean}`ε` of the
+glued coefficient field {name}`TauCeti.gluedCoeff` of the linearized operators along {lean}`u` and
+{lean}`v`. -/
 private theorem eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_forall_mem
     (ω : SymplecticForm V) {T : Set ℝ}
     (hjet : ∀ ε > 0, ∃ δ > 0, ∀ t ∈ T, ∀ y y' η η', ‖y - x t‖ < δ → ‖y' - x t‖ < δ →
@@ -870,12 +901,13 @@ private theorem eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_forall_me
       floerJetCoeff_def, floerJetCoeff_def]
     exact (norm_firstOrderJetCoeff_sub_le _ _ _ _).trans (by linarith)
 
-/-- **The coefficients along the pre-glued map are close to the glued ones.** Under the hypotheses
-of `TauCeti.SymplecticForm.eventually_norm_floerLinearizationCoeff_preglue_sub_le`, for every
-`ε > 0` and every large `R`, at every point of the cylinder, the coefficient field on jets of the
-linearized operator along the pre-glued map `w_R`, for the datum `K = H_t dt`, is within `ε` of the
-glued coefficient field `TauCeti.gluedCoeff` of the linearized operators along `u` and `v`: that
-along `u` at `(s + R, t)` for `s < 0`, and that along `v` at `(s - R, t)` for `s ≥ 0`. -/
+/-- *The coefficients along the pre-glued map are close to the glued ones.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eventually_norm_floerLinearizationCoeff_preglue_sub_le`, for every
+$`\varepsilon > 0` and every large $`R`, at every point of the cylinder, the coefficient field on
+jets of the linearized operator along the pre-glued map $`w_R`, for the datum $`K = H_t dt`, is
+within {lean}`ε` of the glued coefficient field {name}`TauCeti.gluedCoeff` of the linearized
+operators along {lean}`u` and {lean}`v`: that along {lean}`u` at $`(s + R, t)` for $`s < 0`, and
+that along {lean}`v` at $`(s - R, t)` for $`s \ge 0`. -/
 theorem eventually_forall_norm_floerJetCoeff_preglue_sub_le (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
     (hHp : Periodic H 1) (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -902,14 +934,16 @@ theorem eventually_forall_norm_floerJetCoeff_preglue_sub_le (ω : SymplecticForm
     (hvd.mono fun _ h t _ ↦ h t) hvx.tendstoUniformlyOn hdvx.tendstoUniformlyOn hε] with R hR z
   exact hR z (mem_univ _)
 
-/-- **The coefficients along the pre-glued strip are close to the glued ones.** Let `J` be a `C¹`
-family of endomorphisms, `H` a `C²` Hamiltonian and `x` an orbit of `X_{H_t}`, with no periodicity
-in `t`. Let `u` be differentiable on a positive end, converging to `x` in `C¹` as `s → +∞`, and
-`v` differentiable on a negative end, converging to `x` in `C¹` as `s → -∞`, both uniformly in
-`t ∈ [0, 1]`, as Floer strips converging to a chord `x` do. Then for every `ε > 0` and every large
-`R`, at every point of the strip `ℝ × [0, 1]`, the coefficient field on jets of the linearized
-operator along the pre-glued map `w_R`, for the datum `K = H_t dt`, is within `ε` of the glued
-coefficient field `TauCeti.gluedCoeff` of the linearized operators along `u` and `v`. -/
+/-- *The coefficients along the pre-glued strip are close to the glued ones.* Let {lean}`J` be a
+$`C^1` family of endomorphisms, {lean}`H` a $`C^2` Hamiltonian and {lean}`x` an orbit of $`X_{H_t}`,
+with no periodicity in $`t`. Let {lean}`u` be differentiable on a positive end, converging to
+{lean}`x` in $`C^1` as $`s \to +\infty`, and {lean}`v` differentiable on a negative end, converging
+to {lean}`x` in $`C^1` as $`s \to -\infty`, both uniformly in $`t \in [0, 1]`, as Floer strips
+converging to a chord {lean}`x` do. Then for every $`\varepsilon > 0` and every large $`R`, at every
+point of the strip $`\mathbb{R} \times [0, 1]`, the coefficient field on jets of the linearized
+operator along the pre-glued map $`w_R`, for the datum $`K = H_t dt`, is within {lean}`ε` of the
+glued coefficient field {name}`TauCeti.gluedCoeff` of the linearized operators along {lean}`u` and
+{lean}`v`. -/
 theorem eventually_forall_mem_norm_floerJetCoeff_preglue_sub_le (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -935,16 +969,17 @@ theorem eventually_forall_mem_norm_floerJetCoeff_preglue_sub_le (ω : Symplectic
     hx hud hux hdux hvd hvx hdvx hε] with R hR z hz
   exact hR z hz.2
 
-/-- **The weighted pre-gluing error beyond the neck.** Let `J_t(y)` be a `C¹` family of
-endomorphisms and `x` a continuous loop, let `u` converge to `x` as `s → ∞` and `v` converge to `x`
-as `s → -∞`, uniformly in `t`, and let `v` solve the Floer equation of the datum `K = H_t dt`. Let
-`W_R(s, t) = w_R(s - R, t)` be the pre-glued map `w_R` translated by `R`, as the pre-glued map
-reads in an end chart, and suppose that for every large `R` its Floer operator is at most
-`C' e^{-κ R}` on `(T, ∞) × [0, 1]`. Then for every `ε > 0` and every large `R`, at every point
-`(s, t)` with `s ≥ R - 1` and `t ∈ [0, 1]`, the Floer operator of `W_R` times
-`(1 + ‖J_t‖)² ‖dJ_t‖` at `W_R(s, t)` is at most `ε`: on the neck `W_R` is close to the orbit,
-where `J_t` and `dJ_t` are bounded, and beyond the neck it is the translate of `v`, which solves
-the Floer equation. -/
+/-- *The weighted pre-gluing error beyond the neck.* Let $`J_t(y)` be a $`C^1` family of
+endomorphisms and {lean}`x` a continuous loop, let {lean}`u` converge to {lean}`x` as
+$`s \to \infty` and {lean}`v` converge to {lean}`x` as $`s \to -\infty`, uniformly in $`t`, and let
+{lean}`v` solve the Floer equation of the datum $`K = H_t dt`. Let $`W_R(s, t) = w_R(s - R, t)` be
+the pre-glued map $`w_R` translated by $`R`, as the pre-glued map reads in an end chart, and suppose
+that for every large $`R` its Floer operator is at most $`C' e^{-\kappa R}` on
+$`(T, \infty) \times [0, 1]`. Then for every $`\varepsilon > 0` and every large $`R`, at every point
+$`(s, t)` with $`s \ge R - 1` and $`t \in [0, 1]`, the Floer operator of $`W_R` times
+$`(1 + \|J_t\|)^2 \|dJ_t\|` at $`W_R(s, t)` is at most {lean}`ε`: on the neck $`W_R` is close to the
+orbit, where $`J_t` and $`dJ_t` are bounded, and beyond the neck it is the translate of {lean}`v`,
+which solves the Floer equation. -/
 theorem eventually_forall_mul_norm_floerOperator_preglue_comp_sub_le (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hxc : Continuous x)
     (hvF : ∀ z, ω.floerOperator (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H p.2) v z = 0)
@@ -1010,8 +1045,8 @@ theorem eventually_forall_mul_norm_floerOperator_preglue_comp_sub_le (ω : Sympl
       (by simp only [Prod.fst_sub]; linarith), hvF, norm_zero, mul_zero]
     exact hε.le
 
-/-- The coefficient field on jets of the linearized operator of the datum `K = H_t dt` along a `C¹`
-map is continuous. -/
+/-- The coefficient field on jets of the linearized operator of the datum $`K = H_t dt` along a
+$`C^1` map is continuous. -/
 theorem continuous_floerJetCoeff_snd (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) {w : ℝ × ℝ → V}
     (hw : ContDiff ℝ 1 w) :
@@ -1021,11 +1056,12 @@ theorem continuous_floerJetCoeff_snd (ω : SymplecticForm V)
     (fun _ ↦ contDiff_const.contDiffAt)
     (fun _ ↦ (hH.comp (contDiff_fst.snd.prodMk contDiff_snd)).contDiffAt) hw
 
-/-- **The rotated coefficient field is essentially bounded.** Let `c` be a continuous field of unit
-vectors on the cylinder and `Hv` a `C²` Hamiltonian field on it. Along a `C¹` map `v` along which
-the coefficient field `D_v` on jets of the datum `Hv(s, t) dt` is bounded, the rotations of
-`J_t(v)` and of `-J_t(v)` by `c` (`TauCeti.AlmostComplexStructure.rotation`), inverse to each
-other, and the coefficient field of `D_v` are essentially bounded on the cylinder. -/
+/-- *The rotated coefficient field is essentially bounded.* Let {lean}`c` be a continuous field of
+unit vectors on the cylinder and {lean}`Hv` a $`C^2` Hamiltonian field on it. Along a $`C^1` map
+{lean}`v` along which the coefficient field $`D_v` on jets of the datum
+$`\operatorname{Hv}(s, t)\, dt` is bounded, the rotations of $`J_t(v)` and of $`-J_t(v)` by
+{lean}`c` ({name}`TauCeti.AlmostComplexStructure.rotation`), inverse to each other, and the
+coefficient field of $`D_v` are essentially bounded on the cylinder. -/
 theorem memLp_rotation_and_floerJetCoeff (ω : SymplecticForm V) {Hv : ℝ × ℝ → V → ℝ}
     (hHv : ContDiff ℝ 2 (uncurry Hv)) {Jq : ℝ → V → AlmostComplexStructure V}
     (hJq : ContDiff ℝ 1 fun p : ℝ × V ↦ (Jq p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -1059,21 +1095,21 @@ theorem memLp_rotation_and_floerJetCoeff (ω : SymplecticForm V) {Hv : ℝ × �
 
 /-! ### Domain-dependent data that are cylindrical near the glued ends -/
 
-/-- Translation by `(R, 0)` moves only the first coordinate. -/
+/-- Translation by $`(R, 0)` moves only the first coordinate. -/
 private theorem add_mk_zero_eq (z : ℝ × ℝ) (R : ℝ) : z + (R, 0) = (z.1 + R, z.2) := by
   ext <;> simp
 
-/-- Translation by `-(R, 0)` moves only the first coordinate. -/
+/-- Translation by $`-(R, 0)` moves only the first coordinate. -/
 private theorem sub_mk_zero_eq (z : ℝ × ℝ) (R : ℝ) : z - (R, 0) = (z.1 - R, z.2) := by
   ext <;> simp
 
-/-- Translation by `(-R, 0)` is translation by `-(R, 0)`. -/
+/-- Translation by $`(-R, 0)` is translation by $`-(R, 0)`. -/
 private theorem add_neg_mk_zero_eq (z : ℝ × ℝ) (R : ℝ) : z + (-R, 0) = z - (R, 0) := by
   rw [sub_eq_add_neg, Prod.neg_mk, neg_zero]
 
 omit [FiniteDimensional ℝ V] in
-/-- **The cylindrical data are their own translates.** For every `R`, the cylindrical data
-`(J_t, 0, H_t)` are their translates by `R` on `s < 0` and by `-R` on `s ≥ 0`, as the
+/-- *The cylindrical data are their own translates.* For every $`R`, the cylindrical data
+$`(J_t, 0, H_t)` are their translates by $`R` on $`s < 0` and by $`-R` on $`s \ge 0`, as the
 domain-dependent gluing theorems require of the data along the pre-glued map. -/
 theorem eventually_cylindricalData_translate (J : ℝ → V → V →L[ℝ] V) (H : ℝ → V → ℝ) :
     (∀ᶠ R in atTop, ∀ z : ℝ × ℝ, z.1 < 0 →
@@ -1082,8 +1118,9 @@ theorem eventually_cylindricalData_translate (J : ℝ → V → V →L[ℝ] V) (
       J z.2 = J (z - (R, 0)).2 ∧ (0 : V → ℝ) = 0 ∧ H z.2 = H (z - (R, 0)).2 :=
   ⟨.of_forall fun _ _ _ ↦ by simp, .of_forall fun _ _ _ ↦ by simp⟩
 
-/-- If `w` agrees near `z` with the translate `w'(· + a)`, then its coefficient field at `z`, for
-data agreeing at `z` with the data of `w'` translated by `a`, is that along `w'` at `z + a`. -/
+/-- If {lean}`w` agrees near {lean}`z` with the translate $`w'(\cdot + a)`, then its coefficient
+field at {lean}`z`, for data agreeing at {lean}`z` with the data of {lean}`w'` translated by
+{lean}`a`, is that along {lean}`w'` at $`z + a`. -/
 private theorem floerJetCoeff_eq_of_eventuallyEq_comp_add {J' : ℝ × ℝ → V → V →L[ℝ] V}
     {Ks Kt : ℝ × ℝ → V → ℝ} {w w' : ℝ × ℝ → V} {a z : ℝ × ℝ}
     (hw : w =ᶠ[𝓝 z] fun p ↦ w' (p + a))
@@ -1095,16 +1132,18 @@ private theorem floerJetCoeff_eq_of_eventuallyEq_comp_add {J' : ℝ × ℝ → V
   rw [hw', ← ω.floerJetCoeff_comp_add_right]
   exact ω.floerJetCoeff_congr_data _ h.1 h.2.1 h.2.2
 
-/-- For `s < -1`, where the pre-glued map is the translate of `u`, its coefficient field for data
-agreeing at `z` with the data of `u` translated by `R` is that along `u` at `z + (R, 0)`. -/
+/-- For $`s < -1`, where the pre-glued map is the translate of {lean}`u`, its coefficient field for
+data agreeing at {lean}`z` with the data of {lean}`u` translated by {lean}`R` is that along
+{lean}`u` at $`z + (R, 0)`. -/
 private theorem floerJetCoeff_preglue_of_lt_neg_one {J' : ℝ × ℝ → V → V →L[ℝ] V}
     {Ks Kt : ℝ × ℝ → V → ℝ} {R : ℝ} {z : ℝ × ℝ} (hz : z.1 < -1)
     (h : J' z = Ju (z + (R, 0)) ∧ Ks z = Ksu (z + (R, 0)) ∧ Kt z = Ktu (z + (R, 0))) :
     ω.floerJetCoeff J' Ks Kt (preglue x u v R) z = ω.floerJetCoeff Ju Ksu Ktu u (z + (R, 0)) :=
   floerJetCoeff_eq_of_eventuallyEq_comp_add (preglue_eventuallyEq_of_lt_neg_one hz) h
 
-/-- For `s > 1`, where the pre-glued map is the translate of `v`, its coefficient field for data
-agreeing at `z` with the data of `v` translated by `-R` is that along `v` at `z - (R, 0)`. -/
+/-- For $`s > 1`, where the pre-glued map is the translate of {lean}`v`, its coefficient field for
+data agreeing at {lean}`z` with the data of {lean}`v` translated by $`-R` is that along {lean}`v` at
+$`z - (R, 0)`. -/
 private theorem floerJetCoeff_preglue_of_one_lt {J' : ℝ × ℝ → V → V →L[ℝ] V}
     {Ks Kt : ℝ × ℝ → V → ℝ} {R : ℝ} {z : ℝ × ℝ} (hz : 1 < z.1)
     (h : J' z = Jv (z - (R, 0)) ∧ Ks z = Ksv (z - (R, 0)) ∧ Kt z = Ktv (z - (R, 0))) :
@@ -1113,13 +1152,13 @@ private theorem floerJetCoeff_preglue_of_one_lt {J' : ℝ × ℝ → V → V →
   simp only [← add_neg_mk_zero_eq] at hw h ⊢
   exact floerJetCoeff_eq_of_eventuallyEq_comp_add hw h
 
-/-- **The coefficients along the pre-glued map differ from the glued ones as in the cylindrical
-case.** Suppose that the data of `u` are the cylindrical data `(J_t, 0, H_t)` for large `s`, those
-of `v` for large `-s`, and that for every large `R` the data `(J_R, K_s^R, K_t^R)` are those of `u`
-translated by `R` on `s < 0` and those of `v` translated by `-R` on `s ≥ 0`. Then for every large
-`R`, at every point, the coefficient field along the pre-glued map `w_R` for the data
-`(J_R, K_s^R, K_t^R)` minus the glued coefficient field of the operators along `u` and `v` is the
-same difference for the cylindrical datum `K = H_t dt`. -/
+/-- *The coefficients along the pre-glued map differ from the glued ones as in the cylindrical
+case.* Suppose that the data of {lean}`u` are the cylindrical data $`(J_t, 0, H_t)` for large $`s`,
+those of {lean}`v` for large $`-s`, and that for every large $`R` the data $`(J_R, K_s^R, K_t^R)`
+are those of {lean}`u` translated by $`R` on $`s < 0` and those of {lean}`v` translated by $`-R` on
+$`s \ge 0`. Then for every large $`R`, at every point, the coefficient field along the pre-glued map
+$`w_R` for the data $`(J_R, K_s^R, K_t^R)` minus the glued coefficient field of the operators along
+{lean}`u` and {lean}`v` is the same difference for the cylindrical datum $`K = H_t dt`. -/
 private theorem eventually_floerJetCoeff_preglue_sub_eq
     (hdu : ∀ᶠ s in atTop, ∀ t, Ju (s, t) = J t ∧ Ksu (s, t) = 0 ∧ Ktu (s, t) = H t)
     (hdv : ∀ᶠ s in atBot, ∀ t, Jv (s, t) = J t ∧ Ksv (s, t) = 0 ∧ Ktv (s, t) = H t)
@@ -1172,16 +1211,18 @@ private theorem eventually_floerJetCoeff_preglue_sub_eq
           (Kt := fun p ↦ H p.2) (Jv := fun p ↦ J p.2) (Ksv := fun _ _ ↦ 0)
           (Ktv := fun p ↦ H p.2) hz ⟨by simp, rfl, by simp⟩, sub_self, sub_self]
 
-/-- **The coefficients along the pre-glued map are close to the glued ones.** Let `J` be a `C¹`
-family of endomorphisms and `H` a `C²` Hamiltonian, both of period one in `t`, and let `x` be an
-orbit of `X_{H_t}` of period one. Let `u` and `v` be `C¹` maps converging to `x` in `C¹`, uniformly
-in `t`, as `s → +∞` and as `s → -∞` respectively. Let the data `(J_u, K_s^u, K_t^u)` of `u` be the
-cylindrical data `(J_t, 0, H_t)` for large `s`, those `(J_v, K_s^v, K_t^v)` of `v` for large `-s`,
-and for every large `R` let the data `(J_R, K_s^R, K_t^R)` be those of `u` translated by `R` on
-`s < 0` and those of `v` translated by `-R` on `s ≥ 0`. Then for every `ε > 0` and every large `R`,
-at every point of the cylinder, the coefficient field on jets of the linearized operator along the
-pre-glued map `w_R` for the data `(J_R, K_s^R, K_t^R)` is within `ε` of the glued coefficient field
-`TauCeti.gluedCoeff` of the linearized operators along `u` and `v` for their data. -/
+/-- *The coefficients along the pre-glued map are close to the glued ones.* Let {lean}`J` be a
+$`C^1` family of endomorphisms and {lean}`H` a $`C^2` Hamiltonian, both of period one in $`t`, and
+let {lean}`x` be an orbit of $`X_{H_t}` of period one. Let {lean}`u` and {lean}`v` be $`C^1` maps
+converging to {lean}`x` in $`C^1`, uniformly in $`t`, as $`s \to +\infty` and as $`s \to -\infty`
+respectively. Let the data $`(J_u, K_s^u, K_t^u)` of {lean}`u` be the cylindrical data
+$`(J_t, 0, H_t)` for large $`s`, those $`(J_v, K_s^v, K_t^v)` of {lean}`v` for large $`-s`, and for
+every large $`R` let the data $`(J_R, K_s^R, K_t^R)` be those of {lean}`u` translated by $`R` on
+$`s < 0` and those of {lean}`v` translated by $`-R` on $`s \ge 0`. Then for every $`\varepsilon > 0`
+and every large $`R`, at every point of the cylinder, the coefficient field on jets of the
+linearized operator along the pre-glued map $`w_R` for the data $`(J_R, K_s^R, K_t^R)` is within
+{lean}`ε` of the glued coefficient field {name}`TauCeti.gluedCoeff` of the linearized operators
+along {lean}`u` and {lean}`v` for their data. -/
 theorem eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_eventually_eq
     (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -1211,11 +1252,11 @@ theorem eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_eventually_eq
   rw [hid z]
   exact hR z
 
-/-- **The coefficients along the pre-glued map are bounded.** Under the hypotheses of
-`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_eventually_eq`, if
-the coefficients of the linearized operators along `u` and `v` for their data are essentially
-bounded, then for every large `R` so are those along the pre-glued map `w_R` for the data
-`(J_R, K_s^R, K_t^R)`. -/
+/-- *The coefficients along the pre-glued map are bounded.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_preglue_sub_le_of_eventually_eq`,
+if the coefficients of the linearized operators along {lean}`u` and {lean}`v` for their data are
+essentially bounded, then for every large $`R` so are those along the pre-glued map $`w_R` for the
+data $`(J_R, K_s^R, K_t^R)`. -/
 theorem eventually_memLp_floerJetCoeff_preglue_of_eventually_eq (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
     (hHp : Periodic H 1) (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -1262,12 +1303,13 @@ theorem eventually_memLp_floerJetCoeff_preglue_of_eventually_eq (ω : Symplectic
       (continuous_floerJetCoeff_snd ω hJ hH hu).aestronglyMeasurable
       (continuous_floerJetCoeff_snd ω hJ hH hv).aestronglyMeasurable R)
 
-/-- **The coefficients along the pre-glued map are bounded.** Let `J` be a `C¹` family and `H` a
-`C²` Hamiltonian, both of period one in `t`, and let `x` be an orbit of `X_{H_t}` of period one.
-Let `u` and `v` be `C¹` maps converging to `x` in `C¹`, uniformly in `t`, as `s → +∞` and as
-`s → -∞` respectively, along which the coefficients of the linearized operators of the datum
-`K = H_t dt` are essentially bounded. Then for every large `R` the coefficients of the linearized
-operator along the pre-glued map `w_R` are essentially bounded. -/
+/-- *The coefficients along the pre-glued map are bounded.* Let {lean}`J` be a $`C^1` family and
+{lean}`H` a $`C^2` Hamiltonian, both of period one in $`t`, and let {lean}`x` be an orbit of
+$`X_{H_t}` of period one. Let {lean}`u` and {lean}`v` be $`C^1` maps converging to {lean}`x` in
+$`C^1`, uniformly in $`t`, as $`s \to +\infty` and as $`s \to -\infty` respectively, along which the
+coefficients of the linearized operators of the datum $`K = H_t dt` are essentially bounded. Then
+for every large $`R` the coefficients of the linearized operator along the pre-glued map $`w_R` are
+essentially bounded. -/
 theorem eventually_memLp_floerJetCoeff_preglue (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
     (hHp : Periodic H 1) (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -1295,12 +1337,14 @@ section Exponent
 
 variable {q : ℝ≥0∞} [Fact (1 ≤ q)]
 
-/-- **The linearized operator along the pre-glued map is close to the glued operator.** Under the
-hypotheses of `TauCeti.SymplecticForm.eventually_memLp_floerJetCoeff_preglue_of_eventually_eq`,
-for every `ε > 0` and every large `R`, the realization `W^{1,q}(ℝ × S¹, V) → L^q(ℝ × S¹, V)` of the
-linearized operator along the pre-glued map `w_R` for the data `(J_R, K_s^R, K_t^R)`, for any
-exponent `1 ≤ q`, is within `ε` in operator norm of the realization of the first-order operator of
-the glued coefficient field of the linearized operators along `u` and `v` for their data. -/
+/-- *The linearized operator along the pre-glued map is close to the glued operator.* Under the
+hypotheses of
+{name}`TauCeti.SymplecticForm.eventually_memLp_floerJetCoeff_preglue_of_eventually_eq`, for every
+$`\varepsilon > 0` and every large $`R`, the realization
+$`W^{1,q}(\mathbb{R} \times S^1, V) \to L^q(\mathbb{R} \times S^1, V)` of the linearized operator
+along the pre-glued map $`w_R` for the data $`(J_R, K_s^R, K_t^R)`, for any exponent $`1 \le q`, is
+within {lean}`ε` in operator norm of the realization of the first-order operator of the glued
+coefficient field of the linearized operators along {lean}`u` and {lean}`v` for their data. -/
 theorem eventually_norm_floerSobolevOperator_preglue_sub_le_of_eventually_eq
     (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
@@ -1345,13 +1389,13 @@ theorem eventually_norm_floerSobolevOperator_preglue_sub_le_of_eventually_eq
           (Submodule.norm_subtypeL_le _) (by positivity) hε.le
     _ = ε := mul_one ε
 
-/-- **The linearized operator along the pre-glued map is close to the glued operator.** Under the
-hypotheses of `TauCeti.SymplecticForm.eventually_memLp_floerJetCoeff_preglue`, for every `ε > 0`
-and every large `R`, the realization `W^{1,q}(ℝ × S¹, V) → L^q(ℝ × S¹, V)` of the linearized
-operator along the pre-glued map `w_R`, for the datum `K = H_t dt` and any exponent `1 ≤ q`, is
-within `ε` in operator norm
-of the realization of the first-order operator of the glued coefficient field `TauCeti.gluedCoeff`
-of the linearized operators along `u` and `v`. -/
+/-- *The linearized operator along the pre-glued map is close to the glued operator.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.eventually_memLp_floerJetCoeff_preglue`, for every
+$`\varepsilon > 0` and every large $`R`, the realization
+$`W^{1,q}(\mathbb{R} \times S^1, V) \to L^q(\mathbb{R} \times S^1, V)` of the linearized operator
+along the pre-glued map $`w_R`, for the datum $`K = H_t dt` and any exponent $`1 \le q`, is within
+{lean}`ε` in operator norm of the realization of the first-order operator of the glued coefficient
+field {name}`TauCeti.gluedCoeff` of the linearized operators along {lean}`u` and {lean}`v`. -/
 theorem eventually_norm_floerSobolevOperator_preglue_sub_le (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
     (hHp : Periodic H 1) (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -1379,13 +1423,14 @@ theorem eventually_norm_floerSobolevOperator_preglue_sub_le (ω : SymplecticForm
     (eventually_cylindricalData_translate J H).1 (eventually_cylindricalData_translate J H).2
     hMu hMv hε
 
-/-- **The linearized operator along the pre-glued map is bounded uniformly in `R`.** Under the
+/-- *The linearized operator along the pre-glued map is bounded uniformly in $`R`.* Under the
 hypotheses of
-`TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_sub_le_of_eventually_eq`, for
-every large `R` the realization `W^{1,q}(ℝ × S¹, V) → L^q(ℝ × S¹, V)` of the linearized operator
-along the pre-glued map `w_R` for the data `(J_R, K_s^R, K_t^R)` has operator norm at most
-`‖C_u‖_∞ + ‖C_v‖_∞ + 1`, where `C_u` and `C_v` are the coefficient fields of the linearized
-operators along `u` and `v` for their data. -/
+{name}`TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_sub_le_of_eventually_eq`,
+for every large $`R` the realization
+$`W^{1,q}(\mathbb{R} \times S^1, V) \to L^q(\mathbb{R} \times S^1, V)` of the linearized operator
+along the pre-glued map $`w_R` for the data $`(J_R, K_s^R, K_t^R)` has operator norm at most
+$`\|C_u\|_{\infty} + \|C_v\|_{\infty} + 1`, where $`C_u` and $`C_v` are the coefficient fields of
+the linearized operators along {lean}`u` and {lean}`v` for their data. -/
 theorem eventually_norm_floerSobolevOperator_preglue_le_of_eventually_eq (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
     (hHp : Periodic H 1) (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -1424,13 +1469,14 @@ theorem eventually_norm_floerSobolevOperator_preglue_le_of_eventually_eq (ω : S
       hB).trans_eq (mul_one _)
   exact (norm_le_norm_add_norm_sub' _ G).trans (add_le_add hGn hR)
 
-/-- **The linearized operator along the pre-glued map is bounded uniformly in `R`.** Under the
-hypotheses of `TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_sub_le`, for
-every large `R` the realization `W^{1,q}(ℝ × S¹, V) → L^q(ℝ × S¹, V)` of the linearized operator
-along the pre-glued map `w_R` has operator norm at most `‖C_u‖_∞ + ‖C_v‖_∞ + 1`, where `C_u` and
-`C_v` are the coefficient fields of the linearized operators along `u` and `v`. This is the case of
-the data `(J_t, 0, H_t)` at every point of
-`TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_le_of_eventually_eq`. -/
+/-- *The linearized operator along the pre-glued map is bounded uniformly in $`R`.* Under the
+hypotheses of {name}`TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_sub_le`,
+for every large $`R` the realization
+$`W^{1,q}(\mathbb{R} \times S^1, V) \to L^q(\mathbb{R} \times S^1, V)` of the linearized operator
+along the pre-glued map $`w_R` has operator norm at most $`\|C_u\|_{\infty} + \|C_v\|_{\infty} + 1`,
+where $`C_u` and $`C_v` are the coefficient fields of the linearized operators along {lean}`u` and
+{lean}`v`. This is the case of the data $`(J_t, 0, H_t)` at every point of
+{name}`TauCeti.SymplecticForm.eventually_norm_floerSobolevOperator_preglue_le_of_eventually_eq`. -/
 theorem eventually_norm_floerSobolevOperator_preglue_le (ω : SymplecticForm V)
     (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1)
     (hHp : Periodic H 1) (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)

@@ -11,85 +11,95 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Pregluing.E
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction
 import TauCeti.Analysis.Complex.RealChart.Mul
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex.EquivRealProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pre-glued composition in the cylindrical metric of the plumbed sphere
 
-Composing two pair-of-pants products glues a pair of pants `u'` on `S' = ℂ ∖ {0, 1}` into the
-input `q` of a pair of pants `u` on `S`, through an orbit `x`. Gluing starts from the pre-glued
-composition `w_R = preglueComposition q x u u' R` (`TauCeti.Floer.preglueComposition`), a map on
-the plumbed four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}` of neck length `2R`, where
-`ψ(w) = c_q + f w` is the plumbing map and `f` its factor, of norm `e^{-4πR} / 4`. That sphere is
-the sphere with the three moving input ends centered at `c_q`, `ψ(1)` and the center `c_r` of the
-other input `r` (`TauCeti.Floer.plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation`),
+Composing two pair-of-pants products glues a pair of pants $`u'` on
+$`S' = \mathbb{C} \setminus \{0, 1\}` into the input $`q` of a pair of pants $`u` on $`S`, through
+an orbit $`x`. Gluing starts from the pre-glued composition
+$`w_R = \operatorname{preglueComposition}(q, x, u, u', R)`
+({name}`TauCeti.Floer.preglueComposition`), a map on the plumbed four-punctured sphere
+$`\mathbb{C} \setminus \{0, 1, \psi(1)\}` of neck length $`2R`, where $`\psi(w) = c_q + f w` is the
+plumbing map and $`f` its factor, of norm $`e^{-4\pi R} / 4`. That sphere is the sphere with the
+three moving input ends centered at $`c_q`, $`\psi(1)` and the center $`c_r` of the other input $`r`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.MovingEnds")}`TauCeti.Floer.plumbedPerturbation_update_zero_eq_puncturedSpherePerturbation`),
 and it carries the cylindrical weight of spheres with moving input ends,
-`ρ_R(w) = |w - c_q|⁻² + |w - ψ(1)|⁻² + |w - c_r|⁻² + (1 + |w|²)⁻¹`
-(`TauCeti.Floer.movingEndsWeight`), a weight of bounded geometry
-(`TauCeti.Floer.hasBoundedGeometry_movingEndsWeight`). The Newton
-iteration that corrects `w_R` to a solution in this metric
-(`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`) needs a small
-defect and a bounded `t`-derivative, uniformly in `R`. This file proves both.
+$`\rho_R(w) = |w - c_q|^{-2} + |w - \psi(1)|^{-2} + |w - c_r|^{-2} + (1 + |w|^2)^{-1}`
+({name}`TauCeti.Floer.movingEndsWeight`), a weight of bounded geometry
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.W1p")}`TauCeti.Floer.hasBoundedGeometry_movingEndsWeight`).
+The Newton iteration that corrects $`w_R` to a solution in this metric
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Puncture")}`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`)
+needs a small defect and a bounded $`t`-derivative, uniformly in $`R`. This file proves both.
 
-**The weight.** The weight dominates the cylindrical weights of the two pairs of pants, and on the
+*The weight.* The weight dominates the cylindrical weights of the two pairs of pants, and on the
 neck it is comparable to the flat metric of the end chart.
 
-* On the receiving pair of pants it is at least the cylindrical weight `ρ` of `S`, the sum of the
-  terms of `c_q` and `c_r`, which are `0` and `1` in some order
-  (`TauCeti.Floer.cylindricalWeight_le_movingEndsWeight_plumbingMap`).
-* On the inserted pair of pants, at `z = ψ(w)`, the terms of `c_q` and `ψ(1)` are `|f|⁻²` times
-  the cylindrical weight of `S'` at `w`, so `ρ(w) ≤ |f|² ρ_R(z)`
-  (`TauCeti.Floer.cylindricalWeight_realChart_sub_endCenter_div_le_mul_movingEndsWeight`).
-* In the end chart `φ'_q` of `q`, of conformal scale `λ = 2π |w - c_q|`, the term of `c_q` alone
-  gives `λ √ρ_R ≥ 2π` everywhere
-  (`TauCeti.Floer.two_mul_pi_le_positiveEndChartScale_mul_sqrt_movingEndsWeight`). On the part
-  `0 ≤ s ≤ 2R` of the end, `|f| ≤ |w - c_q| / 2`, so the point `ψ(1)` deep inside the end is at
-  distance at least `|w - c_q| / 2`, and `ρ_R λ² ≤ 25π²`
-  (`TauCeti.Floer.movingEndsWeight_positiveEndChart_mul_sq_positiveEndChartScale_le`).
+* On the receiving pair of pants it is at least the cylindrical weight $`\rho` of $`S`, the sum of
+  the terms of $`c_q` and $`c_r`, which are $`0` and $`1` in some order
+  ({forward}`TauCeti.Floer.cylindricalWeight_le_movingEndsWeight_plumbingMap`).
+* On the inserted pair of pants, at $`z = \psi(w)`, the terms of $`c_q` and $`\psi(1)` are
+  $`|f|^{-2}` times the cylindrical weight of $`S'` at $`w`, so $`\rho(w) \le |f|^2 \rho_R(z)`
+  ({forward}`TauCeti.Floer.cylindricalWeight_realChart_sub_endCenter_div_le_mul_movingEndsWeight`).
+* In the end chart $`\varphi'_q` of $`q`, of conformal scale $`\lambda = 2\pi |w - c_q|`, the term
+  of $`c_q` alone gives $`\lambda \sqrt{\rho_R} \ge 2\pi` everywhere
+  ({forward}`TauCeti.Floer.two_mul_pi_le_positiveEndChartScale_mul_sqrt_movingEndsWeight`). On the
+  part $`0 \le s \le 2R` of the end, $`|f| \le |w - c_q| / 2`, so the point $`\psi(1)` deep inside
+  the end is at distance at least $`|w - c_q| / 2`, and $`\rho_R \lambda^2 \le 25\pi^2`
+  ({forward}`TauCeti.Floer.movingEndsWeight_positiveEndChart_mul_sq_positiveEndChartScale_le`).
 
-**The defect** (`TauCeti.SymplecticForm.`
-`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueComposition_le`). For every
-exponent `p`, `ρ_R^(-1/2) F_R(w_R)` lies in `Lᵖ(ℂ ∖ {0, 1, ψ(1)}, ρ_R ds dt)` with norm at most
-`C' e^{-κ R}`. Almost everywhere `F_R(w_R)` is `λ⁻¹ 1_N Φ_R` read in the band coordinates of the
-end `q` (`TauCeti.SymplecticForm.floerOperator_preglueComposition_ae_eq_inv_smul_indicator`), for
-the neck `N = [R - 1, R + 1] × [0, 1]` and the scaled end error `Φ_R`, which is at most
-`C e^{-κ R}` on `N` (`TauCeti.SymplecticForm.`
-`exists_eventually_continuousOn_and_norm_scaledEndError_preglueComposition_le`). The neck lies in
-the part `0 ≤ s ≤ 2R` of the end, so the bounds on `λ √ρ_R` and `ρ_R λ²` there and the change of
-variables along the end chart as a band chart of the plumbed sphere
-(`TauCeti.ConformalBandChart.`
-`memLp_and_toReal_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator_neck`) give the bound.
+*The defect* ({name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueComposition_le)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueComposition_le`).
+For every exponent $`p`, $`\rho_R^{-1/2} F_R(w_R)` lies in
+$`L^p(\mathbb{C} \setminus \{0, 1, \psi(1)\}, \rho_R \, ds \, dt)` with norm at most
+$`C' e^{-\kappa R}`. Almost everywhere $`F_R(w_R)` is $`\lambda^{-1} 1_N \Phi_R` read in the band
+coordinates of the end $`q`
+({name}`TauCeti.SymplecticForm.floerOperator_preglueComposition_ae_eq_inv_smul_indicator`), for the
+neck $`N = [R - 1, R + 1] \times [0, 1]` and the scaled end error $`\Phi_R`, which is at most
+$`C e^{-\kappa R}` on $`N` ({name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.exists_eventually_continuousOn_and_norm_scaledEndError_preglueComposition_le)}`exists_eventually_continuousOn_and_norm_scaledEndError_preglueComposition_le`).
+The neck lies in the part $`0 \le s \le 2R` of the end, so the bounds on $`\lambda \sqrt{\rho_R}`
+and $`\rho_R \lambda^2` there and the change of variables along the end chart as a band chart of the
+plumbed sphere ({name}`TauCeti.ConformalBandChart`.
+{name (full := TauCeti.ConformalBandChart.memLp_and_toReal_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator_neck)}`memLp_and_toReal_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator_neck`)
+give the bound.
 
-**The `t`-derivative** (`TauCeti.Floer.`
-`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueComposition_apply_le`). If the
-derivatives of `u` and `u'` in the cylindrical metric of the pair of pants are bounded, then
-`ρ_R^(-1/2) ∂t w_R` is bounded on the plumbed sphere independently of `R`.
+*The $`t`-derivative* (TauCeti.Floer.
+{forward (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueComposition_apply_le)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueComposition_apply_le`).
+If the derivatives of $`u` and $`u'` in the cylindrical metric of the pair of pants are bounded,
+then $`\rho_R^{-1/2} \partial t w_R` is bounded on the plumbed sphere independently of $`R`.
 
-* Below the neck, `s_q < R - 1`, `w_R` is `u` near the point, and `ρ_R ≥ ρ`.
-* Beyond the neck, `s_q > R + 1`, `w_R` is `u' ∘ ψ⁻¹` near the point
-  (`TauCeti.Floer.preglueComposition_eventuallyEq_comp_realChart`). The derivative of `ψ⁻¹` has
-  norm comparable to `|f|⁻¹`, which `ρ(w) ≤ |f|² ρ_R(z)` compensates.
-* On the neck, read in the end chart, `w_R` is the pre-glued map of the ends `u ∘ φ'_q` and
-  `u' ∘ φ_∞`, which converge to `x` in `C¹`, and `λ √ρ_R ≥ 2π` converts its derivative bound
-  (`TauCeti.Floer.norm_fderiv_preglue_le`) back to the metric.
+* Below the neck, $`s_q < R - 1`, $`w_R` is $`u` near the point, and $`\rho_R \ge \rho`.
+* Beyond the neck, $`s_q > R + 1`, $`w_R` is $`u' \circ \psi^{-1}` near the point
+  ({name}`TauCeti.Floer.preglueComposition_eventuallyEq_comp_realChart`). The derivative of
+  $`\psi^{-1}` has norm comparable to $`|f|^{-1}`, which $`\rho(w) \le |f|^2 \rho_R(z)` compensates.
+* On the neck, read in the end chart, $`w_R` is the pre-glued map of the ends $`u \circ \varphi'_q`
+  and $`u' \circ \varphi_{\infty}`, which converge to $`x` in $`C^1`, and
+  $`\lambda \sqrt{\rho_R} \ge 2\pi` converts its derivative bound
+  ({name}`TauCeti.Floer.norm_fderiv_preglue_le`) back to the metric.
 
-The iteration on the plumbed spheres themselves, whose domains move with `R`, is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Pregluing.Gluing`; there the third input
-of the iteration, right inverses of the linearized operators bounded uniformly in `R`, remains a
-hypothesis.
+The iteration on the plumbed spheres themselves, whose domains move with $`R`, is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Pregluing.Gluing`; there
+the third input of the iteration, right inverses of the linearized operators bounded uniformly in
+$`R`, remains a hypothesis.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.`
-  `exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueComposition_le`: the
-  defect of the pre-glued composition is `O(e^{-κ R})` in `Lᵖ` of the metric of the plumbed sphere.
-* `TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueComposition_apply_le`:
-  its `t`-derivative in that metric is bounded uniformly in `R`.
+* {name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueComposition_le)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueComposition_le`:
+  the defect of the pre-glued composition is $`O(e^{-\kappa R})` in $`L^p` of the metric of the
+  plumbed sphere.
+* {forward}`TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueComposition_apply_le`:
+  its $`t`-derivative in that metric is bounded uniformly in $`R`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of pairs of pants along a common orbit.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on gluing by the Newton iteration near a pre-glued curve.
 -/
 
@@ -108,10 +118,10 @@ namespace Floer
 
 /-! ### The weight of the plumbed sphere -/
 
-/-- **On the receiving pair of pants the weight of the plumbed sphere is at least that of the pair
-of pants.** For distinct inputs `q` and `r`, the cylindrical weight of the sphere with moving input
-ends centered at `c_q`, `ψ(1)` and `c_r` is at least the cylindrical weight of `ℂ ∖ {0, 1}`, whose
-two terms are those of `c_q` and `c_r`. -/
+/-- *On the receiving pair of pants the weight of the plumbed sphere is at least that of the pair of
+pants.* For distinct inputs {lean}`q` and {lean}`r`, the cylindrical weight of the sphere with
+moving input ends centered at $`c_q`, $`\psi(1)` and $`c_r` is at least the cylindrical weight of
+$`\mathbb{C} \setminus \{0, 1\}`, whose two terms are those of $`c_q` and $`c_r`. -/
 theorem cylindricalWeight_le_movingEndsWeight_plumbingMap (hq : q ≠ inf) (hrq : r ≠ q)
     (hr : r ≠ inf) (L : ℝ) (z : ℝ × ℝ) :
     cylindricalWeight z ≤ movingEndsWeight ![q.endCenter, q.plumbingMap L 1, r.endCenter] z := by
@@ -128,10 +138,11 @@ theorem cylindricalWeight_le_movingEndsWeight_plumbingMap (hq : q ≠ inf) (hrq 
   · simp only [endCenter_zero, endCenter_one, sub_zero]
     linarith
 
-/-- **On the inserted pair of pants the weight of the plumbed sphere controls that of the pair of
-pants.** At `z = ψ(w)`, for the plumbing map `ψ(w) = c_q + f w` of neck length `L`, the terms of
-`c_q` and `ψ(1)` in the cylindrical weight `ρ_L` of the plumbed sphere are `|f|⁻²` times the
-cylindrical weight `ρ` of `ℂ ∖ {0, 1}` at `w`, so `ρ(w) ≤ |f|² ρ_L(z)`. -/
+/-- *On the inserted pair of pants the weight of the plumbed sphere controls that of the pair of
+pants.* At $`z = \psi(w)`, for the plumbing map $`\psi(w) = c_q + f w` of neck length {lean}`L`, the
+terms of $`c_q` and $`\psi(1)` in the cylindrical weight $`\rho_L` of the plumbed sphere are
+$`|f|^{-2}` times the cylindrical weight $`\rho` of $`\mathbb{C} \setminus \{0, 1\}` at $`w`, so
+$`\rho(w) \le |f|^2 \rho_L(z)`. -/
 theorem cylindricalWeight_realChart_sub_endCenter_div_le_mul_movingEndsWeight (q : Puncture)
     (L : ℝ) (r : Puncture) (z : ℝ × ℝ) :
     cylindricalWeight (realChart (fun w ↦ (w - q.endCenter) / q.plumbingFactor L) z) ≤
@@ -157,9 +168,10 @@ theorem cylindricalWeight_realChart_sub_endCenter_div_le_mul_movingEndsWeight (q
         ‖f‖ ^ 2 * ((‖w - q.endCenter‖ ^ 2)⁻¹ + (‖w - q.plumbingMap L 1‖ ^ 2)⁻¹) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
-/-- **The weight of the plumbed sphere in the end chart of `q`, from below.** At every point
-`φ'_q(ζ)` of the end `q`, the conformal scale `λ = 2π |w - c_q|` of the end chart and the
-cylindrical weight `ρ_L` of the plumbed sphere satisfy `λ √ρ_L ≥ 2π`, since `ρ_L ≥ |w - c_q|⁻²`. -/
+/-- *The weight of the plumbed sphere in the end chart of {lean}`q`, from below.* At every point
+$`\varphi'_q(\zeta)` of the end {lean}`q`, the conformal scale $`\lambda = 2\pi |w - c_q|` of the
+end chart and the cylindrical weight $`\rho_L` of the plumbed sphere satisfy
+$`\lambda \sqrt{\rho_L} \ge 2\pi`, since $`\rho_L \ge |w - c_q|^{-2}`. -/
 theorem two_mul_pi_le_positiveEndChartScale_mul_sqrt_movingEndsWeight (q : Puncture) (L : ℝ)
     (r : Puncture) (ζ : ℝ × ℝ) :
     2 * π ≤ positiveEndChartScale q ζ * √(movingEndsWeight
@@ -176,10 +188,11 @@ theorem two_mul_pi_le_positiveEndChartScale_mul_sqrt_movingEndsWeight (q : Punct
   rw [positiveEndChartScale_apply, mul_assoc]
   nlinarith [Real.pi_pos]
 
-/-- The distances on the part `0 ≤ s ≤ L` of the input end `q` of the plumbed sphere of neck
-length `L`: the distance `d = |w - c_q| = e^{-2πs} / 2` is positive and at most `1 / 2`; the point
-`ψ(1)` is at distance `|f| = e^{-2πL} / 4 ≤ d / 2` from `c_q`, hence at distance at least `d / 2`
-from `w`; and `c_r`, at distance `1` from `c_q`, is at distance at least `1 / 2` from `w`. -/
+/-- The distances on the part $`0 \le s \le L` of the input end {lean}`q` of the plumbed sphere of
+neck length {lean}`L`: the distance $`d = |w - c_q| = e^{-2\pi s} / 2` is positive and at most
+$`1 / 2`; the point $`\psi(1)` is at distance $`|f| = e^{-2\pi L} / 4 \le d / 2` from $`c_q`, hence
+at distance at least $`d / 2` from $`w`; and $`c_r`, at distance $`1` from $`c_q`, is at distance at
+least $`1 / 2` from $`w`. -/
 private theorem pos_and_le_and_le_norm_sub_plumbingMap_and_le_norm_sub_endCenter (hq : q ≠ inf)
     (hrq : r ≠ q) (hr : r ≠ inf) {L : ℝ} {ζ : ℝ × ℝ} (h₀ : 0 ≤ ζ.1) (hL : ζ.1 ≤ L) :
     0 < ‖Complex.equivRealProdCLM.symm (positiveEndChart q ζ) - q.endCenter‖ ∧
@@ -207,12 +220,13 @@ private theorem pos_and_le_and_le_norm_sub_plumbingMap_and_le_norm_sub_endCenter
   rw [sub_sub_sub_cancel_right, plumbingMap_one_sub_endCenter] at h
   linarith
 
-/-- **The weight of the plumbed sphere in the end chart of `q`, from above.** On the part
-`0 ≤ s ≤ L` of the input end `q`, the cylindrical weight `ρ_L` of the plumbed sphere of neck length
-`L` and the conformal scale `λ` of the end chart satisfy `ρ_L λ² ≤ 25π²`. There the distance
-`d = |w - c_q| = e^{-2πs} / 2` is at most `1 / 2`, the point `ψ(1)` is at distance
-`|f| = e^{-2πL} / 4 ≤ d / 2` from `c_q`, hence at distance at least `d / 2` from `w`, and `c_r` is
-at distance at least `1 / 2` from `w`, so `ρ_L d² ≤ 1 + 4 + 1 + 1 / 4`. -/
+/-- *The weight of the plumbed sphere in the end chart of {lean}`q`, from above.* On the part
+$`0 \le s \le L` of the input end {lean}`q`, the cylindrical weight $`\rho_L` of the plumbed sphere
+of neck length {lean}`L` and the conformal scale $`\lambda` of the end chart satisfy
+$`\rho_L \lambda^2 \le 25\pi^2`. There the distance $`d = |w - c_q| = e^{-2\pi s} / 2` is at most
+$`1 / 2`, the point $`\psi(1)` is at distance $`|f| = e^{-2\pi L} / 4 \le d / 2` from $`c_q`, hence
+at distance at least $`d / 2` from $`w`, and $`c_r` is at distance at least $`1 / 2` from $`w`, so
+$`\rho_L d^2 \le 1 + 4 + 1 + 1 / 4`. -/
 theorem movingEndsWeight_positiveEndChart_mul_sq_positiveEndChartScale_le (hq : q ≠ inf)
     (hrq : r ≠ q) (hr : r ≠ inf) {L : ℝ} {ζ : ℝ × ℝ} (h₀ : 0 ≤ ζ.1) (hL : ζ.1 ≤ L) :
     movingEndsWeight ![q.endCenter, q.plumbingMap L 1, r.endCenter] (positiveEndChart q ζ) *
@@ -244,11 +258,12 @@ theorem movingEndsWeight_positiveEndChart_mul_sq_positiveEndChartScale_le (hq : 
         mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     _ = 25 * π ^ 2 := by ring
 
-/-! ### The `t`-derivative of the pre-glued composition -/
+/-! ### The $`t`-derivative of the pre-glued composition -/
 
-/-- Below the neck, `s_q < R - 1`, the pre-glued composition is `u` near the point, and the weight
-of the plumbed sphere is at least that of `ℂ ∖ {0, 1}`; so its derivative in the metric of the
-plumbed sphere is at most that of `u` in the metric of the pair of pants. -/
+/-- Below the neck, $`s_q < R - 1`, the pre-glued composition is {lean}`u` near the point, and the
+weight of the plumbed sphere is at least that of $`\mathbb{C} \setminus \{0, 1\}`; so its derivative
+in the metric of the plumbed sphere is at most that of {lean}`u` in the metric of the pair of pants.
+-/
 private theorem norm_inv_sqrt_smul_fderiv_preglueComposition_apply_le_of_lt (hq : q ≠ inf)
     (hrq : r ≠ q) (hr : r ≠ inf) {x : ℝ → V} {u u' : ℝ × ℝ → V} {B R : ℝ}
     (huB : ∀ z ∈ thricePuncturedSphereReal, ‖(√(cylindricalWeight z))⁻¹ • fderiv ℝ u z‖ ≤ B)
@@ -268,12 +283,12 @@ private theorem norm_inv_sqrt_smul_fderiv_preglueComposition_apply_le_of_lt (hq 
   exact (mul_le_mul hinv ((le_opNorm _ _).trans_eq (by simp)) (norm_nonneg _)
     (inv_nonneg.2 (Real.sqrt_nonneg _))).trans hB
 
-/-- Beyond the neck, `s_q > R + 1`, the pre-glued composition is `u' ∘ ψ⁻¹` near the point. The
-derivative of `ψ⁻¹` is at most `|f|⁻¹ K`, for the plumbing factor `f` and the constant `K` of the
-real coordinates, and the weight `ρ_R` of the plumbed sphere at `z` is at least `|f|⁻²` times the
-weight `ρ` of `ℂ ∖ {0, 1}` at `ψ⁻¹(z)`; so the derivative of the pre-glued composition in the
-metric of the plumbed sphere is at most `K` times that of `u'` in the metric of the pair of
-pants. -/
+/-- Beyond the neck, $`s_q > R + 1`, the pre-glued composition is $`u' \circ \psi^{-1}` near the
+point. The derivative of $`\psi^{-1}` is at most $`|f|^{-1} K`, for the plumbing factor $`f` and the
+constant $`K` of the real coordinates, and the weight $`\rho_R` of the plumbed sphere at {lean}`z`
+is at least $`|f|^{-2}` times the weight $`\rho` of $`\mathbb{C} \setminus \{0, 1\}` at
+$`\psi^{-1}(z)`; so the derivative of the pre-glued composition in the metric of the plumbed sphere
+is at most $`K` times that of {lean}`u'` in the metric of the pair of pants. -/
 private theorem norm_inv_sqrt_smul_fderiv_preglueComposition_apply_le_of_add_one_lt (hq : q ≠ inf)
     (hrq : r ≠ q) (hr : r ≠ inf) {x : ℝ → V} {u u' : ℝ × ℝ → V} {B R : ℝ} (hR : 0 ≤ R)
     (hu' : DifferentiableOn ℝ u' thricePuncturedSphereReal)
@@ -336,9 +351,10 @@ private theorem norm_inv_sqrt_smul_fderiv_preglueComposition_apply_le_of_add_one
         rw [mul_inv_cancel₀ hf₀.ne', mul_one]
     _ ≤ B * K := mul_le_mul_of_nonneg_right hB (by positivity)
 
-/-- On the end `q`, the `t`-derivative of any map `w` at a point `z ≠ c_q`, measured in the metric
-of the plumbed sphere, is at most `1 / 2π` times the derivative of `w ∘ φ'_q` at the band
-coordinates of `z`, since `λ √ρ_R ≥ 2π`. -/
+/-- On the end {lean}`q`, the $`t`-derivative of any map {lean}`w` at a point $`z \ne c_q`, measured
+in the metric of the plumbed sphere, is at most $`1 / 2\pi` times the derivative of
+$`w \circ \varphi'_q` at the band coordinates of {lean}`z`, since $`\lambda \sqrt{\rho_R} \ge 2\pi`.
+-/
 private theorem norm_inv_sqrt_movingEndsWeight_smul_fderiv_apply_le_of_ne_endCenter
     (w : ℝ × ℝ → V) {L : ℝ} {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ q.endCenter) :
@@ -355,11 +371,13 @@ private theorem norm_inv_sqrt_movingEndsWeight_smul_fderiv_apply_le_of_ne_endCen
   rw [hφ] at hlow
   exact hw.trans (div_le_div_of_nonneg_left (norm_nonneg _) (by positivity) hlow)
 
-/-- On the neck `R - 1 ≤ s ≤ R + 1` of the end `q`, read in the end chart, the pre-glued
-composition is the pre-glued map of the ends `u ∘ φ'_q` and `u' ∘ φ_∞`. Its derivative at `ζ` is
-bounded by the bounds `D` on the derivative of the loop, `Bu` on that of `u ∘ φ'_q` at `ζ`, `Bc` on
-that of the cutoff, and the distances `c` of `u ∘ φ'_q` at `ζ` and of `u' ∘ φ_∞` at
-`(ζ.1 - 2R, ζ.2)` to the loop, and of the derivative of `u' ∘ φ_∞` there to that of the loop. -/
+/-- On the neck $`R - 1 \le s \le R + 1` of the end {lean}`q`, read in the end chart, the pre-glued
+composition is the pre-glued map of the ends $`u \circ \varphi'_q` and $`u' \circ \varphi_{\infty}`.
+Its derivative at {lean}`ζ` is bounded by the bounds {lean}`D` on the derivative of the loop,
+{lean}`Bu` on that of $`u \circ \varphi'_q` at {lean}`ζ`, {lean}`Bc` on that of the cutoff, and the
+distances {lean}`c` of $`u \circ \varphi'_q` at {lean}`ζ` and of $`u' \circ \varphi_{\infty}` at
+{lean}`(ζ.1 - 2 * R, ζ.2)` to the loop, and of the derivative of $`u' \circ \varphi_{\infty}` there
+to that of the loop. -/
 private theorem norm_fderiv_preglueComposition_comp_positiveEndChart_le {x X : ℝ → V}
     (hx : ∀ t, HasDerivAt x (X t) t) (hxp : Periodic x 1) {u u' : ℝ × ℝ → V}
     (hu' : DifferentiableOn ℝ u' thricePuncturedSphereReal) {R D Bu Bc c : ℝ} (hR : 1 ≤ R)
@@ -399,17 +417,20 @@ private theorem norm_fderiv_preglueComposition_comp_positiveEndChart_le {x X : �
     exact mul_le_mul (hBc _) (by simpa only [Function.comp_apply] using hv₀) (norm_nonneg _)
       ((abs_nonneg _).trans (hBc 0))
 
-/-- **The `t`-derivative of the pre-glued composition is bounded uniformly in the gluing
-parameter.** Let `q` and `r` be the two inputs of a pair of pants. Let `u` and `u'` be
-differentiable on `S = ℂ ∖ {0, 1}` with derivatives at most `B` in the cylindrical metric
-`ρ (ds² + dt²)` of `S`, and let `x` be a loop of period one with derivative `X`. Suppose that
-`u ∘ φ'_q` converges to `x` in `C¹` as `s → ∞`, and the output end `u' ∘ φ_∞` as `s → -∞`, at an
-exponential rate, uniformly for `t ∈ [0, 1]`. Then the `t`-derivative of the pre-glued composition
-`w_R = preglueComposition q x u u' R`, measured in the cylindrical metric `ρ_R (ds² + dt²)` of the
-plumbed sphere `ℂ ∖ {c_q, ψ(1), c_r}` of neck length `2R` (`TauCeti.Floer.movingEndsWeight`), is
-bounded there by a constant independent of every large `R`. This is the bound on
-`ρ_R^(-1/2) ∂t w_R` that the Newton iteration
-(`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`) takes. -/
+/-- *The $`t`-derivative of the pre-glued composition is bounded uniformly in the gluing parameter.*
+Let {lean}`q` and {lean}`r` be the two inputs of a pair of pants. Let {lean}`u` and {lean}`u'` be
+differentiable on $`S = \mathbb{C} \setminus \{0, 1\}` with derivatives at most {lean}`B` in the
+cylindrical metric $`\rho (ds^2 + dt^2)` of $`S`, and let {lean}`x` be a loop of period one with
+derivative {lean}`X`. Suppose that $`u \circ \varphi'_q` converges to {lean}`x` in $`C^1` as
+$`s \to \infty`, and the output end $`u' \circ \varphi_{\infty}` as $`s \to -\infty`, at an
+exponential rate, uniformly for $`t \in [0, 1]`. Then the $`t`-derivative of the pre-glued
+composition $`w_R = \operatorname{preglueComposition}(q, x, u, u', R)`, measured in the cylindrical
+metric $`\rho_R (ds^2 + dt^2)` of the plumbed sphere $`\mathbb{C} \setminus \{c_q, \psi(1), c_r\}`
+of neck length $`2R` ({name}`TauCeti.Floer.movingEndsWeight`), is bounded there by a constant
+independent of every large $`R`. This is the bound on $`\rho_R^{-1/2} \partial t w_R` that the
+Newton iteration
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Puncture")}`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`)
+takes. -/
 theorem exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueComposition_apply_le
     (hq : q ≠ inf) (hrq : r ≠ q) (hr : r ≠ inf) {x X : ℝ → V} (hx : ∀ t, HasDerivAt x (X t) t)
     (hxp : Periodic x 1) {u u' : ℝ × ℝ → V} (hu : DifferentiableOn ℝ u thricePuncturedSphereReal)
@@ -495,15 +516,17 @@ open Floer
 
 variable [FiniteDimensional ℝ V] {Ha Hb : Puncture → ℝ → V → ℝ} {x : ℝ → V} {u u' : ℝ × ℝ → V}
 
-/-- **The pre-gluing error of the pre-glued composition in the metric of the plumbed sphere.**
-Under the hypotheses of `exists_eventually_memLp_and_eLpNorm_floerOperator_preglueComposition_le`,
-let `r` be the other input of the receiving pair of pants. Then for every exponent `p` and every
-large `R`, the Floer operator `F_R(w_R)` of the plumbed perturbation of neck length `2R` and the
-structures `J_R`, applied to the pre-glued composition `w_R = preglueComposition q x u u' R` and
-divided by the square root of the cylindrical weight `ρ_R` of the plumbed sphere
-`ℂ ∖ {c_q, ψ(1), c_r}` (`TauCeti.Floer.movingEndsWeight`), lies in `Lᵖ(ρ_R ds dt)` there and has
-norm at most `C' e^{-κ R}`. This is the small defect that the Newton iteration
-(`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`) takes. -/
+/-- *The pre-gluing error of the pre-glued composition in the metric of the plumbed sphere.* Under
+the hypotheses of {name}`exists_eventually_memLp_and_eLpNorm_floerOperator_preglueComposition_le`,
+let {lean}`r` be the other input of the receiving pair of pants. Then for every exponent {lean}`p`
+and every large $`R`, the Floer operator $`F_R(w_R)` of the plumbed perturbation of neck length
+$`2R` and the structures $`J_R`, applied to the pre-glued composition
+$`w_R = \operatorname{preglueComposition}(q, x, u, u', R)` and divided by the square root of the
+cylindrical weight $`\rho_R` of the plumbed sphere $`\mathbb{C} \setminus \{c_q, \psi(1), c_r\}`
+({name}`TauCeti.Floer.movingEndsWeight`), lies in $`L^p(\rho_R ds dt)` there and has norm at most
+$`C' e^{-\kappa R}`. This is the small defect that the Newton iteration
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Puncture")}`TauCeti.SymplecticForm.exists_norm_le_ae_floerConformal_add_of_finite_compl`)
+takes. -/
 theorem exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueComposition_le
     (ω : SymplecticForm V) (hq : q ≠ inf) (hrq : r ≠ q) (hr : r ≠ inf) (hab : Hb q = Ha inf)
     (hHa : ∀ p, Periodic (Ha p) 1) (hHas : ∀ p, ContDiff ℝ 1 (uncurry (Ha p)))

@@ -11,47 +11,53 @@ import TauCeti.Analysis.Normed.Module.Ball.Rescale
 import TauCeti.Geometry.Manifold.ContMDiff.AddSmul
 import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Integral.ShrinkingAffineImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A uniform energy threshold for rescaled Floer solutions
 
-To build the tree of spheres at a bubbling point `z₀` of a sequence of Floer solutions `uᵢ` in a
-closed manifold `M`, one rescales the solutions at centres `zᵢ → z₀` by scales `εᵢ → 0⁺` to the
-maps `v ↦ uᵢ(zᵢ + εᵢ v)`, which solve the Floer equation for the rescaled perturbation
-`εᵢ K(zᵢ + εᵢ v)` and the structures `J(zᵢ + εᵢ v, ·)`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_rescale_iff`), and looks for the
+To build the tree of spheres at a bubbling point $`z_0` of a sequence of Floer solutions $`u_i` in a
+closed manifold $`M`, one rescales the solutions at centres $`z_i \to z_0` by scales
+$`\varepsilon_i \to 0^+` to the maps $`v \mapsto u_i(z_i + \varepsilon_i v)`, which solve the Floer
+equation for the rescaled perturbation $`\varepsilon_i K(z_i + \varepsilon_i v)` and the structures
+$`J(z_i + \varepsilon_i v, \cdot)`
+({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_rescale_iff`), and looks for the
 points where the rescaled maps bubble in turn. With the soft rescaling of McDuff and Salamon
-(`TauCeti.exists_setIntegral_ball_inter_eq_and_le_of_tendsto_setIntegral_ball`) the scales are
-chosen so that a fixed part of the energy lies in the unit disc, and the point is that every
-bubbling point of the rescaled maps absorbs a definite amount of energy, independent of where in
-the plane of the rescaled maps it lies. This file proves that, and deduces that the softly
+({name (scope := "TauCeti.MeasureTheory.Integral.SoftRescaling")}`TauCeti.exists_setIntegral_ball_inter_eq_and_le_of_tendsto_setIntegral_ball`)
+the scales are chosen so that a fixed part of the energy lies in the unit disc, and the point is
+that every bubbling point of the rescaled maps absorbs a definite amount of energy, independent of
+where in the plane of the rescaled maps it lies. This file proves that, and deduces that the softly
 rescaled maps can only bubble in the closed unit disc.
 
-* **The uniform threshold** (in the namespace `TauCeti.SmoothTwoForm`,
-  `IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_rescale`).
-  There is a threshold `δ > 0`, depending only on the data near `(p₀, z₀)`, with the following
-  property. If the energy densities of the rescaled maps blow up along points `wᵢ → w₀`, then
-  for every `r > 0` the disc `B_r(w₀)` eventually carries rescaled energy at least `δ`, whatever
-  `w₀`. The energy densities blow up at `wᵢ` exactly when those of the maps recentred at
-  `zᵢ + εᵢ w₀` blow up at `wᵢ - w₀`, and the data of the recentred maps form one family over the
-  parameters `((p, z), ε)` near `((p₀, z₀), 0)`, on the fixed window of the closed unit disc. So
-  the threshold is that of energy concentration for this family over a compact parameter window
-  (`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_ball`),
-  which depends neither on `w₀` nor on the centres and scales.
-* **No bubbling outside the unit disc** (in the namespace `TauCeti.SmoothTwoForm`,
-  `IsNondegenerate.exists_pos_forall_exists_eventually_floerEnergyDensity_rescale_le`). If for
-  every `R` the energy of `uᵢ` on the annulus `B_{εᵢ R}(zᵢ) \ B_{εᵢ}(zᵢ)` is eventually less than
-  this threshold, as the soft rescaling arranges when the mass at `z₀` minus the energy kept in the
-  unit disc is small, then near every point `w₀` with `‖w₀‖ > 1` the rescaled energy densities
-  `εᵢ² ρᵢ(zᵢ + εᵢ v)` are eventually bounded. The disc `B_r(w₀)` with `r = ‖w₀‖ - 1` is carried by
-  the rescaling into the annulus with `R = 2 ‖w₀‖`, where there is not enough energy for a bubble.
-  Only annuli of radii comparable to `εᵢ` enter, so this applies equally at a bubbling point of an
-  already rescaled sequence.
+* *The uniform threshold* (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_rescale)}`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_rescale`).
+  There is a threshold $`\delta > 0`, depending only on the data near $`(p_0, z_0)`, with the
+  following property. If the energy densities of the rescaled maps blow up along points
+  $`w_i \to w_0`, then for every $`r > 0` the disc $`B_r(w_0)` eventually carries rescaled energy at
+  least $`\delta`, whatever $`w_0`. The energy densities blow up at $`w_i` exactly when those of the
+  maps recentred at $`z_i + \varepsilon_i w_0` blow up at $`w_i - w_0`, and the data of the
+  recentred maps form one family over the parameters $`((p, z), \varepsilon)` near
+  $`((p_0, z_0), 0)`, on the fixed window of the closed unit disc. So the threshold is that of
+  energy concentration for this family over a compact parameter window
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_ball)}`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_ball`),
+  which depends neither on $`w_0` nor on the centres and scales.
+* *No bubbling outside the unit disc* (in the namespace {name}`TauCeti.SmoothTwoForm`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_eventually_floerEnergyDensity_rescale_le)}`IsNondegenerate.exists_pos_forall_exists_eventually_floerEnergyDensity_rescale_le`).
+  If for every $`R` the energy of $`u_i` on the annulus
+  $`B_{\varepsilon_i R}(z_i) \setminus B_{\varepsilon_i}(z_i)` is eventually less than this
+  threshold, as the soft rescaling arranges when the mass at $`z_0` minus the energy kept in the
+  unit disc is small, then near every point $`w_0` with $`\|w_0\| > 1` the rescaled energy densities
+  $`\varepsilon_i^2 \rho_i(z_i + \varepsilon_i v)` are eventually bounded. The disc $`B_r(w_0)` with
+  $`r = \|w_0\| - 1` is carried by the rescaling into the annulus with $`R = 2 \|w_0\|`, where there
+  is not enough energy for a bubble. Only annuli of radii comparable to $`\varepsilon_i` enter, so
+  this applies equally at a bubbling point of an already rescaled sequence.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.7 (the soft rescaling at a bubbling point,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.7 (the soft rescaling at a bubbling point,
   Proposition 4.7.1) and Section 5.3 (the bubbles of the softly rescaled curves in the proof of
   Gromov compactness, Theorem 5.3.1).
 -/
@@ -73,12 +79,12 @@ variable {E H M F P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteD
 
 /-! ### The uniform threshold -/
 
-/-- **Energy concentration for the rescaled data on the unit disc.** The rescaled data
-`J_p(z + ε v)`, `ε K_p(z + ε v)` form one family over the parameters `q = ((p, z), ε)`, and on a
-closed ball of parameters about `((p₀, z₀), 0)`, which keeps the rescaled closed unit disc in
-`C × D`, energy concentration
-(`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_ball`) holds for
-it on the unit disc with a single threshold `δ`. -/
+/-- *Energy concentration for the rescaled data on the unit disc.* The rescaled data
+$`J_p(z + \varepsilon v)`, $`\varepsilon K_p(z + \varepsilon v)` form one family over the parameters
+$`q = ((p, z), \varepsilon)`, and on a closed ball of parameters about $`((p_0, z_0), 0)`, which
+keeps the rescaled closed unit disc in $`C \times D`, energy concentration
+({name}`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_ball`) holds
+for it on the unit disc with a single threshold $`\delta`. -/
 private theorem IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_rescale_disc
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} {p₀ : P}
@@ -138,11 +144,11 @@ private theorem IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_resc
   exact ⟨η, hη, fun _ hq ↦ (hηCD hq).1, δ, hδ, fun ι l q u w hq hu hfl hint hw hblow ↦
     hconc isOpen_ball ball_subset_closedBall hq hu hfl hint (mem_ball_self one_pos) hw hblow⟩
 
-/-- **The uniform threshold at the origin of the rescaled maps.** This is
-`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_rescale` for
-`w₀ = 0` and discs of radius at most one: it is energy concentration for the rescaled data
-`J_p(z + ε v)`, `ε K_p(z + ε v)`, as one family over the parameters `((p, z), ε)`, on the closed
-unit disc. -/
+/-- *The uniform threshold at the origin of the rescaled maps.* This is
+{forward}`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_rescale`
+for $`w_0 = 0` and discs of radius at most one: it is energy concentration for the rescaled data
+$`J_p(z + \varepsilon v)`, $`\varepsilon K_p(z + \varepsilon v)`, as one family over the parameters
+$`((p, z), \varepsilon)`, on the closed unit disc. -/
 private theorem IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_rescale_zero
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} {p₀ : P}
@@ -210,25 +216,30 @@ private theorem IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_resc
   have h := hi ⟨i, hiS⟩ rfl
   rwa [inter_eq_left.2 (ball_subset_ball hr.2), hdens i] at h
 
-/-- **A uniform energy threshold for rescaled Floer solutions.** Let `ω` be a nondegenerate
-two-form on a compact boundaryless manifold `M`. Let the structures `J_p(z, x)` and the
-Hamiltonian vector fields of `K_{s,p}` and `K_{t,p}` depend on a parameter `p` of a
-finite-dimensional normed space `P`, and, read in the chart at every point, be jointly `C²` on
-`W × (extChartAt I α).target` for an open set `W ⊆ P × (ℝ × ℝ)` containing `C × D`, where `C` and
-`D` are neighbourhoods of `p₀` and of the domain point `z₀`. On `C × D` let the structures be tamed
-by `ω` and uniformly tame with respect to an injective differentiable map `e : M → F` into a normed
-space, such as the Whitney embedding, and let the pushforwards `d e (X_{K_{s,p}})`,
-`d e (X_{K_{t,p}})` be at most `B`. There is a threshold `δ > 0` with the following property.
+/-- *A uniform energy threshold for rescaled Floer solutions.* Let {lean}`ω` be a nondegenerate
+two-form on a compact boundaryless manifold {lean}`M`. Let the structures $`J_p(z, x)` and the
+Hamiltonian vector fields of $`K_{s,p}` and $`K_{t,p}` depend on a parameter $`p` of a
+finite-dimensional normed space {lean}`P`, and, read in the chart at every point, be jointly $`C^2`
+on $`W \times` the target of the chart {name}`extChartAt` of $`I` at $`\alpha` for an open set
+$`W \subseteq P \times (\mathbb{R} \times \mathbb{R})` containing $`C \times D`, where {lean}`C` and
+{lean}`D` are neighbourhoods of {lean}`p₀` and of the domain point {lean}`z₀`. On $`C \times D` let
+the structures be tamed by {lean}`ω` and uniformly tame with respect to an injective differentiable
+map $`e : M \to F` into a normed space, such as the Whitney embedding, and let the pushforwards
+$`d e(X_{K_{s,p}})`, $`d e(X_{K_{t,p}})` be at most {lean}`B`. There is a threshold $`\delta > 0`
+with the following property.
 
-Let `uᵢ` be `C³` solutions of the Floer equation for `K_{pᵢ}` and `J_{pᵢ}` on an open set
-`Ω ∋ z₀`, with parameters `pᵢ → p₀`, and rescale them at centres `zᵢ → z₀` by scales `εᵢ → 0⁺`.
-If the energy densities `εᵢ² ρᵢ(zᵢ + εᵢ v)` of the rescaled maps `v ↦ uᵢ(zᵢ + εᵢ v)`, where
-`ρᵢ` is the Floer energy density of `uᵢ`, blow up along points `wᵢ → w₀`, then for every `r > 0`,
-eventually the disc `B_r(w₀)` carries rescaled energy at least `δ`:
-`δ ≤ ∫_{B_r(w₀)} εᵢ² ρᵢ(zᵢ + εᵢ v) dv`, which is the energy of `uᵢ` on `B_{εᵢ r}(zᵢ + εᵢ w₀)`.
+Let $`u_i` be $`C^3` solutions of the Floer equation for $`K_{p_i}` and $`J_{p_i}` on an open set
+$`\Omega \ni z_0`, with parameters $`p_i \to p_0`, and rescale them at centres $`z_i \to z_0` by
+scales $`\varepsilon_i \to 0^+`. If the energy densities
+$`\varepsilon_i^2 \rho_i(z_i + \varepsilon_i v)` of the rescaled maps
+$`v \mapsto u_i(z_i + \varepsilon_i v)`, where $`\rho_i` is the Floer energy density of $`u_i`, blow
+up along points $`w_i \to w_0`, then for every $`r > 0`, eventually the disc $`B_r(w_0)` carries
+rescaled energy at least $`\delta`:
+$`\delta \le \int_{B_r(w_0)} \varepsilon_i^2 \rho_i(z_i + \varepsilon_i v) dv`, which is the energy
+of $`u_i` on $`B_{\varepsilon_i r}(z_i + \varepsilon_i w_0)`.
 
-The threshold depends neither on `w₀` nor on the centres and scales: every bubbling point of the
-rescaled maps, wherever it lies in their plane, absorbs at least `δ`. This is what lets the
+The threshold depends neither on $`w_0` nor on the centres and scales: every bubbling point of the
+rescaled maps, wherever it lies in their plane, absorbs at least $`\delta`. This is what lets the
 bubbling analysis be iterated at the bubbling points of the rescaled maps. -/
 theorem IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_rescale
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
@@ -298,25 +309,28 @@ theorem IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyD
 
 /-! ### No bubbling outside the unit disc -/
 
-/-- **Softly rescaled Floer solutions do not bubble outside the closed unit disc.** Under the
+/-- *Softly rescaled Floer solutions do not bubble outside the closed unit disc.* Under the
 hypotheses of
-`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_rescale`
-there is a threshold `δ > 0` with the following property. Let `uₙ` be `C³` solutions of the Floer
-equation for `K_{pₙ}` and `J_{pₙ}` on an open set `Ω ⊆ D` containing `z₀`, with integrable energy
-densities `ρₙ` and parameters `pₙ → p₀`, and rescale them at centres `zₙ → z₀` by scales
-`εₙ → 0⁺`. Suppose that for every `R` the energy of `uₙ` on the annulus
-`B_{εₙ R}(zₙ) \ B_{εₙ}(zₙ)` is eventually less than `δ`. Then every point `w₀` with `‖w₀‖ > 1`
-has a neighbourhood `B_r(w₀)` on which the energy densities `εₙ² ρₙ(zₙ + εₙ v)` of the rescaled
-maps are eventually bounded.
+{name}`IsNondegenerate.exists_pos_forall_eventually_le_setIntegral_floerEnergyDensity_rescale` there
+is a threshold $`\delta > 0` with the following property. Let $`u_n` be $`C^3` solutions of the
+Floer equation for $`K_{p_n}` and $`J_{p_n}` on an open set $`\Omega \subseteq D` containing
+{lean}`z₀`, with integrable energy densities $`\rho_n` and parameters $`p_n \to p_0`, and rescale
+them at centres $`z_n \to z_0` by scales $`\varepsilon_n \to 0^+`. Suppose that for every $`R` the
+energy of $`u_n` on the annulus $`B_{\varepsilon_n R}(z_n) \setminus B_{\varepsilon_n}(z_n)` is
+eventually less than $`\delta`. Then every point $`w_0` with $`\|w_0\| > 1` has a neighbourhood
+$`B_r(w_0)` on which the energy densities $`\varepsilon_n^2 \rho_n(z_n + \varepsilon_n v)` of the
+rescaled maps are eventually bounded.
 
-The hypothesis only concerns discs of radius comparable to `εₙ`, so it holds when the energy of
-`uₙ` on `Ω` outside `B_{εₙ}(zₙ)` is eventually less than `δ`, and also at a bubbling point of an
-already rescaled sequence, where the rest of `Ω` may carry far more energy. The soft rescaling
-(`TauCeti.exists_setIntegral_ball_inter_eq_and_le_of_tendsto_setIntegral_ball`) provides such
-centres and scales when the mass `m` at `z₀` and the part `a < m` of it kept in the unit disc
-leave less than `δ` outside: the energy of `B_δ'(z₀) \ B_{εₙ}(zₙ)` tends to `m - a` plus the
-energy of the limit on the punctured disc. So the bubbling points of the softly rescaled maps lie
-in the closed unit disc. -/
+The hypothesis only concerns discs of radius comparable to $`\varepsilon_n`, so it holds when the
+energy of $`u_n` on $`\Omega` outside $`B_{\varepsilon_n}(z_n)` is eventually less than $`\delta`,
+and also at a bubbling point of an already rescaled sequence, where the rest of $`\Omega` may carry
+far more energy. The soft rescaling
+({name (scope := "TauCeti.MeasureTheory.Integral.SoftRescaling")}`TauCeti.exists_setIntegral_ball_inter_eq_and_le_of_tendsto_setIntegral_ball`)
+provides such centres and scales when the mass $`m` at {lean}`z₀` and the part $`a < m` of it kept
+in the unit disc leave less than $`\delta` outside: the energy of
+$`B_{\delta'}(z_0) \setminus B_{\varepsilon_n}(z_n)` tends to $`m - a` plus the energy of the limit
+on the punctured disc. So the bubbling points of the softly rescaled maps lie in the closed unit
+disc. -/
 theorem IsNondegenerate.exists_pos_forall_exists_eventually_floerEnergyDensity_rescale_le
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {D : Set (ℝ × ℝ)} {p₀ : P}

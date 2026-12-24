@@ -9,84 +9,92 @@ public import TauCeti.Geometry.Symplectic.Floer.Pregluing
 public import TauCeti.Analysis.Sobolev.Strip.Jet
 import TauCeti.Analysis.Sobolev.Strip.ExpWeight
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Near a broken trajectory, the jets of `w_k - w_{R_k}` tend to zero in `Lᵖ` of the strip
+# Near a broken trajectory, the jets of $`w_k - w_{R_k}` tend to zero in $`L^p` of the strip
 
-Let `u` and `v` be maps of the cylinder forming a trajectory broken once at a loop `x`: `u`
-converges to `x` as `s → +∞` and to a loop `x₋` as `s → -∞`, and `v` converges to `x` as `s → -∞`
-and to a loop `x₊` as `s → +∞`, all exponentially in `C¹`. Their pre-glued map with gluing
-parameter `R` is `w_R = TauCeti.Floer.preglue x u v R`, equal to `u(s + R, t)` for `s ≤ -1` and to
-`v(s - R, t)` for `s ≥ 1`. The gluing theorem for Floer cylinders describes every solution of the
-Floer equation within an `R`-independent distance of `w_R` in `W^{1,p}`, `p > 2`, as a glued
-solution (`TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_ae_floer_preglue_add_sub_apply_eq`). To apply it to a
-sequence of solutions converging to the broken trajectory, one needs an a priori estimate placing
-the solutions within that distance of `w_R` for suitable `R`. This file proves the analytic core
-of that estimate: under assumed pointwise exponential bounds along the neck and the ends, the jets
-of the differences from the pre-glued maps tend to zero in `Lᵖ` of the strip. The neck and end
-bounds for Floer cylinders whose necks and ends have small energy, and the membership of the
-differences in `TauCeti.CylinderSobolev.W1p`, are in
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.APriori`.
+Let $`u` and $`v` be maps of the cylinder forming a trajectory broken once at a loop $`x`: $`u`
+converges to $`x` as $`s \to +\infty` and to a loop $`x_-` as $`s \to -\infty`, and $`v` converges
+to $`x` as $`s \to -\infty` and to a loop $`x_+` as $`s \to +\infty`, all exponentially in $`C^1`.
+Their pre-glued map with gluing parameter $`R` is $`w_R`, given by {name}`TauCeti.Floer.preglue`
+applied to $`x`, $`u`, $`v` and $`R`, equal to $`u(s + R, t)` for $`s \le -1` and to $`v(s - R, t)`
+for $`s \ge 1`. The gluing theorem for Floer cylinders describes every solution of the Floer
+equation within an $`R`-independent distance of $`w_R` in $`W^{1,p}`, $`p > 2`, as a glued solution
+(see
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_floer_preglue_add_sub_apply_eq`).
+To apply it to a sequence of solutions converging to the broken trajectory, one needs an a priori
+estimate placing the solutions within that distance of $`w_R` for suitable $`R`. This file proves
+the analytic core of that estimate: under assumed pointwise exponential bounds along the neck and
+the ends, the jets of the differences from the pre-glued maps tend to zero in $`L^p` of the strip.
+The neck and end bounds for Floer cylinders whose necks and ends have small energy, and the
+membership of the differences in
+{name (scope := "TauCeti.Analysis.Sobolev.Cylinder")}`TauCeti.CylinderSobolev.W1p`, are in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Pregluing.APriori`.
 
-Let `w_k : ℝ × ℝ → V` be maps and `R_k → ∞` gluing parameters such that
+Let $`w_k : \mathbb{R} \times \mathbb{R} \to V` be maps and $`R_k \to \infty` gluing parameters such
+that
 
-* **the levels converge**: the translates `w_k(s - R_k, t)` converge to `u` and `w_k(s + R_k, t)`
-  converge to `v` in `C¹`, locally uniformly;
-* **the neck is exponentially thin**: on the neck `|s| ≤ R_k - ρ` the map `w_k` is within
-  `C e^{-κ (R_k - |s|)}` of the stationary cylinder over `x` in `C¹`;
-* **the ends are exponentially thin**: for `s ≤ -R_k - ρ` the map `w_k` is within
-  `C e^{κ (s + R_k)}` of the stationary cylinder over `x₋` in `C¹`, and for `s ≥ R_k + ρ` within
-  `C e^{-κ (s - R_k)}` of that over `x₊`,
+* *the levels converge*: the translates $`w_k(s - R_k, t)` converge to $`u` and $`w_k(s + R_k, t)`
+  converge to $`v` in $`C^1`, locally uniformly;
+* *the neck is exponentially thin*: on the neck $`|s| \le R_k - \rho` the map $`w_k` is within
+  $`C e^{-\kappa (R_k - |s|)}` of the stationary cylinder over $`x` in $`C^1`;
+* *the ends are exponentially thin*: for $`s \le -R_k - \rho` the map $`w_k` is within
+  $`C e^{\kappa (s + R_k)}` of the stationary cylinder over $`x_-` in $`C^1`, and for
+  $`s \ge R_k + \rho` within $`C e^{-\kappa (s - R_k)}` of that over $`x_+`,
 
-with constants `C`, `κ`, `ρ` independent of `k`. Then the jet `(ξ, ∂s ξ, ∂t ξ)` of
-`ξ_k = w_k - w_{R_k}` lies in `Lᵖ` of the strip `ℝ × [0, 1]` for all large `k`, and its `Lᵖ` norm
-tends to zero, for every exponent `p`
-(`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue`). The maps `w_k` are not
-assumed periodic in `t`, so this is a statement on the strip; when `ξ_k` is of period one in `t`
-and lies in the cylinder Sobolev space, for `1 ≤ p < ∞` the `Lᵖ` norm of its jet is its `W^{1,p}`
-norm. For `1 ≤ p < ∞`, when `ξ_k` is `C²` and of period one in `t`, the class of its jet lies in
-`W^{1,p}` by `TauCeti.CylinderSobolev.toLp_jet_mem_W1p`.
+with constants $`C`, $`\kappa`, $`\rho` independent of $`k`. Then the jet
+$`(\xi, \partial s \xi, \partial t \xi)` of $`\xi_k = w_k - w_{R_k}` lies in $`L^p` of the strip
+$`\mathbb{R} \times [0, 1]` for all large $`k`, and its $`L^p` norm tends to zero, for every
+exponent $`p` ({forward}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue`). The
+maps $`w_k` are not assumed periodic in $`t`, so this is a statement on the strip; when $`\xi_k` is
+of period one in $`t` and lies in the cylinder Sobolev space, for $`1 \le p < \infty` the $`L^p`
+norm of its jet is its $`W^{1,p}` norm. For $`1 \le p < \infty`, when $`\xi_k` is $`C^2` and of
+period one in $`t`, the class of its jet lies in $`W^{1,p}` by
+{name (scope := "TauCeti.Analysis.Sobolev.Cylinder.Regularity")}`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`.
 
 The neck and end bounds have the form of the exponential decay of Floer cylinders of small energy
-near a nondegenerate orbit on a window `[a, b]`, `C e^{-κ min (s - a, b - s)}` with constants
-independent of the cylinder and of the window
-(`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`).
-On the window `[-R_k + T, R_k - T]` it is the neck bound above with `C e^{κ T}` in place of `C`,
-and on the windows `[a, -R_k - T]` and `[R_k + T, b]` it gives the end bounds as `a → -∞` and
-`b → ∞`.
+near a nondegenerate orbit on a window $`[a, b]`, $`C e^{-\kappa \min (s - a, b - s)}` with
+constants independent of the cylinder and of the window
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Neck.Manifold")}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`).
+On the window $`[-R_k + T, R_k - T]` it is the neck bound above with $`C e^{\kappa T}` in place of
+$`C`, and on the windows $`[a, -R_k - T]` and $`[R_k + T, b]` it gives the end bounds as
+$`a \to -\infty` and $`b \to \infty`.
 
-The proof bounds the jet of `ξ_k` pointwise. On the windows `|s ± R_k| < T` around the two levels
-`w_{R_k}` is a translate of `u` or of `v`, and the `C¹` convergence of the levels makes `ξ_k`
-small there. Off these windows both `w_k` and `w_{R_k}` are exponentially close to a stationary
-cylinder, so `‖jet ξ_k‖` is at most a multiple of `e^{-κ |s + R_k|} + e^{-κ |s - R_k|}`, which is
-at most `e^{-κ T / 2}` times `e^{-κ |s + R_k| / 2} + e^{-κ |s - R_k| / 2}`. The `Lᵖ` norm of the
-latter does not depend on `R_k`, by translation invariance of the strip measure. Choosing first `T`
-and then `k` large makes the `Lᵖ` norm of the jet as small as required.
+The proof bounds the jet of $`\xi_k` pointwise. On the windows $`|s \pm R_k| < T` around the two
+levels $`w_{R_k}` is a translate of $`u` or of $`v`, and the $`C^1` convergence of the levels makes
+$`\xi_k` small there. Off these windows both $`w_k` and $`w_{R_k}` are exponentially close to a
+stationary cylinder, so $`\|\operatorname{jet}(\xi_k)\|` is at most a multiple of
+$`e^{-\kappa |s + R_k|} + e^{-\kappa |s - R_k|}`, which is at most $`e^{-\kappa T / 2}` times
+$`e^{-\kappa |s + R_k| / 2} + e^{-\kappa |s - R_k| / 2}`. The $`L^p` norm of the latter does not
+depend on $`R_k`, by translation invariance of the strip measure. Choosing first $`T` and then $`k`
+large makes the $`L^p` norm of the jet as small as required.
 
-**Maps broken along an end chart.** The same argument applies to a surface with a cylindrical
-end, such as a pair of pants or a PSS plane, read in an end chart, at whose end a cylinder `v`
-breaks off along the loop `x`. In the chart the pre-glued map is
-`ζ ↦ preglue x U v R (ζ - (R, 0))` for the reading `U` of the map on the surface, and under the
-corresponding bounds along the neck and beyond it, the jets of the differences beyond a height
-`T₀ ≥ 0` tend to zero in `Lᵖ` of the strip
-(`TauCeti.Floer.tendsto_eLpNorm_indicator_jet_sub_preglue`).
-On an end that does not break, the jets of the differences from `U` itself tend to zero
-(`TauCeti.Floer.tendsto_eLpNorm_indicator_jet_sub`).
+*Maps broken along an end chart.* The same argument applies to a surface with a cylindrical end,
+such as a pair of pants or a PSS plane, read in an end chart, at whose end a cylinder $`v` breaks
+off along the loop $`x`. In the chart the pre-glued map is
+$`\zeta \mapsto \operatorname{preglue}(x, U, v, R)(\zeta - (R, 0))` for the reading $`U` of the map
+on the surface, and under the corresponding bounds along the neck and beyond it, the jets of the
+differences beyond a height $`T_0 \ge 0` tend to zero in $`L^p` of the strip
+({forward}`TauCeti.Floer.tendsto_eLpNorm_indicator_jet_sub_preglue`). On an end that does not break,
+the jets of the differences from $`U` itself tend to zero
+({forward}`TauCeti.Floer.tendsto_eLpNorm_indicator_jet_sub`).
 
 ## Main results
 
-* `TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue`: the jets of
-  `w_k - w_{R_k}` eventually lie in `Lᵖ(ℝ × [0, 1])`, and their norms tend to zero.
-* `TauCeti.Floer.tendsto_eLpNorm_indicator_jet_sub_preglue` and
-  `TauCeti.Floer.tendsto_eLpNorm_indicator_jet_sub`: the same on an end of a surface, read in an
-  end chart, where a cylinder breaks off or where nothing does.
+* {forward}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue`: the jets of
+  $`w_k - w_{R_k}` eventually lie in $`L^p(\mathbb{R} \times [0, 1])`, and their norms tend to zero.
+* {forward}`TauCeti.Floer.tendsto_eLpNorm_indicator_jet_sub_preglue` and
+  {forward}`TauCeti.Floer.tendsto_eLpNorm_indicator_jet_sub`: the same on an end of a surface, read
+  in an end chart, where a cylinder breaks off or where nothing does.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on the surjectivity of the gluing map.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the a priori estimates behind the gluing
   theorem.
 -/
@@ -103,8 +111,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-! ### Pointwise bounds on the jet of the difference -/
 
-/-- For `s < -1` the pre-glued map is the translate of `u`, so the jet of `w - w_R` is bounded by
-the `C¹` distances of `w` and of that translate from a value `y` and a derivative `L`. -/
+/-- For $`s < -1` the pre-glued map is the translate of {lean}`u`, so the jet of $`w - w_R` is
+bounded by the $`C^1` distances of {lean}`w` and of that translate from a value {lean}`y` and a
+derivative {lean}`L`. -/
 theorem norm_jet_sub_preglue_le_of_lt_neg_one {x : ℝ → V} {u v w : ℝ × ℝ → V} {R : ℝ}
     {z : ℝ × ℝ} (hu : DifferentiableAt ℝ u (z + (R, 0))) (hw : DifferentiableAt ℝ w z)
     (hz : z.1 < -1) (y : V) (L : ℝ × ℝ →L[ℝ] V) :
@@ -116,8 +125,9 @@ theorem norm_jet_sub_preglue_le_of_lt_neg_one {x : ℝ → V} {u v w : ℝ × �
   simpa [preglue_of_le_neg_one hz.le, fderiv_preglue_of_lt_neg_one hz] using
     norm_jet_sub_le_add hw hd y L
 
-/-- For `s > 1` the pre-glued map is the translate of `v`, so the jet of `w - w_R` is bounded by
-the `C¹` distances of `w` and of that translate from a value `y` and a derivative `L`. -/
+/-- For $`s > 1` the pre-glued map is the translate of {lean}`v`, so the jet of $`w - w_R` is
+bounded by the $`C^1` distances of {lean}`w` and of that translate from a value {lean}`y` and a
+derivative {lean}`L`. -/
 theorem norm_jet_sub_preglue_le_of_one_lt {x : ℝ → V} {u v w : ℝ × ℝ → V} {R : ℝ}
     {z : ℝ × ℝ} (hv : DifferentiableAt ℝ v (z - (R, 0))) (hw : DifferentiableAt ℝ w z)
     (hz : 1 < z.1) (y : V) (L : ℝ × ℝ →L[ℝ] V) :
@@ -129,10 +139,10 @@ theorem norm_jet_sub_preglue_le_of_one_lt {x : ℝ → V} {u v w : ℝ × ℝ �
   simpa [preglue_of_one_le hz.le, fderiv_preglue_of_one_lt hz] using
     norm_jet_sub_le_add hw hd y L
 
-/-- **The jet of `w - w_R` on the neck.** At a point `z = (s, t)`, the jet of `w - w_R` is
-bounded by the `C¹` distance of `w` from the stationary cylinder over `x` plus `1 + B` times the
-`C¹` distances of `u` at `(s + R, t)` and of `v` at `(s - R, t)` from it, where `B` bounds the
-derivative of the pre-gluing cutoff. -/
+/-- *The jet of $`w - w_R` on the neck.* At a point $`z = (s, t)`, the jet of $`w - w_R` is bounded
+by the $`C^1` distance of {lean}`w` from the stationary cylinder over {lean}`x` plus $`1 + B` times
+the $`C^1` distances of {lean}`u` at $`(s + R, t)` and of {lean}`v` at $`(s - R, t)` from it, where
+{lean}`B` bounds the derivative of the pre-gluing cutoff. -/
 theorem norm_jet_sub_preglue_le_of_neck {x : ℝ → V} {u v w : ℝ × ℝ → V} {R B : ℝ}
     {z : ℝ × ℝ} (hx : DifferentiableAt ℝ x z.2) (hu : DifferentiableAt ℝ u (z + (R, 0)))
     (hv : DifferentiableAt ℝ v (z - (R, 0))) (hw : DifferentiableAt ℝ w z)
@@ -158,7 +168,8 @@ theorem norm_jet_sub_preglue_le_of_neck {x : ℝ → V} {u v w : ℝ × ℝ → 
     norm_nonneg (u (z + (R, 0)) - x z.2), norm_nonneg (v (z - (R, 0)) - x z.2)]
 
 /-- The arithmetic combining the window bound and the exponential bounds: a bound by
-`(2 + B) C e (a + b)` is a bound by `(k + (2 + B) C e) (a + b)` for `k ≥ 0`. -/
+{lean}`(2 + B) * C * e * (a + b)` is a bound by {lean}`(k + (2 + B) * C * e) * (a + b)` for
+$`k \ge 0`. -/
 private theorem mul_add_le_mul_add {k B C e a b : ℝ} (hk : 0 ≤ k) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     (2 + B) * (C * (e * a) + C * (e * b)) ≤ (k + (2 + B) * C * e) * (a + b) := by
   have h : (k + (2 + B) * C * e) * (a + b) = k * (a + b) + (2 + B) * (C * (e * a) + C * (e * b)) :=
@@ -166,11 +177,12 @@ private theorem mul_add_le_mul_add {k B C e a b : ℝ} (hk : 0 ≤ k) (ha : 0 �
   rw [h]
   linarith [mul_nonneg hk (add_nonneg ha hb)]
 
-/-- **The jet of `w - w_R` away from the levels.** Suppose that `u` is within `C e^{-κ s}` of
-the stationary cylinder over `x` for `s ≥ T` and within `C e^{κ s}` of that over `x₋` for
-`s ≤ -T` in `C¹`, symmetrically for `v`, and that `w` obeys the exponential neck and end bounds
-beyond distance `T` from `±R`. Then at a point of the strip at distance at least `T` from `±R`,
-the jet of `w - w_R` is at most `(2 + B) C (e^{-κ |s + R|} + e^{-κ |s - R|})`. -/
+/-- *The jet of $`w - w_R` away from the levels.* Suppose that {lean}`u` is within
+$`C e^{-\kappa s}` of the stationary cylinder over {lean}`x` for $`s \ge T` and within
+$`C e^{\kappa s}` of that over $`x_-` for $`s \le -T` in $`C^1`, symmetrically for {lean}`v`, and
+that {lean}`w` obeys the exponential neck and end bounds beyond distance {lean}`T` from $`\pm R`.
+Then at a point of the strip at distance at least {lean}`T` from $`\pm R`, the jet of $`w - w_R` is
+at most $`(2 + B) C (e^{-\kappa |s + R|} + e^{-\kappa |s - R|})`. -/
 private theorem norm_jet_sub_preglue_le_of_le_abs {x xm xp : ℝ → V} {u v w : ℝ × ℝ → V}
     {R T C κ B : ℝ} (hx : Differentiable ℝ x) (hu : Differentiable ℝ u)
     (hv : Differentiable ℝ v) (hw : Differentiable ℝ w) (hB : ∀ s, |deriv pregluingCutoff s| ≤ B)
@@ -237,11 +249,12 @@ private theorem norm_jet_sub_preglue_le_of_le_abs {x xm xp : ℝ → V} {u v w :
   nlinarith [mul_nonneg hB0 hea, mul_nonneg hB0 heb, norm_nonneg (u (s + R, t) - x t),
     norm_nonneg (v (s - R, t) - x t)]
 
-/-- **The jet of `w - w_R` near a broken trajectory, pointwise.** Under the hypotheses of
-`norm_jet_sub_preglue_le_of_le_abs`, if moreover `w` is within `ε` of the translates of `u` and
-`v` in `C¹` on the windows `|s ± R| ≤ T`, then at every point of the strip the jet of `w - w_R`
-is at most `ε e^{κ T / 2} + (2 + B) C e^{-κ T / 2}` times
-`e^{-κ |s + R| / 2} + e^{-κ |s - R| / 2}`. -/
+/-- *The jet of $`w - w_R` near a broken trajectory, pointwise.* Under the hypotheses of
+{name}`norm_jet_sub_preglue_le_of_le_abs`, if moreover {lean}`w` is within {lean}`ε` of the
+translates of {lean}`u` and {lean}`v` in $`C^1` on the windows $`|s \pm R| \le T`, then at every
+point of the strip the jet of $`w - w_R` is at most
+$`\varepsilon e^{\kappa T / 2} + (2 + B) C e^{-\kappa T / 2}` times
+$`e^{-\kappa |s + R| / 2} + e^{-\kappa |s - R| / 2}`. -/
 private theorem norm_jet_sub_preglue_le {x xm xp : ℝ → V} {u v w : ℝ × ℝ → V}
     {R T ε C κ B : ℝ} (hx : Differentiable ℝ x) (hu : Differentiable ℝ u)
     (hv : Differentiable ℝ v) (hw : Differentiable ℝ w) (hB : ∀ s, |deriv pregluingCutoff s| ≤ B)
@@ -300,21 +313,23 @@ private theorem norm_jet_sub_preglue_le {x xm xp : ℝ → V} {u v w : ℝ × �
     (add_le_add (mul_le_mul_of_nonneg_left (exp_neg_mul_le_of_le hκ ha) hC)
       (mul_le_mul_of_nonneg_left (exp_neg_mul_le_of_le hκ hb) hC)) hB2
 
-/-! ### The `Lᵖ` norm of the jet of the difference -/
+/-! ### The $`L^p` norm of the jet of the difference -/
 
-/-- **The jets of maps converging to a broken trajectory minus the pre-glued maps tend to zero
-in `Lᵖ` of the strip.**
-Let `u` converge to the loop `x` as `s → +∞` and to `x₋` as `s → -∞`, and `v` to `x` as `s → -∞`
-and to `x₊` as `s → +∞`, at the rate `e^{-κ |s|}` in `C¹`, measured against the stationary
-cylinders `(s, t) ↦ x(t)` with derivative `(σ, τ) ↦ τ x'(t)`. Let `w_k : ℝ × ℝ → V` be maps
-and `R_k → ∞` such that the translates `w_k(s - R_k, t)` converge to `u` and `w_k(s + R_k, t)`
-converge to `v` in `C¹` locally uniformly, and such that, with constants independent of `k`, the
-map `w_k` is within `C e^{-κ (R_k - |s|)}` of the stationary cylinder over `x` on the neck
-`|s| ≤ R_k - ρ`, within `C e^{κ (s + R_k)}` of that over `x₋` for `s ≤ -R_k - ρ` and within
-`C e^{-κ (s - R_k)}` of that over `x₊` for `s ≥ R_k + ρ`, in `C¹`. Then the jets
-`(ξ, ∂s ξ, ∂t ξ)` of `ξ_k = w_k - w_{R_k}`, for the pre-glued maps `w_{R_k} = preglue x u v R_k`,
-eventually lie in `Lᵖ(ℝ × [0, 1])` and their `Lᵖ` norms tend to zero. All bounds are only required
-for `t ∈ [0, 1]`. -/
+/-- *The jets of maps converging to a broken trajectory minus the pre-glued maps tend to zero in
+$`L^p` of the strip.* Let {lean}`u` converge to the loop {lean}`x` as $`s \to +\infty` and to $`x_-`
+as $`s \to -\infty`, and {lean}`v` to {lean}`x` as $`s \to -\infty` and to $`x_+` as
+$`s \to +\infty`, at the rate $`e^{-\kappa |s|}` in $`C^1`, measured against the stationary
+cylinders $`(s, t) \mapsto x(t)` with derivative $`(\sigma, \tau) \mapsto \tau x'(t)`. Let
+$`w_k : \mathbb{R} \times \mathbb{R} \to V` be maps and $`R_k \to \infty` such that the translates
+$`w_k(s - R_k, t)` converge to {lean}`u` and $`w_k(s + R_k, t)` converge to {lean}`v` in $`C^1`
+locally uniformly, and such that, with constants independent of $`k`, the map $`w_k` is within
+$`C e^{-\kappa (R_k - |s|)}` of the stationary cylinder over {lean}`x` on the neck
+$`|s| \le R_k - \rho`, within $`C e^{\kappa (s + R_k)}` of that over $`x_-` for $`s \le -R_k - \rho`
+and within $`C e^{-\kappa (s - R_k)}` of that over $`x_+` for $`s \ge R_k + \rho`, in $`C^1`. Then
+the jets $`(\xi, \partial s \xi, \partial t \xi)` of $`\xi_k = w_k - w_{R_k}`, for the pre-glued
+maps $`w_{R_k} = \operatorname{preglue}(x, u, v, R_k)`, eventually lie in
+$`L^p(\mathbb{R} \times [0, 1])` and their $`L^p` norms tend to zero. All bounds are only required
+for $`t \in [0, 1]`. -/
 theorem eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue {ι : Type*} {l : Filter ι}
     {x xm xp : ℝ → V} {u v : ℝ × ℝ → V} {w : ι → ℝ × ℝ → V} {R : ι → ℝ} {C κ ρ : ℝ}
     (p : ℝ≥0∞) (hp : p ≠ 0) (hκ : 0 < κ) (hR : Tendsto R l atTop) (hx : ContDiff ℝ 1 x)
@@ -379,8 +394,9 @@ theorem eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue {ι : Type*} {l : F
 
 section EndChart
 
-/-- The bound of `norm_jet_sub_preglue_sub_le` on the neck `T ≤ s ≤ 2R - T`, from the neck bound
-`C e^{-κ (R - |s - R|)}` and the end bounds `C e^{-κ s}` and `C e^{κ (s - 2R)}` of the levels. -/
+/-- The bound of {forward}`TauCeti.Floer.norm_jet_sub_preglue_sub_le` on the neck
+$`T \le s \le 2R - T`, from the neck bound $`C e^{-\kappa (R - |s - R|)}` and the end bounds
+$`C e^{-\kappa s}` and $`C e^{\kappa (s - 2R)}` of the levels. -/
 private theorem le_mul_add_of_neck {J a P Q ε C κ B R T s : ℝ} (hκ : 0 ≤ κ) (hC : 0 ≤ C)
     (hε : 0 ≤ ε) (hB : 0 ≤ B) (hT : 0 ≤ T) (hsT : T ≤ s) (hsN : s ≤ 2 * R - T)
     (h : J ≤ a + (1 + B) * (P + Q)) (ha : a ≤ C * exp (-(κ * (R - |s - R|))))
@@ -403,9 +419,10 @@ private theorem le_mul_add_of_neck {J a P Q ε C κ B R T s : ℝ} (hκ : 0 ≤ 
         mul_nonneg (mul_nonneg hε (exp_pos (κ / 2 * T)).le)
           (exp_pos (-(κ / 2 * (2 * R - s)))).le]
 
-/-- The bound of `norm_jet_sub_preglue_sub_le` beyond the height `2R + T`, from the bounds
-`C e^{-κ (s - 2R)}` of `W` and of the translate of `v`. With `R = 0` it also bounds the jets on the
-ends that do not break (`tendsto_eLpNorm_indicator_jet_sub`). -/
+/-- The bound of {forward}`TauCeti.Floer.norm_jet_sub_preglue_sub_le` beyond the height $`2R + T`,
+from the bounds $`C e^{-\kappa (s - 2R)}` of $`W` and of the translate of $`v`. With $`R = 0` it
+also bounds the jets on the ends that do not break ({forward}`tendsto_eLpNorm_indicator_jet_sub`).
+-/
 private theorem le_mul_add_of_far {J a b ε C κ B R T s : ℝ} (hκ : 0 ≤ κ) (hC : 0 ≤ C)
     (hε : 0 ≤ ε) (hB : 0 ≤ B) (hT : 0 ≤ T) (hs : 2 * R + T ≤ s) (h : J ≤ a + b)
     (ha : a ≤ C * exp (-(κ * (s - 2 * R)))) (hb : b ≤ C * exp (-(κ * (s - 2 * R)))) :
@@ -424,8 +441,8 @@ private theorem le_mul_add_of_far {J a b ε C κ B R T s : ℝ} (hκ : 0 ≤ κ)
         (mul_nonneg he hE₂), mul_nonneg (mul_nonneg (by linarith : (0 : ℝ) ≤ 2 + B) hC)
         (mul_nonneg he hE₁)]
 
-/-- Read at `ζ - (R, 0)`, the jet of `W` minus the translated pre-glued map is the jet of the
-translate of `W` minus the pre-glued map. -/
+/-- Read at $`\zeta - (R, 0)`, the jet of {lean}`W` minus the translated pre-glued map is the jet of
+the translate of {lean}`W` minus the pre-glued map. -/
 private theorem jet_sub_preglue_sub_eq (x : ℝ → V) (U v W : ℝ × ℝ → V) (R : ℝ) (ζ : ℝ × ℝ) :
     jet (W - fun y ↦ preglue x U v R (y - (R, 0))) ζ =
       jet (((fun y ↦ W (y + (R, 0))) - preglue x U v R : ℝ × ℝ → V)) (ζ - (R, 0)) := by
@@ -436,17 +453,18 @@ private theorem jet_sub_preglue_sub_eq (x : ℝ → V) (U v W : ℝ × ℝ → V
   rw [he, jet_comp_add_right]
   exact congrArg _ (sub_eq_add_neg ζ (R, 0)).symm
 
-/-- **The jet of `w - w_R` on the glued end, pointwise.** Read in an end chart of a surface, a
-map pre-glued at that end is `ζ ↦ preglue x U v R (ζ - (R, 0))`, for the reading `U` of the map on
-the surface: it is `U` up to the height `R - 1` and `v(s - 2R, t)` beyond `R + 1`. Let `W`
-be within `ε` of `U` in `C¹` on the window `[T₀, T]` above the height `0 ≤ T₀ < T`, and within `ε`
-of `v(s - 2R, t)` on the window `|s - 2R| ≤ T`. Let `U` and `v` converge to the orbits at the
-rates `C e^{-κ |s|}` beyond distance `T` from their ends, and let `W` be within
-`C e^{-κ (R - |s - R|)}` of the orbit `x` on the neck `T ≤ s ≤ 2R - T` and within
-`C e^{-κ (s - 2R)}` of the orbit `x₊` beyond `2R + T`, all in `C¹`. Then at every point `(s, t)`
-beyond the height `T₀`, the jet of `W` minus the pre-glued map is at most
-`(ε e^{κ T / 2} + (2 + B) C e^{-κ T / 2}) (e^{-κ |s| / 2} + e^{-κ |s - 2R| / 2})`, where `B`
-bounds the derivative of the pre-gluing cutoff. -/
+/-- *The jet of $`w - w_R` on the glued end, pointwise.* Read in an end chart of a surface, a map
+pre-glued at that end is $`\zeta \mapsto \operatorname{preglue}(x, U, v, R)(\zeta - (R, 0))`, for
+the reading {lean}`U` of the map on the surface: it is {lean}`U` up to the height $`R - 1` and
+$`v(s - 2R, t)` beyond $`R + 1`. Let {lean}`W` be within {lean}`ε` of {lean}`U` in $`C^1` on the
+window $`[T_0, T]` above the height $`0 \le T_0 < T`, and within {lean}`ε` of $`v(s - 2R, t)` on the
+window $`|s - 2R| \le T`. Let {lean}`U` and {lean}`v` converge to the orbits at the rates
+$`C e^{-\kappa |s|}` beyond distance {lean}`T` from their ends, and let {lean}`W` be within
+$`C e^{-\kappa (R - |s - R|)}` of the orbit {lean}`x` on the neck $`T \le s \le 2R - T` and within
+$`C e^{-\kappa (s - 2R)}` of the orbit $`x_+` beyond $`2R + T`, all in $`C^1`. Then at every point
+$`(s, t)` beyond the height {lean}`T₀`, the jet of {lean}`W` minus the pre-glued map is at most
+$`(\varepsilon e^{\kappa T / 2} + (2 + B) C e^{-\kappa T / 2}) (e^{-\kappa |s| / 2} + e^{-\kappa |s - 2R| / 2})`,
+where {lean}`B` bounds the derivative of the pre-gluing cutoff. -/
 private theorem norm_jet_sub_preglue_sub_le {x xp : ℝ → V} {U v W : ℝ × ℝ → V}
     {R T T₀ ε C κ B : ℝ} (hx : Differentiable ℝ x)
     (hU : ∀ ζ : ℝ × ℝ, T₀ < ζ.1 → DifferentiableAt ℝ U ζ) (hv : Differentiable ℝ v)
@@ -523,18 +541,21 @@ private theorem norm_jet_sub_preglue_sub_le {x xp : ℝ → V} {U v W : ℝ × �
     exact le_mul_add_of_far hκ hC hε hB0 hT hsv h (hWp s hsv t ht)
       (hvp (s - 2 * R) (by linarith) t ht)
 
-/-- **On the glued end, the jets of `w_k - w_{R_k}` tend to zero in `Lᵖ` of the strip.** Read in
-an end chart of a surface, such as an end of a pair of pants or of a PSS plane, let `U` be the
-reading of a map broken at that end along the loop `x`, and `v` a cylinder converging to `x` as
-`s → -∞` and to a loop `x₊` as `s → ∞`. Let `W_k` converge to `U` in `C¹` on every window
-`[T₀, T] × [0, 1]`, `0 ≤ T₀`, and its translates `W_k(s + 2R_k, t)` to `v` in `C¹` locally
-uniformly, for gluing parameters `R_k → ∞`. Suppose that, in `C¹` and with constants independent of
-`k`, `U` is within `C e^{-κ s}` of the stationary cylinder over `x` as `s → ∞`, `v` is within
-`C e^{κ s}` of it as `s → -∞` and within `C e^{-κ s}` of that over `x₊` as `s → ∞`, and `W_k` is
-within `C e^{-κ (R_k - |s - R_k|)}` of the stationary cylinder over `x` on the neck
-`|s - R_k| ≤ R_k - T₁` and within `C e^{-κ (s - 2R_k)}` of that over `x₊` for `s ≥ 2R_k + T₁`.
-Then beyond the height `T₀` the jets of `W_k` minus the pre-glued maps
-`ζ ↦ preglue x U v R_k (ζ - (R_k, 0))` tend to zero in `Lᵖ` of the strip. -/
+/-- *On the glued end, the jets of $`w_k - w_{R_k}` tend to zero in $`L^p` of the strip.* Read in an
+end chart of a surface, such as an end of a pair of pants or of a PSS plane, let {lean}`U` be the
+reading of a map broken at that end along the loop {lean}`x`, and {lean}`v` a cylinder converging to
+{lean}`x` as $`s \to -\infty` and to a loop $`x_+` as $`s \to \infty`. Let $`W_k` converge to
+{lean}`U` in $`C^1` on every window $`[T_0, T] \times [0, 1]`, $`0 \le T_0`, and its translates
+$`W_k(s + 2R_k, t)` to {lean}`v` in $`C^1` locally uniformly, for gluing parameters
+$`R_k \to \infty`. Suppose that, in $`C^1` and with constants independent of $`k`, {lean}`U` is
+within $`C e^{-\kappa s}` of the stationary cylinder over {lean}`x` as $`s \to \infty`, {lean}`v` is
+within $`C e^{\kappa s}` of it as $`s \to -\infty` and within $`C e^{-\kappa s}` of that over $`x_+`
+as $`s \to \infty`, and $`W_k` is within $`C e^{-\kappa (R_k - |s - R_k|)}` of the stationary
+cylinder over {lean}`x` on the neck $`|s - R_k| \le R_k - T_1` and within
+$`C e^{-\kappa (s - 2R_k)}` of that over $`x_+` for $`s \ge 2R_k + T_1`. Then beyond the height
+{lean}`T₀` the jets of $`W_k` minus the pre-glued maps
+$`\zeta \mapsto \operatorname{preglue}(x, U, v, R_k)(\zeta - (R_k, 0))` tend to zero in $`L^p` of
+the strip. -/
 theorem tendsto_eLpNorm_indicator_jet_sub_preglue {ι : Type*} {l : Filter ι}
     {x xp : ℝ → V} {U v : ℝ × ℝ → V} {W : ι → ℝ × ℝ → V} {R : ι → ℝ} {C κ T₁ T₀ : ℝ}
     (p : ℝ≥0∞) (hp : p ≠ 0) (hκ : 0 < κ) (hT₀ : 0 ≤ T₀) (hR : Tendsto R l atTop)
@@ -605,11 +626,11 @@ theorem tendsto_eLpNorm_indicator_jet_sub_preglue {ι : Type*} {l : Filter ι}
   · rw [indicator_of_notMem (show z + (R k, 0) ∉ {ζ : ℝ × ℝ | T₀ < ζ.1} from hzT), norm_zero]
     positivity
 
-/-- **On an end that does not break, the jets of `w_k - u` tend to zero in `Lᵖ` of the strip.**
-Read in an end chart of a surface, let `W_k` converge to `U` in `C¹` on every window
-`[T₀, T]`, and let `W_k` and `U` be within `C e^{-κ s}` of the orbit `y` beyond a height `T₁`,
-with constants independent of `k`. Then beyond the height `T₀` the jets of `W_k - U` tend to zero in
-`Lᵖ` of the strip. -/
+/-- *On an end that does not break, the jets of $`w_k - u` tend to zero in $`L^p` of the strip.*
+Read in an end chart of a surface, let $`W_k` converge to {lean}`U` in $`C^1` on every window
+$`[T_0, T]`, and let $`W_k` and {lean}`U` be within $`C e^{-\kappa s}` of the orbit {lean}`y` beyond
+a height {lean}`T₁`, with constants independent of $`k`. Then beyond the height {lean}`T₀` the jets
+of $`W_k - U` tend to zero in $`L^p` of the strip. -/
 theorem tendsto_eLpNorm_indicator_jet_sub {ι : Type*} {l : Filter ι} {y : ℝ → V}
     {U : ℝ × ℝ → V} {W : ι → ℝ × ℝ → V} {C κ T₁ T₀ : ℝ} (p : ℝ≥0∞) (hp : p ≠ 0) (hκ : 0 < κ)
     (hT₀ : 0 ≤ T₀) (hU : ∀ ζ : ℝ × ℝ, T₀ < ζ.1 → DifferentiableAt ℝ U ζ)

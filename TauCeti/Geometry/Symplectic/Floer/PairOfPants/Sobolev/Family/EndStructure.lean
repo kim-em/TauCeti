@@ -11,48 +11,55 @@ import TauCeti.Analysis.Fredholm.SemiFredholm
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.End.Model
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pair-of-pants operator along a family of end structures
 
-Let `u` be a `C¹` map on the pair of pants `S = ℂ ∖ {0, 1}` into a finite-dimensional symplectic
-inner product space `(V, ω)` whose ends are one-periodic orbits: beyond a height `R` of every end
-`q`, read in the positive end chart `φ'_q`, `u ∘ φ'_q` is an orbit `x_q` of the end Hamiltonian
-`H'_q` (`TauCeti.Floer.positiveEndHamiltonian`). Let `(J_p, K_s, K_t)` be a family of Floer data
-on `S`, with a parameter `p` in a real normed space, whose perturbation is fixed and equal to the
-pair-of-pants perturbation of `H` beyond the height `R`, and whose almost complex structures are,
-beyond that height, structures `J_{p,q}(t)` of the end coordinate `t` that may move with `p`. This
-file shows, in the namespace `TauCeti.SymplecticForm`:
+Let $`u` be a $`C^1` map on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` into a
+finite-dimensional symplectic inner product space $`(V, \omega)` whose ends are one-periodic orbits:
+beyond a height $`R` of every end $`q`, read in the positive end chart $`\varphi'_q`,
+$`u \circ \varphi'_q` is an orbit $`x_q` of the end Hamiltonian $`H'_q`
+({name}`TauCeti.Floer.positiveEndHamiltonian`). Let $`(J_p, K_s, K_t)` be a family of Floer data on
+$`S`, with a parameter $`p` in a real normed space, whose perturbation is fixed and equal to the
+pair-of-pants perturbation of $`H` beyond the height $`R`, and whose almost complex structures are,
+beyond that height, structures $`J_{p,q}(t)` of the end coordinate $`t` that may move with $`p`.
+This file shows, in the namespace {name}`TauCeti.SymplecticForm`:
 
-* **Continuity.** If the structures `J_{p,q}(t)` along the orbits depend continuously on `(p, t)`,
-  the realizations `D_u : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operators of the
-  members depend continuously on `p` in the operator norm
-  (`continuousOn_floerConformalSobolevOperator_of_endStructure_family`).
-* **The Fredholm property and the index.** Along a preconnected set of real parameters, with
-  structures compatible with `ω` along `u` and nondegenerate orbits, the operators of all members
-  are Fredholm as soon as one is, and then they all have the same index
-  (`isFredholm_floerConformalSobolevOperator_and_index_eq_of_endStructure_family`). The end
-  structures are then compatible with `ω` along the orbits, since `u` is the orbit on the ends.
+* *Continuity.* If the structures $`J_{p,q}(t)` along the orbits depend continuously on $`(p, t)`,
+  the realizations $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operators of the
+  members depend continuously on $`p` in the operator norm
+  ({forward (full := TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_of_endStructure_family)}`continuousOn_floerConformalSobolevOperator_of_endStructure_family`).
+* *The Fredholm property and the index.* Along a preconnected set of real parameters, with
+  structures compatible with $`\omega` along $`u` and nondegenerate orbits, the operators of all
+  members are Fredholm as soon as one is, and then they all have the same index
+  ({forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_endStructure_family)}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_endStructure_family`).
+  The end structures are then compatible with $`\omega` along the orbits, since $`u` is the orbit on
+  the ends.
 
 The family with fixed end structures and moving end Hamiltonians is treated in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Family`; there the map need only converge
-to the orbits. Here the end structures move, and the comparison of the coefficient fields far out
-on the ends uses that `u` is the orbit there. Such a map solves the Floer equation of every member
-far out on the ends, and its loops converge to the orbits with slice defects tending to zero
-(`isComplexLinearMap_perturbedFDeriv_and_tendstoUniformlyOn_of_comp_positiveEndChart_eq`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit`). At a point `w = φ'_q(ζ)` of such an
-end, along the orbit `x`, the coefficient fields on conformal jets of the cylindrical weight of the
-operators of two structures `J`, `J'` differ by at most
-`(1 + ‖D_t‖ / 2π) ‖J(w, x t) - J'(w, x t)‖`, where `D_t = dX_{H'_q(t)}(x(t))`
-(`mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndChart_le_of_orbit`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Operator`).
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Family`; there the map need
+only converge to the orbits. Here the end structures move, and the comparison of the coefficient
+fields far out on the ends uses that $`u` is the orbit there. Such a map solves the Floer equation
+of every member far out on the ends, and its loops converge to the orbits with slice defects tending
+to zero
+({name (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_and_tendstoUniformlyOn_of_comp_positiveEndChart_eq)}`isComplexLinearMap_perturbedFDeriv_and_tendstoUniformlyOn_of_comp_positiveEndChart_eq`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit`). At a point
+$`w = \varphi'_q(\zeta)` of such an end, along the orbit $`x`, the coefficient fields on conformal
+jets of the cylindrical weight of the operators of two structures $`J`, $`J'` differ by at most
+$`(1 + \|D_t\| / 2\pi) \|J(w, x t) - J'(w, x t)\|`, where $`D_t = dX_{H'_q(t)}(x(t))`
+({name (full := TauCeti.SymplecticForm.mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndChart_le_of_orbit)}`mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndChart_le_of_orbit`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Operator`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the homotopy invariance of the index of `∂s + J ∂t + S`,
-  which depends on the almost complex structures only through a contractible choice.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the homotopy invariance of the index of
+  $`\partial s + J \partial t + S`, which depends on the almost complex structures only through a
+  contractible choice.
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants operator.
 -/
 
@@ -70,10 +77,10 @@ open Floer ConformalSobolev ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The ends of a member.** For a family of data as in
-`continuousOn_floerConformalSobolevOperator_of_endStructure_family`, every member `p ∈ s` satisfies
-the end hypotheses of the Fredholm theory of the pair-of-pants operator beyond the height
-`max R 2 + 1`. -/
+/-- *The ends of a member.* For a family of data as in
+{forward}`continuousOn_floerConformalSobolevOperator_of_endStructure_family`, every member
+$`p \in s` satisfies the end hypotheses of the Fredholm theory of the pair-of-pants operator beyond
+the height {lean}`max R 2 + 1`. -/
 private theorem isComplexLinearMap_perturbedFDeriv_and_tendstoUniformlyOn_of_endStructure
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {x : Puncture → ℝ → V}
@@ -102,11 +109,11 @@ private theorem isComplexLinearMap_perturbedFDeriv_and_tendstoUniformlyOn_of_end
     (fun q ζ hζ ↦ hJeq p hp q ζ (hRT.trans hζ)) (fun q z hz hzT ↦ hK q z hz (hRT.trans hzT)) hu
     (fun q ζ hζ ↦ hux q ζ (hRT.trans hζ))
 
-/-- **Two members on an end.** For a family of data as in
-`continuousOn_floerConformalSobolevOperator_of_endStructure_family`, at a point `φ'_q(ζ)` beyond the
-height `max R 2 + 1` the coefficient fields on conformal jets of two members `p` and `p'` differ by
-at most `(1 + ‖D_t‖ / 2π)` times the difference of their end structures at `x_q(t)`, where
-`D_t = dX_{H'_q(t)}(x_q(t))`. -/
+/-- *Two members on an end.* For a family of data as in
+{forward}`continuousOn_floerConformalSobolevOperator_of_endStructure_family`, at a point
+$`\varphi'_q(\zeta)` beyond the height {lean}`max R 2 + 1` the coefficient fields on conformal jets
+of two members {lean}`p` and {lean}`p'` differ by at most $`(1 + \|D_t\| / 2\pi)` times the
+difference of their end structures at $`x_q(t)`, where $`D_t = dX_{H'_q(t)}(x_q(t))`. -/
 private theorem mul_norm_floerConformalJetCoeff_sub_le_of_endStructure
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {x : Puncture → ℝ → V}
@@ -159,11 +166,11 @@ private theorem mul_norm_floerConformalJetCoeff_sub_le_of_endStructure
     (J' := fun z ↦ J (p', z)) (by linarith [le_max_right R 2]) (hx q ζ.2) hux' (hu _ hzS)
     (hfl p hp) (hfl p' hp')
 
-/-- **Uniform closeness on the ends.** Under the hypotheses of
-`continuousOn_floerConformalSobolevOperator_of_endStructure_family`, for every `ε > 0` and every
-member `p ∈ s` near `lam ∈ s`, the coefficient fields on conformal jets of the members `p` and
-`lam` are within `ε` of each other at every point of `S` off the truncation `S_T`,
-`T = max R 2 + 1`. -/
+/-- *Uniform closeness on the ends.* Under the hypotheses of
+{forward}`continuousOn_floerConformalSobolevOperator_of_endStructure_family`, for every
+$`\varepsilon > 0` and every member $`p \in s` near {lean}`lam ∈ s`, the coefficient fields on
+conformal jets of the members $`p` and {lean}`lam` are within {lean}`ε` of each other at every point
+of $`S` off the truncation $`S_T`, {forward_lean}`T = max R 2 + 1`. -/
 private theorem eventually_forall_norm_floerConformalJetCoeff_sub_le_of_endStructure
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {x : Puncture → ℝ → V}
@@ -222,17 +229,18 @@ private theorem eventually_forall_norm_floerConformalJetCoeff_sub_le_of_endStruc
         · exact hB q ζ.2 (Ico_subset_Icc_self hζ2)
     _ = 2 * π * ε := by field_simp [(hpos q).ne']
 
-/-- **Continuity of the pair-of-pants operators along a family of end structures.** Let
-`(J_p, K_s, K_t)`, for `p` in a subset `s` of a normed space `P`, be a family of Floer data on `S`
-whose perturbation is fixed and equal to the pair-of-pants perturbation of period-one `C²`
-Hamiltonians `H` beyond the height `R` of every end, and whose structures there are, in the
-positive end chart `φ'_q`, structures `J_{p,q}(t)` of the end coordinate, `C¹` in `t` and the
-point. Let `u` be `C¹` on `S`, with `u ∘ φ'_q` a one-periodic orbit `x_q` of the end Hamiltonian
-`H'_q` beyond `R`, and let the structures be `C¹` jointly in the parameter, the domain point and
-the target point along the graph of `u`, and the data `C²` along it. If the end structures along
-the orbits, `(p, t) ↦ J_{p,q}(t)(x_q(t))`, are continuous on `s × ℝ`, then the realizations
-`D_u : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operators of the members depend
-continuously on `p ∈ s` in the operator norm. -/
+/-- *Continuity of the pair-of-pants operators along a family of end structures.* Let
+$`(J_p, K_s, K_t)`, for $`p` in a subset {lean}`s` of a normed space {lean}`P`, be a family of Floer
+data on $`S` whose perturbation is fixed and equal to the pair-of-pants perturbation of period-one
+$`C^2` Hamiltonians {lean}`H` beyond the height {lean}`R` of every end, and whose structures there
+are, in the positive end chart $`\varphi'_q`, structures $`J_{p,q}(t)` of the end coordinate, $`C^1`
+in $`t` and the point. Let {lean}`u` be $`C^1` on $`S`, with $`u \circ \varphi'_q` a one-periodic
+orbit $`x_q` of the end Hamiltonian $`H'_q` beyond {lean}`R`, and let the structures be $`C^1`
+jointly in the parameter, the domain point and the target point along the graph of {lean}`u`, and
+the data $`C^2` along it. If the end structures along the orbits,
+$`(p, t) \mapsto J_{p,q}(t)(x_q(t))`, are continuous on $`s \times \mathbb{R}`, then the
+realizations $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operators of the members
+depend continuously on $`p \in s` in the operator norm. -/
 theorem continuousOn_floerConformalSobolevOperator_of_endStructure_family (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {x : Puncture → ℝ → V}
@@ -299,15 +307,16 @@ theorem continuousOn_floerConformalSobolevOperator_of_endStructure_family (ω : 
       (isOpen_thricePuncturedSphereReal.mem_nhds hz))
     (isWeight_cylindricalWeight.pos _ hz)
 
-/-- **The Fredholm property and the index of the pair-of-pants operator along a family of end
-structures.** Let `(J_μ, K_s, K_t)`, for `μ` in a preconnected set `P` of real parameters, be a
-family of Floer data on `S` as in
-`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_of_endStructure_family`, along a
-map `u` whose ends are the one-periodic orbits `x_q` beyond the height `R`. Suppose that the orbits
-are nondegenerate, that the end Hamiltonians have globally Lipschitz suspended vector fields, and
-that the structures of every member are compatible with `ω` along `u` (and hence, as the ends of
-`u` are the orbits, its end structures are compatible with `ω` along the orbits). If the operator
-of the member `μ₀` is Fredholm, then so is that of every member `μ₁ ∈ P`, with the same index. -/
+/-- *The Fredholm property and the index of the pair-of-pants operator along a family of end
+structures.* Let $`(J_{\mu}, K_s, K_t)`, for $`\mu` in a preconnected set {lean}`P` of real
+parameters, be a family of Floer data on $`S` as in
+{name}`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_of_endStructure_family`,
+along a map {lean}`u` whose ends are the one-periodic orbits $`x_q` beyond the height {lean}`R`.
+Suppose that the orbits are nondegenerate, that the end Hamiltonians have globally Lipschitz
+suspended vector fields, and that the structures of every member are compatible with {lean}`ω` along
+{lean}`u` (and hence, as the ends of {lean}`u` are the orbits, its end structures are compatible
+with {lean}`ω` along the orbits). If the operator of the member {lean}`μ₀` is Fredholm, then so is
+that of every member $`\mu_1 \in P`, with the same index. -/
 theorem isFredholm_floerConformalSobolevOperator_and_index_eq_of_endStructure_family
     (ω : SymplecticForm V) {P : Set ℝ} (hP : IsPreconnected P) {μ₀ μ₁ : ℝ} (hμ₀ : μ₀ ∈ P)
     (hμ₁ : μ₁ ∈ P) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)

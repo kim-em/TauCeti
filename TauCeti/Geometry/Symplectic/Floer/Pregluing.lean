@@ -17,93 +17,103 @@ import TauCeti.Analysis.Calculus.FDeriv.Remainder
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.Analysis.Sobolev.Strip.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pre-gluing Floer cylinders broken at an orbit
 
-Let `(V, ω)` be a symplectic vector space, `H_t` a Hamiltonian and `J_t(y)` a family of
-endomorphisms, and consider the Floer operator of the cylindrical datum `K = H_t dt`,
+Let $`(V, \omega)` be a symplectic vector space, $`H_t` a Hamiltonian and $`J_t(y)` a family of
+endomorphisms, and consider the Floer operator of the cylindrical datum $`K = H_t dt`,
 
-`F(w) = ∂s w + J_t(w) (∂t w - X_{H_t}(w))`
+$`F(w) = \partial s w + J_t(w) (\partial t w - X_{H_t}(w))`
 
-(`TauCeti.SymplecticForm.floerOperator`). A broken Floer trajectory consists of a solution `u`
-whose loops converge to an orbit `x` as `s → +∞` and a solution `v` whose loops converge to the
-same orbit as `s → -∞`. The first step of gluing such a pair is the *pre-glued map*
+({name}`TauCeti.SymplecticForm.floerOperator`). A broken Floer trajectory consists of a solution
+$`u` whose loops converge to an orbit $`x` as $`s \to +\infty` and a solution $`v` whose loops
+converge to the same orbit as $`s \to -\infty`. The first step of gluing such a pair is the
+_pre-glued map_
 
-`w_R(s, t) = x(t) + ρ(s) (u(s + R, t) - x(t)) + ρ(-s) (v(s - R, t) - x(t))`
+$`w_R(s, t) = x(t) + \rho(s) (u(s + R, t) - x(t)) + \rho(-s) (v(s - R, t) - x(t))`
 
-(`TauCeti.Floer.preglue`), where `ρ` is a fixed smooth cutoff equal to `1` on `(-∞, -1]` and to `0`
-on `[1, ∞)` (`TauCeti.Floer.pregluingCutoff`). It agrees with the translate `u(· + R, ·)` for
-`s ≤ -1` and with `v(· - R, ·)` for `s ≥ 1`, and interpolates between them through the orbit on the
-neck `|s| ≤ 1`. The gluing theorem corrects `w_R` to an actual solution by a Newton iteration,
-which needs the error `F(w_R)` to be small. This file proves that it is.
+({forward}`TauCeti.Floer.preglue`), where $`\rho` is a fixed smooth cutoff equal to $`1` on
+$`(-\infty, -1]` and to $`0` on $`[1, \infty)` ({forward}`TauCeti.Floer.pregluingCutoff`). It agrees
+with the translate $`u(\cdot + R, \cdot)` for $`s \le -1` and with $`v(\cdot - R, \cdot)` for
+$`s \ge 1`, and interpolates between them through the orbit on the neck $`|s| \le 1`. The gluing
+theorem corrects $`w_R` to an actual solution by a Newton iteration, which needs the error $`F(w_R)`
+to be small. This file proves that it is.
 
-* **The Floer operator near a stationary cylinder.** For any map `w`, writing `ξ = w - x` and
-  `Dξ = dw - (σ, τ) ↦ τ X_{H_t}(x(t))` for the derivative of `ξ` when `x` is an orbit,
-  `‖F(w)‖ ≤ (1 + M) ‖Dξ‖ + M L ‖ξ‖` whenever `‖J_t(w)‖ ≤ M` and
-  `‖X_{H_t}(w) - X_{H_t}(x)‖ ≤ L ‖ξ‖` (`TauCeti.SymplecticForm.norm_floerOperator_le`). So a map
-  `C¹`-close to the stationary cylinder over `x` is an approximate solution.
-* **The pre-glued map.** It is `Cⁿ` where `x`, `u` and `v` are
-  (`TauCeti.Floer.contDiffAt_preglue`), differentiable where they are
-  (`TauCeti.Floer.differentiableAt_preglue`), and of period one in `t` when they are
-  (`TauCeti.Floer.periodic_preglue`). It takes values in a subspace wherever `x`, `u` and `v` do
-  at the points it reads (`TauCeti.Floer.preglue_mem`), so it keeps the linear boundary
-  conditions of strips. Its distance from `x` and the distance of its derivative from
-  that of the stationary cylinder are controlled by those of `u` and `v`
-  (`TauCeti.Floer.norm_preglue_sub_le`, `TauCeti.Floer.norm_fderiv_preglue_sub_le`), which bounds
-  the derivative of `w_R` (`TauCeti.Floer.norm_fderiv_preglue_le`); for the
-  `t`-derivative no derivative of the cutoff enters
-  (`TauCeti.Floer.norm_fderiv_preglue_apply_sub_le`), so bounds on the `t`-derivatives of `x`, `u`
-  and `v` bound that of `w_R` uniformly in `R` (`TauCeti.Floer.norm_fderiv_preglue_apply_le`); in
-  particular it is bounded independently of `R` when the `t`-derivatives of `u` and `v` are bounded
-  and `x` is a periodic orbit (`TauCeti.SymplecticForm.exists_forall_norm_fderiv_preglue_apply_le`).
-* **Locality.** For `s < -1` the Floer operator of `w_R` is that of `u` at `(s + R, t)`, and for
-  `s > 1` that of `v` at `(s - R, t)`
-  (`TauCeti.SymplecticForm.floerOperator_preglue_of_lt_neg_one`,
-  `TauCeti.SymplecticForm.floerOperator_preglue_of_one_lt`). If `u` and `v` are solutions, the
-  error is supported in the neck (`TauCeti.SymplecticForm.floerOperator_preglue_eq_zero`), so a
-  bound on the neck bounds it everywhere
-  (`TauCeti.SymplecticForm.norm_floerOperator_preglue_le_of_floerOperator_eq_zero`).
-* **The error on the neck.** On the neck, `‖F(w_R)‖` is bounded by a constant times the
-  `C¹` distances of `u` from `x` at `s + R` and of `v` from `x` at `s - R`
-  (`TauCeti.SymplecticForm.norm_floerOperator_preglue_le`).
-* **Exponential smallness.** If `u` and `v` converge to `x` exponentially in `C¹`, at the rate `κ`,
-  as finite-energy solutions at a nondegenerate orbit do, then the error on the neck is
-  `O(e^{-κ R})` uniformly
-  (`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le`). Where `u` and `v`
-  solve the Floer equation the error vanishes off the neck, so the bound extends to every point
-  at which `w_R` is a translate of a solution
-  (`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le_of_eqOn`), such as the
-  points of a half-cylinder on which `u` is a solution; for solutions `u` and `v` on the whole
-  cylinder it bounds the error on all of `ℝ × [0, 1]` (`TauCeti.SymplecticForm.`
-  `exists_eventually_norm_floerOperator_preglue_le_of_floerOperator_eq_zero`). The same rates give
-  the uniform convergence in `t` of `u`, `v` and their derivatives at the ends
-  (`TauCeti.tendstoUniformly_ends_of_exp`), the form of the end hypotheses of the linear
-  gluing estimates.
-* **The error in `Lᵖ`.** Since the error of two solutions is supported in the neck, which has
-  area `2`, its `Lᵖ` norm on `ℝ × [0, 1]` is also `O(e^{-κ R})`, uniformly in `1 ≤ p ≤ ∞`
-  (`TauCeti.SymplecticForm.`
-  `exists_eventually_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero`); in particular
-  the error lies in `Lᵖ` (`TauCeti.SymplecticForm.`
-  `exists_eventually_memLp_and_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero`, by
-  `TauCeti.exists_eventually_memLp_and_toReal_eLpNorm_le`). This is the form of the error that
-  the Newton iteration in `W^{1,p}` consumes. Both rest on the
-  bound of the error on the neck in `Lᵖ` (`TauCeti.SymplecticForm.`
-  `eLpNorm_indicator_floerOperator_preglue_le`), which also serves data that are
-  cylindrical only near the neck. The error is measurable because the Floer operator of a
-  continuous map is (`TauCeti.SymplecticForm.aestronglyMeasurable_floerOperator`).
+* *The Floer operator near a stationary cylinder.* For any map $`w`, writing $`\xi = w - x` and
+  $`D\xi = dw - (\sigma, \tau) \mapsto \tau X_{H_t}(x(t))` for the derivative of $`\xi` when $`x` is
+  an orbit, $`\|F(w)\| \le (1 + M) \|D\xi\| + M L \|\xi\|` whenever $`\|J_t(w)\| \le M` and
+  $`\|X_{H_t}(w) - X_{H_t}(x)\| \le L \|\xi\|`
+  ({forward}`TauCeti.SymplecticForm.norm_floerOperator_le`). So a map $`C^1`-close to the stationary
+  cylinder over $`x` is an approximate solution.
+* *The pre-glued map.* It is $`C^n` where $`x`, $`u` and $`v` are
+  ({forward}`TauCeti.Floer.contDiffAt_preglue`), differentiable where they are
+  ({forward}`TauCeti.Floer.differentiableAt_preglue`), and of period one in $`t` when they are
+  ({forward}`TauCeti.Floer.periodic_preglue`). It takes values in a subspace wherever $`x`, $`u` and
+  $`v` do at the points it reads ({forward}`TauCeti.Floer.preglue_mem`), so it keeps the linear
+  boundary conditions of strips. Its distance from $`x` and the distance of its derivative from that
+  of the stationary cylinder are controlled by those of $`u` and $`v`
+  ({forward}`TauCeti.Floer.norm_preglue_sub_le`,
+  {forward}`TauCeti.Floer.norm_fderiv_preglue_sub_le`), which bounds the derivative of $`w_R`
+  ({forward}`TauCeti.Floer.norm_fderiv_preglue_le`); for the $`t`-derivative no derivative of the
+  cutoff enters ({forward}`TauCeti.Floer.norm_fderiv_preglue_apply_sub_le`), so bounds on the
+  $`t`-derivatives of $`x`, $`u` and $`v` bound that of $`w_R` uniformly in $`R`
+  ({forward}`TauCeti.Floer.norm_fderiv_preglue_apply_le`); in particular it is bounded independently
+  of $`R` when the $`t`-derivatives of $`u` and $`v` are bounded and $`x` is a periodic orbit
+  ({forward}`TauCeti.SymplecticForm.exists_forall_norm_fderiv_preglue_apply_le`).
+* *Locality.* For $`s < -1` the Floer operator of $`w_R` is that of $`u` at $`(s + R, t)`, and for
+  $`s > 1` that of $`v` at $`(s - R, t)`
+  ({forward}`TauCeti.SymplecticForm.floerOperator_preglue_of_lt_neg_one`,
+  {forward}`TauCeti.SymplecticForm.floerOperator_preglue_of_one_lt`). If $`u` and $`v` are
+  solutions, the error is supported in the neck
+  ({forward}`TauCeti.SymplecticForm.floerOperator_preglue_eq_zero`), so a bound on the neck bounds
+  it everywhere
+  ({forward}`TauCeti.SymplecticForm.norm_floerOperator_preglue_le_of_floerOperator_eq_zero`).
+* *The error on the neck.* On the neck, $`\|F(w_R)\|` is bounded by a constant times the
+  $`C^1` distances of $`u` from $`x` at $`s + R` and of $`v` from $`x` at $`s - R`
+  ({forward}`TauCeti.SymplecticForm.norm_floerOperator_preglue_le`).
+* *Exponential smallness.* If $`u` and $`v` converge to $`x` exponentially in $`C^1`, at the rate
+  $`\kappa`, as finite-energy solutions at a nondegenerate orbit do, then the error on the neck is
+  $`O(e^{-\kappa R})` uniformly
+  ({forward}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le`). Where $`u`
+  and $`v` solve the Floer equation the error vanishes off the neck, so the bound extends to every
+  point at which $`w_R` is a translate of a solution
+  ({forward}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le_of_eqOn`), such
+  as the points of a half-cylinder on which $`u` is a solution; for solutions $`u` and $`v` on the
+  whole cylinder it bounds the error on all of $`\mathbb{R} \times [0, 1]` (theorem
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le_of_floerOperator_eq_zero)}`exists_eventually_norm_floerOperator_preglue_le_of_floerOperator_eq_zero`).
+  The same rates give the uniform convergence in $`t` of $`u`, $`v` and their derivatives at the
+  ends
+  ({name (scope := "TauCeti.Topology.UniformSpace.UniformConvergence.Rate")}`TauCeti.tendstoUniformly_ends_of_exp`),
+  the form of the end hypotheses of the linear gluing estimates.
+* *The error in $`L^p`.* Since the error of two solutions is supported in the neck, which has area
+  $`2`, its $`L^p` norm on $`\mathbb{R} \times [0, 1]` is also $`O(e^{-\kappa R})`, uniformly in
+  $`1 \le p \le \infty` (theorem
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero)}`exists_eventually_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero`);
+  in particular the error lies in $`L^p` (theorem
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero)}`exists_eventually_memLp_and_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero`,
+  by {name}`TauCeti.exists_eventually_memLp_and_toReal_eLpNorm_le`). This is the form of the error
+  that the Newton iteration in $`W^{1,p}` consumes. Both rest on the bound of the error on the neck
+  in $`L^p` (theorem
+  {forward (full := TauCeti.SymplecticForm.eLpNorm_indicator_floerOperator_preglue_le)}`eLpNorm_indicator_floerOperator_preglue_le`),
+  which also serves data that are cylindrical only near the neck. The error is measurable because
+  the Floer operator of a continuous map is
+  ({name}`TauCeti.SymplecticForm.aestronglyMeasurable_floerOperator`).
 
-Estimates are stated on the fundamental domain `t ∈ [0, 1]` of the cylinder, so they assume no
+Estimates are stated on the fundamental domain $`t \in [0, 1]` of the cylinder, so they assume no
 periodicity. The construction is local in the cylindrical coordinates, so it applies equally at a
-cylindrical end of a pair of pants, where the perturbation is `H_t dt`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing`). The Sobolev setting, the right
-inverse of the linearized operator and the Newton iteration are not treated here.
+cylindrical end of a pair of pants, where the perturbation is $`H_t dt`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing`). The Sobolev
+setting, the right inverse of the linearized operator and the Newton iteration are not treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), on gluing Floer trajectories.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Chapter 10, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Chapter 10, on the
   pre-gluing construction for pseudoholomorphic curves and its error estimate.
 -/
 
@@ -122,8 +132,8 @@ namespace SymplecticForm
 
 variable [FiniteDimensional ℝ V]
 
-/-- The Floer operator of the cylindrical datum `K = H_t dt`, written in terms of `ξ = w - x` and
-`Dξ = dw - (σ, τ) ↦ τ X_{H_t}(x(t))`. -/
+/-- The Floer operator of the cylindrical datum $`K = H_t dt`, written in terms of $`\xi = w - x`
+and $`D\xi = dw - (\sigma, \tau) \mapsto \tau X_{H_t}(x(t))`. -/
 private theorem floerOperator_eq_sub (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (H : ℝ → V → ℝ) (x : ℝ → V) (w : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ω.floerOperator J (fun _ _ ↦ 0) (fun p ↦ H p.2) w z =
@@ -137,11 +147,11 @@ private theorem floerOperator_eq_sub (ω : SymplecticForm V) (J : ℝ × ℝ →
   congr 2
   abel
 
-/-- **The Floer operator near a stationary cylinder.** For the cylindrical datum `K = H_t dt`, let
-`w` be any map and `x` any loop, and put `ξ = w - x` and `Dξ = dw - (σ, τ) ↦ τ X_{H_t}(x(t))`, the
-derivative of `ξ` when `x` is an orbit. If `‖J_z(w z)‖ ≤ M` and
-`‖X_{H_t}(w z) - X_{H_t}(x t)‖ ≤ L ‖ξ z‖` at `z = (s, t)`, then
-`‖F(w)(z)‖ ≤ (1 + M) ‖Dξ(z)‖ + M L ‖ξ(z)‖`. -/
+/-- *The Floer operator near a stationary cylinder.* For the cylindrical datum $`K = H_t dt`, let
+{lean}`w` be any map and {lean}`x` any loop, and put $`\xi = w - x` and
+$`D\xi = dw - (\sigma, \tau) \mapsto \tau X_{H_t}(x(t))`, the derivative of $`\xi` when {lean}`x` is
+an orbit. If $`\|J_z(w z)\| \le M` and $`\|X_{H_t}(w z) - X_{H_t}(x t)\| \le L \|\xi z\|` at
+$`z = (s, t)`, then $`\|F(w)(z)\| \le (1 + M) \|D\xi(z)\| + M L \|\xi(z)\|`. -/
 theorem norm_floerOperator_le (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V}
     {H : ℝ → V → ℝ} {x : ℝ → V} {w : ℝ × ℝ → V} {z : ℝ × ℝ} {M L : ℝ}
     (hJ : ‖J z (w z)‖ ≤ M)
@@ -167,16 +177,16 @@ end SymplecticForm
 
 namespace Floer
 
-/-- The cutoff function of pre-gluing: smooth, with values in `[0, 1]`, equal to `1` on `(-∞, -1]`
-and to `0` on `[1, ∞)`. -/
+/-- The cutoff function of pre-gluing: smooth, with values in $`[0, 1]`, equal to $`1` on
+$`(-\infty, -1]` and to $`0` on $`[1, \infty)`. -/
 noncomputable def pregluingCutoff (s : ℝ) : ℝ :=
   Real.smoothTransition ((1 - s) / 2)
 
-/-- The cutoff is `1` on `(-∞, -1]`. -/
+/-- The cutoff is $`1` on $`(-\infty, -1]`. -/
 theorem pregluingCutoff_of_le_neg_one {s : ℝ} (hs : s ≤ -1) : pregluingCutoff s = 1 :=
   Real.smoothTransition.one_of_one_le (by linarith)
 
-/-- The cutoff is `0` on `[1, ∞)`. -/
+/-- The cutoff is $`0` on $`[1, \infty)`. -/
 theorem pregluingCutoff_of_one_le {s : ℝ} (hs : 1 ≤ s) : pregluingCutoff s = 0 :=
   Real.smoothTransition.zero_of_nonpos (by linarith)
 
@@ -184,7 +194,7 @@ theorem pregluingCutoff_of_one_le {s : ℝ} (hs : 1 ≤ s) : pregluingCutoff s =
 theorem pregluingCutoff_nonneg (s : ℝ) : 0 ≤ pregluingCutoff s :=
   Real.smoothTransition.nonneg _
 
-/-- The cutoff is at most `1`. -/
+/-- The cutoff is at most $`1`. -/
 theorem pregluingCutoff_le_one (s : ℝ) : pregluingCutoff s ≤ 1 :=
   Real.smoothTransition.le_one _
 
@@ -192,7 +202,7 @@ theorem pregluingCutoff_le_one (s : ℝ) : pregluingCutoff s ≤ 1 :=
 theorem contDiff_pregluingCutoff {n : ℕ∞} : ContDiff ℝ n pregluingCutoff :=
   Real.smoothTransition.contDiff.comp ((contDiff_const.sub contDiff_id).div_const _)
 
-/-- The cutoff is locally constant, so has zero derivative, off `[-1, 1]`. -/
+/-- The cutoff is locally constant, so has zero derivative, off $`[-1, 1]`. -/
 theorem deriv_pregluingCutoff_of_one_lt_abs {s : ℝ} (hs : 1 < |s|) :
     deriv pregluingCutoff s = 0 := by
   rcases lt_abs.1 hs with hs | hs
@@ -212,99 +222,100 @@ theorem exists_abs_deriv_pregluingCutoff_le : ∃ B, ∀ s, |deriv pregluingCuto
     exact (norm_nonneg _).trans (hB 0 ⟨by norm_num, by norm_num⟩)
   · simpa using hB s (abs_le.1 (not_lt.1 hs))
 
-/-- **The pre-glued map** of a map `u`, asymptotic to the loop `x` as `s → +∞`, and a map `v`,
-asymptotic to `x` as `s → -∞`, with gluing parameter `R`:
-`w_R(s, t) = x(t) + ρ(s) (u(s + R, t) - x(t)) + ρ(-s) (v(s - R, t) - x(t))` for the cutoff
-`ρ = pregluingCutoff`. It is `u(s + R, t)` for `s ≤ -1` and `v(s - R, t)` for `s ≥ 1`. -/
+/-- *The pre-glued map* of a map {lean}`u`, asymptotic to the loop {lean}`x` as $`s \to +\infty`,
+and a map {lean}`v`, asymptotic to {lean}`x` as $`s \to -\infty`, with gluing parameter {lean}`R`:
+$`w_R(s, t) = x(t) + \rho(s) (u(s + R, t) - x(t)) + \rho(-s) (v(s - R, t) - x(t))` for the cutoff
+{forward_lean}`ρ = pregluingCutoff`. It is $`u(s + R, t)` for $`s \le -1` and $`v(s - R, t)` for
+$`s \ge 1`. -/
 noncomputable def preglue (x : ℝ → V) (u v : ℝ × ℝ → V) (R : ℝ) (z : ℝ × ℝ) : V :=
   x z.2 + pregluingCutoff z.1 • (u (z + (R, 0)) - x z.2) +
     pregluingCutoff (-z.1) • (v (z - (R, 0)) - x z.2)
 
 variable {x : ℝ → V} {u v : ℝ × ℝ → V} {R : ℝ} {z : ℝ × ℝ}
 
-/-- The pre-glued map minus the stationary cylinder over `x` is the cut-off sum of `u - x` and
-`v - x`, translated by `∓R`. -/
+/-- The pre-glued map minus the stationary cylinder over {lean}`x` is the cut-off sum of $`u - x`
+and $`v - x`, translated by $`\mp R`. -/
 theorem preglue_sub (x : ℝ → V) (u v : ℝ × ℝ → V) (R : ℝ) (z : ℝ × ℝ) :
     preglue x u v R z - x z.2 = pregluingCutoff z.1 • (u (z + (R, 0)) - x z.2) +
       pregluingCutoff (-z.1) • (v (z - (R, 0)) - x z.2) := by
   rw [preglue]
   abel
 
-/-- The pre-glued map of the constant maps `0` through the constant loop `0` is `0`. -/
+/-- The pre-glued map of the constant maps $`0` through the constant loop $`0` is $`0`. -/
 @[simp]
 theorem preglue_zero (R : ℝ) :
     preglue (fun _ ↦ (0 : V)) (fun _ ↦ 0) (fun _ ↦ 0) R = fun _ ↦ 0 := by
   funext z
   simp [preglue]
 
-/-- Two pre-glued cylinders through the same loop agree at `z` when their first maps agree at the
-point `z + (R, 0)` that the pre-gluing reads. -/
+/-- Two pre-glued cylinders through the same loop agree at {lean}`z` when their first maps agree at
+the point $`z + (R, 0)` that the pre-gluing reads. -/
 theorem preglue_congr_left {u' : ℝ × ℝ → V} (h : u (z + (R, 0)) = u' (z + (R, 0))) :
     preglue x u v R z = preglue x u' v R z := by
   rw [preglue, preglue, h]
 
-/-- Where both translated pieces are the stationary cylinder over `x`, so is the pre-glued map:
-if `u(s + R, t) = x(t)` and `v(s - R, t) = x(t)`, then `w_R(s, t) = x(t)`. -/
+/-- Where both translated pieces are the stationary cylinder over {lean}`x`, so is the pre-glued
+map: if $`u(s + R, t) = x(t)` and $`v(s - R, t) = x(t)`, then $`w_R(s, t) = x(t)`. -/
 theorem preglue_eq_of_eq (hu : u (z + (R, 0)) = x z.2) (hv : v (z - (R, 0)) = x z.2) :
     preglue x u v R z = x z.2 := by
   rw [← sub_eq_zero, preglue_sub, hu, hv]
   simp
 
-/-- **The pre-glued map preserves a linear boundary condition.** If `x(t)`, `u(s + R, t)` and
-`v(s - R, t)` lie in a subspace `F`, so does `w_R(s, t)`, a linear combination of them. So strips
-broken at a chord with boundary values in two subspaces pre-glue to a strip with the same boundary
-values. -/
+/-- *The pre-glued map preserves a linear boundary condition.* If $`x(t)`, $`u(s + R, t)` and
+$`v(s - R, t)` lie in a subspace {lean}`F`, so does $`w_R(s, t)`, a linear combination of them. So
+strips broken at a chord with boundary values in two subspaces pre-glue to a strip with the same
+boundary values. -/
 theorem preglue_mem {F : Submodule ℝ V} (hx : x z.2 ∈ F) (hu : u (z + (R, 0)) ∈ F)
     (hv : v (z - (R, 0)) ∈ F) : preglue x u v R z ∈ F :=
   F.add_mem (F.add_mem hx (F.smul_mem _ (F.sub_mem hu hx))) (F.smul_mem _ (F.sub_mem hv hx))
 
-/-- The pre-glued map at `z` reads `u` only at the translate `z + (R, 0)`. -/
+/-- The pre-glued map at {lean}`z` reads {lean}`u` only at the translate $`z + (R, 0)`. -/
 theorem preglue_apply_eq_of_apply_eq {u' : ℝ × ℝ → V} (h : u (z + (R, 0)) = u' (z + (R, 0))) :
     preglue x u v R z = preglue x u' v R z := by
   rw [preglue, preglue, h]
 
-/-- For `s ≤ -1` the pre-glued map is the translate `u(s + R, t)`. -/
+/-- For $`s \le -1` the pre-glued map is the translate $`u(s + R, t)`. -/
 theorem preglue_of_le_neg_one (hz : z.1 ≤ -1) : preglue x u v R z = u (z + (R, 0)) := by
   rw [preglue, pregluingCutoff_of_le_neg_one hz, pregluingCutoff_of_one_le (by linarith)]
   simp
 
-/-- For `s ≥ 1` the pre-glued map is the translate `v(s - R, t)`. -/
+/-- For $`s \ge 1` the pre-glued map is the translate $`v(s - R, t)`. -/
 theorem preglue_of_one_le (hz : 1 ≤ z.1) : preglue x u v R z = v (z - (R, 0)) := by
   rw [preglue, pregluingCutoff_of_one_le hz, pregluingCutoff_of_le_neg_one (by linarith)]
   simp
 
-/-- The pre-glued map of an orbit `x` and of maps `u` and `v` of period one in `t` has period one
-in `t`. -/
+/-- The pre-glued map of an orbit {lean}`x` and of maps {lean}`u` and {lean}`v` of period one in
+$`t` has period one in $`t`. -/
 theorem periodic_preglue (hx : Periodic x 1) (hu : ∀ s, Periodic (fun t ↦ u (s, t)) 1)
     (hv : ∀ s, Periodic (fun t ↦ v (s, t)) 1) (s : ℝ) :
     Periodic (fun t ↦ preglue x u v R (s, t)) 1 := fun t ↦ by
   simp only [preglue, Prod.mk_add_mk, Prod.mk_sub_mk, add_zero, sub_zero, hx t, hu (s + R) t,
     hv (s - R) t]
 
-/-- Near a point with `s < -1` the pre-glued map agrees with the translate of `u`. -/
+/-- Near a point with $`s < -1` the pre-glued map agrees with the translate of {lean}`u`. -/
 theorem preglue_eventuallyEq_of_lt_neg_one (hz : z.1 < -1) :
     preglue x u v R =ᶠ[𝓝 z] fun p ↦ u (p + (R, 0)) :=
   (continuous_fst.continuousAt.eventually_lt continuousAt_const hz).mono fun _ hp ↦
     preglue_of_le_neg_one (le_of_lt hp)
 
-/-- Near a point with `s > 1` the pre-glued map agrees with the translate of `v`. -/
+/-- Near a point with $`s > 1` the pre-glued map agrees with the translate of {lean}`v`. -/
 theorem preglue_eventuallyEq_of_one_lt (hz : 1 < z.1) :
     preglue x u v R =ᶠ[𝓝 z] fun p ↦ v (p - (R, 0)) :=
   (continuousAt_const.eventually_lt continuous_fst.continuousAt hz).mono fun _ hp ↦
     preglue_of_one_le (le_of_lt hp)
 
-/-- For `s < -1` the derivative of the pre-glued map is that of `u` at `(s + R, t)`. -/
+/-- For $`s < -1` the derivative of the pre-glued map is that of {lean}`u` at $`(s + R, t)`. -/
 theorem fderiv_preglue_of_lt_neg_one (hz : z.1 < -1) :
     fderiv ℝ (preglue x u v R) z = fderiv ℝ u (z + (R, 0)) := by
   rw [(preglue_eventuallyEq_of_lt_neg_one hz).fderiv_eq, fderiv_comp_add_right]
 
-/-- For `s > 1` the derivative of the pre-glued map is that of `v` at `(s - R, t)`. -/
+/-- For $`s > 1` the derivative of the pre-glued map is that of {lean}`v` at $`(s - R, t)`. -/
 theorem fderiv_preglue_of_one_lt (hz : 1 < z.1) :
     fderiv ℝ (preglue x u v R) z = fderiv ℝ v (z - (R, 0)) := by
   rw [(preglue_eventuallyEq_of_one_lt hz).fderiv_eq, fderiv_comp_sub]
 
-/-- The pre-glued map is `Cⁿ` at `z = (s, t)` when `x` is `Cⁿ` at `t`, `u` at `z + (R, 0)` and
-`v` at `z - (R, 0)`. -/
+/-- The pre-glued map is $`C^n` at $`z = (s, t)` when {lean}`x` is $`C^n` at $`t`, {lean}`u` at
+$`z + (R, 0)` and {lean}`v` at $`z - (R, 0)`. -/
 theorem contDiffAt_preglue {n : ℕ∞} (hx : ContDiffAt ℝ n x z.2)
     (hu : ContDiffAt ℝ n u (z + (R, 0))) (hv : ContDiffAt ℝ n v (z - (R, 0))) :
     ContDiffAt ℝ n (preglue x u v R) z := by
@@ -314,14 +325,14 @@ theorem contDiffAt_preglue {n : ℕ∞} (hx : ContDiffAt ℝ n x z.2)
     ((contDiff_pregluingCutoff.comp contDiff_fst.neg).contDiffAt.smul
       ((hv.comp z (contDiffAt_id.sub contDiffAt_const)).sub hx'))
 
-/-- The pre-glued map of `Cⁿ` maps is `Cⁿ`. -/
+/-- The pre-glued map of $`C^n` maps is $`C^n`. -/
 theorem contDiff_preglue {n : ℕ∞} (hx : ContDiff ℝ n x) (hu : ContDiff ℝ n u)
     (hv : ContDiff ℝ n v) : ContDiff ℝ n (preglue x u v R) :=
   contDiff_iff_contDiffAt.2 fun _ ↦
     contDiffAt_preglue hx.contDiffAt hu.contDiffAt hv.contDiffAt
 
-/-- The pre-glued map is differentiable at `z = (s, t)` when `x` is differentiable at `t`, `u` at
-`z + (R, 0)` and `v` at `z - (R, 0)`. -/
+/-- The pre-glued map is differentiable at $`z = (s, t)` when {lean}`x` is differentiable at $`t`,
+{lean}`u` at $`z + (R, 0)` and {lean}`v` at $`z - (R, 0)`. -/
 theorem differentiableAt_preglue (hx : DifferentiableAt ℝ x z.2)
     (hu : DifferentiableAt ℝ u (z + (R, 0))) (hv : DifferentiableAt ℝ v (z - (R, 0))) :
     DifferentiableAt ℝ (preglue x u v R) z := by
@@ -344,21 +355,23 @@ private theorem norm_pregluingCutoff_smul_le {E : Type*} [SeminormedAddCommGroup
   rw [norm_smul, Real.norm_of_nonneg (pregluingCutoff_nonneg s)]
   exact mul_le_of_le_one_left (norm_nonneg _) (pregluingCutoff_le_one s)
 
-/-- The pre-glued map is within `‖u(s + R, t) - x(t)‖ + ‖v(s - R, t) - x(t)‖` of the loop `x`. -/
+/-- The pre-glued map is within $`\|u(s + R, t) - x(t)\| + \|v(s - R, t) - x(t)\|` of the loop
+{lean}`x`. -/
 theorem norm_preglue_sub_le :
     ‖preglue x u v R z - x z.2‖ ≤ ‖u (z + (R, 0)) - x z.2‖ + ‖v (z - (R, 0)) - x z.2‖ := by
   rw [preglue_sub]
   exact norm_add_le_of_le (norm_pregluingCutoff_smul_le _ _) (norm_pregluingCutoff_smul_le _ _)
 
-/-- The derivative of `p ↦ f(p + (c, 0)) - x(p.2)` at `z`, for `f` differentiable at `z + (c, 0)`
-and `x` with derivative `x'` at `z.2`. -/
+/-- The derivative of {lean}`fun p : ℝ × ℝ ↦ f (p + (c, 0)) - x p.2` at {lean}`z`, for {lean}`f`
+differentiable at $`z + (c, 0)` and {lean}`x` with derivative {lean}`x'` at {lean}`z.2`. -/
 private theorem hasFDerivAt_comp_add_sub {f : ℝ × ℝ → V} {x' : V} {c : ℝ}
     (hx : HasDerivAt x x' z.2) (hf : DifferentiableAt ℝ f (z + (c, 0))) :
     HasFDerivAt (fun p : ℝ × ℝ ↦ f (p + (c, 0)) - x p.2)
       (fderiv ℝ f (z + (c, 0)) - (snd ℝ ℝ ℝ).smulRight x') z :=
   ((hasFDerivAt_comp_add_right (c, 0)).2 hf.hasFDerivAt).sub hx.hasFDerivAt_comp_snd
 
-/-- The derivative of `p ↦ ρ(a p.1)` at `z`, for the cutoff `ρ` and a real `a`. -/
+/-- The derivative of $`p \mapsto \rho(a p_1)` at {lean}`z`, for the cutoff $`\rho` and a real
+{lean}`a`. -/
 private theorem hasFDerivAt_pregluingCutoff_comp (a : ℝ) :
     HasFDerivAt (fun p : ℝ × ℝ ↦ pregluingCutoff (a * p.1))
       ((a * deriv pregluingCutoff (a * z.1)) • fst ℝ ℝ ℝ) z := by
@@ -367,8 +380,8 @@ private theorem hasFDerivAt_pregluingCutoff_comp (a : ℝ) :
   refine (hρ.hasFDerivAt.comp z ((hasFDerivAt_fst (p := z)).const_mul a)).congr_fderiv ?_
   ext <;> simp [mul_comm]
 
-/-- The derivative of the pre-glued map at `z = (s, t)`, for `x` with derivative `x'` at `t`,
-`u` differentiable at `z + (R, 0)` and `v` at `z - (R, 0)`. -/
+/-- The derivative of the pre-glued map at $`z = (s, t)`, for {lean}`x` with derivative {lean}`x'`
+at $`t`, {lean}`u` differentiable at $`z + (R, 0)` and {lean}`v` at $`z - (R, 0)`. -/
 private theorem hasFDerivAt_preglue {x' : V} (hx : HasDerivAt x x' z.2)
     (hu : DifferentiableAt ℝ u (z + (R, 0))) (hv : DifferentiableAt ℝ v (z - (R, 0))) :
     HasFDerivAt (preglue x u v R) ((snd ℝ ℝ ℝ).smulRight x' +
@@ -391,10 +404,11 @@ private theorem hasFDerivAt_preglue {x' : V} (hx : HasDerivAt x x' z.2)
   refine hw.congr_fderiv ?_
   simp [hzR]
 
-/-- **The derivative of the pre-glued map.** Measured against the derivative
-`(σ, τ) ↦ τ x'(t)` of the stationary cylinder over `x`, the derivative of the pre-glued map is
-bounded by the corresponding distances of `u` at `(s + R, t)` and of `v` at `(s - R, t)`, the
-cutoff derivatives weighting the distances `‖u - x‖` and `‖v - x‖`. -/
+/-- *The derivative of the pre-glued map.* Measured against the derivative
+$`(\sigma, \tau) \mapsto \tau x'(t)` of the stationary cylinder over {lean}`x`, the derivative of
+the pre-glued map is bounded by the corresponding distances of {lean}`u` at $`(s + R, t)` and of
+{lean}`v` at $`(s - R, t)`, the cutoff derivatives weighting the distances $`\|u - x\|` and
+$`\|v - x\|`. -/
 theorem norm_fderiv_preglue_sub_le {x' : V} (hx : HasDerivAt x x' z.2)
     (hu : DifferentiableAt ℝ u (z + (R, 0))) (hv : DifferentiableAt ℝ v (z - (R, 0))) :
     ‖fderiv ℝ (preglue x u v R) z - (snd ℝ ℝ ℝ).smulRight x'‖ ≤
@@ -413,11 +427,12 @@ theorem norm_fderiv_preglue_sub_le {x' : V} (hx : HasDerivAt x x' z.2)
   simp only [abs_neg]
   ring
 
-/-- **A bound on the derivative of the pre-glued map.** If the derivative `(σ, τ) ↦ τ x'` of the
-stationary cylinder is at most `D`, the derivatives of `u` at `(s + R, t)` and of `v` at
-`(s - R, t)` are at most `Bu` and `Bv`, and the cutoff terms of `norm_fderiv_preglue_sub_le` are at
-most `E₁` and `E₂`, then the derivative of the pre-glued map at `(s, t)` is at most
-`D + (E₁ + (Bu + D)) + (E₂ + (Bv + D))`. -/
+/-- *A bound on the derivative of the pre-glued map.* If the derivative
+$`(\sigma, \tau) \mapsto \tau x'` of the stationary cylinder is at most {lean}`D`, the derivatives
+of {lean}`u` at $`(s + R, t)` and of {lean}`v` at $`(s - R, t)` are at most {lean}`Bu` and
+{lean}`Bv`, and the cutoff terms of {name}`norm_fderiv_preglue_sub_le` are at most {lean}`E₁` and
+{lean}`E₂`, then the derivative of the pre-glued map at $`(s, t)` is at most
+{lean}`D + (E₁ + (Bu + D)) + (E₂ + (Bv + D))`. -/
 theorem norm_fderiv_preglue_le {x' : V} (hx : HasDerivAt x x' z.2)
     (hu : DifferentiableAt ℝ u (z + (R, 0))) (hv : DifferentiableAt ℝ v (z - (R, 0)))
     {D Bu Bv E₁ E₂ : ℝ} (hD : ‖(snd ℝ ℝ ℝ).smulRight x'‖ ≤ D)
@@ -435,11 +450,11 @@ theorem norm_fderiv_preglue_le {x' : V} (hx : HasDerivAt x x' z.2)
           (add_le_add hE₂ ((norm_sub_le _ _).trans (add_le_add hBv hD))))
     _ = D + (E₁ + (Bu + D)) + (E₂ + (Bv + D)) := by ring
 
-/-- **The `t`-derivative of the pre-glued map.** Measured against the derivative `x'(t)` of the
-loop, the `t`-derivative of the pre-glued map is bounded by the corresponding distances of the
-`t`-derivatives of `u` at `(s + R, t)` and of `v` at `(s - R, t)`. Unlike the full derivative
-(`norm_fderiv_preglue_sub_le`), it involves no derivative of the cutoff, which depends on `s`
-alone. -/
+/-- *The $`t`-derivative of the pre-glued map.* Measured against the derivative $`x'(t)` of the
+loop, the $`t`-derivative of the pre-glued map is bounded by the corresponding distances of the
+$`t`-derivatives of {lean}`u` at $`(s + R, t)` and of {lean}`v` at $`(s - R, t)`. Unlike the full
+derivative ({name}`norm_fderiv_preglue_sub_le`), it involves no derivative of the cutoff, which
+depends on $`s` alone. -/
 theorem norm_fderiv_preglue_apply_sub_le {x' : V} (hx : HasDerivAt x x' z.2)
     (hu : DifferentiableAt ℝ u (z + (R, 0))) (hv : DifferentiableAt ℝ v (z - (R, 0))) :
     ‖fderiv ℝ (preglue x u v R) z stdComplexLineImag - x'‖ ≤
@@ -451,10 +466,10 @@ theorem norm_fderiv_preglue_apply_sub_le {x' : V} (hx : HasDerivAt x x' z.2)
   rw [add_assoc, add_sub_cancel_left]
   exact norm_add_le_of_le (norm_pregluingCutoff_smul_le _ _) (norm_pregluingCutoff_smul_le _ _)
 
-/-- **A bound on the `t`-derivative of the pre-glued map.** If the derivative `x'(t)` of the loop
-is at most `Bx` and the `t`-derivatives of `u` at `(s + R, t)` and of `v` at `(s - R, t)` are at
-most `B`, then the `t`-derivative of the pre-glued map at `(s, t)` is at most `2 B + 3 Bx`, for
-every gluing parameter `R`. -/
+/-- *A bound on the $`t`-derivative of the pre-glued map.* If the derivative $`x'(t)` of the loop is
+at most {lean}`Bx` and the $`t`-derivatives of {lean}`u` at $`(s + R, t)` and of {lean}`v` at
+$`(s - R, t)` are at most {lean}`B`, then the $`t`-derivative of the pre-glued map at $`(s, t)` is
+at most {lean}`2 * B + 3 * Bx`, for every gluing parameter {lean}`R`. -/
 theorem norm_fderiv_preglue_apply_le {x' : V} {B Bx : ℝ} (hx : HasDerivAt x x' z.2)
     (hu : DifferentiableAt ℝ u (z + (R, 0))) (hv : DifferentiableAt ℝ v (z - (R, 0)))
     (hx' : ‖x'‖ ≤ Bx) (huB : ‖fderiv ℝ u (z + (R, 0)) (0, 1)‖ ≤ B)
@@ -467,15 +482,16 @@ theorem norm_fderiv_preglue_apply_le {x' : V} {B Bx : ℝ} (hx : HasDerivAt x x'
   have h₃ := norm_sub_le (fderiv ℝ v (z - (R, 0)) (0, 1)) x'
   linarith
 
-/-- **The derivative of the pre-glued map beyond `-1`, uniformly in `R`.** Let `u` be
-differentiable on the half-cylinder `s > 0` with derivative at most `Bu` there, and `v`
-differentiable with derivative at most `Bv`, and let `x` be a loop with derivative `X`. Suppose
-that `u` converges to `x` in `C¹` as `s → ∞`, and `v` to `x` in `C⁰` as `s → -∞`, at an exponential
-rate, uniformly for `t ∈ [0, 1]`. Then for every large `R` the derivative of the pre-glued map
-`preglue x u v R` at `ζ - (R, 0)` is bounded independently of `R`, for every `ζ` with
-`ζ.1 ≥ R - 1` and `ζ.2 ∈ [0, 1]`: at such points the pre-glued map only reads `u` on `s ≥ R - 1`,
-where its derivative is bounded, and the cutoff derivative only meets `u` and `v` on the neck,
-where they are near `x`. -/
+/-- *The derivative of the pre-glued map beyond $`-1`, uniformly in $`R`.* Let {lean}`u` be
+differentiable on the half-cylinder $`s > 0` with derivative at most {lean}`Bu` there, and {lean}`v`
+differentiable with derivative at most {lean}`Bv`, and let {lean}`x` be a loop with derivative
+{lean}`X`. Suppose that {lean}`u` converges to {lean}`x` in $`C^1` as $`s \to \infty`, and {lean}`v`
+to {lean}`x` in $`C^0` as $`s \to -\infty`, at an exponential rate, uniformly for $`t \in [0, 1]`.
+Then for every large $`R` the derivative of the pre-glued map {name}`preglue` of $`x`, $`u`, $`v`
+and $`R` at $`\zeta - (R, 0)` is bounded independently of $`R`, for every $`\zeta` with
+$`\zeta_1 \ge R - 1` and $`\zeta_2 \in [0, 1]`: at such points the pre-glued map only reads
+{lean}`u` on $`s \ge R - 1`, where its derivative is bounded, and the cutoff derivative only meets
+{lean}`u` and {lean}`v` on the neck, where they are near {lean}`x`. -/
 theorem exists_eventually_forall_norm_fderiv_preglue_le {X : ℝ → V}
     (hx : ∀ t, HasDerivAt x (X t) t) (hu : ∀ ζ : ℝ × ℝ, 0 < ζ.1 → DifferentiableAt ℝ u ζ)
     (hv : Differentiable ℝ v) {Bu Bv C κ : ℝ} (hκ : 0 ≤ κ)
@@ -547,9 +563,10 @@ open Floer
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The `t`-derivative of the pre-glued map is bounded independently of the gluing parameter**
-when those of `u` and `v` are bounded and `x` is a periodic orbit: in the `t`-direction the
-pre-gluing cutoff is constant (`TauCeti.Floer.norm_fderiv_preglue_apply_sub_le`). -/
+/-- *The $`t`-derivative of the pre-glued map is bounded independently of the gluing parameter* when
+those of {lean}`u` and {lean}`v` are bounded and {lean}`x` is a periodic orbit: in the
+$`t`-direction the pre-gluing cutoff is constant
+({name}`TauCeti.Floer.norm_fderiv_preglue_apply_sub_le`). -/
 theorem exists_forall_norm_fderiv_preglue_apply_le (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     {x : ℝ → V} {u v : ℝ × ℝ → V} (hH : ContDiff ℝ 1 (uncurry H))
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hxp : Periodic x 1)
@@ -579,8 +596,8 @@ theorem exists_forall_norm_fderiv_preglue_apply_le (ω : SymplecticForm V) {H : 
       · exact (norm_sub_le _ _).trans (add_le_add (huB _) hxz)
       · exact (norm_sub_le _ _).trans (add_le_add (hvB _) hxz)
 
-/-- **Locality of the pre-gluing error, left part.** For `s < -1` the Floer operator of the
-pre-glued map at `(s, t)` is the Floer operator of `u` at `(s + R, t)`. -/
+/-- *Locality of the pre-gluing error, left part.* For $`s < -1` the Floer operator of the
+pre-glued map at $`(s, t)` is the Floer operator of {lean}`u` at $`(s + R, t)`. -/
 theorem floerOperator_preglue_of_lt_neg_one (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V)
     (H : ℝ → V → ℝ) (x : ℝ → V) (u v : ℝ × ℝ → V) (R : ℝ) {z : ℝ × ℝ} (hz : z.1 < -1) :
     ω.floerOperator (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H p.2) (preglue x u v R) z =
@@ -588,8 +605,8 @@ theorem floerOperator_preglue_of_lt_neg_one (ω : SymplecticForm V) (J : ℝ →
   simp only [floerOperator_def, fderiv_preglue_of_lt_neg_one hz, preglue_of_le_neg_one hz.le,
     Prod.snd_add, add_zero]
 
-/-- **Locality of the pre-gluing error, right part.** For `s > 1` the Floer operator of the
-pre-glued map at `(s, t)` is the Floer operator of `v` at `(s - R, t)`. -/
+/-- *Locality of the pre-gluing error, right part.* For $`s > 1` the Floer operator of the
+pre-glued map at $`(s, t)` is the Floer operator of {lean}`v` at $`(s - R, t)`. -/
 theorem floerOperator_preglue_of_one_lt (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V)
     (H : ℝ → V → ℝ) (x : ℝ → V) (u v : ℝ × ℝ → V) (R : ℝ) {z : ℝ × ℝ} (hz : 1 < z.1) :
     ω.floerOperator (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H p.2) (preglue x u v R) z =
@@ -597,9 +614,9 @@ theorem floerOperator_preglue_of_one_lt (ω : SymplecticForm V) (J : ℝ → V �
   simp only [floerOperator_def, fderiv_preglue_of_one_lt hz, preglue_of_one_le hz.le,
     Prod.snd_sub, sub_zero]
 
-/-- **The pre-gluing error vanishes off the neck.** Let `z = (s, t)` with `s ∉ [-1, 1]`. If `u`
-solves the Floer equation at `(s + R, t)` when `s < -1`, and `v` solves it at `(s - R, t)` when
-`s > 1`, then the Floer operator of the pre-glued map vanishes at `z`. -/
+/-- *The pre-gluing error vanishes off the neck.* Let $`z = (s, t)` with $`s \notin [-1, 1]`. If
+{lean}`u` solves the Floer equation at $`(s + R, t)` when $`s < -1`, and {lean}`v` solves it at
+$`(s - R, t)` when $`s > 1`, then the Floer operator of the pre-glued map vanishes at {lean}`z`. -/
 theorem floerOperator_preglue_eq_zero (ω : SymplecticForm V) (J : ℝ → V → V →L[ℝ] V)
     (H : ℝ → V → ℝ) (x : ℝ → V) {u v : ℝ × ℝ → V} (R : ℝ) {z : ℝ × ℝ}
     (huF : z.1 < -1 →
@@ -614,12 +631,12 @@ theorem floerOperator_preglue_eq_zero (ω : SymplecticForm V) (J : ℝ → V →
   · rw [ω.floerOperator_preglue_of_one_lt J H x u v R h₂, hvF h₂]
   exact absurd ⟨h₁, h₂⟩ hzN
 
-/-- **The pointwise pre-gluing error.** Let `x` be an orbit of `X_{H_t}` at `t = z.2`, and write
-`Du = du - (σ, τ) ↦ τ X_{H_t}(x(t))`, and similarly `Dv`. If `‖J_z(w_R z)‖ ≤ M`, `X_{H_t}` is
-`L`-Lipschitz between `x(t)` and `w_R(z)`, and the cutoff derivatives at `±s` are at most `B`, then
-the Floer operator of the pre-glued map `w_R` at `z = (s, t)` is at most
-`(1 + M)(1 + B) + M L` times the sum of `‖u - x‖` and `‖Du‖` at `(s + R, t)` and of `‖v - x‖` and
-`‖Dv‖` at `(s - R, t)`. -/
+/-- *The pointwise pre-gluing error.* Let {lean}`x` be an orbit of $`X_{H_t}` at $`t = z_2`, and
+write $`Du = du - (\sigma, \tau) \mapsto \tau X_{H_t}(x(t))`, and similarly $`Dv`. If
+$`\|J_z(w_R z)\| \le M`, $`X_{H_t}` is {lean}`L`-Lipschitz between $`x(t)` and $`w_R(z)`, and the
+cutoff derivatives at $`\pm s` are at most {lean}`B`, then the Floer operator of the pre-glued map
+$`w_R` at $`z = (s, t)` is at most $`(1 + M)(1 + B) + M L` times the sum of $`\|u - x\|` and
+$`\|Du\|` at $`(s + R, t)` and of $`\|v - x\|` and $`\|Dv\|` at $`(s - R, t)`. -/
 theorem norm_floerOperator_preglue_le (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V}
     {H : ℝ → V → ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V} {R : ℝ} {z : ℝ × ℝ} {M L B : ℝ}
     (hx : HasDerivAt x (ω.hamiltonianVectorField (H z.2) (x z.2)) z.2)
@@ -664,13 +681,14 @@ theorem norm_floerOperator_preglue_le (ω : SymplecticForm V) {J : ℝ × ℝ �
           (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hξ hL) hM))
     _ ≤ _ := by linarith
 
-/-- **The pre-gluing error is exponentially small.** Let `H` be a `C²` Hamiltonian, `J_t(y)` a
-continuous family of endomorphisms and `x` an orbit of `X_{H_t}`. Suppose that `u` converges to
-`x` in `C¹` at the exponential rate `κ > 0` as `s → +∞`, and `v` as `s → -∞`: on `t ∈ [0, 1]`,
-eventually `‖u(s, t) - x(t)‖` and `‖du(s, t) - (σ, τ) ↦ τ X_{H_t}(x(t))‖` are at most
-`C e^{-κ s}`, and the same quantities for `v` are at most `C e^{κ s}`. Then for every large
-gluing parameter `R`, the Floer operator of the pre-glued map `w_R` is at most `C' e^{-κ R}` on
-the neck `[-1, 1] × [0, 1]`. -/
+/-- *The pre-gluing error is exponentially small.* Let {lean}`H` be a $`C^2` Hamiltonian, $`J_t(y)`
+a continuous family of endomorphisms and {lean}`x` an orbit of $`X_{H_t}`. Suppose that {lean}`u`
+converges to {lean}`x` in $`C^1` at the exponential rate $`\kappa > 0` as $`s \to +\infty`, and
+{lean}`v` as $`s \to -\infty`: on $`t \in [0, 1]`, eventually $`\|u(s, t) - x(t)\|` and
+$`\|du(s, t) - (\sigma, \tau) \mapsto \tau X_{H_t}(x(t))\|` are at most $`C e^{-\kappa s}`, and the
+same quantities for {lean}`v` are at most $`C e^{\kappa s}`. Then for every large gluing parameter
+$`R`, the Floer operator of the pre-glued map $`w_R` is at most $`C' e^{-\kappa R}` on the neck
+$`[-1, 1] \times [0, 1]`. -/
 theorem exists_eventually_norm_floerOperator_preglue_le (ω : SymplecticForm V)
     {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V} {C κ : ℝ}
     (hH : ContDiff ℝ 2 (uncurry H)) (hJ : Continuous (uncurry J))
@@ -757,10 +775,10 @@ theorem exists_eventually_norm_floerOperator_preglue_le (ω : SymplecticForm V)
         mul_le_mul_of_nonneg_left (by linarith) hK
     _ = _ := by ring
 
-/-- **The pre-gluing error off the neck.** Let `z = (s, t)`. If the Floer operator of the
-pre-glued map `w_R` is at most `c` on the segment `[-1, 1] × {t}` of the neck, `u` solves the Floer
-equation at `(s + R, t)` if `s < -1`, and `v` solves it at `(s - R, t)` if `s > 1`, then the Floer
-operator of `w_R` is at most `c` at `z`. -/
+/-- *The pre-gluing error off the neck.* Let $`z = (s, t)`. If the Floer operator of the pre-glued
+map $`w_R` is at most {lean}`c` on the segment $`[-1, 1] \times \{t\}` of the neck, {lean}`u` solves
+the Floer equation at $`(s + R, t)` if $`s < -1`, and {lean}`v` solves it at $`(s - R, t)` if
+$`s > 1`, then the Floer operator of $`w_R` is at most {lean}`c` at {lean}`z`. -/
 theorem norm_floerOperator_preglue_le_of_floerOperator_eq_zero (ω : SymplecticForm V)
     (J : ℝ → V → V →L[ℝ] V) (H : ℝ → V → ℝ) {x : ℝ → V} {u v : ℝ × ℝ → V} {R c : ℝ} {z : ℝ × ℝ}
     (hc : ∀ s ∈ Icc (-1 : ℝ) 1,
@@ -776,12 +794,13 @@ theorem norm_floerOperator_preglue_le_of_floerOperator_eq_zero (ω : SymplecticF
   rw [ω.floerOperator_preglue_eq_zero J H x R huF hvF hzN, norm_zero]
   exact (norm_nonneg _).trans (hc 0 ⟨by norm_num, by norm_num⟩)
 
-/-- **The pre-gluing error away from the neck.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le`, suppose moreover that `u`
-solves the Floer equation on a set `A` and `v` on a set `B`. Then for every large gluing parameter
-`R`, the Floer operator of the pre-glued map `w_R` is at most `C' e^{-κ R}` at every point
-`z = (s, t)` with `t ∈ [0, 1]` such that `z + (R, 0) ∈ A` if `s < -1` and `z - (R, 0) ∈ B` if
-`s > 1`: there `w_R` is a translate of `u` or of `v`, or `z` lies on the neck. -/
+/-- *The pre-gluing error away from the neck.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le`, suppose moreover
+that {lean}`u` solves the Floer equation on a set {lean}`A` and {lean}`v` on a set {lean}`B`. Then
+for every large gluing parameter $`R`, the Floer operator of the pre-glued map $`w_R` is at most
+$`C' e^{-\kappa R}` at every point $`z = (s, t)` with $`t \in [0, 1]` such that $`z + (R, 0) \in A`
+if $`s < -1` and $`z - (R, 0) \in B` if $`s > 1`: there $`w_R` is a translate of {lean}`u` or of
+{lean}`v`, or $`z` lies on the neck. -/
 theorem exists_eventually_norm_floerOperator_preglue_le_of_eqOn (ω : SymplecticForm V)
     {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V} {C κ : ℝ}
     (hH : ContDiff ℝ 2 (uncurry H)) (hJ : Continuous (uncurry J))
@@ -809,10 +828,11 @@ theorem exists_eventually_norm_floerOperator_preglue_le_of_eqOn (ω : Symplectic
     ω.norm_floerOperator_preglue_le_of_floerOperator_eq_zero J H
       (fun s hs ↦ hR (s, z.2) ⟨hs, hz⟩) (fun h ↦ huF (hA h)) fun h ↦ hvF (hB h)⟩
 
-/-- **The pre-gluing error of two Floer cylinders.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le`, suppose moreover that `u`
-and `v` solve the Floer equation on `ℝ × [0, 1]`. Then for every large gluing parameter `R`, the
-Floer operator of the pre-glued map `w_R` is at most `C' e^{-κ R}` on all of `ℝ × [0, 1]`. -/
+/-- *The pre-gluing error of two Floer cylinders.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le`, suppose moreover
+that {lean}`u` and {lean}`v` solve the Floer equation on $`\mathbb{R} \times [0, 1]`. Then for every
+large gluing parameter $`R`, the Floer operator of the pre-glued map $`w_R` is at most
+$`C' e^{-\kappa R}` on all of $`\mathbb{R} \times [0, 1]`. -/
 theorem exists_eventually_norm_floerOperator_preglue_le_of_floerOperator_eq_zero
     (ω : SymplecticForm V)
     {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V} {C κ : ℝ}
@@ -840,11 +860,11 @@ theorem exists_eventually_norm_floerOperator_preglue_le_of_floerOperator_eq_zero
   exact ⟨C', hC'.mono fun R hR z hz ↦ hR z hz.2 (fun _ ↦ ⟨mem_univ _, by simpa using hz.2⟩)
     fun _ ↦ ⟨mem_univ _, by simpa using hz.2⟩⟩
 
-/-- **The pre-gluing error on the neck in `Lᵖ`.** Let `H` be a `C¹` Hamiltonian, `J_t(y)` a
-continuous family of endomorphisms, and `x`, `u`, `v` continuous. If the Floer
-operator of the pre-glued map `w_R` is at most `c` on the neck `[-1, 1] × [0, 1]`, then its
-restriction to the neck has `Lᵖ` norm at most `2 c` on the strip `ℝ × [0, 1]`, for every
-`1 ≤ p ≤ ∞`: the neck has area `2`. -/
+/-- *The pre-gluing error on the neck in $`L^p`.* Let {lean}`H` be a $`C^1` Hamiltonian, $`J_t(y)` a
+continuous family of endomorphisms, and {lean}`x`, {lean}`u`, {lean}`v` continuous. If the Floer
+operator of the pre-glued map $`w_R` is at most {lean}`c` on the neck $`[-1, 1] \times [0, 1]`, then
+its restriction to the neck has $`L^p` norm at most {lean}`2 * c` on the strip
+$`\mathbb{R} \times [0, 1]`, for every $`1 \le p \le \infty`: the neck has area $`2`. -/
 theorem eLpNorm_indicator_floerOperator_preglue_le (ω : SymplecticForm V)
     {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V} {R c : ℝ}
     (hH : ContDiff ℝ 1 (uncurry H)) (hJ : Continuous (uncurry J)) (hxc : Continuous x)
@@ -872,12 +892,12 @@ theorem eLpNorm_indicator_floerOperator_preglue_le (ω : SymplecticForm V)
     exact indicator_le' hR (fun _ _ ↦ hc) z
   · rw [ENNReal.ofReal_mul zero_le_two, ENNReal.ofReal_ofNat]
 
-/-- **The pre-gluing error in `Lᵖ`.** Under the hypotheses of
-`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le_of_floerOperator_eq_zero`,
-with `u` and `v` moreover continuous, for every large gluing parameter `R` the Floer operator of the
-pre-glued map `w_R` has `Lᵖ` norm at most `C' e^{-κ R}` on the strip `ℝ × [0, 1]`, for every
-`1 ≤ p ≤ ∞` with the same constant. Indeed the error is supported in the neck
-`[-1, 1] × [0, 1]`, which has area `2`. -/
+/-- *The pre-gluing error in $`L^p`.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglue_le_of_floerOperator_eq_zero`,
+with {lean}`u` and {lean}`v` moreover continuous, for every large gluing parameter $`R` the Floer
+operator of the pre-glued map $`w_R` has $`L^p` norm at most $`C' e^{-\kappa R}` on the strip
+$`\mathbb{R} \times [0, 1]`, for every $`1 \le p \le \infty` with the same constant. Indeed the
+error is supported in the neck $`[-1, 1] \times [0, 1]`, which has area $`2`. -/
 theorem exists_eventually_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero
     (ω : SymplecticForm V)
     {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V} {C κ : ℝ}
@@ -921,10 +941,11 @@ theorem exists_eventually_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_z
   exact ω.eLpNorm_indicator_floerOperator_preglue_le (hH.of_le one_le_two) hJ
     (continuous_iff_continuousAt.2 fun t ↦ (hx t).continuousAt) huc hvc hR hp
 
-/-- **The pre-gluing error lies in `Lᵖ`.** Under the hypotheses of `TauCeti.SymplecticForm.`
-`exists_eventually_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero`, for every large
-gluing parameter `R` and every `1 ≤ p ≤ ∞` the Floer operator of the pre-glued map `w_R` lies in
-`Lᵖ` of the strip `ℝ × [0, 1]`, with `‖F(w_R)‖_{Lᵖ} ≤ C' e^{-κ R}`. -/
+/-- *The pre-gluing error lies in $`L^p`.* Under the hypotheses of theorem
+{name}`exists_eventually_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero`, for every large
+gluing parameter $`R` and every $`1 \le p \le \infty` the Floer operator of the pre-glued map $`w_R`
+lies in $`L^p` of the strip $`\mathbb{R} \times [0, 1]`, with
+$`\|F(w_R)\|_{L^p} \le C' e^{-\kappa R}`. -/
 theorem exists_eventually_memLp_and_eLpNorm_floerOperator_preglue_le_of_floerOperator_eq_zero
     (ω : SymplecticForm V)
     {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V} {C κ : ℝ}

@@ -10,56 +10,66 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Asymptotic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Topology.Instances.Real.Periodic
 import TauCeti.Topology.Path.Extend.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a plumbed four-punctured sphere at cap classes of its asymptotic orbits
 
-Plumb the output end of a pair of pants `S'` into the input end `q ≠ ∞` of a pair of pants `S`
-along a neck of length `L > 4`, through the plumbing map
-`ψ = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`. The result is the four-punctured
-sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}`, the domain of the broken compositions `(x₁ x₂) x₃` (for `q = 0`)
-and `x₁ (x₂ x₃)` (for `q = 1`) of the pair-of-pants product, and of the members `τ ≤ 0` and `τ ≥ 1`
-of the associativity family between them. The counts of these compositions are indexed by cap
-classes of the four asymptotic orbits, through the class of a solution `u` relative to cap classes
-`κ₁`, `κ₂`, `κ₃` of the inputs and `κ` of the output: the difference between `κ` and the cap class
-`(κ₁, κ₂, κ₃)_u` glued from the inputs along the seamed four-holed sphere of `u`
-(`TauCeti.Floer.SphericalCapClass.glue₃`, along `TauCeti.Floer.plumbedSphereHomLeft` or
-`TauCeti.Floer.plumbedSphereHomRight`). This file writes the energy identity of `Σ_L` in these
-terms, as `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass` does for one pair of
-pants:
+Plumb the output end of a pair of pants $`S'` into the input end $`q \ne \infty` of a pair of pants
+$`S` along a neck of length $`L > 4`, through the plumbing map
+{forward_lean}`ψ = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`. The result is the
+four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}`, the domain of the broken
+compositions $`(x_1 x_2) x_3` (for $`q = 0`) and $`x_1 (x_2 x_3)` (for $`q = 1`) of the
+pair-of-pants product, and of the members $`\tau \le 0` and $`\tau \ge 1` of the associativity
+family between them. The counts of these compositions are indexed by cap classes of the four
+asymptotic orbits, through the class of a solution $`u` relative to cap classes $`\kappa_1`,
+$`\kappa_2`, $`\kappa_3` of the inputs and $`\kappa` of the output: the difference between $`\kappa`
+and the cap class $`(\kappa_1, \kappa_2, \kappa_3)_u` glued from the inputs along the seamed
+four-holed sphere of $`u` ({name}`TauCeti.Floer.SphericalCapClass.glue₃`, along
+{name}`TauCeti.Floer.plumbedSphereHomLeft` or {name}`TauCeti.Floer.plumbedSphereHomRight`). This
+file writes the energy identity of $`\Sigma_L` in these terms, as
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass` does for one pair
+of pants:
 
-`∫_{Σ_L} E = A(γ₁, κ₁) + A(γ₂, κ₂) + A(γ₃, κ₃) - A(γ, κ) + a((κ₁, κ₂, κ₃)_u -ᵥ κ) - ∫_{Σ_L} R_K(u)`,
+$`\int_{\Sigma_L} E = A(\gamma_1, \kappa_1) + A(\gamma_2, \kappa_2) + A(\gamma_3, \kappa_3) - A(\gamma, \kappa) + a((\kappa_1, \kappa_2, \kappa_3)_u \mathbin{-_v} \kappa) - \int_{\Sigma_L} R_K(u)`,
 
-for the plumbed perturbation `K = TauCeti.Floer.plumbedPerturbation Ha Hb q L` on a closed
-symplectic manifold, where `A` is the capped action `TauCeti.Floer.SphericalCapClass.action` for
-the Hamiltonian of each end and `a` the area `TauCeti.Floer.PeriodGroup.area` of the period group.
-The right-hand side does not change when one of the cap classes is recapped.
+for the plumbed perturbation $`K` given by {name}`TauCeti.Floer.plumbedPerturbation` applied to
+$`\mathit{Ha}`, $`\mathit{Hb}`, $`q` and $`L` on a closed symplectic manifold, where $`A` is the
+capped action {name}`TauCeti.Floer.SphericalCapClass.action` for the Hamiltonian of each end and
+$`a` the area {name}`TauCeti.Floer.PeriodGroup.area` of the period group. The right-hand side does
+not change when one of the cap classes is recapped.
 
-* **The energy identity.** The energy identity of the plumbed sphere
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`) reads
-  its Hamiltonian terms at the loops of `u` along its four outer ends, as periodic functions of the
-  time, which are the asymptotic loops read at the fractional part of the time
-  (`Path.tendsto_apply_extend_fract`), with the Hamiltonian terms of the loops themselves
-  (`Path.intervalIntegral_extend_fract`). With the area of the glued cap class
-  (`TauCeti.Floer.SphericalCapClass.area_glue₃_plumbedSphereHomLeft_eq_add_setIntegral`) this
+* *The energy identity.* The energy identity of the plumbed sphere
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`)
+  reads its Hamiltonian terms at the loops of $`u` along its four outer ends, as periodic functions
+  of the time, which are the asymptotic loops read at the fractional part of the time
+  ({name}`Path.tendsto_apply_extend_fract`), with the Hamiltonian terms of the loops themselves
+  ({name}`Path.intervalIntegral_extend_fract`). With the area of the glued cap class
+  ({name}`TauCeti.Floer.SphericalCapClass.area_glue₃_plumbedSphereHomLeft_eq_add_setIntegral`) this
   gives the identity above
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_zero_eq_`
-  `action_add_action_add_action_sub_action` and its `_one_` form).
-* **The action bound.** For a Floer solution with almost complex structures tamed by `ω`, the energy
-  is nonnegative and the integrated curvature is bounded by the bounds `Ba`, `Bb` of the
-  Hamiltonians, whatever the neck length, so the combination of capped actions and the area of the
-  class of `u` is at least `-(∑ p, Ba p + ∑ p, Bb p)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_sum_le_action_add_action_add_action_sub_`
-  `action_of_plumbedPerturbation_zero` and its `_one` form). This is the lower bound on the area of
-  the classes of the broken compositions between given capped orbits behind the support of their
-  counts.
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_zero_eq_action_add_action_add_action_sub_action`
+  for the input $`0` and
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_one_eq_action_add_action_add_action_sub_action`
+  for the input $`1`).
+* *The action bound.* For a Floer solution with almost complex structures tamed by $`\omega`, the
+  energy is nonnegative and the integrated curvature is bounded by the bounds $`\mathit{Ba}`,
+  $`\mathit{Bb}` of the Hamiltonians, whatever the neck length, so the combination of capped actions
+  and the area of the class of $`u` is at least
+  $`-\left(\sum_p \mathit{Ba}(p) + \sum_p \mathit{Bb}(p)\right)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_sum_le_action_add_action_add_action_sub_action_of_plumbedPerturbation_zero`
+  for the input $`0` and
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_sum_le_action_add_action_add_action_sub_action_of_plumbedPerturbation_one`
+  for the input $`1`). This is the lower bound on the area of the classes of the
+  broken compositions between given capped orbits behind the support of their counts.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   classes and energies of pairs of pants relative to caps of their asymptotic orbits.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product and the energy estimates
   over the four-punctured spheres between its two compositions.
 -/
@@ -76,10 +86,11 @@ namespace TauCeti.Floer
 
 /-! ### The loops along the outer ends -/
 
-/-- **The loops of the sphere plumbed at the input `0` along its outer ends.** If the loops of `u`
-along the inputs of the inserted pair of pants and along the input `1` and the output of the
-receiving one converge to `γ₁`, `γ₂`, `γ₃` and `γ`, then along each of these ends, at every time
-`t`, the points of `u` converge to the loop at the fractional part of `t`. -/
+/-- *The loops of the sphere plumbed at the input $`0` along its outer ends.* If the loops of
+{lean}`u` along the inputs of the inserted pair of pants and along the input $`1` and the output of
+the receiving one converge to {lean}`γ₁`, {lean}`γ₂`, {lean}`γ₃` and {lean}`γ`, then along each of
+these ends, at every time $`t`, the points of {lean}`u` converge to the loop at the fractional part
+of $`t`. -/
 private theorem tendsto_plumbedSphere_zero_loops {M : Type*} [TopologicalSpace M] {L : ℝ}
     {u : ℝ × ℝ → M} {y₁ y₂ y₃ y : M} {γ₁ : Path y₁ y₁} {γ₂ : Path y₂ y₂} {γ₃ : Path y₃ y₃}
     {γ : Path y y}
@@ -120,10 +131,11 @@ private theorem tendsto_plumbedSphere_zero_loops {M : Type*} [TopologicalSpace M
           (periodic_comp_endChart inf u) hγ
           tendsto_neg_atTop_atBot t
 
-/-- **The loops of the sphere plumbed at the input `1` along its outer ends.** If the loops of `u`
-along the input `0` of the receiving pair of pants, the inputs of the inserted one and the output
-of the receiving one converge to `γ₁`, `γ₂`, `γ₃` and `γ`, then along each of these ends, at every
-time `t`, the points of `u` converge to the loop at the fractional part of `t`. -/
+/-- *The loops of the sphere plumbed at the input $`1` along its outer ends.* If the loops of
+{lean}`u` along the input $`0` of the receiving pair of pants, the inputs of the inserted one and
+the output of the receiving one converge to {lean}`γ₁`, {lean}`γ₂`, {lean}`γ₃` and {lean}`γ`, then
+along each of these ends, at every time $`t`, the points of {lean}`u` converge to the loop at the
+fractional part of $`t`. -/
 private theorem tendsto_plumbedSphere_one_loops {M : Type*} [TopologicalSpace M] {L : ℝ}
     {u : ℝ × ℝ → M} {y₁ y₂ y₃ y : M} {γ₁ : Path y₁ y₁} {γ₂ : Path y₂ y₂} {γ₃ : Path y₃ y₃}
     {γ : Path y y}
@@ -190,9 +202,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {y₁ y₂ y₃ y : M} {γ₁ : Path y₁ y₁} {γ₂ : Path y₂ y₂} {γ₃ : Path y₃ y₃} {γ : Path y y}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- The symplectic area density of `u`, written through `SmoothBundleForm.eval₂`, is integrable
-on `s` when it is so written through `ω`
-(`TauCeti.SmoothTwoForm.eval₂_mfderiv_stdComplexLine`). -/
+/-- The symplectic area density of {lean}`u`, written through {name}`SmoothBundleForm.eval₂`, is
+integrable on {lean}`s` when it is so written through {lean}`ω`
+({name}`TauCeti.SmoothTwoForm.eval₂_mfderiv_stdComplexLine`). -/
 private theorem integrableOn_eval₂_mfderiv_stdComplexLine {s : Set (ℝ × ℝ)}
     (hA : IntegrableOn (fun z ↦ ω.val (u z)
       ![mfderiv 𝓘(ℝ, ℝ × ℝ) I u z (1, 0), mfderiv 𝓘(ℝ, ℝ × ℝ) I u z (0, 1)]) s) :
@@ -201,26 +213,28 @@ private theorem integrableOn_eval₂_mfderiv_stdComplexLine {s : Set (ℝ × ℝ
       (mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineImag) : ℝ)) s := by
   simpa only [SmoothTwoForm.eval₂_mfderiv_stdComplexLine] using hA
 
-/-- **The energy identity of the sphere plumbed at the input `0`, at cap classes of its asymptotic
-orbits.** Plumb the output end of a pair of pants with Hamiltonians `Ha` into the input `0` of one
-with Hamiltonians `Hb`, `Hb 0 = Ha ∞`, along a neck of length `L > 4`, for period-one `C¹`
-Hamiltonians on a closed manifold with a closed nondegenerate two-form `ω`, and let `a` be the
-integral of `ω` on spherical classes. Let `u` be a smooth map of the plumbed sphere `Σ_L` whose
-energy density and symplectic area density are integrable over `Σ_L`, under the hypotheses of
-`TauCeti.Floer.SphericalCapClass.area_glue₃_plumbedSphereHomLeft_eq_add_setIntegral`: its loops
-along the inputs of the inserted pair of pants and along the other input and the output of the
-receiving one converge in `C¹` to `γ₁`, `γ₂`, `γ₃` and `γ`. Then for cap classes `κ₁`, `κ₂`, `κ₃`,
-`κ` of these loops
+/-- *The energy identity of the sphere plumbed at the input $`0`, at cap classes of its asymptotic
+orbits.* Plumb the output end of a pair of pants with Hamiltonians {lean}`Ha` into the input $`0` of
+one with Hamiltonians {lean}`Hb`, {lean}`Hb zero = Ha inf`, along a neck of length $`L > 4`, for
+period-one $`C^1` Hamiltonians on a closed manifold with a closed nondegenerate two-form {lean}`ω`,
+and let {lean}`a` be the integral of {lean}`ω` on spherical classes. Let {lean}`u` be a smooth map
+of the plumbed sphere $`\Sigma_L` whose energy density and symplectic area density are integrable
+over $`\Sigma_L`, under the hypotheses of
+{name}`TauCeti.Floer.SphericalCapClass.area_glue₃_plumbedSphereHomLeft_eq_add_setIntegral`: its
+loops along the inputs of the inserted pair of pants and along the other input and the output of the
+receiving one converge in $`C^1` to {lean}`γ₁`, {lean}`γ₂`, {lean}`γ₃` and {lean}`γ`. Then for cap
+classes {lean}`κ₁`, {lean}`κ₂`, {lean}`κ₃`, {lean}`κ` of these loops
 
-`∫ E = A_{Ha 0}(γ₁, κ₁) + A_{Ha 1}(γ₂, κ₂) + A_{Hb 1}(γ₃, κ₃) - A_{Hb ∞}(γ, κ)
-  + a((κ₁, κ₂, κ₃)_u -ᵥ κ) - ∫ R_K(u)`,
+$`\int E = A_{\mathit{Ha}(0)}(\gamma_1, \kappa_1) + A_{\mathit{Ha}(1)}(\gamma_2, \kappa_2) + A_{\mathit{Hb}(1)}(\gamma_3, \kappa_3) - A_{\mathit{Hb}(\infty)}(\gamma, \kappa) + a((\kappa_1, \kappa_2, \kappa_3)_u \mathbin{-_v} \kappa) - \int R_K(u)`,
 
-where `A` is the capped action `TauCeti.Floer.SphericalCapClass.action`, `(κ₁, κ₂, κ₃)_u` the cap
-class of `γ` glued from `κ₁`, `κ₂`, `κ₃` along the seamed four-holed sphere of `u`
-(`TauCeti.Floer.plumbedSphereHomLeft`), and `a((κ₁, κ₂, κ₃)_u -ᵥ κ)` the area
-`TauCeti.Floer.PeriodGroup.area` of the class of `u` relative to the four cap classes. This is the
-energy identity of the composition `(x₁ x₂) x₃` of the pair-of-pants product, at the cap classes
-indexing its counts. -/
+where $`A` is the capped action {name}`TauCeti.Floer.SphericalCapClass.action`,
+$`(\kappa_1, \kappa_2, \kappa_3)_u` the cap class of {lean}`γ` glued from {lean}`κ₁`, {lean}`κ₂`,
+{lean}`κ₃` along the seamed four-holed sphere of {lean}`u`
+({name}`TauCeti.Floer.plumbedSphereHomLeft`), and
+$`a((\kappa_1, \kappa_2, \kappa_3)_u \mathbin{-_v} \kappa)` the area
+{name}`TauCeti.Floer.PeriodGroup.area` of the class of {lean}`u` relative to the four cap classes.
+This is the energy identity of the composition $`(x_1 x_2) x_3` of the pair-of-pants product, at the
+cap classes indexing its counts. -/
 theorem
     integral_floerEnergyDensity_plumbedPerturbation_zero_eq_action_add_action_add_action_sub_action
     (hω : ω.IsNondegenerate) {Ha Hb : Puncture → ℝ → M → ℝ}
@@ -359,21 +373,22 @@ theorem
   simp only [endSign_zero, endSign_one, endSign_inf, Path.intervalIntegral_extend_fract]
   ring
 
-/-- **The energy identity of the sphere plumbed at the input `1`, at cap classes of its asymptotic
-orbits.** This is
-`integral_floerEnergyDensity_plumbedPerturbation_zero_eq_action_add_action_add_action_sub_action`
-for the composition `x₁ (x₂ x₃)`: the output end of a pair of pants with Hamiltonians `Ha` is
-plumbed into the input `1` of one with Hamiltonians `Hb`, `Hb 1 = Ha ∞`, under the hypotheses of
-`TauCeti.Floer.SphericalCapClass.area_glue₃_plumbedSphereHomRight_eq_add_setIntegral`, so that the
-loop `γ₁` of the input `0` of the receiving pair of pants has the Hamiltonian `Hb 0`, and the loops
-`γ₂`, `γ₃` of the inputs of the inserted one have `Ha 0`, `Ha 1`. For cap classes `κ₁`, `κ₂`,
-`κ₃`, `κ` of `γ₁`, `γ₂`, `γ₃`, `γ`,
+/-- *The energy identity of the sphere plumbed at the input $`1`, at cap classes of its asymptotic
+orbits.* This is
+{name}`integral_floerEnergyDensity_plumbedPerturbation_zero_eq_action_add_action_add_action_sub_action`
+for the composition $`x_1 (x_2 x_3)`: the output end of a pair of pants with Hamiltonians {lean}`Ha`
+is plumbed into the input $`1` of one with Hamiltonians {lean}`Hb`, {lean}`Hb one = Ha inf`, under
+the hypotheses of
+{name}`TauCeti.Floer.SphericalCapClass.area_glue₃_plumbedSphereHomRight_eq_add_setIntegral`, so that
+the loop {lean}`γ₁` of the input $`0` of the receiving pair of pants has the Hamiltonian
+{lean}`Hb zero`, and the loops {lean}`γ₂`, {lean}`γ₃` of the inputs of the inserted one have
+{lean}`Ha zero`, {lean}`Ha one`. For cap classes {lean}`κ₁`, {lean}`κ₂`, {lean}`κ₃`, {lean}`κ` of
+{lean}`γ₁`, {lean}`γ₂`, {lean}`γ₃`, {lean}`γ`,
 
-`∫ E = A_{Hb 0}(γ₁, κ₁) + A_{Ha 0}(γ₂, κ₂) + A_{Ha 1}(γ₃, κ₃) - A_{Hb ∞}(γ, κ)
-  + a((κ₁, κ₂, κ₃)_u -ᵥ κ) - ∫ R_K(u)`,
+$`\int E = A_{\mathit{Hb}(0)}(\gamma_1, \kappa_1) + A_{\mathit{Ha}(0)}(\gamma_2, \kappa_2) + A_{\mathit{Ha}(1)}(\gamma_3, \kappa_3) - A_{\mathit{Hb}(\infty)}(\gamma, \kappa) + a((\kappa_1, \kappa_2, \kappa_3)_u \mathbin{-_v} \kappa) - \int R_K(u)`,
 
-with the cap classes glued along the seamed four-holed sphere `TauCeti.Floer.plumbedSphereHomRight`
-of `u`. -/
+with the cap classes glued along the seamed four-holed sphere
+{name}`TauCeti.Floer.plumbedSphereHomRight` of {lean}`u`. -/
 theorem
     integral_floerEnergyDensity_plumbedPerturbation_one_eq_action_add_action_add_action_sub_action
     (hω : ω.IsNondegenerate) {Ha Hb : Puncture → ℝ → M → ℝ}
@@ -512,19 +527,18 @@ theorem
   simp only [endSign_zero, endSign_one, endSign_inf, Path.intervalIntegral_extend_fract]
   ring
 
-/-- **The action bound on the sphere plumbed at the input `0`, at cap classes.** Let `u` solve the
-Floer equation `(du - X_K)^{0,1} = 0` on the plumbed sphere for almost complex structures `J z` on
-the tangent spaces `T_{u(z)} M` tamed by `ω`, under the hypotheses of
-`integral_floerEnergyDensity_plumbedPerturbation_zero_eq_action_add_action_add_action_sub_action`
-other than the integrability of the energy density, which follows. If `|Ha p| ≤ Ba p` and
-`|Hb p| ≤ Bb p`, then
+/-- *The action bound on the sphere plumbed at the input $`0`, at cap classes.* Let {lean}`u` solve
+the Floer equation $`(du - X_K)^{0,1} = 0` on the plumbed sphere for almost complex structures
+$`J(z)` on the tangent spaces $`T_{u(z)} M` tamed by {lean}`ω`, under the hypotheses of
+{name}`integral_floerEnergyDensity_plumbedPerturbation_zero_eq_action_add_action_add_action_sub_action`
+other than the integrability of the energy density, which follows. If
+$`|\mathit{Ha}(p)| \le \mathit{Ba}(p)` and $`|\mathit{Hb}(p)| \le \mathit{Bb}(p)`, then
 
-`-(∑ p, Ba p + ∑ p, Bb p) ≤ A_{Ha 0}(γ₁, κ₁) + A_{Ha 1}(γ₂, κ₂) + A_{Hb 1}(γ₃, κ₃) - A_{Hb ∞}(γ, κ)
-  + a((κ₁, κ₂, κ₃)_u -ᵥ κ)`,
+$`-\left(\sum_p \mathit{Ba}(p) + \sum_p \mathit{Bb}(p)\right) \le A_{\mathit{Ha}(0)}(\gamma_1, \kappa_1) + A_{\mathit{Ha}(1)}(\gamma_2, \kappa_2) + A_{\mathit{Hb}(1)}(\gamma_3, \kappa_3) - A_{\mathit{Hb}(\infty)}(\gamma, \kappa) + a((\kappa_1, \kappa_2, \kappa_3)_u \mathbin{-_v} \kappa)`,
 
-whatever the neck length `L > 4`: the energy is nonnegative and the integrated curvature is at
+whatever the neck length $`L > 4`: the energy is nonnegative and the integrated curvature is at
 most the constant. This is the lower bound on the area of the classes of Floer solutions between
-given capped orbits behind the support of the counts of the composition `(x₁ x₂) x₃`. -/
+given capped orbits behind the support of the counts of the composition $`(x_1 x_2) x_3`. -/
 theorem
     neg_sum_add_sum_le_action_add_action_add_action_sub_action_of_plumbedPerturbation_zero
     (hω : ω.IsNondegenerate) {Ha Hb : Puncture → ℝ → M → ℝ}
@@ -652,17 +666,16 @@ theorem
       Complex.equivRealProdCLM.symm z ≠ zero.plumbingMap L 1})).1
   linarith
 
-/-- **The action bound on the sphere plumbed at the input `1`, at cap classes.** This is
-`neg_sum_add_sum_le_action_add_action_add_action_sub_action_of_plumbedPerturbation_zero`
-for the composition `x₁ (x₂ x₃)`: for a Floer solution `u` with tame almost complex structures,
-under the hypotheses of
-`integral_floerEnergyDensity_plumbedPerturbation_one_eq_action_add_action_add_action_sub_action`
+/-- *The action bound on the sphere plumbed at the input $`1`, at cap classes.* This is
+{name}`neg_sum_add_sum_le_action_add_action_add_action_sub_action_of_plumbedPerturbation_zero` for
+the composition $`x_1 (x_2 x_3)`: for a Floer solution {lean}`u` with tame almost complex
+structures, under the hypotheses of
+{name}`integral_floerEnergyDensity_plumbedPerturbation_one_eq_action_add_action_add_action_sub_action`
 other than the integrability of the energy density,
 
-`-(∑ p, Ba p + ∑ p, Bb p) ≤ A_{Hb 0}(γ₁, κ₁) + A_{Ha 0}(γ₂, κ₂) + A_{Ha 1}(γ₃, κ₃) - A_{Hb ∞}(γ, κ)
-  + a((κ₁, κ₂, κ₃)_u -ᵥ κ)`,
+$`-\left(\sum_p \mathit{Ba}(p) + \sum_p \mathit{Bb}(p)\right) \le A_{\mathit{Hb}(0)}(\gamma_1, \kappa_1) + A_{\mathit{Ha}(0)}(\gamma_2, \kappa_2) + A_{\mathit{Ha}(1)}(\gamma_3, \kappa_3) - A_{\mathit{Hb}(\infty)}(\gamma, \kappa) + a((\kappa_1, \kappa_2, \kappa_3)_u \mathbin{-_v} \kappa)`,
 
-whatever the neck length `L > 4`. -/
+whatever the neck length $`L > 4`. -/
 theorem
     neg_sum_add_sum_le_action_add_action_add_action_sub_action_of_plumbedPerturbation_one
     (hω : ω.IsNondegenerate) {Ha Hb : Puncture → ℝ → M → ℝ}

@@ -12,65 +12,76 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section
 import TauCeti.Analysis.Sobolev.Conformal.BandChart.W1p.Convergence
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniformly bounded right inverses on `W^{1,p}` on the capped surface at its recentred output end
+# Uniformly bounded right inverses on $`W^{1,p}` on the capped surface at its recentred output end
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c`,
-`0 ≤ c ≤ 1`, on the capped surface `ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`), with the cylindrical
-weight `ρ` of the capped surface (`TauCeti.Floer.cappedCylindricalWeight`). Its one-dimensional
-moduli spaces break off Floer cylinders at the output end recentred at `c`, read in the chart
-`ζ ↦ φ'_∞(ζ) + (c, 0)` (`TauCeti.Floer.cappedOutputBandChart`). Let `u` solve the Floer equation of
-data which far out there are the pair-of-pants datum, converging along the recentred output end to
-an orbit `x`, and let `v` be a Floer cylinder breaking off there. Gluing the broken configuration
-starts from the map `w_R = preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end
-(`TauCeti.Floer.preglueAffineEnd`). The Newton iteration that corrects `w_R` to a solution works on
-`W^{1,p}`, `p > 2`, and takes as its hypothesis a right inverse of the linearized operator
-`D_{w_R} : W^{1,p}_0(ℂ ∖ {1}) → Lᵖ(ℂ ∖ {1}, ρ ds dt)` of the cylindrical metric
-(`TauCeti.SymplecticForm.floerConformalW1pOperator`) whose norm does not depend on `R`.
+input-exchange family capped at $`0`, $`K_c = \operatorname{cappedExchangePerturbation}(H, L, c)`
+({name}`TauCeti.Floer.cappedExchangePerturbation`), $`0 \le c \le 1`, on the capped surface
+$`\mathbb{C} \setminus \{1\}` ({name}`TauCeti.Floer.cappedDomain`), with the cylindrical weight
+$`\rho` of the capped surface ({name}`TauCeti.Floer.cappedCylindricalWeight`). Its one-dimensional
+moduli spaces break off Floer cylinders at the output end recentred at $`c`, read in the chart
+$`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)` ({name}`TauCeti.Floer.cappedOutputBandChart`).
+Let $`u` solve the Floer equation of data which far out there are the pair-of-pants datum,
+converging along the recentred output end to an orbit $`x`, and let $`v` be a Floer cylinder
+breaking off there. Gluing the broken configuration starts from the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)` pre-glued at the recentred output
+end ({name}`TauCeti.Floer.preglueAffineEnd`). The Newton iteration that corrects $`w_R` to a
+solution works on $`W^{1,p}`, $`p > 2`, and takes as its hypothesis a right inverse of the
+linearized operator
+$`D_{w_R} : W^{1,p}_0(\mathbb{C} \setminus \{1\}) \to L^p(\mathbb{C} \setminus \{1\}, \rho \, ds \, dt)`
+of the cylindrical metric ({name}`TauCeti.SymplecticForm.floerConformalW1pOperator`) whose norm does
+not depend on $`R`.
 
-This file proves that if the realizations `D_u : W^{1,p}_0(ℂ ∖ {1}) → Lᵖ(ℂ ∖ {1}, ρ ds dt)` and
-`D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have bounded right inverses, then so does `D_{w_R}` for every large
-`R`, with a bound independent of `R`, for `2 ≤ p < ∞` (in the namespace `TauCeti.SymplecticForm`,
-`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_cappedDomain`).
-It is the `W^{1,p}` counterpart of the right inverses on `W^{1,2}` there, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.OutputEnd.Coefficient`, the
-counterpart at the recentred output end of the right inverses on `W^{1,p}` at the input end of
+This file proves that if the realizations
+$`D_u : W^{1,p}_0(\mathbb{C} \setminus \{1\}) \to L^p(\mathbb{C} \setminus \{1\}, \rho \, ds \, dt)`
+and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` have bounded right inverses, then so does
+$`D_{w_R}` for every large $`R`, with a bound independent of $`R`, for $`2 \le p < \infty` (in the
+namespace {name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_cappedDomain)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_cappedDomain`).
+It is the $`W^{1,p}` counterpart of the right inverses on $`W^{1,2}` there, in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.OutputEnd.Coefficient`,
+the counterpart at the recentred output end of the right inverses on $`W^{1,p}` at the input end of
 the capped surface,
-`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_of_cappedDomain`, and
-the capped-surface counterpart of the right inverses on `W^{1,p}` at the recentred output end of the
-pair of pants, `exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.W1p")}`TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_of_cappedDomain`,
+and the capped-surface counterpart of the right inverses on $`W^{1,p}` at the recentred output end
+of the pair of pants,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.W1p")}`TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd`,
 all in the same namespace.
 
-The coefficient field along `w_R` is glued from those of `D_u` and of the rotated operator of
-`D_v`, compared through the jet coefficient of the `W^{1,2}` transfer along the recentred chart (in
-the namespace `TauCeti.SymplecticForm`,
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_cappedDomain`). The
-`W^{1,p}` jet coefficient is that one times `(r √ρ) ^ (2 / p - 1)`, and the conformal factor `r √ρ`
-tends to `2π √2` along the recentred output end
-(`TauCeti.Floer.tendsto_cappedOutputBandChart_scale_mul_sqrt_cappedCylindricalWeight`). So read
-through the `W^{1,p}` jet coefficient the fields are glued from that of `D_u` and
-`(2π √2) ^ (2 / p - 1)` times the rotated field of `D_v`
-(`TauCeti.ConformalBandChart.tendstoUniformlyOn_comp_areaTransferCoeff`,
-`TauCeti.ConformalBandChart.exists_pos_exists_forall_norm_comp_areaTransferCoeff_sub_smul_le`), and
-the linear gluing estimate on `W^{1,p}` at the recentred output end of the capped surface applies
-(`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing_w1p`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.OutputEnd.W1p`).
+The coefficient field along $`w_R` is glued from those of $`D_u` and of the rotated operator of
+$`D_v`, compared through the jet coefficient of the $`W^{1,2}` transfer along the recentred chart
+(in the namespace {name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_cappedDomain)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_cappedDomain`).
+The $`W^{1,p}` jet coefficient is that one times $`(r \sqrt{\rho})^{2 / p - 1}`, and the conformal
+factor $`r \sqrt{\rho}` tends to $`2\pi \sqrt{2}` along the recentred output end
+({name}`TauCeti.Floer.tendsto_cappedOutputBandChart_scale_mul_sqrt_cappedCylindricalWeight`). So
+read through the $`W^{1,p}` jet coefficient the fields are glued from that of $`D_u` and
+$`(2\pi \sqrt{2})^{2 / p - 1}` times the rotated field of $`D_v`
+({name}`TauCeti.ConformalBandChart.tendstoUniformlyOn_comp_areaTransferCoeff`,
+{name}`TauCeti.ConformalBandChart.exists_pos_exists_forall_norm_comp_areaTransferCoeff_sub_smul_le`),
+and the linear gluing estimate on $`W^{1,p}` at the recentred output end of the capped surface
+applies
+({name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing_w1p`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.OutputEnd.W1p`).
 
 ## Main results
 
-* `exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_cappedDomain`
-  (in the namespace `TauCeti.SymplecticForm`): the linearized operators along the capped surface
-  pre-glued at its recentred output end have right inverses on `W^{1,p}` bounded independently of
-  the gluing parameter.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_cappedDomain)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_cappedDomain`
+  (in the namespace {name}`TauCeti.SymplecticForm`): the linearized operators along the capped
+  surface pre-glued at its recentred output end have right inverses on $`W^{1,p}` bounded
+  independently of the gluing parameter.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
 -/
 
@@ -90,16 +101,19 @@ open Floer ContinuousLinearMap
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Uniformly bounded right inverses on `W^{1,p}` on the capped surface pre-glued at its
-recentred output end.** Let `2 ≤ p < ∞`. Under the hypotheses of
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_cappedDomain`, if
-the linearized operators `D_u : W^{1,p}_0(ℂ ∖ {1}) → Lᵖ(ℂ ∖ {1}, ρ ds dt)` of the cylindrical
-metric of the capped surface and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have bounded right inverses, then
-there is a constant `C₁` such that for every large gluing parameter `R` the linearized operator
-`D_{w_R} : W^{1,p}_0(ℂ ∖ {1}) → Lᵖ(ℂ ∖ {1}, ρ ds dt)` along the map
-`w_R = TauCeti.Floer.preglueAffineEnd c 1 ∞ x u v R` pre-glued at the recentred output end has a
-right inverse of norm at most `C₁`. For `p > 2` these are the right inverses that the Newton
-iteration of gluing at the recentred output end of the capped surface takes as its hypothesis. -/
+/-- *Uniformly bounded right inverses on $`W^{1,p}` on the capped surface pre-glued at its recentred
+output end.* Let $`2 \le p < \infty`. Under the hypotheses of
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_cappedDomain`,
+if the linearized operators
+$`D_u : W^{1,p}_0(\mathbb{C} \setminus \{1\}) \to L^p(\mathbb{C} \setminus \{1\}, \rho \, ds \, dt)`
+of the cylindrical metric of the capped surface and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p`
+have bounded right inverses, then there is a constant $`C_1` such that for every large gluing
+parameter $`R` the linearized operator
+$`D_{w_R} : W^{1,p}_0(\mathbb{C} \setminus \{1\}) \to L^p(\mathbb{C} \setminus \{1\}, \rho \, ds \, dt)`
+along the map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`
+({name}`TauCeti.Floer.preglueAffineEnd`) pre-glued at the recentred output end has a right inverse
+of norm at most $`C_1`. For $`p > 2` these are the right inverses that the Newton iteration of
+gluing at the recentred output end of the capped surface takes as its hypothesis. -/
 theorem
 exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueAffineEnd_of_cappedDomain
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)

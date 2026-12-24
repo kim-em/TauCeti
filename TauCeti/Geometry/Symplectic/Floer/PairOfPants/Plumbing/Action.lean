@@ -9,59 +9,63 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Basic
 public import TauCeti.Geometry.Symplectic.Floer.Action
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity on the plumbed four-punctured sphere
 
-Plumb the output end of a pair of pants `S'` with Hamiltonians `Ha` into the input end `q` of a
-pair of pants `S` with Hamiltonians `Hb`, along a neck of length `L > 4`, with `Hb q = Ha ∞`, and
-equip the plumbed four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}` with the glued perturbation
-`TauCeti.Floer.plumbedPerturbation` (see
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Basic`).
+Plumb the output end of a pair of pants $`S'` with Hamiltonians $`\mathit{Ha}` into the input end
+$`q` of a pair of pants $`S` with Hamiltonians $`\mathit{Hb}`, along a neck of length $`L > 4`, with
+$`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, and equip the plumbed four-punctured sphere
+$`\mathbb{C} \setminus \{0, 1, \psi(1)\}` with the glued perturbation
+{name}`TauCeti.Floer.plumbedPerturbation` (see
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Basic`).
 
-The energy identity holds on the truncation `Σ_R` of the plumbed sphere
-(`TauCeti.ThricePuncturedSphere.Puncture.plumbedTruncation`), for `R ≥ L/2`: the part of the
-truncation `S_R` inside the circle `Re z = L/2` of the end `q`, together with the image under `ψ`
-of the part of the truncation `S'_R` outside the circle `Re z = -L/2` of its end at `∞`. The
-energy over each part is given by the energy identity of a truncated pair of pants with one end
-cut short,
-`SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation_inter_eq_sum_hamiltonianAction`
-in the coordinates of `S` and of `S'` respectively, the second after the change of variables
-along `ψ`. The two cut loops along the middle of the neck are the same loop, by the
-gluing law of the end lifts, and they carry the same Hamiltonian `Hb q = Ha ∞`, with opposite
-signs: an input of `S` and the output of `S'`. So their actions cancel, and the energy over `Σ_R`
-is the signed sum of the actions of the four boundary loops of `Σ_R` minus the integrated
-curvature. With the curvature bound
-`TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le`, the energy
-differs from this sum by at most the six end bounds, uniformly in `L` and `R`, and for solutions of
-the Floer equation the action of the output loop is at most the sum of the actions of the three
-input loops plus that constant. For `R = L/2` the truncation `Σ_R` is `S_{L/2} ∪ ψ(S_{L/2})`,
-the domain of the energy identity in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Energy`.
+The energy identity holds on the truncation $`\Sigma_R` of the plumbed sphere
+({name}`TauCeti.ThricePuncturedSphere.Puncture.plumbedTruncation`), for $`R \ge L/2`: the part of
+the truncation $`S_R` inside the circle $`\operatorname{Re} z = L/2` of the end $`q`, together with
+the image under $`\psi` of the part of the truncation $`S'_R` outside the circle
+$`\operatorname{Re} z = -L/2` of its end at $`\infty`. The energy over each part is given by the
+energy identity of a truncated pair of pants with one end cut short,
+{name (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation_inter_eq_sum_hamiltonianAction)}`SymplecticForm.integral_floerEnergyDensity_pairOfPantsPerturbation_inter_eq_sum_hamiltonianAction`
+in the coordinates of $`S` and of $`S'` respectively, the second after the change of variables along
+$`\psi`. The two cut loops along the middle of the neck are the same loop, by the gluing law of the
+end lifts, and they carry the same Hamiltonian $`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, with
+opposite signs: an input of $`S` and the output of $`S'`. So their actions cancel, and the energy
+over $`\Sigma_R` is the signed sum of the actions of the four boundary loops of $`\Sigma_R` minus
+the integrated curvature. With the curvature bound
+{name}`TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le`, the
+energy differs from this sum by at most the six end bounds, uniformly in $`L` and $`R`, and for
+solutions of the Floer equation the action of the output loop is at most the sum of the actions of
+the three input loops plus that constant. For $`R = L/2` the truncation $`\Sigma_R` is
+$`S_{L/2} \cup \psi(S_{L/2})`, the domain of the energy identity in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Energy`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.integral_floerEnergyDensity_image_plumbingMap`,
-  `TauCeti.SymplecticForm.integral_hamiltonianCurvature_image_plumbingMap`: on the part
-  `Re z > 2 - L` of the inserted pair of pants, the energy and the integrated curvature of the
-  plumbed datum over the image of the plumbing chart are those of the inserted pair of pants
-  along the pulled-back map.
-* `TauCeti.SymplecticForm.integral_floerEnergyDensity_plumbedTruncation_eq_sum_hamiltonianAction`:
-  the energy identity on the truncation `Σ_R` of the plumbed sphere, for a symplectic vector space
-  target.
-* `TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_plumbedTruncation_sub_sum_le`: the
-  energy over `Σ_R` differs from the signed sum of the actions of its boundary loops by at most
-  the sum of the six end bounds.
-* `TauCeti.SymplecticForm.hamiltonianAction_le_sum_add_sum_add_sum_add_sum`: for solutions of the
-  Floer equation, the action bound for the output loop of `Σ_R`.
+* {forward}`TauCeti.SymplecticForm.integral_floerEnergyDensity_image_plumbingMap`,
+  {forward}`TauCeti.SymplecticForm.integral_hamiltonianCurvature_image_plumbingMap`: on the part
+  $`\operatorname{Re} z > 2 - L` of the inserted pair of pants, the energy and the integrated
+  curvature of the plumbed datum over the image of the plumbing chart are those of the inserted pair
+  of pants along the pulled-back map.
+* {forward}`TauCeti.SymplecticForm.integral_floerEnergyDensity_plumbedTruncation_eq_sum_hamiltonianAction`:
+  the energy identity on the truncation $`\Sigma_R` of the plumbed sphere, for a symplectic vector
+  space target.
+* {forward}`TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_plumbedTruncation_sub_sum_le`:
+  the energy over $`\Sigma_R` differs from the signed sum of the actions of its boundary loops by at
+  most the sum of the six end bounds.
+* {forward}`TauCeti.SymplecticForm.hamiltonianAction_le_sum_add_sum_add_sum_add_sum`: for solutions
+  of the Floer equation, the action bound for the output loop of $`\Sigma_R`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on energy estimates for compositions of pair-of-pants products.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Section 9, on energy
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Section 9, on energy
   estimates on glued domains.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity.
 -/
 
@@ -81,12 +85,12 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### Change of variables along the plumbing chart -/
 
-/-- **The energy along the plumbing chart.** On a measurable set `B` in the part `Re z > 2 - L` of
-the inserted thrice-punctured sphere, measured in the end coordinate at `∞`, the pullback of the
-plumbed perturbation along the plumbing chart `ψ` is the perturbation of the inserted pair of
-pants. So the energy of a map `u`, differentiable on the four-punctured sphere, over `ψ(B)` for
-the plumbed perturbation is the energy of `u ∘ ψ` over `B` for the pair-of-pants perturbation of
-`Ha`. -/
+/-- *The energy along the plumbing chart.* On a measurable set {lean}`B` in the part
+$`\operatorname{Re} z > 2 - L` of the inserted thrice-punctured sphere, measured in the end
+coordinate at $`\infty`, the pullback of the plumbed perturbation along the plumbing chart $`\psi`
+is the perturbation of the inserted pair of pants. So the energy of a map {lean}`u`, differentiable
+on the four-punctured sphere, over $`\psi(B)` for the plumbed perturbation is the energy of
+$`u \circ \psi` over {lean}`B` for the pair-of-pants perturbation of {lean}`Ha`. -/
 theorem integral_floerEnergyDensity_image_plumbingMap (ω : SymplecticForm V) (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -129,11 +133,11 @@ theorem integral_floerEnergyDensity_image_plumbingMap (ω : SymplecticForm V) (h
   · rw [equivRealProdCLM_symm_stdComplexLineImag, plumbedPerturbation_plumbingMap hq hab
       (hB hw).1.1 (hB hw).2.le]
 
-/-- **The integrated curvature along the plumbing chart.** On a measurable set `B` in the part
-`Re z > 2 - L` of the inserted thrice-punctured sphere, measured in the end coordinate at `∞`, the
-integral over `ψ(B)` of the curvature of the plumbed perturbation along any map `u` is the
-integral over `B` of the curvature of the pair-of-pants perturbation of `Ha` along `u ∘ ψ`, where
-`ψ` is the plumbing chart. -/
+/-- *The integrated curvature along the plumbing chart.* On a measurable set {lean}`B` in the part
+$`\operatorname{Re} z > 2 - L` of the inserted thrice-punctured sphere, measured in the end
+coordinate at $`\infty`, the integral over $`\psi(B)` of the curvature of the plumbed perturbation
+along any map {lean}`u` is the integral over {lean}`B` of the curvature of the pair-of-pants
+perturbation of {lean}`Ha` along $`u \circ \psi`, where $`\psi` is the plumbing chart. -/
 theorem integral_hamiltonianCurvature_image_plumbingMap (ω : SymplecticForm V) (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -168,9 +172,10 @@ theorem integral_hamiltonianCurvature_image_plumbingMap (ω : SymplecticForm V) 
 
 /-! ### The energy identity on the plumbed four-punctured sphere -/
 
-/-- **The energy on the receiving part of the truncated plumbed sphere.** Inside the circle
-`Re z = L/2` of the end `q` the plumbed datum is the datum of the receiving pair of pants, so the
-energy there is given by the energy identity of that pair of pants with the end `q` cut short. -/
+/-- *The energy on the receiving part of the truncated plumbed sphere.* Inside the circle
+$`\operatorname{Re} z = L/2` of the end {lean}`q` the plumbed datum is the datum of the receiving
+pair of pants, so the energy there is given by the energy identity of that pair of pants with the
+end {lean}`q` cut short. -/
 private theorem integral_floerEnergyDensity_plumbedPerturbation_receiving (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
     (hab : Hb q = Ha inf) (hL : 4 < L) {R : ℝ} (hR : L / 2 ≤ R) {u : ℝ × ℝ → V}
@@ -235,11 +240,12 @@ private theorem integral_floerEnergyDensity_plumbedPerturbation_receiving (ω : 
           (by linarith [hAre hz])]
   rw [hAE, hAR, h]
 
-/-- **The energy on the inserted part of the truncated plumbed sphere.** Outside the circle
-`Re z = -L/2` of the end at `∞` of the inserted pair of pants, the pullback of the plumbed datum
-along the plumbing chart is the datum of the inserted pair of pants, so the energy over the image
-of that part is given by the energy identity of the inserted pair of pants with its end at `∞`
-cut short. Its loop along the cut is the loop along the circle `Re z = L/2` of the end `q`. -/
+/-- *The energy on the inserted part of the truncated plumbed sphere.* Outside the circle
+$`\operatorname{Re} z = -L/2` of the end at $`\infty` of the inserted pair of pants, the pullback of
+the plumbed datum along the plumbing chart is the datum of the inserted pair of pants, so the energy
+over the image of that part is given by the energy identity of the inserted pair of pants with its
+end at $`\infty` cut short. Its loop along the cut is the loop along the circle
+$`\operatorname{Re} z = L/2` of the end {lean}`q`. -/
 private theorem integral_floerEnergyDensity_plumbedPerturbation_inserted (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -308,21 +314,23 @@ private theorem integral_floerEnergyDensity_plumbedPerturbation_inserted (ω : S
   rw [← hB, hneck, hsum, ← hab, endSign_inf, neg_one_mul] at h
   linarith
 
-/-- **The energy identity on the truncated plumbed four-punctured sphere.** Plumb the output end
-of a pair of pants with period-one `C¹` Hamiltonians `Ha` into the input end `q` of one with
-period-one `C¹` Hamiltonians `Hb`, along a neck of length `L > 4`, where `Hb q = Ha ∞`, and let
-`K` be the plumbed perturbation `TauCeti.Floer.plumbedPerturbation`, with components
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`. Let `u` be a map which is `C²` on the four-punctured
-sphere `ℂ ∖ {0, 1, ψ(1)}`. For `R ≥ L / 2` the Floer energy of `u` over the truncated plumbed
-sphere `Σ_R = q.plumbedTruncation L R` is the signed sum of the Hamiltonian actions of its four
-boundary loops, minus the integrated curvature:
+/-- *The energy identity on the truncated plumbed four-punctured sphere.* Plumb the output end of a
+pair of pants with period-one $`C^1` Hamiltonians {lean}`Ha` into the input end {lean}`q` of one
+with period-one $`C^1` Hamiltonians {lean}`Hb`, along a neck of length $`L > 4`, where
+$`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, and let $`K` be the plumbed perturbation
+{name}`TauCeti.Floer.plumbedPerturbation`, with components $`K_s(z) = K(z)(1)` and
+$`K_t(z) = K(z)(i)`. Let {lean}`u` be a map which is $`C^2` on the four-punctured sphere
+$`\mathbb{C} \setminus \{0, 1, \psi(1)\}`. For $`R \ge L / 2` the Floer energy of {lean}`u` over the
+truncated plumbed sphere $`\Sigma_R =` {lean}`q.plumbedTruncation L R` is the signed sum of the
+Hamiltonian actions of its four boundary loops, minus the integrated curvature:
 
-`∫_{Σ_R} E = ∑_{r ≠ q} ±A_{Hb r}(ℓ_r) + ∑_{r ≠ ∞} A_{Ha r}(ψ ∘ ℓ'_r) - ∫_{Σ_R} R_K(u)`.
+$`\int_{\Sigma_R} E = \sum_{r \ne q} \pm A_{\mathit{Hb}(r)}(\ell_r) + \sum_{r \ne \infty} A_{\mathit{Ha}(r)}(\psi \circ \ell'_r) - \int_{\Sigma_R} R_K(u)`.
 
-Here `ℓ_r(t) = u(φ_r(±R + i t))` are the loops along the circles `±s = R` of the two remaining ends
-of the receiving pair of pants, and `(ψ ∘ ℓ'_r)(t) = u(ψ(φ_r(R + i t)))` are the images under the
-plumbing map `ψ` of the loops along the circles `s = R` of the two input ends of the inserted
-one. The loops along the middle of the neck cancel. -/
+Here $`\mathcal{l}_r(t) = u(\varphi_r(\pm R + i t))` are the loops along the circles $`\pm s = R` of
+the two remaining ends of the receiving pair of pants, and
+$`(\psi \circ \mathcal{l}'_r)(t) = u(\psi(\varphi_r(R + i t)))` are the images under the plumbing
+map $`\psi` of the loops along the circles $`s = R` of the two input ends of the inserted one. The
+loops along the middle of the neck cancel. -/
 theorem integral_floerEnergyDensity_plumbedTruncation_eq_sum_hamiltonianAction
     (ω : SymplecticForm V) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r)))
@@ -383,11 +391,12 @@ theorem integral_floerEnergyDensity_plumbedTruncation_eq_sum_hamiltonianAction
     integral_floerEnergyDensity_plumbedPerturbation_inserted ω hq hHa hHb hHas hHbs hab hL hR hu]
   ring
 
-/-- **The energy and the actions on a truncated plumbed sphere.** Under the hypotheses of
-`SymplecticForm.integral_floerEnergyDensity_plumbedTruncation_eq_sum_hamiltonianAction`, if
-moreover the end Hamiltonians are bounded, `|Ha r| ≤ Ba r` and `|Hb r| ≤ Bb r`, then the Floer
-energy over `Σ_R` differs from the signed sum of the actions of its four boundary loops by at most
-`∑ r, Ba r + ∑ r, Bb r`, uniformly in the neck length `L` and in `R`. -/
+/-- *The energy and the actions on a truncated plumbed sphere.* Under the hypotheses of
+{name}`SymplecticForm.integral_floerEnergyDensity_plumbedTruncation_eq_sum_hamiltonianAction`, if
+moreover the end Hamiltonians are bounded, $`|\mathit{Ha}(r)| \le \mathit{Ba}(r)` and
+$`|\mathit{Hb}(r)| \le \mathit{Bb}(r)`, then the Floer energy over $`\Sigma_R` differs from the
+signed sum of the actions of its four boundary loops by at most {lean}`∑ r, Ba r + ∑ r, Bb r`,
+uniformly in the neck length {lean}`L` and in {lean}`R`. -/
 theorem abs_integral_floerEnergyDensity_plumbedTruncation_sub_sum_le
     (ω : SymplecticForm V) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r)))
@@ -413,13 +422,15 @@ theorem abs_integral_floerEnergyDensity_plumbedTruncation_sub_sum_le
   exact ω.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le hq hHa hHb hHas hHbs hab hL
     hBa hBb u _
 
-/-- **The action bound on a truncated plumbed sphere.** Under the hypotheses of
-`SymplecticForm.abs_integral_floerEnergyDensity_plumbedTruncation_sub_sum_le`, let `u` solve the
-Floer equation `(du - X_K)^{0,1} = 0` on `Σ_R` for almost complex structures `J(z)` tamed by `ω`.
-Then the action of the output loop `ℓ_∞(t) = u(φ_∞(-R + i t))` is at most the sum of the actions
-of the three input loops, the loop `ℓ_r(t) = u(φ_r(R + i t))` of the remaining input end `r` of the
-receiving pair of pants and the loops `u(ψ(φ_r(R + i t)))` of the two input ends of the inserted
-one, plus `∑ r, Ba r + ∑ r, Bb r`. The bound does not depend on the neck length `L`. -/
+/-- *The action bound on a truncated plumbed sphere.* Under the hypotheses of
+{name}`SymplecticForm.abs_integral_floerEnergyDensity_plumbedTruncation_sub_sum_le`, let {lean}`u`
+solve the Floer equation $`(du - X_K)^{0,1} = 0` on $`\Sigma_R` for almost complex structures
+$`J(z)` tamed by {lean}`ω`. Then the action of the output loop
+$`\mathcal{l}_{\infty}(t) = u(\varphi_{\infty}(-R + i t))` is at most the sum of the actions of the
+three input loops, the loop $`\mathcal{l}_r(t) = u(\varphi_r(R + i t))` of the remaining input end
+$`r` of the receiving pair of pants and the loops $`u(\psi(\varphi_r(R + i t)))` of the two input
+ends of the inserted one, plus {lean}`∑ r, Ba r + ∑ r, Bb r`. The bound does not depend on the neck
+length {lean}`L`. -/
 theorem hamiltonianAction_le_sum_add_sum_add_sum_add_sum (ω : SymplecticForm V) (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))

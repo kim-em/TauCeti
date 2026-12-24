@@ -14,105 +14,114 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Curvature
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plumbing pair-of-pants perturbation data along a neck
 
-Composing two pair-of-pants products plugs the output of one pair of pants `S'` into an input
-`q ∈ {0, 1}` of another `S`. On the domain this is the plumbing map
-`ψ = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L` of neck length `L`, which glues the
-part `Re z > -L` of `S'`, in the end coordinate at `∞`, to the part `Re z < L` of `S`, in the end
-coordinate of `q`, into the four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}`
-(`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap_image_union`).
+Composing two pair-of-pants products plugs the output of one pair of pants $`S'` into an input
+$`q \in \{0, 1\}` of another $`S`. On the domain this is the plumbing map
+{forward_lean}`ψ = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L` of neck length $`L`,
+which glues the part $`\operatorname{Re} z > -L` of $`S'`, in the end coordinate at $`\infty`, to
+the part $`\operatorname{Re} z < L` of $`S`, in the end coordinate of $`q`, into the four-punctured
+sphere $`\mathbb{C} \setminus \{0, 1, \psi(1)\}`
+({name}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap_image_union`).
 
 This file glues the Hamiltonian perturbations of the two pairs of pants
-(`TauCeti.Floer.pairOfPantsPerturbation`) along the same neck. If the Hamiltonian `Ha ∞` on the
-output end of `S'` is the Hamiltonian `Hb q` on the input end of `S`, then on the part of the
-neck where both perturbations are cylindrical, the pushforward of the perturbation of `S'` along
-`ψ` is the perturbation of `S`: both are `H(t) dt`, and `ψ` is the translation `z ↦ z + L` in end
-coordinates (`TauCeti.Floer.pairOfPantsPerturbation_plumbingMap`). The glued datum
-`TauCeti.Floer.plumbedPerturbation` uses the pushforward on the half `Re z > L/2` of the end `q`
-and the perturbation of `S` elsewhere. It restricts to each of the two given perturbations away
-from a collar of width `2` at the end of each piece. For `L > 4`, when these two regions overlap
-in an open neck, and for period-one Hamiltonians of class `C^n` (smooth ones, taking `n = ∞`), it
-is of class `C^n` on the four-punctured sphere. Its four ends therefore carry
-the two input Hamiltonians of `S'` at `c_q` and `ψ(1)`, and the remaining input and output
-Hamiltonians of `S`.
+({name}`TauCeti.Floer.pairOfPantsPerturbation`) along the same neck. If the Hamiltonian
+$`\operatorname{Ha}(\infty)` on the output end of $`S'` is the Hamiltonian $`\operatorname{Hb}(q)`
+on the input end of $`S`, then on the part of the neck where both perturbations are cylindrical, the
+pushforward of the perturbation of $`S'` along $`\psi` is the perturbation of $`S`: both are
+$`H(t)\,dt`, and $`\psi` is the translation $`z \mapsto z + L` in end coordinates
+({name}`TauCeti.Floer.pairOfPantsPerturbation_plumbingMap`). The glued datum
+{name}`TauCeti.Floer.plumbedPerturbation` uses the pushforward on the half
+$`\operatorname{Re} z > L/2` of the end $`q` and the perturbation of $`S` elsewhere. It restricts to
+each of the two given perturbations away from a collar of width $`2` at the end of each piece. For
+$`L > 4`, when these two regions overlap in an open neck, and for period-one Hamiltonians of class
+$`C^n` (smooth ones, taking $`n = \infty`), it is of class $`C^n` on the four-punctured sphere. Its
+four ends therefore carry the two input Hamiltonians of $`S'` at $`c_q` and $`\psi(1)`, and the
+remaining input and output Hamiltonians of $`S`.
 
-The energy identity turns a bound on the integrated curvature `∫ |R_K|` of the perturbation into
+The energy identity turns a bound on the integrated curvature $`\int |R_K|` of the perturbation into
 an energy bound, so the curvature of the plumbed datum must stay bounded as the neck grows. For
-Hamiltonians on any manifold with a two-form, such as a closed symplectic manifold, it does. Off
-the half `Re z > L/2` of the end `q` the plumbed datum is the perturbation of `S`, and on that half
-its pullback along the affine map `ψ` is the perturbation of `S'`. Since the absolute curvature
-integral is invariant under changes of coordinates
-(`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_image`), the integrated curvature of
-the plumbed datum is at most the sum of the bounds for `S` and `S'` given by
-`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le`, which
-does not depend on `L`. The curvature of the neck itself vanishes, as the datum is `H(t) dt` there.
+Hamiltonians on any manifold with a two-form, such as a closed symplectic manifold, it does. Off the
+half $`\operatorname{Re} z > L/2` of the end $`q` the plumbed datum is the perturbation of $`S`, and
+on that half its pullback along the affine map $`\psi` is the perturbation of $`S'`. Since the
+absolute curvature integral is invariant under changes of coordinates
+({name}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_image`), the integrated curvature
+of the plumbed datum is at most the sum of the bounds for $`S` and $`S'` given by
+{name}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le`, which
+does not depend on $`L`. The curvature of the neck itself vanishes, as the datum is $`H(t)\,dt`
+there.
 
 ## Main definitions
 
-* `TauCeti.Floer.plumbedPerturbation Ha Hb q L`: the perturbation on the plumbed four-punctured
-  sphere.
+* {forward}`TauCeti.Floer.plumbedPerturbation` $`Ha`, $`Hb`, $`q`, $`L`: the perturbation on the
+  plumbed four-punctured sphere.
 
 ## Main results
 
-* `TauCeti.Floer.pairOfPantsPerturbation_plumbingMap`: the two perturbations match on the neck.
-* `TauCeti.Floer.plumbedPerturbation_of_re_endCoord_le`: off the collar `Re z > L - 2` of the end
-  `q`, the glued datum is the perturbation of the receiving pair of pants.
-* `TauCeti.Floer.plumbedPerturbation_plumbingMap`: off the collar `Re z < 2 - L` of the end at
-  `∞`, the pullback of the glued datum along `ψ` is the perturbation of the inserted pair of pants.
-* `TauCeti.Floer.contMDiffAt_plumbedPerturbation`: for `L > 4` and period-one Hamiltonians of
-  class `C^n`, the glued datum is of class `C^n` on the four-punctured sphere; smooth Hamiltonians
-  give a smooth datum.
-* `TauCeti.SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_of_re_endCoord_lt`,
-  `TauCeti.SmoothTwoForm.hamiltonianCurvature_perturbationPullback_plumbedPerturbation`: away
-  from the collars where the two data are glued, the curvature of the glued datum, or of its
+* {name}`TauCeti.Floer.pairOfPantsPerturbation_plumbingMap`: the two perturbations match on the
+  neck.
+* {name}`TauCeti.Floer.plumbedPerturbation_of_re_endCoord_le`: off the collar
+  $`\operatorname{Re} z > L - 2` of the end $`q`, the glued datum is the perturbation of the
+  receiving pair of pants.
+* {name}`TauCeti.Floer.plumbedPerturbation_plumbingMap`: off the collar
+  $`\operatorname{Re} z < 2 - L` of the end at $`\infty`, the pullback of the glued datum along
+  $`\psi` is the perturbation of the inserted pair of pants.
+* {forward}`TauCeti.Floer.contMDiffAt_plumbedPerturbation`: for $`L > 4` and period-one Hamiltonians
+  of class $`C^n`, the glued datum is of class $`C^n` on the four-punctured sphere; smooth
+  Hamiltonians give a smooth datum.
+* {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_of_re_endCoord_lt`,
+  {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_perturbationPullback_plumbedPerturbation`:
+  away from the collars where the two data are glued, the curvature of the glued datum, or of its
   pullback along the plumbing chart, is the curvature of the corresponding pair-of-pants datum.
-* `TauCeti.SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_add`: for `L ≥ 2` the glued
-  datum vanishes on the core of the receiving pair of pants
-  (`TauCeti.Floer.plumbedPerturbation_symm_eq_zero_of_forall_le`), so adding a perturbation
+* {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_add`: for $`L \ge 2` the
+  glued datum vanishes on the core of the receiving pair of pants
+  ({forward}`TauCeti.Floer.plumbedPerturbation_symm_eq_zero_of_forall_le`), so adding a perturbation
   supported there adds its curvature, with no Poisson-bracket cross term.
-* `TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le`: for
-  `L > 4`, the integrated curvature of the glued datum along any map into a manifold is at most
-  the sum of bounds for the six end Hamiltonians of the two pairs of pants, uniformly in `L`;
-  `TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le` is the
-  case of a symplectic vector space.
-* `TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le`,
-  `TauCeti.SymplecticForm.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le`: the same
-  bound for the integral of the curvature over any region.
-* `TauCeti.Floer.differentiableAt_plumbedPerturbation_domain`,
-  `TauCeti.Floer.mdifferentiableAt_plumbedPerturbation_target`: for `C¹` Hamiltonians, the
-  components of the glued datum are differentiable in the domain point and in the target point
+* {forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le`: for
+  $`L > 4`, the integrated curvature of the glued datum along any map into a manifold is at most the
+  sum of bounds for the six end Hamiltonians of the two pairs of pants, uniformly in $`L`;
+  {forward}`TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le` is
+  the case of a symplectic vector space.
+* {forward}`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le`,
+  {forward}`TauCeti.SymplecticForm.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le`: the
+  same bound for the integral of the curvature over any region.
+* {forward}`TauCeti.Floer.differentiableAt_plumbedPerturbation_domain`,
+  {forward}`TauCeti.Floer.mdifferentiableAt_plumbedPerturbation_target`: for $`C^1` Hamiltonians,
+  the components of the glued datum are differentiable in the domain point and in the target point
   at the points of the four-punctured sphere.
-* `TauCeti.Floer.contDiffAt_plumbedPerturbation_prod`,
-  `TauCeti.Floer.contDiffAt_uncurry_plumbedPerturbation`,
-  `TauCeti.Floer.contDiffOn_uncurry_plumbedPerturbation`: for a vector space target, `L > 4` and
-  period-one Hamiltonians of class `C^n`, the glued datum is `C^n` jointly in the domain and
-  target points, also in the real coordinates.
-* `TauCeti.Floer.perturbationPullback_plumbedPerturbation_of_mem_truncation`: for `L ≥ R + 2`,
-  the pullback of the glued datum along `ψ` on the truncation `S_R` of the inserted pair of pants
-  is its pair-of-pants datum.
-* `TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap`: for
-  `L > 4`, if `u` solves the Floer equation of the glued datum at `ψ(w)` with `Re z_∞(w) > 2 - L`,
-  for instance with `w ∈ S_R` and `L > R + 2`, then `u ∘ ψ` solves the Floer equation of the
-  inserted pair of pants at `w`.
-* `TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap`,
-  `TauCeti.SmoothTwoForm.floerEnergyDensity_comp_realChart_plumbingMap`: for a manifold target
-  and `L > 4`, off the collar `s_∞ < 2 - L` of the inserted pair of pants, `u ∘ ψ` solves the
-  Floer equation of the inserted pair of pants where `u` solves that of the glued datum, and its
-  energy density is the Jacobian of `ψ` times that of `u`.
-* `TauCeti.SmoothTwoForm.perturbedMFDeriv_plumbedPerturbation_of_mem_truncation`,
-  `TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le`: for a manifold
-  target and `L ≥ R + 2`, on the truncation `S_R` of the receiving pair of pants the Floer equation
-  of the glued datum is that of the receiving pair of pants, and the energy over a region of `S_R`
-  for the receiving datum is at most the energy for the glued datum.
+* {forward}`TauCeti.Floer.contDiffAt_plumbedPerturbation_prod`,
+  {forward}`TauCeti.Floer.contDiffAt_uncurry_plumbedPerturbation`,
+  {forward}`TauCeti.Floer.contDiffOn_uncurry_plumbedPerturbation`: for a vector space target,
+  $`L > 4` and period-one Hamiltonians of class $`C^n`, the glued datum is $`C^n` jointly in the
+  domain and target points, also in the real coordinates.
+* {forward}`TauCeti.Floer.perturbationPullback_plumbedPerturbation_of_mem_truncation`: for
+  $`L \ge R + 2`, the pullback of the glued datum along $`\psi` on the truncation $`S_R` of the
+  inserted pair of pants is its pair-of-pants datum.
+* {forward}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap`:
+  for $`L > 4`, if $`u` solves the Floer equation of the glued datum at $`\psi(w)` with
+  $`\operatorname{Re} z_{\infty}(w) > 2 - L`, for instance with $`w \in S_R` and $`L > R + 2`, then
+  $`u \circ \psi` solves the Floer equation of the inserted pair of pants at $`w`.
+* {forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap`,
+  {forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_realChart_plumbingMap`: for a manifold
+  target and $`L > 4`, off the collar $`s_{\infty} < 2 - L` of the inserted pair of pants,
+  $`u \circ \psi` solves the Floer equation of the inserted pair of pants where $`u` solves that of
+  the glued datum, and its energy density is the Jacobian of $`\psi` times that of $`u`.
+* {forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_plumbedPerturbation_of_mem_truncation`,
+  {forward}`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le`: for a
+  manifold target and $`L \ge R + 2`, on the truncation $`S_R` of the receiving pair of pants the
+  Floer equation of the glued datum is that of the receiving pair of pants, and the energy over a
+  region of $`S_R` for the receiving datum is at most the energy for the glued datum.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing perturbation data for compositions of pair-of-pants products.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Section 9, on gluing
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Section 9, on gluing
   perturbation data along strip-like ends.
 -/
 
@@ -127,10 +136,10 @@ namespace TauCeti.Floer
 
 variable {M : Type*} {Ha Hb : Puncture → ℝ → M → ℝ} {q : Puncture} {L : ℝ}
 
-/-- **The components of the plumbed perturbation vanish on the core.** For a plumbing into an end
-`q ≠ ∞` with neck length `L ≥ 2`, at a point `z` in the real coordinates of the receiving pair of
-pants whose signed longitudinal coordinate is at most `1` on every end, each component of the
-plumbed perturbation is the zero function of the target point. -/
+/-- *The components of the plumbed perturbation vanish on the core.* For a plumbing into an end
+$`q \ne \infty` with neck length $`L \ge 2`, at a point {lean}`z` in the real coordinates of the
+receiving pair of pants whose signed longitudinal coordinate is at most $`1` on every end, each
+component of the plumbed perturbation is the zero function of the target point. -/
 theorem plumbedPerturbation_symm_eq_zero_of_forall_le (hq : q ≠ inf) (hL : 2 ≤ L) {z : ℝ × ℝ}
     (hz : ∀ r : Puncture, (positiveEndCoord r z).1 ≤ 1) (v : ℂ) :
     (fun x ↦ plumbedPerturbation Ha Hb q L (Complex.equivRealProdCLM.symm z) x v) = 0 := by
@@ -141,10 +150,10 @@ theorem plumbedPerturbation_symm_eq_zero_of_forall_le (hq : q ≠ inf) (hL : 2 �
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- **The plumbed perturbation is smooth.** For Hamiltonians of period one which are `C^n` on
-`ℝ × M`, with matching Hamiltonians on the glued ends and neck length `L > 4`, the plumbed
-perturbation is `C^n` on `S₄ × M`, where `S₄ = ℂ ∖ {0, 1, ψ(1)}` is the plumbed four-punctured
-sphere. -/
+/-- *The plumbed perturbation is smooth.* For Hamiltonians of period one which are $`C^n` on
+$`\mathbb{R} \times M`, with matching Hamiltonians on the glued ends and neck length $`L > 4`, the
+plumbed perturbation is $`C^n` on $`S_4 \times M`, where
+$`S_4 = \mathbb{C} \setminus \{0, 1, \psi(1)\}` is the plumbed four-punctured sphere. -/
 theorem contMDiffAt_plumbedPerturbation {n : ℕ∞} (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (Ha r)))
@@ -156,7 +165,7 @@ theorem contMDiffAt_plumbedPerturbation {n : ℕ∞} (hq : q ≠ inf)
   exact (contMDiffAt_plumbedPerturbation_family hq hHa hHb hHas hHbs hab hL hw x).comp
     (w, x) (contMDiffAt_const.prodMk contMDiffAt_id)
 
-/-- At points other than the four punctures, the components of the plumbed perturbation of `C¹`
+/-- At points other than the four punctures, the components of the plumbed perturbation of $`C^1`
 Hamiltonians are differentiable in the domain point. -/
 theorem differentiableAt_plumbedPerturbation_domain (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
@@ -174,7 +183,7 @@ theorem differentiableAt_plumbedPerturbation_domain (hq : q ≠ inf)
   exact ((hK.contDiffAt.differentiableAt one_ne_zero).comp z
     Complex.equivRealProdCLM.symm.differentiableAt).clm_apply (differentiableAt_const v)
 
-/-- At points other than the four punctures, the components of the plumbed perturbation of `C¹`
+/-- At points other than the four punctures, the components of the plumbed perturbation of $`C^1`
 Hamiltonians are differentiable in the target point. -/
 theorem mdifferentiableAt_plumbedPerturbation_target (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
@@ -188,7 +197,7 @@ theorem mdifferentiableAt_plumbedPerturbation_target (hq : q ≠ inf)
     contMDiffAt_const).mdifferentiableAt one_ne_zero
 
 /-- In the real coordinates, the components of the plumbed perturbation of Hamiltonians of class
-`C^n` are `C^n` on the plumbed four-punctured sphere times the target manifold. -/
+$`C^n` are $`C^n` on the plumbed four-punctured sphere times the target manifold. -/
 theorem contMDiffOn_uncurry_plumbedPerturbation {n : ℕ∞} (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) n (uncurry (Ha r)))
@@ -208,8 +217,8 @@ theorem contMDiffOn_uncurry_plumbedPerturbation {n : ℕ∞} (hq : q ≠ inf)
     hφ).clm_apply contMDiffAt_const).contMDiffWithinAt
 
 omit [TopologicalSpace M] [ChartedSpace G M] in
-/-- Near a point off the collar `Re z ≥ L - 2` of the end `q`, the plumbed perturbation is the
-perturbation of the receiving pair of pants. -/
+/-- Near a point off the collar $`\operatorname{Re} z \ge L - 2` of the end {lean}`q`, the plumbed
+perturbation is the perturbation of the receiving pair of pants. -/
 private theorem eventually_plumbedPerturbation_eq (hq : q ≠ inf) (hab : Hb q = Ha inf) {w : ℂ}
     (hw : w ≠ q.endCenter) (h : (q.endCoord w).re < L - 2) :
     ∀ᶠ w' in 𝓝 w, plumbedPerturbation Ha Hb q L w' = pairOfPantsPerturbation Hb w' := by
@@ -218,9 +227,9 @@ private theorem eventually_plumbedPerturbation_eq (hq : q ≠ inf) (hab : Hb q =
   exact funext fun x => plumbedPerturbation_of_re_endCoord_le hq hab hw'.le x
 
 omit [TopologicalSpace M] [ChartedSpace G M] in
-/-- Near a point off the collar `Re z ≤ 2 - L` of the end at `∞` of the inserted pair of pants,
-the pullback of the plumbed perturbation along the plumbing map is the perturbation of the
-inserted pair of pants. -/
+/-- Near a point off the collar $`\operatorname{Re} z \le 2 - L` of the end at $`\infty` of the
+inserted pair of pants, the pullback of the plumbed perturbation along the plumbing map is the
+perturbation of the inserted pair of pants. -/
 private theorem eventually_plumbedPerturbation_plumbingMap (hq : q ≠ inf) (hab : Hb q = Ha inf)
     {w : ℂ} (hw : w ≠ 0) (h : 2 - L < (inf.endCoord w).re) :
     ∀ᶠ w' in 𝓝 w, ∀ x v, plumbedPerturbation Ha Hb q L (q.plumbingMap L w') x
@@ -231,9 +240,9 @@ private theorem eventually_plumbedPerturbation_plumbingMap (hq : q ≠ inf) (hab
   exact plumbedPerturbation_plumbingMap hq hab hw' h'.le x v
 
 omit [TopologicalSpace M] [ChartedSpace G M] in
-/-- **The plumbed datum on the inserted truncation.** For neck length `L ≥ R + 2`, the pullback of
-the plumbed perturbation along the plumbing map `ψ_L`, at a point of the truncation `S_R` of the
-inserted pair of pants and in the real coordinates, is its pair-of-pants perturbation. -/
+/-- *The plumbed datum on the inserted truncation.* For neck length $`L \ge R + 2`, the pullback of
+the plumbed perturbation along the plumbing map $`\psi_L`, at a point of the truncation $`S_R` of
+the inserted pair of pants and in the real coordinates, is its pair-of-pants perturbation. -/
 theorem perturbationPullback_plumbedPerturbation_of_mem_truncation (hq : q ≠ inf)
     (hab : Hb q = Ha inf) {R : ℝ} (hRL : R + 2 ≤ L) {w : ℝ × ℝ}
     (hw : Complex.equivRealProdCLM.symm w ∈ truncation R) (v : ℝ × ℝ) (x : M) :
@@ -249,7 +258,7 @@ theorem perturbationPullback_plumbedPerturbation_of_mem_truncation (hq : q ≠ i
     plumbedPerturbation_plumbingMap hq hab (mem_truncation.1 hw).1 (by linarith)]
 
 omit [TopologicalSpace M] [ChartedSpace G M] in
-/-- Off the collar `s_∞ < 2 - L` of the inserted pair of pants, the pullback of the plumbed
+/-- Off the collar $`s_{\infty} < 2 - L` of the inserted pair of pants, the pullback of the plumbed
 perturbation along the plumbing chart is the perturbation of the inserted pair of pants. -/
 theorem perturbationPullback_realChart_plumbedPerturbation (hq : q ≠ inf)
     (hab : Hb q = Ha inf) {w : ℝ × ℝ} (hw₀ : Complex.equivRealProdCLM.symm w ≠ 0)
@@ -267,9 +276,9 @@ theorem perturbationPullback_realChart_plumbedPerturbation (hq : q ≠ inf)
   linarith
 
 omit [TopologicalSpace M] [ChartedSpace G M] in
-/-- Off the collar `s_∞ < 2 - L` of the inserted pair of pants, the components along `∂_s` and
-`∂_t` of the pullback of the plumbed perturbation along the plumbing chart are those of the
-perturbation of the inserted pair of pants. -/
+/-- Off the collar $`s_{\infty} < 2 - L` of the inserted pair of pants, the components along
+$`\partial_s` and $`\partial_t` of the pullback of the plumbed perturbation along the plumbing chart
+are those of the perturbation of the inserted pair of pants. -/
 private theorem perturbationPullback_realChart_plumbedPerturbation_stdComplexLine (hq : q ≠ inf)
     (hab : Hb q = Ha inf) {w : ℝ × ℝ} (hw₀ : Complex.equivRealProdCLM.symm w ≠ 0)
     (hwL : inf.endSign * (inf.endCoord (Complex.equivRealProdCLM.symm w)).re ≤ L - 2) :
@@ -289,8 +298,8 @@ private theorem perturbationPullback_realChart_plumbedPerturbation_stdComplexLin
     (h stdComplexLineImag).trans (by rw [equivRealProdCLM_symm_stdComplexLineImag])⟩
 
 omit [TopologicalSpace M] [ChartedSpace G M] in
-/-- For `L > 4`, the plumbing chart carries the points of the inserted pair of pants off the
-collar `s_∞ < 2 - L` into the plumbed four-punctured sphere. -/
+/-- For $`L > 4`, the plumbing chart carries the points of the inserted pair of pants off the
+collar $`s_{\infty} < 2 - L` into the plumbed four-punctured sphere. -/
 private theorem realChart_plumbingMap_mem_plumbedSphere_of_le_sub_two (hq : q ≠ inf)
     (hL : 4 < L) {w : ℝ × ℝ}
     (hw : Complex.equivRealProdCLM.symm w ≠ 0 ∧ Complex.equivRealProdCLM.symm w ≠ 1)
@@ -314,8 +323,8 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable [IsManifold I (⊤ : ℕ∞) M]
 
-/-- Off the collar `Re z ≥ L - 2` of the end `q`, the curvature of the plumbed perturbation is
-the curvature of the perturbation of the receiving pair of pants. -/
+/-- Off the collar $`\operatorname{Re} z \ge L - 2` of the end {lean}`q`, the curvature of the
+plumbed perturbation is the curvature of the perturbation of the receiving pair of pants. -/
 theorem hamiltonianCurvature_plumbedPerturbation_of_re_endCoord_lt (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hab : Hb q = Ha inf) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ q.endCenter)
@@ -334,12 +343,12 @@ theorem hamiltonianCurvature_plumbedPerturbation_of_re_endCoord_lt (ω : SmoothT
     (hP.mono fun z' hz' ↦ funext fun x ↦ by simp only [hz'])
     (hP.mono fun z' hz' ↦ funext fun x ↦ by simp only [hz'])
 
-/-- **The curvature of a core-perturbed plumbed datum splits.** For a plumbing into an end `q ≠ ∞`
-with neck length `L ≥ 2`, if the components of `δ` vanish off a closed set `D` contained in an open
-set `U` on which the signed longitudinal coordinate of every end of the receiving pair of pants is
-at most `1`, then the curvature of the plumbed datum plus `δ` is the curvature of the plumbed datum
-plus that of `δ`: the two data have disjoint supports in the domain, so their Poisson bracket
-vanishes. -/
+/-- *The curvature of a core-perturbed plumbed datum splits.* For a plumbing into an end
+$`q \ne \infty` with neck length $`L \ge 2`, if the components of $`\delta` vanish off a closed set
+{lean}`D` contained in an open set {lean}`U` on which the signed longitudinal coordinate of every
+end of the receiving pair of pants is at most $`1`, then the curvature of the plumbed datum plus
+$`\delta` is the curvature of the plumbed datum plus that of $`\delta`: the two data have disjoint
+supports in the domain, so their Poisson bracket vanishes. -/
 theorem hamiltonianCurvature_plumbedPerturbation_add (ω : SmoothTwoForm I M) (hq : q ≠ inf)
     (hL : 2 ≤ L) {δs δt : ℝ × ℝ → M → ℝ} {D U : Set (ℝ × ℝ)} (hD : IsClosed D) (hU : IsOpen U)
     (hDU : D ⊆ U) (hcore : ∀ z ∈ U, ∀ r : Puncture, (positiveEndCoord r z).1 ≤ 1)
@@ -358,9 +367,9 @@ theorem hamiltonianCurvature_plumbedPerturbation_add (ω : SmoothTwoForm I M) (h
     (fun z hz ↦ plumbedPerturbation_symm_eq_zero_of_forall_le hq hL (hcore z hz) Complex.I)
     hs ht z x
 
-/-- Off the collar `Re z ≤ 2 - L` of the end at `∞` of the inserted pair of pants, the curvature of
-the pullback of the plumbed perturbation along the plumbing chart is the curvature of the
-perturbation of the inserted pair of pants. -/
+/-- Off the collar $`\operatorname{Re} z \le 2 - L` of the end at $`\infty` of the inserted pair of
+pants, the curvature of the pullback of the plumbed perturbation along the plumbing chart is the
+curvature of the perturbation of the inserted pair of pants. -/
 theorem hamiltonianCurvature_perturbationPullback_plumbedPerturbation
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hab : Hb q = Ha inf) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ 0)
@@ -390,9 +399,9 @@ theorem hamiltonianCurvature_perturbationPullback_plumbedPerturbation
     (hP.mono fun z' hz' ↦ funext fun x ↦ by
       rw [perturbationPullback_realChart _ (q.hasDerivAt_plumbingMap L _), hI, hz'])
 
-/-- On the part `A` of the plane off the collar `Re z > L/2` of the end `q`, the integrated
-curvature of the plumbed perturbation is that of the receiving pair of pants, and so is at most
-the sum of bounds for its end Hamiltonians. -/
+/-- On the part $`A` of the plane off the collar $`\operatorname{Re} z > L/2` of the end {lean}`q`,
+the integrated curvature of the plumbed perturbation is that of the receiving pair of pants, and so
+is at most the sum of bounds for its end Hamiltonians. -/
 private theorem setLIntegral_enorm_hamiltonianCurvature_plumbedPerturbation_le_receiving
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r)))
@@ -421,10 +430,10 @@ private theorem setLIntegral_enorm_hamiltonianCurvature_plumbedPerturbation_le_r
     _ ≤ _ := setLIntegral_le_lintegral _ _
     _ ≤ _ := lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le ω hHb hHbs hBb u
 
-/-- On the image under the plumbing chart of the part `S` of the inserted pair of pants off the
-collar `Re z < -L/2` of its end at `∞`, the integrated curvature of the plumbed perturbation is
-that of the inserted pair of pants, and so is at most the sum of bounds for its end
-Hamiltonians. -/
+/-- On the image under the plumbing chart of the part $`S` of the inserted pair of pants off the
+collar $`\operatorname{Re} z < -L/2` of its end at $`\infty`, the integrated curvature of the
+plumbed perturbation is that of the inserted pair of pants, and so is at most the sum of bounds for
+its end Hamiltonians. -/
 private theorem setLIntegral_enorm_hamiltonianCurvature_plumbedPerturbation_le_inserted
     (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -478,14 +487,15 @@ private theorem setLIntegral_enorm_hamiltonianCurvature_plumbedPerturbation_le_i
     _ ≤ _ := setLIntegral_le_lintegral _ _
     _ ≤ _ := lintegral_enorm_hamiltonianCurvature_pairOfPantsPerturbation_le ω hHa hHas hBa _
 
-/-- **The integrated curvature of the plumbed perturbation is bounded uniformly in the neck
-length.** Plumb the output end of a pair of pants with period-one `C¹` Hamiltonians `Ha` into the
-input end `q` of one with period-one `C¹` Hamiltonians `Hb`, along a neck of length `L > 4`,
-where `Hb q = Ha ∞`, and write the components of the plumbed perturbation
-`TauCeti.Floer.plumbedPerturbation` in the global coordinate `z = s + i t` of `ℂ` as
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`. If `|Ha r| ≤ Ba r` and `|Hb r| ≤ Bb r`, then for every
-map `u` into the target the integral of `|R_K(z, u(z))|` over the plane is at most
-`∑ r, Ba r + ∑ r, Bb r`. The bound does not depend on `L`. -/
+/-- *The integrated curvature of the plumbed perturbation is bounded uniformly in the neck length.*
+Plumb the output end of a pair of pants with period-one $`C^1` Hamiltonians {lean}`Ha` into the
+input end {lean}`q` of one with period-one $`C^1` Hamiltonians {lean}`Hb`, along a neck of length
+$`L > 4`, where {lean}`Hb q = Ha inf`, and write the components of the plumbed perturbation
+{name}`TauCeti.Floer.plumbedPerturbation` in the global coordinate $`z = s + i t` of $`\mathbb{C}`
+as $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)`. If {lean}`∀ r t x, |Ha r t x| ≤ Ba r` and
+{lean}`∀ r t x, |Hb r t x| ≤ Bb r`, then for every map {lean}`u` into the target the integral of
+$`|R_K(z, u(z))|` over the plane is at most {lean}`∑ r, Ba r + ∑ r, Bb r`. The bound does not depend
+on {lean}`L`. -/
 theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Ha r)))
@@ -541,11 +551,11 @@ theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le (ω : Smooth
             hHas hHbs hab hL hBa u)
     _ = _ := add_comm _ _
 
-/-- **The integrated curvature of the plumbed perturbation over any region.** For period-one `C¹`
-Hamiltonians on a manifold with `|Ha r| ≤ Ba r` and `|Hb r| ≤ Bb r`, every map `u` into it and
-every set `s` of the plane, the integral of the curvature `R_K(z, u(z))` of the plumbed
-perturbation over `s` is at most `∑ r, Ba r + ∑ r, Bb r` in absolute value, for every neck length
-`L > 4`. -/
+/-- *The integrated curvature of the plumbed perturbation over any region.* For period-one $`C^1`
+Hamiltonians on a manifold with {lean}`∀ r t x, |Ha r t x| ≤ Ba r` and
+{lean}`∀ r t x, |Hb r t x| ≤ Bb r`, every map {lean}`u` into it and every set {lean}`s` of the
+plane, the integral of the curvature $`R_K(z, u(z))` of the plumbed perturbation over {lean}`s` is
+at most {lean}`∑ r, Ba r + ∑ r, Bb r` in absolute value, for every neck length $`L > 4`. -/
 theorem abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Ha r)))
@@ -567,10 +577,10 @@ theorem abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le (ω : Smooth
     (ω.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le hq hHa hHb hHas hHbs hab hL hBa
       hBb u))
 
-/-- On the truncation `S_R` of the receiving pair of pants, `L ≥ R + 2`, the perturbed derivative
-`du - X_K` for the plumbed perturbation `K` is the one for the perturbation of the receiving pair
-of pants. In particular `u` solves the Floer equation of one datum there exactly when it solves
-that of the other. -/
+/-- On the truncation $`S_R` of the receiving pair of pants, $`L \ge R + 2`, the perturbed
+derivative $`du - X_K` for the plumbed perturbation $`K` is the one for the perturbation of the
+receiving pair of pants. In particular {lean}`u` solves the Floer equation of one datum there
+exactly when it solves that of the other. -/
 theorem perturbedMFDeriv_plumbedPerturbation_of_mem_truncation (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hab : Hb q = Ha inf) {R : ℝ} (hRL : R + 2 ≤ L) (u : ℝ × ℝ → M) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ∈ truncation R) :
@@ -588,9 +598,9 @@ theorem perturbedMFDeriv_plumbedPerturbation_of_mem_truncation (ω : SmoothTwoFo
     (funext fun x ↦ DFunLike.congr_fun
       (plumbedPerturbation_eq_pairOfPantsPerturbation_of_mem_truncation hq hab hRL hz x) Complex.I)
 
-/-- On a measurable subset `Ω` of the truncation `S_R` of the receiving pair of pants,
-`L ≥ R + 2`, the Floer energy of `u` over `Ω` for the perturbation of the receiving pair of pants
-is at most the Floer energy of `u` for the plumbed perturbation. -/
+/-- On a measurable subset {lean}`Ω` of the truncation $`S_R` of the receiving pair of pants,
+$`L \ge R + 2`, the Floer energy of {lean}`u` over {lean}`Ω` for the perturbation of the receiving
+pair of pants is at most the Floer energy of {lean}`u` for the plumbed perturbation. -/
 theorem setIntegral_floerEnergyDensity_pairOfPantsPerturbation_le (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hab : Hb q = Ha inf) {R : ℝ} (hRL : R + 2 ≤ L) {u : ℝ × ℝ → M}
     {Ω : Set (ℝ × ℝ)} (hΩ : MeasurableSet Ω)
@@ -617,12 +627,13 @@ open Floer _root_.MeasureTheory
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {Ha Hb : Puncture → ℝ → V → ℝ} {q : Puncture} {L : ℝ}
 
-/-- **The integrated curvature of the plumbed perturbation is bounded uniformly in the neck
-length.** This is the vector-space case of
-`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le`: for
-period-one `C¹` Hamiltonians on a symplectic vector space with `|Ha r| ≤ Ba r` and
-`|Hb r| ≤ Bb r`, and every map `u` into it, the integral of `|R_K(z, u(z))|` over the plane is at
-most `∑ r, Ba r + ∑ r, Bb r`, for every neck length `L > 4`. -/
+/-- *The integrated curvature of the plumbed perturbation is bounded uniformly in the neck length.*
+This is the vector-space case of
+{name}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le`: for
+period-one $`C^1` Hamiltonians on a symplectic vector space with {lean}`∀ r t x, |Ha r t x| ≤ Ba r`
+and {lean}`∀ r t x, |Hb r t x| ≤ Bb r`, and every map {lean}`u` into it, the integral of
+$`|R_K(z, u(z))|` over the plane is at most {lean}`∑ r, Ba r + ∑ r, Bb r`, for every neck length
+$`L > 4`. -/
 theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -636,13 +647,13 @@ theorem lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le (ω : Symple
     (fun r ↦ contMDiff_prod_modelWithCornersSelf_iff.2 (hHas r).contMDiff)
     (fun r ↦ contMDiff_prod_modelWithCornersSelf_iff.2 (hHbs r).contMDiff) hab hL hBa hBb u
 
-/-- **The integrated curvature of the plumbed perturbation over any region.** This is the
-vector-space case of
-`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le`: for
-period-one `C¹` Hamiltonians on a symplectic vector space with `|Ha r| ≤ Ba r` and
-`|Hb r| ≤ Bb r`, every map `u` into it and every set `s` of the plane, the integral of the
-curvature `R_K(z, u(z))` of the plumbed perturbation over `s` is at most `∑ r, Ba r + ∑ r, Bb r`
-in absolute value, for every neck length `L > 4`. -/
+/-- *The integrated curvature of the plumbed perturbation over any region.* This is the vector-space
+case of {name}`TauCeti.SmoothTwoForm.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le`:
+for period-one $`C^1` Hamiltonians on a symplectic vector space with
+{lean}`∀ r t x, |Ha r t x| ≤ Ba r` and {lean}`∀ r t x, |Hb r t x| ≤ Bb r`, every map {lean}`u` into
+it and every set {lean}`s` of the plane, the integral of the curvature $`R_K(z, u(z))` of the
+plumbed perturbation over {lean}`s` is at most {lean}`∑ r, Ba r + ∑ r, Bb r` in absolute value, for
+every neck length $`L > 4`. -/
 theorem abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -665,7 +676,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {Ha Hb : Punctur
   {q : Puncture} {L : ℝ}
 
 /-- At points other than the four punctures, the plumbed perturbation of Hamiltonians of class
-`C^n` is `C^n` jointly in the domain and target points. -/
+$`C^n` is $`C^n` jointly in the domain and target points. -/
 theorem contDiffAt_plumbedPerturbation_prod {n : ℕ∞} (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ n (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ n (uncurry (Hb r)))
@@ -676,7 +687,7 @@ theorem contDiffAt_plumbedPerturbation_prod {n : ℕ∞} (hq : q ≠ inf)
     hHb (fun r ↦ contMDiff_prod_modelWithCornersSelf_iff.2 (hHas r).contMDiff)
     (fun r ↦ contMDiff_prod_modelWithCornersSelf_iff.2 (hHbs r).contMDiff) hab hL hw x)).contDiffAt
 
-/-- In the real coordinates, the plumbed perturbation of Hamiltonians of class `C^n` is `C^n` at
+/-- In the real coordinates, the plumbed perturbation of Hamiltonians of class $`C^n` is $`C^n` at
 the points of the four-punctured sphere. -/
 theorem contDiffAt_uncurry_plumbedPerturbation {n : ℕ∞} (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
@@ -693,7 +704,7 @@ theorem contDiffAt_uncurry_plumbedPerturbation {n : ℕ∞} (hq : q ≠ inf)
       contDiff_snd).contDiffAt).clm_apply contDiffAt_const
 
 /-- In the real coordinates, the components of the plumbed perturbation of Hamiltonians of class
-`C^n` are `C^n` on the plumbed four-punctured sphere times the target. -/
+$`C^n` are $`C^n` on the plumbed four-punctured sphere times the target. -/
 theorem contDiffOn_uncurry_plumbedPerturbation {n : ℕ∞} (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ n (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ n (uncurry (Hb r)))
@@ -707,8 +718,8 @@ theorem contDiffOn_uncurry_plumbedPerturbation {n : ℕ∞} (hq : q ≠ inf)
   exact (contDiffAt_uncurry_plumbedPerturbation hq hHa hHb hHas hHbs hab hL hz x
     v).contDiffWithinAt
 
-/-- The plumbing chart maps the part `Re z > 2 - L` of the inserted thrice-punctured sphere into
-the four-punctured sphere, where the plumbed datum is `C¹`. -/
+/-- The plumbing chart maps the part $`\operatorname{Re} z > 2 - L` of the inserted thrice-punctured
+sphere into the four-punctured sphere, where the plumbed datum is $`C^1`. -/
 theorem differentiableAt_uncurry_plumbedPerturbation_realChart_plumbingMap
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -733,12 +744,13 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {Ha Hb : Puncture → ℝ → V → ℝ} {q : Puncture} {R L : ℝ}
 
-/-- **The inserted pair of pants solves its Floer equation.** Let `u` solve the Floer equation
-`(du - X_K)^{0,1} = 0` of the plumbed perturbation `K` at the image `ψ_L(w)` of a point `w` of the
-inserted pair of pants beyond the collar `Re z ≤ 2 - L` of its end at `∞`, with neck length
-`L > 4`; for instance a point of the truncation `S_R` with `L > R + 2`. Then `u ∘ ψ_L` solves the
-Floer equation of the inserted pair-of-pants perturbation at `w`, for the same almost complex
-structure, because the plumbing map is holomorphic. -/
+/-- *The inserted pair of pants solves its Floer equation.* Let {lean}`u` solve the Floer equation
+$`(du - X_K)^{0,1} = 0` of the plumbed perturbation $`K` at the image $`\psi_L(w)` of a point
+{lean}`w` of the inserted pair of pants beyond the collar $`\operatorname{Re} z \le 2 - L` of its
+end at $`\infty`, with neck length $`L > 4`; for instance a point of the truncation $`S_R` with
+$`L > R + 2`. Then $`u \circ \psi_L` solves the Floer equation of the inserted pair-of-pants
+perturbation at {lean}`w`, for the same almost complex structure, because the plumbing map is
+holomorphic. -/
 theorem isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -780,13 +792,13 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
   [IsManifold I (⊤ : ℕ∞) M] {Ha Hb : Puncture → ℝ → M → ℝ} {q : Puncture} {L : ℝ}
 
-/-- **The inserted pair of pants solves the Floer equation in the plumbing chart.** Off the collar
-`s_∞ < 2 - L` of the inserted pair of pants, such as on a truncation `S_R` with `R + 2 ≤ L`, if
-`u` solves the Floer equation `(du - X_K)^{0,1} = 0` for the plumbed perturbation `K` at the image
-`ψ(w)` of `w` under the plumbing chart, then `u ∘ ψ` solves the Floer equation for the
-perturbation of the inserted pair of pants at `w`, because the plumbing map is holomorphic. For a
-symplectic vector space target this is
-`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap`. -/
+/-- *The inserted pair of pants solves the Floer equation in the plumbing chart.* Off the collar
+$`s_{\infty} < 2 - L` of the inserted pair of pants, such as on a truncation $`S_R` with
+$`R + 2 \le L`, if {lean}`u` solves the Floer equation $`(du - X_K)^{0,1} = 0` for the plumbed
+perturbation $`K` at the image $`\psi(w)` of {lean}`w` under the plumbing chart, then
+$`u \circ \psi` solves the Floer equation for the perturbation of the inserted pair of pants at
+{lean}`w`, because the plumbing map is holomorphic. For a symplectic vector space target this is
+{name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_plumbingMap`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Ha r)))
@@ -816,10 +828,10 @@ theorem isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap (ω : Smo
     (mdifferentiableAt_plumbedPerturbation_target hq hHa hHb hHas hHbs hab hL hP _ Complex.I)
     (isComplexLinearMap_fderiv_realChart (q.hasDerivAt_plumbingMap L _)) hfloer
 
-/-- **The energy density of the inserted pair of pants in the plumbing chart.** Off the collar
-`s_∞ < 2 - L` of the inserted pair of pants, the Floer energy density of `u ∘ ψ` for the
-perturbation of the inserted pair of pants at `w` is the Jacobian of the plumbing chart `ψ` times
-the energy density of `u` for the plumbed perturbation at `ψ(w)`. -/
+/-- *The energy density of the inserted pair of pants in the plumbing chart.* Off the collar
+$`s_{\infty} < 2 - L` of the inserted pair of pants, the Floer energy density of $`u \circ \psi` for
+the perturbation of the inserted pair of pants at {lean}`w` is the Jacobian of the plumbing chart
+$`\psi` times the energy density of {lean}`u` for the plumbed perturbation at $`\psi(w)`. -/
 theorem floerEnergyDensity_comp_realChart_plumbingMap (ω : SmoothTwoForm I M) (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Ha r)))

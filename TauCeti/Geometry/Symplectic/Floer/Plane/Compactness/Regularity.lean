@@ -9,72 +9,77 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Global
 import TauCeti.Geometry.Symplectic.Floer.Chart
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limit of PSS planes in a closed manifold is a Floer solution
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold,
-and let `K` be the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a PSS plane `p` with end
-sign `ε`, given by a period-one `C³` Hamiltonian `H` with `|H| ≤ B`. A sequence of PSS planes
-`uₖ : ℂ → M`, solutions of `(du - X_K)^{0,1} = 0` whose capped end actions `aₖ` satisfy
-`ε aₖ ≤ A`, has a subsequence which converges on the plane off a finite set `Z` of bubbling
-points, with energy densities eventually bounded near every point off `Z`: in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`, this is
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pssPlanePerturbation_univ`,
-in `TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Global`. This file proves that for smooth
-solutions the limit `v` is itself a PSS plane off `Z`: `v` is `C¹` off `Z`, it solves
-`(dv - X_K)^{0,1} = 0` there, and the solutions converge to it in `C¹`, in the sense that the
-derivatives of the coordinate expressions in every chart of `M` converge locally uniformly. In the
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`K` be the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS
+plane $`p` with end sign $`\varepsilon`, given by a period-one $`C^3` Hamiltonian $`H` with
+$`|H| \le B`. A sequence of PSS planes $`u_k : \mathbb{C} \to M`, solutions of
+$`(du - X_K)^{0,1} = 0` whose capped end actions $`a_k` satisfy $`\varepsilon a_k \le A`, has a
+subsequence which converges on the plane off a finite set $`Z` of bubbling points, with energy
+densities eventually bounded near every point off $`Z`: in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`, this is
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pssPlanePerturbation_univ)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pssPlanePerturbation_univ`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Global`. This file proves that for
+smooth solutions the limit $`v` is itself a PSS plane off $`Z`: $`v` is $`C^1` off $`Z`, it solves
+$`(dv - X_K)^{0,1} = 0` there, and the solutions converge to it in $`C^1`, in the sense that the
+derivatives of the coordinate expressions in every chart of $`M` converge locally uniformly. In the
 same namespace, this is
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_pssPlanePerturbation_univ`.
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_pssPlanePerturbation_univ)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_pssPlanePerturbation_univ`.
 
-Each `uₖ` is smooth, so its energy density is continuous and hence bounded on every compact set;
+Each $`u_k` is smooth, so its energy density is continuous and hence bounded on every compact set;
 together with the eventual local bounds, the energy densities along the subsequence are then
-uniformly bounded on every compact subset of the plane off `Z`. Bounded energy densities bound the
-derivatives of the solutions in the charts of `M`, so the elliptic `C¹` convergence theorem for
-the coordinate Floer equation applies near every point off `Z`. Both steps are the case of a
+uniformly bounded on every compact subset of the plane off $`Z`. Bounded energy densities bound the
+derivatives of the solutions in the charts of $`M`, so the elliptic $`C^1` convergence theorem for
+the coordinate Floer equation applies near every point off $`Z`. Both steps are the case of a
 constant family of data of a theorem over converging parameters, in the namespace
-`SmoothTwoForm.IsNondegenerate`,
-`contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric`. Since the
-convergence off `Z` was obtained on the whole plane at once, with one quantum `δ` of energy for
-the windows of the disc and of the end, no new bubbling point appears in this step. This is the
-counterpart for PSS planes of the theorem for pairs of pants,
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_thricePuncturedSphereReal`
-in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Regularity`.
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate)}`SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric)}`contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric`.
+Since the convergence off $`Z` was obtained on the whole plane at once, with one quantum $`\delta`
+of energy for the windows of the disc and of the end, no new bubbling point appears in this step.
+This is the counterpart for PSS planes of the theorem for pairs of pants,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Regularity")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_thricePuncturedSphereReal`
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Regularity`.
 
-No energy is lost off the bubbling points. By the energy identity of a PSS plane, each `uₖ` has
-Floer energy at most `ε aₖ + B ≤ A + B` (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`lintegral_floerEnergyDensity_pssPlanePerturbation_le`), and its energy density is continuous, so
-it is integrable over the plane. Since the energy densities converge locally uniformly off `Z` and
-energy at least `δ` concentrates at each point of `Z`, a further subsequence assigns to every point
-`z ∈ Z` a mass `m z ≥ δ`, the limit of the energies over small discs about `z` minus the energy of
-`v` over the punctured disc, and the energy of `v` off `Z` plus the masses is at most `A + B` (in
-the same namespace,
-`exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le`). So
-the limit is a PSS plane of finite energy on the plane punctured at `Z`, the finite-energy
+No energy is lost off the bubbling points. By the energy identity of a PSS plane, each $`u_k` has
+Floer energy at most $`\varepsilon a_k + B \le A + B` (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_le)}`lintegral_floerEnergyDensity_pssPlanePerturbation_le`),
+and its energy density is continuous, so it is integrable over the plane. Since the energy densities
+converge locally uniformly off $`Z` and energy at least $`\delta` concentrates at each point of
+$`Z`, a further subsequence assigns to every point $`z \in Z` a mass $`m z \ge \delta`, the limit of
+the energies over small discs about $`z` minus the energy of $`v` over the punctured disc, and the
+energy of $`v` off $`Z` plus the masses is at most $`A + B` (in the same namespace,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le)}`exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le`).
+So the limit is a PSS plane of finite energy on the plane punctured at $`Z`, the finite-energy
 hypothesis under which its punctures and its end are analysed. In the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`, this is
-`…_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation`.
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`, this is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation`.
 
-The bubbles at the points of `Z` are constructed in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Bubble`; the breaking of Floer cylinders off
-the end is not treated here.
+The bubbles at the points of $`Z` are constructed in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Bubble`; the breaking of Floer
+cylinders off the end is not treated here.
 
 ## Main results
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_pssPlanePerturbation_univ`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate`): PSS planes in a closed manifold converge in `C¹` off
-  finitely many bubbling points, to a PSS plane.
-* `…_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate`): along a further subsequence the limit has finite
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_pssPlanePerturbation_univ)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_pssPlanePerturbation_univ`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate`): PSS planes in a closed manifold converge in
+  $`C^1` off finitely many bubbling points, to a PSS plane.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate`): along a further subsequence the limit has finite
   energy, and its energy together with the masses at the bubbling points is at most the energy
-  bound `A + B` of the solutions.
+  bound $`A + B` of the solutions.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points), Chapter 12 (the PSS isomorphism) and Appendix B (elliptic
   regularity).
 -/
@@ -95,28 +100,30 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
 
-/-- **PSS planes in a closed manifold converge in `C¹` off finitely many bubbling points, to a PSS
-plane.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic
-manifold, let `K` be the perturbation of a PSS plane `p` with end sign `ε` given by a period-one
-`C³` Hamiltonian `H` with `|H| ≤ B`, and let `J(z, x)` be structures on the tangent spaces of `M`,
-tamed by `ω` and `C²` read in the chart at every point of `M`, which far out on the end are
-structures `J_∞(t, x)` in the end coordinates: `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `φ`
-is the end lift of the positive plane in real coordinates. Let `e : M → F` be an injective `C¹` map
-into a normed space, such as the Whitney embedding. There is a threshold `δ > 0` with the following
-property. Let `uₖ` be smooth solutions of `(du - X_K)^{0,1} = 0` on the plane for `J(z, u)`, whose
-end loops along the circles `‖w‖ = exp (2πR)`, each capped by the disc `uₖ ∘ endDisc R` of the
-plane that it bounds, have capped actions converging to `aₖ` as `R → ∞`, with `ε aₖ ≤ A`. Then
-there are a subsequence `φ`, a finite set `Z` of the plane with `#Z * δ ≤ A + B` and a map `v`
-such that, along `φ`,
+/-- *PSS planes in a closed manifold converge in $`C^1` off finitely many bubbling points, to a PSS
+plane.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, such as a closed
+symplectic manifold, let $`K` be the perturbation of a PSS plane {lean}`p` with end sign
+$`\varepsilon` given by a period-one $`C^3` Hamiltonian {lean}`H` with $`|H| \le B`, and let
+$`J(z, x)` be structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` and $`C^2` read in
+the chart at every point of {lean}`M`, which far out on the end are structures $`J_{\infty}(t, x)`
+in the end coordinates: $`J(\varphi(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`, where $`\varphi`
+is the end lift of the positive plane in real coordinates. Let $`e : M \to F` be an injective $`C^1`
+map into a normed space, such as the Whitney embedding. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be smooth solutions of $`(du - X_K)^{0,1} = 0` on the plane for
+$`J(z, u)`, whose end loops along the circles $`\|w\| = \exp(2\pi R)`, each capped by the disc
+{forward_lean}`uₖ ∘ endDisc R` of the plane that it bounds, have capped actions converging to $`a_k`
+as $`R \to \infty`, with $`\varepsilon a_k \le A`. Then there are a subsequence $`\varphi`, a finite
+set $`Z` of the plane with $`\#Z \cdot \delta \le A + B` and a map $`v` such that, along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ`;
-* the energy densities are uniformly bounded on every compact subset of the plane off `Z`;
-* `v` is `C¹` off `Z`, and the solutions converge to `v` off `Z`, locally uniformly after
-  applying `e` and pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points off `Z` at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation `(dv - X_K)^{0,1} = 0` off `Z` for `J(z, v)`. -/
+* every disc about a point of $`Z` eventually carries energy at least $`\delta`;
+* the energy densities are uniformly bounded on every compact subset of the plane off $`Z`;
+* $`v` is $`C^1` off $`Z`, and the solutions converge to $`v` off $`Z`, locally uniformly after
+  applying {lean}`e` and pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi(n)}` converge to the
+  derivative of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of
+  points off $`Z` at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation $`(dv - X_K)^{0,1} = 0` off $`Z` for $`J(z, v)`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_pssPlanePerturbation_univ
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
@@ -186,27 +193,29 @@ theorem
   exact ⟨φ, Z, v, hφ, hcard, hconc, hbd', hvC1, hconv, hpt, fun α ↦ hdconv α (mem_univ α),
     hvfl⟩
 
-/-- **No energy is lost off the bubbling points of PSS planes in a closed manifold.** Under the
+/-- *No energy is lost off the bubbling points of PSS planes in a closed manifold.* Under the
 hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_pssPlanePerturbation_univ`
-there is a threshold `δ > 0` with the following property. Let `uₖ` be smooth solutions of
-`(du - X_K)^{0,1} = 0` on the plane for `J(z, u)`, whose end loops along the circles
-`‖w‖ = exp (2πR)`, each capped by the disc `uₖ ∘ endDisc R` of the plane that it bounds, have capped
-actions converging to `aₖ` as `R → ∞`, with `ε aₖ ≤ A`. Then there are a subsequence `φ`, a finite
-set `Z` of the plane, a map `v` and masses `m` such that, along `φ`,
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_pssPlanePerturbation_univ`
+there is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth solutions of
+$`(du - X_K)^{0,1} = 0` on the plane for $`J(z, u)`, whose end loops along the circles
+$`\|w\| = \exp(2\pi R)`, each capped by the disc {forward_lean}`uₖ ∘ endDisc R` of the plane that it
+bounds, have capped actions converging to $`a_k` as $`R \to \infty`, with $`\varepsilon a_k \le A`.
+Then there are a subsequence $`\varphi`, a finite set $`Z` of the plane, a map $`v` and masses $`m`
+such that, along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries energy at least `δ`;
-* `v` is `C¹` off `Z`, and the solutions converge to `v` off `Z`, locally uniformly after applying
-  `e` and pointwise in `M`, and in `C¹` in every chart of `M`;
-* `v` solves the Floer equation `(dv - X_K)^{0,1} = 0` off `Z` for `J(z, v)`;
-* the energy density of `v` is integrable off `Z`;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for every small `ε > 0` the energy of `u_{φ n}`
-  over the disc `B_ε(z)` converges to `m z` plus the energy of `v` over the punctured disc;
-* the energy of `v` off `Z` and the masses together are at most `A + B`, the bound on the energies
-  of the `uₖ` given by the energy identity of a PSS plane.
+* every disc about a point of $`Z` eventually carries energy at least $`\delta`;
+* $`v` is $`C^1` off $`Z`, and the solutions converge to $`v` off $`Z`, locally uniformly after
+  applying {lean}`e` and pointwise in {lean}`M`, and in $`C^1` in every chart of {lean}`M`;
+* $`v` solves the Floer equation $`(dv - X_K)^{0,1} = 0` off $`Z` for $`J(z, v)`;
+* the energy density of $`v` is integrable off $`Z`;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for every small $`\varepsilon > 0` the
+  energy of $`u_{\varphi n}` over the disc $`B_{\varepsilon}(z)` converges to $`m(z)` plus the
+  energy of $`v` over the punctured disc;
+* the energy of $`v` off $`Z` and the masses together are at most $`A + B`, the bound on the
+  energies of the $`u_k` given by the energy identity of a PSS plane.
 
-In particular the limit `v` is a PSS plane of finite energy, at most `A + B - #Z * δ`, on the plane
-punctured at the bubbling points. -/
+In particular the limit $`v` is a PSS plane of finite energy, at most $`A + B - \#Z \cdot \delta`,
+on the plane punctured at the bubbling points. -/
 theorem
 exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)

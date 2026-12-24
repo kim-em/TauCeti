@@ -9,59 +9,67 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.ExponentialDecay.Manifold
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.CapClass
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Geometry.Symplectic.Floer.ExponentialDecay.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a Floer PSS plane with a nondegenerate end at cap classes of its orbit
 
-Let `v` be a Floer PSS plane in a closed symplectic manifold `(M, ω)`: a smooth solution of
-`(dv - X_K)^{0,1} = 0` on the plane, for the perturbation `K` of a PSS plane `p` of end sign
-`ε = ±1` built from a Hamiltonian `H`. The energy identity, the energy cutoff and the action bound
-of a PSS plane at cap classes of its asymptotic loop
-(`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area`, in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, like the theorems below) hold for maps whose end
-loops `t ↦ v(φ(ε s + i t))`, for the end lift `φ(z) = exp (2π ε z)`, converge in `C¹`, through a
-chart of `M`, to a smooth loop. The PSS maps and the unit of the pair-of-pants product count Floer
-planes whose orbit is nondegenerate, and the ends of those converge in this way: this file uses
-this to remove the `C¹` hypotheses from the three statements.
+Let $`v` be a Floer PSS plane in a closed symplectic manifold $`(M, \omega)`: a smooth solution of
+$`(dv - X_K)^{0,1} = 0` on the plane, for the perturbation $`K` of a PSS plane $`p` of end sign
+$`\varepsilon = \pm1` built from a Hamiltonian $`H`. The energy identity, the energy cutoff and the
+action bound of a PSS plane at cap classes of its asymptotic loop
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area)}`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, like the theorems below) hold for
+maps whose end loops $`t \mapsto v(\varphi(\varepsilon s + i t))`, for the end lift
+$`\varphi(z) = \exp(2\pi \varepsilon z)`, converge in $`C^1`, through a chart of $`M`, to a smooth
+loop. The PSS maps and the unit of the pair-of-pants product count Floer planes whose orbit is
+nondegenerate, and the ends of those converge in this way: this file uses this to remove the $`C^1`
+hypotheses from the three statements.
 
-**The end in a chart.** Suppose that, on a part `‖w‖ > r` of the end, the plane takes values in a
-compact set `B` in the source of a symplectic chart `φ_M` which reads `H` as a smooth `1`-periodic
-Hamiltonian `F` whose `1`-periodic orbits in `φ_M(B)` are nondegenerate, and that the almost
-complex structure is cylindrical there and read in the chart as a `C²` family. By the exponential
-decay of the end (`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`)
-the end loops, read in the chart, converge in `C¹`, exponentially fast, to the stationary cylinder
-over a `1`-periodic orbit `ξ` of `F`. This orbit is smooth, since `F` is, and stays in the target
-of `φ_M`, as a limit of points of the compact set `φ_M(B)`
-(`TauCeti.SymplecticForm.contDiff_and_forall_eventually_norm_sub_add_norm_sub_le_of_le_exp`, the
-step shared with the pairs of pants;
-`exists_contDiff_forall_eventually_norm_sub_add_norm_fderiv_sub_le_endLoopMap`). The decay is
-stated in the end coordinates `(ε s, t)`, and the end loops `TauCeti.Floer.PSSPlane.endLoopMap`
-read them at the height `s`: on the negative plane this is the reflection `(s, t) ↦ (-s, t)`, which
-does not change the distance of the derivative to that of a stationary cylinder
-(`TauCeti.norm_fderiv_comp_neg_fst_sub_snd_smulRight`).
+*The end in a chart.* Suppose that, on a part $`\|w\| > r` of the end, the plane takes values in a
+compact set $`B` in the source of a symplectic chart $`\varphi_M` which reads $`H` as a smooth
+$`1`-periodic Hamiltonian $`F` whose $`1`-periodic orbits in $`\varphi_M(B)` are nondegenerate, and
+that the almost complex structure is cylindrical there and read in the chart as a $`C^2` family. By
+the exponential decay of the end
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`)
+the end loops, read in the chart, converge in $`C^1`, exponentially fast, to the stationary cylinder
+over a $`1`-periodic orbit $`\xi` of $`F`. This orbit is smooth, since $`F` is, and stays in the
+target of $`\varphi_M`, as a limit of points of the compact set $`\varphi_M(B)`
+({name}`TauCeti.SymplecticForm.contDiff_and_forall_eventually_norm_sub_add_norm_sub_le_of_le_exp`,
+the step shared with the pairs of pants;
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contDiff_forall_eventually_norm_sub_add_norm_fderiv_sub_le_endLoopMap)}`exists_contDiff_forall_eventually_norm_sub_add_norm_fderiv_sub_le_endLoopMap`).
+The decay is stated in the end coordinates $`(\varepsilon s, t)`, and the end loops
+{name}`TauCeti.Floer.PSSPlane.endLoopMap` read them at the height $`s`: on the negative plane this
+is the reflection $`(s, t) \mapsto (-s, t)`, which does not change the distance of the derivative to
+that of a stationary cylinder ({name}`TauCeti.norm_fderiv_comp_neg_fst_sub_snd_smulRight`).
 
-**The energy at cap classes.** Let `γ` be the loop to which the end loops converge, `u` the cap
-class of the plane (`TauCeti.Floer.PSSPlane.capClass`) and `κ` any cap class of `γ`. The energy is
-`E(v) = ε (A_H(γ, κ) + a(κ -ᵥ u)) - ∫ R_K(v)`, where `A_H` is the capped action
-`TauCeti.Floer.SphericalCapClass.action` and `a(κ -ᵥ u)` the area of the class in which the plane
-is counted relative to `κ`. With `|H| ≤ B` the energy is at most `ε (A_H(γ, κ) + a(κ -ᵥ u)) + B`,
-and if moreover the almost complex structures are tamed by `ω` on the whole plane, then
-`-B ≤ ε (A_H(γ, κ) + a(κ -ᵥ u))`. These three statements are, in order,
-`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area_of_cylindrical`,
-`integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_add_area_add_of_cylindrical`
-and `neg_le_endSign_mul_action_add_area_pssPlanePerturbation_of_cylindrical`.
+*The energy at cap classes.* Let $`\gamma` be the loop to which the end loops converge, $`u` the cap
+class of the plane ({name}`TauCeti.Floer.PSSPlane.capClass`) and $`\kappa` any cap class of
+$`\gamma`. The energy is
+$`E(v) = \varepsilon (A_H(\gamma, \kappa) + a(\kappa -_v u)) - \int R_K(v)`, where $`A_H` is the
+capped action {name}`TauCeti.Floer.SphericalCapClass.action` and $`a(\kappa -_v u)` the area of the
+class in which the plane is counted relative to $`\kappa`. With $`|H| \le B` the energy is at most
+$`\varepsilon (A_H(\gamma, \kappa) + a(\kappa -_v u)) + B`, and if moreover the almost complex
+structures are tamed by $`\omega` on the whole plane, then
+$`-B \le \varepsilon (A_H(\gamma, \kappa) + a(\kappa -_v u))`. These three statements are, in order,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area_of_cylindrical)}`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area_of_cylindrical`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_add_area_add_of_cylindrical)}`integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_add_area_add_of_cylindrical`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_le_endSign_mul_action_add_area_pssPlanePerturbation_of_cylindrical)}`neg_le_endSign_mul_action_add_area_pssPlanePerturbation_of_cylindrical`.
 
-These are the support and compactness bounds of the PSS counts at the cap classes indexing them,
-for Floer planes at nondegenerate orbits, as
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass.Nondegenerate` gives them for Floer
-pairs of pants.
+These are the support and compactness bounds of the PSS counts at the cap classes indexing them, for
+Floer planes at nondegenerate orbits, as
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CapClass.Nondegenerate` gives
+them for Floer pairs of pants.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   planes of the PSS maps, their classes and their energy.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on exponential decay at nondegenerate ends.
 -/
 
@@ -88,9 +96,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ 
   {ω : SmoothTwoForm I M} {H : ℝ → M → ℝ} {u : ℝ × ℝ → M} {B : Set M} {r : ℝ}
 
 omit [FiniteDimensional ℝ V] [TopologicalSpace M] in
-/-- The end loops of `u`, read in a chart `φ`, have the derivative of `φ ∘ u` in the end
-coordinates `(ε s, t)`, up to the reflection `(s, t) ↦ (-s, t)` on the negative plane: their
-distances to the derivative `dt ⊗ w` of a stationary cylinder agree. -/
+/-- The end loops of {lean}`u`, read in a chart {lean}`φ`, have the derivative of $`\varphi \circ u`
+in the end coordinates $`(\varepsilon s, t)`, up to the reflection $`(s, t) \mapsto (-s, t)` on the
+negative plane: their distances to the derivative $`dt \otimes w` of a stationary cylinder agree. -/
 private theorem norm_fderiv_comp_endLoopMap_sub_snd_smulRight (p : PSSPlane) (φ : M → V)
     (s t : ℝ) (w : V) :
     ‖fderiv ℝ (φ ∘ p.endLoopMap u) (s, t) - (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight w‖ =
@@ -105,19 +113,19 @@ private theorem norm_fderiv_comp_endLoopMap_sub_snd_smulRight (p : PSSPlane) (φ
       funext fun ⟨s', t'⟩ ↦ by simp [TauCeti.Complex.realChart_mk]
     rw [heq, norm_fderiv_comp_neg_fst_sub_snd_smulRight, endSign_negative, neg_one_mul]
 
-/-- **The end of a Floer PSS plane at a nondegenerate orbit has a smooth `C¹` limit in a chart.**
+/-- *The end of a Floer PSS plane at a nondegenerate orbit has a smooth $`C^1` limit in a chart.*
 Under the hypotheses of
-`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`, with the
-Hamiltonian read in the chart `φ` as a smooth Hamiltonian `H'`, there is a smooth `1`-periodic
-orbit `ξ` of `H'` in the image of `B`, hence in the target of `φ`, such that the end loops
-`ℓ_s(t) = u(φ_e(ε s + i t))` of `u` (`TauCeti.Floer.PSSPlane.endLoopMap`) eventually lie in the
-source of `φ` and converge to the stationary cylinder of `ξ` in `C¹`: for every `ε' > 0`,
-eventually
+{name}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`, with the
+Hamiltonian read in the chart {lean}`φ` as a smooth Hamiltonian {lean}`H'`, there is a smooth
+$`1`-periodic orbit $`\xi` of {lean}`H'` in the image of {lean}`B`, hence in the target of
+{lean}`φ`, such that the end loops $`\mathcal{l}_s(t) = u(\varphi_e(\varepsilon s + i t))` of
+{lean}`u` ({name}`TauCeti.Floer.PSSPlane.endLoopMap`) eventually lie in the source of {lean}`φ` and
+converge to the stationary cylinder of $`\xi` in $`C^1`: for every $`\varepsilon' > 0`, eventually
 
-`‖φ(ℓ_s(t)) - ξ(t)‖ + ‖d(φ ∘ ℓ)(s, t) - dt ⊗ ξ'(t)‖ ≤ ε'`
+$`\|\varphi(\mathcal{l}_s(t)) - \xi(t)\| + \|d(\varphi \circ \mathcal{l})(s, t) - dt \otimes \xi'(t)\| \le \varepsilon'`
 
-for every `t`. These are the end hypotheses of the energy identity of a PSS plane at cap classes,
-`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area`. -/
+for every $`t`. These are the end hypotheses of the energy identity of a PSS plane at cap classes,
+{name}`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area`. -/
 theorem exists_contDiff_forall_eventually_norm_sub_add_norm_fderiv_sub_le_endLoopMap
     (hω : ω.IsNondegenerate) (p : PSSPlane) (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞))
     {J : ℝ → (y : M) → AlmostComplexStructure (TangentSpace I y)}
@@ -192,7 +200,7 @@ variable [I.Boundaryless] {M : Type} [TopologicalSpace M] [ChartedSpace G M] [Is
 
 omit [I.Boundaryless] [CompactSpace M] [T2Space M] in
 /-- The end hypotheses of the energy identity of a PSS plane at cap classes, for a Floer plane
-whose end is cylindrical and nondegenerate in a symplectic chart: the end loops converge in `C¹`,
+whose end is cylindrical and nondegenerate in a symplectic chart: the end loops converge in $`C^1`,
 through the chart, to a smooth loop in its target. -/
 private theorem exists_endHypotheses_of_cylindrical (hω : ω.IsNondegenerate)
     (hv : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) v)
@@ -234,23 +242,24 @@ private theorem exists_endHypotheses_of_cylindrical (hω : ω.IsNondegenerate)
       (fun z hz ↦ hJq z hz ▸ hfloer z hz) (hE.integrableOn.lintegral_lt_top.ne) hL hnd
   exact ⟨ξ, hξ, hξp, hξφ, hsrc, hconv⟩
 
-/-- **The energy identity of a Floer PSS plane with a nondegenerate end at cap classes of its
-asymptotic loop.** Let `ω` be a closed nondegenerate two-form on a compact manifold `M`, `a` a
-homomorphism on `H₂(M; ℤ)` that agrees with the integral of `ω` on the Hurewicz classes of
-spheres, and `H` a period-one `C¹` Hamiltonian. Let `v` be a smooth map of the plane whose end
-loops converge to the loop `γ` and whose Floer energy density for the perturbation of the PSS plane
-`p` and symplectic area density are integrable. Suppose that `v` solves the Floer equation on a
-part `‖w‖ > r` of the end, takes values there in a compact set `B` in the source of a symplectic
-chart `φ`, for a structure cylindrical there, and that, read in `φ`, `H` is a smooth Hamiltonian
-`H'` whose `1`-periodic orbits in `φ(B)` are nondegenerate, as in
-`exists_contDiff_forall_eventually_norm_sub_add_norm_fderiv_sub_le_endLoopMap`. Then for every cap
-class `κ` of `γ`
+/-- *The energy identity of a Floer PSS plane with a nondegenerate end at cap classes of its
+asymptotic loop.* Let {lean}`ω` be a closed nondegenerate two-form on a compact manifold {lean}`M`,
+{lean}`a` a homomorphism on $`H_2(M; \mathbb{Z})` that agrees with the integral of {lean}`ω` on the
+Hurewicz classes of spheres, and {lean}`H` a period-one $`C^1` Hamiltonian. Let {lean}`v` be a
+smooth map of the plane whose end loops converge to the loop {lean}`γ` and whose Floer energy
+density for the perturbation of the PSS plane {lean}`p` and symplectic area density are integrable.
+Suppose that {lean}`v` solves the Floer equation on a part $`\|w\| > r` of the end, takes values
+there in a compact set {lean}`B` in the source of a symplectic chart {lean}`φ`, for a structure
+cylindrical there, and that, read in {lean}`φ`, {lean}`H` is a smooth Hamiltonian {lean}`H'` whose
+$`1`-periodic orbits in $`\varphi(B)` are nondegenerate, as in
+{name}`exists_contDiff_forall_eventually_norm_sub_add_norm_fderiv_sub_le_endLoopMap`. Then for every
+cap class {lean}`κ` of {lean}`γ`
 
-`∫ E = ε (A_H(γ, κ) + a(κ -ᵥ u)) - ∫ R_K(v)`,
+$`\int E = \varepsilon (A_H(\gamma, \kappa) + a(\kappa -_v u)) - \int R_K(v)`,
 
-where `ε` is the sign of the end of `p`, `A_H(γ, κ)` is the capped action
-`TauCeti.Floer.SphericalCapClass.action` and `u` is the cap class of the plane
-(`TauCeti.Floer.PSSPlane.capClass`). -/
+where $`\varepsilon` is the sign of the end of {lean}`p`, $`A_H(\gamma, \kappa)` is the capped
+action {name}`TauCeti.Floer.SphericalCapClass.action` and $`u` is the cap class of the plane
+({name}`TauCeti.Floer.PSSPlane.capClass`). -/
 theorem
     integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area_of_cylindrical
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
@@ -303,12 +312,13 @@ theorem
   exact hω.integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area hH hHs
     hv hγ hξ hξp hξφ hsrc hconv ha h hE hA κ
 
-/-- **The energy cutoff of a Floer PSS plane with a nondegenerate end at cap classes of its
-asymptotic loop.** Under the hypotheses of
-`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area_of_cylindrical`,
-if `|H| ≤ B'` then the energy of `v` is at most `ε (A_H(γ, κ) + a(κ -ᵥ u)) + B'`, where `u` is the
-cap class of the plane: bounding the capped action of the orbit and the area of the class in which
-the plane is counted bounds its energy. -/
+/-- *The energy cutoff of a Floer PSS plane with a nondegenerate end at cap classes of its
+asymptotic loop.* Under the hypotheses of
+{name}`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area_of_cylindrical`,
+if $`|H| \le B'` then the energy of {lean}`v` is at most
+$`\varepsilon (A_H(\gamma, \kappa) + a(\kappa -_v u)) + B'`, where $`u` is the cap class of the
+plane: bounding the capped action of the orbit and the area of the class in which the plane is
+counted bounds its energy. -/
 theorem
   integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_add_area_add_of_cylindrical
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
@@ -358,17 +368,18 @@ theorem
   exact hω.integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_add_area_add hH
     hHs hv hγ hξ hξp hξφ hsrc hconv ha h hE hA hB' κ
 
-/-- **The capped action bound of a Floer PSS plane with a nondegenerate end at cap classes of its
-asymptotic loop.** Under the hypotheses of
-`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area_of_cylindrical`,
-with `|H| ≤ B'`, if `v` solves the Floer equation on the whole plane for almost complex structures
-`J(z)` tamed by `ω`, then
+/-- *The capped action bound of a Floer PSS plane with a nondegenerate end at cap classes of its
+asymptotic loop.* Under the hypotheses of
+{name}`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area_of_cylindrical`,
+with $`|H| \le B'`, if {lean}`v` solves the Floer equation on the whole plane for almost complex
+structures $`J(z)` tamed by {lean}`ω`, then
 
-`-B' ≤ ε (A_H(γ, κ) + a(κ -ᵥ u))`,
+$`-B' \le \varepsilon (A_H(\gamma, \kappa) + a(\kappa -_v u))`,
 
-where `u` is the cap class of the plane. On the negative plane, `ε = -1`, this bounds the area
-`a(κ -ᵥ u)` of the class in which the plane is counted relative to the reference cap class `κ` by
-`B' - A_H(γ, κ)`; on the positive plane it bounds it below by `-B' - A_H(γ, κ)`. -/
+where $`u` is the cap class of the plane. On the negative plane, $`\varepsilon = -1`, this bounds
+the area $`a(\kappa -_v u)` of the class in which the plane is counted relative to the reference cap
+class {lean}`κ` by $`B' - A_H(\gamma, \kappa)`; on the positive plane it bounds it below by
+$`-B' - A_H(\gamma, \kappa)`. -/
 theorem neg_le_endSign_mul_action_add_area_pssPlanePerturbation_of_cylindrical
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))

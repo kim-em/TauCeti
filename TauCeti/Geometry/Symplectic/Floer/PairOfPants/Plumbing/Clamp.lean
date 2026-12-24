@@ -8,48 +8,55 @@ module
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.Plumbing
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Truncation
 import TauCeti.Analysis.Complex.ThricePuncturedSphere.Plumbing.Clamp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clamping a map of a plumbed four-punctured sphere to maps of its two pairs of pants
 
-Plumb the output end at `∞` of a pair of pants `S'` into the input end `q ≠ ∞` of a pair of pants
-`S`, along a neck of length `L > 4`, through the plumbing map
-`ψ = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`. A map `u` of the plumbed
-four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}` is not defined on the whole receiving pair of pants
-`S`, which also contains `ψ(1)`, nor, through `ψ`, on the whole inserted one, whose end at `∞` runs
-out to the other input of the receiving pair of pants. Results stated for maps defined on the whole
-of `S`, such as the core and annulus computations of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CoreChart`,
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CoreChart.GluedDisc` and
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Annulus` or compactness on exhausting
-truncations, apply instead to `u` composed with a radial clamp about the center `c_q` of the end
-`q` (`TauCeti.radialClamp`), which agrees with `u` near the points where those results look.
+Plumb the output end at $`\infty` of a pair of pants $`S'` into the input end $`q \ne \infty` of a
+pair of pants $`S`, along a neck of length $`L > 4`, through the plumbing map
+{forward_lean}`ψ = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`. A map $`u` of the
+plumbed four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}` is not defined on
+the whole receiving pair of pants $`S`, which also contains $`\psi(1)`, nor, through $`\psi`, on the
+whole inserted one, whose end at $`\infty` runs out to the other input of the receiving pair of
+pants. Results stated for maps defined on the whole of $`S`, such as the core and annulus
+computations of {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CoreChart`,
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CoreChart.GluedDisc` and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Annulus` or compactness on
+exhausting truncations, apply instead to $`u` composed with a radial clamp about the center $`c_q`
+of the end $`q` ({name}`TauCeti.radialClamp`), which agrees with $`u` near the points where those
+results look.
 
-* **The inner clamp** `TauCeti.Floer.plumbedInnerClamp q L` is the identity outside the circle
-  `s_q = L/2 + 1` and pushes the disc inside the circle `s_q = L - 1`, which contains `ψ(1)`, onto
-  that circle. It sends `S` into `Σ_L` (`TauCeti.Floer.plumbedInnerClamp_mem_plumbedSphere`). A
-  map `Cⁿ` on `Σ_L`, composed with it, is `Cⁿ` on `S`
-  (`TauCeti.Floer.contMDiffOn_comp_plumbedInnerClamp`), and near every point of `S` at height at
-  most `L/2` on the end `q` it is the map itself
-  (`TauCeti.Floer.comp_plumbedInnerClamp_eventuallyEq`).
-* **The outer clamp** `TauCeti.Floer.plumbedOuterClamp q L` is `ψ` followed by the radial clamp
-  which is the identity inside the circle `s_q = L/2 - 1` and pulls the part of the plane outside
-  the circle `s_q = 1`, which contains the other input of `S`, onto that circle. It sends the
-  inserted pair of pants into `Σ_L` (`TauCeti.Floer.plumbedOuterClamp_mem_plumbedSphere`). A map
-  `Cⁿ` on `Σ_L`, composed with it, is `Cⁿ` on the inserted pair of pants
-  (`TauCeti.Floer.contMDiffOn_comp_plumbedOuterClamp`), and near every point of the inserted pair
-  of pants at height at most `L/2` on its end at `∞` it is the map read through `ψ`
-  (`TauCeti.Floer.comp_plumbedOuterClamp_eventuallyEq`).
-* **The neck clamp** `TauCeti.Floer.plumbedNeckClamp q L`, for necks of length `L > 2`, is the
-  radial clamp pulling the part `s_q ≤ 1` of the plane onto the circle `s_q = 1`, followed by the
-  one pushing the disc inside the circle `s_q = L - 1`, which contains `ψ(1)`, onto that circle.
-  It sends every point other than `c_q` into `Σ_L`
-  (`TauCeti.Floer.plumbedNeckClamp_mem_plumbedSphere`) and is smooth there
-  (`TauCeti.Floer.contDiffAt_plumbedNeckClamp`), so a map `Cⁿ` on `Σ_L`, composed with it, is `Cⁿ`
-  off `c_q` (`TauCeti.Floer.contMDiffAt_comp_plumbedNeckClamp`). It is the identity near every
-  point of the open neck `2 < s_q < L - 2` (`TauCeti.Floer.plumbedOpenNeck`,
-  `TauCeti.Floer.plumbedNeckClamp_eventuallyEq`), which on the end `q` is the band `2 < s < L - 2`
-  of the positive end chart (`TauCeti.Floer.positiveEndChart_mem_plumbedOpenNeck_iff`).
+* *The inner clamp* {forward_lean}`TauCeti.Floer.plumbedInnerClamp q L` is the identity outside the
+  circle $`s_q = L/2 + 1` and pushes the disc inside the circle $`s_q = L - 1`, which contains
+  $`\psi(1)`, onto that circle. It sends $`S` into $`\Sigma_L`
+  ({forward}`TauCeti.Floer.plumbedInnerClamp_mem_plumbedSphere`). A map $`C^n` on $`\Sigma_L`,
+  composed with it, is $`C^n` on $`S` ({forward}`TauCeti.Floer.contMDiffOn_comp_plumbedInnerClamp`),
+  and near every point of $`S` at height at most $`L/2` on the end $`q` it is the map itself
+  ({forward}`TauCeti.Floer.comp_plumbedInnerClamp_eventuallyEq`).
+* *The outer clamp* {forward_lean}`TauCeti.Floer.plumbedOuterClamp q L` is $`\psi` followed by the
+  radial clamp which is the identity inside the circle $`s_q = L/2 - 1` and pulls the part of the
+  plane outside the circle $`s_q = 1`, which contains the other input of $`S`, onto that circle. It
+  sends the inserted pair of pants into $`\Sigma_L`
+  ({forward}`TauCeti.Floer.plumbedOuterClamp_mem_plumbedSphere`). A map $`C^n` on $`\Sigma_L`,
+  composed with it, is $`C^n` on the inserted pair of pants
+  ({forward}`TauCeti.Floer.contMDiffOn_comp_plumbedOuterClamp`), and near every point of the
+  inserted pair of pants at height at most $`L/2` on its end at $`\infty` it is the map read through
+  $`\psi` ({forward}`TauCeti.Floer.comp_plumbedOuterClamp_eventuallyEq`).
+* *The neck clamp* {forward_lean}`TauCeti.Floer.plumbedNeckClamp q L`, for necks of length $`L > 2`,
+  is the radial clamp pulling the part $`s_q \le 1` of the plane onto the circle $`s_q = 1`,
+  followed by the one pushing the disc inside the circle $`s_q = L - 1`, which contains $`\psi(1)`,
+  onto that circle. It sends every point other than $`c_q` into $`\Sigma_L`
+  ({forward}`TauCeti.Floer.plumbedNeckClamp_mem_plumbedSphere`) and is smooth there
+  ({forward}`TauCeti.Floer.contDiffAt_plumbedNeckClamp`), so a map $`C^n` on $`\Sigma_L`, composed
+  with it, is $`C^n` off $`c_q` ({forward}`TauCeti.Floer.contMDiffAt_comp_plumbedNeckClamp`). It is
+  the identity near every point of the open neck $`2 < s_q < L - 2`
+  ({forward}`TauCeti.Floer.plumbedOpenNeck`,
+  {forward}`TauCeti.Floer.plumbedNeckClamp_eventuallyEq`), which on the end $`q` is the band
+  $`2 < s < L - 2` of the positive end chart
+  ({forward}`TauCeti.Floer.positiveEndChart_mem_plumbedOpenNeck_iff`).
 -/
 
 public section
@@ -62,9 +69,9 @@ namespace TauCeti.Floer
 
 variable {q : Puncture} {L : ℝ}
 
-/-- The inner clamp of the plumbed sphere, in real coordinates: the radial clamp about `c_q`
-which is the identity outside the circle `s_q = L/2 + 1` and pushes the disc inside the circle
-`s_q = L - 1`, which contains `ψ(1)`, onto that circle. -/
+/-- The inner clamp of the plumbed sphere, in real coordinates: the radial clamp about $`c_q`
+which is the identity outside the circle $`s_q = L/2 + 1` and pushes the disc inside the circle
+$`s_q = L - 1`, which contains $`\psi(1)`, onto that circle. -/
 noncomputable def plumbedInnerClamp (q : Puncture) (L : ℝ) : ℝ × ℝ → ℝ × ℝ :=
   realChart (radialClamp q.endCenter (q.endRadius (L - 1)) (q.endRadius (L / 2 + 1)))
 
@@ -85,7 +92,7 @@ private theorem contDiffAt_plumbedInnerClamp {n : ℕ∞} {z : ℝ × ℝ}
   contDiffAt_realChart_of_real
     (contDiffAt_radialClamp _ _ _ (ne_endCenter (mem_thricePuncturedSphereReal_iff.1 hz) q))
 
-/-- Outside the circle `s_q = L/2 + 1` the inner clamp is the identity near every point. -/
+/-- Outside the circle $`s_q = L/2 + 1` the inner clamp is the identity near every point. -/
 private theorem plumbedInnerClamp_eventuallyEq (hL : 4 < L) {z : ℝ × ℝ}
     (hz : q.endRadius (L / 2 + 1) < ‖Complex.equivRealProdCLM.symm z - q.endCenter‖) :
     plumbedInnerClamp q L =ᶠ[𝓝 z] id := by
@@ -96,7 +103,8 @@ private theorem plumbedInnerClamp_eventuallyEq (hL : 4 < L) {z : ℝ × ℝ}
   rw [plumbedInnerClamp, TauCeti.Complex.realChart_apply, radialClamp_of_one_le
     ((one_le_div (by linarith)).2 (by linarith)), ContinuousLinearEquiv.apply_symm_apply, id]
 
-/-- Points of `S` at height at most `L/2` on the end `q` lie outside the circle `s_q = L/2 + 1`. -/
+/-- Points of $`S` at height at most $`L/2` on the end {lean}`q` lie outside the circle
+$`s_q = L/2 + 1`. -/
 private theorem endRadius_lt_norm_sub_endCenter (hq : q ≠ inf) {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal) (hzq : (positiveEndCoord q z).1 ≤ L / 2) :
     q.endRadius (L / 2 + 1) < ‖Complex.equivRealProdCLM.symm z - q.endCenter‖ := by
@@ -106,9 +114,9 @@ private theorem endRadius_lt_norm_sub_endCenter (hq : q ≠ inf) {z : ℝ × ℝ
   exact ((q.endRadius_lt_endRadius_iff).2 (by linarith)).trans_le hzq
 
 /-- The outer clamp of the plumbed sphere, in real coordinates of the inserted pair of pants: the
-plumbing map `ψ` followed by the radial clamp about `c_q` which is the identity inside the circle
-`s_q = L/2 - 1` and pulls the part of the plane outside the circle `s_q = 1`, which contains the
-other input of the receiving pair of pants, onto that circle. -/
+plumbing map $`\psi` followed by the radial clamp about $`c_q` which is the identity inside the
+circle $`s_q = L/2 - 1` and pulls the part of the plane outside the circle $`s_q = 1`, which
+contains the other input of the receiving pair of pants, onto that circle. -/
 noncomputable def plumbedOuterClamp (q : Puncture) (L : ℝ) : ℝ × ℝ → ℝ × ℝ :=
   realChart (radialClamp q.endCenter (q.endRadius 1) (q.endRadius (L / 2 - 1)) ∘ q.plumbingMap L)
 
@@ -132,7 +140,7 @@ private theorem contDiffAt_plumbedOuterClamp {n : ℕ∞} {z : ℝ × ℝ}
     (q.plumbingMap_ne_endCenter L hw)).comp _
     ((q.contDiff_plumbingMap L).restrict_scalars ℝ).contDiffAt)
 
-/-- Inside the circle `s_q = L/2 - 1` the outer clamp is the plumbing map near every point. -/
+/-- Inside the circle $`s_q = L/2 - 1` the outer clamp is the plumbing map near every point. -/
 private theorem plumbedOuterClamp_eventuallyEq (hL : 4 < L) {z : ℝ × ℝ}
     (hz : ‖q.plumbingMap L (Complex.equivRealProdCLM.symm z) - q.endCenter‖ <
       q.endRadius (L / 2 - 1)) :
@@ -149,8 +157,8 @@ private theorem plumbedOuterClamp_eventuallyEq (hL : 4 < L) {z : ℝ × ℝ}
     comp_apply,
     radialClamp_of_one_le ((one_le_div_of_neg (by linarith)).2 (by linarith))]
 
-/-- Points of the inserted pair of pants at height at most `L/2` on its end at `∞` are sent by the
-plumbing map inside the circle `s_q = L/2 - 1`. -/
+/-- Points of the inserted pair of pants at height at most $`L/2` on its end at $`\infty` are sent
+by the plumbing map inside the circle $`s_q = L/2 - 1`. -/
 private theorem norm_plumbingMap_sub_endCenter_lt_endRadius (hq : q ≠ inf) {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal) (hzi : (positiveEndCoord inf z).1 ≤ L / 2) :
     ‖q.plumbingMap L (Complex.equivRealProdCLM.symm z) - q.endCenter‖ <
@@ -165,22 +173,22 @@ private theorem norm_plumbingMap_sub_endCenter_lt_endRadius (hq : q ≠ inf) {z 
   have := (re_endCoord_le_iff hq hpc (r := L / 2 - 1)).2 h
   linarith
 
-/-- The neck clamp of the plumbed sphere, in real coordinates: the radial clamp about `c_q` which
-pulls the part `s_q ≤ 1` of the plane onto the circle `s_q = 1` and is the identity on `s_q ≥ 2`,
-followed by the radial clamp about `c_q` which pushes the disc `s_q ≥ L - 1`, containing `ψ(1)`,
-onto the circle `s_q = L - 1` and is the identity on `s_q ≤ L - 2`. -/
+/-- The neck clamp of the plumbed sphere, in real coordinates: the radial clamp about $`c_q` which
+pulls the part $`s_q \le 1` of the plane onto the circle $`s_q = 1` and is the identity on
+$`s_q \ge 2`, followed by the radial clamp about $`c_q` which pushes the disc $`s_q \ge L - 1`,
+containing $`\psi(1)`, onto the circle $`s_q = L - 1` and is the identity on $`s_q \le L - 2`. -/
 noncomputable def plumbedNeckClamp (q : Puncture) (L : ℝ) : ℝ × ℝ → ℝ × ℝ :=
   realChart (radialClamp q.endCenter (q.endRadius (L - 1)) (q.endRadius (L - 2)) ∘
     radialClamp q.endCenter (q.endRadius 1) (q.endRadius 2))
 
-/-- The first clamp of the neck clamp moves every point `w ≠ c_q` into the punctured disc of
-radius `r(1)` about `c_q`, `r(1)` the radius of the circle `s_q = 1`. -/
+/-- The first clamp of the neck clamp moves every point $`w \ne c_q` into the punctured disc of
+radius $`r(1)` about $`c_q`, $`r(1)` the radius of the circle $`s_q = 1`. -/
 private theorem norm_radialClamp_sub_endCenter_mem_Ioc {w : ℂ} (hw : w ≠ q.endCenter) :
     ‖radialClamp q.endCenter (q.endRadius 1) (q.endRadius 2) w - q.endCenter‖ ∈
       Ioc 0 (q.endRadius 1) :=
   norm_radialClamp_sub_mem_Ioc (q.endRadius_pos 1) ((q.endRadius_le_endRadius_iff).2 one_le_two) hw
 
-/-- The neck clamp sends every point other than `c_q` into the plumbed four-punctured sphere. -/
+/-- The neck clamp sends every point other than $`c_q` into the plumbed four-punctured sphere. -/
 theorem plumbedNeckClamp_mem_plumbedSphere (hq : q ≠ inf) (hL : 2 < L) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ q.endCenter) :
     (Complex.equivRealProdCLM.symm (plumbedNeckClamp q L z) ≠ 0 ∧
@@ -193,7 +201,7 @@ theorem plumbedNeckClamp_mem_plumbedSphere (hq : q ≠ inf) (hL : 2 < L) {z : �
     (ne_zero_and_ne_one_of_norm_sub_endCenter_lt hq (sub_ne_zero.1 (norm_pos_iff.1 h0))
       (h1.trans_lt ((endRadius_lt_half hq one_pos).trans (by norm_num))))
 
-/-- The neck clamp is smooth away from `c_q`. -/
+/-- The neck clamp is smooth away from $`c_q`. -/
 theorem contDiffAt_plumbedNeckClamp {n : ℕ∞} {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ q.endCenter) :
     ContDiffAt ℝ n (plumbedNeckClamp q L) z :=
@@ -201,22 +209,22 @@ theorem contDiffAt_plumbedNeckClamp {n : ℕ∞} {z : ℝ × ℝ}
     (sub_ne_zero.1 (norm_pos_iff.1 (norm_radialClamp_sub_endCenter_mem_Ioc hz).1))).comp _
       (contDiffAt_radialClamp _ _ _ hz))
 
-/-- The open neck `2 < s_q < L - 2` of the plumbed sphere, in real coordinates: the open annulus
-about `c_q` between the circles `s_q = L - 2` and `s_q = 2`. -/
+/-- The open neck $`2 < s_q < L - 2` of the plumbed sphere, in real coordinates: the open annulus
+about $`c_q` between the circles $`s_q = L - 2` and $`s_q = 2`. -/
 def plumbedOpenNeck (q : Puncture) (L : ℝ) : Set (ℝ × ℝ) :=
   {y | q.endRadius (L - 2) < ‖Complex.equivRealProdCLM.symm y - q.endCenter‖ ∧
     ‖Complex.equivRealProdCLM.symm y - q.endCenter‖ < q.endRadius 2}
 
-/-- A point lies in the open neck when its distance to `c_q` lies strictly between the radii of
-the circles `s_q = L - 2` and `s_q = 2`. -/
+/-- A point lies in the open neck when its distance to $`c_q` lies strictly between the radii of
+the circles $`s_q = L - 2` and $`s_q = 2`. -/
 @[simp] theorem mem_plumbedOpenNeck {y : ℝ × ℝ} :
     y ∈ plumbedOpenNeck q L ↔
       q.endRadius (L - 2) < ‖Complex.equivRealProdCLM.symm y - q.endCenter‖ ∧
         ‖Complex.equivRealProdCLM.symm y - q.endCenter‖ < q.endRadius 2 :=
   Iff.rfl
 
-/-- On a finite end, the point `φ'_q(s, t)` lies in the open neck exactly on the band
-`2 < s < L - 2`. -/
+/-- On a finite end, the point $`\varphi'_q(s, t)` lies in the open neck exactly on the band
+$`2 < s < L - 2`. -/
 theorem positiveEndChart_mem_plumbedOpenNeck_iff (hq : q ≠ inf) {ζ : ℝ × ℝ} :
     positiveEndChart q ζ ∈ plumbedOpenNeck q L ↔ 2 < ζ.1 ∧ ζ.1 < L - 2 := by
   rw [mem_plumbedOpenNeck, norm_equivRealProdCLM_symm_positiveEndChart_sub_endCenter_of_ne_inf hq,
@@ -228,7 +236,7 @@ theorem isOpen_plumbedOpenNeck (q : Puncture) (L : ℝ) : IsOpen (plumbedOpenNec
     (Complex.equivRealProdCLM.symm.continuous.sub continuous_const).norm
   exact (isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const)
 
-/-- On the open neck `2 < s_q < L - 2` the neck clamp is the identity near every point. -/
+/-- On the open neck $`2 < s_q < L - 2` the neck clamp is the identity near every point. -/
 theorem plumbedNeckClamp_eventuallyEq {z : ℝ × ℝ} (hz : z ∈ plumbedOpenNeck q L) :
     plumbedNeckClamp q L =ᶠ[𝓝 z] id := by
   have h21 : q.endRadius 2 < q.endRadius 1 := (q.endRadius_lt_endRadius_iff).2 one_lt_two
@@ -245,8 +253,8 @@ theorem plumbedNeckClamp_eventuallyEq {z : ℝ × ℝ} (hz : z ∈ plumbedOpenNe
 variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M]
 
-/-- A map `Cⁿ` on the plumbed sphere, composed with the inner clamp, is `Cⁿ` on the receiving pair
-of pants. -/
+/-- A map $`C^n` on the plumbed sphere, composed with the inner clamp, is $`C^n` on the receiving
+pair of pants. -/
 theorem contMDiffOn_comp_plumbedInnerClamp {n : ℕ∞} (hq : q ≠ inf) (hL : 4 < L) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I n u {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
       Complex.equivRealProdCLM.symm z ≠ 1) ∧
@@ -256,8 +264,8 @@ theorem contMDiffOn_comp_plumbedInnerClamp {n : ℕ∞} (hq : q ≠ inf) (hL : 4
     (plumbedInnerClamp_mem_plumbedSphere hq hL hz))).comp z
       (contDiffAt_plumbedInnerClamp hz).contMDiffAt).contMDiffWithinAt
 
-/-- A map `Cⁿ` on the plumbed sphere, composed with the outer clamp, is `Cⁿ` on the inserted pair
-of pants. -/
+/-- A map $`C^n` on the plumbed sphere, composed with the outer clamp, is $`C^n` on the inserted
+pair of pants. -/
 theorem contMDiffOn_comp_plumbedOuterClamp {n : ℕ∞} (hq : q ≠ inf) (hL : 4 < L) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I n u {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
       Complex.equivRealProdCLM.symm z ≠ 1) ∧
@@ -267,7 +275,7 @@ theorem contMDiffOn_comp_plumbedOuterClamp {n : ℕ∞} (hq : q ≠ inf) (hL : 4
     (plumbedOuterClamp_mem_plumbedSphere hq hL hz))).comp z
       (contDiffAt_plumbedOuterClamp hz).contMDiffAt).contMDiffWithinAt
 
-/-- A map `Cⁿ` on the plumbed sphere, composed with the neck clamp, is `Cⁿ` off `c_q`. -/
+/-- A map $`C^n` on the plumbed sphere, composed with the neck clamp, is $`C^n` off $`c_q`. -/
 theorem contMDiffAt_comp_plumbedNeckClamp {n : ℕ∞} (hq : q ≠ inf) (hL : 2 < L) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I n u {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
       Complex.equivRealProdCLM.symm z ≠ 1) ∧
@@ -279,15 +287,15 @@ theorem contMDiffAt_comp_plumbedNeckClamp {n : ℕ∞} (hq : q ≠ inf) (hL : 2 
       (contDiffAt_plumbedNeckClamp hy).contMDiffAt
 
 omit [TopologicalSpace M] in
-/-- At a point of the receiving pair of pants at height at most `L/2` on the end `q`, a map clamped
-by the inner clamp agrees with the map near the point. -/
+/-- At a point of the receiving pair of pants at height at most $`L/2` on the end {lean}`q`, a map
+clamped by the inner clamp agrees with the map near the point. -/
 theorem comp_plumbedInnerClamp_eventuallyEq (hq : q ≠ inf) (hL : 4 < L) (u : ℝ × ℝ → M)
     {z : ℝ × ℝ} (hz : z ∈ thricePuncturedSphereReal) (hzq : (positiveEndCoord q z).1 ≤ L / 2) :
     u ∘ plumbedInnerClamp q L =ᶠ[𝓝 z] u :=
   (plumbedInnerClamp_eventuallyEq hL (endRadius_lt_norm_sub_endCenter hq hz hzq)).fun_comp u
 
 omit [TopologicalSpace M] in
-/-- At a point of the inserted pair of pants at height at most `L/2` on its end at `∞`, a map
+/-- At a point of the inserted pair of pants at height at most $`L/2` on its end at $`\infty`, a map
 clamped by the outer clamp agrees with the map read through the plumbing map near the point. -/
 theorem comp_plumbedOuterClamp_eventuallyEq (hq : q ≠ inf) (hL : 4 < L) (u : ℝ × ℝ → M)
     {z : ℝ × ℝ} (hz : z ∈ thricePuncturedSphereReal) (hzi : (positiveEndCoord inf z).1 ≤ L / 2) :

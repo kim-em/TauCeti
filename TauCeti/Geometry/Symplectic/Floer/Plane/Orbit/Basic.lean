@@ -11,76 +11,83 @@ import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
 import TauCeti.Geometry.Symplectic.Floer.Plane.End.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic orbit at the end of a finite-energy PSS plane
 
-Let `p` be a PSS plane, let `ε = ±1` be the sign of its end at `∞`, and let `H` be a period-one
-`C¹` Hamiltonian on a symplectic vector space `(V, ω)`. Let `𝔎` be a perturbation that is
-`H(t) dt` in end coordinates on the part `ε s ≥ T₀` of the end, as the perturbation
-`TauCeti.Floer.PSSPlane.perturbation` given by `H` is for `T₀ = 2`. Let `u` be a solution of the
-Floer equation `(du - X_𝔎)^{0,1} = 0` on a part `‖w‖ > r` of the end, for uniformly tame almost
-complex structures `J(z)`, with image in a compact set and with finite energy there.
-For `R ∈ ℝ` write `ℓ_R(t) = u(φ(ε R + i t))` for the loop of `u` along the circle
-`‖w‖ = exp (2πR)`, where `φ(z) = exp (2π ε z)` is the end lift. This file shows that `u` breaks
-off a one-periodic orbit at its end:
+Let $`p` be a PSS plane, let $`\varepsilon = \pm1` be the sign of its end at $`\infty`, and let $`H`
+be a period-one $`C^1` Hamiltonian on a symplectic vector space $`(V, \omega)`. Let $`\mathfrak{K}`
+be a perturbation that is $`H(t)\,dt` in end coordinates on the part $`\varepsilon s \ge T_0` of the
+end, as the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` given by $`H` is for
+$`T_0 = 2`. Let $`u` be a solution of the Floer equation $`(du - X_{\mathfrak{K}})^{0,1} = 0` on a
+part $`\|w\| > r` of the end, for uniformly tame almost complex structures $`J(z)`, with image in a
+compact set and with finite energy there. For $`R \in \mathbb{R}` write
+$`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))` for the loop of $`u` along the circle
+$`\|w\| = \exp(2\pi R)`, where $`\varphi(z) = \exp(2\pi \varepsilon z)` is the end lift. This file
+shows that $`u` breaks off a one-periodic orbit at its end:
 
-* if `u` is `C²`, there are a one-periodic orbit `x` of the Hamiltonian vector field,
-  `x' = X_{H_t}(x)`, and radii `R_n → ∞` such that the loops `ℓ_{R_n}` converge uniformly to `x`,
-  and the actions `A_H(ℓ_R)` tend to `A_H(x)` as `R → ∞`
-  (`exists_periodic_hasDerivAt_tendsto_hamiltonianAction_cylindricalEndLift_of_floer` in
-  `TauCeti.SymplecticForm`);
-* for the perturbation of a PSS plane, the uniform convergence along some `R_n → ∞` already holds
-  if `u` is `C¹`
-  (`SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_pssPlanePerturbation`);
-* hence, for the perturbation of a PSS plane and a `C²` solution on the whole plane with finite
-  energy, for almost complex structures tamed by `ω` on the whole plane, the energy is
-  `E(u) = ε A_H(x) - ∫_ℂ R_𝔎(u)`
-  (`exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_pssPlanePerturbation_eq` in
-  `TauCeti.SymplecticForm`).
+* if $`u` is $`C^2`, there are a one-periodic orbit $`x` of the Hamiltonian vector field,
+  $`x' = X_{H_t}(x)`, and radii $`R_n \to \infty` such that the loops $`\mathcal{l}_{R_n}` converge
+  uniformly to $`x`, and the actions $`A_H(\mathcal{l}_R)` tend to $`A_H(x)` as $`R \to \infty`
+  ({forward (full := TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendsto_hamiltonianAction_cylindricalEndLift_of_floer)}`exists_periodic_hasDerivAt_tendsto_hamiltonianAction_cylindricalEndLift_of_floer`
+  in {name}`TauCeti.SymplecticForm`);
+* for the perturbation of a PSS plane, the uniform convergence along some $`R_n \to \infty` already
+  holds if $`u` is $`C^1`
+  ({forward (full := TauCeti.SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_pssPlanePerturbation)}`SymplecticForm.exists_periodic_hasDerivAt_tendstoUniformly_pssPlanePerturbation`);
+* hence, for the perturbation of a PSS plane and a $`C^2` solution on the whole plane with finite
+  energy, for almost complex structures tamed by $`\omega` on the whole plane, the energy is
+  $`E(u) = \varepsilon A_H(x) - \int_{\mathbb{C}} R_{\mathfrak{K}}(u)`
+  ({forward (full := TauCeti.SymplecticForm.exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_pssPlanePerturbation_eq)}`exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_pssPlanePerturbation_eq`
+  in {name}`TauCeti.SymplecticForm`).
 
-So `x` is the generator at which a PSS plane meets the Floer complex: an input for the positive
+So $`x` is the generator at which a PSS plane meets the Floer complex: an input for the positive
 plane, an output for the negative plane. The energy identity of
-`TauCeti.Geometry.Symplectic.Floer.Plane.Action` assumed convergence of the end actions; here it
-follows from finite energy and compactness.
+{module}`TauCeti.Geometry.Symplectic.Floer.Plane.Action` assumed convergence of the end actions;
+here it follows from finite energy and compactness.
 
-**The end as a Floer half-cylinder.** In the real coordinates `ℝ × ℝ ≃ ℂ` the end lift is the map
-`ψ = TauCeti.Complex.realChart p.cylindricalEndLift`, which sends `(s, t)` to `φ(s + i t)`. It is
-holomorphic, preserves orientation, is `1`-periodic in `t` and is injective on every half-open
-band `t₀ ≤ t < t₀ + 1` of angular width one. On `ε s ≥ T₀` the perturbation `𝔎` pulls back along
-`ψ` to `H(t) dt`
-(`TauCeti.Floer.PSSPlane.perturbationPullback_realChart_cylindricalEndLift_of_le`), so `u ∘ ψ`
-solves the Floer equation `∂_s v + J (∂_t v - X_{H_t}(v)) = 0` of a cylinder
-(`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift`),
-and its energy over a part of `{ε s ≥ T₀}` within a half-open band `t₀ ≤ t < t₀ + 1` is the energy
-of `u` over the image
-(`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_comp_realChart_cylindricalEndLift_eq`).
-Hence its energy over a band `P × [0, 1]` with `ε s ≥ T₀` on `P` is at most the energy of `u`
-over any set containing the image
-(`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_comp_realChart_cylindricalEndLift_le`).
-The pullback is proved in `TauCeti.Geometry.Symplectic.Floer.Plane.Curvature` and the
-consequences in `TauCeti.Geometry.Symplectic.Floer.Plane.End.Lift`. The end is the positive
-half-cylinder `s > a` on the positive plane and the negative half-cylinder `s < -a` on the negative
-plane, for `a ≥ T₀` large, and the results of
-`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Basic` apply to either.
+*The end as a Floer half-cylinder.* In the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` the end lift is the map $`\psi` =
+{name}`TauCeti.Complex.realChart` applied to {name}`TauCeti.Floer.PSSPlane.cylindricalEndLift` of
+$`p`, which sends $`(s, t)` to $`\varphi(s + i t)`. It is holomorphic, preserves orientation, is
+$`1`-periodic in $`t` and is injective on every half-open band $`t_0 \le t < t_0 + 1` of angular
+width one. On $`\varepsilon s \ge T_0` the perturbation $`\mathfrak{K}` pulls back along $`\psi` to
+$`H(t)\,dt`
+({name}`TauCeti.Floer.PSSPlane.perturbationPullback_realChart_cylindricalEndLift_of_le`), so
+$`u \circ \psi` solves the Floer equation $`\partial_s v + J(\partial_t v - X_{H_t}(v)) = 0` of a
+cylinder
+({name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift`),
+and its energy over a part of $`\{\varepsilon s \ge T_0\}` within a half-open band
+$`t_0 \le t < t_0 + 1` is the energy of $`u` over the image
+({name}`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_comp_realChart_cylindricalEndLift_eq`).
+Hence its energy over a band $`P \times [0, 1]` with $`\varepsilon s \ge T_0` on $`P` is at most the
+energy of $`u` over any set containing the image
+({name}`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_comp_realChart_cylindricalEndLift_le`).
+The pullback is proved in {module}`TauCeti.Geometry.Symplectic.Floer.Plane.Curvature` and the
+consequences in {module}`TauCeti.Geometry.Symplectic.Floer.Plane.End.Lift`. The end is the positive
+half-cylinder $`s > a` on the positive plane and the negative half-cylinder $`s < -a` on the
+negative plane, for $`a \ge T_0` large, and the results of
+{module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Basic` apply to either.
 
-The `C¹` statement uses the half-cylinder theorem on the positive end only. The negative plane is
-the positive plane for the reversed Hamiltonian `-H(-t)`
-(`TauCeti.Floer.PSSPlane.perturbation_negative`), and its loops are the loops of the positive plane
-traversed backwards (`TauCeti.Floer.PSSPlane.cylindricalEndLift_negative_endSign_mul`). Reversing
-time turns an orbit `y` of `-H(-t)` into the orbit `t ↦ y(-t)` of `H`, since both the time and the
-derivative change sign
-(`TauCeti.SymplecticForm.hasDerivAt_comp_neg_of_hasDerivAt_hamiltonianVectorField_reverse`).
+The $`C^1` statement uses the half-cylinder theorem on the positive end only. The negative plane is
+the positive plane for the reversed Hamiltonian $`-H(-t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_negative`), and its loops are the loops of the positive
+plane traversed backwards ({name}`TauCeti.Floer.PSSPlane.cylindricalEndLift_negative_endSign_mul`).
+Reversing time turns an orbit $`y` of $`-H(-t)` into the orbit $`t \mapsto y(-t)` of $`H`, since
+both the time and the derivative change sign
+({name}`TauCeti.SymplecticForm.hasDerivAt_comp_neg_of_hasDerivAt_hamiltonianVectorField_reverse`).
 
 The case of a manifold target is treated in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Manifold`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Manifold`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   asymptotics of the perturbed planes of the PSS maps.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits.
 -/
 
@@ -100,12 +107,15 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### The end in real coordinates -/
 
-/-- **The half-cylinder at the end of a PSS plane.** Let `𝔎` be a perturbation that is `H(t) dt`
-on the part `ε s ≥ T₀` of the end. If `u` is `Cⁿ`, `n ≠ 0`, on a part `‖w‖ > r` of the plane,
-with image in `K`, solving the Floer equation for `𝔎` there for structures `J(z)` bounded by `c`
-and `M`, and with finite energy there, then on some half-cylinder `ε s > a` the map `u ∘ ψ` and the
-structures `J ∘ ψ` satisfy the hypotheses of the finite-energy half-cylinder theorems of
-`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Basic` for the cylindrical datum `H(t) dt`. -/
+/-- *The half-cylinder at the end of a PSS plane.* Let {lean}`𝔎` be a perturbation that is
+$`H(t)\,dt` on the part $`\varepsilon s \ge T_0` of the end. If {lean}`u` is $`C^n`, $`n \ne 0`, on
+a part $`\|w\| > r` of the plane, with image in {lean}`K`, solving the Floer equation for {lean}`𝔎`
+there for structures $`J(z)` bounded by {lean}`c` and {lean}`M`, and with finite energy there, then
+on some half-cylinder $`\varepsilon s > a` the map $`u \circ \psi` and the structures
+$`J \circ \psi` satisfy the hypotheses of the finite-energy half-cylinder theorems of
+{module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Basic` for the cylindrical datum
+$`H(t)\,dt`.
+-/
 private theorem exists_halfCylinder_comp_realChart_cylindricalEndLift
     (hKH : ∀ w x, w ≠ 0 → T₀ ≤ p.endSign * (p.endCoord w).re →
       𝔎 w x = H (p.endCoord w).im x • p.endAngularForm w)
@@ -157,10 +167,11 @@ private theorem exists_halfCylinder_comp_realChart_cylindricalEndLift
     (fun ζ hζ ↦ hdiff (hPa _ hζ.1)) fun _ _ ↦ hHd _ _).trans_lt
       ((lintegral_mono_set hsub).trans_lt hE.lt_top)).ne
 
-/-- **The energy on part of the end of the positive plane.** For `a ≥ 2`, if `u` is differentiable
-on the part `‖w‖ > exp (2πa)` of the positive plane, then the energy of `u ∘ φ` for the cylindrical
-datum `H(t) dt` over a measurable subset `s` of a half-strip `s > a`, `t₀ ≤ t < t₀ + 1` of angular
-width one is at most the energy of `u` on that part of the plane. -/
+/-- *The energy on part of the end of the positive plane.* For $`a \ge 2`, if {lean}`u` is
+differentiable on the part $`\|w\| > \exp(2\pi a)` of the positive plane, then the energy of
+$`u \circ \varphi` for the cylindrical datum $`H(t)\,dt` over a measurable subset {lean}`s` of a
+half-strip $`s > a`, $`t_0 \le t < t_0 + 1` of angular width one is at most the energy of {lean}`u`
+on that part of the plane. -/
 theorem setLIntegral_floerEnergyDensity_comp_realChart_positive_le_of_subset
     (ω : SymplecticForm V) (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {a t₀ : ℝ}
     (ha : 2 ≤ a)
@@ -189,11 +200,12 @@ theorem setLIntegral_floerEnergyDensity_comp_realChart_positive_le_of_subset
   rintro _ ⟨ζ, hζ, rfl⟩
   exact hnorm hζ
 
-/-- **The energy of a translated end of the positive plane.** For `a ≥ 2`, if `u` is
-differentiable on the part `‖w‖ > exp (2πa)` of the positive plane, and the translate `s + (R, 0)`
-of a measurable set `s` lies in a half-strip `s > a`, `t₀ ≤ t < t₀ + 1` of angular width one, then
-the energy of the translated end `z ↦ u(φ(z + (R, 0)))` for the cylindrical datum `H(t) dt` over
-`s` is at most the energy of `u` on that part of the plane. -/
+/-- *The energy of a translated end of the positive plane.* For $`a \ge 2`, if {lean}`u` is
+differentiable on the part $`\|w\| > \exp(2\pi a)` of the positive plane, and the translate
+$`s + (R, 0)` of a measurable set {lean}`s` lies in a half-strip $`s > a`, $`t_0 \le t < t_0 + 1` of
+angular width one, then the energy of the translated end $`z \mapsto u(\varphi(z + (R, 0)))` for the
+cylindrical datum $`H(t)\,dt` over {lean}`s` is at most the energy of {lean}`u` on that part of the
+plane. -/
 theorem setLIntegral_floerEnergyDensity_comp_realChart_positive_add_le
     (ω : SymplecticForm V) (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {a t₀ : ℝ}
     (ha : 2 ≤ a)
@@ -219,12 +231,14 @@ theorem setLIntegral_floerEnergyDensity_comp_realChart_positive_add_le
     ((measurableEmbedding_addRight _).measurableSet_image' hs)
     (by rintro _ ⟨z, hz, rfl⟩; exact hst z hz)
 
-/-- **The half-cylinder at the end of the positive plane.** If `u` is `Cⁿ`, `n ≠ 0`, on a part
-`‖w‖ > r` of the positive plane, with image in `K`, solving the Floer equation there for structures
-`J(z)` bounded by `c` and `M`, and with finite energy there, then on some half-cylinder `s > a` the
-map `u ∘ φ` and the structures `J ∘ φ` satisfy the hypotheses of the finite-energy half-cylinder
-theorems of `TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Basic` for the cylindrical datum
-`H(t) dt`. -/
+/-- *The half-cylinder at the end of the positive plane.* If {lean}`u` is $`C^n`, $`n \ne 0`, on a
+part $`\|w\| > r` of the positive plane, with image in {lean}`K`, solving the Floer equation there
+for structures $`J(z)` bounded by {lean}`c` and {lean}`M`, and with finite energy there, then on
+some half-cylinder $`s > a` the map $`u \circ \varphi` and the structures $`J \circ \varphi` satisfy
+the hypotheses of the finite-energy half-cylinder theorems of
+{module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Basic` for the cylindrical datum
+$`H(t)\,dt`.
+-/
 theorem exists_halfCylinder_comp_realChart_positive (ω : SymplecticForm V)
     {n : WithTop ℕ∞} (hn : n ≠ 0) (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {r : ℝ}
     (hu : ContDiffOn ℝ n u {z | r < ‖Complex.equivRealProdCLM.symm z‖})
@@ -270,15 +284,17 @@ theorem exists_halfCylinder_comp_realChart_positive (ω : SymplecticForm V)
 
 /-! ### The orbit at the end -/
 
-/-- **The asymptotic action at the end of a finite-energy PSS plane.** Let `𝔎` be a perturbation
-of a PSS plane that is `H(t) dt` on the part `ε s ≥ T₀` of the end, for a period-one `C¹`
-Hamiltonian `H`. Let `u` be `C²` on a part `‖w‖ > r` of the end, with image in a compact set `K`,
-solving the Floer equation `(du - X_𝔎)^{0,1} = 0` there for almost complex structures `J(z)` with
-`c ‖v‖² ≤ ω(v, J(z) v)` and `‖J(z) v‖ ≤ M ‖v‖`, `c > 0`, and with finite energy there. Then there
-is a one-periodic orbit `x` of the Hamiltonian vector field such that the loops
-`ℓ_R(t) = u(φ(ε R + i t))`, where `φ` is the end lift `p.cylindricalEndLift` and `ε = p.endSign`,
-converge uniformly to `x` along some `R_n → ∞`, and their actions `A_H(ℓ_R)` tend to the action
-`A_H(x)` as `R → ∞`. -/
+/-- *The asymptotic action at the end of a finite-energy PSS plane.* Let {lean}`𝔎` be a perturbation
+of a PSS plane that is $`H(t)\,dt` on the part $`\varepsilon s \ge T_0` of the end, for a period-one
+$`C^1` Hamiltonian {lean}`H`. Let {lean}`u` be $`C^2` on a part $`\|w\| > r` of the end, with image
+in a compact set {lean}`K`, solving the Floer equation $`(du - X_{\mathfrak{K}})^{0,1} = 0` there
+for almost complex structures $`J(z)` with $`c \|v\|^2 \le \omega(v, J(z) v)` and
+$`\|J(z) v\| \le M \|v\|`, $`c > 0`, and with finite energy there. Then there is a one-periodic
+orbit $`x` of the Hamiltonian vector field such that the loops
+$`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))`, where $`\varphi` is the end lift
+{lean}`p.cylindricalEndLift` and $`\varepsilon` = {lean}`p.endSign`, converge uniformly to $`x`
+along some $`R_n \to \infty`, and their actions $`A_H(\mathcal{l}_R)` tend to the action $`A_H(x)`
+as $`R \to \infty`. -/
 theorem exists_periodic_hasDerivAt_tendsto_hamiltonianAction_cylindricalEndLift_of_floer
     (hKH : ∀ w x, w ≠ 0 → T₀ ≤ p.endSign * (p.endCoord w).re →
       𝔎 w x = H (p.endCoord w).im x • p.endAngularForm w)
@@ -338,9 +354,10 @@ theorem exists_periodic_hasDerivAt_tendsto_hamiltonianAction_cylindricalEndLift_
     · refine (hA.comp tendsto_neg_atTop_atBot).congr fun R ↦ ?_
       simp only [comp_apply, endSign_negative, neg_mul, one_mul]
 
-/-- **The asymptotic orbit at the end of the positive plane.** This is the case `p = positive` of
-`exists_periodic_hasDerivAt_tendstoUniformly_pssPlanePerturbation`, for an arbitrary Hamiltonian;
-the negative plane is reduced to it. -/
+/-- *The asymptotic orbit at the end of the positive plane.* This is the case
+{forward_lean}`p = positive` of
+{forward}`exists_periodic_hasDerivAt_tendstoUniformly_pssPlanePerturbation`, for an arbitrary
+Hamiltonian; the negative plane is reduced to it. -/
 private theorem exists_periodic_hasDerivAt_tendstoUniformly_positive
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {r : ℝ}
     (hu : ContDiffOn ℝ 1 u {z | r < ‖Complex.equivRealProdCLM.symm z‖}) (hK : IsCompact K)
@@ -369,10 +386,11 @@ private theorem exists_periodic_hasDerivAt_tendstoUniformly_positive
   simp only [comp_apply, realChart_mk, endSign_positive, one_mul] at hux ⊢
   exact ⟨x, hxper, hx, φ, hφ, hux⟩
 
-/-- **The orbit at the end of the negative plane.** Reversing time turns a one-periodic orbit `y` of
-the reversed Hamiltonian `-H(-t)` into the one-periodic orbit `t ↦ y(-t)` of `H`; if the loops of
-`u` along the end of the positive plane converge uniformly to `y` along `R_n`, then the loops of `u`
-along the end of the negative plane converge uniformly to `t ↦ y(-t)` along `R_n`. -/
+/-- *The orbit at the end of the negative plane.* Reversing time turns a one-periodic orbit
+{lean}`y` of the reversed Hamiltonian $`-H(-t)` into the one-periodic orbit $`t \mapsto y(-t)` of
+{lean}`H`; if the loops of {lean}`u` along the end of the positive plane converge uniformly to
+{lean}`y` along $`R_n`, then the loops of {lean}`u` along the end of the negative plane converge
+uniformly to $`t \mapsto y(-t)` along $`R_n`. -/
 private theorem periodic_hasDerivAt_tendstoUniformly_negative (ω : SymplecticForm V)
     {y : ℝ → V} (hyper : Periodic y 1)
     (hy : ∀ t, HasDerivAt y (ω.hamiltonianVectorField (fun x ↦ -H (-t) x) (y t)) t)
@@ -387,13 +405,15 @@ private theorem periodic_hasDerivAt_tendstoUniformly_negative (ω : SymplecticFo
   simp only [cylindricalEndLift_negative_endSign_mul]
   exact huy.comp fun t ↦ -t
 
-/-- **The asymptotic orbit at the end of a finite-energy PSS plane.** Let `𝔎` be the perturbation of
-a PSS plane `p` given by a period-one `C¹` Hamiltonian `H`. Let `u` be `C¹` on a part `‖w‖ > r` of
-the end, with image in a compact set `K`, solving the Floer equation `(du - X_𝔎)^{0,1} = 0` there
-for almost complex structures `J(z)` with `c ‖v‖² ≤ ω(v, J(z) v)` and `‖J(z) v‖ ≤ M ‖v‖`, `c > 0`,
-and with finite energy there. Then there is a one-periodic orbit `x` of the Hamiltonian vector
-field such that the loops `ℓ_R(t) = u(φ(ε R + i t))`, where `φ` is the end lift
-`p.cylindricalEndLift` and `ε = p.endSign`, converge uniformly to `x` along some `R_n → ∞`. -/
+/-- *The asymptotic orbit at the end of a finite-energy PSS plane.* Let $`\mathfrak{K}` be the
+perturbation of a PSS plane {lean}`p` given by a period-one $`C^1` Hamiltonian {lean}`H`. Let
+{lean}`u` be $`C^1` on a part $`\|w\| > r` of the end, with image in a compact set {lean}`K`,
+solving the Floer equation $`(du - X_{\mathfrak{K}})^{0,1} = 0` there for almost complex structures
+$`J(z)` with $`c \|v\|^2 \le \omega(v, J(z) v)` and $`\|J(z) v\| \le M \|v\|`, $`c > 0`, and with
+finite energy there. Then there is a one-periodic orbit $`x` of the Hamiltonian vector field such
+that the loops $`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))`, where $`\varphi` is the end
+lift {lean}`p.cylindricalEndLift` and $`\varepsilon` = {lean}`p.endSign`, converge uniformly to $`x`
+along some $`R_n \to \infty`. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_pssPlanePerturbation (p : PSSPlane)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {r : ℝ}
     (hu : ContDiffOn ℝ 1 u {z | r < ‖Complex.equivRealProdCLM.symm z‖}) (hK : IsCompact K)
@@ -426,16 +446,18 @@ theorem exists_periodic_hasDerivAt_tendstoUniformly_pssPlanePerturbation (p : PS
   obtain ⟨hxper, hx, hux⟩ := ω.periodic_hasDerivAt_tendstoUniformly_negative hyper hy huy
   exact ⟨_, hxper, hx, R, hR, hux⟩
 
-/-- **The energy of a finite-energy PSS plane.** Let `𝔎` be the perturbation of a PSS plane `p`
-given by a period-one `C¹` Hamiltonian `H`, and let `u` be a `C²` solution of the Floer equation
-`(du - X_𝔎)^{0,1} = 0` on the whole plane, for almost complex structures `J(z)` tamed by `ω`, with
-finite energy. Suppose that on a part `‖w‖ > r` of the end the image of `u` lies in a compact set
-`K` and `c ‖v‖² ≤ ω(v, J(z) v)` and `‖J(z) v‖ ≤ M ‖v‖` with `c > 0`. Then there is a one-periodic
-orbit `x` of the Hamiltonian vector field, the uniform limit of the loops `ℓ_R(t) = u(φ(ε R + i t))`
-along some `R_n → ∞`, where `φ` is the end lift `p.cylindricalEndLift` and `ε = p.endSign`, such
-that the actions `A_H(ℓ_R)` tend to `A_H(x)` as `R → ∞` and
+/-- *The energy of a finite-energy PSS plane.* Let $`\mathfrak{K}` be the perturbation of a PSS
+plane {lean}`p` given by a period-one $`C^1` Hamiltonian {lean}`H`, and let {lean}`u` be a $`C^2`
+solution of the Floer equation $`(du - X_{\mathfrak{K}})^{0,1} = 0` on the whole plane, for almost
+complex structures $`J(z)` tamed by {lean}`ω`, with finite energy. Suppose that on a part
+$`\|w\| > r` of the end the image of {lean}`u` lies in a compact set {lean}`K` and
+$`c \|v\|^2 \le \omega(v, J(z) v)` and $`\|J(z) v\| \le M \|v\|` with $`c > 0`. Then there is a
+one-periodic orbit $`x` of the Hamiltonian vector field, the uniform limit of the loops
+$`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))` along some $`R_n \to \infty`, where $`\varphi`
+is the end lift {lean}`p.cylindricalEndLift` and $`\varepsilon` = {lean}`p.endSign`, such that the
+actions $`A_H(\mathcal{l}_R)` tend to $`A_H(x)` as $`R \to \infty` and
 
-`E(u) = ε A_H(x) - ∫_ℂ R_𝔎(u)`. -/
+$`E(u) = \varepsilon A_H(x) - \int_{\mathbb{C}} R_{\mathfrak{K}}(u)`. -/
 theorem exists_periodic_hasDerivAt_lintegral_floerEnergyDensity_pssPlanePerturbation_eq
     (p : PSSPlane) (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) (hu : ContDiff ℝ 2 u)
     (hK : IsCompact K) {r : ℝ}

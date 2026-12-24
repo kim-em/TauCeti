@@ -70,7 +70,7 @@ the output end is not a puncture of it.
 The third input of the iteration, right inverses of the linearized operator on
 $`W^{1,p}_0(\mathbb{C} \setminus \{1\})` bounded uniformly in $`R`, is a separate statement; on
 $`W^{1,2}` it is, at the input end, in the namespace {name}`TauCeti.SymplecticForm`,
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_cappedDomain`.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Coefficient")}`TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_of_cappedDomain`.
 The target is a symplectic vector space.
 
 ## References

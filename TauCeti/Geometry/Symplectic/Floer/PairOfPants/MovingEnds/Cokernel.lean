@@ -10,57 +10,65 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Sobolev
 import TauCeti.Analysis.Calculus.BumpFunction.Punctured.Plane
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Cokernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An `L²` estimate on a truncation kills the cokernel on spheres with moving input ends
+# An $`L^2` estimate on a truncation kills the cokernel on spheres with moving input ends
 
 The associativity of the pair-of-pants product is proved through a family of spheres with finitely
-many moving input ends, with centers `c i` and nonzero scales `a i`, and an output end at `∞`. The
-sphere minus its input punctures is the plane minus the centers, `U = ℂ ∖ {c i}`, in the real
-coordinates `ℝ × ℝ ≃ ℂ`. Let `u` be a map from `U` to a finite-dimensional real inner product space
-`V` with a symplectic form `ω`, and let `D_u : W^{1,2}_0(U, V) → L²(U, V)` be the realization of the
-linearized Floer operator for the cylindrical weight `ρ = TauCeti.Floer.movingEndsWeight c`
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator`), with formal adjoint `D_u^*`
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint`).
+many moving input ends, with centers $`c(i)` and nonzero scales $`a(i)`, and an output end at
+$`\infty`. The sphere minus its input punctures is the plane minus the centers,
+$`U = \mathbb{C} \setminus \{c(i)\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`. Let $`u` be a map from $`U` to a
+finite-dimensional real inner product space $`V` with a symplectic form $`\omega`, and let
+$`D_u : W^{1,2}_0(U, V) \to L^2(U, V)` be the realization of the linearized Floer operator for the
+cylindrical weight $`\rho` = {name}`TauCeti.Floer.movingEndsWeight` $`c`
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`), with formal adjoint $`D_u^*`
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`).
 
-This file proves that a bound `∫_{Σ_T} ‖η‖² ≤ C ∫ ρ⁻¹ ‖D_u^* η‖²` of the `L²` norm on a single
-truncation `Σ_T` (`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`), for every `C²`
-covector field `η` with compact support in `U`, already forces the cokernel of `D_u` to vanish. This
+This file proves that a bound $`\int_{\Sigma_T} \|\eta\|^2 \le C \int \rho^{-1} \|D_u^* \eta\|^2` of
+the $`L^2` norm on a single truncation $`\Sigma_T`
+({name}`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`), for every $`C^2` covector field
+$`\eta` with compact support in $`U`, already forces the cokernel of $`D_u` to vanish. This
 hypothesis is weaker than the full injectivity estimate
-`TauCeti.SymplecticForm.adjointEnergy (movingEndChart c a) Σ_T … η ≤ C ∫ ρ⁻¹ ‖D_u^* η‖²` used by
-`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_movingEnds_eq_bot`, since
-only the `L²` norm on the truncation enters.
+$`\operatorname{adjointEnergy}(\operatorname{movingEndChart}(c, a), \Sigma_T, \ldots, \eta) \le C \int \rho^{-1} \|D_u^* \eta\|^2`
+({name}`TauCeti.SymplecticForm.adjointEnergy`) used by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Fredholm")}`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_movingEnds_eq_bot`,
+since only the $`L^2` norm on the truncation enters.
 
 The proof applies the general criterion
-`orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_le`, in the
-namespace `TauCeti.SymplecticForm`: an injectivity estimate on a nonempty open subset of a
-connected open set kills the cokernel, by unique continuation for the formal adjoint. Its inputs
-on `U` are:
+{name (full := TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_le)}`orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_le`,
+in the namespace {name}`TauCeti.SymplecticForm`: an injectivity estimate on a nonempty open subset
+of a connected open set kills the cokernel, by unique continuation for the formal adjoint. Its
+inputs on $`U` are:
 
-* **connectedness**: the plane minus finitely many points is connected
-  (`TauCeti.isConnected_setOf_forall_equivRealProdCLM_symm_ne`);
-* **cutoffs**: the cutoffs `TauCeti.exists_cutoff_puncturedPlaneHeight` of the plane minus the
-  distinct centers, for the height `|w| + ∑ i 2 / |w - c i|`
-  (`TauCeti.puncturedPlaneHeight`);
-* **an open set in the truncation**: for `T ≥ 1` the truncation `Σ_T` has nonempty interior
-  (`TauCeti.ThricePuncturedSphere.nonempty_interior_puncturedSphereTruncation`), when the discs
-  `‖w - c i‖ < ‖a i‖ / 2` are pairwise disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`, as along
-  the associativity family
-  (`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`).
+* *connectedness*: the plane minus finitely many points is connected
+  ({name}`TauCeti.isConnected_setOf_forall_equivRealProdCLM_symm_ne`);
+* *cutoffs*: the cutoffs {name}`TauCeti.exists_cutoff_puncturedPlaneHeight` of the plane minus the
+  distinct centers, for the height $`|w| + \sum_i 2 / |w - c(i)|`
+  ({name}`TauCeti.puncturedPlaneHeight`);
+* *an open set in the truncation*: for $`T \ge 1` the truncation $`\Sigma_T` has nonempty interior
+  ({name}`TauCeti.ThricePuncturedSphere.nonempty_interior_puncturedSphereTruncation`), when the
+  discs $`\|w - c i\| < \|a i\| / 2` are pairwise disjoint and lie in the disc
+  $`\|w\| \le 2 \exp (2\pi)`, as along the associativity family
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity")}`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`).
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `orthogonal_range_floerConformalSobolevOperator_movingEnds_eq_bot_of_setIntegral_norm_sq_le`:
-  a bound of the `L²` norm on the truncation `Σ_T` by `C ∫ ρ⁻¹ ‖D_u^* η‖²` kills the cokernel.
+* {forward (full := TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_movingEnds_eq_bot_of_setIntegral_norm_sq_le)}`orthogonal_range_floerConformalSobolevOperator_movingEnds_eq_bot_of_setIntegral_norm_sq_le`:
+  a bound of the $`L^2` norm on the truncation $`\Sigma_T` by $`C \int \rho^{-1} \|D_u^* \eta\|^2`
+  kills the cokernel.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.1 and Appendices B and C, on the formal adjoint and
   the surjectivity of real Cauchy–Riemann operators.
 -/
@@ -77,16 +85,18 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} [Fintype ι] {c a : ι → ℂ}
 
-/-- **An injectivity estimate on a truncation kills the cokernel on spheres with moving input
-ends.** Let the discs `‖w - c i‖ < ‖a i‖ / 2` of the input ends be pairwise disjoint and lie in the
-disc `‖w‖ ≤ 2 exp (2π)`, with nonzero scales. Let `J` be `C³` and `K_s`, `K_t` be `C⁴` at the
-points `(z, u z)` along a map `u` that is `C³` on the plane minus the centers, and let the
-coefficient field of the linearized Floer operator `D_u` on the conformal jets of the cylindrical
-weight `ρ = TauCeti.Floer.movingEndsWeight c` be essentially bounded there. Suppose that for some
-`T ≥ 1` the formal adjoint bounds the `L²` norm on the truncation `Σ_T`,
-`∫_{Σ_T} ‖η‖² ≤ C ∫ ρ⁻¹ ‖D_u^* η‖²`, for every `C²` covector field `η` with compact support in the
-plane minus the centers. Then the orthogonal complement of the range of the realization
-`D_u : W^{1,2}_0(ℂ ∖ {c i}, V) → L²(ℂ ∖ {c i}, V)` is zero. -/
+/-- *An injectivity estimate on a truncation kills the cokernel on spheres with moving input ends.*
+Let the discs $`\|w - c i\| < \|a i\| / 2` of the input ends be pairwise disjoint and lie in the
+disc $`\|w\| \le 2 \exp (2\pi)`, with nonzero scales. Let {lean}`J` be $`C^3` and $`K_s`, $`K_t` be
+$`C^4` at the points $`(z, u(z))` along a map {lean}`u` that is $`C^3` on the plane minus the
+centers, and let the coefficient field of the linearized Floer operator $`D_u` on the conformal jets
+of the cylindrical weight $`\rho` = {name}`TauCeti.Floer.movingEndsWeight` $`c` be essentially
+bounded there. Suppose that for some $`T \ge 1` the formal adjoint bounds the $`L^2` norm on the
+truncation $`\Sigma_T`, $`\int_{\Sigma_T} \|\eta\|^2 \le C \int \rho^{-1} \|D_u^* \eta\|^2`, for
+every $`C^2` covector field $`\eta` with compact support in the plane minus the centers. Then the
+orthogonal complement of the range of the realization
+$`D_u : W^{1,2}_0(\mathbb{C} \setminus \{c(i)\}, V) \to L^2(\mathbb{C} \setminus \{c(i)\}, V)` is
+zero. -/
 theorem
   orthogonal_range_floerConformalSobolevOperator_movingEnds_eq_bot_of_setIntegral_norm_sq_le
     (ω : SymplecticForm V) (ha : ∀ i, a i ≠ 0)

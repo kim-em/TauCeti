@@ -17,60 +17,67 @@ import TauCeti.Geometry.Symplectic.Floer.Graph.Basic
 import TauCeti.Geometry.Symplectic.JHolomorphic.Line
 import TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity
 import TauCeti.MeasureTheory.Integral.EnergyConcentration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removal of finite-energy punctures of Floer solutions
 
-A finite-energy solution of the inhomogeneous Floer equation `(du - X_K)^{0,1} = 0` on a punctured
+A finite-energy solution of the inhomogeneous Floer equation $`(du - X_K)^{0,1} = 0` on a punctured
 disc, with image in a compact set and tame almost complex structures, extends continuously across
-the puncture, and the extension is weakly differentiable with differential in `Lᵖ` for some
-`p > 2` near the puncture. In Gromov–Floer compactness, a sequence of Floer solutions of bounded
+the puncture, and the extension is weakly differentiable with differential in $`L^p` for some
+$`p > 2` near the puncture. In Gromov–Floer compactness, a sequence of Floer solutions of bounded
 energy converges off finitely many bubbling points
-(`TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`); this is the first step in extending the
-limit across those points. It is the inhomogeneous counterpart of
-`TauCeti.SymplecticForm.exists_continuousOn_update_of_finite_energy`,
-`TauCeti.SymplecticForm.exists_hasWeakFDerivOn_update_of_finite_energy` and
-`TauCeti.SymplecticForm.exists_continuousOn_update_memLp_fderiv_of_finite_energy` for
+({module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Basic`); this is the first step in extending
+the limit across those points. It is the inhomogeneous counterpart of
+{name}`TauCeti.SymplecticForm.exists_continuousOn_update_of_finite_energy`,
+{name}`TauCeti.SymplecticForm.exists_hasWeakFDerivOn_update_of_finite_energy` and
+{name}`TauCeti.SymplecticForm.exists_continuousOn_update_memLp_fderiv_of_finite_energy` for
 pseudoholomorphic curves.
 
 The proof reduces to that case by Gromov's graph construction
-(`TauCeti.Geometry.Symplectic.Floer.Graph.Basic`). Rescale the domain coordinate of the graph by a
-scale `μ > 0`: the map `U(w) = (μ w, u w)` into `ℂ × V` solves the Cauchy–Riemann equation of
-Gromov's structure `graphStructure J' X'` for the rescaled data `J'(ζ, x) = J(μ⁻¹ ζ, x)` and
-`X'(ζ, x) = μ⁻¹ X(μ⁻¹ ζ, x)` (`TauCeti.Floer.fderiv_toLp_smul_prodMk_I_eq_graphStructure_iff`).
-The split form `σ ⊕ ω` of the standard area form `σ` on `ℂ` and `ω`
-tames Gromov's structure as soon as the Hamiltonian term is small compared with the taming
-constant of `J` (`TauCeti.Floer.mul_norm_sq_le_prodL2_graphStructure`), which a large `μ`
-achieves. The graph has finite energy
-`∫ (μ² + ‖∂ₛu‖²)` on the disc, so the removal theorems for pseudoholomorphic curves apply to it,
-and the second coordinate of its extension extends `u`. The bounds on `J` and `X` come from a
-compact set, so the graph is used on the smaller disc `B(z₀, R / 2)` when the data are only given
-on the open disc `B(z₀, R)`; off `z₀` the solution is smooth, which extends the conclusions back to
-`B(z₀, R)`.
+({module}`TauCeti.Geometry.Symplectic.Floer.Graph.Basic`). Rescale the domain coordinate of the
+graph by a scale $`\mu > 0`: the map $`U(w) = (\mu w, u w)` into $`\mathbb{C} \times V` solves the
+Cauchy–Riemann equation of Gromov's structure $`\operatorname{graphStructure}(J', X')` for the
+rescaled data $`J'(\zeta, x) = J(\mu^{-1} \zeta, x)` and
+$`X'(\zeta, x) = \mu^{-1} X(\mu^{-1} \zeta, x)`
+({name}`TauCeti.Floer.fderiv_toLp_smul_prodMk_I_eq_graphStructure_iff`). The split form
+$`\sigma \oplus \omega` of the standard area form $`\sigma` on $`\mathbb{C}` and $`\omega` tames
+Gromov's structure as soon as the Hamiltonian term is small compared with the taming constant of
+$`J` ({name}`TauCeti.Floer.mul_norm_sq_le_prodL2_graphStructure`), which a large $`\mu` achieves.
+The graph has finite energy $`\int (\mu^2 + \|\partial_s u\|^2)` on the disc, so the removal
+theorems for pseudoholomorphic curves apply to it, and the second coordinate of its extension
+extends $`u`. The bounds on $`J` and $`X` come from a compact set, so the graph is used on the
+smaller disc $`B(z_0, R / 2)` when the data are only given on the open disc $`B(z_0, R)`; off $`z_0`
+the solution is smooth, which extends the conclusions back to $`B(z_0, R)`.
 
 ## Main results
 
-* `TauCeti.Floer.exists_continuousOn_update_of_finite_energy`: the coordinate form, for a
-  solution of `∂ₜu - X(z, u) i = J(z, u)(∂ₛu - X(z, u) 1)` on a punctured disc in `ℂ`.
-* `TauCeti.Floer.exists_hasWeakFDerivOn_update_of_finite_energy`: the classical differential of
-  such a solution is the weak differential of its extension on the whole disc.
-* `TauCeti.Floer.exists_continuousOn_update_memLp_fderiv_of_finite_energy`: the differential of
-  the extension is in `Lᵖ` near the puncture for some `p > 2`.
-* `TauCeti.SymplecticForm.exists_continuousOn_update_of_floer`: the Floer form, for a solution of
-  `(du - X_K)^{0,1} = 0` on `Ω \ {z₀}` for an open `Ω ⊆ ℝ × ℝ`, with integrable Floer energy
-  density and `J` tamed by `ω`.
+* {forward}`TauCeti.Floer.exists_continuousOn_update_of_finite_energy`: the coordinate form, for a
+  solution of $`\partial_t u - X(z, u)\, i = J(z, u)(\partial_s u - X(z, u)\, 1)` on a punctured
+  disc in $`\mathbb{C}`.
+* {forward}`TauCeti.Floer.exists_hasWeakFDerivOn_update_of_finite_energy`: the classical
+  differential of such a solution is the weak differential of its extension on the whole disc.
+* {forward}`TauCeti.Floer.exists_continuousOn_update_memLp_fderiv_of_finite_energy`: the
+  differential of the extension is in $`L^p` near the puncture for some $`p > 2`.
+* {forward}`TauCeti.SymplecticForm.exists_continuousOn_update_of_floer`: the Floer form, for a
+  solution of $`(du - X_K)^{0,1} = 0` on $`\Omega \setminus \{z_0\}` for an open
+  $`\Omega \subseteq \mathbb{R} \times \mathbb{R}`, with integrable Floer energy density and $`J`
+  tamed by $`\omega`.
 
 None of these results asserts differentiability at the puncture. For the coordinate form with
-`C^ℓ` data, `2 ≤ ℓ`, elliptic regularity makes the extension `C^ℓ` on the whole disc, solving the
-equation at the puncture too, in `TauCeti.Geometry.Symplectic.Floer.RemovableSingularity.Smooth`
-(`TauCeti.Floer.exists_contDiffOn_update_of_finite_energy`).
+$`C^{\mathcal{l}}` data, $`2 \le \mathcal{l}`, elliptic regularity makes the extension
+$`C^{\mathcal{l}}` on the whole disc, solving the equation at the puncture too, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.RemovableSingularity.Smooth`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.RemovableSingularity.Smooth")}`TauCeti.Floer.exists_contDiffOn_update_of_finite_energy`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5 (removal of singularities) and Section 8.1 (the graph construction for the
   inhomogeneous equation).
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347.
 -/
 
@@ -89,8 +96,9 @@ variable [FiniteDimensional ℝ V] {J : ℂ × V → V →L[ℝ] V} {X : ℂ × 
   {W : Set (ℂ × V)} {K : Set V} {u : ℂ → V} {z₀ : ℂ} {R c : ℝ}
 
 omit [FiniteDimensional ℝ V] in
-/-- The graph `w ↦ (μ w, u w)` has energy density `‖∂ₛ(μ w, u w)‖² = μ² + ‖∂ₛu‖²`, so it has finite
-energy on a disc wherever `u` does. -/
+/-- The graph $`w \mapsto (\mu w, u w)` has energy density
+$`\|\partial_s(\mu w, u(w))\|^2 = \mu^2 + \|\partial_s u\|^2`, so it has finite energy on a disc
+wherever {lean}`u` does. -/
 private theorem integrableOn_norm_fderiv_toLp_smul_prodMk_sq (μ : ℝ)
     (hdiff : ∀ z ∈ ball z₀ R \ {z₀}, DifferentiableAt ℝ u z)
     (henergy : IntegrableOn (fun z ↦ ‖fderiv ℝ u z 1‖ ^ 2) (ball z₀ R)) :
@@ -103,12 +111,12 @@ private theorem integrableOn_norm_fderiv_toLp_smul_prodMk_sq (μ : ℝ)
     (sdiff_null_ae_eq_self (measure_singleton _)).symm
 
 omit [FiniteDimensional ℝ V] in
-/-- **The rescaled graph of a Floer solution is a pseudoholomorphic curve.** Under the
-hypotheses of the removal theorems below, for a suitable scale `μ > 0` the graph
-`G(w) = (μ w, u w)` into `WithLp 2 (ℂ × V)` satisfies, on the smaller disc `B(z₀, R / 2)`, all
-hypotheses of the removal theorems for pseudoholomorphic curves in
-`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity`, for Gromov's structure `J'` of
-the rescaled data and the split form `σ ⊕ ω`. -/
+/-- *The rescaled graph of a Floer solution is a pseudoholomorphic curve.* Under the hypotheses of
+the removal theorems below, for a suitable scale $`\mu > 0` the graph $`G(w) = (\mu w, u w)` into
+{lean}`WithLp 2 (ℂ × V)` satisfies, on the smaller disc $`B(z_0, R / 2)`, all hypotheses of the
+removal theorems for pseudoholomorphic curves in
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity`, for Gromov's structure
+$`J'` of the rescaled data and the split form $`\sigma \oplus \omega`. -/
 private theorem exists_graph (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c) (hR : 0 < R)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W) (hX : ContDiffOn ℝ 2 X W) (hK : IsCompact K)
     (hKW : ball z₀ R ×ˢ K ⊆ W) (hJsq : ∀ p ∈ ball z₀ R ×ˢ K, ∀ v, J p (J p v) = -v)
@@ -152,8 +160,8 @@ private theorem exists_graph (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc :
     fun _ ↦ rfl, hK'K⟩
 
 omit [FiniteDimensional ℝ V] in
-/-- Off the puncture, the differential of `u` is the second component of the differential of a
-graph `G` of `u`. -/
+/-- Off the puncture, the differential of {lean}`u` is the second component of the differential of a
+graph {lean}`G` of {lean}`u`. -/
 private theorem fderiv_eq_sndL_comp {G : ℂ → WithLp 2 (ℂ × V)}
     (hG : ContDiffOn ℝ 3 G (ball z₀ R \ {z₀})) (hGu : ∀ z, (G z).snd = u z) {z : ℂ}
     (hz : z ∈ ball z₀ R \ {z₀}) :
@@ -163,15 +171,17 @@ private theorem fderiv_eq_sndL_comp {G : ℂ → WithLp 2 (ℂ × V)}
   simpa only [hGu] using hGd.fderiv_withLp_snd
 
 open Classical in
-/-- **Continuous removal of a finite-energy puncture of a Floer solution.** Let `J(z, x)` and
-the Hamiltonian one-form `X(z, x)` be `C²` on an open set containing `ball z₀ R ×ˢ K` for a
-compact `K ⊆ V`, with `J² = -1` on `ball z₀ R ×ˢ K`, and let `u` be a `C³` solution of the
-inhomogeneous Cauchy–Riemann equation `∂ₜu - X(z, u) i = J(z, u)(∂ₛu - X(z, u) 1)` on the
-punctured disc `ball z₀ R \ {z₀}`, with image in `K`, finite energy `∫ ‖∂ₛu‖²` and `J(z, u z)`
-uniformly tamed by `ω`. Then `u` has a limit `q ∈ K` at the puncture, and updating `u` at `z₀` to
-`q` gives a continuous map on the whole disc with image in `K`.
+/-- *Continuous removal of a finite-energy puncture of a Floer solution.* Let $`J(z, x)` and the
+Hamiltonian one-form $`X(z, x)` be $`C^2` on an open set containing {lean}`ball z₀ R ×ˢ K` for a
+compact $`K \subseteq V`, with $`J^2 = -1` on {lean}`ball z₀ R ×ˢ K`, and let {lean}`u` be a $`C^3`
+solution of the inhomogeneous Cauchy–Riemann equation
+$`\partial_t u - X(z, u)\, i = J(z, u)(\partial_s u - X(z, u)\, 1)` on the punctured disc
+{lean}`ball z₀ R \ {z₀}`, with image in {lean}`K`, finite energy $`\int \|\partial_s u\|^2` and
+{lean}`fun z ↦ J (z, u z)` uniformly tamed by {lean}`ω`. Then {lean}`u` has a limit $`q \in K` at
+the puncture, and updating {lean}`u` at {lean}`z₀` to $`q` gives a continuous map on the whole disc
+with image in {lean}`K`.
 
-The fixed structure `J₀` identifies the given inner product with a symplectic metric. No
+The fixed structure {lean}`J₀` identifies the given inner product with a symplectic metric. No
 regularity at the puncture is assumed or concluded beyond continuity. -/
 theorem exists_continuousOn_update_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c) (hR : 0 < R)
@@ -204,10 +214,11 @@ theorem exists_continuousOn_update_of_finite_energy
   · simpa [Function.update_of_ne hzz] using huK ⟨hz, hzz⟩
 
 open Classical in
-/-- **The filled Floer solution is weakly differentiable across the puncture.** Under the
-hypotheses of `TauCeti.Floer.exists_continuousOn_update_of_finite_energy`, the continuous
-extension of `u` across `z₀` has the classical differential of `u` as its weak differential on
-the whole disc: no distribution concentrates at `z₀`. No differentiability at `z₀` is asserted.
+/-- *The filled Floer solution is weakly differentiable across the puncture.* Under the hypotheses
+of {name}`TauCeti.Floer.exists_continuousOn_update_of_finite_energy`, the continuous extension of
+{lean}`u` across {lean}`z₀` has the classical differential of {lean}`u` as its weak differential on
+the whole disc: no distribution concentrates at {lean}`z₀`. No differentiability at {lean}`z₀` is
+asserted.
 -/
 theorem exists_hasWeakFDerivOn_update_of_finite_energy (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w)
     (hc : 0 < c) (hR : 0 < R) (hW : IsOpen W) (hJ : ContDiffOn ℝ 2 J W)
@@ -262,10 +273,10 @@ theorem exists_hasWeakFDerivOn_update_of_finite_energy (hg : ∀ v w, ω v (J₀
   · exact Or.inr ⟨hz, hzz⟩
 
 open Classical in
-/-- **Higher integrability across the puncture of a Floer solution.** Under the hypotheses of
-`TauCeti.Floer.exists_continuousOn_update_of_finite_energy`, the differential of the continuous
-extension of `u` across `z₀` belongs to `Lᵖ` on a smaller disc about `z₀` for some `p > 2`.
-No differentiability at `z₀` is asserted. -/
+/-- *Higher integrability across the puncture of a Floer solution.* Under the hypotheses of
+{name}`TauCeti.Floer.exists_continuousOn_update_of_finite_energy`, the differential of the
+continuous extension of {lean}`u` across {lean}`z₀` belongs to $`L^p` on a smaller disc about
+{lean}`z₀` for some $`p > 2`. No differentiability at {lean}`z₀` is asserted. -/
 theorem exists_continuousOn_update_memLp_fderiv_of_finite_energy
     (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w) (hc : 0 < c) (hR : 0 < R) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 J W) (hX : ContDiffOn ℝ 2 X W) (hK : IsCompact K)
@@ -314,8 +325,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {J : ℝ × ℝ → V → AlmostComplexStructure V} {W : Set ((ℝ × ℝ) × V)} {K : Set V}
   {Ω : Set (ℝ × ℝ)} {z₀ : ℝ × ℝ} {u : ℝ × ℝ → V}
 
-/-- The Hamiltonian one-form of a `C³` perturbation, read in the complex coordinate
-`equivRealProdCLM`, is `C²`. -/
+/-- The Hamiltonian one-form of a $`C^3` perturbation, read in the complex coordinate
+{name}`equivRealProdCLM`, is $`C^2`. -/
 private theorem contDiffOn_hamiltonianOneForm_equivRealProdCLM (hW : IsOpen W)
     (hKs : ContDiffOn ℝ 3 (Function.uncurry Ks) W) (hKt : ContDiffOn ℝ 3 (Function.uncurry Kt) W) :
     ContDiffOn ℝ 2 (fun q : ℂ × V ↦
@@ -329,8 +340,9 @@ private theorem contDiffOn_hamiltonianOneForm_equivRealProdCLM (hW : IsOpen W)
     contDiff_const.prodMk ((equivRealProdCLM.contDiff.comp contDiff_fst).prodMk contDiff_snd)
   exact (h.comp he.contDiffOn fun q hq ↦ ⟨trivial, hq⟩).clm_comp contDiffOn_const
 
-/-- The removal of a puncture, read in the complex coordinate `y = equivRealProdCLM⁻¹ z`: a
-finite-energy Floer solution on a punctured disc about `y₀` has a limit at `y₀`. -/
+/-- The removal of a puncture, read in the complex coordinate
+$`y = \operatorname{equivRealProdCLM}^{-1}(z)`: a finite-energy Floer solution on a punctured disc
+about {lean}`y₀` has a limit at {lean}`y₀`. -/
 private theorem exists_mem_tendsto_comp_equivRealProdCLM (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w)
     (hW : IsOpen W) (hKs : ContDiffOn ℝ 3 (Function.uncurry Ks) W)
     (hKt : ContDiffOn ℝ 3 (Function.uncurry Kt) W)
@@ -395,16 +407,19 @@ private theorem exists_mem_tendsto_comp_equivRealProdCLM (hg : ∀ v w, ω v (J�
     henergy).imp fun _ h ↦ ⟨h.1, h.2.1⟩
 
 open Classical in
-/-- **A finite-energy Floer solution extends continuously across a puncture.** Let the
-Hamiltonian perturbation `(Ks, Kt)` be `C³` and `J(z, x)` be `C²` on an open set
-`W ⊆ (ℝ × ℝ) × V` containing `Ω × K`, for an open `Ω ∋ z₀` and a compact `K ⊆ V`, with `J(z, x)`
-tamed by `ω` on `Ω × K`. Let `u` be a `C³` solution of the Floer equation `(du - X)^{0,1} = 0`
-for the Hamiltonian one-form `X = ds ⊗ X_{Ks} + dt ⊗ X_{Kt}` on `Ω \ {z₀}`, with image in `K` and
-integrable Floer energy density `ω(∂ₛu - X_{Ks}, ∂ₜu - X_{Kt})`. Then `u` has a limit `q ∈ K` at
-`z₀`, and updating `u` at `z₀` to `q` gives a continuous map on `Ω` with image in `K`.
+/-- *A finite-energy Floer solution extends continuously across a puncture.* Let the Hamiltonian
+perturbation {lean}`(Ks, Kt)` be $`C^3` and $`J(z, x)` be $`C^2` on an open set
+$`W \subseteq (\mathbb{R} \times \mathbb{R}) \times V` containing $`\Omega \times K`, for an open
+$`\Omega \ni z_0` and a compact $`K \subseteq V`, with $`J(z, x)` tamed by {lean}`ω` on
+$`\Omega \times K`. Let {lean}`u` be a $`C^3` solution of the Floer equation $`(du - X)^{0,1} = 0`
+for the Hamiltonian one-form $`X = ds \otimes X_{Ks} + dt \otimes X_{Kt}` on {lean}`Ω \ {z₀}`, with
+image in {lean}`K` and integrable Floer energy density
+$`\omega(\partial_s u - X_{Ks}, \partial_t u - X_{Kt})`. Then {lean}`u` has a limit $`q \in K` at
+{lean}`z₀`, and updating {lean}`u` at {lean}`z₀` to $`q` gives a continuous map on {lean}`Ω` with
+image in {lean}`K`.
 
-The fixed structure `J₀` identifies the given inner product with a symplectic metric. No
-regularity at `z₀` is assumed or concluded beyond continuity. -/
+The fixed structure {lean}`J₀` identifies the given inner product with a symplectic metric. No
+regularity at {lean}`z₀` is assumed or concluded beyond continuity. -/
 theorem exists_continuousOn_update_of_floer (hg : ∀ v w, ω v (J₀ w) = inner ℝ v w)
     (hW : IsOpen W) (hKs : ContDiffOn ℝ 3 (Function.uncurry Ks) W)
     (hKt : ContDiffOn ℝ 3 (Function.uncurry Kt) W)

@@ -18,76 +18,82 @@ import TauCeti.Topology.Constructions.SumProd
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Cokernel
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Density
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator of a PSS plane is Fredholm
 
-Let `u` be a map of the plane `ℂ ≅ ℝ × ℝ` into a finite-dimensional symplectic inner product
-space `(V, ω)`, and let `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` be the realization
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
-`TauCeti.Floer.PSSPlane.cylindricalWeight`) of the linearized Floer operator of the perturbed
-Cauchy–Riemann equation of a PSS plane. Its finite-dimensional kernel and closed range come from
-the semi-Fredholm estimate of `D_u`
-(`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pssPlane`,
-`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pssPlane`). This file proves
-that its cokernel is finite-dimensional, from the semi-Fredholm estimate of the formal adjoint
-`D_u^*`
-(`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`),
-so that `D_u` is Fredholm.
+Let $`u` be a map of the plane $`\mathbb{C} \cong \mathbb{R} \times \mathbb{R}` into a
+finite-dimensional symplectic inner product space $`(V, \omega)`, and let
+$`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` be the realization
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
+{name}`TauCeti.Floer.PSSPlane.cylindricalWeight`) of the linearized Floer operator of the perturbed
+Cauchy–Riemann equation of a PSS plane. Its finite-dimensional kernel and closed range come from the
+semi-Fredholm estimate of $`D_u`
+({name}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pssPlane`,
+{name}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pssPlane`). This file
+proves that its cokernel is finite-dimensional, from the semi-Fredholm estimate of the formal
+adjoint $`D_u^*`
+({name}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`),
+so that $`D_u` is Fredholm.
 
-* **The `L²` norm of a cokernel element lives on a disc.** Let `η` be a square-integrable `C²`
-  covector field with `D_u^* η = 0`. The adjoint estimate holds for covector fields of compact
-  support. Applied to `χ_n η` for the radial cutoffs `χ_n` of the
-  disc `‖w‖ ≤ n`, the case of no centers of `TauCeti.exists_cutoff_puncturedPlaneHeight`,
-  whose derivatives have size `O(1/n)` on the annulus `n ≤ ‖w‖ ≤ 2n`, the weighted term
-  `∫ (1 + ‖w‖²) ‖D_u^* (χ_n η)‖²` is at most a constant times the tail `∫_{‖w‖ ≥ n} ‖η‖²`,
-  which tends to zero. On the end the `W^{1,2}` energy of the pullback
-  `η' = η (φ ·) ∘ (a + b J)` controls the `L²` norm of `η`, inverting `a + b J`
-  (`TauCeti.AlmostComplexStructure.mul_opNorm_le_opNorm_comp_smul_add_smul`) and changing
-  variables along the end lift `φ`. Letting `n → ∞` gives `∫ ‖η‖² ≤ A ∫_{‖w‖ ≤ b} ‖η‖²`
-  (`TauCeti.SymplecticForm.setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff`,
-  for the height `‖w‖`).
-* **Peetre's argument.** Given this estimate, Peetre's argument
-  (`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le`,
-  in the namespace `TauCeti.SymplecticForm`) shows that the orthogonal complement of the range is
-  finite-dimensional
-  (`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_positive`, in the namespace
-  `TauCeti.SymplecticForm`), and `D_u` is Fredholm
-  (`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_positive`).
-* **Finite-energy planes.** Along a finite-energy solution of the Floer equation of the positive
-  PSS plane with nondegenerate asymptotic orbit, both estimates hold and the coefficient field of
-  `D_u` on conformal jets is bounded
-  (`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_finite_energy_positive`), so `D_u` is
-  Fredholm
-  (`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`).
+* *The $`L^2` norm of a cokernel element lives on a disc.* Let $`\eta` be a square-integrable $`C^2`
+  covector field with $`D_u^* \eta = 0`. The adjoint estimate holds for covector fields of compact
+  support. Applied to $`\chi_n \eta` for the radial cutoffs $`\chi_n` of the disc $`\|w\| \le n`,
+  the case of no centers of {name}`TauCeti.exists_cutoff_puncturedPlaneHeight`, whose derivatives
+  have size $`O(1/n)` on the annulus $`n \le \|w\| \le 2n`, the weighted term
+  $`\int (1 + \|w\|^2) \|D_u^* (\chi_n \eta)\|^2` is at most a constant times the tail
+  $`\int_{\|w\| \ge n} \|\eta\|^2`, which tends to zero. On the end the $`W^{1,2}` energy of the
+  pullback $`\eta' = \eta (\varphi \cdot) \circ (a + b J)` controls the $`L^2` norm of $`\eta`,
+  inverting $`a + b J`
+  ({name}`TauCeti.AlmostComplexStructure.mul_opNorm_le_opNorm_comp_smul_add_smul`) and changing
+  variables along the end lift $`\varphi`. Letting $`n \to \infty` gives
+  $`\int \|\eta\|^2 \le A \int_{\|w\| \le b} \|\eta\|^2`
+  ({name}`TauCeti.SymplecticForm.setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff`,
+  for the height $`\|w\|`).
+* *Peetre's argument.* Given this estimate, Peetre's argument
+  ({name (full := TauCeti.SymplecticForm.finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le)}`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_of_setIntegral_norm_sq_le`,
+  in the namespace {name}`TauCeti.SymplecticForm`) shows that the orthogonal complement of the range
+  is finite-dimensional
+  ({forward (full := TauCeti.SymplecticForm.finiteDimensional_orthogonal_range_floerConformalSobolevOperator_positive)}`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_positive`,
+  in the namespace {name}`TauCeti.SymplecticForm`), and $`D_u` is Fredholm
+  ({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_positive`).
+* *Finite-energy planes.* Along a finite-energy solution of the Floer equation of the positive PSS
+  plane with nondegenerate asymptotic orbit, both estimates hold and the coefficient field of $`D_u`
+  on conformal jets is bounded
+  ({forward}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_finite_energy_positive`), so
+  $`D_u` is Fredholm
+  ({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`).
   Every PSS plane is the positive plane for a rescaled Hamiltonian
-  (`TauCeti.Floer.PSSPlane.perturbation_eq_positive`).
+  ({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`).
 
-* **Surjectivity and the injectivity estimate.** If `D_u^*` satisfies the *injectivity
-  estimate*, the semi-Fredholm estimate without its `L²` term on a disc, then the bound above
-  holds with no disc at all, and every cokernel element vanishes
-  (`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_positive_eq_bot`); with
-  the closed range of `D_u`, it is onto
-  (`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_positive`). Conversely, if
-  `D_u` is onto, the open mapping theorem bounds the `L²` norm of a compactly supported covector
-  field by `∫ (1 + ‖w‖²) ‖D_u^* η‖²`
-  (`exists_integral_norm_sq_le_mul_integral_floerLinearizationAdjoint_of_surjective`, in the
-  namespace `TauCeti.SymplecticForm`), which absorbs the `L²` term of the semi-Fredholm estimate
-  of `D_u^*`
-  (`exists_forall_le_mul_integral_floerLinearizationAdjoint_of_surjective_positive`, in the
-  namespace `TauCeti.SymplecticForm`). So if `D_u` and `D_u^*` satisfy their semi-Fredholm
-  estimates, `D_u` is onto exactly when `D_u^*` satisfies the injectivity estimate with the same
-  end and disc as its semi-Fredholm estimate
-  (`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_positive_iff`).
+* *Surjectivity and the injectivity estimate.* If $`D_u^*` satisfies the *injectivity estimate*, the
+  semi-Fredholm estimate without its $`L^2` term on a disc, then the bound above holds with no disc
+  at all, and every cokernel element vanishes
+  ({forward}`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_positive_eq_bot`);
+  with the closed range of $`D_u`, it is onto
+  ({forward}`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_positive`). Conversely,
+  if $`D_u` is onto, the open mapping theorem bounds the $`L^2` norm of a compactly supported
+  covector field by $`\int (1 + \|w\|^2) \|D_u^* \eta\|^2`
+  ({name (full := TauCeti.SymplecticForm.exists_integral_norm_sq_le_mul_integral_floerLinearizationAdjoint_of_surjective)}`exists_integral_norm_sq_le_mul_integral_floerLinearizationAdjoint_of_surjective`,
+  in the namespace {name}`TauCeti.SymplecticForm`), which absorbs the $`L^2` term of the
+  semi-Fredholm estimate of $`D_u^*`
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_of_surjective_positive)}`exists_forall_le_mul_integral_floerLinearizationAdjoint_of_surjective_positive`,
+  in the namespace {name}`TauCeti.SymplecticForm`). So if $`D_u` and $`D_u^*` satisfy their
+  semi-Fredholm estimates, $`D_u` is onto exactly when $`D_u^*` satisfies the injectivity estimate
+  with the same end and disc as its semi-Fredholm estimate
+  ({forward}`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_positive_iff`).
 
-The target is a symplectic vector space. The index of `D_u` is not treated here.
+The target is a symplectic vector space. The index of $`D_u` is not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   Fredholm theory of the perturbed planes of the PSS maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.1 and Appendices B and C, on the formal adjoint, the
   regularity of its weak solutions and the Fredholm property of real Cauchy–Riemann operators on
   punctured Riemann surfaces.
@@ -107,17 +113,17 @@ open Floer Floer.PSSPlane ConformalSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-! ### The `L²` norm of a cokernel element is controlled on a disc -/
+/-! ### The $`L^2` norm of a cokernel element is controlled on a disc -/
 
 section Estimate
 
 variable {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
 
-/-- **The `L²` norm on the end from the pulled-back field.** If `‖J(z, u z)‖ ≤ B` everywhere, then
-for a `C¹` covector field `g` of compact support, the `L²` norm of `g` on the part
-`‖w‖ > exp (2π R)` of the plane is at most `(1 + B)²` times the `W^{1,2}` energy of its pullback
-`g' = g (φ ·) ∘ (a + b J)` on the half-cylinder `s > R`, `0 ≤ t ≤ 1` of the end of the positive
-plane, `φ` its end lift. -/
+/-- *The $`L^2` norm on the end from the pulled-back field.* If $`\|J(z, u z)\| \le B` everywhere,
+then for a $`C^1` covector field {lean}`g` of compact support, the $`L^2` norm of {lean}`g` on the
+part $`\|w\| > \exp (2\pi R)` of the plane is at most $`(1 + B)^2` times the $`W^{1,2}` energy of
+its pullback $`g' = g (\varphi \cdot) \circ (a + b J)` on the half-cylinder $`s > R`,
+$`0 \le t \le 1` of the end of the positive plane, $`\varphi` its end lift. -/
 private theorem setIntegral_norm_sq_le_mul_setIntegral_sobolevDensity_covectorPullback
     (hJ : ∀ z, ContDiffAt ℝ 1
       (fun q : (ℝ × ℝ) × V ↦ (J q.1 q.2).toLinearMap.toContinuousLinearMap) (z, u z))
@@ -155,14 +161,15 @@ private theorem setIntegral_norm_sq_le_mul_setIntegral_sobolevDensity_covectorPu
     (positive.hasDerivAt_cylindricalEndLift _)
     (positive.det_fderiv_realChart_cylindricalEndLift_pos ζ) J u g (hB _)
 
-/-- **The a priori estimate on the plane.** Let `J` be `C¹` along a `C¹` map `u`, with
-`‖J(z, u z)‖ ≤ B`, and let the formal adjoint `D_u^*` satisfy the semi-Fredholm estimate of the
-positive PSS plane with constants `C` and `R` and the `L²` norm on a set `K_b`, as in
-`exists_integral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero`. Then every `C²` covector field
-`g` of compact support satisfies
-`∫ ‖g‖² ≤ max 1 (1 + B)² max C 0 (∫ (1 + ‖w‖²) ‖D_u^* g‖² + ∫_{K_b} ‖g‖²)`: on
-the disc `‖w‖ ≤ e^{2πR}` the `L²` norm of `g` is bounded by its energy, and off it by the energy of
-its pullback to the end. -/
+/-- *The a priori estimate on the plane.* Let {lean}`J` be $`C^1` along a $`C^1` map {lean}`u`, with
+$`\|J(z, u z)\| \le B`, and let the formal adjoint $`D_u^*` satisfy the semi-Fredholm estimate of
+the positive PSS plane with constants {lean}`C` and {lean}`R` and the $`L^2` norm on a set $`K_b`,
+as in
+{forward}`TauCeti.SymplecticForm.exists_integral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero`.
+Then every $`C^2` covector field {lean}`g` of compact support satisfies
+$`\int \|g\|^2 \le \max(1, (1 + B)^2) \max(C, 0) \left(\int (1 + \|w\|^2) \|D_u^* g\|^2 + \int_{K_b} \|g\|^2\right)`:
+on the disc $`\|w\| \le e^{2\pi R}` the $`L^2` norm of {lean}`g` is bounded by its energy, and off
+it by the energy of its pullback to the end. -/
 private theorem integral_norm_sq_le_mul_integral_floerLinearizationAdjoint_add
     (ω : SymplecticForm V)
     (hJ : ∀ z, ContDiffAt ℝ 1
@@ -220,23 +227,25 @@ private theorem integral_norm_sq_le_mul_integral_floerLinearizationAdjoint_add
     (by rw [one_mul]; exact hest)).trans_eq ?_
   rw [max_self, mul_one]
 
-/-- **The `L²` norm of a cokernel element is controlled on a bounded set.** Let `J` be `C¹` and
-`K_s`, `K_t` be `C²` along a `C¹` map `u`, with `‖J(z, u z)‖ ≤ B`, let `K_b` be a measurable set
-on which `‖w‖` is bounded, and let the formal adjoint `D_u^*` of the linearized Floer operator
-satisfy the semi-Fredholm estimate of the positive PSS plane with the `L²` norm on `K_b`: for some
-`C` and `R`, every `C²` covector field `η` of compact support satisfies
+/-- *The $`L^2` norm of a cokernel element is controlled on a bounded set.* Let {lean}`J` be $`C^1`
+and $`K_s`, $`K_t` be $`C^2` along a $`C^1` map {lean}`u`, with $`\|J(z, u z)\| \le B`, let $`K_b`
+be a measurable set on which $`\|w\|` is bounded, and let the formal adjoint $`D_u^*` of the
+linearized Floer operator satisfy the semi-Fredholm estimate of the positive PSS plane with the
+$`L^2` norm on $`K_b`: for some {lean}`C` and {lean}`R`, every $`C^2` covector field $`\eta` of
+compact support satisfies
 
-`∫_{s > R} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) + ∫_{‖w‖ ≤ e^{2πR}} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²)`
-`  ≤ C (∫ (1 + ‖w‖²) ‖D_u^* η‖² + ∫_{K_b} ‖η‖²)`,
+$`\int_{s > R} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) + \int_{\|w\| \le e^{2\pi R}} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2)`
+$`\le C \left(\int (1 + \|w\|^2) \|D_u^* \eta\|^2 + \int_{K_b} \|\eta\|^2\right)`,
 
-with `η'` the pullback of `η` to the end (`TauCeti.Floer.covectorPullback`). Then there is `A ≥ 0`
-such that every square-integrable `C²` covector field `η` with `D_u^* η = 0` satisfies
-`∫ ‖η‖² ≤ A ∫_{K_b} ‖η‖²`. For `K_b` the disc `‖w‖ ≤ e^{2π (R + 1)}` this is the bound of
-Peetre's argument, and for `K_b = ∅` it says that `η = 0`. This is
-`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff` on the whole plane, for the
-height `‖w‖` and the radial cutoffs `χ_n` of the plane minus no centers
-(`TauCeti.exists_cutoff_puncturedPlaneHeight`), whose derivatives are supported where
-`‖w‖ ≥ n`. -/
+with $`\eta'` the pullback of $`\eta` to the end ({name}`TauCeti.Floer.covectorPullback`). Then
+there is $`A \ge 0` such that every square-integrable $`C^2` covector field $`\eta` with
+$`D_u^* \eta = 0` satisfies $`\int \|\eta\|^2 \le A \int_{K_b} \|\eta\|^2`. For $`K_b` the disc
+$`\|w\| \le e^{2\pi (R + 1)}` this is the bound of Peetre's argument, and for $`K_b = \emptyset` it
+says that $`\eta = 0`. This is
+{name}`setIntegral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero_of_cutoff` on the whole plane,
+for the height $`\|w\|` and the radial cutoffs $`\chi_n` of the plane minus no centers
+({name}`TauCeti.exists_cutoff_puncturedPlaneHeight`), whose derivatives are supported where
+$`\|w\| \ge n`. -/
 private theorem exists_integral_norm_sq_le_of_floerLinearizationAdjoint_eq_zero
     (ω : SymplecticForm V)
     (hJ : ∀ z, ContDiffAt ℝ 1
@@ -294,14 +303,14 @@ section Fredholm
 
 variable {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
 
-/-- **The cokernel of the linearized operator of a PSS plane is finite-dimensional.** Let `J` be
-`C³` and `K_s`, `K_t` be `C⁴` at the points `(z, u z)` along a `C³` map `u`, with `J` compatible
-along `u` and `‖J(z, u z)‖ ≤ B`, and let the coefficient field of `D_u` on conformal jets be
-essentially bounded. Suppose that the formal adjoint `D_u^*` satisfies the semi-Fredholm estimate
-of the positive PSS plane (as in
-`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`).
+/-- *The cokernel of the linearized operator of a PSS plane is finite-dimensional.* Let {lean}`J` be
+$`C^3` and $`K_s`, $`K_t` be $`C^4` at the points $`(z, u(z))` along a $`C^3` map {lean}`u`, with
+{lean}`J` compatible along {lean}`u` and $`\|J(z, u z)\| \le B`, and let the coefficient field of
+$`D_u` on conformal jets be essentially bounded. Suppose that the formal adjoint $`D_u^*` satisfies
+the semi-Fredholm estimate of the positive PSS plane (as in
+{name}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`).
 Then the orthogonal complement of the range of the realization
-`D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` is finite-dimensional. -/
+$`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` is finite-dimensional. -/
 theorem finiteDimensional_orthogonal_range_floerConformalSobolevOperator_positive
     (ω : SymplecticForm V)
     (hJ : ∀ z, ContDiffAt ℝ 3
@@ -336,17 +345,18 @@ theorem finiteDimensional_orthogonal_range_floerConformalSobolevOperator_positiv
   rw [Measure.restrict_univ]
   exact hglob (contDiffOn_univ.1 hη) (fun z ↦ hD z (mem_univ z)) (integrableOn_univ.1 hηi)
 
-/-- **The linearized operator of a PSS plane is Fredholm.** Let `J` be `C³` and `K_s`, `K_t` be
-`C⁴` at the points `(z, u z)` along a `C³` map `u`, with `J` compatible along `u` and
-`‖J(z, u z)‖ ≤ B`, and let the coefficient field of `D_u` on conformal jets be essentially bounded.
-If `D_u` satisfies the semi-Fredholm estimate of the positive PSS plane (as in
-`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`)
-and its formal adjoint `D_u^*` satisfies the corresponding estimate (as in
-`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`),
-then the realization `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` is Fredholm. The kernel and the closed range
-come from the estimate of `D_u`, the finite cokernel from that of `D_u^*`: the orthogonal
-complement of the range is finite-dimensional (the theorem
-`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_positive` of this namespace). -/
+/-- *The linearized operator of a PSS plane is Fredholm.* Let {lean}`J` be $`C^3` and $`K_s`, $`K_t`
+be $`C^4` at the points $`(z, u(z))` along a $`C^3` map {lean}`u`, with {lean}`J` compatible along
+{lean}`u` and $`\|J(z, u z)\| \le B`, and let the coefficient field of $`D_u` on conformal jets be
+essentially bounded. If $`D_u` satisfies the semi-Fredholm estimate of the positive PSS plane (as in
+{name}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`)
+and its formal adjoint $`D_u^*` satisfies the corresponding estimate (as in
+{name}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`),
+then the realization $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` is Fredholm. The kernel
+and the closed range come from the estimate of $`D_u`, the finite cokernel from that of $`D_u^*`:
+the orthogonal complement of the range is finite-dimensional (the theorem
+{name}`finiteDimensional_orthogonal_range_floerConformalSobolevOperator_positive` of this
+namespace). -/
 theorem isFredholm_floerConformalSobolevOperator_positive (ω : SymplecticForm V)
     (hJ : ∀ z, ContDiffAt ℝ 3
       (fun q : (ℝ × ℝ) × V ↦ (J q.1 q.2).toLinearMap.toContinuousLinearMap) (z, u z))
@@ -387,8 +397,8 @@ theorem isFredholm_floerConformalSobolevOperator_positive (ω : SymplecticForm V
     (finiteDimensional_orthogonal_range_floerConformalSobolevOperator_positive ω hJ hKs hKt
       hu hc hB hM hadj)
 
-/-- On the end of the positive plane, the slice defect of a map `u` read in end coordinates has
-period one in the angular coordinate, for a Hamiltonian of period one. -/
+/-- On the end of the positive plane, the slice defect of a map {lean}`u` read in end coordinates
+has period one in the angular coordinate, for a Hamiltonian of period one. -/
 private theorem sliceDefect_comp_realChart_positive_add_one (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} (hH : Periodic H 1) (u : ℝ × ℝ → V) (s t : ℝ) :
     sliceDefect (fun t ↦ ω.hamiltonianVectorField (H t))
@@ -406,8 +416,9 @@ private theorem sliceDefect_comp_realChart_positive_add_one (ω : SymplecticForm
   simp only [Prod.mk_add_mk, add_zero] at hd hval
   rw [sliceDefect_def, sliceDefect_def, hd, hval, hH t]
 
-/-- **`J` is bounded along `u`** when it is continuous along a continuous `u`, and equal on the end
-`‖w‖ > r` to a continuous family `J_q(t)` of period one while `u` takes values in a compact set. -/
+/-- *{lean}`J` is bounded along {lean}`u`* when it is continuous along a continuous {lean}`u`, and
+equal on the end $`\|w\| > r` to a continuous family $`J_q(t)` of period one while {lean}`u` takes
+values in a compact set. -/
 private theorem exists_forall_norm_le_of_end {K : Set V} (hK : IsCompact K)
     {Jq : ℝ → V → AlmostComplexStructure V}
     (hJq : Continuous fun q : ℝ × V ↦ (Jq q.1 q.2).toLinearMap.toContinuousLinearMap)
@@ -433,9 +444,9 @@ private theorem exists_forall_norm_le_of_end {K : Set V} (hK : IsCompact K)
     exact (hBK (Int.fract t, u z) ⟨⟨Int.fract_nonneg t, (Int.fract_lt_one t).le⟩,
       huK z hz⟩).trans (le_max_right _ _)
 
-/-- If the slice defects of `u` on the end of the positive plane tend uniformly to zero over
-`t ∈ [0, 1]`, they are at most `1` far out on the end, for every `t`, since they have period one
-in `t`. -/
+/-- If the slice defects of {lean}`u` on the end of the positive plane tend uniformly to zero over
+$`t \in [0, 1]`, they are at most $`1` far out on the end, for every $`t`, since they have period
+one in $`t`. -/
 private theorem exists_forall_norm_sliceDefect_le_one (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     (hH : Periodic H 1) {u : ℝ × ℝ → V}
     (hδ : TendstoUniformlyOn (fun s t ↦ sliceDefect (fun t ↦ ω.hamiltonianVectorField (H t))
@@ -453,14 +464,15 @@ private theorem exists_forall_norm_sliceDefect_le_one (ω : SymplecticForm V) {H
   rw [← hper.apply_fract t]
   exact h.le
 
-/-- **The coefficient field along a finite-energy PSS plane is bounded.** Let `H` be a `C³`
+/-- *The coefficient field along a finite-energy PSS plane is bounded.* Let {lean}`H` be a $`C^3`
 Hamiltonian of period one in time, with globally Lipschitz suspended vector field, whose
-one-periodic orbits in a compact set `K` are nondegenerate. Let `u` be a `C¹` map of the plane,
-`C³` on the end `‖w‖ > r`, that solves the Floer equation of the positive PSS plane for `H` on that
-end, with finite energy there and values in `K`, for almost complex structures `J` that are `C¹`
-along `u` and equal on the end to a `C²` family `J_q(t)` of period one taming `ω` on `K`. Then the
-coefficient field of the linearized operator `D_u` on conformal jets, for the cylindrical weight of
-the plane, is essentially bounded. -/
+one-periodic orbits in a compact set {lean}`K` are nondegenerate. Let {lean}`u` be a $`C^1` map of
+the plane, $`C^3` on the end $`\|w\| > r`, that solves the Floer equation of the positive PSS plane
+for {lean}`H` on that end, with finite energy there and values in {lean}`K`, for almost complex
+structures {lean}`J` that are $`C^1` along {lean}`u` and equal on the end to a $`C^2` family
+$`J_q(t)` of period one taming {lean}`ω` on {lean}`K`. Then the coefficient field of the linearized
+operator $`D_u` on conformal jets, for the cylindrical weight of the plane, is essentially bounded.
+-/
 theorem memLp_floerConformalJetCoeff_of_finite_energy_positive (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 3 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -514,15 +526,17 @@ theorem memLp_floerConformalJetCoeff_of_finite_energy_positive (ω : SymplecticF
       rw [endSign_positive, one_mul] at hζ
       exact (le_max_left _ _).trans hζ)
 
-/-- **The linearized operator along a finite-energy PSS plane is Fredholm.** Let `H` be a `C⁴`
+/-- *The linearized operator along a finite-energy PSS plane is Fredholm.* Let {lean}`H` be a $`C^4`
 Hamiltonian of period one in time, with globally Lipschitz suspended vector field, whose
-one-periodic orbits in a compact set `K` are nondegenerate. Let `u` be a `C³` map of the plane that
-solves the Floer equation of the positive PSS plane for `H` on the end `‖w‖ > r`, with finite
-energy there and values in `K`, for almost complex structures `J` that are `C³` along `u`, equal on
-the end to a `C²` family `J_q(t)` of period one compatible with `ω` on `K`, and compatible along `u`
-on the disc `‖w‖ ≤ r`. Then the realization `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized
-Floer operator is Fredholm. Every PSS plane is the positive plane for a rescaled Hamiltonian
-(`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so this covers the negative plane as well. -/
+one-periodic orbits in a compact set {lean}`K` are nondegenerate. Let {lean}`u` be a $`C^3` map of
+the plane that solves the Floer equation of the positive PSS plane for {lean}`H` on the end
+$`\|w\| > r`, with finite energy there and values in {lean}`K`, for almost complex structures
+{lean}`J` that are $`C^3` along {lean}`u`, equal on the end to a $`C^2` family $`J_q(t)` of period
+one compatible with {lean}`ω` on {lean}`K`, and compatible along {lean}`u` on the disc
+$`\|w\| \le r`. Then the realization $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of the
+linearized Floer operator is Fredholm. Every PSS plane is the positive plane for a rescaled
+Hamiltonian ({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so this covers the negative
+plane as well. -/
 theorem isFredholm_floerConformalSobolevOperator_of_finite_energy_positive
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H))
     {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -594,18 +608,18 @@ section Surjective
 
 variable {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
 
-/-- **The injectivity estimate of the formal adjoint kills the cokernel of a PSS plane.** Let `J`
-be `C³` and `K_s`, `K_t` be `C⁴` at the points `(z, u z)` along a `C³` map `u`, and let the
-coefficient field of `D_u` on conformal jets be essentially bounded. Suppose that for some `C` and
-`R` the formal adjoint satisfies the injectivity estimate
+/-- *The injectivity estimate of the formal adjoint kills the cokernel of a PSS plane.* Let
+{lean}`J` be $`C^3` and $`K_s`, $`K_t` be $`C^4` at the points $`(z, u(z))` along a $`C^3` map
+{lean}`u`, and let the coefficient field of $`D_u` on conformal jets be essentially bounded. Suppose
+that for some {lean}`C` and {lean}`R` the formal adjoint satisfies the injectivity estimate
 
-`∫_{s > R} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) + ∫_{‖w‖ ≤ e^{2πR}} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²)`
-`  ≤ C ∫ (1 + ‖w‖²) ‖D_u^* η‖²`
+$`\int_{s > R} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) + \int_{\|w\| \le e^{2\pi R}} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2)`
+$`\le C \int (1 + \|w\|^2) \|D_u^* \eta\|^2`
 
-for every `C²` covector field `η` of compact support, with `η'` the pullback of `η` to the end of
-the positive plane (`TauCeti.Floer.covectorPullback`): the semi-Fredholm estimate of the formal
-adjoint without its `L²` term on a disc. Then the orthogonal complement of the range of the
-realization `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` is zero. -/
+for every $`C^2` covector field $`\eta` of compact support, with $`\eta'` the pullback of $`\eta` to
+the end of the positive plane ({name}`TauCeti.Floer.covectorPullback`): the semi-Fredholm estimate
+of the formal adjoint without its $`L^2` term on a disc. Then the orthogonal complement of the range
+of the realization $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` is zero. -/
 theorem orthogonal_range_floerConformalSobolevOperator_positive_eq_bot (ω : SymplecticForm V)
     (hJ : ∀ z, ContDiffAt ℝ 3
       (fun q : (ℝ × ℝ) × V ↦ (J q.1 q.2).toLinearMap.toContinuousLinearMap) (z, u z))
@@ -642,14 +656,14 @@ theorem orthogonal_range_floerConformalSobolevOperator_positive_eq_bot (ω : Sym
     (fun z _ ↦ hu.contDiffAt) hM fun η hη hD hηi ↦ ?_
   simpa using hglob (contDiffOn_univ.1 hη) (fun z ↦ hD z (mem_univ z)) (integrableOn_univ.1 hηi)
 
-/-- **Under the injectivity estimate the linearized operator of a PSS plane is onto.** Let `J` be
-`C³` and `K_s`, `K_t` be `C⁴` at the points `(z, u z)` along a `C³` map `u`, and let the
-coefficient field of `D_u` on conformal jets be essentially bounded. If `D_u` satisfies the
-semi-Fredholm estimate of the positive PSS plane (as in
-`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`),
+/-- *Under the injectivity estimate the linearized operator of a PSS plane is onto.* Let {lean}`J`
+be $`C^3` and $`K_s`, $`K_t` be $`C^4` at the points $`(z, u(z))` along a $`C^3` map {lean}`u`, and
+let the coefficient field of $`D_u` on conformal jets be essentially bounded. If $`D_u` satisfies
+the semi-Fredholm estimate of the positive PSS plane (as in
+{name}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`),
 which makes its range closed, and its formal adjoint satisfies the injectivity estimate of
-`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_positive_eq_bot`, then the
-realization `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` is onto. -/
+{name}`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_positive_eq_bot`, then
+the realization $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` is onto. -/
 theorem surjective_floerConformalSobolevOperator_positive (ω : SymplecticForm V)
     (hJ : ∀ z, ContDiffAt ℝ 3
       (fun q : (ℝ × ℝ) × V ↦ (J q.1 q.2).toLinearMap.toContinuousLinearMap) (z, u z))
@@ -690,19 +704,18 @@ theorem surjective_floerConformalSobolevOperator_positive (ω : SymplecticForm V
   exact LinearMap.range_eq_top.1 (Submodule.orthogonal_eq_bot_iff.1
     (orthogonal_range_floerConformalSobolevOperator_positive_eq_bot ω hJ hKs hKt hu hM hinj))
 
-/-- **A PSS plane whose linearized operator is onto satisfies the injectivity estimate.** Let `J`
-be `C¹` and `K_s`, `K_t` be `C²` at the points `(z, u z)` along a `C¹` map `u`, and suppose that
-the formal adjoint satisfies the semi-Fredholm estimate of the positive PSS plane with constants
-`C` and `R` (as in
-`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`).
-If the realization `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` is onto, then the formal adjoint satisfies the
-injectivity estimate with the same `R`: the `L²` norm on the disc in the semi-Fredholm estimate
-is bounded by `∫ (1 + ‖w‖²) ‖D_u^* η‖²` (the theorem
-`exists_integral_norm_sq_le_mul_integral_floerLinearizationAdjoint_of_surjective` of this
-namespace).
-This is the converse of `TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_positive`:
-a regular plane, one whose linearized operator is onto, is regular in the sense of the injectivity
-estimate. -/
+/-- *A PSS plane whose linearized operator is onto satisfies the injectivity estimate.* Let
+{lean}`J` be $`C^1` and $`K_s`, $`K_t` be $`C^2` at the points $`(z, u(z))` along a $`C^1` map
+{lean}`u`, and suppose that the formal adjoint satisfies the semi-Fredholm estimate of the positive
+PSS plane with constants {lean}`C` and {lean}`R` (as in
+{name}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`).
+If the realization $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` is onto, then the formal
+adjoint satisfies the injectivity estimate with the same {lean}`R`: the $`L^2` norm on the disc in
+the semi-Fredholm estimate is bounded by $`\int (1 + \|w\|^2) \|D_u^* \eta\|^2` (the theorem
+{name}`exists_integral_norm_sq_le_mul_integral_floerLinearizationAdjoint_of_surjective` of this
+namespace). This is the converse of
+{name}`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_positive`: a regular plane,
+one whose linearized operator is onto, is regular in the sense of the injectivity estimate. -/
 theorem exists_forall_le_mul_integral_floerLinearizationAdjoint_of_surjective_positive
     (ω : SymplecticForm V)
     (hJ : ∀ z, ContDiffAt ℝ 1
@@ -754,17 +767,19 @@ theorem exists_forall_le_mul_integral_floerLinearizationAdjoint_of_surjective_po
         (mul_le_mul_of_nonneg_left (by linarith) (le_max_right _ _))
     _ = max C 0 * (1 + A) * W := by ring
 
-/-- **The linearized operator of a PSS plane is onto exactly when its formal adjoint satisfies the
-injectivity estimate.** Let `J` be `C³` and `K_s`, `K_t` be `C⁴` at the points `(z, u z)` along a
-`C³` map `u`, and let the coefficient field of `D_u` on conformal jets be essentially bounded.
-Suppose that `D_u` and its formal adjoint satisfy the semi-Fredholm estimates of the positive PSS
-plane (as in
-`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy` and
-`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`),
-the latter with constants `C'` and `R'`. Then the realization `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` is
-onto if and only if, for some `C''`, the formal adjoint satisfies the injectivity estimate of
-`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_positive_eq_bot` with the
-constants `C''` and `R'`. -/
+/-- *The linearized operator of a PSS plane is onto exactly when its formal adjoint satisfies the
+injectivity estimate.* Let {lean}`J` be $`C^3` and $`K_s`, $`K_t` be $`C^4` at the points
+$`(z, u(z))` along a $`C^3` map {lean}`u`, and let the coefficient field of $`D_u` on conformal jets
+be essentially bounded. Suppose that $`D_u` and its formal adjoint satisfy the semi-Fredholm
+estimates of the positive PSS plane (as in
+{name}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`
+and
+{name}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`),
+the latter with constants {lean}`C'` and {lean}`R'`. Then the realization
+$`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` is onto if and only if, for some $`C''`, the
+formal adjoint satisfies the injectivity estimate of
+{name}`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_positive_eq_bot` with
+the constants $`C''` and {lean}`R'`. -/
 theorem surjective_floerConformalSobolevOperator_positive_iff (ω : SymplecticForm V)
     (hJ : ∀ z, ContDiffAt ℝ 3
       (fun q : (ℝ × ℝ) × V ↦ (J q.1 q.2).toLinearMap.toContinuousLinearMap) (z, u z))

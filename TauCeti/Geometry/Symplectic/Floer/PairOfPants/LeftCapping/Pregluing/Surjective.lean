@@ -9,90 +9,102 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluin
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Sobolev
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator along the capped input-exchange family pre-glued at an end is onto
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c`,
-`0 ≤ c ≤ 1`, on the capped surface `ℂ ∖ {1}` (`TauCeti.Floer.cappedDomain`), in the real
-coordinates `ℝ × ℝ ≃ ℂ`. Its ends are the input end at `1` and the output end of the pair of pants
-recentred at `c`, read in the chart `ζ ↦ φ'_∞(ζ) + (c, 0)`. Let `u` solve the Floer equation of
-`K_c`, converging along the input end to an orbit `x_1` and along the recentred output end to an
-orbit `x_∞`, and let `v` be a Floer cylinder breaking off there, running from `x_∞` at `s = -∞` to
-an orbit `y` at `s = +∞`. Gluing the broken configuration starts from the map
-`w_R = preglueAffineEnd c 1 ∞ x_∞ u v R` pre-glued at the recentred output end
-(`TauCeti.Floer.preglueAffineEnd`): it is `u` up to the height `R - 1` of the recentred end, and the
-translate `v(s - 2R, t)` beyond `R + 1`. Its output end is therefore the far end of `v`.
+input-exchange family capped at $`0`, $`K_c = \operatorname{cappedExchangePerturbation}(H, L, c)`
+({name}`TauCeti.Floer.cappedExchangePerturbation`), $`0 \le c \le 1`, on the capped surface
+$`\mathbb{C} \setminus \{1\}` ({name}`TauCeti.Floer.cappedDomain`), in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`. Its ends are the input end at $`1` and the output
+end of the pair of pants recentred at $`c`, read in the chart
+$`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`. Let $`u` solve the Floer equation of $`K_c`,
+converging along the input end to an orbit $`x_1` and along the recentred output end to an orbit
+$`x_{\infty}`, and let $`v` be a Floer cylinder breaking off there, running from $`x_{\infty}` at
+$`s = -\infty` to an orbit $`y` at $`s = +\infty`. Gluing the broken configuration starts from the
+map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x_{\infty}, u, v, R)` pre-glued at the
+recentred output end ({name}`TauCeti.Floer.preglueAffineEnd`): it is $`u` up to the height $`R - 1`
+of the recentred end, and the translate $`v(s - 2R, t)` beyond $`R + 1`. Its output end is therefore
+the far end of $`v`.
 
-This file proves that the realization `D_{w_R} : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` of the
-linearized Floer operator of `K_c` along `w_R`, for the cylindrical weight of the capped surface, is
-onto for every large gluing parameter `R`, when `u` and `v` are regular in the sense of injectivity
-estimates for their formal adjoints and the orbits at the ends of `w_R` are nondegenerate
-(`eventually_surjective_floerConformalSobolevOperator_cappedExchangePerturbation_preglueAffineEnd`
-in the namespace `TauCeti.SymplecticForm`). This is the counterpart for the capped family of the
-surjectivity along the input-exchange family pre-glued at its output end,
-`eventually_surjective_floerConformalSobolevOperator_exchangePerturbation_preglueAffineEnd` in the
-namespace `TauCeti.SymplecticForm`.
+This file proves that the realization
+$`D_{w_R} : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` of the
+linearized Floer operator of $`K_c` along $`w_R`, for the cylindrical weight of the capped surface,
+is onto for every large gluing parameter $`R`, when $`u` and $`v` are regular in the sense of
+injectivity estimates for their formal adjoints and the orbits at the ends of $`w_R` are
+nondegenerate
+({forward (full := TauCeti.SymplecticForm.eventually_surjective_floerConformalSobolevOperator_cappedExchangePerturbation_preglueAffineEnd)}`eventually_surjective_floerConformalSobolevOperator_cappedExchangePerturbation_preglueAffineEnd`
+in the namespace {name}`TauCeti.SymplecticForm`). This is the counterpart for the capped family of
+the surjectivity along the input-exchange family pre-glued at its output end,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Surjective")}`TauCeti.SymplecticForm.eventually_surjective_floerConformalSobolevOperator_exchangePerturbation_preglueAffineEnd`
+in the namespace {name}`TauCeti.SymplecticForm`.
 
-* **The ends of the pre-glued map.** Near the points beyond the height `0` of the input end at
-  `1`, `w_R` is `u` for `R > 2`; beyond the height `R + 1` of the recentred output end it is the
-  translate of `v`. So its loops and slice defects on the input end are those of `u`, and on the
-  recentred output end those of `v` at `s - 2R`, and it solves the Floer equation of `K_c` far out
-  on both ends
-  (`isComplexLinearMap_perturbedFDeriv_cappedExchangePerturbation_preglueAffineEnd` in the
-  namespace `TauCeti.SymplecticForm`).
-* **The cokernel vanishes.** The injectivity estimate of the formal adjoint along `w_R`, uniform in
-  `R`, kills the cokernel of `D_{w_R}` for long necks whenever its coefficient field is essentially
-  bounded, by the vanishing of the cokernel along the pre-glued capped family in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Cokernel`.
-* **The range is closed.** With the ends above, the coefficient field of `D_{w_R}` is essentially
-  bounded (`memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueAffineEnd`) and the
-  range of `D_{w_R}` is closed
-  (`isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation_preglueAffineEnd`),
-  both in the namespace `TauCeti.SymplecticForm`, by the Fredholm theory of the capped family
-  (`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_cappedExchangePerturbation`,
-  `TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation`).
+* *The ends of the pre-glued map.* Near the points beyond the height $`0` of the input end at $`1`,
+  $`w_R` is $`u` for $`R > 2`; beyond the height $`R + 1` of the recentred output end it is the
+  translate of $`v`. So its loops and slice defects on the input end are those of $`u`, and on the
+  recentred output end those of $`v` at $`s - 2R`, and it solves the Floer equation of $`K_c` far
+  out on both ends
+  ({name (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_cappedExchangePerturbation_preglueAffineEnd)}`isComplexLinearMap_perturbedFDeriv_cappedExchangePerturbation_preglueAffineEnd`
+  in the namespace {name}`TauCeti.SymplecticForm`).
+* *The cokernel vanishes.* The injectivity estimate of the formal adjoint along $`w_R`, uniform in
+  $`R`, kills the cokernel of $`D_{w_R}` for long necks whenever its coefficient field is
+  essentially bounded, by the vanishing of the cokernel along the pre-glued capped family in
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Cokernel`.
+* *The range is closed.* With the ends above, the coefficient field of $`D_{w_R}` is essentially
+  bounded
+  ({forward (full := TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueAffineEnd)}`memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueAffineEnd`)
+  and the range of $`D_{w_R}` is closed
+  ({forward (full := TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation_preglueAffineEnd)}`isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation_preglueAffineEnd`),
+  both in the namespace {name}`TauCeti.SymplecticForm`, by the Fredholm theory of the capped family
+  ({name}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_cappedExchangePerturbation`,
+  {name}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation`).
 
-**At the input end.** Gluing a Floer cylinder `v` that breaks off the input end at `1`, running
-from the orbit `x_1` of `u` at `s = -∞` to an orbit `y` at `s = +∞`, starts from the pair of pants
-`w_R = preglueEnd 1 x_1 u v R` pre-glued at that end (`TauCeti.Floer.preglueEnd`), which is `u` up
-to the height `R - 1` of the input end and the translate `v(s - 2R, t)` beyond `R + 1`. The same
-argument shows that `D_{w_R}` is onto for every large `R`
-(`eventually_surjective_floerConformalSobolevOperator_cappedExchangePerturbation_preglueEnd` in the
-namespace `TauCeti.SymplecticForm`). On the input end, beyond the height `0`, the capped datum is
-the pair-of-pants datum, so the glued-end statements for the pre-glued pair of pants apply there
-(`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_preglueEnd_self`,
-`TauCeti.Floer.tendstoUniformlyOn_preglueEnd_positiveEndChart_self`,
-`TauCeti.Floer.tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart_self`); on the recentred
-output end, beyond its height `0`, a point lies at height at most `0` of the input end
-(`TauCeti.Floer.cappedEndCoord_nonpos_of_ne`), where `w_R` is `u`. So `w_R` solves the Floer
-equation far out on both ends
-(`isComplexLinearMap_perturbedFDeriv_cappedExchangePerturbation_preglueEnd`), its coefficient field
-is essentially bounded (`memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueEnd`) and
-the range of `D_{w_R}` is closed
-(`isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation_preglueEnd`), all in the
-namespace `TauCeti.SymplecticForm`; the cokernel vanishes by the theorem of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd`,
-`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_cappedExchange` in
-the namespace `TauCeti.SymplecticForm`.
+*At the input end.* Gluing a Floer cylinder $`v` that breaks off the input end at $`1`, running from
+the orbit $`x_1` of $`u` at $`s = -\infty` to an orbit $`y` at $`s = +\infty`, starts from the pair
+of pants $`w_R = \operatorname{preglueEnd}(1, x_1, u, v, R)` pre-glued at that end
+({name}`TauCeti.Floer.preglueEnd`), which is $`u` up to the height $`R - 1` of the input end and the
+translate $`v(s - 2R, t)` beyond $`R + 1`. The same argument shows that $`D_{w_R}` is onto for every
+large $`R`
+({forward (full := TauCeti.SymplecticForm.eventually_surjective_floerConformalSobolevOperator_cappedExchangePerturbation_preglueEnd)}`eventually_surjective_floerConformalSobolevOperator_cappedExchangePerturbation_preglueEnd`
+in the namespace {name}`TauCeti.SymplecticForm`). On the input end, beyond the height $`0`, the
+capped datum is the pair-of-pants datum, so the glued-end statements for the pre-glued pair of pants
+apply there ({name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_preglueEnd_self`,
+{name}`TauCeti.Floer.tendstoUniformlyOn_preglueEnd_positiveEndChart_self`,
+{name}`TauCeti.Floer.tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart_self`); on the
+recentred output end, beyond its height $`0`, a point lies at height at most $`0` of the input end
+({name}`TauCeti.Floer.cappedEndCoord_nonpos_of_ne`), where $`w_R` is $`u`. So $`w_R` solves the
+Floer equation far out on both ends
+({forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_cappedExchangePerturbation_preglueEnd)}`isComplexLinearMap_perturbedFDeriv_cappedExchangePerturbation_preglueEnd`),
+its coefficient field is essentially bounded
+({forward (full := TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueEnd)}`memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueEnd`)
+and the range of $`D_{w_R}` is closed
+({forward (full := TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation_preglueEnd)}`isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation_preglueEnd`),
+all in the namespace {name}`TauCeti.SymplecticForm`; the cokernel vanishes by the theorem of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd`,
+{name (full := TauCeti.SymplecticForm.eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_cappedExchange)}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_cappedExchange`
+in the namespace {name}`TauCeti.SymplecticForm`.
 
-The target is a symplectic vector space. A bound on a right inverse of `D_{w_R}` uniform in `R`,
+The target is a symplectic vector space. A bound on a right inverse of $`D_{w_R}` uniform in $`R`,
 which the Newton iteration of the gluing theorem needs, is not treated here, at either end. It is
-proved in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Coefficient` at the
-input end and in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.OutputEnd.Coefficient` at the
-recentred output end.
+proved in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Coefficient`
+at the input end and in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.OutputEnd.Coefficient`
+at the recentred output end.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants and on capping its
   inputs.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the linearized operator along a pre-glued curve.
 -/
 
@@ -112,18 +124,21 @@ open Floer
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The coefficient field along the capped input-exchange family pre-glued at its output end is
-essentially bounded.** Let `H_q` be jointly `C²` period-one Hamiltonians, `L > 4` and
-`0 ≤ c ≤ 1`, and let `J` be `C¹` on the capped surface `ℂ ∖ {1}` times `V`, equal beyond the height
-`R₁` of the input end at `1` to the structures `J_e,1(t)` and beyond the height `R₁` of the output
-end recentred at `c` to `J_e,∞(t)`, for `C¹` families `J_e`. Let `u` be `C¹` on `ℂ ∖ {1}`, solve
-the Floer equation of the capped datum `TauCeti.Floer.cappedExchangePerturbation H L c` beyond `R₁`
-on the input end, and have loops there converging uniformly to a loop `x_1` with slice defects
-tending uniformly to zero. Let `v` be a `C¹` Floer cylinder for `J_e,∞(t)` and `H'_∞(t) dt`, of
-period one in `t` like the `C¹` loop `x_∞`, whose loops converge uniformly to `y` as `s → ∞` with
-slice defects tending to zero, all loops continuous on `[0, 1]`. Then for `R > 2` the coefficient
-field of the linearized Floer operator on conformal jets along
-`w_R = preglueAffineEnd c 1 ∞ x_∞ u v R` is essentially bounded on `ℂ ∖ {1}`. -/
+/-- *The coefficient field along the capped input-exchange family pre-glued at its output end is
+essentially bounded.* Let $`H_q` be jointly $`C^2` period-one Hamiltonians, $`L > 4` and
+$`0 \le c \le 1`, and let {lean}`J` be $`C^1` on the capped surface $`\mathbb{C} \setminus \{1\}`
+times {lean}`V`, equal beyond the height {lean}`R₁` of the input end at $`1` to the structures
+$`J_e,1(t)` and beyond the height {lean}`R₁` of the output end recentred at {lean}`c` to
+$`J_e,\infty(t)`, for $`C^1` families $`J_e`. Let {lean}`u` be $`C^1` on
+$`\mathbb{C} \setminus \{1\}`, solve the Floer equation of the capped datum
+{lean}`TauCeti.Floer.cappedExchangePerturbation H L c` beyond {lean}`R₁` on the input end, and have
+loops there converging uniformly to a loop $`x_1` with slice defects tending uniformly to zero. Let
+{lean}`v` be a $`C^1` Floer cylinder for $`J_e,\infty(t)` and $`H'_{\infty}(t) dt`, of period one in
+$`t` like the $`C^1` loop $`x_{\infty}`, whose loops converge uniformly to {lean}`y` as
+$`s \to \infty` with slice defects tending to zero, all loops continuous on $`[0, 1]`. Then for
+$`R > 2` the coefficient field of the linearized Floer operator on conformal jets along
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x_{\infty}, u, v, R)` is essentially bounded
+on $`\mathbb{C} \setminus \{1\}`. -/
 theorem memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueAffineEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L c : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -186,14 +201,16 @@ theorem memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueAffineEnd
   · rw [update_self]
     exact tendstoUniformlyOn_preglueAffineEnd_positiveEndChart_inf_add hxp hvp hvy (by linarith)
 
-/-- **The linearized operator along the capped input-exchange family pre-glued at its output end
-has closed range.** Under the hypotheses of
-`memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueAffineEnd`, let `J` be compatible
-with `ω` on the capped surface, let the loop `x_1` of the input end be a nondegenerate orbit of the
-end Hamiltonian `H'_1`, and let `x_∞` and `y` be orbits of `H'_∞`, with `y` nondegenerate, the end
-Hamiltonians having globally Lipschitz suspended vector fields. Then for `R > 2` the realization
-`D_{w_R} : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` of the linearized Floer operator of the capped
-datum along `w_R = preglueAffineEnd c 1 ∞ x_∞ u v R` has closed range. -/
+/-- *The linearized operator along the capped input-exchange family pre-glued at its output end has
+closed range.* Under the hypotheses of
+{name}`memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueAffineEnd`, let {lean}`J` be
+compatible with {lean}`ω` on the capped surface, let the loop $`x_1` of the input end be a
+nondegenerate orbit of the end Hamiltonian $`H'_1`, and let $`x_{\infty}` and {lean}`y` be orbits of
+$`H'_{\infty}`, with {lean}`y` nondegenerate, the end Hamiltonians having globally Lipschitz
+suspended vector fields. Then for $`R > 2` the realization
+$`D_{w_R} : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` of the
+linearized Floer operator of the capped datum along
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x_{\infty}, u, v, R)` has closed range. -/
 theorem isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation_preglueAffineEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L c : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -288,10 +305,10 @@ theorem isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation_
 /-! ### Pre-gluing at the input end -/
 
 omit [FiniteDimensional ℝ V] in
-/-- For `0 ≤ c ≤ 1`, near a point `z + (c, 0)` of the output end recentred at `c` beyond the
-height `0`, the pair of pants pre-glued at the input end, `TauCeti.Floer.preglueEnd 1 x u v R`, is
-`u` for `R > 1`: such a point lies in the capped surface `ℂ ∖ {1}` and at height at most `0` of the
-input end. -/
+/-- For $`0 \le c \le 1`, near a point $`z + (c, 0)` of the output end recentred at {lean}`c` beyond
+the height $`0`, the pair of pants pre-glued at the input end,
+{lean}`TauCeti.Floer.preglueEnd one x u v R`, is {lean}`u` for $`R > 1`: such a point lies in the
+capped surface $`\mathbb{C} \setminus \{1\}` and at height at most $`0` of the input end. -/
 private theorem preglueEnd_one_eventuallyEq_add {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {x : ℝ → V}
     {u v : ℝ × ℝ → V} {R : ℝ} (hR : 1 < R) {z : ℝ × ℝ} (hz : 0 < (positiveEndCoord inf z).1) :
     preglueEnd one x u v R =ᶠ[𝓝 (z + (c, 0))] u := by
@@ -306,8 +323,9 @@ private theorem preglueEnd_one_eventuallyEq_add {c : ℝ} (hc₀ : 0 ≤ c) (hc�
   exact preglueEnd_eventuallyEq_of_lt (ne_endCenter_one_of_mem_cappedDomain hS) (by linarith)
 
 omit [FiniteDimensional ℝ V] in
-/-- For `0 ≤ c ≤ 1` and `R > 1`, if the loops of `u` on the output end recentred at `c` converge
-uniformly to `x_∞`, then so do those of the pair of pants pre-glued at the input end. -/
+/-- For $`0 \le c \le 1` and $`R > 1`, if the loops of {lean}`u` on the output end recentred at
+{lean}`c` converge uniformly to $`x_{\infty}`, then so do those of the pair of pants pre-glued at
+the input end. -/
 private theorem tendstoUniformlyOn_preglueEnd_one_positiveEndChart_inf_add {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {x x' : ℝ → V} {u v : ℝ × ℝ → V} {R : ℝ} (hR : 1 < R)
     (hux : TendstoUniformlyOn (fun s t ↦ u (positiveEndChart inf (s, t) + (c, 0))) x' atTop
@@ -321,8 +339,9 @@ private theorem tendstoUniformlyOn_preglueEnd_one_positiveEndChart_inf_add {c : 
   exact heq.eq_of_nhds.symm
 
 omit [FiniteDimensional ℝ V] in
-/-- For `0 ≤ c ≤ 1` and `R > 1`, if the slice defects of `u` for `X` on the output end recentred at
-`c` tend uniformly to zero, then so do those of the pair of pants pre-glued at the input end. -/
+/-- For $`0 \le c \le 1` and $`R > 1`, if the slice defects of {lean}`u` for {lean}`X` on the output
+end recentred at {lean}`c` tend uniformly to zero, then so do those of the pair of pants pre-glued
+at the input end. -/
 private theorem tendstoUniformlyOn_sliceDefect_preglueEnd_one_positiveEndChart_inf_add {c : ℝ}
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {x : ℝ → V} {u v : ℝ × ℝ → V} {R : ℝ} (hR : 1 < R)
     (X : ℝ → V → V)
@@ -336,15 +355,17 @@ private theorem tendstoUniformlyOn_sliceDefect_preglueEnd_one_positiveEndChart_i
     (fun _ hζ ↦ preglueEnd_one_eventuallyEq_add hc₀ hc₁ hR
       (by rwa [fst_positiveEndCoord_positiveEndChart])) hδ
 
-/-- **The map pre-glued at the input end of the capped family solves the Floer equation far out on
-its ends.** Let `H` be period-one Hamiltonians differentiable in the target point, `L ≥ 0` and
-`0 ≤ c ≤ 1`, let `J` be the structures `J_e(t)` beyond the height `R₁` of the input end at `1`, let
-`x` be a `C¹` loop and `v` a `C¹` Floer cylinder for `J_e(t)` and `H'_1(t) dt`, both of period one
-in `t`, and let `u` be `C¹` on `S = ℂ ∖ {0, 1}` and solve the Floer equation of the capped
-input-exchange datum `TauCeti.Floer.cappedExchangePerturbation H L c` beyond the height `R₁`
-of the output end recentred at `c`. Then for `R > 1` the map `w_R = preglueEnd 1 x u v R` solves
-the Floer equation of the capped datum beyond the height `max R₁ (R + 2)` of the input end, where
-it is the translate of `v`, and of the recentred output end, where it is `u`. -/
+/-- *The map pre-glued at the input end of the capped family solves the Floer equation far out on
+its ends.* Let {lean}`H` be period-one Hamiltonians differentiable in the target point, $`L \ge 0`
+and $`0 \le c \le 1`, let {lean}`J` be the structures $`J_e(t)` beyond the height {lean}`R₁` of the
+input end at $`1`, let {lean}`x` be a $`C^1` loop and {lean}`v` a $`C^1` Floer cylinder for
+$`J_e(t)` and $`H'_1(t) dt`, both of period one in $`t`, and let {lean}`u` be $`C^1` on
+$`S = \mathbb{C} \setminus \{0, 1\}` and solve the Floer equation of the capped input-exchange datum
+{lean}`TauCeti.Floer.cappedExchangePerturbation H L c` beyond the height {lean}`R₁` of the output
+end recentred at {lean}`c`. Then for $`R > 1` the map
+$`w_R = \operatorname{preglueEnd}(1, x, u, v, R)` solves the Floer equation of the capped datum
+beyond the height {lean}`max R₁ (R + 2)` of the input end, where it is the translate of {lean}`v`,
+and of the recentred output end, where it is {lean}`u`. -/
 theorem isComplexLinearMap_perturbedFDeriv_cappedExchangePerturbation_preglueEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHd : ∀ q t, Differentiable ℝ (H q t)) {L c : ℝ} (hL : 0 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -398,18 +419,21 @@ theorem isComplexLinearMap_perturbedFDeriv_cappedExchangePerturbation_preglueEnd
     rw [ω.perturbedFDeriv_congr_of_eventuallyEq _ _ heq, heq.eq_of_nhds]
     exact hF_inf z ((le_max_left _ _).trans hzR)
 
-/-- **The coefficient field along the capped input-exchange family pre-glued at its input end is
-essentially bounded.** Let `H_q` be jointly `C²` period-one Hamiltonians, `L > 4` and
-`0 ≤ c ≤ 1`, and let `J` be `C¹` on the capped surface `ℂ ∖ {1}` times `V`, equal beyond the height
-`R₁` of the input end at `1` to the structures `J_e,1(t)` and beyond the height `R₁` of the output
-end recentred at `c` to `J_e,∞(t)`, for `C¹` families `J_e`. Let `u` be `C¹` on `ℂ ∖ {1}`, solve
-the Floer equation of the capped datum `TauCeti.Floer.cappedExchangePerturbation H L c` beyond `R₁`
-on the recentred output end, and have loops there converging uniformly to a loop `x_∞` with slice
-defects tending uniformly to zero. Let `v` be a `C¹` Floer cylinder for `J_e,1(t)` and
-`H'_1(t) dt`, of period one in `t` like the `C¹` loop `x_1`, whose loops converge uniformly to `y`
-as `s → ∞` with slice defects tending to zero, all loops continuous on `[0, 1]`. Then for `R > 1`
-the coefficient field of the linearized Floer operator on conformal jets along
-`w_R = preglueEnd 1 x_1 u v R` is essentially bounded on `ℂ ∖ {1}`. -/
+/-- *The coefficient field along the capped input-exchange family pre-glued at its input end is
+essentially bounded.* Let $`H_q` be jointly $`C^2` period-one Hamiltonians, $`L > 4` and
+$`0 \le c \le 1`, and let {lean}`J` be $`C^1` on the capped surface $`\mathbb{C} \setminus \{1\}`
+times {lean}`V`, equal beyond the height {lean}`R₁` of the input end at $`1` to the structures
+$`J_e,1(t)` and beyond the height {lean}`R₁` of the output end recentred at {lean}`c` to
+$`J_e,\infty(t)`, for $`C^1` families $`J_e`. Let {lean}`u` be $`C^1` on
+$`\mathbb{C} \setminus \{1\}`, solve the Floer equation of the capped datum
+{lean}`TauCeti.Floer.cappedExchangePerturbation H L c` beyond {lean}`R₁` on the recentred output
+end, and have loops there converging uniformly to a loop $`x_{\infty}` with slice defects tending
+uniformly to zero. Let {lean}`v` be a $`C^1` Floer cylinder for $`J_e,1(t)` and $`H'_1(t) dt`, of
+period one in $`t` like the $`C^1` loop $`x_1`, whose loops converge uniformly to {lean}`y` as
+$`s \to \infty` with slice defects tending to zero, all loops continuous on $`[0, 1]`. Then for
+$`R > 1` the coefficient field of the linearized Floer operator on conformal jets along
+$`w_R = \operatorname{preglueEnd}(1, x_1, u, v, R)` is essentially bounded on
+$`\mathbb{C} \setminus \{1\}`. -/
 theorem memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L c : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -473,14 +497,16 @@ theorem memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueEnd
   · rw [update_of_ne (by decide : Puncture.inf ≠ one)]
     exact tendstoUniformlyOn_preglueEnd_one_positiveEndChart_inf_add hc₀ hc₁ hR hux_inf
 
-/-- **The linearized operator along the capped input-exchange family pre-glued at its input end
-has closed range.** Under the hypotheses of
-`memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueEnd`, let `J` be compatible with
-`ω` on the capped surface, let the loop `x_∞` of the recentred output end be a nondegenerate orbit
-of the end Hamiltonian `H'_∞`, and let `x_1` and `y` be orbits of `H'_1`, with `y` nondegenerate,
-the end Hamiltonians having globally Lipschitz suspended vector fields. Then for `R > 1` the
-realization `D_{w_R} : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` of the linearized Floer operator of
-the capped datum along `w_R = preglueEnd 1 x_1 u v R` has closed range. -/
+/-- *The linearized operator along the capped input-exchange family pre-glued at its input end has
+closed range.* Under the hypotheses of
+{name}`memLp_floerConformalJetCoeff_cappedExchangePerturbation_preglueEnd`, let {lean}`J` be
+compatible with {lean}`ω` on the capped surface, let the loop $`x_{\infty}` of the recentred output
+end be a nondegenerate orbit of the end Hamiltonian $`H'_{\infty}`, and let $`x_1` and {lean}`y` be
+orbits of $`H'_1`, with {lean}`y` nondegenerate, the end Hamiltonians having globally Lipschitz
+suspended vector fields. Then for $`R > 1` the realization
+$`D_{w_R} : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` of the
+linearized Floer operator of the capped datum along
+$`w_R = \operatorname{preglueEnd}(1, x_1, u, v, R)` has closed range. -/
 theorem isClosed_range_floerConformalSobolevOperator_cappedExchangePerturbation_preglueEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L c : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
@@ -576,24 +602,29 @@ section Surjective
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **The linearized operator along the capped input-exchange family pre-glued at its output end
-is onto for long necks.** Let `H_q` be jointly `C⁴` period-one Hamiltonians, whose end Hamiltonians
-`H'_q` have globally Lipschitz suspended vector fields, and let `L > 4` and `0 ≤ c ≤ 1`. Let `J` be
-`C³` and compatible with `ω` on the capped surface `ℂ ∖ {1}` times `F`, equal beyond the height
-`R₁` of the input end at `1` to the structures `J_e,1(t)`, and beyond the height `2` of the output
-end recentred at `c` to `J_e,∞(t)`, for `C²` families `J_e`. Let `u` be `C³` on `ℂ ∖ {1}` and solve
-the Floer equation of the capped input-exchange datum `TauCeti.Floer.cappedExchangePerturbation H L
-c` beyond `R₁` on the input end and beyond `2` on the recentred output end, with loops converging on
-the input end to a nondegenerate orbit `x_1` and slice defects tending to zero, and converging in
-`C¹` at the exponential rate `κ` to an orbit `x_∞` along the recentred output end. Let `v` be a `C³`
-Floer cylinder for `J_e,∞(t)` and `H'_∞(t) dt`, of period one in `t`, converging in `C¹` at the rate
-`κ` to `x_∞` as `s → -∞`, and with loops converging to a nondegenerate orbit `y` as `s → ∞` with
-slice defects tending to zero. Suppose that the formal adjoints `D^*_u` and `D^*_v` satisfy the
-injectivity estimates under which the cokernel along the pre-glued capped family vanishes, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Cokernel`. Then for every
-large gluing parameter `R` the realization `D_{w_R} : W^{1,2}_0(ℂ ∖ {1}, F) → L²(ℂ ∖ {1}, F)` of
-the linearized Floer operator of the capped datum along the map
-`w_R = preglueAffineEnd c 1 ∞ x_∞ u v R` pre-glued at the recentred output end is onto. -/
+/-- *The linearized operator along the capped input-exchange family pre-glued at its output end is
+onto for long necks.* Let $`H_q` be jointly $`C^4` period-one Hamiltonians, whose end Hamiltonians
+$`H'_q` have globally Lipschitz suspended vector fields, and let $`L > 4` and $`0 \le c \le 1`. Let
+{lean}`J` be $`C^3` and compatible with {lean}`ω` on the capped surface
+$`\mathbb{C} \setminus \{1\}` times {lean}`F`, equal beyond the height {lean}`R₁` of the input end
+at $`1` to the structures $`J_e,1(t)`, and beyond the height $`2` of the output end recentred at
+{lean}`c` to $`J_e,\infty(t)`, for $`C^2` families $`J_e`. Let {lean}`u` be $`C^3` on
+$`\mathbb{C} \setminus \{1\}` and solve the Floer equation of the capped input-exchange datum
+{lean}`TauCeti.Floer.cappedExchangePerturbation H L c` beyond {lean}`R₁` on the input end and beyond
+$`2` on the recentred output end, with loops converging on the input end to a nondegenerate orbit
+$`x_1` and slice defects tending to zero, and converging in $`C^1` at the exponential rate {lean}`κ`
+to an orbit $`x_{\infty}` along the recentred output end. Let {lean}`v` be a $`C^3` Floer cylinder
+for $`J_e,\infty(t)` and $`H'_{\infty}(t) dt`, of period one in $`t`, converging in $`C^1` at the
+rate {lean}`κ` to $`x_{\infty}` as $`s \to -\infty`, and with loops converging to a nondegenerate
+orbit {lean}`y` as $`s \to \infty` with slice defects tending to zero. Suppose that the formal
+adjoints $`D^*_u` and $`D^*_v` satisfy the injectivity estimates under which the cokernel along the
+pre-glued capped family vanishes, in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.Cokernel`. Then for
+every large gluing parameter $`R` the realization
+$`D_{w_R} : W^{1,2}_0(\mathbb{C} \setminus \{1\}, F) \to L^2(\mathbb{C} \setminus \{1\}, F)` of the
+linearized Floer operator of the capped datum along the map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x_{\infty}, u, v, R)` pre-glued at the
+recentred output end is onto. -/
 theorem
 eventually_surjective_floerConformalSobolevOperator_cappedExchangePerturbation_preglueAffineEnd
     (ω : SymplecticForm F) {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -717,25 +748,28 @@ eventually_orthogonal_range_floerConformalSobolevOperator_preglueAffineEnd_eq_bo
   have := hcl.completeSpace_coe
   exact LinearMap.range_eq_top.1 (Submodule.orthogonal_eq_bot_iff.1 hperp)
 
-/-- **The linearized operator along the capped input-exchange family pre-glued at its input end is
-onto for long necks.** Let `H_q` be jointly `C⁴` period-one Hamiltonians, whose end Hamiltonians
-`H'_q` have globally Lipschitz suspended vector fields, and let `L > 4` and `0 ≤ c ≤ 1`. Let `J` be
-`C³` and compatible with `ω` on the capped surface `ℂ ∖ {1}` times `F`, equal beyond the height `2`
-of the input end at `1` to the structures `J_e,1(t)`, and beyond the height `R₁` of the output end
-recentred at `c` to `J_e,∞(t)`, for `C²` families `J_e`. Let `u` be `C³` on `ℂ ∖ {1}` and solve the
-Floer equation of the capped input-exchange datum `TauCeti.Floer.cappedExchangePerturbation H L c`
-beyond `2` on the input end and beyond `R₁` on the recentred output end, converging in `C¹` at the
-exponential rate `κ` to an orbit `x_1` along the input end, and with loops converging on the
-recentred output end to a nondegenerate orbit `x_∞` and slice defects tending to zero. Let `v` be a
-`C³` Floer cylinder for `J_e,1(t)` and `H'_1(t) dt`, of period one in `t`, converging in `C¹` at
-the rate `κ` to `x_1` as `s → -∞`, and with loops converging to a nondegenerate orbit `y` as
-`s → ∞` with slice defects tending to zero. Suppose that the formal adjoints `D^*_u` and `D^*_v`
-satisfy the injectivity estimates under which the cokernel along the capped family pre-glued at its
-input end vanishes,
-`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_cappedExchange`.
-Then for every large gluing parameter `R` the realization
-`D_{w_R} : W^{1,2}_0(ℂ ∖ {1}, F) → L²(ℂ ∖ {1}, F)` of the linearized Floer operator of the capped
-datum along the map `w_R = preglueEnd 1 x_1 u v R` pre-glued at the input end is onto. -/
+/-- *The linearized operator along the capped input-exchange family pre-glued at its input end is
+onto for long necks.* Let $`H_q` be jointly $`C^4` period-one Hamiltonians, whose end Hamiltonians
+$`H'_q` have globally Lipschitz suspended vector fields, and let $`L > 4` and $`0 \le c \le 1`. Let
+{lean}`J` be $`C^3` and compatible with {lean}`ω` on the capped surface
+$`\mathbb{C} \setminus \{1\}` times {lean}`F`, equal beyond the height $`2` of the input end at $`1`
+to the structures $`J_e,1(t)`, and beyond the height {lean}`R₁` of the output end recentred at
+{lean}`c` to $`J_e,\infty(t)`, for $`C^2` families $`J_e`. Let {lean}`u` be $`C^3` on
+$`\mathbb{C} \setminus \{1\}` and solve the Floer equation of the capped input-exchange datum
+{lean}`TauCeti.Floer.cappedExchangePerturbation H L c` beyond $`2` on the input end and beyond
+{lean}`R₁` on the recentred output end, converging in $`C^1` at the exponential rate {lean}`κ` to an
+orbit $`x_1` along the input end, and with loops converging on the recentred output end to a
+nondegenerate orbit $`x_{\infty}` and slice defects tending to zero. Let {lean}`v` be a $`C^3` Floer
+cylinder for $`J_e,1(t)` and $`H'_1(t) dt`, of period one in $`t`, converging in $`C^1` at the rate
+{lean}`κ` to $`x_1` as $`s \to -\infty`, and with loops converging to a nondegenerate orbit
+{lean}`y` as $`s \to \infty` with slice defects tending to zero. Suppose that the formal adjoints
+$`D^*_u` and $`D^*_v` satisfy the injectivity estimates under which the cokernel along the capped
+family pre-glued at its input end vanishes,
+{name}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot_of_cappedExchange`.
+Then for every large gluing parameter $`R` the realization
+$`D_{w_R} : W^{1,2}_0(\mathbb{C} \setminus \{1\}, F) \to L^2(\mathbb{C} \setminus \{1\}, F)` of the
+linearized Floer operator of the capped datum along the map
+$`w_R = \operatorname{preglueEnd}(1, x_1, u, v, R)` pre-glued at the input end is onto. -/
 theorem eventually_surjective_floerConformalSobolevOperator_cappedExchangePerturbation_preglueEnd
     (ω : SymplecticForm F) {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 4 (uncurry (H q))) {L c : ℝ} (hL : 4 < L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)

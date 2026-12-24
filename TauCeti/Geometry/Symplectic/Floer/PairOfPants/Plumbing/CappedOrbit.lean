@@ -8,67 +8,73 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CappedOrbit
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Asymptotic
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.GluedDisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a plumbed four-punctured sphere at its capped asymptotic orbits
 
-Plumb the output end at `∞` of a pair of pants `S'`, with Hamiltonians `Ha`, into the input end
-`q ≠ ∞` of a pair of pants `S`, with Hamiltonians `Hb`, `Hb q = Ha ∞`, along a neck of length
-`L > 4`, through the plumbing map `ψ`, with the plumbed perturbation `K`
-(`TauCeti.Floer.plumbedPerturbation`). For a map `u` of the four-punctured sphere
-`Σ_L = ℂ ∖ {0, 1, ψ(1)}` into a manifold `M` with a nondegenerate two-form `ω`, the energy identity
-`∫ E = ∫ u^*ω + (Hamiltonian terms at the asymptotic loops) - ∫ R_K(u)`
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`) keeps the area
-`∫ u^*ω` as a separate term, which on a target that is not symplectically aspherical depends on the
-homotopy class of `u`. This file writes it through capped actions of the four asymptotic orbits, as
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CappedOrbit` does for one pair of pants.
+Plumb the output end at $`\infty` of a pair of pants $`S'`, with Hamiltonians $`H_a`, into the input
+end $`q \ne \infty` of a pair of pants $`S`, with Hamiltonians $`H_b`, $`Hb(q) = Ha(\infty)`, along
+a neck of length $`L > 4`, through the plumbing map $`\psi`, with the plumbed perturbation $`K`
+({name}`TauCeti.Floer.plumbedPerturbation`). For a map $`u` of the four-punctured sphere
+$`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}` into a manifold $`M` with a nondegenerate
+two-form $`\omega`, the energy identity
+$`\int E = \int u^*\omega + (\text{Hamiltonian terms at the asymptotic loops}) - \int R_K(u)`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`)
+keeps the area $`\int u^*\omega` as a separate term, which on a target that is not symplectically
+aspherical depends on the homotopy class of $`u`. This file writes it through capped actions of the
+four asymptotic orbits, as
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CappedOrbit` does for one pair of
+pants.
 
-Cap the inputs of the inserted pair of pants by discs `D₀`, `D₁` and the other input `r` of the
-receiving one by a disc `D`, and the output by the cap glued from them along `u`
-(`TauCeti.Floer.plumbedGluedDisc`), whose area is computed in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.GluedDisc`. Then
+Cap the inputs of the inserted pair of pants by discs $`D_0`, $`D_1` and the other input $`r` of the
+receiving one by a disc $`D`, and the output by the cap glued from them along $`u`
+({name}`TauCeti.Floer.plumbedGluedDisc`), whose area is computed in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.GluedDisc`. Then
 
-`∫ E = A(x'₀, D₀ ⋆ u|₀) + A(x'₁, D₁ ⋆ u|₁) + A(x_r, D ⋆ u|_r) - A(x_∞, output cap ⋆ u|_∞)
-  - ∫ R_K(u)`
+$`\int E = A(x'_0, D_0 \star u|_0) + A(x'_1, D_1 \star u|_1) + A(x_r, D \star u|_r) - A(x_\infty, \text{output cap} \star u|_\infty) - \int R_K(u)`
 
-for the asymptotic capped actions `A` (`TauCeti.Floer.asymptoticCappedAction`), each capped by its
-cap followed by `u` along its end
-(`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_eq_asymptoticCappedAction` in
-`TauCeti.SmoothTwoForm`). The output cap is the cap glued from the input caps along `u`, so
-relative to these caps the class of `u` vanishes. With the curvature bound of the plumbed
-perturbation, uniform in `L`, the energy is at most this combination of capped actions plus
-`∑ Ba + ∑ Bb`
-(`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_le_asymptoticCappedAction_add`),
+for the asymptotic capped actions $`A` ({name}`TauCeti.Floer.asymptoticCappedAction`), each capped
+by its cap followed by $`u` along its end
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_eq_asymptoticCappedAction)}`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_eq_asymptoticCappedAction`
+in {name}`TauCeti.SmoothTwoForm`). The output cap is the cap glued from the input caps along $`u`,
+so relative to these caps the class of $`u` vanishes. With the curvature bound of the plumbed
+perturbation, uniform in $`L`, the energy is at most this combination of capped actions plus
+$`\sum Ba + \sum Bb`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_le_asymptoticCappedAction_add)}`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_le_asymptoticCappedAction_add`),
 and for a Floer solution with tame almost complex structures the combination is at least
-`-(∑ Ba + ∑ Bb)`
-(`IsNondegenerate.neg_sum_add_sum_le_asymptoticCappedAction_of_plumbedPerturbation`, both in
-`TauCeti.SmoothTwoForm`): the action of the output, capped by the cap glued from the caps of the
-inputs, is at most the sum of the capped actions of the three inputs plus a constant independent
-of the neck length. These are the energy cutoff and the action bound behind the support of the
-counts of the broken compositions of the pair-of-pants product.
+$`-(\sum Ba + \sum Bb)`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_sum_le_asymptoticCappedAction_of_plumbedPerturbation)}`IsNondegenerate.neg_sum_add_sum_le_asymptoticCappedAction_of_plumbedPerturbation`,
+both in {name}`TauCeti.SmoothTwoForm`): the action of the output, capped by the cap glued from the
+caps of the inputs, is at most the sum of the capped actions of the three inputs plus a constant
+independent of the neck length. These are the energy cutoff and the action bound behind the support
+of the counts of the broken compositions of the pair-of-pants product.
 
 ## Main results
 
-* `TauCeti.Floer.setIntegral_add_sum_add_sum_eq_asymptoticCappedAction_plumbedGluedDisc`: the
-  symplectic area plus the Hamiltonian terms at the loops of the four ends is the combination of
+* {forward}`TauCeti.Floer.setIntegral_add_sum_add_sum_eq_asymptoticCappedAction_plumbedGluedDisc`:
+  the symplectic area plus the Hamiltonian terms at the loops of the four ends is the combination of
   the capped actions, with no Floer equation involved.
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_eq_asymptoticCappedAction`: the
-  energy identity at the capped asymptotic orbits.
-* `IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_le_asymptoticCappedAction_add`
-  and `IsNondegenerate.neg_sum_add_sum_le_asymptoticCappedAction_of_plumbedPerturbation`: the
-  energy cutoff and the action bound, uniform in the neck length.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_eq_asymptoticCappedAction)}`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_eq_asymptoticCappedAction`:
+  the energy identity at the capped asymptotic orbits.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_le_asymptoticCappedAction_add)}`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_le_asymptoticCappedAction_add`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_sum_le_asymptoticCappedAction_of_plumbedPerturbation)}`IsNondegenerate.neg_sum_add_sum_le_asymptoticCappedAction_of_plumbedPerturbation`:
+  the energy cutoff and the action bound, uniform in the neck length.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   capped orbits and the energy of the pair of pants.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimates for compositions of pair-of-pants products.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity of perturbed pseudoholomorphic curves.
 -/
 
@@ -84,13 +90,15 @@ namespace TauCeti.Floer
 variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] {q : Puncture} {L : ℝ}
 
-/-- **The topological energy of a plumbed sphere through the caps of its ends.** The symplectic
-area of a map `u` of the plumbed four-punctured sphere, plus the Hamiltonian terms at any loops
-`xa`, `xb` of its four outer ends, with the sign `+` on the inputs and `-` on the output, is the
-asymptotic capped actions of the three inputs at these loops minus that of the output, for the caps
-of `TauCeti.Floer.setIntegral_plumbedSphere_eq_rectangleIntegral_plumbedGluedDisc`: the inputs
-capped by `D₀`, `D₁` and `D` followed by `u` along their ends, the output by the cap glued from them
-along `u` (`TauCeti.Floer.plumbedGluedDisc`) followed by `u` along the output end. -/
+/-- *The topological energy of a plumbed sphere through the caps of its ends.* The symplectic area
+of a map {lean}`u` of the plumbed four-punctured sphere, plus the Hamiltonian terms at any loops
+{lean}`xa`, {lean}`xb` of its four outer ends, with the sign $`+` on the inputs and $`-` on the
+output, is the asymptotic capped actions of the three inputs at these loops minus that of the
+output, for the caps of
+{name}`TauCeti.Floer.setIntegral_plumbedSphere_eq_rectangleIntegral_plumbedGluedDisc`: the inputs
+capped by {lean}`D₀`, {lean}`D₁` and {lean}`D` followed by {lean}`u` along their ends, the output by
+the cap glued from them along {lean}`u` ({name}`TauCeti.Floer.plumbedGluedDisc`) followed by
+{lean}`u` along the output end. -/
 theorem setIntegral_add_sum_add_sum_eq_asymptoticCappedAction_plumbedGluedDisc
     [IsManifold I (⊤ : ℕ∞) M] (ω : SmoothTwoForm I M) (hq : q ≠ inf)
     {r : Puncture} (hrq : r ≠ q) (hr : r ≠ inf) (hL : 4 < L) {Ha Hb : Puncture → ℝ → M → ℝ}
@@ -153,20 +161,21 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [FiniteDimensional ℝ E] {ω : SmoothTwoForm I M} {Ha Hb : Puncture → ℝ → M → ℝ}
   {q : Puncture} {L : ℝ}
 
-/-- **The energy identity on a plumbed four-punctured sphere at its capped asymptotic orbits.**
-Plumb the output end of a pair of pants with bounded period-one `C¹` Hamiltonians `Ha` into the
-input end `q ≠ ∞` of one with bounded period-one `C¹` Hamiltonians `Hb`, with `Hb q = Ha ∞`, along
-a neck of length `L > 4`, through the plumbing map `ψ`, for Hamiltonians on a finite-dimensional
-manifold with a nondegenerate two-form `ω`. Let `u` be a map of the plumbed sphere, under the
-hypotheses of `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`,
-with asymptotic loops `xa` along the inputs of the inserted pair of pants and `xb` along the
-remaining input `r` and the output of the receiving one. Cap the inputs of the inserted pair of
-pants by `C¹` maps `D₀`, `D₁` sharing their seam, and the input `r` by a `C¹` map `D` sharing its
-seam with the cap of the receiving input carried through the neck. Then the energy of `u` is the
-asymptotic capped actions of the three inputs, each capped by its cap followed by `u` along its
-end, minus that of the output, capped by the cap glued from them along `u`
-(`TauCeti.Floer.plumbedGluedDisc`) followed by `u` along the output end, minus the integrated
-curvature. -/
+/-- *The energy identity on a plumbed four-punctured sphere at its capped asymptotic orbits.* Plumb
+the output end of a pair of pants with bounded period-one $`C^1` Hamiltonians {lean}`Ha` into the
+input end $`q \ne \infty` of one with bounded period-one $`C^1` Hamiltonians {lean}`Hb`, with
+{lean}`Hb q = Ha inf`, along a neck of length $`L > 4`, through the plumbing map $`\psi`, for
+Hamiltonians on a finite-dimensional manifold with a nondegenerate two-form {lean}`ω`. Let {lean}`u`
+be a map of the plumbed sphere, under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`, with
+asymptotic loops {lean}`xa` along the inputs of the inserted pair of pants and {lean}`xb` along the
+remaining input {lean}`r` and the output of the receiving one. Cap the inputs of the inserted pair
+of pants by $`C^1` maps {lean}`D₀`, {lean}`D₁` sharing their seam, and the input {lean}`r` by a
+$`C^1` map {lean}`D` sharing its seam with the cap of the receiving input carried through the neck.
+Then the energy of {lean}`u` is the asymptotic capped actions of the three inputs, each capped by
+its cap followed by {lean}`u` along its end, minus that of the output, capped by the cap glued from
+them along {lean}`u` ({name}`TauCeti.Floer.plumbedGluedDisc`) followed by {lean}`u` along the output
+end, minus the integrated curvature. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_eq_asymptoticCappedAction
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q) (hr : r ≠ inf)
     (hHa : ∀ p, Periodic (Ha p) 1) (hHb : ∀ p, Periodic (Hb p) 1)
@@ -226,11 +235,11 @@ theorem IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_eq_asymp
     hxb hE hA, setIntegral_add_sum_add_sum_eq_asymptoticCappedAction_plumbedGluedDisc ω hq hrq hr
       hL hu hA hD₀ hD₁ hD h₀₁ h₁₀ h₀ h₁ hDr hs₀ hs₁ xa xb]
 
-/-- **The energy cutoff on a plumbed four-punctured sphere.** Under the hypotheses of
-`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_eq_asymptoticCappedAction`, the
-energy of `u` is at most the asymptotic capped actions of the three inputs minus that of the
-output, plus `∑ p, Ba p + ∑ p, Bb p`, whatever the neck length `L > 4`. So an upper bound on the
-capped actions bounds the energy. -/
+/-- *The energy cutoff on a plumbed four-punctured sphere.* Under the hypotheses of
+{name}`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_eq_asymptoticCappedAction`,
+the energy of {lean}`u` is at most the asymptotic capped actions of the three inputs minus that of
+the output, plus {lean}`∑ p, Ba p + ∑ p, Bb p`, whatever the neck length $`L > 4`. So an upper bound
+on the capped actions bounds the energy. -/
 theorem
     IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_le_asymptoticCappedAction_add
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q) (hr : r ≠ inf)
@@ -287,15 +296,15 @@ theorem
     hL hu hA hD₀ hD₁ hD h₀₁ h₁₀ h₀ h₁ hDr hs₀ hs₁ xa xb (Ha := Ha) (Hb := Hb)
   linarith
 
-/-- **The capped asymptotic actions of a Floer solution on a plumbed sphere are bounded below.**
-Under the hypotheses of
-`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_eq_asymptoticCappedAction`, other
-than the integrability of the energy density, let `u` solve the Floer equation
-`(du - X_K)^{0,1} = 0` for almost complex structures `J z` on the tangent spaces `T_{u(z)} M` tamed
-by the two-form. Then the asymptotic capped actions of the three
-inputs minus that of the output, capped by the cap glued from the input caps along `u`, is at least
-`-(∑ p, Ba p + ∑ p, Bb p)`, whatever the neck length `L > 4`: the action of the output, so capped,
-is at most the sum of the capped actions of the inputs plus that constant. -/
+/-- *The capped asymptotic actions of a Floer solution on a plumbed sphere are bounded below.* Under
+the hypotheses of
+{name}`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_eq_asymptoticCappedAction`,
+other than the integrability of the energy density, let {lean}`u` solve the Floer equation
+$`(du - X_K)^{0,1} = 0` for almost complex structures $`J(z)` on the tangent spaces $`T_{u(z)} M`
+tamed by the two-form. Then the asymptotic capped actions of the three inputs minus that of the
+output, capped by the cap glued from the input caps along {lean}`u`, is at least
+{lean}`-(∑ p, Ba p + ∑ p, Bb p)`, whatever the neck length $`L > 4`: the action of the output, so
+capped, is at most the sum of the capped actions of the inputs plus that constant. -/
 theorem IsNondegenerate.neg_sum_add_sum_le_asymptoticCappedAction_of_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q) (hr : r ≠ inf)
     (hHa : ∀ p, Periodic (Ha p) 1) (hHb : ∀ p, Periodic (Hb p) 1)

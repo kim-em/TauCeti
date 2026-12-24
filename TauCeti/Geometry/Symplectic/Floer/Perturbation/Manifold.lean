@@ -8,21 +8,23 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.CovariantLinearization
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Localized.Detection
 
+set_option doc.verso true
+
 /-!
 # Hamiltonian coefficient directions of the intrinsic Floer operator
 
-For a map into a manifold, varying the two Hamiltonian coefficients of the Floer operator
-has derivative `-X_δKs - J X_δKt`, in the actual tangent fiber at the image point. In fact,
-the dependence on the real coefficient is affine. Compactly supported smooth variations
-of the first coefficient realize every vector at a chosen domain point, while leaving
-prescribed data outside any chosen domain/target neighborhood unchanged.
+For a map into a manifold, varying the two Hamiltonian coefficients of the Floer operator has
+derivative $`-X_{\delta K_s} - J X_{\delta K_t}`, in the actual tangent fiber at the image point. In
+fact, the dependence on the real coefficient is affine. Compactly supported smooth variations of the
+first coefficient realize every vector at a chosen domain point, while leaving prescribed data
+outside any chosen domain/target neighborhood unchanged.
 
 A continuous covector field along a map which annihilates all these coefficient derivatives
 vanishes. This follows from the intrinsic Hamiltonian detection theorem
-`SmoothTwoForm.IsNondegenerate.exists_contMDiff_integral_apply_hamiltonianVectorField_pos`.
-It applies to constant as well as nonconstant maps: there is no injectivity hypothesis.
-The covector is continuous as a section of the cotangent bundle, not just as a function
-under a set-theoretic identification of tangent fibers.
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_contMDiff_integral_apply_hamiltonianVectorField_pos)}`SmoothTwoForm.IsNondegenerate.exists_contMDiff_integral_apply_hamiltonianVectorField_pos`.
+It applies to constant as well as nonconstant maps: there is no injectivity hypothesis. The covector
+is continuous as a section of the cotangent bundle, not just as a function under a set-theoretic
+identification of tangent fibers.
 
 The domain here is a coordinate plane, and the target is an actual manifold. Neither a
 connection nor closedness of the nondegenerate two-form is needed for coefficient variation.
@@ -32,7 +34,7 @@ its test Hamiltonians can be confined to an arbitrarily small neighborhood in a 
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   Section 8.1 (Hamiltonian variations in the universal inhomogeneous curve operator).
 -/
 
@@ -66,7 +68,7 @@ theorem floerOperator_add_smul (δKs δKt : ℝ × ℝ → M → ℝ) (z : ℝ �
   simp only [map_sub, map_add, map_smul, smul_add]
   abel
 
-/-- Varying only the first Hamiltonian coefficient changes the operator by `-r X_δK`.
+/-- Varying only the first Hamiltonian coefficient changes the operator by $`-r X_{\delta}K`.
 There is no differentiability requirement on the unchanged second coefficient. -/
 theorem floerOperator_add_smul_left (δK : ℝ × ℝ → M → ℝ) (z : ℝ × ℝ)
     (hKs : MDifferentiableAt I 𝓘(ℝ) (Ks z) (u z))

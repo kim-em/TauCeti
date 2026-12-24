@@ -15,82 +15,89 @@ import TauCeti.Analysis.Complex.RealChart.Mul
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Affine
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex.EquivRealProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a cylinder operator into an end of a sphere with moving input ends
 
-A sphere with moving input ends is the plane minus the centers `c i` of its input ends, with
-nonzero scales `a i`, and an output end at `∞`; the associativity family of the pair-of-pants
-product lives on such spheres. Its ends are charted by `TauCeti.Floer.movingEndChart c a e`: the
-input end `i` by `ψ_i = realChart (z ↦ c i + a i φ₀(z))`, the output end by the positive end chart
-`φ'_∞` of the pair of pants. Gluing a Floer cylinder that breaks off an end `e` needs a right
-inverse of the linearized operator along the pre-glued map, bounded independently of the neck
-length. This file states that estimate for first-order operators on the sphere minus the centers,
-realized on `W^{1,2}_0` of the cylindrical weight `ρ = TauCeti.Floer.movingEndsWeight c`, into
-whose end `e` the operator of a cylinder is glued
-(`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`), by supplying
-the two inputs of the gluing estimate on a domain with a conformal band chart,
-`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`.
+A sphere with moving input ends is the plane minus the centers $`c(i)` of its input ends, with
+nonzero scales $`a(i)`, and an output end at $`\infty`; the associativity family of the
+pair-of-pants product lives on such spheres. Its ends are charted by
+{forward_lean}`TauCeti.Floer.movingEndChart c a e`: the input end $`i` by $`\psi_i` =
+{name}`TauCeti.Complex.realChart` of $`z \mapsto c(i) + a(i) \varphi_0(z)`, the output end by the
+positive end chart $`\varphi'_{\infty}` of the pair of pants. Gluing a Floer cylinder that breaks
+off an end $`e` needs a right inverse of the linearized operator along the pre-glued map, bounded
+independently of the neck length. This file states that estimate for first-order operators on the
+sphere minus the centers, realized on $`W^{1,2}_0` of the cylindrical weight $`\rho` =
+{forward_lean}`TauCeti.Floer.movingEndsWeight c`, into whose end $`e` the operator of a cylinder is
+glued ({forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`),
+by supplying the two inputs of the gluing estimate on a domain with a conformal band chart,
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`.
 
-* **The ends as band charts.** Each end chart is a conformal band chart of the sphere minus the
-  centers (`TauCeti.Floer.movingEndBandChart`): the output end chart is the band chart `φ'_∞` of the
-  pair of pants, and the input end chart `ψ_i` is the band chart `φ'_0` of the end `0` of the pair
-  of pants moved by `w ↦ c i + a i w` (`TauCeti.ConformalBandChart.mulLeft`,
-  `TauCeti.ConformalBandChart.translate`), each read on the sphere minus the centers, which has
-  full measure (`TauCeti.ConformalBandChart.ofAeMem`). Its chart is the end chart
-  (`TauCeti.Floer.movingEndBandChart_chart`), its first band coordinate is the longitudinal
-  coordinate of the end (`TauCeti.Floer.fst_movingEndBandChart_bandCoord`), its center is the
-  center of the end (`TauCeti.Floer.movingEndBandChart_center`) and its conformal scale is
-  `2π |w - c_e|` at the point `w` it reaches (`TauCeti.Floer.movingEndBandChart_scale`). If the
-  discs `|w - c i| < |a i| / 2` are disjoint and inside the disc `|w| ≤ 2 exp (2π)`, the weighted
-  conformal scale `r √ρ` is bounded beyond the height `2` of every end
-  (`TauCeti.Floer.exists_forall_movingEndBandChart_scale_mul_sqrt_le`). It is at least `1` beyond
-  the height `0` of every end (`TauCeti.Floer.one_le_movingEndBandChart_scale_mul_sqrt`), and the
-  chart of an end leaves every compact subset of the sphere minus the centers
-  (`TauCeti.Floer.exists_forall_le_fst_movingEndBandChart_chart_notMem`): the further inputs of
-  the index of glued operators, in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Gluing.Index`. Far out on an input end
-  whose center is distinct from the others, `r √ρ` tends to `2π`
-  (`TauCeti.Floer.tendsto_movingEndBandChart_some_scale_mul_sqrt_movingEndsWeight`), the factor
-  that relates the jet coefficients of the transfer on `W^{1,2}` and on `W^{1,p}` there.
-* **The far-end transfer.** The cutoff of the end `e` at the height `3`
-  (`TauCeti.Floer.movingEndFarCutoff`) is the end cutoff `TauCeti.Floer.endCutoff` of the pair of
-  pants, read on an input end `i` through `w ↦ (w - c i) / a i`. It is radial about the center of
-  the end, vanishes below the height `2` and is `1` beyond the height `4` of the end. Its
-  derivative decays like the inverse distance to the center, and its support avoids the other
-  centers. So the jet coefficient of the
-  transfer along the end chart with this cutoff is bounded
-  (`TauCeti.Floer.exists_forall_norm_transferCoeff_movingEndFarCutoff_le`), vanishes below the
-  height `2` (`TauCeti.Floer.transferCoeff_movingEndFarCutoff_of_le_two`) and, beyond the height
-  `4`, is that of the cutoff `1` (`TauCeti.Floer.transferCoeff_movingEndFarCutoff_of_four_le`),
-  and the transfer is a bounded operator `TauCeti.Floer.movingEndFarTransfer` from
-  `W^{1,2}(ℝ × S¹, V)` to `W^{1,2}_0` of the sphere minus the centers.
+* *The ends as band charts.* Each end chart is a conformal band chart of the sphere minus the
+  centers ({forward}`TauCeti.Floer.movingEndBandChart`): the output end chart is the band chart
+  $`\varphi'_{\infty}` of the pair of pants, and the input end chart $`\psi_i` is the band chart
+  $`\varphi'_0` of the end $`0` of the pair of pants moved by $`w \mapsto c i + a i w`
+  ({name}`TauCeti.ConformalBandChart.mulLeft`, {name}`TauCeti.ConformalBandChart.translate`), each
+  read on the sphere minus the centers, which has full measure
+  ({name}`TauCeti.ConformalBandChart.ofAeMem`). Its chart is the end chart
+  ({forward}`TauCeti.Floer.movingEndBandChart_chart`), its first band coordinate is the longitudinal
+  coordinate of the end ({forward}`TauCeti.Floer.fst_movingEndBandChart_bandCoord`), its center is
+  the center of the end ({forward}`TauCeti.Floer.movingEndBandChart_center`) and its conformal scale
+  is $`2\pi |w - c_e|` at the point $`w` it reaches
+  ({forward}`TauCeti.Floer.movingEndBandChart_scale`). If the discs $`|w - c(i)| < |a(i)| / 2` are
+  disjoint and inside the disc $`|w| \le 2 \exp (2\pi)`, the weighted conformal scale
+  $`r \sqrt{\rho}` is bounded beyond the height $`2` of every end
+  ({forward}`TauCeti.Floer.exists_forall_movingEndBandChart_scale_mul_sqrt_le`). It is at least $`1`
+  beyond the height $`0` of every end
+  ({forward}`TauCeti.Floer.one_le_movingEndBandChart_scale_mul_sqrt`), and the chart of an end
+  leaves every compact subset of the sphere minus the centers
+  ({forward}`TauCeti.Floer.exists_forall_le_fst_movingEndBandChart_chart_notMem`): the further
+  inputs of the index of glued operators, in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Gluing.Index`. Far out
+  on an input end whose center is distinct from the others, $`r \sqrt{\rho}` tends to $`2\pi`
+  ({forward}`TauCeti.Floer.tendsto_movingEndBandChart_some_scale_mul_sqrt_movingEndsWeight`), the
+  factor that relates the jet coefficients of the transfer on $`W^{1,2}` and on $`W^{1,p}` there.
+* *The far-end transfer.* The cutoff of the end $`e` at the height $`3`
+  ({forward}`TauCeti.Floer.movingEndFarCutoff`) is the end cutoff {name}`TauCeti.Floer.endCutoff` of
+  the pair of pants, read on an input end $`i` through $`w \mapsto (w - c i) / a i`. It is radial
+  about the center of the end, vanishes below the height $`2` and is $`1` beyond the height $`4` of
+  the end. Its derivative decays like the inverse distance to the center, and its support avoids the
+  other centers. So the jet coefficient of the transfer along the end chart with this cutoff is
+  bounded ({forward}`TauCeti.Floer.exists_forall_norm_transferCoeff_movingEndFarCutoff_le`),
+  vanishes below the height $`2`
+  ({forward}`TauCeti.Floer.transferCoeff_movingEndFarCutoff_of_le_two`) and, beyond the height $`4`,
+  is that of the cutoff $`1` ({forward}`TauCeti.Floer.transferCoeff_movingEndFarCutoff_of_four_le`),
+  and the transfer is a bounded operator {forward}`TauCeti.Floer.movingEndFarTransfer` from
+  $`W^{1,2}(\mathbb{R} \times S^1, V)` to $`W^{1,2}_0` of the sphere minus the centers.
 
 The hypotheses on the centers and scales are those of the Fredholm theory on spheres with moving
 input ends, which the members of the associativity family satisfy
-(`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`).
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity")}`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`).
 
 ## Main definitions
 
-* `TauCeti.Floer.movingEndBandChart`: the chart of an end of a sphere with moving input ends, as a
-  conformal band chart of the sphere minus the centers.
-* `TauCeti.Floer.movingEndFarCutoff`: the cutoff of an end at the height `3`.
-* `TauCeti.Floer.movingEndFarTransfer`: the transfer along the end chart with that cutoff, from
-  `W^{1,2}` of the cylinder to `W^{1,2}_0` of the sphere minus the centers.
+* {forward}`TauCeti.Floer.movingEndBandChart`: the chart of an end of a sphere with moving input
+  ends, as a conformal band chart of the sphere minus the centers.
+* {forward}`TauCeti.Floer.movingEndFarCutoff`: the cutoff of an end at the height $`3`.
+* {forward}`TauCeti.Floer.movingEndFarTransfer`: the transfer along the end chart with that cutoff,
+  from $`W^{1,2}` of the cylinder to $`W^{1,2}_0` of the sphere minus the centers.
 
 ## Main results
 
-* `TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`: operators
-  glued from an operator on the sphere minus the centers and a cylinder operator at an end have
-  right inverses bounded independently of the neck length, when the pieces have bounded right
+* {forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`:
+  operators glued from an operator on the sphere minus the centers and a cylinder operator at an end
+  have right inverses bounded independently of the neck length, when the pieces have bounded right
   inverses.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product through spheres with moving
   input ends, and on gluing Floer cylinders to their ends.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on uniformly bounded right inverses of the linearized operators along pre-glued maps.
 -/
 
@@ -114,10 +121,10 @@ section BandChart
 
 variable [Finite ι]
 
-/-- **The chart of an end of a sphere with moving input ends, as a conformal band chart** of the
-sphere minus the centers `c i`. For the output end it is the positive end chart `φ'_∞`; for the
-input end `i`, of nonzero scale, it is the positive end chart `φ'_0` of the end `0` of the pair of
-pants moved by `w ↦ c i + a i w`. -/
+/-- *The chart of an end of a sphere with moving input ends, as a conformal band chart* of the
+sphere minus the centers $`c(i)`. For the output end it is the positive end chart
+$`\varphi'_{\infty}`; for the input end $`i`, of nonzero scale, it is the positive end chart
+$`\varphi'_0` of the end $`0` of the pair of pants moved by $`w \mapsto c i + a i w`. -/
 def movingEndBandChart (c a : ι → ℂ) :
     (e : Option ι) → (∀ i, e = some i → a i ≠ 0) →
       ConformalBandChart {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i}
@@ -126,7 +133,7 @@ def movingEndBandChart (c a : ι → ℂ) :
       (Complex.equivRealProdCLM (c i))).ofAeMem (Complex.ae_forall_equivRealProdCLM_symm_ne c)
 
 /-- The transfer along the band chart of the output end has the jet coefficient of the transfer
-along the positive end chart `φ'_∞` of the pair of pants. -/
+along the positive end chart $`\varphi'_{\infty}` of the pair of pants. -/
 @[simp]
 theorem transferCoeff_movingEndBandChart_none {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] (ha : ∀ i, (none : Option ι) = some i → a i ≠ 0) (ρ β : ℝ × ℝ → ℝ) :
@@ -154,8 +161,8 @@ theorem movingEndBandChart_center (e : Option ι) (ha : ∀ i, e = some i → a 
   | some i =>
     simp [movingEndBandChart, realChart_apply, -Complex.equivRealProdCLM_apply]
 
-/-- A point of the plane is not the center of the band chart of an end exactly when, read in `ℂ`,
-it is not the center of the end. -/
+/-- A point of the plane is not the center of the band chart of an end exactly when, read in
+$`\mathbb{C}`, it is not the center of the end. -/
 theorem ne_movingEndBandChart_center_iff {e : Option ι} {ha : ∀ i, e = some i → a i ≠ 0}
     {z : ℝ × ℝ} :
     z ≠ (movingEndBandChart c a e ha).center ↔
@@ -174,8 +181,8 @@ theorem fst_movingEndBandChart_bandCoord (e : Option ι) (ha : ∀ i, e = some i
     simp [movingEndBandChart, endBandCoord_apply, realChart_apply,
       -Complex.equivRealProdCLM_apply]
 
-/-- **The conformal scale of the band chart of an end** at `ζ` is `2π |w - c_e|`, for the point
-`w` that the chart reaches and the center `c_e` of the end. -/
+/-- *The conformal scale of the band chart of an end* at {lean}`ζ` is $`2\pi |w - c_e|`, for the
+point $`w` that the chart reaches and the center $`c_e` of the end. -/
 theorem movingEndBandChart_scale (e : Option ι) (ha : ∀ i, e = some i → a i ≠ 0) (ζ : ℝ × ℝ) :
     (movingEndBandChart c a e ha).scale ζ =
       2 * π * ‖Complex.equivRealProdCLM.symm (movingEndChart c a e ζ) - movingEndCenter c e‖ := by
@@ -186,9 +193,9 @@ theorem movingEndBandChart_scale (e : Option ι) (ha : ∀ i, e = some i → a i
     simp [movingEndBandChart, positiveEndChartScale_apply, equivRealProdCLM_symm_realChart]
     ring
 
-/-- **The band coordinates of an end read sections of the cylinder as smooth maps away from its
-center.** A `Cⁿ` map of period one in the angular coordinate, read in the band coordinates of the
-end `e`, is `Cⁿ` at every point other than the center of the end. -/
+/-- *The band coordinates of an end read sections of the cylinder as smooth maps away from its
+center.* A $`C^n` map of period one in the angular coordinate, read in the band coordinates of the
+end {lean}`e`, is $`C^n` at every point other than the center of the end. -/
 theorem contDiffAt_comp_movingEndBandChart_bandCoord {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (e : Option ι) (ha : ∀ i, e = some i → a i ≠ 0) {n : WithTop ℕ∞}
     {F : ℝ × ℝ → E} (hF : ContDiff ℝ n F) (hFp : ∀ s t, F (s, t + 1) = F (s, t)) {z : ℝ × ℝ}
@@ -219,9 +226,9 @@ theorem contDiffAt_comp_movingEndBandChart_bandCoord {E : Type*} [NormedAddCommG
     rw [hb, ← comp_assoc]
     exact (contDiffAt_comp_endBandCoord zero hF hFp hAz).comp z hA.contDiffAt
 
-/-- **The chart of an end leaves every compact subset of the sphere minus the centers** far out
-on the end: for such a compact set `K` there is an `N` such that the chart of the end misses `K`
-wherever `s ≥ N`. -/
+/-- *The chart of an end leaves every compact subset of the sphere minus the centers* far out on the
+end: for such a compact set {lean}`K` there is an $`N` such that the chart of the end misses
+{lean}`K` wherever $`s \ge N`. -/
 theorem exists_forall_le_fst_movingEndBandChart_chart_notMem (e : Option ι)
     (ha : ∀ i, e = some i → a i ≠ 0) {K : Set (ℝ × ℝ)}
     (hKU : K ⊆ {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i}) (hK : IsCompact K) :
@@ -241,11 +248,11 @@ theorem exists_forall_le_fst_movingEndBandChart_chart_notMem (e : Option ι)
 
 variable [Fintype ι]
 
-/-- **The weighted conformal scale is bounded far out on every end.** If the discs
-`|w - c i| < |a i| / 2` of the input ends are pairwise disjoint and contained in the disc
-`|w| ≤ 2 exp (2π)`, then beyond the height `2` of every end the conformal scale `r` of its band
-chart and the cylindrical weight `ρ` of the sphere satisfy `r √ρ ≤ C`, for a constant `C`
-depending on the end. -/
+/-- *The weighted conformal scale is bounded far out on every end.* If the discs
+$`|w - c(i)| < |a(i)| / 2` of the input ends are pairwise disjoint and contained in the disc
+$`|w| \le 2 \exp (2\pi)`, then beyond the height $`2` of every end the conformal scale $`r` of its
+band chart and the cylindrical weight $`\rho` of the sphere satisfy $`r \sqrt{\rho} \le C`, for a
+constant $`C` depending on the end. -/
 theorem exists_forall_movingEndBandChart_scale_mul_sqrt_le (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) (e : Option ι) :
@@ -279,9 +286,9 @@ theorem exists_forall_movingEndBandChart_scale_mul_sqrt_le (ha : ∀ i, a i ≠ 
     exact norm_sub_sq_le_mul_inv_movingEndsWeight_of_pos_movingEndCoord_some ha hsep
       ((zero_lt_two.trans hζ).trans_eq (hcoord ζ).symm)
 
-/-- **The weighted conformal scale is at least `1` far out on every end.** Beyond the height `0` of
-every end, the conformal scale `r` of its band chart and the cylindrical weight `ρ` of the sphere
-satisfy `1 ≤ r √ρ`. -/
+/-- *The weighted conformal scale is at least $`1` far out on every end.* Beyond the height $`0` of
+every end, the conformal scale $`r` of its band chart and the cylindrical weight $`\rho` of the
+sphere satisfy $`1 \le r \sqrt{\rho}`. -/
 theorem one_le_movingEndBandChart_scale_mul_sqrt (e : Option ι)
     (ha : ∀ i, e = some i → a i ≠ 0) {ζ : ℝ × ℝ} (hζ : 0 < ζ.1) :
     1 ≤ (movingEndBandChart c a e ha).scale ζ *
@@ -313,11 +320,13 @@ theorem one_le_movingEndBandChart_scale_mul_sqrt (e : Option ι)
     have h1 := (inv_le_iff_one_le_mul₀ hs).1 (inv_sqrt_movingEndsWeight_le_norm_sub i hne)
     nlinarith [Real.two_le_pi]
 
-/-- **The conformal factor of a sphere with moving input ends at an input end.** If no other
-center coincides with the center `c i`, then read along the chart of the input end `i`, of nonzero
-scale, the conformal factor `r √ρ` of the cylindrical metric tends to `2π` as the height `s → ∞`:
-with `d = |w - c i|` at the point `w` of the chart it is `2π √(d² ρ(w))`, and
-`d² ρ(w) = 1 + ∑_{j ≠ i} d² / |w - c j|² + d² / (1 + |w|²)` tends to `1` as `w → c i`. -/
+/-- *The conformal factor of a sphere with moving input ends at an input end.* If no other center
+coincides with the center {lean}`c i`, then read along the chart of the input end {lean}`i`, of
+nonzero scale, the conformal factor $`r \sqrt{\rho}` of the cylindrical metric tends to $`2\pi` as
+the height $`s \to \infty`: with $`d = |w - c(i)|` at the point $`w` of the chart it is
+$`2\pi \sqrt{d^2 \rho(w)}`, and
+$`d^2 \rho(w) = 1 + \sum_{j \ne i} d^2 / |w - c(j)|^2 + d^2 / (1 + |w|^2)` tends to $`1` as
+$`w \to c i`. -/
 theorem tendsto_movingEndBandChart_some_scale_mul_sqrt_movingEndsWeight {i : ι}
     (ha : ∀ j, some i = some j → a j ≠ 0) (hc : ∀ j, j ≠ i → c j ≠ c i) :
     Tendsto (fun ζ ↦ (movingEndBandChart c a (some i) ha).scale ζ *
@@ -375,28 +384,29 @@ end BandChart
 
 section Cutoff
 
-/-- The cutoff of the end `e` of a sphere with moving input ends at the height `3`: the end cutoff
-`TauCeti.Floer.endCutoff ∞ 3` of the pair of pants on the output end, and on the input end `i` the
-end cutoff `TauCeti.Floer.endCutoff 0 3` of the end `0` read through `w ↦ (w - c i) / a i`, the
-radial cutoff `ψ(2 - 4 exp (12π) |w - c i|² / |a i|²)` about its center for the smooth transition
-function `ψ`. It vanishes below the height `2` of the end and is `1` beyond the height `4`. -/
+/-- The cutoff of the end $`e` of a sphere with moving input ends at the height $`3`: the end cutoff
+{lean}`TauCeti.Floer.endCutoff inf 3` of the pair of pants on the output end, and on the input end
+$`i` the end cutoff {lean}`TauCeti.Floer.endCutoff zero 3` of the end $`0` read through
+$`w \mapsto (w - c i) / a i`, the radial cutoff $`\psi(2 - 4 \exp(12\pi) |w - c(i)|^2 / |a(i)|^2)`
+about its center for the smooth transition function $`\psi`. It vanishes below the height $`2` of
+the end and is $`1` beyond the height $`4`. -/
 def movingEndFarCutoff (c a : ι → ℂ) : Option ι → ℝ × ℝ → ℝ
   | none => endCutoff inf 3
   | some i => endCutoff zero 3 ∘ realChart fun w ↦ (w - c i) / a i
 
-/-- On the output end, the cutoff is the end cutoff of `∞` at the height `3`. -/
+/-- On the output end, the cutoff is the end cutoff of $`\infty` at the height $`3`. -/
 @[simp]
 theorem movingEndFarCutoff_none (c a : ι → ℂ) : movingEndFarCutoff c a none = endCutoff inf 3 :=
   (rfl)
 
-/-- On the input end `i`, the cutoff is the end cutoff of `0` at the height `3` read through
-`w ↦ (w - c i) / a i`. -/
+/-- On the input end {lean}`i`, the cutoff is the end cutoff of $`0` at the height $`3` read through
+$`w \mapsto (w - c i) / a i`. -/
 theorem movingEndFarCutoff_some (c a : ι → ℂ) (i : ι) :
     movingEndFarCutoff c a (some i) = endCutoff zero 3 ∘ realChart fun w ↦ (w - c i) / a i :=
   (rfl)
 
-/-- Read in the chart of the input end `i`, its cutoff is the end cutoff of `0` at the height `3`
-read in the positive end chart `φ'_0`. -/
+/-- Read in the chart of the input end {lean}`i`, its cutoff is the end cutoff of $`0` at the height
+$`3` read in the positive end chart $`\varphi'_0`. -/
 theorem movingEndFarCutoff_some_movingEndChart_some {i : ι} (hai : a i ≠ 0) (ζ : ℝ × ℝ) :
     movingEndFarCutoff c a (some i) (movingEndChart c a (some i) ζ) =
       endCutoff zero 3 (positiveEndChart zero ζ) := by
@@ -413,8 +423,8 @@ theorem contDiff_movingEndFarCutoff (c a : ι → ℂ) (e : Option ι) {n : ℕ�
     exact (contDiff_endCutoff zero 3).comp
       (TauCeti.Complex.contDiff_realChart ((contDiff_id.sub contDiff_const).div_const (a i)))
 
-/-- The derivative of the cutoff of the input end `i` is that of the end cutoff of `0` after that
-of `w ↦ (w - c i) / a i`. -/
+/-- The derivative of the cutoff of the input end {lean}`i` is that of the end cutoff of $`0` after
+that of $`w \mapsto (w - c i) / a i`. -/
 theorem fderiv_movingEndFarCutoff_some (c a : ι → ℂ) (i : ι) (z : ℝ × ℝ) :
     fderiv ℝ (movingEndFarCutoff c a (some i)) z =
       (fderiv ℝ (endCutoff zero 3) (realChart (fun w ↦ (w - c i) / a i) z)).comp
@@ -424,7 +434,7 @@ theorem fderiv_movingEndFarCutoff_some (c a : ι → ℂ) (i : ι) (z : ℝ × �
     ((TauCeti.Complex.contDiff_realChart (n := 1)
       ((contDiff_id.sub contDiff_const).div_const (a i))).differentiable one_ne_zero _)
 
-/-- The cutoffs of the ends are bounded by `1` in absolute value. -/
+/-- The cutoffs of the ends are bounded by $`1` in absolute value. -/
 theorem abs_movingEndFarCutoff_le_one (c a : ι → ℂ) (e : Option ι) (z : ℝ × ℝ) :
     |movingEndFarCutoff c a e z| ≤ 1 := by
   cases e with
@@ -435,7 +445,7 @@ theorem abs_movingEndFarCutoff_le_one (c a : ι → ℂ) (e : Option ι) (z : �
     rw [movingEndFarCutoff_some, comp_apply, abs_of_nonneg (endCutoff_nonneg zero 3 _)]
     exact endCutoff_le_one zero 3 _
 
-/-- The cutoff of an end vanishes below the height `2` of the end. -/
+/-- The cutoff of an end vanishes below the height $`2` of the end. -/
 theorem movingEndFarCutoff_movingEndChart_eq_zero {e : Option ι}
     (ha : ∀ i, e = some i → a i ≠ 0) {ζ : ℝ × ℝ} (hζ : ζ.1 ≤ 2) :
     movingEndFarCutoff c a e (movingEndChart c a e ζ) = 0 := by
@@ -447,7 +457,7 @@ theorem movingEndFarCutoff_movingEndChart_eq_zero {e : Option ι}
     rw [movingEndFarCutoff_some_movingEndChart_some (ha i rfl)]
     exact endCutoff_positiveEndChart_eq_zero zero (by linarith)
 
-/-- The cutoff of an end is `1` beyond the height `4` of the end. -/
+/-- The cutoff of an end is $`1` beyond the height $`4` of the end. -/
 theorem movingEndFarCutoff_movingEndChart_eq_one {e : Option ι}
     (ha : ∀ i, e = some i → a i ≠ 0) {ζ : ℝ × ℝ} (hζ : 4 ≤ ζ.1) :
     movingEndFarCutoff c a e (movingEndChart c a e ζ) = 1 := by
@@ -459,7 +469,7 @@ theorem movingEndFarCutoff_movingEndChart_eq_one {e : Option ι}
     rw [movingEndFarCutoff_some_movingEndChart_some (ha i rfl)]
     exact endCutoff_positiveEndChart_eq_one zero (by linarith)
 
-/-- The derivative of the cutoff of an end vanishes below the height `2` and beyond the height `4`
+/-- The derivative of the cutoff of an end vanishes below the height $`2` and beyond the height $`4`
 of the end. -/
 theorem fderiv_movingEndFarCutoff_movingEndChart_eq_zero {e : Option ι}
     (ha : ∀ i, e = some i → a i ≠ 0) {ζ : ℝ × ℝ} (hζ : ζ.1 ≤ 2 ∨ 4 ≤ ζ.1) :
@@ -475,8 +485,8 @@ theorem fderiv_movingEndFarCutoff_movingEndChart_eq_zero {e : Option ι}
       fderiv_endCutoff_positiveEndChart_eq_zero zero (T := 3) (ζ := ζ) hζ',
       ContinuousLinearMap.zero_comp]
 
-/-- **The derivative of the cutoff of an end decays like the inverse distance to its center**:
-`|w - c_e| ‖dβ(w)‖` is bounded on the plane. -/
+/-- *The derivative of the cutoff of an end decays like the inverse distance to its center*:
+$`|w - c_e| \, \|d\beta(w)\|` is bounded on the plane. -/
 theorem exists_forall_norm_sub_mul_norm_fderiv_movingEndFarCutoff_le (c a : ι → ℂ)
     (e : Option ι) :
     ∃ B, ∀ z : ℝ × ℝ, ‖Complex.equivRealProdCLM.symm z - movingEndCenter c e‖ *
@@ -521,10 +531,10 @@ theorem exists_forall_norm_sub_mul_norm_fderiv_movingEndFarCutoff_le (c a : ι �
           ring
       _ ≤ _ := by gcongr
 
-/-- **The support of the cutoff of an end avoids the other centers.** If the discs
-`|w - c i| < |a i| / 2` are pairwise disjoint and contained in the disc `|w| ≤ 2 exp (2π)`, every
-point of the support of the cutoff of an end other than the center of the end lies on the sphere
-minus the centers. -/
+/-- *The support of the cutoff of an end avoids the other centers.* If the discs
+$`|w - c(i)| < |a(i)| / 2` are pairwise disjoint and contained in the disc $`|w| \le 2 \exp (2\pi)`,
+every point of the support of the cutoff of an end other than the center of the end lies on the
+sphere minus the centers. -/
 theorem forall_ne_of_mem_tsupport_movingEndFarCutoff (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) {e : Option ι} {z : ℝ × ℝ}
@@ -578,8 +588,8 @@ section Finite
 
 variable [Finite ι]
 
-/-- Beyond the height `4` of an end, where its cutoff is `1` to first order, the transfer with the
-cutoff has the jet coefficient of the transfer with the cutoff `1`, for every weight `ρ`. -/
+/-- Beyond the height $`4` of an end, where its cutoff is $`1` to first order, the transfer with the
+cutoff has the jet coefficient of the transfer with the cutoff $`1`, for every weight {lean}`ρ`. -/
 theorem transferCoeff_movingEndFarCutoff_of_four_le {e : Option ι}
     (ha : ∀ i, e = some i → a i ≠ 0) (ρ : ℝ × ℝ → ℝ) {ζ : ℝ × ℝ} (hζ : 4 ≤ ζ.1) :
     (movingEndBandChart c a e ha).transferCoeff (V := V) ρ (movingEndFarCutoff c a e) ζ =
@@ -590,8 +600,8 @@ theorem transferCoeff_movingEndFarCutoff_of_four_le {e : Option ι}
   · rw [movingEndBandChart_chart]
     exact fderiv_movingEndFarCutoff_movingEndChart_eq_zero ha (.inr hζ)
 
-/-- Below the height `2` of an end, where its cutoff vanishes to first order, the transfer with the
-cutoff has zero jet coefficient, for every weight `ρ`. -/
+/-- Below the height $`2` of an end, where its cutoff vanishes to first order, the transfer with the
+cutoff has zero jet coefficient, for every weight {lean}`ρ`. -/
 theorem transferCoeff_movingEndFarCutoff_of_le_two {e : Option ι}
     (ha : ∀ i, e = some i → a i ≠ 0) (ρ : ℝ × ℝ → ℝ) {ζ : ℝ × ℝ} (hζ : ζ.1 ≤ 2) :
     (movingEndBandChart c a e ha).transferCoeff (V := V) ρ (movingEndFarCutoff c a e) ζ = 0 := by
@@ -601,9 +611,9 @@ theorem transferCoeff_movingEndFarCutoff_of_le_two {e : Option ι}
   · rw [movingEndBandChart_chart]
     exact fderiv_movingEndFarCutoff_movingEndChart_eq_zero ha (.inl hζ)
 
-/-- If the discs `|w - c i| < |a i| / 2` are pairwise disjoint and contained in the disc
-`|w| ≤ 2 exp (2π)`, the cutoff of an end is supported on the sphere minus the centers away from
-the center of the end. -/
+/-- If the discs $`|w - c(i)| < |a(i)| / 2` are pairwise disjoint and contained in the disc
+$`|w| \le 2 \exp (2\pi)`, the cutoff of an end is supported on the sphere minus the centers away
+from the center of the end. -/
 theorem mem_of_mem_tsupport_movingEndFarCutoff (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) (e : Option ι) :
@@ -617,10 +627,10 @@ end Finite
 
 variable [Fintype ι]
 
-/-- **The transfer along an end chart with the cutoff of the end is bounded.** If the discs
-`|w - c i| < |a i| / 2` are pairwise disjoint and contained in the disc `|w| ≤ 2 exp (2π)`, the jet
-coefficient of the transfer along the band chart of an end, for the cylindrical weight of the
-sphere and the cutoff of the end at the height `3`, is bounded. -/
+/-- *The transfer along an end chart with the cutoff of the end is bounded.* If the discs
+$`|w - c(i)| < |a(i)| / 2` are pairwise disjoint and contained in the disc $`|w| \le 2 \exp (2\pi)`,
+the jet coefficient of the transfer along the band chart of an end, for the cylindrical weight of
+the sphere and the cutoff of the end at the height $`3`, is bounded. -/
 theorem exists_forall_norm_transferCoeff_movingEndFarCutoff_le (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) (e : Option ι) :
@@ -651,7 +661,7 @@ theorem exists_forall_norm_transferCoeff_movingEndFarCutoff_le (ha : ∀ i, a i 
     exact mul_le_mul_of_nonneg_left (hB _) (by positivity)
   linarith
 
-/-- Under the hypotheses of `exists_forall_norm_transferCoeff_movingEndFarCutoff_le`, the jet
+/-- Under the hypotheses of {name}`exists_forall_norm_transferCoeff_movingEndFarCutoff_le`, the jet
 coefficient of the transfer along the band chart of an end with its cutoff is essentially
 bounded. -/
 theorem memLp_transferCoeff_movingEndFarCutoff (ha : ∀ i, a i ≠ 0)
@@ -667,11 +677,11 @@ theorem memLp_transferCoeff_movingEndFarCutoff (ha : ∀ i, a i ≠ 0)
       (mem_of_mem_tsupport_movingEndFarCutoff ha hsep hout e))).aestronglyMeasurable) τ
     (.of_forall hτ)
 
-/-- **The far-end transfer of an end of a sphere with moving input ends.** Under the hypotheses of
-`exists_forall_norm_transferCoeff_movingEndFarCutoff_le`, the transfer along the band chart of the
-end `e` with the cutoff of the end at the height `3`, which vanishes below the height `2` and is
-`1` beyond the height `4`, as a bounded operator from `W^{1,2}` of the cylinder to `W^{1,2}_0` of
-the sphere minus the centers for its cylindrical weight. -/
+/-- *The far-end transfer of an end of a sphere with moving input ends.* Under the hypotheses of
+{name}`exists_forall_norm_transferCoeff_movingEndFarCutoff_le`, the transfer along the band chart of
+the end {lean}`e` with the cutoff of the end at the height $`3`, which vanishes below the height
+$`2` and is $`1` beyond the height $`4`, as a bounded operator from $`W^{1,2}` of the cylinder to
+$`W^{1,2}_0` of the sphere minus the centers for its cylindrical weight. -/
 def movingEndFarTransfer (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) (e : Option ι) :
@@ -683,7 +693,7 @@ def movingEndFarTransfer (ha : ∀ i, a i ≠ 0)
     (contDiff_movingEndFarCutoff c a e) (mem_of_mem_tsupport_movingEndFarCutoff ha hsep hout e)
     (memLp_transferCoeff_movingEndFarCutoff ha hsep hout e)
 
-/-- As an `L²` jet, the far-end transfer of an end is the transfer along its band chart with its
+/-- As an $`L^2` jet, the far-end transfer of an end is the transfer along its band chart with its
 cutoff. -/
 @[simp]
 theorem coe_movingEndFarTransfer (ha : ∀ i, a i ≠ 0)
@@ -698,24 +708,26 @@ theorem coe_movingEndFarTransfer (ha : ∀ i, a i ≠ 0)
 
 variable [CompleteSpace W]
 
-/-- **Gluing a cylinder operator into an end of an operator on a sphere with moving input ends.**
-Let the discs `|w - c i| < |a i| / 2` of the input ends be pairwise disjoint and contained in the
-disc `|w| ≤ 2 exp (2π)`. Let `D` be a first-order operator on the sphere minus the centers `c i`,
-realized from `W^{1,2}_0` to `L²` with values in `W` through an essentially bounded coefficient
-field `M` on the conformal jets of the cylindrical weight `TauCeti.Floer.movingEndsWeight c`, as
-for `TauCeti.SymplecticForm.floerConformalSobolevOperator`, and let `D_N` be a first-order
-operator on the cylinder `ℝ × S¹` with an essentially bounded coefficient field `N`. Suppose that
-their ends match at the end `e`: read along its chart with the jet coefficient of the transfer
-with the cutoff `1`, the coefficient field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)`
-converges to `G(t)` as `s → -∞`, uniformly in `t`. Suppose that `D` and `D_N` have bounded linear
-right inverses `Q₁` and `Q₂`.
+/-- *Gluing a cylinder operator into an end of an operator on a sphere with moving input ends.* Let
+the discs $`|w - c(i)| < |a(i)| / 2` of the input ends be pairwise disjoint and contained in the
+disc $`|w| \le 2 \exp (2\pi)`. Let $`D` be a first-order operator on the sphere minus the centers
+$`c(i)`, realized from $`W^{1,2}_0` to $`L^2` with values in {lean}`W` through an essentially
+bounded coefficient field {lean}`M` on the conformal jets of the cylindrical weight
+{lean}`TauCeti.Floer.movingEndsWeight c`, as for
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`, and let $`D_N` be a first-order
+operator on the cylinder $`\mathbb{R} \times S^1` with an essentially bounded coefficient field
+{lean}`N`. Suppose that their ends match at the end {lean}`e`: read along its chart with the jet
+coefficient of the transfer with the cutoff $`1`, the coefficient field of $`D` converges to $`G(t)`
+as $`s \to +\infty`, and $`N(s, t)` converges to $`G(t)` as $`s \to -\infty`, uniformly in $`t`.
+Suppose that $`D` and $`D_N` have bounded linear right inverses {lean}`Q₁` and {lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀`, every
-first-order operator `D'` on the sphere minus the centers whose coefficient field `M'` is bounded by
-`B`, is within `δ` of `M` where the height on the end `e` is below `R`, and, read along the chart of
-`e`, is within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, has a bounded
-linear right inverse of norm at most `C`. So the operators obtained by gluing the cylinder into the
-end `e` along a neck of length `2R` have right inverses bounded independently of `R`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0`, every first-order operator $`D'` on the sphere minus the centers whose coefficient
+field $`M'` is bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height on the end
+{lean}`e` is below $`R`, and, read along the chart of {lean}`e`, is within $`\delta` of the
+translate $`N(s - 2R, t)` where $`s \ge R`, almost everywhere, has a bounded linear right inverse of
+norm at most $`C`. So the operators obtained by gluing the cylinder into the end {lean}`e` along a
+neck of length $`2R` have right inverses bounded independently of $`R`. -/
 theorem exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) (e : Option ι)

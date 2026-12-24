@@ -13,107 +13,115 @@ import TauCeti.Analysis.Complex.RealChart.Mul
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Affine
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex.EquivRealProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transfer between the cylinder and the ends of a sphere with moving input ends
 
-A sphere with moving input ends is the plane minus the centers `c i` of its input ends, of scales
-`a i`, with an output end at `∞`; the associativity family of the pair-of-pants product lives on
-such spheres. Its linearized Floer operators are realized on the Sobolev space `W^{1,2}_0` of the
-cylindrical weight `ρ = TauCeti.Floer.movingEndsWeight c`, while the operator of a Floer cylinder
-lives on `W^{1,2}(ℝ × S¹)`. Gluing a cylinder to an end splices a right inverse along the sphere
-with one along the cylinder, and the splicing moves sections of the cylinder to the sphere by a
-far-end transfer along the chart of the end, as in the linear gluing estimate on a domain with a
-conformal band chart
-(`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`). This file
-supplies these transfers, at the output end and at every input end.
+A sphere with moving input ends is the plane minus the centers $`c i` of its input ends, of scales
+$`a i`, with an output end at $`\infty`; the associativity family of the pair-of-pants product lives
+on such spheres. Its linearized Floer operators are realized on the Sobolev space $`W^{1,2}_0` of
+the cylindrical weight $`\rho`, which is {name}`TauCeti.Floer.movingEndsWeight` applied to $`c`,
+while the operator of a Floer cylinder lives on $`W^{1,2}(\mathbb{R} \times S^1)`. Gluing a cylinder
+to an end splices a right inverse along the sphere with one along the cylinder, and the splicing
+moves sections of the cylinder to the sphere by a far-end transfer along the chart of the end, as in
+the linear gluing estimate on a domain with a conformal band chart
+({name (scope := "TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing")}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`).
+This file supplies these transfers, at the output end and at every input end.
 
-* **The band charts.** The centers are finitely many points
-  (`Complex.ae_forall_equivRealProdCLM_symm_ne`), so every conformal band chart of the pair of
-  pants is one of the sphere with moving input ends (`TauCeti.ConformalBandChart.ofAeMem`). The
-  chart of the output end is the positive end chart `φ'_∞` of the output end of the pair of pants
-  (`TauCeti.Floer.movingEndsOutputBandChart`), of conformal scale `r = 2π |φ'_∞(ζ)|`; for
-  `s ≥ 0`, `r √ρ ≥ 1` (`TauCeti.Floer.one_le_positiveEndBandChart_scale_mul_sqrt_movingEndsWeight`).
-  The chart `ψ_i` of the input end `i` is the input end chart `φ₀` of the pair of pants at `0`
-  moved by `w ↦ c i + a i w` (`TauCeti.ConformalBandChart.affine`,
-  `TauCeti.Floer.movingEndsInputBandChart`), of conformal scale `2π |ψ_i(ζ) - c i|`
-  (`TauCeti.Floer.movingEndsInputBandChart_scale_eq`).
-* **The conformal factor of the output end.** Beyond the height `0` the output end chart lies
-  in the region `|w| ≥ 2`. There the conformal factor `r √ρ` of the cylindrical metric read in
-  it is at least `π`
-  (`TauCeti.Floer.pi_le_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight`), and if every
-  center lies in the disc `|w| ≤ 3 / 2`, the chart misses the centers and the factor
-  is at most `2π √(16 |ι| + 1)` (`TauCeti.Floer.movingEndsOutputBandChart_chart_mem`,
-  `TauCeti.Floer.movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight_le`). These are the
-  bounds under which the estimates at a moved end of a domain with a band chart apply to the
-  output end.
-  Far out, writing `w = φ'_∞(ζ)`, the factor is `2π √(|w|² ρ(w))`, and
-  `|w|² ρ(w) = ∑ i |w|² / |w - c i|² + |w|² / (1 + |w|²)` tends to `|ι| + 1`, so the factor tends
-  to `2π √(|ι| + 1)`
-  (`TauCeti.Floer.tendsto_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight`).
-* **The cutoffs.** At the output end the cutoff is the end cutoff `endCutoff ∞ T` of the pair of
-  pants; at the input end `i` it is the end cutoff `endCutoff 0 T` read at `(w - c i) / a i`
-  (`TauCeti.Floer.movingEndsInputCutoff`). Each vanishes below the height `T - 1` of its end. If
-  every center satisfies `|c i| ≤ 2 exp (2π)`, then beyond the height `2` of the output end
-  `|z| ≥ 2 |c i|` for every center, so for `T ≥ 3` the output cutoff vanishes near every center
-  (`TauCeti.Floer.forall_ne_of_mem_tsupport_endCutoff_inf`). Beyond the height `0` of the input end
-  `i`, `|z - c i| < |a i| / 2`, so if these discs are pairwise disjoint, for `T ≥ 1` the input
-  cutoff vanishes near every other center
-  (`TauCeti.Floer.forall_ne_of_mem_tsupport_movingEndsInputCutoff`).
-* **The jet coefficients.** On the support of the output cutoff `ρ |z|² ≤ 4 |ι| + 1`, and on the
-  support of the cutoff of the input end `i`, `ρ |z - c i|² ≤ ∑ j (|a i| / |a j|)² + |a i|² / 4`
-  (`TauCeti.Floer.movingEndsWeight_mul_norm_sq_le`,
-  `TauCeti.Floer.movingEndsWeight_mul_norm_sub_sq_le`), so the weighted cutoffs are bounded
-  (`TauCeti.norm_sub_mul_sqrt_mul_le`, which holds for every weight). With the bounds on
-  `|β|` and on the distance to the center times `‖dβ‖` of the end cutoffs of the pair of pants
-  (`TauCeti.Floer.exists_endCutoff_bound`), which do not involve the weight and which the affine
-  change of variables preserves up to a constant
-  (`exists_forall_movingEndsInputBandChart_scale_mul_norm_fderiv_movingEndsInputCutoff_le`),
+* *The band charts.* The centers are finitely many points
+  ({name}`Complex.ae_forall_equivRealProdCLM_symm_ne`), so every conformal band chart of the pair of
+  pants is one of the sphere with moving input ends ({name}`TauCeti.ConformalBandChart.ofAeMem`).
+  The chart of the output end is the positive end chart $`\varphi'_{\infty}` of the output end of
+  the pair of pants ({forward}`TauCeti.Floer.movingEndsOutputBandChart`), of conformal scale
+  $`r = 2\pi |\varphi'_{\infty}(\zeta)|`; for $`s \ge 0`, $`r \sqrt{\rho} \ge 1`
+  ({forward}`TauCeti.Floer.one_le_positiveEndBandChart_scale_mul_sqrt_movingEndsWeight`). The chart
+  $`\psi_i` of the input end $`i` is the input end chart $`\varphi_0` of the pair of pants at $`0`
+  moved by $`w \mapsto c i + a i w` ({name}`TauCeti.ConformalBandChart.affine`,
+  {forward}`TauCeti.Floer.movingEndsInputBandChart`), of conformal scale
+  $`2\pi |\psi_i(\zeta) - c i|` ({forward}`TauCeti.Floer.movingEndsInputBandChart_scale_eq`).
+* *The conformal factor of the output end.* Beyond the height $`0` the output end chart lies in the
+  region $`|w| \ge 2`. There the conformal factor $`r \sqrt{\rho}` of the cylindrical metric read in
+  it is at least $`\pi`
+  ({forward}`TauCeti.Floer.pi_le_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight`), and if
+  every center lies in the disc $`|w| \le 3 / 2`, the chart misses the centers and the factor is at
+  most $`2\pi \sqrt{16 |\iota| + 1}` ({forward}`TauCeti.Floer.movingEndsOutputBandChart_chart_mem`,
+  {forward}`TauCeti.Floer.movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight_le`). These are
+  the bounds under which the estimates at a moved end of a domain with a band chart apply to the
+  output end. Far out, writing $`w = \varphi'_{\infty}(\zeta)`, the factor is
+  $`2\pi \sqrt{|w|^2 \rho(w)}`, and
+  $`|w|^2 \rho(w) = \sum_i |w|^2 / |w - c i|^2 + |w|^2 / (1 + |w|^2)` tends to $`|\iota| + 1`, so
+  the factor tends to $`2\pi \sqrt{|\iota| + 1}`
+  ({forward}`TauCeti.Floer.tendsto_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight`).
+* *The cutoffs.* At the output end the cutoff is the end cutoff
+  $`\operatorname{endCutoff}(\infty, T)` of the pair of pants; at the input end $`i` it is the end
+  cutoff $`\operatorname{endCutoff}(0, T)` read at $`(w - c i) / a i`
+  ({forward}`TauCeti.Floer.movingEndsInputCutoff`). Each vanishes below the height $`T - 1` of its
+  end. If every center satisfies $`|c i| \le 2 \exp (2\pi)`, then beyond the height $`2` of the
+  output end $`|z| \ge 2 |c i|` for every center, so for $`T \ge 3` the output cutoff vanishes near
+  every center ({forward}`TauCeti.Floer.forall_ne_of_mem_tsupport_endCutoff_inf`). Beyond the height
+  $`0` of the input end $`i`, $`|z - c i| < |a i| / 2`, so if these discs are pairwise disjoint, for
+  $`T \ge 1` the input cutoff vanishes near every other center
+  ({forward}`TauCeti.Floer.forall_ne_of_mem_tsupport_movingEndsInputCutoff`).
+* *The jet coefficients.* On the support of the output cutoff $`\rho |z|^2 \le 4 |\iota| + 1`, and
+  on the support of the cutoff of the input end $`i`,
+  $`\rho |z - c i|^2 \le \sum_j (|a i| / |a j|)^2 + |a i|^2 / 4`
+  ({name}`TauCeti.Floer.movingEndsWeight_mul_norm_sq_le`,
+  {name}`TauCeti.Floer.movingEndsWeight_mul_norm_sub_sq_le`), so the weighted cutoffs are bounded
+  ({name}`TauCeti.norm_sub_mul_sqrt_mul_le`, which holds for every weight). With the bounds on
+  $`|\beta|` and on the distance to the center times $`\|d\beta\|` of the end cutoffs of the pair of
+  pants ({name}`TauCeti.Floer.exists_endCutoff_bound`), which do not involve the weight and which
+  the affine change of variables preserves up to a constant
+  ({forward (full := TauCeti.Floer.exists_forall_movingEndsInputBandChart_scale_mul_norm_fderiv_movingEndsInputCutoff_le)}`exists_forall_movingEndsInputBandChart_scale_mul_norm_fderiv_movingEndsInputCutoff_le`),
   the jet coefficients of the transfers are bounded uniformly in the height
-  (`TauCeti.Floer.exists_forall_norm_transferCoeff_movingEndsOutputBandChart_endCutoff_le`,
-  `exists_forall_norm_transferCoeff_movingEndsInputBandChart_movingEndsInputCutoff_le`),
-  and beyond the height `T + 1` they are that of the cutoff `1`
-  (`TauCeti.Floer.transferCoeff_movingEndsOutputBandChart_endCutoff_of_add_one_le`,
-  `TauCeti.Floer.transferCoeff_movingEndsInputBandChart_movingEndsInputCutoff_of_add_one_le`).
-* **The far-end transfers.** The transfers with the cutoffs at the height `3` of the output end and
-  `1` of an input end are bounded operators from `W^{1,2}(ℝ × S¹, V)` to `W^{1,2}_0` of the sphere
-  with moving input ends (`TauCeti.Floer.movingEndsOutputFarEndTransfer`,
-  `TauCeti.Floer.movingEndsInputFarEndTransfer`), by `TauCeti.ConformalBandChart.transferH1`.
-* **The conformal factor of the input ends.** The chart of the input end `i` is the positive end
-  chart `φ'_0` moved by `w ↦ c i + a i w`
-  (`TauCeti.Floer.movingEndsInputBandChart_chart_eq_comp`), and beyond the height `0` it avoids
-  every center when the input discs are disjoint
-  (`TauCeti.Floer.equivRealProdCLM_symm_movingEndsInputBandChart_chart_ne`). Read in it, the
-  conformal factor `r √ρ` of the cylindrical metric is at least `2π`
-  (`TauCeti.Floer.two_mul_pi_le_movingEndsInputBandChart_scale_mul_sqrt_movingEndsWeight`) and,
-  beyond the height `0`, at most `2π √(∑ j (|a i| / |a j|)² + |a i|² / 4)`
-  (`TauCeti.Floer.movingEndsInputBandChart_scale_mul_sqrt_movingEndsWeight_le`). These are the
-  bounds under which the estimates at a moved end of a domain with a band chart apply to the input
-  ends.
+  ({forward}`TauCeti.Floer.exists_forall_norm_transferCoeff_movingEndsOutputBandChart_endCutoff_le`,
+  {forward (full := TauCeti.Floer.exists_forall_norm_transferCoeff_movingEndsInputBandChart_movingEndsInputCutoff_le)}`exists_forall_norm_transferCoeff_movingEndsInputBandChart_movingEndsInputCutoff_le`),
+  and beyond the height $`T + 1` they are that of the cutoff $`1`
+  ({forward}`TauCeti.Floer.transferCoeff_movingEndsOutputBandChart_endCutoff_of_add_one_le`,
+  {forward}`TauCeti.Floer.transferCoeff_movingEndsInputBandChart_movingEndsInputCutoff_of_add_one_le`).
+* *The far-end transfers.* The transfers with the cutoffs at the height $`3` of the output end and
+  $`1` of an input end are bounded operators from $`W^{1,2}(\mathbb{R} \times S^1, V)` to
+  $`W^{1,2}_0` of the sphere with moving input ends
+  ({forward}`TauCeti.Floer.movingEndsOutputFarEndTransfer`,
+  {forward}`TauCeti.Floer.movingEndsInputFarEndTransfer`), by
+  {name}`TauCeti.ConformalBandChart.transferH1`.
+* *The conformal factor of the input ends.* The chart of the input end $`i` is the positive end
+  chart $`\varphi'_0` moved by $`w \mapsto c i + a i w`
+  ({forward}`TauCeti.Floer.movingEndsInputBandChart_chart_eq_comp`), and beyond the height $`0` it
+  avoids every center when the input discs are disjoint
+  ({forward}`TauCeti.Floer.equivRealProdCLM_symm_movingEndsInputBandChart_chart_ne`). Read in it,
+  the conformal factor $`r \sqrt{\rho}` of the cylindrical metric is at least $`2\pi`
+  ({forward}`TauCeti.Floer.two_mul_pi_le_movingEndsInputBandChart_scale_mul_sqrt_movingEndsWeight`)
+  and, beyond the height $`0`, at most $`2\pi \sqrt{\sum_j (|a i| / |a j|)^2 + |a i|^2 / 4}`
+  ({forward}`TauCeti.Floer.movingEndsInputBandChart_scale_mul_sqrt_movingEndsWeight_le`). These are
+  the bounds under which the estimates at a moved end of a domain with a band chart apply to the
+  input ends.
 
 These are the hypotheses on the far-end transfer of the linear gluing estimate at an end. The
 configurations of the associativity path satisfy the hypotheses on the centers and scales
-(`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`). The
-coefficient fields of the linearized operators along a sphere with moving input ends pre-glued at
-an end, and the right inverses of these operators bounded independently of the gluing parameter,
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity")}`TauCeti.Floer.associativityScale_ne_zero_and_pairwise_add_le_norm_sub_and_norm_add_le`).
+The coefficient fields of the linearized operators along a sphere with moving input ends pre-glued
+at an end, and the right inverses of these operators bounded independently of the gluing parameter,
 are not treated here.
 
 ## Main definitions
 
-* `TauCeti.Floer.movingEndsOutputBandChart`, `TauCeti.Floer.movingEndsInputBandChart`: the charts
-  of the output end and of an input end as conformal band charts of the sphere with moving input
-  ends.
-* `TauCeti.Floer.movingEndsInputCutoff`: the cutoff of an input end at a height.
-* `TauCeti.Floer.movingEndsOutputFarEndTransfer`, `TauCeti.Floer.movingEndsInputFarEndTransfer`: the
-  far-end transfers at the output end and at an input end, as bounded operators between the
-  `W^{1,2}` spaces.
+* {forward}`TauCeti.Floer.movingEndsOutputBandChart`,
+  {forward}`TauCeti.Floer.movingEndsInputBandChart`: the charts of the output end and of an input
+  end as conformal band charts of the sphere with moving input ends.
+* {forward}`TauCeti.Floer.movingEndsInputCutoff`: the cutoff of an input end at a height.
+* {forward}`TauCeti.Floer.movingEndsOutputFarEndTransfer`,
+  {forward}`TauCeti.Floer.movingEndsInputFarEndTransfer`: the far-end transfers at the output end
+  and at an input end, as bounded operators between the $`W^{1,2}` spaces.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on Sobolev spaces on punctured Riemann surfaces with cylindrical ends, and
   Chapter 10, on gluing.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on spheres with moving punctures in the associativity of the pair-of-pants
   product, and on gluing Floer cylinders to their ends.
 -/
@@ -133,9 +141,9 @@ variable {ι : Type*} [Fintype ι] {c : ι → ℂ}
 
 /-! ### The output end as a band chart -/
 
-/-- **The output end as a conformal band chart of a sphere with moving input ends.** The positive
-end chart `φ'_∞` of the output end of the pair of pants, the chart of the output end of every
-sphere with moving input ends, with its conformal scale, band coordinates and center `0`. -/
+/-- *The output end as a conformal band chart of a sphere with moving input ends.* The positive end
+chart $`\varphi'_{\infty}` of the output end of the pair of pants, the chart of the output end of
+every sphere with moving input ends, with its conformal scale, band coordinates and center $`0`. -/
 def movingEndsOutputBandChart (c : ι → ℂ) :
     ConformalBandChart {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i} :=
   (positiveEndBandChart inf).ofAeMem (Complex.ae_forall_equivRealProdCLM_symm_ne c)
@@ -162,7 +170,7 @@ theorem movingEndsOutputBandChart_center (c : ι → ℂ) :
   rw [movingEndsOutputBandChart, ConformalBandChart.ofAeMem_center, positiveEndBandChart_center]
 
 /-- A point of the plane is not the center of the band chart of the output end exactly when, read
-in `ℂ`, it is not `0`. -/
+in $`\mathbb{C}`, it is not $`0`. -/
 theorem ne_movingEndsOutputBandChart_center_iff {z : ℝ × ℝ} :
     z ≠ (movingEndsOutputBandChart c).center ↔ Complex.equivRealProdCLM.symm z ≠ 0 := by
   rw [movingEndsOutputBandChart_center, endCenter_inf]
@@ -170,9 +178,9 @@ theorem ne_movingEndsOutputBandChart_center_iff {z : ℝ × ℝ} :
 
 /-! ### The conformal factor on the output end -/
 
-/-- **The output end misses centers in the disc of radius `3 / 2`.** Beyond the height `0`, the
-output end chart `φ'_∞` lies in the region `|w| ≥ 2`, so it lands in the sphere with moving
-input ends when every center satisfies `|c i| ≤ 3 / 2`. -/
+/-- *The output end misses centers in the disc of radius $`3 / 2`.* Beyond the height $`0`, the
+output end chart $`\varphi'_{\infty}` lies in the region $`|w| \ge 2`, so it lands in the sphere
+with moving input ends when every center satisfies $`|c i| \le 3 / 2`. -/
 theorem movingEndsOutputBandChart_chart_mem (hc : ∀ i, ‖c i‖ ≤ 3 / 2) {ζ : ℝ × ℝ}
     (hζ : 0 ≤ ζ.1) :
     (movingEndsOutputBandChart c).chart ζ ∈
@@ -181,10 +189,11 @@ theorem movingEndsOutputBandChart_chart_mem (hc : ∀ i, ‖c i‖ ≤ 3 / 2) {�
   exact fun i ↦ equivRealProdCLM_symm_positiveEndChart_inf_ne_of_norm_lt_two
     (by linarith [hc i]) hζ
 
-/-- **The conformal factor of the output end is at least `π`.** Beyond the height `0` of the output
-end, the conformal factor `r √ρ` of the cylindrical metric `ρ (ds² + dt²)` of a sphere with moving
-input ends, read in the output end chart, is at least `π`, whatever the centers: there
-`|w| ≥ 2`, the conformal scale is `r = 2π |w|`, and `1 / √ρ(w) ≤ 1 + |w| ≤ 2 |w|`. -/
+/-- *The conformal factor of the output end is at least $`\pi`.* Beyond the height $`0` of the
+output end, the conformal factor $`r \sqrt{\rho}` of the cylindrical metric $`\rho (ds^2 + dt^2)` of
+a sphere with moving input ends, read in the output end chart, is at least $`\pi`, whatever the
+centers: there $`|w| \ge 2`, the conformal scale is $`r = 2\pi |w|`, and
+$`1 / \sqrt{\rho}(w) \le 1 + |w| \le 2 |w|`. -/
 theorem pi_le_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight {ζ : ℝ × ℝ}
     (hζ : 0 ≤ ζ.1) :
     π ≤ (movingEndsOutputBandChart c).scale ζ *
@@ -199,11 +208,11 @@ theorem pi_le_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight {ζ : �
       √(movingEndsWeight c (positiveEndChart inf ζ)) := by nlinarith
   nlinarith [pi_pos]
 
-/-- **The conformal factor of the output end is bounded.** If every center satisfies
-`|c i| ≤ 3 / 2`, then beyond the height `0` of the output end the conformal factor `r √ρ` of the
-cylindrical metric of the sphere with moving input ends, read in the output end chart, is at most
-`2π √(16 |ι| + 1)`: there `|w| ≥ 2`, so `|w| ≤ 4 |w - c i|` for every center and
-`ρ(w) |w|² ≤ 16 |ι| + 1`. -/
+/-- *The conformal factor of the output end is bounded.* If every center satisfies
+$`|c i| \le 3 / 2`, then beyond the height $`0` of the output end the conformal factor
+$`r \sqrt{\rho}` of the cylindrical metric of the sphere with moving input ends, read in the output
+end chart, is at most $`2\pi \sqrt{16 |\iota| + 1}`: there $`|w| \ge 2`, so $`|w| \le 4 |w - c i|`
+for every center and $`\rho(w) |w|^2 \le 16 |\iota| + 1`. -/
 theorem movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight_le (hc : ∀ i, ‖c i‖ ≤ 3 / 2)
     {ζ : ℝ × ℝ} (hζ : 0 ≤ ζ.1) :
     (movingEndsOutputBandChart c).scale ζ *
@@ -225,8 +234,9 @@ theorem movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight_le (hc : ∀ i
 
 /-! ### The conformal factor far out on the output end -/
 
-/-- Along the output end, `|w|² ρ(w)` tends to `|ι| + 1` for `w = φ'_∞(ζ)` and the cylindrical
-weight `ρ` of a sphere with moving input ends. -/
+/-- Along the output end, $`|w|^2 \rho(w)` tends to $`|\iota| + 1` for
+$`w = \varphi'_{\infty}(\zeta)` and the cylindrical weight $`\rho` of a sphere with moving input
+ends. -/
 private theorem tendsto_norm_sq_mul_movingEndsWeight_positiveEndChart (c : ι → ℂ) :
     Tendsto (fun ζ ↦ ‖Complex.equivRealProdCLM.symm (positiveEndChart inf ζ)‖ ^ 2 *
       movingEndsWeight c (positiveEndChart inf ζ)) (comap Prod.fst atTop)
@@ -237,10 +247,11 @@ private theorem tendsto_norm_sq_mul_movingEndsWeight_positiveEndChart (c : ι �
   simpa only [Function.comp_def, ContinuousLinearEquiv.apply_symm_apply] using
     (tendsto_norm_sq_mul_movingEndsWeight_cobounded c).comp hw
 
-/-- **The conformal factor of a sphere with moving input ends at its output end.** Read along the
-output end chart `φ'_∞`, the conformal factor `r √ρ` of the cylindrical metric of a sphere with
-moving input ends tends to `2π √(|ι| + 1)` as the height `s → ∞`: it is `2π √(|w|² ρ(w))` at
-`w = φ'_∞(ζ)`, and `|w|² ρ(w) = ∑ i |w|² / |w - c i|² + |w|² / (1 + |w|²)` tends to `|ι| + 1`. -/
+/-- *The conformal factor of a sphere with moving input ends at its output end.* Read along the
+output end chart $`\varphi'_{\infty}`, the conformal factor $`r \sqrt{\rho}` of the cylindrical
+metric of a sphere with moving input ends tends to $`2\pi \sqrt{|\iota| + 1}` as the height
+$`s \to \infty`: it is $`2\pi \sqrt{|w|^2 \rho(w)}` at $`w = \varphi'_{\infty}(\zeta)`, and
+$`|w|^2 \rho(w) = \sum_i |w|^2 / |w - c i|^2 + |w|^2 / (1 + |w|^2)` tends to $`|\iota| + 1`. -/
 theorem tendsto_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight (c : ι → ℂ) :
     Tendsto (fun ζ ↦ (movingEndsOutputBandChart c).scale ζ *
       √(movingEndsWeight c ((movingEndsOutputBandChart c).chart ζ))) (comap Prod.fst atTop)
@@ -255,10 +266,10 @@ theorem tendsto_movingEndsOutputBandChart_scale_mul_sqrt_movingEndsWeight (c : �
 /-! ### The end cutoffs of the output end -/
 
 omit [Fintype ι] in
-/-- **The output end cutoff lives far from the centers.** If every center satisfies
-`|c i| ≤ 2 exp (2π)`, then for `T ≥ 3` every point `z ≠ 0` of the support of the end cutoff
-`endCutoff ∞ T` satisfies `2 |c i| ≤ |z|` for every center: it lies beyond the height `2` of the
-output end, where `|z| > 2 exp (4π) ≥ 4 exp (2π)`. -/
+/-- *The output end cutoff lives far from the centers.* If every center satisfies
+$`|c i| \le 2 \exp (2\pi)`, then for $`T \ge 3` every point $`z \ne 0` of the support of the end
+cutoff $`\operatorname{endCutoff}(\infty, T)` satisfies $`2 |c i| \le |z|` for every center: it lies
+beyond the height $`2` of the output end, where $`|z| > 2 \exp (4\pi) \ge 4 \exp (2\pi)`. -/
 theorem two_mul_norm_le_of_mem_tsupport_endCutoff_inf (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π))
     {T : ℝ} (hT : 3 ≤ T) {z : ℝ × ℝ} (hz : z ∈ tsupport (endCutoff inf T))
     (hz0 : Complex.equivRealProdCLM.symm z ≠ 0) (i : ι) :
@@ -273,9 +284,10 @@ theorem two_mul_norm_le_of_mem_tsupport_endCutoff_inf (hc : ∀ i, ‖c i‖ ≤
   linarith [hc i]
 
 omit [Fintype ι] in
-/-- **The output end cutoff vanishes near the centers.** If every center satisfies
-`|c i| ≤ 2 exp (2π)`, then for `T ≥ 3` every point of the support of the end cutoff
-`endCutoff ∞ T` other than `0` is a point of the sphere with moving input ends. -/
+/-- *The output end cutoff vanishes near the centers.* If every center satisfies
+$`|c i| \le 2 \exp (2\pi)`, then for $`T \ge 3` every point of the support of the end cutoff
+$`\operatorname{endCutoff}(\infty, T)` other than $`0` is a point of the sphere with moving input
+ends. -/
 theorem forall_ne_of_mem_tsupport_endCutoff_inf (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π)) {T : ℝ}
     (hT : 3 ≤ T) {z : ℝ × ℝ} (hz : z ∈ tsupport (endCutoff inf T))
     (hz0 : Complex.equivRealProdCLM.symm z ≠ 0) (i : ι) :
@@ -285,10 +297,11 @@ theorem forall_ne_of_mem_tsupport_endCutoff_inf (hc : ∀ i, ‖c i‖ ≤ 2 * e
   rw [h] at h2 hz0
   exact hz0 (norm_le_zero_iff.1 (by linarith [norm_nonneg (c i)]))
 
-/-- **The weighted output end cutoff is bounded.** If every center satisfies `|c i| ≤ 2 exp (2π)`,
-then for `T ≥ 3` the end cutoff `β = endCutoff ∞ T` of the output end satisfies
-`|z| √ρ |β| ≤ √(4 |ι| + 1)` everywhere, for the cylindrical weight `ρ` of the sphere with moving
-input ends. -/
+/-- *The weighted output end cutoff is bounded.* If every center satisfies
+$`|c i| \le 2 \exp (2\pi)`, then for $`T \ge 3` the end cutoff
+$`\beta = \operatorname{endCutoff}(\infty, T)` of the output end satisfies
+$`|z| \sqrt{\rho} |\beta| \le \sqrt{4 |\iota| + 1}` everywhere, for the cylindrical weight $`\rho`
+of the sphere with moving input ends. -/
 theorem norm_mul_sqrt_movingEndsWeight_mul_endCutoff_inf_le (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π))
     {T : ℝ} (hT : 3 ≤ T) (z : ℝ × ℝ) :
     ‖Complex.equivRealProdCLM.symm z‖ * (√(movingEndsWeight c z) * |endCutoff inf T z|) ≤
@@ -300,10 +313,11 @@ theorem norm_mul_sqrt_movingEndsWeight_mul_endCutoff_inf_le (hc : ∀ i, ‖c i�
       simpa using movingEndsWeight_mul_norm_sq_le (c := c)
         (two_mul_norm_le_of_mem_tsupport_endCutoff_inf hc hT (subset_tsupport _ hy) hy0)) z
 
-/-- **The conformal scale of the output end against the weight of a sphere with moving input
-ends.** On the part `s ≥ 0` of the output end, the conformal scale `r = 2π |w|` of the positive end
-chart `φ'_∞` at the point `w = φ'_∞(ζ)` and the cylindrical weight `ρ` of a sphere with moving
-input ends satisfy `r √ρ ≥ 1`: there `|w| ≥ 2` and `ρ(w) ≥ (1 + |w|²)⁻¹`. -/
+/-- *The conformal scale of the output end against the weight of a sphere with moving input ends.*
+On the part $`s \ge 0` of the output end, the conformal scale $`r = 2\pi |w|` of the positive end
+chart $`\varphi'_{\infty}` at the point $`w = \varphi'_{\infty}(\zeta)` and the cylindrical weight
+$`\rho` of a sphere with moving input ends satisfy $`r \sqrt{\rho} \ge 1`: there $`|w| \ge 2` and
+$`\rho(w) \ge (1 + |w|^2)^{-1}`. -/
 theorem one_le_positiveEndBandChart_scale_mul_sqrt_movingEndsWeight (c : ι → ℂ) {ζ : ℝ × ℝ}
     (hζ : 0 ≤ ζ.1) :
     1 ≤ (positiveEndBandChart inf).scale ζ *
@@ -331,10 +345,10 @@ theorem transferCoeff_movingEndsOutputBandChart (c : ι → ℂ) (ρ β : ℝ ×
       (positiveEndBandChart inf).transferCoeff ρ β := by
   rw [movingEndsOutputBandChart, ConformalBandChart.transferCoeff_ofAeMem]
 
-/-- **The jet coefficients of the transfers along the output end are bounded uniformly in the
-height.** If every center satisfies `|c i| ≤ 2 exp (2π)`, the jet coefficients of the transfers
+/-- *The jet coefficients of the transfers along the output end are bounded uniformly in the
+height.* If every center satisfies $`|c i| \le 2 \exp (2\pi)`, the jet coefficients of the transfers
 along the output end of the sphere with moving input ends, for its cylindrical weight, with the end
-cutoffs at the heights `T ≥ 3`, are bounded uniformly in `T`. -/
+cutoffs at the heights $`T \ge 3`, are bounded uniformly in $`T`. -/
 theorem exists_forall_norm_transferCoeff_movingEndsOutputBandChart_endCutoff_le
     (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π)) :
     ∃ τ : ℝ, 0 ≤ τ ∧ ∀ T, 3 ≤ T → ∀ ζ,
@@ -350,9 +364,9 @@ theorem exists_forall_norm_transferCoeff_movingEndsOutputBandChart_endCutoff_le
   rw [endCenter_inf, sub_zero]
   exact (norm_mul_sqrt_movingEndsWeight_mul_endCutoff_inf_le hc hT z).trans (le_max_right _ _)
 
-/-- Beyond the height `T + 1` of the output end, where the end cutoff at the height `T` is `1` to
-first order, the transfer with it has the jet coefficient of the transfer with the cutoff `1`, for
-every weight. -/
+/-- Beyond the height $`T + 1` of the output end, where the end cutoff at the height {lean}`T` is
+$`1` to first order, the transfer with it has the jet coefficient of the transfer with the cutoff
+$`1`, for every weight. -/
 theorem transferCoeff_movingEndsOutputBandChart_endCutoff_of_add_one_le (ρ : ℝ × ℝ → ℝ)
     {T : ℝ} {ζ : ℝ × ℝ} (hζ : T + 1 ≤ ζ.1) :
     (movingEndsOutputBandChart c).transferCoeff (V := V) ρ (endCutoff inf T) ζ =
@@ -363,9 +377,9 @@ theorem transferCoeff_movingEndsOutputBandChart_endCutoff_of_add_one_le (ρ : �
       rw [movingEndsOutputBandChart_chart]
       exact fderiv_endCutoff_positiveEndChart_eq_zero inf (Or.inr hζ))
 
-/-- If every center satisfies `|c i| ≤ 2 exp (2π)`, the jet coefficient of the transfer along the
-output end of the sphere with moving input ends, for its cylindrical weight, with the end cutoff at
-a height `T ≥ 3`, is essentially bounded. -/
+/-- If every center satisfies $`|c i| \le 2 \exp (2\pi)`, the jet coefficient of the transfer along
+the output end of the sphere with moving input ends, for its cylindrical weight, with the end cutoff
+at a height $`T \ge 3`, is essentially bounded. -/
 theorem memLp_transferCoeff_movingEndsOutputBandChart_endCutoff
     (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π)) {T : ℝ} (hT : 3 ≤ T) :
     MemLp ((movingEndsOutputBandChart c).transferCoeff (V := V) (movingEndsWeight c)
@@ -381,11 +395,11 @@ theorem memLp_transferCoeff_movingEndsOutputBandChart_endCutoff
       ((exists_forall_norm_transferCoeff_movingEndsOutputBandChart_endCutoff_le hc).choose_spec.2
         T hT))
 
-/-- **The far-end transfer at the output end of a sphere with moving input ends.** If every center
-satisfies `|c i| ≤ 2 exp (2π)`, the transfer along the output end with the end cutoff at the height
-`3`, which vanishes below the height `2` and is `1` beyond the height `4`, is a bounded operator
-from `W^{1,2}` of the cylinder to `W^{1,2}_0` of the sphere with moving input ends for its
-cylindrical weight (`TauCeti.ConformalBandChart.transfer_mem_H1`). -/
+/-- *The far-end transfer at the output end of a sphere with moving input ends.* If every center
+satisfies $`|c i| \le 2 \exp (2\pi)`, the transfer along the output end with the end cutoff at the
+height $`3`, which vanishes below the height $`2` and is $`1` beyond the height $`4`, is a bounded
+operator from $`W^{1,2}` of the cylinder to $`W^{1,2}_0` of the sphere with moving input ends for
+its cylindrical weight ({name}`TauCeti.ConformalBandChart.transfer_mem_H1`). -/
 def movingEndsOutputFarEndTransfer (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π)) :
     CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V
       {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i} (movingEndsWeight c) :=
@@ -399,8 +413,8 @@ def movingEndsOutputFarEndTransfer (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π)) 
       (ne_movingEndsOutputBandChart_center_iff.1 hzc))
     (memLp_transferCoeff_movingEndsOutputBandChart_endCutoff hc le_rfl)
 
-/-- As an `L²` jet, the far-end transfer at the output end of a sphere with moving input ends is
-the transfer along the output end with the end cutoff at the height `3`. -/
+/-- As an $`L^2` jet, the far-end transfer at the output end of a sphere with moving input ends is
+the transfer along the output end with the end cutoff at the height $`3`. -/
 @[simp]
 theorem coe_movingEndsOutputFarEndTransfer (hc : ∀ i, ‖c i‖ ≤ 2 * exp (2 * π))
     (x : CylinderSobolev.H1 V) :
@@ -418,10 +432,10 @@ section InputEnd
 
 variable {a : ι → ℂ} {i : ι}
 
-/-- **The input end as a conformal band chart of a sphere with moving input ends.** For a nonzero
-scale `a i`, the chart `ψ_i = realChart (z ↦ c i + a i φ₀(z))` of the input end `i`, the input end
-chart `φ₀` of the pair of pants at `0` moved by `w ↦ c i + a i w`
-(`TauCeti.ConformalBandChart.affine`), with center `c i`. -/
+/-- *The input end as a conformal band chart of a sphere with moving input ends.* For a nonzero
+scale {lean}`a i`, the chart $`\psi_i = \operatorname{realChart}(z \mapsto c i + a i \varphi_0(z))`
+of the input end {lean}`i`, the input end chart $`\varphi_0` of the pair of pants at $`0` moved by
+$`w \mapsto c i + a i w` ({name}`TauCeti.ConformalBandChart.affine`), with center {lean}`c i`. -/
 def movingEndsInputBandChart (c a : ι → ℂ) (i : ι) (ha : a i ≠ 0) :
     ConformalBandChart {z : ℝ × ℝ | ∀ j, Complex.equivRealProdCLM.symm z ≠ c j} :=
   ((positiveEndBandChart zero).affine (c i) ha).ofAeMem
@@ -453,14 +467,15 @@ theorem movingEndsInputBandChart_center (ha : a i ≠ 0) :
     (movingEndsInputBandChart c a i ha).center = Complex.equivRealProdCLM (c i) := by
   simp [movingEndsInputBandChart, realChart_apply]
 
-/-- A point of the plane is not the center of the band chart of the input end `i` exactly when,
-read in `ℂ`, it is not the center `c i`. -/
+/-- A point of the plane is not the center of the band chart of the input end {lean}`i` exactly
+when, read in $`\mathbb{C}`, it is not the center {lean}`c i`. -/
 theorem ne_movingEndsInputBandChart_center_iff (ha : a i ≠ 0) {z : ℝ × ℝ} :
     z ≠ (movingEndsInputBandChart c a i ha).center ↔ Complex.equivRealProdCLM.symm z ≠ c i := by
   rw [movingEndsInputBandChart_center]
   exact Complex.equivRealProdCLM.symm_apply_eq.not.symm
 
-/-- The conformal scale of the chart of the input end `i` at `ζ` is `2π |ψ_i(ζ) - c i|`. -/
+/-- The conformal scale of the chart of the input end {lean}`i` at {lean}`ζ` is
+$`2\pi |\psi_i(\zeta) - c i|`. -/
 theorem movingEndsInputBandChart_scale_eq (ha : a i ≠ 0) (ζ : ℝ × ℝ) :
     (movingEndsInputBandChart c a i ha).scale ζ =
       2 * π * ‖Complex.equivRealProdCLM.symm (movingEndChart c a (some i) ζ) - c i‖ := by
@@ -470,16 +485,16 @@ theorem movingEndsInputBandChart_scale_eq (ha : a i ≠ 0) (ζ : ℝ × ℝ) :
     norm_div]
   field_simp
 
-/-- The chart of the input end `i` is the positive end chart `φ'_0` of the pair of pants moved by
-the affine map `w ↦ c i + a i w`. -/
+/-- The chart of the input end {lean}`i` is the positive end chart $`\varphi'_0` of the pair of
+pants moved by the affine map $`w \mapsto c i + a i w`. -/
 theorem movingEndsInputBandChart_chart_eq_comp (ha : a i ≠ 0) :
     (movingEndsInputBandChart c a i ha).chart =
       realChart (fun w ↦ c i + a i * w) ∘ positiveEndChart zero := by
   rw [movingEndsInputBandChart_chart, movingEndChart_some,
     realChart_add_mul_comp_positiveEndChart_zero]
 
-/-- Beyond the height `0` of the input end `i`, its chart avoids every center `c j`, when the discs
-`|w - c j| < |a j| / 2` of the input ends are pairwise disjoint. -/
+/-- Beyond the height $`0` of the input end {lean}`i`, its chart avoids every center {lean}`c j`,
+when the discs $`|w - c j| < |a j| / 2` of the input ends are pairwise disjoint. -/
 theorem equivRealProdCLM_symm_movingEndsInputBandChart_chart_ne (ha : a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) {ζ : ℝ × ℝ} (hζ : 0 < ζ.1)
     (j : ι) :
@@ -487,10 +502,10 @@ theorem equivRealProdCLM_symm_movingEndsInputBandChart_chart_ne (ha : a i ≠ 0)
   rw [movingEndsInputBandChart_chart, movingEndChart_some]
   exact equivRealProdCLM_symm_realChart_add_mul_cylindricalEndLift_ne hsep ha hζ j
 
-/-- **The conformal factor of an input end is at least `2π`.** Read in the chart of the input end
-`i`, the conformal factor `r √ρ` of the cylindrical metric `ρ (ds² + dt²)` of a sphere with moving
-input ends is at least `2π`, whatever the centers and scales: the conformal scale is
-`r = 2π |w - c i|`, and `1 / √ρ(w) ≤ |w - c i|`. -/
+/-- *The conformal factor of an input end is at least $`2\pi`.* Read in the chart of the input end
+{lean}`i`, the conformal factor $`r \sqrt{\rho}` of the cylindrical metric $`\rho (ds^2 + dt^2)` of
+a sphere with moving input ends is at least $`2\pi`, whatever the centers and scales: the conformal
+scale is $`r = 2\pi |w - c i|`, and $`1 / \sqrt{\rho}(w) \le |w - c i|`. -/
 theorem two_mul_pi_le_movingEndsInputBandChart_scale_mul_sqrt_movingEndsWeight (ha : a i ≠ 0)
     (ζ : ℝ × ℝ) :
     2 * π ≤ (movingEndsInputBandChart c a i ha).scale ζ *
@@ -507,9 +522,10 @@ theorem two_mul_pi_le_movingEndsInputBandChart_scale_mul_sqrt_movingEndsWeight (
     (inv_sqrt_movingEndsWeight_le_norm_sub i (sub_ne_zero.1 (norm_pos_iff.1 hd)))
   nlinarith [pi_pos]
 
-/-- Beyond the height `0` of the input end `i`, the conformal factor `r √ρ` of the cylindrical
-weight `ρ` read in its chart is at most `2π √(∑ j (|a i| / |a j|)² + |a i|² / 4)`, when the discs
-`|w - c j| < |a j| / 2` of the input ends are pairwise disjoint. -/
+/-- Beyond the height $`0` of the input end {lean}`i`, the conformal factor $`r \sqrt{\rho}` of the
+cylindrical weight $`\rho` read in its chart is at most
+$`2\pi \sqrt{\sum_j (|a i| / |a j|)^2 + |a i|^2 / 4}`, when the discs $`|w - c j| < |a j| / 2` of
+the input ends are pairwise disjoint. -/
 theorem movingEndsInputBandChart_scale_mul_sqrt_movingEndsWeight_le (ha : ∀ j, a j ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) {ζ : ℝ × ℝ} (hζ : 0 ≤ ζ.1) :
     (movingEndsInputBandChart c a i (ha i)).scale ζ *
@@ -530,21 +546,23 @@ theorem movingEndsInputBandChart_scale_mul_sqrt_movingEndsWeight_le (ha : ∀ j,
 
 /-! ### The end cutoffs of the input ends -/
 
-/-- The cutoff of the input end `i` at the height `T`: the end cutoff `endCutoff 0 T` of the input
-end of the pair of pants at `0`, read at `(w - c i) / a i`. It vanishes below the height `T - 1`
-and is one beyond the height `T + 1` of the input end `i`. -/
+/-- The cutoff of the input end {lean}`i` at the height {lean}`T`: the end cutoff
+$`\operatorname{endCutoff}(0, T)` of the input end of the pair of pants at $`0`, read at
+$`(w - c i) / a i`. It vanishes below the height $`T - 1` and is one beyond the height $`T + 1` of
+the input end {lean}`i`. -/
 def movingEndsInputCutoff (c a : ι → ℂ) (i : ι) (T : ℝ) (z : ℝ × ℝ) : ℝ :=
   endCutoff zero T (realChart (fun w ↦ (w - c i) / a i) z)
 
 omit [Fintype ι] in
-/-- The cutoff of the input end `i` is the end cutoff of the input end of the pair of pants at `0`
-after `w ↦ (w - c i) / a i`. -/
+/-- The cutoff of the input end {lean}`i` is the end cutoff of the input end of the pair of pants at
+$`0` after $`w \mapsto (w - c i) / a i`. -/
 theorem movingEndsInputCutoff_eq_comp (c a : ι → ℂ) (i : ι) (T : ℝ) :
     movingEndsInputCutoff c a i T = endCutoff zero T ∘ realChart (fun w ↦ (w - c i) / a i) :=
   (rfl)
 
 omit [Fintype ι] in
-/-- The cutoff of the input end `i` at `z` is the end cutoff at `0` at `(z - c i) / a i`. -/
+/-- The cutoff of the input end {lean}`i` at {lean}`z` is the end cutoff at $`0` at
+$`(z - c i) / a i`. -/
 theorem movingEndsInputCutoff_apply (c a : ι → ℂ) (i : ι) (T : ℝ) (z : ℝ × ℝ) :
     movingEndsInputCutoff c a i T z = endCutoff zero T (realChart (fun w ↦ (w - c i) / a i) z) :=
   (rfl)
@@ -564,31 +582,31 @@ theorem movingEndsInputCutoff_nonneg (c a : ι → ℂ) (i : ι) (T : ℝ) (z : 
   exact endCutoff_nonneg zero T _
 
 omit [Fintype ι] in
-/-- The cutoffs of the input ends are at most `1`. -/
+/-- The cutoffs of the input ends are at most $`1`. -/
 theorem movingEndsInputCutoff_le_one (c a : ι → ℂ) (i : ι) (T : ℝ) (z : ℝ × ℝ) :
     movingEndsInputCutoff c a i T z ≤ 1 := by
   rw [movingEndsInputCutoff_apply]
   exact endCutoff_le_one zero T _
 
 omit [Fintype ι] in
-/-- The cutoffs of the input ends have absolute value at most `1`. -/
+/-- The cutoffs of the input ends have absolute value at most $`1`. -/
 theorem abs_movingEndsInputCutoff_le_one (c a : ι → ℂ) (i : ι) (T : ℝ) (z : ℝ × ℝ) :
     |movingEndsInputCutoff c a i T z| ≤ 1 := by
   rw [abs_of_nonneg (movingEndsInputCutoff_nonneg c a i T z)]
   exact movingEndsInputCutoff_le_one c a i T z
 
 omit [Fintype ι] in
-/-- Read in the chart of the input end `i`, the cutoff of the input end is the end cutoff of the
-pair of pants read in its input end chart at `0`. -/
+/-- Read in the chart of the input end {lean}`i`, the cutoff of the input end is the end cutoff of
+the pair of pants read in its input end chart at $`0`. -/
 theorem movingEndsInputCutoff_movingEndChart (ha : a i ≠ 0) (T : ℝ) (ζ : ℝ × ℝ) :
     movingEndsInputCutoff c a i T (movingEndChart c a (some i) ζ) =
       endCutoff zero T (positiveEndChart zero ζ) := by
   rw [movingEndsInputCutoff_apply, realChart_sub_div_movingEndChart_some ha]
 
 omit [Fintype ι] in
-/-- Read in the chart of the input end `i`, the derivative of the cutoff of the input end is that
-of the end cutoff of the pair of pants at the corresponding point, after the derivative of
-`w ↦ (w - c i) / a i`. -/
+/-- Read in the chart of the input end {lean}`i`, the derivative of the cutoff of the input end is
+that of the end cutoff of the pair of pants at the corresponding point, after the derivative of
+$`w \mapsto (w - c i) / a i`. -/
 theorem fderiv_movingEndsInputCutoff_movingEndChart (ha : a i ≠ 0) (T : ℝ) (ζ : ℝ × ℝ) :
     fderiv ℝ (movingEndsInputCutoff c a i T) (movingEndChart c a (some i) ζ) =
       (fderiv ℝ (endCutoff zero T) (positiveEndChart zero ζ)).comp
@@ -599,9 +617,9 @@ theorem fderiv_movingEndsInputCutoff_movingEndChart (ha : a i ≠ 0) (T : ℝ) (
     realChart_sub_div_movingEndChart_some ha]
 
 omit [Fintype ι] in
-/-- **The input end cutoffs live in the discs of the input ends.** For `T ≥ 1`, every point
-`z ≠ c i` of the support of the cutoff of the input end `i` lies in the open disc
-`|z - c i| < |a i| / 2`. -/
+/-- *The input end cutoffs live in the discs of the input ends.* For $`T \ge 1`, every point
+$`z \ne c i` of the support of the cutoff of the input end {lean}`i` lies in the open disc
+$`|z - c i| < |a i| / 2`. -/
 theorem norm_sub_lt_of_mem_tsupport_movingEndsInputCutoff (ha : a i ≠ 0) {T : ℝ} (hT : 1 ≤ T)
     {z : ℝ × ℝ} (hz : z ∈ tsupport (movingEndsInputCutoff c a i T))
     (hzc : Complex.equivRealProdCLM.symm z ≠ c i) :
@@ -621,9 +639,9 @@ theorem norm_sub_lt_of_mem_tsupport_movingEndsInputCutoff (ha : a i ≠ 0) {T : 
   exact h
 
 omit [Fintype ι] in
-/-- **The input end cutoffs vanish near the other centers.** If the discs `|w - c j| < |a j| / 2`
-are pairwise disjoint, then for `T ≥ 1` every point of the support of the cutoff of the input end
-`i` other than `c i` is a point of the sphere with moving input ends. -/
+/-- *The input end cutoffs vanish near the other centers.* If the discs $`|w - c j| < |a j| / 2`
+are pairwise disjoint, then for $`T \ge 1` every point of the support of the cutoff of the input end
+{lean}`i` other than {lean}`c i` is a point of the sphere with moving input ends. -/
 theorem forall_ne_of_mem_tsupport_movingEndsInputCutoff (ha : a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) {T : ℝ} (hT : 1 ≤ T)
     {z : ℝ × ℝ} (hz : z ∈ tsupport (movingEndsInputCutoff c a i T))
@@ -636,10 +654,11 @@ theorem forall_ne_of_mem_tsupport_movingEndsInputCutoff (ha : a i ≠ 0)
   rw [h] at hlt
   linarith [hsep hji.symm, norm_nonneg (a j), norm_sub_rev (c j) (c i)]
 
-/-- **The weighted input end cutoff is bounded.** If the scales are nonzero and the discs
-`|w - c j| < |a j| / 2` are pairwise disjoint, then for `T ≥ 1` the cutoff `β` of the input end `i`
-satisfies `|z - c i| √ρ |β| ≤ √K` everywhere, for the cylindrical weight `ρ` of the sphere with
-moving input ends and `K = ∑ j (|a i| / |a j|)² + |a i|² / 4`. -/
+/-- *The weighted input end cutoff is bounded.* If the scales are nonzero and the discs
+$`|w - c j| < |a j| / 2` are pairwise disjoint, then for $`T \ge 1` the cutoff $`\beta` of the input
+end {lean}`i` satisfies $`|z - c i| \sqrt{\rho} |\beta| \le \sqrt{K}` everywhere, for the
+cylindrical weight $`\rho` of the sphere with moving input ends and
+$`K = \sum_j (|a i| / |a j|)^2 + |a i|^2 / 4`. -/
 theorem norm_sub_mul_sqrt_movingEndsWeight_mul_movingEndsInputCutoff_le (ha : ∀ j, a j ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) {T : ℝ} (hT : 1 ≤ T)
     (z : ℝ × ℝ) :
@@ -652,12 +671,12 @@ theorem norm_sub_mul_sqrt_movingEndsWeight_mul_movingEndsInputCutoff_le (ha : �
       (norm_sub_lt_of_mem_tsupport_movingEndsInputCutoff (ha i) hT (subset_tsupport _ hy) hyc).le)
     z
 
-/-- **The derivatives of the input end cutoffs are bounded on the scale of the chart.** The
-conformal scale of the chart of the input end `i` times the norm of the derivative of its cutoff,
-read along the chart, is bounded uniformly in the height `T ≥ 1`: the change of variables
-`w ↦ (w - c i) / a i` multiplies the conformal scale by `|a i|⁻¹` and the derivative norm by at most
-`|a i|⁻¹` times a constant, so the bound of the end cutoff of the pair of pants at `0`
-(`TauCeti.Floer.exists_endCutoff_bound`) carries over. -/
+/-- *The derivatives of the input end cutoffs are bounded on the scale of the chart.* The conformal
+scale of the chart of the input end {lean}`i` times the norm of the derivative of its cutoff, read
+along the chart, is bounded uniformly in the height $`T \ge 1`: the change of variables
+$`w \mapsto (w - c i) / a i` multiplies the conformal scale by $`|a i|^{-1}` and the derivative norm
+by at most $`|a i|^{-1}` times a constant, so the bound of the end cutoff of the pair of pants at
+$`0` ({name}`TauCeti.Floer.exists_endCutoff_bound`) carries over. -/
 theorem exists_forall_movingEndsInputBandChart_scale_mul_norm_fderiv_movingEndsInputCutoff_le
     (ha : a i ≠ 0) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ T, 1 ≤ T → ∀ ζ, (movingEndsInputBandChart c a i ha).scale ζ *
@@ -690,11 +709,11 @@ section Transfer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The jet coefficients of the transfers along an input end are bounded uniformly in the
-height.** If the scales are nonzero and the discs `|w - c j| < |a j| / 2` are pairwise disjoint,
-the jet coefficients of the transfers along the input end `i` of the sphere with moving input ends,
-for its cylindrical weight, with the cutoffs of the input end at the heights `T ≥ 1`, are bounded
-uniformly in `T`. -/
+/-- *The jet coefficients of the transfers along an input end are bounded uniformly in the height.*
+If the scales are nonzero and the discs $`|w - c j| < |a j| / 2` are pairwise disjoint, the jet
+coefficients of the transfers along the input end {lean}`i` of the sphere with moving input ends,
+for its cylindrical weight, with the cutoffs of the input end at the heights $`T \ge 1`, are bounded
+uniformly in $`T`. -/
 theorem exists_forall_norm_transferCoeff_movingEndsInputBandChart_movingEndsInputCutoff_le
     (ha : ∀ j, a j ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) (i : ι) :
@@ -713,9 +732,9 @@ theorem exists_forall_norm_transferCoeff_movingEndsInputBandChart_movingEndsInpu
   exact mul_le_mul_of_nonneg_left
     (norm_sub_mul_sqrt_movingEndsWeight_mul_movingEndsInputCutoff_le ha hsep hT _) (by positivity)
 
-/-- Beyond the height `T + 1` of the input end `i`, where its cutoff at the height `T` is `1` to
-first order, the transfer with it has the jet coefficient of the transfer with the cutoff `1`, for
-every weight. -/
+/-- Beyond the height $`T + 1` of the input end {lean}`i`, where its cutoff at the height {lean}`T`
+is $`1` to first order, the transfer with it has the jet coefficient of the transfer with the cutoff
+$`1`, for every weight. -/
 theorem transferCoeff_movingEndsInputBandChart_movingEndsInputCutoff_of_add_one_le (ha : a i ≠ 0)
     (ρ : ℝ × ℝ → ℝ) {T : ℝ} {ζ : ℝ × ℝ} (hζ : T + 1 ≤ ζ.1) :
     (movingEndsInputBandChart c a i ha).transferCoeff (V := V) ρ (movingEndsInputCutoff c a i T)
@@ -727,9 +746,9 @@ theorem transferCoeff_movingEndsInputBandChart_movingEndsInputCutoff_of_add_one_
   · rw [movingEndsInputBandChart_chart, fderiv_movingEndsInputCutoff_movingEndChart ha,
       fderiv_endCutoff_positiveEndChart_eq_zero zero (Or.inr hζ), ContinuousLinearMap.zero_comp]
 
-/-- If the scales are nonzero and the discs `|w - c j| < |a j| / 2` are pairwise disjoint, the jet
-coefficient of the transfer along the input end `i` of the sphere with moving input ends, for its
-cylindrical weight, with the cutoff of the input end at a height `T ≥ 1`, is essentially
+/-- If the scales are nonzero and the discs $`|w - c j| < |a j| / 2` are pairwise disjoint, the jet
+coefficient of the transfer along the input end {lean}`i` of the sphere with moving input ends, for
+its cylindrical weight, with the cutoff of the input end at a height $`T \ge 1`, is essentially
 bounded. -/
 theorem memLp_transferCoeff_movingEndsInputBandChart_movingEndsInputCutoff (ha : ∀ j, a j ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) (i : ι) {T : ℝ}
@@ -747,11 +766,12 @@ theorem memLp_transferCoeff_movingEndsInputBandChart_movingEndsInputCutoff (ha :
       ((exists_forall_norm_transferCoeff_movingEndsInputBandChart_movingEndsInputCutoff_le ha hsep
         i).choose_spec.2 T hT))
 
-/-- **The far-end transfer at an input end of a sphere with moving input ends.** If the scales are
-nonzero and the discs `|w - c j| < |a j| / 2` are pairwise disjoint, the transfer along the input
-end `i` with its cutoff at the height `1`, which vanishes below the height `0` and is `1` beyond the
-height `2`, is a bounded operator from `W^{1,2}` of the cylinder to `W^{1,2}_0` of the sphere with
-moving input ends for its cylindrical weight (`TauCeti.ConformalBandChart.transfer_mem_H1`). -/
+/-- *The far-end transfer at an input end of a sphere with moving input ends.* If the scales are
+nonzero and the discs $`|w - c j| < |a j| / 2` are pairwise disjoint, the transfer along the input
+end {lean}`i` with its cutoff at the height $`1`, which vanishes below the height $`0` and is $`1`
+beyond the height $`2`, is a bounded operator from $`W^{1,2}` of the cylinder to $`W^{1,2}_0` of the
+sphere with moving input ends for its cylindrical weight
+({name}`TauCeti.ConformalBandChart.transfer_mem_H1`). -/
 def movingEndsInputFarEndTransfer (ha : ∀ j, a j ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) (i : ι) :
     CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V
@@ -771,8 +791,8 @@ def movingEndsInputFarEndTransfer (ha : ∀ j, a j ≠ 0)
       ((ne_movingEndsInputBandChart_center_iff (ha i)).1 hzc))
     (memLp_transferCoeff_movingEndsInputBandChart_movingEndsInputCutoff ha hsep i le_rfl)
 
-/-- As an `L²` jet, the far-end transfer at the input end `i` of a sphere with moving input ends is
-the transfer along the input end with its cutoff at the height `1`. -/
+/-- As an $`L^2` jet, the far-end transfer at the input end {lean}`i` of a sphere with moving input
+ends is the transfer along the input end with its cutoff at the height $`1`. -/
 @[simp]
 theorem coe_movingEndsInputFarEndTransfer (ha : ∀ j, a j ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) (i : ι)

@@ -8,60 +8,68 @@ module
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Transfer
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.W1p
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a cylinder operator into an end of a pair-of-pants operator
 
-At the boundary of a one-parameter family of Floer pairs of pants, a pair of pants `u` breaks off
-a Floer cylinder `v` at one of its three ends. Gluing reverses the breaking: for every long neck it
+At the boundary of a one-parameter family of Floer pairs of pants, a pair of pants $`u` breaks off a
+Floer cylinder $`v` at one of its three ends. Gluing reverses the breaking: for every long neck it
 produces a pair of pants near the broken configuration, by a Newton iteration starting from the
-pre-glued map (`TauCeti.Floer.preglueEnd`). Its linear input is a right inverse of the
-linearized operator along the pre-glued map, bounded independently of the neck length. This file
-states that estimate for first-order operators on the pair of pants `S = ℂ ∖ {0, 1}` into one of
-whose ends the operator of a cylinder is glued.
+pre-glued map
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing")}`TauCeti.Floer.preglueEnd`).
+Its linear input is a right inverse of the linearized operator along the pre-glued map, bounded
+independently of the neck length. This file states that estimate for first-order operators on the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` into one of whose ends the operator of a cylinder
+is glued.
 
-The operator `D` of the pair of pants is realized from `W^{1,2}_0(S, V)` to `L²(S, W)` through an
-essentially bounded coefficient field `M` on the conformal jets of the cylindrical weight, as for
-`TauCeti.SymplecticForm.floerConformalSobolevOperator`, and the operator `D_N` of the cylinder
-from `W^{1,2}(ℝ × S¹, V)` to `L²` through an essentially bounded coefficient field `N`
-(`TauCeti.jetOperator`). Their ends match at the end `q`: read along the positive end chart `φ'_q`
-(`TauCeti.Floer.positiveEndChart`) with the jet coefficient of the transfer
-(`TauCeti.ConformalBandChart.transferCoeff`), the coefficient field of `D` tends to `G(t)` as the
-height `s → +∞`, and `N(s, t)` tends to `G(t)` as `s → -∞`, uniformly in `t`. Gluing along a neck of
-length `2R` gives an operator `D'` on `S` whose coefficient field `M'` is `M` below the height `R`
-of the end `q` and, read along `φ'_q`, the translate `N(s - 2R, t)` beyond it. If the pieces, or
-their stabilized operators, have bounded right inverses, then so do the glued operators, with a
-bound independent of `R`
-(`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`,
-`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`).
+The operator $`D` of the pair of pants is realized from $`W^{1,2}_0(S, V)` to $`L^2(S, W)` through
+an essentially bounded coefficient field $`M` on the conformal jets of the cylindrical weight, as
+for
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal")}`TauCeti.SymplecticForm.floerConformalSobolevOperator`,
+and the operator $`D_N` of the cylinder from $`W^{1,2}(\mathbb{R} \times S^1, V)` to $`L^2` through
+an essentially bounded coefficient field $`N` ({name}`TauCeti.jetOperator`). Their ends match at the
+end $`q`: read along the positive end chart $`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`)
+with the jet coefficient of the transfer ({name}`TauCeti.ConformalBandChart.transferCoeff`), the
+coefficient field of $`D` tends to $`G(t)` as the height $`s \to +\infty`, and $`N(s, t)` tends to
+$`G(t)` as $`s \to -\infty`, uniformly in $`t`. Gluing along a neck of length $`2R` gives an
+operator $`D'` on $`S` whose coefficient field $`M'` is $`M` below the height $`R` of the end $`q`
+and, read along $`\varphi'_q`, the translate $`N(s - 2R, t)` beyond it. If the pieces, or their
+stabilized operators, have bounded right inverses, then so do the glued operators, with a bound
+independent of $`R`
+({forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`,
+{forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`).
 
-The same holds on `W^{1,p}`, `2 ≤ p < ∞`, the setting of the Newton iteration for `p > 2`: for
-`D` realized from `W^{1,p}_0(S, V)` to `Lᵖ(S, W)` of the cylindrical metric through a coefficient
-field `M` on orthonormal jets (`TauCeti.ConformalSobolev.W1p`), as for
-`TauCeti.SymplecticForm.floerConformalW1pOperator`, and `D_N` from `W^{1,p}(ℝ × S¹, V)` to `Lᵖ`,
-with the ends compared through the `W^{1,p}` jet coefficient of the transfer
-(`TauCeti.ConformalBandChart.areaTransferCoeff`)
-(`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing_w1p`).
+The same holds on $`W^{1,p}`, $`2 \le p < \infty`, the setting of the Newton iteration for $`p > 2`:
+for $`D` realized from $`W^{1,p}_0(S, V)` to $`L^p(S, W)` of the cylindrical metric through a
+coefficient field $`M` on orthonormal jets ({name}`TauCeti.ConformalSobolev.W1p`), as for
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section")}`TauCeti.SymplecticForm.floerConformalW1pOperator`,
+and $`D_N` from $`W^{1,p}(\mathbb{R} \times S^1, V)` to $`L^p`, with the ends compared through the
+$`W^{1,p}` jet coefficient of the transfer ({name}`TauCeti.ConformalBandChart.areaTransferCoeff`)
+({forward}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_endGluing_w1p`).
 
 These are the gluing estimate for a cylinder glued into the end of a domain with a conformal band
 chart,
-`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`,
-for the positive end chart of `q` (`TauCeti.Floer.positiveEndBandChart`) and the far-end transfer
-with the end cutoff at the height `1` (`TauCeti.Floer.farEndTransfer`), whose jet coefficient is
-that of the cutoff `1` beyond the height `2`
-(`TauCeti.Floer.transferCoeff_endCutoff_of_add_one_le`). On `W^{1,p}` it is the general estimate
-`TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`
-for the area scale of the cylindrical weight and the far-end transfer on `W^{1,p}`
-(`TauCeti.Floer.farEndTransferW1p`).
-The stabilizer of the glued operator is
-`(positiveEndBandChart q).endGluedStabilizer ι₁ ι₂ R`
-(`TauCeti.ConformalBandChart.endGluedStabilizer`).
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`,
+for the positive end chart of $`q` ({name}`TauCeti.Floer.positiveEndBandChart`) and the far-end
+transfer with the end cutoff at the height $`1` ({name}`TauCeti.Floer.farEndTransfer`), whose jet
+coefficient is that of the cutoff $`1` beyond the height $`2`
+({name}`TauCeti.Floer.transferCoeff_endCutoff_of_add_one_le`). On $`W^{1,p}` it is the general
+estimate
+{name}`TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`
+for the area scale of the cylindrical weight and the far-end transfer on $`W^{1,p}`
+({name}`TauCeti.Floer.farEndTransferW1p`). The stabilizer of the glued operator is
+{name}`TauCeti.ConformalBandChart.endGluedStabilizer` of
+{name (full := TauCeti.Floer.positiveEndBandChart)}`positiveEndBandChart` $`q` applied to ι₁, ι₂ and
+$`R` ({name}`TauCeti.ConformalBandChart.endGluedStabilizer`).
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on uniformly bounded right inverses of the linearized operators along pre-glued maps.
 -/
 
@@ -82,26 +90,29 @@ variable {V W S₁ S₂ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 variable [CompleteSpace W]
 
-/-- **Gluing a stabilized cylinder operator into an end of a stabilized pair-of-pants operator.**
-Let `D` be a first-order operator on the pair of pants `S = ℂ ∖ {0, 1}`, realized from
-`W^{1,2}_0(S, V)` to `L²(S, W)` through an essentially bounded coefficient field `M` on the
-conformal jets of the cylindrical weight, and let `D_N` be a first-order operator on the cylinder
-`ℝ × S¹` with an essentially bounded coefficient field `N`. Suppose that their ends match at the
-end `q` of `S`: read along the positive end chart `φ'_q`, the coefficient field of `D` converges to
-`G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as `s → -∞`, uniformly in `t`. Let
-`ι₁ : S₁ → L²(S)` and `ι₂ : S₂ → L²` be bounded linear maps, the sections `ι₂ σ₂` vanishing for
-`s < -T`, and suppose that the stabilized operators `(ξ, σ) ↦ D ξ + ι₁ σ` and
-`(ξ, σ) ↦ D_N ξ + ι₂ σ` have bounded linear right inverses `Q₁` and `Q₂`.
+/-- *Gluing a stabilized cylinder operator into an end of a stabilized pair-of-pants operator.* Let
+$`D` be a first-order operator on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, realized
+from $`W^{1,2}_0(S, V)` to $`L^2(S, W)` through an essentially bounded coefficient field {lean}`M`
+on the conformal jets of the cylindrical weight, and let $`D_N` be a first-order operator on the
+cylinder $`\mathbb{R} \times S^1` with an essentially bounded coefficient field {lean}`N`. Suppose
+that their ends match at the end {lean}`q` of $`S`: read along the positive end chart $`\varphi'_q`,
+the coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)` converges to
+$`G(t)` as $`s \to -\infty`, uniformly in $`t`. Let $`\iota_1 : S_1 \to L^2(S)` and
+$`\iota_2 : S_2 \to L^2` be bounded linear maps, the sections $`\iota_2 \sigma_2` vanishing for
+$`s < -T`, and suppose that the stabilized operators $`(\xi, \sigma) \mapsto D \xi + \iota_1 \sigma`
+and $`(\xi, \sigma) \mapsto D_N \xi + \iota_2 \sigma` have bounded linear right inverses {lean}`Q₁`
+and {lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀` and every
-first-order operator `D'` on `S` whose coefficient field `M'` is bounded by `B`, is within `δ` of
-`M` where the height `s` on the end `q` is below `R`, and, read along `φ'_q`, is within `δ` of the
-translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, the stabilized operator
-`(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)` with the glued stabilizer
-`j_R (σ₁, σ₂) = ι₁ σ₁ + (ι₂ σ₂)(· - 2R, ·)` (`TauCeti.ConformalBandChart.endGluedStabilizer`)
-has a bounded linear right inverse of norm at most `C`. So the stabilized operators obtained by
-gluing the cylinder into the end `q` along a neck of length `2R` have right inverses bounded
-independently of `R`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0` and every first-order operator $`D'` on $`S` whose coefficient field $`M'` is bounded
+by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` on the end {lean}`q` is below
+$`R`, and, read along $`\varphi'_q`, is within $`\delta` of the translate $`N(s - 2R, t)` where
+$`s \ge R`, almost everywhere, the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)` with the glued stabilizer
+$`j_R (\sigma_1, \sigma_2) = \iota_1 \sigma_1 + (\iota_2 \sigma_2)(\cdot - 2R, \cdot)`
+({name}`TauCeti.ConformalBandChart.endGluedStabilizer`) has a bounded linear right inverse of norm
+at most $`C`. So the stabilized operators obtained by gluing the cylinder into the end {lean}`q`
+along a neck of length $`2R` have right inverses bounded independently of $`R`. -/
 theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing (q : Puncture)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ (volume.restrict thricePuncturedSphereReal))
@@ -145,22 +156,24 @@ theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing (q : P
     (fun _ hζ ↦ transferCoeff_endCutoff_of_add_one_le hζ) hM hN
     (by simpa only [positiveEndBandChart_chart] using hMG) hNG hι₂ hQ₁ hQ₂ B
 
-/-- **Gluing a cylinder operator into an end of a pair-of-pants operator.** Let `D` be a
-first-order operator on the pair of pants `S = ℂ ∖ {0, 1}`, realized from `W^{1,2}_0(S, V)` to
-`L²(S, W)` through an essentially bounded coefficient field `M` on the conformal jets of the
-cylindrical weight, and let `D_N` be a first-order operator on the cylinder `ℝ × S¹` with an
-essentially bounded coefficient field `N`. Suppose that their ends match at the end `q` of `S`:
-read along the positive end chart `φ'_q`, the coefficient field of `D` converges to `G(t)` as
-`s → +∞`, and `N(s, t)` converges to `G(t)` as `s → -∞`, uniformly in `t`. Suppose that `D` and
-`D_N` have bounded linear right inverses `Q₁` and `Q₂`.
+/-- *Gluing a cylinder operator into an end of a pair-of-pants operator.* Let $`D` be a first-order
+operator on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, realized from $`W^{1,2}_0(S, V)`
+to $`L^2(S, W)` through an essentially bounded coefficient field {lean}`M` on the conformal jets of
+the cylindrical weight, and let $`D_N` be a first-order operator on the cylinder
+$`\mathbb{R} \times S^1` with an essentially bounded coefficient field {lean}`N`. Suppose that their
+ends match at the end {lean}`q` of $`S`: read along the positive end chart $`\varphi'_q`, the
+coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)` converges to
+$`G(t)` as $`s \to -\infty`, uniformly in $`t`. Suppose that $`D` and $`D_N` have bounded linear
+right inverses {lean}`Q₁` and {lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀`, every
-first-order operator `D'` on `S` whose coefficient field `M'` is bounded by `B`, is within `δ` of
-`M` where the height `s` on the end `q` is below `R`, and, read along `φ'_q`, is within `δ` of the
-translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, has a bounded linear right inverse of
-norm at most `C`. So the operators obtained by gluing the cylinder into the end `q` along a neck
-of length `2R` have right inverses bounded independently of `R`. This is the case of zero
-stabilizers in `exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0`, every first-order operator $`D'` on $`S` whose coefficient field $`M'` is bounded by
+{lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` on the end {lean}`q` is below
+$`R`, and, read along $`\varphi'_q`, is within $`\delta` of the translate $`N(s - 2R, t)` where
+$`s \ge R`, almost everywhere, has a bounded linear right inverse of norm at most $`C`. So the
+operators obtained by gluing the cylinder into the end {lean}`q` along a neck of length $`2R` have
+right inverses bounded independently of $`R`. This is the case of zero stabilizers in
+{name}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`. -/
 theorem exists_forall_ge_exists_rightInverse_jetOperator_endGluing (q : Puncture)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ (volume.restrict thricePuncturedSphereReal))
@@ -200,25 +213,27 @@ theorem exists_forall_ge_exists_rightInverse_jetOperator_endGluing (q : Puncture
     (fun _ hζ ↦ transferCoeff_endCutoff_of_add_one_le hζ) hM hN
     (by simpa only [positiveEndBandChart_chart] using hMG) hNG hQ₁ hQ₂ B
 
-/-- **Gluing a cylinder operator into an end of a pair-of-pants operator, on `W^{1,p}`.** Let
-`2 ≤ p < ∞`. Let `D` be a first-order operator on the pair of pants `S = ℂ ∖ {0, 1}`, realized from
-`W^{1,p}_0(S, V)` to `Lᵖ(S, W)` of the cylindrical metric through a coefficient field `M` on
-orthonormal jets, essentially bounded for the area measure, as for
-`TauCeti.SymplecticForm.floerConformalW1pOperator`, and let `D_N` be a first-order operator on the
-cylinder `ℝ × S¹`, realized from `W^{1,p}(ℝ × S¹, V)` to `Lᵖ` through an essentially bounded
-coefficient field `N`. Suppose that their ends match at the end `q` of `S`: read along the positive
-end chart `φ'_q` with the `W^{1,p}` jet coefficient of the transfer with the cutoff `1`, the
-coefficient field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as
-`s → -∞`, uniformly in `t`. Suppose that `D` and `D_N` have bounded linear right inverses `Q₁` and
-`Q₂`.
+/-- *Gluing a cylinder operator into an end of a pair-of-pants operator, on $`W^{1,p}`.* Let
+$`2 \le p < \infty`. Let $`D` be a first-order operator on the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, realized from $`W^{1,p}_0(S, V)` to $`L^p(S, W)` of the
+cylindrical metric through a coefficient field {lean}`M` on orthonormal jets, essentially bounded
+for the area measure, as for
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section")}`TauCeti.SymplecticForm.floerConformalW1pOperator`,
+and let $`D_N` be a first-order operator on the cylinder $`\mathbb{R} \times S^1`, realized from
+$`W^{1,p}(\mathbb{R} \times S^1, V)` to $`L^p` through an essentially bounded coefficient field
+{lean}`N`. Suppose that their ends match at the end {lean}`q` of $`S`: read along the positive end
+chart $`\varphi'_q` with the $`W^{1,p}` jet coefficient of the transfer with the cutoff $`1`, the
+coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)` converges to
+$`G(t)` as $`s \to -\infty`, uniformly in $`t`. Suppose that $`D` and $`D_N` have bounded linear
+right inverses {lean}`Q₁` and {lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀`, every
-first-order operator `D'` on `S` whose coefficient field `M'` is bounded by `B`, is within `δ` of
-`M` where the height `s` on the end `q` is below `R`, and, read along `φ'_q`, is within `δ` of the
-translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, has a bounded linear right inverse
-`Lᵖ(S, W) → W^{1,p}_0(S, V)` of norm at most `C`. So the operators obtained by gluing the cylinder
-into the end `q` along a neck of length `2R` have right inverses on `W^{1,p}` bounded independently
-of `R`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0`, every first-order operator $`D'` on $`S` whose coefficient field $`M'` is bounded by
+{lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` on the end {lean}`q` is below
+$`R`, and, read along $`\varphi'_q`, is within $`\delta` of the translate $`N(s - 2R, t)` where
+$`s \ge R`, almost everywhere, has a bounded linear right inverse $`L^p(S, W) \to W^{1,p}_0(S, V)`
+of norm at most $`C`. So the operators obtained by gluing the cylinder into the end {lean}`q` along
+a neck of length $`2R` have right inverses on $`W^{1,p}` bounded independently of $`R`. -/
 theorem exists_forall_ge_exists_rightInverse_jetOperator_endGluing_w1p (q : Puncture)
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 2 ≤ p) (hpt : p ≠ ∞) {M : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ (ConformalSobolev.areaMeasure thricePuncturedSphereReal cylindricalWeight))

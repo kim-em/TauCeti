@@ -11,89 +11,98 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.Bochner.Fatou
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity on the whole plumbed four-punctured sphere
 
-Plumb the output end at `∞` of a pair of pants `S'`, with Hamiltonians `Ha`, into the input end
-`q ≠ ∞` of a pair of pants `S`, with Hamiltonians `Hb q = Ha ∞`, along a neck of length `L > 4`.
-The result is the four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}`, where `ψ` is the plumbing map
-`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, with the plumbed perturbation `K`
-(`TauCeti.Floer.plumbedPerturbation`). Families of these domains connect the two broken products
-`(a ⋆ b) ⋆ c` and `a ⋆ (b ⋆ c)`, and the energy of the Floer solutions over them controls the
-support of the associativity homotopy.
+Plumb the output end at $`\infty` of a pair of pants $`S'`, with Hamiltonians $`Ha`, into the input
+end $`q \ne \infty` of a pair of pants $`S`, with Hamiltonians $`Hb(q) = Ha(\infty)`, along a neck
+of length $`L > 4`. The result is the four-punctured sphere
+$`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}`, where $`\psi` is the plumbing map
+{forward_lean}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, with the plumbed
+perturbation $`K` ({name}`TauCeti.Floer.plumbedPerturbation`). Families of these domains connect the
+two broken products $`(a \star b) \star c` and $`a \star (b \star c)`, and the energy of the Floer
+solutions over them controls the support of the associativity homotopy.
 
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Energy` computes the energy over the
-truncations `Σ_R = q.plumbedTruncation L R`, `R ≥ L/2`, which increase with `R` and exhaust `Σ_L`
-(`TauCeti.ThricePuncturedSphere.Puncture.iUnion_plumbedTruncation`). This file lets `R → ∞`, for a
-map `u` into a finite-dimensional manifold `M` with a nondegenerate two-form `ω`, such as a closed
-symplectic manifold. Suppose that `u` is `C¹` on `Σ_L`, that its energy density and its area
-density are integrable over `Σ_L`, and that its loops along the four outer circles of `Σ_R`
-converge pointwise as `R → ∞`: the loops `t ↦ u(ψ(φ_r(R + i t)))` along the inputs `r ≠ ∞` of the
-inserted pair of pants to `x'_r`, and the loops `t ↦ u(φ_r(±R + i t))` along the ends `r ≠ q` of
-the receiving one to `x_r`. If the Hamiltonians are bounded, then
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Energy` computes the energy over the
+truncations $`\Sigma_R` = {name}`TauCeti.ThricePuncturedSphere.Puncture.plumbedTruncation` of $`q`,
+$`L`, $`R`, $`R \ge L/2`, which increase with $`R` and exhaust $`\Sigma_L`
+({name}`TauCeti.ThricePuncturedSphere.Puncture.iUnion_plumbedTruncation`). This file lets
+$`R \to \infty`, for a map $`u` into a finite-dimensional manifold $`M` with a nondegenerate
+two-form $`\omega`, such as a closed symplectic manifold. Suppose that $`u` is $`C^1` on
+$`\Sigma_L`, that its energy density and its area density are integrable over $`\Sigma_L`, and that
+its loops along the four outer circles of $`\Sigma_R` converge pointwise as $`R \to \infty`: the
+loops $`t \mapsto u(\psi(\varphi_r(R + i t)))` along the inputs $`r \ne \infty` of the inserted pair
+of pants to $`x'_r`, and the loops $`t \mapsto u(\varphi_r(\pm R + i t))` along the ends $`r \ne q`
+of the receiving one to $`x_r`. If the Hamiltonians are bounded, then
 
-`∫_{Σ_L} E = ∫_{Σ_L} u^*ω + ∑_{r ≠ ∞} ∫₀¹ Ha_r(t, x'_r(t)) dt + ∑_{r ≠ q} ±∫₀¹ Hb_r(t, x_r(t)) dt
-  - ∫_{Σ_L} R_K(u)`
+$`\int_{\Sigma_L} E = \int_{\Sigma_L} u^*\omega + \sum_{r \ne \infty} \int_0^1 Ha_r(t, x'_r(t))\,dt + \sum_{r \ne q} \pm\int_0^1 Hb_r(t, x_r(t))\,dt - \int_{\Sigma_L} R_K(u)`
 
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`), with the sign
-`+` on inputs and `-` on the output. The neck contributes no boundary term, and its length enters
-only through the domain. When the neck carries a Hamiltonian `N`, the inputs of the inserted pair
-of pants pushed forward by the plumbing map and the remaining input of the receiving one are input
-ends `c_i + a_i φ₀(R + i t)` of centers `c_q`, `ψ(1)`, `c_r` and scales `f`, `-f`, `2 b_r`, so the
-identity also holds in the coordinates of a sphere with moving input ends
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update`).
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`),
+with the sign $`+` on inputs and $`-` on the output. The neck contributes no boundary term, and its
+length enters only through the domain. When the neck carries a Hamiltonian $`N`, the inputs of the
+inserted pair of pants pushed forward by the plumbing map and the remaining input of the receiving
+one are input ends $`c_i + a_i \varphi_0(R + i t)` of centers $`c_q`, $`\psi(1)`, $`c_r` and scales
+$`f`, $`-f`, $`2 b_r`, so the identity also holds in the coordinates of a sphere with moving input
+ends
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update`).
 
-The curvature is integrable over `Σ_L`
-(`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_plumbedPerturbation`): it is integrable
-over each `Σ_R`
-(`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_plumbedTruncation`) and vanishes outside
-`Σ_R` for `R ≥ 2` (`SmoothTwoForm`'s
-`hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation`).
-So the three integrals over `Σ_R` converge to those over `Σ_L`, and by dominated convergence the
-Hamiltonian terms along the outer circles converge to those along their limits.
+The curvature is integrable over $`\Sigma_L`
+({forward}`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_plumbedPerturbation`): it is
+integrable over each $`\Sigma_R`
+({name}`TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_plumbedTruncation`) and vanishes
+outside $`\Sigma_R` for $`R \ge 2` ({name}`TauCeti.SmoothTwoForm`'s
+{name (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation)}`hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation`).
+So the three integrals over $`\Sigma_R` converge to those over $`\Sigma_L`, and by dominated
+convergence the Hamiltonian terms along the outer circles converge to those along their limits.
 
 The integral of the absolute value of the curvature over the plane is at most
-`∑ r, Ba r + ∑ r, Bb r` for bounds `|Ha r| ≤ Ba r`, `|Hb r| ≤ Bb r`
-(`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le`). So the
+$`\sum_r Ba(r) + \sum_r Bb(r)` for bounds $`|Ha(r)| \le Ba(r)`, $`|Hb(r)| \le Bb(r)`
+({name}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_plumbedPerturbation_le`). So the
 energy differs from the area plus the Hamiltonian terms at the asymptotic loops by at most
-`∑ r, Ba r + ∑ r, Bb r`, uniformly in the neck length `L > 4`
-(`IsNondegenerate.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_le`), and for a solution
-of the Floer equation with tame almost complex structures this topological part is at least
-`-(∑ r, Ba r + ∑ r, Bb r)`
-(`IsNondegenerate.neg_sum_add_sum_le_integral_add_sum_add_sum_of_plumbedPerturbation`). For such a
-solution the integrability of the energy density is not an extra hypothesis: the energy over each
-`Σ_R` is at most `∫ |u^*ω|` plus a constant from the bounds on the Hamiltonians, so a nonnegative
-energy density is integrable once the area density is
-(`IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation`). On a target
-which is not symplectically aspherical the area term depends on the homotopy class of `u`; caps of
-the four asymptotic loops turn it into capped actions and the area of a sphere, which is not done
-here.
+$`\sum_r Ba(r) + \sum_r Bb(r)`, uniformly in the neck length $`L > 4`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_le)}`IsNondegenerate.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_le`),
+and for a solution of the Floer equation with tame almost complex structures this topological part
+is at least $`-(\sum_r Ba(r) + \sum_r Bb(r))`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_sum_le_integral_add_sum_add_sum_of_plumbedPerturbation)}`IsNondegenerate.neg_sum_add_sum_le_integral_add_sum_add_sum_of_plumbedPerturbation`).
+For such a solution the integrability of the energy density is not an extra hypothesis: the energy
+over each $`\Sigma_R` is at most $`\int |u^*\omega|` plus a constant from the bounds on the
+Hamiltonians, so a nonnegative energy density is integrable once the area density is
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation)}`IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation`).
+On a target which is not symplectically aspherical the area term depends on the homotopy class of
+$`u`; caps of the four asymptotic loops turn it into capped actions and the area of a sphere, which
+is not done here.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `integrableOn_hamiltonianCurvature_plumbedPerturbation`: the curvature is integrable over the
-  four-punctured sphere.
-* `IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`: the energy identity on the
-  whole plumbed four-punctured sphere, at the asymptotic loops of the four outer ends.
-* `IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update`: the same identity for
-  a neck Hamiltonian `N`, read in the coordinates of moving input ends.
-* `IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation` and
-  `IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation_update`: a nonnegative
-  energy density, such as that of a Floer solution for tame structures, is integrable as soon as
-  the area density is, with no assumption on the ends.
-* `IsNondegenerate.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_le`: the resulting
-  energy bound, uniform in the neck length.
-* `IsNondegenerate.neg_sum_add_sum_le_integral_add_sum_add_sum_of_plumbedPerturbation`: the lower
-  bound on the topological energy of a Floer solution, which needs no finite-energy hypothesis.
+* {forward (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_plumbedPerturbation)}`integrableOn_hamiltonianCurvature_plumbedPerturbation`:
+  the curvature is integrable over the four-punctured sphere.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation)}`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`:
+  the energy identity on the whole plumbed four-punctured sphere, at the asymptotic loops of the
+  four outer ends.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update)}`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update`:
+  the same identity for a neck Hamiltonian $`N`, read in the coordinates of moving input ends.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation)}`IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation_update)}`IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation_update`:
+  a nonnegative energy density, such as that of a Floer solution for tame structures, is integrable
+  as soon as the area density is, with no assumption on the ends.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_le)}`IsNondegenerate.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_le`:
+  the resulting energy bound, uniform in the neck length.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_sum_add_sum_le_integral_add_sum_add_sum_of_plumbedPerturbation)}`IsNondegenerate.neg_sum_add_sum_le_integral_add_sum_add_sum_of_plumbedPerturbation`:
+  the lower bound on the topological energy of a Floer solution, which needs no finite-energy
+  hypothesis.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimates for compositions of pair-of-pants products.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the resulting energy bounds.
 -/
 
@@ -111,9 +120,9 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {ω : SmoothTwoForm I M} {Ha Hb : Puncture → ℝ → M → ℝ} {q : Puncture} {L : ℝ}
 
-/-- **The curvature is integrable over the plumbed four-punctured sphere, for a manifold
-target.** Along a map continuous on the four-punctured sphere `Σ_L`, the curvature of the plumbed
-perturbation of period-one `C¹` Hamiltonians is integrable over `Σ_L`. -/
+/-- *The curvature is integrable over the plumbed four-punctured sphere, for a manifold target.*
+Along a map continuous on the four-punctured sphere $`\Sigma_L`, the curvature of the plumbed
+perturbation of period-one $`C^1` Hamiltonians is integrable over $`\Sigma_L`. -/
 theorem integrableOn_hamiltonianCurvature_plumbedPerturbation (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Ha r)))
@@ -136,17 +145,17 @@ theorem integrableOn_hamiltonianCurvature_plumbedPerturbation (ω : SmoothTwoFor
 
 variable [FiniteDimensional ℝ E]
 
-/-- **A nonnegative energy density is integrable over the plumbed four-punctured sphere, for a
-manifold target.** Plumb the output end of a pair of pants with bounded period-one `C¹`
-Hamiltonians `Ha` into the input end `q ≠ ∞` of one with bounded period-one `C¹` Hamiltonians `Hb`,
-with `Hb q = Ha ∞`, along a neck of length `L > 4`, for Hamiltonians on a finite-dimensional
-manifold with a nondegenerate two-form. Let `u` be `C¹` on the four-punctured sphere `Σ_L`, with
-integrable area density and nonnegative Floer energy density there, as for a solution of the Floer
-equation with tame almost complex structures. Then the energy density is integrable over `Σ_L`:
-by the energy bound on the truncations `Σ_R`
-(`IsNondegenerate.abs_integral_floerEnergyDensity_plumbedTruncation_sub_le`), its integrals over
-them are at most `∫ |u^*ω|` plus a constant given by the bounds on the Hamiltonians. No
-convergence of the loops along the ends is assumed. -/
+/-- *A nonnegative energy density is integrable over the plumbed four-punctured sphere, for a
+manifold target.* Plumb the output end of a pair of pants with bounded period-one $`C^1`
+Hamiltonians {lean}`Ha` into the input end $`q \ne \infty` of one with bounded period-one $`C^1`
+Hamiltonians {lean}`Hb`, with {lean}`Hb q = Ha inf`, along a neck of length $`L > 4`, for
+Hamiltonians on a finite-dimensional manifold with a nondegenerate two-form. Let {lean}`u` be $`C^1`
+on the four-punctured sphere $`\Sigma_L`, with integrable area density and nonnegative Floer energy
+density there, as for a solution of the Floer equation with tame almost complex structures. Then the
+energy density is integrable over $`\Sigma_L`: by the energy bound on the truncations $`\Sigma_R`
+({name}`IsNondegenerate.abs_integral_floerEnergyDensity_plumbedTruncation_sub_le`), its integrals
+over them are at most $`\int |u^*\omega|` plus a constant given by the bounds on the Hamiltonians.
+No convergence of the loops along the ends is assumed. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -218,20 +227,20 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation
     filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop R] with n hn
     exact preimage_mono (plumbedTruncation_mono q L (by linarith)) hR
 
-/-- **The energy identity on the plumbed four-punctured sphere, for a manifold target.** Plumb the
-output end of a pair of pants with bounded period-one `C¹` Hamiltonians `Ha` into the input end
-`q ≠ ∞` of one with bounded period-one `C¹` Hamiltonians `Hb`, with `Hb q = Ha ∞`, along a neck of
-length `L > 4`, for Hamiltonians on a finite-dimensional manifold with a nondegenerate two-form,
-such as a closed symplectic manifold. Let `u` be `C¹` on the four-punctured sphere
-`Σ_L = ℂ ∖ {0, 1, ψ(1)}`, in real coordinates, with energy density and area density integrable over
-`Σ_L`. Suppose its loops `t ↦ u(ψ(φ_r(R + i t)))` along the inputs `r ≠ ∞` of the inserted pair of
-pants converge pointwise to loops `x'_r`, and its loops `t ↦ u(φ_r(±R + i t))` along the ends
-`r ≠ q` of the receiving one to loops `x_r`, as `R → ∞`. Then
+/-- *The energy identity on the plumbed four-punctured sphere, for a manifold target.* Plumb the
+output end of a pair of pants with bounded period-one $`C^1` Hamiltonians {lean}`Ha` into the input
+end $`q \ne \infty` of one with bounded period-one $`C^1` Hamiltonians {lean}`Hb`, with
+{lean}`Hb q = Ha inf`, along a neck of length $`L > 4`, for Hamiltonians on a finite-dimensional
+manifold with a nondegenerate two-form, such as a closed symplectic manifold. Let {lean}`u` be
+$`C^1` on the four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}`, in real
+coordinates, with energy density and area density integrable over $`\Sigma_L`. Suppose its loops
+$`t \mapsto u(\psi(\varphi_r(R + i t)))` along the inputs $`r \ne \infty` of the inserted pair of
+pants converge pointwise to loops $`x'_r`, and its loops $`t \mapsto u(\varphi_r(\pm R + i t))`
+along the ends $`r \ne q` of the receiving one to loops $`x_r`, as $`R \to \infty`. Then
 
-`∫_{Σ_L} E = ∫_{Σ_L} u^*ω + ∑_{r ≠ ∞} ∫₀¹ Ha_r(t, x'_r(t)) dt + ∑_{r ≠ q} ±∫₀¹ Hb_r(t, x_r(t)) dt
-  - ∫_{Σ_L} R_K(u)`,
+$`\int_{\Sigma_L} E = \int_{\Sigma_L} u^*\omega + \sum_{r \ne \infty} \int_0^1 Ha_r(t, x'_r(t))\,dt + \sum_{r \ne q} \pm\int_0^1 Hb_r(t, x_r(t))\,dt - \int_{\Sigma_L} R_K(u)`,
 
-with the sign `+` on inputs and `-` on the output. -/
+with the sign $`+` on inputs and $`-` on the output. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -325,15 +334,16 @@ theorem IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation
       (hω.integral_floerEnergyDensity_plumbedTruncation hq hHa hHb hHas hHbs hab hL hR hu).symm))
   rwa [hTP] at h
 
-/-- **The energy identity on a plumbed sphere, in the coordinates of moving input ends.** Plumb
-the output end of a pair of pants with Hamiltonians `Ha` into the input end `q ≠ ∞` of one with
-Hamiltonians `Hb`, along a neck of length `L > 4` carrying the Hamiltonian `N`, for bounded
-period-one `C¹` Hamiltonians on a finite-dimensional manifold with a nondegenerate two-form. Read
-the plumbed sphere as a sphere with the three input ends of centers `c = (c_q, ψ(1), c_r)`, scales
-`a = (f, -f, 2 b_r)` and Hamiltonians `(Ha 0, Ha 1, Hb r)`, where `r` is the other input of the
-receiving pair of pants, `f` the plumbing factor and `b_r` the scale of the end `r`. Then the
-energy identity of the whole plumbed sphere holds at the asymptotic loops `x i` of these input
-ends, along `c_i + a_i φ₀(R + i t)`, and `xout` of the output end. -/
+/-- *The energy identity on a plumbed sphere, in the coordinates of moving input ends.* Plumb the
+output end of a pair of pants with Hamiltonians {lean}`Ha` into the input end $`q \ne \infty` of one
+with Hamiltonians {lean}`Hb`, along a neck of length $`L > 4` carrying the Hamiltonian {lean}`N`,
+for bounded period-one $`C^1` Hamiltonians on a finite-dimensional manifold with a nondegenerate
+two-form. Read the plumbed sphere as a sphere with the three input ends of centers
+$`c = (c_q, \psi(1), c_r)`, scales $`a = (f, -f, 2 b_r)` and Hamiltonians $`(Ha(0), Ha(1), Hb(r))`,
+where {lean}`r` is the other input of the receiving pair of pants, $`f` the plumbing factor and
+$`b_r` the scale of the end {lean}`r`. Then the energy identity of the whole plumbed sphere holds at
+the asymptotic loops $`x(i)` of these input ends, along $`c_i + a_i \varphi_0(R + i t)`, and
+{lean}`xout` of the output end. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update
     (hω : ω.IsNondegenerate) {r : Puncture} (hq : q ≠ inf) (hrq : r ≠ q) (hr : r ≠ inf)
     {N : ℝ → M → ℝ} (hHa : ∀ p ≠ inf, Periodic (Ha p) 1) (hHb : ∀ p ≠ q, Periodic (Hb p) 1)
@@ -417,15 +427,15 @@ theorem IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update
         using hx 2 t
     · simpa using hxout t
 
-/-- **A nonnegative energy density on a plumbed sphere is integrable, in the coordinates of moving
-input ends.** Plumb the output end of a pair of pants with Hamiltonians `Ha` into the input end
-`q ≠ ∞` of one with Hamiltonians `Hb`, along a neck of length `L > 4` carrying the Hamiltonian
-`N`, for bounded period-one `C¹` Hamiltonians on a finite-dimensional manifold with a
-nondegenerate two-form, and read the plumbed sphere as a sphere with the three input ends of
-centers `c = (c_q, ψ(1), c_r)`, as in
-`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update`. If `u` is `C¹` on the
-plane minus these centers, with integrable area density and nonnegative Floer energy density
-there, then its energy density is integrable there. -/
+/-- *A nonnegative energy density on a plumbed sphere is integrable, in the coordinates of moving
+input ends.* Plumb the output end of a pair of pants with Hamiltonians {lean}`Ha` into the input end
+$`q \ne \infty` of one with Hamiltonians {lean}`Hb`, along a neck of length $`L > 4` carrying the
+Hamiltonian {lean}`N`, for bounded period-one $`C^1` Hamiltonians on a finite-dimensional manifold
+with a nondegenerate two-form, and read the plumbed sphere as a sphere with the three input ends of
+centers $`c = (c_q, \psi(1), c_r)`, as in
+{name}`IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation_update`. If {lean}`u` is
+$`C^1` on the plane minus these centers, with integrable area density and nonnegative Floer energy
+density there, then its energy density is integrable there. -/
 theorem IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation_update
     (hω : ω.IsNondegenerate) {r : Puncture} (hq : q ≠ inf) (hrq : r ≠ q) (hr : r ≠ inf)
     {N : ℝ → M → ℝ} (hHa : ∀ p ≠ inf, Periodic (Ha p) 1) (hHb : ∀ p ≠ q, Periodic (Hb p) 1)
@@ -469,11 +479,11 @@ theorem IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation_upda
     ((forall_update_iff Hb fun p f => ∀ t x, |f t x| ≤ update Bb q BN p).2
       ⟨by simpa using hBN, fun p hp => by simpa [update_of_ne hp] using hBb p hp⟩) hu he hA
 
-/-- **The energy bound on the plumbed four-punctured sphere, for a manifold target.** Under the
-hypotheses of `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`, the
-Floer energy over the four-punctured sphere differs from the symplectic area plus the Hamiltonian
-terms at the asymptotic loops of its four outer ends by at most `∑ r, Ba r + ∑ r, Bb r`, uniformly
-in the neck length `L > 4`. -/
+/-- *The energy bound on the plumbed four-punctured sphere, for a manifold target.* Under the
+hypotheses of {name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`,
+the Floer energy over the four-punctured sphere differs from the symplectic area plus the
+Hamiltonian terms at the asymptotic loops of its four outer ends by at most
+{lean}`∑ r, Ba r + ∑ r, Bb r`, uniformly in the neck length $`L > 4`. -/
 theorem IsNondegenerate.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_le
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -521,15 +531,15 @@ theorem IsNondegenerate.abs_integral_floerEnergyDensity_plumbedPerturbation_sub_
   exact ω.abs_setIntegral_hamiltonianCurvature_plumbedPerturbation_le hq hHa hHb hHas hHbs hab hL
     hBa hBb u _
 
-/-- **The topological energy of a solution on the plumbed four-punctured sphere is bounded below,
-for a manifold target.** Let `u` solve the Floer equation `(du - X_K)^{0,1} = 0` on the
-four-punctured sphere for almost complex structures `J z` on the tangent spaces `T_{u(z)} M` tamed
-by the two-form, under the hypotheses of
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation` other than the
+/-- *The topological energy of a solution on the plumbed four-punctured sphere is bounded below, for
+a manifold target.* Let {lean}`u` solve the Floer equation $`(du - X_K)^{0,1} = 0` on the
+four-punctured sphere for almost complex structures $`J(z)` on the tangent spaces $`T_{u(z)} M`
+tamed by the two-form, under the hypotheses of
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation` other than the
 integrability of the energy density, which follows
-(`IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation`). Since its energy
-is nonnegative, its symplectic area plus the Hamiltonian terms at the asymptotic loops of its four
-outer ends is at least `-(∑ r, Ba r + ∑ r, Bb r)`, whatever the neck length `L > 4`. -/
+({name}`IsNondegenerate.integrableOn_floerEnergyDensity_plumbedPerturbation`). Since its energy is
+nonnegative, its symplectic area plus the Hamiltonian terms at the asymptotic loops of its four
+outer ends is at least {lean}`-(∑ r, Ba r + ∑ r, Bb r)`, whatever the neck length $`L > 4`. -/
 theorem IsNondegenerate.neg_sum_add_sum_le_integral_add_sum_add_sum_of_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)

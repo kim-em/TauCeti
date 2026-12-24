@@ -14,104 +14,113 @@ import TauCeti.Analysis.SpecialFunctions.SmoothSegmentPath
 import TauCeti.Geometry.Symplectic.Floer.Plane.Continuation.Index
 import TauCeti.Geometry.Symplectic.Floer.Plane.End.Lift
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Catenation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a PSS plane in terms of the Conley–Zehnder index of its orbit
 
-Let `F` be a finite-dimensional complex inner product space of complex dimension `n`, with the
-symplectic form `ω = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`). Let `H` be a period-one
-Hamiltonian whose suspended vector field is globally Lipschitz and whose one-periodic orbits in a
-compact set `K` are nondegenerate, and let `y` be such an orbit. This file proves that the
-realization `D_u : W^{1,2}(ℂ, F) → L²(ℂ, F)` of the linearized Floer operator of the positive PSS
-plane for `H` (`TauCeti.Floer.PSSPlane.perturbation`), along a map `u` whose end is the orbit `y`,
-is Fredholm of index
+Let $`F` be a finite-dimensional complex inner product space of complex dimension $`n`, with the
+symplectic form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`
+({name}`TauCeti.imInnerSymplecticForm`). Let $`H` be a period-one Hamiltonian whose suspended vector
+field is globally Lipschitz and whose one-periodic orbits in a compact set $`K` are nondegenerate,
+and let $`y` be such an orbit. This file proves that the realization
+$`D_u : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of the linearized Floer operator of the
+positive PSS plane for $`H` ({name}`TauCeti.Floer.PSSPlane.perturbation`), along a map $`u` whose
+end is the orbit $`y`, is Fredholm of index
 
-`ind D_u = n + CZ(H, y)`
+$`\operatorname{ind} D_u = n + \operatorname{CZ}(H, y)`
 
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_add_orbitConleyZehnderIndex`, in
-the namespace `TauCeti.SymplecticForm`), for the Conley–Zehnder index
-`TauCeti.SymplecticForm.orbitConleyZehnderIndex` of `y`. Here the end of `u` is read in the end
-lift `φ(s, t) = exp (2π (s + i t))` of the plane: `u ∘ φ = y` beyond a height `T`. The almost
-complex structures are the complex structure `i` on the end; over the disc they need only tame `ω`,
-be `C³` along `u` and be compatible with `ω` along `u`. The Hamiltonian perturbation may be any
-perturbation that is `C²` along `u` and agrees with that of the plane of `H` on the end. This is
-the plane counterpart of the index formula of the pair of pants
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`, in the
-namespace `TauCeti.SymplecticForm`).
+({forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_add_orbitConleyZehnderIndex)}`isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_add_orbitConleyZehnderIndex`,
+in the namespace {name}`TauCeti.SymplecticForm`), for the Conley–Zehnder index
+{name}`TauCeti.SymplecticForm.orbitConleyZehnderIndex` of $`y`. Here the end of $`u` is read in the
+end lift $`\varphi(s, t) = \exp(2\pi (s + i t))` of the plane: $`u \circ \varphi = y` beyond a
+height $`T`. The almost complex structures are the complex structure $`i` on the end; over the disc
+they need only tame $`\omega`, be $`C^3` along $`u` and be compatible with $`\omega` along $`u`. The
+Hamiltonian perturbation may be any perturbation that is $`C^2` along $`u` and agrees with that of
+the plane of $`H` on the end. This is the plane counterpart of the index formula of the pair of
+pants
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.ConleyZehnder")}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_sum_orbitConleyZehnderIndex_sub`,
+in the namespace {name}`TauCeti.SymplecticForm`).
 
-**The end of the plane.** Beyond the height `T`, the map `u ∘ φ` is the stationary cylinder over
-the orbit `y`, which solves the Floer equation of the cylinder and has zero energy. So `u` solves
-the Floer equation of the plane on the part `‖z‖ > exp (2π (T + 1))` of the end, for every almost
-complex structure, and has zero energy there (in the namespace `TauCeti.SymplecticForm`,
-`isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift_eq` and
-`setLIntegral_floerEnergyDensity_eq_zero_of_comp_realChart_cylindricalEndLift_eq`). These are the
-hypotheses of the Fredholm theory of PSS planes and of the invariance of their index under the data
-over the disc.
+*The end of the plane.* Beyond the height $`T`, the map $`u \circ \varphi` is the stationary
+cylinder over the orbit $`y`, which solves the Floer equation of the cylinder and has zero energy.
+So $`u` solves the Floer equation of the plane on the part $`\|z\| > \exp (2\pi (T + 1))` of the
+end, for every almost complex structure, and has zero energy there (in the namespace
+{name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift_eq)}`isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift_eq`
+and
+{name (full := TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_eq_zero_of_comp_realChart_cylindricalEndLift_eq)}`setLIntegral_floerEnergyDensity_eq_zero_of_comp_realChart_cylindricalEndLift_eq`).
+These are the hypotheses of the Fredholm theory of PSS planes and of the invariance of their index
+under the data over the disc.
 
-**The formula along one map.** Start from the quadratic model plane of `G = (π / 2) ‖y‖²` along
-the constant map `0`, whose operator has index `0`
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`) while
-its orbit, the origin, has Conley–Zehnder index `-n`
-(`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo`). The interpolating cylinder
-`v(s, t) = β(s) y(t)` (`TauCeti.loopInterpolation`) from `0` to `y` need not solve any equation:
-the linearized operator `D_v` of the continuation datum from `G` to `H` along it is Fredholm, of
-index `CZ(H, y) - CZ(G, 0) = CZ(H, y) + n`
-(`TauCeti.SymplecticForm.`
-`exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation`). Gluing `v`
-into the end of the model plane along a long neck adds the indices (in the namespace
-`TauCeti.Floer.PSSPlane`,
-`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation`), and far
-out on the end the datum with the continuation neck is the perturbation of `H`
-(`TauCeti.Floer.PSSPlane.continuationPerturbation_of_add_one_le`). The index of a PSS plane does not
-see the perturbation over a disc
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation`, in the namespace
-`TauCeti.SymplecticForm`), so along the glued map `w`, whose end is `y`, the operator of the plane
-of `H` has index `n + CZ(H, y)`.
+*The formula along one map.* Start from the quadratic model plane of $`G = (\pi / 2) \|y\|^2` along
+the constant map $`0`, whose operator has index $`0`
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`)
+while its orbit, the origin, has Conley–Zehnder index $`-n`
+({name}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo`). The interpolating cylinder
+$`v(s, t) = \beta(s) y(t)` ({name}`TauCeti.loopInterpolation`) from $`0` to $`y` need not solve any
+equation: the linearized operator $`D_v` of the continuation datum from $`G` to $`H` along it is
+Fredholm, of index
+$`\operatorname{CZ}(H, y) - \operatorname{CZ}(G, 0) = \operatorname{CZ}(H, y) + n` (in the namespace
+{name}`TauCeti.SymplecticForm`:
+{name (full := TauCeti.SymplecticForm.exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation)}`exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation`).
+Gluing $`v` into the end of the model plane along a long neck adds the indices (in the namespace
+{name}`TauCeti.Floer.PSSPlane`,
+{name (full := TauCeti.Floer.PSSPlane.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation`),
+and far out on the end the datum with the continuation neck is the perturbation of $`H`
+({name}`TauCeti.Floer.PSSPlane.continuationPerturbation_of_add_one_le`). The index of a PSS plane
+does not see the perturbation over a disc
+({name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation)}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation`,
+in the namespace {name}`TauCeti.SymplecticForm`), so along the glued map $`w`, whose end is $`y`,
+the operator of the plane of $`H` has index $`n + \operatorname{CZ}(H, y)`.
 
-**Every map with the end `y`.** The index of a PSS plane depends neither on the map, nor on the
+*Every map with the end $`y`.* The index of a PSS plane depends neither on the map, nor on the
 almost complex structure, nor on the perturbation over the disc
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_data`, in the namespace
-`TauCeti.SymplecticForm`). Since `u` and `w` agree far out on the end, this carries the formula
-from `w` to `u`, the structure `J` and the perturbation `(K_s, K_t)`.
+({name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_data)}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_data`,
+in the namespace {name}`TauCeti.SymplecticForm`). Since $`u` and $`w` agree far out on the end, this
+carries the formula from $`w` to $`u`, the structure $`J` and the perturbation $`(K_s, K_t)`.
 
-**The negative plane.** On the negative plane, whose end at `∞` is an output end, the operator
-along a map whose end is a nondegenerate orbit `y` of `H` has index
+*The negative plane.* On the negative plane, whose end at $`\infty` is an output end, the operator
+along a map whose end is a nondegenerate orbit $`y` of $`H` has index
 
-`ind D_u = n - CZ(H, y)`
+$`\operatorname{ind} D_u = n - \operatorname{CZ}(H, y)`
 
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_sub_orbitConleyZehnderIndex`, in
-the namespace `TauCeti.SymplecticForm`). The negative plane given by `H` is the positive plane
-given by the reversed Hamiltonian `H∨(t, y) = -H(-t, y)`
-(`TauCeti.Floer.PSSPlane.perturbation_negative`), whose end lift is that of the negative plane
-after the reflection `z ↦ -z` (`TauCeti.Floer.PSSPlane.cylindricalEndLift_negative`). Read in it,
-the end of `u` is the orbit `y∨(t) = y(-t)` of `H∨`. The hypotheses on `H` pass to `H∨`: its
-suspension is Lipschitz
-(`TauCeti.SymplecticForm.lipschitzWith_timeDependentHamiltonianSuspension_reverse`) and its orbits
-in `K` are nondegenerate, being those of `H` run backwards
-(`TauCeti.SymplecticForm.isNondegenerateFixedPt_timeDependentHamiltonianFlow_reverse`). So the
-formula for the positive plane gives the index `n + CZ(H∨, y∨)`, and reversing time changes the
-sign of the Conley–Zehnder index (`TauCeti.SymplecticForm.orbitConleyZehnderIndex_comp_neg`).
+({forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_sub_orbitConleyZehnderIndex)}`isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_sub_orbitConleyZehnderIndex`,
+in the namespace {name}`TauCeti.SymplecticForm`). The negative plane given by $`H` is the positive
+plane given by the reversed Hamiltonian $`H\lor(t, y) = -H(-t, y)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_negative`), whose end lift is that of the negative plane
+after the reflection $`z \mapsto -z` ({name}`TauCeti.Floer.PSSPlane.cylindricalEndLift_negative`).
+Read in it, the end of $`u` is the orbit $`y\lor(t) = y(-t)` of $`H\lor`. The hypotheses on $`H`
+pass to $`H\lor`: its suspension is Lipschitz
+({name}`TauCeti.SymplecticForm.lipschitzWith_timeDependentHamiltonianSuspension_reverse`) and its
+orbits in $`K` are nondegenerate, being those of $`H` run backwards
+({name}`TauCeti.SymplecticForm.isNondegenerateFixedPt_timeDependentHamiltonianFlow_reverse`). So the
+formula for the positive plane gives the index $`n + \operatorname{CZ}(H\lor, y\lor)`, and reversing
+time changes the sign of the Conley–Zehnder index
+({name}`TauCeti.SymplecticForm.orbitConleyZehnderIndex_comp_neg`).
 
-In both planes the end structures are the complex structure `i`. The two indices add up to `2n`.
+In both planes the end structures are the complex structure $`i`. The two indices add up to $`2n`.
 
 ## Main results
 
-* `isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_add_orbitConleyZehnderIndex`, in
-  the namespace `TauCeti.SymplecticForm`: the operator of a positive PSS plane whose end is a
-  nondegenerate orbit `y` is Fredholm of index `n + CZ(H, y)`.
-* `isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_sub_orbitConleyZehnderIndex`, in
-  the namespace `TauCeti.SymplecticForm`: the operator of a negative PSS plane whose end is a
-  nondegenerate orbit `y` is Fredholm of index `n - CZ(H, y)`.
+* {forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_add_orbitConleyZehnderIndex)}`isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_add_orbitConleyZehnderIndex`,
+  in the namespace {name}`TauCeti.SymplecticForm`: the operator of a positive PSS plane whose end is
+  a nondegenerate orbit $`y` is Fredholm of index $`n + \operatorname{CZ}(H, y)`.
+* {forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_sub_orbitConleyZehnderIndex)}`isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_sub_orbitConleyZehnderIndex`,
+  in the namespace {name}`TauCeti.SymplecticForm`: the operator of a negative PSS plane whose end is
+  a nondegenerate orbit $`y` is Fredholm of index $`n - \operatorname{CZ}(H, y)`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS planes, their Fredholm theory and their index.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing continuation cylinders to the ends of punctured spheres and the
   additivity of the index.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Chapter 10, on the index of glued Cauchy–Riemann operators.
 -/
 
@@ -136,28 +145,31 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
 attribute [local instance] InnerProductSpace.complexToReal
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The quadratic model Hamiltonian `(π / 2) ‖y‖²` has period one. -/
+/-- The quadratic model Hamiltonian $`(\pi / 2) \|y\|^2` has period one. -/
 private theorem periodic_pi_div_two_mul_norm_sq :
     Periodic (fun (_ : ℝ) (y : F) ↦ π / 2 * ‖y‖ ^ 2) 1 :=
   fun _ ↦ rfl
 
 omit [FiniteDimensional ℂ F] in
-/-- The quadratic model Hamiltonian `(π / 2) ‖y‖²` is jointly smooth. -/
+/-- The quadratic model Hamiltonian $`(\pi / 2) \|y\|^2` is jointly smooth. -/
 private theorem contDiff_uncurry_pi_div_two_mul_norm_sq {n : WithTop ℕ∞} :
     ContDiff ℝ n (uncurry fun (_ : ℝ) (y : F) ↦ π / 2 * ‖y‖ ^ 2) :=
   contDiff_uncurry_div_two_mul_norm_sq ℂ contDiff_const
 
-/-- `π` is not a multiple of `2π`, so the origin is a nondegenerate orbit of `(π / 2) ‖y‖²`. -/
+/-- $`\pi` is not a multiple of $`2\pi`, so the origin is a nondegenerate orbit of
+$`(\pi / 2) \|y\|^2`.
+-/
 private theorem pi_ne_two_pi_mul_intCast : ∀ k : ℤ, π ≠ 2 * π * k :=
   ne_mul_intCast_of_mem_Ioo two_pi_pos (m := 0)
     ⟨by simpa using pi_pos, by simpa using (by linarith [pi_pos] : π < 2 * π)⟩
 
-/-- **The interpolating cylinder from the origin to an orbit.** Let `y` be a nondegenerate
-one-periodic orbit of a period-one, jointly `C³` Hamiltonian `H` with globally Lipschitz suspended
-vector field. Along the interpolating cylinder `v(s, t) = β(s) y(t)` from `0` to `y`, the
-coefficient field of the continuation datum from `(π / 2) ‖y‖²` to `H` with the structure `i`
-is bounded, and the realization `D_v : W^{1,2}(ℝ × S¹, F) → L²` of its linearized operator is
-Fredholm, of index `CZ(H, y) - CZ(0) = n + CZ(H, y)`. -/
+/-- *The interpolating cylinder from the origin to an orbit.* Let {lean}`y` be a nondegenerate
+one-periodic orbit of a period-one, jointly $`C^3` Hamiltonian {lean}`H` with globally Lipschitz
+suspended vector field. Along the interpolating cylinder $`v(s, t) = \beta(s) y(t)` from $`0` to
+{lean}`y`, the coefficient field of the continuation datum from $`(\pi / 2) \|y\|^2` to {lean}`H`
+with the structure $`i` is bounded, and the realization
+$`D_v : W^{1,2}(\mathbb{R} \times S^1, F) \to L^2` of its linearized operator is Fredholm, of index
+$`\operatorname{CZ}(H, y) - \operatorname{CZ}(0) = n + \operatorname{CZ}(H, y)`. -/
 private theorem isFredholm_and_index_loopInterpolation_zero {H : ℝ → F → ℝ} (hH : Periodic H 1)
     (hHs : ContDiff ℝ 3 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L ((imInnerSymplecticForm F).timeDependentHamiltonianSuspension H))
@@ -203,11 +215,12 @@ private theorem isFredholm_and_index_loopInterpolation_zero {H : ℝ → F → �
   rw [hind, hCZ₀]
   ring
 
-/-- **Continuation necks far out.** Let `w` be a `C³` map of the plane with `w ∘ φ = y` beyond a
-height `T ≥ 1`, for a one-periodic orbit `y` in `K` of `H`, whose orbits in `K` are nondegenerate.
-Then along `w`, with the complex structure `i`, the operator of the datum with a continuation neck
-from `G` to `H` at the height `Λ` has the index of the operator of the plane of `H`: far out on the
-end the two data agree. -/
+/-- *Continuation necks far out.* Let {lean}`w` be a $`C^3` map of the plane with
+$`w \circ \varphi = y` beyond a height $`T \ge 1`, for a one-periodic orbit {lean}`y` in {lean}`K`
+of {lean}`H`, whose orbits in {lean}`K` are nondegenerate. Then along {lean}`w`, with the complex
+structure $`i`, the operator of the datum with a continuation neck from {lean}`G` to {lean}`H` at
+the height {lean}`Λ` has the index of the operator of the plane of {lean}`H`: far out on the end the
+two data agree. -/
 private theorem index_continuationPerturbation_eq_of_comp_realChart_eq {G H : ℝ → F → ℝ}
     (hG : Periodic G 1) (hH : Periodic H 1) (hGs : ContDiff ℝ 2 (uncurry G))
     (hHs : ContDiff ℝ 4 (uncurry H)) {L : ℝ≥0}
@@ -265,12 +278,13 @@ private theorem index_continuationPerturbation_eq_of_comp_realChart_eq {G H : �
       I).contDiffAt)
     (fun z hz ↦ hneck 1 z hz) (fun z hz ↦ hneck I z hz)).2
 
-/-- **The index formula along one map.** For `H` and its orbit `y` as in
-`isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_add_orbitConleyZehnderIndex`, there
-is a `C³` map `w` of the plane with `w ∘ φ = y` beyond a height `T ≥ 1`, along which the operator
-of the positive PSS plane for `H` with the complex structure `i` has index `n + CZ(H, y)`. The map
-`w` glues the interpolating cylinder from `0` to `y` into the end of the constant map `0` of the
-quadratic model plane of `(π / 2) ‖y‖²`, along a long neck. -/
+/-- *The index formula along one map.* For {lean}`H` and its orbit {lean}`y` as in
+{forward}`isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_add_orbitConleyZehnderIndex`,
+there is a $`C^3` map $`w` of the plane with $`w \circ \varphi = y` beyond a height $`T \ge 1`,
+along which the operator of the positive PSS plane for {lean}`H` with the complex structure $`i` has
+index $`n + \operatorname{CZ}(H, y)`. The map $`w` glues the interpolating cylinder from $`0` to
+{lean}`y` into the end of the constant map $`0` of the quadratic model plane of
+$`(\pi / 2) \|y\|^2`, along a long neck. -/
 private theorem exists_index_floerConformalSobolevOperator_eq_finrank_add {H : ℝ → F → ℝ}
     (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L ((imInnerSymplecticForm F).timeDependentHamiltonianSuspension H))
@@ -337,25 +351,27 @@ private theorem exists_index_floerConformalSobolevOperator_eq_finrank_add {H : �
   push_cast
   ring
 
-/-- **The index of a PSS plane is given by the Conley–Zehnder index of its orbit.** Let `F` be a
-finite-dimensional complex inner product space of complex dimension `n`, with the symplectic form
-`ω = Im ⟪·, ·⟫`. Let `H` be a period-one, jointly `C⁴` Hamiltonian with globally Lipschitz
-suspended vector field, whose one-periodic orbits in a compact set `K` are nondegenerate, and let
-`y` be a one-periodic orbit of `H` in `K`. Let `(J, K_s, K_t, u)` be data of the positive PSS plane
-that agree on its end with those of the plane of `H` along `y`: `u ∘ φ = y` beyond a height `T` of
-the end lift `φ(s, t) = exp (2π (s + i t))`, and on the part `‖w‖ > r` of the plane `J` is the
-complex structure `i` and `(K_s, K_t)` is the perturbation of the positive PSS plane given by `H`.
-Let `J` tame `ω`, be `C³` along `u` and compatible with `ω` along `u` over the disc `‖w‖ ≤ r`, let
-`u` be `C³` and `(K_s, K_t)` be `C²` along `u`. Then the realization
-`D_u : W^{1,2}(ℂ, F) → L²(ℂ, F)` of the linearized Floer operator of `(J, K_s, K_t)` along `u` is
-Fredholm, of index
+/-- *The index of a PSS plane is given by the Conley–Zehnder index of its orbit.* Let {lean}`F` be a
+finite-dimensional complex inner product space of complex dimension $`n`, with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`. Let {lean}`H` be a period-one, jointly
+$`C^4` Hamiltonian with globally Lipschitz suspended vector field, whose one-periodic orbits in a
+compact set {lean}`K` are nondegenerate, and let {lean}`y` be a one-periodic orbit of {lean}`H` in
+{lean}`K`. Let $`(J, K_s, K_t, u)` be data of the positive PSS plane that agree on its end with
+those of the plane of {lean}`H` along {lean}`y`: $`u \circ \varphi = y` beyond a height {lean}`T` of
+the end lift $`\varphi(s, t) = \exp(2\pi (s + i t))`, and on the part $`\|w\| > r` of the plane
+{lean}`J` is the complex structure $`i` and $`(K_s, K_t)` is the perturbation of the positive PSS
+plane given by {lean}`H`. Let {lean}`J` tame $`\omega`, be $`C^3` along {lean}`u` and compatible
+with $`\omega` along {lean}`u` over the disc $`\|w\| \le r`, let {lean}`u` be $`C^3` and
+$`(K_s, K_t)` be $`C^2` along {lean}`u`. Then the realization
+$`D_u : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of the linearized Floer operator of
+$`(J, K_s, K_t)` along {lean}`u` is Fredholm, of index
 
-`ind D_u = n + CZ(H, y)`.
+$`\operatorname{ind} D_u = n + \operatorname{CZ}(H, y)`.
 
-Neither `u`, nor the structure, nor the perturbation need solve or match anything over the disc.
-For the quadratic model `(c / 2) ‖y‖²` with `0 < c < 2π`, whose orbit `0` has index `-n`, this is
-the index `0` of
-`isFredholm_floerConformalSobolevOperator_and_index_eq_zero_of_end_div_two_mul_norm_sq`. -/
+Neither {lean}`u`, nor the structure, nor the perturbation need solve or match anything over the
+disc. For the quadratic model $`(c / 2) \|y\|^2` with $`0 < c < 2\pi`, whose orbit $`0` has index
+$`-n`, this is the index $`0` of
+{name}`isFredholm_floerConformalSobolevOperator_and_index_eq_zero_of_end_div_two_mul_norm_sq`. -/
 theorem isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_add_orbitConleyZehnderIndex
     {H : ℝ → F → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L ((imInnerSymplecticForm F).timeDependentHamiltonianSuspension H))
@@ -441,23 +457,25 @@ theorem isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_add_orbitC
   rw [h.2]
   exact hindw
 
-/-- **The index of a negative PSS plane is given by the Conley–Zehnder index of its orbit.** Let
-`F` be a finite-dimensional complex inner product space of complex dimension `n`, with the
-symplectic form `ω = Im ⟪·, ·⟫`. Let `H` be a period-one, jointly `C⁴` Hamiltonian with globally
-Lipschitz suspended vector field, whose one-periodic orbits in a compact set `K` are
-nondegenerate, and let `y` be a one-periodic orbit of `H` in `K`. Let `(J, K_s, K_t, u)` be data of
-the negative PSS plane that agree on its end with those of the negative plane of `H` along `y`:
-`u ∘ φ = y` for `s ≤ -T` in the end lift `φ(s, t) = exp (-2π (s + i t))` of the negative plane, and
-on the part `‖w‖ > r` of the plane `J` is the complex structure `i` and `(K_s, K_t)` is the
-perturbation of the negative PSS plane given by `H`. Let `J` tame `ω`, be `C³` along `u` and
-compatible with `ω` along `u` over the disc `‖w‖ ≤ r`, let `u` be `C³` and `(K_s, K_t)` be `C²`
-along `u`. Then the realization `D_u : W^{1,2}(ℂ, F) → L²(ℂ, F)` of the linearized Floer
-operator of `(J, K_s, K_t)` along `u` is Fredholm, of index
+/-- *The index of a negative PSS plane is given by the Conley–Zehnder index of its orbit.* Let
+{lean}`F` be a finite-dimensional complex inner product space of complex dimension $`n`, with the
+symplectic form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`. Let {lean}`H` be a
+period-one, jointly $`C^4` Hamiltonian with globally Lipschitz suspended vector field, whose
+one-periodic orbits in a compact set {lean}`K` are nondegenerate, and let {lean}`y` be a
+one-periodic orbit of {lean}`H` in {lean}`K`. Let $`(J, K_s, K_t, u)` be data of the negative PSS
+plane that agree on its end with those of the negative plane of {lean}`H` along {lean}`y`:
+$`u \circ \varphi = y` for $`s \le -T` in the end lift $`\varphi(s, t) = \exp(-2\pi (s + i t))` of
+the negative plane, and on the part $`\|w\| > r` of the plane {lean}`J` is the complex structure
+$`i` and $`(K_s, K_t)` is the perturbation of the negative PSS plane given by {lean}`H`. Let
+{lean}`J` tame $`\omega`, be $`C^3` along {lean}`u` and compatible with $`\omega` along {lean}`u`
+over the disc $`\|w\| \le r`, let {lean}`u` be $`C^3` and $`(K_s, K_t)` be $`C^2` along {lean}`u`.
+Then the realization $`D_u : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of the linearized Floer
+operator of $`(J, K_s, K_t)` along {lean}`u` is Fredholm, of index
 
-`ind D_u = n - CZ(H, y)`.
+$`\operatorname{ind} D_u = n - \operatorname{CZ}(H, y)`.
 
-The two plane indices add up to `2n`, the index of the sphere obtained by gluing a positive and a
-negative plane along `y`. -/
+The two plane indices add up to $`2n`, the index of the sphere obtained by gluing a positive and a
+negative plane along {lean}`y`. -/
 theorem isFredholm_floerConformalSobolevOperator_and_index_eq_finrank_sub_orbitConleyZehnderIndex
     {H : ℝ → F → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L ((imInnerSymplecticForm F).timeDependentHamiltonianSuspension H))

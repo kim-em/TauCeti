@@ -10,63 +10,71 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Geometry.Symplectic.Floer.Plane.Curvature
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm estimate of the formal adjoint on a PSS plane
 
-Let `p` be a PSS plane, with domain the plane `ℂ ≅ ℝ × ℝ` and its end at `∞` read in the cylinder
-coordinates of the end lift `φ(s, t) = exp (2π ε (s + i t))`
-(`TauCeti.Floer.PSSPlane.cylindricalEndLift`), and let `D_u^*` be the formal adjoint
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint`) of the linearized Floer operator along a map
-`u` into a symplectic vector space `(V, ω)`. The kernel of `D_u^*` is the cokernel of `D_u`, so the
-finiteness of the cokernel of the linearized operator of a PSS plane, the second half of its
-Fredholm property, starts from the semi-Fredholm estimate of `D_u^*`:
+Let $`p` be a PSS plane, with domain the plane $`\mathbb{C} \cong \mathbb{R} \times \mathbb{R}` and
+its end at $`\infty` read in the cylinder coordinates of the end lift
+$`\varphi(s, t) = \exp(2\pi \varepsilon (s + i t))`
+({name}`TauCeti.Floer.PSSPlane.cylindricalEndLift`), and let $`D_u^*` be the formal adjoint
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) of the linearized Floer operator along a
+map $`u` into a symplectic vector space $`(V, \omega)`. The kernel of $`D_u^*` is the cokernel of
+$`D_u`, so the finiteness of the cokernel of the linearized operator of a PSS plane, the second half
+of its Fredholm property, starts from the semi-Fredholm estimate of $`D_u^*`:
 
-`‖η'‖²_{W^{1,2}(ε s > R)} + ‖η‖²_{W^{1,2}(‖z‖ ≤ e^{2πR})}`
-`  ≤ C (∫ (1 + ‖z‖²) ‖D_u^* η‖² + ‖η‖²_{L²(‖z‖ ≤ e^{2π(R+1)})})`
+$`\|\eta'\|^2_{W^{1,2}(\varepsilon s > R)} + \|\eta\|^2_{W^{1,2}(\|z\| \le e^{2\pi R})}`
+$`\le C \left(\int (1 + \|z\|^2) \|D_u^* \eta\|^2 + \|\eta\|^2_{L^2(\|z\| \le e^{2\pi(R+1)})}\right)`
 
-for `C²` covector fields `η` of compact support, where `η' = η (φ ·) ∘ (a + b J)` is `η` read in
-end coordinates as a `(0, 1)`-form (`TauCeti.Floer.covectorPullback`). The weight `1 + ‖z‖²` is
-the inverse of the weight `TauCeti.Floer.PSSPlane.cylindricalWeight` of the Sobolev space of the
-plane: on the end, `‖z‖²` is up to `4π²` the Jacobian of the end lift, and the adjoint of the end
-data on `η'` is the Jacobian times `D_u^* η`.
+for $`C^2` covector fields $`\eta` of compact support, where
+$`\eta' = \eta (\varphi \cdot) \circ (a + b J)` is $`\eta` read in end coordinates as a
+$`(0, 1)`-form ({name}`TauCeti.Floer.covectorPullback`). The weight $`1 + \|z\|^2` is the inverse of
+the weight {name}`TauCeti.Floer.PSSPlane.cylindricalWeight` of the Sobolev space of the plane: on
+the end, $`\|z\|^2` is up to $`4\pi^2` the Jacobian of the end lift, and the adjoint of the end data
+on $`\eta'` is the Jacobian times $`D_u^* \eta`.
 
-* `exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_end` is the patching argument:
-  an estimate of `D_u^*` on covector fields supported far out on the end, with a weight `w`,
-  implies the semi-Fredholm estimate with that weight. The field is cut into an end piece and a
-  core piece, exactly as for `D_u` in
-  `TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_end`. The end
-  piece is read in end coordinates, where pulling back commutes with the cutoff
-  (`TauCeti.Floer.covectorPullback_fun_smul`), and the cutoff costs an `L²` norm of `η` on a disc
-  (`exists_integral_mul_norm_floerLinearizationAdjoint_smul_sq_le`). The core piece is controlled
-  by the estimate of `D_u^*` on a disc
-  (`exists_forall_setIntegral_sobolevDensity_le_mul_integral_floerLinearizationAdjoint_add_of_lt`).
-* `exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive` is the semi-Fredholm
-  estimate of `D_u^*` along a map on the positive PSS plane whose end converges to a nondegenerate
-  orbit, with the weight `ρ⁻¹ = 1 + ‖z‖²` for the cylindrical weight `ρ`. The end estimate is
-  `exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_positive`,
-  with the weight `‖z‖² ≤ ρ⁻¹`.
-* `exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_finite_energy_positive` is the
-  same estimate along a finite-energy solution of the Floer equation on the end of the positive
-  plane, with values in a compact set on which every one-periodic orbit is nondegenerate: the
-  convergence of the end to a nondegenerate orbit follows from the exponential decay of the end
-  (`exists_tendstoUniformlyOn_sliceDefect_of_finite_energy`). Every PSS plane is the positive
-  plane for a rescaled Hamiltonian (`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so this
-  covers the negative plane as well.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_end)}`exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_end`
+  is the patching argument: an estimate of $`D_u^*` on covector fields supported far out on the end,
+  with a weight $`w`, implies the semi-Fredholm estimate with that weight. The field is cut into an
+  end piece and a core piece, exactly as for $`D_u` in
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.SemiFredholm")}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_end`.
+  The end piece is read in end coordinates, where pulling back commutes with the cutoff
+  ({name}`TauCeti.Floer.covectorPullback_fun_smul`), and the cutoff costs an $`L^2` norm of $`\eta`
+  on a disc
+  ({name (full := TauCeti.SymplecticForm.exists_integral_mul_norm_floerLinearizationAdjoint_smul_sq_le)}`exists_integral_mul_norm_floerLinearizationAdjoint_smul_sq_le`).
+  The core piece is controlled by the estimate of $`D_u^*` on a disc
+  ({name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_sobolevDensity_le_mul_integral_floerLinearizationAdjoint_add_of_lt)}`exists_forall_setIntegral_sobolevDensity_le_mul_integral_floerLinearizationAdjoint_add_of_lt`).
+* {forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive)}`exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`
+  is the semi-Fredholm estimate of $`D_u^*` along a map on the positive PSS plane whose end
+  converges to a nondegenerate orbit, with the weight $`\rho^{-1} = 1 + \|z\|^2` for the cylindrical
+  weight $`\rho`. The end estimate is
+  {name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_positive)}`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_positive`,
+  with the weight $`\|z\|^2 \le \rho^{-1}`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_finite_energy_positive)}`exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_finite_energy_positive`
+  is the same estimate along a finite-energy solution of the Floer equation on the end of the
+  positive plane, with values in a compact set on which every one-periodic orbit is nondegenerate:
+  the convergence of the end to a nondegenerate orbit follows from the exponential decay of the end
+  ({name (full := TauCeti.SymplecticForm.exists_tendstoUniformlyOn_sliceDefect_of_finite_energy)}`exists_tendstoUniformlyOn_sliceDefect_of_finite_energy`).
+  Every PSS plane is the positive plane for a rescaled Hamiltonian
+  ({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so this covers the negative plane as
+  well.
 
 This is the plane counterpart of the semi-Fredholm estimate of the formal adjoint on the pair of
 pants,
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_add`. The
-target is a symplectic vector space. The Sobolev realization of `D_u^*`, the regularity of weak
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm")}`TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_add`.
+The target is a symplectic vector space. The Sobolev realization of $`D_u^*`, the regularity of weak
 cokernel elements needed to apply the estimate to them, and the finiteness of the cokernel are not
 treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   Fredholm theory of the perturbed planes of the PSS maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.1 and Appendix C.1, on the formal adjoint of a real
   Cauchy–Riemann operator and the semi-Fredholm estimate on punctured Riemann surfaces with
   cylindrical ends.
@@ -85,9 +93,9 @@ open Floer Floer.PSSPlane
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
 omit [FiniteDimensional ℝ V] in
-/-- **The end piece agrees with its cut-off.** If `β = 1` near every point with
-`‖z‖ ≥ exp (2π (R + 1))`, then on the part `ε s > R + 1` of the end the pulled-back form of `η` has
-the energy density of the pulled-back form of `β η`. -/
+/-- *The end piece agrees with its cut-off.* If $`\beta = 1` near every point with
+$`\|z\| \ge \exp (2\pi (R + 1))`, then on the part $`\varepsilon s > R + 1` of the end the
+pulled-back form of {lean}`η` has the energy density of the pulled-back form of $`\beta \eta`. -/
 private theorem setIntegral_sobolevDensity_covectorPullback_eq_smul (p : PSSPlane)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {u : ℝ × ℝ → V} {η : ℝ × ℝ → V →L[ℝ] ℝ} {β : ℝ × ℝ → ℝ}
     {R : ℝ}
@@ -108,10 +116,11 @@ private theorem setIntegral_sobolevDensity_covectorPullback_eq_smul (p : PSSPlan
   filter_upwards [(hφ.tendsto ζ).eventually (hβ1 _ hφζ)] with ζ' h
   rw [covectorPullback_fun_smul, h, Pi.one_apply, one_smul]
 
-/-- **The estimate of the adjoint on the end.** Under an estimate of `D_u^*` with a weight `w` on
-covector fields supported in the part `‖z‖ > exp (2π Re)` of the end, `D_u^*` controls the
-`W^{1,2}` norm of every covector field of compact support on the part `ε s > Re + 1` of the end,
-read in end coordinates, up to an `L²` norm on the disc `‖z‖ ≤ exp (2π (Re + 1))`. -/
+/-- *The estimate of the adjoint on the end.* Under an estimate of $`D_u^*` with a weight {lean}`w`
+on covector fields supported in the part $`\|z\| > \exp (2\pi \operatorname{Re})` of the end,
+$`D_u^*` controls the $`W^{1,2}` norm of every covector field of compact support on the part
+$`\varepsilon s > \operatorname{Re} + 1` of the end, read in end coordinates, up to an $`L^2` norm
+on the disc $`\|z\| \le \exp (2\pi (\operatorname{Re} + 1))`. -/
 private theorem exists_setIntegral_sobolevDensity_covectorPullback_le_of_end
     (ω : SymplecticForm V) (p : PSSPlane) {J : ℝ × ℝ → V → AlmostComplexStructure V}
     {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
@@ -180,23 +189,26 @@ private theorem exists_setIntegral_sobolevDensity_covectorPullback_le_of_end
         nlinarith [le_max_left 2 C₁, le_max_right 2 C₁]
     _ = _ := by ring
 
-/-- **Patching an end estimate into the semi-Fredholm estimate of the formal adjoint on a PSS
-plane.** Let `J` be `C¹` and `K_s`, `K_t` `C²` at the points `(z, u z)`, and `u` `C¹`, and let
-`w ≥ 0` be a continuous weight. Suppose that the formal adjoint `D_u^*` controls the `W^{1,2}` norm
-on the end: there are `Ce` and `Re` such that every `C²` covector field `η` of compact support in
-the part `‖z‖ > exp (2π Re)` of the plane satisfies
-`∫ (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ Ce ∫ w ‖D_u^* η‖²`, the left integral over `ℝ × [0, 1]` in the
-cylinder coordinates of the end lift `φ`, where `η' = η (φ ·) ∘ (a + b J)` is `η` read in end
-coordinates (`TauCeti.Floer.covectorPullback`). If moreover `J(z)` is compatible along `u` and `w`
-is positive on the disc `‖z‖ ≤ exp (2π (Re + 2))`, then there are `C ≥ 0` and `R` such that every
-`C²` covector field `η` of compact support satisfies
+/-- *Patching an end estimate into the semi-Fredholm estimate of the formal adjoint on a PSS plane.*
+Let {lean}`J` be $`C^1` and $`K_s`, $`K_t` $`C^2` at the points $`(z, u(z))`, and {lean}`u` $`C^1`,
+and let $`w \ge 0` be a continuous weight. Suppose that the formal adjoint $`D_u^*` controls the
+$`W^{1,2}` norm on the end: there are {lean}`Ce` and {lean}`Re` such that every $`C^2` covector
+field $`\eta` of compact support in the part $`\|z\| > \exp (2\pi \operatorname{Re})` of the plane
+satisfies
+$`\int (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le \mathit{Ce} \int w \|D_u^* \eta\|^2`,
+the left integral over $`\mathbb{R} \times [0, 1]` in the cylinder coordinates of the end lift
+$`\varphi`, where $`\eta' = \eta (\varphi \cdot) \circ (a + b J)` is $`\eta` read in end coordinates
+({name}`TauCeti.Floer.covectorPullback`). If moreover $`J(z)` is compatible along {lean}`u` and
+{lean}`w` is positive on the disc $`\|z\| \le \exp (2\pi (\operatorname{Re} + 2))`, then there are
+$`C \ge 0` and $`R` such that every $`C^2` covector field $`\eta` of compact support satisfies
 
-`∫_{ε s > R} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) + ∫_{‖z‖ ≤ e^{2πR}} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²)`
-`  ≤ C (∫ w ‖D_u^* η‖² + ∫_{‖z‖ ≤ e^{2π (R + 1)}} ‖η‖²)`,
+$`\int_{\varepsilon s > R} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) + \int_{\|z\| \le e^{2\pi R}} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2)`
+$`\le C \left(\int w \|D_u^* \eta\|^2 + \int_{\|z\| \le e^{2\pi (R + 1)}} \|\eta\|^2\right)`,
 
-the first integral over `{s | ε s > R} × [0, 1]` in end coordinates and the other integrals over
-the plane. This is the adjoint counterpart of
-`exists_forall_le_mul_integral_floerLinearization_add_of_end`. -/
+the first integral over $`\{s \mid \varepsilon s > R\} \times [0, 1]` in end coordinates and the
+other integrals over the plane. This is the adjoint counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.SemiFredholm")}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_end`.
+-/
 theorem exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_end (ω : SymplecticForm V)
     (p : PSSPlane) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V}
@@ -251,26 +263,30 @@ theorem exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_end (ω :
   nlinarith [hend hη hηc, hcore hη hηc, mul_le_mul_of_nonneg_left hmono hC₁,
     mul_nonneg hC₂ hX, mul_nonneg hC₁ hX, mul_nonneg hC₂ hY]
 
-/-- **The semi-Fredholm estimate of the formal adjoint on the positive PSS plane.** Let `u` be a
-`C¹` map on the positive PSS plane along which `J` is `C¹` and compatible, and which is `C²` on a
-part `‖z‖ > exp (2π r)` of the end and solves there the Floer equation for the perturbation of a
-jointly `C²` period-one Hamiltonian `H` with globally Lipschitz suspended vector field. Suppose
-that, with `φ(s, t) = exp (2π (s + i t))` the end lift, the loops `t ↦ u(φ(s, t))` converge
-uniformly as `s → ∞` to an orbit `x` of `H` starting at a nondegenerate fixed point of the
-time-one map, while the slice defect `∂t (u ∘ φ) - X_{H_t}(u ∘ φ)` tends uniformly to zero, and
-that from `s > r` on, `J(φ(s, t)) = J_e(t)` for a `C²` family `J_e` compatible along `x`. Then there
-are `C ≥ 0` and `R` such that every `C²` covector field `η` of compact support satisfies
+/-- *The semi-Fredholm estimate of the formal adjoint on the positive PSS plane.* Let {lean}`u` be a
+$`C^1` map on the positive PSS plane along which {lean}`J` is $`C^1` and compatible, and which is
+$`C^2` on a part $`\|z\| > \exp (2\pi r)` of the end and solves there the Floer equation for the
+perturbation of a jointly $`C^2` period-one Hamiltonian {lean}`H` with globally Lipschitz suspended
+vector field. Suppose that, with $`\varphi(s, t) = \exp(2\pi (s + i t))` the end lift, the loops
+$`t \mapsto u(\varphi(s, t))` converge uniformly as $`s \to \infty` to an orbit {lean}`x` of
+{lean}`H` starting at a nondegenerate fixed point of the time-one map, while the slice defect
+$`\partial t (u \circ \varphi) - X_{H_t}(u \circ \varphi)` tends uniformly to zero, and that from
+$`s > r` on, $`J(\varphi(s, t)) = J_e(t)` for a $`C^2` family $`J_e` compatible along {lean}`x`.
+Then there are $`C \ge 0` and $`R` such that every $`C^2` covector field $`\eta` of compact support
+satisfies
 
-`∫_{s > R} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) + ∫_{‖z‖ ≤ e^{2πR}} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²)`
-`  ≤ C (∫ ρ⁻¹ ‖D_u^* η‖² + ∫_{‖z‖ ≤ e^{2π (R + 1)}} ‖η‖²)`
+$`\int_{s > R} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) + \int_{\|z\| \le e^{2\pi R}} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2)`
+$`\le C \left(\int \rho^{-1} \|D_u^* \eta\|^2 + \int_{\|z\| \le e^{2\pi (R + 1)}} \|\eta\|^2\right)`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator of the perturbation of the plane,
-where `η' = η (φ ·) ∘ (a + b J)` is `η` read in end coordinates (`TauCeti.Floer.covectorPullback`),
-the first integral is over `(R, ∞) × [0, 1]` in end coordinates and the other integrals over the
-plane, and `ρ⁻¹ = 1 + ‖z‖²` is the inverse of the cylindrical weight
-`TauCeti.Floer.PSSPlane.cylindricalWeight`. This is the counterpart, for the operator whose kernel
-is the cokernel of `D_u`, of the semi-Fredholm estimate of `D_u` on a finite-energy PSS plane,
-`exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`. -/
+for the formal adjoint $`D_u^*` of the linearized Floer operator of the perturbation of the plane,
+where $`\eta' = \eta (\varphi \cdot) \circ (a + b J)` is $`\eta` read in end coordinates
+({name}`TauCeti.Floer.covectorPullback`), the first integral is over $`(R, \infty) \times [0, 1]` in
+end coordinates and the other integrals over the plane, and $`\rho^{-1} = 1 + \|z\|^2` is the
+inverse of the cylindrical weight {name}`TauCeti.Floer.PSSPlane.cylindricalWeight`. This is the
+counterpart, for the operator whose kernel is the cokernel of $`D_u`, of the semi-Fredholm estimate
+of $`D_u` on a finite-energy PSS plane,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.SemiFredholm")}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`.
+-/
 theorem exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {L : ℝ≥0} (hX : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {x : ℝ → V}
@@ -358,32 +374,34 @@ section FiniteEnergy
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The semi-Fredholm estimate of the formal adjoint on a finite-energy positive PSS plane.**
-Let `u` be a `C¹` map, `C³` on a part `‖w‖ > r` of the end of the positive PSS plane, solving there
-the Floer equation for the perturbation of a jointly `C³` period-one Hamiltonian `H` with globally
-Lipschitz suspended vector field, with finite energy and values in a compact set `K` on which every
-one-periodic orbit of `H` is nondegenerate. Let the structures `J` be `C¹` along `u` and compatible
-along `u` on the disc `‖w‖ ≤ r`, and on the part `‖w‖ > r` of the end equal to a `C²` period-one
-family `J_q(t)` read in the angular coordinate, with `J_q` compatible on `K`. Then there are
-`C ≥ 0` and `R` such that every `C²` covector field `η` of compact support satisfies
+/-- *The semi-Fredholm estimate of the formal adjoint on a finite-energy positive PSS plane.* Let
+{lean}`u` be a $`C^1` map, $`C^3` on a part $`\|w\| > r` of the end of the positive PSS plane,
+solving there the Floer equation for the perturbation of a jointly $`C^3` period-one Hamiltonian
+{lean}`H` with globally Lipschitz suspended vector field, with finite energy and values in a compact
+set {lean}`K` on which every one-periodic orbit of {lean}`H` is nondegenerate. Let the structures
+{lean}`J` be $`C^1` along {lean}`u` and compatible along {lean}`u` on the disc $`\|w\| \le r`, and
+on the part $`\|w\| > r` of the end equal to a $`C^2` period-one family $`J_q(t)` read in the
+angular coordinate, with $`J_q` compatible on {lean}`K`. Then there are $`C \ge 0` and $`R` such
+that every $`C^2` covector field $`\eta` of compact support satisfies
 
-`∫_{s > R} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) +`
-`  ∫_{‖w‖ ≤ e^{2πR}} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²)`
-`  ≤ C (∫ ρ⁻¹ ‖D_u^* η‖² + ∫_{‖w‖ ≤ e^{2π (R + 1)}} ‖η‖²)`
+$`\int_{s > R} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) +`
+$`\int_{\|w\| \le e^{2\pi R}} (\|\partial_s \eta\|^2 + \|\partial_t \eta\|^2 + \|\eta\|^2)`
+$`\le C \left(\int \rho^{-1} \|D_u^* \eta\|^2 + \int_{\|w\| \le e^{2\pi (R + 1)}} \|\eta\|^2\right)`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator of the datum
-`(J, positive.perturbation H)`, where `η' = η (φ ·) ∘ (a + b J)` is `η` read in the cylinder
-coordinates of the end lift `φ` (`TauCeti.Floer.covectorPullback`), the first integral is over
-`(R, ∞) × [0, 1]` and the other integrals over the plane, and `ρ` is the cylindrical weight
-`TauCeti.Floer.PSSPlane.cylindricalWeight` of the Sobolev space of the plane. The weight `ρ⁻¹` on
-the right is that of the dual of `W^{1,2}`. The kernel of `D_u^*` is the cokernel of `D_u`. Every
-PSS plane is the positive plane for the Hamiltonian `ε H(ε t)`
-(`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the estimate applies to the negative plane
-as well. This is the counterpart for `D_u^*` of
-`exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`. The exponential decay of
-the end (`exists_tendstoUniformlyOn_sliceDefect_of_finite_energy`) gives the asymptotic orbit and
-the uniform convergence that
-`exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive` assumes. -/
+for the formal adjoint $`D_u^*` of the linearized Floer operator of the datum
+{lean}`(J, positive.perturbation H)`, where $`\eta' = \eta (\varphi \cdot) \circ (a + b J)` is
+$`\eta` read in the cylinder coordinates of the end lift $`\varphi`
+({name}`TauCeti.Floer.covectorPullback`), the first integral is over $`(R, \infty) \times [0, 1]`
+and the other integrals over the plane, and $`\rho` is the cylindrical weight
+{name}`TauCeti.Floer.PSSPlane.cylindricalWeight` of the Sobolev space of the plane. The weight
+$`\rho^{-1}` on the right is that of the dual of $`W^{1,2}`. The kernel of $`D_u^*` is the cokernel
+of $`D_u`. Every PSS plane is the positive plane for the Hamiltonian $`\varepsilon H(\varepsilon t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the estimate applies to the negative
+plane as well. This is the counterpart for $`D_u^*` of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.SemiFredholm")}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`.
+The exponential decay of the end ({name}`exists_tendstoUniformlyOn_sliceDefect_of_finite_energy`)
+gives the asymptotic orbit and the uniform convergence that
+{name}`exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive` assumes. -/
 theorem exists_forall_le_mul_integral_floerLinearizationAdjoint_add_of_finite_energy_positive
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 3 (uncurry H))
     {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}

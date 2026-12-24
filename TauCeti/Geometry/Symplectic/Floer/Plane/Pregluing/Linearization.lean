@@ -12,92 +12,101 @@ import TauCeti.Analysis.Sobolev.Conformal.BandChart.W1p.Convergence
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.AbsolutelyContinuous
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator along the pre-glued PSS plane
 
-Let `u` be a map of the positive PSS plane `ℂ`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose end,
-read in the end lift `φ(s, t) = exp (2π (s + i t))`, converges exponentially to a one-periodic orbit
-`x` of a Hamiltonian `H`, and let `v` be a Floer cylinder breaking off that end at `x`. Gluing the
-broken plane `(u, v)` starts from the pre-glued plane
-`w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R`, which is `u` up to the height `R - 1` of the end
-and the translate `v(s - 2R, t)` beyond `R + 1`. The Newton iteration that corrects `w_R` to a
-solution needs a right inverse of the linearized operator `D_{w_R} : W^{1,2}(ℂ) → L²(ℂ)` of the
-cylindrical weight of the plane (`TauCeti.SymplecticForm.floerConformalSobolevOperator`) whose norm
-does not depend on `R`.
+Let $`u` be a map of the positive PSS plane $`\mathbb{C}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose end, read in the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))`, converges exponentially to a one-periodic orbit $`x` of a
+Hamiltonian $`H`, and let $`v` be a Floer cylinder breaking off that end at $`x`. Gluing the broken
+plane $`(u, v)` starts from the pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)`
+({name}`TauCeti.Floer.PSSPlane.preglueEnd`), which is $`u` up to the height $`R - 1` of the end and
+the translate $`v(s - 2R, t)` beyond $`R + 1`. The Newton iteration that corrects $`w_R` to a
+solution needs a right inverse of the linearized operator
+$`D_{w_R} : W^{1,2}(\mathbb{C}) \to L^2(\mathbb{C})` of the cylindrical weight of the plane
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`) whose norm does not depend on $`R`.
 
-This file proves that if `D_u` and the linearized operator `D_v : W^{1,2}(ℝ × S¹) → L²` of the end
-datum `H(t) dt` along `v` (`TauCeti.SymplecticForm.floerSobolevOperator`) have bounded right
-inverses, as they do for regular `u` and `v`, then so does `D_{w_R}` for every large `R`, with a
-bound independent of `R` (in the namespace `TauCeti.Floer.PSSPlane`,
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`).
+This file proves that if $`D_u` and the linearized operator
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` of the end datum $`H(t)\,dt` along $`v`
+({name}`TauCeti.SymplecticForm.floerSobolevOperator`) have bounded right inverses, as they do for
+regular $`u` and $`v`, then so does $`D_{w_R}` for every large $`R`, with a bound independent of
+$`R` (in the namespace {name}`TauCeti.Floer.PSSPlane`,
+{forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`).
 This is the linear gluing estimate at the end of a plane,
-`TauCeti.Floer.PSSPlane.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`, applied to the
-coefficient fields of these operators, whose hypotheses are checked in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Coefficient`
-(`TauCeti.Floer.PSSPlane.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`).
-The rotated operator of `D_v` has the right inverse of `D_v` preceded by multiplication by the
+{name}`TauCeti.Floer.PSSPlane.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`, applied
+to the coefficient fields of these operators, whose hypotheses are checked in
+{module}`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Coefficient`
+({name}`TauCeti.Floer.PSSPlane.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`).
+The rotated operator of $`D_v` has the right inverse of $`D_v` preceded by multiplication by the
 inverse rotation.
 
-The estimate is proved once for any family of data `(J, K'_s(R), K'_t(R))` and maps `w_R` whose
-coefficient fields are glued from those of `D_u` and of the rotated operator of `D_v`, for any
-jointly `C²` cylinder Hamiltonian `H_{(s, t)}` (in the namespace `TauCeti.Floer.PSSPlane`,
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`); the pre-glued
-plane is an instance, and so is the plane with a continuation neck moving out with `R`
-(`TauCeti.Geometry.Symplectic.Floer.Plane.Continuation.Pregluing`).
+The estimate is proved once for any family of data $`(J, K'_s(R), K'_t(R))` and maps $`w_R` whose
+coefficient fields are glued from those of $`D_u` and of the rotated operator of $`D_v`, for any
+jointly $`C^2` cylinder Hamiltonian $`H_{(s, t)}` (in the namespace {name}`TauCeti.Floer.PSSPlane`,
+{forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`);
+the pre-glued plane is an instance, and so is the plane with a continuation neck moving out with
+$`R` ({module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Continuation.Pregluing`).
 
-**On `W^{1,p}`.** The Newton iteration itself runs on `W^{1,p}(ℂ)`, `p > 2`, of the cylindrical
-metric `ρ |dw|²`, where `D_{w_R}` is realized into `Lᵖ(ℂ, ρ ds dt)`
-(`TauCeti.SymplecticForm.floerConformalW1pOperator`). The same conclusion holds there, for every
-`2 ≤ p < ∞`: if `D_u : W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)` and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have bounded
-right inverses, then so does `D_{w_R}` for every large `R`, with a bound independent of `R` (in the
-namespace `TauCeti.Floer.PSSPlane`,
-`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`, and for glued
-coefficient fields `exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued`).
+*On $`W^{1,p}`.* The Newton iteration itself runs on $`W^{1,p}(\mathbb{C})`, $`p > 2`, of the
+cylindrical metric $`\rho\,|dw|^2`, where $`D_{w_R}` is realized into $`L^p(\mathbb{C}, \rho ds dt)`
+({name}`TauCeti.SymplecticForm.floerConformalW1pOperator`). The same conclusion holds there, for
+every $`2 \le p < \infty`: if $`D_u : W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)` and
+$`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` have bounded right inverses, then so does $`D_{w_R}`
+for every large $`R`, with a bound independent of $`R` (in the namespace
+{name}`TauCeti.Floer.PSSPlane`,
+{forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`,
+and for glued coefficient fields
+{forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued`).
 These are the right inverses taken as a hypothesis by the gluing theorem of
-`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Gluing`. The proof applies the linear gluing
-estimate on `W^{1,p}`,
-`TauCeti.Floer.PSSPlane.exists_forall_ge_exists_rightInverse_jetOperator_endGluing_w1p`, to the
-same coefficient fields. Its ends are compared through the `W^{1,p}` jet coefficient of the
-transfer, which is `(r √ρ)^(2/p - 1)` times the jet coefficient of the transfer
-(`TauCeti.ConformalBandChart.areaTransferCoeff_def`). Far out on the end this factor tends to
-`k = (2π)^(2/p - 1)`, since `r √ρ` tends to `2π`
-(`TauCeti.Floer.PSSPlane.tendsto_endLiftBandChart_scale_mul_sqrt_cylindricalWeight`). So the
-comparison on `W^{1,2}` gives the comparison on `W^{1,p}` with `k` times the rotated operator of
-`D_v`
-(`TauCeti.ConformalBandChart.exists_pos_exists_forall_norm_comp_areaTransferCoeff_sub_smul_le`,
-`TauCeti.ConformalBandChart.tendstoUniformlyOn_comp_areaTransferCoeff`), which has the right
-inverse of `D_v` preceded by multiplication by `k⁻¹` times the inverse rotation.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Gluing`. The proof applies the
+linear gluing estimate on $`W^{1,p}`,
+{name}`TauCeti.Floer.PSSPlane.exists_forall_ge_exists_rightInverse_jetOperator_endGluing_w1p`, to
+the same coefficient fields. Its ends are compared through the $`W^{1,p}` jet coefficient of the
+transfer, which is $`(r \sqrt{\rho})^{2/p - 1}` times the jet coefficient of the transfer
+({name}`TauCeti.ConformalBandChart.areaTransferCoeff_def`). Far out on the end this factor tends to
+$`k = (2\pi)^{2/p - 1}`, since $`r \sqrt{\rho}` tends to $`2\pi`
+({name}`TauCeti.Floer.PSSPlane.tendsto_endLiftBandChart_scale_mul_sqrt_cylindricalWeight`). So the
+comparison on $`W^{1,2}` gives the comparison on $`W^{1,p}` with $`k` times the rotated operator of
+$`D_v`
+({name}`TauCeti.ConformalBandChart.exists_pos_exists_forall_norm_comp_areaTransferCoeff_sub_smul_le`,
+{name}`TauCeti.ConformalBandChart.tendstoUniformlyOn_comp_areaTransferCoeff`), which has the right
+inverse of $`D_v` preceded by multiplication by $`k^{-1}` times the inverse rotation.
 
-The end lift `φ` is that of the positive plane. For the negative plane given by a Hamiltonian
-`H`, whose datum read in `φ` is the datum of the positive plane for `-H(-t)`
-(`TauCeti.Floer.PSSPlane.perturbation_negative`), the results apply to that reversed Hamiltonian.
-The target is a symplectic vector space. The index and the kernel of `D_{w_R}` are treated in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Kernel`.
+The end lift $`\varphi` is that of the positive plane. For the negative plane given by a Hamiltonian
+$`H`, whose datum read in $`\varphi` is the datum of the positive plane for $`-H(-t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_negative`), the results apply to that reversed
+Hamiltonian. The target is a symplectic vector space. The index and the kernel of $`D_{w_R}` are
+treated in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Kernel`.
 
 This is the plane counterpart of the pre-gluing estimates along a pair of pants pre-glued at an end,
-in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Linearization` (in the namespace
-`TauCeti.SymplecticForm`,
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`), adapted to the
-end lift of the plane.
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Linearization` (in the
+namespace {name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`),
+adapted to the end lift of the plane.
 
 ## Main results
 
-* `exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, in the namespace
-  `TauCeti.Floer.PSSPlane`: for every large `R` the linearized operator along the pre-glued plane
-  has a right inverse of norm at most a constant independent of `R`.
-* `exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`, in the namespace
-  `TauCeti.Floer.PSSPlane`: the same uniformly bounded right inverses on `W^{1,p}`, `2 ≤ p < ∞`.
-* `exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued` and
-  `exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued`, in the namespace
-  `TauCeti.Floer.PSSPlane`: both for any glued coefficient field.
+* {forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`,
+  in the namespace {name}`TauCeti.Floer.PSSPlane`: for every large $`R` the linearized operator
+  along the pre-glued plane has a right inverse of norm at most a constant independent of $`R`.
+* {forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`,
+  in the namespace {name}`TauCeti.Floer.PSSPlane`: the same uniformly bounded right inverses on
+  $`W^{1,p}`, $`2 \le p < \infty`.
+* {forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`
+  and
+  {forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued`,
+  in the namespace {name}`TauCeti.Floer.PSSPlane`: both for any glued coefficient field.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   gluing of Floer cylinders to the ends of the PSS planes.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -118,21 +127,22 @@ open StripSobolev (stripMeasure)
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Uniformly bounded right inverses for a glued coefficient field.** Let `v` be a `C¹` map of
-the cylinder along which the coefficient field `F_v` on jets of the Floer data
-`(J_e(t), 0, H_{(s, t)})` is bounded, for a jointly `C²` Hamiltonian `H_{(s, t)}`, and let
-`N = P ∘ F_v` for the rotation `P` of `J_e(t, v)` (`TauCeti.Floer.PSSPlane.endRotation`). Let the
-coefficient field `M` of the data `(J, K_s, K_t)` along `u` on the plane be essentially bounded,
-and suppose that, read in the end lift, `M` converges as `s → ∞` and `N` as `s → -∞`, uniformly in
-`t ∈ [0, 1]`, to the same field. Let `(J, K'_s(R), K'_t(R))` and `w_R` be families of data and maps
-whose coefficient fields are glued from `M` and `N` at the end, as
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate` provides: for
-every `δ > 0` and every large `R`, essentially bounded by a common `B`, within `δ` of `M` below the
-height `R`, and, read in the end lift, within `δ` of `N(s - 2R, t)` beyond it. If the linearized
-operators `D_u : W^{1,2}(ℂ) → L²(ℂ)` of the cylindrical weight and
-`D_v : W^{1,2}(ℝ × S¹) → L²` have bounded right inverses, then there is a constant `C₁` such that
-for every large `R` the linearized operator of `(J, K'_s(R), K'_t(R))` along `w_R` has a right
-inverse of norm at most `C₁`. -/
+/-- *Uniformly bounded right inverses for a glued coefficient field.* Let {lean}`v` be a $`C^1` map
+of the cylinder along which the coefficient field $`F_v` on jets of the Floer data
+$`(J_e(t), 0, H_{(s, t)})` is bounded, for a jointly $`C^2` Hamiltonian $`H_{(s, t)}`, and let
+$`N = P \circ F_v` for the rotation $`P` of $`J_e(t, v)`
+({name}`TauCeti.Floer.PSSPlane.endRotation`). Let the coefficient field $`M` of the data
+$`(J, K_s, K_t)` along {lean}`u` on the plane be essentially bounded, and suppose that, read in the
+end lift, $`M` converges as $`s \to \infty` and $`N` as $`s \to -\infty`, uniformly in
+$`t \in [0, 1]`, to the same field. Let $`(J, K'_s(R), K'_t(R))` and $`w_R` be families of data and
+maps whose coefficient fields are glued from $`M` and $`N` at the end, as
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate` provides:
+for every $`\delta > 0` and every large $`R`, essentially bounded by a common $`B`, within $`\delta`
+of $`M` below the height $`R`, and, read in the end lift, within $`\delta` of $`N(s - 2R, t)` beyond
+it. If the linearized operators $`D_u : W^{1,2}(\mathbb{C}) \to L^2(\mathbb{C})` of the cylindrical
+weight and $`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` have bounded right inverses, then there
+is a constant $`C_1` such that for every large $`R` the linearized operator of
+$`(J, K'_s(R), K'_t(R))` along $`w_R` has a right inverse of norm at most $`C_1`. -/
 theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued
     (ω : SymplecticForm V) {Je : ℝ → V → AlmostComplexStructure V}
     (hJe : ContDiff ℝ 1 fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -200,20 +210,24 @@ theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_g
   obtain ⟨Q, hQ, hQn⟩ := hglue R hR _ hM' hM'B hcore hend
   exact ⟨Q, by rwa [floerConformalSobolevOperator_def], hQn⟩
 
-/-- **Uniformly bounded right inverses along the pre-glued plane.** Let `H` be a jointly `C²`
-Hamiltonian of period one, and let `J` be `C¹` structures on the positive PSS plane which beyond the
-height `T₀ ≥ 2` of the end lift `φ(s, t) = exp (2π (s + i t))` are a `C¹` family `J_e(t)`. Let `x`
-be a one-periodic orbit of `H`, let `u` be a `C¹` map of the plane which beyond the height `T₀`
-solves the Floer equation of the perturbation of the plane, and let `v` be a `C¹` Floer cylinder for
-`J_e(t)` and `H(t) dt`, of period one in `t`, with bounded coefficients. Suppose that `u ∘ φ`
-converges to `x` in `C¹` at the exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`. If the
-linearized operators `D_u : W^{1,2}(ℂ) → L²(ℂ)` of the cylindrical weight of the plane, with an
-essentially bounded coefficient field, and `D_v : W^{1,2}(ℝ × S¹) → L²` have bounded right inverses,
-then there is a constant `C₁` such that for every large gluing parameter `R` the linearized operator
-along the pre-glued plane `w_R = preglueEnd x u v R` has a right inverse of norm at most `C₁`.
+/-- *Uniformly bounded right inverses along the pre-glued plane.* Let {lean}`H` be a jointly $`C^2`
+Hamiltonian of period one, and let {lean}`J` be $`C^1` structures on the positive PSS plane which
+beyond the height $`T_0 \ge 2` of the end lift $`\varphi(s, t) = \exp(2\pi (s + i t))` are a $`C^1`
+family $`J_e(t)`. Let {lean}`x` be a one-periodic orbit of {lean}`H`, let {lean}`u` be a $`C^1` map
+of the plane which beyond the height {lean}`T₀` solves the Floer equation of the perturbation of the
+plane, and let {lean}`v` be a $`C^1` Floer cylinder for $`J_e(t)` and $`H(t)\,dt`, of period one in
+$`t`, with bounded coefficients. Suppose that $`u \circ \varphi` converges to {lean}`x` in $`C^1` at
+the exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`. If the
+linearized operators $`D_u : W^{1,2}(\mathbb{C}) \to L^2(\mathbb{C})` of the cylindrical weight of
+the plane, with an essentially bounded coefficient field, and
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` have bounded right inverses, then there is a
+constant $`C_1` such that for every large gluing parameter $`R` the linearized operator along the
+pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)` has a right inverse of norm at most
+$`C_1`.
 
-For the negative plane given by a Hamiltonian `H`, whose datum read in the end lift of the positive
-plane is that of the positive plane for `-H(-t)`, this applies to that reversed Hamiltonian. -/
+For the negative plane given by a Hamiltonian {lean}`H`, whose datum read in the end lift of the
+positive plane is that of the positive plane for $`-H(-t)`, this applies to that reversed
+Hamiltonian. -/
 theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {Je : ℝ → V → AlmostComplexStructure V}
@@ -275,17 +289,17 @@ theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preg
     (Hv := fun p ↦ H p.2) (hHs.comp (contDiff_fst.snd.prodMk contDiff_snd)) hv
     hvB hM hMG hNG hglued hQu hQv
 
-/-! ### Uniformly bounded right inverses on `W^{1,p}` -/
+/-! ### Uniformly bounded right inverses on $`W^{1,p}` -/
 
 section W1p
 
 variable {p : ℝ≥0∞}
 
-/-- **The rotated cylinder operator multiplied by a constant has a right inverse.** If
-`D_v : W^{1,p}(ℝ × S¹) → Lᵖ` has a bounded right inverse `Q_v`, then so does the operator whose
-coefficient field is `k` times the rotation of `J_e(t, v)` (`TauCeti.Floer.PSSPlane.endRotation`)
-composed with that of `D_v`, for `k ≠ 0`: `Q_v` preceded by multiplication by `k⁻¹` times the
-inverse rotation. -/
+/-- *The rotated cylinder operator multiplied by a constant has a right inverse.* If
+$`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` has a bounded right inverse $`Q_v`, then so does the
+operator whose coefficient field is {lean}`k` times the rotation of $`J_e(t, v)`
+({name}`TauCeti.Floer.PSSPlane.endRotation`) composed with that of $`D_v`, for $`k \ne 0`: $`Q_v`
+preceded by multiplication by $`k^{-1}` times the inverse rotation. -/
 private theorem exists_jetOperator_smul_endRotation_comp_floerJetCoeff_comp_eq_id
     [Fact (1 ≤ p)] (ω : SymplecticForm V) {Hv : ℝ × ℝ → V → ℝ} (hHv : ContDiff ℝ 2 (uncurry Hv))
     {Je : ℝ → V → AlmostComplexStructure V}
@@ -309,13 +323,14 @@ private theorem exists_jetOperator_smul_endRotation_comp_floerJetCoeff_comp_eq_i
       exact (Je _ _).rotation_comp_rotation_neg (Real.cos_sq_add_sin_sq _))
     (by rwa [floerSobolevOperator_def] at hQv)⟩
 
-/-- **Uniformly bounded right inverses on `W^{1,p}` for a glued coefficient field.** Let
-`2 ≤ p < ∞`. Under the hypotheses on the coefficient fields of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`, if the linearized
-operators `D_u : W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)` of the cylindrical metric of the plane and
-`D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have bounded right inverses, then there is a constant `C₁` such that
-for every large `R` the linearized operator `W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)` of
-`(J, K'_s(R), K'_t(R))` along `w_R` has a right inverse of norm at most `C₁`. -/
+/-- *Uniformly bounded right inverses on $`W^{1,p}` for a glued coefficient field.* Let
+$`2 \le p < \infty`. Under the hypotheses on the coefficient fields of
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`, if the
+linearized operators $`D_u : W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)` of the cylindrical
+metric of the plane and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` have bounded right inverses,
+then there is a constant $`C_1` such that for every large $`R` the linearized operator
+$`W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)` of $`(J, K'_s(R), K'_t(R))` along $`w_R` has
+a right inverse of norm at most $`C_1`. -/
 theorem exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued
     (ω : SymplecticForm V) {Je : ℝ → V → AlmostComplexStructure V}
     (hJe : ContDiff ℝ 1 fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -415,17 +430,18 @@ theorem exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued
       exact hS ζ (hRS.trans hRζ) _ _ (hNb _) ((hζ hRζ).trans (min_le_left _ _)))
   exact ⟨Q, by rwa [floerConformalW1pOperator_def], hQn⟩
 
-/-- **Uniformly bounded right inverses on `W^{1,p}` along the pre-glued plane.** Let `2 ≤ p < ∞`.
-Under the hypotheses on the data of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, if the
-linearized operators `D_u : W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)` of the cylindrical metric of the plane
-and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have bounded right inverses, then there is a constant `C₁` such
-that for every large gluing parameter `R` the linearized operator
-`D_{w_R} : W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)` along the pre-glued plane `w_R = preglueEnd x u v R` has a
-right inverse of norm at most `C₁`. These are the right inverses that the Newton iteration gluing a
-Floer cylinder to the end of a PSS plane takes as its hypothesis for `p > 2`
-(`exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`, in the namespace
-`TauCeti.Floer.PSSPlane`). -/
+/-- *Uniformly bounded right inverses on $`W^{1,p}` along the pre-glued plane.* Let
+$`2 \le p < \infty`. Under the hypotheses on the data of
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`, if the
+linearized operators $`D_u : W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)` of the cylindrical
+metric of the plane and $`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` have bounded right inverses,
+then there is a constant $`C_1` such that for every large gluing parameter $`R` the linearized
+operator $`D_{w_R} : W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)` along the pre-glued plane
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` has a right inverse of norm at most $`C_1`. These are
+the right inverses that the Newton iteration gluing a Floer cylinder to the end of a PSS plane takes
+as its hypothesis for $`p > 2`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Gluing")}`TauCeti.Floer.PSSPlane.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`,
+in the namespace {name}`TauCeti.Floer.PSSPlane`). -/
 theorem exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {Je : ℝ → V → AlmostComplexStructure V}

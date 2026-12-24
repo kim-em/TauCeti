@@ -9,68 +9,73 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.End.Model
 public import TauCeti.Analysis.Sobolev.Cylinder.Parametrix
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The end contribution to a right parametrix of an operator on the pair of pants
 
-Let `D` be a first-order operator on the pair of pants `S = ℂ ∖ {0, 1}`, realized on
-`W^{1,2}_0(S, V)` through an essentially bounded coefficient field `M` on the conformal jets of the
-cylindrical weight, such as the linearized Floer operator
-`TauCeti.SymplecticForm.floerConformalSobolevOperator` of a pair of pants. The linearized Floer
-operator of a pair of pants has finite-dimensional kernel and closed range
-(`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pairOfPants`,
-`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pairOfPants`); the finiteness
-of its cokernel follows from a right parametrix `P`, an operator with `D P - 1` compact
-(`ContinuousLinearMap.cofg_range_of_isCompactOperator_comp_sub_one`). Such a parametrix is spliced
-from inverses of model operators on the cylinder. This file constructs what one end contributes:
-an inverse of the end model of `D`, transferred to `S` along the end chart with a cutoff living far
-out on the end, inverts `D` there up to a compact operator and an operator of small norm. The
-splicing of end inverses through cutoffs, with compact cutoff-commutator terms, follows the
-parametrix of the two-ended cylinder
-(`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`).
+Let $`D` be a first-order operator on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`,
+realized on $`W^{1,2}_0(S, V)` through an essentially bounded coefficient field $`M` on the
+conformal jets of the cylindrical weight, such as the linearized Floer operator
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` of a pair of pants. The linearized
+Floer operator of a pair of pants has finite-dimensional kernel and closed range
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.SemiFredholm")}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pairOfPants`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.SemiFredholm")}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pairOfPants`);
+the finiteness of its cokernel follows from a right parametrix $`P`, an operator with $`D P - 1`
+compact ({name}`ContinuousLinearMap.cofg_range_of_isCompactOperator_comp_sub_one`). Such a
+parametrix is spliced from inverses of model operators on the cylinder. This file constructs what
+one end contributes: an inverse of the end model of $`D`, transferred to $`S` along the end chart
+with a cutoff living far out on the end, inverts $`D` there up to a compact operator and an operator
+of small norm. The splicing of end inverses through cutoffs, with compact cutoff-commutator terms,
+follows the parametrix of the two-ended cylinder
+({name}`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`).
 
-* **Splitting off the cutoff.** The jet coefficient of the transfer along the end chart `φ'_q`
-  with a cutoff `β` (`TauCeti.ConformalBandChart.transferCoeff`) is `β(φ'_q)` times the jet
-  coefficient with the cutoff `1`, plus a term that only reads the value of a jet and involves the
-  derivative of `β` (`TauCeti.ConformalBandChart.transferCoeff_apply_eq_smul_add`, in
-  `TauCeti.Analysis.Sobolev.Conformal.BandChart`).
-* **The abstract end piece.** Let the first-order operator on the cylinder with an essentially
-  bounded coefficient field `G` have a right inverse `Q`, and let `M` read along `φ'_q` with the
-  cutoff `1` be within `ε` of `G` beyond a height `T₀`. For a cutoff `β` bounded by `B`, vanishing
-  below `T₀` and with derivative supported in a compact range of heights, `D` applied to the
-  transfer of `Q h` is, through the `L²` isometry `TauCeti.ConformalBandChart.lpEquiv`,
-  `β(φ'_q) h + K h + E h` with `K` compact and `‖E‖ ≤ B ε ‖Q‖`
-  (`TauCeti.Floer.exists_isCompactOperator_lpEquiv_symm_jetOperator_transfer_ae_eq`).
-  Read along the chart, the coefficient field of `D` applied to the transfer splits as `β(φ'_q) G`,
-  the cutoff term, which only reads values and vanishes outside a compact range of heights, so is
-  compact by Rellich's theorem
-  (`TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero`), and
-  `β(φ'_q)` times the difference with the model, which is at most `B ε`.
-* **The linearized operator of a pair of pants.** Far out on an end, the coefficient field of the
-  linearized Floer operator read along the end chart is close to the stationary cylinder operator
-  at the asymptotic orbit followed by the rotation `r⁻¹ (a + b J_q(t, x(t)))` of the chart
-  (`eventually_forall_norm_floerConformalJetCoeff_comp_transferCoeff_sub_lt`, in the namespace
-  `TauCeti.SymplecticForm`).
-  When the stationary operator is invertible, the inverse rotation followed by its inverse is a
-  right inverse of this model, so any operator whose coefficient field read along the chart
-  converges to the end model in `L^∞` far out on the end has an end piece with `ε` as small as
-  desired (`TauCeti.Floer.HasEndParametrixPiece`,
-  `TauCeti.Floer.hasEndParametrixPiece_of_tendsto_endModelCoeff`). This
-  applies to the linearized operator of a pair of pants
-  (`hasEndParametrixPiece_floerConformalJetCoeff`, in the
-  namespace `TauCeti.SymplecticForm`).
+* *Splitting off the cutoff.* The jet coefficient of the transfer along the end chart $`\varphi'_q`
+  with a cutoff $`\beta` ({name}`TauCeti.ConformalBandChart.transferCoeff`) is $`\beta(\varphi'_q)`
+  times the jet coefficient with the cutoff $`1`, plus a term that only reads the value of a jet and
+  involves the derivative of $`\beta`
+  ({name}`TauCeti.ConformalBandChart.transferCoeff_apply_eq_smul_add`, in
+  {module}`TauCeti.Analysis.Sobolev.Conformal.BandChart`).
+* *The abstract end piece.* Let the first-order operator on the cylinder with an essentially bounded
+  coefficient field $`G` have a right inverse $`Q`, and let $`M` read along $`\varphi'_q` with the
+  cutoff $`1` be within $`\varepsilon` of $`G` beyond a height $`T_0`. For a cutoff $`\beta` bounded
+  by $`B`, vanishing below $`T_0` and with derivative supported in a compact range of heights, $`D`
+  applied to the transfer of $`Q h` is, through the $`L^2` isometry
+  {name}`TauCeti.ConformalBandChart.lpEquiv`, $`\beta(\varphi'_q) h + K h + E h` with $`K` compact
+  and $`\|E\| \le B \varepsilon \|Q\|`
+  ({forward}`TauCeti.Floer.exists_isCompactOperator_lpEquiv_symm_jetOperator_transfer_ae_eq`). Read
+  along the chart, the coefficient field of $`D` applied to the transfer splits as
+  $`\beta(\varphi'_q) G`, the cutoff term, which only reads values and vanishes outside a compact
+  range of heights, so is compact by Rellich's theorem
+  ({name}`TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero`), and
+  $`\beta(\varphi'_q)` times the difference with the model, which is at most $`B \varepsilon`.
+* *The linearized operator of a pair of pants.* Far out on an end, the coefficient field of the
+  linearized Floer operator read along the end chart is close to the stationary cylinder operator at
+  the asymptotic orbit followed by the rotation $`r^{-1} (a + b J_q(t, x(t)))` of the chart
+  ({name (full := TauCeti.SymplecticForm.eventually_forall_norm_floerConformalJetCoeff_comp_transferCoeff_sub_lt)}`eventually_forall_norm_floerConformalJetCoeff_comp_transferCoeff_sub_lt`,
+  in the namespace {name}`TauCeti.SymplecticForm`). When the stationary operator is invertible, the
+  inverse rotation followed by its inverse is a right inverse of this model, so any operator whose
+  coefficient field read along the chart converges to the end model in $`L^{\infty}` far out on the
+  end has an end piece with $`\varepsilon` as small as desired
+  ({forward}`TauCeti.Floer.HasEndParametrixPiece`,
+  {forward}`TauCeti.Floer.hasEndParametrixPiece_of_tendsto_endModelCoeff`). This applies to the
+  linearized operator of a pair of pants
+  ({forward (full := TauCeti.SymplecticForm.hasEndParametrixPiece_floerConformalJetCoeff)}`hasEndParametrixPiece_floerConformalJetCoeff`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
 
-The contribution of the compact part of `S`, and the assembly of the three ends and the core into a
+The contribution of the compact part of $`S`, and the assembly of the three ends and the core into a
 right parametrix, are not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on real Cauchy–Riemann operators on surfaces with cylindrical ends.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants operator through its cylindrical
   ends.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on parametrices spliced from inverses of the end models.
 -/
 
@@ -91,8 +96,8 @@ section Cutoff
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- The part of the jet coefficient of the transfer along an end chart that comes from the
-derivative of the cutoff: at `w = φ'_q(ζ)` with conformal scale `r`, the jet `(x, y, z)` goes to
-`(0, r ∂sβ(w) x, r ∂tβ(w) x)`. -/
+derivative of the cutoff: at $`w = \varphi'_q(\zeta)` with conformal scale $`r`, the jet
+$`(x, y, z)` goes to $`(0, r \, \partial_s\beta(w) x, r \, \partial_t\beta(w) x)`. -/
 private def endTransferCutoffCoeff (q : Puncture) (β : ℝ × ℝ → ℝ) (ζ : ℝ × ℝ) :
     V × V × V →L[ℝ] V × V × V :=
   (positiveEndChartScale q ζ * fderiv ℝ β (positiveEndChart q ζ) (1, 0)) •
@@ -184,7 +189,7 @@ private theorem memLp_comp_endTransferCutoffCoeff (q : Puncture)
     hcut
 
 /-- Read along the end chart, the part of the coefficient field coming from the derivative of the
-cutoff gives a compact operator on `W^{1,2}` of the cylinder when the derivative of the cutoff
+cutoff gives a compact operator on $`W^{1,2}` of the cylinder when the derivative of the cutoff
 vanishes outside a compact range of heights: it only reads the value of a jet. -/
 private theorem isCompactOperator_jetOperator_comp_endTransferCutoffCoeff (q : Puncture)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ (volume.restrict thricePuncturedSphereReal))
@@ -204,8 +209,9 @@ private theorem isCompactOperator_jetOperator_comp_endTransferCutoffCoeff (q : P
 
 omit [FiniteDimensional ℝ V] [CompleteSpace W] in
 /-- Read along the end chart, the coefficient field minus its cutoff part and the cutoff times the
-model is the cutoff times the difference of the coefficient field with the cutoff `1` and the
-model, so it is at most `B ε` where the cutoff is bounded by `B` and that difference by `ε`. -/
+model is the cutoff times the difference of the coefficient field with the cutoff $`1` and the
+model, so it is at most $`B \varepsilon` where the cutoff is bounded by {lean}`B` and that
+difference by {lean}`ε`. -/
 private theorem norm_comp_transferCoeff_sub_sub_smul_le (q : Puncture)
     (M : ℝ × ℝ → V × V × V →L[ℝ] W) (G : ℝ × ℝ → V × V × V →L[ℝ] W) (β : ℝ × ℝ → ℝ)
     (ζ : ℝ × ℝ) {B ε : ℝ} (hB : |β (positiveEndChart q ζ)| ≤ B)
@@ -225,9 +231,9 @@ private theorem norm_comp_transferCoeff_sub_sub_smul_le (q : Puncture)
   · exact mul_le_mul hB (hMG h) (norm_nonneg _) ((abs_nonneg _).trans hB)
 
 omit [FiniteDimensional ℝ V] [CompleteSpace W] in
-/-- If `Q` is a right inverse of the first-order operator with coefficient field `G`, then the
-first-order operator with coefficient field `b G + C + E` applied to `Q h` is `b h` plus the
-operators of `C` and `E` applied to `Q h`. -/
+/-- If {lean}`Q` is a right inverse of the first-order operator with coefficient field {lean}`G`,
+then the first-order operator with coefficient field $`b G + C + E` applied to {lean}`Q h` is $`b h`
+plus the operators of {lean}`C` and {lean}`E` applied to {lean}`Q h`. -/
 private theorem jetOperator_smul_add_add_ae_eq {G C E : ℝ × ℝ → V × V × V →L[ℝ] W}
     {b : ℝ × ℝ → ℝ} (hb : MemLp b ∞ stripMeasure) (hG : MemLp G ∞ stripMeasure)
     (hC : MemLp C ∞ stripMeasure) (hE : MemLp E ∞ stripMeasure)
@@ -245,20 +251,23 @@ private theorem jetOperator_smul_add_add_ae_eq {G C E : ℝ × ℝ → V × V ×
     coeFn_jetOperator_smul (p := 2) hb hG (Q h)] with ζ h₁ h₂ h₃
   rw [add_apply, add_apply, h₁, Pi.add_apply, h₂, Pi.add_apply, h₃, hQ h]
 
-/-- **The end contribution to a right parametrix.** Let `D` be a first-order operator on the pair
-of pants `S` with an essentially bounded coefficient field `M` on conformal jets, and let the
-first-order operator on the cylinder with an essentially bounded coefficient field `G` have a right
-inverse `Q : L²(ℝ × S¹, W) → W^{1,2}(ℝ × S¹, V)`. Let `β` be a cutoff on the plane as in
-`transfer_positiveEndBandChart_mem_H1`, bounded by `B`, vanishing on the part `s ≤ T₀` of the band
-of the end chart `φ'_q` of the end `q`, and with derivative vanishing there and beyond a height
-`T₁`. If, beyond `T₀`, the coefficient field of `D` read along `φ'_q` is within `ε` of `G`, then
+/-- *The end contribution to a right parametrix.* Let $`D` be a first-order operator on the pair of
+pants $`S` with an essentially bounded coefficient field {lean}`M` on conformal jets, and let the
+first-order operator on the cylinder with an essentially bounded coefficient field {lean}`G` have a
+right inverse $`Q : L^2(\mathbb{R} \times S^1, W) \to W^{1,2}(\mathbb{R} \times S^1, V)`. Let
+{lean}`β` be a cutoff on the plane as in {name}`transfer_positiveEndBandChart_mem_H1`, bounded by
+{lean}`B`, vanishing on the part $`s \le T_0` of the band of the end chart $`\varphi'_q` of the end
+{lean}`q`, and with derivative vanishing there and beyond a height {lean}`T₁`. If, beyond
+{lean}`T₀`, the coefficient field of $`D` read along $`\varphi'_q` is within {lean}`ε` of {lean}`G`,
+then
 
-`D (β · (Q h ∘ ψ)) = φ'_q-transfer of (β(φ'_q) h + K h + E h)`
+$`D(\beta \cdot (Q h \circ \psi))` equals the $`\varphi'_q`-transfer of
+$`\beta(\varphi'_q) h + K h + E h`
 
-for a compact operator `K` and an operator `E` of norm at most `B ε ‖Q‖`, on `L²` of the strip;
-here `ψ` is the inverse of the chart, and both sides are compared through the `L²` isometry
-`ConformalBandChart.lpEquiv`. So the transfer of `Q` inverts `D` on the end, up to a compact
-operator and an operator that is small when the cutoff lives far out. -/
+for a compact operator $`K` and an operator $`E` of norm at most $`B \varepsilon \|Q\|`, on $`L^2`
+of the strip; here $`\psi` is the inverse of the chart, and both sides are compared through the
+$`L^2` isometry {name}`ConformalBandChart.lpEquiv`. So the transfer of {lean}`Q` inverts $`D` on the
+end, up to a compact operator and an operator that is small when the cutoff lives far out. -/
 theorem exists_isCompactOperator_lpEquiv_symm_jetOperator_transfer_ae_eq
     (q : Puncture)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ (volume.restrict thricePuncturedSphereReal))
@@ -339,14 +348,17 @@ section EndPiece
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- A first-order operator `D` on the pair of pants `S`, realized through its coefficient field `M`
-on conformal jets, **has an end piece of a right parametrix** on the end `q` when there is a
-bounded operator `Q : L²(ℝ × S¹, V) → W^{1,2}(ℝ × S¹, V)` such that for every `ε > 0` and every
-cutoff `β` living far enough out on `q` (vanishing, with its derivative, on the part `s ≤ T₀` of the
-band of `φ'_q`, with derivative vanishing beyond some height `T₁`, and bounded by `B` as in
-`TauCeti.Floer.transfer_positiveEndBandChart_mem_H1`), `D` applied to the transfer `β · (Q h ∘ ψ)`
-along the end chart is the transfer by the `L²` isometry `TauCeti.ConformalBandChart.lpEquiv` of
-`β(φ'_q) h + K h + E h`, with `K` compact and `‖E‖ ≤ B ε`. -/
+/-- A first-order operator $`D` on the pair of pants $`S`, realized through its coefficient field
+{lean}`M` on conformal jets, *has an end piece of a right parametrix* on the end {lean}`q` when
+there is a bounded operator
+$`Q : L^2(\mathbb{R} \times S^1, V) \to W^{1,2}(\mathbb{R} \times S^1, V)` such that for every
+$`\varepsilon > 0` and every cutoff $`\beta` living far enough out on {lean}`q` (vanishing, with its
+derivative, on the part $`s \le T_0` of the band of $`\varphi'_q`, with derivative vanishing beyond
+some height $`T_1`, and bounded by $`B` as in
+{name}`TauCeti.Floer.transfer_positiveEndBandChart_mem_H1`), $`D` applied to the transfer
+$`\beta \cdot (Q h \circ \psi)` along the end chart is the transfer by the $`L^2` isometry
+{name}`TauCeti.ConformalBandChart.lpEquiv` of $`\beta(\varphi'_q) h + K h + E h`, with $`K` compact
+and $`\|E\| \le B \varepsilon`. -/
 def HasEndParametrixPiece (q : Puncture) (M : ℝ × ℝ → V × V × V →L[ℝ] V) : Prop :=
   ∃ Q : Lp V 2 stripMeasure →L[ℝ] CylinderSobolev.H1 V, ∀ ε > 0, ∃ T₀ : ℝ,
     ∀ {β : ℝ × ℝ → ℝ} {B T₁ : ℝ}, ContDiff ℝ 1 β →
@@ -393,17 +405,19 @@ section Rotation
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The end contribution to a right parametrix, from convergence to the end model.** Let `D` be
-a first-order operator on the pair of pants `S` with an essentially bounded coefficient field `M`
-on conformal jets, and let the stationary cylinder operator `∂s + L_t (∂t - S_t)` of continuous
-loops be invertible on `W^{1,2}(ℝ × S¹, V)`. Suppose that far out on the end `q` the coefficient
-field of `D` read along the positive end chart `φ'_q` with the cutoff `1` converges in `L^∞` to the
-end model `TauCeti.Floer.endModelCoeff q L S`: for every `ε > 0`, beyond some height it is within
-`ε` of the end model almost everywhere.
+/-- *The end contribution to a right parametrix, from convergence to the end model.* Let $`D` be a
+first-order operator on the pair of pants {lean}`S` with an essentially bounded coefficient field
+{lean}`M` on conformal jets, and let the stationary cylinder operator
+$`\partial s + L_t (\partial t - S_t)` of continuous loops be invertible on
+$`W^{1,2}(\mathbb{R} \times S^1, V)`. Suppose that far out on the end {lean}`q` the coefficient
+field of $`D` read along the positive end chart $`\varphi'_q` with the cutoff $`1` converges in
+$`L^{\infty}` to the end model {lean}`TauCeti.Floer.endModelCoeff q L S`: for every
+$`\varepsilon > 0`, beyond some height it is within $`\varepsilon` of the end model almost
+everywhere.
 
-Then `D` has an end piece of a right parametrix on the end `q`
-(`TauCeti.Floer.HasEndParametrixPiece`): its operator `Q` is the inverse of the end model, the
-inverse rotation of the chart followed by the inverse of the stationary operator. -/
+Then $`D` has an end piece of a right parametrix on the end {lean}`q`
+({name}`TauCeti.Floer.HasEndParametrixPiece`): its operator $`Q` is the inverse of the end model,
+the inverse rotation of the chart followed by the inverse of the stationary operator. -/
 theorem hasEndParametrixPiece_of_tendsto_endModelCoeff (q : Puncture)
     {M : ℝ × ℝ → V × V × V →L[ℝ] V} (hM : MemLp M ∞ (volume.restrict thricePuncturedSphereReal))
     {L : ℝ → AlmostComplexStructure V}
@@ -458,22 +472,24 @@ open Floer StripSobolev
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ}
 
-/-- **The end contribution to a right parametrix of the linearized operator of a pair of pants.**
-Let `(J, K_s, K_t)` be Floer data on the pair of pants `S` which beyond a height `T` of the end `q`,
-read in the positive end chart `φ'_q`, are the structures `J_q(t)` of a `C¹` family and the
-pair-of-pants perturbation of period-one Hamiltonians `H_q` with `H_q` jointly `C²`, with
-essentially bounded coefficient field `M` on conformal jets along `u`, and let `u` be
-differentiable and solve the Floer equation there. Let the loops of `u ∘ φ'_q` converge uniformly to
-a continuous loop `x`, with slice defect tending uniformly to zero, and let the stationary cylinder
-operator `∂s + J_q(t, x(t)) (∂t - dX_{H'_q(t)}(x(t)))` be invertible on `W^{1,2}(ℝ × S¹, V)`, as it
-is at a nondegenerate orbit for compatible structures
-(`isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_compatible`).
+/-- *The end contribution to a right parametrix of the linearized operator of a pair of pants.* Let
+$`(J, K_s, K_t)` be Floer data on the pair of pants $`S` which beyond a height {lean}`T` of the end
+{lean}`q`, read in the positive end chart $`\varphi'_q`, are the structures $`J_q(t)` of a $`C^1`
+family and the pair-of-pants perturbation of period-one Hamiltonians $`H_q` with $`H_q` jointly
+$`C^2`, with essentially bounded coefficient field $`M` on conformal jets along {lean}`u`, and let
+{lean}`u` be differentiable and solve the Floer equation there. Let the loops of
+$`u \circ \varphi'_q` converge uniformly to a continuous loop {lean}`x`, with slice defect tending
+uniformly to zero, and let the stationary cylinder operator
+$`\partial_s + J_q(t, x(t)) (\partial_t - dX_{H'_q(t)}(x(t)))` be invertible on
+$`W^{1,2}(\mathbb{R} \times S^1, V)`, as it is at a nondegenerate orbit for compatible structures
+({name}`isInvertible_floerSobolevOperator_of_isNondegenerateFixedPt_of_compatible`).
 
-Then the linearized operator `D_u` has an end piece of a right parametrix on the end `q`
-(`TauCeti.Floer.HasEndParametrixPiece`): an operator `Q : L²(ℝ × S¹, V) → W^{1,2}(ℝ × S¹, V)` such
-that `D_u` applied to the transfer `β · (Q h ∘ ψ)` along the end chart, for every cutoff `β` living
-far enough out on `q`, is the transfer of `β(φ'_q) h + K h + E h`, with `K` compact and
-`‖E‖ ≤ B ε`. -/
+Then the linearized operator $`D_u` has an end piece of a right parametrix on the end {lean}`q`
+({name}`TauCeti.Floer.HasEndParametrixPiece`): an operator
+$`Q : L^2(\mathbb{R} \times S^1, V) \to W^{1,2}(\mathbb{R} \times S^1, V)` such that $`D_u` applied
+to the transfer $`\beta \cdot (Q h \circ \psi)` along the end chart, for every cutoff $`\beta`
+living far enough out on {lean}`q`, is the transfer of $`\beta(\varphi'_q) h + K h + E h`, with $`K`
+compact and $`\|E\| \le B \varepsilon`. -/
 theorem hasEndParametrixPiece_floerConformalJetCoeff
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) {q : Puncture}
     (hHs : ContDiff ℝ 2 (uncurry (H q)))

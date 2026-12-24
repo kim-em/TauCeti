@@ -9,67 +9,75 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Breaking
 public import TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching the levels along the end of PSS planes with its end orbits
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold,
-and let `K` be the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a PSS plane `p` with end
-sign `ε`, given by a period-one Hamiltonian `H`. Let `uₖ : ℂ → M` be solutions of
-`(du - X_K)^{0,1} = 0` for almost complex structures `Jₖ` which are cylindrical far out on the end,
-`Jₖ(ℓ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `ℓ(s, t) = exp (2π (s + i t))` is the end lift of
-the positive plane in real coordinates. Both planes are read in these coordinates: beyond the
-height `max T₀ 2` the readings `uₖ ∘ ℓ` are Floer half-cylinders of the end datum `ε H(ε t) dt`
-and the structures `J_∞(t)`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_positive`, with
-`TauCeti.Floer.PSSPlane.perturbation_eq_positive`).
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`K` be the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS
+plane $`p` with end sign $`\varepsilon`, given by a period-one Hamiltonian $`H`. Let
+$`u_k : \mathbb{C} \to M` be solutions of $`(du - X_K)^{0,1} = 0` for almost complex structures
+$`J_k` which are cylindrical far out on the end, $`J_k(\mathcal{l}(s, t), x) = J_{\infty}(t, x)` for
+$`s \ge T_0`, where $`\mathcal{l}(s, t) = \exp(2\pi (s + i t))` is the end lift of the positive
+plane in real coordinates. Both planes are read in these coordinates: beyond the height
+$`\max T_0 2` the readings $`u_k \circ \mathcal{l}` are Floer half-cylinders of the end datum
+$`\varepsilon H(\varepsilon t) dt` and the structures $`J_{\infty}(t)`
+({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_positive`, with
+{name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`).
 
-Along a subsequence, Gromov–Floer compactness gives a limit `v` of the `uₖ` on the plane
-(`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_finset_pssPlanePerturbation`) and, at
-heights `Rₖ → ∞` of the end, a level `g`, the limit of the translated ends `uₖ(ℓ(s + Rₖ, t))`, a
-Floer cylinder between two orbits
-(`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_comp_realChart_positive`).
-Both are in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, as are the results here. For the
-limit configuration to be a broken solution, the levels must be joined at orbits. This file proves
-the matching conditions at the end of the plane, assuming that every one-periodic orbit of
-`ε H(ε t)` is nondegenerate.
+Along a subsequence, Gromov–Floer compactness gives a limit $`v` of the $`u_k` on the plane
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.LimitOrbit")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_finset_pssPlanePerturbation`)
+and, at
+heights $`R_k \to \infty` of the end, a level $`g`, the limit of the translated ends
+$`u_k(\mathcal{l}(s + R_k, t))`, a Floer cylinder between two orbits
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_comp_realChart_positive)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_comp_realChart_positive`).
+Both are in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, as are the results here.
+For the limit configuration to be a broken solution, the levels must be joined at orbits. This file
+proves the matching conditions at the end of the plane, assuming that every one-periodic orbit of
+$`\varepsilon H(\varepsilon t)` is nondegenerate.
 
-* **The first level starts at the end orbit of the limit.** If no energy is lost along the neck
-  between the plane and the level, that is, over `ℓ((ρ, Rₖ - ρ) × [0, 1])` for large `ρ`, and the
-  loops `t ↦ v(ℓ(s, t))` converge to a loop `x` as `s → ∞`, then the loops of `g` converge to `x`
-  as `s → -∞` (`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_comp_realChart_positive`);
-  conversely, if the loops of `g` converge to `x` as `s → -∞`, then so do the loops of the limit
-  `v` along the end as `s → ∞`
-  (`tendstoUniformlyOn_comp_realChart_positive_of_tendstoUniformlyOn_atBot`).
-* **The last level ends at the end orbit of the solutions.** If every `uₖ` converges along the end
-  to the same loop `x`, and no energy is lost beyond the level, over `ℓ((Rₖ + ρ, ∞) × [0, 1])` for
-  large `ρ`, then the loops of `g` converge to `x` as `s → ∞`
-  (`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_comp_realChart_positive`).
-* **Without breaking the limit keeps the end orbit.** If every `uₖ` converges along the end to the
-  same loop `x`, and no energy is lost along the whole end, over `ℓ((ρ, ∞) × [0, 1])` for large
-  `ρ`, then the loops of `v` converge to `x` along the end
-  (`tendstoUniformlyOn_comp_realChart_positive_of_forall_tendstoUniformlyOn_comp_realChart_positive`
+* *The first level starts at the end orbit of the limit.* If no energy is lost along the neck
+  between the plane and the level, that is, over $`\mathcal{l}((\rho, R_k - \rho) \times [0, 1])`
+  for large $`\rho`, and the loops $`t \mapsto v(\mathcal{l}(s, t))` converge to a loop $`x` as
+  $`s \to \infty`, then the loops of $`g` converge to $`x` as $`s \to -\infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_comp_realChart_positive)}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_comp_realChart_positive`);
+  conversely, if the loops of $`g` converge to $`x` as $`s \to -\infty`, then so do the loops of the
+  limit $`v` along the end as $`s \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_comp_realChart_positive_of_tendstoUniformlyOn_atBot)}`tendstoUniformlyOn_comp_realChart_positive_of_tendstoUniformlyOn_atBot`).
+* *The last level ends at the end orbit of the solutions.* If every $`u_k` converges along the end
+  to the same loop $`x`, and no energy is lost beyond the level, over
+  $`\mathcal{l}((R_k + \rho, \infty) \times [0, 1])` for large $`\rho`, then the loops of $`g`
+  converge to $`x` as $`s \to \infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_comp_realChart_positive)}`tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_comp_realChart_positive`).
+* *Without breaking the limit keeps the end orbit.* If every $`u_k` converges along the end to the
+  same loop $`x`, and no energy is lost along the whole end, over
+  $`\mathcal{l}((\rho, \infty) \times [0, 1])` for large $`\rho`, then the loops of $`v` converge to
+  $`x` along the end
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_comp_realChart_positive_of_forall_tendstoUniformlyOn_comp_realChart_positive)}`tendstoUniformlyOn_comp_realChart_positive_of_forall_tendstoUniformlyOn_comp_realChart_positive`
   ).
 
-Convergence is uniform in `t ∈ [0, 1]` after applying an injective immersion `e : M → F` into a
-finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
-to `v` and to `g` is only assumed pointwise at heights far enough out, as for the limits of
-Gromov–Floer compactness off their finitely many bubbling points. The energies in the hypotheses
-are those of the readings `uₖ ∘ ℓ` for the end datum, and the loop `x` need not be an orbit. These
-are the matching conditions for Floer cylinders of
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`, applied to the readings
-`uₖ ∘ ℓ` beyond the height `max T₀ 2`, as
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching` does at the ends of the
-pair of pants. The structures `J_∞(t)` have period one in `t` because `ℓ` does, so, unlike there,
-no periodicity hypothesis on them is needed.
+Convergence is uniform in $`t \in [0, 1]` after applying an injective immersion $`e : M \to F` into
+a finite-dimensional normed space, such as a Whitney embedding, and the convergence of the solutions
+to $`v` and to $`g` is only assumed pointwise at heights far enough out, as for the limits of
+Gromov–Floer compactness off their finitely many bubbling points. The energies in the hypotheses are
+those of the readings $`u_k \circ \mathcal{l}` for the end datum, and the loop $`x` need not be an
+orbit. These are the matching conditions for Floer cylinders of
+{module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`, applied to the readings
+$`u_k \circ \mathcal{l}` beyond the height $`\max T_0 2`, as
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.End.Matching` does at
+the ends of the pair of pants. The structures $`J_{\infty}(t)` have period one in $`t` because
+$`\mathcal{l}` does, so, unlike there, no periodicity hypothesis on them is needed.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on compactness up to breaking and the behaviour of necks.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Chapter 12
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Chapter 12
   (the PSS isomorphism).
 -/
 
@@ -92,8 +100,9 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 /-! ### The end structures and the readings of the solutions -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] in
-/-- The end structures `J_∞(t)` of structures `J` with `J(ℓ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`
-have period one in `t`, because the end lift `ℓ` does. -/
+/-- The end structures $`J_{\infty}(t)` of structures {lean}`J` with
+$`J(\mathcal{l}(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0` have period one in $`t`, because the
+end lift $`\mathcal{l}` does. -/
 private theorem periodic_of_forall_eq_comp_realChart_positive
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     (hJe : ∀ s t x, T₀ ≤ s → J (realChart positive.cylindricalEndLift (s, t)) x = Jend t x) :
@@ -101,11 +110,12 @@ private theorem periodic_of_forall_eq_comp_realChart_positive
   rw [← hJe T₀ (t + 1) x le_rfl, ← hJe T₀ t x le_rfl, realChart_cylindricalEndLift_add_one]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **The reading of a PSS plane along its end.** Let `u` be a `C³` solution on the plane of the
-Floer equation for the perturbation of `p` given by `H`, for structures `J` with
-`J(ℓ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`. Then its reading `u ∘ ℓ` along the end is `C³`, has period
-one in `t`, and beyond the height `max T₀ 2` solves the Floer equation for the end datum
-`ε H(ε t) dt` and the structures `J_∞(t)`. -/
+/-- *The reading of a PSS plane along its end.* Let {lean}`u` be a $`C^3` solution on the plane of
+the Floer equation for the perturbation of {lean}`p` given by {lean}`H`, for structures {lean}`J`
+with $`J(\mathcal{l}(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`. Then its reading
+$`u \circ \mathcal{l}` along the end is $`C^3`, has period one in $`t`, and beyond the height
+{lean}`max T₀ 2` solves the Floer equation for the end datum $`\varepsilon H(\varepsilon t) dt` and
+the structures $`J_{\infty}(t)`. -/
 private theorem reading (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -133,22 +143,26 @@ private theorem reading (p : PSSPlane) (hH : Periodic H 1)
 
 /-! ### The first level of the end -/
 
-/-- **The first level along the end of PSS planes starts at the end orbit of the limit.** Let `ω`
-be a nondegenerate two-form on a closed manifold `M`, let `p` be a PSS plane with end sign `ε`, let
-`H` be `C³` and of period one, with every one-periodic orbit of the end Hamiltonian `ε H(ε t)`
-nondegenerate, and let `J_∞(t)` be structures on the tangent spaces of `M`, tamed by `ω` and `C²`
-in the charts of `M`. Let `e : M → F` be an injective `C¹` map with injective differential into a
+/-- *The first level along the end of PSS planes starts at the end orbit of the limit.* Let
+{lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`p` be a PSS plane
+with end sign $`\varepsilon`, let {lean}`H` be $`C^3` and of period one, with every one-periodic
+orbit of the end Hamiltonian $`\varepsilon H(\varepsilon t)` nondegenerate, and let $`J_{\infty}(t)`
+be structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` and $`C^2` in the charts of
+{lean}`M`. Let $`e : M \to F` be an injective $`C^1` map with injective differential into a
 finite-dimensional normed space.
 
-Let `uₖ` be `C³` solutions on the plane of the Floer equation for the perturbation of `p` given by
-`H` and structures `Jₖ` with `Jₖ(ℓ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `ℓ` is the end lift
-of the positive plane in real coordinates. Let `Rₖ → ∞`, and suppose that no energy is lost along
-the necks between the heights `ρ` and `Rₖ - ρ` of the end: for every `δ > 0` there is `ρ` such that
-the energy of `uₖ ∘ ℓ` for the datum `ε H(ε t) dt` over `(ρ, Rₖ - ρ) × [0, 1]` is eventually less
-than `δ`. Let `e(uₖ(ℓ(s, t))) → e(v(ℓ(s, t)))` for all large `s`, and
-`e(uₖ(ℓ(s + Rₖ, t))) → e(g(s, t))` for all `s` close enough to `-∞`, for `t ∈ [0, 1]`. If the loops
-of `v` along the end converge uniformly to `e ∘ x` as `s → ∞`, then the loops of the level `g`
-converge uniformly to `e ∘ x` as `s → -∞`. -/
+Let $`u_k` be $`C^3` solutions on the plane of the Floer equation for the perturbation of {lean}`p`
+given by {lean}`H` and structures $`J_k` with $`J_k(\mathcal{l}(s, t), x) = J_{\infty}(t, x)` for
+$`s \ge T_0`, where $`\mathcal{l}` is the end lift of the positive plane in real coordinates. Let
+$`R_k \to \infty`, and suppose that no energy is lost along the necks between the heights $`\rho`
+and $`R_k - \rho` of the end: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`u_k \circ \mathcal{l}` for the datum $`\varepsilon H(\varepsilon t) dt` over
+$`(\rho, R_k - \rho) \times [0, 1]` is eventually less than $`\delta`. Let
+$`e(u_k(\mathcal{l}(s, t))) \to e(v(\mathcal{l}(s, t)))` for all large $`s`, and
+$`e(u_k(\mathcal{l}(s + R_k, t))) \to e(g(s, t))` for all $`s` close enough to $`-\infty`, for
+$`t \in [0, 1]`. If the loops of {lean}`v` along the end converge uniformly to $`e \circ x` as
+$`s \to \infty`, then the loops of the level {lean}`g` converge uniformly to $`e \circ x` as
+$`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_comp_realChart_positive
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
@@ -205,10 +219,11 @@ theorem tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_comp_realChart_positive
   exact ⟨ρ, hρ.mono fun k hk ↦ (lintegral_mono_set (prod_mono
     (Ioo_subset_Ioo (by linarith) le_rfl) subset_rfl)).trans_lt hk⟩
 
-/-- **The limit along the end of PSS planes ends at the start of the first level.** Under the
-hypotheses of `tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_comp_realChart_positive`, if the
-loops of the level `g` converge uniformly to `e ∘ x` as `s → -∞`, then the loops
-`t ↦ v(ℓ(s, t))` of the limit along the end converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The limit along the end of PSS planes ends at the start of the first level.* Under the
+hypotheses of {name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_comp_realChart_positive`, if the
+loops of the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to -\infty`, then the loops
+$`t \mapsto v(\mathcal{l}(s, t))` of the limit along the end converge uniformly to $`e \circ x` as
+$`s \to \infty`. -/
 theorem tendstoUniformlyOn_comp_realChart_positive_of_tendstoUniformlyOn_atBot
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
@@ -270,14 +285,16 @@ theorem tendstoUniformlyOn_comp_realChart_positive_of_tendstoUniformlyOn_atBot
 
 /-! ### The end orbit of the solutions -/
 
-/-- **The last level along the end of PSS planes ends at the end orbit of the solutions.** Under
-the hypotheses on the data of
-`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_comp_realChart_positive`, let `uₖ` be `C³`
-solutions on the plane whose loops `t ↦ uₖ(ℓ(s, t))` along the end all converge uniformly to
-`e ∘ x` as `s → ∞`. Let `Rₖ → ∞`, and suppose that no energy is lost beyond the heights `Rₖ`: for
-every `δ > 0` there is `ρ` such that the energy of `uₖ ∘ ℓ` over `(Rₖ + ρ, ∞) × [0, 1]` is
-eventually less than `δ`. If `e(uₖ(ℓ(s + Rₖ, t))) → e(g(s, t))` for all large `s` and
-`t ∈ [0, 1]`, then the loops of the level `g` converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *The last level along the end of PSS planes ends at the end orbit of the solutions.* Under the
+hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_comp_realChart_positive`, let $`u_k` be $`C^3`
+solutions on the plane whose loops $`t \mapsto u_k(\mathcal{l}(s, t))` along the end all converge
+uniformly to $`e \circ x` as $`s \to \infty`. Let $`R_k \to \infty`, and suppose that no energy is
+lost beyond the heights $`R_k`: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`u_k \circ \mathcal{l}` over $`(R_k + \rho, \infty) \times [0, 1]` is eventually less than
+$`\delta`. If $`e(u_k(\mathcal{l}(s + R_k, t))) \to e(g(s, t))` for all large $`s` and
+$`t \in [0, 1]`, then the loops of the level {lean}`g` converge uniformly to $`e \circ x` as
+$`s \to \infty`. -/
 theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_comp_realChart_positive
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
@@ -329,13 +346,16 @@ theorem tendstoUniformlyOn_atTop_of_forall_tendstoUniformlyOn_comp_realChart_pos
   obtain ⟨ρ, hρ⟩ := hE δ hδ
   exact ⟨ρ, (hρ.and hRT).mono fun k hk ↦ by simpa only [hk.2] using hk.1⟩
 
-/-- **Without breaking along the end, the limit of PSS planes keeps the end orbit.** Under the
-hypotheses on the data of `tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_comp_realChart_positive`,
-let `uₖ` be `C³` solutions on the plane whose loops `t ↦ uₖ(ℓ(s, t))` along the end all converge
-uniformly to `e ∘ x` as `s → ∞`. Suppose that no energy is lost along the end: for every `δ > 0`
-there is `ρ` such that the energy of `uₖ ∘ ℓ` over `(ρ, ∞) × [0, 1]` is eventually less than `δ`.
-If `e(uₖ(ℓ(s, t))) → e(v(ℓ(s, t)))` for all large `s` and `t ∈ [0, 1]`, then the loops
-`t ↦ v(ℓ(s, t))` of the limit along the end converge uniformly to `e ∘ x` as `s → ∞`. -/
+/-- *Without breaking along the end, the limit of PSS planes keeps the end orbit.* Under the
+hypotheses on the data of
+{name}`tendstoUniformlyOn_atBot_of_tendstoUniformlyOn_comp_realChart_positive`, let $`u_k` be $`C^3`
+solutions on the plane whose loops $`t \mapsto u_k(\mathcal{l}(s, t))` along the end all converge
+uniformly to $`e \circ x` as $`s \to \infty`. Suppose that no energy is lost along the end: for
+every $`\delta > 0` there is $`\rho` such that the energy of $`u_k \circ \mathcal{l}` over
+$`(\rho, \infty) \times [0, 1]` is eventually less than $`\delta`. If
+$`e(u_k(\mathcal{l}(s, t))) \to e(v(\mathcal{l}(s, t)))` for all large $`s` and $`t \in [0, 1]`,
+then the loops $`t \mapsto v(\mathcal{l}(s, t))` of the limit along the end converge uniformly to
+$`e \circ x` as $`s \to \infty`. -/
 theorem
     tendstoUniformlyOn_comp_realChart_positive_of_forall_tendstoUniformlyOn_comp_realChart_positive
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)

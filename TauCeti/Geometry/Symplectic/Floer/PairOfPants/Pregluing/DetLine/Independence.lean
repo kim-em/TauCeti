@@ -12,53 +12,58 @@ import TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing.Index
 import TauCeti.Analysis.Sobolev.Strip.Glued.Basic
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Kernel
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of the glued orientation along the pre-glued pair of pants
 
-Let `u` be a Floer pair of pants on `S = ℂ ∖ {0, 1}` whose end `q` converges exponentially to a
-one-periodic orbit `x`, and let `v` be a cylinder breaking off that end at `x`. The gluing
-isomorphisms of determinant lines `det D_u ⊗ det D_v ≃ det D_w` of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.DetLine`, for regular pieces
-(`TauCeti.SymplecticForm.preglueEndDetLineEquiv`) and through stabilizers
-(`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv`), depend on a right inverse of the
-operator along the glued map and, for pieces that are not regular, on the stabilizers. This file
+Let $`u` be a Floer pair of pants on $`S = \mathbb{C} \setminus \{0, 1\}` whose end $`q` converges
+exponentially to a one-periodic orbit $`x`, and let $`v` be a cylinder breaking off that end at
+$`x`. The gluing isomorphisms of determinant lines $`\det D_u \otimes \det D_v \simeq \det D_w` of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.DetLine`, for regular pieces
+({name}`TauCeti.SymplecticForm.preglueEndDetLineEquiv`) and through stabilizers
+({name}`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv`), depend on a right inverse of
+the operator along the glued map and, for pieces that are not regular, on the stabilizers. This file
 proves that for long necks the orientation they transport depends on neither, so that the glued
-orientation is well defined, in the namespace `TauCeti.SymplecticForm`.
+orientation is well defined, in the namespace {name}`TauCeti.SymplecticForm`.
 
 Each statement is proved once for a glued coefficient field
-(`eventually_forall_endGluingKerMap_bijective_of_glued`,
-`eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_apply_eq_smul_of_glued`,
-`eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_glued`): a cylinder `v` of
-any jointly `C²` Hamiltonian `H_{(s, t)}`, and a family of maps `w_R` with Floer data
-`(J, K'_s(R), K'_t(R))` whose coefficient field is glued from those of `D_u` and of `D_v` read in
-the end chart, as `exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued` proves
-along the pre-glued pair of pants `w_R = preglueEnd q x u v R` (`TauCeti.Floer.preglueEnd`). This
-is the form taken by
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued` for right inverses
-and `eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued` for kernels. The
-statements are then derived for a Floer cylinder `v` glued with the data of `u`:
+({forward (full := TauCeti.SymplecticForm.eventually_forall_endGluingKerMap_bijective_of_glued)}`eventually_forall_endGluingKerMap_bijective_of_glued`,
+{forward (full := TauCeti.SymplecticForm.eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_apply_eq_smul_of_glued)}`eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_apply_eq_smul_of_glued`,
+{forward (full := TauCeti.SymplecticForm.eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_glued)}`eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_glued`):
+a cylinder $`v` of any jointly $`C^2` Hamiltonian $`H_{(s, t)}`, and a family of maps $`w_R` with
+Floer data $`(J, K'_s(R), K'_t(R))` whose coefficient field is glued from those of $`D_u` and of
+$`D_v` read in the end chart, as
+{name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`
+proves along the pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`
+({name}`TauCeti.Floer.preglueEnd`). This is the form taken by
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`
+for right inverses and
+{name (full := TauCeti.SymplecticForm.eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued)}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`
+for kernels. The statements are then derived for a Floer cylinder $`v` glued with the data of $`u`:
 
-* for every bound `C₁` and every large `R`, the stabilized gluing map along every right inverse of
-  norm at most `C₁` is bijective
-  (`TauCeti.SymplecticForm.eventually_forall_endGluingKerMap_bijective_preglueEnd`);
-* the stabilized gluing isomorphisms of any two choices of stabilizers and of right inverses of
-  norm at most `C₁` differ by a positive factor
-  (`eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_preglueEnd_apply_eq_smul`);
-* for regular pieces, the gluing isomorphisms of any two right inverses of norm at most `C₁` differ
-  by a positive factor
-  (`TauCeti.SymplecticForm.eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul`).
-  Right inverses of norm bounded independently of `R` exist
-  (`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`), so the glued
-  orientation is well defined for long necks.
+* for every bound $`C_1` and every large $`R`, the stabilized gluing map along every right inverse
+  of norm at most $`C_1` is bijective
+  ({forward}`TauCeti.SymplecticForm.eventually_forall_endGluingKerMap_bijective_preglueEnd`);
+* the stabilized gluing isomorphisms of any two choices of stabilizers and of right inverses of norm
+  at most $`C_1` differ by a positive factor
+  ({forward (full := TauCeti.SymplecticForm.eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_preglueEnd_apply_eq_smul)}`eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_preglueEnd_apply_eq_smul`);
+* for regular pieces, the gluing isomorphisms of any two right inverses of norm at most $`C_1`
+  differ by a positive factor
+  ({forward}`TauCeti.SymplecticForm.eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul`).
+  Right inverses of norm bounded independently of $`R` exist
+  ({name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`),
+  so the glued orientation is well defined for long necks.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Sections 3.3
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Sections 3.3
   and A.2 (linear gluing and determinant line bundles).
 * A. Floer and H. Hofer, *Coherent orientations for periodic orbit problems in symplectic
   geometry*, Math. Z. 212 (1993), 13–38 (gluing of determinant lines along necks).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
 -/
 
@@ -84,18 +89,20 @@ attribute [local instance] finiteDimensional_ker_coprod
 variable {S₁ S₂ : Type*} [NormedAddCommGroup S₁] [NormedSpace ℝ S₁] [FiniteDimensional ℝ S₁]
   [NormedAddCommGroup S₂] [NormedSpace ℝ S₂] [FiniteDimensional ℝ S₂]
 
-/-- **For long necks the stabilized gluing map is bijective, for a glued coefficient field.** Let
-`v` be a `C¹` map of the cylinder along which the coefficient field `D_v` on jets of the Floer data
-`(J_t, 0, H_{(s, t)})` is bounded, for a jointly `C²` Hamiltonian `H_{(s, t)}`, and let `N` be its
-rotation by the end chart. Suppose that the coefficient field of `D_u` is essentially bounded, that
-it and `N` converge to the same limit along the end `q` and at `s = -∞`, and that for a family of
-data `(J, K'_s(R), K'_t(R))` and of maps `w_R` the coefficient field of `D_{w_R}` is glued from
-those of `D_u` and `N` at the end `q`. Let `ι₁` and `ι₂` be finite-dimensional stabilizers of `D_u`
-and of `N`, supported away from the glued ends, such that the stabilized operators have bounded
-right inverses. Then for every bound `C₁` and every large gluing parameter `R`, the gluing map
-`E₁ × E₂ → E'` (`TauCeti.ConformalBandChart.endGluingKerMap`) of the stabilized kernels along every
-right inverse `Q` of norm at most `C₁` of `D_{w_R}` stabilized by the glued stabilizer is a
-bijection, so that `TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv` is defined along `Q`.
+/-- *For long necks the stabilized gluing map is bijective, for a glued coefficient field.* Let
+{lean}`v` be a $`C^1` map of the cylinder along which the coefficient field $`D_v` on jets of the
+Floer data $`(J_t, 0, H_{(s, t)})` is bounded, for a jointly $`C^2` Hamiltonian $`H_{(s, t)}`, and
+let $`N` be its rotation by the end chart. Suppose that the coefficient field of $`D_u` is
+essentially bounded, that it and $`N` converge to the same limit along the end {lean}`q` and at
+$`s = -\infty`, and that for a family of data $`(J, K'_s(R), K'_t(R))` and of maps $`w_R` the
+coefficient field of $`D_{w_R}` is glued from those of $`D_u` and $`N` at the end {lean}`q`. Let
+{lean}`ι₁` and {lean}`ι₂` be finite-dimensional stabilizers of $`D_u` and of $`N`, supported away
+from the glued ends, such that the stabilized operators have bounded right inverses. Then for every
+bound {lean}`C₁` and every large gluing parameter $`R`, the gluing map $`E_1 \times E_2 \to E'`
+({name}`TauCeti.ConformalBandChart.endGluingKerMap`) of the stabilized kernels along every right
+inverse $`Q` of norm at most {lean}`C₁` of $`D_{w_R}` stabilized by the glued stabilizer is a
+bijection, so that {name}`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv` is defined
+along $`Q`.
 -/
 theorem eventually_forall_endGluingKerMap_bijective_of_glued
     (ω : SymplecticForm V) (q : Puncture) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -192,15 +199,16 @@ theorem eventually_forall_endGluingKerMap_bijective_of_glued
   filter_upwards [hglued δ hδ, eventually_ge_atTop R₀] with R ⟨hM', hM'B, hcore, hend⟩ hR
   exact hbij R hR _ hM' hM'B hcore hend
 
-/-- **For long necks the gluing map along the pre-glued pair of pants is bijective.** Under the
-hypotheses of `exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`, let
-`ι₁` and `ι₂` be finite-dimensional stabilizers of `D_u` and of the reading `N = G ∘ D_v` of `D_v`
-in the end chart, supported away from the glued ends, such that the stabilized operators have
-bounded right inverses. Then for every bound `C₁` and every large gluing parameter `R`, the gluing
-map `E₁ × E₂ → E'` (`TauCeti.ConformalBandChart.endGluingKerMap`) of the stabilized kernels along
-every right inverse `Q` of norm at most `C₁` of `D_{w_R}` stabilized by the glued stabilizer is a
-bijection, so that `TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv` is defined along
-`Q`. -/
+/-- *For long necks the gluing map along the pre-glued pair of pants is bijective.* Under the
+hypotheses of {name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`, let
+{lean}`ι₁` and {lean}`ι₂` be finite-dimensional stabilizers of $`D_u` and of the reading
+$`N = G \circ D_v` of $`D_v` in the end chart, supported away from the glued ends, such that the
+stabilized operators have bounded right inverses. Then for every bound {lean}`C₁` and every large
+gluing parameter $`R`, the gluing map $`E_1 \times E_2 \to E'`
+({name}`TauCeti.ConformalBandChart.endGluingKerMap`) of the stabilized kernels along every right
+inverse $`Q` of norm at most {lean}`C₁` of $`D_{w_R}` stabilized by the glued stabilizer is a
+bijection, so that {name}`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv` is defined
+along $`Q`. -/
 theorem eventually_forall_endGluingKerMap_bijective_preglueEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (q : Puncture) (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -297,15 +305,16 @@ theorem eventually_forall_endGluingKerMap_bijective_preglueEnd
     hv hvB hM hMG hNG (Ks' := fun _ ↦ Ks) (Kt' := fun _ ↦ Kt) (w := preglueEnd q x u v) hglued
     hι₁ hι₂ hQ₁ hQ₂ C₁
 
-/-- **For long necks the glued orientation does not depend on the choices, for a glued coefficient
-field.** Under the hypotheses of `eventually_forall_endGluingKerMap_bijective_of_glued`, let
-`(ι₁, ι₂)` and `(ι₁', ι₂')` be two choices of finite-dimensional stabilizers of `D_u` and of the
-reading `N` of `D_v` in the end chart, supported away from the glued ends and making the stabilized
-operators onto with bounded right inverses. Then for every bound `C₁` and every large gluing
-parameter `R`, and any right inverses `Q` and `Q'` of norm at most `C₁` of `D_{w_R}` stabilized by
-the glued stabilizers of the first and of the second choice, the gluing maps along `Q` and `Q'` are
-bijective, and the isomorphisms `det D_u ⊗ det D_v ≃ det D_{w_R}` that they induce
-(`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv`) differ by a positive factor. -/
+/-- *For long necks the glued orientation does not depend on the choices, for a glued coefficient
+field.* Under the hypotheses of {name}`eventually_forall_endGluingKerMap_bijective_of_glued`, let
+$`(\iota_1, \iota_2)` and $`(\iota_1', \iota_2')` be two choices of finite-dimensional stabilizers
+of $`D_u` and of the reading $`N` of $`D_v` in the end chart, supported away from the glued ends and
+making the stabilized operators onto with bounded right inverses. Then for every bound {lean}`C₁`
+and every large gluing parameter $`R`, and any right inverses $`Q` and $`Q'` of norm at most
+{lean}`C₁` of $`D_{w_R}` stabilized by the glued stabilizers of the first and of the second choice,
+the gluing maps along $`Q` and $`Q'` are bijective, and the isomorphisms
+$`\det D_u \otimes \det D_v \simeq \det D_{w_R}` that they induce
+({name}`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv`) differ by a positive factor. -/
 theorem eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_apply_eq_smul_of_glued
     {S₁' S₂' : Type*} [NormedAddCommGroup S₁'] [NormedSpace ℝ S₁'] [FiniteDimensional ℝ S₁']
     [NormedAddCommGroup S₂'] [NormedSpace ℝ S₂'] [FiniteDimensional ℝ S₂']
@@ -470,17 +479,18 @@ theorem eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_apply_eq_smul_o
   rw [floerCylinderEndGluingDetLineEquiv_apply, floerCylinderEndGluingDetLineEquiv_apply]
   exact hct hA₁ hA₂ hA₁' hA₂' _
 
-/-- **For long necks the glued orientation along the pre-glued pair of pants does not depend on
-the choices.** Under the hypotheses of `eventually_forall_endGluingKerMap_bijective_preglueEnd`,
-let `(ι₁, ι₂)` and `(ι₁', ι₂')` be two choices of finite-dimensional stabilizers of `D_u` and of
-the reading `N` of `D_v` in the end chart, supported away from the glued ends and making the
-stabilized operators onto with bounded right inverses. Then for every bound `C₁` and every large
-gluing parameter `R`, and any right inverses `Q` and `Q'` of norm at most `C₁` of `D_{w_R}`
-stabilized by the glued stabilizers of the first and of the second choice, the gluing maps along
-`Q` and `Q'` are bijective, and the isomorphisms `det D_u ⊗ det D_v ≃ det D_{w_R}` that they
-induce (`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv`) differ by a positive factor.
-So over `ℝ` they transport an orientation of `det D_u ⊗ det D_v` to the same orientation of
-`det D_{w_R}`. -/
+/-- *For long necks the glued orientation along the pre-glued pair of pants does not depend on the
+choices.* Under the hypotheses of {name}`eventually_forall_endGluingKerMap_bijective_preglueEnd`,
+let $`(\iota_1, \iota_2)` and $`(\iota_1', \iota_2')` be two choices of finite-dimensional
+stabilizers of $`D_u` and of the reading $`N` of $`D_v` in the end chart, supported away from the
+glued ends and making the stabilized operators onto with bounded right inverses. Then for every
+bound {lean}`C₁` and every large gluing parameter $`R`, and any right inverses $`Q` and $`Q'` of
+norm at most {lean}`C₁` of $`D_{w_R}` stabilized by the glued stabilizers of the first and of the
+second choice, the gluing maps along $`Q` and $`Q'` are bijective, and the isomorphisms
+$`\det D_u \otimes \det D_v \simeq \det D_{w_R}` that they induce
+({name}`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv`) differ by a positive factor. So
+over $`\mathbb{R}` they transport an orientation of $`\det D_u \otimes \det D_v` to the same
+orientation of $`\det D_{w_R}`. -/
 theorem eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_preglueEnd_apply_eq_smul
     {S₁' S₂' : Type*} [NormedAddCommGroup S₁'] [NormedSpace ℝ S₁'] [FiniteDimensional ℝ S₁']
     [NormedAddCommGroup S₂'] [NormedSpace ℝ S₂'] [FiniteDimensional ℝ S₂']
@@ -645,18 +655,20 @@ theorem eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_preglueEnd_appl
 
 end Stabilizer
 
-/-- **For long necks the glued orientation of regular pieces does not depend on the right inverse,
-for a glued coefficient field.** Under the hypotheses of
-`eventually_forall_endGluingKerMap_bijective_of_glued` on the coefficient fields, let `D_u` and
-`D_v` have bounded right inverses `Q_u` and `Q_v`, and fix a bound `C₁`. For every large gluing
-parameter `R` and any two right inverses `Q` and `Q'` of `D_{w_R}` with `‖Q‖ ≤ C₁` and
-`‖Q'‖ ≤ C₁`, the gluing isomorphisms `det D_u ⊗ det D_v ≃ det D_{w_R}` built from `Q` and from
-`Q'` (`TauCeti.SymplecticForm.preglueEndDetLineEquiv`) differ by a positive factor. Here `h` and
-`h'` are the bijectivity of the kernel gluing maps along `Q` and `Q'`, which hold for every large
-`R` (`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`). This is the case of
-the zero stabilizers on `Unit` of the independence at the end `q`
-(`TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`), transported by
-`TauCeti.SymplecticForm.exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_endGluingDetLineEquiv`.
+/-- *For long necks the glued orientation of regular pieces does not depend on the right inverse,
+for a glued coefficient field.* Under the hypotheses of
+{name}`eventually_forall_endGluingKerMap_bijective_of_glued` on the coefficient fields, let $`D_u`
+and $`D_v` have bounded right inverses $`Q_u` and $`Q_v`, and fix a bound {lean}`C₁`. For every
+large gluing parameter $`R` and any two right inverses $`Q` and $`Q'` of $`D_{w_R}` with
+$`\|Q\| \le C_1` and $`\|Q'\| \le C_1`, the gluing isomorphisms
+$`\det D_u \otimes \det D_v \simeq \det D_{w_R}` built from $`Q` and from $`Q'`
+({name}`TauCeti.SymplecticForm.preglueEndDetLineEquiv`) differ by a positive factor. Here $`h` and
+$`h'` are the bijectivity of the kernel gluing maps along $`Q` and $`Q'`, which hold for every large
+$`R` ({name}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`). This is the
+case of the zero stabilizers on {name}`Unit` of the independence at the end {lean}`q`
+({name}`TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`), transported
+by
+{name}`TauCeti.SymplecticForm.exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_endGluingDetLineEquiv`.
 -/
 theorem eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_glued
     (ω : SymplecticForm V) (q : Puncture) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -756,22 +768,23 @@ theorem eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul_of_glu
       (rightInverse_prod_zero_coprod_endGluedStabilizer_zero ω (positiveEndBandChart q) R hQ')
       (by rwa [opNorm_prod_zero]) (by rwa [opNorm_prod_zero])) h h'
 
-/-- **For long necks the glued orientation along the pre-glued pair of pants does not depend on the
-right inverse.** Under the hypotheses of
-`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`, where `D_u` and `D_v`
-have bounded right inverses `Q_u` and `Q_v`, fix a bound `C₁`. For every large gluing parameter `R`
-and any two right inverses `Q` and `Q'` of the linearized operator `D_{w_R}` along the pre-glued
-pair of pants `w_R = preglueEnd q x u v R` with `‖Q‖ ≤ C₁` and `‖Q'‖ ≤ C₁`, the gluing isomorphisms
-`det D_u ⊗ det D_v ≃ det D_{w_R}` built from `Q` and from `Q'`
-(`TauCeti.SymplecticForm.preglueEndDetLineEquiv`) differ by a positive factor, so they carry an
-orientation of `det D_u ⊗ det D_v` to the same orientation of `det D_{w_R}`. Here `h` and `h'` are
-the bijectivity of the kernel gluing maps along `Q` and `Q'`, which the isomorphisms take as
-hypotheses; it holds for every large `R` and every such right inverse
-(`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`), and such right
-inverses exist for a suitable `C₁` and every large `R`
-(`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`). This is the case
-of the zero stabilizers on `Unit` of
-`eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_preglueEnd_apply_eq_smul`. -/
+/-- *For long necks the glued orientation along the pre-glued pair of pants does not depend on the
+right inverse.* Under the hypotheses of
+{name}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`, where $`D_u` and
+$`D_v` have bounded right inverses $`Q_u` and $`Q_v`, fix a bound {lean}`C₁`. For every large gluing
+parameter $`R` and any two right inverses $`Q` and $`Q'` of the linearized operator $`D_{w_R}` along
+the pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` with $`\|Q\| \le C_1`
+and $`\|Q'\| \le C_1`, the gluing isomorphisms $`\det D_u \otimes \det D_v \simeq \det D_{w_R}`
+built from $`Q` and from $`Q'` ({name}`TauCeti.SymplecticForm.preglueEndDetLineEquiv`) differ by a
+positive factor, so they carry an orientation of $`\det D_u \otimes \det D_v` to the same
+orientation of $`\det D_{w_R}`. Here $`h` and $`h'` are the bijectivity of the kernel gluing maps
+along $`Q` and $`Q'`, which the isomorphisms take as hypotheses; it holds for every large $`R` and
+every such right inverse
+({name}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`), and such right
+inverses exist for a suitable {lean}`C₁` and every large $`R`
+({name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`). This is
+the case of the zero stabilizers on {name}`Unit` of
+{name}`eventually_exists_pos_floerCylinderEndGluingDetLineEquiv_preglueEnd_apply_eq_smul`. -/
 theorem eventually_forall_exists_pos_preglueEndDetLineEquiv_apply_eq_smul
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (q : Puncture) (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}

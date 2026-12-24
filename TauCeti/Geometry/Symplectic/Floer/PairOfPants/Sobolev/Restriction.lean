@@ -9,73 +9,85 @@ public import TauCeti.Analysis.Sobolev.Conformal.BandChart.AreaMeasure
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart.Translate
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Transfer
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The end chart of the pair of pants as a band chart for restriction
 
-The linearized Floer operator on the pair of pants `S = ℂ ∖ {0, 1}` is realized on the Sobolev
-space `W^{1,2}_0(S, V)` of the cylindrical metric (`TauCeti.ConformalSobolev.H1 V S ρ` for the
-cylindrical weight `ρ = TauCeti.Floer.cylindricalWeight`), and the operators of the cylinders glued
-into its ends on `W^{1,2}(ℝ × S¹, V)` (`TauCeti.CylinderSobolev.H1`). A section of `S` is read
-in the positive end chart `φ'_q` of an end `q` (`TauCeti.Floer.positiveEndChart`) by the
-restriction along a conformal band chart (`TauCeti.ConformalBandChart.restrictH1`), which needs a
-lower bound on the weighted conformal scale `r √ρ` on the support of the cutoff.
+The linearized Floer operator on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` is realized
+on the Sobolev space $`W^{1,2}_0(S, V)` of the cylindrical metric
+({forward_lean}`TauCeti.ConformalSobolev.H1 V S ρ` for the cylindrical weight
+{forward_lean}`ρ = TauCeti.Floer.cylindricalWeight`), and the operators of the cylinders glued into
+its ends on $`W^{1,2}(\mathbb{R} \times S^1, V)` ({name}`TauCeti.CylinderSobolev.H1`). A section of
+$`S` is read in the positive end chart $`\varphi'_q` of an end $`q`
+({name}`TauCeti.Floer.positiveEndChart`) by the restriction along a conformal band chart
+({name (scope := "TauCeti.Analysis.Sobolev.Conformal.BandChart.Restriction")}`TauCeti.ConformalBandChart.restrictH1`),
+which needs a lower bound on the weighted conformal scale $`r \sqrt{\rho}` on the support of the
+cutoff.
 
-The chart `φ'_q` maps the band `ℝ × [0, 1)` onto the plane with the center `c_q` of the end
-removed, with conformal scale `r = 2π |w - c_q|`. Since the cylindrical weight is at least
-`|w - c_q|⁻²`, the weighted conformal scale `r √ρ` is at least `2π` everywhere
-(`TauCeti.Floer.two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight`), in
-particular at least `1`
-(`TauCeti.Floer.one_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight`). The kernel bound
-for long necks
-(`TauCeti.Floer.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`) and the
-pre-gluing error estimate use this bound. So the `t`-derivative of a map in the cylindrical metric
-is at most `1 / 2π` times its derivative read in the end chart
-(`TauCeti.Floer.norm_inv_sqrt_smul_fderiv_apply_le_norm_fderiv_comp_positiveEndChart_div`).
-Conversely `ρ r² ≤ 20π²` on the part `s ≥ 0` of the end, so `r √ρ ≤ 5π` there
-(`TauCeti.Floer.positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_le_five_mul_pi`), and a
-derivative bounded by `B` in the metric is bounded by `10π B` in the end chart
-(`TauCeti.Floer.norm_fderiv_comp_positiveEndChart_le`).
+The chart $`\varphi'_q` maps the band $`\mathbb{R} \times [0, 1)` onto the plane with the center
+$`c_q` of the end removed, with conformal scale $`r = 2\pi |w - c_q|`. Since the cylindrical weight
+is at least $`|w - c_q|^{-2}`, the weighted conformal scale $`r \sqrt{\rho}` is at least $`2\pi`
+everywhere
+({forward}`TauCeti.Floer.two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight`), in
+particular at least $`1`
+({forward}`TauCeti.Floer.one_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight`). The kernel
+bound for long necks
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing.Cut")}`TauCeti.Floer.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`)
+and the pre-gluing error estimate use this bound. So the $`t`-derivative of a map in the cylindrical
+metric is at most $`1 / 2\pi` times its derivative read in the end chart
+({forward}`TauCeti.Floer.norm_inv_sqrt_smul_fderiv_apply_le_norm_fderiv_comp_positiveEndChart_div`).
+Conversely $`\rho r^2 \le 20\pi^2` on the part $`s \ge 0` of the end, so $`r \sqrt{\rho} \le 5\pi`
+there
+({forward}`TauCeti.Floer.positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_le_five_mul_pi`), and
+a derivative bounded by $`B` in the metric is bounded by $`10\pi B` in the end chart
+({forward}`TauCeti.Floer.norm_fderiv_comp_positiveEndChart_le`).
 
-Together the two bounds read a function `Φ` on the neck `N = [R - 1, R + 1] × [0, 1]` of the
-strip, `R ≥ 1`, back on `S`: if `g` is `λ⁻¹ 1_N Φ` in the band coordinates of the end `q` and
-`‖Φ‖ ≤ c` on `N`, then `ρ^(-1/2) g` lies in `Lᵖ(S, ρ ds dt)` with norm at most
-`(40π²)^(1/p) c / (2π)`
-(`TauCeti.Floer.memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator`), as the
+Together the two bounds read a function $`\Phi` on the neck $`N = [R - 1, R + 1] \times [0, 1]` of
+the strip, $`R \ge 1`, back on $`S`: if $`g` is $`\lambda^{-1} 1_N \Phi` in the band coordinates of
+the end $`q` and $`\|\Phi\| \le c` on $`N`, then $`\rho^{-1/2} g` lies in $`L^p(S, \rho ds dt)` with
+norm at most $`(40\pi^2)^{1/p} c / (2\pi)`
+({forward}`TauCeti.Floer.memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator`), as the
 pre-gluing error estimates need.
 
-Far out on an end, `r √ρ` has a limit, uniformly in the angular coordinate: `2π` on the input ends
-(`TauCeti.Floer.tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_of_ne_inf`), where
-the weight is dominated by `|w - c_q|⁻²`, and `2π √2` on the output end
-(`TauCeti.Floer.tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_inf`), where
-`r √ρ = 2π √(|w|² ρ(w))` and `|w|² ρ(w)` tends to `2`
-(`TauCeti.Floer.tendsto_normSq_mul_cylindricalWeight_add`). The `W^{1,p}` jet coefficient of the
-transfer along the chart is `(r √ρ) ^ (2 / p - 1)` times that of the `W^{1,2}` transfer
-(`TauCeti.ConformalBandChart.areaTransferCoeff`), so these limits turn comparisons of the ends of
-operators on `W^{1,2}` into comparisons on `W^{1,p}`.
+Far out on an end, $`r \sqrt{\rho}` has a limit, uniformly in the angular coordinate: $`2\pi` on the
+input ends
+({forward}`TauCeti.Floer.tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_of_ne_inf`),
+where the weight is dominated by $`|w - c_q|^{-2}`, and $`2\pi \sqrt{2}` on the output end
+({forward}`TauCeti.Floer.tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_inf`), where
+$`r \sqrt{\rho} = 2\pi \sqrt{|w|^2 \rho(w)}` and $`|w|^2 \rho(w)` tends to $`2`
+({name}`TauCeti.Floer.tendsto_normSq_mul_cylindricalWeight_add`). The $`W^{1,p}` jet coefficient of
+the transfer along the chart is $`(r \sqrt{\rho})^{2 / p - 1}` times that of the $`W^{1,2}` transfer
+({name (scope := "TauCeti.Analysis.Sobolev.Conformal.BandChart.W1p")}`TauCeti.ConformalBandChart.areaTransferCoeff`),
+so these limits turn comparisons of the ends of operators on $`W^{1,2}` into comparisons on
+$`W^{1,p}`.
 
-The output end recentred at `c`, `ζ ↦ φ'_∞(ζ) + (c, 0)`, is the translate by `(c, 0)` of the band
-chart of the output end (`TauCeti.Floer.positiveEndBandChart_translate_chart`), with the same
-conformal scale `r`. For `|c| ≤ 1`, on the part `s ≥ 0`, the weighted conformal scale is at least
-`π` (`TauCeti.Floer.pi_le_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight`), and
-for `0 ≤ c ≤ 1` it satisfies `ρ r² ≤ 160π²`
-(`TauCeti.Floer.cylindricalWeight_positiveEndBandChart_translate_chart_mul_sq_scale_le`): the
-weight changes by at most a factor `8` under the translation
-(`TauCeti.Floer.cylindricalWeight_add_le`). So `r √ρ ≤ 13π` there (in the namespace
-`TauCeti.Floer`,
-`positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight_le_thirteen_mul_pi`), and a
-derivative bounded by `B` in the metric is bounded by `26π B` in the recentred end chart
-(`TauCeti.Floer.norm_fderiv_comp_positiveEndChart_inf_add_le`). Far out, the weight and its
-translate have a ratio tending to `1`
-(`TauCeti.Floer.tendsto_sqrt_cylindricalWeight_div_sqrt_cylindricalWeight_add`), so `r √ρ` tends to
-`2π √2` along the recentred end as along the output end itself (in the namespace `TauCeti.Floer`,
-`tendsto_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight`).
+The output end recentred at $`c`, $`\zeta \mapsto \varphi'_{\infty}(\zeta) + (c, 0)`, is the
+translate by $`(c, 0)` of the band chart of the output end
+({forward}`TauCeti.Floer.positiveEndBandChart_translate_chart`), with the same conformal scale $`r`.
+For $`|c| \le 1`, on the part $`s \ge 0`, the weighted conformal scale is at least $`\pi`
+({forward}`TauCeti.Floer.pi_le_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight`),
+and for $`0 \le c \le 1` it satisfies $`\rho r^2 \le 160\pi^2`
+({forward}`TauCeti.Floer.cylindricalWeight_positiveEndBandChart_translate_chart_mul_sq_scale_le`):
+the weight changes by at most a factor $`8` under the translation
+({name}`TauCeti.Floer.cylindricalWeight_add_le`). So $`r \sqrt{\rho} \le 13\pi` there (in the
+namespace TauCeti.Floer,
+{forward (full := TauCeti.Floer.positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight_le_thirteen_mul_pi)}`positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight_le_thirteen_mul_pi`),
+and a derivative bounded by $`B` in the metric is bounded by $`26\pi B` in the recentred end chart
+({forward}`TauCeti.Floer.norm_fderiv_comp_positiveEndChart_inf_add_le`). Far out, the weight and its
+translate have a ratio tending to $`1`
+({name}`TauCeti.Floer.tendsto_sqrt_cylindricalWeight_div_sqrt_cylindricalWeight_add`), so
+$`r \sqrt{\rho}` tends to $`2\pi \sqrt{2}` along the recentred end as along the output end itself
+(in the namespace TauCeti.Floer,
+{forward (full := TauCeti.Floer.tendsto_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight)}`tendsto_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on Sobolev spaces on punctured Riemann surfaces with cylindrical ends.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants operator through its cylindrical
   ends.
 -/
@@ -96,8 +108,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 section Chart
 
-/-- The product `r √ρ(w)` of the conformal scale of the end chart at `ζ` and the square root of the
-cylindrical weight at `w = φ'_q(ζ)` is at least `2π`. -/
+/-- The product $`r \sqrt{\rho}(w)` of the conformal scale of the end chart at {lean}`ζ` and the
+square root of the cylindrical weight at $`w = \varphi'_q(\zeta)` is at least $`2\pi`. -/
 theorem two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight (q : Puncture)
     (ζ : ℝ × ℝ) :
     2 * π ≤ (positiveEndBandChart q).scale ζ *
@@ -111,9 +123,9 @@ theorem two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight (q :
     _ ≤ 2 * π * d * √(cylindricalWeight (positiveEndChart q ζ)) :=
       mul_le_mul_of_nonneg_left hρ (by positivity)
 
-/-- On the part `s ≥ 0` of the end `q`, the product `r √ρ(w)` of the conformal scale of the end
-chart at `ζ` and the square root of the cylindrical weight at `w = φ'_q(ζ)` is at most `5π`, since
-`ρ r² ≤ 20π²` there. -/
+/-- On the part $`s \ge 0` of the end {lean}`q`, the product $`r \sqrt{\rho}(w)` of the conformal
+scale of the end chart at {lean}`ζ` and the square root of the cylindrical weight at
+$`w = \varphi'_q(\zeta)` is at most $`5\pi`, since $`\rho r^2 \le 20\pi^2` there. -/
 theorem positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_le_five_mul_pi (q : Puncture)
     {ζ : ℝ × ℝ} (hζ : 0 ≤ ζ.1) :
     (positiveEndBandChart q).scale ζ *
@@ -122,19 +134,20 @@ theorem positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_le_five_mul_pi (q 
   rw [positiveEndBandChart_scale, positiveEndBandChart_chart]
   nlinarith [cylindricalWeight_positiveEndChart_mul_sq_positiveEndChartScale_le q hζ, Real.pi_pos]
 
-/-- On the whole end `q`, the conformal scale of the positive end chart and the cylindrical weight
-satisfy `r √ρ ≥ 1`, read through the positive end chart as a band chart: indeed `r √ρ ≥ 2π`
-(`TauCeti.Floer.two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight`). -/
+/-- On the whole end {lean}`q`, the conformal scale of the positive end chart and the cylindrical
+weight satisfy $`r \sqrt{\rho} \ge 1`, read through the positive end chart as a band chart: indeed
+$`r \sqrt{\rho} \ge 2\pi`
+({name}`TauCeti.Floer.two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight`). -/
 theorem one_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight (q : Puncture)
     (ζ : ℝ × ℝ) :
     1 ≤ (positiveEndBandChart q).scale ζ *
       √(cylindricalWeight ((positiveEndBandChart q).chart ζ)) := by
   linarith [Real.two_le_pi, two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight q ζ]
 
-/-- **The `t`-derivative in the cylindrical metric, read in an end chart.** At the point
-`φ'_q(ζ)` of the end `q`, the derivative of any map `w` in the direction `(0, 1)`, measured in the
-cylindrical metric `ρ (ds² + dt²)` of the pair of pants, is at most `1 / 2π` times the derivative
-of `w ∘ φ'_q` at `ζ`. -/
+/-- *The $`t`-derivative in the cylindrical metric, read in an end chart.* At the point
+$`\varphi'_q(\zeta)` of the end {lean}`q`, the derivative of any map {lean}`w` in the direction
+$`(0, 1)`, measured in the cylindrical metric $`\rho (ds^2 + dt^2)` of the pair of pants, is at most
+$`1 / 2\pi` times the derivative of $`w \circ \varphi'_q` at {lean}`ζ`. -/
 theorem norm_inv_sqrt_smul_fderiv_apply_le_norm_fderiv_comp_positiveEndChart_div (q : Puncture)
     (w : ℝ × ℝ → V) (ζ : ℝ × ℝ) :
     ‖(√(cylindricalWeight (positiveEndChart q ζ)))⁻¹ •
@@ -146,10 +159,10 @@ theorem norm_inv_sqrt_smul_fderiv_apply_le_norm_fderiv_comp_positiveEndChart_div
   rw [positiveEndBandChart_chart] at h hρ
   exact h.trans (div_le_div_of_nonneg_left (norm_nonneg _) (by positivity) hρ)
 
-/-- **The derivative in an end chart is bounded by the derivative in the cylindrical metric.** If
-the derivative of `w` at the point `φ'_q(ζ)` of the end `q`, with `ζ.1 ≥ 0`, is at most `B` in the
-cylindrical metric `ρ (ds² + dt²)` of the pair of pants, then the derivative of `w ∘ φ'_q` at `ζ`
-is at most `10π B`. -/
+/-- *The derivative in an end chart is bounded by the derivative in the cylindrical metric.* If the
+derivative of {lean}`w` at the point $`\varphi'_q(\zeta)` of the end {lean}`q`, with
+{lean}`ζ.1 ≥ 0`, is at most {lean}`B` in the cylindrical metric $`\rho (ds^2 + dt^2)` of the pair of
+pants, then the derivative of $`w \circ \varphi'_q` at {lean}`ζ` is at most $`10\pi B`. -/
 theorem norm_fderiv_comp_positiveEndChart_le (q : Puncture) {w : ℝ × ℝ → V} {ζ : ℝ × ℝ}
     (hζ : 0 ≤ ζ.1) (hw : DifferentiableAt ℝ w (positiveEndChart q ζ)) {B : ℝ}
     (hB : ‖(√(cylindricalWeight (positiveEndChart q ζ)))⁻¹ •
@@ -167,13 +180,14 @@ theorem norm_fderiv_comp_positiveEndChart_le (q : Puncture) {w : ℝ × ℝ → 
 
 end Chart
 
-/-! ### Reading a neck function back in `Lᵖ` of the cylindrical metric -/
+/-! ### Reading a neck function back in $`L^p` of the cylindrical metric -/
 
-/-- **Reading a neck function back on `S`, in `Lᵖ` of the cylindrical metric.** Let `Φ` be
-continuous on the neck `N = [R - 1, R + 1] × [0, 1]` of the strip, with `R ≥ 1`, and bounded there
-by `c`. If a function `g` on `S` is almost everywhere `λ⁻¹ 1_N Φ` read in the band coordinates of
-the end `q`, then for every exponent `p` and the cylindrical weight `ρ`, `ρ^(-1/2) g` lies in
-`Lᵖ(S, ρ ds dt)` with norm at most `(40π²)^(1/p) c / (2π)`. -/
+/-- *Reading a neck function back on $`S`, in $`L^p` of the cylindrical metric.* Let {lean}`Φ` be
+continuous on the neck $`N = [R - 1, R + 1] \times [0, 1]` of the strip, with $`R \ge 1`, and
+bounded there by {lean}`c`. If a function {lean}`g` on $`S` is almost everywhere
+$`\lambda^{-1} 1_N \Phi` read in the band coordinates of the end {lean}`q`, then for every exponent
+{lean}`p` and the cylindrical weight $`\rho`, $`\rho^{-1/2} g` lies in $`L^p(S, \rho ds dt)` with
+norm at most $`(40\pi^2)^{1/p} c / (2\pi)`. -/
 theorem memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator (q : Puncture)
     {Φ : ℝ × ℝ → V} {R c : ℝ} (hR : 1 ≤ R)
     (hΦ : ContinuousOn Φ (Icc (R - 1) (R + 1) ×ˢ Icc (0 : ℝ) 1))
@@ -204,9 +218,9 @@ theorem memLp_and_eLpNorm_inv_sqrt_smul_le_of_ae_eq_inv_smul_indicator (q : Punc
 
 section Limit
 
-/-- **The conformal factor on an input end.** Far out on an input end `q ≠ ∞`, the weighted
-conformal scale `r √ρ` of the end chart, the conformal factor of the cylindrical metric
-`ρ (ds² + dt²)` read in the chart, tends to `2π`, uniformly in the angular coordinate. -/
+/-- *The conformal factor on an input end.* Far out on an input end $`q \ne \infty`, the weighted
+conformal scale $`r \sqrt{\rho}` of the end chart, the conformal factor of the cylindrical metric
+$`\rho (ds^2 + dt^2)` read in the chart, tends to $`2\pi`, uniformly in the angular coordinate. -/
 theorem tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_of_ne_inf {q : Puncture}
     (hq : q ≠ inf) :
     Tendsto (fun ζ ↦ (positiveEndBandChart q).scale ζ *
@@ -248,10 +262,11 @@ theorem tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_of_ne_inf 
       endCenter_one]
     field_simp
 
-/-- **The conformal factor on the output end.** Far out on the output end `∞`, the weighted
-conformal scale `r √ρ` of the end chart, the conformal factor of the cylindrical metric
-`ρ (ds² + dt²)` read in the chart, tends to `2π √2`, uniformly in the angular coordinate: near
-`∞` the cylindrical weight `|w|⁻² + |w - 1|⁻²` is about `2 |w|⁻²`. -/
+/-- *The conformal factor on the output end.* Far out on the output end $`\infty`, the weighted
+conformal scale $`r \sqrt{\rho}` of the end chart, the conformal factor of the cylindrical metric
+$`\rho (ds^2 + dt^2)` read in the chart, tends to $`2\pi \sqrt{2}`, uniformly in the angular
+coordinate: near $`\infty` the cylindrical weight $`|w|^{-2} + |w - 1|^{-2}` is about $`2 |w|^{-2}`.
+-/
 theorem tendsto_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_inf :
     Tendsto (fun ζ ↦ (positiveEndBandChart inf).scale ζ *
       √(cylindricalWeight ((positiveEndBandChart inf).chart ζ))) (comap Prod.fst atTop)
@@ -270,17 +285,17 @@ end Limit
 
 section Recentred
 
-/-- The translate by `v` of the band chart of the end `q` is the end chart translated by `v`,
-`ζ ↦ φ'_q(ζ) + v`. -/
+/-- The translate by {lean}`v` of the band chart of the end {lean}`q` is the end chart translated by
+{lean}`v`, $`\zeta \mapsto \varphi'_q(\zeta) + v`. -/
 theorem positiveEndBandChart_translate_chart (q : Puncture) (v : ℝ × ℝ) :
     ((positiveEndBandChart q).translate v).chart = fun ζ ↦ positiveEndChart q ζ + v := by
   ext1 ζ
   rw [ConformalBandChart.translate_chart, positiveEndBandChart_chart]
 
-/-- **The weighted scale of the recentred output end is bounded below.** For `|c| ≤ 1`, on the
-part `s ≥ 0` of the output end recentred at `c`, the product `r √ρ` of the conformal scale of the
-translated band chart and the square root of the cylindrical weight is at least `π`: `r = 2π |w|`
-for `w = φ'_∞(ζ)`, and `√ρ(w + c) ≥ (2 |w|)⁻¹`. -/
+/-- *The weighted scale of the recentred output end is bounded below.* For $`|c| \le 1`, on the part
+$`s \ge 0` of the output end recentred at {lean}`c`, the product $`r \sqrt{\rho}` of the conformal
+scale of the translated band chart and the square root of the cylindrical weight is at least $`\pi`:
+$`r = 2\pi |w|` for $`w = \varphi'_{\infty}(\zeta)`, and $`\sqrt{\rho}(w + c) \ge (2 |w|)^{-1}`. -/
 theorem pi_le_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight {c : ℝ}
     (hc : |c| ≤ 1) {ζ : ℝ × ℝ} (hζ : 0 ≤ ζ.1) :
     π ≤ ((positiveEndBandChart inf).translate (c, 0)).scale ζ *
@@ -294,11 +309,11 @@ theorem pi_le_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight {c
   calc π = 2 * π * d * (2 * d)⁻¹ := by field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left hρ (by positivity)
 
-/-- **The weighted scale of the recentred output end is bounded above.** For `0 ≤ c ≤ 1`, on the
-part `s ≥ 0` of the output end recentred at `c`, the cylindrical weight times the square of the
-conformal scale of the translated band chart is at most `160π²`: translating by `c` costs at most
-a factor `8` in the weight (`TauCeti.Floer.cylindricalWeight_add_le`), and `ρ r² ≤ 20π²` on the end
-itself. -/
+/-- *The weighted scale of the recentred output end is bounded above.* For $`0 \le c \le 1`, on the
+part $`s \ge 0` of the output end recentred at {lean}`c`, the cylindrical weight times the square of
+the conformal scale of the translated band chart is at most $`160\pi^2`: translating by {lean}`c`
+costs at most a factor $`8` in the weight ({name}`TauCeti.Floer.cylindricalWeight_add_le`), and
+$`\rho r^2 \le 20\pi^2` on the end itself. -/
 theorem cylindricalWeight_positiveEndBandChart_translate_chart_mul_sq_scale_le {c : ℝ}
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {ζ : ℝ × ℝ} (hζ : 0 ≤ ζ.1) :
     cylindricalWeight (((positiveEndBandChart inf).translate (c, 0)).chart ζ) *
@@ -310,9 +325,9 @@ theorem cylindricalWeight_positiveEndBandChart_translate_chart_mul_sq_scale_le {
     positiveEndBandChart_translate_chart]
   nlinarith [sq_nonneg (positiveEndChartScale inf ζ)]
 
-/-- For `0 ≤ c ≤ 1`, on the part `s ≥ 0` of the output end recentred at `c`, the product `r √ρ`
-of the conformal scale of the translated band chart and the square root of the cylindrical weight
-is at most `13π`, since `ρ r² ≤ 160π²` there. -/
+/-- For $`0 \le c \le 1`, on the part $`s \ge 0` of the output end recentred at {lean}`c`, the
+product $`r \sqrt{\rho}` of the conformal scale of the translated band chart and the square root of
+the cylindrical weight is at most $`13\pi`, since $`\rho r^2 \le 160\pi^2` there. -/
 theorem positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight_le_thirteen_mul_pi {c : ℝ}
     (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {ζ : ℝ × ℝ} (hζ : 0 ≤ ζ.1) :
     ((positiveEndBandChart inf).translate (c, 0)).scale ζ *
@@ -321,9 +336,9 @@ theorem positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight_le_thirt
     ((cylindricalWeight_positiveEndBandChart_translate_chart_mul_sq_scale_le hc₀ hc₁ hζ).trans
       (by nlinarith [pi_pos]))
 
-/-- **The conformal factor along the recentred output end.** Read in the output end chart moved by
-`(c, 0)`, the conformal factor `r √ρ` of the cylindrical metric tends to `2π √2` as the height `s`
-of the chart tends to `∞`, as it does along the standard output end. -/
+/-- *The conformal factor along the recentred output end.* Read in the output end chart moved by
+$`(c, 0)`, the conformal factor $`r \sqrt{\rho}` of the cylindrical metric tends to $`2\pi \sqrt{2}`
+as the height $`s` of the chart tends to $`\infty`, as it does along the standard output end. -/
 theorem tendsto_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight (c : ℝ) :
     Tendsto (fun ζ ↦ ((positiveEndBandChart inf).translate (c, 0)).scale ζ *
       √(cylindricalWeight (((positiveEndBandChart inf).translate (c, 0)).chart ζ)))
@@ -347,12 +362,13 @@ theorem tendsto_positiveEndBandChart_translate_scale_mul_sqrt_cylindricalWeight 
     positiveEndBandChart_chart, inv_div]
   field_simp
 
-/-- **The derivative in the recentred output end chart is bounded by the derivative in the
-cylindrical metric.** For `0 ≤ c ≤ 1`, if the derivative of `w` at the point `φ'_∞(ζ) + (c, 0)`
-of the output end recentred at `c`, with `ζ.1 ≥ 0`, is at most `B` in the cylindrical metric
-`ρ (ds² + dt²)` of the pair of pants, then the derivative of `ζ ↦ w (φ'_∞(ζ) + (c, 0))` at `ζ` is
-at most `26π B`. This is the counterpart at the recentred output end of
-`TauCeti.Floer.norm_fderiv_comp_positiveEndChart_le`. -/
+/-- *The derivative in the recentred output end chart is bounded by the derivative in the
+cylindrical metric.* For $`0 \le c \le 1`, if the derivative of {lean}`w` at the point
+$`\varphi'_{\infty}(\zeta) + (c, 0)` of the output end recentred at {lean}`c`, with {lean}`ζ.1 ≥ 0`,
+is at most {lean}`B` in the cylindrical metric $`\rho (ds^2 + dt^2)` of the pair of pants, then the
+derivative of $`\zeta \mapsto w (\varphi'_{\infty}(\zeta) + (c, 0))` at {lean}`ζ` is at most
+$`26\pi B`. This is the counterpart at the recentred output end of
+{name}`TauCeti.Floer.norm_fderiv_comp_positiveEndChart_le`. -/
 theorem norm_fderiv_comp_positiveEndChart_inf_add_le {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {w : ℝ × ℝ → V} {ζ : ℝ × ℝ} (hζ : 0 ≤ ζ.1)
     (hw : DifferentiableAt ℝ w (positiveEndChart inf ζ + (c, 0))) {B : ℝ}

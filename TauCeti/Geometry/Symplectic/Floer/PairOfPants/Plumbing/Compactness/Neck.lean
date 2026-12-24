@@ -21,94 +21,105 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.Order.Filter.AtTopBot.Group
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence.Congr
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floer cylinders breaking off along the neck of plumbed four-punctured spheres, and their orbits
 
-Plumb the output end at `∞` of a pair of pants `S'`, with Hamiltonians `Ha`, into the input end
-`q ≠ ∞` of a pair of pants `S`, with Hamiltonians `Hb q = Ha ∞`, along a neck of length `L`. The
-result is the four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ_L(1)}`, for the plumbing map
-`ψ_L = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, with the plumbed perturbation
-`TauCeti.Floer.plumbedPerturbation`. As `L → ∞` these domains break into the two pairs of pants:
-this is the broken-product end of the one-parameter family of four-punctured spheres behind the
-associativity of the pair-of-pants product. Between the two pieces lies the neck: in the positive
-end chart `φ'_q` of the end `q` of `S` (`TauCeti.Floer.positiveEndChart`), the band
-`2 ≤ s ≤ L - 2`, on which the plumbed perturbation is the cylindrical datum `H_q(t) dt` of
-`H_q = Hb q` (`TauCeti.Floer.plumbedPerturbation_of_re_endCoord_le`).
+Plumb the output end at $`\infty` of a pair of pants $`S'`, with Hamiltonians $`\mathit{Ha}`, into
+the input end $`q \ne \infty` of a pair of pants $`S`, with Hamiltonians
+$`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, along a neck of length $`L`. The result is the
+four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi_L(1)\}`, for the plumbing map
+$`\psi_L`, given by {name}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap` applied to $`q` and
+$`L`, with the plumbed perturbation {name}`TauCeti.Floer.plumbedPerturbation`. As $`L \to \infty`
+these domains break into the two pairs of pants: this is the broken-product end of the one-parameter
+family of four-punctured spheres behind the associativity of the pair-of-pants product. Between the
+two pieces lies the neck: in the positive end chart $`\varphi'_q` of the end $`q` of $`S`
+({name}`TauCeti.Floer.positiveEndChart`), the band $`2 \le s \le L - 2`, on which the plumbed
+perturbation is the cylindrical datum $`H_q(t) dt` of $`H_q = \mathit{Hb}(q)`
+({name}`TauCeti.Floer.plumbedPerturbation_of_re_endCoord_le`).
 
-This file shows that solutions on `Σ_L` break off a Floer cylinder of `H_q` along the neck. Let `ω`
-be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed symplectic
-manifold, and let `uₖ` be smooth solutions on `Σ_{Lₖ}` of the Floer equation of the plumbed
-perturbation, for structures equal to `J_t` along the necks, with Floer energy at most `E₀`. Read
-the neck at heights `ρₖ → ∞` with `Lₖ - ρₖ → ∞`: `vₖ(z) = uₖ(φ'_q(z + (ρₖ, 0)))`. Then a
-subsequence converges, locally uniformly after applying `e`, off the translates `Z + (0, n)` of a
-finite set `Z` with `#Z * δ ≤ E₀`, to a `C¹` Floer cylinder of `H_q(t) dt` and `J_t` of energy at
-most `E₀`, which runs from a `1`-periodic orbit `x₋` of `H_q` at `s → -∞` to one `x₊` at `s → ∞`
-when these orbits are nondegenerate. This is, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_plumbedPerturbation_neck`.
+This file shows that solutions on $`\Sigma_L` break off a Floer cylinder of $`H_q` along the neck.
+Let $`\omega` be a nondegenerate two-form on a compact boundaryless manifold $`M`, such as a closed
+symplectic manifold, and let $`u_k` be smooth solutions on $`\Sigma_{L_k}` of the Floer equation of
+the plumbed perturbation, for structures equal to $`J_t` along the necks, with Floer energy at most
+$`E_0`. Read the neck at heights $`\rho_k \to \infty` with $`L_k - \rho_k \to \infty`:
+$`v_k(z) = u_k(\varphi'_q(z + (\rho_k, 0)))`. Then a subsequence converges, locally uniformly after
+applying $`e`, off the translates $`Z + (0, n)` of a finite set $`Z` with
+$`\#Z \cdot \delta \le E_0`, to a $`C^1` Floer cylinder of $`H_q(t) dt` and $`J_t` of energy at most
+$`E_0`, which runs from a $`1`-periodic orbit $`x_-` of $`H_q` at $`s \to -\infty` to one $`x_+` at
+$`s \to \infty` when these orbits are nondegenerate. This is, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_plumbedPerturbation_neck)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_plumbedPerturbation_neck`.
 
-**The proof.** The theorem for Floer solutions on long necks
-(`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical`) asks for
-maps which are smooth on the whole cylinder, but `vₖ` is not: going down the end, `φ'_q` reaches
-the other punctures of `S`, and going up, it reaches the extra puncture `ψ_{Lₖ}(1)` deep in the end
-`q`. So `uₖ` is first composed with two radial clamps about the center `c_q` of the end, the first
-pulling the part `s_q ≤ 1` of the plane onto the circle `s_q = 1`, the second pushing the disc
-`s_q ≥ Lₖ - 1`, which contains `ψ_{Lₖ}(1)`, onto the circle `s_q = Lₖ - 1`
-(`TauCeti.radialClamp`), which together form the neck clamp `TauCeti.Floer.plumbedNeckClamp`. The
-clamped map is smooth off `c_q`, which `φ'_q` never reaches, and it is `uₖ` near every point of the
-open neck `2 < s_q < Lₖ - 2` (`TauCeti.Floer.plumbedNeckClamp_eventuallyEq`). There it solves the
+*The proof.* The theorem for Floer solutions on long necks
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical)}`exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_Icc_cylindrical`)
+asks for maps which are smooth on the whole cylinder, but $`v_k` is not: going down the end,
+$`\varphi'_q` reaches the other punctures of $`S`, and going up, it reaches the extra puncture
+$`\psi_{L_k}(1)` deep in the end $`q`. So $`u_k` is first composed with two radial clamps about the
+center $`c_q` of the end, the first pulling the part $`s_q \le 1` of the plane onto the circle
+$`s_q = 1`, the second pushing the disc $`s_q \ge L_k - 1`, which contains $`\psi_{L_k}(1)`, onto
+the circle $`s_q = L_k - 1`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Radial.Clamp")}`TauCeti.radialClamp`), which
+together form the neck clamp {name}`TauCeti.Floer.plumbedNeckClamp`. The clamped map is smooth off
+$`c_q`, which $`\varphi'_q` never reaches, and it is $`u_k` near every point of the open neck
+$`2 < s_q < L_k - 2` ({name}`TauCeti.Floer.plumbedNeckClamp_eventuallyEq`). There it solves the
 Floer equation of the receiving pair of pants, so the readings of the ends of Floer pairs of pants
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pullback`) apply to it, and its energy over the
-neck is that of `uₖ`.
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pullback`) apply to it, and its energy
+over the neck is that of $`u_k`.
 
-**Matching the levels.** The levels of the broken limit along the neck are joined at orbits to each
+*Matching the levels.* The levels of the broken limit along the neck are joined at orbits to each
 other and to the limits on the two pieces, which are pairs of pants with an orbit at each end
-(`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`). For
-`C³` solutions, read the neck at heights `aₖ` and `bₖ` with `2 ≤ aₖ`, `bₖ ≤ Lₖ - 2` and
-`bₖ - aₖ → ∞`, and let `g` and `g'` be the levels there, the limits of `uₖ(φ'_q(s + aₖ, t))` and
-`uₖ(φ'_q(s + bₖ, t))`. If no energy is lost between the two heights, then `g` ends at a loop `x`
-exactly when `g'` starts at `x`
-(`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck`). The limit `v`
-on the receiving pair of pants is the level at the height `2`, and the limit `v'` on the inserted
-pair of pants, read through the plumbing maps, is the level at the heights `Lₖ - 2`, because
-`φ_q(y + (L, 0)) = ψ_L(φ_∞(y))` (`TauCeti.Floer.endChart_add_eq_realChart_plumbingMap`). So:
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.LimitOrbit")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`).
+For $`C^3` solutions, read the neck at heights $`a_k` and $`b_k` with $`2 \le a_k`,
+$`b_k \le L_k - 2` and $`b_k - a_k \to \infty`, and let $`g` and $`g'` be the levels there, the
+limits of $`u_k(\varphi'_q(s + a_k, t))` and $`u_k(\varphi'_q(s + b_k, t))`. If no energy is lost
+between the two heights, then $`g` ends at a loop $`x` exactly when $`g'` starts at $`x`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck)}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck`).
+The limit $`v` on the receiving pair of pants is the level at the height $`2`, and the limit $`v'`
+on the inserted pair of pants, read through the plumbing maps, is the level at the heights
+$`L_k - 2`, because $`\varphi_q(y + (L, 0)) = \psi_L(\varphi_{\infty}(y))`
+({name}`TauCeti.Floer.endChart_add_eq_realChart_plumbingMap`). So:
 
-* `v` ends along its end `q` where the first level along the neck starts
-  (`tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck`);
-* the last level along the neck ends where `v'` starts along its output end, in the coordinates
-  `φ_∞(s, t)` with `s → -∞`
-  (`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_endChart_inf_plumbedPerturbation_neck`);
-* if no energy is lost along the whole neck, the orbit of `v` at `q` is the orbit of `v'` at `∞`:
-`tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_endChart_inf_plumbedPerturbation_neck`.
+* $`v` ends along its end $`q` where the first level along the neck starts
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck)}`tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck`);
+* the last level along the neck ends where $`v'` starts along its output end, in the coordinates
+  $`\varphi_{\infty}(s, t)` with $`s \to -\infty`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_endChart_inf_plumbedPerturbation_neck)}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_endChart_inf_plumbedPerturbation_neck`);
+* if no energy is lost along the whole neck, the orbit of $`v` at $`q` is the orbit of $`v'` at
+  $`\infty`:
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_endChart_inf_plumbedPerturbation_neck)}`tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_endChart_inf_plumbedPerturbation_neck`.
 
-All four are in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, and are instances of the
-matching conditions for Floer cylinders
-(`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`), applied to the clamped
-readings, which agree with the readings `uₖ ∘ φ'_q` on the open neck. Convergence is uniform in
-`t ∈ [0, 1]` after applying `e`, and the convergence of the solutions to the levels is only assumed
-pointwise at heights far enough out, as for the limits of Gromov–Floer compactness off their
-bubbling points.
+All four are in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, and are instances of
+the matching conditions for Floer cylinders
+({module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking`), applied to the
+clamped readings, which agree with the readings $`u_k \circ \varphi'_q` on the open neck.
+Convergence is uniform in $`t \in [0, 1]` after applying $`e`, and the convergence of the solutions
+to the levels is only assumed pointwise at heights far enough out, as for the limits of Gromov–Floer
+compactness off their bubbling points.
 
-**The chain of levels.** As `Lₖ → ∞`, the whole neck breaks into a chain of Floer cylinders of
-`H_q(t) dt` (`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`). Along a
-subsequence there are heights in the neck, drifting apart and away from both of its ends, at which
-the energy concentrates, while no energy concentrates on the neck away from them. The readings at
-the heights converge, off finitely many bubbling points, to levels joined at `1`-periodic orbits,
-and the chain runs from the orbit along `q` of the limit on the receiving pair of pants to the
-orbit along `∞` of the limit on the inserted pair of pants, read through the plumbing maps; without
-levels these two orbits agree. This is the chain of levels on long necks
-(`exists_pos_forall_exists_strictMono_levels_of_floer_Ioo`), applied to the clamped readings on
-the bands `3 < s < Lₖ - 3`. The accounting of the energy between the levels, and the bubbles at the
-points of `Z`, are not treated here.
+*The chain of levels.* As $`L_k \to \infty`, the whole neck breaks into a chain of Floer cylinders
+of $`H_q(t) dt`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck)}`exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck`).
+Along a subsequence there are heights in the neck, drifting apart and away from both of its ends, at
+which the energy concentrates, while no energy concentrates on the neck away from them. The readings
+at the heights converge, off finitely many bubbling points, to levels joined at $`1`-periodic
+orbits, and the chain runs from the orbit along $`q` of the limit on the receiving pair of pants to
+the orbit along $`\infty` of the limit on the inserted pair of pants, read through the plumbing
+maps; without levels these two orbits agree. This is the chain of levels on long necks
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_strictMono_levels_of_floer_Ioo)}`exists_pos_forall_exists_strictMono_levels_of_floer_Ioo`),
+applied to the clamped readings on the bands $`3 < s < L_k - 3`. The accounting of the energy
+between the levels, and the bubbles at the points of $`Z`, are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points).
 -/
 
@@ -132,7 +143,7 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 /-! ### The neck of one solution -/
 
 omit [TopologicalSpace M] [CompactSpace M] in
-/-- On the open neck `2 < s_q < L - 2`, the plumbed perturbation is that of the receiving pair of
+/-- On the open neck $`2 < s_q < L - 2`, the plumbed perturbation is that of the receiving pair of
 pants. -/
 private theorem plumbedPerturbation_eq_of_endRadius_lt (hq : q ≠ inf) (hab : Hb q = Ha inf)
     {L : ℝ} {w : ℂ} (hw : q.endRadius (L - 2) < ‖w - q.endCenter‖) (x : M) :
@@ -143,11 +154,11 @@ private theorem plumbedPerturbation_eq_of_endRadius_lt (hq : q ≠ inf) (hab : H
   exact hw.le
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **The clamped neck solves the Floer equation of the end.** Let `u` be a `Cⁿ` solution on
-`Σ_L`, `n ≠ 0`, of the Floer equation of the plumbed perturbation, for structures `J` equal to
-`J_t` on the neck `2 ≤ s ≤ L - 2` of the end `q`. Then on the open neck `2 < s + ρ < L - 2` the
-clamped reading `z ↦ u(C(φ'_q(z + (ρ, 0))))`, `C` the neck clamp, solves the Floer equation of
-`H_q(t) dt` and `J_t`. -/
+/-- *The clamped neck solves the Floer equation of the end.* Let {lean}`u` be a $`C^n` solution on
+$`\Sigma_L`, $`n \ne 0`, of the Floer equation of the plumbed perturbation, for structures {lean}`J`
+equal to $`J_t` on the neck $`2 \le s \le L - 2` of the end {lean}`q`. Then on the open neck
+$`2 < s + \rho < L - 2` the clamped reading $`z \mapsto u(C(\varphi'_q(z + (\rho, 0))))`, $`C` the
+neck clamp, solves the Floer equation of $`H_q(t) dt` and $`J_t`. -/
 private theorem isComplexLinearMap_perturbedMFDeriv_comp_neckClamp (hq : q ≠ inf)
     (hab : Hb q = Ha inf) (hHper : Periodic (Hb q) 1)
     (hHd : ∀ t, MDifferentiable I 𝓘(ℝ) (Hb q t))
@@ -205,8 +216,9 @@ private theorem isComplexLinearMap_perturbedMFDeriv_comp_neckClamp (hq : q ≠ i
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [TopologicalSpace M] [IsManifold I (⊤ : ℕ∞) M]
   [CompactSpace M] in
-/-- Near every point of the open neck `2 < s + ρ < L - 2`, the clamped reading
-`z ↦ u(C(φ'_q(z + (ρ, 0))))` is the reading `z ↦ u(φ'_q(z + (ρ, 0)))`. -/
+/-- Near every point of the open neck $`2 < s + \rho < L - 2`, the clamped reading
+$`z \mapsto u(C(\varphi'_q(z + (\rho, 0))))` is the reading
+$`z \mapsto u(\varphi'_q(z + (\rho, 0)))`. -/
 private theorem comp_neckClamp_positiveEndChart_add_eventuallyEq (hq : q ≠ inf) {L ρ : ℝ}
     (u : ℝ × ℝ → M) {z : ℝ × ℝ} (h₁ : 2 < z.1 + ρ) (h₂ : z.1 + ρ < L - 2) :
     (fun z ↦ (u ∘ plumbedNeckClamp q L) (positiveEndChart q (z + (ρ, 0)))) =ᶠ[𝓝 z]
@@ -217,12 +229,13 @@ private theorem comp_neckClamp_positiveEndChart_add_eventuallyEq (hq : q ≠ inf
         (continuous_id.add continuous_const)).tendsto z)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **The clamped reading of the neck.** Let `u` be a `Cⁿ` solution on `Σ_L`, `n ≠ 0`, `L > 2`, of
-the Floer equation of the plumbed perturbation, for structures `J` equal to `J_t` on the neck
-`2 ≤ s ≤ L - 2` of the end `q`. Then the clamped reading `w(z) = u(C(φ'_q(z + (ρ, 0))))`, `C` the
-neck clamp, is `Cⁿ` on the whole cylinder and of period one in `t`, and near every point of the open
-neck `2 < s + ρ < L - 2` it is the reading `z ↦ u(φ'_q(z + (ρ, 0)))` and solves the Floer equation
-of `H_q(t) dt` and `J_t`. -/
+/-- *The clamped reading of the neck.* Let {lean}`u` be a $`C^n` solution on $`\Sigma_L`,
+$`n \ne 0`, $`L > 2`, of the Floer equation of the plumbed perturbation, for structures {lean}`J`
+equal to $`J_t` on the neck $`2 \le s \le L - 2` of the end {lean}`q`. Then the clamped reading
+$`w(z) = u(C(\varphi'_q(z + (\rho, 0))))`, $`C` the neck clamp, is $`C^n` on the whole cylinder and
+of period one in $`t`, and near every point of the open neck $`2 < s + \rho < L - 2` it is the
+reading $`z \mapsto u(\varphi'_q(z + (\rho, 0)))` and solves the Floer equation of $`H_q(t) dt` and
+$`J_t`. -/
 private theorem contMDiff_and_floer_comp_neckClamp (hq : q ≠ inf) (hab : Hb q = Ha inf)
     (hHper : Periodic (Hb q) 1) (hHd : ∀ t, MDifferentiable I 𝓘(ℝ) (Hb q t))
     {Jn : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {L ρ : ℝ} (hL : 2 < L)
@@ -263,10 +276,10 @@ private theorem contMDiff_and_floer_comp_neckClamp (hq : q ≠ inf) (hab : Hb q 
   · exact comp_neckClamp_positiveEndChart_add_eventuallyEq hq u h₁ h₂
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **The energy of the clamped neck.** Let `u` be a smooth map of `Σ_L` with Floer energy at most
-`E₀` for the plumbed perturbation. Then the energy of the clamped reading
-`z ↦ u(C(φ'_q(z + (ρ, 0))))` for `H_q(t) dt` over the open neck `(2 - ρ, L - 2 - ρ) × (0, 1)` is
-at most `E₀`. -/
+/-- *The energy of the clamped neck.* Let {lean}`u` be a smooth map of $`\Sigma_L` with Floer energy
+at most {lean}`E₀` for the plumbed perturbation. Then the energy of the clamped reading
+$`z \mapsto u(C(\varphi'_q(z + (\rho, 0))))` for $`H_q(t) dt` over the open neck
+$`(2 - \rho, L - 2 - \rho) \times (0, 1)` is at most {lean}`E₀`. -/
 private theorem setLIntegral_floerEnergyDensity_comp_neckClamp_le (hq : q ≠ inf)
     (hab : Hb q = Ha inf) (hHper : Periodic (Hb q) 1)
     (hHd : ∀ t, MDifferentiable I 𝓘(ℝ) (Hb q t)) {L ρ E₀ : ℝ} (hL : 2 < L) {u : ℝ × ℝ → M}
@@ -312,14 +325,16 @@ private theorem setLIntegral_floerEnergyDensity_comp_neckClamp_le (hq : q ≠ in
           congrArg (· Complex.I) (plumbedPerturbation_eq_of_endRadius_lt hq hab hy₁ x).symm)]
 
 omit [I.Boundaryless] [CompactSpace M] in
-/-- **The clamped neck of a solution on the plumbed sphere is a Floer band.** Let `u` be a smooth
-solution on `Σ_L`, `L > 2`, of the Floer equation of the plumbed perturbation, for structures `J`
-equal to `J_t` on the neck `2 ≤ s ≤ L - 2` of the end `q`, tamed by `ω` there, with Floer energy at
-most `E₀ ≥ 0`. Read the clamped map `u ∘ C`, `C` the neck clamp, through `φ'_q` at the height `ρ`:
-`w(z) = u(C(φ'_q(z + (ρ, 0))))`. Then `w` is smooth on the whole cylinder and of period one in `t`,
-it agrees with `z ↦ u(φ'_q(z + (ρ, 0)))` on the open neck `2 < s + ρ < L - 2`, and on the band
-`3 - ρ ≤ s ≤ L - 3 - ρ` it solves the Floer equation of `H_q(t) dt` and `J_t`, with integrable
-energy density over `[3 - ρ, L - 3 - ρ] × [0, 1)` and energy at most `E₀` there. -/
+/-- *The clamped neck of a solution on the plumbed sphere is a Floer band.* Let {lean}`u` be a
+smooth solution on $`\Sigma_L`, $`L > 2`, of the Floer equation of the plumbed perturbation, for
+structures {lean}`J` equal to $`J_t` on the neck $`2 \le s \le L - 2` of the end {lean}`q`, tamed by
+{lean}`ω` there, with Floer energy at most $`E_0 \ge 0`. Read the clamped map $`u \circ C`, $`C` the
+neck clamp, through $`\varphi'_q` at the height {lean}`ρ`:
+$`w(z) = u(C(\varphi'_q(z + (\rho, 0))))`. Then $`w` is smooth on the whole cylinder and of period
+one in $`t`, it agrees with $`z \mapsto u(\varphi'_q(z + (\rho, 0)))` on the open neck
+$`2 < s + \rho < L - 2`, and on the band $`3 - \rho \le s \le L - 3 - \rho` it solves the Floer
+equation of $`H_q(t) dt` and $`J_t`, with integrable energy density over
+$`[3 - \rho, L - 3 - \rho] \times [0, 1)` and energy at most {lean}`E₀` there. -/
 private theorem floer_and_integrableOn_and_setIntegral_le_comp_neckClamp
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hab : Hb q = Ha inf) (hHper : Periodic (Hb q) 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2 (uncurry (Hb q)))
@@ -391,9 +406,10 @@ private theorem floer_and_integrableOn_and_setIntegral_le_comp_neckClamp
     (by linarith [hz.2]), hint.mono_set_ae hsub, (setIntegral_mono_set hint hnn hsub).trans hle⟩
 
 omit [TopologicalSpace M] [CompactSpace M] [NormedSpace ℝ F] in
-/-- Along heights `σₙ` in the neck, with `σₙ → ∞` and `Lₙ - σₙ → ∞`, the translates of the clamped
-readings `uₙ ∘ C ∘ φ'_q` and of the readings `uₙ ∘ φ'_q` have the same locally uniform limits: near
-every point they eventually agree. -/
+/-- Along heights $`\sigma_n` in the neck, with $`\sigma_n \to \infty` and
+$`L_n - \sigma_n \to \infty`, the translates of the clamped readings $`u_n \circ C \circ \varphi'_q`
+and of the readings $`u_n \circ \varphi'_q` have the same locally uniform limits: near every point
+they eventually agree. -/
 private theorem tendstoLocallyUniformlyOn_positiveEndChart_of_comp_neckClamp (hq : q ≠ inf)
     {L σ : ℕ → ℝ} {u : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M} {G : Set (ℝ × ℝ)}
     (hσ : Tendsto σ atTop atTop) (hLσ : Tendsto (fun n ↦ L n - σ n) atTop atTop)
@@ -415,29 +431,34 @@ private theorem tendstoLocallyUniformlyOn_positiveEndChart_of_comp_neckClamp (hq
 
 /-! ### Breaking along the neck -/
 
-/-- **Floer solutions on plumbed four-punctured spheres break off a Floer cylinder along the
-neck.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold. Plumb the output end of a pair of pants with Hamiltonians `Ha` into the input
-end `q ≠ ∞` of a pair of pants with Hamiltonians `Hb`, with `Hb q = Ha ∞`, along necks of lengths
-`Lₖ > 2`. Let `H_q = Hb q` be `C⁴` and of period one in time, with all its `1`-periodic orbits
-nondegenerate, and let `J_t(x)` be almost complex structures on the tangent spaces of `M`, of period
-one in `t` and `C³` in the charts of `M`. Let `e : M → F` be a `C¹` injective map with injective
-differential into a finite-dimensional normed space, such as a Whitney embedding, with the
-structures `J_t` uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`. There
-is a threshold `δ > 0` with the following property. Let `uₖ` be smooth maps of the plumbed spheres
-`Σ_{Lₖ} = ℂ ∖ {0, 1, ψ_{Lₖ}(1)}`, read in real coordinates, which solve there the Floer equation of
-the plumbed perturbation for structures `Jₖ` equal to `J_t` on the necks, at the points `φ'_q(s, t)`
-of the positive end chart of `q` with `2 ≤ s ≤ Lₖ - 2`, and whose Floer energy is at most `E₀ ≥ 0`.
-Let `ρₖ → ∞` be heights with `Lₖ - ρₖ → ∞`. Then there are a subsequence `φ`, a finite set `Z` in
-the strip `ℝ × [0, 1)` with `#Z * δ ≤ E₀` and a map `v` of period one in `t` such that, writing `G`
-for the complement of the translates `Z + (0, n)` of `Z`,
+/-- *Floer solutions on plumbed four-punctured spheres break off a Floer cylinder along the neck.*
+Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, such as a
+closed symplectic manifold. Plumb the output end of a pair of pants with Hamiltonians {lean}`Ha`
+into the input end $`q \ne \infty` of a pair of pants with Hamiltonians {lean}`Hb`, with
+$`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, along necks of lengths $`L_k > 2`. Let
+$`H_q = \mathit{Hb}(q)` be $`C^4` and of period one in time, with all its $`1`-periodic orbits
+nondegenerate, and let $`J_t(x)` be almost complex structures on the tangent spaces of {lean}`M`, of
+period one in $`t` and $`C^3` in the charts of {lean}`M`. Let $`e : M \to F` be a $`C^1` injective
+map with injective differential into a finite-dimensional normed space, such as a Whitney embedding,
+with the structures $`J_t` uniformly tame with respect to {lean}`e`,
+$`c \|d e\, v\|^2 \le \omega(v, J_t v)` with $`c > 0`. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be smooth maps of the plumbed spheres
+$`\Sigma_{L_k} = \mathbb{C} \setminus \{0, 1, \psi_{L_k}(1)\}`, read in real coordinates, which
+solve there the Floer equation of the plumbed perturbation for structures $`J_k` equal to $`J_t` on
+the necks, at the points $`\varphi'_q(s, t)` of the positive end chart of {lean}`q` with
+$`2 \le s \le L_k - 2`, and whose Floer energy is at most $`E_0 \ge 0`. Let $`\rho_k \to \infty` be
+heights with $`L_k - \rho_k \to \infty`. Then there are a subsequence $`\varphi`, a finite set $`Z`
+in the strip $`\mathbb{R} \times [0, 1)` with $`\#Z \cdot \delta \le E_0` and a map $`v` of period
+one in $`t` such that, writing {lean}`G` for the complement of the translates $`Z + (0, n)` of $`Z`,
 
-* `v` is `C¹` on `G` and solves there the Floer equation of `H_q(t) dt` and `J_t`;
-* along `φ` the readings `z ↦ uₖ(φ'_q(z + (ρₖ, 0)))` of the necks converge to `v` on `G`, locally
-  uniformly after applying `e`;
-* the energy density of `v` is integrable over the strip `ℝ × [0, 1)`, with energy at most `E₀`;
-* there are `1`-periodic orbits `x₋` and `x₊` of `H_q` such that the loops `t ↦ v(s, t)` converge
-  to `x₋` as `s → -∞` and to `x₊` as `s → ∞`, pointwise in `M` and uniformly after applying `e`. -/
+* $`v` is $`C^1` on {lean}`G` and solves there the Floer equation of $`H_q(t) dt` and $`J_t`;
+* along $`\varphi` the readings $`z \mapsto u_k(\varphi'_q(z + (\rho_k, 0)))` of the necks converge
+  to $`v` on {lean}`G`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v` is integrable over the strip $`\mathbb{R} \times [0, 1)`, with energy
+  at most $`E_0`;
+* there are $`1`-periodic orbits $`x_-` and $`x_+` of $`H_q` such that the loops
+  $`t \mapsto v(s, t)` converge to $`x_-` as $`s \to -\infty` and to $`x_+` as $`s \to \infty`,
+  pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem
     exists_pos_forall_exists_mem_periodicSolutions_subseq_off_translates_plumbedPerturbation_neck
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hab : Hb q = Ha inf)
@@ -509,19 +530,20 @@ theorem
 /-! ### Matching the levels along the neck
 
 The levels of the broken limit along the neck are joined at orbits to each other and to the limits
-on the two pieces. A level along the neck is read at heights `aₖ` of the positive end chart `φ'_q`,
-as the limit of `uₖ(φ'_q(s + aₖ, t))`. Between two heights `2 ≤ aₖ` and `bₖ ≤ Lₖ - 2` the clamped
-readings solve the Floer equation of `H_q(t) dt` and agree with the readings, so the matching
-conditions for Floer cylinders of
-`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking` apply to them. The limit on the
-receiving pair of pants is the level at the constant height `2`, and the limit on the inserted pair
-of pants, read through the plumbing maps, is the level at the heights `Lₖ - 2`, since
-`φ_q(y + (L, 0)) = ψ_L(φ_∞(y))` (`TauCeti.Floer.endChart_add_eq_realChart_plumbingMap`). -/
+on the two pieces. A level along the neck is read at heights $`a_k` of the positive end chart
+$`\varphi'_q`, as the limit of $`u_k(\varphi'_q(s + a_k, t))`. Between two heights $`2 \le a_k` and
+$`b_k \le L_k - 2` the clamped readings solve the Floer equation of $`H_q(t) dt` and agree with the
+readings, so the matching conditions for Floer cylinders of
+{module}`TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.Breaking` apply to them. The limit
+on the receiving pair of pants is the level at the constant height $`2`, and the limit on the
+inserted pair of pants, read through the plumbing maps, is the level at the heights $`L_k - 2`,
+since $`\varphi_q(y + (L, 0)) = \psi_L(\varphi_{\infty}(y))`
+({name}`TauCeti.Floer.endChart_add_eq_realChart_plumbingMap`). -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [TopologicalSpace M] [IsManifold I (⊤ : ℕ∞) M]
   [CompactSpace M] in
-/-- On the open neck `2 < s < L - 2`, the clamped reading `u ∘ C ∘ φ'_q` is the reading
-`u ∘ φ'_q`. -/
+/-- On the open neck $`2 < s < L - 2`, the clamped reading $`u \circ C \circ \varphi'_q` is the
+reading $`u \circ \varphi'_q`. -/
 private theorem comp_neckClamp_positiveEndChart_eq (hq : q ≠ inf) {L : ℝ} (u : ℝ × ℝ → M)
     {z : ℝ × ℝ} (h₁ : 2 < z.1) (h₂ : z.1 < L - 2) :
     (u ∘ plumbedNeckClamp q L) (positiveEndChart q (z + (0, 0))) = u (positiveEndChart q z) := by
@@ -529,8 +551,8 @@ private theorem comp_neckClamp_positiveEndChart_eq (hq : q ≠ inf) {L : ℝ} (u
     hq u (ρ := 0) (by rwa [add_zero]) (by rwa [add_zero])).eq_of_nhds
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- On the open neck `2 < s < L - 2`, the clamped reading `u ∘ C ∘ φ'_q` and the reading
-`u ∘ φ'_q` have the same energy density. -/
+/-- On the open neck $`2 < s < L - 2`, the clamped reading $`u \circ C \circ \varphi'_q` and the
+reading $`u \circ \varphi'_q` have the same energy density. -/
 private theorem floerEnergyDensity_comp_neckClamp_eq (hq : q ≠ inf) {L : ℝ} (u : ℝ × ℝ → M)
     (Ks Kt : ℝ × ℝ → M → ℝ) {z : ℝ × ℝ} (h₁ : 2 < z.1) (h₂ : z.1 < L - 2) :
     ω.floerEnergyDensity Ks Kt
@@ -542,8 +564,8 @@ private theorem floerEnergyDensity_comp_neckClamp_eq (hq : q ≠ inf) {L : ℝ} 
       (by rwa [add_zero])
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- Over windows `(s, r) × [0, 1]` inside the open neck `2 < s < L - 2`, the clamped reading
-`u ∘ C ∘ φ'_q` and the reading `u ∘ φ'_q` have the same energy. -/
+/-- Over windows $`(s, r) \times [0, 1]` inside the open neck $`2 < s < L - 2`, the clamped reading
+$`u \circ C \circ \varphi'_q` and the reading $`u \circ \varphi'_q` have the same energy. -/
 private theorem setLIntegral_floerEnergyDensity_comp_neckClamp_eq (hq : q ≠ inf) {L : ℝ}
     (u : ℝ × ℝ → M) (Ks Kt : ℝ × ℝ → M → ℝ) {s r : ℝ} (hs : 2 ≤ s) (hr : r ≤ L - 2) :
     ∫⁻ z in Ioo s r ×ˢ Icc 0 1, ENNReal.ofReal (ω.floerEnergyDensity Ks Kt
@@ -555,11 +577,11 @@ private theorem setLIntegral_floerEnergyDensity_comp_neckClamp_eq (hq : q ≠ in
       (hs.trans_lt hz.1.1) (hz.1.2.trans_le hr))
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- **No energy is lost along the clamped necks.** Let `2 ≤ aₖ` and `bₖ ≤ Lₖ - 2`. If no energy is
-lost between the heights `aₖ` and `bₖ` for the readings `uₖ ∘ φ'_q`, there is `ρ` with the energy
-over `(aₖ + ρ, bₖ - ρ) × [0, 1]` eventually less than `ε`, then the same holds for the clamped
-readings `uₖ ∘ C ∘ φ'_q`, `C` the neck clamp: both readings agree near every point of the open neck
-`2 < s < Lₖ - 2`. -/
+/-- *No energy is lost along the clamped necks.* Let $`2 \le a_k` and $`b_k \le L_k - 2`. If no
+energy is lost between the heights $`a_k` and $`b_k` for the readings $`u_k \circ \varphi'_q`, there
+is $`\rho` with the energy over $`(a_k + \rho, b_k - \rho) \times [0, 1]` eventually less than
+{lean}`ε`, then the same holds for the clamped readings $`u_k \circ C \circ \varphi'_q`, $`C` the
+neck clamp: both readings agree near every point of the open neck $`2 < s < L_k - 2`. -/
 private theorem exists_eventually_setLIntegral_comp_neckClamp_lt (hq : q ≠ inf)
     {L a b : ℕ → ℝ} {u : ℕ → ℝ × ℝ → M} (ha : ∀ k, 2 ≤ a k) (hb : ∀ k, b k ≤ L k - 2)
     (Ks Kt : ℝ × ℝ → M → ℝ) {ε : ENNReal}
@@ -574,8 +596,9 @@ private theorem exists_eventually_setLIntegral_comp_neckClamp_lt (hq : q ≠ inf
     ((lintegral_mono_set (prod_mono (Ioo_subset_Ioo (by linarith [le_max_left ρ 0])
       (by linarith [le_max_left ρ 0])) subset_rfl)).trans_lt hk)⟩
 
-/-- Read through the plumbing map `ψ_L`, the end chart `φ_∞` at the height `s - c` is the positive
-end chart `φ'_q` at the height `s + (L - c)`, since `φ_q(y + (L, 0)) = ψ_L(φ_∞(y))`. -/
+/-- Read through the plumbing map $`\psi_L`, the end chart $`\varphi_{\infty}` at the height
+$`s - c` is the positive end chart $`\varphi'_q` at the height $`s + (L - c)`, since
+$`\varphi_q(y + (L, 0)) = \psi_L(\varphi_{\infty}(y))`. -/
 private theorem positiveEndChart_add_sub_eq_realChart_plumbingMap (hq : q ≠ inf) (L c s t : ℝ) :
     positiveEndChart q (s + (L - c), t) =
       realChart (q.plumbingMap L) (endChart inf (s + -c, t)) := by
@@ -586,10 +609,10 @@ private theorem positiveEndChart_add_sub_eq_realChart_plumbingMap (hq : q ≠ in
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [TopologicalSpace M] [IsManifold I (⊤ : ℕ∞) M]
   [CompactSpace M] [NormedSpace ℝ F] in
-/-- **The end of the inserted pair of pants is a level of the neck.** Read through the plumbing
-maps `ψ_{Lₖ}`, the limits `v'` of solutions on the inserted pair of pants along its output end are
-limits of the readings `uₖ ∘ φ'_q` of the neck at the heights `Lₖ - 2`, since
-`φ_q(y + (L, 0)) = ψ_L(φ_∞(y))`. -/
+/-- *The end of the inserted pair of pants is a level of the neck.* Read through the plumbing maps
+$`\psi_{L_k}`, the limits {lean}`v'` of solutions on the inserted pair of pants along its output end
+are limits of the readings $`u_k \circ \varphi'_q` of the neck at the heights $`L_k - 2`, since
+$`\varphi_q(y + (L, 0)) = \psi_L(\varphi_{\infty}(y))`. -/
 private theorem eventually_forall_tendsto_positiveEndChart_add_sub_two (hq : q ≠ inf)
     {L : ℕ → ℝ} {u : ℕ → ℝ × ℝ → M} {v' : ℝ × ℝ → M}
     (hv' : ∀ᶠ s in atBot, ∀ t ∈ Icc (0 : ℝ) 1,
@@ -602,24 +625,28 @@ private theorem eventually_forall_tendsto_positiveEndChart_add_sub_two (hq : q �
     fun s hs t ht ↦ ?_
   simpa only [positiveEndChart_add_sub_eq_realChart_plumbingMap hq, id] using hs t ht
 
-/-- **Consecutive levels along the neck of plumbed four-punctured spheres meet at orbits.** Let `ω`
-be a nondegenerate two-form on a compact boundaryless manifold `M`. Plumb the output end of a pair
-of pants with Hamiltonians `Ha` into the input end `q ≠ ∞` of a pair of pants with Hamiltonians
-`Hb`, with `Hb q = Ha ∞`, along necks of lengths `Lₖ > 2`. Let `H_q = Hb q` be `C³` and of period
-one in time, with all its `1`-periodic orbits nondegenerate, and let `J_t(x)` be almost complex
-structures on the tangent spaces of `M`, `C²` in the charts of `M`. Let `e : M → F` be a `C¹`
-injective map with injective differential into a finite-dimensional normed space, with the
-structures `J_t` uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J_t v)` with `c > 0`. Let
-`uₖ` be `C³` maps of the plumbed spheres `Σ_{Lₖ} = ℂ ∖ {0, 1, ψ_{Lₖ}(1)}` which solve there the
-Floer equation of the plumbed perturbation for structures `Jₖ` equal to `J_t` on the necks, at the
-points `φ'_q(s, t)` with `2 ≤ s ≤ Lₖ - 2`.
+/-- *Consecutive levels along the neck of plumbed four-punctured spheres meet at orbits.* Let
+{lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`. Plumb the output
+end of a pair of pants with Hamiltonians {lean}`Ha` into the input end $`q \ne \infty` of a pair of
+pants with Hamiltonians {lean}`Hb`, with $`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, along necks of
+lengths $`L_k > 2`. Let $`H_q = \mathit{Hb}(q)` be $`C^3` and of period one in time, with all its
+$`1`-periodic orbits nondegenerate, and let $`J_t(x)` be almost complex structures on the tangent
+spaces of {lean}`M`, $`C^2` in the charts of {lean}`M`. Let $`e : M \to F` be a $`C^1` injective map
+with injective differential into a finite-dimensional normed space, with the structures $`J_t`
+uniformly tame with respect to {lean}`e`, $`c \|d e\, v\|^2 \le \omega(v, J_t v)` with $`c > 0`. Let
+$`u_k` be $`C^3` maps of the plumbed spheres
+$`\Sigma_{L_k} = \mathbb{C} \setminus \{0, 1, \psi_{L_k}(1)\}` which solve there the Floer equation
+of the plumbed perturbation for structures $`J_k` equal to $`J_t` on the necks, at the points
+$`\varphi'_q(s, t)` with $`2 \le s \le L_k - 2`.
 
-Let `2 ≤ aₖ` and `bₖ ≤ Lₖ - 2` be heights with `bₖ - aₖ → ∞`, and suppose that no energy is lost
-between them: for every `δ > 0` there is `ρ` such that the energy of `uₖ ∘ φ'_q` for `H_q(t) dt`
-over `(aₖ + ρ, bₖ - ρ) × [0, 1]` is eventually less than `δ`. Let the levels `g` and `g'` at the
-heights `aₖ` and `bₖ` be limits `e(uₖ(φ'_q(s + aₖ, t))) → e(g(s, t))` for all large `s` and
-`e(uₖ(φ'_q(s + bₖ, t))) → e(g'(s, t))` for all `s` close enough to `-∞`, for `t ∈ [0, 1]`. Then the
-loops of `g` converge uniformly to `e ∘ x` as `s → ∞` exactly when those of `g'` do as `s → -∞`. -/
+Let $`2 \le a_k` and $`b_k \le L_k - 2` be heights with $`b_k - a_k \to \infty`, and suppose that no
+energy is lost between them: for every $`\delta > 0` there is $`\rho` such that the energy of
+$`u_k \circ \varphi'_q` for $`H_q(t) dt` over $`(a_k + \rho, b_k - \rho) \times [0, 1]` is
+eventually less than $`\delta`. Let the levels {lean}`g` and {lean}`g'` at the heights $`a_k` and
+$`b_k` be limits $`e(u_k(\varphi'_q(s + a_k, t))) \to e(g(s, t))` for all large $`s` and
+$`e(u_k(\varphi'_q(s + b_k, t))) \to e(g'(s, t))` for all $`s` close enough to $`-\infty`, for
+$`t \in [0, 1]`. Then the loops of {lean}`g` converge uniformly to $`e \circ x` as $`s \to \infty`
+exactly when those of {lean}`g'` do as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hab : Hb q = Ha inf)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb q))) (hHper : Periodic (Hb q) 1)
@@ -703,15 +730,16 @@ theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_plumbedPerturbatio
     tendstoUniformlyOn_atTop_of_floer_of_tendsto_sub_atTop hω hH₂ hHper (fun α ↦ (hcyl α).1)
       (fun α ↦ (hcyl α).2) he he_inj hde hc hJc hiso hws hwper hwfl hba hwE hgw hg'w⟩
 
-/-- **The limit on the receiving pair of pants meets the first level along the neck.** Under the
+/-- *The limit on the receiving pair of pants meets the first level along the neck.* Under the
 hypotheses on the data of
-`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck`, let `v` be a limit
-of the solutions on the receiving pair of pants along its end `q`:
-`e(uₖ(φ'_q(s, t))) → e(v(φ'_q(s, t)))` for all large `s` and `t ∈ [0, 1]`. Let `bₖ ≤ Lₖ - 2` be
-heights with `bₖ → ∞`, at which `e(uₖ(φ'_q(s + bₖ, t))) → e(g'(s, t))` for all `s` close enough to
-`-∞`, and suppose that no energy is lost on the necks `(ρ, bₖ - ρ) × [0, 1]` of the end. Then the
-loops `t ↦ v(φ'_q(s, t))` converge uniformly to `e ∘ x` as `s → ∞` exactly when the loops of the
-level `g'` do as `s → -∞`. -/
+{name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck`, let
+{lean}`v` be a limit of the solutions on the receiving pair of pants along its end {lean}`q`:
+$`e(u_k(\varphi'_q(s, t))) \to e(v(\varphi'_q(s, t)))` for all large $`s` and $`t \in [0, 1]`. Let
+$`b_k \le L_k - 2` be heights with $`b_k \to \infty`, at which
+$`e(u_k(\varphi'_q(s + b_k, t))) \to e(g'(s, t))` for all $`s` close enough to $`-\infty`, and
+suppose that no energy is lost on the necks $`(\rho, b_k - \rho) \times [0, 1]` of the end. Then the
+loops $`t \mapsto v(\varphi'_q(s, t))` converge uniformly to $`e \circ x` as $`s \to \infty` exactly
+when the loops of the level {lean}`g'` do as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hab : Hb q = Ha inf)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb q))) (hHper : Periodic (Hb q) 1)
@@ -759,15 +787,17 @@ theorem tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_plumbed
     (g := fun z ↦ v (positiveEndChart q (z.1 + 2, z.2)))
     ((tendsto_atTop_add_const_right atTop 2 tendsto_id).eventually hv) hg'
 
-/-- **The last level along the neck meets the limit on the inserted pair of pants.** Under the
+/-- *The last level along the neck meets the limit on the inserted pair of pants.* Under the
 hypotheses on the data of
-`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck`, let `v'` be a
-limit of the solutions read through the plumbing maps on the inserted pair of pants along its output
-end: `e(uₖ(ψ_{Lₖ}(φ_∞(s, t)))) → e(v'(φ_∞(s, t)))` for all `s` close enough to `-∞` and
-`t ∈ [0, 1]`. Let `aₖ ≥ 2` be heights with `Lₖ - aₖ → ∞`, at which
-`e(uₖ(φ'_q(s + aₖ, t))) → e(g(s, t))` for all large `s`, and suppose that no energy is lost on the
-necks `(aₖ + ρ, Lₖ - ρ) × [0, 1]` of the end. Then the loops of the level `g` converge uniformly to
-`e ∘ x` as `s → ∞` exactly when the loops `t ↦ v'(φ_∞(s, t))` do as `s → -∞`. -/
+{name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck`, let
+{lean}`v'` be a limit of the solutions read through the plumbing maps on the inserted pair of pants
+along its output end:
+$`e(u_k(\psi_{L_k}(\varphi_{\infty}(s, t)))) \to e(v'(\varphi_{\infty}(s, t)))` for all $`s` close
+enough to $`-\infty` and $`t \in [0, 1]`. Let $`a_k \ge 2` be heights with $`L_k - a_k \to \infty`,
+at which $`e(u_k(\varphi'_q(s + a_k, t))) \to e(g(s, t))` for all large $`s`, and suppose that no
+energy is lost on the necks $`(a_k + \rho, L_k - \rho) \times [0, 1]` of the end. Then the loops of
+the level {lean}`g` converge uniformly to $`e \circ x` as $`s \to \infty` exactly when the loops
+$`t \mapsto v'(\varphi_{\infty}(s, t))` do as $`s \to -\infty`. -/
 theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_endChart_inf_plumbedPerturbation_neck
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hab : Hb q = Ha inf)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (Hb q))) (hHper : Periodic (Hb q) 1)
@@ -816,17 +846,18 @@ theorem tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_endChart_inf_plumbedPert
     (g' := fun z ↦ v' (endChart inf (z.1 + -2, z.2)))
     (eventually_forall_tendsto_positiveEndChart_add_sub_two hq hv')
 
-/-- **Without breaking along the neck, the limits on the two pieces share their orbit.** Under the
+/-- *Without breaking along the neck, the limits on the two pieces share their orbit.* Under the
 hypotheses on the data of
-`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck`, let `Lₖ → ∞`,
-let `v` be a limit of the solutions on the receiving pair of pants along its end `q`, and `v'` a
-limit of the solutions read through the plumbing maps on the inserted pair of pants along its
-output end, as in
-`tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck` and
-`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_endChart_inf_plumbedPerturbation_neck`. If no
-energy is lost along the whole neck, over `(ρ, Lₖ - ρ) × [0, 1]` for large `ρ`, then the loops
-`t ↦ v(φ'_q(s, t))` converge uniformly to `e ∘ x` as `s → ∞` exactly when the loops
-`t ↦ v'(φ_∞(s, t))` do as `s → -∞`. -/
+{name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck`, let
+$`L_k \to \infty`, let {lean}`v` be a limit of the solutions on the receiving pair of pants along
+its end {lean}`q`, and {lean}`v'` a limit of the solutions read through the plumbing maps on the
+inserted pair of pants along its output end, as in
+{name}`tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_atBot_plumbedPerturbation_neck`
+and {name}`tendstoUniformlyOn_atTop_iff_tendstoUniformlyOn_endChart_inf_plumbedPerturbation_neck`.
+If no energy is lost along the whole neck, over $`(\rho, L_k - \rho) \times [0, 1]` for large
+$`\rho`, then the loops $`t \mapsto v(\varphi'_q(s, t))` converge uniformly to $`e \circ x` as
+$`s \to \infty` exactly when the loops $`t \mapsto v'(\varphi_{\infty}(s, t))` do as
+$`s \to -\infty`. -/
 theorem
     tendstoUniformlyOn_positiveEndChart_iff_tendstoUniformlyOn_endChart_inf_plumbedPerturbation_neck
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hab : Hb q = Ha inf)
@@ -883,15 +914,16 @@ theorem
 
 /-! ### The chain of levels along the neck
 
-As `Lₖ → ∞`, the whole neck breaks into a chain of Floer cylinders, the levels of the broken
-limit between the two pieces. The clamped readings `uₖ ∘ C ∘ φ'_q` solve the Floer equation of
-`H_q(t) dt` on the bands `3 < s < Lₖ - 3`, so the chain of levels on long necks
-(`exists_pos_forall_exists_strictMono_levels_of_floer_Ioo`) applies to them, and on the open neck
-they agree with the readings `uₖ ∘ φ'_q`. -/
+As $`L_k \to \infty`, the whole neck breaks into a chain of Floer cylinders, the levels of the
+broken limit between the two pieces. The clamped readings $`u_k \circ C \circ \varphi'_q` solve the
+Floer equation of $`H_q(t) dt` on the bands $`3 < s < L_k - 3`, so the chain of levels on long necks
+({name}`exists_pos_forall_exists_strictMono_levels_of_floer_Ioo`) applies to them, and on the open
+neck they agree with the readings $`u_k \circ \varphi'_q`. -/
 
 omit [TopologicalSpace M] [CompactSpace M] [NormedSpace ℝ F] in
-/-- A limit `v` of solutions on the receiving pair of pants along its end `q`, read at `t = 0`, is
-also the limit of the clamped readings `uₙ ∘ C ∘ φ'_q` at the bottom of the necks, once `Lₙ → ∞`. -/
+/-- A limit {lean}`v` of solutions on the receiving pair of pants along its end {lean}`q`, read at
+$`t = 0`, is also the limit of the clamped readings $`u_n \circ C \circ \varphi'_q` at the bottom of
+the necks, once $`L_n \to \infty`. -/
 private theorem eventually_tendsto_comp_neckClamp_of_positiveEndChart (hq : q ≠ inf)
     {L : ℕ → ℝ} {u : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M} (hL : Tendsto L atTop atTop)
     (hv : ∀ᶠ s in atTop, Tendsto (fun n ↦ e (u n (positiveEndChart q (s, 0)))) atTop
@@ -903,10 +935,10 @@ private theorem eventually_tendsto_comp_neckClamp_of_positiveEndChart (hq : q �
   exact congrArg e (comp_neckClamp_positiveEndChart_eq hq _ hs.2 (by linarith)).symm
 
 omit [TopologicalSpace M] [CompactSpace M] [NormedSpace ℝ F] in
-/-- A limit `v'` of solutions read through the plumbing maps `ψ_{Lₙ}` on the inserted pair of pants
-along its output end, read at `t = 0`, is also the limit of the clamped readings
-`uₙ ∘ C ∘ φ'_q` at the heights `Lₙ - 3` near the top of the necks, shifted by `-3`, once `Lₙ → ∞`:
-`φ_q(y + (L, 0)) = ψ_L(φ_∞(y))`. -/
+/-- A limit {lean}`v'` of solutions read through the plumbing maps $`\psi_{L_n}` on the inserted
+pair of pants along its output end, read at $`t = 0`, is also the limit of the clamped readings
+$`u_n \circ C \circ \varphi'_q` at the heights $`L_n - 3` near the top of the necks, shifted by
+$`-3`, once $`L_n \to \infty`: $`\varphi_q(y + (L, 0)) = \psi_L(\varphi_{\infty}(y))`. -/
 private theorem eventually_tendsto_comp_neckClamp_of_plumbingMap (hq : q ≠ inf)
     {L : ℕ → ℝ} {u : ℕ → ℝ × ℝ → M} {v' : ℝ × ℝ → M} (hL : Tendsto L atTop atTop)
     (hv' : ∀ᶠ s in atBot, Tendsto (fun n ↦ e (u n
@@ -922,50 +954,58 @@ private theorem eventually_tendsto_comp_neckClamp_of_plumbingMap (hq : q ≠ inf
     (show (2 : ℝ) < s + (L n - 3) by linarith) (show s + (L n - 3) < L n - 2 by linarith),
     positiveEndChart_add_sub_eq_realChart_plumbingMap hq, id]
 
-/-- **Floer solutions on plumbed four-punctured spheres break into a chain of levels along the
-neck.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed
-symplectic manifold. Plumb the output end of a pair of pants with Hamiltonians `Ha` into the input
-end `q ≠ ∞` of a pair of pants with Hamiltonians `Hb`, with `Hb q = Ha ∞`, along necks of lengths
-`Lₖ > 2` with `Lₖ → ∞`. Let `H_q = Hb q` be `C⁴` and of period one in time, with all its
-`1`-periodic orbits nondegenerate, and let `J_t(x)` be almost complex structures on the tangent
-spaces of `M`, of period one in `t`, tamed by `ω` and `C³` in the charts of `M`. Let `e : M → F` be
-a `C¹` injective map with injective differential into a finite-dimensional normed space, such as a
-Whitney embedding. There are `δ > 0`, `ℓ > 0` and `κ > 0` with the following property. Let `uₖ` be
-smooth maps of the plumbed spheres `Σ_{Lₖ} = ℂ ∖ {0, 1, ψ_{Lₖ}(1)}`, read in real coordinates,
-which solve there the Floer equation of the plumbed perturbation for structures `Jₖ` equal to `J_t`
-on the necks, at the points `φ'_q(s, t)` of the positive end chart of `q` with `2 ≤ s ≤ Lₖ - 2`,
-and whose Floer energy is at most `E₀ ≥ 0`. Then along a subsequence `φ` there are heights
-`σ i n`, `i < m`, in the neck, such that:
+/-- *Floer solutions on plumbed four-punctured spheres break into a chain of levels along the neck.*
+Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, such as a
+closed symplectic manifold. Plumb the output end of a pair of pants with Hamiltonians {lean}`Ha`
+into the input end $`q \ne \infty` of a pair of pants with Hamiltonians {lean}`Hb`, with
+$`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, along necks of lengths $`L_k > 2` with $`L_k \to \infty`.
+Let $`H_q = \mathit{Hb}(q)` be $`C^4` and of period one in time, with all its $`1`-periodic orbits
+nondegenerate, and let $`J_t(x)` be almost complex structures on the tangent spaces of {lean}`M`, of
+period one in $`t`, tamed by {lean}`ω` and $`C^3` in the charts of {lean}`M`. Let $`e : M \to F` be
+a $`C^1` injective map with injective differential into a finite-dimensional normed space, such as a
+Whitney embedding. There are $`\delta > 0`, $`\mathcal{l} > 0` and $`\kappa > 0` with the following
+property. Let $`u_k` be smooth maps of the plumbed spheres
+$`\Sigma_{L_k} = \mathbb{C} \setminus \{0, 1, \psi_{L_k}(1)\}`, read in real coordinates, which
+solve there the Floer equation of the plumbed perturbation for structures $`J_k` equal to $`J_t` on
+the necks, at the points $`\varphi'_q(s, t)` of the positive end chart of {lean}`q` with
+$`2 \le s \le L_k - 2`, and whose Floer energy is at most $`E_0 \ge 0`. Then along a subsequence
+$`\varphi` there are heights $`\sigma i n`, $`i < m`, in the neck, such that:
 
-* the heights drift apart, `σ j n - σ i n → ∞` for `i < j`, and move away from both ends of the
-  neck, `σ i n → ∞` and `L_(φ n) - σ i n → ∞`, with `3 < σ i n` and `σ i n + ℓ < L_(φ n) - 3`;
-* at every height the energy concentrates: the window `(σ i n, σ i n + ℓ)` of the reading
-  `u_(φ n) ∘ φ'_q` carries energy at least `δ` for `H_q(t) dt`;
-* away from the heights and from both ends of the neck no energy concentrates: for some `D`, every
-  window `(s, s + ℓ)` of `u_(φ n) ∘ φ'_q` with `3 + D ≤ s`, `s + D ≤ L_(φ n) - 3` and `s` more than
-  `D` from every height carries energy less than `δ`;
+* the heights drift apart, $`\sigma j n - \sigma i n \to \infty` for $`i < j`, and move away from
+  both ends of the neck, $`\sigma i n \to \infty` and $`L_{\varphi n} - \sigma i n \to \infty`, with
+  $`3 < \sigma i n` and $`\sigma i n + \mathcal{l} < L_{\varphi n} - 3`;
+* at every height the energy concentrates: the window $`(\sigma i n, \sigma i n + \mathcal{l})` of
+  the reading $`u_{\varphi n} \circ \varphi'_q` carries energy at least $`\delta` for $`H_q(t) dt`;
+* away from the heights and from both ends of the neck no energy concentrates: for some $`D`, every
+  window $`(s, s + \mathcal{l})` of $`u_{\varphi n} \circ \varphi'_q` with $`3 + D \le s`,
+  $`s + D \le L_{\varphi n} - 3` and $`s` more than $`D` from every height carries energy less than
+  $`\delta`;
 
-and there are orbits `γ 0, …, γ m`, finite sets `Z i` of the strip `ℝ × [0, 1)` with
-`#(Z i) * κ ≤ E₀`, and levels `v i` of period one in `t` such that, when `m > 0`, every `γ j` is a
-`1`-periodic orbit of `H_q`, and, writing `G i` for the complement of the translates `Z i + (0, n)`:
+and there are orbits $`\gamma 0, \ldots, \gamma m`, finite sets $`Z(i)` of the strip
+$`\mathbb{R} \times [0, 1)` with $`\#Z(i) \cdot \kappa \le E_0`, and levels $`v(i)` of period one in
+$`t` such that, when $`m > 0`, every $`\gamma j` is a $`1`-periodic orbit of $`H_q`, and, writing
+$`G(i)` for the complement of the translates $`Z(i) + (0, n)`:
 
-* `v i` is `C¹` on `G i` and solves there the Floer equation of `H_q(t) dt` and `J_t`;
-* the readings `z ↦ u_(φ n)(φ'_q(z + (σ i n, 0)))` of the neck at the heights converge to `v i` on
-  `G i`, locally uniformly after applying `e`;
-* the energy density of `v i` is integrable over the strip, with energy at most `E₀`;
-* the loops `t ↦ v i (s, t)` converge to `γ i` as `s → -∞` and to `γ (i + 1)` as `s → ∞`,
-  pointwise in `M` and uniformly after applying `e`.
+* $`v(i)` is $`C^1` on $`G(i)` and solves there the Floer equation of $`H_q(t) dt` and $`J_t`;
+* the readings $`z \mapsto u_{\varphi n}(\varphi'_q(z + (\sigma i n, 0)))` of the neck at the
+  heights converge to $`v(i)` on $`G(i)`, locally uniformly after applying {lean}`e`;
+* the energy density of $`v(i)` is integrable over the strip, with energy at most $`E_0`;
+* the loops $`t \mapsto v i (s, t)` converge to $`\gamma i` as $`s \to -\infty` and to
+  $`\gamma (i + 1)` as $`s \to \infty`, pointwise in {lean}`M` and uniformly after applying
+  {lean}`e`.
 
-The chain runs from the limit on the receiving pair of pants to the limit on the inserted one.
-Along every further subsequence `χ`, let `v` be a limit of the solutions on the receiving pair of
-pants along its end `q`, `e(u_(φ (χ n))(φ'_q(s, 0))) → e(v(φ'_q(s, 0)))` for all large `s`, whose
-loops at `t = 0` converge to a `1`-periodic orbit `x` of `H_q` as `s → ∞`, and let `v'` be a limit
-of the solutions read through the plumbing maps on the inserted pair of pants along its output end,
-`e(u_(φ (χ n))(ψ_{L_(φ (χ n))}(φ_∞(s, 0)))) → e(v'(φ_∞(s, 0)))` for all `s` close enough to `-∞`,
-whose loops at `t = 0` converge to a `1`-periodic orbit `x'` as `s → -∞`, both measured through
-`e`. Then, with levels, the chain starts at `x` and ends at `x'`; without levels, `x = x'`. A level
-may be stationary, the energy concentrating at its height having gone into bubbles at the points of
-`Z i`. -/
+The chain runs from the limit on the receiving pair of pants to the limit on the inserted one. Along
+every further subsequence $`\chi`, let $`v` be a limit of the solutions on the receiving pair of
+pants along its end {lean}`q`,
+$`e(u_{\varphi(\chi(n))}(\varphi'_q(s, 0))) \to e(v(\varphi'_q(s, 0)))` for all large $`s`, whose
+loops at $`t = 0` converge to a $`1`-periodic orbit $`x` of $`H_q` as $`s \to \infty`, and let $`v'`
+be a limit of the solutions read through the plumbing maps on the inserted pair of pants along its
+output end,
+$`e(u_{\varphi(\chi(n))}(\psi_{L_{\varphi(\chi(n))}}(\varphi_\infty(s, 0)))) \to e(v'(\varphi_\infty(s, 0)))`
+for all $`s` close enough to $`-\infty`, whose loops at $`t = 0` converge to a $`1`-periodic orbit
+$`x'` as $`s \to -\infty`, both measured through {lean}`e`. Then, with levels, the chain starts at
+$`x` and ends at $`x'`; without levels, $`x = x'`. A level may be stationary, the energy
+concentrating at its height having gone into bubbles at the points of $`Z(i)`. -/
 theorem exists_pos_forall_exists_strictMono_levels_plumbedPerturbation_neck
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hab : Hb q = Ha inf)
     (hH : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry (Hb q))) (hHper : Periodic (Hb q) 1)

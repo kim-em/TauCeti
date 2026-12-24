@@ -11,61 +11,67 @@ public import TauCeti.Geometry.Symplectic.Floer.Pregluing.Convergence
 import TauCeti.Analysis.Sobolev.Cylinder.Regularity
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The a priori estimate for Floer cylinders near a broken trajectory
 
-Let `u` and `v` be Floer cylinders forming a trajectory broken once at a nondegenerate orbit `x`,
-from an orbit `x₋` to an orbit `x₊`, and let `w_R = TauCeti.Floer.preglue x u v R` be their
-pre-glued maps. The gluing theorem for Floer cylinders describes the Floer cylinders whose
-difference from `w_R` has small `W^{1,p}` norm, uniformly in `R`
-(`TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue`).
-To apply it to a sequence of Floer cylinders `w_k` converging to the broken trajectory, one needs
-an a priori estimate: for suitable gluing parameters `R_k`, the differences `w_k - w_{R_k}` are
-eventually as small as required in `W^{1,p}(ℝ × S¹, V)`. This file proves that estimate for Floer
-cylinders of the datum `H_t dt` with structures `J_t`, in a symplectic inner product space
-`(V, ω)`, whose necks and ends have small energy and stay near the orbits of the broken trajectory.
+Let $`u` and $`v` be Floer cylinders forming a trajectory broken once at a nondegenerate orbit $`x`,
+from an orbit $`x_-` to an orbit $`x_+`, and let $`w_R`, the map {name}`TauCeti.Floer.preglue`
+applied to $`x`, $`u`, $`v` and $`R` be their pre-glued maps. The gluing theorem for Floer cylinders
+describes the Floer cylinders whose difference from $`w_R` has small $`W^{1,p}` norm, uniformly in
+$`R` (the theorem
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue`).
+To apply it to a sequence of Floer cylinders $`w_k` converging to the broken trajectory, one needs
+an a priori estimate: for suitable gluing parameters $`R_k`, the differences $`w_k - w_{R_k}` are
+eventually as small as required in $`W^{1,p}(\mathbb{R} \times S^1, V)`. This file proves that
+estimate for Floer cylinders of the datum $`H_t dt` with structures $`J_t`, in a symplectic inner
+product space $`(V, \omega)`, whose necks and ends have small energy and stay near the orbits of the
+broken trajectory.
 
-* **Uniform neck and end bounds** (in the namespace `TauCeti.SymplecticForm`,
-  `exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck`). Suppose that for
-  every `δ > 0` there is `T` such that, for all large `k`, on the neck `|s| ≤ R_k - T` the
-  cylinder `w_k` is `δ`-close to `x` with energy at most `δ`, and likewise on every window of the
-  ends `s ≤ -R_k - T` and `s ≥ R_k + T`, near `x₋` and `x₊`. Then, with constants `C`, `κ > 0`
-  and `ρ ≥ 0` independent of `k`, the cylinder `w_k` is within `C e^{-κ (R_k - |s|)}` of the
-  stationary cylinder over `x` in `C¹` on the neck `|s| ≤ R_k - ρ`, within `C e^{κ (s + R_k)}` of
-  that over `x₋` for `s ≤ -R_k - ρ`, and within `C e^{-κ (s - R_k)}` of that over `x₊` for
-  `s ≥ R_k + ρ`. Only the Floer equation on the windows is used, so the same bounds hold for
-  cylinders that solve the Floer equation of one datum on open sets of heights containing the
-  neck and the negative end and that of another datum on open sets containing the positive end
-  (`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck_of_isOpen`), such as
-  cylinders with domain-dependent data that are cylindrical near their ends.
-* **The a priori estimate** (in the namespace `TauCeti.SymplecticForm`,
-  `eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_neck`). If moreover the translates
-  `w_k(s - R_k, t)` and `w_k(s + R_k, t)` converge to `u` and `v` in `C¹`, locally uniformly, and
-  `u`, `v` converge exponentially in `C¹` to their asymptotic orbits, then for every `r > 0` and
-  `1 ≤ p < ∞`, for all large `k` the jet of `w_k - w_{R_k}` is (almost everywhere) an element of
-  `W^{1,p}(ℝ × S¹, V)` of norm at most `r`. This is the form of the hypotheses
-  `‖ξ_i‖ ≤ r` of the gluing theorem above.
+* *Uniform neck and end bounds* (in the namespace {name}`TauCeti.SymplecticForm`,
+  {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck`).
+  Suppose that for every $`\delta > 0` there is $`T` such that, for all large $`k`, on the neck
+  $`|s| \le R_k - T` the cylinder $`w_k` is $`\delta`-close to $`x` with energy at most $`\delta`,
+  and likewise on every window of the ends $`s \le -R_k - T` and $`s \ge R_k + T`, near $`x_-` and
+  $`x_+`. Then, with constants $`C`, $`\kappa > 0` and $`\rho \ge 0` independent of $`k`, the
+  cylinder $`w_k` is within $`C e^{-\kappa (R_k - |s|)}` of the stationary cylinder over $`x` in
+  $`C^1` on the neck $`|s| \le R_k - \rho`, within $`C e^{\kappa (s + R_k)}` of that over $`x_-` for
+  $`s \le -R_k - \rho`, and within $`C e^{-\kappa (s - R_k)}` of that over $`x_+` for
+  $`s \ge R_k + \rho`. Only the Floer equation on the windows is used, so the same bounds hold for
+  cylinders that solve the Floer equation of one datum on open sets of heights containing the neck
+  and the negative end and that of another datum on open sets containing the positive end
+  ({forward (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck_of_isOpen)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck_of_isOpen`),
+  such as cylinders with domain-dependent data that are cylindrical near their ends.
+* *The a priori estimate* (in the namespace {name}`TauCeti.SymplecticForm`,
+  {forward (full := TauCeti.SymplecticForm.eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_neck)}`eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_neck`).
+  If moreover the translates $`w_k(s - R_k, t)` and $`w_k(s + R_k, t)` converge to $`u` and $`v` in
+  $`C^1`, locally uniformly, and $`u`, $`v` converge exponentially in $`C^1` to their asymptotic
+  orbits, then for every $`r > 0` and $`1 \le p < \infty`, for all large $`k` the jet of
+  $`w_k - w_{R_k}` is (almost everywhere) an element of $`W^{1,p}(\mathbb{R} \times S^1, V)` of norm
+  at most $`r`. This is the form of the hypotheses $`\|\xi_i\| \le r` of the gluing theorem above.
 
 The neck and end bounds are the exponential decay of Floer necks of small energy
-(`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`)
-on the windows `[-(R_k - T), R_k - T]`, `[2s + R_k + T, -(R_k + T)]` and `[R_k + T, 2s - R_k - T]`,
-the last two centred at the point `s` where the bound is read. The a priori estimate combines them
-with the convergence of the jets in `Lᵖ` of the strip
-(`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue`) and the membership in
-`W^{1,p}` of `C²` sections of period one with `Lᵖ` jets
-(`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`).
+({name}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`)
+on the windows $`[-(R_k - T), R_k - T]`, $`[2s + R_k + T, -(R_k + T)]` and
+$`[R_k + T, 2s - R_k - T]`, the last two centred at the point $`s` where the bound is read. The a
+priori estimate combines them with the convergence of the jets in $`L^p` of the strip
+({name}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue`) and the membership in
+$`W^{1,p}` of $`C^2` sections of period one with $`L^p` jets
+({name}`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`).
 
-That the necks and ends of a sequence converging to a broken trajectory have small energy and
-stay near the orbits is proved in `TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck`, by the
-energy accounting and the isolation of the orbits along the sequence.
+That the necks and ends of a sequence converging to a broken trajectory have small energy and stay
+near the orbits is proved in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck`, by the energy accounting
+and the isolation of the orbits along the sequence.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on the surjectivity of the gluing map.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the a priori estimates behind the gluing
   theorem.
 -/
@@ -84,11 +90,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V}
   {W : Set (ℝ × V)} {K : Set V}
 
-/-- The decay of Floer necks of small energy near an orbit `y`
-(`exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`) for a family of
-cylinders `w_k` which solve the Floer equation on `U_k × ℝ` for open sets `U_k` of heights, on
-every window `[a, b] ⊆ U_k` and read at any `d` at most the distance `min (s - a) (b - s)` to its
-ends. -/
+/-- The decay of Floer necks of small energy near an orbit {lean}`y`
+({name}`exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`) for a family of
+cylinders $`w_k` which solve the Floer equation on $`U_k \times \mathbb{R}` for open sets $`U_k` of
+heights, on every window $`[a, b] \subseteq U_k` and read at any $`d` at most the distance
+$`\min(s - a, b - s)` to its ends. -/
 private theorem exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_of_le_min
     {ι : Type*} (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -118,32 +124,35 @@ private theorem exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_
     (fun z hz ↦ hwF k z ⟨hab hz.1, hz.2⟩) hclose hE s hs t ht).trans
     (mul_exp_neg_mul_le_max_mul_exp_neg_mul hκ.le hd)
 
-/-- **Cylinders with thin necks and ends solving Floer equations near them decay uniformly.** Let
-`H₋`, `H₊` be `C³` Hamiltonians of period one in time and `J₋`, `J₊` families of almost complex
-structures of period one, `C²` on open sets `W₋, W₊ ⊇ ℝ × K` and tamed by `ω` on a compact set
-`K`. Let `x` and `x₋` be orbits of `H₋` and `x₊` one of `H₊`, with `y(1) = y(0)` and linearized
-return maps without fixed vector, as in
-`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`.
-Let `w_k` be `C³` cylinders with loops of period one, and `U₋_k`, `U₊_k` open sets of heights,
-such that `w_k` solves the Floer equation of `(J₋, H₋)` on `U₋_k × ℝ` and that of `(J₊, H₊)` on
-`U₊_k × ℝ`, with loops in `K` there, and `R_k` gluing parameters, such that for every `δ > 0`
-there is `T` for which, for all large `k`:
+/-- *Cylinders with thin necks and ends solving Floer equations near them decay uniformly.* Let
+$`H_-`, $`H_+` be $`C^3` Hamiltonians of period one in time and $`J_-`, $`J_+` families of almost
+complex structures of period one, $`C^2` on open sets $`W_-, W_+ \supseteq \mathbb{R} \times K` and
+tamed by {lean}`ω` on a compact set {lean}`K`. Let {lean}`x` and $`x_-` be orbits of $`H_-` and
+$`x_+` one of $`H_+`, with $`y(1) = y(0)` and linearized return maps without fixed vector, as in
+{name}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`.
+Let $`w_k` be $`C^3` cylinders with loops of period one, and $`{U_-}_k`, $`{U_+}_k` open sets of
+heights, such that $`w_k` solves the Floer equation of $`(J_-, H_-)` on $`{U_-}_k \times \mathbb{R}`
+and that of $`(J_+, H_+)` on $`{U_+}_k \times \mathbb{R}`, with loops in {lean}`K` there, and $`R_k`
+gluing parameters, such that for every $`\delta > 0` there is $`T` for which, for all large $`k`:
 
-* the neck `[-(R_k - T), R_k - T]` lies in `U₋_k`, and there `w_k` is `δ`-close to `x` and has
-  energy at most `δ` for `H₋`;
-* every window `[a, -(R_k + T)]` of the negative end lies in `U₋_k`, and there `w_k` is
-  `δ`-close to `x₋` and has energy at most `δ` for `H₋`;
-* every window `[R_k + T, b]` of the positive end lies in `U₊_k`, and there `w_k` is
-  `δ`-close to `x₊` and has energy at most `δ` for `H₊`.
+* the neck $`[-(R_k - T), R_k - T]` lies in $`{U_-}_k`, and there $`w_k` is $`\delta`-close to
+  {lean}`x` and has energy at most $`\delta` for $`H_-`;
+* every window $`[a, -(R_k + T)]` of the negative end lies in $`{U_-}_k`, and there $`w_k` is
+  $`\delta`-close to $`x_-` and has energy at most $`\delta` for $`H_-`;
+* every window $`[R_k + T, b]` of the positive end lies in $`{U_+}_k`, and there $`w_k` is
+  $`\delta`-close to $`x_+` and has energy at most $`\delta` for $`H_+`.
 
-Then there are `C`, `κ > 0` and `ρ ≥ 0` such that, for all large `k` and `t ∈ [0, 1]`, the distance
-`‖w_k(s, t) - y(t)‖ + ‖dw_k(s, t) - dt ⊗ X_{H_t}(y(t))‖` to the stationary cylinder over the orbit
-`y` of `H` is at most `C e^{-κ (R_k - |s|)}` for `y = x`, `H = H₋` and `|s| ≤ R_k - ρ`, at most
-`C e^{κ (s + R_k)}` for `y = x₋`, `H = H₋` and `s ≤ -R_k - ρ`, and at most `C e^{-κ (s - R_k)}`
-for `y = x₊`, `H = H₊` and `s ≥ R_k + ρ`. Floer cylinders are the case `H₋ = H₊`, `J₋ = J₊`,
-`U₋_k = U₊_k = ℝ` (`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck`);
-cylinders with domain-dependent data translated by `-R_k` which are cylindrical outside
-`[-S₀, S₀] × ℝ` are the case `U₋_k = (-∞, R_k - S₀)`, `U₊_k = (R_k + S₀, ∞)`. -/
+Then there are $`C`, $`\kappa > 0` and $`\rho \ge 0` such that, for all large $`k` and
+$`t \in [0, 1]`, the distance $`\|w_k(s, t) - y(t)\| + \|dw_k(s, t) - dt \otimes X_{H_t}(y(t))\|` to
+the stationary cylinder over the orbit $`y` of $`H` is at most $`C e^{-\kappa (R_k - |s|)}` for
+$`y = x`, $`H = H_-` and $`|s| \le R_k - \rho`, at most $`C e^{\kappa (s + R_k)}` for $`y = x_-`,
+$`H = H_-` and $`s \le -R_k - \rho`, and at most $`C e^{-\kappa (s - R_k)}` for $`y = x_+`,
+$`H = H_+` and $`s \ge R_k + \rho`. Floer cylinders are the case $`H_- = H_+`, $`J_- = J_+`,
+$`{U_-}_k = {U_+}_k = \mathbb{R}`
+({forward}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck`); cylinders with
+domain-dependent data translated by $`-R_k` which are cylindrical outside
+$`[-S_0, S_0] \times \mathbb{R}` are the case $`{U_-}_k = (-\infty, R_k - S_0)`,
+$`{U_+}_k = (R_k + S_0, \infty)`. -/
 theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck_of_isOpen
     {ι : Type*} {l : Filter ι}
     {Hm Hp : ℝ → V → ℝ} {Jm Jp : ℝ → V → AlmostComplexStructure V} {Wm Wp : Set (ℝ × V)}
@@ -236,29 +245,30 @@ theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck_
       (mul_exp_neg_mul_sub_le ((le_max_right _ _).trans (le_max_right _ _))
         ((min_le_right _ _).trans (min_le_right _ _)) (by linarith))
 
-/-- **Floer cylinders with thin necks and ends near a broken trajectory decay uniformly.** Let `H`
-be a `C³` Hamiltonian of period one in time and `J_t(y)` a family of almost complex structures of
-period one, `C²` on an open set `W ⊇ ℝ × K` and tamed by `ω` on a compact set `K`, and let `x`,
-`x₋` and `x₊` be orbits of `H` with `y(1) = y(0)` whose linearized return maps have no fixed
-vector, as in
-`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`.
-Let `w_k` be `C³` solutions of the Floer equation `∂_s w + J_t(w) (∂_t w - X_{H_t}(w)) = 0`, with
-loops of period one in `K`, and `R_k` gluing parameters, such that for every `δ > 0` there is `T`
-for which, for all large `k`:
+/-- *Floer cylinders with thin necks and ends near a broken trajectory decay uniformly.* Let
+{lean}`H` be a $`C^3` Hamiltonian of period one in time and $`J_t(y)` a family of almost complex
+structures of period one, $`C^2` on an open set $`W \supseteq \mathbb{R} \times K` and tamed by
+{lean}`ω` on a compact set {lean}`K`, and let {lean}`x`, $`x_-` and $`x_+` be orbits of {lean}`H`
+with $`y(1) = y(0)` whose linearized return maps have no fixed vector, as in
+{name}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`.
+Let $`w_k` be $`C^3` solutions of the Floer equation
+$`\partial_s w + J_t(w)(\partial_t w - X_{H_t}(w)) = 0`, with loops of period one in {lean}`K`, and
+$`R_k` gluing parameters, such that for every $`\delta > 0` there is $`T` for which, for all large
+$`k`:
 
-* on the neck `[-(R_k - T), R_k - T] × [0, 1]`, `w_k` is `δ`-close to `x` and has energy at most
-  `δ`;
-* on every window `[a, -(R_k + T)] × [0, 1]` of the negative end, `w_k` is `δ`-close to `x₋` and
-  has energy at most `δ`;
-* on every window `[R_k + T, b] × [0, 1]` of the positive end, `w_k` is `δ`-close to `x₊` and has
-  energy at most `δ`.
+* on the neck $`[-(R_k - T), R_k - T] \times [0, 1]`, $`w_k` is $`\delta`-close to {lean}`x` and has
+  energy at most $`\delta`;
+* on every window $`[a, -(R_k + T)] \times [0, 1]` of the negative end, $`w_k` is $`\delta`-close to
+  $`x_-` and has energy at most $`\delta`;
+* on every window $`[R_k + T, b] \times [0, 1]` of the positive end, $`w_k` is $`\delta`-close to
+  $`x_+` and has energy at most $`\delta`.
 
-Then there are `C`, `κ > 0` and `ρ ≥ 0` such that, for all large `k` and `t ∈ [0, 1]`, the distance
-`‖w_k(s, t) - y(t)‖ + ‖dw_k(s, t) - dt ⊗ X_{H_t}(y(t))‖` to the stationary cylinder over the orbit
-`y` is at most `C e^{-κ (R_k - |s|)}` for `y = x` and `|s| ≤ R_k - ρ`, at most
-`C e^{κ (s + R_k)}` for `y = x₋` and `s ≤ -R_k - ρ`, and at most `C e^{-κ (s - R_k)}` for
-`y = x₊` and `s ≥ R_k + ρ`. These are the neck and end hypotheses of
-`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue`. -/
+Then there are $`C`, $`\kappa > 0` and $`\rho \ge 0` such that, for all large $`k` and
+$`t \in [0, 1]`, the distance $`\|w_k(s, t) - y(t)\| + \|dw_k(s, t) - dt \otimes X_{H_t}(y(t))\|` to
+the stationary cylinder over the orbit $`y` is at most $`C e^{-\kappa (R_k - |s|)}` for $`y = x` and
+$`|s| \le R_k - \rho`, at most $`C e^{\kappa (s + R_k)}` for $`y = x_-` and $`s \le -R_k - \rho`,
+and at most $`C e^{-\kappa (s - R_k)}` for $`y = x_+` and $`s \ge R_k + \rho`. These are the neck
+and end hypotheses of {name}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue`. -/
 theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck {ι : Type*}
     {l : Filter ι}
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
@@ -313,17 +323,20 @@ theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck 
     (fun δ hδ ↦ (hendm δ hδ).imp fun _ hT ↦ hT.mono fun _ hk a ↦ ⟨subset_univ _, hk a⟩)
     (fun δ hδ ↦ (hendp δ hδ).imp fun _ hT ↦ hT.mono fun _ hk b ↦ ⟨subset_univ _, hk b⟩)
 
-/-- **The jets of Floer cylinders with thin necks minus the pre-glued maps tend to zero in `Lᵖ`.**
-Let `H`, `J`, `K`, the orbits `x`, `x₋`, `x₊` and the Floer cylinders `w_k` with thin necks and
-ends be as in `exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck`, with
-`R_k → ∞`. Let `u` and `v` be `C¹` maps forming a trajectory broken once at `x`: for some
-`κ₀ > 0` and `C₀`, in `C¹` and for `t ∈ [0, 1]`, `u` is within `C₀ e^{-κ₀ s}` of the stationary
-cylinder over `x` as `s → +∞` and within `C₀ e^{κ₀ s}` of that over `x₋` as `s → -∞`, and `v` is
-within `C₀ e^{κ₀ s}` of the stationary cylinder over `x` as `s → -∞` and within `C₀ e^{-κ₀ s}` of
-that over `x₊` as `s → +∞`. Suppose the translates `w_k(s - R_k, t)` and `w_k(s + R_k, t)`
-converge to `u` and `v` in `C¹`, locally uniformly. Then the jets of `w_k - w_{R_k}`, for the
-pre-glued maps `w_{R_k} = TauCeti.Floer.preglue x u v R_k`, eventually lie in `Lᵖ(ℝ × [0, 1])`,
-and their `Lᵖ` norms tend to zero, for every exponent `p`. -/
+/-- *The jets of Floer cylinders with thin necks minus the pre-glued maps tend to zero in $`L^p`.*
+Let {lean}`H`, {lean}`J`, {lean}`K`, the orbits {lean}`x`, $`x_-`, $`x_+` and the Floer cylinders
+$`w_k` with thin necks and ends be as in
+{name}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck`, with
+$`R_k \to \infty`. Let {lean}`u` and {lean}`v` be $`C^1` maps forming a trajectory broken once at
+{lean}`x`: for some $`\kappa_0 > 0` and {lean}`C₀`, in $`C^1` and for $`t \in [0, 1]`, {lean}`u` is
+within $`C_0 e^{-\kappa_0 s}` of the stationary cylinder over {lean}`x` as $`s \to +\infty` and
+within $`C_0 e^{\kappa_0 s}` of that over $`x_-` as $`s \to -\infty`, and {lean}`v` is within
+$`C_0 e^{\kappa_0 s}` of the stationary cylinder over {lean}`x` as $`s \to -\infty` and within
+$`C_0 e^{-\kappa_0 s}` of that over $`x_+` as $`s \to +\infty`. Suppose the translates
+$`w_k(s - R_k, t)` and $`w_k(s + R_k, t)` converge to {lean}`u` and {lean}`v` in $`C^1`, locally
+uniformly. Then the jets of $`w_k - w_{R_k}`, for the pre-glued maps $`w_{R_k}`, the value of
+{lean}`TauCeti.Floer.preglue x u v` at $`R_k`, eventually lie in $`L^p(\mathbb{R} \times [0, 1])`,
+and their $`L^p` norms tend to zero, for every exponent {lean}`p`. -/
 theorem eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue_of_neck {ι : Type*} {l : Filter ι}
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -418,12 +431,13 @@ theorem eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue_of_neck {ι : Type*
           (hk s hs t ht).trans
             (mul_exp_neg_mul_le_mul_exp_neg_mul hC hC' (min_le_left _ _) (by linarith)))
 
-/-- **The a priori estimate for Floer cylinders near a broken trajectory.** Under the hypotheses
-of `eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue_of_neck`, let moreover `x` have period
-one and `u`, `v` be `C²` and of period one in `t`. Then for `1 ≤ p < ∞` and every `r > 0`, for all
-large `k` there is an element `ξ` of `W^{1,p}(ℝ × S¹, V)` of norm at most `r` whose jet is, almost
-everywhere on the strip, the jet of `w_k - w_{R_k}`, where the pre-glued map is
-`w_{R_k} = TauCeti.Floer.preglue x u v R_k`. -/
+/-- *The a priori estimate for Floer cylinders near a broken trajectory.* Under the hypotheses of
+{name}`eventually_memLp_and_tendsto_eLpNorm_jet_sub_preglue_of_neck`, let moreover {lean}`x` have
+period one and {lean}`u`, {lean}`v` be $`C^2` and of period one in $`t`. Then for
+$`1 \le p < \infty` and every $`r > 0`, for all large $`k` there is an element $`\xi` of
+$`W^{1,p}(\mathbb{R} \times S^1, V)` of norm at most {lean}`r` whose jet is, almost everywhere on
+the strip, the jet of $`w_k - w_{R_k}`, where the pre-glued map is
+$`w_{R_k}`, the value of {lean}`TauCeti.Floer.preglue x u v` at $`R_k`. -/
 theorem eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_neck {ι : Type*} {l : Filter ι}
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)

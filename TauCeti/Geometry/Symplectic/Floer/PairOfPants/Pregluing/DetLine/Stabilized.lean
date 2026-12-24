@@ -8,58 +8,67 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Linearization
 public import TauCeti.Analysis.Sobolev.JetOperator.DetLine
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing.DetLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a cylinder into an end of the pair of pants: determinant lines for any stabilizers
 
-Let `u` be a Floer pair of pants on `S = ℂ ∖ {0, 1}` whose end `q` converges exponentially to a
-one-periodic orbit `x`, and let `v` be a cylinder breaking off that end at `x`: a Floer cylinder of
-the end datum of `q`, or more generally a solution of the Floer equation of a Hamiltonian
-`H_{(s, t)}` depending on both coordinates of the cylinder, such as a continuation cylinder.
-Orientations of moduli spaces are orientations of the determinant lines of their linearized
-operators, and the orientation of the glued solutions near the broken configuration `(u, v)` must
-be the product of the orientations of the pieces. This file constructs the product isomorphism
-`det D_u ⊗ det D_v ≃ det D_{w_R}` through finite-dimensional stabilizers, so for pieces that are not
-regular, in the namespace `TauCeti.SymplecticForm`. Here `D_v : W^{1,2}(ℝ × S¹, V) → L²` is the
-linearized operator of `v`, and `D_u` and `D_{w_R}` are operators on `W^{1,2}_0(S, V)` (for the
-cylindrical weight) of coefficient fields on the pair of pants. The construction only uses the band
-chart `Φ` of the end and the transfer `Tr` of sections of the cylinder to the surface, so it is
-stated for any domain `U ⊆ ℝ × ℝ`, weight `ρ`, band chart `Φ` and transfer `Tr`: the end `q` of the
-pair of pants (`TauCeti.Floer.positiveEndBandChart`, `TauCeti.Floer.farEndTransfer`) and the input
-end of the capped surface (`TauCeti.Floer.cappedBandChart`, `TauCeti.Floer.cappedFarEndTransfer`)
+Let $`u` be a Floer pair of pants on $`S = \mathbb{C} \setminus \{0, 1\}` whose end $`q` converges
+exponentially to a one-periodic orbit $`x`, and let $`v` be a cylinder breaking off that end at
+$`x`: a Floer cylinder of the end datum of $`q`, or more generally a solution of the Floer equation
+of a Hamiltonian $`H_{(s, t)}` depending on both coordinates of the cylinder, such as a continuation
+cylinder. Orientations of moduli spaces are orientations of the determinant lines of their
+linearized operators, and the orientation of the glued solutions near the broken configuration
+$`(u, v)` must be the product of the orientations of the pieces. This file constructs the product
+isomorphism $`\det D_u \otimes \det D_v \simeq \det D_{w_R}` through finite-dimensional stabilizers,
+so for pieces that are not regular, in the namespace {name}`TauCeti.SymplecticForm`. Here
+$`D_v : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2` is the linearized operator of $`v`, and $`D_u`
+and $`D_{w_R}` are operators on $`W^{1,2}_0(S, V)` (for the cylindrical weight) of coefficient
+fields on the pair of pants. The construction only uses the band chart $`\Phi` of the end and the
+transfer $`\operatorname{Tr}` of sections of the cylinder to the surface, so it is stated for any
+domain $`U \subseteq \mathbb{R} \times \mathbb{R}`, weight $`\rho`, band chart $`\Phi` and transfer
+$`\operatorname{Tr}`: the end $`q` of the pair of pants ({name}`TauCeti.Floer.positiveEndBandChart`,
+{name}`TauCeti.Floer.farEndTransfer`) and the input end of the capped surface
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Cylinder")}`TauCeti.Floer.cappedBandChart`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Cylinder")}`TauCeti.Floer.cappedFarEndTransfer`)
 are instances.
 
-* **Pieces that are not regular** (`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv`).
-  For finite-dimensional stabilizers `ι₁` of `D_u` and `ι₂` of the rotated `D_v`, making the
-  stabilized operators onto, and a right inverse `Q` of `D_{w_R}` stabilized by the glued stabilizer
-  with a bijective gluing map, the gluing isomorphism at the end of a band chart `Φ` along a
-  transfer `Tr` (`TauCeti.ConformalBandChart.endGluingDetLineEquiv`), such as
-  `positiveEndBandChart q` and `farEndTransfer q` at the end `q`, after `det D_v ≃ det N` on the
-  second factor is an isomorphism `det D_u ⊗ det D_v ≃ det D_{w_R}`. Read in the end chart, the
-  operator `N` of the cylinder piece is `D_v` followed by multiplication by the rotation
-  `a' + b' J_t(v)` of the end chart, an invertible field of maps; its determinant line is
-  identified with that of `D_v` by `TauCeti.detLineJetOperatorCompEquiv`, the transport of
-  determinant lines along the commuting square of the identity and this multiplication.
+* *Pieces that are not regular*
+  ({forward}`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv`). For finite-dimensional
+  stabilizers $`\iota_1` of $`D_u` and $`\iota_2` of the rotated $`D_v`, making the stabilized
+  operators onto, and a right inverse $`Q` of $`D_{w_R}` stabilized by the glued stabilizer with a
+  bijective gluing map, the gluing isomorphism at the end of a band chart $`\Phi` along a transfer
+  $`\operatorname{Tr}` ({name}`TauCeti.ConformalBandChart.endGluingDetLineEquiv`), such as
+  $`\operatorname{positiveEndBandChart}(q)` and $`\operatorname{farEndTransfer}(q)` at the end $`q`,
+  after $`\det D_v \simeq \det N` on the second factor is an isomorphism
+  $`\det D_u \otimes \det D_v \simeq \det D_{w_R}`. Read in the end chart, the operator $`N` of the
+  cylinder piece is $`D_v` followed by multiplication by the rotation $`a' + b' J_t(v)` of the end
+  chart, an invertible field of maps; its determinant line is identified with that of $`D_v` by
+  {name}`TauCeti.detLineJetOperatorCompEquiv`, the transport of determinant lines along the
+  commuting square of the identity and this multiplication.
 
-The case of the zero stabilizers on `Unit` for regular pieces, along a map `w` glued from `u` and
-`v` such as the pre-glued pair of pants `w_R = preglueEnd q x u v R`, is
-`TauCeti.SymplecticForm.preglueEndDetLineEquiv`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.DetLine`. That for long necks the gluing
-map is bijective and the isomorphism does not depend on the choices is in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.DetLine.Independence`.
+The case of the zero stabilizers on {name}`Unit` for regular pieces, along a map $`w` glued from
+$`u` and $`v` such as the pre-glued pair of pants $`w_R = \operatorname{preglueEnd}(q, x, u, v, R)`,
+is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.DetLine")}`TauCeti.SymplecticForm.preglueEndDetLineEquiv`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.DetLine`. That for long
+necks the gluing map is bijective and the isomorphism does not depend on the choices is in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.DetLine.Independence`.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv`: the gluing isomorphism
-  `det D ⊗ det D_v ≃ det D'` of a cylinder glued into an end, for any stabilizers.
+* {forward}`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv`: the gluing isomorphism
+  $`\det D \otimes \det D_v \simeq \det D'` of a cylinder glued into an end, for any stabilizers.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Sections 3.3
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Sections 3.3
   and A.2 (linear gluing and determinant line bundles).
 * A. Floer and H. Hofer, *Coherent orientations for periodic orbit problems in symplectic
   geometry*, Math. Z. 212 (1993), 13–38 (gluing of determinant lines along necks).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
 -/
 
@@ -87,19 +96,20 @@ variable {S₁ S₂ : Type*} [NormedAddCommGroup S₁] [NormedSpace ℝ S₁] [F
   {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ} {Φ : ConformalBandChart U}
   {Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U ρ}
 
-/-- **The determinant-line isomorphism of gluing a Floer cylinder into an end, for any
-stabilizers.** Let `D` and `D'` be the operators on `W^{1,2}_0(U)` of coefficient fields `M` and
-`M'` on a domain `U` with a band chart `Φ` at an end, such as the end `q` of the pair of pants, and
-let `v` solve the Floer equation of a Hamiltonian `H_{(s, t)}` on the cylinder, such as a Floer
-cylinder of the end datum of `q` or a continuation cylinder, with linearized operator `D_v` and its
-reading `N = G ∘ D_v` in the end chart. Let `D` and `N`,
-stabilized by finite-dimensional stabilizers `ι₁` and `ι₂`, be onto, and let the gluing map along a
-right inverse `Q` of `D'` stabilized by the glued stabilizer be bijective, for the pregluing along
-the transfer `Tr`. The gluing isomorphism at the end of `Φ`
-(`TauCeti.ConformalBandChart.endGluingDetLineEquiv`) after `det D_v ≃ det N`
-(`TauCeti.detLineJetOperatorCompEquiv`) on the second factor is the isomorphism
-`det D ⊗ det D_v ≃ det D'`. It applies to pieces that are not regular; its case of the zero
-stabilizers on `Unit`, for onto `D_u` and `D_v`, is `TauCeti.SymplecticForm.preglueEndDetLineEquiv`.
+/-- *The determinant-line isomorphism of gluing a Floer cylinder into an end, for any stabilizers.*
+Let $`D` and $`D'` be the operators on $`W^{1,2}_0(U)` of coefficient fields {lean}`M` and
+{lean}`M'` on a domain {lean}`U` with a band chart {lean}`Φ` at an end, such as the end {lean}`q` of
+the pair of pants, and let {lean}`v` solve the Floer equation of a Hamiltonian $`H_{(s, t)}` on the
+cylinder, such as a Floer cylinder of the end datum of {lean}`q` or a continuation cylinder, with
+linearized operator $`D_v` and its reading $`N = G \circ D_v` in the end chart. Let $`D` and $`N`,
+stabilized by finite-dimensional stabilizers {lean}`ι₁` and {lean}`ι₂`, be onto, and let the gluing
+map along a right inverse {lean}`Q` of $`D'` stabilized by the glued stabilizer be bijective, for
+the pregluing along the transfer {lean}`Tr`. The gluing isomorphism at the end of {lean}`Φ`
+({name}`TauCeti.ConformalBandChart.endGluingDetLineEquiv`) after $`\det D_v \simeq \det N`
+({name}`TauCeti.detLineJetOperatorCompEquiv`) on the second factor is the isomorphism
+$`\det D \otimes \det D_v \simeq \det D'`. It applies to pieces that are not regular; its case of
+the zero stabilizers on {name}`Unit`, for onto $`D_u` and $`D_v`, is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.DetLine")}`TauCeti.SymplecticForm.preglueEndDetLineEquiv`.
 -/
 noncomputable def floerCylinderEndGluingDetLineEquiv (ω : SymplecticForm V) (q : Puncture)
     {Hv : ℝ × ℝ → V → ℝ} (hHv : ContDiff ℝ 2 (uncurry Hv))
@@ -159,9 +169,9 @@ noncomputable def floerCylinderEndGluingDetLineEquiv (ω : SymplecticForm V) (q 
         (CylinderSobolev.H1 V).subtypeL))).trans
     (Φ.endGluingDetLineEquiv hQ h₁ h₂ h)
 
-/-- `TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv` is the gluing isomorphism at the
-end after the isomorphism `det D_v ≃ det N` (`TauCeti.detLineJetOperatorCompEquiv`) on the second
-factor. -/
+/-- {name}`TauCeti.SymplecticForm.floerCylinderEndGluingDetLineEquiv` is the gluing isomorphism at
+the end after the isomorphism $`\det D_v \simeq \det N`
+({name}`TauCeti.detLineJetOperatorCompEquiv`) on the second factor. -/
 theorem floerCylinderEndGluingDetLineEquiv_apply (ω : SymplecticForm V) (q : Puncture)
     {Hv : ℝ × ℝ → V → ℝ} (hHv : ContDiff ℝ 2 (uncurry Hv))
     {Jq : ℝ → V → AlmostComplexStructure V}

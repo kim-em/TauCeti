@@ -7,74 +7,77 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thin necks of cylinders with domain-dependent data converging to a broken configuration
 
 Many of the cylinders that break in the one-dimensional moduli spaces of Floer theory carry
 domain-dependent data, which are cylindrical only near the ends of the cylinder: a continuation
-cylinder from `H₋` to `H₊`, or the pair of pants capped at one input by a PSS plane, read on the
-cylinder (`TauCeti.Floer.cappedCylinderComponent`), which is `H_∞(t) dt` for `s ≤ -3` and
-`H_0(t) dt` for `s ≥ 2`. At the boundary of such a moduli space a Floer cylinder `u` of the datum
-`H₋(t) dt` breaks off the negative end of a solution `v` of the domain-dependent data, at an
-orbit `x` of `H₋`, and the solutions near the broken configuration are those near the pre-glued
-maps `w_R = TauCeti.Floer.preglue x u v R`, which carry the data translated by `-R`. The
-surjectivity of this gluing
-(`TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_sub`)
-asks for uniform exponential bounds on the neck and the ends of the solutions `w_k` converging to
-`(u, v)`. This file derives them from the convergence and the actions at the ends, as
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck` and
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.APriori` do for Floer cylinders.
+cylinder from $`H_-` to $`H_+`, or the pair of pants capped at one input by a PSS plane, read on the
+cylinder
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder")}`TauCeti.Floer.cappedCylinderComponent`),
+which is $`H_{\infty}(t) dt` for $`s \le -3` and $`H_0(t) dt` for $`s \ge 2`. At the boundary of
+such a moduli space a Floer cylinder $`u` of the datum $`H_-(t) dt` breaks off the negative end of a
+solution $`v` of the domain-dependent data, at an orbit $`x` of $`H_-`, and the solutions near the
+broken configuration are those near the pre-glued maps $`w_R = \operatorname{preglue}(x, u, v, R)`
+({name}`TauCeti.Floer.preglue`), which carry the data translated by $`-R`. The surjectivity of this
+gluing ({name}`TauCeti.SymplecticForm`.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing.Surjectivity")}`TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_sub`)
+asks for uniform exponential bounds on the neck and the ends of the solutions $`w_k` converging to
+$`(u, v)`. This file derives them from the convergence and the actions at the ends, as
+{module}`TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck` and
+{module}`TauCeti.Geometry.Symplectic.Floer.Pregluing.APriori` do for Floer cylinders.
 
-Let `w_k` be `C³` cylinders of period one in `t`, and `R_k → ∞`, such that `w_k` solves the Floer
-equation of `H₋(t) dt` with structures `J₋(t)` on `(-∞, R_k - S₀) × ℝ` and that of `H₊(t) dt` with
-structures `J₊(t)` on `(R_k + S₀, ∞) × ℝ`, with loops there in a compact set `K` on which both
-families are tame and every one-periodic orbit of `H₋` and of `H₊` is nondegenerate. Suppose that
-the translates `w_k(s - R_k, t)` and `w_k(s + R_k, t)` converge in `C¹`, locally uniformly, to `u`
-and to `v`, where `u` runs from an orbit `x₋` of `H₋` to `x` and `v` from `x` to an orbit `x₊` of
-`H₊`, and that the loops of `w_k` have actions tending to `A_{H₋}(x₋)` as `s → -∞` and to
-`A_{H₊}(x₊)` as `s → ∞`.
+Let $`w_k` be $`C^3` cylinders of period one in $`t`, and $`R_k \to \infty`, such that $`w_k` solves
+the Floer equation of $`H_-(t) dt` with structures $`J_-(t)` on
+$`(-\infty, R_k - S_0) \times \mathbb{R}` and that of $`H_+(t) dt` with structures $`J_+(t)` on
+$`(R_k + S_0, \infty) \times \mathbb{R}`, with loops there in a compact set $`K` on which both
+families are tame and every one-periodic orbit of $`H_-` and of $`H_+` is nondegenerate. Suppose
+that the translates $`w_k(s - R_k, t)` and $`w_k(s + R_k, t)` converge in $`C^1`, locally uniformly,
+to $`u` and to $`v`, where $`u` runs from an orbit $`x_-` of $`H_-` to $`x` and $`v` from $`x` to an
+orbit $`x_+` of $`H_+`, and that the loops of $`w_k` have actions tending to $`A_{H_-}(x_-)` as
+$`s \to -\infty` and to $`A_{H_+}(x_+)` as $`s \to \infty`.
 
-There are then `C`, `κ > 0` and `ρ ≥ 0` such that for all large `k` the distance in `C¹` of `w_k`
-to the stationary cylinder over `x` is at most `C e^{-κ (R_k - |s|)}` on the neck `|s| ≤ R_k - ρ`,
-to that over `x₋` at most `C e^{κ (s + R_k)}` for `s ≤ -R_k - ρ`, and to that over `x₊` at most
-`C e^{-κ (s - R_k)}` for `s ≥ R_k + ρ`, provided `u` and `v` converge exponentially in `C¹` to their
-asymptotic orbits
-(`TauCeti.SymplecticForm.`
-`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`). Since
-`deriv y t = X_{H_t}(y(t))` along an orbit `y`, these are the neck and end hypotheses `hwx`, `hwm`
-and `hwp` of the surjectivity of gluing for domain-dependent data.
+There are then $`C`, $`\kappa > 0` and $`\rho \ge 0` such that for all large $`k` the distance in
+$`C^1` of $`w_k` to the stationary cylinder over $`x` is at most $`C e^{-\kappa (R_k - |s|)}` on the
+neck $`|s| \le R_k - \rho`, to that over $`x_-` at most $`C e^{\kappa (s + R_k)}` for
+$`s \le -R_k - \rho`, and to that over $`x_+` at most $`C e^{-\kappa (s - R_k)}` for
+$`s \ge R_k + \rho`, provided $`u` and $`v` converge exponentially in $`C^1` to their asymptotic
+orbits ({name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`).
+Since $`\operatorname{deriv}(y, t) = X_{H_t}(y(t))` along an orbit $`y`, these are the neck and end
+hypotheses hwx, hwm and hwp of the surjectivity of gluing for domain-dependent data.
 
-* **Thin neck and negative end.** Both lie where `w_k` solves the Floer equation of `H₋`, and are
-  thin there: for every `δ > 0` and every large `T`, for all large `k`, `w_k` is `δ`-close to `x`
-  with energy at most `δ` on the neck `[-(R_k - T), R_k - T] × [0, 1]`, and `δ`-close to `x₋` with
-  energy at most `δ` on every window `[a, -(R_k + T)] × [0, 1]` (in
-  `TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck`,
-  `TauCeti.SymplecticForm.`
-  `eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck_of_Iio` and
-  `TauCeti.SymplecticForm.`
-  `eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_negEnd_of_Iio`).
-* **Thin positive end.** It lies where `w_k` solves the Floer equation of `H₊`; translated by
-  `R_k`, `w_k` is a Floer half-cylinder of `H₊` on `(S₀, ∞) × ℝ` whose loops converge to those of
-  `v`, so the end beyond `v` is thin
-  (`TauCeti.SymplecticForm.`
-  `eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_posEnd_of_Ioi`).
-* **Decay.** The bounds then come from the exponential decay of Floer necks of small energy on
-  windows inside the two cylindrical regions, which holds for cylinders solving one Floer equation
-  near the neck and the negative end and another near the positive end
-  (`TauCeti.SymplecticForm.`
-  `exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck_of_isOpen`).
+* *Thin neck and negative end.* Both lie where $`w_k` solves the Floer equation of $`H_-`, and are
+  thin there: for every $`\delta > 0` and every large $`T`, for all large $`k`, $`w_k` is
+  $`\delta`-close to $`x` with energy at most $`\delta` on the neck
+  $`[-(R_k - T), R_k - T] \times [0, 1]`, and $`\delta`-close to $`x_-` with energy at most
+  $`\delta` on every window $`[a, -(R_k + T)] \times [0, 1]` (in
+  {module}`TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck`, {name}`TauCeti.SymplecticForm`.
+  {name (full := TauCeti.SymplecticForm.eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck_of_Iio)}`eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck_of_Iio`
+  and {name}`TauCeti.SymplecticForm`.
+  {name (full := TauCeti.SymplecticForm.eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_negEnd_of_Iio)}`eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_negEnd_of_Iio`).
+* *Thin positive end.* It lies where $`w_k` solves the Floer equation of $`H_+`; translated by
+  $`R_k`, $`w_k` is a Floer half-cylinder of $`H_+` on $`(S_0, \infty) \times \mathbb{R}` whose
+  loops converge to those of $`v`, so the end beyond $`v` is thin ({name}`TauCeti.SymplecticForm`.
+  {name (full := TauCeti.SymplecticForm.eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_posEnd_of_Ioi)}`eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_posEnd_of_Ioi`).
+* *Decay.* The bounds then come from the exponential decay of Floer necks of small energy on windows
+  inside the two cylindrical regions, which holds for cylinders solving one Floer equation near the
+  neck and the negative end and another near the positive end ({name}`TauCeti.SymplecticForm`.
+  {name (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck_of_isOpen)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck_of_isOpen`).
 
-Floer cylinders are the case `H₋ = H₊`, `J₋ = J₊`. The target is a symplectic vector space.
+Floer cylinders are the case $`H_- = H_+`, $`J_- = J_+`. The target is a symplectic vector space.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 1 and 3, on the behaviour of necks under breaking and on the
   surjectivity of the gluing map.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   capped pair of pants and the unit of the pair-of-pants product.
 -/
 
@@ -89,34 +92,38 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V}
   {W : Set (ℝ × V)} {K : Set V}
 
-/-- **Cylinders converging to a Floer cylinder broken off the negative end of domain-dependent
-data decay uniformly.** Let `H₋`, `H₊` be `C³` Hamiltonians of period one in time and `J₋`, `J₊`
-families of almost complex structures of period one, `C²` on open sets `W₋, W₊ ⊇ ℝ × K` and tamed
-by `ω` on a compact set `K`, such that the suspensions of the Hamiltonian vector fields are
-globally Lipschitz and every one-periodic orbit of `H₋` or of `H₊` in `K` is nondegenerate. Let
-`x` and `x₋` be one-periodic orbits of `H₋` and `x₊` one of `H₊`, all in `K`. Let `u` and `v` be
-`C¹` maps such that, for some `κ₀ > 0` and `C₀`, in `C¹` and for `t ∈ [0, 1]`, `u` is within
-`C₀ e^{-κ₀ s}` of the stationary cylinder over `x` as `s → +∞` and within `C₀ e^{κ₀ s}` of that
-over `x₋` as `s → -∞`, and `v` is within `C₀ e^{κ₀ s}` of the stationary cylinder over `x` as
-`s → -∞` and within `C₀ e^{-κ₀ s}` of that over `x₊` as `s → +∞`.
+/-- *Cylinders converging to a Floer cylinder broken off the negative end of domain-dependent data
+decay uniformly.* Let $`H_-`, $`H_+` be $`C^3` Hamiltonians of period one in time and $`J_-`, $`J_+`
+families of almost complex structures of period one, $`C^2` on open sets
+$`W_-, W_+ \supseteq \mathbb{R} \times K` and tamed by {lean}`ω` on a compact set {lean}`K`, such
+that the suspensions of the Hamiltonian vector fields are globally Lipschitz and every one-periodic
+orbit of $`H_-` or of $`H_+` in {lean}`K` is nondegenerate. Let {lean}`x` and $`x_-` be one-periodic
+orbits of $`H_-` and $`x_+` one of $`H_+`, all in {lean}`K`. Let {lean}`u` and {lean}`v` be $`C^1`
+maps such that, for some $`\kappa_0 > 0` and {lean}`C₀`, in $`C^1` and for $`t \in [0, 1]`,
+{lean}`u` is within $`C_0 e^{-\kappa_0 s}` of the stationary cylinder over {lean}`x` as
+$`s \to +\infty` and within $`C_0 e^{\kappa_0 s}` of that over $`x_-` as $`s \to -\infty`, and
+{lean}`v` is within $`C_0 e^{\kappa_0 s}` of the stationary cylinder over {lean}`x` as
+$`s \to -\infty` and within $`C_0 e^{-\kappa_0 s}` of that over $`x_+` as $`s \to +\infty`.
 
-Let `w_k` be `C³` cylinders with loops of period one, and `R_k → ∞`, such that `w_k` solves the
-Floer equation of `H₋(t) dt` and `J₋(t)` on `(-∞, R_k - S₀) × ℝ` and that of `H₊(t) dt` and
-`J₊(t)` on `(R_k + S₀, ∞) × ℝ`, with loops in `K` there, such as a solution of domain-dependent
-data translated by `-R_k` that are cylindrical outside `[-S₀, S₀] × ℝ`. Suppose that for all large
-`k` the loops of `w_k` have actions tending to `A_{H₋}(x₋)` as `s → -∞` and to `A_{H₊}(x₊)` as
-`s → ∞`, and that the translates `w_k(s - R_k, t)` and `w_k(s + R_k, t)` converge to `u` and `v`
-in `C¹`, locally uniformly.
+Let $`w_k` be $`C^3` cylinders with loops of period one, and $`R_k \to \infty`, such that $`w_k`
+solves the Floer equation of $`H_-(t) dt` and $`J_-(t)` on $`(-\infty, R_k - S_0) \times \mathbb{R}`
+and that of $`H_+(t) dt` and $`J_+(t)` on $`(R_k + S_0, \infty) \times \mathbb{R}`, with loops in
+{lean}`K` there, such as a solution of domain-dependent data translated by $`-R_k` that are
+cylindrical outside $`[-S_0, S_0] \times \mathbb{R}`. Suppose that for all large $`k` the loops of
+$`w_k` have actions tending to $`A_{H_-}(x_-)` as $`s \to -\infty` and to $`A_{H_+}(x_+)` as
+$`s \to \infty`, and that the translates $`w_k(s - R_k, t)` and $`w_k(s + R_k, t)` converge to
+{lean}`u` and {lean}`v` in $`C^1`, locally uniformly.
 
-Then there are `C`, `κ > 0` and `ρ ≥ 0` such that, for all large `k` and `t ∈ [0, 1]`, the
-distance `‖w_k(s, t) - y(t)‖ + ‖dw_k(s, t) - dt ⊗ X_{H_t}(y(t))‖` to the stationary cylinder over
-the orbit `y` of `H` is at most `C e^{-κ (R_k - |s|)}` for `y = x`, `H = H₋` and `|s| ≤ R_k - ρ`,
-at most `C e^{κ (s + R_k)}` for `y = x₋`, `H = H₋` and `s ≤ -R_k - ρ`, and at most
-`C e^{-κ (s - R_k)}` for `y = x₊`, `H = H₊` and `s ≥ R_k + ρ`. Since `deriv y t = X_{H_t}(y(t))`,
-these are the neck and end hypotheses of the surjectivity of gluing for domain-dependent data,
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_sub`; for Floer
-cylinders, `H₋ = H₊`, they are the conclusion of
-`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck`, with its thinness
+Then there are $`C`, $`\kappa > 0` and $`\rho \ge 0` such that, for all large $`k` and
+$`t \in [0, 1]`, the distance $`\|w_k(s, t) - y(t)\| + \|dw_k(s, t) - dt \otimes X_{H_t}(y(t))\|` to
+the stationary cylinder over the orbit $`y` of $`H` is at most $`C e^{-\kappa (R_k - |s|)}` for
+$`y = x`, $`H = H_-` and $`|s| \le R_k - \rho`, at most $`C e^{\kappa (s + R_k)}` for $`y = x_-`,
+$`H = H_-` and $`s \le -R_k - \rho`, and at most $`C e^{-\kappa (s - R_k)}` for $`y = x_+`,
+$`H = H_+` and $`s \ge R_k + \rho`. Since $`\operatorname{deriv}(y, t) = X_{H_t}(y(t))`, these are
+the neck and end hypotheses of the surjectivity of gluing for domain-dependent data,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing.Surjectivity")}`TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue_comp_sub`;
+for Floer cylinders, $`H_- = H_+`, they are the conclusion of
+{name}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_neck`, with its thinness
 hypotheses derived from the convergence. -/
 theorem exists_pos_eventually_norm_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]

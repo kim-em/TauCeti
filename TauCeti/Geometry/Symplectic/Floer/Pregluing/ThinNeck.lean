@@ -9,101 +9,104 @@ public import TauCeti.Geometry.Symplectic.Floer.LowEnergyNeck.Basic
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.APriori
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thin necks of Floer cylinders converging to a broken trajectory
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `H` a `C³` Hamiltonian of period one
-in time, and `J_t(y)` a family of almost complex structures of period one tamed by `ω` on a compact
-set `K`, all of whose one-periodic orbits are nondegenerate. Let `w_k` be Floer cylinders with
-loops in `K`, and `R_k → ∞` gluing parameters, such that the translates `w_k(s - R_k, t)` and
-`w_k(s + R_k, t)` converge in `C¹`, locally uniformly, to Floer cylinders `u` and `v`: the
-sequence converges to the trajectory broken once, at an orbit `x`, into `u` from `x₋` to `x` and
-`v` from `x` to `x₊`. This file shows that the sequence then has *thin necks and ends*: for every
-`δ > 0` there is a `T` such that, for all large `k`,
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`H` a $`C^3` Hamiltonian of
+period one in time, and $`J_t(y)` a family of almost complex structures of period one tamed by
+$`\omega` on a compact set $`K`, all of whose one-periodic orbits are nondegenerate. Let $`w_k` be
+Floer cylinders with loops in $`K`, and $`R_k \to \infty` gluing parameters, such that the
+translates $`w_k(s - R_k, t)` and $`w_k(s + R_k, t)` converge in $`C^1`, locally uniformly, to Floer
+cylinders $`u` and $`v`: the sequence converges to the trajectory broken once, at an orbit $`x`,
+into $`u` from $`x_-` to $`x` and $`v` from $`x` to $`x_+`. This file shows that the sequence then
+has _thin necks and ends_: for every $`\delta > 0` there is a $`T` such that, for all large $`k`,
 
-* on the neck `[-(R_k - T), R_k - T] × [0, 1]`, `w_k` is `δ`-close to `x` and has energy at most
-  `δ`
-  (`SymplecticForm.exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`);
-* on every window `[a, -(R_k + T)] × [0, 1]` of the negative end, `w_k` is `δ`-close to `x₋` and
-  has energy at most `δ`
-  (`SymplecticForm.exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_negEnd`);
-* on every window `[R_k + T, b] × [0, 1]` of the positive end, `w_k` is `δ`-close to `x₊` and has
-  energy at most `δ`
-  (`SymplecticForm.exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_posEnd`).
+* on the neck $`[-(R_k - T), R_k - T] \times [0, 1]`, $`w_k` is $`\delta`-close to $`x` and has
+  energy at most $`\delta`
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck)}`SymplecticForm.exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`);
+* on every window $`[a, -(R_k + T)] \times [0, 1]` of the negative end, $`w_k` is $`\delta`-close to
+  $`x_-` and has energy at most $`\delta`
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_negEnd)}`SymplecticForm.exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_negEnd`);
+* on every window $`[R_k + T, b] \times [0, 1]` of the positive end, $`w_k` is $`\delta`-close to
+  $`x_+` and has energy at most $`\delta`
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_posEnd)}`SymplecticForm.exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_posEnd`).
 
 These are the neck and end hypotheses of the a priori estimate for Floer cylinders near a broken
-trajectory, `TauCeti.SymplecticForm.eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_neck`.
-With them that estimate holds for every sequence converging to the broken trajectory in this
-sense: for `1 ≤ p < ∞` and `r > 0`, the differences `w_k - w_{R_k}` from the pre-glued maps
-eventually have `W^{1,p}` norm at most `r`
-(`SymplecticForm.eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction`).
-There the convergence of `u` and `v` to their asymptotic orbits is exponential in `C¹`, as the
+trajectory,
+{name}`TauCeti.SymplecticForm.eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_neck`. With
+them that estimate holds for every sequence converging to the broken trajectory in this sense: for
+$`1 \le p < \infty` and $`r > 0`, the differences $`w_k - w_{R_k}` from the pre-glued maps
+eventually have $`W^{1,p}` norm at most $`r`
+({forward (full := TauCeti.SymplecticForm.eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction)}`SymplecticForm.eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction`).
+There the convergence of $`u` and $`v` to their asymptotic orbits is exponential in $`C^1`, as the
 estimate requires, and supplies the convergence of their loops and actions used here.
 
 The convergence to the broken trajectory is assumed in the form that involves no energy loss: the
-actions `A_H` of the loops of `w_k` tend to `A_H(x₋)` and `A_H(x₊)` at the two ends, those of `u`
-to `A_H(x₋)` and `A_H(x)`, and those of `v` to `A_H(x)` and `A_H(x₊)`. Only the convergence
-`u(s, 0) → x(0)`, `u(s, 0) → x₋(0)` and `v(s, 0) → x₊(0)` at the time `t = 0` is used.
+actions $`A_H` of the loops of $`w_k` tend to $`A_H(x_-)` and $`A_H(x_+)` at the two ends, those of
+$`u` to $`A_H(x_-)` and $`A_H(x)`, and those of $`v` to $`A_H(x)` and $`A_H(x_+)`. Only the
+convergence $`u(s, 0) \to x(0)`, $`u(s, 0) \to x_-(0)` and $`v(s, 0) \to x_+(0)` at the time
+$`t = 0` is used.
 
 The proof is energy accounting followed by the isolation of nondegenerate orbits.
 
-* **Energy accounting.** The energy of a Floer cylinder over a window `[a, b] × [0, 1]` is the
-  increase `A_H(w(b, ·)) - A_H(w(a, ·))` of the action
-  (`TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub`), which is
-  monotone in `s` (`TauCeti.SymplecticForm.monotone_hamiltonianAction_of_floer`). The actions of
-  the loops of `w_k` at `∓R_k + s` tend to those of `u` and `v` at `s`
-  (`TauCeti.SymplecticForm.tendsto_hamiltonianAction_slice_of_tendstoLocallyUniformly`). So the
-  energy of the neck tends to `A_H(v(-T, ·)) - A_H(u(T, ·))`, which is small for large `T`, and
-  the energy of the negative end beyond `-(R_k + T)` is at most `A_H(w_k(-(R_k + T), ·)) - A_H(x₋)`,
-  which tends to `A_H(u(-T, ·)) - A_H(x₋)`.
-* **Isolation.** A window of small energy runs near a single orbit, and that orbit is the one near
+* *Energy accounting.* The energy of a Floer cylinder over a window $`[a, b] \times [0, 1]` is the
+  increase $`A_H(w(b, \cdot)) - A_H(w(a, \cdot))` of the action
+  ({name}`TauCeti.SymplecticForm.integral_floerEnergyDensity_eq_hamiltonianAction_sub`), which is
+  monotone in $`s` ({name}`TauCeti.SymplecticForm.monotone_hamiltonianAction_of_floer`). The actions
+  of the loops of $`w_k` at $`\mp R_k + s` tend to those of $`u` and $`v` at $`s`
+  ({name}`TauCeti.SymplecticForm.tendsto_hamiltonianAction_slice_of_tendstoLocallyUniformly`). So
+  the energy of the neck tends to $`A_H(v(-T, \cdot)) - A_H(u(T, \cdot))`, which is small for large
+  $`T`, and the energy of the negative end beyond $`-(R_k + T)` is at most
+  $`A_H(w_k(-(R_k + T), \cdot)) - A_H(x_-)`, which tends to $`A_H(u(-T, \cdot)) - A_H(x_-)`.
+* *Isolation.* A window of small energy runs near a single orbit, and that orbit is the one near
   which the window passes at one point
-  (`TauCeti.SymplecticForm.exists_pos_forall_dist_lt_of_floer_of_dist_lt`). At the edge of the
-  neck next to `u`, the loop of `w_k` is close to that of `u` at a large `s`, hence to `x`.
+  ({name}`TauCeti.SymplecticForm.exists_pos_forall_dist_lt_of_floer_of_dist_lt`). At the edge of the
+  neck next to $`u`, the loop of $`w_k` is close to that of $`u` at a large $`s`, hence to $`x`.
 
-Both steps are local in `s`: the window estimate behind them
-(`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_and_integral_floerEnergyDensity_le`) only
-sees a Floer solution on `S × ℝ` for an open interval `S` of heights. So the neck
-`[b_k + T, c_k - T]` between a level `u` reached at the offsets `b_k` and a level `v` reached at
-the offsets `c_k`, with `c_k - b_k → ∞`, is thin as soon as the maps solve the Floer equation on
-`(b_k + a₀, c_k - a₀) × ℝ`, with the convergence to the levels only asked for loop by loop, at
-`t = 0` and in action
-(`TauCeti.SymplecticForm.`
-`eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck_of_Ioo`). This covers
-Floer half-cylinders `w_k` on `(a₀, ∞) × ℝ`, such as the readings of Floer solutions on a
-punctured surface in the chart of a cylindrical end, with `b_k = 0`
-(`TauCeti.SymplecticForm.`
-`eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`), and the same
-accounting shows that every window `[c_k + T, b]` beyond the last level reached at offsets
-`c_k ≥ 0` is thin
-(`TauCeti.SymplecticForm.`
-`eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_end`). It also
-covers cylinders `w_k` that solve the Floer equation only on `(-∞, R_k - S₀) × ℝ`, or only on
-`(R_k + S₀, ∞) × ℝ`, such as cylinders with domain-dependent data translated by `-R_k` which are
-cylindrical outside `[-S₀, S₀] × ℝ`: their neck and negative end, respectively their positive end,
-are thin
-(`TauCeti.SymplecticForm.`
-`eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck_of_Iio`,
-`TauCeti.SymplecticForm.`
-`eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_negEnd_of_Iio` and
-`TauCeti.SymplecticForm.`
-`eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_posEnd_of_Ioi`;
+Both steps are local in $`s`: the window estimate behind them
+({forward}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_le_and_integral_floerEnergyDensity_le`)
+only sees a Floer solution on $`S \times \mathbb{R}` for an open interval $`S` of heights. So the
+neck $`[b_k + T, c_k - T]` between a level $`u` reached at the offsets $`b_k` and a level $`v`
+reached at the offsets $`c_k`, with $`c_k - b_k \to \infty`, is thin as soon as the maps solve the
+Floer equation on $`(b_k + a_0, c_k - a_0) \times \mathbb{R}`, with the convergence to the levels
+only asked for loop by loop, at $`t = 0` and in action ({name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck_of_Ioo)}`eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck_of_Ioo`).
+This covers Floer half-cylinders $`w_k` on $`(a_0, \infty) \times \mathbb{R}`, such as the readings
+of Floer solutions on a punctured surface in the chart of a cylindrical end, with $`b_k = 0`
+({name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck)}`eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`),
+and the same accounting shows that every window $`[c_k + T, b]` beyond the last level reached at
+offsets $`c_k \ge 0` is thin ({name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_end)}`eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_end`).
+It also covers cylinders $`w_k` that solve the Floer equation only on
+$`(-\infty, R_k - S_0) \times \mathbb{R}`, or only on $`(R_k + S_0, \infty) \times \mathbb{R}`, such
+as cylinders with domain-dependent data translated by $`-R_k` which are cylindrical outside
+$`[-S_0, S_0] \times \mathbb{R}`: their neck and negative end, respectively their positive end, are
+thin ({name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck_of_Iio)}`eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck_of_Iio`,
+{name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_negEnd_of_Iio)}`eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_negEnd_of_Iio`
+and {name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_posEnd_of_Ioi)}`eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_posEnd_of_Ioi`;
 their uniform exponential bounds are in
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.DomainDependent.ThinNeck`), and the statements for
-Floer cylinders above are their special case. The loop
-convergence these ask for follows from `C¹` convergence, locally uniformly: on the surface, read
-through the chart of the end
-(`TauCeti.SymplecticForm.tendsto_comp_and_tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn`),
-and for the translates by the offsets `c_k`
-(`TauCeti.SymplecticForm.tendsto_hamiltonianAction_comp_add`).
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Pregluing.DomainDependent.ThinNeck`), and the
+statements for Floer cylinders above are their special case. The loop convergence these ask for
+follows from $`C^1` convergence, locally uniformly: on the surface, read through the chart of the
+end
+({name}`TauCeti.SymplecticForm.tendsto_comp_and_tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn`),
+and for the translates by the offsets $`c_k`
+({name}`TauCeti.SymplecticForm.tendsto_hamiltonianAction_comp_add`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 1 and 3, on the behaviour of necks under breaking and on the
   surjectivity of the gluing map.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the a priori estimates behind gluing.
 -/
 
@@ -118,15 +121,17 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V}
   {W : Set (ℝ × V)} {K : Set V}
 
-/-- **A window of small action increase near an orbit at one point.** Let `y` be a one-periodic
-orbit in `K`, under the hypotheses of `exists_pos_forall_dist_lt_of_floer_of_dist_lt`. For every
-`ε > 0` there are `δ`, `ρ` and `η > 0` such that the following holds for a Floer solution `w` on
-`S × ℝ`, for an open interval `S` of heights, with loops of period one in `K`, such as a Floer
-cylinder on `ℝ × ℝ`, the reading of a Floer solution in a cylindrical end chart, or a cylinder with
-domain-dependent data on the part where the data are cylindrical. If `[a, b] ⊆ S`, the action
-increases by less than `δ` from the loop at `a` to the loop at `b`, with `a + ρ ≤ b - ρ`, and
-`w(s₀, 0)` is within `η` of `y(0)` for some `s₀ ∈ [a + ρ, b - ρ]`, then on every window
-`[c, d] ⊆ [a + ρ, b - ρ]` the map `w` is `ε`-close to `y` and has energy at most `ε`. -/
+/-- *A window of small action increase near an orbit at one point.* Let {lean}`y` be a one-periodic
+orbit in {lean}`K`, under the hypotheses of {name}`exists_pos_forall_dist_lt_of_floer_of_dist_lt`.
+For every $`\varepsilon > 0` there are $`\delta`, $`\rho` and $`\eta > 0` such that the following
+holds for a Floer solution $`w` on $`S \times \mathbb{R}`, for an open interval $`S` of heights,
+with loops of period one in {lean}`K`, such as a Floer cylinder on $`\mathbb{R} \times \mathbb{R}`,
+the reading of a Floer solution in a cylindrical end chart, or a cylinder with domain-dependent data
+on the part where the data are cylindrical. If $`[a, b] \subseteq S`, the action increases by less
+than $`\delta` from the loop at $`a` to the loop at $`b`, with $`a + \rho \le b - \rho`, and
+$`w(s_0, 0)` is within $`\eta` of $`y(0)` for some $`s_0 \in [a + \rho, b - \rho]`, then on every
+window $`[c, d] \subseteq [a + \rho, b - \rho]` the map $`w` is {lean}`ε`-close to {lean}`y` and has
+energy at most {lean}`ε`. -/
 theorem exists_pos_forall_norm_sub_le_and_integral_floerEnergyDensity_le
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ 2 (fun p : ℝ × V ↦ (J p.1 p.2).toLinearMap.toContinuousLinearMap) W)
@@ -193,24 +198,26 @@ theorem exists_pos_forall_norm_sub_le_and_integral_floerEnergyDensity_le
 
 /-! ### Half-cylinders
 
-The energy accounting applies to maps that solve the Floer equation on `(b_k + a₀, c_k - a₀) × ℝ`
-between two levels reached at the offsets `b_k` and `c_k`, and so to Floer half-cylinders `w_k` on
-`(a₀, ∞) × ℝ`, such as the readings of Floer solutions on a punctured surface in the chart of a
-cylindrical end, with the convergence to the levels of the limit only asked for loop by loop: at
-the heights `s` near the first level `u`, and at the heights `s + c_k` near a level `v` broken off
-along the end. -/
+The energy accounting applies to maps that solve the Floer equation on
+$`(b_k + a_0, c_k - a_0) \times \mathbb{R}` between two levels reached at the offsets $`b_k` and
+$`c_k`, and so to Floer half-cylinders $`w_k` on $`(a_0, \infty) \times \mathbb{R}`, such as the
+readings of Floer solutions on a punctured surface in the chart of a cylindrical end, with the
+convergence to the levels of the limit only asked for loop by loop: at the heights $`s` near the
+first level $`u`, and at the heights $`s + c_k` near a level $`v` broken off along the end. -/
 
-/-- **The neck between two levels reached at offsets is thin.** Let `H`, `J` and `K` be as in
-`exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`, and let `x` be a
-one-periodic orbit in `K`. Let `u` and `v` be maps whose loops have actions tending to `A_H(x)` as
-`s → ∞`, respectively `s → -∞`, with `u(s, 0) → x(0)` as `s → ∞`. Let `b_k` and `c_k` be offsets
-with `c_k - b_k → ∞`, and `w_k` be `C³` solutions of the Floer equation on
-`(b_k + a₀, c_k - a₀) × ℝ` with loops of period one in `K` there, such that for all large `s` the
-loops `w_k(s + b_k, ·)` converge to `u(s, ·)` at `t = 0` and in action, and for all `s` near `-∞`
-the actions of the loops `w_k(s + c_k, ·)` converge to that of `v(s, ·)`.
+/-- *The neck between two levels reached at offsets is thin.* Let {lean}`H`, {lean}`J` and {lean}`K`
+be as in {forward}`exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`, and let
+{lean}`x` be a one-periodic orbit in {lean}`K`. Let {lean}`u` and {lean}`v` be maps whose loops have
+actions tending to $`A_H(x)` as $`s \to \infty`, respectively $`s \to -\infty`, with
+$`u(s, 0) \to x(0)` as $`s \to \infty`. Let $`b_k` and $`c_k` be offsets with
+$`c_k - b_k \to \infty`, and $`w_k` be $`C^3` solutions of the Floer equation on
+$`(b_k + a_0, c_k - a_0) \times \mathbb{R}` with loops of period one in {lean}`K` there, such that
+for all large $`s` the loops $`w_k(s + b_k, \cdot)` converge to $`u(s, \cdot)` at $`t = 0` and in
+action, and for all $`s` near $`-\infty` the actions of the loops $`w_k(s + c_k, \cdot)` converge to
+that of $`v(s, \cdot)`.
 
-Then for every `δ > 0` and every large `T`, for all large `k`, `w_k` is `δ`-close to `x` and has
-energy at most `δ` on the neck `[b_k + T, c_k - T] × [0, 1]`. -/
+Then for every $`\delta > 0` and every large $`T`, for all large $`k`, $`w_k` is {lean}`δ`-close to
+{lean}`x` and has energy at most {lean}`δ` on the neck $`[b_k + T, c_k - T] \times [0, 1]`. -/
 theorem eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck_of_Ioo
     {ι : Type*} {l : Filter ι}
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
@@ -274,17 +281,19 @@ theorem eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_nec
     (T + b k) ⟨by linarith, by linarith⟩
     ((dist_triangle _ (u (T, 0)) _).trans_lt (by linarith)) (by linarith) (by linarith)
 
-/-- **The neck of Floer half-cylinders breaking along their end is thin.** Let `H`, `J` and `K` be
-as in `exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`, and let `x` be a
-one-periodic orbit in `K`. Let `u` and `v` be maps whose loops have actions tending to `A_H(x)` as
-`s → ∞`, respectively `s → -∞`, with `u(s, 0) → x(0)` as `s → ∞`. Let `w_k` be `C³` solutions of
-the Floer equation on the half-cylinder `(a₀, ∞) × ℝ` with loops of period one in `K`, and
-`c_k → ∞` offsets, such that for all large `s` the loops `w_k(s, ·)` converge to `u(s, ·)` at
-`t = 0` and in action, and for all `s` near `-∞` the actions of the loops `w_k(s + c_k, ·)`
-converge to that of `v(s, ·)`.
+/-- *The neck of Floer half-cylinders breaking along their end is thin.* Let {lean}`H`, {lean}`J`
+and {lean}`K` be as in
+{forward}`exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`, and let {lean}`x`
+be a one-periodic orbit in {lean}`K`. Let {lean}`u` and {lean}`v` be maps whose loops have actions
+tending to $`A_H(x)` as $`s \to \infty`, respectively $`s \to -\infty`, with $`u(s, 0) \to x(0)` as
+$`s \to \infty`. Let $`w_k` be $`C^3` solutions of the Floer equation on the half-cylinder
+$`(a_0, \infty) \times \mathbb{R}` with loops of period one in {lean}`K`, and $`c_k \to \infty`
+offsets, such that for all large $`s` the loops $`w_k(s, \cdot)` converge to $`u(s, \cdot)` at
+$`t = 0` and in action, and for all $`s` near $`-\infty` the actions of the loops
+$`w_k(s + c_k, \cdot)` converge to that of $`v(s, \cdot)`.
 
-Then for every `δ > 0` and every large `T`, for all large `k`, `w_k` is `δ`-close to `x` and has
-energy at most `δ` on the neck `[T, c_k - T] × [0, 1]`. -/
+Then for every $`\delta > 0` and every large $`T`, for all large $`k`, $`w_k` is {lean}`δ`-close to
+{lean}`x` and has energy at most {lean}`δ` on the neck $`[T, c_k - T] \times [0, 1]`. -/
 theorem eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck {ι : Type*}
     {l : Filter ι}
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
@@ -329,18 +338,21 @@ theorem eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_nec
       (fun k z hz ↦ hwF k z ⟨hU k hz.1, hz.2⟩) (by simpa only [add_zero] using hwu)
       (by simpa only [add_zero] using hAwu) hAwv
 
-/-- **The end of Floer half-cylinders beyond a broken-off level is thin.** Let `H`, `J` and `K` be
-as in `exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`, and let `y` be a
-one-periodic orbit in `K`. Let `g` be a map whose loops have actions tending to `A_H(y)` as
-`s → ∞`, with `g(s, 0) → y(0)`. Let `w_k` be `C³` solutions of the Floer equation on the
-half-cylinder `(a₀, ∞) × ℝ` with loops of period one in `K`, whose loops have actions tending to
-`A_H(y)` as `s → ∞` for all large `k`, and `c_k ≥ 0` offsets such that for all large `s` the loops
-`w_k(s + c_k, ·)` converge to `g(s, ·)` at `t = 0` and in action.
+/-- *The end of Floer half-cylinders beyond a broken-off level is thin.* Let {lean}`H`, {lean}`J`
+and {lean}`K` be as in
+{forward}`exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`, and let {lean}`y`
+be a one-periodic orbit in {lean}`K`. Let {lean}`g` be a map whose loops have actions tending to
+$`A_H(y)` as $`s \to \infty`, with $`g(s, 0) \to y(0)`. Let $`w_k` be $`C^3` solutions of the Floer
+equation on the half-cylinder $`(a_0, \infty) \times \mathbb{R}` with loops of period one in
+{lean}`K`, whose loops have actions tending to $`A_H(y)` as $`s \to \infty` for all large $`k`, and
+$`c_k \ge 0` offsets such that for all large $`s` the loops $`w_k(s + c_k, \cdot)` converge to
+$`g(s, \cdot)` at $`t = 0` and in action.
 
-Then for every `δ > 0` and every large `T`, for all large `k` and every `b`, `w_k` is `δ`-close to
-`y` and has energy at most `δ` on the window `[c_k + T, b] × [0, 1]`. With `c_k = 0` and `g` the
-first level this is the end of a sequence that does not break; with `c_k → ∞` and `g` the level
-broken off last, the end beyond it. -/
+Then for every $`\delta > 0` and every large $`T`, for all large $`k` and every $`b`, $`w_k` is
+{lean}`δ`-close to {lean}`y` and has energy at most {lean}`δ` on the window
+$`[c_k + T, b] \times [0, 1]`. With $`c_k = 0` and {lean}`g` the first level this is the end of a
+sequence that does not break; with $`c_k \to \infty` and {lean}`g` the level broken off last, the
+end beyond it. -/
 theorem eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_end
     {ι : Type*} {l : Filter ι}
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
@@ -406,28 +418,31 @@ theorem eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity
     ((dist_triangle _ (g (T, 0)) _).trans_lt (by linarith)) (by linarith)
     (by linarith [le_max_left b (c k + T)])
 
-/-! ### Cylinders solving the Floer equation of `H` up to or beyond the neck
+/-! ### Cylinders solving the Floer equation of $`H` up to or beyond the neck
 
-Let `w_k` be cylinders that solve the Floer equation of `H_t dt` on `(-∞, R_k - S₀) × ℝ`, such as
-cylinders with domain-dependent data translated by `-R_k` which are `H_t dt` for `s ≤ -S₀`, at
-whose negative end a Floer cylinder `u` breaks off. Their neck and their negative end lie in that
-region, and the energy accounting of Floer cylinders applies there through the window estimate
-`exists_pos_forall_norm_sub_le_and_integral_floerEnergyDensity_le` on the open interval
-`(-∞, R_k - S₀)` of heights. Likewise, if `w_k` solves the Floer equation of `H_t dt` on
-`(R_k + S₀, ∞) × ℝ`, its translate by `R_k` is a Floer half-cylinder on `(S₀, ∞) × ℝ`, so its
-positive end is thin by the half-cylinder end case. -/
+Let $`w_k` be cylinders that solve the Floer equation of $`H_t dt` on
+$`(-\infty, R_k - S_0) \times \mathbb{R}`, such as cylinders with domain-dependent data translated
+by $`-R_k` which are $`H_t dt` for $`s \le -S_0`, at whose negative end a Floer cylinder $`u` breaks
+off. Their neck and their negative end lie in that region, and the energy accounting of Floer
+cylinders applies there through the window estimate
+{forward}`exists_pos_forall_norm_sub_le_and_integral_floerEnergyDensity_le` on the open interval
+$`(-\infty, R_k - S_0)` of heights. Likewise, if $`w_k` solves the Floer equation of $`H_t dt` on
+$`(R_k + S_0, \infty) \times \mathbb{R}`, its translate by $`R_k` is a Floer half-cylinder on
+$`(S_0, \infty) \times \mathbb{R}`, so its positive end is thin by the half-cylinder end case. -/
 
-/-- **The neck of cylinders broken off the negative end of domain-dependent data is thin.** Let
-`H`, `J` and `K` be as in `exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`,
-and let `x` be a one-periodic orbit in `K`. Let `u` and `v` be `C¹` maps whose loops have actions
-tending to `A_H(x)` as `s → ∞`, respectively `s → -∞`, with `u(s, 0) → x(0)` as `s → ∞`. Let
-`w_k` be `C³` cylinders with loops of period one, and `R_k → ∞`, such that `w_k` solves the Floer
-equation of `H_t dt` and `J_t` on `(-∞, R_k - S₀) × ℝ`, with loops there in `K`, and the
-translates `w_k(s - R_k, t)` and `w_k(s + R_k, t)` converge to `u` and `v` in `C¹`, locally
+/-- *The neck of cylinders broken off the negative end of domain-dependent data is thin.* Let
+{lean}`H`, {lean}`J` and {lean}`K` be as in
+{forward}`exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`, and let {lean}`x`
+be a one-periodic orbit in {lean}`K`. Let {lean}`u` and {lean}`v` be $`C^1` maps whose loops have
+actions tending to $`A_H(x)` as $`s \to \infty`, respectively $`s \to -\infty`, with
+$`u(s, 0) \to x(0)` as $`s \to \infty`. Let $`w_k` be $`C^3` cylinders with loops of period one, and
+$`R_k \to \infty`, such that $`w_k` solves the Floer equation of $`H_t dt` and $`J_t` on
+$`(-\infty, R_k - S_0) \times \mathbb{R}`, with loops there in {lean}`K`, and the translates
+$`w_k(s - R_k, t)` and $`w_k(s + R_k, t)` converge to {lean}`u` and {lean}`v` in $`C^1`, locally
 uniformly.
 
-Then for every `δ > 0` and every large `T`, for all large `k`, `w_k` is `δ`-close to `x` and has
-energy at most `δ` on the neck `[-(R_k - T), R_k - T] × [0, 1]`. -/
+Then for every $`\delta > 0` and every large $`T`, for all large $`k`, $`w_k` is {lean}`δ`-close to
+{lean}`x` and has energy at most {lean}`δ` on the neck $`[-(R_k - T), R_k - T] \times [0, 1]`. -/
 theorem eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck_of_Iio
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
@@ -481,18 +496,19 @@ theorem eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_nec
       (.of_forall fun s ↦ ω.tendsto_hamiltonianAction_comp_add hH.continuous (s := s)
         (.of_forall fun k ↦ (hw1 k).contDiffOn) hv hwv hdwv) δ hδ
 
-/-- **The negative end of cylinders broken off the negative end of domain-dependent data is
-thin.** Let `H`, `J` and `K` be as in
-`exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`. Let `x₋` be a
-one-periodic orbit in `K`, and `u` a `C¹` map whose loops have actions tending to `A_H(x₋)` as
-`s → -∞`, with `u(s, 0) → x₋(0)`. Let `w_k` be `C³` cylinders with loops of period one, and
-`R_k → ∞`, such that `w_k` solves the Floer equation of `H_t dt` and `J_t` on
-`(-∞, R_k - S₀) × ℝ`, with loops there in `K`, the loops of `w_k` have actions tending to
-`A_H(x₋)` as `s → -∞` for all large `k`, and the translates `w_k(s - R_k, t)` converge to `u` in
-`C¹`, locally uniformly.
+/-- *The negative end of cylinders broken off the negative end of domain-dependent data is thin.*
+Let {lean}`H`, {lean}`J` and {lean}`K` be as in
+{forward}`exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`. Let $`x_-` be a
+one-periodic orbit in {lean}`K`, and {lean}`u` a $`C^1` map whose loops have actions tending to
+$`A_H(x_-)` as $`s \to -\infty`, with $`u(s, 0) \to x_-(0)`. Let $`w_k` be $`C^3` cylinders with
+loops of period one, and $`R_k \to \infty`, such that $`w_k` solves the Floer equation of $`H_t dt`
+and $`J_t` on $`(-\infty, R_k - S_0) \times \mathbb{R}`, with loops there in {lean}`K`, the loops of
+$`w_k` have actions tending to $`A_H(x_-)` as $`s \to -\infty` for all large $`k`, and the
+translates $`w_k(s - R_k, t)` converge to {lean}`u` in $`C^1`, locally uniformly.
 
-Then for every `δ > 0` and every large `T`, for all large `k` and every `a`, `w_k` is `δ`-close to
-`x₋` and has energy at most `δ` on the window `[a, -(R_k + T)] × [0, 1]`. -/
+Then for every $`\delta > 0` and every large $`T`, for all large $`k` and every $`a`, $`w_k` is
+{lean}`δ`-close to $`x_-` and has energy at most {lean}`δ` on the window
+$`[a, -(R_k + T)] \times [0, 1]`. -/
 theorem eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_negEnd_of_Iio
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
@@ -576,8 +592,9 @@ theorem eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity
     ((dist_triangle _ (u (-T, 0)) _).trans_lt (by linarith))
     (by linarith [min_le_left a (-(R k + T) - ρ)]) (by linarith)
 
-/-- Closeness to an orbit `y` and an energy bound on a window `[a, b] × [0, 1]` for the translate
-`(s, t) ↦ w(s + c, t)` are the same bounds for `w` on the window `[a + c, b + c] × [0, 1]`. -/
+/-- Closeness to an orbit {lean}`y` and an energy bound on a window $`[a, b] \times [0, 1]` for the
+translate $`(s, t) \mapsto w(s + c, t)` are the same bounds for {lean}`w` on the window
+$`[a + c, b + c] \times [0, 1]`. -/
 private theorem forall_norm_sub_le_and_integral_floerEnergyDensity_le_of_comp_add_right
     {w : ℝ × ℝ → V} {y : ℝ → V} {ε a b c : ℝ}
     (h : (∀ z ∈ Icc a b ×ˢ Icc 0 1, ‖w (z + (c, 0)) - y z.2‖ ≤ ε) ∧
@@ -599,17 +616,19 @@ private theorem forall_norm_sub_le_and_integral_floerEnergyDensity_le_of_comp_ad
     simp only [floerEnergyDensity_constSmooth] at htr
     exact htr ▸ hE
 
-/-- **The positive end of cylinders broken off the negative end of domain-dependent data is
-thin.** Let `H`, `J` and `K` be as in
-`exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`. Let `x₊` be a
-one-periodic orbit in `K`, and `v` a `C¹` map whose loops have actions tending to `A_H(x₊)` as
-`s → ∞`, with `v(s, 0) → x₊(0)`. Let `w_k` be `C³` cylinders with loops of period one such that
-`w_k` solves the Floer equation of `H_t dt` and `J_t` on `(R_k + S₀, ∞) × ℝ`, with loops there in
-`K`, the loops of `w_k` have actions tending to `A_H(x₊)` as `s → ∞` for all large `k`, and the
-translates `w_k(s + R_k, t)` converge to `v` in `C¹`, locally uniformly.
+/-- *The positive end of cylinders broken off the negative end of domain-dependent data is thin.*
+Let {lean}`H`, {lean}`J` and {lean}`K` be as in
+{forward}`exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`. Let $`x_+` be a
+one-periodic orbit in {lean}`K`, and {lean}`v` a $`C^1` map whose loops have actions tending to
+$`A_H(x_+)` as $`s \to \infty`, with $`v(s, 0) \to x_+(0)`. Let $`w_k` be $`C^3` cylinders with
+loops of period one such that $`w_k` solves the Floer equation of $`H_t dt` and $`J_t` on
+$`(R_k + S_0, \infty) \times \mathbb{R}`, with loops there in {lean}`K`, the loops of $`w_k` have
+actions tending to $`A_H(x_+)` as $`s \to \infty` for all large $`k`, and the translates
+$`w_k(s + R_k, t)` converge to {lean}`v` in $`C^1`, locally uniformly.
 
-Then for every `δ > 0` and every large `T`, for all large `k` and every `b`, `w_k` is `δ`-close to
-`x₊` and has energy at most `δ` on the window `[R_k + T, b] × [0, 1]`. -/
+Then for every $`\delta > 0` and every large $`T`, for all large $`k` and every $`b`, $`w_k` is
+{lean}`δ`-close to $`x_+` and has energy at most {lean}`δ` on the window
+$`[R_k + T, b] \times [0, 1]`. -/
 theorem eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_posEnd_of_Ioi
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
@@ -675,22 +694,24 @@ theorem eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity
 
 /-! ### Cylinders
 
-A Floer cylinder solves the Floer equation on `(-∞, R_k - S₀) × ℝ` and on `(R_k + S₀, ∞) × ℝ` for
-every `S₀`, so its neck and its ends are thin by the previous section. -/
+A Floer cylinder solves the Floer equation on $`(-\infty, R_k - S_0) \times \mathbb{R}` and on
+$`(R_k + S_0, \infty) \times \mathbb{R}` for every $`S_0`, so its neck and its ends are thin by the
+previous section. -/
 
-/-- **The neck of Floer cylinders converging to a broken trajectory is thin.** Let `H` be a `C³`
-Hamiltonian of period one in time and `J_t(y)` a family of almost complex structures of period
-one, `C²` on an open set `W ⊇ ℝ × K` and tamed by `ω` on a compact set `K`, such that the
-suspension of the Hamiltonian vector field is globally Lipschitz and every one-periodic orbit in
-`K` is nondegenerate. Let `x` be a one-periodic orbit in `K`, and `u`, `v` `C¹` maps whose loops
-have actions tending to `A_H(x)` as `s → ∞`, respectively `s → -∞`, with `u(s, 0) → x(0)` as
-`s → ∞`. Let `w_k` be `C³` solutions of the Floer equation
-`∂_s w + J_t(w) (∂_t w - X_{H_t}(w)) = 0` with loops of period one in `K`, and `R_k → ∞`, such
-that the translates `w_k(s - R_k, t)` and `w_k(s + R_k, t)` converge to `u` and `v` in `C¹`,
-locally uniformly.
+/-- *The neck of Floer cylinders converging to a broken trajectory is thin.* Let {lean}`H` be a
+$`C^3` Hamiltonian of period one in time and $`J_t(y)` a family of almost complex structures of
+period one, $`C^2` on an open set $`W \supseteq \mathbb{R} \times K` and tamed by {lean}`ω` on a
+compact set {lean}`K`, such that the suspension of the Hamiltonian vector field is globally
+Lipschitz and every one-periodic orbit in {lean}`K` is nondegenerate. Let {lean}`x` be a
+one-periodic orbit in {lean}`K`, and {lean}`u`, {lean}`v` $`C^1` maps whose loops have actions
+tending to $`A_H(x)` as $`s \to \infty`, respectively $`s \to -\infty`, with $`u(s, 0) \to x(0)` as
+$`s \to \infty`. Let $`w_k` be $`C^3` solutions of the Floer equation
+$`\partial_s w + J_t(w) (\partial_t w - X_{H_t}(w)) = 0` with loops of period one in {lean}`K`, and
+$`R_k \to \infty`, such that the translates $`w_k(s - R_k, t)` and $`w_k(s + R_k, t)` converge to
+{lean}`u` and {lean}`v` in $`C^1`, locally uniformly.
 
-Then for every `δ > 0` there is `T` such that, for all large `k`, `w_k` is `δ`-close to `x` and
-has energy at most `δ` on the neck `[-(R_k - T), R_k - T] × [0, 1]`. -/
+Then for every $`\delta > 0` there is $`T` such that, for all large $`k`, $`w_k` is {lean}`δ`-close
+to {lean}`x` and has energy at most {lean}`δ` on the neck $`[-(R_k - T), R_k - T] \times [0, 1]`. -/
 theorem exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck {ι : Type*}
     {l : Filter ι} [l.IsCountablyGenerated]
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
@@ -729,16 +750,18 @@ theorem exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck {�
     (fun k s _ t ↦ hwK k s t) (fun k z hz ↦ hwF k z ⟨mem_univ _, hz.2⟩) hwu hdwu hwv hdwv δ
     hδ).exists
 
-/-- **The negative end of Floer cylinders converging to a broken trajectory is thin.** Let `H`, `J`
-and `K` be as in `exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`. Let `x₋`
-be a one-periodic orbit in `K`, and `u` a `C¹` map whose loops have actions tending to `A_H(x₋)`
-as `s → -∞`, with `u(s, 0) → x₋(0)`. Let `w_k` be `C³` solutions of the Floer equation with loops
-of period one in `K`, whose loops have actions tending to `A_H(x₋)` as `s → -∞` for all large
-`k`, and `R_k → ∞` such that the translates `w_k(s - R_k, t)` converge to `u` in `C¹`, locally
-uniformly.
+/-- *The negative end of Floer cylinders converging to a broken trajectory is thin.* Let {lean}`H`,
+{lean}`J` and {lean}`K` be as in
+{name}`exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`. Let $`x_-` be a
+one-periodic orbit in {lean}`K`, and {lean}`u` a $`C^1` map whose loops have actions tending to
+$`A_H(x_-)` as $`s \to -\infty`, with $`u(s, 0) \to x_-(0)`. Let $`w_k` be $`C^3` solutions of the
+Floer equation with loops of period one in {lean}`K`, whose loops have actions tending to
+$`A_H(x_-)` as $`s \to -\infty` for all large $`k`, and $`R_k \to \infty` such that the translates
+$`w_k(s - R_k, t)` converge to {lean}`u` in $`C^1`, locally uniformly.
 
-Then for every `δ > 0` there is `T` such that, for all large `k` and every `a`, `w_k` is
-`δ`-close to `x₋` and has energy at most `δ` on the window `[a, -(R_k + T)] × [0, 1]`. -/
+Then for every $`\delta > 0` there is $`T` such that, for all large $`k` and every $`a`, $`w_k` is
+{lean}`δ`-close to $`x_-` and has energy at most {lean}`δ` on the window
+$`[a, -(R_k + T)] \times [0, 1]`. -/
 theorem exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_negEnd {ι : Type*}
     {l : Filter ι} [l.IsCountablyGenerated]
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
@@ -775,16 +798,18 @@ theorem exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_negEnd 
     (fun k s _ t ↦ hwK k s t) (fun k z hz ↦ hwF k z ⟨mem_univ _, hz.2⟩) hAwm hwu hdwu δ
     hδ).exists
 
-/-- **The positive end of Floer cylinders converging to a broken trajectory is thin.** Let `H`,
-`J` and `K` be as in `exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`. Let
-`x₊` be a one-periodic orbit in `K`, and `v` a `C¹` map whose loops have actions tending to
-`A_H(x₊)` as `s → ∞`, with `v(s, 0) → x₊(0)`. Let `w_k` be `C³` solutions of the Floer equation
-with loops of period one in `K`, whose loops have actions tending to `A_H(x₊)` as `s → ∞` for all
-large `k`, and such that the translates `w_k(s + R_k, t)` converge to `v` in `C¹`, locally
-uniformly.
+/-- *The positive end of Floer cylinders converging to a broken trajectory is thin.* Let {lean}`H`,
+{lean}`J` and {lean}`K` be as in
+{name}`exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`. Let $`x_+` be a
+one-periodic orbit in {lean}`K`, and {lean}`v` a $`C^1` map whose loops have actions tending to
+$`A_H(x_+)` as $`s \to \infty`, with $`v(s, 0) \to x_+(0)`. Let $`w_k` be $`C^3` solutions of the
+Floer equation with loops of period one in {lean}`K`, whose loops have actions tending to
+$`A_H(x_+)` as $`s \to \infty` for all large $`k`, and such that the translates $`w_k(s + R_k, t)`
+converge to {lean}`v` in $`C^1`, locally uniformly.
 
-Then for every `δ > 0` there is `T` such that, for all large `k` and every `b`, `w_k` is
-`δ`-close to `x₊` and has energy at most `δ` on the window `[R_k + T, b] × [0, 1]`. -/
+Then for every $`\delta > 0` there is $`T` such that, for all large $`k` and every $`b`, $`w_k` is
+{lean}`δ`-close to $`x_+` and has energy at most {lean}`δ` on the window
+$`[R_k + T, b] \times [0, 1]`. -/
 theorem exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_posEnd {ι : Type*}
     {l : Filter ι} [l.IsCountablyGenerated]
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
@@ -821,22 +846,24 @@ theorem exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_posEnd 
     (fun k s _ t ↦ hwK k s t) (fun k z hz ↦ hwF k z ⟨mem_univ _, hz.2⟩) hAwp hwv hdwv δ
     hδ).exists
 
-/-- **The a priori estimate for Floer cylinders converging to a broken trajectory.** Let `H` and
-`J` be as in `exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`, with every
-one-periodic orbit in the compact set `K` nondegenerate, and let `x`, `x₋`, `x₊` be one-periodic
-orbits in `K`. Let `u` and `v` be `C²` maps of period one in `t` forming a trajectory broken once
-at `x`, converging exponentially in `C¹` to the stationary cylinders over their asymptotic orbits
-as in `eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_neck`. Let `w_k` be `C³` solutions
-of the Floer equation with loops of period one in `K`, whose loops have actions tending to
-`A_H(x₋)` as `s → -∞` and to `A_H(x₊)` as `s → ∞` for all large `k`, and `R_k → ∞`, such that the
-translates `w_k(s - R_k, t)` and `w_k(s + R_k, t)` converge to `u` and `v` in `C¹`, locally
-uniformly.
+/-- *The a priori estimate for Floer cylinders converging to a broken trajectory.* Let {lean}`H` and
+{lean}`J` be as in {name}`exists_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`,
+with every one-periodic orbit in the compact set {lean}`K` nondegenerate, and let {lean}`x`, $`x_-`,
+$`x_+` be one-periodic orbits in {lean}`K`. Let {lean}`u` and {lean}`v` be $`C^2` maps of period one
+in $`t` forming a trajectory broken once at {lean}`x`, converging exponentially in $`C^1` to the
+stationary cylinders over their asymptotic orbits as in
+{name}`eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_neck`. Let $`w_k` be $`C^3` solutions
+of the Floer equation with loops of period one in {lean}`K`, whose loops have actions tending to
+$`A_H(x_-)` as $`s \to -\infty` and to $`A_H(x_+)` as $`s \to \infty` for all large $`k`, and
+$`R_k \to \infty`, such that the translates $`w_k(s - R_k, t)` and $`w_k(s + R_k, t)` converge to
+{lean}`u` and {lean}`v` in $`C^1`, locally uniformly.
 
-Then for `1 ≤ p < ∞` and every `r > 0`, for all large `k` there is an element `ξ` of
-`W^{1,p}(ℝ × S¹, V)` of norm at most `r` whose jet is, almost everywhere on the strip, the jet of
-`w_k - w_{R_k}`, where `w_{R_k} = TauCeti.Floer.preglue x u v R_k` is the pre-glued map. Unlike
-`eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_neck`, no smallness of the energy or of
-the distance to the orbits along the necks and ends of `w_k` is assumed: it follows from the
+Then for $`1 \le p < \infty` and every $`r > 0`, for all large $`k` there is an element $`\xi` of
+$`W^{1,p}(\mathbb{R} \times S^1, V)` of norm at most {lean}`r` whose jet is, almost everywhere on
+the strip, the jet of $`w_k - w_{R_k}`, where $`w_{R_k}`, given by {name}`TauCeti.Floer.preglue` at
+$`x`, $`u`, $`v` and $`R_k`, is the pre-glued map. Unlike
+{name}`eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_neck`, no smallness of the energy or
+of the distance to the orbits along the necks and ends of $`w_k` is assumed: it follows from the
 convergence and the actions at the ends. -/
 theorem eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]

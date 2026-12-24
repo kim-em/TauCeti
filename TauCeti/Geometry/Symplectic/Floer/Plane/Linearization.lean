@@ -21,89 +21,100 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator on the end of a PSS plane
 
-Let `p` be a PSS plane, with the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a
-period-one Hamiltonian `H` on a symplectic vector space `(V, ω)`, and let `u` solve the Floer
-equation `(du - X_K)^{0,1} = 0` on the plane for structures `J(z, x)`. The linearized operator
-`D_u` along `u` (`TauCeti.SymplecticForm.floerLinearization`) is written in the coordinate
-`z = s + i t` of `ℂ`. The Fredholm theory of `D_u` is governed by the end at `∞`, where `u`
-converges to its asymptotic orbit and the natural coordinates are those of the end lift
-`φ(z) = exp (2π ε z)` (`TauCeti.Floer.PSSPlane.cylindricalEndLift`), in which the end is a
-half-cylinder `ε s > a` and the datum is `H(t) dt` from `ε s = 2` on.
+Let $`p` be a PSS plane, with the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a
+period-one Hamiltonian $`H` on a symplectic vector space $`(V, \omega)`, and let $`u` solve the
+Floer equation $`(du - X_K)^{0,1} = 0` on the plane for structures $`J(z, x)`. The linearized
+operator $`D_u` along $`u` ({name}`TauCeti.SymplecticForm.floerLinearization`) is written in the
+coordinate $`z = s + i t` of $`\mathbb{C}`. The Fredholm theory of $`D_u` is governed by the end at
+$`\infty`, where $`u` converges to its asymptotic orbit and the natural coordinates are those of the
+end lift $`\varphi(z) = \exp(2\pi \varepsilon z)`
+({name}`TauCeti.Floer.PSSPlane.cylindricalEndLift`), in which the end is a half-cylinder
+$`\varepsilon s > a` and the datum is $`H(t)\, dt` from $`\varepsilon s = 2` on.
 
-* **The Floer operator in end coordinates.** On the part `ε s ≥ 2` of the end, where the Floer
-  data are structures `J_e(t)` and the perturbation of the plane, the Floer operator of the
-  cylindrical data `(J_e, 0, H(t) dt)` along `w ∘ φ` is `a F(w) - b J_e F(w)` at `φ(s, t)`
-  (`TauCeti.SymplecticForm.floerOperator_comp_realChart_cylindricalEndLift`), so solutions of the
-  Floer equation on the plane solve the end equation, and inverting `a - b J_e`, the Jacobian
-  `det (dφ)` times `‖F(w)‖²` is at most `((1 + ‖J_e‖) ‖F'‖)²` for the Floer operator `F'` read in
-  end coordinates
-  (`TauCeti.SymplecticForm.det_mul_norm_floerOperator_sq_le_comp_realChart_cylindricalEndLift`).
-  Where the structures of the positive plane are a continuous family `J_e(t)` read in the end lift,
-  the Floer operator of a `C¹` map for `C¹` data is continuous
-  (`TauCeti.Floer.PSSPlane.continuousOn_floerOperator_of_contDiff`).
-* **The operator in end coordinates.** On the part `ε s ≥ 2` of the end, the linearized operator
-  along `u ∘ φ` in the direction `ξ ∘ φ`, for the cylindrical datum `K_s = 0`, `K_t = H(t)` and the
-  structures `J(φ(·), ·)`, is `a D_u ξ - b J D_u ξ` at `φ(s, t)`, where `a + i b` is the complex
-  derivative of `φ` (`TauCeti.SymplecticForm.floerLinearization_comp_realChart_cylindricalEndLift`).
-  Its square norm is at most `(1 + B²) det (dφ) ‖D_u ξ‖²` where `‖J‖ ≤ B`
-  (`TauCeti.SymplecticForm.norm_floerLinearization_comp_realChart_cylindricalEndLift_sq_le`).
-* **The end estimate.** Suppose that the loops of `u` along the end converge uniformly to an orbit
-  `x` of `H` starting at a nondegenerate fixed point of the time-one map, while the slice defect
-  `∂t (u ∘ φ) - X_{H_t}` tends uniformly to zero, and that far out on the end `J` is a `C¹` family
-  `J_e(t)` compatible along `x`. Then the `W^{1,2}` energy of `ξ ∘ φ` over the cylinder is
-  controlled by `∫ ‖D_u ξ‖²` over the plane, for every `C²` section `ξ` with compact support far out
-  on the end
-  (`exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization`, in the namespace
-  `TauCeti.SymplecticForm`).
-  This is the estimate of the linearized operator of a half-cylinder at a nondegenerate orbit
-  (`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq`)
-  carried to the plane: the factor `det (dφ)` is the Jacobian of the end lift, which is injective
-  on a strip of angular width one, so changing variables bounds the integral over the cylinder by
-  the integral over the plane.
+* *The Floer operator in end coordinates.* On the part $`\varepsilon s \ge 2` of the end, where the
+  Floer data are structures $`J_e(t)` and the perturbation of the plane, the Floer operator of the
+  cylindrical data $`(J_e, 0, H(t) dt)` along $`w \circ \varphi` is $`a F(w) - b J_e F(w)` at
+  $`\varphi(s, t)`
+  ({forward}`TauCeti.SymplecticForm.floerOperator_comp_realChart_cylindricalEndLift`), so solutions
+  of the Floer equation on the plane solve the end equation, and inverting $`a - b J_e`, the
+  Jacobian $`\det(d\varphi)` times $`\|F(w)\|^2` is at most $`((1 + \|J_e\|) \|F'\|)^2` for the
+  Floer operator $`F'` read in end coordinates
+  ({forward}`TauCeti.SymplecticForm.det_mul_norm_floerOperator_sq_le_comp_realChart_cylindricalEndLift`).
+  Where the structures of the positive plane are a continuous family $`J_e(t)` read in the end lift,
+  the Floer operator of a $`C^1` map for $`C^1` data is continuous
+  ({forward}`TauCeti.Floer.PSSPlane.continuousOn_floerOperator_of_contDiff`).
+* *The operator in end coordinates.* On the part $`\varepsilon s \ge 2` of the end, the linearized
+  operator along $`u \circ \varphi` in the direction $`\xi \circ \varphi`, for the cylindrical datum
+  $`K_s = 0`, $`K_t = H(t)` and the structures $`J(\varphi(\cdot), \cdot)`, is
+  $`a D_u \xi - b J D_u \xi` at $`\varphi(s, t)`, where $`a + i b` is the complex derivative of
+  $`\varphi`
+  ({forward}`TauCeti.SymplecticForm.floerLinearization_comp_realChart_cylindricalEndLift`). Its
+  square norm is at most $`(1 + B^2) \det(d\varphi) \|D_u \xi\|^2` where $`\|J\| \le B`
+  ({forward}`TauCeti.SymplecticForm.norm_floerLinearization_comp_realChart_cylindricalEndLift_sq_le`).
+* *The end estimate.* Suppose that the loops of $`u` along the end converge uniformly to an orbit
+  $`x` of $`H` starting at a nondegenerate fixed point of the time-one map, while the slice defect
+  $`\partial t (u \circ \varphi) - X_{H_t}` tends uniformly to zero, and that far out on the end
+  $`J` is a $`C^1` family $`J_e(t)` compatible along $`x`. Then the $`W^{1,2}` energy of
+  $`\xi \circ \varphi` over the cylinder is controlled by $`\int \|D_u \xi\|^2` over the plane, for
+  every $`C^2` section $`\xi` with compact support far out on the end
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization)}`exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization`,
+  in the namespace {name}`TauCeti.SymplecticForm`). This is the estimate of the linearized operator
+  of a half-cylinder at a nondegenerate orbit
+  ({name (full := TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq)}`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq`)
+  carried to the plane: the factor $`\det(d\varphi)` is the Jacobian of the end lift, which is
+  injective on a strip of angular width one, so changing variables bounds the integral over the
+  cylinder by the integral over the plane.
 
-* **Finite-energy planes.** The convergence hypotheses hold for a finite-energy solution with
-  image in a compact set, structures cylindrical on the end and nondegenerate orbits, by the
-  exponential decay at the end of a PSS plane
-  (`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`):
+* *Finite-energy planes.* The convergence hypotheses hold for a finite-energy solution with image in
+  a compact set, structures cylindrical on the end and nondegenerate orbits, by the exponential
+  decay at the end of a PSS plane
+  ({name (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation)}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`):
   the loops along the end converge to a nondegenerate orbit and the slice defect tends to zero
-  (`TauCeti.SymplecticForm.exists_tendstoUniformlyOn_sliceDefect_of_finite_energy`). So the end
-  estimate holds for such planes
-  (`exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization_of_finite_energy`).
-* **The formal adjoint.** A covector field `η` is read in end coordinates as the `(0, 1)`-form
-  `η' = η (φ ·) ∘ (a + b J)` (`TauCeti.Floer.covectorPullback`); for a `C¹` field with compact
-  support in the end, `η'` has integrable `W^{1,2}` energy density over the cylinder
-  (`TauCeti.Floer.PSSPlane.integrableOn_sobolevDensity_covectorPullback`), and for any `C¹` field
-  with compact support it has integrable density beyond every height of the end of the positive
-  plane (`TauCeti.Floer.PSSPlane.integrableOn_sobolevDensity_covectorPullback_positive`). On the
-  part `ε s ≥ 2` of the end, the formal adjoint of the cylindrical end data on `η'` is `det (dφ)`
-  times `D_u^* η` (`TauCeti.SymplecticForm.floerLinearizationAdjoint_covectorPullback_of_chart`). On
-  the positive plane, whose end lies at `s → ∞` in end coordinates, the estimate of the adjoint of a
-  half-cylinder at a nondegenerate orbit then bounds the `W^{1,2}` energy of `η'` by
-  `∫ ‖w‖² ‖D_u^* η‖²` over the plane, by
-  `exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_positive`.
-  The adjoint on `η'` is the Jacobian `det (dφ) = (2π ‖w‖)²` times `D_u^* η`, so its squared
-  norm carries the Jacobian twice; the change of variables absorbs one copy, leaving the weight
-  `4π² ‖w‖²`. The kernel of `D_u^*` is the cokernel of `D_u`. Every PSS plane is the positive
-  plane for the Hamiltonian `ε H(ε t)` (`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the
-  estimate covers the negative plane as well. This is the plane counterpart of the end estimate
-  of the adjoint on the pair of pants
-  (`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint`);
+  ({forward}`TauCeti.SymplecticForm.exists_tendstoUniformlyOn_sliceDefect_of_finite_energy`). So the
+  end estimate holds for such planes
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization_of_finite_energy)}`exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization_of_finite_energy`).
+* *The formal adjoint.* A covector field $`\eta` is read in end coordinates as the $`(0, 1)`-form
+  $`\eta' = \eta (\varphi \cdot) \circ (a + b J)` ({name}`TauCeti.Floer.covectorPullback`); for a
+  $`C^1` field with compact support in the end, $`\eta'` has integrable $`W^{1,2}` energy density
+  over the cylinder
+  ({forward}`TauCeti.Floer.PSSPlane.integrableOn_sobolevDensity_covectorPullback`), and for any
+  $`C^1` field with compact support it has integrable density beyond every height of the end of the
+  positive plane
+  ({forward}`TauCeti.Floer.PSSPlane.integrableOn_sobolevDensity_covectorPullback_positive`). On the
+  part $`\varepsilon s \ge 2` of the end, the formal adjoint of the cylindrical end data on $`\eta'`
+  is $`\det(d\varphi)` times $`D_u^* \eta`
+  ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_covectorPullback_of_chart`). On the
+  positive plane, whose end lies at $`s \to \infty` in end coordinates, the estimate of the adjoint
+  of a half-cylinder at a nondegenerate orbit then bounds the $`W^{1,2}` energy of $`\eta'` by
+  $`\int \|w\|^2 \|D_u^* \eta\|^2` over the plane, by
+  {forward (full := TauCeti.SymplecticForm.exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_positive)}`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_positive`.
+  The adjoint on $`\eta'` is the Jacobian $`\det(d\varphi) = (2\pi \|w\|)^2` times $`D_u^* \eta`, so
+  its squared norm carries the Jacobian twice; the change of variables absorbs one copy, leaving the
+  weight $`4\pi^2 \|w\|^2`. The kernel of $`D_u^*` is the cokernel of $`D_u`. Every PSS plane is the
+  positive plane for the Hamiltonian $`\varepsilon H(\varepsilon t)`
+  ({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the estimate covers the negative
+  plane as well. This is the plane counterpart of the end estimate of the adjoint on the pair of
+  pants
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.SemiFredholm")}`TauCeti.SymplecticForm.exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint`);
   both are instances of the adjoint end estimate in a holomorphic end chart
-  (`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart`).
+  ({name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart)}`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart`).
 
-The end estimate is the end ingredient of the semi-Fredholm estimate of `D_u` on the plane, on
+The end estimate is the end ingredient of the semi-Fredholm estimate of $`D_u` on the plane, on
 which the counts of PSS planes rest. The target is a symplectic vector space throughout.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   Fredholm theory of the perturbed planes of the PSS maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1,
   on the semi-Fredholm estimate on punctured Riemann surfaces with cylindrical ends.
 -/
 
@@ -130,8 +141,8 @@ private theorem perturbation_apply_eq_mul (p : PSSPlane) (H : ℝ → V → ℝ)
   rw [perturbation_def, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- For a Hamiltonian `H(t)` which is `C²` on `V`, the Hamiltonian vector field of every component
-of the perturbation of a PSS plane is differentiable. -/
+/-- For a Hamiltonian $`H(t)` which is $`C^2` on {lean}`V`, the Hamiltonian vector field of every
+component of the perturbation of a PSS plane is differentiable. -/
 theorem differentiableAt_hamiltonianVectorField_pssPlanePerturbation (ω : SymplecticForm V)
     {p : PSSPlane} {H : ℝ → V → ℝ} (hHs : ∀ t, ContDiff ℝ 2 (H t)) (w v : ℂ) (y : V) :
     DifferentiableAt ℝ (ω.hamiltonianVectorField (fun x ↦ p.perturbation H w x v)) y := by
@@ -140,8 +151,8 @@ theorem differentiableAt_hamiltonianVectorField_pssPlanePerturbation (ω : Sympl
     (by norm_num) _).const_smul _
 
 omit [FiniteDimensional ℝ V] in
-/-- For a Hamiltonian `H(t)` which is `C²` on `V`, every component of the perturbation of a PSS
-plane is differentiable near every point of `V`. -/
+/-- For a Hamiltonian $`H(t)` which is $`C^2` on {lean}`V`, every component of the perturbation of a
+PSS plane is differentiable near every point of {lean}`V`. -/
 private theorem eventually_differentiableAt_perturbation {p : PSSPlane} {H : ℝ → V → ℝ}
     (hHs : ∀ t, ContDiff ℝ 2 (H t)) (w v : ℂ) (y : V) :
     ∀ᶠ x in 𝓝 y, DifferentiableAt ℝ (fun x ↦ p.perturbation H w x v) x :=
@@ -149,8 +160,9 @@ private theorem eventually_differentiableAt_perturbation {p : PSSPlane} {H : ℝ
     rw [perturbation_apply_eq_mul]
     exact ((hHs _).differentiable two_ne_zero x).const_mul _
 
-/-- At a point `ζ = (s, t)` of the end with `ε s ≥ 2`, the components of the perturbation of a PSS
-plane pulled back along the end lift are those of the cylindrical datum `H(t) dt`. -/
+/-- At a point $`\zeta = (s, t)` of the end with $`\varepsilon s \ge 2`, the components of the
+perturbation of a PSS plane pulled back along the end lift are those of the cylindrical datum
+$`H(t)\, dt`. -/
 private theorem perturbationPullback_realChart_cylindricalEndLift_eq_of_two_le {X : Type*}
     {p : PSSPlane} {H : ℝ → X → ℝ} (hH : Periodic H 1) {ζ : ℝ × ℝ} (hζ : 2 ≤ p.endSign * ζ.1) :
     perturbationPullback (realChart p.cylindricalEndLift)
@@ -167,12 +179,14 @@ private theorem perturbationPullback_realChart_cylindricalEndLift_eq_of_two_le {
   beta_reduce
   rw [Real.smoothTransition.one_of_one_le (by linarith), one_mul]
 
-/-- **The linearized operator of a PSS plane on its end.** Let `u` solve the Floer equation for
-the perturbation of the PSS plane `p` at the point `φ(ζ)` of the end, with `ζ = (s, t)` and
-`ε s ≥ 2`, where `φ` is the end lift and `ε = p.endSign`, and let each `H(t)` be `C²` on `V`.
-Read in the end coordinates, the linearized operator along `u ∘ φ` in the direction `ξ ∘ φ`, for
-the cylindrical datum `H(t) dt` and the structures `J(φ(·), ·)`, is `a D_u ξ - b J D_u ξ`, where
-`D_u ξ` is the linearized operator in the coordinate of `ℂ` at `φ(ζ)` and `(a, b) = dφ (1, 0)`. -/
+/-- *The linearized operator of a PSS plane on its end.* Let {lean}`u` solve the Floer equation for
+the perturbation of the PSS plane {lean}`p` at the point $`\varphi(\zeta)` of the end, with
+$`\zeta = (s, t)` and $`\varepsilon s \ge 2`, where $`\varphi` is the end lift and $`\varepsilon` =
+{lean}`p.endSign`, and let each $`H(t)` be $`C^2` on {lean}`V`. Read in the end coordinates, the
+linearized operator along $`u \circ \varphi` in the direction $`\xi \circ \varphi`, for the
+cylindrical datum $`H(t)\, dt` and the structures $`J(\varphi(\cdot), \cdot)`, is
+$`a D_u \xi - b J D_u \xi`, where $`D_u \xi` is the linearized operator in the coordinate of
+$`\mathbb{C}` at $`\varphi(\zeta)` and $`(a, b) = d\varphi(1, 0)`. -/
 theorem floerLinearization_comp_realChart_cylindricalEndLift (ω : SymplecticForm V)
     {p : PSSPlane} {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ∀ t, ContDiff ℝ 2 (H t))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {u ξ : ℝ × ℝ → V} {ζ : ℝ × ℝ}
@@ -213,15 +227,19 @@ theorem floerLinearization_comp_realChart_cylindricalEndLift (ω : SymplecticFor
   obtain ⟨hKs, hKt⟩ := perturbationPullback_realChart_cylindricalEndLift_eq_of_two_le hH hζ
   exact ω.floerLinearization_congr_data _ _ rfl hKs.symm hKt.symm
 
-/-- **The zeroth-order part of the linearized operator on the end, off solutions.** Let `u` be
-differentiable at the point `φ(ζ)` of the end of the PSS plane `p`, with `ζ = (s, t)` and
-`ε s ≥ 2`, where `φ` is the end lift and `ε = p.endSign`, and let each `H(t)` be `C²` on `V`. Read
-in the end coordinates, the zeroth-order part of the linearized operator of the cylindrical datum
-`H(t) dt` along `u ∘ φ`, with the structures `J(φ(·), ·)`, is `a C - b J C - b (dJ(·)) F`, where
-`C` and `F` are the zeroth-order part of the linearized operator and the Floer operator in the
-coordinate of `ℂ` at `φ(ζ)`, `J = J(φ(ζ), u(φ(ζ)))`, `dJ` is the target derivative of
-`J(φ(ζ), ·)` and `(a, b) = dφ (1, 0)`. Where `u` solves the Floer equation, `F = 0`
-(`TauCeti.SymplecticForm.floerLinearizationCoeff_comp_realChart_cylindricalEndLift_apply`). -/
+/-- *The zeroth-order part of the linearized operator on the end, off solutions.* Let {lean}`u` be
+differentiable at the point $`\varphi(\zeta)` of the end of the PSS plane {lean}`p`, with
+$`\zeta = (s, t)` and $`\varepsilon s \ge 2`, where $`\varphi` is the end lift and $`\varepsilon` =
+{lean}`p.endSign`, and let each $`H(t)` be $`C^2` on {lean}`V`. Read in the end coordinates, the
+zeroth-order part of the linearized operator of the cylindrical datum $`H(t)\, dt` along
+$`u \circ \varphi`, with the structures $`J(\varphi(\cdot), \cdot)`, is
+$`a(C) - b(J, C) - b(\operatorname{dJ}(\cdot), F)`, where $`C` and $`F` are the zeroth-order part of
+the linearized operator and the Floer operator in the coordinate of $`\mathbb{C}` at
+$`\varphi(\zeta)`, $`J = J(\varphi(\zeta), u(\varphi(\zeta)))`, $`dJ` is the target derivative of
+$`J(\varphi(\zeta), \cdot)` and $`(a, b) = d\varphi(1, 0)`. Where {lean}`u` solves the Floer
+equation, $`F = 0`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Sobolev")}`TauCeti.SymplecticForm.floerLinearizationCoeff_comp_realChart_cylindricalEndLift_apply`).
+-/
 theorem floerLinearizationCoeff_comp_realChart_cylindricalEndLift_eq_sub (ω : SymplecticForm V)
     {p : PSSPlane} {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ∀ t, ContDiff ℝ 2 (H t))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {u : ℝ × ℝ → V} {ζ : ℝ × ℝ}
@@ -263,10 +281,10 @@ theorem floerLinearizationCoeff_comp_realChart_cylindricalEndLift_eq_sub (ω : S
   obtain ⟨hKs, hKt⟩ := perturbationPullback_realChart_cylindricalEndLift_eq_of_two_le hH hζ
   exact ω.floerLinearizationCoeff_congr_data _ rfl hKs.symm hKt.symm
 
-/-- **The operator in end coordinates, pointwise.** Under the hypotheses of
-`floerLinearization_comp_realChart_cylindricalEndLift`, if moreover `‖J‖ ≤ B` at `φ(ζ)`, then the
-linearized operator read in end coordinates satisfies
-`‖D' (ξ ∘ φ)‖² ≤ (1 + B²) det (dφ) ‖D_u ξ‖²` at `ζ`. -/
+/-- *The operator in end coordinates, pointwise.* Under the hypotheses of
+{name}`floerLinearization_comp_realChart_cylindricalEndLift`, if moreover $`\|J\| \le B` at
+$`\varphi(\zeta)`, then the linearized operator read in end coordinates satisfies
+$`\|D'(\xi \circ \varphi)\|^2 \le (1 + B^2) \det(d\varphi) \|D_u \xi\|^2` at {lean}`ζ`. -/
 theorem norm_floerLinearization_comp_realChart_cylindricalEndLift_sq_le (ω : SymplecticForm V)
     {p : PSSPlane} {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ∀ t, ContDiff ℝ 2 (H t))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {u ξ : ℝ × ℝ → V} {ζ : ℝ × ℝ}
@@ -303,12 +321,14 @@ theorem norm_floerLinearization_comp_realChart_cylindricalEndLift_sq_le (ω : Sy
   have h := ContinuousLinearMap.norm_smul_add_smul_apply_sq_le _ hB a (-b) D
   rwa [neg_sq, neg_smul, ← sub_eq_add_neg, mul_assoc] at h
 
-/-- **The Floer operator of a PSS plane on its end.** Let `ζ = (s, t)` with `ε s ≥ 2`, where `φ`
-is the end lift of the PSS plane `p` and `ε = p.endSign`, and let the Floer data `(J, K_s, K_t)` at
-`φ(ζ)` be the structures `J_e(t)` and the components of the perturbation of `p` for a jointly `C²`
-Hamiltonian `H` of period one. Read in the end coordinates, the Floer operator of the cylindrical
-data `(J_e, 0, H(t) dt)` along `w ∘ φ` at `ζ` is `a F(w) - b J_e F(w)`, where `F(w)` is the Floer
-operator in the coordinate of `ℂ` at `φ(ζ)` and `(a, b) = dφ (1, 0)`. -/
+/-- *The Floer operator of a PSS plane on its end.* Let $`\zeta = (s, t)` with
+$`\varepsilon s \ge 2`, where $`\varphi` is the end lift of the PSS plane {lean}`p` and
+$`\varepsilon` = {lean}`p.endSign`, and let the Floer data $`(J, K_s, K_t)` at $`\varphi(\zeta)` be
+the structures $`J_e(t)` and the components of the perturbation of {lean}`p` for a jointly $`C^2`
+Hamiltonian {lean}`H` of period one. Read in the end coordinates, the Floer operator of the
+cylindrical data $`(J_e, 0, H(t) dt)` along $`w \circ \varphi` at {lean}`ζ` is
+$`a F(w) - b J_e F(w)`, where $`F(w)` is the Floer operator in the coordinate of $`\mathbb{C}` at
+$`\varphi(\zeta)` and $`(a, b) = d\varphi(1, 0)`. -/
 theorem floerOperator_comp_realChart_cylindricalEndLift (ω : SymplecticForm V) {p : PSSPlane}
     {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V}
@@ -350,10 +370,10 @@ theorem floerOperator_comp_realChart_cylindricalEndLift (ω : SymplecticForm V) 
     hw
   rwa [hJ] at h
 
-/-- **Solutions of the Floer equation of a PSS plane solve the end equation.** Under the
-hypotheses of `floerOperator_comp_realChart_cylindricalEndLift`, if the Floer operator of `w`
-vanishes at `φ(ζ)`, then so does the Floer operator of the cylindrical data along `w ∘ φ` at
-`ζ`. -/
+/-- *Solutions of the Floer equation of a PSS plane solve the end equation.* Under the hypotheses of
+{name}`floerOperator_comp_realChart_cylindricalEndLift`, if the Floer operator of {lean}`w` vanishes
+at $`\varphi(\zeta)`, then so does the Floer operator of the cylindrical data along
+$`w \circ \varphi` at {lean}`ζ`. -/
 theorem floerOperator_comp_realChart_cylindricalEndLift_eq_zero (ω : SymplecticForm V)
     {p : PSSPlane} {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V}
@@ -371,12 +391,12 @@ theorem floerOperator_comp_realChart_cylindricalEndLift_eq_zero (ω : Symplectic
   rw [ω.floerOperator_comp_realChart_cylindricalEndLift hH hHs hζ hJ hKs hKt hw, hF, smul_zero,
     map_zero, smul_zero, sub_zero]
 
-/-- **Inverting the end law of the Floer operator of a PSS plane.** Under the hypotheses of
-`floerOperator_comp_realChart_cylindricalEndLift`, the Jacobian of the end lift `φ` at `ζ` times
-`‖F(w)‖²` at `φ(ζ)` is at most `((1 + ‖J_e‖) ‖F'‖)²` for the Floer operator `F'` of the cylindrical
-data along `w ∘ φ` at `ζ`: the Jacobian is `a² + b²` for `(a, b) = dφ (1, 0)`, and
-`F' = a F(w) - b J_e F(w)` is inverted by
-`TauCeti.AlmostComplexStructure.mul_norm_le_mul_norm_smul_sub_smul`. -/
+/-- *Inverting the end law of the Floer operator of a PSS plane.* Under the hypotheses of
+{name}`floerOperator_comp_realChart_cylindricalEndLift`, the Jacobian of the end lift $`\varphi` at
+{lean}`ζ` times $`\|F(w)\|^2` at $`\varphi(\zeta)` is at most $`((1 + \|J_e\|) \|F'\|)^2` for the
+Floer operator $`F'` of the cylindrical data along $`w \circ \varphi` at {lean}`ζ`: the Jacobian is
+$`a^2 + b^2` for $`(a, b) = d\varphi(1, 0)`, and $`F' = a F(w) - b J_e F(w)` is inverted by
+{name}`TauCeti.AlmostComplexStructure.mul_norm_le_mul_norm_smul_sub_smul`. -/
 theorem det_mul_norm_floerOperator_sq_le_comp_realChart_cylindricalEndLift (ω : SymplecticForm V)
     {p : PSSPlane} {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V}
@@ -409,9 +429,9 @@ theorem det_mul_norm_floerOperator_sq_le_comp_realChart_cylindricalEndLift (ω :
         rw [mul_pow, Real.sq_sqrt hD.le]
     _ ≤ _ := pow_le_pow_left₀ (by positivity) h 2
 
-/-- The linearized operator of a PSS plane applied to a `C¹` section `ξ` with compact support in a
-set `Ω`, along a map `u` which is `C¹` on `Ω` with `J` also `C¹` along `u` there, is continuous
-on the plane and has compact support. -/
+/-- The linearized operator of a PSS plane applied to a $`C^1` section {lean}`ξ` with compact
+support in a set {lean}`Ω`, along a map {lean}`u` which is $`C^1` on {lean}`Ω` with {lean}`J` also
+$`C^1` along {lean}`u` there, is continuous on the plane and has compact support. -/
 private theorem continuous_floerLinearization_perturbation (ω : SymplecticForm V)
     {p : PSSPlane} {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {u ξ : ℝ × ℝ → V} {Ω : Set (ℝ × ℝ)}
@@ -430,11 +450,12 @@ private theorem continuous_floerLinearization_perturbation (ω : SymplecticForm 
       (fun _ _ ↦ (contDiff_uncurry_perturbation (p := p) hH hHs Complex.I).contDiffAt) hu hξ hξΩ,
     ω.hasCompactSupport_floerLinearization _ _ _ u hξc⟩
 
-/-- **The half-cylinder estimate at the end of a PSS plane.** Under the convergence hypotheses of
-`exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization`, there are `C₁`,
-`B` and `R₀` such that on every band `[a, b]` with `ε s ≥ R₀`, the structure `J_e` is bounded by
-`B` along `u ∘ φ`, and the linearized operator of the cylindrical end data along `u ∘ φ` controls
-the `W^{1,2}` energy of sections of period one in `t` vanishing on the two boundary slices. -/
+/-- *The half-cylinder estimate at the end of a PSS plane.* Under the convergence hypotheses of
+{forward}`exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization`, there are
+$`C_1`, $`B` and $`R_0` such that on every band $`[a, b]` with $`\varepsilon s \ge R_0`, the
+structure $`J_e` is bounded by $`B` along $`u \circ \varphi`, and the linearized operator of the
+cylindrical end data along $`u \circ \varphi` controls the $`W^{1,2}` energy of sections of period
+one in $`t` vanishing on the two boundary slices. -/
 private theorem exists_setIntegral_le_mul_setIntegral_floerLinearization_comp_realChart
     (ω : SymplecticForm V) (p : PSSPlane) {H : ℝ → V → ℝ} (hHs : ContDiff ℝ 2 (uncurry H))
     {L : ℝ≥0} (hX : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {x : ℝ → V}
@@ -486,10 +507,11 @@ private theorem exists_setIntegral_le_mul_setIntegral_floerLinearization_comp_re
   exact ⟨C₁, B, R₀, fun a b hab hR ↦ ⟨fun s hs ↦ (hR₀ s (hR s hs)).2,
     fun ξ hξ hper ha hb ↦ hest hξ hper hab (fun s hs ↦ (hR₀ s (hR s hs)).1) ha hb⟩⟩
 
-/-- **Comparing the two operators on a band.** On a band `[a, b]` of the end where `ε s > r`,
-`ε s ≥ 2` and `‖J_e‖ ≤ B` along `u ∘ φ`, the `L²` norm of the linearized operator of the
-cylindrical end data along `u ∘ φ` on `ξ ∘ φ` is at most `1 + B²` times the `L²` norm over the
-plane of the linearized operator `D_u ξ` of the perturbation of the plane. -/
+/-- *Comparing the two operators on a band.* On a band $`[a, b]` of the end where
+$`\varepsilon s > r`, $`\varepsilon s \ge 2` and $`\|J_e\| \le B` along $`u \circ \varphi`, the
+$`L^2` norm of the linearized operator of the cylindrical end data along $`u \circ \varphi` on
+$`\xi \circ \varphi` is at most $`1 + B^2` times the $`L^2` norm over the plane of the linearized
+operator $`D_u \xi` of the perturbation of the plane. -/
 private theorem setIntegral_norm_floerLinearization_comp_realChart_sq_le (ω : SymplecticForm V)
     {p : PSSPlane} {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V}
@@ -566,19 +588,20 @@ private theorem setIntegral_norm_floerLinearization_comp_realChart_sq_le (ω : S
         (p.setIntegral_det_mul_comp_realChart_cylindricalEndLift_le_integral
           (fun _ ↦ sq_nonneg _) hDi a b) (by positivity)
 
-/-- **The end estimate on a PSS plane.** Let `u` be `C¹` on a part `‖w‖ > exp (2π r)` of the end
-of the PSS plane `p`, solving there the Floer equation for the perturbation of a jointly `C²`
-period-one Hamiltonian `H`. Suppose that, with `φ` the end lift and
-`ε = p.endSign`, the loops `t ↦ u(φ(ε s, t))` converge uniformly as `s → ∞` to an orbit `x` of
-`H` starting at a nondegenerate fixed point of the time-one map, while the slice defect
-`∂t (u ∘ φ) - X_{H_t}(u ∘ φ)` at `(ε s, t)` tends uniformly to zero, and that from `ε s > r` on,
-`J(φ(s, t)) = J_e(t)` for a `C¹` family `J_e` compatible along `x`. Then there are `C` and `R`
-such that every `C²` section `ξ` with compact support in the part `‖w‖ > exp (2π R)` of the end
-satisfies
+/-- *The end estimate on a PSS plane.* Let {lean}`u` be $`C^1` on a part $`\|w\| > \exp (2\pi r)` of
+the end of the PSS plane {lean}`p`, solving there the Floer equation for the perturbation of a
+jointly $`C^2` period-one Hamiltonian {lean}`H`. Suppose that, with $`\varphi` the end lift and
+$`\varepsilon` = {lean}`p.endSign`, the loops $`t \mapsto u(\varphi(\varepsilon s, t))` converge
+uniformly as $`s \to \infty` to an orbit {lean}`x` of {lean}`H` starting at a nondegenerate fixed
+point of the time-one map, while the slice defect
+$`\partial t (u \circ \varphi) - X_{H_t}(u \circ \varphi)` at $`(\varepsilon s, t)` tends uniformly
+to zero, and that from $`\varepsilon s > r` on, $`J(\varphi(s, t)) = J_e(t)` for a $`C^1` family
+$`J_e` compatible along {lean}`x`. Then there are $`C` and $`R` such that every $`C^2` section
+$`\xi` with compact support in the part $`\|w\| > \exp (2\pi R)` of the end satisfies
 
-`∫_{ℝ × [0, 1]} (‖∂s (ξ ∘ φ)‖² + ‖∂t (ξ ∘ φ)‖² + ‖ξ ∘ φ‖²) ≤ C ∫ ‖D_u ξ‖²`
+$`\int_{\mathbb{R} \times [0, 1]} (\|\partial s (\xi \circ \varphi)\|^2 + \|\partial t (\xi \circ \varphi)\|^2 + \|\xi \circ \varphi\|^2) \le C \int \|D_u \xi\|^2`
 
-for the linearized Floer operator `D_u` of the perturbation of the plane, the integral on the
+for the linearized Floer operator $`D_u` of the perturbation of the plane, the integral on the
 right being over the plane. -/
 theorem exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization
     (ω : SymplecticForm V) (p : PSSPlane) {H : ℝ → V → ℝ} (hH : Periodic H 1)
@@ -663,10 +686,11 @@ theorem exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearizat
             (le_max_right _ _))
     _ = _ := by ring
 
-/-- **The slice defect at the end of a decaying plane.** If the loops of `u` along the end come
-within `A exp (-κ s)` of an orbit `x` of `H` in `C¹`, for large `s`, with `κ > 0`, and the suspended
-Hamiltonian vector field is `L`-Lipschitz, then the slice defect `∂t (u ∘ φ) - X_{H_t}(u ∘ φ)` at
-`(ε s, t)` tends uniformly to zero as `s → ∞`. -/
+/-- *The slice defect at the end of a decaying plane.* If the loops of {lean}`u` along the end come
+within $`A \exp(-\kappa s)` of an orbit {lean}`x` of {lean}`H` in $`C^1`, for large $`s`, with
+$`\kappa > 0`, and the suspended Hamiltonian vector field is {lean}`L`-Lipschitz, then the slice
+defect $`\partial t (u \circ \varphi) - X_{H_t}(u \circ \varphi)` at $`(\varepsilon s, t)` tends
+uniformly to zero as $`s \to \infty`. -/
 private theorem tendstoUniformlyOn_sliceDefect_of_le_exp (ω : SymplecticForm V) (p : PSSPlane)
     {H : ℝ → V → ℝ} {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H))
     {u : ℝ × ℝ → V} {x : ℝ → V} {κ A : ℝ} (hκ : 0 < κ)
@@ -704,10 +728,10 @@ private theorem tendstoUniformlyOn_sliceDefect_of_le_exp (ω : SymplecticForm V)
 
 /-! ### The formal adjoint on the end -/
 
-/-- On the positive PSS plane, where `J` is a `C¹` end structure `J_e(t)` beyond `s > r` in end
-coordinates and `u` is `C¹` on the part `‖w‖ > exp (2π r)`, the formal adjoint of the perturbation
-of the plane on a `C¹` covector field with compact support in that part has integrable square norm
-against the weight `4π² ‖w‖²`. -/
+/-- On the positive PSS plane, where {lean}`J` is a $`C^1` end structure $`J_e(t)` beyond $`s > r`
+in end coordinates and {lean}`u` is $`C^1` on the part $`\|w\| > \exp (2\pi r)`, the formal adjoint
+of the perturbation of the plane on a $`C^1` covector field with compact support in that part has
+integrable square norm against the weight $`4\pi^2 \|w\|^2`. -/
 private theorem integrable_mul_norm_floerLinearizationAdjoint_sq_positive (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V}
@@ -730,32 +754,37 @@ private theorem integrable_mul_norm_floerLinearizationAdjoint_sq_positive (ω : 
     (fun _ _ ↦ (contDiff_uncurry_perturbation (p := positive) hH hHs Complex.I).contDiffAt) hu
     (by fun_prop) hη subset_rfl hηc hηr
 
-/-- **The end estimate of the formal adjoint on the positive PSS plane.** Let `u` be `C²` on a part
-`‖w‖ > exp (2π r)` of the end of the positive PSS plane, solving there the Floer equation for the
-perturbation of a jointly `C²` period-one Hamiltonian `H`, with `J` compatible along `u` there.
-Suppose that, with `φ(s, t) = exp (2π (s + i t))` the end lift, the loops `t ↦ u(φ(s, t))` converge
-uniformly as `s → ∞` to an orbit `x` of `H` starting at a nondegenerate fixed point of the
-time-one map, while the slice defect `∂t (u ∘ φ) - X_{H_t}(u ∘ φ)` tends uniformly to zero, and
-that from `s > r` on, `J(φ(s, t)) = J_e(t)` for a `C²` family `J_e` compatible along `x`. Then there
-are `C` and `R` such that every `C²` covector field `η` with compact support in the part
-`‖w‖ > exp (2π R)` of the end satisfies
+/-- *The end estimate of the formal adjoint on the positive PSS plane.* Let {lean}`u` be $`C^2` on a
+part $`\|w\| > \exp (2\pi r)` of the end of the positive PSS plane, solving there the Floer equation
+for the perturbation of a jointly $`C^2` period-one Hamiltonian {lean}`H`, with {lean}`J` compatible
+along {lean}`u` there. Suppose that, with $`\varphi(s, t) = \exp(2\pi (s + i t))` the end lift, the
+loops $`t \mapsto u(\varphi(s, t))` converge uniformly as $`s \to \infty` to an orbit {lean}`x` of
+{lean}`H` starting at a nondegenerate fixed point of the time-one map, while the slice defect
+$`\partial t (u \circ \varphi) - X_{H_t}(u \circ \varphi)` tends uniformly to zero, and that from
+$`s > r` on, $`J(\varphi(s, t)) = J_e(t)` for a $`C^2` family $`J_e` compatible along {lean}`x`.
+Then there are $`C` and $`R` such that every $`C^2` covector field $`\eta` with compact support in
+the part $`\|w\| > \exp (2\pi R)` of the end satisfies
 
-`∫_{ℝ × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ C ∫ ‖w‖² ‖D_u^* η (w)‖²`
+$`\int_{\mathbb{R} \times [0, 1]} (\|\partial s \eta'\|^2 + \|\partial t \eta'\|^2 + \|\eta'\|^2) \le C \int \|w\|^2 \|D_u^* \eta(w)\|^2`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator of the perturbation of the plane,
-where `η' = η (φ ·) ∘ (a + b J)` is `η` read in end coordinates as a `(0, 1)`-form
-(`TauCeti.Floer.covectorPullback`), the integral on the right being over the plane.
+for the formal adjoint $`D_u^*` of the linearized Floer operator of the perturbation of the plane,
+where $`\eta' = \eta (\varphi \cdot) \circ (a + b J)` is $`\eta` read in end coordinates as a
+$`(0, 1)`-form ({name}`TauCeti.Floer.covectorPullback`), the integral on the right being over the
+plane.
 
-The weight `‖w‖²` is, up to `4π²`, the Jacobian of the end lift; it is comparable on the end to the
-inverse of the weight `TauCeti.Floer.PSSPlane.cylindricalWeight` of the Sobolev space of the plane,
-as for the dual of `W^{1,2}`. Every PSS plane is the positive plane for the Hamiltonian `ε H(ε t)`
-(`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the estimate applies to the negative plane
-as well.
+The weight $`\|w\|^2` is, up to $`4\pi^2`, the Jacobian of the end lift; it is comparable on the end
+to the inverse of the weight
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Sobolev")}`TauCeti.Floer.PSSPlane.cylindricalWeight`
+of the Sobolev space of the plane, as for the dual of $`W^{1,2}`. Every PSS plane is the positive
+plane for the Hamiltonian $`\varepsilon H(\varepsilon t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the estimate applies to the negative
+plane as well.
 
 This is the plane counterpart of the end estimate of the adjoint on the pair of pants,
-`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint`; both are
-instances of the adjoint end estimate in a holomorphic end chart,
-`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart`. -/
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.SemiFredholm")}`TauCeti.SymplecticForm.exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint`;
+both are instances of the adjoint end estimate in a holomorphic end chart,
+{name}`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart`.
+-/
 theorem
     exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_positive
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
@@ -845,19 +874,21 @@ section InnerProductSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The asymptotic orbit of a finite-energy PSS plane.** Let `u` be `C³` on a part `‖w‖ > r` of
-the end of the PSS plane `p`, with image in a compact set `K`, solving there the Floer equation for
-the perturbation of a jointly `C³` period-one Hamiltonian `H` whose suspended vector field is
-globally Lipschitz, with finite energy there. Suppose that the structures are cylindrical there,
-`J(w) = J_t` with `t` the angular coordinate of `w`, for a one-periodic `C²` family `J_t` which is
-tamed by `ω` on `K`, and that every one-periodic orbit of `H` in `K` is nondegenerate. Then there
-are a one-periodic orbit `x` of `H` in `K` and a height `a`, with the part `‖w‖ > exp (2π a)` of
-the plane inside the part `‖w‖ > r`, such that in the coordinates of the end lift `φ`, from
-`ε s > a` on, `J(φ(s, t)) = J_t`, and the loops `t ↦ u(φ(ε s, t))` converge uniformly to `x` as
-`s → ∞` while the slice defect `∂t (u ∘ φ) - X_{H_t}(u ∘ φ)` at `(ε s, t)` tends uniformly to
-zero. These are the hypotheses of the end estimates of `D_u` and of its formal adjoint; they follow
-from the exponential decay of the end
-(`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`). -/
+/-- *The asymptotic orbit of a finite-energy PSS plane.* Let {lean}`u` be $`C^3` on a part
+$`\|w\| > r` of the end of the PSS plane {lean}`p`, with image in a compact set {lean}`K`, solving
+there the Floer equation for the perturbation of a jointly $`C^3` period-one Hamiltonian {lean}`H`
+whose suspended vector field is globally Lipschitz, with finite energy there. Suppose that the
+structures are cylindrical there, $`J(w) = J_t` with $`t` the angular coordinate of $`w`, for a
+one-periodic $`C^2` family $`J_t` which is tamed by {lean}`ω` on {lean}`K`, and that every
+one-periodic orbit of {lean}`H` in {lean}`K` is nondegenerate. Then there are a one-periodic orbit
+$`x` of {lean}`H` in {lean}`K` and a height $`a`, with the part $`\|w\| > \exp (2\pi a)` of the
+plane inside the part $`\|w\| > r`, such that in the coordinates of the end lift $`\varphi`, from
+$`\varepsilon s > a` on, $`J(\varphi(s, t)) = J_t`, and the loops
+$`t \mapsto u(\varphi(\varepsilon s, t))` converge uniformly to $`x` as $`s \to \infty` while the
+slice defect $`\partial t (u \circ \varphi) - X_{H_t}(u \circ \varphi)` at $`(\varepsilon s, t)`
+tends uniformly to zero. These are the hypotheses of the end estimates of $`D_u` and of its formal
+adjoint; they follow from the exponential decay of the end
+({name}`exists_pos_eventually_norm_sub_add_norm_fderiv_sub_le_exp_pssPlanePerturbation`). -/
 theorem exists_tendstoUniformlyOn_sliceDefect_of_finite_energy (ω : SymplecticForm V)
     (p : PSSPlane) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 3 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V} (hK : IsCompact K)
@@ -921,21 +952,21 @@ theorem exists_tendstoUniformlyOn_sliceDefect_of_finite_energy (ω : SymplecticF
     ContinuousLinearEquiv.symm_apply_apply, apply_im_endCoord_cylindricalEndLift hJqper,
     Complex.equivRealProdCLM_symm_apply_im]
 
-/-- **The end estimate on a finite-energy PSS plane.** Let `u` be `C³` on a part `‖w‖ > r` of the
-end of the PSS plane `p`, with image in a compact set `K`, solving there the Floer equation for
-the perturbation of a jointly `C³` period-one Hamiltonian `H` whose suspended vector field is
-globally Lipschitz, with finite energy there. Suppose that the structures are cylindrical there,
-`J(w) = J_t` with `t` the angular coordinate of `w`, for a one-periodic `C²` family `J_t` which is
-compatible with `ω` on `K`, and that every one-periodic orbit of `H` in `K` is nondegenerate.
-Then there are `C` and `R` such that every `C²` section `ξ` with compact support in the part
-`‖w‖ > exp (2π R)` of the end satisfies
+/-- *The end estimate on a finite-energy PSS plane.* Let {lean}`u` be $`C^3` on a part $`\|w\| > r`
+of the end of the PSS plane {lean}`p`, with image in a compact set {lean}`K`, solving there the
+Floer equation for the perturbation of a jointly $`C^3` period-one Hamiltonian {lean}`H` whose
+suspended vector field is globally Lipschitz, with finite energy there. Suppose that the structures
+are cylindrical there, $`J(w) = J_t` with $`t` the angular coordinate of $`w`, for a one-periodic
+$`C^2` family $`J_t` which is compatible with {lean}`ω` on {lean}`K`, and that every one-periodic
+orbit of {lean}`H` in {lean}`K` is nondegenerate. Then there are $`C` and $`R` such that every
+$`C^2` section $`\xi` with compact support in the part $`\|w\| > \exp (2\pi R)` of the end satisfies
 
-`∫_{ℝ × [0, 1]} (‖∂s (ξ ∘ φ)‖² + ‖∂t (ξ ∘ φ)‖² + ‖ξ ∘ φ‖²) ≤ C ∫ ‖D_u ξ‖²`
+$`\int_{\mathbb{R} \times [0, 1]} (\|\partial s (\xi \circ \varphi)\|^2 + \|\partial t (\xi \circ \varphi)\|^2 + \|\xi \circ \varphi\|^2) \le C \int \|D_u \xi\|^2`
 
-where `φ` is the end lift and `D_u` the linearized Floer operator of the perturbation of the
-plane. The end of `u` converges exponentially fast to a nondegenerate orbit
-(`exists_tendstoUniformlyOn_sliceDefect_of_finite_energy`), which gives the hypotheses of
-`exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization`. -/
+where $`\varphi` is the end lift and $`D_u` the linearized Floer operator of the perturbation of the
+plane. The end of {lean}`u` converges exponentially fast to a nondegenerate orbit
+({name}`exists_tendstoUniformlyOn_sliceDefect_of_finite_energy`), which gives the hypotheses of
+{name}`exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization`. -/
 theorem exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization_of_finite_energy
     (ω : SymplecticForm V) (p : PSSPlane) {H : ℝ → V → ℝ} (hH : Periodic H 1)
     (hHs : ContDiff ℝ 3 (uncurry H)) {L : ℝ≥0}
@@ -991,10 +1022,10 @@ namespace TauCeti.Floer.PSSPlane
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The Floer operator is continuous on the end.** On the part `‖w‖ > exp (2π r)` of the plane,
-where the structures `J` are the continuous family `J_e(t)` read in the end lift, the Floer
-operator of a `C¹` map for perturbation data `(P_s, P_t)` which are `C¹` on the whole plane is
-continuous. -/
+/-- *The Floer operator is continuous on the end.* On the part $`\|w\| > \exp (2\pi r)` of the
+plane, where the structures {lean}`J` are the continuous family $`J_e(t)` read in the end lift, the
+Floer operator of a $`C^1` map for perturbation data $`(P_s, P_t)` which are $`C^1` on the whole
+plane is continuous. -/
 theorem continuousOn_floerOperator_of_contDiff [FiniteDimensional ℝ V] (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V} {r : ℝ}
     (hJeq : ∀ ζ : ℝ × ℝ, r < ζ.1 → J (realChart positive.cylindricalEndLift ζ) = Je ζ.2)
@@ -1018,9 +1049,10 @@ theorem continuousOn_floerOperator_of_contDiff [FiniteDimensional ℝ V] (ω : S
     (hJz.clm_apply ((hd.clm_apply continuous_const).sub
       (hXt.comp (continuous_id.prodMk hw.continuous))).continuousAt)
 
-/-- If `J` is `C¹` along `u` and `u` is `C¹`, a `C¹` covector field `η` with compact support in the
-part `‖w‖ > exp (2π R)` of the end has integrable `W^{1,2}` energy density over `ℝ × [0, 1]` when
-read in end coordinates as the pulled-back form: in end coordinates it vanishes off a band. -/
+/-- If {lean}`J` is $`C^1` along {lean}`u` and {lean}`u` is $`C^1`, a $`C^1` covector field
+{lean}`η` with compact support in the part $`\|w\| > \exp (2\pi R)` of the end has integrable
+$`W^{1,2}` energy density over $`\mathbb{R} \times [0, 1]` when read in end coordinates as the
+pulled-back form: in end coordinates it vanishes off a band. -/
 theorem integrableOn_sobolevDensity_covectorPullback (p : PSSPlane)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {u : ℝ × ℝ → V} (hJ : ∀ z, ContDiffAt ℝ 1 (uncurry J) (z, u z))
     (hu : ContDiff ℝ 1 u) {η : ℝ × ℝ → V →L[ℝ] ℝ} (hη : ContDiff ℝ 1 η)
@@ -1054,9 +1086,10 @@ theorem integrableOn_sobolevDensity_covectorPullback (p : PSSPlane)
     exact covectorPullback_eq_zero_of_apply_eq_zero φ J u h'
   rw [sobolevDensity_congr_of_eventuallyEq h0, sobolevDensity_zero]
 
-/-- If `J` is `C¹` along `u` and `u` is `C¹`, a `C¹` covector field `η` with compact support, read
-in the end lift of the positive plane as the pulled-back form, has integrable `W^{1,2}` energy
-density on every half-cylinder `s > R`, `0 ≤ t ≤ 1`: far out on the end it vanishes. -/
+/-- If {lean}`J` is $`C^1` along {lean}`u` and {lean}`u` is $`C^1`, a $`C^1` covector field
+{lean}`η` with compact support, read in the end lift of the positive plane as the pulled-back form,
+has integrable $`W^{1,2}` energy density on every half-cylinder $`s > R`, $`0 \le t \le 1`: far out
+on the end it vanishes. -/
 theorem integrableOn_sobolevDensity_covectorPullback_positive {J : ℝ × ℝ → V → V →L[ℝ] V}
     {u : ℝ × ℝ → V} (hJ : ∀ z, ContDiffAt ℝ 1 (uncurry J) (z, u z)) (hu : ContDiff ℝ 1 u)
     {η : ℝ × ℝ → V →L[ℝ] ℝ} (hη : ContDiff ℝ 1 η) (hηc : HasCompactSupport η) (R : ℝ) :

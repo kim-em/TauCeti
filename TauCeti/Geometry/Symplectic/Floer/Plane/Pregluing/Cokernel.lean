@@ -8,54 +8,61 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Patching
 import TauCeti.Geometry.Symplectic.Floer.Plane.Fredholm
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel of the linearized operator along a pre-glued PSS plane
 
-Let `u` be a map of the positive PSS plane `ℂ`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose end,
-read in the end lift `φ(s, t) = exp (2π (s + i t))`, converges exponentially to a one-periodic
-orbit `x`, and let `v` be a Floer cylinder breaking off that end at `x`. Gluing the broken plane
-`(u, v)` starts from the pre-glued plane `w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R`, which
-is `u` up to the height `R - 1` of the end and the translate `v(s - 2R, t)` beyond `R + 1`.
+Let $`u` be a map of the positive PSS plane $`\mathbb{C}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose end, read in the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))`, converges exponentially to a one-periodic orbit $`x`, and
+let $`v` be a Floer cylinder breaking off that end at $`x`. Gluing the broken plane $`(u, v)` starts
+from the pre-glued plane $`w_R` = {forward_lean}`TauCeti.Floer.PSSPlane.preglueEnd x u v R`, which
+is $`u` up to the height $`R - 1` of the end and the translate $`v(s - 2R, t)` beyond $`R + 1`.
 
-If `u` and `v` are regular in the sense that the formal adjoints `D^*_u` and `D^*_v` satisfy
-injectivity estimates, the formal adjoint along `w_R` satisfies an injectivity estimate whose
-constant does not depend on `R`
-(`eventually_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates`
-in the namespace `TauCeti.Floer.PSSPlane`). This file draws the consequence for the
-realization `D_{w_R} : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized Floer operator along `w_R` for
-the cylindrical weight of the plane: for every large `R` at which its coefficient field on
-conformal jets is essentially bounded, the orthogonal complement of its range is zero
-(`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot` in the namespace
-`TauCeti.Floer.PSSPlane`). So the cokernel of the linearized operator along the pre-glued plane
-vanishes for long necks: the range of `D_{w_R}` is dense, and `D_{w_R}` is onto whenever its range
-is closed. This is the linear surjectivity on which the gluing of a Floer cylinder to the end of a
-regular PSS plane rests.
+If $`u` and $`v` are regular in the sense that the formal adjoints $`D^*_u` and $`D^*_v` satisfy
+injectivity estimates, the formal adjoint along $`w_R` satisfies an injectivity estimate whose
+constant does not depend on $`R`
+({name (full := TauCeti.Floer.PSSPlane.eventually_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates)}`eventually_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates`
+in the namespace {name}`TauCeti.Floer.PSSPlane`). This file draws the consequence for the
+realization $`D_{w_R} : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of the linearized Floer
+operator along $`w_R` for the cylindrical weight of the plane: for every large $`R` at which its
+coefficient field on conformal jets is essentially bounded, the orthogonal complement of its range
+is zero
+({forward (full := TauCeti.Floer.PSSPlane.eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot)}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot`
+in the namespace {name}`TauCeti.Floer.PSSPlane`). So the cokernel of the linearized operator along
+the pre-glued plane vanishes for long necks: the range of $`D_{w_R}` is dense, and $`D_{w_R}` is
+onto whenever its range is closed. This is the linear surjectivity on which the gluing of a Floer
+cylinder to the end of a regular PSS plane rests.
 
 The proof applies the vanishing of the cokernel of a PSS plane under an injectivity estimate,
-`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_positive_eq_bot`, to `w_R`,
-which is `C³` when `u`, `v` and the orbit `x` are (`TauCeti.Floer.PSSPlane.contDiff_preglueEnd`).
-It is the plane counterpart of the vanishing of the cokernel along a pair of pants pre-glued at an
-end (`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot` in the namespace
-`TauCeti.SymplecticForm`). Every PSS plane is the positive plane for the Hamiltonian `ε H(ε t)`
-(`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the statement covers the negative plane
-as well.
+{name}`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_positive_eq_bot`, to
+$`w_R`, which is $`C^3` when $`u`, $`v` and the orbit $`x` are
+({name}`TauCeti.Floer.PSSPlane.contDiff_preglueEnd`). It is the plane counterpart of the vanishing
+of the cokernel along a pair of pants pre-glued at an end
+({forward (full := TauCeti.Floer.PSSPlane.eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot)}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot`
+in the namespace {name}`TauCeti.SymplecticForm`). Every PSS plane is the positive plane for the
+Hamiltonian $`\varepsilon H(\varepsilon t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the statement covers the negative
+plane as well.
 
-The target is a symplectic vector space. A bound on the norm of a right inverse of `D_{w_R}` that
-is uniform in `R`, which the Newton iteration needs, is not treated here.
+The target is a symplectic vector space. A bound on the norm of a right inverse of $`D_{w_R}` that
+is uniform in $`R`, which the Newton iteration needs, is not treated here.
 
 ## Main results
 
-* `eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot`, in the namespace
-  `TauCeti.Floer.PSSPlane`: for every long neck, the cokernel of the linearized operator along the
-  pre-glued plane vanishes.
+* {forward (full := TauCeti.Floer.PSSPlane.eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot)}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot`,
+  in the namespace {name}`TauCeti.Floer.PSSPlane`: for every long neck, the cokernel of the
+  linearized operator along the pre-glued plane vanishes.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   gluing of Floer cylinders to the ends of the PSS planes.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the linearized operator along a pre-glued curve.
 -/
 
@@ -71,26 +78,29 @@ open SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The cokernel along the pre-glued PSS plane vanishes for long necks.** Let `H` be a jointly
-`C⁴` period-one Hamiltonian, and let `J` be almost complex structures on the positive PSS plane,
-`C³` on the plane times `V`, which beyond the height `r` of the end lift
-`φ(s, t) = exp (2π (s + i t))` are a `C²` family `J_e(t)`. Let `x` be a one-periodic orbit of `H`.
-Let `u` be a `C³` map of the plane which solves the Floer equation of the perturbation of the plane
-on the part `‖z‖ > exp (2π r)` of the end, and let `v` be a `C³` Floer cylinder for `J_e(t)` and
-`H(t) dt`, of period one in `t`. Suppose that `u ∘ φ` converges to `x` in `C¹` at the exponential
-rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that
+/-- *The cokernel along the pre-glued PSS plane vanishes for long necks.* Let {lean}`H` be a jointly
+$`C^4` period-one Hamiltonian, and let {lean}`J` be almost complex structures on the positive PSS
+plane, $`C^3` on the plane times {lean}`V`, which beyond the height {lean}`r` of the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))` are a $`C^2` family $`J_e(t)`. Let {lean}`x` be a
+one-periodic orbit of {lean}`H`. Let {lean}`u` be a $`C^3` map of the plane which solves the Floer
+equation of the perturbation of the plane on the part $`\|z\| > \exp (2\pi r)` of the end, and let
+{lean}`v` be a $`C^3` Floer cylinder for $`J_e(t)` and $`H(t)\, dt`, of period one in $`t`. Suppose
+that $`u \circ \varphi` converges to {lean}`x` in $`C^1` at the exponential rate $`\kappa > 0` as
+$`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that
 
-* `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²`
-  covector field `η` with compact support, where `E_u(η)` is the energy of `η` read in the end
-  lift beyond the height `T ≥ 0` as the `(0, 1)`-form `η' = η (φ ·) ∘ (a' + b' J)`, plus the energy
-  of `η` on the disc `‖z‖ ≤ exp (2π T)`, and `ρ⁻¹ = 1 + ‖z‖²` is the inverse of the cylindrical
+* $`D^*_u` satisfies the injectivity estimate $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2`
+  for every $`C^2` covector field $`\eta` with compact support, where $`E_u(\eta)` is the energy of
+  $`\eta` read in the end lift beyond the height $`T \ge 0` as the $`(0, 1)`-form
+  $`\eta' = \eta (\varphi \cdot) \circ (a' + b' J)`, plus the energy of $`\eta` on the disc
+  $`\|z\| \le \exp (2\pi T)`, and $`\rho^{-1} = 1 + \|z\|^2` is the inverse of the cylindrical
   weight;
-* `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²`
-  covector fields of period one in `t` vanishing outside a strip.
+* $`D^*_v` satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}`
+  on $`C^2` covector fields of period one in $`t` vanishing outside a strip.
 
-Then for every large gluing parameter `R` at which the coefficient field of the linearized Floer
-operator along `w_R = preglueEnd x u v R` on conformal jets is essentially bounded, the orthogonal
-complement of the range of the realization `D_{w_R} : W^{1,2}(ℂ, V) → L²(ℂ, V)` is zero. -/
+Then for every large gluing parameter $`R` at which the coefficient field of the linearized Floer
+operator along $`w_R = \operatorname{preglueEnd}(x, u, v, R)` on conformal jets is essentially
+bounded, the orthogonal complement of the range of the realization
+$`D_{w_R} : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` is zero. -/
 theorem eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V}

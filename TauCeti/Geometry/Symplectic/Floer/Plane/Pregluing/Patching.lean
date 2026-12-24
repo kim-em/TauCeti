@@ -12,80 +12,92 @@ import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The uniform estimate of the formal adjoint along a PSS plane pre-glued to a Floer cylinder
 
-Let `u` be a map on the positive PSS plane `ℂ`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose end,
-read in the end lift `φ(s, t) = exp (2π (s + i t))`, converges to a one-periodic orbit `x`, and let
-`v` be a Floer cylinder breaking off that end at `x`. Gluing the broken plane `(u, v)` starts from
-the pre-glued plane `w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R`, which is `u` up to the
-height `R - 1` of the end and the translate `v(s - 2R, t)` beyond `R + 1`. The Newton iteration
-that corrects `w_R` to a solution needs a right inverse of the linearized operator along `w_R`
-whose norm does not depend on `R`; for regular `u` and `v` it comes from an injectivity estimate
-for the formal adjoint `D^*_{w_R}` (`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a
-constant independent of `R`.
+Let $`u` be a map on the positive PSS plane $`\mathbb{C}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose end, read in the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))`, converges to a one-periodic orbit $`x`, and let $`v` be a
+Floer cylinder breaking off that end at $`x`. Gluing the broken plane $`(u, v)` starts from the
+pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)`
+({name}`TauCeti.Floer.PSSPlane.preglueEnd`), which is $`u` up to the height $`R - 1` of the end and
+the translate $`v(s - 2R, t)` beyond $`R + 1`. The Newton iteration that corrects $`w_R` to a
+solution needs a right inverse of the linearized operator along $`w_R` whose norm does not depend on
+$`R`; for regular $`u` and $`v` it comes from an injectivity estimate for the formal adjoint
+$`D^*_{w_R}` ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant independent
+of $`R`.
 
-The energy of a covector field `η` along a map `w` is measured as in the semi-Fredholm estimate of
-the adjoint on the plane
-(`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`):
-the `W^{1,2}` energy beyond a height `T` of the `(0, 1)`-form `η' = η (φ ·) ∘ (a + b J)`, `η` read
-in the end lift (`TauCeti.Floer.covectorPullback`), plus the `W^{1,2}` energy of `η` on the disc
-`‖z‖ ≤ exp (2π T)`; the adjoint is measured by `∫ ρ⁻¹ ‖D^* η‖²` for the cylindrical weight
-`ρ⁻¹ = 1 + ‖z‖²` of the plane (`TauCeti.Floer.PSSPlane.cylindricalWeight`). The injectivity
-estimate along `u` bounds the energy by `C₀ ∫ ρ⁻¹ ‖D^*_u η‖²`; it expresses that `u` is regular.
-This is the energy `TauCeti.SymplecticForm.adjointEnergy` for the single end lift with the disc as
-core; its splitting along a cutoff, its control of the neck and the transfer of an estimate between
-maps that agree near the support are the ones of
-`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching`.
+The energy of a covector field $`\eta` along a map $`w` is measured as in the semi-Fredholm estimate
+of the adjoint on the plane
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.SemiFredholm.Adjoint")}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearizationAdjoint_add_positive`):
+the $`W^{1,2}` energy beyond a height $`T` of the $`(0, 1)`-form
+$`\eta' = \eta (\varphi \cdot) \circ (a + b J)`, $`\eta` read in the end lift
+({name}`TauCeti.Floer.covectorPullback`), plus the $`W^{1,2}` energy of $`\eta` on the disc
+$`\|z\| \le \exp (2\pi T)`; the adjoint is measured by $`\int \rho^{-1} \|D^* \eta\|^2` for the
+cylindrical weight $`\rho^{-1} = 1 + \|z\|^2` of the plane
+({name}`TauCeti.Floer.PSSPlane.cylindricalWeight`). The injectivity estimate along $`u` bounds the
+energy by $`C_0 \int \rho^{-1} \|D^*_u \eta\|^2`; it expresses that $`u` is regular. This is the
+energy {name}`TauCeti.SymplecticForm.adjointEnergy` for the single end lift with the disc as core;
+its splitting along a cutoff, its control of the neck and the transfer of an estimate between maps
+that agree near the support are the ones of
+{module}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching`.
 
-This file patches the injectivity estimate along `w_R` together from two pieces:
+This file patches the injectivity estimate along $`w_R` together from two pieces:
 
-* **the near part**, where `w_R = u`, from the injectivity estimate for `D^*_u`;
-* **the far part** of the end, where `w_R` is close to the translate of `v`, from the end estimate
-  `eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd`
-  for covector fields supported in `‖z‖ > exp (π R)`, which holds against the weight `‖z‖²` with
-  the constant `64 π² Cv` when `D^*_v` satisfies the injectivity estimate
-  `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on the cylinder. Since `‖z‖² ≤ ρ⁻¹`, it holds against
-  `ρ⁻¹` with the same constant.
+* *the near part*, where $`w_R = u`, from the injectivity estimate for $`D^*_u`;
+* *the far part* of the end, where $`w_R` is close to the translate of $`v`, from the end estimate
+  {name (full := TauCeti.Floer.PSSPlane.eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd)}`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEnd`
+  for covector fields supported in $`\|z\| > \exp (\pi R)`, which holds against the weight
+  $`\|z\|^2` with the constant $`64 \pi^2 C_v` when $`D^*_v` satisfies the injectivity estimate
+  $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}` on the cylinder. Since
+  $`\|z\|^2 \le \rho^{-1}`, it holds against $`\rho^{-1}` with the same constant.
 
-The covector field is cut as `η = f η + (1 - f) η` by a cutoff `f = ψ((s - a) / (b - a))` of the
-height `s = log ‖z‖ / 2π` of the end, for the smooth transition function `ψ`, rising from `0` to
-`1` on a neck `[a, b]`. The only error is `D^*(f η) - f D^* η`, where the adjoint differentiates
-the cutoff (`TauCeti.SymplecticForm.floerLinearizationAdjoint_fun_smul`). Read at `φ(ζ)`, the
-derivative of `f` is `β' (a', b') / (a'² + b'²)` for the complex derivative `a' + i b'` of `φ` and
-the derivative `β'` of the cutoff in `s`, so the error is `-(β' / det dφ) η'(ζ)`. In
-`∫ ρ⁻¹ ‖·‖²` one Jacobian is absorbed by the change of variables along `φ`, and the other by
-`ρ⁻¹ = 1 + ‖z‖² ≤ (2π ‖z‖)² = det dφ` on the part `‖z‖ ≥ 1` of the end. So the error is at most
-`(M / (b - a))²` times the energy of `η`, where `M` is the supremum of `ψ'`, and a long neck
-absorbs it.
+The covector field is cut as $`\eta = f \eta + (1 - f) \eta` by a cutoff
+$`f = \psi((s - a) / (b - a))` of the height $`s = \log \|z\| / 2\pi` of the end, for the smooth
+transition function $`\psi`, rising from $`0` to $`1` on a neck $`[a, b]`. The only error is
+$`D^*(f \eta) - f D^* \eta`, where the adjoint differentiates the cutoff
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_fun_smul`). Read at $`\varphi(\zeta)`, the
+derivative of $`f` is $`\beta' (a', b') / (a'^2 + b'^2)` for the complex derivative $`a' + i b'` of
+$`\varphi` and the derivative $`\beta'` of the cutoff in $`s`, so the error is
+$`-(\beta' / \det d\varphi) \eta'(\zeta)`. In $`\int \rho^{-1} \|\cdot\|^2` one Jacobian is absorbed
+by the change of variables along $`\varphi`, and the other by
+$`\rho^{-1} = 1 + \|z\|^2 \le (2\pi \|z\|)^2 = \det d\varphi` on the part $`\|z\| \ge 1` of the end.
+So the error is at most $`(M / (b - a))^2` times the energy of $`\eta`, where $`M` is the supremum
+of $`\psi'`, and a long neck absorbs it.
 
 ## Main results
 
-* `setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`: if `w`
-  agrees with `u` near the disc `‖z‖ ≤ exp (2π b)`, `D^*_u` satisfies the injectivity
-  estimate with constant `C₀`, `D^*_w` controls with constant `C₁` the end energy of covector
-  fields supported in `‖z‖ > exp (2π r)`, and `8 (C₀ + C₁) M² ≤ (b - a)²` with `0 ≤ T ≤ r < a`,
-  then `D^*_w` satisfies the injectivity estimate with constant `8 (C₀ + C₁)`.
-* `eventually_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates`:
-  for every large `R`, the formal adjoint along the pre-glued plane `w_R` satisfies the injectivity
-  estimate with the constant `8 (C₀ + 64 π² Cv)`, which does not depend on `R`.
+* {forward (full := TauCeti.Floer.PSSPlane.setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq)}`setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`:
+  if $`w` agrees with $`u` near the disc $`\|z\| \le \exp (2\pi b)`, $`D^*_u` satisfies the
+  injectivity estimate with constant $`C_0`, $`D^*_w` controls with constant $`C_1` the end energy
+  of covector fields supported in $`\|z\| > \exp (2\pi r)`, and $`8 (C_0 + C_1) M^2 \le (b - a)^2`
+  with $`0 \le T \le r < a`, then $`D^*_w` satisfies the injectivity estimate with constant
+  $`8 (C_0 + C_1)`.
+* {forward (full := TauCeti.Floer.PSSPlane.eventually_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates)}`eventually_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates`:
+  for every large $`R`, the formal adjoint along the pre-glued plane $`w_R` satisfies the
+  injectivity estimate with the constant $`8 (C_0 + 64 \pi^2 C_v)`, which does not depend on $`R`.
 
-Both are in the namespace `TauCeti.Floer.PSSPlane`. They are the plane counterparts of the
-estimates along a pair of pants pre-glued at an end, in the namespace `TauCeti.SymplecticForm`:
-`sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq` and
-`eventually_sum_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates`.
-Every PSS plane is the positive plane for the Hamiltonian `ε H(ε t)`
-(`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the estimate covers the negative plane as
-well. The target is a symplectic vector space. The Sobolev completion and the right inverse along
-`w_R` are not treated here.
+Both are in the namespace {name}`TauCeti.Floer.PSSPlane`. They are the plane counterparts of the
+estimates along a pair of pants pre-glued at an end, in the namespace
+{name}`TauCeti.SymplecticForm`:
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Patching")}`TauCeti.SymplecticForm.sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Patching")}`TauCeti.SymplecticForm.eventually_sum_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates`.
+Every PSS plane is the positive plane for the Hamiltonian $`\varepsilon H(\varepsilon t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the estimate covers the negative plane
+as well. The target is a symplectic vector space. The Sobolev completion and the right inverse along
+$`w_R` are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   gluing of Floer cylinders to the ends of the PSS planes.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -103,9 +115,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### The cutoff along the end -/
 
-/-- The cutoff `ψ((s - a) / (b - a))` of the end of the positive plane, for the smooth transition
-function `ψ` and the height `s = log ‖z‖ / 2π` of the end lift: it is `0` where `s ≤ a` and `1`
-where `s ≥ b`. -/
+/-- The cutoff $`\psi((s - a) / (b - a))` of the end of the positive plane, for the smooth
+transition function $`\psi` and the height $`s = \log \|z\| / 2\pi` of the end lift: it is $`0`
+where $`s \le a` and $`1` where $`s \ge b`. -/
 private noncomputable def endCutoff (a b : ℝ) (z : ℝ × ℝ) : ℝ :=
   Real.smoothTransition
     (((positive.endCoord (Complex.equivRealProdCLM.symm z)).re - a) / (b - a))
@@ -123,7 +135,8 @@ private theorem endCutoff_eq_one_of_le_norm {a b : ℝ} (hab : a < b) {z : ℝ �
   Real.smoothTransition.one_of_one_le
     ((one_le_div (by linarith)).2 (by linarith [le_re_endCoord_positive_of_le_norm h]))
 
-/-- Near a point with `‖z‖ < exp (2π a)`, in particular near the pole `0`, the cutoff vanishes. -/
+/-- Near a point with $`\|z\| < \exp (2\pi a)`, in particular near the pole $`0`, the cutoff
+vanishes. -/
 private theorem endCutoff_eventuallyEq_zero {a b : ℝ} (ha : 0 < a) (hab : a < b) {z : ℝ × ℝ}
     (hz : ‖Complex.equivRealProdCLM.symm z‖ < Real.exp (2 * π * a)) :
     endCutoff a b =ᶠ[𝓝 z] fun _ ↦ 0 := by
@@ -160,7 +173,7 @@ private theorem contDiff_endCutoff {a b : ℝ} (ha : 0 < a) (hab : a < b) {n : �
       ((((positive.contDiffAt_re_endCoord hz).comp z
         Complex.equivRealProdCLM.symm.contDiff.contDiffAt).sub contDiffAt_const).div_const _)
 
-/-- Off the neck `a < s < b`, the cutoff has derivative zero. -/
+/-- Off the neck $`a < s < b`, the cutoff has derivative zero. -/
 private theorem fderiv_endCutoff_eq_zero {a b : ℝ} (ha : 0 < a) (hab : a < b) {z : ℝ × ℝ}
     (h : (positive.endCoord (Complex.equivRealProdCLM.symm z)).re ∉ Ioo a b) :
     fderiv ℝ (endCutoff a b) z = 0 := by
@@ -177,7 +190,7 @@ private theorem fderiv_endCutoff_eq_zero {a b : ℝ} (ha : 0 < a) (hab : a < b) 
   · rw [Real.smoothTransition.deriv_of_one_le
       ((one_le_div (sub_pos.2 hab)).2 (sub_le_sub_right h a)), zero_smul]
 
-/-- The cutoff read in the end lift is a function of `s` alone. -/
+/-- The cutoff read in the end lift is a function of $`s` alone. -/
 private theorem endCutoff_comp_realChart (a b : ℝ) :
     endCutoff a b ∘ realChart positive.cylindricalEndLift =
       fun ζ ↦ Real.smoothTransition ((ζ.1 - a) / (b - a)) := by
@@ -186,7 +199,7 @@ private theorem endCutoff_comp_realChart (a b : ℝ) :
 
 /-! ### The error of the cutoff -/
 
-/-- Off the image of the neck `[a, b] × [0, 1)` under the end lift, the cutoff has derivative
+/-- Off the image of the neck $`[a, b] \times [0, 1)` under the end lift, the cutoff has derivative
 zero. -/
 private theorem fderiv_endCutoff_eq_zero_of_notMem_image {a b : ℝ} (ha : 0 < a) (hab : a < b)
     {z : ℝ × ℝ} (hz : z ∉ realChart positive.cylindricalEndLift '' (Icc a b ×ˢ Ico 0 1)) :
@@ -199,9 +212,10 @@ private theorem fderiv_endCutoff_eq_zero_of_notMem_image {a b : ℝ} (ha : 0 < a
   rw [re_endCoord_realChart_cylindricalEndLift] at hs
   exact hz ⟨ζ, ⟨⟨hs.1.le, hs.2.le⟩, hζ2⟩, rfl⟩
 
-/-- In the end lift, the inverse of the cylindrical weight is at most the Jacobian where `s ≥ 0`:
-there `2π² ≤ ρ det dφ`
-(`two_mul_pi_sq_le_cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift`) and `2π² ≥ 1`.
+/-- In the end lift, the inverse of the cylindrical weight is at most the Jacobian where $`s \ge 0`:
+there $`2\pi^2 \le \rho \det d\varphi`
+({name}`two_mul_pi_sq_le_cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift`) and
+$`2\pi^2 \ge 1`.
 -/
 private theorem inv_cylindricalWeight_le_det_fderiv_realChart_cylindricalEndLift {ζ : ℝ × ℝ}
     (hζ : 0 ≤ ζ.1) :
@@ -216,12 +230,12 @@ private theorem inv_cylindricalWeight_le_det_fderiv_realChart_cylindricalEndLift
 
 /-! ### The adjoint on the two cut pieces -/
 
-/-- **The adjoint on the two pieces of a cut covector field.** For a `C²` covector field `η` with
-compact support and `0 < a < b`, cut by the cutoff `f` of the neck `a ≤ s ≤ b` into `f η` and
-`(1 - f) η`, the `ρ⁻¹`-weighted `L²` norm of the formal adjoint on each piece is at most
-`2 ∫ ρ⁻¹ ‖D^* η‖² + 2 (M / (b - a))² ∫ ‖η'‖²`, the last integral over the neck in the end lift:
-the error of the cutoff only lives on the neck
-(`TauCeti.SymplecticForm.lintegral_mul_norm_floerLinearizationAdjoint_fun_smul_sub_sq_le`). -/
+/-- *The adjoint on the two pieces of a cut covector field.* For a $`C^2` covector field {lean}`η`
+with compact support and $`0 < a < b`, cut by the cutoff $`f` of the neck $`a \le s \le b` into
+$`f \eta` and $`(1 - f) \eta`, the $`\rho^{-1}`-weighted $`L^2` norm of the formal adjoint on each
+piece is at most $`2 \int \rho^{-1} \|D^* \eta\|^2 + 2 (M / (b - a))^2 \int \|\eta'\|^2`, the last
+integral over the neck in the end lift: the error of the cutoff only lives on the neck
+({name}`TauCeti.SymplecticForm.lintegral_mul_norm_floerLinearizationAdjoint_fun_smul_sub_sq_le`). -/
 private theorem integral_floerLinearizationAdjoint_cut_le (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {w : ℝ × ℝ → V}
     (hJ : ∀ z, ContDiffAt ℝ 1 (uncurry J) (z, w z))
@@ -259,9 +273,9 @@ private theorem integral_floerLinearizationAdjoint_cut_le (ω : SymplecticForm V
 /-! ### The energy of the far piece -/
 
 omit [FiniteDimensional ℝ V] in
-/-- **The far piece only sees the end.** A covector field supported in `‖z‖ > exp (2π r)`, with
-`0 ≤ T ≤ r`, vanishes on the disc `‖z‖ ≤ exp (2π T)`, so its energy, read in the end lift with
-that disc as core, is at most that of its pullback to the end beyond the height `0`. -/
+/-- *The far piece only sees the end.* A covector field supported in $`\|z\| > \exp (2\pi r)`, with
+$`0 \le T \le r`, vanishes on the disc $`\|z\| \le \exp (2\pi T)`, so its energy, read in the end
+lift with that disc as core, is at most that of its pullback to the end beyond the height $`0`. -/
 private theorem adjointEnergy_le_of_tsupport_subset {J : ℝ × ℝ → V → V →L[ℝ] V} {w : ℝ × ℝ → V}
     (hJ : ∀ z, ContDiffAt ℝ 1 (uncurry J) (z, w z)) (hw : ContDiff ℝ 1 w) {T r : ℝ}
     (hT : 0 ≤ T) (hTr : T ≤ r) {θ : ℝ × ℝ → V →L[ℝ] ℝ} (hθ : ContDiff ℝ 1 θ)
@@ -287,7 +301,7 @@ private theorem adjointEnergy_le_of_tsupport_subset {J : ℝ × ℝ → V → V 
 /-! ### The patched estimate -/
 
 omit [FiniteDimensional ℝ V] in
-/-- The far piece `f η` is supported in `‖z‖ > exp (2π r)`, for `0 ≤ r < a`. -/
+/-- The far piece $`f \eta` is supported in $`\|z\| > \exp (2\pi r)`, for $`0 \le r < a`. -/
 private theorem tsupport_endCutoff_smul_subset {r a b : ℝ} (hr : 0 ≤ r) (hra : r < a)
     (hab : a < b) (η : ℝ × ℝ → V →L[ℝ] ℝ) :
     tsupport (fun z ↦ endCutoff a b z • η z) ⊆
@@ -301,7 +315,7 @@ private theorem tsupport_endCutoff_smul_subset {r a b : ℝ} (hr : 0 ≤ r) (hra
   simp [hy]
 
 omit [FiniteDimensional ℝ V] in
-/-- The near piece `(1 - f) η` is supported in the disc `‖z‖ ≤ exp (2π b)`. -/
+/-- The near piece $`(1 - f) \eta` is supported in the disc $`\|z\| \le \exp (2\pi b)`. -/
 private theorem tsupport_one_sub_endCutoff_smul_subset {a b : ℝ} (hab : a < b)
     (η : ℝ × ℝ → V →L[ℝ] ℝ) :
     tsupport (fun z ↦ (1 - endCutoff a b z) • η z) ⊆
@@ -313,22 +327,25 @@ private theorem tsupport_one_sub_endCutoff_smul_subset {a b : ℝ} (hab : a < b)
     (Complex.equivRealProdCLM.symm.continuous.norm.continuousAt (x := z)) h] with y hy
   simp [endCutoff_eq_one_of_le_norm hab hy.le]
 
-/-- **Patching the estimate of the formal adjoint on a PSS plane at a long neck.** Let
-`(J, K_s, K_t)` be data on the plane with `J` `C¹` and `K_s`, `K_t` `C²` along a `C¹` map `w`, and
-let `u` be a map that agrees with `w` near every point of the disc `‖z‖ ≤ exp (2π b)`. Suppose that
+/-- *Patching the estimate of the formal adjoint on a PSS plane at a long neck.* Let
+$`(J, K_s, K_t)` be data on the plane with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` along a $`C^1`
+map {lean}`w`, and let {lean}`u` be a map that agrees with {lean}`w` near every point of the disc
+$`\|z\| \le \exp (2\pi b)`. Suppose that
 
-* **along `u`** the formal adjoint satisfies the injectivity estimate
-  `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²` covector field `η` with compact support, where
-  `E_u(η)` is the energy of `η` read in the end lift `φ` beyond the height `T` as the
-  `(0, 1)`-form `η' = η (φ ·) ∘ (a' + b' J)` (`TauCeti.Floer.covectorPullback`), plus the energy
-  of `η` on the disc `‖z‖ ≤ exp (2π T)`, and `ρ⁻¹ = 1 + ‖z‖²` is the inverse of the cylindrical
-  weight;
-* **along `w`, far out on the end**, every such `η` supported in `‖z‖ > exp (2π r)` satisfies
-  `∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ C₁ ∫ ρ⁻¹ ‖D^*_w η‖²`.
+* *along {lean}`u`* the formal adjoint satisfies the injectivity estimate
+  $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2` for every $`C^2` covector field {lean}`η`
+  with compact support, where $`E_u(\eta)` is the energy of {lean}`η` read in the end lift
+  $`\varphi` beyond the height {lean}`T` as the $`(0, 1)`-form
+  $`\eta' = \eta (\varphi \cdot) \circ (a' + b' J)` ({name}`TauCeti.Floer.covectorPullback`), plus
+  the energy of {lean}`η` on the disc $`\|z\| \le \exp (2\pi T)`, and $`\rho^{-1} = 1 + \|z\|^2` is
+  the inverse of the cylindrical weight;
+* *along {lean}`w`, far out on the end*, every such {lean}`η` supported in $`\|z\| > \exp (2\pi r)`
+  satisfies
+  $`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le C_1 \int \rho^{-1} \|D^*_w \eta\|^2`.
 
-If `0 ≤ T ≤ r < a < b` and the neck `[a, b]` is long, `8 (C₀ + C₁) M² ≤ (b - a)²` for the
-supremum `M` of the derivative of the smooth transition function, then `D^*_w` satisfies the
-injectivity estimate `E_w(η) ≤ 8 (C₀ + C₁) ∫ ρ⁻¹ ‖D^*_w η‖²`. -/
+If $`0 \le T \le r < a < b` and the neck $`[a, b]` is long, $`8 (C_0 + C_1) M^2 \le (b - a)^2` for
+the supremum $`M` of the derivative of the smooth transition function, then $`D^*_w` satisfies the
+injectivity estimate $`E_w(\eta) \le 8 (C_0 + C_1) \int \rho^{-1} \|D^*_w \eta\|^2`. -/
 theorem setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u w : ℝ × ℝ → V} (hJ : ∀ z, ContDiffAt ℝ 1 (uncurry J) (z, w z))
@@ -407,8 +424,9 @@ theorem setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of
       b (hI η (hη.of_le one_le_two) hηc))
     (adjointEnergy_nonneg φ K J w T η)
 
-/-- **Changing the weight of the far estimate.** Since `‖z‖² ≤ 1 + ‖z‖² = ρ⁻¹`, a bound by
-`C ∫ ‖z‖² ‖D^*_w θ‖²` with `C ≥ 0` is a bound by `C ∫ ρ⁻¹ ‖D^*_w θ‖²`. -/
+/-- *Changing the weight of the far estimate.* Since $`\|z\|^2 \le 1 + \|z\|^2 = \rho^{-1}`, a bound
+by $`C \int \|z\|^2 \|D^*_w \theta\|^2` with $`C \ge 0` is a bound by
+$`C \int \rho^{-1} \|D^*_w \theta\|^2`. -/
 private theorem mul_integral_norm_sq_mul_le_mul_integral_inv_cylindricalWeight_mul
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {w : ℝ × ℝ → V}
     (hJ : ∀ z, ContDiffAt ℝ 1 (uncurry J) (z, w z))
@@ -427,29 +445,32 @@ private theorem mul_integral_norm_sq_mul_le_mul_integral_inv_cylindricalWeight_m
     (fun z _ ↦ by rw [inv_cylindricalWeight]; linarith) hint C
   rwa [max_eq_left hC] at hcmp
 
-/-- **The uniform estimate of the formal adjoint along the pre-glued PSS plane.** Let `H` be a
-jointly `C²` period-one Hamiltonian, and let `J` be almost complex structures on the positive PSS
-plane, `C¹` on the plane times `V`, which beyond the height `r` of the end lift
-`φ(s, t) = exp (2π (s + i t))` are a `C²` family `J_e(t)`. Let `x` be a one-periodic orbit of `H`.
-Let `u` be a `C¹` map on the plane which is `C²` and solves the Floer equation of the perturbation
-of the plane on the part `‖z‖ > exp (2π r)` of the end, and let `v` be a `C²` Floer cylinder for
-`J_e(t)` and `H(t) dt`, of period one in `t`. Suppose that `u ∘ φ` converges to `x` in `C¹` at the
-exponential rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that
+/-- *The uniform estimate of the formal adjoint along the pre-glued PSS plane.* Let {lean}`H` be a
+jointly $`C^2` period-one Hamiltonian, and let {lean}`J` be almost complex structures on the
+positive PSS plane, $`C^1` on the plane times {lean}`V`, which beyond the height {lean}`r` of the
+end lift $`\varphi(s, t) = \exp(2\pi (s + i t))` are a $`C^2` family $`J_e(t)`. Let {lean}`x` be a
+one-periodic orbit of {lean}`H`. Let {lean}`u` be a $`C^1` map on the plane which is $`C^2` and
+solves the Floer equation of the perturbation of the plane on the part $`\|z\| > \exp (2\pi r)` of
+the end, and let {lean}`v` be a $`C^2` Floer cylinder for $`J_e(t)` and $`H(t)\, dt`, of period one
+in $`t`. Suppose that $`u \circ \varphi` converges to {lean}`x` in $`C^1` at the exponential rate
+$`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that
 
-* `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²`
-  covector field `η` with compact support, where `E_u(η)` is the energy of `η` read in the end
-  lift beyond the height `T ≥ 0` as the `(0, 1)`-form `η' = η (φ ·) ∘ (a' + b' J)`, plus the energy
-  of `η` on the disc `‖z‖ ≤ exp (2π T)`, and `ρ⁻¹ = 1 + ‖z‖²` is the inverse of the cylindrical
+* $`D^*_u` satisfies the injectivity estimate $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2`
+  for every $`C^2` covector field $`\eta` with compact support, where $`E_u(\eta)` is the energy of
+  $`\eta` read in the end lift beyond the height $`T \ge 0` as the $`(0, 1)`-form
+  $`\eta' = \eta (\varphi \cdot) \circ (a' + b' J)`, plus the energy of $`\eta` on the disc
+  $`\|z\| \le \exp (2\pi T)`, and $`\rho^{-1} = 1 + \|z\|^2` is the inverse of the cylindrical
   weight;
-* `D^*_v` satisfies the injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²`
-  covector fields of period one in `t` vanishing outside a strip.
+* $`D^*_v` satisfies the injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}`
+  on $`C^2` covector fields of period one in $`t` vanishing outside a strip.
 
-Then for every large gluing parameter `R`, the formal adjoint `D^*_{w_R}` along the pre-glued plane
-`w_R = preglueEnd x u v R` satisfies the injectivity estimate
+Then for every large gluing parameter $`R`, the formal adjoint $`D^*_{w_R}` along the pre-glued
+plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)` satisfies the injectivity estimate
 
-`E_{w_R}(η) ≤ 8 (C₀ + 64 π² Cv) ∫ ρ⁻¹ ‖D^*_{w_R} η‖²`
+$`E_{w_R}(\eta) \le 8 (C_0 + 64 \pi^2 C_v) \int \rho^{-1} \|D^*_{w_R} \eta\|^2`
 
-for every `C²` covector field `η` with compact support. The constant does not depend on `R`. -/
+for every $`C^2` covector field $`\eta` with compact support. The constant does not depend on $`R`.
+-/
 theorem
   eventually_setIntegral_add_setIntegral_le_floerLinearizationAdjoint_preglueEnd_of_estimates
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))

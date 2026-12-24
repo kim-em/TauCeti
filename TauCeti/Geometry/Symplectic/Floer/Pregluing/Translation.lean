@@ -10,67 +10,71 @@ public import TauCeti.Geometry.Symplectic.Floer.Translation.Sobolev
 import TauCeti.Analysis.Fredholm.Parametric
 import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel along a pre-glued index-one Floer trajectory
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `H_t` a `C²` Hamiltonian and
-`J_t(y)` a `C¹` family of endomorphisms, both of period one in `t`, and let `u` and `v` be Floer
-trajectories of the datum `K = H_t dt` forming a trajectory broken once at a one-periodic orbit
-`x`: `u` converges to `x` as `s → +∞` and `v` as `s → -∞`. The Floer differential counts such
-trajectories when they are regular of index one: the realizations `D_u` and `D_v` of the
-linearized operators, from `W^{1,q}(ℝ × S¹, V)` to `L^q(ℝ × S¹, V)` for a finite exponent
-`1 ≤ q`, are onto with index one. For nonstationary `C³` trajectories of period one in `t` with
-essentially bounded coefficients, whose translation jets lie in `L^q`, the kernel of each is then
-the line spanned by its infinitesimal translation `∂s u` or `∂s v`
-(`TauCeti.SymplecticForm.exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one`).
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`H_t` a $`C^2` Hamiltonian and
+$`J_t(y)` a $`C^1` family of endomorphisms, both of period one in $`t`, and let $`u` and $`v` be
+Floer trajectories of the datum $`K = H_t dt` forming a trajectory broken once at a one-periodic
+orbit $`x`: $`u` converges to $`x` as $`s \to +\infty` and $`v` as $`s \to -\infty`. The Floer
+differential counts such trajectories when they are regular of index one: the realizations $`D_u`
+and $`D_v` of the linearized operators, from $`W^{1,q}(\mathbb{R} \times S^1, V)` to
+$`L^q(\mathbb{R} \times S^1, V)` for a finite exponent $`1 \le q`, are onto with index one. For
+nonstationary $`C^3` trajectories of period one in $`t` with essentially bounded coefficients, whose
+translation jets lie in $`L^q`, the kernel of each is then the line spanned by its infinitesimal
+translation $`\partial s u` or $`\partial s v`
+({name}`TauCeti.SymplecticForm.exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one`).
 
 The gluing theorem parametrizes the Floer cylinders near the pre-glued map
-`w_R = TauCeti.Floer.preglue x u v R` by the kernel of `D_{w_R}`
-(`exists_pos_eventually_exists_rightInverse_ae_floer_preglue_add_sub_apply_eq`, in the namespace
-`TauCeti.SymplecticForm`), and for long necks that kernel is a copy of the product of the kernels
-of `D_u` and `D_v`
-(`TauCeti.SymplecticForm.eventually_forall_projGluingKerMap_bijective_preglue`).
-This file specializes it to index-one trajectories, glued to each other or to rigid
-domain-dependent data.
+$`w_R = \operatorname{preglue}(x, u, v, R)` by the kernel of $`D_{w_R}`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_floer_preglue_add_sub_apply_eq`,
+in the namespace {name}`TauCeti.SymplecticForm`), and for long necks that kernel is a copy of the
+product of the kernels of $`D_u` and $`D_v`
+({name}`TauCeti.SymplecticForm.eventually_forall_projGluingKerMap_bijective_preglue`). This file
+specializes it to index-one trajectories, glued to each other or to rigid domain-dependent data.
 
-* **Dimension two.** For every large gluing parameter `R`, the kernel of `D_{w_R}` has dimension
-  two (`TauCeti.SymplecticForm.eventually_finrank_ker_floerSobolevOperator_preglue_eq_two`). This
-  is the dimension of the moduli space of Floer cylinders between the outer orbits of `u` and `v`
-  near the broken trajectory: one direction for the gluing parameter, one for the translations.
-* **The glued translations span it.** The pregluing of the kernels of the two pieces
-  (`TauCeti.StripSobolev.gluingKerMap`), corrected along the range of a right inverse of `D_{w_R}`,
-  sends the translation direction `∂s u` of the first piece and the translation direction `∂s v` of
-  the second to two vectors spanning the kernel of `D_{w_R}`, for every large `R` and all right
-  inverses of norm at most a given bound
-  (`TauCeti.SymplecticForm.exists_eventually_ker_floerSobolevOperator_preglue_eq_span_pair`). The
-  pregluing places the translates `∂s u(· + R, ·)` and `∂s v(· - R, ·)` on the two halves of the
-  neck, cut off at its middle.
-* **A trajectory glued to rigid domain-dependent data.** The boundary of a one-dimensional moduli
+* *Dimension two.* For every large gluing parameter $`R`, the kernel of $`D_{w_R}` has dimension two
+  ({forward}`TauCeti.SymplecticForm.eventually_finrank_ker_floerSobolevOperator_preglue_eq_two`).
+  This is the dimension of the moduli space of Floer cylinders between the outer orbits of $`u` and
+  $`v` near the broken trajectory: one direction for the gluing parameter, one for the translations.
+* *The glued translations span it.* The pregluing of the kernels of the two pieces
+  ({name}`TauCeti.StripSobolev.gluingKerMap`), corrected along the range of a right inverse of
+  $`D_{w_R}`, sends the translation direction $`\partial s u` of the first piece and the translation
+  direction $`\partial s v` of the second to two vectors spanning the kernel of $`D_{w_R}`, for
+  every large $`R` and all right inverses of norm at most a given bound
+  ({forward}`TauCeti.SymplecticForm.exists_eventually_ker_floerSobolevOperator_preglue_eq_span_pair`).
+  The pregluing places the translates $`\partial s u(\cdot + R, \cdot)` and
+  $`\partial s v(\cdot - R, \cdot)` on the two halves of the neck, cut off at its middle.
+* *A trajectory glued to rigid domain-dependent data.* The boundary of a one-dimensional moduli
   space of continuation cylinders, or of pairs of pants capped at one input and read on the
-  cylinder, contains the rigid regular members `v` with an index-one Floer trajectory `u` broken
-  off at their negative end. Their data `D` are cylindrical for large `-s`, and along `w_R` they are
-  the translate `D(s - R, t)`. If `D_u` is onto of index one and `D_v` is onto with zero kernel,
-  then for every large `R` the kernel of `D_{w_R}` is the line spanned by the glued translation
-  of `u`, the pregluing of `∂s u` corrected along the ranges of right inverses
-  (`exists_eventually_ker_floerSobolevOperator_preglue_eq_span_singleton_comp_sub`, in the
-  namespace `TauCeti.SymplecticForm`). The data of `v` are not invariant under translation, so `v`
-  contributes no direction. Symmetrically, when an index-one trajectory `v` breaks off at the
-  positive end of rigid regular data `u` cylindrical for large `s`, along the translated data
-  `D(s + R, t)` the kernel of `D_{w_R}` is the line spanned by the glued translation of `v`
-  (`exists_eventually_ker_floerSobolevOperator_preglue_eq_span_singleton_comp_add`, in the same
-  namespace).
+  cylinder, contains the rigid regular members $`v` with an index-one Floer trajectory $`u` broken
+  off at their negative end. Their data $`D` are cylindrical for large $`-s`, and along $`w_R` they
+  are the translate $`D(s - R, t)`. If $`D_u` is onto of index one and $`D_v` is onto with zero
+  kernel, then for every large $`R` the kernel of $`D_{w_R}` is the line spanned by the glued
+  translation of $`u`, the pregluing of $`\partial s u` corrected along the ranges of right inverses
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_ker_floerSobolevOperator_preglue_eq_span_singleton_comp_sub)}`exists_eventually_ker_floerSobolevOperator_preglue_eq_span_singleton_comp_sub`,
+  in the namespace {name}`TauCeti.SymplecticForm`). The data of $`v` are not invariant under
+  translation, so $`v` contributes no direction. Symmetrically, when an index-one trajectory $`v`
+  breaks off at the positive end of rigid regular data $`u` cylindrical for large $`s`, along the
+  translated data $`D(s + R, t)` the kernel of $`D_{w_R}` is the line spanned by the glued
+  translation of $`v`
+  ({forward (full := TauCeti.SymplecticForm.exists_eventually_ker_floerSobolevOperator_preglue_eq_span_singleton_comp_add)}`exists_eventually_ker_floerSobolevOperator_preglue_eq_span_singleton_comp_add`,
+  in the same namespace).
 
 For a broken trajectory the two spanning vectors come from the translations of the two pieces
 separately. Their sum and difference are the directions expected to correspond to the translation
-of the glued solutions and to their gluing parameter `R`. That identification needs the dependence
-of the glued solutions on `R`, and is not treated here.
+of the glued solutions and to their gluing parameter $`R`. That identification needs the dependence
+of the glued solutions on $`R`, and is not treated here.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on gluing index-one trajectories.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the kernel of the linearized operator along
   the pre-glued map.
 -/
@@ -100,13 +104,13 @@ private theorem finrank_ker_floerSobolevOperator_eq_one {w : ℝ × ℝ → V}
       (ω.floerSobolevOperator q (fun p ↦ J p.2) (fun _ _ ↦ 0) (fun p ↦ H p.2) w).ker = 1 :=
   (finrank_ker_eq_iff_index_eq _ (surjective_of_comp_eq_id hQ)).2 (by exact_mod_cast hi)
 
-/-- **The kernel along the pre-glued map of index-one trajectories is two-dimensional.** Under
-the hypotheses of
-`TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue`,
-suppose that the onto realizations `D_u` and `D_v` from `W^{1,q}(ℝ × S¹, V)` to
-`L^q(ℝ × S¹, V)` have index one, as along the trajectories counted by the Floer differential.
-Then for every large gluing parameter `R` the kernel of the realization `D_{w_R}` along the
-pre-glued map has dimension two. -/
+/-- *The kernel along the pre-glued map of index-one trajectories is two-dimensional.* Under the
+hypotheses of
+{name}`TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue`,
+suppose that the onto realizations $`D_u` and $`D_v` from $`W^{1,q}(\mathbb{R} \times S^1, V)` to
+$`L^q(\mathbb{R} \times S^1, V)` have index one, as along the trajectories counted by the Floer
+differential. Then for every large gluing parameter $`R` the kernel of the realization $`D_{w_R}`
+along the pre-glued map has dimension two. -/
 theorem eventually_finrank_ker_floerSobolevOperator_preglue_eq_two (ω : SymplecticForm V)
     (hq : q ≠ ∞) (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H))
     (hJp : Periodic J 1) (hHp : Periodic H 1)
@@ -143,9 +147,9 @@ theorem eventually_finrank_ker_floerSobolevOperator_preglue_eq_two (ω : Symplec
     hJ hH hJp hHp hx hxp hu hv hux hdux hvx hdvx hMu hMv hQu hQv] with R ⟨_, hrank⟩
   rw [hrank, hfu, hfv]
 
-/-- Along a regular, nonstationary index-one trajectory `w`, the class of the jet of `∂s w` is a
-nonzero element of `W^{1,q}` which, with the zero stabilizer on the zero space, lies in the
-stabilized kernel of `D_w`, and that stabilized kernel is finite-dimensional. -/
+/-- Along a regular, nonstationary index-one trajectory {lean}`w`, the class of the jet of
+$`\partial s w` is a nonzero element of $`W^{1,q}` which, with the zero stabilizer on the zero
+space, lies in the stabilized kernel of $`D_w`, and that stabilized kernel is finite-dimensional. -/
 private theorem exists_ne_zero_coprod_zero_apply_eq_zero (hq : q ≠ ∞)
     (hH : ContDiff ℝ 2 (uncurry H)) (hJ : ContDiff ℝ 1 (uncurry J)) {w : ℝ × ℝ → V}
     (hw : ContDiff ℝ 3 w) (hper : ∀ s t, w (s, t + 1) = w (s, t))
@@ -178,18 +182,19 @@ private theorem exists_ne_zero_coprod_zero_apply_eq_zero (hq : q ≠ ∞)
     rw [LinearMap.mem_ker, coe_coe, floerSobolevOperator_def] at h
     simpa using h
 
-/-- **The glued translations span the kernel along the pre-glued map.** Under the hypotheses of
-`TauCeti.SymplecticForm.eventually_finrank_ker_floerSobolevOperator_preglue_eq_two`, let `u` and
-`v` be `C³` Floer trajectories of period one in `t`, not stationary, whose infinitesimal
-translations `∂s u` and `∂s v` have jets in `L^q` on the strip. Stabilize `D_u` and `D_v` by the
-zero map on the zero space, so that their stabilized kernels `E₁` and `E₂` are copies of their
-kernels. Then there are `k_u ∈ E₁` and `k_v ∈ E₂`, the classes of the jets of `∂s u` and `∂s v`,
-such that for every bound `C`, every large gluing parameter `R` and all right inverses `Q` of the
-stabilized operator of the glued coefficient field and `Q'` of the stabilized operator along `w_R`
-of norm at most `C`, the kernel of `D_{w_R}` is spanned by the two vectors `η_u` and `η_v`
-obtained from `(k_u, 0)` and `(0, k_v)` by the gluing map `TauCeti.StripSobolev.gluingKerMap` of
-`Q`, followed by the projection `ξ ↦ ξ - Q' (A'_R ξ)` onto the kernel along `w_R`
-(`TauCeti.StripSobolev.projGluingKerMap`). -/
+/-- *The glued translations span the kernel along the pre-glued map.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eventually_finrank_ker_floerSobolevOperator_preglue_eq_two`, let
+{lean}`u` and {lean}`v` be $`C^3` Floer trajectories of period one in $`t`, not stationary, whose
+infinitesimal translations $`\partial s u` and $`\partial s v` have jets in $`L^q` on the strip.
+Stabilize $`D_u` and $`D_v` by the zero map on the zero space, so that their stabilized kernels
+$`E_1` and $`E_2` are copies of their kernels. Then there are $`k_u \in E_1` and $`k_v \in E_2`, the
+classes of the jets of $`\partial s u` and $`\partial s v`, such that for every bound {lean}`C`,
+every large gluing parameter $`R` and all right inverses $`Q` of the stabilized operator of the
+glued coefficient field and $`Q'` of the stabilized operator along $`w_R` of norm at most {lean}`C`,
+the kernel of $`D_{w_R}` is spanned by the two vectors $`\eta_u` and $`\eta_v` obtained from
+$`(k_u, 0)` and $`(0, k_v)` by the gluing map {name}`TauCeti.StripSobolev.gluingKerMap` of $`Q`,
+followed by the projection $`\xi \mapsto \xi - Q'(A'_R(\xi))` onto the kernel along $`w_R`
+({name}`TauCeti.StripSobolev.projGluingKerMap`). -/
 theorem exists_eventually_ker_floerSobolevOperator_preglue_eq_span_pair (ω : SymplecticForm V)
     (hq : q ≠ ∞) (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H))
     (hJp : Periodic J 1) (hHp : Periodic H 1)
@@ -289,12 +294,14 @@ theorem exists_eventually_ker_floerSobolevOperator_preglue_eq_span_pair (ω : Sy
   exact ⟨hmem _, hmem _⟩
 
 omit [FiniteDimensional ℝ V] in
-/-- **The kernel spanned by one glued vector.** Stabilize the pieces by the zero maps on the zero
-space `Unit`, let `Q` be a right inverse of the stabilized glued operator `A_R`, and let `Q'` be a
-right inverse of an operator `D` from `W^{1,q}` to `L^q` stabilized by the same zero maps. If the
-gluing map of `Q` followed by the projection `ξ ↦ ξ - Q' (A'_R ξ)` onto the kernel of `A'_R`
-(`TauCeti.StripSobolev.projGluingKerMap`) is injective and `D` has a one-dimensional kernel, then
-that kernel is the line spanned by the first component of the image of any nonzero `k`. -/
+/-- *The kernel spanned by one glued vector.* Stabilize the pieces by the zero maps on the zero
+space {name}`Unit`, let {lean}`Q` be a right inverse of the stabilized glued operator $`A_R`, and
+let {lean}`Q'` be a right inverse of an operator {lean}`D` from $`W^{1,q}` to $`L^q` stabilized by
+the same zero maps. If the gluing map of {lean}`Q` followed by the projection
+$`\xi \mapsto \xi - Q'(A'_R(\xi))` onto the kernel of $`A'_R`
+({name}`TauCeti.StripSobolev.projGluingKerMap`) is injective and {lean}`D` has a one-dimensional
+kernel, then that kernel is the line spanned by the first component of the image of any nonzero
+{lean}`k`. -/
 private theorem ker_eq_span_singleton_projGluingKerMap
     {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] V} {R : ℝ}
     {Q : Lp V q stripMeasure →L[ℝ] W1p V q × (Unit × Unit)}
@@ -319,22 +326,24 @@ private theorem ker_eq_span_singleton_projGluingKerMap
   exact eq_span_singleton_of_mem_of_finrank_eq_one hD (hmem k)
     fun h ↦ hk (hLinj (h.trans (map_zero L).symm))
 
-/-- **The kernel along an index-one Floer trajectory glued to rigid domain-dependent data.** Under
-the hypotheses of
-`eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_comp_sub`, let `u` be a
-`C³` Floer trajectory of the datum `K = H_t dt`, of period one in `t` and not stationary, whose
-infinitesimal translation `∂s u` has its jet in `L^q` on the strip, with `D_u` onto of index one.
-Let `v`, with data `(J_v, K_s^v, K_t^v)` cylindrical for large `-s`, such as a continuation
-cylinder or the capped pair of pants read on the cylinder, be rigid and regular: `D_v` is onto with
-zero kernel. Stabilize `D_u` and `D_v` by the zero map on the zero space. Then there is `k_u` in the
-stabilized kernel of `D_u`, the class of the jet of `∂s u`, such that for every bound `C`, every
-large gluing parameter `R` and all right inverses `Q` of the stabilized operator of the glued
-coefficient field and `Q'` of the stabilized operator along `w_R`, both of norm at most `C`, the
-kernel of the realization `D_{w_R}` along the pre-glued map, for the translated data
-`(J_v, K_s^v, K_t^v)(s - R, t)`, is the line spanned by the glued translation of `u`: the vector
-obtained from `(k_u, 0)` by the gluing map `TauCeti.StripSobolev.gluingKerMap` of `Q`, followed by
-the projection `ξ ↦ ξ - Q' (A'_R ξ)` onto the kernel along `w_R`
-(`TauCeti.StripSobolev.projGluingKerMap`). -/
+/-- *The kernel along an index-one Floer trajectory glued to rigid domain-dependent data.* Under the
+hypotheses of
+{name}`eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_comp_sub`, let
+{lean}`u` be a $`C^3` Floer trajectory of the datum $`K = H_t dt`, of period one in $`t` and not
+stationary, whose infinitesimal translation $`\partial s u` has its jet in $`L^q` on the strip, with
+$`D_u` onto of index one. Let {lean}`v`, with data $`(J_v, K_s^v, K_t^v)` cylindrical for large
+$`-s`, such as a continuation cylinder or the capped pair of pants read on the cylinder, be rigid
+and regular: $`D_v` is onto with zero kernel. Stabilize $`D_u` and $`D_v` by the zero map on the
+zero space. Then there is $`k_u` in the stabilized kernel of $`D_u`, the class of the jet of
+$`\partial s u`, such that for every bound {lean}`C`, every large gluing parameter $`R` and all
+right inverses $`Q` of the stabilized operator of the glued coefficient field and $`Q'` of the
+stabilized operator along $`w_R`, both of norm at most {lean}`C`, the kernel of the realization
+$`D_{w_R}` along the pre-glued map, for the translated data $`(J_v, K_s^v, K_t^v)(s - R, t)`, is the
+line spanned by the glued translation of {lean}`u`: the vector obtained from $`(k_u, 0)` by the
+gluing map {name}`TauCeti.StripSobolev.gluingKerMap` of $`Q`, followed by the projection
+$`\xi \mapsto \xi - Q'(A'_R(\xi))` onto the kernel along $`w_R`
+({name}`TauCeti.StripSobolev.projGluingKerMap`).
+-/
 theorem exists_eventually_ker_floerSobolevOperator_preglue_eq_span_singleton_comp_sub
     (ω : SymplecticForm V) (hq : q ≠ ∞) (hJ : ContDiff ℝ 1 (uncurry J))
     (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1) (hHp : Periodic H 1)
@@ -411,22 +420,24 @@ theorem exists_eventually_ker_floerSobolevOperator_preglue_eq_span_singleton_com
     (hbij Q hQ Q' hQ' hQn hQ'n).1
     (by simpa using hrank) fun h ↦ hξu0 (congrArg (fun k ↦ ((k.1 : W1p V q × Unit)).1) h)
 
-/-- **The kernel along rigid domain-dependent data with an index-one Floer trajectory glued to its
-positive end.** Under the hypotheses of
-`eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_comp_add`, let `u`, with
-data `(J_u, K_s^u, K_t^u)` cylindrical for large `s`, such as a continuation cylinder or the capped
-pair of pants read on the cylinder, be rigid and regular: `D_u` is onto with zero kernel. Let `v` be
-a `C³` Floer trajectory of the datum `K = H_t dt`, of period one in `t` and not stationary, whose
-infinitesimal translation `∂s v` has its jet in `L^q` on the strip, with `D_v` onto of index one.
-Stabilize `D_u` and `D_v` by the zero map on the zero space. Then there is `k_v` in the stabilized
-kernel of `D_v`, the class of the jet of `∂s v`, such that for every bound `C`, every large gluing
-parameter `R` and all right inverses `Q` of the stabilized operator of the glued coefficient field
-and `Q'` of the stabilized operator along `w_R`, both of norm at most `C`, the kernel of the
-realization `D_{w_R}` along the pre-glued map, for the translated data
-`(J_u, K_s^u, K_t^u)(s + R, t)`, is the line spanned by the glued translation of `v`: the vector
-obtained from `(0, k_v)` by the gluing map `TauCeti.StripSobolev.gluingKerMap` of `Q`, followed by
-the projection `ξ ↦ ξ - Q' (A'_R ξ)` onto the kernel along `w_R`
-(`TauCeti.StripSobolev.projGluingKerMap`). -/
+/-- *The kernel along rigid domain-dependent data with an index-one Floer trajectory glued to its
+positive end.* Under the hypotheses of
+{name}`eventually_finiteDimensional_and_finrank_ker_floerSobolevOperator_preglue_comp_add`, let
+{lean}`u`, with data $`(J_u, K_s^u, K_t^u)` cylindrical for large $`s`, such as a continuation
+cylinder or the capped pair of pants read on the cylinder, be rigid and regular: $`D_u` is onto with
+zero kernel. Let {lean}`v` be a $`C^3` Floer trajectory of the datum $`K = H_t dt`, of period one in
+$`t` and not stationary, whose infinitesimal translation $`\partial s v` has its jet in $`L^q` on
+the strip, with $`D_v` onto of index one. Stabilize $`D_u` and $`D_v` by the zero map on the zero
+space. Then there is $`k_v` in the stabilized kernel of $`D_v`, the class of the jet of
+$`\partial s v`, such that for every bound {lean}`C`, every large gluing parameter $`R` and all
+right inverses $`Q` of the stabilized operator of the glued coefficient field and $`Q'` of the
+stabilized operator along $`w_R`, both of norm at most {lean}`C`, the kernel of the realization
+$`D_{w_R}` along the pre-glued map, for the translated data $`(J_u, K_s^u, K_t^u)(s + R, t)`, is the
+line spanned by the glued translation of {lean}`v`: the vector obtained from $`(0, k_v)` by the
+gluing map {name}`TauCeti.StripSobolev.gluingKerMap` of $`Q`, followed by the projection
+$`\xi \mapsto \xi - Q'(A'_R(\xi))` onto the kernel along $`w_R`
+({name}`TauCeti.StripSobolev.projGluingKerMap`).
+-/
 theorem exists_eventually_ker_floerSobolevOperator_preglue_eq_span_singleton_comp_add
     (ω : SymplecticForm V) (hq : q ≠ ∞) (hJ : ContDiff ℝ 1 (uncurry J))
     (hH : ContDiff ℝ 2 (uncurry H)) (hJp : Periodic J 1) (hHp : Periodic H 1)

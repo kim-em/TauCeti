@@ -14,66 +14,73 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Affine
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Transfer
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.BandChart
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear gluing at an input end of a sphere with moving input ends
 
-A sphere with moving input ends is the plane minus the centers `c j` of its input ends, of nonzero
-scales `a j`, with an output end at `∞`; the associativity family of the pair-of-pants product
-lives on such spheres. Its linearized Floer operators are realized on `W^{1,2}_0` of the cylindrical
-weight `ρ = TauCeti.Floer.movingEndsWeight c`. The input end `i` is the end `0` of the pair of
-pants moved by `A(w) = c i + a i w`, read in the chart `ψ_i = A ∘ φ'_0`
-(`TauCeti.Floer.movingEndChart c a (some i)`). Let `u` solve the Floer equation far out on the input
-end `i`, where the datum reads as `H(t) dt` with the structures `J_i(t)`, and converge there to an
-orbit `x`, and let `v` be a Floer cylinder breaking off there. Gluing the broken configuration
-starts from the map `w_R = preglueAffineEnd (c i) (a i) 0 x u v R` pre-glued at the input end
-(`TauCeti.Floer.preglueAffineEnd`), which is `u` up to the height `R - 1` of the end and the
-translate `v(s - 2R, t)` beyond `R + 1`. The Newton iteration that corrects `w_R` to a solution
-needs a right inverse of the linearized operator `D_{w_R}` whose norm does not depend on `R`.
+A sphere with moving input ends is the plane minus the centers $`c(j)` of its input ends, of nonzero
+scales $`a(j)`, with an output end at $`\infty`; the associativity family of the pair-of-pants
+product lives on such spheres. Its linearized Floer operators are realized on $`W^{1,2}_0` of the
+cylindrical weight $`\rho` = {name}`TauCeti.Floer.movingEndsWeight` of $`c`. The input end $`i` is
+the end $`0` of the pair of pants moved by $`A(w) = c(i) + a(i) w`, read in the chart
+$`\psi_i = A \circ \varphi'_0` ({forward_lean}`TauCeti.Floer.movingEndChart c a (some i)`). Let $`u`
+solve the Floer equation far out on the input end $`i`, where the datum reads as $`H(t)\,dt` with
+the structures $`J_i(t)`, and converge there to an orbit $`x`, and let $`v` be a Floer cylinder
+breaking off there. Gluing the broken configuration starts from the map
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` pre-glued at the input end
+({name}`TauCeti.Floer.preglueAffineEnd`), which is $`u` up to the height $`R - 1` of the end and the
+translate $`v(s - 2R, t)` beyond $`R + 1`. The Newton iteration that corrects $`w_R` to a solution
+needs a right inverse of the linearized operator $`D_{w_R}` whose norm does not depend on $`R`.
 
-This file proves that if `D_u` and the linearized operator `D_v` of the end datum along `v` have
-bounded right inverses, then so does `D_{w_R}` for every large `R`, with a bound independent of `R`:
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds`
-in the namespace `TauCeti.SymplecticForm`. It applies the linear gluing estimate at an end of a
-sphere with moving input ends,
-`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`, whose hypotheses
-on the coefficient fields are checked here: the coefficient field of `D_{w_R}` is *glued* from
-those of `D_u` and of `D_v`
-(`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`).
+This file proves that if $`D_u` and the linearized operator $`D_v` of the end datum along $`v` have
+bounded right inverses, then so does $`D_{w_R}` for every large $`R`, with a bound independent of
+$`R`:
+{forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds`
+in the namespace {name}`TauCeti.SymplecticForm`. It applies the linear gluing estimate at an end of
+a sphere with moving input ends,
+{name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`, whose
+hypotheses on the coefficient fields are checked here: the coefficient field of $`D_{w_R}` is
+_glued_ from those of $`D_u` and of $`D_v`
+({forward (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`).
 
-* **The rotation of the chart.** The derivative of `ψ_i` along `∂s`, divided by the conformal
-  scale, is the unit tangent `|a i|⁻¹ a i τ₀` of the end, read as a complex number
-  (`TauCeti.Floer.movingEndsInputUnitTangent`,
-  `TauCeti.Floer.inv_scale_smul_fderiv_movingEndBandChart_chart`), for the unit tangent `τ₀` of
-  `φ'_0` (`TauCeti.Floer.endUnitTangent`), as computed in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.UnitTangent`. So the cylinder operator
-  glued in is `D_v` followed by the rotation of `J_i(t)` by this unit tangent, which depends only
-  on the angular coordinate.
-* **The operator read in the chart.** The chart `ψ_i` is holomorphic and pulls the datum back to
-  `H(t) dt` beyond the height where the datum reads so, and the zeroth-order part of the linearized
-  operator of the end datum along `f ∘ ψ_i` is `a C - b J C - b (dJ(·)) F(f)`
-  (`TauCeti.SymplecticForm.floerLinearizationCoeff_comp_of_chart_eq_sub`). So the coefficient field
-  on conformal jets along any map `f`, read in the chart, is the rotated coefficient field of the
-  end datum along `f ∘ ψ_i`, up to `(1 + ‖J‖)² ‖dJ‖` times the Floer operator of the end datum
-  (`norm_floerConformalJetCoeff_movingEndChart_some_comp_transferCoeff_sub_le`, in the namespace
-  `TauCeti.SymplecticForm`), with equality along solutions. On the neck that Floer operator is the
-  pre-gluing error, which is exponentially small
-  (`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_floer`),
+* *The rotation of the chart.* The derivative of $`\psi_i` along $`\partial s`, divided by the
+  conformal scale, is the unit tangent $`|a(i)|^{-1} a(i) \tau_0` of the end, read as a complex
+  number ({name}`TauCeti.Floer.movingEndsInputUnitTangent`,
+  {name}`TauCeti.Floer.inv_scale_smul_fderiv_movingEndBandChart_chart`), for the unit tangent
+  $`\tau_0` of $`\varphi'_0` ({name}`TauCeti.Floer.endUnitTangent`), as computed in
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.UnitTangent`. So the cylinder
+  operator glued in is $`D_v` followed by the rotation of $`J_i(t)` by this unit tangent, which
+  depends only on the angular coordinate.
+* *The operator read in the chart.* The chart $`\psi_i` is holomorphic and pulls the datum back to
+  $`H(t)\,dt` beyond the height where the datum reads so, and the zeroth-order part of the
+  linearized operator of the end datum along $`f \circ \psi_i` is
+  $`a C - b J C - b (dJ(\cdot)) F(f)`
+  ({name}`TauCeti.SymplecticForm.floerLinearizationCoeff_comp_of_chart_eq_sub`). So the coefficient
+  field on conformal jets along any map $`f`, read in the chart, is the rotated coefficient field of
+  the end datum along $`f \circ \psi_i`, up to $`(1 + \|J\|)^2 \|dJ\|` times the Floer operator of
+  the end datum
+  ({forward (full := TauCeti.SymplecticForm.norm_floerConformalJetCoeff_movingEndChart_some_comp_transferCoeff_sub_le)}`norm_floerConformalJetCoeff_movingEndChart_some_comp_transferCoeff_sub_le`,
+  in the namespace {name}`TauCeti.SymplecticForm`), with equality along solutions. On the neck that
+  Floer operator is the pre-gluing error, which is exponentially small
+  ({name}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueAffineEnd_comp_le_of_floer`),
   and the coefficient field of the end datum along the pre-glued cylinder is close to the glued one
-  (`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_preglue_sub_le`).
-* **Back on the sphere.** Closeness in the chart becomes closeness on the sphere through the
-  inverse of the jet coefficient of the transfer, of norm at most `2` where `r √ρ ≥ 1`, as on the
-  part `s > 0` of every end (`TauCeti.Floer.one_le_movingEndBandChart_scale_mul_sqrt`).
+  ({name}`TauCeti.SymplecticForm.eventually_forall_norm_floerJetCoeff_preglue_sub_le`).
+* *Back on the sphere.* Closeness in the chart becomes closeness on the sphere through the inverse
+  of the jet coefficient of the transfer, of norm at most $`2` where $`r \sqrt{\rho} \ge 1`, as on
+  the part $`s > 0` of every end ({name}`TauCeti.Floer.one_le_movingEndBandChart_scale_mul_sqrt`).
 
 The target is a symplectic vector space. These are the counterparts at an input end of the
 statements at the output end in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Pregluing.Linearization`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Pregluing.Linearization`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on spheres with moving punctures in the associativity of the pair-of-pants
   product, and on gluing Floer cylinders to their ends.
 -/
@@ -95,16 +102,18 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {ι : Type*} [Fintype ι]
 
 omit [Fintype ι] in
-/-- **The linearized operator on an input end of a sphere with moving input ends, read in its
-chart, off solutions.** Let the scales `a j` be nonzero and let the datum `w ↦ K(c i + a i w) ∘
-(a i ·)` be `H(t) dt` beyond the height `T₀` of the end `0` of the pair of pants, for a period-one
-`C²` Hamiltonian `H`, so that `K` reads as `H(t) dt` beyond the height `T₀` of the input end `i`;
-let the structures be `J_i(t)` at the point `ψ_i(ζ)` of its chart, `ζ.1 ≥ T₀`, and let the weight
-`ρ` be positive there. For a map `f` differentiable at `ψ_i(ζ)`, the coefficient field on conformal
-jets at `ψ_i(ζ)`, composed with the jet coefficient of the transfer along the band chart of the
-input end, differs from the coefficient field on jets of the end datum `(J_i(t), 0, H(t))` along
-`f ∘ ψ_i` at `ζ`, followed by the rotation of `J_i(t)` by the unit tangent of the input end, by at
-most `(1 + ‖J‖)² ‖dJ‖` times the Floer operator of the end datum along `f ∘ ψ_i` at `ζ`. -/
+/-- *The linearized operator on an input end of a sphere with moving input ends, read in its chart,
+off solutions.* Let the scales $`a(j)` be nonzero and let the datum
+$`w \mapsto K(c(i) + a(i) w) \circ (a(i) \cdot)` be $`H(t)\,dt` beyond the height {lean}`T₀` of the
+end $`0` of the pair of pants, for a period-one $`C^2` Hamiltonian {lean}`H`, so that {lean}`K`
+reads as $`H(t)\,dt` beyond the height {lean}`T₀` of the input end {lean}`i`; let the structures be
+$`J_i(t)` at the point $`\psi_i(\zeta)` of its chart, {lean}`ζ.1 ≥ T₀`, and let the weight {lean}`ρ`
+be positive there. For a map {lean}`f` differentiable at $`\psi_i(\zeta)`, the coefficient field on
+conformal jets at $`\psi_i(\zeta)`, composed with the jet coefficient of the transfer along the band
+chart of the input end, differs from the coefficient field on jets of the end datum
+$`(J_i(t), 0, H(t))` along $`f \circ \psi_i` at {lean}`ζ`, followed by the rotation of $`J_i(t)` by
+the unit tangent of the input end, by at most $`(1 + \|J\|)^2 \|dJ\|` times the Floer operator of
+the end datum along $`f \circ \psi_i` at {lean}`ζ`. -/
 theorem norm_floerConformalJetCoeff_movingEndChart_some_comp_transferCoeff_sub_le [Finite ι]
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0) (i : ι) {ρ : ℝ × ℝ → ℝ}
     {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : ℝ → V → ℝ} {T₀ : ℝ}
@@ -176,10 +185,10 @@ theorem norm_floerConformalJetCoeff_movingEndChart_some_comp_transferCoeff_sub_l
   exact h
 
 omit [Fintype ι] in
-/-- **A solution read in the chart of an input end.** Where the datum `K` reads as `H(t) dt` beyond
-the height `T₀` of the input end `i`, a map `u` solving the Floer equation of `K` at `ψ_i(ζ)`,
-`ζ.1 ≥ T₀`, for structures equal to `J_i(t)` there, reads in the chart as a solution of the end
-equation of `(J_i(t), 0, H(t))` at `ζ`. -/
+/-- *A solution read in the chart of an input end.* Where the datum {lean}`K` reads as $`H(t)\,dt`
+beyond the height {lean}`T₀` of the input end {lean}`i`, a map {lean}`u` solving the Floer equation
+of {lean}`K` at $`\psi_i(\zeta)`, {lean}`ζ.1 ≥ T₀`, for structures equal to $`J_i(t)` there, reads
+in the chart as a solution of the end equation of $`(J_i(t), 0, H(t))` at {lean}`ζ`. -/
 private theorem floerOperator_comp_movingEndChart_some_eq_zero (ω : SymplecticForm V)
     {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0) (i : ι) {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : ℝ → V → ℝ} {T₀ : ℝ}
     (hKH : ∀ w y, T₀ ≤ zero.endSign * (zero.endCoord w).re →
@@ -206,9 +215,10 @@ private theorem floerOperator_comp_movingEndChart_some_eq_zero (ω : SymplecticF
   rwa [hHe, realChart_add_mul_comp_positiveEndChart_zero, ← movingEndChart_some] at h
 
 omit [Fintype ι] [FiniteDimensional ℝ V] in
-/-- **The pre-glued map read in the chart of an input end.** For `R ≥ 1`, the map
-`w_R = preglueAffineEnd (c i) (a i) 0 x u v R` read in the chart `ψ_i` of the input end `i` is the
-pre-glued cylinder of `u ∘ ψ_i` and `v`, translated by `R`. -/
+/-- *The pre-glued map read in the chart of an input end.* For $`R \ge 1`, the map
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` read in the chart $`\psi_i` of
+the input end {lean}`i` is the pre-glued cylinder of $`u \circ \psi_i` and {lean}`v`, translated by
+{lean}`R`. -/
 private theorem preglueAffineEnd_comp_movingEndChart_some {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0)
     (i : ι) {x : ℝ → V} (hxp : Periodic x 1) {u v : ℝ × ℝ → V}
     (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1) {R : ℝ} (hR : 1 ≤ R) :
@@ -218,12 +228,13 @@ private theorem preglueAffineEnd_comp_movingEndChart_some {c a : ι → ℂ} (ha
   exact preglueAffineEnd_comp_realChart_add_mul_comp_positiveEndChart (ha i) hxp hvp hR
 
 omit [Fintype ι] in
-/-- **The linearized operator along a solution, read in the chart of an input end.** Where the
-datum `K` reads as `H(t) dt` beyond the height `T₀` of the input end `i`, with structures `J_i(t)`
-there, and `u` solves the Floer equation at `ψ_i(ζ)`, `ζ.1 ≥ T₀`, the coefficient field on
-conformal jets along `u` at `ψ_i(ζ)`, composed with the jet coefficient of the transfer, is the
-coefficient field of the end datum along `u ∘ ψ_i` at `ζ` followed by the rotation of `J_i(t)` by
-the unit tangent of the input end. -/
+/-- *The linearized operator along a solution, read in the chart of an input end.* Where the datum
+{lean}`K` reads as $`H(t)\,dt` beyond the height {lean}`T₀` of the input end {lean}`i`, with
+structures $`J_i(t)` there, and {lean}`u` solves the Floer equation at $`\psi_i(\zeta)`,
+{lean}`ζ.1 ≥ T₀`, the coefficient field on conformal jets along {lean}`u` at $`\psi_i(\zeta)`,
+composed with the jet coefficient of the transfer, is the coefficient field of the end datum along
+$`u \circ \psi_i` at {lean}`ζ` followed by the rotation of $`J_i(t)` by the unit tangent of the
+input end. -/
 theorem floerConformalJetCoeff_movingEndChart_some_comp_transferCoeff_eq [Finite ι]
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0) (i : ι) {ρ : ℝ × ℝ → ℝ}
     {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : ℝ → V → ℝ} {T₀ : ℝ}
@@ -256,11 +267,11 @@ theorem floerConformalJetCoeff_movingEndChart_some_comp_transferCoeff_eq [Finite
   exact sub_eq_zero.1 (norm_le_zero_iff.1 h)
 
 omit [Fintype ι] in
-/-- **The pre-gluing error at an input end, read in the chart.** Under the hypotheses of
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`, the
-Floer operator of the end datum `(J_i(t), 0, H(t))` along the pre-glued cylinder of `u ∘ ψ_i` and
-`v`, translated by `R`, is bounded by `C' exp (-κ R)` beyond the height `T₀` with `t ∈ [0, 1]`, for
-some `C'` and every large `R`. -/
+/-- *The pre-gluing error at an input end, read in the chart.* Under the hypotheses of
+{forward}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`,
+the Floer operator of the end datum $`(J_i(t), 0, H(t))` along the pre-glued cylinder of
+$`u \circ \psi_i` and {lean}`v`, translated by $`R`, is bounded by $`C' \exp(-\kappa R)` beyond the
+height {lean}`T₀` with $`t \in [0, 1]`, for some $`C'` and every large $`R`. -/
 private theorem exists_eventually_forall_norm_floerOperator_preglue_movingEndChart_some_le
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0) (i : ι)
     {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : ℝ → V → ℝ} {T₀ : ℝ}
@@ -322,15 +333,16 @@ private theorem exists_eventually_forall_norm_floerOperator_preglue_movingEndCha
   rw [← preglueAffineEnd_comp_movingEndChart_some ha i hxp hvp hR1]
   exact hR z hz
 
-/-- **The linearized operator along the pre-glued map on the neck of an input end, read in the
-chart.** Under the hypotheses of
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`, for
-every `ε > 0` and every large `R`, at every point `ζ = (s, t)` with `s ≥ R - 1` and
-`t ∈ [0, 1]`, the coefficient field on conformal jets along
-`w_R = preglueAffineEnd (c i) (a i) 0 x u v R` at `ψ_i(ζ)`, composed with the jet coefficient of the
-transfer, is within `ε` of the coefficient field of the end datum along the pre-glued cylinder of
-`u ∘ ψ_i` and `v` at `(s - R, t)`, followed by the rotation of `J_i(t)` by the unit tangent: the
-pre-gluing error read in the chart is exponentially small. -/
+/-- *The linearized operator along the pre-glued map on the neck of an input end, read in the
+chart.* Under the hypotheses of
+{forward}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`,
+for every $`\varepsilon > 0` and every large $`R`, at every point $`\zeta = (s, t)` with
+$`s \ge R - 1` and $`t \in [0, 1]`, the coefficient field on conformal jets along
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` at $`\psi_i(\zeta)`, composed
+with the jet coefficient of the transfer, is within {lean}`ε` of the coefficient field of the end
+datum along the pre-glued cylinder of $`u \circ \psi_i` and {lean}`v` at $`(s - R, t)`, followed by
+the rotation of $`J_i(t)` by the unit tangent: the pre-gluing error read in the chart is
+exponentially small. -/
 private theorem eventually_forall_norm_floerConformalJetCoeff_preglueAffineEnd_comp_sub_le_of_neck
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0) (i : ι)
     {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : ℝ → V → ℝ} {T₀ : ℝ}
@@ -408,14 +420,15 @@ private theorem eventually_forall_norm_floerConformalJetCoeff_preglueAffineEnd_c
   rw [hWst, hW, hFW] at hEw
   exact hEw.trans (hRE s t hs ht)
 
-/-- **The coefficient field on the neck of an input end of a sphere with moving input ends.** Under
+/-- *The coefficient field on the neck of an input end of a sphere with moving input ends.* Under
 the hypotheses of
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`, for
-every `ε > 0` and every large `R`, at every point `ζ = (s, t)` of the neck `R - 1 ≤ s ≤ R + 1` of
-the input end `i` with `t ∈ [0, 1]`, the coefficient field on conformal jets along the pre-glued
-map `w_R = preglueAffineEnd (c i) (a i) 0 x u v R` at `ψ_i(ζ)`, composed with the jet coefficient of
-the transfer, is within `ε` of that along `u` if `s < R`, and of the rotated coefficient field of
-`D_v` at `(s - 2R, t)` if `s ≥ R`. -/
+{forward}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`,
+for every $`\varepsilon > 0` and every large $`R`, at every point $`\zeta = (s, t)` of the neck
+$`R - 1 \le s \le R + 1` of the input end {lean}`i` with $`t \in [0, 1]`, the coefficient field on
+conformal jets along the pre-glued map
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` at $`\psi_i(\zeta)`, composed
+with the jet coefficient of the transfer, is within {lean}`ε` of that along {lean}`u` if $`s < R`,
+and of the rotated coefficient field of $`D_v` at $`(s - 2R, t)` if $`s \ge R`. -/
 private theorem eventually_forall_norm_floerConformalJetCoeff_preglueAffineEnd_comp_sub_le
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0) (i : ι)
     {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : ℝ → V → ℝ} {T₀ : ℝ}
@@ -533,14 +546,16 @@ private theorem eventually_forall_norm_floerConformalJetCoeff_preglueAffineEnd_c
       ((hvB (s - 2 * R, t)).trans (by linarith [le_abs_self Bv, abs_nonneg BU]))
     linarith
 
-/-- **Closeness on the sphere from closeness in the chart of an input end.** Let `R > 1` and
-`ε ≥ 0`, and suppose that at every point `ζ = (s, t)` with `s ≥ R - 1` and `t ∈ [0, 1]` the
-coefficient field on conformal jets along `w_R = preglueAffineEnd (c i) (a i) 0 x u v R` at
-`ψ_i(ζ)`, composed with the jet coefficient of the transfer along the band chart of the input end
-`i`, is within `ε` of that along `u` if `s < R`, and of `N(s - 2R, t)` if `s ≥ R`, where
-`‖N‖ ≤ B`. Then at a point `z` of the plane other than the center `c i`, below the height `R` of
-the input end the two coefficient fields along `w_R` and along `u` are within `2 ε` of each
-other, and beyond that height the one along `w_R` has norm at most `2 (B + ε)`. -/
+/-- *Closeness on the sphere from closeness in the chart of an input end.* Let $`R > 1` and
+$`\varepsilon \ge 0`, and suppose that at every point $`\zeta = (s, t)` with $`s \ge R - 1` and
+$`t \in [0, 1]` the coefficient field on conformal jets along
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` at $`\psi_i(\zeta)`, composed
+with the jet coefficient of the transfer along the band chart of the input end {lean}`i`, is within
+{lean}`ε` of that along {lean}`u` if $`s < R`, and of $`N(s - 2R, t)` if $`s \ge R`, where
+$`\|N\| \le B`. Then at a point {lean}`z` of the plane other than the center {lean}`c i`, below the
+height {lean}`R` of the input end the two coefficient fields along $`w_R` and along {lean}`u` are
+within $`2 \varepsilon` of each other, and beyond that height the one along $`w_R` has norm at most
+$`2 (B + \varepsilon)`. -/
 private theorem norm_floerConformalJetCoeff_preglueAffineEnd_le_of_movingEndChart
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0) (i : ι)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {x : ℝ → V}
@@ -618,16 +633,17 @@ private theorem norm_floerConformalJetCoeff_preglueAffineEnd_le_of_movingEndChar
         (Ψ.transferCoeff (movingEndsWeight c) (fun _ ↦ 1) ζ)) (N (ζ.1 - 2 * R, ζ.2))
     linarith
 
-/-- **The glued coefficient field on a sphere with moving input ends, from closeness in the chart
-of an input end.** Let `(J, K_s, K_t)` be data on the sphere minus the centers, `J` of class `C¹`
-and `K_s`, `K_t` of class `C²`, let `R > 1`, let the map
-`w_R = preglueAffineEnd (c i) (a i) 0 x u v R` be `C¹` on the sphere minus the centers, let the
-coefficient field along `u` be essentially bounded by `B_M`, and let `‖N‖ ≤ B_N`. If at every
-point `ζ = (s, t)` with `s ≥ R - 1` and `t ∈ [0, 1]` the coefficient field along `w_R` read in the
-chart of the input end `i` is within `min δ 1 / 2` of that along `u` if `s < R` and of
-`N(s - 2R, t)` if `s ≥ R`, then the former is essentially bounded by
-`max (B_M + 1) (2 (B_N + 1))`, within `δ` of the latter below the height `R` of the input end, and
-within `δ` of `N(s - 2R, t)` in the chart beyond it. -/
+/-- *The glued coefficient field on a sphere with moving input ends, from closeness in the chart of
+an input end.* Let $`(J, K_s, K_t)` be data on the sphere minus the centers, {lean}`J` of class
+$`C^1` and $`K_s`, $`K_t` of class $`C^2`, let $`R > 1`, let the map
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` be $`C^1` on the sphere minus
+the centers, let the coefficient field along {lean}`u` be essentially bounded by $`B_M`, and let
+$`\|N\| \le B_N`. If at every point $`\zeta = (s, t)` with $`s \ge R - 1` and $`t \in [0, 1]` the
+coefficient field along $`w_R` read in the chart of the input end {lean}`i` is within
+{lean}`min δ 1 / 2` of that along {lean}`u` if $`s < R` and of $`N(s - 2R, t)` if $`s \ge R`, then
+the former is essentially bounded by $`\max (B_M + 1) (2 (B_N + 1))`, within {lean}`δ` of the latter
+below the height {lean}`R` of the input end, and within {lean}`δ` of $`N(s - 2R, t)` in the chart
+beyond it. -/
 private theorem memLp_and_ae_floerConformalJetCoeff_preglueAffineEnd_of_movingEndChart
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0) (i : ι)
     {J : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -699,12 +715,12 @@ private theorem memLp_and_ae_floerConformalJetCoeff_preglueAffineEnd_of_movingEn
     (ae_restrict_mem (MeasurableSet.univ.prod measurableSet_Icc)).mono fun ζ hζ hζR ↦
       ((hRn ζ (by linarith) hζ.2).2 hζR).trans (by linarith [min_le_left δ 1])⟩
 
-/-- **Beyond the neck the glued coefficient field is the translated cylinder field.** Where the
-datum `K` reads as `H(t) dt` beyond the height `T₀` of the input end `i`, with structures `J_i(t)`
-there, and `v` is a Floer cylinder of `(J_i(t), 0, H(t))`, then for `R ≥ 1` at every point `ζ` with
-`ζ.1 ≥ T₀` and `ζ.1 > R + 1` the coefficient field along
-`w_R = preglueAffineEnd (c i) (a i) 0 x u v R` read in the chart of the input end is the rotated
-coefficient field of `D_v` at `(ζ.1 - 2R, ζ.2)`. -/
+/-- *Beyond the neck the glued coefficient field is the translated cylinder field.* Where the datum
+{lean}`K` reads as $`H(t)\,dt` beyond the height {lean}`T₀` of the input end {lean}`i`, with
+structures $`J_i(t)` there, and {lean}`v` is a Floer cylinder of $`(J_i(t), 0, H(t))`, then for
+$`R \ge 1` at every point {lean}`ζ` with {lean}`ζ.1 ≥ T₀` and {lean}`ζ.1 > R + 1` the coefficient
+field along $`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` read in the chart of
+the input end is the rotated coefficient field of $`D_v` at $`(\zeta_1 - 2R, \zeta_2)`. -/
 private theorem floerConformalJetCoeff_preglueAffineEnd_comp_eq_of_add_one_lt
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0) (i : ι)
     {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : ℝ → V → ℝ} {T₀ : ℝ}
@@ -769,12 +785,12 @@ private theorem floerConformalJetCoeff_preglueAffineEnd_comp_eq_of_add_one_lt
     (show ζ.2 = (ζ.1 - 2 * R, ζ.2).2 from rfl)] at h
   exact sub_eq_zero.1 (norm_le_zero_iff.1 h)
 
-/-- **The ends of `D_u` and of the rotated `D_v` at an input end.** Under the hypotheses of
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`, the
-coefficient field of `D_u` read in the chart of the input end `i` converges as `s → ∞`, and the
-coefficient field of `D_v` followed by the rotation of `J_i(t)` along `v` by the unit tangent of
-the input end converges as `s → -∞`, uniformly for `t ∈ [0, 1]`, to the same limit: the end model of
-`x` rotated by the unit tangent. -/
+/-- *The ends of $`D_u` and of the rotated $`D_v` at an input end.* Under the hypotheses of
+{forward}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`,
+the coefficient field of $`D_u` read in the chart of the input end {lean}`i` converges as
+$`s \to \infty`, and the coefficient field of $`D_v` followed by the rotation of $`J_i(t)` along
+{lean}`v` by the unit tangent of the input end converges as $`s \to -\infty`, uniformly for
+$`t \in [0, 1]`, to the same limit: the end model of {lean}`x` rotated by the unit tangent. -/
 private theorem tendstoUniformlyOn_floerConformalJetCoeff_movingEndChart_some_and_rotation
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0) (i : ι)
     {K : ℂ → V → ℂ →L[ℝ] ℝ} {H : ℝ → V → ℝ} {T₀ : ℝ}
@@ -842,28 +858,30 @@ private theorem tendstoUniformlyOn_floerConformalJetCoeff_movingEndChart_some_an
   · rw [Function.curry_apply, movingEndsInputUnitTangent_eq_of_snd_eq (a i)
       (show (s, t).2 = (0, t).2 from rfl)]
 
-/-- **The linearized operator along a sphere with moving input ends pre-glued at an input end is
-glued.** Let the scales `a j` be nonzero and the discs `|w - c j| < |a j| / 2` pairwise disjoint.
-Let `(J, K_s, K_t)`, with `K_s = K(·)(1)` and `K_t = K(·)(i)`, be data on the sphere minus the
-centers, `J` of class `C¹` and `K_s`, `K_t` of class `C²`, such that beyond the height `T₀ > 0` of
-the input end `i` the structures are `J_i(t)`, for a `C¹` family `J_i` of period one, and the datum
-`w ↦ K(c i + a i w) ∘ (a i ·)` is `H(t) dt` on the end `0` of the pair of pants, for a period-one
-`C²` Hamiltonian `H`. Let `u`, `C¹` on the sphere minus the centers, solve the Floer equation
-beyond the height `T₀` of the input end, and let `v` be a `C¹` Floer cylinder of
-`(J_i(t), 0, H(t))`, of period one in `t`, with bounded coefficients. Suppose that `u` read in the
-chart `ψ_i` of the input end converges in `C¹` to an orbit `x` of `H` at the exponential rate
-`κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that the coefficient field of `D_u` for the weight
-`ρ = movingEndsWeight c` is essentially bounded.
+/-- *The linearized operator along a sphere with moving input ends pre-glued at an input end is
+glued.* Let the scales $`a(j)` be nonzero and the discs $`|w - c(j)| < |a(j)| / 2` pairwise
+disjoint. Let $`(J, K_s, K_t)`, with $`K_s = K(\cdot)(1)` and $`K_t = K(\cdot)(i)`, be data on the
+sphere minus the centers, {lean}`J` of class $`C^1` and $`K_s`, $`K_t` of class $`C^2`, such that
+beyond the height $`T_0 > 0` of the input end {lean}`i` the structures are $`J_i(t)`, for a $`C^1`
+family $`J_i` of period one, and the datum $`w \mapsto K(c i + a i w) \circ (a i \cdot)` is
+$`H(t)\,dt` on the end $`0` of the pair of pants, for a period-one $`C^2` Hamiltonian {lean}`H`. Let
+{lean}`u`, $`C^1` on the sphere minus the centers, solve the Floer equation beyond the height
+{lean}`T₀` of the input end, and let {lean}`v` be a $`C^1` Floer cylinder of $`(J_i(t), 0, H(t))`,
+of period one in $`t`, with bounded coefficients. Suppose that {lean}`u` read in the chart $`\psi_i`
+of the input end converges in $`C^1` to an orbit {lean}`x` of {lean}`H` at the exponential rate
+$`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that the coefficient field
+of $`D_u` for the weight $`\rho = \operatorname{movingEndsWeight}(c)` is essentially bounded.
 
-Let `N` be the coefficient field of `D_v` followed by the rotation of `J_i(t)` along `v` by the
-unit tangent of the input end. Then `N` is essentially bounded, the coefficient field of `D_u`
-read in the chart and `N` at `s = -∞` converge to the same limit, the end model of `x` rotated by
-the unit tangent, and there is a bound `B` such that, for every `δ > 0` and every large `R`, the
-coefficient field of `D_{w_R}` along `w_R = preglueAffineEnd (c i) (a i) 0 x u v R` is
-essentially bounded by `B`, within `δ` of that of `D_u` below the height `R` of the input end, and,
-read in the chart, within `δ` of the translate `N(s - 2R, t)` beyond it: the hypotheses of the
-linear gluing estimate at the input end `i`
-(`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`). -/
+Let $`N` be the coefficient field of $`D_v` followed by the rotation of $`J_i(t)` along {lean}`v` by
+the unit tangent of the input end. Then $`N` is essentially bounded, the coefficient field of $`D_u`
+read in the chart and $`N` at $`s = -\infty` converge to the same limit, the end model of {lean}`x`
+rotated by the unit tangent, and there is a bound $`B` such that, for every $`\delta > 0` and every
+large $`R`, the coefficient field of $`D_{w_R}` along
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` is essentially bounded by $`B`,
+within $`\delta` of that of $`D_u` below the height $`R` of the input end, and, read in the chart,
+within $`\delta` of the translate $`N(s - 2R, t)` beyond it: the hypotheses of the linear gluing
+estimate at the input end {lean}`i`
+({name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_movingEndGluing`). -/
 theorem exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) (i : ι)
@@ -1008,18 +1026,20 @@ theorem exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glu
       hxp hu' hv hvp hvF hR1.le (by linarith) hζN, sub_self, norm_zero]
     positivity
 
-/-- **Uniformly bounded right inverses along a sphere with moving input ends pre-glued at an input
-end.** Let the scales `a j` be nonzero and the discs `|w - c j| < |a j| / 2` pairwise disjoint and
-contained in the disc `|w| ≤ 2 exp (2π)`, as along the associativity path. Let `(J, K)`, `u`, `x`
-and `v` be as in
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`: data
-on the sphere minus the centers which beyond the height `T₀ > 0` of the input end `i` read as the
-end datum `H(t) dt` with the structures `J_i(t)`, a map `u` solving the Floer equation there and
-converging exponentially to the orbit `x`, and a Floer cylinder `v` of the end datum breaking off
-there. If the linearized operators `D_u : W^{1,2}_0 → L²` on the sphere minus the centers, for the
-weight `movingEndsWeight c`, and `D_v : W^{1,2}(ℝ × S¹) → L²` have bounded right inverses, then
-there is a constant `C₁` such that for every large gluing parameter `R` the linearized operator
-along `w_R = preglueAffineEnd (c i) (a i) 0 x u v R` has a right inverse of norm at most `C₁`. -/
+/-- *Uniformly bounded right inverses along a sphere with moving input ends pre-glued at an input
+end.* Let the scales $`a(j)` be nonzero and the discs $`|w - c(j)| < |a(j)| / 2` pairwise disjoint
+and contained in the disc $`|w| \le 2 \exp (2\pi)`, as along the associativity path. Let $`(J, K)`,
+{lean}`u`, {lean}`x` and {lean}`v` be as in
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`:
+data on the sphere minus the centers which beyond the height $`T_0 > 0` of the input end {lean}`i`
+read as the end datum $`H(t)\,dt` with the structures $`J_i(t)`, a map {lean}`u` solving the Floer
+equation there and converging exponentially to the orbit {lean}`x`, and a Floer cylinder {lean}`v`
+of the end datum breaking off there. If the linearized operators $`D_u : W^{1,2}_0 \to L^2` on the
+sphere minus the centers, for the weight {lean}`movingEndsWeight c`, and
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` have bounded right inverses, then there is a
+constant $`C_1` such that for every large gluing parameter $`R` the linearized operator along
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` has a right inverse of norm at
+most $`C_1`. -/
 theorem
 exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0)

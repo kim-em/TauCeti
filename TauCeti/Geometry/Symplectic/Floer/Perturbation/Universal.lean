@@ -11,18 +11,20 @@ import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Joint first variation of the intrinsic Floer operator
 
-Differentiate the Floer operator while varying the map, both Hamiltonian coefficients,
-and the endomorphism field simultaneously. For the affine coefficient paths
-`J + r Y`, `Ks + r δKs`, `Kt + r δKt`, and a map family with velocity `ξ` at zero,
-the covariant derivative is
+Differentiate the Floer operator while varying the map, both Hamiltonian coefficients, and the
+endomorphism field simultaneously. For the affine coefficient paths $`J + r Y`,
+$`Ks + r\,\delta Ks`, $`Kt + r\,\delta Kt`, and a map family with velocity $`\xi` at zero, the
+covariant derivative is
 
-`D_u ξ + Y(u)(u_t - X_Kt) - X_δKs - J(u) X_δKt`.
+$`D_u \xi + Y(u)(u_t - X_{Kt}) - X_{\delta Ks} - J(u) X_{\delta Kt}`.
 
 The exact affine expansion also records the quadratic mixed term
-`-r² Y(u) X_δKt`. In particular, the formula does not discard mixed terms before
+$`-r^2 Y(u) X_{\delta Kt}`. In particular, the formula does not discard mixed terms before
 differentiating. All vectors belong to the actual target tangent fibre.
 
 The endomorphism paths need not be almost complex away from zero: the operator extends
@@ -32,7 +34,7 @@ pointwise on a fixed coordinate domain, not a weighted Sobolev or moving-domain 
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   Sections 3.1 and 8.1 (universal linearization and Hamiltonian perturbations).
 -/
 
@@ -71,11 +73,11 @@ theorem floerOperator_add_smul_coefficients (u : ℝ × ℝ → M) (z : ℝ × �
   simp only [floerOperator_def, add_apply, smul_apply, map_sub, smul_sub, smul_add]
   abel
 
-/-- For a jointly `C²` map family, the affine coefficient correction has a derivative at zero
-when `J z` and the Hamiltonian vector field of `Kt z` are differentiable at `u 0 z`, while
-`Y z` and the Hamiltonian vector fields of `δKs z` and `δKt z` are continuous there. All four
-scalar Hamiltonians are differentiable at `u r z` for `r` near zero. This difference isolates
-the part independent of the connection. -/
+/-- For a jointly $`C^2` map family, the affine coefficient correction has a derivative at zero when
+{lean}`J z` and the Hamiltonian vector field of {lean}`Kt z` are differentiable at {lean}`u 0 z`,
+while {lean}`Y z` and the Hamiltonian vector fields of {lean}`δKs z` and {lean}`δKt z` are
+continuous there. All four scalar Hamiltonians are differentiable at $`u(r, z)` for $`r` near zero.
+This difference isolates the part independent of the connection. -/
 private theorem hasDerivAt_sectionCoord_floerOperator_coefficient_difference
     {u : ℝ → ℝ × ℝ → M} {z : ℝ × ℝ}
     (hu : ContMDiffAt 𝓘(ℝ, ℝ × (ℝ × ℝ)) I 2 (Function.uncurry u) (0, z))
@@ -147,11 +149,12 @@ private theorem hasDerivAt_sectionCoord_floerOperator_coefficient_difference
     (u r) z hr.1 hr.2.1 hr.2.2.1 hr.2.2.2 r]
   simp [γ]
 
-/-- For a jointly `C²` map family, the simultaneous affine-coefficient Floer operator is
+/-- For a jointly $`C^2` map family, the simultaneous affine-coefficient Floer operator is
 differentiable as a tangent-bundle map at zero, without a connection. The endomorphism field
-`J z` and the Hamiltonian vector fields of `Ks z` and `Kt z` are differentiable at `u 0 z`;
-`Y z` and the Hamiltonian vector fields of `δKs z` and `δKt z` need only be continuous there.
-All four scalar Hamiltonians are differentiable at `u r z` for `r` near zero. -/
+{lean}`J z` and the Hamiltonian vector fields of {lean}`Ks z` and {lean}`Kt z` are differentiable at
+{lean}`u 0 z`; {lean}`Y z` and the Hamiltonian vector fields of {lean}`δKs z` and {lean}`δKt z` need
+only be continuous there. All four scalar Hamiltonians are differentiable at $`u(r, z)` for $`r`
+near zero. -/
 theorem mdifferentiableAt_floerOperator_add_smul_coefficients
     {u : ℝ → ℝ × ℝ → M} {z : ℝ × ℝ}
     (hu : ContMDiffAt 𝓘(ℝ, ℝ × (ℝ × ℝ)) I 2 (Function.uncurry u) (0, z))
@@ -182,13 +185,13 @@ theorem mdifferentiableAt_floerOperator_add_smul_coefficients
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Joint intrinsic first variation.** For a jointly `C²` map family, a torsion-free
-connection, and affine paths of the two Hamiltonian coefficients and the endomorphism field,
-the covariant derivative at zero is the map linearization plus the three coefficient
-terms. The endomorphism field `J z` and the Hamiltonian vector fields of `Ks z` and `Kt z`
-are differentiable at `u 0 z`; `Y z` and the Hamiltonian vector fields of `δKs z` and `δKt z`
-need only be continuous there. All four scalar Hamiltonians are differentiable at `u r z`
-for `r` near zero, so their Hamiltonian vector fields respect affine combinations there. -/
+/-- *Joint intrinsic first variation.* For a jointly $`C^2` map family, a torsion-free connection,
+and affine paths of the two Hamiltonian coefficients and the endomorphism field, the covariant
+derivative at zero is the map linearization plus the three coefficient terms. The endomorphism field
+{lean}`J z` and the Hamiltonian vector fields of {lean}`Ks z` and {lean}`Kt z` are differentiable at
+{lean}`u 0 z`; {lean}`Y z` and the Hamiltonian vector fields of {lean}`δKs z` and {lean}`δKt z` need
+only be continuous there. All four scalar Hamiltonians are differentiable at $`u(r, z)` for $`r`
+near zero, so their Hamiltonian vector fields respect affine combinations there. -/
 theorem alongCurve_floerOperator_add_smul_coefficients
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (htor : cov.IsTorsionFree) {u : ℝ → ℝ × ℝ → M} {z : ℝ × ℝ}

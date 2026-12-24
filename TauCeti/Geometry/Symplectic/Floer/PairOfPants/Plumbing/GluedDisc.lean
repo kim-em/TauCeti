@@ -12,78 +12,88 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Clamp
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Truncation
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The caps of a plumbed four-punctured sphere
 
-Plumb the output end at `∞` of a pair of pants `S'` into the input end `q ≠ ∞` of a pair of pants
-`S`, along a neck of length `L > 4`, through the plumbing map
-`ψ = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`. The result is the four-punctured
-sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}`, whose inputs are the two inputs of `S'`, read through `ψ`, and the
-other input `r` of `S`, and whose output is that of `S`; these domains are the broken compositions
-`(x₁ x₂) x₃` and `x₁ (x₂ x₃)` of the pair-of-pants product. For a map `u` of `Σ_L` into a manifold,
-this file glues caps of the loops of `u` along the inputs, carried along `u`, to a cap of its loop
-along the output, and writes the area of `u` through these caps, as
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CoreChart.GluedDisc` and
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CappedOrbit` do for one pair of pants. This is
-the form in which the area term of the energy identity of a plumbed sphere enters capped Floer
-theory (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.CappedOrbit`).
+Plumb the output end at $`\infty` of a pair of pants $`S'` into the input end $`q \ne \infty` of a
+pair of pants $`S`, along a neck of length $`L > 4`, through the plumbing map
+{forward_lean}`ψ = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`. The result is the
+four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}`, whose inputs are the two
+inputs of $`S'`, read through $`\psi`, and the other input $`r` of $`S`, and whose output is that of
+$`S`; these domains are the broken compositions $`(x_1 x_2) x_3` and $`x_1 (x_2 x_3)` of the
+pair-of-pants product. For a map $`u` of $`\Sigma_L` into a manifold, this file glues caps of the
+loops of $`u` along the inputs, carried along $`u`, to a cap of its loop along the output, and
+writes the area of $`u` through these caps, as
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.CoreChart.GluedDisc` and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CappedOrbit` do for one pair
+of pants. This is the form in which the area term of the energy identity of a plumbed sphere enters
+capped Floer theory
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.CappedOrbit`).
 
-**The caps.** Let `D₀`, `D₁` be discs of the loops of `u ∘ ψ` along the circles at height `0` of
-the inputs of `S'`, sharing their seam. The disc glued from them along `u ∘ ψ`
-(`TauCeti.Floer.pairOfPantsGluedDisc`), followed by `u ∘ ψ` along the end at `∞` of `S'` out to the
-middle of the neck and then by `u` along the end `q` of `S` back to its circle at height `0`, is a
-cap of the loop of `u` at height `0` of the end `q`: the **neck cap**
-(`TauCeti.Floer.plumbedNeckCap`). For a disc `D` of the loop of `u` at height `0` of the end `r`,
-sharing its seam with the neck cap, the disc glued from the neck cap and `D` along `u` is a cap of
-the loop of `u` at height `0` of the output: the **output cap** (`TauCeti.Floer.plumbedGluedDisc`).
-Both are `C¹` (`TauCeti.Floer.contMDiff_plumbedNeckCap`,
-`TauCeti.Floer.contMDiff_plumbedGluedDisc`), and their areas are those of their pieces: the area
-of the neck cap is that of `D₀` plus that of `D₁`, minus the areas of `u ∘ ψ` over the core of
-`S'` and its neck annulus and of `u` over the neck annulus of `S`
-(`TauCeti.Floer.rectangleIntegral_plumbedNeckCap`), and the area of the output cap is that of the
-neck cap plus that of `D`, minus the area of `u` over the core of `S`
-(`TauCeti.Floer.rectangleIntegral_plumbedGluedDisc`).
+*The caps.* Let $`D_0`, $`D_1` be discs of the loops of $`u \circ \psi` along the circles at height
+$`0` of the inputs of $`S'`, sharing their seam. The disc glued from them along $`u \circ \psi`
+({name}`TauCeti.Floer.pairOfPantsGluedDisc`), followed by $`u \circ \psi` along the end at $`\infty`
+of $`S'` out to the middle of the neck and then by $`u` along the end $`q` of $`S` back to its
+circle at height $`0`, is a cap of the loop of $`u` at height $`0` of the end $`q`: the *neck cap*
+({forward}`TauCeti.Floer.plumbedNeckCap`). For a disc $`D` of the loop of $`u` at height $`0` of the
+end $`r`, sharing its seam with the neck cap, the disc glued from the neck cap and $`D` along $`u`
+is a cap of the loop of $`u` at height $`0` of the output: the *output cap*
+({forward}`TauCeti.Floer.plumbedGluedDisc`). Both are $`C^1`
+({forward}`TauCeti.Floer.contMDiff_plumbedNeckCap`,
+{forward}`TauCeti.Floer.contMDiff_plumbedGluedDisc`), and their areas are those of their pieces: the
+area of the neck cap is that of $`D_0` plus that of $`D_1`, minus the areas of $`u \circ \psi` over
+the core of $`S'` and its neck annulus and of $`u` over the neck annulus of $`S`
+({forward}`TauCeti.Floer.rectangleIntegral_plumbedNeckCap`), and the area of the output cap is that
+of the neck cap plus that of $`D`, minus the area of $`u` over the core of $`S`
+({forward}`TauCeti.Floer.rectangleIntegral_plumbedGluedDisc`).
 
-**The area through the caps.** The plumbed sphere is the part of `S` inside the middle circle
-`s_q = L/2` of the neck together with the image under `ψ` of the part of `S'` outside the middle
-circle `s_∞ = -L/2`; each of these is a core, a neck annulus and two ends. So, if `u^*ω` is
-integrable over `Σ_L` for a smooth two-form `ω`,
+*The area through the caps.* The plumbed sphere is the part of $`S` inside the middle circle
+$`s_q = L/2` of the neck together with the image under $`\psi` of the part of $`S'` outside the
+middle circle $`s_{\infty} = -L/2`; each of these is a core, a neck annulus and two ends. So, if
+$`u^*\omega` is integrable over $`\Sigma_L` for a smooth two-form $`\omega`,
 
-`∫_{Σ_L} u^*ω = ω(D₀) + ω(D₁) + ω(D) - ω(output cap) + ∑ (areas of the four ends beyond height 0)`
+$`\int_{\Sigma_L} u^*\omega = \omega(D_0) + \omega(D_1) + \omega(D) - \omega(\text{output cap}) + \sum (\text{areas of the four ends beyond height } 0)`
 
-(`TauCeti.Floer.setIntegral_plumbedSphere_eq_rectangleIntegral_plumbedGluedDisc`).
+({forward}`TauCeti.Floer.setIntegral_plumbedSphere_eq_rectangleIntegral_plumbedGluedDisc`).
 
-**Clamping.** The area computations for one pair of pants
-(`TauCeti.Floer.rectangleIntegral_pairOfPantsGluedDisc`,
-`TauCeti.Floer.rectangleIntegral_comp_endAnnulusChart`) are stated for maps defined on the whole
-pair of pants, while `u` is not defined at `ψ(1)`, inside the end `q` of `S`, and `u ∘ ψ` is not
-defined at the preimage of the other input of `S`, far out on the end at `∞` of `S'`. The proofs
-apply them to `u` composed with the clamps of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Clamp` (`TauCeti.Floer.plumbedInnerClamp`,
-`TauCeti.Floer.plumbedOuterClamp`), radial clamps about the center of the end `q`, which agree
-with `u` where those computations look.
+*Clamping.* The area computations for one pair of pants
+({name}`TauCeti.Floer.rectangleIntegral_pairOfPantsGluedDisc`,
+{name}`TauCeti.Floer.rectangleIntegral_comp_endAnnulusChart`) are stated for maps defined on the
+whole pair of pants, while $`u` is not defined at $`\psi(1)`, inside the end $`q` of $`S`, and
+$`u \circ \psi` is not defined at the preimage of the other input of $`S`, far out on the end at
+$`\infty` of $`S'`. The proofs apply them to $`u` composed with the clamps of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Clamp`
+({name}`TauCeti.Floer.plumbedInnerClamp`, {name}`TauCeti.Floer.plumbedOuterClamp`), radial clamps
+about the center of the end $`q`, which agree with $`u` where those computations look.
 
 ## Main definitions
 
-* `TauCeti.Floer.plumbedNeckCap`: the cap of the receiving input `q`, carried through the neck.
-* `TauCeti.Floer.plumbedGluedDisc`: the cap of the output glued from the caps of the inputs.
+* {forward}`TauCeti.Floer.plumbedNeckCap`: the cap of the receiving input $`q`, carried through the
+  neck.
+* {forward}`TauCeti.Floer.plumbedGluedDisc`: the cap of the output glued from the caps of the
+  inputs.
 
 ## Main results
 
-* `TauCeti.Floer.contMDiff_plumbedNeckCap`, `TauCeti.Floer.rectangleIntegral_plumbedNeckCap`: the
-  neck cap is `C¹`, with the area of its pieces.
-* `TauCeti.Floer.contMDiff_plumbedGluedDisc`, `TauCeti.Floer.rectangleIntegral_plumbedGluedDisc`:
-  the output cap is `C¹`, with the area of its pieces.
-* `TauCeti.Floer.setIntegral_plumbedSphere_eq_rectangleIntegral_plumbedGluedDisc`: the area of the
-  plumbed sphere through the caps of its four ends.
+* {forward}`TauCeti.Floer.contMDiff_plumbedNeckCap`,
+  {forward}`TauCeti.Floer.rectangleIntegral_plumbedNeckCap`: the neck cap is $`C^1`, with the area
+  of its pieces.
+* {forward}`TauCeti.Floer.contMDiff_plumbedGluedDisc`,
+  {forward}`TauCeti.Floer.rectangleIntegral_plumbedGluedDisc`: the output cap is $`C^1`, with the
+  area of its pieces.
+* {forward}`TauCeti.Floer.setIntegral_plumbedSphere_eq_rectangleIntegral_plumbedGluedDisc`: the area
+  of the plumbed sphere through the caps of its four ends.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   capped orbits and the caps glued along pairs of pants.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on compositions of pair-of-pants products.
 -/
 
@@ -104,14 +114,14 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### The caps of the plumbed sphere -/
 
-/-- **The cap of the receiving input of a plumbed four-punctured sphere.** Plumb the output end of a
-pair of pants into the input end `q` of another, along a neck of length `L`, through the plumbing
-map `ψ`, and let `u` be a map of the plumbed sphere. From discs `D₀` and `D₁` ending at the loops of
-`u ∘ ψ` along the circles at height `0` of the inputs of the inserted pair of pants, this is the
-disc glued from them along `u ∘ ψ`, followed by `u ∘ ψ` along the annulus of the end at `∞` of the
-inserted pair of pants out to the middle of the neck, and then by `u` along the annulus of the end
-`q` of the receiving pair of pants back to its circle at height `0`
-(`TauCeti.Floer.plumbedNeckCap_mk_one`). -/
+/-- *The cap of the receiving input of a plumbed four-punctured sphere.* Plumb the output end of a
+pair of pants into the input end {lean}`q` of another, along a neck of length {lean}`L`, through the
+plumbing map $`\psi`, and let {lean}`u` be a map of the plumbed sphere. From discs {lean}`D₀` and
+{lean}`D₁` ending at the loops of $`u \circ \psi` along the circles at height $`0` of the inputs of
+the inserted pair of pants, this is the disc glued from them along $`u \circ \psi`, followed by
+$`u \circ \psi` along the annulus of the end at $`\infty` of the inserted pair of pants out to the
+middle of the neck, and then by {lean}`u` along the annulus of the end {lean}`q` of the receiving
+pair of pants back to its circle at height $`0` ({forward}`TauCeti.Floer.plumbedNeckCap_mk_one`). -/
 noncomputable def plumbedNeckCap (q : Puncture) (L : ℝ) (D₀ D₁ u : ℝ × ℝ → M) : ℝ × ℝ → M :=
   rectangleTrans
     (rectangleTrans (pairOfPantsGluedDisc D₀ D₁ (u ∘ realChart (q.plumbingMap L)))
@@ -128,18 +138,19 @@ theorem plumbedNeckCap_def (q : Puncture) (L : ℝ) (D₀ D₁ u : ℝ × ℝ �
   (rfl)
 
 omit [TopologicalSpace M] in
-/-- The cap of the receiving input ends at the loop of `u` along the circle at height `0` of the
-end `q`. -/
+/-- The cap of the receiving input ends at the loop of {lean}`u` along the circle at height $`0` of
+the end {lean}`q`. -/
 @[simp]
 theorem plumbedNeckCap_mk_one (q : Puncture) (L : ℝ) (D₀ D₁ u : ℝ × ℝ → M) (t : ℝ) :
     plumbedNeckCap q L D₀ D₁ u (1, t) = u (endChart q (0, t)) := by
   rw [plumbedNeckCap_def, rectangleTrans_apply_one, comp_apply, endAnnulusChart_mk_one, mul_zero]
 
-/-- **The cap of the output of a plumbed four-punctured sphere.** For discs `D₀`, `D₁` of the loops
-of `u ∘ ψ` at height `0` along the inputs of the inserted pair of pants, and a disc `D` of the loop
-of `u` at height `0` along the other input of the receiving pair of pants, the disc of the output
-end loop glued along `u`, as in `TauCeti.Floer.pairOfPantsGluedDisc`, from the cap of the receiving
-input `q` carried through the neck (`TauCeti.Floer.plumbedNeckCap`) and from `D`. -/
+/-- *The cap of the output of a plumbed four-punctured sphere.* For discs {lean}`D₀`, {lean}`D₁` of
+the loops of $`u \circ \psi` at height $`0` along the inputs of the inserted pair of pants, and a
+disc {lean}`D` of the loop of {lean}`u` at height $`0` along the other input of the receiving pair
+of pants, the disc of the output end loop glued along {lean}`u`, as in
+{name}`TauCeti.Floer.pairOfPantsGluedDisc`, from the cap of the receiving input {lean}`q` carried
+through the neck ({name}`TauCeti.Floer.plumbedNeckCap`) and from {lean}`D`. -/
 noncomputable def plumbedGluedDisc (q : Puncture) (L : ℝ) (D₀ D₁ D u : ℝ × ℝ → M) :
     ℝ × ℝ → M :=
   pairOfPantsGluedDisc (if q = zero then plumbedNeckCap q L D₀ D₁ u else D)
@@ -153,30 +164,32 @@ theorem plumbedGluedDisc_def (q : Puncture) (L : ℝ) (D₀ D₁ D u : ℝ × �
   (rfl)
 
 omit [TopologicalSpace M] in
-/-- The cap of the output ends at the loop of `u` along the circle at height `0` of the output
-end. -/
+/-- The cap of the output ends at the loop of {lean}`u` along the circle at height $`0` of the
+output end. -/
 @[simp]
 theorem plumbedGluedDisc_mk_one (q : Puncture) (L : ℝ) (D₀ D₁ D u : ℝ × ℝ → M) (t : ℝ) :
     plumbedGluedDisc q L D₀ D₁ D u (1, t) = u (endChart inf (0, t)) :=
   pairOfPantsGluedDisc_mk_one _ _ u t
 
 omit [TopologicalSpace M] in
-/-- The inner clamp does not change `u` at points of `S` at height at most `L/2` on the end `q`. -/
+/-- The inner clamp does not change {lean}`u` at points of $`S` at height at most $`L/2` on the end
+{lean}`q`. -/
 private theorem comp_plumbedInnerClamp_apply (hq : q ≠ inf) (hL : 4 < L) (u : ℝ × ℝ → M) {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal) (hzq : (positiveEndCoord q z).1 ≤ L / 2) :
     u (plumbedInnerClamp q L z) = u z :=
   (comp_plumbedInnerClamp_eventuallyEq hq hL u hz hzq).eq_of_nhds
 
 omit [TopologicalSpace M] in
-/-- The outer clamp does not change `u ∘ ψ` at points of `S` at height at most `L/2` on the end
-at `∞`. -/
+/-- The outer clamp does not change $`u \circ \psi` at points of $`S` at height at most $`L/2` on
+the end at $`\infty`. -/
 private theorem comp_plumbedOuterClamp_apply (hq : q ≠ inf) (hL : 4 < L) (u : ℝ × ℝ → M) {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal) (hzi : (positiveEndCoord inf z).1 ≤ L / 2) :
     u (plumbedOuterClamp q L z) = u (realChart (q.plumbingMap L) z) :=
   (comp_plumbedOuterClamp_eventuallyEq hq hL u hz hzi).eq_of_nhds
 
 omit [TopologicalSpace M] in
-/-- The disc glued along `u ∘ ψ` only sees `u ∘ ψ` where the outer clamp does not change it. -/
+/-- The disc glued along $`u \circ \psi` only sees $`u \circ \psi` where the outer clamp does not
+change it. -/
 private theorem pairOfPantsGluedDisc_comp_plumbedOuterClamp (hq : q ≠ inf) (hL : 4 < L)
     (D₀ D₁ u : ℝ × ℝ → M) :
     pairOfPantsGluedDisc D₀ D₁ (u ∘ plumbedOuterClamp q L) =
@@ -194,7 +207,7 @@ private theorem pairOfPantsGluedDisc_comp_plumbedOuterClamp (hq : q ≠ inf) (hL
   rw [pairOfPantsGluedDisc_def, pairOfPantsGluedDisc_def, hcore, hout]
 
 omit [TopologicalSpace M] in
-/-- The disc glued along `u` only sees `u` where the inner clamp does not change it. -/
+/-- The disc glued along {lean}`u` only sees {lean}`u` where the inner clamp does not change it. -/
 private theorem pairOfPantsGluedDisc_comp_plumbedInnerClamp (hq : q ≠ inf) (hL : 4 < L)
     (D₀ D₁ u : ℝ × ℝ → M) :
     pairOfPantsGluedDisc D₀ D₁ (u ∘ plumbedInnerClamp q L) = pairOfPantsGluedDisc D₀ D₁ u := by
@@ -213,8 +226,8 @@ private theorem pairOfPantsGluedDisc_comp_plumbedInnerClamp (hq : q ≠ inf) (hL
   rw [pairOfPantsGluedDisc_def, pairOfPantsGluedDisc_def, hcore, hout]
 
 omit [TopologicalSpace M] in
-/-- Along the annulus of the end at `∞` of the inserted pair of pants out to the middle of the neck,
-the outer clamp does not change `u ∘ ψ`. -/
+/-- Along the annulus of the end at $`\infty` of the inserted pair of pants out to the middle of the
+neck, the outer clamp does not change $`u \circ \psi`. -/
 private theorem comp_plumbedOuterClamp_comp_endAnnulusChart (hq : q ≠ inf) (hL : 4 < L)
     (u : ℝ × ℝ → M) :
     u ∘ plumbedOuterClamp q L ∘ endAnnulusChart inf 0 (L / 2) =
@@ -227,8 +240,8 @@ private theorem comp_plumbedOuterClamp_comp_endAnnulusChart (hq : q ≠ inf) (hL
     (uIcc_of_le hL2 ▸ fst_positiveEndCoord_endAnnulusChart_mem_uIcc inf 0 (L / 2) y).2
 
 omit [TopologicalSpace M] in
-/-- Along the annulus of the end `q` of the receiving pair of pants between the middle of the neck
-and the height `0`, the inner clamp does not change `u`. -/
+/-- Along the annulus of the end {lean}`q` of the receiving pair of pants between the middle of the
+neck and the height $`0`, the inner clamp does not change {lean}`u`. -/
 private theorem comp_plumbedInnerClamp_comp_endAnnulusChart (hq : q ≠ inf) (hL : 4 < L)
     (u : ℝ × ℝ → M) :
     u ∘ plumbedInnerClamp q L ∘ endAnnulusChart q (L / 2) 0 = u ∘ endAnnulusChart q (L / 2) 0 := by
@@ -240,7 +253,7 @@ private theorem comp_plumbedInnerClamp_comp_endAnnulusChart (hq : q ≠ inf) (hL
     (uIcc_of_ge hL2 ▸ fst_positiveEndCoord_endAnnulusChart_mem_uIcc q (L / 2) 0 y).2
 
 omit [TopologicalSpace M] in
-/-- The outer clamp does not change `u ∘ ψ` on the circles at height `0` of the ends. -/
+/-- The outer clamp does not change $`u \circ \psi` on the circles at height $`0` of the ends. -/
 private theorem comp_plumbedOuterClamp_endChart_zero (hq : q ≠ inf) (hL : 4 < L) (u : ℝ × ℝ → M)
     (p : Puncture) (t : ℝ) :
     (u ∘ plumbedOuterClamp q L) (endChart p (0, t)) =
@@ -249,14 +262,14 @@ private theorem comp_plumbedOuterClamp_endChart_zero (hq : q ≠ inf) (hL : 4 < 
     ((fst_positiveEndCoord_endChart_zero_nonpos inf p t).trans (by linarith))
 
 omit [TopologicalSpace M] in
-/-- The inner clamp does not change `u` on the circles at height `0` of the ends. -/
+/-- The inner clamp does not change {lean}`u` on the circles at height $`0` of the ends. -/
 private theorem comp_plumbedInnerClamp_endChart_zero (hq : q ≠ inf) (hL : 4 < L) (u : ℝ × ℝ → M)
     (p : Puncture) (t : ℝ) :
     (u ∘ plumbedInnerClamp q L) (endChart p (0, t)) = u (endChart p (0, t)) :=
   comp_plumbedInnerClamp_apply hq hL u (endChart_mem_thricePuncturedSphereReal (by simp))
     ((fst_positiveEndCoord_endChart_zero_nonpos q p t).trans (by linarith))
 
-/-- The three pieces of the cap of the receiving input are `C¹`, and they meet. -/
+/-- The three pieces of the cap of the receiving input are $`C^1`, and they meet. -/
 private theorem plumbedNeckCap_pieces (hq : q ≠ inf) (hL : 4 < L) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
       Complex.equivRealProdCLM.symm z ≠ 1) ∧
@@ -292,9 +305,10 @@ private theorem plumbedNeckCap_pieces (hq : q ≠ inf) (hL : 4 < L) {u : ℝ × 
     rw [TauCeti.Complex.realChart_apply, endChart_mk, endChart_mk,
       ContinuousLinearEquiv.symm_apply_apply, plumbingMap_cylindricalEndLift_inf hq]
 
-/-- **The cap of the receiving input is `C¹`.** For a map `u`, `C¹` on the plumbed sphere, and `C¹`
-maps `D₀`, `D₁` sharing their seam and ending at the loops of `u ∘ ψ` along the circles at height
-`0` of the inputs of the inserted pair of pants, the cap of the receiving input is `C¹`. -/
+/-- *The cap of the receiving input is $`C^1`.* For a map {lean}`u`, $`C^1` on the plumbed sphere,
+and $`C^1` maps {lean}`D₀`, {lean}`D₁` sharing their seam and ending at the loops of $`u \circ \psi`
+along the circles at height $`0` of the inputs of the inserted pair of pants, the cap of the
+receiving input is $`C^1`. -/
 theorem contMDiff_plumbedNeckCap (hq : q ≠ inf) (hL : 4 < L) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
       Complex.equivRealProdCLM.symm z ≠ 1) ∧
@@ -309,12 +323,13 @@ theorem contMDiff_plumbedNeckCap (hq : q ≠ inf) (hL : 4 < L) {u : ℝ × ℝ �
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **The area of the cap of the receiving input.** Under the hypotheses of
-`TauCeti.Floer.contMDiff_plumbedNeckCap`, for every continuous two-form `φ` the integral of `φ`
-over the cap of the receiving input is the integral over `D₀` plus that over `D₁`, minus the
-integrals of `(u ∘ ψ)^* φ` over the core `S₀` and over the annulus of the end at `∞` of the
-inserted pair of pants out to the middle of the neck, minus the integral of `u^* φ` over the
-annulus of the end `q` of the receiving pair of pants out to the middle of the neck. -/
+/-- *The area of the cap of the receiving input.* Under the hypotheses of
+{name}`TauCeti.Floer.contMDiff_plumbedNeckCap`, for every continuous two-form {lean}`φ` the integral
+of {lean}`φ` over the cap of the receiving input is the integral over {lean}`D₀` plus that over
+{lean}`D₁`, minus the integrals of $`(u \circ \psi)^* \varphi` over the core $`S_0` and over the
+annulus of the end at $`\infty` of the inserted pair of pants out to the middle of the neck, minus
+the integral of $`u^* \varphi` over the annulus of the end {lean}`q` of the receiving pair of pants
+out to the middle of the neck. -/
 theorem rectangleIntegral_plumbedNeckCap [IsManifold I 1 M] {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) (hq : q ≠ inf) (hL : 4 < L) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
@@ -374,10 +389,10 @@ theorem rectangleIntegral_plumbedNeckCap [IsManifold I 1 M] {φ : RoughForm I M 
       hB j₂, hGA, hGD, hBA, endSign_inf, endSign_eq_one hq, neg_one_smul, one_smul]
   abel
 
-/-- The two discs glued along `u` into the cap of the output, the cap of the receiving input and
-the cap of the other input `r`, in the order of the inputs `0` and `1`, are `C¹`, share their seam
-and end at the loops of `u` clamped by the inner clamp along the circles at height `0` of the
-inputs. -/
+/-- The two discs glued along {lean}`u` into the cap of the output, the cap of the receiving input
+and the cap of the other input {lean}`r`, in the order of the inputs $`0` and $`1`, are $`C^1`,
+share their seam and end at the loops of {lean}`u` clamped by the inner clamp along the circles at
+height $`0` of the inputs. -/
 private theorem plumbedGluedDisc_pieces (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q)
     (hr : r ≠ inf) (hL : 4 < L) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
@@ -414,10 +429,10 @@ private theorem plumbedGluedDisc_pieces (hq : q ≠ inf) {r : Puncture} (hrq : r
   · simp only [reduceCtorEq, ite_false]
     exact ⟨hD, hN, hs₁, fun s ↦ (hs₀ s).symm, hDe, hNe⟩
 
-/-- **The cap of the output is `C¹`.** Under the hypotheses of
-`TauCeti.Floer.contMDiff_plumbedNeckCap`, for a `C¹` map `D` ending at the loop of `u` along the
-circle at height `0` of the other input `r` of the receiving pair of pants and sharing its seam with
-the cap of the receiving input, the cap of the output is `C¹`. -/
+/-- *The cap of the output is $`C^1`.* Under the hypotheses of
+{name}`TauCeti.Floer.contMDiff_plumbedNeckCap`, for a $`C^1` map {lean}`D` ending at the loop of
+{lean}`u` along the circle at height $`0` of the other input {lean}`r` of the receiving pair of
+pants and sharing its seam with the cap of the receiving input, the cap of the output is $`C^1`. -/
 theorem contMDiff_plumbedGluedDisc (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q) (hr : r ≠ inf)
     (hL : 4 < L) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
@@ -438,12 +453,14 @@ theorem contMDiff_plumbedGluedDisc (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ 
   exact contMDiff_pairOfPantsGluedDisc (contMDiffOn_comp_plumbedInnerClamp hq hL hu) hA hB hAB hBA
     (fun t _ ↦ hAe t) (fun t _ ↦ hBe t)
 
-/-- **The area of the cap of the output.** Let `D` be a `C¹` map ending at the loop of `u` along the
-circle at height `0` of the other input `r` of the receiving pair of pants, sharing its seam with
-the cap of the receiving input. Then, under the hypotheses of
-`TauCeti.Floer.rectangleIntegral_plumbedNeckCap`, the integral of a continuous two-form `φ` over
-the cap of the output is its integral over the cap of the receiving input plus that over `D`,
-minus the integral of `u^* φ` over the core `S₀` of the receiving pair of pants. -/
+/-- *The area of the cap of the output.* Let {lean}`D` be a $`C^1` map ending at the loop of
+{lean}`u` along the circle at height $`0` of the other input {lean}`r` of the receiving pair of
+pants, sharing its seam with the cap of the receiving input. Then, under the hypotheses of
+{name}`TauCeti.Floer.rectangleIntegral_plumbedNeckCap`, the integral of a continuous two-form
+{lean}`φ` over the cap of the output is its integral over the cap of the receiving input plus that
+over {lean}`D`, minus the integral of $`u^* \varphi` over the core $`S_0` of the receiving pair of
+pants.
+-/
 theorem rectangleIntegral_plumbedGluedDisc [IsManifold I 1 M] {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) (hq : q ≠ inf) {r : Puncture} (hrq : r ≠ q) (hr : r ≠ inf)
     (hL : 4 < L) {u : ℝ × ℝ → M}
@@ -474,9 +491,10 @@ theorem rectangleIntegral_plumbedGluedDisc [IsManifold I 1 M] {φ : RoughForm I 
       hAB hBA (fun t _ ↦ hAe t) (fun t _ ↦ hBe t), hcore]
   split_ifs <;> abel
 
-/-- **The area over the inserted piece.** The area of `u` over the image under `ψ` of the part of
-the inserted pair of pants at height at most `L/2` on its end at `∞` is the area of `u ∘ ψ` over
-that part, which is integrable there; the image is measurable and lies in the plumbed sphere. -/
+/-- *The area over the inserted piece.* The area of {lean}`u` over the image under $`\psi` of the
+part of the inserted pair of pants at height at most $`L/2` on its end at $`\infty` is the area of
+$`u \circ \psi` over that part, which is integrable there; the image is measurable and lies in the
+plumbed sphere. -/
 theorem setIntegral_image_plumbingMap_eq_and_integrableOn_and_measurableSet_and_subset
     [IsManifold I (⊤ : ℕ∞) M] (ω : SmoothTwoForm I M) (hq : q ≠ inf) (hL : 0 < L) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u {z : ℝ × ℝ | (Complex.equivRealProdCLM.symm z ≠ 0 ∧
@@ -545,17 +563,19 @@ theorem setIntegral_image_plumbingMap_eq_and_integrableOn_and_measurableSet_and_
   exact hBm.preimage (contDiff_realChart (n := 0)
     ((contDiff_id.sub contDiff_const).div_const _)).continuous.measurable
 
-/-- **The area of a plumbed sphere through caps carried out along its ends.** Plumb the output end
-of a pair of pants into the input end `q ≠ ∞` of another, along a neck of length `L > 4`, through
-the plumbing map `ψ`, and let `u` be a map of the plumbed sphere `ℂ ∖ {0, 1, ψ(1)}`, `C¹` there,
-with `u^* ω` integrable for a smooth two-form `ω`. Let `D₀`, `D₁` be `C¹` maps sharing their seam
-and ending at the loops of `u ∘ ψ` along the circles at height `0` of the inputs of the inserted
-pair of pants, and `D` a `C¹` map ending at the loop of `u` along the circle at height `0` of the
-other input `r` of the receiving pair of pants and sharing its seam with the cap of the receiving
-input (`TauCeti.Floer.plumbedNeckCap`). Then the area of `u` is the integrals of `ω` over `D₀`, `D₁`
-and `D`, minus that over the cap of the output (`TauCeti.Floer.plumbedGluedDisc`), plus the areas of
-`u ∘ ψ` over the parts of the inserted pair of pants beyond the height `0` on its inputs and the
-areas of `u` over the parts of the receiving one beyond the height `0` on its ends `r` and `∞`. -/
+/-- *The area of a plumbed sphere through caps carried out along its ends.* Plumb the output end of
+a pair of pants into the input end $`q \ne \infty` of another, along a neck of length $`L > 4`,
+through the plumbing map $`\psi`, and let {lean}`u` be a map of the plumbed sphere
+$`\mathbb{C} \setminus \{0, 1, \psi(1)\}`, $`C^1` there, with $`u^* \omega` integrable for a smooth
+two-form {lean}`ω`. Let {lean}`D₀`, {lean}`D₁` be $`C^1` maps sharing their seam and ending at the
+loops of $`u \circ \psi` along the circles at height $`0` of the inputs of the inserted pair of
+pants, and {lean}`D` a $`C^1` map ending at the loop of {lean}`u` along the circle at height $`0` of
+the other input {lean}`r` of the receiving pair of pants and sharing its seam with the cap of the
+receiving input ({name}`TauCeti.Floer.plumbedNeckCap`). Then the area of {lean}`u` is the integrals
+of {lean}`ω` over {lean}`D₀`, {lean}`D₁` and {lean}`D`, minus that over the cap of the output
+({name}`TauCeti.Floer.plumbedGluedDisc`), plus the areas of $`u \circ \psi` over the parts of the
+inserted pair of pants beyond the height $`0` on its inputs and the areas of {lean}`u` over the
+parts of the receiving one beyond the height $`0` on its ends {lean}`r` and $`\infty`. -/
 theorem setIntegral_plumbedSphere_eq_rectangleIntegral_plumbedGluedDisc
     [IsManifold I (⊤ : ℕ∞) M] (ω : SmoothTwoForm I M) (hq : q ≠ inf)
     {r : Puncture} (hrq : r ≠ q) (hr : r ≠ inf) (hL : 4 < L) {u : ℝ × ℝ → M}

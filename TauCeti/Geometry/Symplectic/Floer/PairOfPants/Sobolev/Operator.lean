@@ -10,82 +10,91 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Linearization
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal
 public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized Floer operator on the Sobolev space of the pair of pants
 
-Let `u` be a Floer pair of pants: a solution of the Floer equation on `S = ℂ ∖ {0, 1}` for the
-pair-of-pants perturbation `K = TauCeti.Floer.pairOfPantsPerturbation H` of period-one
-Hamiltonians `H_q` on the three ends, with values in a symplectic vector space `(V, ω)`. Its
-linearized operator `D_u ξ = ∂s ξ + J(z, u z) ∂t ξ + C(z) ξ`
-(`TauCeti.SymplecticForm.floerLinearization`) is written in the coordinate `z` of `ℂ`. This file
-shows that it is a bounded operator from the Sobolev space `W^{1,2}_0(S, V)` of the cylindrical
-metric (`TauCeti.ConformalSobolev.H1 V S ρ` for the weight `ρ = TauCeti.Floer.cylindricalWeight`
-of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev`) to `L²(S, V)`: its realization
-`TauCeti.SymplecticForm.floerConformalSobolevOperator` has an essentially bounded coefficient
-field on conformal jets, so that it agrees with `D_u` on the jets of test sections
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator_toLp_jet_ae_eq`).
+Let $`u` be a Floer pair of pants: a solution of the Floer equation on
+$`S = \mathbb{C} \setminus \{0, 1\}` for the pair-of-pants perturbation
+{forward_lean}`K = TauCeti.Floer.pairOfPantsPerturbation H` of period-one Hamiltonians $`H_q` on the
+three ends, with values in a symplectic vector space $`(V, \omega)`. Its linearized operator
+$`D_u \xi = \partial s \xi + J(z, u z) \partial t \xi + C(z) \xi`
+({name}`TauCeti.SymplecticForm.floerLinearization`) is written in the coordinate $`z` of
+$`\mathbb{C}`. This file shows that it is a bounded operator from the Sobolev space
+$`W^{1,2}_0(S, V)` of the cylindrical metric ($`\operatorname{H1}(V, S, \rho)` for the weight
+{forward_lean}`ρ = TauCeti.Floer.cylindricalWeight` of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev`) to $`L^2(S, V)`: its realization
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` has an essentially bounded coefficient
+field on conformal jets, so that it agrees with $`D_u` on the jets of test sections
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator_toLp_jet_ae_eq`).
 
-The zeroth-order part `C(z)` is not bounded on `S`: near a puncture `c` the perturbation is
-`H_q(t) dt`, and `dt` has size `|z - c|⁻¹ / 2π` in the coordinate `z`. What the coefficient field on
-conformal jets needs is `‖C(z)‖ ≤ B √ρ(z)`
-(`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_le`), and this holds because `C` is bounded in
-the end coordinates.
+The zeroth-order part $`C(z)` is not bounded on $`S`: near a puncture $`c` the perturbation is
+$`H_q(t) dt`, and $`dt` has size $`|z - c|^{-1} / 2\pi` in the coordinate $`z`. What the coefficient
+field on conformal jets needs is $`\|C(z)\| \le B \sqrt{\rho}(z)`
+({name}`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_le`), and this holds because $`C` is
+bounded in the end coordinates.
 
-* **The coefficient in end coordinates.** Read in the positive end chart `φ'_q`, the linearized
-  operator at `φ'_q(ζ)` is `a D_u - b J D_u` for `(a, b) = dφ'_q (1, 0)`
-  (`TauCeti.SymplecticForm.floerLinearization_comp_positiveEndChart`). Applied to constant
-  sections, this gives `C_end(ζ) = (a - b J) C(φ'_q ζ)` for the zeroth-order part `C_end` of the
-  linearized operator of the end datum `H'_q(t) dt` along `u ∘ φ'_q`
-  (`TauCeti.SymplecticForm.floerLinearizationCoeff_comp_positiveEndChart_apply`). Since
-  `J² = -1`, `a - b J` is inverted by `(a + b J) / (a² + b²)`, and `a² + b²` is the Jacobian
-  `4π² |φ'_q(ζ) - c_q|²` of the chart, so
-  `2π |φ'_q(ζ) - c_q| ‖C(φ'_q ζ)‖ ≤ (1 + ‖J‖) ‖C_end(ζ)‖`
-  (`TauCeti.SymplecticForm.mul_norm_floerLinearizationCoeff_positiveEndChart_le`).
-* **The weight.** The cylindrical weight is at least `|z - c_q|⁻²` for each center `c_q`
-  (`TauCeti.Floer.inv_norm_sub_endCenter_sq_le_cylindricalWeight`, in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev`), so `ρ(z)^(-1/2) ‖C(z)‖` is at
-  most `(1 + ‖J‖) ‖C_end‖ / 2π` on the ends.
-* **Boundedness.** On the ends beyond a height `T ≥ 2`, where `J` is a `C¹` family `J_q(t)` in the
-  end coordinates, `u` is bounded and the slice defect `∂t (u ∘ φ'_q) - X_{H'_q}` of the end
-  datum is bounded over a band of angular width one, `C_end` is bounded on that band by the
-  corresponding estimate on cylinders
-  (`TauCeti.SymplecticForm.exists_forall_norm_floerJetCoeff_le`). Since the end chart has period one
-  in `t`, the coefficient field on conformal jets is then bounded on the whole end
-  (`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_le`). On the truncation
-  `S_T`, which is compact, the coefficient field is continuous. Hence it is essentially bounded on
-  `S` (`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_pairOfPants`).
+* *The coefficient in end coordinates.* Read in the positive end chart $`\varphi'_q`, the linearized
+  operator at $`\varphi'_q(\zeta)` is $`a D_u - b J D_u` for $`(a, b) = d\varphi'_q(1, 0)`
+  ({name}`TauCeti.SymplecticForm.floerLinearization_comp_positiveEndChart`). Applied to constant
+  sections, this gives $`C_{\mathrm{end}}(\zeta) = (a - b J) C(\varphi'_q(\zeta))` for the
+  zeroth-order part $`C_{\mathrm{end}}` of the linearized operator of the end datum $`H'_q(t) dt`
+  along $`u \circ \varphi'_q`
+  ({forward}`TauCeti.SymplecticForm.floerLinearizationCoeff_comp_positiveEndChart_apply`). Since
+  $`J^2 = -1`, $`a - b J` is inverted by $`(a + b J) / (a^2 + b^2)`, and $`a^2 + b^2` is the
+  Jacobian $`4\pi^2 |\varphi'_q(\zeta) - c_q|^2` of the chart, so
+  $`2\pi |\varphi'_q(\zeta) - c_q| \|C(\varphi'_q(\zeta))\| \le (1 + \|J\|) \|C_{\mathrm{end}}(\zeta)\|`
+  ({forward}`TauCeti.SymplecticForm.mul_norm_floerLinearizationCoeff_positiveEndChart_le`).
+* *The weight.* The cylindrical weight is at least $`|z - c_q|^{-2}` for each center $`c_q`
+  ({name}`TauCeti.Floer.inv_norm_sub_endCenter_sq_le_cylindricalWeight`, in
+  {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev`), so $`\rho(z)^{-1/2} \|C(z)\|` is
+  at most $`(1 + \|J\|) \|C_{\mathrm{end}}\| / 2\pi` on the ends.
+* *Boundedness.* On the ends beyond a height $`T \ge 2`, where $`J` is a $`C^1` family $`J_q(t)` in
+  the end coordinates, $`u` is bounded and the slice defect
+  $`\partial t (u \circ \varphi'_q) - X_{H'_q}` of the end datum is bounded over a band of angular
+  width one, $`C_{\mathrm{end}}` is bounded on that band by the corresponding estimate on cylinders
+  ({name}`TauCeti.SymplecticForm.exists_forall_norm_floerJetCoeff_le`). Since the end chart has
+  period one in $`t`, the coefficient field on conformal jets is then bounded on the whole end
+  ({forward}`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_positiveEndChart_le`). On the
+  truncation $`S_T`, which is compact, the coefficient field is continuous. Hence it is essentially
+  bounded on $`S` ({forward}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_pairOfPants`).
 
 Only the ends use the pair-of-pants perturbation: the coefficient field at a point depends on the
 Floer data only through their values at that point
-(`TauCeti.SymplecticForm.floerConformalJetCoeff_congr_data`), and on `S_T` continuity suffices. So
-`memLp_floerConformalJetCoeff_pairOfPants` is stated for Floer data `(J, K_s, K_t)` on `S` that
-equal the pair-of-pants data beyond the height `T`, as do the data of the families that modify the
-pair of pants away from its ends, such as the pair of pants with continuation necks.
+({name}`TauCeti.SymplecticForm.floerConformalJetCoeff_congr_data`), and on $`S_T` continuity
+suffices. So
+{forward (full := TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_pairOfPants)}`memLp_floerConformalJetCoeff_pairOfPants`
+is stated for Floer data $`(J, K_s, K_t)` on $`S` that equal the pair-of-pants data beyond the
+height $`T`, as do the data of the families that modify the pair of pants away from its ends, such
+as the pair of pants with continuation necks.
 
-**Two structures along an orbit end.** Where `u ∘ φ'_q` is an orbit `x` of `H'_q`, the slice
-defect vanishes, so the zeroth-order part of the end datum is `C_end = -J D_t`, for
-`D_t = dX_{H'_q(t)}(x(t))`, and inverting `a - b J` gives `C(w) = r⁻² (b D_t - a J D_t)` with
-`r² = a² + b²`. The zeroth-order parts of two structures `J`, `J'` there thus differ by
-`r⁻² a (J - J') D_t`, and the coefficient fields on conformal jets differ at `w` by at most
-`(1 + ‖D_t‖ / 2π) ‖J(w, x t) - J'(w, x t)‖`
-(`mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndChart_le_of_orbit`).
+*Two structures along an orbit end.* Where $`u \circ \varphi'_q` is an orbit $`x` of $`H'_q`, the
+slice defect vanishes, so the zeroth-order part of the end datum is $`C_{\mathrm{end}} = -J D_t`,
+for $`D_t = dX_{H'_q(t)}(x(t))`, and inverting $`a - b J` gives $`C(w) = r^{-2} (b D_t - a J D_t)`
+with $`r^2 = a^2 + b^2`. The zeroth-order parts of two structures $`J`, $`J'` there thus differ by
+$`r^{-2} a (J - J') D_t`, and the coefficient fields on conformal jets differ at $`w` by at most
+$`(1 + \|D_t\| / 2\pi) \|J(w, x t) - J'(w, x t)\|`
+({forward (full := TauCeti.SymplecticForm.mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndChart_le_of_orbit)}`mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndChart_le_of_orbit`).
 
-Along a map `u + d`, the operator is the operator along `u` of the data read at the target point
-moved by `d`, with `K_t` corrected by `-ω(∂t d, ·)`
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator_pairOfPants_fun_add_eq_comp_add_right`).
+Along a map $`u + d`, the operator is the operator along $`u` of the data read at the target point
+moved by $`d`, with $`K_t` corrected by $`-\omega(\partial t d, \cdot)`
+({forward}`TauCeti.SymplecticForm.floerConformalSobolevOperator_pairOfPants_fun_add_eq_comp_add_right`).
 
-The bounds on `u` and on the slice defects on the ends are of the kind provided by the convergence
+The bounds on $`u` and on the slice defects on the ends are of the kind provided by the convergence
 of the ends of a Floer pair of pants to its asymptotic orbits. They are derived from that
-convergence, and the semi-Fredholm estimate of `D_u` in this norm with finite-dimensional kernel and
-closed range is proved, in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.SemiFredholm`.
+convergence, and the semi-Fredholm estimate of $`D_u` in this norm with finite-dimensional kernel
+and closed range is proved, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.SemiFredholm`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on the Sobolev realization of real Cauchy–Riemann operators on surfaces with
   cylindrical ends.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants operator.
 -/
 
@@ -106,13 +115,13 @@ open Floer ConformalSobolev ContinuousLinearMap
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ}
 
-/-- **The zeroth-order part of the linearized operator in an end chart.** Let `u` solve the Floer
-equation for the pair-of-pants perturbation of period-one Hamiltonians `H_q` at the point
-`w = φ'_q(ζ)` of the end `q`, with `ζ = (s, t)` and `s ≥ 2`, where `φ'_q` is the positive end chart,
-and let each `H_q(t)` be `C²`. Then the zeroth-order part `C_end(ζ)` of the linearized operator of
-the end datum `H'_q(t) dt` along `u ∘ φ'_q` is `(a - b J) C(w)`, where `C(w)` is the zeroth-order
-part of the linearized operator in the coordinate of `ℂ`, `J = J(w, u w)` and
-`(a, b) = dφ'_q (1, 0)`. -/
+/-- *The zeroth-order part of the linearized operator in an end chart.* Let {lean}`u` solve the
+Floer equation for the pair-of-pants perturbation of period-one Hamiltonians $`H_q` at the point
+$`w = \varphi'_q(\zeta)` of the end {lean}`q`, with $`\zeta = (s, t)` and $`s \ge 2`, where
+$`\varphi'_q` is the positive end chart, and let each $`H_q(t)` be $`C^2`. Then the zeroth-order
+part $`C_{\mathrm{end}}(\zeta)` of the linearized operator of the end datum $`H'_q(t) dt` along
+$`u \circ \varphi'_q` is $`(a - b J) C(w)`, where $`C(w)` is the zeroth-order part of the linearized
+operator in the coordinate of $`\mathbb{C}`, $`J = J(w, u(w))` and $`(a, b) = d\varphi'_q(1, 0)`. -/
 theorem floerLinearizationCoeff_comp_positiveEndChart_apply (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) {q : Puncture} (hHs : ∀ t, ContDiff ℝ 2 (H q t))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {u : ℝ × ℝ → V} {ζ : ℝ × ℝ}
@@ -146,13 +155,14 @@ theorem floerLinearizationCoeff_comp_positiveEndChart_apply (ω : SymplecticForm
   simpa only [fderiv_const_apply, FunLike.coe_zero, Pi.zero_apply, map_zero, zero_add,
     Function.comp_apply] using h
 
-/-- **The zeroth-order part of the linearized operator on an end.** Let `u` solve the Floer
-equation for the pair-of-pants perturbation of period-one Hamiltonians `H_q` at the point
-`w = φ'_q(ζ)` of the end `q`, with `ζ = (s, t)` and `s ≥ 2`, where `φ'_q` is the positive end chart,
-and let each `H_q(t)` be `C²`. Then the zeroth-order part `C(w)` of the linearized operator in the
-coordinate of `ℂ` is controlled by the zeroth-order part `C_end(ζ)` of the linearized operator of
-the end datum `H'_q(t) dt` along `u ∘ φ'_q`, with the factor `2π |w - c_q|` of the chart:
-`2π |w - c_q| ‖C(w)‖ ≤ (1 + ‖J(w, u w)‖) ‖C_end(ζ)‖`. -/
+/-- *The zeroth-order part of the linearized operator on an end.* Let {lean}`u` solve the Floer
+equation for the pair-of-pants perturbation of period-one Hamiltonians $`H_q` at the point
+$`w = \varphi'_q(\zeta)` of the end {lean}`q`, with $`\zeta = (s, t)` and $`s \ge 2`, where
+$`\varphi'_q` is the positive end chart, and let each $`H_q(t)` be $`C^2`. Then the zeroth-order
+part $`C(w)` of the linearized operator in the coordinate of $`\mathbb{C}` is controlled by the
+zeroth-order part $`C_{\mathrm{end}}(\zeta)` of the linearized operator of the end datum
+$`H'_q(t) dt` along $`u \circ \varphi'_q`, with the factor $`2\pi |w - c_q|` of the chart:
+$`2\pi |w - c_q| \|C(w)\| \le (1 + \|J(w, u(w))\|) \|C_{\mathrm{end}}(\zeta)\|`. -/
 theorem mul_norm_floerLinearizationCoeff_positiveEndChart_le (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) {q : Puncture} (hHs : ∀ t, ContDiff ℝ 2 (H q t))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {u : ℝ × ℝ → V} {ζ : ℝ × ℝ}
@@ -192,13 +202,14 @@ theorem mul_norm_floerLinearizationCoeff_positiveEndChart_le (ω : SymplecticFor
   have hr : 0 < r := positiveEndChartScale_pos q ζ
   exact Jw.mul_opNorm_le_of_eq_smul_sub_smul hid hdet hr
 
-/-- **The coefficient field on conformal jets on an end.** Let the perturbation `(K_s, K_t)` be the
-pair-of-pants perturbation of period-one `C²` Hamiltonians `H_q` at the point `w = φ'_q(ζ)` of the
-end `q`, with `ζ = (s, t)` and `s ≥ 2`, let `u` solve the Floer equation at `w`, and let the
-structures at `w` be `J(w, ·) = J_q(t)`. If `B` bounds the coefficient field on jets of the end
-datum `H'_q(t) dt`, with the structures `J_q(t)`, along `u ∘ φ'_q` at `ζ`, then the coefficient
-field on the conformal jets of the cylindrical weight is at most `1 + B + (1 + B) B / 2π` at `w`.
-The pair-of-pants perturbation itself is the case `K_s`, `K_t` equal to its components. -/
+/-- *The coefficient field on conformal jets on an end.* Let the perturbation $`(K_s, K_t)` be the
+pair-of-pants perturbation of period-one $`C^2` Hamiltonians $`H_q` at the point
+$`w = \varphi'_q(\zeta)` of the end {lean}`q`, with $`\zeta = (s, t)` and $`s \ge 2`, let {lean}`u`
+solve the Floer equation at $`w`, and let the structures at $`w` be $`J(w, \cdot) = J_q(t)`. If
+{lean}`B` bounds the coefficient field on jets of the end datum $`H'_q(t) dt`, with the structures
+$`J_q(t)`, along $`u \circ \varphi'_q` at {lean}`ζ`, then the coefficient field on the conformal
+jets of the cylindrical weight is at most $`1 + B + (1 + B) B / 2\pi` at $`w`. The pair-of-pants
+perturbation itself is the case $`K_s`, $`K_t` equal to its components. -/
 theorem norm_floerConformalJetCoeff_positiveEndChart_le (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) {q : Puncture} (hHs : ∀ t, ContDiff ℝ 2 (H q t))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Jq : ℝ → V → AlmostComplexStructure V}
@@ -236,15 +247,18 @@ theorem norm_floerConformalJetCoeff_positiveEndChart_le (ω : SymplecticForm V)
   rw [← mul_assoc, inv_mul_cancel₀ (mul_pos two_pos pi_pos).ne', one_mul]
   exact inv_sqrt_cylindricalWeight_le_norm_sub_endCenter q hne
 
-/-- **The zeroth-order parts of two pair-of-pants perturbations on an end.** Let `u` solve the
-Floer equations of the pair-of-pants perturbations of two families `H` and `H'` of period-one
-Hamiltonians, with each `H q t` and `H' q t` of class `C²`, for the same structures `J` at the
-point `w = φ'_q(ζ)` of the end `q`, with `ζ = (s, t)` and `s ≥ 2`. Then the difference of the
-zeroth-order parts `C(w)` and `C'(w)` of the linearized operators in the coordinate of `ℂ` is
-controlled by the difference of the zeroth-order parts `C_end(ζ)` and `C'_end(ζ)` of the
-linearized operators of the end data `positiveEndHamiltonian H q t dt` and
-`positiveEndHamiltonian H' q t dt` along `u ∘ φ'_q`, with the factor `2π |w - c_q|` of the chart:
-`2π |w - c_q| ‖C(w) - C'(w)‖ ≤ (1 + ‖J(w, u w)‖) ‖C_end(ζ) - C'_end(ζ)‖`. -/
+/-- *The zeroth-order parts of two pair-of-pants perturbations on an end.* Let {lean}`u` solve the
+Floer equations of the pair-of-pants perturbations of two families {lean}`H` and {lean}`H'` of
+period-one Hamiltonians, with each $`H(q, t)` and $`H'(q, t)` of class $`C^2`, for the same
+structures {lean}`J` at the point $`w = \varphi'_q(\zeta)` of the end {lean}`q`, with
+$`\zeta = (s, t)` and $`s \ge 2`. Then the difference of the zeroth-order parts $`C(w)` and $`C'(w)`
+of the linearized operators in the coordinate of $`\mathbb{C}` is controlled by the difference of
+the zeroth-order parts $`C_{\mathrm{end}}(\zeta)` and $`C'_{\mathrm{end}}(\zeta)` of the linearized
+operators of the end data {lean}`positiveEndHamiltonian H q` $`(t)\, dt` and
+{lean}`positiveEndHamiltonian H' q` $`(t)\, dt` along $`u \circ \varphi'_q`, with the factor
+$`2\pi |w - c_q|` of the chart:
+$`2\pi |w - c_q| \|C(w) - C'(w)\| \le (1 + \|J(w, u(w))\|) \|C_{\mathrm{end}}(\zeta) - C'_{\mathrm{end}}(\zeta)\|`.
+-/
 theorem mul_norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_positiveEndChart_le
     (ω : SymplecticForm V) {H' : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hH' : ∀ q, Periodic (H' q) 1) {q : Puncture} (hHs : ∀ t, ContDiff ℝ 2 (H q t))
@@ -290,15 +304,16 @@ theorem mul_norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_positiveEnd
     map_sub, smul_sub, smul_sub]
   abel
 
-/-- **Two pair-of-pants perturbations on an end.** Let `(J, K_s, K_t)` and `(J', K'_s, K'_t)` be
-the pair-of-pants data of two families `H` and `H'` of period-one Hamiltonians, with each `H q t`
-and `H' q t` of class `C²`, at the point `w = φ'_q(ζ)` of the end `q`, with `ζ = (s, t)` and
-`s ≥ 2`, and with the same structures `J(w, ·) = J'(w, ·) = J_q(t)` there. If `u` solves both Floer
-equations at `w`, the coefficient fields on the conformal jets of the cylindrical weight of the two
-linearized operators differ at `w` by at most `(1 + ‖J_q(t)(u w)‖) / 2π` times the difference of
-the zeroth-order parts `C_end` of the linearized operators of the end data
-`positiveEndHamiltonian H q t dt` and `positiveEndHamiltonian H' q t dt` along `u ∘ φ'_q` at `ζ`,
-with the structures `J_q(t)`. -/
+/-- *Two pair-of-pants perturbations on an end.* Let $`(J, K_s, K_t)` and $`(J', K'_s, K'_t)` be the
+pair-of-pants data of two families {lean}`H` and {lean}`H'` of period-one Hamiltonians, with each
+$`H(q, t)` and $`H'(q, t)` of class $`C^2`, at the point $`w = \varphi'_q(\zeta)` of the end
+{lean}`q`, with $`\zeta = (s, t)` and $`s \ge 2`, and with the same structures
+$`J(w, \cdot) = J'(w, \cdot) = J_q(t)` there. If {lean}`u` solves both Floer equations at $`w`, the
+coefficient fields on the conformal jets of the cylindrical weight of the two linearized operators
+differ at $`w` by at most $`(1 + \|J_q(t)(u w)\|) / 2\pi` times the difference of the zeroth-order
+parts $`C_{\mathrm{end}}` of the linearized operators of the end data
+{lean}`positiveEndHamiltonian H q` $`(t)\, dt` and {lean}`positiveEndHamiltonian H' q` $`(t)\, dt`
+along $`u \circ \varphi'_q` at {lean}`ζ`, with the structures $`J_q(t)`. -/
 theorem mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndChart_le
     (ω : SymplecticForm V) {H' : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hH' : ∀ q, Periodic (H' q) 1) {q : Puncture} (hHs : ∀ t, ContDiff ℝ 2 (H q t))
@@ -376,13 +391,14 @@ theorem mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndCh
   exact inv_sqrt_cylindricalWeight_le_norm_sub_endCenter q
     (equivRealProdCLM_symm_positiveEndChart_ne_endCenter q ζ)
 
-/-- **The zeroth-order part along an orbit end.** Let `u` be, near `ζ = (s, t)` with `s ≥ 2`, the
-orbit `x` of the end Hamiltonian `H'_q` read in the positive end chart `φ'_q`, and let `u` solve at
-`w = φ'_q(ζ)` the Floer equation of the pair-of-pants perturbation of period-one `C²` Hamiltonians
-`H` for the structures `J`. Then the zeroth-order part of the linearized operator in the
-coordinate of `ℂ` is `C(w) = r⁻² (b D_t - a J(w, x t) D_t)`, where `D_t = dX_{H'_q(t)}(x(t))`,
-`(a, b) = dφ'_q (1, 0)` and `r` is the conformal scale of the chart: the end coefficient
-`-J D_t` of the stationary end, read through `(a - b J)⁻¹ = (a + b J) / r²`. -/
+/-- *The zeroth-order part along an orbit end.* Let {lean}`u` be, near $`\zeta = (s, t)` with
+$`s \ge 2`, the orbit {lean}`x` of the end Hamiltonian $`H'_q` read in the positive end chart
+$`\varphi'_q`, and let {lean}`u` solve at $`w = \varphi'_q(\zeta)` the Floer equation of the
+pair-of-pants perturbation of period-one $`C^2` Hamiltonians {lean}`H` for the structures {lean}`J`.
+Then the zeroth-order part of the linearized operator in the coordinate of $`\mathbb{C}` is
+$`C(w) = r^{-2} (b D_t - a J(w, x t) D_t)`, where $`D_t = dX_{H'_q(t)}(x(t))`,
+$`(a, b) = d\varphi'_q(1, 0)` and $`r` is the conformal scale of the chart: the end coefficient
+$`-J D_t` of the stationary end, read through $`(a - b J)^{-1} = (a + b J) / r^2`. -/
 private theorem floerLinearizationCoeff_positiveEndChart_apply_of_orbit (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) {q : Puncture}
     (hHs : ∀ t, ContDiff ℝ 2 (H q t)) {J : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -437,15 +453,16 @@ private theorem floerLinearizationCoeff_positiveEndChart_apply_of_orbit (ω : Sy
   rw [eq_inv_smul_iff₀ (pow_pos hr 2).ne', ← h]
   abel
 
-/-- **Two end structures along an orbit.** Let `u` be, near `ζ = (s, t)` with `s ≥ 2`, the orbit
-`x` of the end Hamiltonian `H'_q` read in the positive end chart `φ'_q`, and let `u` solve at
-`w = φ'_q(ζ)` the Floer equations of the pair-of-pants perturbation of period-one `C²` Hamiltonians
-`H` for two structures `J` and `J'`. Then the coefficient fields on conformal jets of the
-cylindrical weight of the two linearized operators satisfy, at `w`,
+/-- *Two end structures along an orbit.* Let {lean}`u` be, near $`\zeta = (s, t)` with $`s \ge 2`,
+the orbit {lean}`x` of the end Hamiltonian $`H'_q` read in the positive end chart $`\varphi'_q`, and
+let {lean}`u` solve at $`w = \varphi'_q(\zeta)` the Floer equations of the pair-of-pants
+perturbation of period-one $`C^2` Hamiltonians {lean}`H` for two structures {lean}`J` and
+{lean}`J'`. Then the coefficient fields on conformal jets of the cylindrical weight of the two
+linearized operators satisfy, at $`w`,
 
-`2π ‖M_J(w) - M_{J'}(w)‖ ≤ (2π + ‖D_t‖) ‖J(w, x t) - J'(w, x t)‖`,
+$`2\pi \|M_J(w) - M_{J'}(w)\| \le (2\pi + \|D_t\|) \|J(w, x t) - J'(w, x t)\|`,
 
-where `D_t = dX_{H'_q(t)}(x(t))` is the linearized Hamiltonian vector field along the orbit. -/
+where $`D_t = dX_{H'_q(t)}(x(t))` is the linearized Hamiltonian vector field along the orbit. -/
 theorem mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndChart_le_of_orbit
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1) {q : Puncture}
     (hHs : ∀ t, ContDiff ℝ 2 (H q t))
@@ -530,18 +547,19 @@ theorem mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndCh
       _ ≤ 2 * π * ‖ΔJ‖ + ‖ΔJ‖ * ‖D‖ := by gcongr
       _ = (2 * π + ‖D‖) * ‖ΔJ‖ := by ring
 
-/-- **The linearized operator along a pair of pants is bounded on `W^{1,2}`.** Let `H_q` be jointly
-`C²` period-one Hamiltonians on the three ends of `S = ℂ ∖ {0, 1}`, let `(J, K_s, K_t)` be Floer
-data on `S` with `J` `C¹` and `K_s`, `K_t` `C²` along the graph of `u`, and let `u` be `C¹` on `S`.
-Suppose that beyond a height `T ≥ 2` of every end `q`, read in the positive end chart `φ'_q`, the
-structures are a `C¹` family `J_q(t)` of the end coordinate `t`, the perturbation is the
-pair-of-pants perturbation of `H`, and `u` solves the Floer equation, while over the band
-`t ∈ [0, 1]` of angular width one `u` is bounded and so is the slice defect
-`∂t (u ∘ φ'_q) - X_{H'_q(t)}(u ∘ φ'_q)` of the end datum. Then the coefficient field of the
-linearized Floer operator on the jets of the cylindrical weight of `S` is essentially bounded on
-`S`, so that `TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes `D_u` from
-`W^{1,2}_0(S, V)` to `L²(S, V)`. The pair-of-pants perturbation itself is the case `K_s`, `K_t`
-equal to its components on all of `S`. -/
+/-- *The linearized operator along a pair of pants is bounded on $`W^{1,2}`.* Let $`H_q` be jointly
+$`C^2` period-one Hamiltonians on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`, let
+$`(J, K_s, K_t)` be Floer data on $`S` with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` along the
+graph of {lean}`u`, and let {lean}`u` be $`C^1` on $`S`. Suppose that beyond a height $`T \ge 2` of
+every end $`q`, read in the positive end chart $`\varphi'_q`, the structures are a $`C^1` family
+$`J_q(t)` of the end coordinate $`t`, the perturbation is the pair-of-pants perturbation of
+{lean}`H`, and {lean}`u` solves the Floer equation, while over the band $`t \in [0, 1]` of angular
+width one {lean}`u` is bounded and so is the slice defect
+$`\partial t (u \circ \varphi'_q) - X_{H'_q(t)}(u \circ \varphi'_q)` of the end datum. Then the
+coefficient field of the linearized Floer operator on the jets of the cylindrical weight of $`S` is
+essentially bounded on $`S`, so that {name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`
+realizes $`D_u` from $`W^{1,2}_0(S, V)` to $`L^2(S, V)`. The pair-of-pants perturbation itself is
+the case $`K_s`, $`K_t` equal to its components on all of $`S`. -/
 theorem memLp_floerConformalJetCoeff_pairOfPants (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q)))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
@@ -591,11 +609,11 @@ theorem memLp_floerConformalJetCoeff_pairOfPants (ω : SymplecticForm V)
       (isOpen_thricePuncturedSphereReal.mem_nhds hz)) (hfl q ζ hζT)
     ((hBq q ζ hζI (hub q ζ hζT hζI) (hδ q ζ hζT hζI)).trans (hBqB q))
 
-/-- Along a map `u + d` with `u` and `d` differentiable on `S`, the pair-of-pants operator is the
-operator along `u` of the data read at the target point moved by `d`, with `K_t` corrected by
-`-ω(∂t d, ·)`. This is
-`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_comp_add_right` for `C²`
-Hamiltonians `K_t`. -/
+/-- Along a map $`u + d` with {lean}`u` and {lean}`d` differentiable on $`S`, the pair-of-pants
+operator is the operator along {lean}`u` of the data read at the target point moved by {lean}`d`,
+with $`K_t` corrected by $`-\omega(\partial t d, \cdot)`. This is
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_comp_add_right` for $`C^2`
+Hamiltonians $`K_t`. -/
 theorem floerConformalSobolevOperator_pairOfPants_fun_add_eq_comp_add_right
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u d : ℝ × ℝ → V} (hu : ∀ z ∈ thricePuncturedSphereReal, DifferentiableAt ℝ u z)

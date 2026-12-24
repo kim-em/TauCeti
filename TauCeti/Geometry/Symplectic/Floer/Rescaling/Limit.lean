@@ -14,93 +14,103 @@ import TauCeti.MeasureTheory.Integral.ShrinkingAffineImage
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic.Regularity
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limit of rescaled Floer solutions in a manifold
 
-At a point `z₀` where the energy densities of a sequence of Floer solutions `uᵢ` in a manifold `M`
-blow up, bubbling analysis rescales the solutions at centres `cᵢ → z₀` by scales `εᵢ → 0` to maps
-`w ↦ uᵢ(cᵢ + εᵢ w)`, which solve the Floer equation for the rescaled perturbation
-`εᵢ K(cᵢ + εᵢ w)` and have energy density one at the origin and at most four on discs of radii
-`Rᵢ → ∞` (`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv`). This file
-shows that a subsequence of the rescaled maps converges to a map `v : ℝ × ℝ → M`, and that `v` is
-the bubble at `z₀`: a nonconstant `C¹` plane, holomorphic for the structure `J(z₀, ·)` frozen at
-the bubbling point, whose area is at most the energy concentrating at `z₀`.
+At a point $`z_0` where the energy densities of a sequence of Floer solutions $`u_i` in a manifold
+$`M` blow up, bubbling analysis rescales the solutions at centres $`c_i \to z_0` by scales
+$`\varepsilon_i \to 0` to maps $`w \mapsto u_i(c_i + \varepsilon_i w)`, which solve the Floer
+equation for the rescaled perturbation $`\varepsilon_i K(c_i + \varepsilon_i w)` and have energy
+density one at the origin and at most four on discs of radii $`R_i \to \infty`
+({name}`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv`). This file shows
+that a subsequence of the rescaled maps converges to a map
+$`v : \mathbb{R} \times \mathbb{R} \to M`, and that $`v` is the bubble at $`z_0`: a nonconstant
+$`C^1` plane, holomorphic for the structure $`J(z_0, \cdot)` frozen at the bubbling point, whose
+area is at most the energy concentrating at $`z_0`.
 
-As in `TauCeti.Geometry.Symplectic.Floer.Compactness.BoundedDensity`, convergence in `M` is
-measured through a map `e : M → F` into a normed space, differentiable at the points of a compact
-set `K` containing the images of the solutions and injective on `K`, with the structures
-uniformly tame with respect to `e`. Since the energy densities of the rescaled maps are bounded
-on the discs of radii `Rᵢ → ∞`, and the Hamiltonian terms of the rescaled perturbation carry the
-factor `εᵢ → 0`, the maps `w ↦ e(uᵢ(cᵢ + εᵢ w))` are uniformly Lipschitz on these discs, and the
-exhausting-disc compactness theorem
-`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp` applies:
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.BoundedDensity`, convergence in $`M` is
+measured through a map $`e : M \to F` into a normed space, differentiable at the points of a compact
+set $`K` containing the images of the solutions and injective on $`K`, with the structures uniformly
+tame with respect to $`e`. Since the energy densities of the rescaled maps are bounded on the discs
+of radii $`R_i \to \infty`, and the Hamiltonian terms of the rescaled perturbation carry the factor
+$`\varepsilon_i \to 0`, the maps $`w \mapsto e(u_i(c_i + \varepsilon_i w))` are uniformly Lipschitz
+on these discs, and the exhausting-disc compactness theorem
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp`
+applies:
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp_rescale`:
-  rescaled solutions with bounded energy density on exhausting discs converge, locally uniformly
-  on `ℝ × ℝ` after applying `e` and pointwise in `M`;
-* `TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_tendstoLocallyUniformly_comp`: at a point
-  where the energy densities blow up, there are centres and scales as above along which a
-  subsequence of the rescaled solutions converges to a continuous map `v : ℝ × ℝ → M`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp_rescale`:
+  rescaled solutions with bounded energy density on exhausting discs converge, locally uniformly on
+  $`\mathbb{R} \times \mathbb{R}` after applying $`e` and pointwise in $`M`;
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_tendstoLocallyUniformly_comp`: at a
+  point where the energy densities blow up, there are centres and scales as above along which a
+  subsequence of the rescaled solutions converges to a continuous map
+  $`v : \mathbb{R} \times \mathbb{R} \to M`.
 
-**The bubble** (in the namespace `TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp`). When the
-structures and the Hamiltonian vector fields, read in the charts at the points of `K`, are `C¹`,
-the convergence holds in `C¹` in these charts. Near a point where `v` lies in the chart
-at `α`, the rescaled maps eventually lie in a compact coordinate ball of the chart
-(`IsCompact.exists_closedBall_forall_mem_extChartAt_source`), where their coordinate expressions
-solve the coordinate Floer equation for `J(cᵢ + εᵢ w, x)` and `εᵢ X_K(cᵢ + εᵢ w, x)` read in the
-chart. These data depend on the parameter `(cᵢ, εᵢ) → (z₀, 0)`, jointly `C¹` in the parameter and
-the point, and the bounded energy densities bound the derivatives in the chart
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le_parametric`),
+*The bubble* (in the namespace {name}`TauCeti.SmoothTwoForm`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp)}`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp`).
+When the structures and the Hamiltonian vector fields, read in the charts at the points of $`K`, are
+$`C^1`, the convergence holds in $`C^1` in these charts. Near a point where $`v` lies in the chart
+at $`\alpha`, the rescaled maps eventually lie in a compact coordinate ball of the chart
+({name}`IsCompact.exists_closedBall_forall_mem_extChartAt_source`), where their coordinate
+expressions solve the coordinate Floer equation for $`J(c_i + \varepsilon_i w, x)` and
+$`\varepsilon_i X_K(c_i + \varepsilon_i w, x)` read in the chart. These data depend on the parameter
+$`(c_i, \varepsilon_i) \to (z_0, 0)`, jointly $`C^1` in the parameter and the point, and the bounded
+energy densities bound the derivatives in the chart
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_le_parametric`),
 so the derivatives converge
-(`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric`). At the
-parameter `(z₀, 0)` the equation is that of `J(z₀, ·)`-holomorphic maps, and the derivatives
-converge in the tangent bundle
-(`TauCeti.tendsto_tangentBundle_mfderiv_of_tendsto_fderiv_extChartAt_comp`), which identifies the
-area density of `v` with the limit of the energy densities of the rescaled maps
-(`TauCeti.SmoothTwoForm.tendsto_floerEnergyDensity_rescale`) and bounds its area by Fatou's lemma
-(`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale`). The vector-space form of
-this statement is
-`TauCeti.SymplecticForm.exists_tendstoLocallyUniformly_rescale_of_tendsto_norm_fderiv`.
+({name}`TauCeti.Floer.tendstoLocallyUniformlyOn_fderiv_of_stdComplexLineImag_sub_parametric`). At
+the parameter $`(z_0, 0)` the equation is that of $`J(z_0, \cdot)`-holomorphic maps, and the
+derivatives converge in the tangent bundle
+({name}`TauCeti.tendsto_tangentBundle_mfderiv_of_tendsto_fderiv_extChartAt_comp`), which identifies
+the area density of $`v` with the limit of the energy densities of the rescaled maps
+({name}`TauCeti.SmoothTwoForm.tendsto_floerEnergyDensity_rescale`) and bounds its area by Fatou's
+lemma ({name}`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale`). The vector-space
+form of this statement is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Bubble")}`TauCeti.SymplecticForm.exists_tendstoLocallyUniformly_rescale_of_tendsto_norm_fderiv`.
 
-**The smooth bubble and its quantum of area** (in the namespace `TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂`). When the frozen
-structure `J(z₀, ·)` is a smooth almost complex structure `J₀` (tamed by `ω`, as every `J(z, ·)`
-is), the `C¹` bubble is smooth, since `C¹` pseudoholomorphic planes are
-(`TauCeti.contMDiff_of_mfderiv_stdComplexLineImag_eq`), and energy quantization
-(`TauCeti.SmoothTwoForm.Tames.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne`) bounds its area
-below by an energy `κ > 0` depending only on `ω`, `J₀` and `K`. So every bubbling point absorbs at
-least `κ`.
+*The smooth bubble and its quantum of area* (in the namespace {name}`TauCeti.SmoothTwoForm`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂)}`IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂`).
+When the frozen structure $`J(z_0, \cdot)` is a smooth almost complex structure $`J_0` (tamed by
+$`\omega`, as every $`J(z, \cdot)` is), the $`C^1` bubble is smooth, since $`C^1` pseudoholomorphic
+planes are ({name}`TauCeti.contMDiff_of_mfderiv_stdComplexLineImag_eq`), and energy quantization
+({name}`TauCeti.SmoothTwoForm.Tames.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne`) bounds its
+area below by an energy $`\kappa > 0` depending only on $`\omega`, $`J_0` and $`K`. So every
+bubbling point absorbs at least $`\kappa`.
 
-**Families with converging data** (the `_parametric` statements). The continuation, exchange and
+*Families with converging data* (the parametric variants). The continuation, exchange and
 associativity homotopies of the pair-of-pants product count solutions of families of Floer
-equations, whose data `K_p` and `J_p` depend on a parameter `p` of a finite-dimensional space `P`.
-Compactness for such a family concerns solutions `uₙ` for data `K_{pₙ}`, `J_{pₙ}` with converging
-parameters `pₙ → p₀`. Rescaling at a bubbling point then gives maps
-`w ↦ uₙ(cₙ + εₙ w)` solving the Floer equation for `εₙ K_{pₙ}(cₙ + εₙ w)` and
-`J_{pₙ}(cₙ + εₙ w, ·)`, which form one family over the parameters `((pₙ, cₙ), εₙ) → ((p₀, z₀), 0)`
-when the data are jointly `C¹` in `((p, z), x)` on an open set `W ∋ (p₀, z₀)`, read in the charts.
-So the argument above applies unchanged, and the bubble is holomorphic for the structure
-`J_{p₀}(z₀, ·)` frozen at the limit parameter and the bubbling point
-(`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp_parametric`), with
-a quantum `κ > 0` of area depending only on `ω`, `J_{p₀}(z₀, ·)` and `K`
-(`IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_parametric`). The
-statements for fixed data are the case of a one-point parameter space.
+equations, whose data $`K_p` and $`J_p` depend on a parameter $`p` of a finite-dimensional space
+$`P`. Compactness for such a family concerns solutions $`u_n` for data $`K_{p_n}`, $`J_{p_n}` with
+converging parameters $`p_n \to p_0`. Rescaling at a bubbling point then gives maps
+$`w \mapsto u_n(c_n + \varepsilon_n w)` solving the Floer equation for
+$`\varepsilon_n K_{p_n}(c_n + \varepsilon_n w)` and $`J_{p_n}(c_n + \varepsilon_n w, \cdot)`, which
+form one family over the parameters $`((p_n, c_n), \varepsilon_n) \to ((p_0, z_0), 0)` when the data
+are jointly $`C^1` in $`((p, z), x)` on an open set $`W \ni (p_0, z_0)`, read in the charts. So the
+argument above applies unchanged, and the bubble is holomorphic for the structure
+$`J_{p_0}(z_0, \cdot)` frozen at the limit parameter and the bubbling point
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp_parametric)}`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp_parametric`),
+with a quantum $`\kappa > 0` of area depending only on $`\omega`, $`J_{p_0}(z_0, \cdot)` and $`K`
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_parametric)}`IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_parametric`).
+The statements for fixed data are the case of a one-point parameter space.
 
 The bubble is a plane. That it extends to a sphere needs removal of the singularity at infinity,
-which is in `TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth`:
-`TauCeti.SymplecticForm.exists_contMDiff_onePoint_elim_of_finite_energy` extends a solution
-`u : ℂ → V` of `∂ₜu = J(u) ∂ₛu`, for `V` a finite-dimensional real inner product space, to the
-sphere. It needs `J` of class `C^ℓ` with `ℓ ≥ 2` on an open set `W`, `u` of class `C³` with
-image in a compact set `K ⊆ W` on which `J² = -1`, `J(u)` uniformly tamed by a symplectic form
-compatible with the inner product through a linear complex structure, and finite energy. The
-bubble is a map `ℝ × ℝ → M` rather than `ℂ → V` and has to be transported to that setting before
-the theorem applies; this is not done here.
+which is in {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth`:
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.Smooth")}`TauCeti.SymplecticForm.exists_contMDiff_onePoint_elim_of_finite_energy`
+extends a solution $`u : \mathbb{C} \to V` of $`\partial_t u = J(u) \partial_s u`, for $`V` a
+finite-dimensional real inner product space, to the sphere. It needs $`J` of class
+$`C^{\mathcal{l}}` with $`\mathcal{l} \ge 2` on an open set $`W`, $`u` of class $`C^3` with image in
+a compact set $`K \subseteq W` on which $`J^2 = -1`, $`J(u)` uniformly tamed by a symplectic form
+compatible with the inner product through a linear complex structure, and finite energy. The bubble
+is a map $`\mathbb{R} \times \mathbb{R} \to M` rather than $`\mathbb{C} \to V` and has to be
+transported to that setting before the theorem applies; this is not done here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.2
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.2
   (rescaling at a point where the derivatives blow up), Section 4.6 (bubbling off) and Section 8.1
   (inhomogeneous equations and bubbles for the frozen structure).
 -/
@@ -117,25 +127,30 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {ω : SmoothTwoForm I M} {Ks Kt : ℝ × ℝ → M → ℝ} {e : M → F}
 
-/-- **Rescaled Floer solutions in a manifold converge, for data depending on the index.** Let the
-perturbations `K_p` and the domain-dependent structures `J_p(z, x)` on `T_x M` depend on a
-parameter `p` of a type `P`, and let the maps `uᵢ` be differentiable on a set `U` of the domain,
-with values there in a compact set `K ⊆ M`. Let `e : M → F` be a map into a normed space,
-differentiable at the points of `K` and injective on `K`, with the structures `J_{pᵢ}` uniformly
-tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J_{pᵢ}(z, x) v)` with `c > 0`, and the pushforwards
-`d e (X_{K_{s,pᵢ}})`, `d e (X_{K_{t,pᵢ}})` at most `B`, on `U × K` and for every `i`. Rescale at
-centres `cᵢ` by scales `εᵢ → 0` to the maps `w ↦ uᵢ(cᵢ + εᵢ w)`, and suppose that for radii
-`Rᵢ → ∞`, eventually, for `‖w‖ ≤ Rᵢ`, the point `cᵢ + εᵢ w` lies in `U` and the rescaled maps solve
-the rescaled Floer equation, for the perturbation `εᵢ K_{pᵢ}(cᵢ + εᵢ w)` and the structure
-`J_{pᵢ}(cᵢ + εᵢ w, ·)`, with energy density at most `A`. This is the output of the choice of
-centres and scales at a bubbling point,
-`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv_parametric`, with
-`A = 4`. Then a subsequence of the rescaled maps converges, locally uniformly on `ℝ × ℝ` after
-applying `e` and pointwise in `M`, to a continuous map `v : ℝ × ℝ → M` with values in `K`. This
-statement gives only the continuity of the limit. Under `C¹` hypotheses on the chart readings of
-the data, jointly in the parameter,
-`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp_parametric` gives a
-subsequence along which the rescaled maps converge in `C¹` to a holomorphic, nonconstant bubble. -/
+/-- *Rescaled Floer solutions in a manifold converge, for data depending on the index.* Let the
+perturbations $`K_p` and the domain-dependent structures $`J_p(z, x)` on $`T_x M` depend on a
+parameter {lean}`p` of a type {lean}`P`, and let the maps $`u_i` be differentiable on a set
+{lean}`U` of the domain, with values there in a compact set $`K \subseteq M`. Let $`e : M \to F` be
+a map into a normed space, differentiable at the points of {lean}`K` and injective on {lean}`K`,
+with the structures $`J_{p_i}` uniformly tame with respect to {lean}`e`,
+$`c \|d e\, v\|^2 \le \omega(v, J_{p_i}(z, x) v)` with $`c > 0`, and the pushforwards
+$`d e (X_{K_{s,p_i}})`, $`d e (X_{K_{t,p_i}})` at most {lean}`B`, on $`U \times K` and for every
+$`i`. Rescale at centres $`c_i` by scales $`\varepsilon_i \to 0` to the maps
+$`w \mapsto u_i(c_i + \varepsilon_i w)`, and suppose that for radii $`R_i \to \infty`, eventually,
+for $`\|w\| \le R_i`, the point $`c_i + \varepsilon_i w` lies in {lean}`U` and the rescaled maps
+solve the rescaled Floer equation, for the perturbation
+$`\varepsilon_i K_{p_i}(c_i + \varepsilon_i w)` and the structure
+$`J_{p_i}(c_i + \varepsilon_i w, \cdot)`, with energy density at most {lean}`A`. This is the output
+of the choice of centres and scales at a bubbling point,
+{name}`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv_parametric`, with
+$`A = 4`. Then a subsequence of the rescaled maps converges, locally uniformly on
+$`\mathbb{R} \times \mathbb{R}` after applying {lean}`e` and pointwise in {lean}`M`, to a continuous
+map $`v : \mathbb{R} \times \mathbb{R} \to M` with values in {lean}`K`. This statement gives only
+the continuity of the limit. Under $`C^1` hypotheses on the chart readings of the data, jointly in
+the parameter,
+{forward}`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp_parametric`
+gives a subsequence along which the rescaled maps converge in $`C^1` to a holomorphic, nonconstant
+bubble. -/
 theorem IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp_rescale_parametric
     (hω : ω.IsNondegenerate) {K : Set M} (hK : IsCompact K)
     (he : ∀ x ∈ K, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : InjOn e K) {P : Type*}
@@ -202,19 +217,21 @@ theorem IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp_rescale_p
       (fun n w hw ↦ (hres' n hw).2.2) (fun n w hw ↦ (hres' n hw).2.1)
   exact ⟨fun n ↦ φ n + N, fun m n hmn ↦ Nat.add_lt_add_right (hφ hmn) N, v, hv, hvK, hconv, hpt⟩
 
-/-- **Rescaled Floer solutions in a manifold converge.** Let the maps `uᵢ` be differentiable on a
-set `U` of the domain, with values there in a compact set `K ⊆ M`, and let `J(z, x)` be
-domain-dependent structures on `T_x M`. Let `e : M → F` be a map into a normed space,
-differentiable at the points of `K` and injective on `K`, with `J` uniformly tame with respect to
-`e`, `c ‖d e v‖² ≤ ω(v, J(z, x) v)` with `c > 0`, and the pushforwards `d e (X_{K_s})`,
-`d e (X_{K_t})` at most `B`, on `U × K`. Rescale at centres `cᵢ` by scales `εᵢ → 0` to the
-maps `w ↦ uᵢ(cᵢ + εᵢ w)`, and suppose that for radii `Rᵢ → ∞`, eventually, for `‖w‖ ≤ Rᵢ`, the
-point `cᵢ + εᵢ w` lies in `U` and the rescaled maps solve the rescaled Floer equation, for the
-perturbation `εᵢ K(cᵢ + εᵢ w)` and the structure `J(cᵢ + εᵢ w, ·)`, with energy density at most `A`.
-Then a subsequence of the rescaled maps converges, locally uniformly on `ℝ × ℝ` after applying `e`
-and pointwise in `M`, to a continuous map `v : ℝ × ℝ → M` with values in `K`. This is the case of a
-one-point parameter space of
-`IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp_rescale_parametric`. -/
+/-- *Rescaled Floer solutions in a manifold converge.* Let the maps $`u_i` be differentiable on a
+set {lean}`U` of the domain, with values there in a compact set $`K \subseteq M`, and let $`J(z, x)`
+be domain-dependent structures on $`T_x M`. Let $`e : M \to F` be a map into a normed space,
+differentiable at the points of {lean}`K` and injective on {lean}`K`, with {lean}`J` uniformly tame
+with respect to {lean}`e`, $`c \|d e\, v\|^2 \le \omega(v, J(z, x) v)` with $`c > 0`, and the
+pushforwards $`d e (X_{K_s})`, $`d e (X_{K_t})` at most {lean}`B`, on $`U \times K`. Rescale at
+centres $`c_i` by scales $`\varepsilon_i \to 0` to the maps $`w \mapsto u_i(c_i + \varepsilon_i w)`,
+and suppose that for radii $`R_i \to \infty`, eventually, for $`\|w\| \le R_i`, the point
+$`c_i + \varepsilon_i w` lies in {lean}`U` and the rescaled maps solve the rescaled Floer equation,
+for the perturbation $`\varepsilon_i K(c_i + \varepsilon_i w)` and the structure
+$`J(c_i + \varepsilon_i w, \cdot)`, with energy density at most {lean}`A`. Then a subsequence of the
+rescaled maps converges, locally uniformly on $`\mathbb{R} \times \mathbb{R}` after applying
+{lean}`e` and pointwise in {lean}`M`, to a continuous map $`v : \mathbb{R} \times \mathbb{R} \to M`
+with values in {lean}`K`. This is the case of a one-point parameter space of
+{name}`IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp_rescale_parametric`. -/
 theorem IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp_rescale
     (hω : ω.IsNondegenerate) {K : Set M} (hK : IsCompact K)
     (he : ∀ x ∈ K, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : InjOn e K)
@@ -241,21 +258,24 @@ theorem IsNondegenerate.exists_strictMono_tendstoLocallyUniformly_comp_rescale
     (Ks := fun _ ↦ Ks) (Kt := fun _ ↦ Kt) (p := fun _ ↦ ()) hK he he_inj hc hu huK
     (fun _ ↦ hJc) (fun _ ↦ hBs) (fun _ ↦ hBt) hε0 hR hres
 
-/-- **Limits of rescaled Floer solutions in a manifold.** Let `uᵢ` solve the Floer equation
-`(du - X_K)^{0,1} = 0` on an open set `U` of the domain, with values in a compact set `K ⊆ M` and
-continuous Floer energy densities, for domain-dependent structures `J(z, x)` on `T_x M`. Let
-`e : M → F` be a map into a normed space, differentiable at the points of `K` and injective on
-`K`, with `J` uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J(z, x) v)` with `c > 0`, and
-the pushforwards `d e (X_{K_s})`, `d e (X_{K_t})` at most `B`, on `U × K`. If the energy densities
-of the `uᵢ` at points `zᵢ → z₀ ∈ U` tend to `∞`, there are centres `cᵢ → z₀`, scales `εᵢ > 0`
-with `εᵢ → 0` and radii `Rᵢ → ∞` with `εᵢ Rᵢ → 0`, such that the rescaled maps
-`w ↦ uᵢ(cᵢ + εᵢ w)` eventually have energy density one at the origin for the rescaled perturbation
-`εᵢ K(cᵢ + εᵢ w)`, and a subsequence of them converges, locally uniformly on `ℝ × ℝ` after applying
-`e` and pointwise in `M`, to a continuous map `v : ℝ × ℝ → M` with values in `K`. Under `C¹`
-hypotheses on the chart readings of `J` and of the Hamiltonian vector fields of `Ks`, `Kt`,
-`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp` gives a subsequence
-along which the rescaled maps converge in `C¹` to a bubble that is holomorphic for the frozen
-`J(z₀, ·)` and nonconstant. -/
+/-- *Limits of rescaled Floer solutions in a manifold.* Let $`u_i` solve the Floer equation
+$`(du - X_K)^{0,1} = 0` on an open set {lean}`U` of the domain, with values in a compact set
+$`K \subseteq M` and continuous Floer energy densities, for domain-dependent structures $`J(z, x)`
+on $`T_x M`. Let $`e : M \to F` be a map into a normed space, differentiable at the points of
+{lean}`K` and injective on {lean}`K`, with {lean}`J` uniformly tame with respect to {lean}`e`,
+$`c \|d e\, v\|^2 \le \omega(v, J(z, x) v)` with $`c > 0`, and the pushforwards $`d e (X_{K_s})`,
+$`d e (X_{K_t})` at most {lean}`B`, on $`U \times K`. If the energy densities of the $`u_i` at
+points $`z_i \to z_0 \in U` tend to $`\infty`, there are centres $`c_i \to z_0`, scales
+$`\varepsilon_i > 0` with $`\varepsilon_i \to 0` and radii $`R_i \to \infty` with
+$`\varepsilon_i R_i \to 0`, such that the rescaled maps $`w \mapsto u_i(c_i + \varepsilon_i w)`
+eventually have energy density one at the origin for the rescaled perturbation
+$`\varepsilon_i K(c_i + \varepsilon_i w)`, and a subsequence of them converges, locally uniformly on
+$`\mathbb{R} \times \mathbb{R}` after applying {lean}`e` and pointwise in {lean}`M`, to a continuous
+map $`v : \mathbb{R} \times \mathbb{R} \to M` with values in {lean}`K`. Under $`C^1` hypotheses on
+the chart readings of {lean}`J` and of the Hamiltonian vector fields of {lean}`Ks`, {lean}`Kt`,
+{forward}`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp` gives a
+subsequence along which the rescaled maps converge in $`C^1` to a bubble that is holomorphic for the
+frozen $`J(z_0, \cdot)` and nonconstant. -/
 theorem IsNondegenerate.exists_rescale_tendstoLocallyUniformly_comp (hω : ω.IsNondegenerate)
     {K : Set M} (hK : IsCompact K) (he : ∀ x ∈ K, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : InjOn e K)
@@ -289,13 +309,14 @@ theorem IsNondegenerate.exists_rescale_tendstoLocallyUniformly_comp (hω : ω.Is
 
 /-! ### The bubble in a manifold
 
-The derivatives of the rescaled solutions converge in the charts of `M`. Near a point `y` where the
-candidate bubble `v` lies in the chart at `α`, the rescaled maps `w ↦ uₙ(cₙ + εₙ w)` eventually
-lie in a compact coordinate ball of that chart, and their coordinate expressions solve the
-coordinate Floer equation for the data `J(cₙ + εₙ w, x)` and `εₙ X_K(cₙ + εₙ w, x)` read in the
-chart. These data depend on the parameter `(cₙ, εₙ) → (z₀, 0)`, jointly `C¹` in the parameter and
-the point, so the convergence theorem over converging parameters applies once the derivatives are
-bounded, and they are, because the energy densities of the rescaled maps are. -/
+The derivatives of the rescaled solutions converge in the charts of $`M`. Near a point $`y` where
+the candidate bubble $`v` lies in the chart at $`\alpha`, the rescaled maps
+$`w \mapsto u_n(c_n + \varepsilon_n w)` eventually lie in a compact coordinate ball of that chart,
+and their coordinate expressions solve the coordinate Floer equation for the data
+$`J(c_n + \varepsilon_n w, x)` and $`\varepsilon_n X_K(c_n + \varepsilon_n w, x)` read in the chart.
+These data depend on the parameter $`(c_n, \varepsilon_n) \to (z_0, 0)`, jointly $`C^1` in the
+parameter and the point, so the convergence theorem over converging parameters applies once the
+derivatives are bounded, and they are, because the energy densities of the rescaled maps are. -/
 
 section Bubble
 
@@ -304,11 +325,13 @@ open Metric
 variable [FiniteDimensional ℝ E] [I.Boundaryless]
 
 omit [I.Boundaryless] in
-/-- **Rescaled solutions in a chart.** If `u` is smooth on an open set `U` of the domain and the
-rescaled map `w ↦ u(c + ε w)` solves the rescaled Floer equation on an open set `S` with
-`c + ε • S ⊆ U` and values in the source of the chart at `α`, then its coordinate expression is
-smooth on `S`, the rescaled map is differentiable there, and its coordinate expression solves the
-coordinate Floer equation for `J(c + ε w, ·)` and `ε X_K(c + ε w, ·)` read in the chart. -/
+/-- *Rescaled solutions in a chart.* If {lean}`u` is smooth on an open set {lean}`U` of the domain
+and the rescaled map $`w \mapsto u(c + \varepsilon w)` solves the rescaled Floer equation on an open
+set {lean}`S` with $`c + \varepsilon \cdot S \subseteq U` and values in the source of the chart at
+{lean}`α`, then its coordinate expression is smooth on {lean}`S`, the rescaled map is differentiable
+there, and its coordinate expression solves the coordinate Floer equation for
+$`J(c + \varepsilon w, \cdot)` and $`\varepsilon X_K(c + \varepsilon w, \cdot)` read in the chart.
+-/
 private theorem contDiffOn_extChartAt_comp_rescale_and_fderiv_stdComplexLineImag_sub
     (ω : SmoothTwoForm I M) {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     {U : Set (ℝ × ℝ)} {α : M} {u : ℝ × ℝ → M}
@@ -342,14 +365,16 @@ private theorem contDiffOn_extChartAt_comp_rescale_and_fderiv_stdComplexLineImag
       (n := 3) hS (hur.of_le (by norm_cast)) (by norm_num) hsrc hsol).2 w hw
 
 omit [I.Boundaryless] in
-/-- **A bound on the energy density bounds the derivatives of rescaled solutions in a chart.** Let
-the data `K_p`, `J_p` depend on a parameter `p` of a finite-dimensional space `P`, continuously in
-the chart at `α` on `W × (extChartAt I α).target` for an open set `W ∋ (p₀, z₀)` of parameters and
-domain points. For a compact set `D`, a compact set `K` of coordinates of the chart at `α` and a
-bound `A`, there are a neighbourhood `C` of `((p₀, z₀), 0)` and a constant `L` bounding, for every
-`((p, c), ε) ∈ C`, the derivative at `w ∈ D` of the coordinate expression of every rescaled map
-`w ↦ u(c + ε w)` that solves the rescaled Floer equation for `K_p`, `J_p` at `w`, with value there
-in the chart source, coordinate in `K` and energy density at most `A`. -/
+/-- *A bound on the energy density bounds the derivatives of rescaled solutions in a chart.* Let the
+data $`K_p`, $`J_p` depend on a parameter $`p` of a finite-dimensional space {lean}`P`, continuously
+in the chart at {lean}`α` on {lean}`W × (extChartAt I α).target` for an open set $`W \ni (p_0, z_0)`
+of parameters and domain points. For a compact set {lean}`D`, a compact set {lean}`K` of coordinates
+of the chart at {lean}`α` and a bound {lean}`A`, there are a neighbourhood $`C` of
+$`((p_0, z_0), 0)` and a constant $`L` bounding, for every $`((p, c), \varepsilon) \in C`, the
+derivative at $`w \in D` of the coordinate expression of every rescaled map
+$`w \mapsto u(c + \varepsilon w)` that solves the rescaled Floer equation for $`K_p`, $`J_p` at
+$`w`, with value there in the chart source, coordinate in {lean}`K` and energy density at most
+{lean}`A`. -/
 private theorem IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_rescale_le {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] (hω : ω.IsNondegenerate)
     {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -400,16 +425,18 @@ private theorem IsNondegenerate.exists_forall_norm_fderiv_extChartAt_comp_rescal
     hL (p := ((p, c), ε)) (u := fun w ↦ u (c + ε • w)) hq hw⟩
 
 omit [NormedSpace ℝ F] in
-/-- **The derivatives of rescaled solutions converge in a chart.** Let the data `K_p`, `J_p`
-depend on a parameter `p` of a finite-dimensional space `P`, and be `C¹` in the chart at `α` on
-`W × (extChartAt I α).target` for an open set `W ∋ (p₀, z₀)`. Let `uₙ` be smooth on an open set
-`U` of the domain, and let the rescaled maps `w ↦ uₙ(cₙ + εₙ w)`, with `pₙ → p₀`, `cₙ → z₀` and
-`εₙ → 0`, solve the rescaled Floer equation for `K_{pₙ}`, `J_{pₙ}` on an open set `S` with values
-in a compact set `K` and energy densities at most `A`, and converge on `S` to `v`, locally
-uniformly through a map `e` continuous and injective on `K`, and pointwise. If `v y` lies in the
-source of the chart at `α`, then on a disc about `y` the coordinate expression of `v` is `C¹` and
-`J_{p₀}(z₀, ·)`-holomorphic, and the derivatives of the coordinate expressions of the rescaled
-maps converge to its derivative locally uniformly. -/
+/-- *The derivatives of rescaled solutions converge in a chart.* Let the data $`K_p`, $`J_p` depend
+on a parameter {lean}`p` of a finite-dimensional space {lean}`P`, and be $`C^1` in the chart at
+{lean}`α` on {lean}`W × (extChartAt I α).target` for an open set $`W \ni (p_0, z_0)`. Let $`u_n` be
+smooth on an open set {lean}`U` of the domain, and let the rescaled maps
+$`w \mapsto u_n(c_n + \varepsilon_n w)`, with $`p_n \to p_0`, $`c_n \to z_0` and
+$`\varepsilon_n \to 0`, solve the rescaled Floer equation for $`K_{p_n}`, $`J_{p_n}` on an open set
+{lean}`S` with values in a compact set {lean}`K` and energy densities at most {lean}`A`, and
+converge on {lean}`S` to {lean}`v`, locally uniformly through a map {lean}`e` continuous and
+injective on {lean}`K`, and pointwise. If {lean}`v y` lies in the source of the chart at {lean}`α`,
+then on a disc about {lean}`y` the coordinate expression of {lean}`v` is $`C^1` and
+$`J_{p_0}(z_0, \cdot)`-holomorphic, and the derivatives of the coordinate expressions of the
+rescaled maps converge to its derivative locally uniformly. -/
 private theorem IsNondegenerate.exists_ball_tendstoLocallyUniformlyOn_fderiv_rescale {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (hω : ω.IsNondegenerate) {K : Set M} (hK : IsCompact K) (he : ContinuousOn e K)
@@ -505,9 +532,10 @@ private theorem IsNondegenerate.exists_ball_tendstoLocallyUniformlyOn_fderiv_res
 
 omit [NormedSpace ℝ F] in
 /-- The chart statement of
-`TauCeti.SmoothTwoForm.IsNondegenerate.exists_ball_tendstoLocallyUniformlyOn_fderiv_rescale` near
-every point of the plane, for rescaled maps that eventually solve the rescaled equation, with
-energy density at most `A`, on discs of radii `Rₙ → ∞`, and converge on the whole plane. -/
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_ball_tendstoLocallyUniformlyOn_fderiv_rescale`
+near every point of the plane, for rescaled maps that eventually solve the rescaled equation, with
+energy density at most {lean}`A`, on discs of radii $`R_n \to \infty`, and converge on the whole
+plane. -/
 private theorem IsNondegenerate.exists_ball_tendstoLocallyUniformlyOn_fderiv_rescale_of_tendsto
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (hω : ω.IsNondegenerate) {K : Set M} (hK : IsCompact K) (he : ContinuousOn e K)
@@ -565,11 +593,12 @@ private theorem IsNondegenerate.exists_ball_tendstoLocallyUniformlyOn_fderiv_res
 
 omit [I.Boundaryless] in
 /-- From the chart statements near every point to the manifold statements: if near every point of
-the plane, in the chart at any point of `K` whose source contains the value of `v`, the coordinate
-expression of `v` is `C¹` and `J(z₀, ·)`-holomorphic and the derivatives of those of maps `Qₙ`
-converge to its derivative locally uniformly, then `v` is `C¹` and `J(z₀, ·)`-holomorphic, the
-derivatives converge in each such chart where `v` lies in its source, and the derivatives of the
-`Qₙ` converge to that of `v` in the tangent bundle. -/
+the plane, in the chart at any point of {lean}`K` whose source contains the value of {lean}`v`, the
+coordinate expression of {lean}`v` is $`C^1` and $`J(z_0, \cdot)`-holomorphic and the derivatives of
+those of maps $`Q_n` converge to its derivative locally uniformly, then {lean}`v` is $`C^1` and
+$`J(z_0, \cdot)`-holomorphic, the derivatives converge in each such chart where {lean}`v` lies in
+its source, and the derivatives of the $`Q_n` converge to that of {lean}`v` in the tangent bundle.
+-/
 private theorem contMDiff_and_tendsto_mfderiv_of_forall_exists_ball
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {z₀ : ℝ × ℝ} {K : Set M}
     {v : ℝ × ℝ → M} (hv : Continuous v) (hvK : ∀ w, v w ∈ K) {Q : ℕ → ℝ × ℝ → M}
@@ -614,30 +643,33 @@ private theorem contMDiff_and_tendsto_mfderiv_of_forall_exists_ball
       ((ContinuousLinearMap.apply ℝ E a).continuous.tendsto _).comp
         (hd.tendsto_at (mem_ball_self hr))
 
-/-- **The bubble at a bubbling point of a family of Floer solutions in a manifold.** Let the
-perturbations `K_p` and the domain-dependent structures `J_p(z, x)` on `T_x M`, tamed by `ω`,
-depend on a parameter `p` of a finite-dimensional space `P`, for `(p, z)` in an open set `W`.
-Read in the chart at every point of a compact set `K ⊆ M`, let the structures and the Hamiltonian
-vector fields of `K_{s,p}` and `K_{t,p}` be `C¹` in `((p, z), x)` on `W` times the chart target.
-Let `e : M → F` be a map into a normed space, differentiable at the points of `K` and injective on
-`K`, with the structures uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J_p(z, x) v)` with
-`c > 0`, and the pushforwards `d e (X_{K_{s,p}})`, `d e (X_{K_{t,p}})` bounded, for `(p, z) ∈ W`
-and `x ∈ K`. Let `uₙ` be smooth solutions of the Floer equation `(du - X_{K_{pₙ}})^{0,1} = 0` for
-`J_{pₙ}` on an open set `U` of the domain, with values in `K` and continuous energy densities,
-where `(pₙ, z) ∈ W` for `z ∈ U` and the parameters converge, `pₙ → p₀`. If the energy densities of
-the `uₙ` at points `zₙ → z₀ ∈ U`, with `(p₀, z₀) ∈ W`, tend to `∞`, then there are a subsequence
-`φ`, centres `cₙ → z₀`, scales `εₙ > 0` with `εₙ → 0`, and a `C¹` map `v : ℝ × ℝ → K` such that
+/-- *The bubble at a bubbling point of a family of Floer solutions in a manifold.* Let the
+perturbations $`K_p` and the domain-dependent structures $`J_p(z, x)` on $`T_x M`, tamed by
+{lean}`ω`, depend on a parameter {lean}`p` of a finite-dimensional space {lean}`P`, for $`(p, z)` in
+an open set {lean}`W`. Read in the chart at every point of a compact set $`K \subseteq M`, let the
+structures and the Hamiltonian vector fields of $`K_{s,p}` and $`K_{t,p}` be $`C^1` in
+$`((p, z), x)` on {lean}`W` times the chart target. Let $`e : M \to F` be a map into a normed space,
+differentiable at the points of {lean}`K` and injective on {lean}`K`, with the structures uniformly
+tame with respect to {lean}`e`, $`c \|d e\, v\|^2 \le \omega(v, J_p(z, x) v)` with $`c > 0`, and the
+pushforwards $`d e (X_{K_{s,p}})`, $`d e (X_{K_{t,p}})` bounded, for $`(p, z) \in W` and $`x \in K`.
+Let $`u_n` be smooth solutions of the Floer equation $`(du - X_{K_{p_n}})^{0,1} = 0` for $`J_{p_n}`
+on an open set {lean}`U` of the domain, with values in {lean}`K` and continuous energy densities,
+where $`(p_n, z) \in W` for $`z \in U` and the parameters converge, $`p_n \to p_0`. If the energy
+densities of the $`u_n` at points $`z_n \to z_0 \in U`, with $`(p_0, z_0) \in W`, tend to $`\infty`,
+then there are a subsequence $`\varphi`, centres $`c_n \to z_0`, scales $`\varepsilon_n > 0` with
+$`\varepsilon_n \to 0`, and a $`C^1` map $`v : \mathbb{R} \times \mathbb{R} \to K` such that
 
-* the rescaled maps `w ↦ u_{φ n}(cₙ + εₙ w)` converge to `v` locally uniformly through `e`, and in
-  `C¹` in the charts at the points of `K`: the derivatives of their coordinate expressions converge
-  to that of `v`, locally uniformly where `v` lies in the chart source;
-* `v` is holomorphic for the structure `J_{p₀}(z₀, ·)` frozen at the limit parameter and the
+* the rescaled maps $`w \mapsto u_{\varphi n}(c_n + \varepsilon_n w)` converge to $`v` locally
+  uniformly through {lean}`e`, and in $`C^1` in the charts at the points of {lean}`K`: the
+  derivatives of their coordinate expressions converge to that of $`v`, locally uniformly where $`v`
+  lies in the chart source;
+* $`v` is holomorphic for the structure $`J_{p_0}(z_0, \cdot)` frozen at the limit parameter and the
   bubbling point;
-* its area density `ω(∂ₛv, ∂ₜv)` is `1` at the origin, so `v` is not constant, and at most `4`
-  everywhere;
-* for every `δ > 0`, the symplectic area `∫ ω(∂ₛv, ∂ₜv)` of `v` is at most the lower limit of the
-  Floer energies of the `u_{φ n}` for the data `K_{p_{φ n}}` over the disc of radius `δ` about
-  `z₀`.
+* its area density $`\omega(\partial_s v, \partial_t v)` is $`1` at the origin, so $`v` is not
+  constant, and at most $`4` everywhere;
+* for every $`\delta > 0`, the symplectic area $`\int \omega(\partial_s v, \partial_t v)` of $`v` is
+  at most the lower limit of the Floer energies of the $`u_{\varphi n}` for the data
+  $`K_{p_{\varphi n}}` over the disc of radius $`\delta` about {lean}`z₀`.
 
 This is the nonconstant pseudoholomorphic plane at an interior bubbling point of a family of Floer
 solutions whose data converge. -/
@@ -741,30 +773,35 @@ theorem IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt
     exact liminf_le_liminf (Eventually.of_forall fun n ↦
       MeasureTheory.lintegral_mono_set (ball_subset_ball (min_le_left δ r)))
 
-/-- **The bubble at a bubbling point of Floer solutions in a manifold.** Let `uₙ` be smooth
-solutions of the Floer equation `(du - X_K)^{0,1} = 0` on an open set `U` of the domain, for
-domain-dependent structures `J(z, x)` on `T_x M` tamed by `ω`, with values in a compact set `K ⊆ M`
-and continuous energy densities. Let the structures and the Hamiltonian vector fields of `K_s` and
-`K_t`, read in the chart at every point of `K`, be `C¹` on `U` times the chart target. Let
-`e : M → F` be a map into a normed space, differentiable at the points of `K` and injective on `K`,
-with `J` uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J(z, x) v)` with `c > 0`, and the
-pushforwards `d e (X_{K_s})`, `d e (X_{K_t})` bounded on `U × K`. If the energy densities of the
-`uₙ` at points `zₙ → z₀ ∈ U` tend to `∞`, then there are a subsequence `φ`, centres `cₙ → z₀`,
-scales `εₙ > 0` with `εₙ → 0`, and a `C¹` map `v : ℝ × ℝ → K` such that
+/-- *The bubble at a bubbling point of Floer solutions in a manifold.* Let $`u_n` be smooth
+solutions of the Floer equation $`(du - X_K)^{0,1} = 0` on an open set {lean}`U` of the domain, for
+domain-dependent structures $`J(z, x)` on $`T_x M` tamed by {lean}`ω`, with values in a compact set
+$`K \subseteq M` and continuous energy densities. Let the structures and the Hamiltonian vector
+fields of $`K_s` and $`K_t`, read in the chart at every point of {lean}`K`, be $`C^1` on {lean}`U`
+times the chart target. Let $`e : M \to F` be a map into a normed space, differentiable at the
+points of {lean}`K` and injective on {lean}`K`, with {lean}`J` uniformly tame with respect to
+{lean}`e`, $`c \|d e\, v\|^2 \le \omega(v, J(z, x) v)` with $`c > 0`, and the pushforwards
+$`d e (X_{K_s})`, $`d e (X_{K_t})` bounded on $`U \times K`. If the energy densities of the $`u_n`
+at points $`z_n \to z_0 \in U` tend to $`\infty`, then there are a subsequence $`\varphi`, centres
+$`c_n \to z_0`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0`, and a $`C^1` map
+$`v : \mathbb{R} \times \mathbb{R} \to K` such that
 
-* the rescaled maps `w ↦ u_{φ n}(cₙ + εₙ w)` converge to `v` locally uniformly through `e`, and in
-  `C¹` in the charts at the points of `K`: the derivatives of their coordinate expressions converge
-  to that of `v`, locally uniformly where `v` lies in the chart source;
-* `v` is holomorphic for the structure `J(z₀, ·)` frozen at the bubbling point;
-* its area density `ω(∂ₛv, ∂ₜv)` is `1` at the origin, so `v` is not constant, and at most `4`
-  everywhere;
-* for every `δ > 0`, the symplectic area `∫ ω(∂ₛv, ∂ₜv)` of `v` is at most the lower limit of the
-  Floer energies of the `u_{φ n}` over the disc of radius `δ` about `z₀`.
+* the rescaled maps $`w \mapsto u_{\varphi n}(c_n + \varepsilon_n w)` converge to $`v` locally
+  uniformly through {lean}`e`, and in $`C^1` in the charts at the points of {lean}`K`: the
+  derivatives of their coordinate expressions converge to that of $`v`, locally uniformly where $`v`
+  lies in the chart source;
+* $`v` is holomorphic for the structure $`J(z_0, \cdot)` frozen at the bubbling point;
+* its area density $`\omega(\partial_s v, \partial_t v)` is $`1` at the origin, so $`v` is not
+  constant, and at most $`4` everywhere;
+* for every $`\delta > 0`, the symplectic area $`\int \omega(\partial_s v, \partial_t v)` of $`v` is
+  at most the lower limit of the Floer energies of the $`u_{\varphi n}` over the disc of radius
+  $`\delta` about {lean}`z₀`.
 
 This is the nonconstant pseudoholomorphic plane at an interior bubbling point; the vector-space
-statement is `TauCeti.SymplecticForm.exists_tendstoLocallyUniformly_rescale_of_tendsto_norm_fderiv`.
+statement is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Bubble")}`TauCeti.SymplecticForm.exists_tendstoLocallyUniformly_rescale_of_tendsto_norm_fderiv`.
 It is the case of a one-point parameter space of
-`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp_parametric`. -/
+{name}`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp_parametric`. -/
 theorem IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp
     (hω : ω.IsNondegenerate) {K : Set M} (hK : IsCompact K)
     (he : ∀ x ∈ K, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : InjOn e K)
@@ -819,24 +856,26 @@ theorem IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt
     (fun q hq ↦ hBt q.2 hq.2) (p := fun _ ↦ ()) tendsto_const_nhds
     (fun _ _ hy ↦ ⟨mem_univ _, hy⟩) hu huK hρ hsol hz hblow
 
-/-- **The bubble of a family of Floer solutions is smooth and carries a quantum of area.** In the
+/-- *The bubble of a family of Floer solutions is smooth and carries a quantum of area.* In the
 setting of
-`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp_parametric`, let
-`M` be Hausdorff and let the structure `J_{p₀}(z₀, ·)` frozen at the limit parameter and the
-bubbling point be a smooth almost complex structure `J₀`, which is then tamed by `ω`. There is an
-energy `κ > 0`, depending only on `ω`, `J₀` and `K`, with the following property. If the energy
-densities of smooth solutions `uₙ` of the Floer equation for the data `K_{pₙ}`, `J_{pₙ}` on `U`,
-with `pₙ → p₀` and values in `K`, tend to `∞` at points `zₙ → z₀`, then there are a subsequence
-`φ`, centres `cₙ → z₀`, scales `εₙ > 0` with `εₙ → 0`, and a smooth, nonconstant,
-`J₀`-holomorphic plane `v : ℝ × ℝ → K` such that
+{name}`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp_parametric`,
+let {lean}`M` be Hausdorff and let the structure $`J_{p_0}(z_0, \cdot)` frozen at the limit
+parameter and the bubbling point be a smooth almost complex structure {lean}`J₀`, which is then
+tamed by {lean}`ω`. There is an energy $`\kappa > 0`, depending only on {lean}`ω`, {lean}`J₀` and
+{lean}`K`, with the following property. If the energy densities of smooth solutions $`u_n` of the
+Floer equation for the data $`K_{p_n}`, $`J_{p_n}` on {lean}`U`, with $`p_n \to p_0` and values in
+{lean}`K`, tend to $`\infty` at points $`z_n \to z_0`, then there are a subsequence $`\varphi`,
+centres $`c_n \to z_0`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0`, and a smooth,
+nonconstant, {lean}`J₀`-holomorphic plane $`v : \mathbb{R} \times \mathbb{R} \to K` such that
 
-* the rescaled maps `w ↦ u_{φ n}(cₙ + εₙ w)` converge to `v` locally uniformly through `e`;
-* the symplectic area `∫ ω(∂ₛv, ∂ₜv)` of `v` is at least `κ` and, for every `δ > 0`, at most the
-  lower limit of the Floer energies of the `u_{φ n}` for the data `K_{p_{φ n}}` over the disc of
-  radius `δ` about `z₀`.
+* the rescaled maps $`w \mapsto u_{\varphi n}(c_n + \varepsilon_n w)` converge to $`v` locally
+  uniformly through {lean}`e`;
+* the symplectic area $`\int \omega(\partial_s v, \partial_t v)` of $`v` is at least $`\kappa` and,
+  for every $`\delta > 0`, at most the lower limit of the Floer energies of the $`u_{\varphi n}` for
+  the data $`K_{p_{\varphi n}}` over the disc of radius $`\delta` about {lean}`z₀`.
 
 So a bubbling point of a family of Floer solutions with converging data absorbs at least the
-energy `κ`, carried by a smooth plane. -/
+energy $`\kappa`, carried by a smooth plane. -/
 theorem IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_parametric
     [T2Space M] {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (hω : ω.IsNondegenerate) {K : Set M} (hK : IsCompact K)
@@ -902,22 +941,25 @@ theorem IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eva
     contMDiff_of_mfderiv_stdComplexLineImag_eq hv1 hhol₀, hvK, hhol₀, hne,
     hquant hv1 hvK hhol₀ hne, harea⟩
 
-/-- **The bubble is smooth and carries a quantum of area.** In the setting of
-`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp`, let `M` be
-Hausdorff and let the structure `J(z₀, ·)` frozen at the bubbling point be a smooth almost complex
-structure `J₀`, which is then tamed by `ω`. There is an energy `κ > 0`, depending only on `ω`,
-`J₀` and `K`, with the following property. If the energy densities of smooth solutions `uₙ` of the
-Floer equation on `U`, with values in `K`, tend to `∞` at points `zₙ → z₀`, then there are a
-subsequence `φ`, centres `cₙ → z₀`, scales `εₙ > 0` with `εₙ → 0`, and a smooth, nonconstant,
-`J₀`-holomorphic plane `v : ℝ × ℝ → K` such that
+/-- *The bubble is smooth and carries a quantum of area.* In the setting of
+{name}`IsNondegenerate.exists_rescale_tendstoLocallyUniformly_fderiv_extChartAt_comp`, let {lean}`M`
+be Hausdorff and let the structure $`J(z_0, \cdot)` frozen at the bubbling point be a smooth almost
+complex structure {lean}`J₀`, which is then tamed by {lean}`ω`. There is an energy $`\kappa > 0`,
+depending only on {lean}`ω`, {lean}`J₀` and {lean}`K`, with the following property. If the energy
+densities of smooth solutions $`u_n` of the Floer equation on {lean}`U`, with values in {lean}`K`,
+tend to $`\infty` at points $`z_n \to z_0`, then there are a subsequence $`\varphi`, centres
+$`c_n \to z_0`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0`, and a smooth, nonconstant,
+{lean}`J₀`-holomorphic plane $`v : \mathbb{R} \times \mathbb{R} \to K` such that
 
-* the rescaled maps `w ↦ u_{φ n}(cₙ + εₙ w)` converge to `v` locally uniformly through `e`;
-* the symplectic area `∫ ω(∂ₛv, ∂ₜv)` of `v` is at least `κ` and, for every `δ > 0`, at most the
-  lower limit of the Floer energies of the `u_{φ n}` over the disc of radius `δ` about `z₀`.
+* the rescaled maps $`w \mapsto u_{\varphi n}(c_n + \varepsilon_n w)` converge to $`v` locally
+  uniformly through {lean}`e`;
+* the symplectic area $`\int \omega(\partial_s v, \partial_t v)` of $`v` is at least $`\kappa` and,
+  for every $`\delta > 0`, at most the lower limit of the Floer energies of the $`u_{\varphi n}`
+  over the disc of radius $`\delta` about {lean}`z₀`.
 
-So a bubbling point of a sequence of Floer solutions absorbs at least the energy `κ`, carried by a
-smooth plane. This is the case of a one-point parameter space of
-`IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_parametric`. -/
+So a bubbling point of a sequence of Floer solutions absorbs at least the energy $`\kappa`, carried
+by a smooth plane. This is the case of a one-point parameter space of
+{name}`IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_parametric`. -/
 theorem IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂ [T2Space M]
     (hω : ω.IsNondegenerate) {K : Set M} (hK : IsCompact K)
     (he : ∀ x ∈ K, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : InjOn e K)

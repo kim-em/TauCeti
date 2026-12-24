@@ -7,59 +7,67 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.APriori
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thin necks of PSS planes converging to a broken PSS plane
 
-Let `w_k` be maps of the PSS plane `ℂ`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose end, read in
-the end lift `φ(s, t) = exp (2π (s + i t))` of the positive plane
-(`TauCeti.Floer.PSSPlane.cylindricalEndLift`), solves the Floer equation
-`∂_s w + J_t(w) (∂_t w - X_{H_t}(w)) = 0` beyond a height `R₁`, with values there in a compact set
-`K` on which every one-periodic orbit of `H` is nondegenerate. Suppose that the `w_k` converge to a
-plane `u` broken at an orbit `x` into a Floer cylinder `v` from `x` to `x₊`, with gluing parameters
-`R_k → ∞`:
+Let $`w_k` be maps of the PSS plane $`\mathbb{C}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose end, read in the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))` of the positive plane
+({name}`TauCeti.Floer.PSSPlane.cylindricalEndLift`), solves the Floer equation
+$`\partial_s w + J_t(w) (\partial_t w - X_{H_t}(w)) = 0` beyond a height $`R_1`, with values there
+in a compact set $`K` on which every one-periodic orbit of $`H` is nondegenerate. Suppose that the
+$`w_k` converge to a plane $`u` broken at an orbit $`x` into a Floer cylinder $`v` from $`x` to
+$`x_+`, with gluing parameters $`R_k \to \infty`:
 
-* `w_k → u` in `C¹`, locally uniformly on the plane;
-* read in `φ`, the translates `w_k(φ(s + 2R_k, t))` converge to `v` in `C¹`, locally uniformly;
-* no energy is lost at the end: the loops of `u` read in `φ` have actions tending to `A_H(x)`, those
-  of `v` to `A_H(x)` and `A_H(x₊)`, and for all large `k` those of `w_k` to `A_H(x₊)`.
+* $`w_k \to u` in $`C^1`, locally uniformly on the plane;
+* read in $`\varphi`, the translates $`w_k(\varphi(s + 2R_k, t))` converge to $`v` in $`C^1`,
+  locally uniformly;
+* no energy is lost at the end: the loops of $`u` read in $`\varphi` have actions tending to
+  $`A_H(x)`, those of $`v` to $`A_H(x)` and $`A_H(x_+)`, and for all large $`k` those of $`w_k` to
+  $`A_H(x_+)`.
 
 This file proves that the neck and the end of such a sequence are thin, and hence that it satisfies
 uniform exponential bounds on the neck and on the end, proved here as (in the namespace
-`TauCeti.Floer.PSSPlane`)
-`exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`: with
-constants `C`, `κ > 0` and `ρ ≥ 0` independent of `k`, for all large `k` the readings of `w_k` in
-`φ` are within `C e^{-κ (R_k - |s - R_k|)}` of the stationary cylinder over `x` on the neck
-`|s - R_k| ≤ R_k - ρ`, and within `C e^{-κ (s - 2 R_k)}` of that over `x₊` for `s ≥ 2 R_k + ρ`.
-These are the conclusions of the theorem (in the namespace `TauCeti.Floer.PSSPlane`)
-`exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck`, with
-its hypotheses on the neck and the end derived from the convergence and the actions at the end
-rather than assumed, as for pairs of pants (in the namespace `TauCeti.SymplecticForm`) in
-`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`.
-They are, after `X_{H_t}(y(t)) = y'(t)`, the hypotheses on `w_k` of the convergence of the
-orthonormal jets of `w_k - w_{R_k}`
-(`TauCeti.Floer.PSSPlane.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`),
-through which they feed the surjectivity argument for gluing of `Plane/Pregluing/Surjectivity.lean`;
-this file does not prove gluing itself.
+{name}`TauCeti.Floer.PSSPlane`)
+{forward (full := TauCeti.Floer.PSSPlane.exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto)}`exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`:
+with constants $`C`, $`\kappa > 0` and $`\rho \ge 0` independent of $`k`, for all large $`k` the
+readings of $`w_k` in $`\varphi` are within $`C e^{-\kappa (R_k - |s - R_k|)}` of the stationary
+cylinder over $`x` on the neck $`|s - R_k| \le R_k - \rho`, and within $`C e^{-\kappa (s - 2 R_k)}`
+of that over $`x_+` for $`s \ge 2 R_k + \rho`. These are the conclusions of the theorem (in the
+namespace {name}`TauCeti.Floer.PSSPlane`)
+{name (full := TauCeti.Floer.PSSPlane.exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck)}`exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck`,
+with its hypotheses on the neck and the end derived from the convergence and the actions at the end
+rather than assumed, as for pairs of pants (in the namespace {name}`TauCeti.SymplecticForm`) in
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.ThinNeck")}`TauCeti.SymplecticForm.exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`.
+They are, after $`X_{H_t}(y(t)) = y'(t)`, the hypotheses on $`w_k` of the convergence of the
+orthonormal jets of $`w_k - w_{R_k}`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Convergence")}`TauCeti.Floer.PSSPlane.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`),
+through which they feed the surjectivity argument for gluing of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Surjectivity`; this file does
+not prove gluing itself.
 
-The readings `w_k ∘ φ` are Floer half-cylinders beyond the height `R₁`, of period one in `t`. Their
-necks and ends are thin by the energy accounting and the isolation of nondegenerate orbits for
-half-cylinders (`TauCeti.SymplecticForm.`
-`eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck` and
-`TauCeti.SymplecticForm.`
-`eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_end`), which ask only
-for the convergence of the loops of the readings at `t = 0` and in action. On the side of `u` it
-follows from the convergence on the plane read through `φ`
-(`TauCeti.SymplecticForm.tendsto_comp_and_tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn`),
-and on the side of `v` from the convergence of the translates
-(`TauCeti.SymplecticForm.tendsto_hamiltonianAction_comp_add`).
+The readings $`w_k \circ \varphi` are Floer half-cylinders beyond the height $`R_1`, of period one
+in $`t`. Their necks and ends are thin by the energy accounting and the isolation of nondegenerate
+orbits for half-cylinders ({name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck)}`eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`
+and {name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_end)}`eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_end`),
+which ask only for the convergence of the loops of the readings at $`t = 0` and in action. On the
+side of $`u` it follows from the convergence on the plane read through $`\varphi`
+({name}`TauCeti.SymplecticForm.tendsto_comp_and_tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn`),
+and on the side of $`v` from the convergence of the translates
+({name}`TauCeti.SymplecticForm.tendsto_hamiltonianAction_comp_add`).
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   gluing of Floer cylinders to the ends of the PSS planes.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 1 and 3, on the behaviour of necks under breaking and on the
   surjectivity of the gluing map.
 -/
@@ -77,21 +85,24 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {W : Set (ℝ × V)} {K : Set V}
 
 open SymplecticForm in
-/-- **Uniform neck and end bounds for PSS planes converging to a broken PSS plane.** Let `H`, `J`,
-`W` and `K` be as in
-`exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck`, with the
-suspension of `X_H` globally Lipschitz and every one-periodic orbit of `H` in `K` nondegenerate,
-and let `x`, `x₊` be one-periodic orbits of `H` in `K`. Let `u` be a `C¹` map on the plane whose
-reading in the end lift `φ` of the positive plane converges to `x` at `t = 0` and in action, and
-`v` a `C¹` map whose loops have actions tending to `A_H(x)` as `s → -∞` and to `A_H(x₊)` as
-`s → ∞`, with `v(s, 0) → x₊(0)`. Let `w_k` be `C³` maps on the plane whose readings beyond the
-height `R₁` lie in `K` and solve the Floer equation of `(J, H)`, with actions tending to `A_H(x₊)`
-for all large `k`, and `R_k → ∞`, such that `w_k → u` in `C¹` locally uniformly and the translates
-`w_k(φ(s + 2R_k, t))` converge to `v` in `C¹` locally uniformly.
+/-- *Uniform neck and end bounds for PSS planes converging to a broken PSS plane.* Let {lean}`H`,
+{lean}`J`, {lean}`W` and {lean}`K` be as in
+{name}`exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck`, with
+the suspension of $`X_H` globally Lipschitz and every one-periodic orbit of {lean}`H` in {lean}`K`
+nondegenerate, and let {lean}`x`, $`x_+` be one-periodic orbits of {lean}`H` in {lean}`K`. Let
+{lean}`u` be a $`C^1` map on the plane whose reading in the end lift $`\varphi` of the positive
+plane converges to {lean}`x` at $`t = 0` and in action, and {lean}`v` a $`C^1` map whose loops have
+actions tending to $`A_H(x)` as $`s \to -\infty` and to $`A_H(x_+)` as $`s \to \infty`, with
+$`v(s, 0) \to x_+(0)`. Let $`w_k` be $`C^3` maps on the plane whose readings beyond the height
+{lean}`R₁` lie in {lean}`K` and solve the Floer equation of $`(J, H)`, with actions tending to
+$`A_H(x_+)` for all large $`k`, and $`R_k \to \infty`, such that $`w_k \to u` in $`C^1` locally
+uniformly and the translates $`w_k(\varphi(s + 2R_k, t))` converge to {lean}`v` in $`C^1` locally
+uniformly.
 
-Then one choice of `C`, `κ > 0` and `ρ ≥ 0` gives, for all large `k` and `t ∈ [0, 1]`, the bounds
-`C e^{-κ (R_k - |s - R_k|)}` to the stationary cylinder over `x` on the neck `|s - R_k| ≤ R_k - ρ`,
-and `C e^{-κ (s - 2 R_k)}` to that over `x₊` for `s ≥ 2 R_k + ρ`. -/
+Then one choice of $`C`, $`\kappa > 0` and $`\rho \ge 0` gives, for all large $`k` and
+$`t \in [0, 1]`, the bounds $`C e^{-\kappa (R_k - |s - R_k|)}` to the stationary cylinder over
+{lean}`x` on the neck $`|s - R_k| \le R_k - \rho`, and $`C e^{-\kappa (s - 2 R_k)}` to that over
+$`x_+` for $`s \ge 2 R_k + \rho`. -/
 theorem exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)

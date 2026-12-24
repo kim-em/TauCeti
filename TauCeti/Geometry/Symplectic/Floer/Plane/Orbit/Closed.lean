@@ -9,78 +9,85 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Manifold
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Closed
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The end of a finite-energy PSS plane in a closed manifold converges to one orbit
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic
-manifold, and let `𝔎` be the perturbation of a PSS plane `p` given by a period-one Hamiltonian `H`
-all of whose one-periodic orbits are nondegenerate. Let `J(z, x)` be structures on the tangent
-spaces of `M`, tamed by `ω`, which far out on the end are structures `J_∞(t, x)` in the end
-coordinates: `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `φ` is the end lift of the positive
-plane in real coordinates. Let `v` be `C¹` off a bounded set `Z` of the plane, solving
-`(dv - X_𝔎)^{0,1} = 0` there for `J(z, v)`, with finite energy off `Z`. This is the situation of the
-limit of a sequence of PSS planes off its finite set of bubbling points.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`\mathfrak{K}` be the perturbation of a PSS plane $`p` given by a period-one
+Hamiltonian $`H` all of whose one-periodic orbits are nondegenerate. Let $`J(z, x)` be structures on
+the tangent spaces of $`M`, tamed by $`\omega`, which far out on the end are structures
+$`J_{\infty}(t, x)` in the end coordinates: $`J(\varphi(s, t), x) = J_{\infty}(t, x)` for
+$`s \ge T_0`, where $`\varphi` is the end lift of the positive plane in real coordinates. Let $`v`
+be $`C^1` off a bounded set $`Z` of the plane, solving $`(dv - X_{\mathfrak{K}})^{0,1} = 0` there
+for $`J(z, v)`, with finite energy off $`Z`. This is the situation of the limit of a sequence of PSS
+planes off its finite set of bubbling points.
 
-Such a `v` breaks off a one-periodic orbit along some sequence of circles going to the end
-(`exists_mem_periodicSolutions_tendstoUniformly_pssPlanePerturbation_of_isBounded` in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Manifold`). This file proves that for data a little
-more regular, `H` of class `C⁴` and `J` of class `C³` read in the charts of `M`, the loops
-`t ↦ v(φ_p(ε R + i t))`, where `φ_p` is the end lift `p.cylindricalEndLift` and `ε = p.endSign`,
-converge as `R → ∞` to a single nondegenerate orbit, pointwise in `M` and uniformly after applying
-an injective immersion `e : M → F` such as the Whitney embedding
-(`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_isBounded` in
-`TauCeti.SmoothTwoForm.IsNondegenerate`). The end orbit of `v` is therefore well defined, which is
-what matching the end of a limit plane with the Floer cylinders breaking off it requires.
+Such a $`v` breaks off a one-periodic orbit along some sequence of circles going to the end
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_pssPlanePerturbation_of_isBounded)}`exists_mem_periodicSolutions_tendstoUniformly_pssPlanePerturbation_of_isBounded`
+in {module}`TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Manifold`). This file proves that for data
+a little more regular, $`H` of class $`C^4` and $`J` of class $`C^3` read in the charts of $`M`, the
+loops $`t \mapsto v(\varphi_p(\varepsilon R + i t))`, where $`\varphi_p` is the end lift
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Basic")}`Floer.PSSPlane.cylindricalEndLift`
+of $`p` and $`\varepsilon = \operatorname{endSign}(p)`, converge as $`R \to \infty` to a single
+nondegenerate orbit, pointwise in $`M` and uniformly after applying an injective immersion
+$`e : M \to F` such as the Whitney embedding
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_isBounded)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_isBounded`
+in {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). The end orbit of $`v` is therefore well defined,
+which is what matching the end of a limit plane with the Floer cylinders breaking off it requires.
 
 The convergence theorem for the end of a PSS plane
-(`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation`) needs a bound on the
-derivative of `e ∘ v ∘ φ_p` in the end coordinates, and this file supplies it for every `C³`
-finite-energy solution on a part `‖w‖ > r` of the plane whose structures are cylindrical on the
-end, with end structures `J_∞` of class `C²` in the charts and uniformly tame
-(`exists_forall_norm_fderiv_comp_realChart_cylindricalEndLift_le_pssPlanePerturbation`), so that
-the loops of such a solution converge along the whole end
-(`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_cylindrical`).
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation`)
+needs a bound on the derivative of $`e \circ v \circ \varphi_p` in the end coordinates, and this
+file supplies it for every $`C^3` finite-energy solution on a part $`\|w\| > r` of the plane whose
+structures are cylindrical on the end, with end structures $`J_{\infty}` of class $`C^2` in the
+charts and uniformly tame
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_comp_realChart_cylindricalEndLift_le_pssPlanePerturbation)}`exists_forall_norm_fderiv_comp_realChart_cylindricalEndLift_le_pssPlanePerturbation`),
+so that the loops of such a solution converge along the whole end
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_cylindrical)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_cylindrical`).
 
-* **Regularity.** By elliptic regularity of Floer solutions in a manifold
-  (`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv`), `v` is `C³` far out
-  on the end, since the data of the plane are `C³` read in the charts of `M`.
-* **The half-cylinder at the end.** For the positive plane with a Hamiltonian `G`, beyond some
-  height `max a T₀`, the map `v ∘ φ`, for the end lift `φ` of the positive plane, is a
-  finite-energy Floer half-cylinder for the cylindrical data `(J_∞, G(t) dt)`
-  (`TauCeti.SmoothTwoForm.exists_halfCylinder_comp_realChart_positive`), with `J_∞` of class `C²`
-  (`TauCeti.Floer.contDiffOn_almostComplexInChartAt_end`) and uniformly tame since it is the
-  restriction of `J` to a circle of the plane
-  (`IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le_end`). On a closed manifold such a
-  half-cylinder has bounded derivative
-  (`IsNondegenerate.exists_forall_norm_fderiv_comp_le_of_floer`): no bubbling occurs along a
-  finite-energy end.
-* **Planes of either sign.** The plane `p` is the positive plane for the Hamiltonian
-  `G(t) = ε H(ε t)` (`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), and its end lift is that
-  of the positive plane after the dilation `z ↦ ε z`
-  (`TauCeti.Floer.PSSPlane.cylindricalEndLift_negative`), so the bound for the positive plane
+* *Regularity.* By elliptic regularity of Floer solutions in a manifold
+  ({name}`TauCeti.SmoothTwoForm.contMDiffOn_of_isComplexLinearMap_perturbedMFDeriv`), $`v` is $`C^3`
+  far out on the end, since the data of the plane are $`C^3` read in the charts of $`M`.
+* *The half-cylinder at the end.* For the positive plane with a Hamiltonian $`G`, beyond some height
+  $`\max a T_0`, the map $`v \circ \varphi`, for the end lift $`\varphi` of the positive plane, is a
+  finite-energy Floer half-cylinder for the cylindrical data $`(J_{\infty}, G(t) dt)`
+  ({name}`TauCeti.SmoothTwoForm.exists_halfCylinder_comp_realChart_positive`), with $`J_{\infty}` of
+  class $`C^2` ({name}`TauCeti.Floer.contDiffOn_almostComplexInChartAt_end`) and uniformly tame
+  since it is the restriction of $`J` to a circle of the plane
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le_end)}`IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le_end`).
+  On a closed manifold such a half-cylinder has bounded derivative
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_comp_le_of_floer)}`IsNondegenerate.exists_forall_norm_fderiv_comp_le_of_floer`):
+  no bubbling occurs along a finite-energy end.
+* *Planes of either sign.* The plane $`p` is the positive plane for the Hamiltonian
+  $`G(t) = \varepsilon H(\varepsilon t)` ({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`),
+  and its end lift is that of the positive plane after the dilation $`z \mapsto \varepsilon z`
+  ({name}`TauCeti.Floer.PSSPlane.cylindricalEndLift_negative`), so the bound for the positive plane
   transfers.
 
 ## Main results
 
-* `exists_forall_norm_fderiv_comp_realChart_cylindricalEndLift_le_pssPlanePerturbation`: no
-  bubbling at the end of a finite-energy PSS plane with cylindrical structures.
-* `exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_cylindrical`: the
-  loops of a `C³` finite-energy PSS plane with cylindrical structures converge along the whole end
-  to one nondegenerate orbit.
-* `exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_isBounded`: the
-  loops of a finite-energy PSS plane off a bounded set converge along the whole end to one
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_norm_fderiv_comp_realChart_cylindricalEndLift_le_pssPlanePerturbation)}`exists_forall_norm_fderiv_comp_realChart_cylindricalEndLift_le_pssPlanePerturbation`:
+  no bubbling at the end of a finite-energy PSS plane with cylindrical structures.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_cylindrical)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_cylindrical`:
+  the loops of a $`C^3` finite-energy PSS plane with cylindrical structures converge along the whole
+  end to one nondegenerate orbit.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_isBounded)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_isBounded`:
+  the loops of a finite-energy PSS plane off a bounded set converge along the whole end to one
   nondegenerate orbit, with its finite-set form
-  `exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_finset`.
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_finset)}`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_finset`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   asymptotics of the perturbed planes of the PSS maps.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix B
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix B
   (elliptic regularity) and Section 4.6 (bubbling off finitely many points).
 -/
 
@@ -102,7 +109,7 @@ variable {E HM M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDi
   {Jend : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {T₀ : ℝ} {u : ℝ × ℝ → M}
 
 /-- The derivative bound of
-`exists_forall_norm_fderiv_comp_realChart_cylindricalEndLift_le_pssPlanePerturbation`
+{forward}`exists_forall_norm_fderiv_comp_realChart_cylindricalEndLift_le_pssPlanePerturbation`
 for the positive plane and an arbitrary Hamiltonian; planes of either sign are reduced to it. -/
 private theorem exists_forall_norm_fderiv_comp_realChart_positive_le (hω : ω.IsNondegenerate)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
@@ -150,18 +157,20 @@ private theorem exists_forall_norm_fderiv_comp_realChart_positive_le (hω : ω.I
     (lt_add_one (max a T₀))
   exact ⟨max a T₀ + 1, C, fun z hz ↦ hC z hz.le⟩
 
-/-- **No bubbling at the end of a finite-energy PSS plane in a closed manifold.** Let `ω` be a
-nondegenerate two-form on a compact boundaryless manifold `M`, and let `𝔎` be the perturbation of
-a PSS plane `p` given by a period-one `C³` Hamiltonian `H`. Let the structures `J(z, x)` be
-cylindrical on the end, `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `φ` is the end lift of the
-positive plane in real coordinates, with `J_∞` of class `C²` in the charts of `M`. Let `e : M → F`
-be a `C¹` injective map with injective differential, with respect to which the end structures are
-uniformly tame, `c ‖d e v‖² ≤ ω(v, J_∞(t, x) v)` with `c > 0`.
+/-- *No bubbling at the end of a finite-energy PSS plane in a closed manifold.* Let {lean}`ω` be a
+nondegenerate two-form on a compact boundaryless manifold {lean}`M`, and let $`\mathfrak{K}` be the
+perturbation of a PSS plane {lean}`p` given by a period-one $`C^3` Hamiltonian {lean}`H`. Let the
+structures $`J(z, x)` be cylindrical on the end, $`J(\varphi(s, t), x) = J_{\infty}(t, x)` for
+$`s \ge T_0`, where $`\varphi` is the end lift of the positive plane in real coordinates, with
+$`J_{\infty}` of class $`C^2` in the charts of {lean}`M`. Let $`e : M \to F` be a $`C^1` injective
+map with injective differential, with respect to which the end structures are uniformly tame,
+$`c \|de\, v\|^2 \le \omega(v, J_{\infty}(t, x) v)` with $`c > 0`.
 
-Let `u` be `C³` on a part `‖w‖ > r` of the plane, solving `(du - X_𝔎)^{0,1} = 0` there for
-`J(z, u)`, with finite energy there. Then the derivative of `e ∘ u ∘ φ_p` in the end coordinates
-`(s, t)` is bounded on a strip `ε s > b`, where `φ_p` is the end lift `p.cylindricalEndLift` in real
-coordinates and `ε = p.endSign`. -/
+Let {lean}`u` be $`C^3` on a part $`\|w\| > r` of the plane, solving
+$`(du - X_{\mathfrak{K}})^{0,1} = 0` there for $`J(z, u)`, with finite energy there. Then the
+derivative of $`e \circ u \circ \varphi_p` in the end coordinates $`(s, t)` is bounded on a strip
+$`\varepsilon s > b`, where $`\varphi_p` is the end lift {lean}`p.cylindricalEndLift` in real
+coordinates and $`\varepsilon` the sign {name}`Floer.PSSPlane.endSign` of $`p`. -/
 theorem exists_forall_norm_fderiv_comp_realChart_cylindricalEndLift_le_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
@@ -199,21 +208,24 @@ theorem exists_forall_norm_fderiv_comp_realChart_cylindricalEndLift_le_pssPlaneP
   rw [h, fderiv_comp_smul, norm_smul, Real.norm_eq_abs, abs_endSign, one_mul]
   exact hC _ (by simpa using hz)
 
-/-- **Convergence of the end of a finite-energy PSS plane in a closed manifold to a nondegenerate
-orbit, for cylindrical structures.** Let `ω` be a nondegenerate two-form on a compact boundaryless
-manifold `M`, and let `𝔎` be the perturbation of a PSS plane `p` given by a period-one `C³`
-Hamiltonian `H`, all of whose one-periodic orbits `x` are nondegenerate. Let the structures
-`J(z, x)` be cylindrical on the end, `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `φ` is the end
-lift of the positive plane in real coordinates, with `J_∞` of class `C²` in the charts of `M`. Let
-`e : M → F` be a `C¹` injective map with injective differential into a finite-dimensional normed
-space, with respect to which the end structures are uniformly tame,
-`c ‖d e v‖² ≤ ω(v, J_∞(t, x) v)` with `c > 0`.
+/-- *Convergence of the end of a finite-energy PSS plane in a closed manifold to a nondegenerate
+orbit, for cylindrical structures.* Let {lean}`ω` be a nondegenerate two-form on a compact
+boundaryless manifold {lean}`M`, and let $`\mathfrak{K}` be the perturbation of a PSS plane
+{lean}`p` given by a period-one $`C^3` Hamiltonian {lean}`H`, all of whose one-periodic orbits $`x`
+are nondegenerate. Let the structures $`J(z, x)` be cylindrical on the end,
+$`J(\varphi(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`, where $`\varphi` is the end lift of the
+positive plane in real coordinates, with $`J_{\infty}` of class $`C^2` in the charts of {lean}`M`.
+Let $`e : M \to F` be a $`C^1` injective map with injective differential into a finite-dimensional
+normed space, with respect to which the end structures are uniformly tame,
+$`c \|de\, v\|^2 \le \omega(v, J_{\infty}(t, x) v)` with $`c > 0`.
 
-Let `u` be `C³` on a part `‖w‖ > r` of the plane, solving `(du - X_𝔎)^{0,1} = 0` there for
-`J(z, u)`, with finite energy there. Then the loops `ℓ_R(t) = u(φ_p(ε R + i t))`, where `φ_p` is
-the end lift `p.cylindricalEndLift` and `ε = p.endSign`, converge as `R → ∞` to a single
-one-periodic orbit `x` of the Hamiltonian vector field, pointwise in `M` and uniformly after
-applying `e`. No bound on the derivative of `u` is assumed. -/
+Let {lean}`u` be $`C^3` on a part $`\|w\| > r` of the plane, solving
+$`(du - X_{\mathfrak{K}})^{0,1} = 0` there for $`J(z, u)`, with finite energy there. Then the loops
+$`\mathcal{l}_R(t) = u(\varphi_p(\varepsilon R + i t))`, where $`\varphi_p` is the end lift
+{lean}`p.cylindricalEndLift` and $`\varepsilon` the sign {name}`Floer.PSSPlane.endSign` of $`p`,
+converge as $`R \to \infty` to a single one-periodic orbit $`x` of the Hamiltonian vector field,
+pointwise in {lean}`M` and uniformly after applying {lean}`e`. No bound on the derivative of
+{lean}`u` is assumed. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_cylindrical
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
@@ -261,20 +273,22 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation
   simp only [hJe s t _ hst.le]
   exact hJc t _ v
 
-/-- **Convergence of the end of a finite-energy PSS plane off a bounded set, in a closed
-manifold.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, and let `𝔎`
-be the perturbation of a PSS plane `p` given by a period-one `C⁴` Hamiltonian `H`, all of whose
-one-periodic orbits are nondegenerate. Let `J(z, x)` be structures on the tangent spaces of `M`,
-tamed by `ω` and `C³` read in the chart at every point of `M`, which far out on the end are
-structures `J_∞(t, x)` in the end coordinates: `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `φ`
-is the end lift of the positive plane in real coordinates. Let `e : M → F` be a `C¹` injective map
-with injective differential into a finite-dimensional normed space.
+/-- *Convergence of the end of a finite-energy PSS plane off a bounded set, in a closed manifold.*
+Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, and let
+$`\mathfrak{K}` be the perturbation of a PSS plane {lean}`p` given by a period-one $`C^4`
+Hamiltonian {lean}`H`, all of whose one-periodic orbits are nondegenerate. Let $`J(z, x)` be
+structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` and $`C^3` read in the chart at
+every point of {lean}`M`, which far out on the end are structures $`J_{\infty}(t, x)` in the end
+coordinates: $`J(\varphi(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`, where $`\varphi` is the end
+lift of the positive plane in real coordinates. Let $`e : M \to F` be a $`C^1` injective map with
+injective differential into a finite-dimensional normed space.
 
-Let `u` be `C¹` off a bounded set `Z` of the plane, solving `(du - X_𝔎)^{0,1} = 0` there for
-`J(z, u)`, with finite energy off `Z`. Then the loops `ℓ_R(t) = u(φ_p(ε R + i t))`, where `φ_p` is
-the end lift `p.cylindricalEndLift` and `ε = p.endSign`, converge as `R → ∞` to a single
-one-periodic orbit `x` of the Hamiltonian vector field, pointwise in `M` and uniformly after
-applying `e`. -/
+Let {lean}`u` be $`C^1` off a bounded set {lean}`Z` of the plane, solving
+$`(du - X_{\mathfrak{K}})^{0,1} = 0` there for $`J(z, u)`, with finite energy off {lean}`Z`. Then
+the loops $`\mathcal{l}_R(t) = u(\varphi_p(\varepsilon R + i t))`, where $`\varphi_p` is the end
+lift {lean}`p.cylindricalEndLift` and $`\varepsilon` the sign {name}`Floer.PSSPlane.endSign` of
+$`p`, converge as $`R \to \infty` to a single one-periodic orbit $`x` of the Hamiltonian vector
+field, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_isBounded
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H))
@@ -335,22 +349,25 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation
     p hH (hHs.of_le (by norm_num)) hJe hJend he he_inj hde hc hJc' hnd hu3
     (fun z hz ↦ hfloer z (hsub hz)) (ne_top_of_le_ne_top hE (lintegral_mono_set hsub))
 
-/-- **Convergence of the end of a finite-energy PSS plane punctured at finitely many points, in a
-closed manifold.** Let `ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, and
-let `𝔎` be the perturbation of a PSS plane `p` given by a period-one `C⁴` Hamiltonian `H`, all of
-whose one-periodic orbits are nondegenerate. Let `J(z, x)` be structures on the tangent spaces of
-`M`, tamed by `ω` and `C³` read in the chart at every point of `M`, which far out on the end are
-structures `J_∞(t, x)` in the end coordinates: `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `φ`
-is the end lift of the positive plane in real coordinates. Let `e : M → F` be a `C¹` injective map
-with injective differential into a finite-dimensional normed space.
+/-- *Convergence of the end of a finite-energy PSS plane punctured at finitely many points, in a
+closed manifold.* Let {lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold
+{lean}`M`, and let $`\mathfrak{K}` be the perturbation of a PSS plane {lean}`p` given by a
+period-one $`C^4` Hamiltonian {lean}`H`, all of whose one-periodic orbits are nondegenerate. Let
+$`J(z, x)` be structures on the tangent spaces of {lean}`M`, tamed by {lean}`ω` and $`C^3` read in
+the chart at every point of {lean}`M`, which far out on the end are structures $`J_{\infty}(t, x)`
+in the end coordinates: $`J(\varphi(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`, where $`\varphi`
+is the end lift of the positive plane in real coordinates. Let $`e : M \to F` be a $`C^1` injective
+map with injective differential into a finite-dimensional normed space.
 
-Let `u` be `C¹` off a finite set `Z` of the plane, solving `(du - X_𝔎)^{0,1} = 0` there for
-`J(z, u)`, with integrable energy density there. Then the loops `ℓ_R(t) = u(φ_p(ε R + i t))`, where
-`φ_p` is the end lift `p.cylindricalEndLift` and `ε = p.endSign`, converge as `R → ∞` to a single
-one-periodic orbit `x` of the Hamiltonian vector field, pointwise in `M` and uniformly after
-applying `e`. This is the special case of
-`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_isBounded` for a
-finite set `Z`. Such maps are the limits of sequences of PSS planes off their bubbling points. -/
+Let {lean}`u` be $`C^1` off a finite set {lean}`Z` of the plane, solving
+$`(du - X_{\mathfrak{K}})^{0,1} = 0` there for $`J(z, u)`, with integrable energy density there.
+Then the loops $`\mathcal{l}_R(t) = u(\varphi_p(\varepsilon R + i t))`, where $`\varphi_p` is the
+end lift {lean}`p.cylindricalEndLift` and $`\varepsilon` the sign {name}`Floer.PSSPlane.endSign` of
+$`p`, converge as $`R \to \infty` to a single one-periodic orbit $`x` of the Hamiltonian vector
+field, pointwise in {lean}`M` and uniformly after applying {lean}`e`. This is the special case of
+{name}`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_isBounded` for a
+finite set {lean}`Z`. Such maps are the limits of sequences of PSS planes off their bubbling points.
+-/
 theorem exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_finset
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 4 (uncurry H))

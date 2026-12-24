@@ -10,58 +10,67 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Analysis.Normed.Group.NearbyNorm
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev spaces `W^{1,p}` of the pair of pants and their Sobolev embedding
+# The Sobolev spaces $`W^{1,p}` of the pair of pants and their Sobolev embedding
 
-The nonlinear Floer operator on the pair of pants `S = ℂ ∖ {0, 1}` is defined on increments of a
-map that are continuous, so that they can be inserted into the nonlinear coefficients `J(u)` and
-`X_K(u)`; its Sobolev setting is therefore `W^{1,p}` with `p > 2`, in the metric that is
-cylindrical on the three ends. In the coordinate `w` of `ℂ` this metric is `ρ |dw|²` for the
-cylindrical weight `ρ(w) = |w|⁻² + |w - 1|⁻²` (`TauCeti.Floer.cylindricalWeight`).
+The nonlinear Floer operator on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` is defined on
+increments of a map that are continuous, so that they can be inserted into the nonlinear
+coefficients $`J(u)` and $`X_K(u)`; its Sobolev setting is therefore $`W^{1,p}` with $`p > 2`, in
+the metric that is cylindrical on the three ends. In the coordinate $`w` of $`\mathbb{C}` this
+metric is $`\rho \, |dw|^2` for the cylindrical weight $`\rho(w) = |w|^{-2} + |w - 1|^{-2}`
+({name}`TauCeti.Floer.cylindricalWeight`).
 
 This file proves that this weight has bounded geometry
-(`TauCeti.Floer.hasBoundedGeometry_cylindricalWeight`): the ball of radius `1 / (4 √(ρ z))` about a
-point `z` of `S` stays in `S`, and on it `ρ` stays within the factor `4` of `ρ z`. Indeed
-`1 / √(ρ z)` is at most the distance from `z` to each of the punctures `0` and `1`
-(`TauCeti.Floer.inv_sqrt_cylindricalWeight_le_norm_sub_endCenter`), so on the ball the distances to
-`0` and to `1` change by at most half. Consequently the Sobolev space
-`TauCeti.ConformalSobolev.W1p V thricePuncturedSphereReal cylindricalWeight p` of
-`TauCeti.Analysis.Sobolev.Conformal.W1p` embeds continuously into the bounded continuous functions
-for `2 < p < ∞`, and the value of each of its elements has the continuous representative
-`TauCeti.ConformalSobolev.continuousValue p hasBoundedGeometry_cylindricalWeight`
-(`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`). This is the hypothesis under which
-the quasilinear section `TauCeti.quasilinearSection` describes the Floer operator near a map of the
-pair of pants.
+({forward}`TauCeti.Floer.hasBoundedGeometry_cylindricalWeight`): the ball of radius
+$`1 / (4 \sqrt{\rho z})` about a point $`z` of $`S` stays in $`S`, and on it $`\rho` stays within
+the factor $`4` of $`\rho z`. Indeed $`1 / \sqrt{\rho z}` is at most the distance from $`z` to each
+of the punctures $`0` and $`1`
+({name}`TauCeti.Floer.inv_sqrt_cylindricalWeight_le_norm_sub_endCenter`), so on the ball the
+distances to $`0` and to $`1` change by at most half. Consequently the Sobolev space
+{name}`TauCeti.ConformalSobolev.W1p` of $`V`-valued maps on
+{name}`TauCeti.Floer.thricePuncturedSphereReal` with weight
+{name}`TauCeti.Floer.cylindricalWeight` and exponent $`p` of
+{module}`TauCeti.Analysis.Sobolev.Conformal.W1p` embeds continuously into the bounded continuous
+functions for $`2 < p < \infty`, and the value of each of its elements has the continuous
+representative {name}`TauCeti.ConformalSobolev.continuousValue` applied to $`p` and
+{forward}`TauCeti.Floer.hasBoundedGeometry_cylindricalWeight`
+({name}`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`). This is the hypothesis under which the
+quasilinear section
+{name (scope := "TauCeti.Analysis.Sobolev.QuasilinearSection")}`TauCeti.quasilinearSection`
+describes the Floer operator near a map of the pair of pants.
 
-Sections of the cylinder are moved into `W^{1,p}_0` of the pair of pants along the end charts
-(`TauCeti.Floer.positiveEndBandChart`) by the `W^{1,p}` transfer
-(`TauCeti.ConformalBandChart.transferW1p`). Read in an end chart, the conformal factor `r √ρ` of
-the cylindrical metric is at least `2π`
-(`TauCeti.Floer.two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight`), so for
-`p ≥ 2` the `W^{1,p}` jet coefficient of the transfer is at most the jet coefficient of the
-`W^{1,2}` transfer (`TauCeti.Floer.norm_areaTransferCoeff_positiveEndBandChart_le`). With the end
-cutoff at the height `1` this gives the **far-end transfer on `W^{1,p}`**
-(`TauCeti.Floer.farEndTransferW1p`), for `2 ≤ p < ∞`, bounded by any bound of the jet coefficient of
-the `W^{1,2}` far-end transfer `TauCeti.Floer.farEndTransfer`, independently of `p`
-(`TauCeti.Floer.norm_farEndTransferW1p_apply_le`).
+Sections of the cylinder are moved into $`W^{1,p}_0` of the pair of pants along the end charts
+({name}`TauCeti.Floer.positiveEndBandChart`) by the $`W^{1,p}` transfer
+({name}`TauCeti.ConformalBandChart.transferW1p`). Read in an end chart, the conformal factor
+$`r \sqrt{\rho}` of the cylindrical metric is at least $`2\pi`
+({name}`TauCeti.Floer.two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight`), so for
+$`p \ge 2` the $`W^{1,p}` jet coefficient of the transfer is at most the jet coefficient of the
+$`W^{1,2}` transfer ({forward}`TauCeti.Floer.norm_areaTransferCoeff_positiveEndBandChart_le`). With
+the end cutoff at the height $`1` this gives the *far-end transfer on $`W^{1,p}`*
+({forward}`TauCeti.Floer.farEndTransferW1p`), for $`2 \le p < \infty`, bounded by any bound of the
+jet coefficient of the $`W^{1,2}` far-end transfer {name}`TauCeti.Floer.farEndTransfer`,
+independently of $`p` ({forward}`TauCeti.Floer.norm_farEndTransferW1p_apply_le`).
 
-Conversely, `Lᵖ` norms of orthonormal jets on an end are read in its end chart
-(`TauCeti.ConformalBandChart.eLpNorm_indicator_orthonormalJet_le`). On the part `s ≥ 0` of the
-chart the conformal factor `r √ρ` lies between `2π` and `5π`
-(`TauCeti.Floer.positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_le_five_mul_pi`). Hence
-beyond a height `T ≥ 0` of the end, the `Lᵖ(S, ρ ds dt)` norm of the orthonormal jet of `f` is at
-most `5π (5π + 2)` times the `Lᵖ` norm on the strip of the jet of `f ∘ φ'_q` beyond `T`, for
-`1 ≤ p < ∞` (`TauCeti.Floer.eLpNorm_indicator_orthonormalJet_le`). Together with the truncation
-`S_T`, these parts of the three ends cover `S`, so for `1 ≤ p` the `Lᵖ(S, ρ ds dt)` norm of any
-function is at most its norm on `S_T` plus its norms beyond the height `T` on the three ends
-(`TauCeti.Floer.eLpNorm_le_indicator_truncation_add_sum`).
+Conversely, $`L^p` norms of orthonormal jets on an end are read in its end chart
+({name}`TauCeti.ConformalBandChart.eLpNorm_indicator_orthonormalJet_le`). On the part $`s \ge 0` of
+the chart the conformal factor $`r \sqrt{\rho}` lies between $`2\pi` and $`5\pi`
+({name}`TauCeti.Floer.positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_le_five_mul_pi`). Hence
+beyond a height $`T \ge 0` of the end, the $`L^p(S, \rho ds dt)` norm of the orthonormal jet of $`f`
+is at most $`5\pi (5\pi + 2)` times the $`L^p` norm on the strip of the jet of $`f \circ \varphi'_q`
+beyond $`T`, for $`1 \le p < \infty` ({forward}`TauCeti.Floer.eLpNorm_indicator_orthonormalJet_le`).
+Together with the truncation $`S_T`, these parts of the three ends cover $`S`, so for $`1 \le p` the
+$`L^p(S, \rho ds dt)` norm of any function is at most its norm on $`S_T` plus its norms beyond the
+height $`T` on the three ends ({forward}`TauCeti.Floer.eLpNorm_le_indicator_truncation_add_sum`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.1,
-  on the Sobolev embedding `W^{1,p} ⊂ C⁰` for `p > 2` on surfaces, and Section 3.1, on Sobolev
-  spaces on punctured Riemann surfaces with cylindrical ends.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.1,
+  on the Sobolev embedding $`W^{1,p} \subset C^0` for $`p > 2` on surfaces, and Section 3.1, on
+  Sobolev spaces on punctured Riemann surfaces with cylindrical ends.
 -/
 
 public section
@@ -71,9 +80,10 @@ open scoped ENNReal Real
 
 namespace TauCeti.Floer
 
-/-- **The cylindrical weight of the pair of pants has bounded geometry**: the ball of radius
-`1 / (4 √(ρ z))` about a point `z` of `S = ℂ ∖ {0, 1}` lies in `S`, and on it the weight
-`ρ(w) = |w|⁻² + |w - 1|⁻²` stays within the factor `4` of `ρ z`. -/
+/-- *The cylindrical weight of the pair of pants has bounded geometry*: the ball of radius
+$`1 / (4 \sqrt{\rho z})` about a point $`z` of $`S = \mathbb{C} \setminus \{0, 1\}` lies in $`S`,
+and on it the weight $`\rho(w) = |w|^{-2} + |w - 1|^{-2}` stays within the factor $`4` of $`\rho z`.
+-/
 theorem hasBoundedGeometry_cylindricalWeight :
     ConformalSobolev.HasBoundedGeometry thricePuncturedSphereReal cylindricalWeight where
   isWeight := isWeight_cylindricalWeight
@@ -108,15 +118,15 @@ theorem hasBoundedGeometry_cylindricalWeight :
     · simp only [cylindricalWeight_apply, Complex.normSq_eq_norm_sq]
       linarith
 
-/-! ### The far-end transfer on `W^{1,p}` -/
+/-! ### The far-end transfer on $`W^{1,p}` -/
 
 section FarEndTransferW1p
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {p : ℝ≥0∞}
 
-/-- For `p ≥ 2`, the `W^{1,p}` jet coefficient of the transfer along an end chart of the pair of
+/-- For $`p \ge 2`, the $`W^{1,p}` jet coefficient of the transfer along an end chart of the pair of
 pants is at most the jet coefficient of the transfer, since the conformal factor of the cylindrical
-metric read in the chart is at least `2π`. -/
+metric read in the chart is at least $`2\pi`. -/
 theorem norm_areaTransferCoeff_positiveEndBandChart_le (q : Puncture) (hp : 2 ≤ p)
     (β : ℝ × ℝ → ℝ) (ζ : ℝ × ℝ) :
     ‖(positiveEndBandChart q).areaTransferCoeff (V := V) p cylindricalWeight β ζ‖ ≤
@@ -125,8 +135,8 @@ theorem norm_areaTransferCoeff_positiveEndBandChart_le (q : Puncture) (hp : 2 �
     one_pos ((by linarith [Real.two_le_pi] : (1 : ℝ) ≤ 2 * π).trans
       (two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight q ζ))
 
-/-- For `p ≥ 2`, the `W^{1,p}` jet coefficient of the transfer with the end cutoff at a height
-`T ≥ 1` is essentially bounded. -/
+/-- For $`p \ge 2`, the $`W^{1,p}` jet coefficient of the transfer with the end cutoff at a height
+$`T \ge 1` is essentially bounded. -/
 theorem memLp_areaTransferCoeff_endCutoff (q : Puncture) (hp : 2 ≤ p) {T : ℝ} (hT : 1 ≤ T) :
     MemLp ((positiveEndBandChart q).areaTransferCoeff (V := V) p cylindricalWeight
       (endCutoff q T)) ∞ StripSobolev.stripMeasure :=
@@ -134,8 +144,8 @@ theorem memLp_areaTransferCoeff_endCutoff (q : Puncture) (hp : 2 ≤ p) {T : ℝ
     (memLp_transferCoeff_endCutoff q hT) (by positivity : (0 : ℝ) < 2 * π)
     (ae_of_all _ (two_mul_pi_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight q))
 
-/-- Beyond the height `T + 1` of the end chart of `q`, the `W^{1,p}` jet coefficient of the
-transfer with the end cutoff at the height `T` is that of the cutoff `1`. -/
+/-- Beyond the height $`T + 1` of the end chart of {lean}`q`, the $`W^{1,p}` jet coefficient of the
+transfer with the end cutoff at the height {lean}`T` is that of the cutoff $`1`. -/
 theorem areaTransferCoeff_endCutoff_of_add_one_le {q : Puncture} {T : ℝ} {ζ : ℝ × ℝ}
     (hζ : T + 1 ≤ ζ.1) :
     (positiveEndBandChart q).areaTransferCoeff (V := V) p cylindricalWeight (endCutoff q T) ζ =
@@ -145,10 +155,10 @@ theorem areaTransferCoeff_endCutoff_of_add_one_le {q : Puncture} {T : ℝ} {ζ :
 
 variable [Fact (1 ≤ p)]
 
-/-- **The far-end transfer on `W^{1,p}`.** For `2 ≤ p < ∞`, the `W^{1,p}` transfer along the end
-chart of `q` with the end cutoff at the height `1`, which vanishes below the height `0` of the end
-chart and is `1` beyond the height `2`, as a bounded operator from `W^{1,p}` of the cylinder to
-`W^{1,p}_0(S)` for the cylindrical metric. -/
+/-- *The far-end transfer on $`W^{1,p}`.* For $`2 \le p < \infty`, the $`W^{1,p}` transfer along the
+end chart of {lean}`q` with the end cutoff at the height $`1`, which vanishes below the height $`0`
+of the end chart and is $`1` beyond the height $`2`, as a bounded operator from $`W^{1,p}` of the
+cylinder to $`W^{1,p}_0(S)` for the cylindrical metric. -/
 noncomputable def farEndTransferW1p (q : Puncture) (hp : 2 ≤ p) (hpt : p ≠ ∞) :
     CylinderSobolev.W1p V p →L[ℝ]
       ConformalSobolev.W1p V thricePuncturedSphereReal cylindricalWeight p :=
@@ -160,8 +170,8 @@ noncomputable def farEndTransferW1p (q : Puncture) (hp : 2 ≤ p) (hpt : p ≠ �
       (ne_positiveEndBandChart_center_iff.1 hc))
     (memLp_areaTransferCoeff_endCutoff q hp le_rfl)
 
-/-- As an `Lᵖ` jet, the far-end transfer on `W^{1,p}` is the `W^{1,p}` transfer with the end
-cutoff at the height `1`. -/
+/-- As an $`L^p` jet, the far-end transfer on $`W^{1,p}` is the $`W^{1,p}` transfer with the end
+cutoff at the height $`1`. -/
 @[simp]
 theorem coe_farEndTransferW1p (q : Puncture) (hp : 2 ≤ p) (hpt : p ≠ ∞)
     (x : CylinderSobolev.W1p V p) :
@@ -171,8 +181,8 @@ theorem coe_farEndTransferW1p (q : Puncture) (hp : 2 ≤ p) (hpt : p ≠ ∞)
         (x : Lp (V × V × V) p StripSobolev.stripMeasure) :=
   ConformalBandChart.coe_transferW1p _ _ _ _ _ _ _ x
 
-/-- The far-end transfer on `W^{1,p}`, `2 ≤ p < ∞`, is bounded by any bound of the jet coefficient
-of the `W^{1,2}` far-end transfer, independently of `p`. -/
+/-- The far-end transfer on $`W^{1,p}`, $`2 \le p < \infty`, is bounded by any bound of the jet
+coefficient of the $`W^{1,2}` far-end transfer, independently of {lean}`p`. -/
 theorem norm_farEndTransferW1p_apply_le {q : Puncture} (hp : 2 ≤ p) (hpt : p ≠ ∞) {τ : ℝ}
     (hτ : ∀ ζ,
       ‖(positiveEndBandChart q).transferCoeff (V := V) cylindricalWeight (endCutoff q 1) ζ‖ ≤ τ)
@@ -196,9 +206,10 @@ open TauCeti.ConformalSobolev (orthonormalJet orthonormalJet_apply areaMeasure)
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **`Lᵖ` norms on an end, from the strip.** Far out on the end `q`, beyond the height `T ≥ 0`,
-the `Lᵖ(S, ρ ds dt)` norm of the orthonormal jet of `f` is at most `5π (5π + 2)` times the `Lᵖ`
-norm on the strip of the jet of `f ∘ φ'_q` beyond the same height, for `1 ≤ p < ∞`. -/
+/-- *$`L^p` norms on an end, from the strip.* Far out on the end {lean}`q`, beyond the height
+$`T \ge 0`, the $`L^p(S, \rho ds dt)` norm of the orthonormal jet of {lean}`f` is at most
+$`5\pi (5\pi + 2)` times the $`L^p` norm on the strip of the jet of $`f \circ \varphi'_q` beyond the
+same height, for $`1 \le p < \infty`. -/
 theorem eLpNorm_indicator_orthonormalJet_le (q : Puncture) {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ ∞) {T : ℝ} (hT : 0 ≤ T) {f : ℝ × ℝ → V}
     (hfm : AEStronglyMeasurable (orthonormalJet cylindricalWeight f)
@@ -220,9 +231,9 @@ theorem eLpNorm_indicator_orthonormalJet_le (q : Puncture) {p : ℝ≥0∞} [Fac
   · exact one_le_positiveEndBandChart_scale_mul_sqrt_cylindricalWeight q ζ
   · exact positiveEndBandChart_scale_mul_sqrt_cylindricalWeight_le_five_mul_pi q (hT.trans hζ.le)
 
-/-- **The core and the ends cover the pair of pants**: for a function `F` on `S`, the `Lᵖ(S)` norm
-of `F` is at most the sum of its `Lᵖ(S)` norms on the truncation `S_T` and beyond the height `T`
-on each of the three ends, for `1 ≤ p`. -/
+/-- *The core and the ends cover the pair of pants*: for a function {lean}`F` on $`S`, the $`L^p(S)`
+norm of {lean}`F` is at most the sum of its $`L^p(S)` norms on the truncation $`S_T` and beyond the
+height {lean}`T` on each of the three ends, for $`1 \le p`. -/
 theorem eLpNorm_le_indicator_truncation_add_sum {E : Type*} [NormedAddCommGroup E]
     (F : ℝ × ℝ → E) {p : ℝ≥0∞} [Fact (1 ≤ p)] (T : ℝ) :
     eLpNorm F p (areaMeasure thricePuncturedSphereReal cylindricalWeight) ≤

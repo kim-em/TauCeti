@@ -13,58 +13,64 @@ import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
 import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition.Integral
 import TauCeti.Geometry.Symplectic.Floer.Linearization.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator of the quadratic model plane is onto
 
-Let `F` be a finite-dimensional complex inner product space of complex dimension `n`, with the
-symplectic form `ω = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`) and the complex structure `i`.
-For `c ∈ ℝ` the quadratic Hamiltonian `(c / 2) ‖y‖²` has the vector field `-c i y`, and for
-`c ∉ 2π ℤ` its only one-periodic orbit is the constant orbit at the origin, nondegenerate, of
-Conley–Zehnder index `-n (2 ⌊c / 2π⌋ + 1)` (`TauCeti.orbitConleyZehnderIndex_mul_norm_sq`). The
-constant map `0` of the plane is then a finite-energy solution of the Floer equation of the
-positive PSS plane of `(c / 2) ‖y‖²` (`TauCeti.Floer.PSSPlane.perturbation`), asymptotic to this
-orbit. This file studies the realization `D : W^{1,2}(ℂ, F) → L²(ℂ, F)`
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
-`TauCeti.Floer.PSSPlane.cylindricalWeight`) of its linearized operator, the model operator whose
-index is the reference value of the index of PSS planes in terms of the Conley–Zehnder index of
-their orbits.
+Let $`F` be a finite-dimensional complex inner product space of complex dimension $`n`, with the
+symplectic form $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`
+({name}`TauCeti.imInnerSymplecticForm`) and the complex structure $`i`. For $`c \in \mathbb{R}` the
+quadratic Hamiltonian $`(c / 2) \|y\|^2` has the vector field $`-c i y`, and for
+$`c \notin 2\pi \mathbb{Z}` its only one-periodic orbit is the constant orbit at the origin,
+nondegenerate, of Conley–Zehnder index $`-n (2 \lfloor c / 2\pi\rfloor + 1)`
+({name}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq`). The constant map $`0` of the plane is then a
+finite-energy solution of the Floer equation of the positive PSS plane of $`(c / 2) \|y\|^2`
+({name}`TauCeti.Floer.PSSPlane.perturbation`), asymptotic to this orbit. This file studies the
+realization $`D : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)`
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
+{name}`TauCeti.Floer.PSSPlane.cylindricalWeight`) of its linearized operator, the model operator
+whose index is the reference value of the index of PSS planes in terms of the Conley–Zehnder index
+of their orbits.
 
-* **The coefficient.** The zeroth-order part of the operator is multiplication by the complex
-  scalar `-c β(s - 1) conj (1 / (2π w))`, where `s = log |w| / 2π` is the longitudinal end
-  coordinate and `β` the smooth transition
-  (`TauCeti.SymplecticForm.floerLinearizationCoeff_positive_div_two_mul_norm_sq`). Far out on the
-  end it is `-c / (2π conj w)`, the operator `∂s + i ∂t - c` read in the coordinate
-  `w = e^{2π(s+it)}`.
-* **The cokernel vanishes.** For `c < 2π` the range of `D` is dense
-  (`TauCeti.SymplecticForm.denseRange_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`),
-  and if moreover `c ∉ 2π ℤ`, so that `D` is Fredholm, `D` is onto
-  (`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`).
-  The index of `D` is then the dimension of its kernel.
+* *The coefficient.* The zeroth-order part of the operator is multiplication by the complex scalar
+  $`-c \beta(s - 1) \operatorname{conj}(1 / (2\pi w))`, where $`s = \log |w| / 2\pi` is the
+  longitudinal end coordinate and $`\beta` the smooth transition
+  ({forward}`TauCeti.SymplecticForm.floerLinearizationCoeff_positive_div_two_mul_norm_sq`). Far out
+  on the end it is $`-c / (2\pi \operatorname{conj}(w))`, the operator
+  $`\partial s + i \partial t - c` read in the coordinate $`w = e^{2\pi(s+it)}`.
+* *The cokernel vanishes.* For $`c < 2\pi` the range of $`D` is dense
+  ({forward}`TauCeti.SymplecticForm.denseRange_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`),
+  and if moreover $`c \notin 2\pi \mathbb{Z}`, so that $`D` is Fredholm, $`D` is onto
+  ({forward}`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`).
+  The index of $`D` is then the dimension of its kernel.
 
-**Proof of the vanishing.** An element of `L²` orthogonal to the range of `D` is a covector field
-`η`, of class `C²`, annihilated by the formal adjoint `D^*`
-(`TauCeti.SymplecticForm.exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero`). The
-zeroth-order coefficient of `D` is `-(∂s g + ∂t g i)` for the radial exponent
-`g = c G(s - 1)`, with `G` the primitive of the smooth transition
-(`TauCeti.smoothTransitionIntegral`), so the weighted field `θ = e^g η` satisfies the
-Cauchy–Riemann equation `∂s θ + (∂t θ) ∘ i = 0`. Hence for every vector `v` the function
-`θ(w) v - i θ(w) (i v)` is entire (`TauCeti.differentiableAt_extendRCLike_apply`). Since
-`0 ≤ G(t) ≤ max t 0`, the weight satisfies `e^{2g} ≤ (1 + |w|)^(max c 0 / π)`, so these entire
-functions are square integrable for the weight `(1 + |w|)^(-max c 0 / π)`, whose exponent is less
-than `2` exactly when `c < 2π`. By Liouville's theorem in weighted `L²`
-(`Differentiable.eq_zero_of_integrable_norm_sq_mul_rpow`) they vanish, hence so does `η`.
+*Proof of the vanishing.* An element of $`L^2` orthogonal to the range of $`D` is a covector field
+$`\eta`, of class $`C^2`, annihilated by the formal adjoint $`D^*`
+({name}`TauCeti.SymplecticForm.exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero`).
+The zeroth-order coefficient of $`D` is $`-(\partial s g + \partial t g i)` for the radial exponent
+$`g = c G(s - 1)`, with $`G` the primitive of the smooth transition
+({name}`TauCeti.smoothTransitionIntegral`), so the weighted field $`\theta = e^g \eta` satisfies the
+Cauchy–Riemann equation $`\partial s \theta + (\partial t \theta) \circ i = 0`. Hence for every
+vector $`v` the function $`\theta(w) v - i \theta(w) (i v)` is entire
+({name}`TauCeti.differentiableAt_extendRCLike_apply`). Since $`0 \le G(t) \le \max t 0`, the weight
+satisfies $`e^{2g} \le (1 + |w|)^{\max c 0 / \pi}`, so these entire functions are square integrable
+for the weight $`(1 + |w|)^{-\max c 0 / \pi}`, whose exponent is less than $`2` exactly when
+$`c < 2\pi`. By Liouville's theorem in weighted $`L^2`
+({name}`Differentiable.eq_zero_of_integrable_norm_sq_mul_rpow`) they vanish, hence so does $`\eta`.
 
-The kernel of `D`, which then determines its index, is not computed here.
+The kernel of $`D`, which then determines its index, is not computed here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS planes and their Fredholm theory.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), 143–229, Lecture 2, on the index of `∂s + J ∂t + S` and its dependence on
-  the asymptotic operators.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), 143–229, Lecture 2, on the index of $`\partial s + J \partial t + S` and its
+  dependence on the asymptotic operators.
 -/
 
 public section
@@ -83,8 +89,8 @@ attribute [local instance] InnerProductSpace.complexToReal
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The perturbation of the positive PSS plane given by `(c / 2) ‖y‖²`, evaluated on a tangent
-vector `v`, is `a ‖y‖²` for a scalar `a` depending on the point of the plane. -/
+/-- The perturbation of the positive PSS plane given by $`(c / 2) \|y\|^2`, evaluated on a tangent
+vector {lean}`v`, is $`a \|y\|^2` for a scalar $`a` depending on the point of the plane. -/
 private theorem perturbation_div_two_mul_norm_sq (c : ℝ) (w v : ℂ) :
     (fun y : F ↦ positive.perturbation (fun _ y ↦ c / 2 * ‖y‖ ^ 2) w y v) = fun y ↦
       (smoothTransition ((positive.endCoord w).re - 1) * positive.endAngularForm w v * (c / 2)) *
@@ -94,9 +100,10 @@ private theorem perturbation_div_two_mul_norm_sq (c : ℝ) (w v : ℂ) :
     Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- **The zeroth-order coefficient of the quadratic model plane.** Along the constant map `0`, for
-the standard complex structure and the positive PSS plane of `(c / 2) ‖y‖²`, the zeroth-order part
-of the linearized operator is multiplication by `-c β(s - 1) conj (1 / (2π w))`. -/
+/-- *The zeroth-order coefficient of the quadratic model plane.* Along the constant map $`0`, for
+the standard complex structure and the positive PSS plane of $`(c / 2) \|y\|^2`, the zeroth-order
+part of the linearized operator is multiplication by
+$`-c \beta(s - 1) \operatorname{conj}(1 / (2\pi w))`. -/
 theorem floerLinearizationCoeff_positive_div_two_mul_norm_sq (c : ℝ) (z : ℝ × ℝ) (v : F) :
     (imInnerSymplecticForm F).floerLinearizationCoeff
         (fun _ _ ↦ (AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap)
@@ -115,19 +122,19 @@ theorem floerLinearizationCoeff_positive_div_two_mul_norm_sq (c : ℝ) (z : ℝ 
 
 /-! ### The data of the model operator -/
 
-/-- The constant complex structure `i` of the model operator. -/
+/-- The constant complex structure $`i` of the model operator. -/
 private abbrev modelComplexStructure : ℝ × ℝ → F → F →L[ℝ] F :=
   fun _ _ ↦ (AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The Hamiltonian perturbation of the positive PSS plane of `(c / 2) ‖y‖²`, evaluated on the
-tangent vector `v` of the plane, in the real coordinates of `ℂ`. -/
+/-- The Hamiltonian perturbation of the positive PSS plane of $`(c / 2) \|y\|^2`, evaluated on the
+tangent vector {lean}`v` of the plane, in the real coordinates of $`\mathbb{C}`. -/
 private abbrev modelPerturbation (c : ℝ) (v : ℂ) : ℝ × ℝ → F → ℝ :=
   fun z x ↦ positive.perturbation (fun _ y ↦ c / 2 * ‖y‖ ^ 2) (equivRealProdCLM.symm z) x v
 
 variable (F) in
-/-- The realization `D : W^{1,2}(ℂ, F) → L²(ℂ, F)` of the linearized operator of the quadratic
-model plane along the constant map `0`. -/
+/-- The realization $`D : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of the linearized operator
+of the quadratic model plane along the constant map $`0`. -/
 private abbrev modelOperator (c : ℝ) :=
   (imInnerSymplecticForm F).floerConformalSobolevOperator univ PSSPlane.cylindricalWeight
     modelComplexStructure (modelPerturbation c 1) (modelPerturbation c I) (fun _ ↦ 0)
@@ -135,7 +142,8 @@ private abbrev modelOperator (c : ℝ) :=
 /-! ### The weight conjugating the model operator to the Cauchy–Riemann operator -/
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The longitudinal end coordinate of the positive plane in the real coordinates of `ℂ`. -/
+/-- The longitudinal end coordinate of the positive plane in the real coordinates of $`\mathbb{C}`.
+-/
 private theorem re_endCoord_positive_symm (z : ℝ × ℝ) :
     (positive.endCoord (equivRealProdCLM.symm z)).re =
       Real.log (z.1 ^ 2 + z.2 ^ 2) / (4 * π) := by
@@ -145,13 +153,13 @@ private theorem re_endCoord_positive_symm (z : ℝ × ℝ) :
     Complex.mul_im]
   ring_nf
 
-/-- The exponent `g = c G(s - 1)` of the weight `e^g` that conjugates the model operator to the
-Cauchy–Riemann operator, in the real coordinates of the plane, where `s = log |w| / 2π` is the
-longitudinal end coordinate and `G` the primitive of the smooth transition. -/
+/-- The exponent $`g = c G(s - 1)` of the weight $`e^g` that conjugates the model operator to the
+Cauchy–Riemann operator, in the real coordinates of the plane, where $`s = \log |w| / 2\pi` is the
+longitudinal end coordinate and $`G` the primitive of the smooth transition. -/
 private def modelWeight (c : ℝ) (z : ℝ × ℝ) : ℝ :=
   c * smoothTransitionIntegral (Real.log (z.1 ^ 2 + z.2 ^ 2) / (4 * π) - 1)
 
-/-- The derivative of the exponent `g`. -/
+/-- The derivative of the exponent $`g`. -/
 private def modelSlope (c : ℝ) (z : ℝ × ℝ) : ℝ × ℝ →L[ℝ] ℝ :=
   (c * smoothTransition (Real.log (z.1 ^ 2 + z.2 ^ 2) / (4 * π) - 1) /
       (2 * π * (z.1 ^ 2 + z.2 ^ 2))) •
@@ -197,8 +205,8 @@ private theorem hasFDerivAt_modelWeight (c : ℝ) (z : ℝ × ℝ) :
     refine h.congr_fderiv ?_
     ext <;> simp [modelSlope] <;> field_simp <;> ring
 
-/-- The derivative of the exponent `g` is the zeroth-order coefficient of the model operator:
-`C v = -(∂s g + ∂t g i) v`. -/
+/-- The derivative of the exponent $`g` is the zeroth-order coefficient of the model operator:
+$`C v = -(\partial s g + \partial t g i) v`. -/
 private theorem floerLinearizationCoeff_positive_div_two_mul_norm_sq_eq_modelSlope (c : ℝ)
     (z : ℝ × ℝ) (v : F) :
     (imInnerSymplecticForm F).floerLinearizationCoeff modelComplexStructure
@@ -222,9 +230,9 @@ private theorem floerLinearizationCoeff_positive_div_two_mul_norm_sq_eq_modelSlo
       field_simp <;> ring
   rw [hscalar, neg_smul]
 
-/-- **The conjugated cokernel equation.** If the formal adjoint of the model operator annihilates
-a covector field `η` at `z`, the derivative of `θ = e^g η` at `z` satisfies the Cauchy–Riemann
-equation `∂s θ + (∂t θ) ∘ i = 0`. -/
+/-- *The conjugated cokernel equation.* If the formal adjoint of the model operator annihilates a
+covector field {lean}`η` at {lean}`z`, the derivative of $`\theta = e^g \eta` at {lean}`z` satisfies
+the Cauchy–Riemann equation $`\partial s \theta + (\partial t \theta) \circ i = 0`. -/
 private theorem cauchyRiemann_exp_smul_of_floerLinearizationAdjoint_eq_zero (c : ℝ)
     {η : ℝ × ℝ → F →L[ℝ] ℝ} {z : ℝ × ℝ} (hη : DifferentiableAt ℝ η z)
     (hD : (imInnerSymplecticForm F).floerLinearizationAdjoint modelComplexStructure
@@ -247,7 +255,7 @@ private theorem cauchyRiemann_exp_smul_of_floerLinearizationAdjoint_eq_zero (c :
   linear_combination Real.exp (modelWeight c z) * h
 
 omit [FiniteDimensional ℂ F] in
-/-- The weight `e^{2g}` grows at most like `(1 + |w|)^(max c 0 / π)`. -/
+/-- The weight $`e^{2g}` grows at most like $`(1 + |w|)^{\max c 0 / \pi}`. -/
 private theorem exp_two_mul_modelWeight_le (c : ℝ) (w : ℂ) :
     Real.exp (2 * modelWeight c (equivRealProdCLM w)) ≤ (1 + ‖w‖) ^ (max c 0 / π) := by
   have h1 : 0 < 1 + ‖w‖ := by positivity
@@ -282,9 +290,9 @@ private theorem exp_two_mul_modelWeight_le (c : ℝ) (w : ℂ) :
       _ = Real.log (1 + ‖w‖) * (c / π) := by field_simp
 
 omit [FiniteDimensional ℂ F] in
-/-- **The weighted bound.** The complex-linear extension of `e^g η`, evaluated at `v`, is square
-integrable for the weight `(1 + |w|)^(-max c 0 / π)` as soon as `η` is square integrable:
-pointwise, its weighted square is at most `‖v‖² ‖η‖²`. -/
+/-- *The weighted bound.* The complex-linear extension of $`e^g \eta`, evaluated at {lean}`v`, is
+square integrable for the weight $`(1 + |w|)^{-\max c 0 / \pi}` as soon as {lean}`η` is square
+integrable: pointwise, its weighted square is at most $`\|v\|^2 \|\eta\|^2`. -/
 private theorem norm_sq_extendRCLike_exp_smul_mul_rpow_le (c : ℝ) (η : ℝ × ℝ → F →L[ℝ] ℝ)
     (v : F) (w : ℂ) :
     ‖StrongDual.extendRCLike (𝕜 := ℂ)
@@ -310,8 +318,8 @@ private theorem norm_sq_extendRCLike_exp_smul_mul_rpow_le (c : ℝ) (η : ℝ ×
         ring
     _ ≤ ‖v‖ ^ 2 * ‖η z‖ ^ 2 := mul_le_of_le_one_right (by positivity) hw
 
-/-- **Square-integrable cokernel fields vanish.** A differentiable, square-integrable covector field
-on the plane annihilated by the formal adjoint of the quadratic model operator with `c < 2π` is
+/-- *Square-integrable cokernel fields vanish.* A differentiable, square-integrable covector field
+on the plane annihilated by the formal adjoint of the quadratic model operator with $`c < 2\pi` is
 zero. -/
 private theorem eq_zero_of_floerLinearizationAdjoint_positive_div_two_mul_norm_sq_eq_zero
     {c : ℝ} (hc : c < 2 * π) {η : ℝ × ℝ → F →L[ℝ] ℝ} (hη : Differentiable ℝ η)
@@ -363,7 +371,7 @@ private theorem eq_zero_of_floerLinearizationAdjoint_positive_div_two_mul_norm_s
 
 /-! ### The model operator -/
 
-/-- The constant map `0` solves the Floer equation of the positive PSS plane of `(c / 2) ‖y‖²`:
+/-- The constant map $`0` solves the Floer equation of the positive PSS plane of $`(c / 2) \|y\|^2`:
 its perturbed derivative vanishes. -/
 theorem perturbedFDeriv_positive_div_two_mul_norm_sq (c : ℝ) (z : ℝ × ℝ) :
     (imInnerSymplecticForm F).perturbedFDeriv
@@ -379,7 +387,7 @@ theorem perturbedFDeriv_positive_div_two_mul_norm_sq (c : ℝ) (z : ℝ × ℝ) 
   ext <;> simp [hamiltonianOneForm_apply, h]
 
 /-- The coefficient field on conformal jets of the linearized operator of the positive PSS plane
-of `(c / 2) ‖y‖²` along the constant map `0`, with the complex structure `i`, is essentially
+of $`(c / 2) \|y\|^2` along the constant map $`0`, with the complex structure $`i`, is essentially
 bounded. -/
 theorem memLp_floerConformalJetCoeff_positive_div_two_mul_norm_sq (c : ℝ) :
     MemLp ((imInnerSymplecticForm F).floerConformalJetCoeff PSSPlane.cylindricalWeight
@@ -400,11 +408,12 @@ theorem memLp_floerConformalJetCoeff_positive_div_two_mul_norm_sq (c : ℝ) :
     (fun _ _ ↦ by simp [sliceDefect_def, comp_def,
       hamiltonianVectorField_imInnerSymplecticForm_mul_norm_sq])
 
-/-- **The cokernel of the quadratic model plane vanishes.** Let `F` be a finite-dimensional
-complex inner product space with the symplectic form `Im ⟪·, ·⟫` and the complex structure `i`.
-For `c < 2π`, the realization `D : W^{1,2}(ℂ, F) → L²(ℂ, F)` of the linearized operator of the
-positive PSS plane of the Hamiltonian `(c / 2) ‖y‖²`, along the constant map `0`, has dense range:
-every element of `L²` orthogonal to its range vanishes. -/
+/-- *The cokernel of the quadratic model plane vanishes.* Let {lean}`F` be a finite-dimensional
+complex inner product space with the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` and the complex structure $`i`. For $`c < 2\pi`,
+the realization $`D : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of the linearized operator of
+the positive PSS plane of the Hamiltonian $`(c / 2) \|y\|^2`, along the constant map $`0`, has dense
+range: every element of $`L^2` orthogonal to its range vanishes. -/
 theorem denseRange_floerConformalSobolevOperator_positive_div_two_mul_norm_sq {c : ℝ}
     (hc : c < 2 * π) :
     DenseRange ((imInnerSymplecticForm F).floerConformalSobolevOperator univ
@@ -448,10 +457,10 @@ theorem denseRange_floerConformalSobolevOperator_positive_div_two_mul_norm_sq {c
   rw [DenseRange, dense_iff_closure_eq, ← ContinuousLinearMap.coe_coe, ← LinearMap.coe_range,
     ← Submodule.topologicalClosure_coe, htop, Submodule.top_coe]
 
-/-- **The quadratic model plane is Fredholm.** For `c` not a multiple of `2π`, so that the origin
-is a nondegenerate one-periodic orbit of `(c / 2) ‖y‖²`, the realization
-`D : W^{1,2}(ℂ, F) → L²(ℂ, F)` of the linearized operator of the positive PSS plane of
-`(c / 2) ‖y‖²`, along the constant map `0`, is Fredholm. -/
+/-- *The quadratic model plane is Fredholm.* For {lean}`c` not a multiple of $`2\pi`, so that the
+origin is a nondegenerate one-periodic orbit of $`(c / 2) \|y\|^2`, the realization
+$`D : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of the linearized operator of the positive PSS
+plane of $`(c / 2) \|y\|^2`, along the constant map $`0`, is Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_positive_div_two_mul_norm_sq {c : ℝ}
     (hc' : ∀ k : ℤ, c ≠ 2 * π * k) :
     ((imInnerSymplecticForm F).floerConformalSobolevOperator univ
@@ -481,10 +490,10 @@ theorem isFredholm_floerConformalSobolevOperator_positive_div_two_mul_norm_sq {c
       rw [show x 0 = 0 from hx 0]
       exact isNondegenerateFixedPt_timeDependentHamiltonianFlow_div_two_mul_norm_sq_zero _ hc')
 
-/-- **The quadratic model plane is onto.** For `c < 2π` not a multiple of `2π`, so that the
-origin is a nondegenerate one-periodic orbit of `(c / 2) ‖y‖²`, the realization
-`D : W^{1,2}(ℂ, F) → L²(ℂ, F)` of the linearized operator of the positive PSS plane of
-`(c / 2) ‖y‖²`, along the constant map `0`, is onto. -/
+/-- *The quadratic model plane is onto.* For $`c < 2\pi` not a multiple of $`2\pi`, so that the
+origin is a nondegenerate one-periodic orbit of $`(c / 2) \|y\|^2`, the realization
+$`D : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of the linearized operator of the positive PSS
+plane of $`(c / 2) \|y\|^2`, along the constant map $`0`, is onto. -/
 theorem surjective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq {c : ℝ}
     (hc : c < 2 * π) (hc' : ∀ k : ℤ, c ≠ 2 * π * k) :
     Surjective ((imInnerSymplecticForm F).floerConformalSobolevOperator univ

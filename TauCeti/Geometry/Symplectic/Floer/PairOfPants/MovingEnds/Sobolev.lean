@@ -16,78 +16,89 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Output
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
 import TauCeti.Topology.Separation.Basic
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The linearized Floer operator on spheres with moving input ends on `W^{1,2}`
+# The linearized Floer operator on spheres with moving input ends on $`W^{1,2}`
 
 The associativity of the pair-of-pants product is proved through a family of spheres with finitely
-many moving input ends, with centers `c i` and nonzero scales `a i`, and an output end at `∞`,
-carrying the Hamiltonian perturbations `K = TauCeti.Floer.puncturedSpherePerturbation c a H Hout`.
-Along a map that solves the Floer equation on the ends and converges there to nondegenerate
-orbits, the semi-Fredholm estimate of the linearized Floer operator `D_u` of these data bounds the
-`W^{1,2}` energy of a section in the charts of the ends and on a truncation; it is
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_movingEnds`
-in the namespace `TauCeti.SymplecticForm`. This file
-realizes `D_u` on a Sobolev space and turns that estimate into the first half of the Fredholm
-property: finite-dimensional kernel and closed range.
+many moving input ends, with centers $`c(i)` and nonzero scales $`a(i)`, and an output end at
+$`\infty`, carrying the Hamiltonian perturbations $`K` =
+{name}`TauCeti.Floer.puncturedSpherePerturbation` of $`c`, $`a`, $`H` and $`\mathit{Hout}`. Along a
+map that solves the Floer equation on the ends and converges there to nondegenerate orbits, the
+semi-Fredholm estimate of the linearized Floer operator $`D_u` of these data bounds the $`W^{1,2}`
+energy of a section in the charts of the ends and on a truncation; it is
+{name (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_movingEnds)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_movingEnds`
+in the namespace {name}`TauCeti.SymplecticForm`. This file realizes $`D_u` on a Sobolev space and
+turns that estimate into the first half of the Fredholm property: finite-dimensional kernel and
+closed range.
 
-* **The weight.** The sphere minus its input punctures is the plane minus the centers. The weight
-  `ρ(w) = ∑ i |w - c i|⁻² + (1 + |w|²)⁻¹` (`TauCeti.Floer.movingEndsWeight`) is a conformal weight
-  there (`TauCeti.Floer.isWeight_movingEndsWeight`), so `TauCeti.ConformalSobolev.H1` is the
-  Sobolev space `W^{1,2}_0` of the conformal metric `ρ |dw|²`. The chart
-  `ψ_i = realChart (z ↦ c i + a i φ₀(z))` of the input end `i` has Jacobian `4π² |w - c i|²`
-  (`TauCeti.ThricePuncturedSphere.det_fderiv_realChart_add_mul_cylindricalEndLift`), and when the
-  discs `|w - c j| < |a j| / 2` are pairwise disjoint, `ρ |w - c i|²` is bounded on the part
-  `s ≥ 0` of the end (`TauCeti.Floer.movingEndsWeight_mul_norm_sub_sq_le`). Near `∞`, `ρ` is at
-  most `4 |ι| + 1` times the cylindrical weight of the pair of pants
-  (`TauCeti.Floer.movingEndsWeight_le_mul_cylindricalWeight`), and `|w|² ρ(w)` tends to `|ι| + 1`
-  as `w → ∞` (`TauCeti.Floer.tendsto_norm_sq_mul_movingEndsWeight_cobounded`). So the metric
-  `ρ |dw|²` is bounded by the cylindrical metric `ds² + dt²` of every end, up to constants, and
-  `ρ ≥ |w - c i|⁻²`, `ρ ≥ (1 + |w|²)⁻¹` bound it from below. Beyond the height `0` of an end, `ρ⁻¹`
-  is at most the Jacobian of the end chart
-  (`TauCeti.Floer.inv_movingEndsWeight_le_det_fderiv_movingEndChart`), and far out on the ends the
-  Jacobian weights `|w|²` and `|w - c i|²` are at most constant multiples of `ρ⁻¹`
-  (`TauCeti.Floer.norm_sq_le_mul_inv_movingEndsWeight_of_two_lt_movingEndCoord_none`,
-  `TauCeti.Floer.norm_sub_sq_le_mul_inv_movingEndsWeight_of_pos_movingEndCoord_some`).
-* **Energies.** The sphere is covered by the truncation `Σ_T` and the images of the bands
-  `(T, ∞) × [0, 1)` of the ends (`TauCeti.Floer.subset_preimage_puncturedSphereTruncation_union`).
-  Changing variables on each band
-  (`TauCeti.Floer.lintegral_image_realChart_add_mul_cylindricalEndLift_le`,
-  `TauCeti.Floer.lintegral_image_positiveEndChart_inf_le`) bounds the weighted energy
-  `∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)` by the energy that the semi-Fredholm estimate controls
-  (`exists_forall_setIntegral_le_mul_sum_setIntegral_sobolevDensity_add_of_movingEnds` in the
-  namespace `TauCeti.Floer`).
-* **The realization.** Beyond `s = 2` on each end the datum is cylindrical in the chart of the end,
-  so the zeroth-order part of `D_u` grows at most like `√ρ`
-  (`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_le_of_perturbationPullback`). When the loops
-  of `u` converge on the ends, the coefficient field of `D_u` on conformal jets is therefore
-  essentially bounded (`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_movingEnds`), and
-  `TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes `D_u : W^{1,2}_0 → L²`.
-* **Finite-dimensional kernel and closed range.** With the semi-Fredholm estimate this gives
-  Peetre's estimate `‖y‖ ≤ C (‖D_u y‖ + ‖√ρ ξ‖_{L²(Σ_{T + 1})})` on the jets of test sections
-  (`exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_movingEnds_of_estimate`
-  in the namespace `TauCeti.SymplecticForm`), and Peetre's argument gives finite-dimensional kernel
-  (`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_of_movingEnds`) and
-  closed range
-  (`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_of_movingEnds`).
+* *The weight.* The sphere minus its input punctures is the plane minus the centers. The weight
+  $`\rho(w) = \sum_i |w - c(i)|^{-2} + (1 + |w|^2)^{-1}` ({forward}`TauCeti.Floer.movingEndsWeight`)
+  is a conformal weight there ({forward}`TauCeti.Floer.isWeight_movingEndsWeight`), so
+  {name}`TauCeti.ConformalSobolev.H1` is the Sobolev space $`W^{1,2}_0` of the conformal metric
+  $`\rho |dw|^2`. The chart $`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))`
+  of the input end $`i` has Jacobian $`4\pi^2 |w - c(i)|^2`
+  ({name}`TauCeti.ThricePuncturedSphere.det_fderiv_realChart_add_mul_cylindricalEndLift`), and when
+  the discs $`|w - c(j)| < |a(j)| / 2` are pairwise disjoint, $`\rho |w - c(i)|^2` is bounded on the
+  part $`s \ge 0` of the end ({forward}`TauCeti.Floer.movingEndsWeight_mul_norm_sub_sq_le`). Near
+  $`\infty`, $`\rho` is at most $`4 |\iota| + 1` times the cylindrical weight of the pair of pants
+  ({forward}`TauCeti.Floer.movingEndsWeight_le_mul_cylindricalWeight`), and $`|w|^2 \rho(w)` tends
+  to $`|\iota| + 1` as $`w \to \infty`
+  ({forward}`TauCeti.Floer.tendsto_norm_sq_mul_movingEndsWeight_cobounded`). So the metric
+  $`\rho |dw|^2` is bounded by the cylindrical metric $`ds^2 + dt^2` of every end, up to constants,
+  and $`\rho \ge |w - c(i)|^{-2}`, $`\rho \ge (1 + |w|^2)^{-1}` bound it from below. Beyond the
+  height $`0` of an end, $`\rho^{-1}` is at most the Jacobian of the end chart
+  ({forward}`TauCeti.Floer.inv_movingEndsWeight_le_det_fderiv_movingEndChart`), and far out on the
+  ends the Jacobian weights $`|w|^2` and $`|w - c(i)|^2` are at most constant multiples of
+  $`\rho^{-1}`
+  ({forward}`TauCeti.Floer.norm_sq_le_mul_inv_movingEndsWeight_of_two_lt_movingEndCoord_none`,
+  {forward}`TauCeti.Floer.norm_sub_sq_le_mul_inv_movingEndsWeight_of_pos_movingEndCoord_some`).
+* *Energies.* The sphere is covered by the truncation $`\Sigma_T` and the images of the bands
+  $`(T, \infty) \times [0, 1)` of the ends
+  ({name}`TauCeti.Floer.subset_preimage_puncturedSphereTruncation_union`). Changing variables on
+  each band ({forward}`TauCeti.Floer.lintegral_image_realChart_add_mul_cylindricalEndLift_le`,
+  {forward}`TauCeti.Floer.lintegral_image_positiveEndChart_inf_le`) bounds the weighted energy
+  $`\int (\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2)` by the energy that the
+  semi-Fredholm estimate controls
+  ({forward (full := TauCeti.Floer.exists_forall_setIntegral_le_mul_sum_setIntegral_sobolevDensity_add_of_movingEnds)}`exists_forall_setIntegral_le_mul_sum_setIntegral_sobolevDensity_add_of_movingEnds`
+  in the namespace TauCeti.Floer).
+* *The realization.* Beyond $`s = 2` on each end the datum is cylindrical in the chart of the end,
+  so the zeroth-order part of $`D_u` grows at most like $`\sqrt{\rho}`
+  ({name}`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_le_of_perturbationPullback`). When the
+  loops of $`u` converge on the ends, the coefficient field of $`D_u` on conformal jets is therefore
+  essentially bounded
+  ({forward}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_movingEnds`), and
+  {name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes $`D_u : W^{1,2}_0 \to L^2`.
+* *Finite-dimensional kernel and closed range.* With the semi-Fredholm estimate this gives Peetre's
+  estimate $`\|y\| \le C (\|D_u y\| + \|\sqrt{\rho} \xi\|_{L^2(\Sigma_{T + 1})})` on the jets of
+  test sections
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_movingEnds_of_estimate)}`exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_movingEnds_of_estimate`
+  in the namespace {name}`TauCeti.SymplecticForm`), and Peetre's argument gives finite-dimensional
+  kernel
+  ({forward}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_of_movingEnds`)
+  and closed range
+  ({forward}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_of_movingEnds`).
 
-These results hold for all Floer data `(J, K_s, K_t)` that are `C²` along `u` off the centers and
-equal to `K` beyond some height `s = R₁` in every end chart, along maps that solve the Floer
-equation beyond that height, as the semi-Fredholm estimate does; the datum `K` itself is the case
-`K_s`, `K_t` equal to its components everywhere. The height is arbitrary so that the results apply
+These results hold for all Floer data $`(J, K_s, K_t)` that are $`C^2` along $`u` off the centers
+and equal to $`K` beyond some height $`s = R_1` in every end chart, along maps that solve the Floer
+equation beyond that height, as the semi-Fredholm estimate does; the datum $`K` itself is the case
+$`K_s`, $`K_t` equal to its components everywhere. The height is arbitrary so that the results apply
 along maps that solve the Floer equation only far out on the ends, such as a Floer solution
-pre-glued to a Floer cylinder along a long neck. The associativity family only changes `K` away
+pre-glued to a Floer cylinder along a long neck. The associativity family only changes $`K` away
 from the ends, so they apply along the whole family
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Sobolev`).
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Associativity.Sobolev`).
 
 The target is a symplectic vector space. The finiteness of the cokernel and the Fredholm index are
 not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on Sobolev spaces on punctured Riemann surfaces with cylindrical ends.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and the associativity of
   the product through families of four-punctured spheres.
 -/
@@ -105,10 +116,11 @@ namespace TauCeti.Floer
 
 variable {ι : Type*} [Fintype ι] {c a : ι → ℂ}
 
-/-- The **cylindrical weight** of a sphere with moving input ends, in the real coordinates
-`ℝ × ℝ ≃ ℂ`: `ρ(w) = ∑ i |w - c i|⁻² + (1 + |w|²)⁻¹`. Near the center `c i` it is comparable to
-`|w - c i|⁻²`, and near `∞` to `|w|⁻²`, so the conformal metric `ρ |dw|²` agrees up to constants
-with the cylindrical metric `ds² + dt²` of every end. -/
+/-- The *cylindrical weight* of a sphere with moving input ends, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`:
+$`\rho(w) = \sum_i |w - c(i)|^{-2} + (1 + |w|^2)^{-1}`. Near the center $`c(i)` it is comparable to
+$`|w - c(i)|^{-2}`, and near $`\infty` to $`|w|^{-2}`, so the conformal metric $`\rho |dw|^2` agrees
+up to constants with the cylindrical metric $`ds^2 + dt^2` of every end. -/
 def movingEndsWeight (c : ι → ℂ) (z : ℝ × ℝ) : ℝ :=
   (∑ i, (‖Complex.equivRealProdCLM.symm z - c i‖ ^ 2)⁻¹) +
     (1 + ‖Complex.equivRealProdCLM.symm z‖ ^ 2)⁻¹
@@ -129,9 +141,10 @@ theorem movingEndsWeight_pos (c : ι → ℂ) (z : ℝ × ℝ) : 0 < movingEndsW
   rw [movingEndsWeight_apply]
   positivity
 
-/-- **The weight of a sphere with moving input ends near `∞`.** As `w → ∞` in `ℂ`, `|w|² ρ(w)`
-tends to `n + 1` for the cylindrical weight `ρ(w) = ∑ i |w - c i|⁻² + (1 + |w|²)⁻¹` of `n` input
-ends: each of its `n + 1` terms is about `|w|⁻²`. -/
+/-- *The weight of a sphere with moving input ends near $`\infty`.* As $`w \to \infty` in
+$`\mathbb{C}`, $`|w|^2 \rho(w)` tends to $`n + 1` for the cylindrical weight
+$`\rho(w) = \sum_i |w - c(i)|^{-2} + (1 + |w|^2)^{-1}` of $`n` input ends: each of its $`n + 1`
+terms is about $`|w|^{-2}`. -/
 theorem tendsto_norm_sq_mul_movingEndsWeight_cobounded (c : ι → ℂ) :
     Tendsto (fun w : ℂ ↦ ‖w‖ ^ 2 * movingEndsWeight c (Complex.equivRealProdCLM w))
       (Bornology.cobounded ℂ) (𝓝 (Fintype.card ι + 1)) := by
@@ -162,15 +175,16 @@ theorem tendsto_norm_sq_mul_movingEndsWeight_cobounded (c : ι → ℂ) :
   · field_simp
     ring
 
-/-- The cylindrical weight of a sphere with moving input ends is measurable on all of `ℝ × ℝ`,
-including the centers, where it takes the junk value of the inverse at `0`. -/
+/-- The cylindrical weight of a sphere with moving input ends is measurable on all of
+$`\mathbb{R} \times \mathbb{R}`, including the centers, where it takes the junk value of the inverse
+at $`0`. -/
 @[fun_prop]
 theorem measurable_movingEndsWeight (c : ι → ℂ) : Measurable (movingEndsWeight c) := by
   rw [funext (movingEndsWeight_apply c)]
   fun_prop
 
 /-- The cylindrical weight is a conformal weight on the sphere with moving input ends, the plane
-minus the centers `c i`: it is continuous and positive there. -/
+minus the centers $`c(i)`: it is continuous and positive there. -/
 theorem isWeight_movingEndsWeight (c : ι → ℂ) :
     ConformalSobolev.IsWeight {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i}
       (movingEndsWeight c) where
@@ -185,13 +199,13 @@ theorem isWeight_movingEndsWeight (c : ι → ℂ) :
   pos z _ := movingEndsWeight_pos c z
 
 /-- The inverse of the cylindrical weight is continuous on the sphere with moving input ends, the
-plane minus the centers `c i`. -/
+plane minus the centers $`c(i)`. -/
 theorem continuousOn_inv_movingEndsWeight (c : ι → ℂ) :
     ContinuousOn (fun z ↦ (movingEndsWeight c z)⁻¹)
       {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i} :=
   (isWeight_movingEndsWeight c).continuousOn.inv₀ fun z _ ↦ (movingEndsWeight_pos c z).ne'
 
-/-- The cylindrical weight is at least `|w - c i|⁻²` for every center `c i`. -/
+/-- The cylindrical weight is at least $`|w - c(i)|^{-2}` for every center {lean}`c i`. -/
 theorem inv_norm_sub_sq_le_movingEndsWeight (i : ι) (z : ℝ × ℝ) :
     (‖Complex.equivRealProdCLM.symm z - c i‖ ^ 2)⁻¹ ≤ movingEndsWeight c z := by
   rw [movingEndsWeight_apply]
@@ -200,8 +214,8 @@ theorem inv_norm_sub_sq_le_movingEndsWeight (i : ι) (z : ℝ × ℝ) :
   have : 0 ≤ (1 + ‖Complex.equivRealProdCLM.symm z‖ ^ 2)⁻¹ := by positivity
   linarith
 
-/-- Away from the center `c i`, the inverse square root of the cylindrical weight is at most the
-distance `|w - c i|`. -/
+/-- Away from the center {lean}`c i`, the inverse square root of the cylindrical weight is at most
+the distance $`|w - c(i)|`. -/
 theorem inv_sqrt_movingEndsWeight_le_norm_sub (i : ι) {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ c i) :
     (√(movingEndsWeight c z))⁻¹ ≤ ‖Complex.equivRealProdCLM.symm z - c i‖ := by
@@ -210,7 +224,7 @@ theorem inv_sqrt_movingEndsWeight_le_norm_sub (i : ι) {z : ℝ × ℝ}
   rw [Real.sqrt_inv, Real.sqrt_sq hd.le] at h
   simpa using inv_anti₀ (inv_pos.2 hd) h
 
-/-- The inverse square root of the cylindrical weight at `w` is at most `1 + |w|`. -/
+/-- The inverse square root of the cylindrical weight at $`w` is at most $`1 + |w|`. -/
 theorem inv_sqrt_movingEndsWeight_le (c : ι → ℂ) (z : ℝ × ℝ) :
     (√(movingEndsWeight c z))⁻¹ ≤ 1 + ‖Complex.equivRealProdCLM.symm z‖ := by
   set d := ‖Complex.equivRealProdCLM.symm z‖
@@ -226,10 +240,10 @@ theorem inv_sqrt_movingEndsWeight_le (c : ι → ℂ) (z : ℝ × ℝ) :
   calc √(1 + d ^ 2) ≤ √((1 + d) ^ 2) := Real.sqrt_le_sqrt (by nlinarith)
     _ = 1 + d := Real.sqrt_sq (by positivity)
 
-/-- **The weight on an input end, from above.** If the discs `‖w - c j‖ < ‖a j‖ / 2` are pairwise
-disjoint, then at a point `w ≠ c i` of the disc `‖w - c i‖ ≤ ‖a i‖ / 2`, which contains the part
-`s ≥ 0` of the input end `i`, the weight times `|w - c i|²` is at most
-`∑ j (‖a i‖ / ‖a j‖)² + ‖a i‖² / 4`. -/
+/-- *The weight on an input end, from above.* If the discs $`\|w - c j\| < \|a j\| / 2` are pairwise
+disjoint, then at a point $`w \ne c i` of the disc $`\|w - c i\| \le \|a i\| / 2`, which contains
+the part $`s \ge 0` of the input end {lean}`i`, the weight times $`|w - c(i)|^2` is at most
+$`\sum_j (\|a(i)\| / \|a(j)\|)^2 + \|a(i)\|^2 / 4`. -/
 theorem movingEndsWeight_mul_norm_sub_sq_le (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) {i : ι} {z : ℝ × ℝ}
     (hz : Complex.equivRealProdCLM.symm z ≠ c i)
@@ -264,8 +278,8 @@ theorem movingEndsWeight_mul_norm_sub_sq_le (ha : ∀ i, a i ≠ 0)
 
 /-! ### The ends -/
 
-/-- At a point `w` with `|w| ≤ k |w - c i|` for every center, the cylindrical weight `ρ` of the
-sphere with moving input ends satisfies `ρ(w) |w|² ≤ k² |ι| + 1`. -/
+/-- At a point $`w` with $`|w| \le k |w - c i|` for every center, the cylindrical weight $`\rho` of
+the sphere with moving input ends satisfies $`\rho(w) |w|^2 \le k^2 |\iota| + 1`. -/
 theorem movingEndsWeight_mul_norm_sq_le_of_norm_le_mul_norm_sub {k : ℝ} {z : ℝ × ℝ}
     (hz : ∀ i, ‖Complex.equivRealProdCLM.symm z‖ ≤
       k * ‖Complex.equivRealProdCLM.symm z - c i‖) :
@@ -289,8 +303,8 @@ theorem movingEndsWeight_mul_norm_sq_le_of_norm_le_mul_norm_sub {k : ℝ} {z : �
   calc _ ≤ (∑ _i : ι, k ^ 2) + 1 := add_le_add (Finset.sum_le_sum fun i _ ↦ hi i) h1
     _ = _ := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
 
-/-- At a point `w` with `2 |c i| ≤ |w|` for every center, the cylindrical weight `ρ` of the
-sphere with moving input ends satisfies `ρ(w) |w|² ≤ 4 |ι| + 1`. -/
+/-- At a point $`w` with $`2 |c i| \le |w|` for every center, the cylindrical weight $`\rho` of the
+sphere with moving input ends satisfies $`\rho(w) |w|^2 \le 4 |\iota| + 1`. -/
 theorem movingEndsWeight_mul_norm_sq_le {z : ℝ × ℝ}
     (hz : ∀ i, 2 * ‖c i‖ ≤ ‖Complex.equivRealProdCLM.symm z‖) :
     movingEndsWeight c z * ‖Complex.equivRealProdCLM.symm z‖ ^ 2 ≤ 4 * Fintype.card ι + 1 := by
@@ -299,9 +313,9 @@ theorem movingEndsWeight_mul_norm_sq_le {z : ℝ × ℝ}
   norm_num at h
   exact h
 
-/-- **The weight near the output end.** At a point `w ≠ 0` with `2 |c i| ≤ |w|` for every center,
-the cylindrical weight of the sphere with moving input ends is at most `4 |ι| + 1` times the
-cylindrical weight `TauCeti.Floer.cylindricalWeight` of the pair of pants. -/
+/-- *The weight near the output end.* At a point $`w \ne 0` with $`2 |c i| \le |w|` for every
+center, the cylindrical weight of the sphere with moving input ends is at most $`4 |\iota| + 1`
+times the cylindrical weight {name}`TauCeti.Floer.cylindricalWeight` of the pair of pants. -/
 theorem movingEndsWeight_le_mul_cylindricalWeight {z : ℝ × ℝ}
     (hz0 : Complex.equivRealProdCLM.symm z ≠ 0)
     (hz : ∀ i, 2 * ‖c i‖ ≤ ‖Complex.equivRealProdCLM.symm z‖) :
@@ -316,10 +330,11 @@ theorem movingEndsWeight_le_mul_cylindricalWeight {z : ℝ × ℝ}
         exact movingEndsWeight_mul_norm_sq_le hz
     _ ≤ _ := by gcongr
 
-/-- **The weight on the ends.** Beyond the height `0` of an end of a sphere with moving input ends,
+/-- *The weight on the ends.* Beyond the height $`0` of an end of a sphere with moving input ends,
 of nonzero scale for an input end, the inverse of its cylindrical weight is at most the Jacobian of
-the end chart: on the input end `i`, `ρ⁻¹ ≤ |z - c i|²` and the Jacobian is `4π² |z - c i|²`; on
-the output end, `|z| ≥ 2`, so `ρ⁻¹ ≤ 1 + |z|² ≤ 2 |z|²` and the Jacobian is `4π² |z|²`. -/
+the end chart: on the input end $`i`, $`\rho^{-1} \le |z - c(i)|^2` and the Jacobian is
+$`4\pi^2 |z - c(i)|^2`; on the output end, $`|z| \ge 2`, so $`\rho^{-1} \le 1 + |z|^2 \le 2 |z|^2`
+and the Jacobian is $`4\pi^2 |z|^2`. -/
 theorem inv_movingEndsWeight_le_det_fderiv_movingEndChart {e : Option ι}
     (ha : ∀ i, e = some i → a i ≠ 0) {ζ : ℝ × ℝ} (hζ : 0 ≤ ζ.1) :
     (movingEndsWeight c (movingEndChart c a e ζ))⁻¹ ≤ (fderiv ℝ (movingEndChart c a e) ζ).det := by
@@ -352,9 +367,9 @@ theorem inv_movingEndsWeight_le_det_fderiv_movingEndChart {e : Option ι}
     refine (inv_le_of_inv_le₀ (by positivity) (inv_norm_sub_sq_le_movingEndsWeight i _)).trans ?_
     nlinarith [sq_nonneg ‖z - c i‖]
 
-/-- **The weight far out on the output end.** If every center satisfies `|c i| ≤ 2 exp (2π)`, then
-beyond the height `2` of the output end `|z| ≥ 2 |c i|` for every center, so
-`|z|² ≤ (4 |ι| + 1) ρ⁻¹` for the cylindrical weight `ρ`. -/
+/-- *The weight far out on the output end.* If every center satisfies $`|c i| \le 2 \exp (2\pi)`,
+then beyond the height $`2` of the output end $`|z| \ge 2 |c i|` for every center, so
+$`|z|^2 \le (4 |\iota| + 1) \rho^{-1}` for the cylindrical weight $`\rho`. -/
 theorem norm_sq_le_mul_inv_movingEndsWeight_of_two_lt_movingEndCoord_none
     (hc : ∀ i, ‖c i‖ ≤ 2 * Real.exp (2 * π)) {z : ℝ × ℝ} (hz : 2 < movingEndCoord c a none z) :
     ‖Complex.equivRealProdCLM.symm z‖ ^ 2 ≤
@@ -372,9 +387,9 @@ theorem norm_sq_le_mul_inv_movingEndsWeight_of_two_lt_movingEndCoord_none
   rw [← div_eq_mul_inv, le_div_iff₀ (movingEndsWeight_pos c z), mul_comm]
   exact movingEndsWeight_mul_norm_sq_le hci
 
-/-- **The weight on an input end.** If the discs `|w - c j| < |a j| / 2` are pairwise disjoint,
-then beyond the height `0` of the input end `i`, `|z - c i|² ≤ K ρ⁻¹` for the cylindrical weight
-`ρ` and `K = ∑ j (|a i| / |a j|)² + |a i|² / 4`. -/
+/-- *The weight on an input end.* If the discs $`|w - c(j)| < |a(j)| / 2` are pairwise disjoint,
+then beyond the height $`0` of the input end {lean}`i`, $`|z - c(i)|^2 \le K \rho^{-1}` for the
+cylindrical weight $`\rho` and $`K = \sum_j (|a(i)| / |a(j)|)^2 + |a(i)|^2 / 4`. -/
 theorem norm_sub_sq_le_mul_inv_movingEndsWeight_of_pos_movingEndCoord_some (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) {i : ι} {z : ℝ × ℝ}
     (hz : 0 < movingEndCoord c a (some i) z) :
@@ -394,11 +409,11 @@ section Energy
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The weighted energy on a band of an input end.** For a band `P × [0, 1)` of the part `s ≥ 0`
-of the input end `i` and a `ξ` differentiable on its image under the chart
-`ψ_i = realChart (z ↦ c i + a i φ₀(z))`, the weighted energy `∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)` of
-`ξ` over the image is at most an explicit constant times the `W^{1,2}` energy of `ξ ∘ ψ_i` over the
-band. -/
+/-- *The weighted energy on a band of an input end.* For a band $`P \times [0, 1)` of the part
+$`s \ge 0` of the input end {lean}`i` and a {lean}`ξ` differentiable on its image under the chart
+$`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))`, the weighted energy
+$`\int (\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2)` of {lean}`ξ` over the image
+is at most an explicit constant times the $`W^{1,2}` energy of $`\xi \circ \psi_i` over the band. -/
 theorem lintegral_image_realChart_add_mul_cylindricalEndLift_le (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) (i : ι) {P : Set ℝ}
     (hP : MeasurableSet P) (hP0 : ∀ s ∈ P, 0 ≤ s) {ξ : ℝ × ℝ → V}
@@ -441,10 +456,12 @@ theorem lintegral_image_realChart_add_mul_cylindricalEndLift_le (ha : ∀ i, a i
     using TauCeti.Complex.det_fderiv_realChart_mul_le (hf ζ) (hξ ζ hζ) hr
       (le_add_of_nonneg_left (by positivity))
 
-/-- **The weighted energy on a band of the output end.** For a band `P × [0, 1)` of the part
-`s ≥ 2` of the output end and a `ξ` differentiable on its image under the positive end chart
-`φ'_∞`, the weighted energy `∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)` of `ξ` over the image is at most
-`20π² (4 |ι| + 1)` times the `W^{1,2}` energy of `ξ ∘ φ'_∞` over the band. -/
+/-- *The weighted energy on a band of the output end.* For a band $`P \times [0, 1)` of the part
+$`s \ge 2` of the output end and a {lean}`ξ` differentiable on its image under the positive end
+chart $`\varphi'_{\infty}`, the weighted energy
+$`\int (\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2)` of {lean}`ξ` over the image
+is at most $`20\pi^2 (4 |\iota| + 1)` times the $`W^{1,2}` energy of $`\xi \circ \varphi'_{\infty}`
+over the band. -/
 theorem lintegral_image_positiveEndChart_inf_le
     (hc : ∀ i, ‖c i‖ ≤ 2 * Real.exp (2 * π)) {P : Set ℝ} (hP : MeasurableSet P)
     (hP2 : ∀ s ∈ P, 2 ≤ s) {ξ : ℝ × ℝ → V}
@@ -494,8 +511,8 @@ theorem lintegral_image_positiveEndChart_inf_le
         rw [← mul_assoc, ← ENNReal.ofReal_mul (by linarith)]
         simp only [sobolevDensity_apply, stdComplexLineReal_eq, stdComplexLineImag_eq, comp_apply]
 
-/-- The lower integral over a band `(T, ∞) × [0, 1)` of a nonnegative function integrable over
-`(T, ∞) × [0, 1]` is at most its integral over `(T, ∞) × [0, 1]`. -/
+/-- The lower integral over a band $`(T, \infty) \times [0, 1)` of a nonnegative function integrable
+over $`(T, \infty) \times [0, 1]` is at most its integral over $`(T, \infty) \times [0, 1]`. -/
 private theorem setLIntegral_Ioi_prod_Ico_le {T : ℝ} {g : ℝ × ℝ → ℝ}
     (hg : IntegrableOn g (Ioi T ×ˢ Icc 0 1)) (hg0 : ∀ ζ, 0 ≤ g ζ) :
     ∫⁻ ζ in Ioi T ×ˢ Ico 0 1, ENNReal.ofReal (g ζ) ≤
@@ -503,10 +520,10 @@ private theorem setLIntegral_Ioi_prod_Ico_le {T : ℝ} {g : ℝ × ℝ → ℝ}
   (lintegral_mono_set (prod_mono subset_rfl Ico_subset_Icc_self)).trans_eq
     (ofReal_integral_eq_lintegral_ofReal hg (ae_of_all _ hg0)).symm
 
-/-- **The weighted energy on the ends.** Beyond `T ≥ 2`, the weighted energy of a `C¹` section with
-compact support in the sphere minus the centers, over the images of the bands of all the ends, is
-at most the sum of the constants of the input ends times their `W^{1,2}` energies, plus
-`20π² (4 |ι| + 1)` times the `W^{1,2}` energy on the output end. -/
+/-- *The weighted energy on the ends.* Beyond $`T \ge 2`, the weighted energy of a $`C^1` section
+with compact support in the sphere minus the centers, over the images of the bands of all the ends,
+is at most the sum of the constants of the input ends times their $`W^{1,2}` energies, plus
+$`20\pi^2 (4 |\iota| + 1)` times the $`W^{1,2}` energy on the output end. -/
 private theorem lintegral_ends_le_of_movingEnds (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hc : ∀ i, ‖c i‖ ≤ 2 * Real.exp (2 * π)) {T : ℝ} (hT : 2 ≤ T)
@@ -554,19 +571,19 @@ private theorem lintegral_ends_le_of_movingEnds (ha : ∀ i, a i ≠ 0)
       (integrableOn_sobolevDensity_comp_positiveEndChart_inf hξ hξc T)
       fun ζ ↦ sobolevDensity_nonneg _ ζ
 
-/-- **The weighted energy, from the energy of the semi-Fredholm estimate.** Let the discs
-`‖w - c i‖ < ‖a i‖ / 2` be pairwise disjoint with nonzero scales, and the centers lie in the disc
-`‖w‖ ≤ 2 exp (2π)`. For `T ≥ 2` there is `A ≥ 0` such that every `C¹` section `ξ` with compact
-support in the sphere minus the centers satisfies
+/-- *The weighted energy, from the energy of the semi-Fredholm estimate.* Let the discs
+$`\|w - c i\| < \|a i\| / 2` be pairwise disjoint with nonzero scales, and the centers lie in the
+disc $`\|w\| \le 2 \exp (2\pi)`. For $`T \ge 2` there is $`A \ge 0` such that every $`C^1` section
+$`\xi` with compact support in the sphere minus the centers satisfies
 
-`∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)`
-`  ≤ A (∑_i ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ ψ_i)‖² + ‖∂t (ξ ∘ ψ_i)‖² + ‖ξ ∘ ψ_i‖²)`
-`    + ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_∞)‖² + ‖∂t (ξ ∘ φ'_∞)‖² + ‖ξ ∘ φ'_∞‖²)`
-`    + ∫_{Σ_T} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²))`
+$`\int (\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2)`
+$`\le A (\sum_i \int_{(T, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \psi_i)\|^2 + \|\partial_t (\xi \circ \psi_i)\|^2 + \|\xi \circ \psi_i\|^2)`
+$`+ \int_{(T, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \varphi'_{\infty})\|^2 + \|\partial_t (\xi \circ \varphi'_{\infty})\|^2 + \|\xi \circ \varphi'_{\infty}\|^2)`
+$`+ \int_{\Sigma_T} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2))`
 
-for the weight `ρ = movingEndsWeight c`: the square of the norm of the jet of `ξ` in
-`W^{1,2}_0` is controlled by the energy that the semi-Fredholm estimate of the linearized Floer
-operator bounds. -/
+for the weight $`\rho = \operatorname{movingEndsWeight}(c)`: the square of the norm of the jet of
+$`\xi` in $`W^{1,2}_0` is controlled by the energy that the semi-Fredholm estimate of the linearized
+Floer operator bounds. -/
 theorem exists_forall_setIntegral_le_mul_sum_setIntegral_sobolevDensity_add_of_movingEnds
     (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
@@ -639,8 +656,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 variable {ι : Type*} [Fintype ι] {c a : ι → ℂ} {H : ι → ℝ → V → ℝ} {Hout : ℝ → V → ℝ}
 
 omit [FiniteDimensional ℝ V] in
-/-- Off the centers, the components of the datum of a sphere with moving input ends are `C²` in the
-target point. -/
+/-- Off the centers, the components of the datum of a sphere with moving input ends are $`C^2` in
+the target point. -/
 private theorem contDiff_puncturedSpherePerturbation_apply
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 2 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)
@@ -651,11 +668,12 @@ private theorem contDiff_puncturedSpherePerturbation_apply
     (contDiffAt_uncurry_puncturedSpherePerturbation hH hHs hHout hHouts ha hz x v).comp x
       (contDiffAt_const.prodMk contDiffAt_id)
 
-/-- **The coefficient field on an input end.** On the part `s ≥ 2` of the input end `i`, read in
-the chart `ψ_i = realChart (z ↦ c i + a i φ₀(z))`, where the datum of a sphere with moving input
-ends is `H_i(t) dt`, the structures are `J_e(t)` and `u` solves the Floer equation, the coefficient
-field on the conformal jets of `movingEndsWeight c` is at most `1 + B + (1 + B) B / 2π` at `ψ_i ζ`,
-if `B` bounds the coefficient field on jets of the end datum along `u ∘ ψ_i` at `ζ`. -/
+/-- *The coefficient field on an input end.* On the part $`s \ge 2` of the input end {lean}`i`, read
+in the chart $`\psi_i = \operatorname{realChart}(z \mapsto c(i) + a(i) \varphi_0(z))`, where the
+datum of a sphere with moving input ends is $`H_i(t) dt`, the structures are $`J_e(t)` and {lean}`u`
+solves the Floer equation, the coefficient field on the conformal jets of {lean}`movingEndsWeight c`
+is at most $`1 + B + (1 + B) B / 2\pi` at $`\psi_i \zeta`, if {lean}`B` bounds the coefficient field
+on jets of the end datum along $`u \circ \psi_i` at {lean}`ζ`. -/
 private theorem norm_floerConformalJetCoeff_realChart_le (ω : SymplecticForm V)
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 2 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)
@@ -707,12 +725,12 @@ private theorem norm_floerConformalJetCoeff_realChart_le (ω : SymplecticForm V)
   rw [← mul_assoc, inv_mul_cancel₀ (by positivity), one_mul]
   exact inv_sqrt_movingEndsWeight_le_norm_sub i (hne i)
 
-/-- **The coefficient field on the output end.** On the part `s ≥ 2` of the output end, read in the
-positive end chart `φ'_∞`, where the datum of a sphere with moving input ends is `H'(t) dt` for
-`H'(t, y) = -Hout(-t, y)`, the structures are `J_e(t)` and `u` solves the Floer equation, the
-coefficient field on the conformal jets of `movingEndsWeight c` is at most `1 + B + (1 + B) B / π`
-at `φ'_∞ ζ`, if `B` bounds the coefficient field on jets of the end datum along `u ∘ φ'_∞` at
-`ζ`. -/
+/-- *The coefficient field on the output end.* On the part $`s \ge 2` of the output end, read in the
+positive end chart $`\varphi'_{\infty}`, where the datum of a sphere with moving input ends is
+$`H'(t)\, dt` for $`H'(t, y) = -\mathit{Hout}(-t, y)`, the structures are $`J_e(t)` and {lean}`u`
+solves the Floer equation, the coefficient field on the conformal jets of {lean}`movingEndsWeight c`
+is at most $`1 + B + (1 + B) B / \pi` at $`\varphi'_{\infty} \zeta`, if {lean}`B` bounds the
+coefficient field on jets of the end datum along $`u \circ \varphi'_{\infty}` at {lean}`ζ`. -/
 private theorem norm_floerConformalJetCoeff_positiveEndChart_inf_le (ω : SymplecticForm V)
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 2 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)
@@ -756,20 +774,22 @@ private theorem norm_floerConformalJetCoeff_positiveEndChart_inf_le (ω : Symple
   rw [h2]
   exact (inv_sqrt_movingEndsWeight_le c _).trans (by linarith)
 
-/-- **The linearized operator on a sphere with moving input ends is bounded on `W^{1,2}`.** Let the
-discs `‖w - c i‖ < ‖a i‖ / 2` be pairwise disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`, with
-nonzero scales, and let the Hamiltonians be jointly `C²` of period one. Let `J` be a `C¹` family
-`J_e i (t)` beyond a height `s = R₁` in the chart `ψ_i` of each input end and `J_out (t)` beyond
-`s = R₁` in the positive end chart `φ'_∞` of the output end. Let `(J, K_s, K_t)` be Floer data on
-the sphere minus the centers, with `K_s`, `K_t` `C²` along `u`, equal to the components of the
-datum `TauCeti.Floer.puncturedSpherePerturbation c a H Hout` beyond `s = R₁` in every end chart.
-Let `u` and `J` along `u` be `C¹` on the sphere minus the centers, and let `u` solve the Floer
-equation of `(J, K_s, K_t)` beyond `s = R₁` on each end, with loops converging uniformly to loops
-continuous on `[0, 1]` and slice defects tending uniformly to zero. Then the coefficient field of
-the linearized Floer operator on the conformal jets of `movingEndsWeight c` is essentially bounded
-on the sphere, so that `TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes `D_u` from
-`W^{1,2}_0` to `L²`. The datum `puncturedSpherePerturbation c a H Hout` itself is the case `K_s`,
-`K_t` equal to its components everywhere. -/
+/-- *The linearized operator on a sphere with moving input ends is bounded on $`W^{1,2}`.* Let the
+discs $`\|w - c i\| < \|a i\| / 2` be pairwise disjoint and lie in the disc
+$`\|w\| \le 2 \exp (2\pi)`, with nonzero scales, and let the Hamiltonians be jointly $`C^2` of
+period one. Let {lean}`J` be a $`C^1` family $`J_e i (t)` beyond a height $`s = R_1` in the chart
+$`\psi_i` of each input end and $`J_{\mathrm{out}}(t)` beyond $`s = R_1` in the positive end chart
+$`\varphi'_{\infty}` of the output end. Let $`(J, K_s, K_t)` be Floer data on the sphere minus the
+centers, with $`K_s`, $`K_t` $`C^2` along {lean}`u`, equal to the components of the datum
+{lean}`TauCeti.Floer.puncturedSpherePerturbation c a H Hout` beyond $`s = R_1` in every end chart.
+Let {lean}`u` and {lean}`J` along {lean}`u` be $`C^1` on the sphere minus the centers, and let
+{lean}`u` solve the Floer equation of $`(J, K_s, K_t)` beyond $`s = R_1` on each end, with loops
+converging uniformly to loops continuous on $`[0, 1]` and slice defects tending uniformly to zero.
+Then the coefficient field of the linearized Floer operator on the conformal jets of
+{lean}`movingEndsWeight c` is essentially bounded on the sphere, so that
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes $`D_u` from $`W^{1,2}_0` to
+$`L^2`. The datum {lean}`puncturedSpherePerturbation c a H Hout` itself is the case $`K_s`, $`K_t`
+equal to its components everywhere. -/
 theorem memLp_floerConformalJetCoeff_of_movingEnds (ω : SymplecticForm V)
     (hH : ∀ i, Periodic (H i) 1) (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i)))
     (hHout : Periodic Hout 1) (hHouts : ContDiff ℝ 2 (uncurry Hout)) (ha : ∀ i, a i ≠ 0)
@@ -877,17 +897,17 @@ theorem memLp_floerConformalJetCoeff_of_movingEnds (ω : SymplecticForm V)
     rw [← ω.perturbedFDeriv_congr (Ks' := Ks₀) (Kt' := Kt₀) u hKo.1 hKo.2]
     exact hFout _ hsR
 
-/-- **Peetre's estimate on a sphere with moving input ends, from the semi-Fredholm estimate.** Let
-the discs `‖w - c i‖ < ‖a i‖ / 2` be pairwise disjoint with nonzero scales, let the centers lie in
-the disc `‖w‖ ≤ 2 exp (2π)`, let the coefficient field of the linearized Floer operator `D_u` on the
-conformal jets of `movingEndsWeight c` be essentially bounded, and let `D_u` satisfy the
-semi-Fredholm estimate for some `T ≥ 2`, as along a map that solves the Floer equation on the ends
-by
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_movingEnds`
-in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.SemiFredholm`. Then there is `C'`
-such that the jet `y ∈ W^{1,2}_0` of every test section `ξ` satisfies
-`‖y‖ ≤ C' (‖D_u y‖ + ‖√ρ ξ‖_{L²(Σ_{T + 1})})`, the estimate consumed by Peetre's argument
-`TauCeti.ConformalSobolev.finiteDimensional_ker_of_estimate`. -/
+/-- *Peetre's estimate on a sphere with moving input ends, from the semi-Fredholm estimate.* Let the
+discs $`\|w - c i\| < \|a i\| / 2` be pairwise disjoint with nonzero scales, let the centers lie in
+the disc $`\|w\| \le 2 \exp (2\pi)`, let the coefficient field of the linearized Floer operator
+$`D_u` on the conformal jets of {lean}`movingEndsWeight c` be essentially bounded, and let $`D_u`
+satisfy the semi-Fredholm estimate for some $`T \ge 2`, as along a map that solves the Floer
+equation on the ends by
+{name}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_movingEnds`
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.SemiFredholm`. Then there is
+$`C'` such that the jet $`y \in W^{1,2}_0` of every test section $`\xi` satisfies
+$`\|y\| \le C' (\|D_u y\| + \|\sqrt{\rho} \xi\|_{L^2(\Sigma_{T + 1})})`, the estimate consumed by
+Peetre's argument {name}`TauCeti.ConformalSobolev.finiteDimensional_ker_of_estimate`. -/
 theorem exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_movingEnds_of_estimate
     (ω : SymplecticForm V) (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
@@ -925,9 +945,9 @@ theorem exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_movi
       exact (hW (hξ2.of_le one_le_two) hξc hξS).trans
         (mul_le_mul_of_nonneg_left (hest hξ2 hξc hξS) hA)
 
-/-- Peetre's estimate along a map that solves the Floer equation of Floer data that are the datum
-of a sphere with moving input ends on the ends, under the hypotheses of the semi-Fredholm estimate
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_movingEnds`
+/-- Peetre's estimate along a map that solves the Floer equation of Floer data that are the datum of
+a sphere with moving input ends on the ends, under the hypotheses of the semi-Fredholm estimate
+{name}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_movingEnds`
 of a sphere with moving input ends. -/
 private theorem exists_norm_le_floerConformalSobolevOperator_of_movingEnds
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1)
@@ -1019,15 +1039,15 @@ private theorem exists_norm_le_floerConformalSobolevOperator_of_movingEnds
     exact ⟨_, isCompact_preimage_puncturedSphereTruncation c a _,
       preimage_puncturedSphereTruncation_subset ha _, C', hC'⟩
 
-/-- **The linearized operator on a sphere with moving input ends has finite-dimensional kernel on
-`W^{1,2}`.** Under the hypotheses of the semi-Fredholm estimate
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_movingEnds`
-(discs of the input ends pairwise disjoint in `‖w‖ ≤ 2 exp (2π)`, structures cylindrical and
-compatible along nondegenerate asymptotic orbits beyond a height `s = R₁` on every end, Floer data
-`(J, K_s, K_t)` equal there to `TauCeti.Floer.puncturedSpherePerturbation c a H Hout`, and a map `u`
-that solves their Floer equation there and converges to these orbits), the realization
-`D_u : W^{1,2}_0 → L²` of the linearized Floer operator of `(J, K_s, K_t)` for the weight
-`movingEndsWeight c` has finite-dimensional kernel. -/
+/-- *The linearized operator on a sphere with moving input ends has finite-dimensional kernel on
+$`W^{1,2}`.* Under the hypotheses of the semi-Fredholm estimate
+{name}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_movingEnds`
+(discs of the input ends pairwise disjoint in $`\|w\| \le 2 \exp (2\pi)`, structures cylindrical and
+compatible along nondegenerate asymptotic orbits beyond a height $`s = R_1` on every end, Floer data
+$`(J, K_s, K_t)` equal there to {lean}`TauCeti.Floer.puncturedSpherePerturbation c a H Hout`, and a
+map {lean}`u` that solves their Floer equation there and converges to these orbits), the realization
+$`D_u : W^{1,2}_0 \to L^2` of the linearized Floer operator of $`(J, K_s, K_t)` for the weight
+{lean}`movingEndsWeight c` has finite-dimensional kernel. -/
 theorem finiteDimensional_ker_floerConformalSobolevOperator_of_movingEnds
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -1105,10 +1125,10 @@ theorem finiteDimensional_ker_floerConformalSobolevOperator_of_movingEnds
       hux hδ huxout hδout
   exact finiteDimensional_ker_of_estimate (isWeight_movingEndsWeight c) hS hSU _ hest
 
-/-- **The linearized operator on a sphere with moving input ends has closed range on `W^{1,2}`.**
-Under the hypotheses of `finiteDimensional_ker_floerConformalSobolevOperator_of_movingEnds`, the
-realization `D_u : W^{1,2}_0 → L²` of the linearized Floer operator of `(J, K_s, K_t)` for the
-weight `movingEndsWeight c` has closed range. -/
+/-- *The linearized operator on a sphere with moving input ends has closed range on $`W^{1,2}`.*
+Under the hypotheses of {name}`finiteDimensional_ker_floerConformalSobolevOperator_of_movingEnds`,
+the realization $`D_u : W^{1,2}_0 \to L^2` of the linearized Floer operator of $`(J, K_s, K_t)` for
+the weight {lean}`movingEndsWeight c` has closed range. -/
 theorem isClosed_range_floerConformalSobolevOperator_of_movingEnds
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)

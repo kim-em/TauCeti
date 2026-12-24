@@ -10,72 +10,83 @@ import TauCeti.Geometry.Symplectic.Floer.Compactness.Exhaustion.Closed
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Manifold
 import TauCeti.Topology.DiscreteSubset
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness on the whole pieces of plumbed four-punctured spheres as the neck stretches
 
-Plumb the output end at `∞` of a pair of pants `S'`, with Hamiltonians `Ha`, into the input end
-`q ≠ ∞` of a pair of pants `S`, with Hamiltonians `Hb q = Ha ∞`, along a neck of length `L`. The
-result is the four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ_L(1)}`, for the plumbing map
-`ψ_L = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, with the plumbed perturbation
-`TauCeti.Floer.plumbedPerturbation`. As `L → ∞` these domains break into the two pairs of pants:
-this is the broken-product end of the one-parameter family of four-punctured spheres behind the
-associativity of the pair-of-pants product.
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness` proves Gromov–Floer
-compactness at this end, in a closed manifold `M`, on one fixed truncation `S_R` of each piece at
+Plumb the output end at $`\infty` of a pair of pants $`S'`, with Hamiltonians $`\mathit{Ha}`, into
+the input end $`q \ne \infty` of a pair of pants $`S`, with Hamiltonians
+$`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, along a neck of length $`L`. The result is the
+four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi_L(1)\}`, for the plumbing map
+$`\psi_L` given by {name}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap` applied to $`q` and
+$`L`, with the plumbed perturbation {name}`TauCeti.Floer.plumbedPerturbation`. As $`L \to \infty`
+these domains break into the two pairs of pants: this is the broken-product end of the one-parameter
+family of four-punctured spheres behind the associativity of the pair-of-pants product.
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness` proves Gromov–Floer
+compactness at this end, in a closed manifold $`M`, on one fixed truncation $`S_R` of each piece at
 a time, with finitely many bubbling points there. This file proves it on the whole of both pieces.
 
-Let `uₖ` be solutions of the Floer equation of the plumbed perturbation on `Σ_{Lₖ}`, with neck
-lengths `Lₖ → ∞` and Floer energy at most `E`, for structures which agree with fixed structures `J`
-on the receiving pair of pants and `J'` on the inserted one over the truncations
-`S_{(Lₖ - 2)/2}`, as the plumbed structure does. The interiors of these truncations exhaust `S`
-(`TauCeti.Floer.exhaustion_interior_truncation`). On them `uₖ` solves the Floer equation of the
-receiving pair of pants, and `uₖ ∘ ψ_{Lₖ}` that of the inserted one, with energy at most `E`
-(`contMDiffOn_and_isComplexLinearMap_and_integral_le_of_plumbedPerturbation`,
-`contMDiffOn_and_isComplexLinearMap_and_integral_le_comp_realChart_plumbingMap`). The theorems for
-solutions on exhausting domains in a closed manifold, in the namespace `TauCeti.SmoothTwoForm`,
-then apply on each piece, first to the sequence and then to the resulting subsequence.
+Let $`u_k` be solutions of the Floer equation of the plumbed perturbation on $`\Sigma_{L_k}`, with
+neck lengths $`L_k \to \infty` and Floer energy at most $`E`, for structures which agree with fixed
+structures $`J` on the receiving pair of pants and $`J'` on the inserted one over the truncations
+$`S_{(L_k - 2)/2}`, as the plumbed structure does. The interiors of these truncations exhaust $`S`
+({name}`TauCeti.Floer.exhaustion_interior_truncation`). On them $`u_k` solves the Floer equation of
+the receiving pair of pants, and $`u_k \circ \psi_{L_k}` that of the inserted one, with energy at
+most $`E`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_and_integral_le_of_plumbedPerturbation)}`contMDiffOn_and_isComplexLinearMap_and_integral_le_of_plumbedPerturbation`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_and_integral_le_comp_realChart_plumbingMap)}`contMDiffOn_and_isComplexLinearMap_and_integral_le_comp_realChart_plumbingMap`).
+The theorems for solutions on exhausting domains in a closed manifold, in the namespace
+{name}`TauCeti.SmoothTwoForm`, then apply on each piece, first to the sequence and then to the
+resulting subsequence.
 
-* **Convergence.** Along a subsequence, `uₖ` converges on `S` off a set `Z` of bubbling points,
-  and `uₖ ∘ ψ_{Lₖ}` converges on `S` off a set `Z'`, both meeting every compact subset of `S` in
-  finitely many points, locally uniformly after applying an injective map `e : M → F` and
-  pointwise in `M` (`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_plumbedPerturbation`,
-  from `IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete`).
-* **Regularity of the limits.** For smooth solutions, the limit `v` on the receiving pair of pants
-  is `C¹` on `S \ Z` and solves there the Floer equation of the pair-of-pants perturbation of `Hb`
-  for `J`, the limit `v'` on the inserted one is `C¹` on `S \ Z'` and solves the Floer equation of
-  the pair-of-pants perturbation of `Ha` for `J'`, and both convergences hold in `C¹` in every chart
-  of `M` (`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_plumbedPerturbation`, from
-  `IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete`).
-* **Energy of the limits.** No energy is created by the two pieces together: the energy densities
-  of `v` for the receiving pair of pants and of `v'` for the inserted one are integrable off the
-  bubbling sets, and the energies of the two limits there are together at most `E`
-  (`integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_plumbedPerturbation`). For
-  each `k`, the truncation `S_{(Lₖ - 2)/2}` of the receiving pair of pants and its image under
-  `ψ_{Lₖ}` are disjoint in `Σ_{Lₖ}`, so the energies of `uₖ` and of `uₖ ∘ ψ_{Lₖ}` over these two
-  domains are together at most `E`
-  (`setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_le` in the namespace
-  `TauCeti.SmoothTwoForm`). Fatou's lemma along the exhausting domains, for the two sequences
-  together, carries this joint bound to the limits (in the namespace `TauCeti.SmoothTwoForm`,
-  `IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegral_le_of_tendsto`).
+* *Convergence.* Along a subsequence, $`u_k` converges on $`S` off a set $`Z` of bubbling points,
+  and $`u_k \circ \psi_{L_k}` converges on $`S` off a set $`Z'`, both meeting every compact subset
+  of $`S` in finitely many points, locally uniformly after applying an injective map $`e : M \to F`
+  and pointwise in $`M`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_plumbedPerturbation)}`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_plumbedPerturbation`,
+  from
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete)}`IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete`).
+* *Regularity of the limits.* For smooth solutions, the limit $`v` on the receiving pair of pants is
+  $`C^1` on $`S \setminus Z` and solves there the Floer equation of the pair-of-pants perturbation
+  of $`\mathit{Hb}` for $`J`, the limit $`v'` on the inserted one is $`C^1` on $`S \setminus Z'` and
+  solves the Floer equation of the pair-of-pants perturbation of $`\mathit{Ha}` for $`J'`, and both
+  convergences hold in $`C^1` in every chart of $`M`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_plumbedPerturbation)}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_plumbedPerturbation`,
+  from
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete)}`IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete`).
+* *Energy of the limits.* No energy is created by the two pieces together: the energy densities of
+  $`v` for the receiving pair of pants and of $`v'` for the inserted one are integrable off the
+  bubbling sets, and the energies of the two limits there are together at most $`E`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_plumbedPerturbation)}`integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_plumbedPerturbation`).
+  For each $`k`, the truncation $`S_{(L_k - 2)/2}` of the receiving pair of pants and its image
+  under $`\psi_{L_k}` are disjoint in $`\Sigma_{L_k}`, so the energies of $`u_k` and of
+  $`u_k \circ \psi_{L_k}` over these two domains are together at most $`E`
+  ({name (full := TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_le)}`setIntegral_floerEnergyDensity_add_setIntegral_comp_realChart_plumbingMap_le`
+  in the namespace {name}`TauCeti.SmoothTwoForm`). Fatou's lemma along the exhausting domains, for
+  the two sequences together, carries this joint bound to the limits (in the namespace
+  {name}`TauCeti.SmoothTwoForm`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegral_le_of_tendsto)}`IsNondegenerate.forall_integrableOn_floerEnergyDensity_and_sum_setIntegral_le_of_tendsto`).
 
-So the limits are `C¹` Floer pairs of pants of finite energy of the two pieces off their bubbling
-points, as the theorems on the convergence of the ends of a Floer solution to periodic orbits and
-on the removal of its punctures require; those theorems need a solution on the whole piece, so they
+So the limits are $`C^1` Floer pairs of pants of finite energy of the two pieces off their bubbling
+points, as the theorems on the convergence of the ends of a Floer solution to periodic orbits and on
+the removal of its punctures require; those theorems need a solution on the whole piece, so they
 apply to the limits only once the bubbling points are removed. The bubbling sets here are not shown
 to be finite. A separate theorem, for structures cylindrical on the ends of both pieces, gives a
-threshold `δ > 0` depending only on the data and its own subsequence converging on each whole piece
-off a finite bubbling set of at most `E / δ` points (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_plumbedPerturbation_pieces`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Finite`). The bubbles and the
-Floer cylinders breaking off along the neck are not treated here.
+threshold $`\delta > 0` depending only on the data and its own subsequence converging on each whole
+piece off a finite bubbling set of at most $`E / \delta` points (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Finite")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_plumbedPerturbation_pieces`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Finite`).
+The bubbles and the Floer cylinders breaking off along the neck are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Appendix B (elliptic regularity).
 -/
 
@@ -95,23 +106,26 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {Ha Hb : Puncture → ℝ → M → ℝ} {q : Puncture}
 
-/-- **Floer solutions on plumbed four-punctured spheres in a closed manifold converge on both whole
-pieces.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `Ha`, `Hb` be
-period-one `C³` Hamiltonians on `M` with `Hb q = Ha ∞`, `q ≠ ∞`, and let `J`, `J'` be structures
-on the tangent spaces of `M` over the receiving and the inserted pair of pants `S`, `C²` read in
-the chart at every point of `M` and tamed by `ω` over `S`. Let `e : M → F` be injective and
-differentiable, such as the Whitney embedding, and over each compact subset of `S` let `J` and `J'`
-be uniformly tame with respect to `e` and the pushforwards through `e` of the Hamiltonian vector
-fields of the components of both pair-of-pants perturbations be bounded. Let `uₖ` be `C³`
-solutions of the Floer equation of the plumbed perturbation on the four-punctured spheres
-`Σ_{Lₖ}`, with `Lₖ > 4` and `Lₖ → ∞`, for structures `Jₖ` which agree with `J` on the truncation
-`S_{(Lₖ - 2)/2}` and with `J' ∘ ψ_{Lₖ}⁻¹` on its image under the plumbing map `ψ_{Lₖ}`, as the
-plumbed structure does, and with Floer energy at most `E`. Then there are a subsequence `σ`, sets
-`Z, Z' ⊆ S` meeting every compact subset of `S` in finitely many points, and maps `v`, `v'`,
-continuous on `S \ Z` and `S \ Z'`, such that along `σ` the maps `uₖ` converge to `v` on `S \ Z`,
-and the maps `uₖ ∘ ψ_{Lₖ}` on the inserted pair of pants converge to `v'` on `S \ Z'`, locally
-uniformly after applying `e` and pointwise in `M`. No condition is put on the images of the
-solutions. -/
+/-- *Floer solutions on plumbed four-punctured spheres in a closed manifold converge on both whole
+pieces.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`Ha`,
+{lean}`Hb` be period-one $`C^3` Hamiltonians on {lean}`M` with
+$`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, $`q \ne \infty`, and let {lean}`J`, {lean}`J'` be
+structures on the tangent spaces of {lean}`M` over the receiving and the inserted pair of pants
+$`S`, $`C^2` read in the chart at every point of {lean}`M` and tamed by {lean}`ω` over $`S`. Let
+$`e : M \to F` be injective and differentiable, such as the Whitney embedding, and over each compact
+subset of $`S` let {lean}`J` and {lean}`J'` be uniformly tame with respect to {lean}`e` and the
+pushforwards through {lean}`e` of the Hamiltonian vector fields of the components of both
+pair-of-pants perturbations be bounded. Let $`u_k` be $`C^3` solutions of the Floer equation of the
+plumbed perturbation on the four-punctured spheres $`\Sigma_{L_k}`, with $`L_k > 4` and
+$`L_k \to \infty`, for structures $`J_k` which agree with {lean}`J` on the truncation
+$`S_{(L_k - 2)/2}` and with $`J' \circ \psi_{L_k}^{-1}` on its image under the plumbing map
+$`\psi_{L_k}`, as the plumbed structure does, and with Floer energy at most {lean}`E`. Then there
+are a subsequence $`\sigma`, sets $`Z, Z' \subseteq S` meeting every compact subset of $`S` in
+finitely many points, and maps $`v`, $`v'`, continuous on $`S \setminus Z` and $`S \setminus Z'`,
+such that along $`\sigma` the maps $`u_k` converge to $`v` on $`S \setminus Z`, and the maps
+$`u_k \circ \psi_{L_k}` on the inserted pair of pants converge to $`v'` on $`S \setminus Z'`,
+locally uniformly after applying {lean}`e` and pointwise in {lean}`M`. No condition is put on the
+images of the solutions. -/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -209,19 +223,21 @@ theorem exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_plumbedPerturb
     hlim.comp_tendsto hσ'.tendsto_atTop, fun y hy ↦ (hpt y hy).comp hσ'.tendsto_atTop, hvc',
     hlim', hpt'⟩
 
-/-- **No energy is created on the whole pieces of plumbed four-punctured spheres.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `Ha`, `Hb` be period-one `C³` Hamiltonians on
-`M` with `Hb q = Ha ∞`, `q ≠ ∞`, and let `J`, `J'` be structures on the tangent spaces of `M` over
-the receiving and the inserted pair of pants `S`, tamed by `ω` over `S`. Let `uₖ` be `C¹` solutions
-of the Floer equation of the plumbed perturbation on the four-punctured spheres `Σ_{Lₖ}`, with
-`Lₖ > 4` and `Lₖ → ∞`, for structures `Jₖ` which agree with `J` on the truncation
-`S_{(Lₖ - 2)/2}` and with `J' ∘ ψ_{Lₖ}⁻¹` on its image under the plumbing map `ψ_{Lₖ}`, and with
-Floer energy at most `E`. Suppose that on open sets `W, W' ⊆ S` the maps `uₖ` and `uₖ ∘ ψ_{Lₖ}`
-converge in `C¹` to `C¹` maps `v` and `v'`: through an injective differentiable `e : M → F`, and in
-the chart at every point of `M` with their derivatives. Then the energy densities `ρ(v)` of `v` for
-the receiving pair of pants and `ρ'(v')` of `v'` for the inserted one are integrable over `W` and
-`W'`, and `∫_W ρ(v) + ∫_{W'} ρ'(v') ≤ E`: the limits on the two pieces together have no more
-energy than the solutions. -/
+/-- *No energy is created on the whole pieces of plumbed four-punctured spheres.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`Ha`, {lean}`Hb` be period-one
+$`C^3` Hamiltonians on {lean}`M` with $`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, $`q \ne \infty`, and
+let {lean}`J`, {lean}`J'` be structures on the tangent spaces of {lean}`M` over the receiving and
+the inserted pair of pants $`S`, tamed by {lean}`ω` over $`S`. Let $`u_k` be $`C^1` solutions of the
+Floer equation of the plumbed perturbation on the four-punctured spheres $`\Sigma_{L_k}`, with
+$`L_k > 4` and $`L_k \to \infty`, for structures $`J_k` which agree with {lean}`J` on the truncation
+$`S_{(L_k - 2)/2}` and with $`J' \circ \psi_{L_k}^{-1}` on its image under the plumbing map
+$`\psi_{L_k}`, and with Floer energy at most {lean}`E`. Suppose that on open sets
+$`W, W' \subseteq S` the maps $`u_k` and $`u_k \circ \psi_{L_k}` converge in $`C^1` to $`C^1` maps
+{lean}`v` and {lean}`v'`: through an injective differentiable $`e : M \to F`, and in the chart at
+every point of {lean}`M` with their derivatives. Then the energy densities $`\rho(v)` of {lean}`v`
+for the receiving pair of pants and $`\rho'(v')` of {lean}`v'` for the inserted one are integrable
+over {lean}`W` and {lean}`W'`, and $`\int_W \rho(v) + \int_{W'} \rho'(v') \le E`: the limits on the
+two pieces together have no more energy than the solutions. -/
 theorem integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -333,26 +349,27 @@ theorem integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_plumb
   rw [Fintype.sum_bool] at hsum
   exact ⟨hint true, hint false, hsum⟩
 
-/-- **The limits on the whole pieces of plumbed four-punctured spheres in a closed manifold are
-`C¹` Floer solutions of the two pairs of pants.** Under the hypotheses of
-`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_plumbedPerturbation`, for smooth
-solutions `uₖ`, the subsequence `σ`, the sets `Z, Z' ⊆ S` of bubbling points and the limits `v`,
-`v'` can be chosen with all the conclusions of that theorem and moreover:
+/-- *The limits on the whole pieces of plumbed four-punctured spheres in a closed manifold are
+$`C^1` Floer solutions of the two pairs of pants.* Under the hypotheses of
+{name}`exists_tendstoLocallyUniformlyOn_comp_subseq_off_discrete_plumbedPerturbation`, for smooth
+solutions $`u_k`, the subsequence $`\sigma`, the sets $`Z, Z' \subseteq S` of bubbling points and
+the limits $`v`, $`v'` can be chosen with all the conclusions of that theorem and moreover:
 
-* energy concentrates at the bubbling points: every disc about a point of `Z` eventually carries,
-  inside the interior `Uₖ` of the truncation `S_{(Lₖ - 2)/2}`, energy at least some `δ > 0`
-  depending on the point for `uₖ` on the receiving pair of pants, and every disc about a point of
-  `Z'` for `uₖ ∘ ψ_{Lₖ}` on the inserted one;
-* `v` is `C¹` on `S \ Z` and solves there the Floer equation of the pair-of-pants perturbation of
-  `Hb` for `J`, the datum of the receiving pair of pants;
-* `v'` is `C¹` on `S \ Z'` and solves there the Floer equation of the pair-of-pants perturbation
-  of `Ha` for `J'`, the datum of the inserted pair of pants;
-* both convergences hold in `C¹`: in the chart at every `α ∈ M`, the derivatives of the coordinate
-  expressions of `uₖ` and of `uₖ ∘ ψ_{Lₖ}` converge to those of `v` and of `v'`, locally uniformly
-  where the limit lies in the source of the chart;
-* no energy is created in the limit: the energy densities of `v` for the receiving pair of pants and
-  of `v'` for the inserted one are integrable over `S \ Z` and `S \ Z'`, and the two energies
-  there are together at most the bound `E` on the energies of the solutions. -/
+* energy concentrates at the bubbling points: every disc about a point of $`Z` eventually carries,
+  inside the interior $`U_k` of the truncation $`S_{(L_k - 2)/2}`, energy at least some
+  $`\delta > 0` depending on the point for $`u_k` on the receiving pair of pants, and every disc
+  about a point of $`Z'` for $`u_k \circ \psi_{L_k}` on the inserted one;
+* $`v` is $`C^1` on $`S \setminus Z` and solves there the Floer equation of the pair-of-pants
+  perturbation of {lean}`Hb` for {lean}`J`, the datum of the receiving pair of pants;
+* $`v'` is $`C^1` on $`S \setminus Z'` and solves there the Floer equation of the pair-of-pants
+  perturbation of {lean}`Ha` for {lean}`J'`, the datum of the inserted pair of pants;
+* both convergences hold in $`C^1`: in the chart at every $`\alpha \in M`, the derivatives of the
+  coordinate expressions of $`u_k` and of $`u_k \circ \psi_{L_k}` converge to those of $`v` and of
+  $`v'`, locally uniformly where the limit lies in the source of the chart;
+* no energy is created in the limit: the energy densities of $`v` for the receiving pair of pants
+  and of $`v'` for the inserted one are integrable over $`S \setminus Z` and $`S \setminus Z'`, and
+  the two energies there are together at most the bound {lean}`E` on the energies of the solutions.
+-/
 theorem exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)

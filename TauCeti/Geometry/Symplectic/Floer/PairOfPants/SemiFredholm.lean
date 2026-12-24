@@ -16,100 +16,112 @@ import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Density
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm estimate of the linearized Floer operator on the pair of pants
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and let `D_u` be the linearized Floer
-operator (`TauCeti.SymplecticForm.floerLinearization`) along a map `u` of the pair of pants
-`S = ℂ ∖ {0, 1}`, written in the real coordinates `ℝ × ℝ ≃ ℂ`. The Fredholm theory of the
-pair-of-pants product rests on the semi-Fredholm estimate for `D_u`: the `W^{1,2}` norm of a
-section `ξ` is controlled by the `L²` norms of `D_u ξ` and of `ξ` over a compact part of `S`. Since
-`S` has three cylindrical ends, the `W^{1,2}` norm is measured for a metric that is cylindrical on
-the ends. Beyond a height `T` on each end `q` the section is read in the positive end chart `φ'_q`
-(`TauCeti.Floer.positiveEndChart`), and on the truncation `S_T`
-(`TauCeti.ThricePuncturedSphere.truncation`) in the coordinates of `ℂ`:
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and let $`D_u` be the linearized
+Floer operator ({name}`TauCeti.SymplecticForm.floerLinearization`) along a map $`u` of the pair of
+pants $`S = \mathbb{C} \setminus \{0, 1\}`, written in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`. The Fredholm theory of the pair-of-pants product
+rests on the semi-Fredholm estimate for $`D_u`: the $`W^{1,2}` norm of a section $`\xi` is
+controlled by the $`L^2` norms of $`D_u \xi` and of $`\xi` over a compact part of $`S`. Since $`S`
+has three cylindrical ends, the $`W^{1,2}` norm is measured for a metric that is cylindrical on the
+ends. Beyond a height $`T` on each end $`q` the section is read in the positive end chart
+$`\varphi'_q` ({name}`TauCeti.Floer.positiveEndChart`), and on the truncation $`S_T`
+({name}`TauCeti.ThricePuncturedSphere.truncation`) in the coordinates of $`\mathbb{C}`:
 
-`∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²)`
-`  + ∫_{S_T} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫_S ‖D_u ξ‖² + ∫_{S_{T + 1}} ‖ξ‖²)`.
+$`\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial s (\xi \circ \varphi'_q)\|^2 + \|\partial t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2)`
+$`{} + \int_{S_T} (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \left(\int_S \|D_u \xi\|^2 + \int_{S_{T + 1}} \|\xi\|^2\right)`.
 
-The `L²` norm of `D_u ξ` is taken in the coordinates of `ℂ`: the operator is a Cauchy–Riemann
-operator, so this norm is invariant under holomorphic changes of coordinates up to the size of
-the almost complex structure (`integral_associatedBilinForm_floerLinearization_image`).
+The $`L^2` norm of $`D_u \xi` is taken in the coordinates of $`\mathbb{C}`: the operator is a
+Cauchy–Riemann operator, so this norm is invariant under holomorphic changes of coordinates up to
+the size of the almost complex structure
+({name (full := TauCeti.SymplecticForm.integral_associatedBilinForm_floerLinearization_image)}`integral_associatedBilinForm_floerLinearization_image`).
 
-* `exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends`
-  patches the estimate together from estimates on the three ends and the `L²` estimate of
-  `TauCeti.Geometry.Symplectic.Floer.InteriorEstimate` on compact parts of the domain.
-  The section is cut into three end pieces `β_q ξ` and the core piece `(1 - ∑_q β_q) ξ`,
-  supported in `S_{R₀ + 1}`, where `β_q = ψ(2 (±s_q - R₀) - 1)` for the smooth transition function
-  `ψ` and the signed longitudinal coordinates `±s_q` of the ends, the first positive end
-  coordinates (`TauCeti.Floer.positiveEndCoord`). The operator differentiates the cutoffs only in
-  the compact collars `R₀ ≤ ±s_q ≤ R₀ + 1` (`TauCeti.SymplecticForm.floerLinearization_fun_smul`).
-  The end pieces control the energy beyond `R₀ + 1` and the core piece the energy on `S_{R₀}`;
-  patching at the two heights `R₀` and `R₀ + 1` covers all of `S`.
-  `exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_subset`
-  is the same patching for sections supported in a set `A`, from end estimates for such sections
-  only. When `A` misses the far part of an end, that end needs no estimate, as for the surfaces
-  obtained by capping an end of `S`.
-* `exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add` is the
-  estimate along a Floer pair of pants whose ends converge to nondegenerate orbits, for Floer data
-  which far out on the ends are the pair-of-pants perturbation
-  (`TauCeti.Floer.pairOfPantsPerturbation`) and almost complex structures that are cylindrical,
-  and which are arbitrary elsewhere on `S`. In the positive end chart the
-  end is a Floer half-cylinder of the end Hamiltonian, where the end estimate
-  `exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq` holds. The operator
-  of the end chart is `a D_u ξ - b J D_u ξ` for the complex derivative `a + i b` of the chart
-  (`floerLinearization_comp_positiveEndChart`), and changing variables along the chart, whose
-  Jacobian determinant is `a² + b²`, bounds its `L²` norm by that of `D_u ξ` on `S`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends`
+  patches the estimate together from estimates on the three ends and the $`L^2` estimate of
+  {module}`TauCeti.Geometry.Symplectic.Floer.InteriorEstimate` on compact parts of the domain. The
+  section is cut into three end pieces $`\beta_q \xi` and the core piece
+  $`(1 - \sum_q \beta_q) \xi`, supported in $`S_{R_0 + 1}`, where
+  $`\beta_q = \psi(2 (\pm s_q - R_0) - 1)` for the smooth transition function $`\psi` and the signed
+  longitudinal coordinates $`\pm s_q` of the ends, the first positive end coordinates
+  ({name}`TauCeti.Floer.positiveEndCoord`). The operator differentiates the cutoffs only in the
+  compact collars $`R_0 \le \pm s_q \le R_0 + 1`
+  ({name}`TauCeti.SymplecticForm.floerLinearization_fun_smul`). The end pieces control the energy
+  beyond $`R_0 + 1` and the core piece the energy on $`S_{R_0}`; patching at the two heights $`R_0`
+  and $`R_0 + 1` covers all of $`S`.
+  {forward (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_subset)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_subset`
+  is the same patching for sections supported in a set $`A`, from end estimates for such sections
+  only. When $`A` misses the far part of an end, that end needs no estimate, as for the surfaces
+  obtained by capping an end of $`S`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add`
+  is the estimate along a Floer pair of pants whose ends converge to nondegenerate orbits, for Floer
+  data which far out on the ends are the pair-of-pants perturbation
+  ({name}`TauCeti.Floer.pairOfPantsPerturbation`) and almost complex structures that are
+  cylindrical, and which are arbitrary elsewhere on $`S`. In the positive end chart the end is a
+  Floer half-cylinder of the end Hamiltonian, where the end estimate
+  {name (full := TauCeti.SymplecticForm.exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq)}`exists_mem_forall_setIntegral_le_mul_setIntegral_norm_floerLinearization_sq`
+  holds. The operator of the end chart is $`a D_u \xi - b J D_u \xi` for the complex derivative
+  $`a + i b` of the chart
+  ({name (full := TauCeti.SymplecticForm.floerLinearization_comp_positiveEndChart)}`floerLinearization_comp_positiveEndChart`),
+  and changing variables along the chart, whose Jacobian determinant is $`a^2 + b^2`, bounds its
+  $`L^2` norm by that of $`D_u \xi` on $`S`.
 
-Sections are `C²` maps `ξ : ℝ × ℝ → V` with compact support in `S`; read in a positive end chart,
-their energy density is integrable over every half-cylinder
-(`TauCeti.Floer.integrableOn_sobolevDensity_comp_positiveEndChart`).
+Sections are $`C^2` maps $`\xi : \mathbb{R} \times \mathbb{R} \to V` with compact support in $`S`;
+read in a positive end chart, their energy density is integrable over every half-cylinder
+({forward}`TauCeti.Floer.integrableOn_sobolevDensity_comp_positiveEndChart`).
 
-The same holds for the formal adjoint `D_u^*` (`TauCeti.SymplecticForm.floerLinearizationAdjoint`)
-on covector fields `η`, whose kernel is the cokernel of `D_u`. On the end `q` the covector field is
-read in the chart as the `(0, 1)`-form `η'_q = η (φ'_q ·) ∘ (a + b J)`
-(`TauCeti.Floer.covectorPullback`), whose energy density is again integrable over every
+The same holds for the formal adjoint $`D_u^*`
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) on covector fields $`\eta`, whose kernel
+is the cokernel of $`D_u`. On the end $`q` the covector field is read in the chart as the
+$`(0, 1)`-form $`\eta'_q = \eta (\varphi'_q \cdot) \circ (a + b J)`
+({name}`TauCeti.Floer.covectorPullback`), whose energy density is again integrable over every
 half-cylinder
-(`TauCeti.Floer.integrableOn_sobolevDensity_covectorPullback_of_le_fst_positiveEndCoord`), and
-the `L²` norm of `D_u^* η` carries the inverse of the cylindrical weight `ρ`
-(`TauCeti.Floer.cylindricalWeight`):
+({forward}`TauCeti.Floer.integrableOn_sobolevDensity_covectorPullback_of_le_fst_positiveEndCoord`),
+and the $`L^2` norm of $`D_u^* \eta` carries the inverse of the cylindrical weight $`\rho`
+({name}`TauCeti.Floer.cylindricalWeight`):
 
-`∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s η'_q‖² + ‖∂t η'_q‖² + ‖η'_q‖²)`
-`  + ∫_{S_T} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫_S ρ⁻¹ ‖D_u^* η‖² + ∫_{S_{T + 1}} ‖η‖²)`.
+$`\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial s \eta'_q\|^2 + \|\partial t \eta'_q\|^2 + \|\eta'_q\|^2)`
+$`{} + \int_{S_T} (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \left(\int_S \rho^{-1} \|D_u^* \eta\|^2 + \int_{S_{T + 1}} \|\eta\|^2\right)`.
 
-* `exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_ends`
-  patches it together, for any weight `w` continuous and positive on `S` in place of `ρ⁻¹`, from
-  end estimates of the adjoint with the weight `w` and the `L²` estimate of the adjoint on compact
-  parts of the domain
-  (`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`).
-  The end estimates may read each end in any `C²` chart reaching at least as far out on the end as
+* {forward (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_ends)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_ends`
+  patches it together, for any weight $`w` continuous and positive on $`S` in place of $`\rho^{-1}`,
+  from end estimates of the adjoint with the weight $`w` and the $`L^2` estimate of the adjoint on
+  compact parts of the domain
+  ({name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add)}`exists_forall_setIntegral_sobolevDensity_le_mul_setIntegral_floerLinearizationAdjoint_add`).
+  The end estimates may read each end in any $`C^2` chart reaching at least as far out on the end as
   the positive end chart, such as a recentred chart shifted far enough along the end (for example
-  `ζ ↦ c + φ'_∞(ζ + 1)`); the estimate then measures the energy on that end in this chart.
-  The cutoffs are those of `D_u`, which the adjoint differentiates through
-  `-(∂s f) η - (∂t f) η ∘ J` (`floerLinearizationAdjoint_fun_smul`), and on the compact core `w`
-  is bounded above and below.
-* `exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_add` is
-  the estimate along a Floer pair of pants for data which far out on the ends are the pair-of-pants
-  perturbation and are arbitrary elsewhere on `S`, as for `D_u`, with `w = ρ⁻¹`, from the end
-  estimate
-  `exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint`, which
-  carries the weight `|z - c_q|²` for the center `c_q` of the end. On the part `±s ≥ 0` of
-  the end `q` this weight is at most `5 ρ⁻¹`
-  (`TauCeti.Floer.norm_sub_endCenter_sq_le_mul_inv_cylindricalWeight`), and an end estimate against
-  a weight `g ≤ k ρ⁻¹` gives one against `ρ⁻¹`
-  (`exists_forall_le_mul_integral_inv_cylindricalWeight_of_le`).
+  $`\zeta \mapsto c + \varphi'_{\infty}(\zeta + 1)`); the estimate then measures the energy on that
+  end in this chart. The cutoffs are those of $`D_u`, which the adjoint differentiates through
+  $`-(\partial s f) \eta - (\partial t f) \eta \circ J`
+  ({name (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_fun_smul)}`floerLinearizationAdjoint_fun_smul`),
+  and on the compact core $`w` is bounded above and below.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_add)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_add`
+  is the estimate along a Floer pair of pants for data which far out on the ends are the
+  pair-of-pants perturbation and are arbitrary elsewhere on $`S`, as for $`D_u`, with
+  $`w = \rho^{-1}`, from the end estimate
+  {name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint)}`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint`,
+  which carries the weight $`|z - c_q|^2` for the center $`c_q` of the end. On the part
+  $`\pm s \ge 0` of the end $`q` this weight is at most $`5 \rho^{-1}`
+  ({name}`TauCeti.Floer.norm_sub_endCenter_sq_le_mul_inv_cylindricalWeight`), and an end estimate
+  against a weight $`g \le k \rho^{-1}` gives one against $`\rho^{-1}`
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_inv_cylindricalWeight_of_le)}`exists_forall_le_mul_integral_inv_cylindricalWeight_of_le`).
 
 The Sobolev completion, the finiteness of the cokernel and the Fredholm index are not treated
 here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of `∂s + J ∂t + S(s, t)`.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm property of
+  $`\partial s + J \partial t + S(s, t)`.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on the semi-Fredholm estimate and punctured Riemann surfaces with cylindrical
   ends.
 -/
@@ -123,8 +135,9 @@ namespace TauCeti.Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- A `C¹` section with compact support in `S` has integrable `W^{1,2}` energy density in each
-positive end chart, over every half-cylinder `(a, ∞) × [0, 1]`: it vanishes far out on the end. -/
+/-- A $`C^1` section with compact support in $`S` has integrable $`W^{1,2}` energy density in each
+positive end chart, over every half-cylinder $`(a, \infty) \times [0, 1]`: it vanishes far out on
+the end. -/
 theorem integrableOn_sobolevDensity_comp_positiveEndChart {ξ : ℝ × ℝ → V}
     (hξ : ContDiff ℝ 1 ξ) (hξc : HasCompactSupport ξ)
     (hξS : tsupport ξ ⊆ thricePuncturedSphereReal) (q : Puncture) (a : ℝ) :
@@ -135,11 +148,12 @@ theorem integrableOn_sobolevDensity_comp_positiveEndChart {ξ : ℝ × ℝ → V
   exact integrableOn_sobolevDensity_of_eventuallyEq_zero
     (continuous_sobolevDensity (hξ.comp (contDiff_positiveEndChart q 1))) hzero a
 
-/-- If `J` is `C¹` along `u` and `u` is `C¹` on `S`, a `C¹` covector field with compact support
-in `S` has integrable `W^{1,2}` energy density, read as the pulled-back form in a `C²` chart `φ` of
-the end `q` that reaches at least as far out as the positive end chart, `±s (φ ζ) ≥ ζ.1` for
-`ζ.1 > 0`, over every half-cylinder `(a, ∞) × [0, 1]`: it vanishes far out on the end. The positive
-end chart `φ'_q` itself is such a chart (`TauCeti.Floer.fst_positiveEndCoord_positiveEndChart`). -/
+/-- If {lean}`J` is $`C^1` along {lean}`u` and {lean}`u` is $`C^1` on $`S`, a $`C^1` covector field
+with compact support in $`S` has integrable $`W^{1,2}` energy density, read as the pulled-back form
+in a $`C^2` chart {lean}`φ` of the end {lean}`q` that reaches at least as far out as the positive
+end chart, $`\pm s(\varphi(\zeta)) \ge \zeta_1` for $`\zeta_1 > 0`, over every half-cylinder
+$`(a, \infty) \times [0, 1]`: it vanishes far out on the end. The positive end chart $`\varphi'_q`
+itself is such a chart ({name}`TauCeti.Floer.fst_positiveEndCoord_positiveEndChart`). -/
 theorem integrableOn_sobolevDensity_covectorPullback_of_le_fst_positiveEndCoord
     {J : ℝ × ℝ → V → V →L[ℝ] V} {u : ℝ × ℝ → V}
     (hJ : ∀ z ∈ thricePuncturedSphereReal, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
@@ -172,8 +186,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### Cutoffs on the pair of pants -/
 
-/-- The cutoff `β_q = ψ(2 (±s - R₀) - 1)` of the end `q`, for the smooth transition function `ψ`.
-It vanishes to first order where `±s ≤ R₀`, and it is `1` where `±s ≥ R₀ + 1`. -/
+/-- The cutoff $`\beta_q = \psi(2 (\pm s - R_0) - 1)` of the end {lean}`q`, for the smooth
+transition function $`\psi`. It vanishes to first order where $`\pm s \le R_0`, and it is $`1` where
+$`\pm s \ge R_0 + 1`. -/
 private noncomputable def endCutoff (R₀ : ℝ) (q : Puncture) (z : ℝ × ℝ) : ℝ :=
   Real.smoothTransition (2 * ((positiveEndCoord q z).1 - R₀) - 1)
 
@@ -211,7 +226,8 @@ private theorem fderiv_endCutoff_eq_zero {R₀ : ℝ} {q : Puncture} {z : ℝ ×
     fderiv ℝ (endCutoff R₀ q) z = 0 := by
   rw [fderiv_endCutoff R₀ q hz, Real.smoothTransition.deriv_of_nonpos (by linarith), zero_smul]
 
-/-- The derivative of the cutoff of the end `q` vanishes off the collar `R₀ ≤ ±s ≤ R₀ + 1`. -/
+/-- The derivative of the cutoff of the end {lean}`q` vanishes off the collar
+$`R_0 \le \pm s \le R_0 + 1`. -/
 private theorem mem_Icc_of_fderiv_endCutoff_ne_zero {R₀ : ℝ} {q : Puncture} {z : ℝ × ℝ}
     (hz : z ∈ thricePuncturedSphereReal) (h : fderiv ℝ (endCutoff R₀ q) z ≠ 0) :
     (positiveEndCoord q z).1 ∈ Icc R₀ (R₀ + 1) := by
@@ -220,7 +236,7 @@ private theorem mem_Icc_of_fderiv_endCutoff_ne_zero {R₀ : ℝ} {q : Puncture} 
   · exact h (by rw [Real.smoothTransition.deriv_of_nonpos (by linarith), zero_smul])
   · exact h (by rw [Real.smoothTransition.deriv_of_one_le (by linarith), zero_smul])
 
-/-- The cutoff `1 - ∑_q β_q` of the core of the pair of pants. -/
+/-- The cutoff $`1 - \sum_q \beta_q` of the core of the pair of pants. -/
 private noncomputable def coreCutoff (R₀ : ℝ) (z : ℝ × ℝ) : ℝ :=
   1 - ∑ q, endCutoff R₀ q z
 
@@ -235,12 +251,12 @@ private theorem fderiv_coreCutoff (R₀ : ℝ) {z : ℝ × ℝ} (hz : z ∈ thri
   unfold coreCutoff
   rw [fderiv_const_sub, fderiv_fun_sum fun q _ ↦ hd q]
 
-/-- At a point beyond `R₀ ≥ 0` on the end `q`, all other end cutoffs vanish. -/
+/-- At a point beyond $`R_0 \ge 0` on the end {lean}`q`, all other end cutoffs vanish. -/
 private theorem endCutoff_eq_zero_of_ne {R₀ : ℝ} (hR₀ : 0 ≤ R₀) {q r : Puncture} (hqr : q ≠ r)
     {z : ℝ × ℝ} (h : R₀ < (positiveEndCoord q z).1) : endCutoff R₀ r z = 0 :=
   endCutoff_eq_zero ((fst_positiveEndCoord_nonpos_of_ne hqr (by linarith)).trans hR₀)
 
-/-- At most one end cutoff is nonzero, so the core cutoff lies in `[0, 1]`. -/
+/-- At most one end cutoff is nonzero, so the core cutoff lies in $`[0, 1]`. -/
 private theorem coreCutoff_mem_Icc {R₀ : ℝ} (hR₀ : 0 ≤ R₀) (z : ℝ × ℝ) :
     coreCutoff R₀ z ∈ Icc 0 1 := by
   by_cases h : ∃ q, R₀ < (positiveEndCoord q z).1
@@ -260,7 +276,7 @@ private theorem coreCutoff_eq_zero {R₀ : ℝ} (hR₀ : 0 ≤ R₀) {q : Punctu
   rw [coreCutoff, Finset.sum_eq_single q (fun r _ hrq ↦ endCutoff_eq_zero_of_ne hR₀
     (Ne.symm hrq) (by linarith)) (by simp), endCutoff_eq_one h, sub_self]
 
-/-- On the truncation `S_{R₀}` the core cutoff is `1` to first order. -/
+/-- On the truncation $`S_{R_0}` the core cutoff is $`1` to first order. -/
 private theorem coreCutoff_eq_one_and_fderiv_eq_zero {R₀ : ℝ} {z : ℝ × ℝ}
     (hz : z ∈ Complex.equivRealProdCLM.symm ⁻¹' truncation R₀) :
     coreCutoff R₀ z = 1 ∧ fderiv ℝ (coreCutoff R₀) z = 0 := by
@@ -269,7 +285,7 @@ private theorem coreCutoff_eq_one_and_fderiv_eq_zero {R₀ : ℝ} {z : ℝ × �
   simp [fderiv_coreCutoff R₀ hS, fderiv_endCutoff_eq_zero hS (hle _)]
 
 omit [FiniteDimensional ℝ V] in
-/-- The cut-off section `β_q ξ` of the end `q` is supported where `±s ≥ R₀`. -/
+/-- The cut-off section $`\beta_q \xi` of the end {lean}`q` is supported where $`\pm s \ge R_0`. -/
 private theorem tsupport_endCutoff_smul_subset {R₀ : ℝ} {q : Puncture} {ξ : ℝ × ℝ → V}
     (hξS : tsupport ξ ⊆ thricePuncturedSphereReal) :
     tsupport (fun z ↦ endCutoff R₀ q z • ξ z) ⊆
@@ -282,7 +298,7 @@ private theorem tsupport_endCutoff_smul_subset {R₀ : ℝ} {q : Puncture} {ξ :
   simp [endCutoff_eq_zero (le_of_lt hw)]
 
 omit [FiniteDimensional ℝ V] in
-/-- The cut-off section `(1 - ∑_q β_q) ξ` of the core is supported in `S_{R₀ + 1}`. -/
+/-- The cut-off section $`(1 - \sum_q \beta_q) \xi` of the core is supported in $`S_{R_0 + 1}`. -/
 private theorem tsupport_coreCutoff_smul_subset {R₀ : ℝ} (hR₀ : 0 ≤ R₀) {ξ : ℝ × ℝ → V}
     (hξS : tsupport ξ ⊆ thricePuncturedSphereReal) :
     tsupport (fun z ↦ coreCutoff R₀ z • ξ z) ⊆
@@ -298,7 +314,8 @@ private theorem tsupport_coreCutoff_smul_subset {R₀ : ℝ} (hR₀ : 0 ≤ R₀
 /-! ### The linearized operator on cut-off sections -/
 
 omit [FiniteDimensional ℝ V] in
-/-- The cut-off section `β_q ξ` of the end `q` of a `C²` section supported in `S` is `C²`. -/
+/-- The cut-off section $`\beta_q \xi` of the end {lean}`q` of a $`C^2` section supported in $`S` is
+$`C^2`. -/
 private theorem contDiff_endCutoff_smul (R₀ : ℝ) (q : Puncture) {ξ : ℝ × ℝ → V}
     (hξ : ContDiff ℝ 2 ξ) (hξS : tsupport ξ ⊆ thricePuncturedSphereReal) :
     ContDiff ℝ 2 fun z ↦ endCutoff R₀ q z • ξ z :=
@@ -307,11 +324,12 @@ private theorem contDiff_endCutoff_smul (R₀ : ℝ) (q : Puncture) {ξ : ℝ ×
     isOpen_thricePuncturedSphereReal hξS
 
 omit [FiniteDimensional ℝ V] in
-/-- **The end piece.** Let `G ξ` be a field `ξ` read on the end `q` in a chart `φ` reaching at
-least as far out as the positive end chart, such that multiplying `ξ` by a function `f` multiplies
-`G ξ` by `f ∘ φ`, and such that `G ξ` has integrable energy on the end for every `C¹` field `ξ` with
-compact support in `S`. Beyond `R₀ + 1` on the end `q`, a field agrees with its cut-off `β_q ξ`, so
-the energy of `G ξ` there is at most the energy of `G (β_q ξ)` on the whole end. -/
+/-- *The end piece.* Let {lean}`G ξ` be a field {lean}`ξ` read on the end {lean}`q` in a chart
+{lean}`φ` reaching at least as far out as the positive end chart, such that multiplying {lean}`ξ` by
+a function $`f` multiplies {lean}`G ξ` by $`f \circ \varphi`, and such that {lean}`G ξ` has
+integrable energy on the end for every $`C^1` field {lean}`ξ` with compact support in $`S`. Beyond
+$`R_0 + 1` on the end {lean}`q`, a field agrees with its cut-off $`\beta_q \xi`, so the energy of
+{lean}`G ξ` there is at most the energy of $`G(\beta_q \xi)` on the whole end. -/
 private theorem setIntegral_sobolevDensity_le_endCutoff {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {R₀ : ℝ} (hR₀ : 0 ≤ R₀) (q : Puncture) {φ : ℝ × ℝ → ℝ × ℝ}
     (hφq : ∀ ζ : ℝ × ℝ, 0 < ζ.1 → ζ.1 ≤ (positiveEndCoord q (φ ζ)).1)
@@ -337,7 +355,7 @@ private theorem setIntegral_sobolevDensity_le_endCutoff {F : Type*} [NormedAddCo
         (ae_of_all _ fun ζ ↦ sobolevDensity_nonneg _ ζ)
         (.of_forall fun _ hζ ↦ prod_mono (Ioi_subset_Ioi (by linarith)) subset_rfl hζ)
 
-/-- Where the derivative of an end cutoff is nonzero, the point lies in `S_{R₀ + 1}`. -/
+/-- Where the derivative of an end cutoff is nonzero, the point lies in $`S_{R_0 + 1}`. -/
 private theorem mem_preimage_truncation_of_fderiv_endCutoff_ne_zero {R₀ : ℝ} (hR₀ : 0 < R₀)
     {q : Puncture} {z : ℝ × ℝ} (hz : z ∈ thricePuncturedSphereReal)
     (h : fderiv ℝ (endCutoff R₀ q) z ≠ 0) :
@@ -348,7 +366,7 @@ private theorem mem_preimage_truncation_of_fderiv_endCutoff_ne_zero {R₀ : ℝ}
   · exact h₂
   · linarith [fst_positiveEndCoord_nonpos_of_ne hqr (by linarith : 0 < (positiveEndCoord q z).1)]
 
-/-- Where the derivative of the core cutoff is nonzero, the point lies in `S_{R₀ + 1}`. -/
+/-- Where the derivative of the core cutoff is nonzero, the point lies in $`S_{R_0 + 1}`. -/
 private theorem mem_preimage_truncation_of_fderiv_coreCutoff_ne_zero {R₀ : ℝ} (hR₀ : 0 < R₀)
     {z : ℝ × ℝ} (hz : z ∈ thricePuncturedSphereReal) (h : fderiv ℝ (coreCutoff R₀) z ≠ 0) :
     z ∈ Complex.equivRealProdCLM.symm ⁻¹' truncation (R₀ + 1) := by
@@ -357,10 +375,10 @@ private theorem mem_preimage_truncation_of_fderiv_coreCutoff_ne_zero {R₀ : ℝ
   exact mem_preimage_truncation_of_fderiv_endCutoff_ne_zero hR₀ hz hq
 
 omit [FiniteDimensional ℝ V] in
-/-- **The end estimate on a cut-off section.** Let `G ξ` be a field `ξ` read on the end `q`, as in
-`setIntegral_sobolevDensity_le_endCutoff`. If `D` controls the energy of `G ξ` on the end for
-fields `ξ` supported in the part `±s > R_q` of the end, then for `R_q < R₀` the energy of `G ξ`
-beyond `R₀ + 1` is controlled by `D (β_q ξ)`. -/
+/-- *The end estimate on a cut-off section.* Let {lean}`G ξ` be a field {lean}`ξ` read on the end
+{lean}`q`, as in {name}`setIntegral_sobolevDensity_le_endCutoff`. If {lean}`D` controls the energy
+of {lean}`G ξ` on the end for fields {lean}`ξ` supported in the part $`\pm s > R_q` of the end, then
+for $`R_q < R_0` the energy of {lean}`G ξ` beyond $`R_0 + 1` is controlled by $`D(\beta_q \xi)`. -/
 private theorem setIntegral_sobolevDensity_le_of_endCutoff {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {R₀ : ℝ} (hR₀ : 0 ≤ R₀) {q : Puncture} {φ : ℝ × ℝ → ℝ × ℝ}
     (hφq : ∀ ζ : ℝ × ℝ, 0 < ζ.1 → ζ.1 ≤ (positiveEndCoord q (φ ζ)).1)
@@ -385,11 +403,11 @@ private theorem setIntegral_sobolevDensity_le_of_endCutoff {F : Type*} [NormedAd
   · exact (mul_le_mul_of_nonneg_right (le_max_left _ _) hD₀).trans
       (mul_le_mul_of_nonneg_left hD (le_max_right _ _))
 
-/-- **Patching at one height.** Under the hypotheses of
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends`,
-for every height `R₀ ≥ 1` above the heights `R q` of the end estimates, the energy of a section
-beyond `R₀ + 1` on the ends and on the truncation `S_{R₀}` is controlled by `D_u ξ` and by `ξ` on
-`S_{R₀ + 1}`. -/
+/-- *Patching at one height.* Under the hypotheses of
+{forward}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends`,
+for every height $`R_0 \ge 1` above the heights $`R(q)` of the end estimates, the energy of a
+section beyond $`R_0 + 1` on the ends and on the truncation $`S_{R_0}` is controlled by $`D_u \xi`
+and by $`\xi` on $`S_{R_0 + 1}`. -/
 private theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_ends_aux
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V}
@@ -467,23 +485,26 @@ private theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_ends_aux
   -- Summing the pieces.
   exact sum_add_le_mul_add (fun q ↦ le_max_right _ _) hC₀ hX hY hends hcore
 
-/-- **Patching end estimates for sections supported in a set.** Let `J(z)` be compatible along `u`
-on `S = ℂ ∖ {0, 1}`, with `J` `C¹` and `K_s`, `K_t` `C²` at the points `(z, u z)`, and `u` `C¹` on
-`S`, and let `A` be a set of points. Suppose that on each end `q` the linearized Floer operator
-`D_u` controls the energy in the positive end chart `φ'_q` of sections supported in `A`: there are
-`C q` and `R q` such that every `C²` section `ξ` with compact support in the part of `A` where
-`±s > R q` on the end satisfies
-`∫_{(0, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²) ≤ C q ∫ ‖D_u ξ‖²`.
-Then there are `C ≥ 0` and `T ≥ 1` such that every `C²` section `ξ` with compact support in
-`S ∩ A` satisfies
+/-- *Patching end estimates for sections supported in a set.* Let $`J(z)` be compatible along
+{lean}`u` on $`S = \mathbb{C} \setminus \{0, 1\}`, with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2`
+at the points $`(z, u(z))`, and {lean}`u` $`C^1` on $`S`, and let {lean}`A` be a set of points.
+Suppose that on each end $`q` the linearized Floer operator $`D_u` controls the energy in the
+positive end chart $`\varphi'_q` of sections supported in {lean}`A`: there are $`C(q)` and $`R(q)`
+such that every $`C^2` section $`\xi` with compact support in the part of {lean}`A` where
+$`\pm s > R q` on the end satisfies
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial s (\xi \circ \varphi'_q)\|^2 + \|\partial t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2) \le C(q) \int \|D_u \xi\|^2`.
+Then there are $`C \ge 0` and $`T \ge 1` such that every $`C^2` section $`\xi` with compact support
+in $`S \cap A` satisfies
 
-`∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²)`
-`  + ∫_{S_T} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{S_{T + 1}} ‖ξ‖²)`,
+$`\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial s (\xi \circ \varphi'_q)\|^2 + \|\partial t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2)`
+$`{} + \int_{S_T} (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{S_{T + 1}} \|\xi\|^2\right)`,
 
-where `S_T` is the truncation of `S` at height `T`. If `A` misses the part `±s > R q` of an end,
-the end estimate there holds trivially, so only the remaining ends need an estimate; this is how a
-surface obtained by capping an end of `S` is treated. For `A` the whole plane this is
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends`. -/
+where $`S_T` is the truncation of $`S` at height $`T`. If {lean}`A` misses the part $`\pm s > R q`
+of an end, the end estimate there holds trivially, so only the remaining ends need an estimate; this
+is how a surface obtained by capping an end of $`S` is treated. For {lean}`A` the whole plane this
+is
+{forward}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends`.
+-/
 theorem
     exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_subset
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
@@ -515,21 +536,22 @@ theorem
           h hξ hξc (hξSA.trans inter_subset_left) (hξSA.trans inter_subset_right)⟩
   exact ⟨C', hC', T, hT, fun _ hξ hξc hξS hξA ↦ h hξ hξc (subset_inter hξS hξA)⟩
 
-/-- **Patching end estimates into the semi-Fredholm estimate on the pair of pants.** Let `J(z)` be
-compatible along `u` on `S = ℂ ∖ {0, 1}`, with `J` `C¹` and `K_s`, `K_t` `C²` at the points
-`(z, u z)`, and `u` `C¹` on `S`. Suppose that on each end `q` the linearized Floer operator `D_u`
-controls the energy in the positive end chart `φ'_q`: there are `C q` and `R q` such that every
-`C²` section `ξ` with compact support in the part `±s > R q` of the end satisfies
-`∫_{(0, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²) ≤ C q ∫ ‖D_u ξ‖²`.
-Then there are `C ≥ 0` and `T ≥ 0` such that every `C²` section `ξ` with compact support in `S`
-satisfies
+/-- *Patching end estimates into the semi-Fredholm estimate on the pair of pants.* Let $`J(z)` be
+compatible along {lean}`u` on $`S = \mathbb{C} \setminus \{0, 1\}`, with {lean}`J` $`C^1` and
+$`K_s`, $`K_t` $`C^2` at the points $`(z, u(z))`, and {lean}`u` $`C^1` on $`S`. Suppose that on each
+end $`q` the linearized Floer operator $`D_u` controls the energy in the positive end chart
+$`\varphi'_q`: there are $`C(q)` and $`R(q)` such that every $`C^2` section $`\xi` with compact
+support in the part $`\pm s > R q` of the end satisfies
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial s (\xi \circ \varphi'_q)\|^2 + \|\partial t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2) \le C(q) \int \|D_u \xi\|^2`.
+Then there are $`C \ge 0` and $`T \ge 0` such that every $`C^2` section $`\xi` with compact support
+in $`S` satisfies
 
-`∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²)`
-`  + ∫_{S_T} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{S_{T + 1}} ‖ξ‖²)`,
+$`\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial s (\xi \circ \varphi'_q)\|^2 + \|\partial t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2)`
+$`{} + \int_{S_T} (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{S_{T + 1}} \|\xi\|^2\right)`,
 
-where `S_T` is the truncation of `S` at height `T`. The left side is the `W^{1,2}` energy of `ξ`
-for a metric on `S` that is cylindrical on the ends: the three ends beyond `T` in their end
-coordinates, and the compact core `S_T`. -/
+where $`S_T` is the truncation of $`S` at height $`T`. The left side is the $`W^{1,2}` energy of
+$`\xi` for a metric on $`S` that is cylindrical on the ends: the three ends beyond $`T` in their end
+coordinates, and the compact core $`S_T`. -/
 theorem exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add_of_ends
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V}
@@ -557,26 +579,28 @@ theorem exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinea
         hend q hξ hξc fun _ hz ↦ ⟨(hξS hz).1, (hξS hz).2.2⟩
   exact ⟨C', hC', T, by linarith, fun _ hξ hξc hξS ↦ h hξ hξc hξS (subset_univ _)⟩
 
-/-- **The semi-Fredholm estimate along a Floer pair of pants.** Let `H_q` be jointly `C²`
-period-one Hamiltonians on the three ends of `S = ℂ ∖ {0, 1}`, whose positive end Hamiltonians
-`H'_q(t, x) = ±H_q(±t, x)` have globally Lipschitz suspended vector fields, and let `x_q` be orbits
-of `H'_q` starting at nondegenerate fixed points of the time-one maps, as for nondegenerate
-one-periodic orbits. Let `(J, K_s, K_t)` be Floer data on `S`, with `J` `C¹` and `K_s`, `K_t` `C²`
-along `u`, which far out on each end, beyond a height `R₁`, are cylindrical,
-`J(φ'_q(s, t)) = J_q(t)` for `C¹` families `J_q` compatible along `x_q`, with perturbation the
-pair-of-pants perturbation of `H`. Let `u` be a `C¹` map on `S`, along which `J` is compatible,
-that solves the Floer equation for these data beyond `R₁` on each end, whose loops in each positive
-end chart `φ'_q` converge uniformly to `x_q` while the slice defects `∂t (u ∘ φ'_q) - X_{H'_q}` tend
-uniformly to zero. Then
-there are `C ≥ 0` and `T ≥ 0` such that every `C²` section `ξ` with compact support in `S` satisfies
+/-- *The semi-Fredholm estimate along a Floer pair of pants.* Let $`H_q` be jointly $`C^2`
+period-one Hamiltonians on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`, whose positive
+end Hamiltonians $`H'_q(t, x) = \pm H_q(\pm t, x)` have globally Lipschitz suspended vector fields,
+and let $`x_q` be orbits of $`H'_q` starting at nondegenerate fixed points of the time-one maps, as
+for nondegenerate one-periodic orbits. Let $`(J, K_s, K_t)` be Floer data on $`S`, with {lean}`J`
+$`C^1` and $`K_s`, $`K_t` $`C^2` along {lean}`u`, which far out on each end, beyond a height
+{lean}`R₁`, are cylindrical, $`J(\varphi'_q(s, t)) = J_q(t)` for $`C^1` families $`J_q` compatible
+along $`x_q`, with perturbation the pair-of-pants perturbation of {lean}`H`. Let {lean}`u` be a
+$`C^1` map on $`S`, along which {lean}`J` is compatible, that solves the Floer equation for these
+data beyond {lean}`R₁` on each end, whose loops in each positive end chart $`\varphi'_q` converge
+uniformly to $`x_q` while the slice defects $`\partial t (u \circ \varphi'_q) - X_{H'_q}` tend
+uniformly to zero. Then there are $`C \ge 0` and $`T \ge 0` such that every $`C^2` section $`\xi`
+with compact support in $`S` satisfies
 
-`∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²)`
-`  + ∫_{S_T} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{S_{T + 1}} ‖ξ‖²)`
+$`\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial s (\xi \circ \varphi'_q)\|^2 + \|\partial t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2)`
+$`{} + \int_{S_T} (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{S_{T + 1}} \|\xi\|^2\right)`
 
-for the linearized Floer operator `D_u` of the data `(J, K_s, K_t)`. The pair-of-pants perturbation
-itself is the case `K_s`, `K_t` equal to its components on all of `S`; the pair-of-pants data with
-continuation necks of `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.SemiFredholm`
-only change it away from the ends. -/
+for the linearized Floer operator $`D_u` of the data $`(J, K_s, K_t)`. The pair-of-pants
+perturbation itself is the case $`K_s`, $`K_t` equal to its components on all of $`S`; the
+pair-of-pants data with continuation necks of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.SemiFredholm` only
+change it away from the ends. -/
 theorem exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : Puncture → ℝ≥0}
@@ -627,12 +651,12 @@ theorem exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinea
 
 /-! ### The formal adjoint -/
 
-/-- **The end estimate of the adjoint on a cut-off covector field.** If `D^*` controls the energy
-of the pulled-back form, in a `C²` chart `φ` of the end `q` reaching at least as far out as the
-positive end chart, of covector fields supported in the part `±s > R_q` of the end, against a
-weight `w`, then for `R_q < R₀` the energy of a covector field beyond `R₀ + 1` in that chart is
-controlled by the `w`-weighted norm of `D^* (β_q η)`. This is
-`setIntegral_sobolevDensity_le_of_endCutoff` for the pulled-back form. -/
+/-- *The end estimate of the adjoint on a cut-off covector field.* If $`D^*` controls the energy of
+the pulled-back form, in a $`C^2` chart {lean}`φ` of the end {lean}`q` reaching at least as far out
+as the positive end chart, of covector fields supported in the part $`\pm s > R_q` of the end,
+against a weight {lean}`w`, then for $`R_q < R_0` the energy of a covector field beyond $`R_0 + 1`
+in that chart is controlled by the {lean}`w`-weighted norm of $`D^*(\beta_q \eta)`. This is
+{name}`setIntegral_sobolevDensity_le_of_endCutoff` for the pulled-back form. -/
 private theorem setIntegral_sobolevDensity_covectorPullback_le_of_endCutoff (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     (hJ : ∀ z ∈ thricePuncturedSphereReal, ContDiffAt ℝ 1 (Function.uncurry J) (z, u z))
@@ -671,11 +695,11 @@ private theorem setIntegral_sobolevDensity_covectorPullback_le_of_endCutoff (ω 
       (fun z hz ↦ mem_preimage_truncation_of_fderiv_endCutoff_ne_zero hR₀ hz) hM hB hw hwc
       hΛ (hη.of_le one_le_two) hηc hηS)
 
-/-- **Patching the adjoint at one height.** Under the hypotheses of
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_ends`,
-for every height `R₀ ≥ 1` above the heights `R q` of the end estimates, the energy of a covector
-field beyond `R₀ + 1` on the ends and on the truncation `S_{R₀}` is controlled by the
-`w`-weighted norm of `D_u^* η` and by `η` on `S_{R₀ + 1}`. -/
+/-- *Patching the adjoint at one height.* Under the hypotheses of
+{forward}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_ends`,
+for every height $`R_0 \ge 1` above the heights $`R(q)` of the end estimates, the energy of a
+covector field beyond $`R_0 + 1` on the ends and on the truncation $`S_{R_0}` is controlled by the
+{lean}`w`-weighted norm of $`D_u^* \eta` and by $`\eta` on $`S_{R_0 + 1}`. -/
 private theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_ends_adjoint_aux
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V}
@@ -753,27 +777,30 @@ private theorem exists_forall_sum_setIntegral_add_setIntegral_le_of_ends_adjoint
   -- Summing the pieces.
   exact sum_add_le_mul_add_of_weight (fun q ↦ le_max_right _ _) hC₀ hΛ₀ hX hY hends hcore
 
-/-- **Patching end estimates into the semi-Fredholm estimate of the formal adjoint on the pair of
-pants.** Let `J(z)` be compatible along `u` on `S = ℂ ∖ {0, 1}`, with `J` `C¹` and `K_s`, `K_t`
-`C²` at the points `(z, u z)`, and `u` `C¹` on `S`, and let `w ≥ 0` be a weight that is continuous
-and positive on `S`. Suppose that on each end `q` the formal adjoint `D_u^*` of the linearized
-Floer operator controls the energy of covector fields read in a `C²` chart `φ_q` of the end, which
-reaches at least as far out on the end as the positive end chart `φ'_q`, in that the signed
-longitudinal coordinate `±s` of `φ_q ζ` is at least `ζ.1` for `ζ.1 > 0`: there are `C q` and `R q`
-such that every `C²` covector field `η` with compact support in the part `±s > R q` of the end
-satisfies `∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ C q ∫ w ‖D_u^* η‖²`, where
-`η' = η (φ_q ·) ∘ (a + b J)` is `η` read in the chart (`TauCeti.Floer.covectorPullback`). Then
-there are `C ≥ 0` and `T ≥ 0` such that every `C²` covector field `η` with compact support in `S`
+/-- *Patching end estimates into the semi-Fredholm estimate of the formal adjoint on the pair of
+pants.* Let $`J(z)` be compatible along {lean}`u` on $`S = \mathbb{C} \setminus \{0, 1\}`, with
+{lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` at the points $`(z, u(z))`, and {lean}`u` $`C^1` on $`S`,
+and let $`w \ge 0` be a weight that is continuous and positive on $`S`. Suppose that on each end
+$`q` the formal adjoint $`D_u^*` of the linearized Floer operator controls the energy of covector
+fields read in a $`C^2` chart $`\varphi_q` of the end, which reaches at least as far out on the end
+as the positive end chart $`\varphi'_q`, in that the signed longitudinal coordinate $`\pm s` of
+$`\varphi_q \zeta` is at least $`\zeta_1` for $`\zeta_1 > 0`: there are $`C(q)` and $`R(q)` such
+that every $`C^2` covector field $`\eta` with compact support in the part $`\pm s > R q` of the end
 satisfies
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial s \eta'\|^2 + \|\partial t \eta'\|^2 + \|\eta'\|^2) \le C(q) \int w \|D_u^* \eta\|^2`,
+where $`\eta' = \eta (\varphi_q \cdot) \circ (a + b J)` is $`\eta` read in the chart
+({name}`TauCeti.Floer.covectorPullback`). Then there are $`C \ge 0` and $`T \ge 0` such that every
+$`C^2` covector field $`\eta` with compact support in $`S` satisfies
 
-`∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s η'_q‖² + ‖∂t η'_q‖² + ‖η'_q‖²)`
-`  + ∫_{S_T} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ w ‖D_u^* η‖² + ∫_{S_{T + 1}} ‖η‖²)`,
+$`\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial s \eta'_q\|^2 + \|\partial t \eta'_q\|^2 + \|\eta'_q\|^2)`
+$`{} + \int_{S_T} (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \left(\int w \|D_u^* \eta\|^2 + \int_{S_{T + 1}} \|\eta\|^2\right)`,
 
-where `η'_q` is `η` read in the chart `φ_q` and `S_T` is the truncation of `S` at height `T`. On
-the compact core the weight is bounded above and below. The pair-of-pants estimate takes the
-positive end charts `φ_q = φ'_q` and `w = ρ⁻¹` for the cylindrical weight `ρ`
-(`TauCeti.Floer.cylindricalWeight`); data whose output end is recentred at `c` take there the
-recentred chart shifted one unit along the end, `ζ ↦ c + φ'_∞(ζ + 1)`. -/
+where $`\eta'_q` is $`\eta` read in the chart $`\varphi_q` and $`S_T` is the truncation of $`S` at
+height $`T`. On the compact core the weight is bounded above and below. The pair-of-pants estimate
+takes the positive end charts $`\varphi_q = \varphi'_q` and $`w = \rho^{-1}` for the cylindrical
+weight $`\rho` ({name}`TauCeti.Floer.cylindricalWeight`); data whose output end is recentred at $`c`
+take there the recentred chart shifted one unit along the end,
+$`\zeta \mapsto c + \varphi'_{\infty}(\zeta + 1)`. -/
 theorem
   exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_ends
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
@@ -811,12 +838,12 @@ theorem
         hw hwc hwS hφ hφq hend hR₀ hR
   exact ⟨C', hC', T, by linarith, h⟩
 
-/-- **Comparing end estimates of the formal adjoint with the weight `ρ⁻¹`.** An end estimate of the
-formal adjoint `D_u^*` against a weight `g ≥ 0` with `g ≤ k ρ⁻¹` on the part `±s > 0` of the end `q`
-gives the same estimate against the inverse `ρ⁻¹` of the cylindrical weight
-(`TauCeti.Floer.cylindricalWeight`), up to the factor `k`: both integrands vanish off the support
-of the covector field. Here `E η` is any quantity the end estimate controls, such as the energy of
-`η` read in an end chart. -/
+/-- *Comparing end estimates of the formal adjoint with the weight $`\rho^{-1}`.* An end estimate of
+the formal adjoint $`D_u^*` against a weight $`g \ge 0` with $`g \le k \rho^{-1}` on the part
+$`\pm s > 0` of the end {lean}`q` gives the same estimate against the inverse $`\rho^{-1}` of the
+cylindrical weight ({name}`TauCeti.Floer.cylindricalWeight`), up to the factor {lean}`k`: both
+integrands vanish off the support of the covector field. Here $`E \eta` is any quantity the end
+estimate controls, such as the energy of $`\eta` read in an end chart. -/
 theorem exists_forall_le_mul_integral_inv_cylindricalWeight_of_le (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     (hJ : ∀ z ∈ thricePuncturedSphereReal, ContDiffAt ℝ 1
@@ -846,27 +873,30 @@ theorem exists_forall_le_mul_integral_inv_cylindricalWeight_of_le (ω : Symplect
         (fun z hz ↦ by simpa only [Function.uncurry_def] using hJ z hz) hKs hKt hu
         continuousOn_inv_cylindricalWeight (hη.of_le one_le_two) subset_rfl hηc hηS) C)
 
-/-- **The semi-Fredholm estimate of the formal adjoint along a Floer pair of pants.** Let `H_q` be
-jointly `C²` period-one Hamiltonians on the three ends of `S = ℂ ∖ {0, 1}`, whose positive end
-Hamiltonians `H'_q` have globally Lipschitz suspended vector fields, and let `x_q` be orbits of
-`H'_q` starting at nondegenerate fixed points of the time-one maps. Let `(J, K_s, K_t)` be Floer
-data on `S`, with `J` `C¹` and `K_s`, `K_t` `C²` along `u`, whose perturbation far out on each end,
-beyond a height `R₁`, is the pair-of-pants perturbation of `H`. Let `u` be a `C¹` map on `S`, along
-which `J` is compatible, that solves the Floer equation for these data beyond `R₁` on each end and
-is `C²` there, with `J` there a `C²` family `J_q(t)` compatible along `x_q`. Suppose that the loops
-of `u` in each positive end chart `φ'_q` converge uniformly to `x_q` while the slice defects
-`∂t (u ∘ φ'_q) - X_{H'_q}` tend uniformly to zero. Then there are `C ≥ 0` and `T ≥ 0` such that
-every `C²` covector field `η` with compact support in `S` satisfies
+/-- *The semi-Fredholm estimate of the formal adjoint along a Floer pair of pants.* Let $`H_q` be
+jointly $`C^2` period-one Hamiltonians on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`,
+whose positive end Hamiltonians $`H'_q` have globally Lipschitz suspended vector fields, and let
+$`x_q` be orbits of $`H'_q` starting at nondegenerate fixed points of the time-one maps. Let
+$`(J, K_s, K_t)` be Floer data on $`S`, with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` along
+{lean}`u`, whose perturbation far out on each end, beyond a height {lean}`R₁`, is the pair-of-pants
+perturbation of {lean}`H`. Let {lean}`u` be a $`C^1` map on $`S`, along which {lean}`J` is
+compatible, that solves the Floer equation for these data beyond {lean}`R₁` on each end and is
+$`C^2` there, with {lean}`J` there a $`C^2` family $`J_q(t)` compatible along $`x_q`. Suppose that
+the loops of {lean}`u` in each positive end chart $`\varphi'_q` converge uniformly to $`x_q` while
+the slice defects $`\partial t (u \circ \varphi'_q) - X_{H'_q}` tend uniformly to zero. Then there
+are $`C \ge 0` and $`T \ge 0` such that every $`C^2` covector field $`\eta` with compact support in
+$`S` satisfies
 
-`∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s η'_q‖² + ‖∂t η'_q‖² + ‖η'_q‖²)`
-`  + ∫_{S_T} (‖∂s η‖² + ‖∂t η‖² + ‖η‖²) ≤ C (∫ ρ⁻¹ ‖D_u^* η‖² + ∫_{S_{T + 1}} ‖η‖²)`
+$`\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial s \eta'_q\|^2 + \|\partial t \eta'_q\|^2 + \|\eta'_q\|^2)`
+$`{} + \int_{S_T} (\|\partial s \eta\|^2 + \|\partial t \eta\|^2 + \|\eta\|^2) \le C \left(\int \rho^{-1} \|D_u^* \eta\|^2 + \int_{S_{T + 1}} \|\eta\|^2\right)`
 
-for the formal adjoint `D_u^*` of the linearized Floer operator of the data, where `η'_q` is `η`
-read in the chart of the end `q` as a `(0, 1)`-form (`TauCeti.Floer.covectorPullback`), and `ρ` is
-the cylindrical weight. This is the semi-Fredholm estimate of `D_u^*`, the counterpart of
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add` for the
-operator whose kernel is the cokernel of `D_u`. A Floer pair of pants is the case where `K_s`, `K_t`
-are the components of the pair-of-pants perturbation on all of `S`. -/
+for the formal adjoint $`D_u^*` of the linearized Floer operator of the data, where $`\eta'_q` is
+$`\eta` read in the chart of the end $`q` as a $`(0, 1)`-form
+({name}`TauCeti.Floer.covectorPullback`), and $`\rho` is the cylindrical weight. This is the
+semi-Fredholm estimate of $`D_u^*`, the counterpart of
+{name}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add` for the
+operator whose kernel is the cokernel of $`D_u`. A Floer pair of pants is the case where $`K_s`,
+$`K_t` are the components of the pair-of-pants perturbation on all of $`S`. -/
 theorem exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_add
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : Puncture → ℝ≥0}

@@ -9,75 +9,81 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.GluedSolution
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Sobolev.Exhaustion
 import TauCeti.Analysis.Normed.Operator.ApproximateInverse
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PSS planes converging to a broken plane are glued solutions
 
-Let `u` be a Floer plane on the positive PSS plane `ℂ`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose
-end converges exponentially to a one-periodic orbit `x`, and `v` a Floer cylinder breaking off that
-end at `x`. Gluing the broken configuration `(u, v)` starts from the pre-glued plane
-`w_R = preglueEnd x u v R` (`TauCeti.Floer.PSSPlane.preglueEnd`). Given right inverses of the
-linearized operators `D_{w_R} : W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)`, `2 < p < ∞`, of norm bounded
-independently of `R`, the solutions near `w_R` form a graph over the kernel of `D_{w_R}`, uniformly
-in `R`: there is `r > 0` such that the solutions `w_R + ξ` of the Floer equation in the orthonormal
-frame with `‖ξ‖ ≤ r` are determined by their kernel components `ξ - Q (D_{w_R} ξ)`, and every
-kernel element of norm at most `r / 2` is the kernel component of one of them
-(`TauCeti.Floer.PSSPlane.`
-`exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq`). This
-file proves that a sequence of Floer planes converging to the broken configuration in `W^{1,p}`
-enters that graph: it is eventually in the image of the gluing construction.
+Let $`u` be a Floer plane on the positive PSS plane $`\mathbb{C}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose end converges exponentially to a
+one-periodic orbit $`x`, and $`v` a Floer cylinder breaking off that end at $`x`. Gluing the broken
+configuration $`(u, v)` starts from the pre-glued plane
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` ({name}`TauCeti.Floer.PSSPlane.preglueEnd`). Given
+right inverses of the linearized operators
+$`D_{w_R} : W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)`, $`2 < p < \infty`, of norm bounded
+independently of $`R`, the solutions near $`w_R` form a graph over the kernel of $`D_{w_R}`,
+uniformly in $`R`: there is $`r > 0` such that the solutions $`w_R + \xi` of the Floer equation in
+the orthonormal frame with $`\|\xi\| \le r` are determined by their kernel components
+$`\xi - Q (D_{w_R} \xi)`, and every kernel element of norm at most $`r / 2` is the kernel component
+of one of them ({name}`TauCeti.Floer.PSSPlane`
+{name (full := TauCeti.Floer.PSSPlane.exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq)}`exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq`).
+This file proves that a sequence of Floer planes converging to the broken configuration in
+$`W^{1,p}` enters that graph: it is eventually in the image of the gluing construction.
 
-Let `w_k` be `C²` maps of the plane solving the Floer equation, and `R_k → ∞` gluing parameters
-such that the orthonormal jets `(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` of the differences
-`ξ_k = w_k - w_{R_k}` eventually lie in `Lᵖ(ℂ, ρ ds dt)` for the cylindrical weight `ρ` of the
-plane, with `Lᵖ` norms tending to zero.
+Let $`w_k` be $`C^2` maps of the plane solving the Floer equation, and $`R_k \to \infty` gluing
+parameters such that the orthonormal jets
+$`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)` of the differences
+$`\xi_k = w_k - w_{R_k}` eventually lie in $`L^p(\mathbb{C}, \rho ds dt)` for the cylindrical weight
+$`\rho` of the plane, with $`L^p` norms tending to zero.
 
-* **The differences lie in `W^{1,p}(ℂ)`.** Although `ξ_k` need not be compactly supported, the
-  class of its jet is an element of `W^{1,p}(ℂ)`
-  (`TauCeti.Floer.PSSPlane.toLp_orthonormalJet_mem_W1p`), whose norm, the `Lᵖ` norm of the jet,
-  tends to zero, so it is eventually at most any given `δ > 0`
-  (`TauCeti.ConformalSobolev.eventually_exists_ae_eq_orthonormalJet_and_norm_le`).
-* **The planes are weak solutions near `w_{R_k}`.** Each `w_k` is a classical solution, so
-  `w_{R_k} + ξ_k` solves the Floer equation in the orthonormal frame
-  (`TauCeti.SymplecticForm.ae_floerConformal_add_of_floerOperator_eq_zero`).
-* **The kernel components tend to zero.** The linearized operators `D_{w_R}` are bounded uniformly
-  in `R` (`TauCeti.SymplecticForm.norm_floerConformalW1pOperator_apply_le`), since their coefficient
-  fields are bounded through the uniform bound on `ρ^(-1/2) ∂t w_R`
-  (`TauCeti.Floer.PSSPlane.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`),
-  and the right inverses `Q` have norm at most `C₁`, so the kernel components
-  `ξ_k - Q (D_{w_{R_k}} ξ_k)` tend to zero as well.
-* **Surjectivity of the gluing construction.** So for every `ε > 0` and every large `k`, `ξ_k` has
-  norm at most `ε`, its kernel component has norm at most `ε`, and `ξ_k` is the only solution in
-  the ball of radius `r` with that kernel component
-  (`TauCeti.Floer.PSSPlane.`
-  `exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`). For
-  `ε ≤ r / 2` this says that `w_k` is the solution which the gluing construction attaches to a
-  kernel element of norm at most `r / 2`.
+* *The differences lie in $`W^{1,p}(\mathbb{C})`.* Although $`\xi_k` need not be compactly
+  supported, the class of its jet is an element of $`W^{1,p}(\mathbb{C})`
+  ({name}`TauCeti.Floer.PSSPlane.toLp_orthonormalJet_mem_W1p`), whose norm, the $`L^p` norm of the
+  jet, tends to zero, so it is eventually at most any given $`\delta > 0`
+  ({name}`TauCeti.ConformalSobolev.eventually_exists_ae_eq_orthonormalJet_and_norm_le`).
+* *The planes are weak solutions near $`w_{R_k}`.* Each $`w_k` is a classical solution, so
+  $`w_{R_k} + \xi_k` solves the Floer equation in the orthonormal frame
+  ({name}`TauCeti.SymplecticForm.ae_floerConformal_add_of_floerOperator_eq_zero`).
+* *The kernel components tend to zero.* The linearized operators $`D_{w_R}` are bounded uniformly in
+  $`R` ({name}`TauCeti.SymplecticForm.norm_floerConformalW1pOperator_apply_le`), since their
+  coefficient fields are bounded through the uniform bound on $`\rho^{-1/2} \partial t w_R`
+  ({name}`TauCeti.Floer.PSSPlane.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`),
+  and the right inverses $`Q` have norm at most $`C_1`, so the kernel components
+  $`\xi_k - Q(D_{w_{R_k}} \xi_k)` tend to zero as well.
+* *Surjectivity of the gluing construction.* So for every $`\varepsilon > 0` and every large $`k`,
+  $`\xi_k` has norm at most $`\varepsilon`, its kernel component has norm at most $`\varepsilon`,
+  and $`\xi_k` is the only solution in the ball of radius $`r` with that kernel component
+  ({name}`TauCeti.Floer.PSSPlane`
+  {forward (full := TauCeti.Floer.PSSPlane.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`).
+  For $`\varepsilon \le r / 2` this says that $`w_k` is the solution which the gluing construction
+  attaches to a kernel element of norm at most $`r / 2`.
 
-This is the argument of `TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd` at the end
-of a pair of pants, carried over to the end of a plane, which in the real coordinates has no
-puncture besides its end.
+This is the argument of {name}`TauCeti.SymplecticForm`
+{forward (full := TauCeti.Floer.PSSPlane.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`
+at the end of a pair of pants, carried over to the end of a plane, which in the real coordinates has
+no puncture besides its end.
 
-The convergence of the jets of `w_k - w_{R_k}` in `Lᵖ(ℂ, ρ ds dt)` is a hypothesis. It does not
-involve the Floer data: it follows from the convergence of the `w_k` to the broken configuration in
-`C¹` with exponential bounds along the neck and the end, the a priori estimate behind the gluing
-theorem (`TauCeti.Floer.PSSPlane.`
-`eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`).
+The convergence of the jets of $`w_k - w_{R_k}` in $`L^p(\mathbb{C}, \rho ds dt)` is a hypothesis.
+It does not involve the Floer data: it follows from the convergence of the $`w_k` to the broken
+configuration in $`C^1` with exponential bounds along the neck and the end, the a priori estimate
+behind the gluing theorem ({name}`TauCeti.Floer.PSSPlane`
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Convergence")}`TauCeti.Floer.PSSPlane.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`).
 The target is a symplectic vector space.
 
 ## Main results
 
-* `TauCeti.Floer.PSSPlane.`
-  `exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`:
-  Floer planes converging to a broken plane in `W^{1,p}` are eventually glued solutions.
+* {name}`TauCeti.Floer.PSSPlane`
+  {forward (full := TauCeti.Floer.PSSPlane.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`:
+  Floer planes converging to a broken plane in $`W^{1,p}` are eventually glued solutions.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   gluing of Floer cylinders to the ends of the PSS planes.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the surjectivity of the gluing map.
 -/
 
@@ -94,8 +100,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {Je : ℝ → V → AlmostComplexStructure V} {r : ℝ} {Ks Kt : ℝ × ℝ → V → ℝ}
 
 /-- The linearized operators along the pre-glued planes are bounded uniformly in the gluing
-parameter: their coefficient fields are bounded by the bounds on `J`, on the derivatives `J'` and
-`G'`, and on `ρ^(-1/2) ∂t w_R`. -/
+parameter: their coefficient fields are bounded by the bounds on {lean}`J`, on the derivatives
+{lean}`J'` and {lean}`G'`, and on $`\rho^{-1/2} \partial t w_R`. -/
 private theorem exists_nonneg_eventually_norm_floerConformalW1pOperator_preglueEnd_apply_le
     (ω : SymplecticForm V) {x X : ℝ → V} (hx : ∀ t, HasDerivAt x (X t) t) (hxp : Periodic x 1)
     {u v : ℝ × ℝ → V} (hu : ContDiff ℝ 1 u) (hv : ContDiff ℝ 1 v)
@@ -138,22 +144,24 @@ private theorem exists_nonneg_eventually_norm_floerConformalW1pOperator_preglueE
     (fun z y ↦ (hJC z y).trans (le_max_left _ _)) hJ hJ'K hG hG'K hKs hKt
     (ae_of_all _ fun z ↦ (hBR z).trans (le_max_left _ _)) y
 
-/-- **Floer planes converging to a broken plane are glued solutions.** Let `2 < p < ∞`. Under the
-hypotheses of `TauCeti.Floer.PSSPlane.`
-`exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq`, with `u`
-and `v` of class `C²`, let `w_k` be maps of class `C²` on the plane solving the Floer equation, and
-`R_k → ∞` gluing parameters such that the orthonormal jets of `w_k - w_{R_k}`, for the pre-glued
-planes `w_{R_k} = preglueEnd x u v R_k`, eventually lie in `Lᵖ(ℂ, ρ ds dt)` for the cylindrical
-weight `ρ` of the plane, with `Lᵖ` norms tending to zero.
+/-- *Floer planes converging to a broken plane are glued solutions.* Let $`2 < p < \infty`. Under
+the hypotheses of {name}`TauCeti.Floer.PSSPlane`
+{name}`exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq`,
+with {lean}`u` and {lean}`v` of class $`C^2`, let $`w_k` be maps of class $`C^2` on the plane
+solving the Floer equation, and $`R_k \to \infty` gluing parameters such that the orthonormal jets
+of $`w_k - w_{R_k}`, for the pre-glued planes $`w_{R_k} = \operatorname{preglueEnd}(x, u, v, R_k)`,
+eventually lie in $`L^p(\mathbb{C}, \rho ds dt)` for the cylindrical weight $`\rho` of the plane,
+with $`L^p` norms tending to zero.
 
-Then there is `δ > 0`, the radius of the gluing theorem, such that for every `ε > 0` and every
-large `k` the following holds for some right inverse `Q` of the linearized operator
-`D_{w_{R_k}}` along the pre-glued plane, of norm at most `C₁`. The class `ξ ∈ W^{1,p}(ℂ)` of the
-orthonormal jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel component
-`ξ - Q (D_{w_{R_k}} ξ)` has norm at most `ε`, `w_{R_k} + ξ` solves the Floer equation in the
-orthonormal frame, and `ξ` is the only such solution of norm at most `δ` with that kernel
-component. For `ε ≤ δ / 2`, `w_k` is thus the solution that the gluing construction attaches to a
-kernel element of norm at most `δ / 2`. -/
+Then there is $`\delta > 0`, the radius of the gluing theorem, such that for every
+$`\varepsilon > 0` and every large $`k` the following holds for some right inverse $`Q` of the
+linearized operator $`D_{w_{R_k}}` along the pre-glued plane, of norm at most {lean}`C₁`. The class
+$`\xi \in W^{1,p}(\mathbb{C})` of the orthonormal jet of $`w_k - w_{R_k}` has norm at most
+$`\varepsilon`, its kernel component $`\xi - Q(D_{w_{R_k}} \xi)` has norm at most $`\varepsilon`,
+$`w_{R_k} + \xi` solves the Floer equation in the orthonormal frame, and $`\xi` is the only such
+solution of norm at most $`\delta` with that kernel component. For $`\varepsilon \le \delta / 2`,
+$`w_k` is thus the solution that the gluing construction attaches to a kernel element of norm at
+most $`\delta / 2`. -/
 theorem exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd
     (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))

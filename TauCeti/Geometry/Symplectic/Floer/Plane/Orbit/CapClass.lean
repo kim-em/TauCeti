@@ -12,78 +12,87 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Energy
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Topology.Path.Extend.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a PSS plane at cap classes of its asymptotic loop
 
-Let `v` be a smooth map of the plane into a compact manifold `M`, with end lift
-`φ(z) = exp (2π ε z)` of a PSS plane `p` of end sign `ε = ±1`, whose end loops
-`t ↦ v(φ(ε s + i t))` converge to a loop `γ` as `s → ∞`, as a finite-energy PSS plane converges to
-its asymptotic orbit. The plane sweeps out a disc bounding `γ`, whose cap class `u`
-(`TauCeti.Floer.PSSPlane.capClass`) is the cap of `γ` given by the plane. The PSS maps and the unit
-of the pair-of-pants product count planes `v` in the class `κ -ᵥ u` of the period group relative to
-a reference cap class `κ` of the orbit (`TauCeti.Geometry.Symplectic.Floer.Cap.Unit`). This file
-computes the area of `u` and writes the energy identity of a PSS plane in these terms.
+Let $`v` be a smooth map of the plane into a compact manifold $`M`, with end lift
+$`\varphi(z) = \exp(2\pi \varepsilon z)` of a PSS plane $`p` of end sign $`\varepsilon = \pm1`,
+whose end loops $`t \mapsto v(\varphi(\varepsilon s + i t))` converge to a loop $`\gamma` as
+$`s \to \infty`, as a finite-energy PSS plane converges to its asymptotic orbit. The plane sweeps
+out a disc bounding $`\gamma`, whose cap class $`u` ({name}`TauCeti.Floer.PSSPlane.capClass`) is the
+cap of $`\gamma` given by the plane. The PSS maps and the unit of the pair-of-pants product count
+planes $`v` in the class $`\kappa -_v u` of the period group relative to a reference cap class
+$`\kappa` of the orbit ({module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Unit`). This file
+computes the area of $`u` and writes the energy identity of a PSS plane in these terms.
 
-* **The area of the cap class of a plane.** If the end loops converge in `C¹` through a chart, `σ`
-  is a closed `C¹` two-form and `ω` a homomorphism on `H₂(M; ℤ)` agreeing with the integral of `σ`
-  on spheres, then the integrals of `v^* σ` over the discs `D_R = {‖w‖ ≤ exp (2πR)}` converge to
-  `-ε` times the area of `u`
-  (`TauCeti.Floer.PSSPlane.tendsto_setIntegral_closedBall_area_capClass`), so that, if `v^* σ` is
-  integrable, `area u = -ε ∫ v^* σ`
-  (`TauCeti.Floer.PSSPlane.area_capClass_eq_neg_endSign_mul_integral`). The cap classes of
-  `TauCeti.Floer.SphericalCapClass` are oriented from the loop to the centre, so with discs
-  oriented from their centre this is `ε ∫ v^* σ`, the area of the plane oriented as its end.
-* **The energy identity at cap classes.** For the perturbation `K` of the plane built from a
-  Hamiltonian `H`, and every cap class `κ` of `γ`,
+* *The area of the cap class of a plane.* If the end loops converge in $`C^1` through a chart,
+  $`\sigma` is a closed $`C^1` two-form and $`\omega` a homomorphism on $`H_2(M; \mathbb{Z})`
+  agreeing with the integral of $`\sigma` on spheres, then the integrals of $`v^* \sigma` over the
+  discs $`D_R = \{\|w\| \le \exp(2\pi R)\}` converge to $`-\varepsilon` times the area of $`u`
+  ({forward}`TauCeti.Floer.PSSPlane.tendsto_setIntegral_closedBall_area_capClass`), so that, if
+  $`v^* \sigma` is integrable, $`\operatorname{area}(u) = -\varepsilon \int v^* \sigma`
+  ({forward}`TauCeti.Floer.PSSPlane.area_capClass_eq_neg_endSign_mul_integral`). The cap classes of
+  {name}`TauCeti.Floer.SphericalCapClass` are oriented from the loop to the centre, so with discs
+  oriented from their centre this is $`\varepsilon \int v^* \sigma`, the area of the plane oriented
+  as its end.
+* *The energy identity at cap classes.* For the perturbation $`K` of the plane built from a
+  Hamiltonian $`H`, and every cap class $`\kappa` of $`\gamma`,
 
-  `∫ E = ε (A_H(γ, κ) + ω(κ -ᵥ u)) - ∫ R_K(v)`
+  $`\int E = \varepsilon (A_H(\gamma, \kappa) + \omega(\kappa -_v u)) - \int R_K(v)`
 
-  (`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area` in
-  `TauCeti.SmoothTwoForm.IsNondegenerate`), where `A_H(γ, κ)` is the capped action
-  `TauCeti.Floer.SphericalCapClass.action`. For `κ = u` the area term vanishes, leaving
-  `ε A_H(γ, u) - ∫ R_K(v)`.
-* **Energy cutoff and action bound.** With `|H| ≤ B` the integrated curvature is at most `B` in
-  absolute value, so the energy is at most `ε (A_H(γ, κ) + ω(κ -ᵥ u)) + B`
-  (`integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_add_area_add`), and for
-  a solution of the Floer equation with tamed almost complex structures, whose energy is
-  nonnegative, `-B ≤ ε (A_H(γ, κ) + ω(κ -ᵥ u))`
-  (`neg_le_endSign_mul_action_add_area_pssPlanePerturbation`). So the areas of the classes in
-  which the Floer planes into a capped orbit are counted are bounded above on the negative plane
-  and below on the positive plane, and bounding them in the other direction bounds the energy.
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area)}`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area`
+  in {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), where $`A_H(\gamma, \kappa)` is the capped
+  action {name}`TauCeti.Floer.SphericalCapClass.action`. For $`\kappa = u` the area term vanishes,
+  leaving $`\varepsilon A_H(\gamma, u) - \int R_K(v)`.
+* *Energy cutoff and action bound.* With $`|H| \le B` the integrated curvature is at most $`B` in
+  absolute value, so the energy is at most
+  $`\varepsilon (A_H(\gamma, \kappa) + \omega(\kappa -_v u)) + B`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_add_area_add)}`integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_add_area_add`),
+  and for a solution of the Floer equation with tamed almost complex structures, whose energy is
+  nonnegative, $`-B \le \varepsilon (A_H(\gamma, \kappa) + \omega(\kappa -_v u))`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_le_endSign_mul_action_add_area_pssPlanePerturbation)}`neg_le_endSign_mul_action_add_area_pssPlanePerturbation`).
+  So the areas of the classes in which the Floer planes into a capped orbit are counted are bounded
+  above on the negative plane and below on the positive plane, and bounding them in the other
+  direction bounds the energy.
 
-**The proof.** The cap class of a plane does not change along a continuous family of planes with
-the same end loops (`TauCeti.Floer.PSSPlane.capClass_eq_of_continuous`). Along the radial maps
-`z ↦ (1 - μ + μ β(|z|² - 1)) z`, with `β` the smooth transition, the plane is deformed into one
-which is constant on the unit disc and agrees with `v` outside the disc of radius `√2`. The end
-loops of the deformed plane are constant below the height `0`, so they trace the free homotopy of
-loops of the half-cylinder `[0, ∞) × [0, 1]`, along which lifting the trivial cap of the constant
-loop subtracts the integral of `σ` over the half-cylinder from its area
-(`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`). Up to the height
-`T ≥ 1` the end loops of the deformed plane are a radial reparametrization of the end disc of `v`
-at `T`, so their integral is `ε ∫_{D_T} v^* σ` (`TauCeti.rectangleIntegral_comp_endDisc`). The
-energy identity is then the energy identity of a PSS plane at its asymptotic loop
-(`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation`) with its
-area term rewritten.
+*The proof.* The cap class of a plane does not change along a continuous family of planes with the
+same end loops ({name}`TauCeti.Floer.PSSPlane.capClass_eq_of_continuous`). Along the radial maps
+$`z \mapsto (1 - \mu + \mu \beta(|z|^2 - 1)) z`, with $`\beta` the smooth transition, the plane is
+deformed into one which is constant on the unit disc and agrees with $`v` outside the disc of radius
+$`\sqrt{2}`. The end loops of the deformed plane are constant below the height $`0`, so they trace
+the free homotopy of loops of the half-cylinder $`[0, \infty) \times [0, 1]`, along which lifting
+the trivial cap of the constant loop subtracts the integral of $`\sigma` over the half-cylinder from
+its area ({name}`TauCeti.Floer.RawCap.tendsto_rectangleIntegral_area_sub_area_transportAlong`). Up
+to the height $`T \ge 1` the end loops of the deformed plane are a radial reparametrization of the
+end disc of $`v` at $`T`, so their integral is $`\varepsilon \int_{D_T} v^* \sigma`
+({name}`TauCeti.rectangleIntegral_comp_endDisc`). The energy identity is then the energy identity of
+a PSS plane at its asymptotic loop
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation`)
+with its area term rewritten.
 
 ## Main results
 
-* `TauCeti.Floer.PSSPlane.tendsto_setIntegral_closedBall_area_capClass`,
-  `TauCeti.Floer.PSSPlane.area_capClass_eq_neg_endSign_mul_integral`: the area of the cap class of
-  a plane.
-* `integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area` in
-  `TauCeti.SmoothTwoForm.IsNondegenerate`: the energy identity of a PSS plane at cap classes of its
-  asymptotic loop.
-* `integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_add_area_add` and
-  `neg_le_endSign_mul_action_add_area_pssPlanePerturbation` in
-  `TauCeti.SmoothTwoForm.IsNondegenerate`: the energy cutoff and the capped action bound.
+* {forward}`TauCeti.Floer.PSSPlane.tendsto_setIntegral_closedBall_area_capClass`,
+  {forward}`TauCeti.Floer.PSSPlane.area_capClass_eq_neg_endSign_mul_integral`: the area of the cap
+  class of a plane.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area)}`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area`
+  in {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: the energy identity of a PSS plane at cap
+  classes of its asymptotic loop.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_add_area_add)}`integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_add_area_add`
+  and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_le_endSign_mul_action_add_area_pssPlanePerturbation)}`neg_le_endSign_mul_action_add_area_pssPlanePerturbation`
+  in {name}`TauCeti.SmoothTwoForm.IsNondegenerate`: the energy cutoff and the capped action bound.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   planes of the PSS maps, their classes and their energy.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS Colloquium
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS Colloquium
   Publications 52, 2012, Section 12.1, on the PSS isomorphism and capped orbits.
 -/
 
@@ -98,14 +107,15 @@ namespace TauCeti.Floer.PSSPlane
 
 /-! ### Squashing the unit disc to the pole -/
 
-/-- The radial factor `1 - μ + μ β(|z|² - 1)` of `TauCeti.Floer.PSSPlane.squash`, with `β` the
-smooth transition: it is `1` where `|z|² ≥ 2`, and `1 - μ` where `|z| ≤ 1`. -/
+/-- The radial factor $`1 - \mu + \mu \beta(|z|^2 - 1)` of {forward}`TauCeti.Floer.PSSPlane.squash`,
+with $`\beta` the smooth transition: it is $`1` where $`|z|^2 \ge 2`, and $`1 - \mu` where
+$`|z| \le 1`. -/
 private def squashFactor (μ : ℝ) (z : ℝ × ℝ) : ℝ :=
   1 - μ + μ * smoothTransition (z.1 ^ 2 + z.2 ^ 2 - 1)
 
-/-- The radial map `z ↦ (1 - μ + μ β(|z|² - 1)) z` of the plane: the identity for `μ = 0` and
-outside the disc of radius `√2`, and for `μ = 1` the map which squashes the unit disc to the
-pole. -/
+/-- The radial map $`z \mapsto (1 - \mu + \mu \beta(|z|^2 - 1)) z` of the plane: the identity for
+$`\mu = 0` and outside the disc of radius $`\sqrt{2}`, and for $`\mu = 1` the map which squashes the
+unit disc to the pole. -/
 private def squash (μ : ℝ) (z : ℝ × ℝ) : ℝ × ℝ :=
   squashFactor μ z • z
 
@@ -122,8 +132,8 @@ private theorem contDiff_squash (μ : ℝ) {n : ℕ∞} : ContDiff ℝ n (squash
   have := smoothTransition.contDiff (n := n)
   fun_prop
 
-/-- The point `φ(ε s + i t)` of the end lift at height `s` and angle `t`, in the real coordinates
-of the plane, has squared norm `exp (4π s)`. -/
+/-- The point $`\varphi(\varepsilon s + i t)` of the end lift at height {lean}`s` and angle
+{lean}`t`, in the real coordinates of the plane, has squared norm $`\exp(4\pi s)`. -/
 private theorem fst_sq_add_snd_sq_endPoint (p : PSSPlane) (s t : ℝ) :
     (Complex.equivRealProdCLM (p.cylindricalEndLift (↑(p.endSign * s) + ↑t * Complex.I))).1 ^ 2 +
       (Complex.equivRealProdCLM
@@ -136,7 +146,7 @@ private theorem fst_sq_add_snd_sq_endPoint (p : PSSPlane) (s t : ℝ) :
     abs_of_pos (Real.exp_pos _), ← Real.exp_natCast_mul]
   ring_nf
 
-/-- Beyond the height `1` of the end, the squashing maps are the identity. -/
+/-- Beyond the height $`1` of the end, the squashing maps are the identity. -/
 private theorem squash_endPoint_of_one_le (p : PSSPlane) (μ : ℝ) {s : ℝ} (hs : 1 ≤ s) (t : ℝ) :
     squash μ (Complex.equivRealProdCLM
         (p.cylindricalEndLift (↑(p.endSign * s) + ↑t * Complex.I))) =
@@ -147,9 +157,9 @@ private theorem squash_endPoint_of_one_le (p : PSSPlane) (μ : ℝ) {s : ℝ} (h
     smoothTransition.one_of_one_le (by linarith)]
   simp
 
-/-- The squashing map `squash 1` sends the end circles below the height `0` to the pole, and reads
-along each end circle as the end disc at a height `T`, through the radial reparametrization
-`s ↦ β(exp (4π s) - 1) exp (2π (s - T))`. -/
+/-- The squashing map {lean}`squash 1` sends the end circles below the height $`0` to the pole, and
+reads along each end circle as the end disc at a height {lean}`T`, through the radial
+reparametrization $`s \mapsto \beta(\exp(4\pi s) - 1) \exp(2\pi (s - T))`. -/
 private theorem squash_one_endPoint (p : PSSPlane) (T s t : ℝ) :
     squash 1 (Complex.equivRealProdCLM
         (p.cylindricalEndLift (↑(p.endSign * s) + ↑t * Complex.I))) =
@@ -174,14 +184,14 @@ variable {X : Type} [TopologicalSpace X] {y : X} {γ : Path y y} {v : ℝ × ℝ
     (TopCat.of X) →+ ℤ)
 
 omit [TopologicalSpace X] in
-/-- Beyond the height `1`, the end loops of a squashed plane are those of the plane. -/
+/-- Beyond the height $`1`, the end loops of a squashed plane are those of the plane. -/
 private theorem endLoopMap_comp_squash_of_one_le (p : PSSPlane) (v : ℝ × ℝ → X) (μ : ℝ)
     {z : ℝ × ℝ} (hz : 1 ≤ z.1) : p.endLoopMap (v ∘ squash μ) z = p.endLoopMap v z := by
   rw [endLoopMap_apply, endLoopMap_apply, comp_apply, squash_endPoint_of_one_le p μ hz]
 
 omit [TopologicalSpace X] in
-/-- Below the height `0`, the end loops of the plane squashed by `squash 1` are constant at the
-image of the pole. -/
+/-- Below the height $`0`, the end loops of the plane squashed by {lean}`squash 1` are constant at
+the image of the pole. -/
 private theorem endLoopMap_comp_squash_one_of_nonpos (p : PSSPlane) (v : ℝ × ℝ → X) {z : ℝ × ℝ}
     (hz : z.1 ≤ 0) : p.endLoopMap (v ∘ squash 1) z = v 0 := by
   have h1 : Real.exp (4 * π * z.1) - 1 ≤ 0 := by
@@ -198,9 +208,9 @@ private theorem tendsto_endLoopMap_comp_squash (p : PSSPlane)
   (hγ t).congr' ((tendsto_fst.eventually (eventually_ge_atTop 1)).mono
     fun _ hz ↦ (endLoopMap_comp_squash_of_one_le p v μ hz).symm)
 
-/-- **Squashing the unit disc to the pole does not change the cap class of a plane**: the planes
-`v ∘ squash μ`, `μ ∈ [0, 1]`, form a continuous family with the end loops of `v` beyond the
-height `1`. -/
+/-- *Squashing the unit disc to the pole does not change the cap class of a plane*: the planes
+$`v \circ \operatorname{squash}(\mu)`, $`\mu \in [0, 1]`, form a continuous family with the end
+loops of {lean}`v` beyond the height $`1`. -/
 private theorem capClass_comp_squash (p : PSSPlane) (hv : Continuous v)
     (hγ : ∀ t : unitInterval, Tendsto (p.endLoopMap v) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t))) :
     p.capClass ω c hv hγ =
@@ -242,9 +252,9 @@ variable {E H V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ((⊤ : ℕ∞) : WithTop ℕ∞)} {ξ : ℝ → V}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M] in
-/-- Up to the height `T ≥ 1`, the end loops of the plane squashed by `squash 1` sweep out the disc
-`D_T` of the plane, through a radial reparametrization of its end disc: their integral of `σ` over
-`[0, T] × [0, 1]` is `ε ∫_{D_T} v^* σ`. -/
+/-- Up to the height $`T \ge 1`, the end loops of the plane squashed by {lean}`squash 1` sweep out
+the disc $`D_T` of the plane, through a radial reparametrization of its end disc: their integral of
+{lean}`σ` over $`[0, T] \times [0, 1]` is $`\varepsilon \int_{D_T} v^* \sigma`. -/
 private theorem rectangleIntegral_endLoopMap_comp_squash_one (p : PSSPlane)
     (hσ : IsSmoothForm I 0 σ) (hv : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 v) {T : ℝ} (hT : 1 ≤ T) :
     rectangleIntegral σ (p.endLoopMap (v ∘ squash 1)) (0, 0) (T, 1) =
@@ -269,13 +279,15 @@ private theorem rectangleIntegral_endLoopMap_comp_squash_one (p : PSSPlane)
     (hv.comp (p.contDiff_endDisc T).contMDiff) hρ, hρ0, hρT,
     rectangleIntegral_comp_endDisc hσ isOpen_univ hv.contMDiffOn T (subset_univ _), smul_eq_mul]
 
-/-- **The area of the cap class of a plane is the limit of its areas over discs.** Let `v` be a
-smooth map of the plane into a compact manifold whose end loops `t ↦ v(φ(ε s + i t))` converge to
-the loop `γ` as `s → ∞`, jointly in the angle, and in `C¹` through a chart `Φ` to a smooth loop
-`ξ` of its target. Let `σ` be a closed `C¹` two-form and `ω` a homomorphism on `H₂(M; ℤ)` that
-agrees with the integral of `σ` on the Hurewicz classes of spheres. If `γ` has a smooth based cap,
-then the integrals of `v^* σ` over the discs `D_R = {‖w‖ ≤ exp (2πR)}` converge, as `R → ∞`, to
-`-ε` times the area of the cap class of the plane. -/
+/-- *The area of the cap class of a plane is the limit of its areas over discs.* Let {lean}`v` be a
+smooth map of the plane into a compact manifold whose end loops
+$`t \mapsto v(\varphi(\varepsilon s + i t))` converge to the loop {lean}`γ` as $`s \to \infty`,
+jointly in the angle, and in $`C^1` through a chart {lean}`Φ` to a smooth loop {lean}`ξ` of its
+target. Let {lean}`σ` be a closed $`C^1` two-form and {lean}`ω` a homomorphism on
+$`H_2(M; \mathbb{Z})` that agrees with the integral of {lean}`σ` on the Hurewicz classes of spheres.
+If {lean}`γ` has a smooth based cap, then the integrals of $`v^* \sigma` over the discs
+$`D_R = \{\|w\| \le \exp(2\pi R)\}` converge, as $`R \to \infty`, to $`-\varepsilon` times the area
+of the cap class of the plane. -/
 theorem tendsto_setIntegral_closedBall_area_capClass (p : PSSPlane)
     (hv : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) v)
     (hγ : ∀ t : unitInterval, Tendsto (p.endLoopMap v) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t)))
@@ -329,11 +341,12 @@ theorem tendsto_setIntegral_closedBall_area_capClass (p : PSSPlane)
   rw [rectangleIntegral_endLoopMap_comp_squash_one p (hσ.of_le (by simp)) (hv.of_le (by simp)) hT,
     ← mul_assoc, endSign_mul_endSign, one_mul]
 
-/-- **The area of the cap class of a plane.** Under the hypotheses of
-`TauCeti.Floer.PSSPlane.tendsto_setIntegral_closedBall_area_capClass`, if the pullback `v^* σ` is
-integrable over the plane, then the cap class of the plane has area `-ε ∫ v^* σ`. With discs
-oriented from their centre, as in the capped action, this is `ε ∫ v^* σ`, the integral of `σ`
-over the plane oriented as its end. -/
+/-- *The area of the cap class of a plane.* Under the hypotheses of
+{name}`TauCeti.Floer.PSSPlane.tendsto_setIntegral_closedBall_area_capClass`, if the pullback
+$`v^* \sigma` is integrable over the plane, then the cap class of the plane has area
+$`-\varepsilon \int v^* \sigma`. With discs oriented from their centre, as in the capped action,
+this is $`\varepsilon \int v^* \sigma`, the integral of {lean}`σ` over the plane oriented as its
+end. -/
 theorem area_capClass_eq_neg_endSign_mul_integral (p : PSSPlane)
     (hv : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) v)
     (hγ : ∀ t : unitInterval, Tendsto (p.endLoopMap v) (atTop ×ˢ 𝓝 (t : ℝ)) (𝓝 (γ t)))
@@ -378,22 +391,23 @@ variable {E G V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {p : PSSPlane} {H : ℝ → M → ℝ} {y : M} {γ : Path y y} {v : ℝ × ℝ → M}
   {Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V ((⊤ : ℕ∞) : WithTop ℕ∞)} {ξ : ℝ → V}
 
-/-- **The energy identity of a PSS plane at cap classes of its asymptotic loop.** Let `ω` be a
-closed nondegenerate two-form on a compact manifold `M`, `a` a homomorphism on `H₂(M; ℤ)` that
-agrees with the integral of `ω` on the Hurewicz classes of spheres, and `H` a period-one `C¹`
-Hamiltonian. Let `v` be a smooth map of the plane whose end loops converge to the loop `γ`, as in
-`TauCeti.Floer.PSSPlane.area_capClass_eq_neg_endSign_mul_integral`, and whose Floer energy density
-for the perturbation of the PSS plane `p` and symplectic area density are integrable. Then for
-every cap class `κ` of `γ`
+/-- *The energy identity of a PSS plane at cap classes of its asymptotic loop.* Let {lean}`ω` be a
+closed nondegenerate two-form on a compact manifold {lean}`M`, {lean}`a` a homomorphism on
+$`H_2(M; \mathbb{Z})` that agrees with the integral of {lean}`ω` on the Hurewicz classes of spheres,
+and {lean}`H` a period-one $`C^1` Hamiltonian. Let {lean}`v` be a smooth map of the plane whose end
+loops converge to the loop {lean}`γ`, as in
+{name}`TauCeti.Floer.PSSPlane.area_capClass_eq_neg_endSign_mul_integral`, and whose Floer energy
+density for the perturbation of the PSS plane {lean}`p` and symplectic area density are integrable.
+Then for every cap class {lean}`κ` of {lean}`γ`
 
-`∫ E = ε (A_H(γ, κ) + a(κ -ᵥ u)) - ∫ R_K(v)`,
+$`\int E = \varepsilon (A_H(\gamma, \kappa) + a(\kappa -_v u)) - \int R_K(v)`,
 
-where `ε` is the sign of the end of `p`, `A_H(γ, κ)` is the capped action
-`TauCeti.Floer.SphericalCapClass.action`, `u` is the cap class of the plane
-(`TauCeti.Floer.PSSPlane.capClass`) and `a(κ -ᵥ u)` is the area of the class of the period group by
-which `κ` differs from it, the class in which the plane is counted relative to the reference cap
-class `κ`. For `κ = u` the area term vanishes and the energy is `ε` times the capped action of `γ`
-capped by the plane, minus `∫ R_K(v)`. -/
+where $`\varepsilon` is the sign of the end of {lean}`p`, $`A_H(\gamma, \kappa)` is the capped
+action {name}`TauCeti.Floer.SphericalCapClass.action`, $`u` is the cap class of the plane
+({name}`TauCeti.Floer.PSSPlane.capClass`) and $`a(\kappa -_v u)` is the area of the class of the
+period group by which {lean}`κ` differs from it, the class in which the plane is counted relative to
+the reference cap class {lean}`κ`. For $`\kappa = u` the area term vanishes and the energy is
+$`\varepsilon` times the capped action of {lean}`γ` capped by the plane, minus $`\int R_K(v)`. -/
 theorem integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
@@ -446,11 +460,12 @@ theorem integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_a
   linear_combination -(∫ z, ω.val (v z) ![mfderiv 𝓘(ℝ, ℝ × ℝ) I v z (1, 0),
     mfderiv 𝓘(ℝ, ℝ × ℝ) I v z (0, 1)]) * (endSign_mul_endSign p)
 
-/-- **The energy cutoff of a PSS plane at cap classes of its asymptotic loop.** Under the
-hypotheses of `integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area`,
-if `|H| ≤ B` then the energy of `v` is at most `ε (A_H(γ, κ) + a(κ -ᵥ u)) + B`, where `u` is the
-cap class of the plane: bounding the capped action of `γ` and the area of the class in which the
-plane is counted bounds its energy. -/
+/-- *The energy cutoff of a PSS plane at cap classes of its asymptotic loop.* Under the hypotheses
+of {name}`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area`, if
+$`|H| \le B` then the energy of {lean}`v` is at most
+$`\varepsilon (A_H(\gamma, \kappa) + a(\kappa -_v u)) + B`, where $`u` is the cap class of the
+plane: bounding the capped action of {lean}`γ` and the area of the class in which the plane is
+counted bounds its energy. -/
 theorem integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_add_area_add
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
@@ -479,17 +494,18 @@ theorem integral_floerEnergyDensity_pssPlanePerturbation_le_endSign_mul_action_a
   linarith [(abs_le.1 (ω.abs_integral_hamiltonianCurvature_pssPlanePerturbation_le
     (p := p) hH hHs hB v)).1]
 
-/-- **The capped action bound of a Floer PSS plane at cap classes of its asymptotic loop.** Under
-the hypotheses of
-`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area`, with `|H| ≤ B`,
-if `v` solves the Floer equation `(dv - X_K)^{0,1} = 0` on the plane for almost complex structures
-`J(z)` tamed by `ω`, then its energy is nonnegative and
+/-- *The capped action bound of a Floer PSS plane at cap classes of its asymptotic loop.* Under the
+hypotheses of
+{name}`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area`, with
+$`|H| \le B`, if {lean}`v` solves the Floer equation $`(dv - X_K)^{0,1} = 0` on the plane for almost
+complex structures $`J(z)` tamed by {lean}`ω`, then its energy is nonnegative and
 
-`-B ≤ ε (A_H(γ, κ) + a(κ -ᵥ u))`,
+$`-B \le \varepsilon (A_H(\gamma, \kappa) + a(\kappa -_v u))`,
 
-where `u` is the cap class of the plane. On the negative plane, `ε = -1`, this bounds the area
-`a(κ -ᵥ u)` of the class in which the plane is counted relative to the reference cap class `κ` by
-`B - A_H(γ, κ)`; on the positive plane it bounds it below by `-B - A_H(γ, κ)`. -/
+where $`u` is the cap class of the plane. On the negative plane, $`\varepsilon = -1`, this bounds
+the area $`a(\kappa -_v u)` of the class in which the plane is counted relative to the reference cap
+class {lean}`κ` by $`B - A_H(\gamma, \kappa)`; on the positive plane it bounds it below by
+$`-B - A_H(\gamma, \kappa)`. -/
 theorem neg_le_endSign_mul_action_add_area_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))

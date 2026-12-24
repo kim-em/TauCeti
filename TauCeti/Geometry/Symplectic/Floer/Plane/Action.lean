@@ -9,61 +9,69 @@ public import TauCeti.Geometry.Symplectic.Floer.Action
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Curvature
 import TauCeti.Geometry.Symplectic.Area.PuncturedDisc
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a PSS plane in terms of the action of its end
 
-Let `K` be the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a PSS plane `p`, built from
-a period-one Hamiltonian `H` on a symplectic vector space `(V, ω)`, and let `ε = ±1` be the sign
-of the end of `p` at `∞`: `+1` for the positive plane, whose end is an input, and `-1` for the
-negative plane, whose end is an output. For a map `u` from the plane and `R ∈ ℝ`, write `ℓ_R` for
-the loop `t ↦ u(φ(ε R + i t))` along the circle `‖w‖ = exp (2πR)`, where `φ(z) = exp (2π ε z)` is
-the end lift. This loop runs counterclockwise on the positive plane and clockwise on the negative
-plane, so Stokes' formula on the disc `D_R = {‖w‖ ≤ exp (2πR)}` gives `∫_{D_R} u^*ω = ε a(ℓ_R)`
-for the loop area `a`. With the energy identity on discs
-(`TauCeti.SymplecticForm.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`), and since
-the curvature vanishes outside `D_2`, this gives, for a `C²` map and `R ≥ 2`,
+Let $`K` be the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS plane $`p`, built
+from a period-one Hamiltonian $`H` on a symplectic vector space $`(V, \omega)`, and let
+$`\varepsilon = \pm1` be the sign of the end of $`p` at $`\infty`: $`+1` for the positive plane,
+whose end is an input, and $`-1` for the negative plane, whose end is an output. For a map $`u` from
+the plane and $`R \in \mathbb{R}`, write $`\mathcal{l}_R` for the loop
+$`t \mapsto u(\varphi(\varepsilon R + i t))` along the circle $`\|w\| = \exp(2\pi R)`, where
+$`\varphi(z) = \exp(2\pi \varepsilon z)` is the end lift. This loop runs counterclockwise on the
+positive plane and clockwise on the negative plane, so Stokes' formula on the disc
+$`D_R = \{\|w\| \le \exp(2\pi R)\}` gives $`\int_{D_R} u^*\omega = \varepsilon a(\mathcal{l}_R)` for
+the loop area $`a`. With the energy identity on discs
+({name}`TauCeti.SymplecticForm.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`), and
+since the curvature vanishes outside $`D_2`, this gives, for a $`C^2` map and $`R \ge 2`,
 
-`∫_{D_R} E = ε A_H(ℓ_R) - ∫_ℂ R_K(u)`
+$`\int_{D_R} E = \varepsilon A_H(\mathcal{l}_R) - \int_{\mathbb{C}} R_K(u)`
 
-for the Hamiltonian action `A_H(x) = a(x) + ∫₀¹ H(t, x(t)) dt`
-(`integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_hamiltonianAction`
-in `TauCeti.SymplecticForm`).
-The plane itself serves as the cap of its end loop. If `|H| ≤ B`, the curvature term is at most
-`B` in absolute value, uniformly in `R`. For a solution of the Floer equation with tame almost
-complex structures the energy density is nonnegative, which gives the action bound
-`-B ≤ ε A_H(ℓ_R)` on every circle: the output action of a negative plane is at most `B`, and the
-input action of a positive plane is at least `-B`
-(`SymplecticForm.neg_le_endSign_mul_hamiltonianAction_pssPlanePerturbation`).
+for the Hamiltonian action $`A_H(x) = a(x) + \int_0^1 H(t, x(t))\, dt`
+({forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_hamiltonianAction)}`integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_hamiltonianAction`
+in {name}`TauCeti.SymplecticForm`). The plane itself serves as the cap of its end loop. If
+$`|H| \le B`, the curvature term is at most $`B` in absolute value, uniformly in $`R`. For a
+solution of the Floer equation with tame almost complex structures the energy density is
+nonnegative, which gives the action bound $`-B \le \varepsilon A_H(\mathcal{l}_R)` on every circle:
+the output action of a negative plane is at most $`B`, and the input action of a positive plane is
+at least $`-B`
+({forward (full := TauCeti.SymplecticForm.neg_le_endSign_mul_hamiltonianAction_pssPlanePerturbation)}`SymplecticForm.neg_le_endSign_mul_hamiltonianAction_pssPlanePerturbation`).
 
-If the actions `A_H(ℓ_R)` converge to `a` as `R → ∞`, then the energy of such a solution over the
-whole plane is `ε a - ∫_ℂ R_K(u)`
-(`SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`), it is at most `ε a + B`
-(`SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_le`), and `-B ≤ ε a`
-(`SymplecticForm.neg_le_endSign_mul_of_tendsto_hamiltonianAction_pssPlanePerturbation`). These are
-the energy bound for PSS planes with prescribed end action, which compactness arguments start
-from, and the one-sided action bound on the orbits that solutions on the planes can reach.
+If the actions $`A_H(\mathcal{l}_R)` converge to $`a` as $`R \to \infty`, then the energy of such a
+solution over the whole plane is $`\varepsilon a - \int_{\mathbb{C}} R_K(u)`
+({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_eq)}`SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`),
+it is at most $`\varepsilon a + B`
+({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_le)}`SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_le`),
+and $`-B \le \varepsilon a`
+({forward (full := TauCeti.SymplecticForm.neg_le_endSign_mul_of_tendsto_hamiltonianAction_pssPlanePerturbation)}`SymplecticForm.neg_le_endSign_mul_of_tendsto_hamiltonianAction_pssPlanePerturbation`).
+These are the energy bound for PSS planes with prescribed end action, which compactness arguments
+start from, and the one-sided action bound on the orbits that solutions on the planes can reach.
 
 ## Main results
 
-* `integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_hamiltonianAction`
-  in `TauCeti.SymplecticForm`: the energy over a disc in terms of the action of its boundary loop.
-* `SymplecticForm.abs_integral_floerEnergyDensity_pssPlanePerturbation_closedBall_sub_le`: the
-  resulting energy bound, uniform in the radius.
-* `SymplecticForm.neg_le_endSign_mul_hamiltonianAction_pssPlanePerturbation`: the action bound on
-  every circle.
-* `SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`,
-  `SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_le`: the energy of a solution
-  over the whole plane, and its bound.
-* `SymplecticForm.neg_le_endSign_mul_of_tendsto_hamiltonianAction_pssPlanePerturbation`: the
-  action bound for the limiting action.
+* {forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_hamiltonianAction)}`integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_hamiltonianAction`
+  in {name}`TauCeti.SymplecticForm`: the energy over a disc in terms of the action of its boundary
+  loop.
+* {forward (full := TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_pssPlanePerturbation_closedBall_sub_le)}`SymplecticForm.abs_integral_floerEnergyDensity_pssPlanePerturbation_closedBall_sub_le`:
+  the resulting energy bound, uniform in the radius.
+* {forward (full := TauCeti.SymplecticForm.neg_le_endSign_mul_hamiltonianAction_pssPlanePerturbation)}`SymplecticForm.neg_le_endSign_mul_hamiltonianAction_pssPlanePerturbation`:
+  the action bound on every circle.
+* {forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_eq)}`SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`,
+  {forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_le)}`SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_le`:
+  the energy of a solution over the whole plane, and its bound.
+* {forward (full := TauCeti.SymplecticForm.neg_le_endSign_mul_of_tendsto_hamiltonianAction_pssPlanePerturbation)}`SymplecticForm.neg_le_endSign_mul_of_tendsto_hamiltonianAction_pssPlanePerturbation`:
+  the action bound for the limiting action.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   energy of the perturbed planes of the PSS maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity for Hamiltonian perturbations, and Chapter 12, on the PSS isomorphism.
 -/
 
@@ -81,9 +89,9 @@ open Floer Floer.PSSPlane
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {p : PSSPlane} {H : ℝ → V → ℝ}
 
-/-- **The symplectic area of a disc of a PSS plane.** For a `C²` map `u`, the symplectic area over
-the disc `‖w‖ ≤ exp (2πR)` is `ε` times the loop area of the loop `ℓ_R(t) = u(φ(ε R + i t))`
-along its boundary circle. -/
+/-- *The symplectic area of a disc of a PSS plane.* For a $`C^2` map {lean}`u`, the symplectic area
+over the disc $`\|w\| \le \exp(2\pi R)` is $`\varepsilon` times the loop area of the loop
+$`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))` along its boundary circle. -/
 private theorem integral_symplecticForm_fderiv_closedBall (ω : SymplecticForm V)
     {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u) (R : ℝ) :
     ∫ z in Complex.equivRealProdCLM.symm ⁻¹' Metric.closedBall 0 (Real.exp (2 * π * R)),
@@ -104,16 +112,19 @@ private theorem integral_symplecticForm_fderiv_closedBall (ω : SymplecticForm V
     simp only [zero_sub] at h
     simp only [endSign_negative, neg_mul, one_mul, h, neg_neg]
 
-/-- **The energy identity on discs of a PSS plane, in terms of the action.** Let `K` be the
-perturbation of a PSS plane given by a period-one `C¹` Hamiltonian `H`, with components
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`, and let
-`u` be a `C²` map. For `R ≥ 2`, the Floer energy of `u` over the disc `‖w‖ ≤ exp (2πR)` is `ε`
-times the Hamiltonian action of the loop `ℓ_R(t) = u(φ(ε R + i t))` along its boundary circle,
-minus the integrated curvature over the plane:
+/-- *The energy identity on discs of a PSS plane, in terms of the action.* Let $`K` be the
+perturbation of a PSS plane given by a period-one $`C^1` Hamiltonian {lean}`H`, with components
+$`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of
+$`\mathbb{C}`, and let {lean}`u` be a $`C^2` map. For $`R \ge 2`, the Floer energy of {lean}`u` over
+the disc $`\|w\| \le \exp(2\pi R)` is $`\varepsilon` times the Hamiltonian action of the loop
+$`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))` along its boundary circle, minus the
+integrated curvature over the plane:
 
-`∫_{D_R} E = ε A_H(ℓ_R) - ∫_ℂ R_K(u)`.
+$`\int_{D_R} E = \varepsilon A_H(\mathcal{l}_R) - \int_{\mathbb{C}} R_K(u)`.
 
-Here `ε` is the sign of the end of the plane and `φ(z) = exp (2π ε z)` is the end lift. -/
+Here $`\varepsilon` is the sign of the end of the plane and $`\varphi(z) = \exp(2\pi \varepsilon z)`
+is the end lift.
+-/
 theorem integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_hamiltonianAction
     (ω : SymplecticForm V) (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {u : ℝ × ℝ → V}
     (hu : ContDiff ℝ 2 u) {R : ℝ} (hR : 2 ≤ R) :
@@ -134,9 +145,9 @@ theorem integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_m
     smoothTransition.one_of_one_le (by linarith : (1 : ℝ) ≤ R - 1), hamiltonianAction_def]
   ring
 
-/-- **The energy and the action on discs of a PSS plane.** If `|H| ≤ B`, then for every `R ≥ 2`
-the Floer energy of a `C²` map over the disc `‖w‖ ≤ exp (2πR)` differs from `ε` times the action
-of its boundary loop by at most `B`, uniformly in `R`. -/
+/-- *The energy and the action on discs of a PSS plane.* If $`|H| \le B`, then for every $`R \ge 2`
+the Floer energy of a $`C^2` map over the disc $`\|w\| \le \exp(2\pi R)` differs from $`\varepsilon`
+times the action of its boundary loop by at most {lean}`B`, uniformly in {lean}`R`. -/
 theorem abs_integral_floerEnergyDensity_pssPlanePerturbation_closedBall_sub_le
     (ω : SymplecticForm V) (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ}
     (hB : ∀ t x, |H t x| ≤ B) {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u) {R : ℝ} (hR : 2 ≤ R) :
@@ -150,12 +161,13 @@ theorem abs_integral_floerEnergyDensity_pssPlanePerturbation_closedBall_sub_le
       ω hH hHs hu hR, sub_sub_cancel_left, abs_neg]
   exact ω.abs_integral_hamiltonianCurvature_pssPlanePerturbation_le hH hHs hB u
 
-/-- **The action bound on the circles of a PSS plane.** Let `K` be the perturbation of a PSS plane
-given by a period-one `C¹` Hamiltonian `H` with `|H| ≤ B`, and let `u` be a `C²` map solving the
-Floer equation `(du - X_K)^{0,1} = 0` on the disc `‖w‖ ≤ exp (2πR)`, `R ≥ 2`, for almost complex
-structures `J(z)` tamed by `ω`. Then the action of the loop `ℓ_R(t) = u(φ(ε R + i t))` along its
-boundary circle satisfies `-B ≤ ε A_H(ℓ_R)`: on the negative plane `A_H(ℓ_R) ≤ B`, and on the
-positive plane `-B ≤ A_H(ℓ_R)`. -/
+/-- *The action bound on the circles of a PSS plane.* Let $`K` be the perturbation of a PSS plane
+given by a period-one $`C^1` Hamiltonian {lean}`H` with $`|H| \le B`, and let {lean}`u` be a $`C^2`
+map solving the Floer equation $`(du - X_K)^{0,1} = 0` on the disc $`\|w\| \le \exp(2\pi R)`,
+$`R \ge 2`, for almost complex structures $`J(z)` tamed by {lean}`ω`. Then the action of the loop
+$`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))` along its boundary circle satisfies
+$`-B \le \varepsilon A_H(\mathcal{l}_R)`: on the negative plane $`A_H(\mathcal{l}_R) \le B`, and on
+the positive plane $`-B \le A_H(\mathcal{l}_R)`. -/
 theorem neg_le_endSign_mul_hamiltonianAction_pssPlanePerturbation (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
     {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u) {R : ℝ} (hR : 2 ≤ R)
@@ -183,7 +195,8 @@ theorem neg_le_endSign_mul_hamiltonianAction_pssPlanePerturbation (ω : Symplect
   linarith
 
 /-- Under convergence of the actions of the boundary loops, the energy over the discs
-`‖w‖ ≤ exp (2πR)` converges to `ε` times the limiting action minus the integrated curvature. -/
+$`\|w\| \le \exp(2\pi R)` converges to $`\varepsilon` times the limiting action minus the integrated
+curvature. -/
 private theorem tendsto_integral_floerEnergyDensity_closedBall (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u)
     {a : ℝ} (ha : Tendsto (fun R ↦ ω.hamiltonianAction H (fun t ↦ u (Complex.equivRealProdCLM
@@ -199,13 +212,13 @@ private theorem tendsto_integral_floerEnergyDensity_closedBall (ω : SymplecticF
     (integral_floerEnergyDensity_pssPlanePerturbation_closedBall_eq_endSign_mul_hamiltonianAction
       ω hH hHs hu hR).symm
 
-/-- **The energy of a PSS plane.** Let `K` be the perturbation of a PSS plane given by a
-period-one `C¹` Hamiltonian `H`, and let `u` be a `C²` map solving the Floer equation
-`(du - X_K)^{0,1} = 0` on the whole plane for almost complex structures `J(z)` tamed by `ω`. If
-the actions of the loops `ℓ_R(t) = u(φ(ε R + i t))` converge to `a` as `R → ∞`, then the energy
-of `u` is
+/-- *The energy of a PSS plane.* Let $`K` be the perturbation of a PSS plane given by a period-one
+$`C^1` Hamiltonian {lean}`H`, and let {lean}`u` be a $`C^2` map solving the Floer equation
+$`(du - X_K)^{0,1} = 0` on the whole plane for almost complex structures $`J(z)` tamed by {lean}`ω`.
+If the actions of the loops $`\mathcal{l}_R(t) = u(\varphi(\varepsilon R + i t))` converge to
+{lean}`a` as $`R \to \infty`, then the energy of {lean}`u` is
 
-`E(u) = ε a - ∫_ℂ R_K(u)`. -/
+$`E(u) = \varepsilon a - \int_{\mathbb{C}} R_K(u)`. -/
 theorem lintegral_floerEnergyDensity_pssPlanePerturbation_eq (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u)
     {J : ℝ × ℝ → AlmostComplexStructure V} (hJ : ∀ z, ω.Tames (J z))
@@ -238,9 +251,9 @@ theorem lintegral_floerEnergyDensity_pssPlanePerturbation_eq (ω : SymplecticFor
       (Complex.equivRealProdCLM.symm.toHomeomorph.isCompact_preimage.2 (isCompact_closedBall _ _)))
     (tendsto_integral_floerEnergyDensity_closedBall ω hH hHs hu ha)
 
-/-- **The energy bound for a PSS plane.** Under the hypotheses of
-`SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`, if moreover `|H| ≤ B`, then
-the energy of `u` is at most `ε a + B`. -/
+/-- *The energy bound for a PSS plane.* Under the hypotheses of
+{name}`SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`, if moreover
+$`|H| \le B`, then the energy of {lean}`u` is at most $`\varepsilon a + B`. -/
 theorem lintegral_floerEnergyDensity_pssPlanePerturbation_le (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
     {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u)
@@ -263,11 +276,12 @@ theorem lintegral_floerEnergyDensity_pssPlanePerturbation_le (ω : SymplecticFor
       (fun z x ↦ p.perturbation H (Complex.equivRealProdCLM.symm z) x Complex.I) z (u z)),
     ω.abs_integral_hamiltonianCurvature_pssPlanePerturbation_le (p := p) hH hHs hB u]
 
-/-- **The action bound for a PSS plane.** Under the hypotheses of
-`SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`, if moreover `|H| ≤ B`, then
-the limiting action `a` of the end satisfies `-B ≤ ε a`: on the negative plane `a ≤ B`, and on the
-positive plane `-B ≤ a`. This is the limit `R → ∞` of
-`SymplecticForm.neg_le_endSign_mul_hamiltonianAction_pssPlanePerturbation`. -/
+/-- *The action bound for a PSS plane.* Under the hypotheses of
+{name}`SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`, if moreover
+$`|H| \le B`, then the limiting action {lean}`a` of the end satisfies $`-B \le \varepsilon a`: on
+the negative plane $`a \le B`, and on the positive plane $`-B \le a`. This is the limit
+$`R \to \infty` of {name}`SymplecticForm.neg_le_endSign_mul_hamiltonianAction_pssPlanePerturbation`.
+-/
 theorem neg_le_endSign_mul_of_tendsto_hamiltonianAction_pssPlanePerturbation
     (ω : SymplecticForm V) (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ}
     (hB : ∀ t x, |H t x| ≤ B) {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u)

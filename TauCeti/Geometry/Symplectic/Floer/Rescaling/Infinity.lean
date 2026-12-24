@@ -7,47 +7,55 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity
 public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gromov compactness with bubbles at the point at infinity
 
 A domain of Floer theory such as the three-pole sphere of the comparison between the pair-of-pants
-product and the quantum product is a Riemann sphere `ℂ ∪ {∞}`, and its maps are written in the
-plane chart `ℂ ≅ ℝ × ℝ`. Near `∞` the data of such problems are usually standard: there is no
-Hamiltonian perturbation and the almost complex structure is a fixed `J₀`, so the solutions are
-`J₀`-holomorphic there. In a closed manifold `M`, a sequence of such maps `uₖ` with bounded area
-near `∞` has a subsequence whose expressions `wₖ` in the chart `y ↦ y⁻¹` at `∞`, filled at the pole
-with the limits of the `uₖ` at `∞`, converge off finitely many bubbling points
-(`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_update_inv`,
-in the namespace `TauCeti.SmoothTwoForm`). This file completes that statement with the regularity
-of the limit, the energy lost at the bubbling points, and a bubble at each of them, the point `∞`
-itself included.
+product and the quantum product is a Riemann sphere $`\mathbb{C} \cup \{\infty\}`, and its maps are
+written in the plane chart $`\mathbb{C} \cong \mathbb{R} \times \mathbb{R}`. Near $`\infty` the data
+of such problems are usually standard: there is no Hamiltonian perturbation and the almost complex
+structure is a fixed $`J_0`, so the solutions are $`J_0`-holomorphic there. In a closed manifold
+$`M`, a sequence of such maps $`u_k` with bounded area near $`\infty` has a subsequence whose
+expressions $`w_k` in the chart $`y \mapsto y^{-1}` at $`\infty`, filled at the pole with the limits
+of the $`u_k` at $`\infty`, converge off finitely many bubbling points
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_update_inv)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_update_inv`,
+in the namespace {name}`TauCeti.SmoothTwoForm`). This file completes that statement with the
+regularity of the limit, the energy lost at the bubbling points, and a bubble at each of them, the
+point $`\infty` itself included.
 
-* **The filled maps.** Each `uₖ` has a limit `qₖ` at `∞`, and its expression `y ↦ uₖ(y⁻¹)` in the
-  chart at `∞`, filled with `qₖ` at the pole, is smooth and `J₀`-holomorphic on the disc
-  `‖y‖ < T⁻¹` (`IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`). Its area
-  over an open set `Ω` of that disc is at most the area of `uₖ` outside the disc of radius `T`
-  (`IsNondegenerate.integrableOn_and_setIntegral_le_of_eq_comp_inv`).
-* **Compactness with bubbles.** For zero perturbation the Floer energy density is the area density
-  (`TauCeti.SmoothTwoForm.floerEnergyDensity_zero`), and the equation of the filled maps is the
-  unperturbed equation of the fixed structure `J₀` on the compact disc `‖y‖ ≤ T⁻¹`. Gromov–Floer
-  compactness in a manifold with a bubble at every bubbling point (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_mapsTo`) therefore
-  applies to the filled maps on `Ω`, with no condition on where they take their values.
+* *The filled maps.* Each $`u_k` has a limit $`q_k` at $`\infty`, and its expression
+  $`y \mapsto u_k(y^{-1})` in the chart at $`\infty`, filled with $`q_k` at the pole, is smooth and
+  $`J_0`-holomorphic on the disc $`\|y\| < T^{-1}`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv)}`IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`).
+  Its area over an open set $`\Omega` of that disc is at most the area of $`u_k` outside the disc of
+  radius $`T`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_and_setIntegral_le_of_eq_comp_inv)}`IsNondegenerate.integrableOn_and_setIntegral_le_of_eq_comp_inv`).
+* *Compactness with bubbles.* For zero perturbation the Floer energy density is the area density
+  ({name}`TauCeti.SmoothTwoForm.floerEnergyDensity_zero`), and the equation of the filled maps is
+  the unperturbed equation of the fixed structure $`J_0` on the compact disc $`\|y\| \le T^{-1}`.
+  Gromov–Floer compactness in a manifold with a bubble at every bubbling point (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_mapsTo)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_mapsTo`)
+  therefore applies to the filled maps on $`\Omega`, with no condition on where they take their
+  values.
 
-The conclusion (in the namespace `TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_update_inv`)
-is that, along a subsequence, the filled maps converge in `C¹` off a finite set `Z ⊆ Ω` to a
-`J₀`-holomorphic map `v` of finite area; that every point of `Z` carries a mass, the area lost
-there, of at least a threshold `δ`; that the area of `v` and the masses together are at most the
-bound on the areas of the `uₖ` near `∞`; and that every point of `Z` carries a bubble, a
-nonconstant `J₀`-holomorphic plane of area between a quantum and the mass. The pole `0` of the
-chart, which is the point `∞`, is treated like any other point of `Ω`.
+The conclusion (in the namespace {name}`TauCeti.SmoothTwoForm`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_update_inv)}`IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_update_inv`)
+is that, along a subsequence, the filled maps converge in $`C^1` off a finite set
+$`Z \subseteq \Omega` to a $`J_0`-holomorphic map $`v` of finite area; that every point of $`Z`
+carries a mass, the area lost there, of at least a threshold $`\delta`; that the area of $`v` and
+the masses together are at most the bound on the areas of the $`u_k` near $`\infty`; and that every
+point of $`Z` carries a bubble, a nonconstant $`J_0`-holomorphic plane of area between a quantum and
+the mass. The pole $`0` of the chart, which is the point $`\infty`, is treated like any other point
+of $`\Omega`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates) and Section 4.2 (removal of
   singularities).
 -/
@@ -67,30 +75,34 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M}
 
-/-- **Gromov compactness at infinity in a closed manifold, with a bubble at every bubbling
-point.** Let `ω` be a nondegenerate two-form on a closed manifold `M` taming a smooth almost complex
-structure `J₀`, let `e : M → F` be injective and differentiable, such as the Whitney embedding of
-`M`, with `J₀` uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J₀ v)` with `c > 0`, and let
-`T` be real. There are a threshold `δ > 0` and quanta `κ z > 0` with the following property. Let
-`uₖ` be `C¹` and `J₀`-holomorphic at every point `z` with `‖z‖ > T`, in complex coordinates, with
-integrable area density `ω(∂ₛuₖ, ∂ₜuₖ)` on that exterior and area there at most `E`. Then each `uₖ`
-has a limit `qₖ ∈ M` at infinity, and its expression `wₖ(y) = uₖ(y⁻¹)` in the chart at infinity,
-filled with `qₖ` at `0`, is smooth on the disc `‖y‖ < T⁻¹`. For every open set `Ω` of that disc
-there are a subsequence `φ`, a finite set `Z ⊆ Ω`, a map `v` and masses `m` such that, along `φ`,
+/-- *Gromov compactness at infinity in a closed manifold, with a bubble at every bubbling point.*
+Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M` taming a smooth almost
+complex structure {lean}`J₀`, let $`e : M \to F` be injective and differentiable, such as the
+Whitney embedding of {lean}`M`, with {lean}`J₀` uniformly tame with respect to {lean}`e`,
+$`c \|d e(v)\|^2 \le \omega(v, J_0 v)` with $`c > 0`, and let {lean}`T` be real. There are a
+threshold $`\delta > 0` and quanta $`\kappa z > 0` with the following property. Let $`u_k` be $`C^1`
+and {lean}`J₀`-holomorphic at every point $`z` with $`\|z\| > T`, in complex coordinates, with
+integrable area density $`\omega(\partial_s u_k, \partial_t u_k)` on that exterior and area there at
+most {lean}`E`. Then each $`u_k` has a limit $`q_k \in M` at infinity, and its expression
+$`w_k(y) = u_k(y^{-1})` in the chart at infinity, filled with $`q_k` at $`0`, is smooth on the disc
+$`\|y\| < T^{-1}`. For every open set $`\Omega` of that disc there are a subsequence $`\varphi`, a
+finite set $`Z \subseteq \Omega`, a map $`v` and masses $`m` such that, along $`\varphi`,
 
-* every disc about a point of `Z` eventually carries area of `wₖ` at least `δ`;
-* `v` is `C¹` on `Ω \ Z`, and the `wₖ` converge to `v` there, locally uniformly after applying
-  `e`, pointwise in `M`, and in `C¹` in every chart of `M`;
-* `v` is `J₀`-holomorphic on `Ω \ Z`, with integrable area density there;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for every small `ε > 0` the area of `w_{φ n}` over
-  the disc `B_ε(z)` converges to `m z` plus the area of `v` over the punctured disc;
-* the area of `v` over `Ω \ Z` and the masses together are at most `E`;
-* every point `z ∈ Z` carries a bubble: there are a further subsequence `ψ`, centres `cₙ → z`,
-  scales `εₙ > 0` with `εₙ → 0` and a smooth `J₀`-holomorphic plane `b`, such that the rescaled maps
-  `y ↦ w_{φ (ψ n)}(cₙ + εₙ y)` converge to `b` locally uniformly through `e`, and the area of `b`
-  lies between `κ z` and the mass `m z` lost at `z`.
+* every disc about a point of $`Z` eventually carries area of $`w_k` at least $`\delta`;
+* $`v` is $`C^1` on $`\Omega \setminus Z`, and the $`w_k` converge to $`v` there, locally uniformly
+  after applying {lean}`e`, pointwise in {lean}`M`, and in $`C^1` in every chart of {lean}`M`;
+* $`v` is {lean}`J₀`-holomorphic on $`\Omega \setminus Z`, with integrable area density there;
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for every small $`\varepsilon > 0` the
+  area of $`w_{\varphi n}` over the disc $`B_{\varepsilon}(z)` converges to $`m z` plus the area of
+  $`v` over the punctured disc;
+* the area of $`v` over $`\Omega \setminus Z` and the masses together are at most {lean}`E`;
+* every point $`z \in Z` carries a bubble: there are a further subsequence $`\psi`, centres
+  $`c_n \to z`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0` and a smooth
+  {lean}`J₀`-holomorphic plane $`b`, such that the rescaled maps
+  $`y \mapsto w_{\varphi (\psi n)}(c_n + \varepsilon_n y)` converge to $`b` locally uniformly
+  through {lean}`e`, and the area of $`b` lies between $`\kappa z` and the mass $`m z` lost at $`z`.
 
-The point `0` of `Ω`, the point at infinity, is treated like any other. -/
+The point $`0` of $`\Omega`, the point at infinity, is treated like any other. -/
 theorem
     IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_update_inv
     (hω : ω.IsNondegenerate) (J₀ : SmoothAlmostComplexStructure I M)

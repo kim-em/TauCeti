@@ -9,58 +9,64 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.End.Model
 public import TauCeti.Analysis.Sobolev.Cylinder.Parametrix
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contribution of the compact core to a right parametrix on the pair of pants
 
-Let `D` be a first-order operator on the pair of pants `S = ℂ ∖ {0, 1}`, realized on
-`W^{1,2}_0(S, V)` through an essentially bounded coefficient field `M` on the conformal jets of the
-cylindrical weight, such as the linearized Floer operator
-`TauCeti.SymplecticForm.floerConformalSobolevOperator` of a pair of pants. A right parametrix of
-`D`, an operator `P` with `D P - 1` compact, gives the finiteness of the cokernel
-(`ContinuousLinearMap.cofg_range_of_isCompactOperator_comp_sub_one`). It is spliced from local
-pieces: far out on each end an inverse of the end model of `D`
-(`TauCeti.Floer.exists_isCompactOperator_lpEquiv_symm_jetOperator_transfer_ae_eq`),
-and on the compact part of `S` the pieces constructed here. Each is the transfer, along an end
-chart `φ'_q` and with a cutoff `β` (`TauCeti.ConformalBandChart.transfer`), of an operator on the
-cylinder.
+Let $`D` be a first-order operator on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`,
+realized on $`W^{1,2}_0(S, V)` through an essentially bounded coefficient field $`M` on the
+conformal jets of the cylindrical weight, such as the linearized Floer operator
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` of a pair of pants. A right parametrix
+of $`D`, an operator $`P` with $`D P - 1` compact, gives the finiteness of the cokernel
+({name}`ContinuousLinearMap.cofg_range_of_isCompactOperator_comp_sub_one`). It is spliced from local
+pieces: far out on each end an inverse of the end model of $`D`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.End.Parametrix")}`TauCeti.Floer.exists_isCompactOperator_lpEquiv_symm_jetOperator_transfer_ae_eq`),
+and on the compact part of $`S` the pieces constructed here. Each is the transfer, along an end
+chart $`\varphi'_q` and with a cutoff $`\beta` ({name}`TauCeti.ConformalBandChart.transfer`), of an
+operator on the cylinder.
 
-* **The abstract core piece.** Let the first-order operator on the cylinder with an essentially
-  bounded coefficient field `G` have a right inverse `Q`, and let the cutoff `β` live in a compact
-  range of heights of the band of `φ'_q`. If, wherever `β ≠ 0`, the coefficient field of `D` read
-  along `φ'_q` has the same principal part as `G`, then `D` applied to the transfer of `Q h` is,
-  through the `L²` isometry `TauCeti.ConformalBandChart.lpEquiv`, `β(φ'_q) h + K h` with `K` compact
-  (`exists_isCompactOperator_lpEquiv_symm_jetOperator_transfer_ae_eq_of_principal`,
-  in the namespace `TauCeti.Floer`).
-  Indeed the coefficient field of `D` applied to the transfer is `β(φ'_q) G` plus a field that only
-  reads the value of a jet and vanishes outside a compact range of heights, which is compact by
-  Rellich's theorem
-  (`TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_eq_zero_of_le_or_le`).
-* **The local piece of the linearized operator.** Read along `φ'_q`, the principal part of the
-  linearized Floer operator at `φ'_q(ζ)` is `r⁻¹ (a + b J) (∂s + J ∂t)` with `J = J(φ'_q ζ, u)`,
-  `(a, b) = dφ'_q (1, 0)` and `r` the conformal scale of the chart. Freezing `J` at a point `z₀`
-  gives the end model `TauCeti.Floer.endModelCoeff` of the constant loop `J₀ = J(z₀, u z₀)`,
-  which is invertible when the stationary cylinder operator `∂s + J₀ (∂t - S₀)` is
-  (`TauCeti.Floer.isInvertible_endModelSobolevOperator_iff`); the zeroth-order part `S₀` may be
-  any continuous loop, since only the principal part is frozen. Near `z₀` the two principal parts
-  differ by `r⁻¹ (b (J - J₀) ∂s + a (J - J₀) ∂t)`, which is small when `J` is continuous at
-  `z₀`. Adding this difference to the frozen model over the preimage of a small neighbourhood `U`
-  of `z₀` gives a small perturbation of an invertible operator, hence an invertible operator
-  (`TauCeti.exists_pos_forall_isInvertible_jetOperator_add_comp_subtypeL`)
-  `G` with the principal part of `D` over `U`. So every cutoff supported in `U` gives a core piece
-  (`exists_mem_nhds_forall_exists_isCompactOperator_jetOperator_floerConformalJetCoeff_transfer`,
-  in the namespace `TauCeti.SymplecticForm`).
+* *The abstract core piece.* Let the first-order operator on the cylinder with an essentially
+  bounded coefficient field $`G` have a right inverse $`Q`, and let the cutoff $`\beta` live in a
+  compact range of heights of the band of $`\varphi'_q`. If, wherever $`\beta \ne 0`, the
+  coefficient field of $`D` read along $`\varphi'_q` has the same principal part as $`G`, then $`D`
+  applied to the transfer of $`Q h` is, through the $`L^2` isometry
+  {name}`TauCeti.ConformalBandChart.lpEquiv`, $`\beta(\varphi'_q) h + K h` with $`K` compact
+  ({forward (full := TauCeti.Floer.exists_isCompactOperator_lpEquiv_symm_jetOperator_transfer_ae_eq_of_principal)}`exists_isCompactOperator_lpEquiv_symm_jetOperator_transfer_ae_eq_of_principal`,
+  declared below). Indeed the coefficient field of $`D` applied to the transfer is
+  $`\beta(\varphi'_q) G` plus a field that only reads the value of a jet and vanishes outside a
+  compact range of heights, which is compact by Rellich's theorem
+  ({name}`TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_eq_zero_of_le_or_le`).
+* *The local piece of the linearized operator.* Read along $`\varphi'_q`, the principal part of the
+  linearized Floer operator at $`\varphi'_q(\zeta)` is
+  $`r^{-1} (a + b J) (\partial s + J \partial t)` with $`J = J(\varphi'_q \zeta, u)`,
+  $`(a, b) = d\varphi'_q (1, 0)` and $`r` the conformal scale of the chart. Freezing $`J` at a point
+  $`z_0` gives the end model {name}`TauCeti.Floer.endModelCoeff` of the constant loop
+  $`J_0 = J(z_0, u z_0)`, which is invertible when the stationary cylinder operator
+  $`\partial s + J_0 (\partial t - S_0)` is
+  ({name}`TauCeti.Floer.isInvertible_endModelSobolevOperator_iff`); the zeroth-order part $`S_0` may
+  be any continuous loop, since only the principal part is frozen. Near $`z_0` the two principal
+  parts differ by $`r^{-1} (b (J - J_0) \partial s + a (J - J_0) \partial t)`, which is small when
+  $`J` is continuous at $`z_0`. Adding this difference to the frozen model over the preimage of a
+  small neighbourhood $`U` of $`z_0` gives a small perturbation of an invertible operator, hence an
+  invertible operator ({name}`TauCeti.exists_pos_forall_isInvertible_jetOperator_add_comp_subtypeL`)
+  $`G` with the principal part of $`D` over $`U`. So every cutoff supported in $`U` gives a core
+  piece
+  ({forward (full := TauCeti.SymplecticForm.exists_mem_nhds_forall_exists_isCompactOperator_jetOperator_floerConformalJetCoeff_transfer)}`exists_mem_nhds_forall_exists_isCompactOperator_jetOperator_floerConformalJetCoeff_transfer`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
 
-The end chart `φ'_q` of each end covers the whole plane except its center, so every point of `S`
-is reached by these pieces, and finitely many of them, with cutoffs forming a partition of unity
-with those of the ends, cover the compact part of `S`. That assembly is not carried out here.
+The end chart $`\varphi'_q` of each end covers the whole plane except its center, so every point of
+$`S` is reached by these pieces, and finitely many of them, with cutoffs forming a partition of
+unity with those of the ends, cover the compact part of $`S`. That assembly is not carried out here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on real Cauchy–Riemann operators on surfaces with cylindrical ends, and the
   local parametrices of elliptic operators.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants operator.
 -/
 
@@ -81,10 +87,10 @@ section Abstract
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]
 
-/-- Read along the end chart, the coefficient field of `D` applied to the transfer with a cutoff `β`
-living in a compact range of heights, minus `β` times a field `G` with the same principal part
-wherever `β ≠ 0`, only reads the value of a jet and vanishes outside that range of heights, so it
-gives a compact operator on `W^{1,2}` of the cylinder. -/
+/-- Read along the end chart, the coefficient field of $`D` applied to the transfer with a cutoff
+{lean}`β` living in a compact range of heights, minus {lean}`β` times a field {lean}`G` with the
+same principal part wherever $`\beta \ne 0`, only reads the value of a jet and vanishes outside that
+range of heights, so it gives a compact operator on $`W^{1,2}` of the cylinder. -/
 private theorem isCompactOperator_jetOperator_comp_transferCoeff_sub_smul (q : Puncture)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ (volume.restrict thricePuncturedSphereReal))
     {G : ℝ × ℝ → V × V × V →L[ℝ] W} (hG : MemLp G ∞ stripMeasure)
@@ -129,18 +135,19 @@ private theorem isCompactOperator_jetOperator_comp_transferCoeff_sub_smul (q : P
       simp [ConformalBandChart.transferCoeff_apply, hβ₀ ζ hout, hdβ ζ hout, Prod.mk_zero_zero]
     simp only [h0, hβ₀ ζ hout, ContinuousLinearMap.comp_zero, zero_smul, sub_zero]
 
-/-- **A core contribution to a right parametrix.** Let `D` be a first-order operator on the pair
-of pants `S` with an essentially bounded coefficient field `M` on conformal jets, and let the
-first-order operator on the cylinder with an essentially bounded coefficient field `G` have a right
-inverse `Q : L²(ℝ × S¹, W) → W^{1,2}(ℝ × S¹, V)`. Let `β` be a cutoff on the plane as in
-`transfer_positiveEndBandChart_mem_H1` which, with its derivative, vanishes on the parts `s ≤ T₀`
-and `s ≥ T₁` of the band of the end chart `φ'_q`. If, wherever `β ≠ 0`, the coefficient field of
-`D` read along `φ'_q` with the cutoff `1` has the same principal part as `G`, then
+/-- *A core contribution to a right parametrix.* Let $`D` be a first-order operator on the pair of
+pants $`S` with an essentially bounded coefficient field {lean}`M` on conformal jets, and let the
+first-order operator on the cylinder with an essentially bounded coefficient field {lean}`G` have a
+right inverse $`Q : L^2(\mathbb{R} \times S^1, W) \to W^{1,2}(\mathbb{R} \times S^1, V)`. Let
+{lean}`β` be a cutoff on the plane as in {name}`transfer_positiveEndBandChart_mem_H1` which, with
+its derivative, vanishes on the parts $`s \le T_0` and $`s \ge T_1` of the band of the end chart
+$`\varphi'_q`. If, wherever $`\beta \ne 0`, the coefficient field of $`D` read along $`\varphi'_q`
+with the cutoff $`1` has the same principal part as {lean}`G`, then
 
-`D (β · (Q h ∘ ψ)) = φ'_q-transfer of (β(φ'_q) h + K h)`
+$`D(\beta \cdot (Q h \circ \psi)) = \varphi'_q\text{-transfer of } (\beta(\varphi'_q) h + K h)`
 
-for a compact operator `K` on `L²` of the strip; here `ψ` is the inverse of the chart, and both
-sides are compared through the `L²` isometry `ConformalBandChart.lpEquiv`. -/
+for a compact operator $`K` on $`L^2` of the strip; here $`\psi` is the inverse of the chart, and
+both sides are compared through the $`L^2` isometry {name}`ConformalBandChart.lpEquiv`. -/
 theorem exists_isCompactOperator_lpEquiv_symm_jetOperator_transfer_ae_eq_of_principal
     (q : Puncture)
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ (volume.restrict thricePuncturedSphereReal))
@@ -203,9 +210,9 @@ open StripSobolev (stripMeasure)
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The jet coefficient of the transfer along an end chart with the cutoff `1`, restricted to the
-derivative components: `(x, y, z) ↦ (0, a' y - b' z, b' y + a' z)` for the rotation part
-`(a', b')` of the chart. -/
+/-- The jet coefficient of the transfer along an end chart with the cutoff $`1`, restricted to the
+derivative components: $`(x, y, z) \mapsto (0, a' y - b' z, b' y + a' z)` for the rotation part
+$`(a', b')` of the chart. -/
 private def endPrincipalCoeff (q : Puncture) (ζ : ℝ × ℝ) : V × V × V →L[ℝ] V × V × V :=
   let I₁ := (ContinuousLinearMap.inr ℝ V (V × V)).comp (ContinuousLinearMap.inl ℝ V V)
   let I₂ := (ContinuousLinearMap.inr ℝ V (V × V)).comp (ContinuousLinearMap.inr ℝ V V)
@@ -245,7 +252,7 @@ private theorem memLp_endPrincipalCoeff (q : Puncture) :
       simp only [endPrincipalCoeff]
       rw [endUnitTangent_eq_of_snd_eq q (ζ := ζ) (ζ' := (0, ζ.2)) rfl]
 
-/-- The principal part `(x, y, z) ↦ (0, y, z)` of a jet. -/
+/-- The principal part $`(x, y, z) \mapsto (0, y, z)` of a jet. -/
 private def principalProj : V × V × V →L[ℝ] V × V × V :=
   (ContinuousLinearMap.inr ℝ V (V × V)).comp (ContinuousLinearMap.snd ℝ V (V × V))
 
@@ -253,8 +260,8 @@ omit [FiniteDimensional ℝ V] in
 private theorem principalProj_apply (v : V × V × V) : principalProj v = (0, v.2) := rfl
 
 /-- The principal part of the linearized operator read along an end chart, minus that of the end
-model of a constant structure `J₀`, is `b' (J - J₀) ∂s + a' (J - J₀) ∂t` for the rotation part
-`(a', b')` of the chart, so it is at most `2 ‖J - J₀‖`. -/
+model of a constant structure {lean}`J₀`, is $`b' (J - J_0) \partial s + a' (J - J_0) \partial t`
+for the rotation part $`(a', b')` of the chart, so it is at most $`2 \|J - J_0\|`. -/
 private theorem norm_floerConformalJetCoeff_comp_endPrincipalCoeff_sub_le (ω : SymplecticForm V)
     (q : Puncture) (ρ : ℝ × ℝ → ℝ) (J : ℝ × ℝ → V → AlmostComplexStructure V)
     (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (J₀ : AlmostComplexStructure V)
@@ -292,19 +299,21 @@ private theorem norm_floerConformalJetCoeff_comp_endPrincipalCoeff_sub_le (ω : 
             ((Δ.le_opNorm _).trans (by gcongr))
     _ = 2 * ‖Δ‖ * ‖v‖ := by ring
 
-/-- **The local core contribution to a right parametrix of the linearized operator.** Let
-`(J, K_s, K_t)` be Floer data on the pair of pants `S` along a map `u`, with essentially bounded
-coefficient field `M` on conformal jets, and let `z₀` be a point at which the structures
-`J(z, u z)` along `u` depend continuously on `z`. Suppose that for the frozen structure
-`J₀ = J(z₀, u z₀)` and some continuous loop `S₀`, the stationary cylinder operator
-`∂s + J₀ (∂t - S₀)` is invertible on `W^{1,2}(ℝ × S¹, V)`.
+/-- *The local core contribution to a right parametrix of the linearized operator.* Let
+$`(J, K_s, K_t)` be Floer data on the pair of pants $`S` along a map {lean}`u`, with essentially
+bounded coefficient field $`M` on conformal jets, and let {lean}`z₀` be a point at which the
+structures $`J(z, u(z))` along {lean}`u` depend continuously on $`z`. Suppose that for the frozen
+structure $`J_0 = J(z_0, u z_0)` and some continuous loop {lean}`S₀`, the stationary cylinder
+operator $`\partial s + J_0 (\partial t - S_0)` is invertible on
+$`W^{1,2}(\mathbb{R} \times S^1, V)`.
 
-Then for every end `q` there are a neighbourhood `U` of `z₀` and a bounded operator
-`Q : L²(ℝ × S¹, V) → W^{1,2}(ℝ × S¹, V)` such that for every cutoff `β` supported in `U` (as in
-`TauCeti.Floer.transfer_positiveEndBandChart_mem_H1`, and vanishing with its derivative on the parts
-`s ≤ T₀` and `s ≥ T₁` of the band of the end chart `φ'_q`), the linearized operator `D_u` applied to
-the transfer `β · (Q h ∘ ψ)` along `φ'_q` is the transfer by the `L²` isometry
-`TauCeti.ConformalBandChart.lpEquiv` of `β(φ'_q) h + K h`, with `K` compact. -/
+Then for every end {lean}`q` there are a neighbourhood $`U` of {lean}`z₀` and a bounded operator
+$`Q : L^2(\mathbb{R} \times S^1, V) \to W^{1,2}(\mathbb{R} \times S^1, V)` such that for every
+cutoff $`\beta` supported in $`U` (as in {name}`TauCeti.Floer.transfer_positiveEndBandChart_mem_H1`,
+and vanishing with its derivative on the parts $`s \le T_0` and $`s \ge T_1` of the band of the end
+chart $`\varphi'_q`), the linearized operator $`D_u` applied to the transfer
+$`\beta \cdot (Q h \circ \psi)` along $`\varphi'_q` is the transfer by the $`L^2` isometry
+{name}`TauCeti.ConformalBandChart.lpEquiv` of $`\beta(\varphi'_q) h + K h`, with $`K` compact. -/
 theorem
     exists_mem_nhds_forall_exists_isCompactOperator_jetOperator_floerConformalJetCoeff_transfer
     (ω : SymplecticForm V) (q : Puncture) {J : ℝ × ℝ → V → AlmostComplexStructure V}

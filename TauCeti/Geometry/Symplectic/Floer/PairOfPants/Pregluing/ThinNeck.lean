@@ -7,66 +7,70 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.APriori
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thin necks of pairs of pants converging to a broken pair of pants
 
-Let `w_k` be Floer pairs of pants on `S = ℂ ∖ {0, 1}`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose
-ends, read in the positive end charts `φ'_r` (`TauCeti.Floer.positiveEndChart`), solve the Floer
-equation `∂_s w + J_t(w) (∂_t w - X_{H_t}(w)) = 0` of the end data beyond a height `R₁`, with values
-there in a compact set `K` on which every one-periodic orbit of the end Hamiltonians is
-nondegenerate. Suppose that the `w_k` converge to a pair of pants `u` broken at its end `q` at an
-orbit `x` into a Floer cylinder `v` from `x` to `x₊`, with gluing parameters `R_k → ∞`:
+Let $`w_k` be Floer pairs of pants on $`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose ends, read in the positive end charts
+$`\varphi'_r` ({name}`TauCeti.Floer.positiveEndChart`), solve the Floer equation
+$`\partial_s w + J_t(w) (\partial_t w - X_{H_t}(w)) = 0` of the end data beyond a height $`R_1`,
+with values there in a compact set $`K` on which every one-periodic orbit of the end Hamiltonians is
+nondegenerate. Suppose that the $`w_k` converge to a pair of pants $`u` broken at its end $`q` at an
+orbit $`x` into a Floer cylinder $`v` from $`x` to $`x_+`, with gluing parameters $`R_k \to \infty`:
 
-* `w_k → u` in `C¹`, locally uniformly on `S`;
-* read in `φ'_q`, the translates `w_k(φ'_q(s + 2R_k, t))` converge to `v` in `C¹`, locally
-  uniformly;
-* no energy is lost at the ends: the loops of `u` along `q` have actions tending to `A_H(x)`, those
-  of `v` to `A_H(x)` and `A_H(x₊)`, and along every other end `r` the loops of `u` have actions
-  tending to `A_H(y_r)`; the loops of `w_k` have actions tending to `A_H(x₊)` along `q` and to
-  `A_H(y_r)` along `r`.
+* $`w_k \to u` in $`C^1`, locally uniformly on $`S`;
+* read in $`\varphi'_q`, the translates $`w_k(\varphi'_q(s + 2R_k, t))` converge to $`v` in $`C^1`,
+  locally uniformly;
+* no energy is lost at the ends: the loops of $`u` along $`q` have actions tending to $`A_H(x)`,
+  those of $`v` to $`A_H(x)` and $`A_H(x_+)`, and along every other end $`r` the loops of $`u` have
+  actions tending to $`A_H(y_r)`; the loops of $`w_k` have actions tending to $`A_H(x_+)` along $`q`
+  and to $`A_H(y_r)` along $`r`.
 
 This file proves that the necks and ends of such a sequence are thin, and hence that it satisfies
-the uniform exponential neck and end bounds behind the gluing theorem
-(in the namespace `TauCeti.SymplecticForm`,
-`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`):
-with constants `C`, `κ > 0` and `ρ ≥ 0` independent of `k`, for all large `k` the readings of `w_k`
-are within `C e^{-κ (R_k - |s - R_k|)}` of the stationary cylinder over `x` on the neck
-`|s - R_k| ≤ R_k - ρ` of the end `q`, within `C e^{-κ (s - 2 R_k)}` of that over `x₊` for
-`s ≥ 2 R_k + ρ`, and within `C e^{-κ s}` of that over `y_r` for `s ≥ ρ` on every other end `r`.
-These are the conclusions of
-`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_thin`,
+the uniform exponential neck and end bounds behind the gluing theorem (in the namespace
+{name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto)}`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto`):
+with constants $`C`, $`\kappa > 0` and $`\rho \ge 0` independent of $`k`, for all large $`k` the
+readings of $`w_k` are within $`C e^{-\kappa (R_k - |s - R_k|)}` of the stationary cylinder over
+$`x` on the neck $`|s - R_k| \le R_k - \rho` of the end $`q`, within $`C e^{-\kappa (s - 2 R_k)}` of
+that over $`x_+` for $`s \ge 2 R_k + \rho`, and within $`C e^{-\kappa s}` of that over $`y_r` for
+$`s \ge \rho` on every other end $`r`. These are the conclusions of
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_thin)}`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_thin`,
 with its hypotheses on the necks and ends derived from the convergence and the actions at the ends
-rather than assumed, as for Floer cylinders in
-`TauCeti.SymplecticForm.`
-`eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction`.
+rather than assumed, as for Floer cylinders in the namespace {name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction)}`eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction`.
 
-The thinness is proved end by end, read in a chart `φ` that maps the half-plane `s > 0` into `S`
-and is of period one in `t`, such as an end chart `φ'_r` or the chart of the output end recentred
-along the input-exchange family. An end that breaks has a thin neck and a thin end beyond it
-(`eventually_eventually_norm_comp_sub_le_and_integral_le_neck_and_end`), and an end that does not
-break is thin
-(`eventually_eventually_forall_norm_comp_positiveEndChart_sub_le_and_integral_le`).
+The thinness is proved end by end, read in a chart $`\varphi` that maps the half-plane $`s > 0` into
+$`S` and is of period one in $`t`, such as an end chart $`\varphi'_r` or the chart of the output end
+recentred along the input-exchange family. An end that breaks has a thin neck and a thin end beyond
+it
+({forward (full := TauCeti.SymplecticForm.eventually_eventually_norm_comp_sub_le_and_integral_le_neck_and_end)}`eventually_eventually_norm_comp_sub_le_and_integral_le_neck_and_end`),
+and an end that does not break is thin
+({forward (full := TauCeti.SymplecticForm.eventually_eventually_forall_norm_comp_positiveEndChart_sub_le_and_integral_le)}`eventually_eventually_forall_norm_comp_positiveEndChart_sub_le_and_integral_le`).
 
-The readings of `w_k` in such a chart are Floer half-cylinders beyond the height `max R₁ 0`, of
-period one in `t` (`TauCeti.Floer.positiveEndChart_add_one`). Their necks and ends are thin by the
-energy accounting and the isolation of nondegenerate orbits for half-cylinders
-(`TauCeti.SymplecticForm.`
-`eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck` and
-`TauCeti.SymplecticForm.`
-`eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_end`),
-which ask only for the convergence of the loops of `w_k` at `t = 0` and in action. On the side of
-`u` these follow from the `C¹` convergence on `S` read through the chart
-(`TauCeti.SymplecticForm.tendsto_comp_and_tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn`),
-and on the side of `v` from the locally uniform convergence of the translates
-(`TauCeti.SymplecticForm.tendsto_hamiltonianAction_comp_add`).
+The readings of $`w_k` in such a chart are Floer half-cylinders beyond the height $`\max R_1 0`, of
+period one in $`t` ({name}`TauCeti.Floer.positiveEndChart_add_one`). Their necks and ends are thin
+by the energy accounting and the isolation of nondegenerate orbits for half-cylinders (the namespace
+{name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck)}`eventually_eventually_norm_sub_le_and_integral_floerEnergyDensity_le_neck`
+and the namespace {name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_end)}`eventually_eventually_forall_norm_sub_le_and_integral_floerEnergyDensity_le_end`),
+which ask only for the convergence of the loops of $`w_k` at $`t = 0` and in action. On the side of
+$`u` these follow from the $`C^1` convergence on $`S` read through the chart
+({name}`TauCeti.SymplecticForm.tendsto_comp_and_tendsto_hamiltonianAction_of_tendstoLocallyUniformlyOn`),
+and on the side of $`v` from the locally uniform convergence of the translates
+({name}`TauCeti.SymplecticForm.tendsto_hamiltonianAction_comp_add`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 1 and 3, on the behaviour of necks under breaking and on the
   surjectivity of the gluing map.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants.
 -/
 
@@ -83,11 +87,12 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ω : SymplecticForm V} {W : Set (ℝ × V)} {K : Set V}
 
-/-- The reading `w ∘ φ` of a map `w`, `C³` on the pair of pants, in a `C³` chart `φ` that maps the
-half-plane `s > 0` into the pair of pants and is of period one in `t`, such as the positive end
-chart of an end or the chart of the recentred output end, whose reading lies in `K` and solves the
-Floer equation of `(J, H)` beyond the height `R₁`, is a Floer half-cylinder on `(max R₁ 0, ∞) × ℝ`
-with loops of period one in `K`. -/
+/-- The reading $`w \circ \varphi` of a map {lean}`w`, $`C^3` on the pair of pants, in a $`C^3`
+chart {lean}`φ` that maps the half-plane $`s > 0` into the pair of pants and is of period one in
+$`t`, such as the positive end chart of an end or the chart of the recentred output end, whose
+reading lies in {lean}`K` and solves the Floer equation of $`(J, H)` beyond the height {lean}`R₁`,
+is a Floer half-cylinder on $`(\max R_1 0, \infty) \times \mathbb{R}` with loops of period one in
+{lean}`K`. -/
 private theorem contDiffOn_comp_and_floer {φ : ℝ × ℝ → ℝ × ℝ} (hφ : ContDiff ℝ 3 φ)
     (hφS : ∀ z : ℝ × ℝ, 0 < z.1 → φ z ∈ thricePuncturedSphereReal)
     (hφper : ∀ s t, φ (s, t + 1) = φ (s, t)) {H : ℝ → V → ℝ}
@@ -108,18 +113,20 @@ private theorem contDiffOn_comp_and_floer {φ : ℝ × ℝ → ℝ × ℝ} (hφ 
     fun s hs t ↦ hwK (s, t) ((le_max_left _ _).trans (le_of_lt hs)),
     fun z hz ↦ hwF z ((le_max_left _ _).trans (le_of_lt hz.1))⟩
 
-/-- **An end that breaks has a thin neck and a thin end beyond it.** Let `φ` be a `C³` chart that
-maps the half-plane `s > 0` into the pair of pants and is of period one in `t`, such as the positive
-end chart of an end or the chart of the recentred output end. Let the readings `w_k ∘ φ` of maps
-`w_k`, `C³` on the pair of pants, lie in `K` and solve the Floer equation of `(J, H)` beyond the
-height `R₁`, with actions tending to `A_H(x₊)`, for one-periodic orbits `x`, `x₊` of `H` in `K`.
-Suppose that `w_k → u` in `C¹`, locally uniformly on the pair of pants, where the loops of `u ∘ φ`
-converge to `x` at `t = 0` and in action, and that for `R_k → ∞` the translates
-`(w_k ∘ φ)(s + 2R_k, t)` converge to `v` in `C¹`, locally uniformly, where `v` is `C¹`, its loops
-have actions tending to `A_H(x)` as `s → -∞`, and they converge to `x₊` at `t = 0` and in action as
-`s → ∞`. Then for every `δ > 0`, every large `T` and all large `k`, the readings are `δ`-close to
-`x` and have energy at most `δ` on the neck `[T, 2R_k - T] × [0, 1]`, and they are `δ`-close to
-`x₊` and have energy at most `δ` on every window `[2R_k + T, b] × [0, 1]` beyond it. -/
+/-- *An end that breaks has a thin neck and a thin end beyond it.* Let {lean}`φ` be a $`C^3` chart
+that maps the half-plane $`s > 0` into the pair of pants and is of period one in $`t`, such as the
+positive end chart of an end or the chart of the recentred output end. Let the readings
+$`w_k \circ \varphi` of maps $`w_k`, $`C^3` on the pair of pants, lie in {lean}`K` and solve the
+Floer equation of $`(J, H)` beyond the height {lean}`R₁`, with actions tending to $`A_H(x_+)`, for
+one-periodic orbits {lean}`x`, $`x_+` of {lean}`H` in {lean}`K`. Suppose that $`w_k \to u` in
+$`C^1`, locally uniformly on the pair of pants, where the loops of $`u \circ \varphi` converge to
+{lean}`x` at $`t = 0` and in action, and that for $`R_k \to \infty` the translates
+$`(w_k \circ \varphi)(s + 2R_k, t)` converge to {lean}`v` in $`C^1`, locally uniformly, where
+{lean}`v` is $`C^1`, its loops have actions tending to $`A_H(x)` as $`s \to -\infty`, and they
+converge to $`x_+` at $`t = 0` and in action as $`s \to \infty`. Then for every $`\delta > 0`, every
+large $`T` and all large $`k`, the readings are $`\delta`-close to {lean}`x` and have energy at most
+$`\delta` on the neck $`[T, 2R_k - T] \times [0, 1]`, and they are $`\delta`-close to $`x_+` and
+have energy at most $`\delta` on every window $`[2R_k + T, b] \times [0, 1]` beyond it. -/
 theorem eventually_eventually_norm_comp_sub_le_and_integral_le_neck_and_end
     {φ : ℝ × ℝ → ℝ × ℝ} (hφ : ContDiff ℝ 3 φ)
     (hφS : ∀ z : ℝ × ℝ, 0 < z.1 → φ z ∈ thricePuncturedSphereReal)
@@ -193,12 +200,14 @@ theorem eventually_eventually_norm_comp_sub_le_and_integral_le_neck_and_end
         (hwv.tendstoLocallyUniformlyOn (s := univ)).tendsto_at (mem_univ (s, 0)))
       (.of_forall hAv)⟩
 
-/-- **An end that does not break is thin.** Let the readings `w_k ∘ φ'_r` in the positive end chart
-of an end `r` of maps `w_k`, `C³` on the pair of pants, lie in `K` and solve the Floer equation of
-`(J, H)` beyond the height `R₁`, with actions tending to `A_H(y)` for an orbit `y` of `H` in `K`.
-If `w_k → u` in `C¹`, locally uniformly on the pair of pants, and the loops of `u ∘ φ'_r` converge
-to `y` at `t = 0` and in action, then for every `δ > 0`, every large `T` and all large `k`, the
-readings are `δ`-close to `y` and have energy at most `δ` on every window `[T, b] × [0, 1]`. -/
+/-- *An end that does not break is thin.* Let the readings $`w_k \circ \varphi'_r` in the positive
+end chart of an end {lean}`r` of maps $`w_k`, $`C^3` on the pair of pants, lie in {lean}`K` and
+solve the Floer equation of $`(J, H)` beyond the height {lean}`R₁`, with actions tending to
+$`A_H(y)` for an orbit {lean}`y` of {lean}`H` in {lean}`K`. If $`w_k \to u` in $`C^1`, locally
+uniformly on the pair of pants, and the loops of $`u \circ \varphi'_r` converge to {lean}`y` at
+$`t = 0` and in action, then for every $`\delta > 0`, every large $`T` and all large $`k`, the
+readings are {lean}`δ`-close to {lean}`y` and have energy at most {lean}`δ` on every window
+$`[T, b] \times [0, 1]`. -/
 theorem eventually_eventually_forall_norm_comp_positiveEndChart_sub_le_and_integral_le
     (r : Puncture) {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated] {H : ℝ → V → ℝ}
     {J : ℝ → V → AlmostComplexStructure V} (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1)
@@ -249,24 +258,25 @@ theorem eventually_eventually_forall_norm_comp_positiveEndChart_sub_le_and_integ
     (hslice.mono fun _ h ↦ by simpa only [add_zero] using h.2)
   simpa only [zero_add] using h
 
-/-- **Uniform neck and end bounds for pairs of pants converging to a broken pair of pants.** Let
-the end data `(J_r, H_r)` and the compact set `K` be as in
-`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_thin`,
-with the suspension of every `X_{H_r}` globally Lipschitz and every one-periodic orbit of every
-`H_r` in `K` nondegenerate. Let `x`, `x₊` be one-periodic orbits of `H_q` in `K` and `y_r` one of
-`H_r` in `K` for every end `r ≠ q`. Let `u` be a `C¹` map on `S` whose readings along the ends
-converge to `x` and to the `y_r` at `t = 0` and in action, and `v` a `C¹` map whose loops have
-actions tending to `A_H(x)` as `s → -∞` and to `A_H(x₊)` as `s → ∞`, with `v(s, 0) → x₊(0)`. Let
-`w_k` be maps `C³` on `S` whose readings beyond the height `R₁` lie in `K` and solve the Floer
-equation of the end data, with actions tending to `A_H(x₊)` along `q` and to `A_H(y_r)` along
-every other end `r`, and `R_k → ∞`, such that `w_k → u` in `C¹` locally uniformly on `S` and the
-translates `w_k(φ'_q(s + 2R_k, t))` converge to `v` in `C¹` locally uniformly.
+/-- *Uniform neck and end bounds for pairs of pants converging to a broken pair of pants.* Let the
+end data $`(J_r, H_r)` and the compact set {lean}`K` be as in
+{name}`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_thin`,
+with the suspension of every $`X_{H_r}` globally Lipschitz and every one-periodic orbit of every
+$`H_r` in {lean}`K` nondegenerate. Let {lean}`x`, $`x_+` be one-periodic orbits of $`H_q` in
+{lean}`K` and $`y_r` one of $`H_r` in {lean}`K` for every end $`r \ne q`. Let {lean}`u` be a $`C^1`
+map on $`S` whose readings along the ends converge to {lean}`x` and to the $`y_r` at $`t = 0` and in
+action, and {lean}`v` a $`C^1` map whose loops have actions tending to $`A_H(x)` as $`s \to -\infty`
+and to $`A_H(x_+)` as $`s \to \infty`, with $`v(s, 0) \to x_+(0)`. Let $`w_k` be maps $`C^3` on $`S`
+whose readings beyond the height {lean}`R₁` lie in {lean}`K` and solve the Floer equation of the end
+data, with actions tending to $`A_H(x_+)` along {lean}`q` and to $`A_H(y_r)` along every other end
+$`r`, and $`R_k \to \infty`, such that $`w_k \to u` in $`C^1` locally uniformly on $`S` and the
+translates $`w_k(\varphi'_q(s + 2R_k, t))` converge to {lean}`v` in $`C^1` locally uniformly.
 
-Then one choice of `C`, `κ > 0` and `ρ ≥ 0` gives, for all large `k` and `t ∈ [0, 1]`, the bounds
-`C e^{-κ (R_k - |s - R_k|)}` to the stationary cylinder over `x` on the neck
-`|s - R_k| ≤ R_k - ρ` of the end `q`, `C e^{-κ (s - 2 R_k)}` to that over `x₊` for
-`s ≥ 2 R_k + ρ` on the end `q`, and `C e^{-κ s}` to that over `y_r` for `s ≥ ρ` on every end
-`r ≠ q`. -/
+Then one choice of $`C`, $`\kappa > 0` and $`\rho \ge 0` gives, for all large $`k` and
+$`t \in [0, 1]`, the bounds $`C e^{-\kappa (R_k - |s - R_k|)}` to the stationary cylinder over
+{lean}`x` on the neck $`|s - R_k| \le R_k - \rho` of the end {lean}`q`, $`C e^{-\kappa (s - 2 R_k)}`
+to that over $`x_+` for $`s \ge 2 R_k + \rho` on the end {lean}`q`, and $`C e^{-\kappa s}` to that
+over $`y_r` for $`s \ge \rho` on every end $`r \ne q`. -/
 theorem
     exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_tendsto
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated] {H : Puncture → ℝ → V → ℝ}

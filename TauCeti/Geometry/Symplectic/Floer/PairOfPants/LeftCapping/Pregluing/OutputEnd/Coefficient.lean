@@ -16,7 +16,7 @@ set_option doc.verso true
 # The coefficient field on the capped surface pre-glued at its recentred output end
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at $`0` on the capped surface `ℂ ∖ {1}`
+input-exchange family capped at $`0` on the capped surface $`\mathbb{C} \setminus \{1\}`
 ({name}`TauCeti.Floer.cappedDomain`), in the real coordinates
 $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, with the cylindrical weight $`\rho_c` of the
 capped surface ({name}`TauCeti.Floer.cappedCylindricalWeight`). For $`0 \le c \le 1` the output end
@@ -50,8 +50,8 @@ pants
 ({name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued`,
 in the namespace {name}`TauCeti.SymplecticForm`, as are the two lemmas named below).
 
-* *The data.* The capped surface contains the pair of pants `S = ℂ ∖ {0, 1}`, which misses only
-  the point $`0`, so the data are $`C^2` on $`S` too.
+* *The data.* The capped surface contains the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`,
+  which misses only the point $`0`, so the data are $`C^2` on $`S` too.
 * *The weights.* The weight $`\rho_c` is at most the cylindrical weight $`\rho` of the pair of
   pants, so an essential bound on the coefficient field of $`D_u` for $`\rho_c` gives one for
   $`\rho`
@@ -78,8 +78,8 @@ In the namespace {name}`TauCeti.SymplecticForm`:
 
 * {forward (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_cappedDomain)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_cappedDomain`:
   the coefficient field on the capped surface pre-glued at its recentred output end is glued.
-* `exists_eventually_exists_rightInverse_floerConformalSobolevOperator_...`, with the suffix
-  `..._preglueAffineEnd_of_cappedDomain`, gives uniformly bounded right inverses there.
+* {forward (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_cappedDomain)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_cappedDomain`:
+  uniformly bounded right inverses there.
 * {forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd_of_cappedDomain)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd_of_cappedDomain`:
   the additivity of the index there.
 
@@ -151,11 +151,11 @@ private theorem floerConformalJetCoeff_cappedCylindricalWeight_comp_transferCoef
 
 /-- *The linearized operator on the capped surface pre-glued at its recentred output end is glued.*
 Let $`0 \le c \le 1`. For one-periodic Hamiltonians {lean}`H` with $`H_{\infty}` jointly $`C^2`, let
-{lean}`J` be structures $`C^1` along the capped surface `ℂ ∖ {1}` which are $`J_{\infty}(t)` at the
-points $`\varphi'_{\infty}(\zeta) + (c, 0)` of the output end recentred at {lean}`c` beyond the
-height $`T_0 \ge 2`, for a $`C^1` family $`J_{\infty}` of period one. Let $`(K_s, K_t)` be data
-$`C^2` on the capped surface which at those points are the pair-of-pants datum at
-$`\varphi'_{\infty}(\zeta)`, such as the capped input-exchange datum
+{lean}`J` be structures $`C^1` along the capped surface $`\mathbb{C} \setminus \{1\}` which are
+$`J_{\infty}(t)` at the points $`\varphi'_{\infty}(\zeta) + (c, 0)` of the output end recentred at
+{lean}`c` beyond the height $`T_0 \ge 2`, for a $`C^1` family $`J_{\infty}` of period one. Let
+$`(K_s, K_t)` be data $`C^2` on the capped surface which at those points are the pair-of-pants datum
+at $`\varphi'_{\infty}(\zeta)`, such as the capped input-exchange datum
 {forward_lean}`TauCeti.Floer.cappedExchangePerturbation H L c` for $`L \ge 2`. Let {lean}`x` be a
 one-periodic orbit of the end Hamiltonian, let {lean}`u` be $`C^1` on the capped surface and a
 solution of the Floer equation of $`(J, K_s, K_t)` beyond the height {lean}`T₀` of the recentred
@@ -170,10 +170,11 @@ Then the rotated coefficient field $`N` of $`D_v` is essentially bounded, $`M` r
 recentred band chart of the capped surface and $`N` converge to the end model of {lean}`x` as
 $`s \to +\infty` and $`s \to -\infty`, and there is a bound $`B` such that, for every $`\delta > 0`
 and every large $`R`, the coefficient field of $`D_{w_R}` for the pre-glued map
-`w_R = TauCeti.Floer.preglueAffineEnd c 1 ∞ x u v R` is essentially bounded by $`B` on the capped
-surface, within $`\delta` of $`M` below the height $`R` of the recentred output end, and, read along
-the band chart, within $`\delta` of the translate $`N(s - 2R, t)` beyond it. These are the
-hypotheses of the linear gluing theorems at the recentred output end of the capped surface
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`
+({name}`TauCeti.Floer.preglueAffineEnd`) is essentially bounded by $`B` on the capped surface,
+within $`\delta` of $`M` below the height $`R` of the recentred output end, and, read along the band
+chart, within $`\delta` of the translate $`N(s - 2R, t)` beyond it. These are the hypotheses of the
+linear gluing theorems at the recentred output end of the capped surface
 ({name}`TauCeti.Floer.exists_forall_ge_exists_rightInverse_jetOperator_cappedOutputEndGluing`,
 {name}`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_cappedOutputEndGluing_eq`).
 -/
@@ -309,11 +310,13 @@ theorem exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glu
 /-- *Uniformly bounded right inverses on the capped surface pre-glued at its recentred output end.*
 Under the hypotheses of
 {name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_cappedDomain`,
-if the linearized operators `D_u : W^{1,2}_0(ℂ ∖ {1}) → L²(ℂ ∖ {1})` of the cylindrical weight of
-the capped surface and $`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` have bounded right inverses,
-then there is a constant $`C_1` such that for every large gluing parameter $`R` the linearized
-operator along the pre-glued map `w_R = TauCeti.Floer.preglueAffineEnd c 1 ∞ x u v R` has a right
-inverse of norm at most $`C_1`. -/
+if the linearized operators
+$`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}) \to L^2(\mathbb{C} \setminus \{1\})` of the
+cylindrical weight of the capped surface and $`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` have
+bounded right inverses, then there is a constant $`C_1` such that for every large gluing parameter
+$`R` the linearized operator along the pre-glued map
+$`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`
+({name}`TauCeti.Floer.preglueAffineEnd`) has a right inverse of norm at most $`C_1`. -/
 theorem
 exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_cappedDomain
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -392,10 +395,12 @@ exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffin
 /-- *The index on the capped surface pre-glued at its recentred output end is additive.* Under the
 hypotheses of
 {name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_cappedDomain`,
-if the linearized operators `D_u : W^{1,2}_0(ℂ ∖ {1}) → L²(ℂ ∖ {1})` of the cylindrical weight of
-the capped surface and $`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` are Fredholm, then for every
-large gluing parameter $`R` the linearized operator $`D_{w_R}` along the pre-glued map
-`w_R = TauCeti.Floer.preglueAffineEnd c 1 ∞ x u v R` is Fredholm, and
+if the linearized operators
+$`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}) \to L^2(\mathbb{C} \setminus \{1\})` of the
+cylindrical weight of the capped surface and $`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` are
+Fredholm, then for every large gluing parameter $`R` the linearized operator $`D_{w_R}` along the
+pre-glued map $`w_R = \operatorname{preglueAffineEnd}(c, 1, \infty, x, u, v, R)`
+({name}`TauCeti.Floer.preglueAffineEnd`) is Fredholm, and
 $`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem
     eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd_of_cappedDomain

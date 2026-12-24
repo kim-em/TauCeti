@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing.DetLine
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Gluing.Kernel
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a cylinder operator glued into an end of a pair-of-pants operator
@@ -17,32 +20,34 @@ linearized operators, and at the boundary of a one-dimensional moduli space, whe
 breaks off a Floer cylinder at one of its ends, the orientation of the glued solutions must be the
 product of the orientations of the pieces. The isomorphism of determinant lines behind that product,
 
-`det D ⊗ det D_N ≃ det D'`,
+$`\det D \otimes \det D_N \simeq \det D'`,
 
-is the gluing isomorphism `TauCeti.ConformalBandChart.endGluingDetLineEquiv` of the end chart
-`TauCeti.Floer.positiveEndBandChart q` of the end `q` of the pair of pants `S = ℂ ∖ {0, 1}`, along
-the far-end transfer `TauCeti.Floer.farEndTransfer q`. This file proves that for long necks the
-orientation it transports depends neither on the right inverse nor on the stabilizers, as
-instances of the band-chart results
-`TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul` and
-`ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers`,
-stated with the end coordinates `TauCeti.Floer.positiveEndChart q` and
-`TauCeti.Floer.positiveEndCoord q`.
+is the gluing isomorphism {name}`TauCeti.ConformalBandChart.endGluingDetLineEquiv` of the end chart
+{forward_lean}`TauCeti.Floer.positiveEndBandChart q` of the end $`q` of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, along the far-end transfer
+{forward}`TauCeti.Floer.farEndTransfer` of $`q`. This file proves that for long necks the
+orientation it transports depends neither on the right inverse nor on the stabilizers, as instances
+of the band-chart results
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`
+and
+{name (full := TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers)}`ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers`,
+stated with the end coordinates {forward_lean}`TauCeti.Floer.positiveEndChart q` and
+{forward_lean}`TauCeti.Floer.positiveEndCoord q`.
 
 ## Main results
 
-* `TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`: for long necks,
-  any two right inverses of norm at most a given bound give gluing isomorphisms differing by a
-  positive factor.
-* `TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers`:
+* {forward}`TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`: for long
+  necks, any two right inverses of norm at most a given bound give gluing isomorphisms differing by
+  a positive factor.
+* {forward}`TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers`:
   for long necks, the gluing isomorphisms of any two choices of stabilizers differ by a positive
   factor.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Sections 3.3
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Sections 3.3
   and A.2 (linear gluing, stabilization and determinant line bundles).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
 -/
 
@@ -62,16 +67,16 @@ attribute [local instance] finiteDimensional_ker_coprod
 -- unused section variables walks the whole proof term once per section variable, without sharing,
 -- which on these proofs took minutes.
 
-/-- **For long necks the glued orientation at an end does not depend on the right inverse.** Let
-`D` be a first-order operator on the pair of pants and `D_N` one on the cylinder, with essentially
-bounded coefficient fields whose ends match at the end `q`, and let `ι₁`, `ι₂` be finite-dimensional
-stabilizers supported away from the glued ends, such that the stabilized operators have bounded
-right inverses. Fix bounds `B` and `C`. Then there are `δ > 0` and `R₀` such that for every
-`R ≥ R₀`, every operator `D'` glued from `D` and `D_N` along the neck `R` up to `δ` with
-coefficient field bounded by `B`, and any two right inverses `Q`, `Q'` of the stabilized operator
-`A'` of norm at most `C`, the gluing maps along `Q` and `Q'` are isomorphisms `E₁ × E₂ ≃ E'`, and
-the gluing isomorphisms `det D ⊗ det D_N ≃ det D'` that they induce differ by a positive
-factor. -/
+/-- *For long necks the glued orientation at an end does not depend on the right inverse.* Let $`D`
+be a first-order operator on the pair of pants and $`D_N` one on the cylinder, with essentially
+bounded coefficient fields whose ends match at the end {lean}`q`, and let {lean}`ι₁`, {lean}`ι₂` be
+finite-dimensional stabilizers supported away from the glued ends, such that the stabilized
+operators have bounded right inverses. Fix bounds {lean}`B` and {lean}`C`. Then there are
+$`\delta > 0` and $`R_0` such that for every $`R \ge R_0`, every operator $`D'` glued from $`D` and
+$`D_N` along the neck $`R` up to $`\delta` with coefficient field bounded by {lean}`B`, and any two
+right inverses $`Q`, $`Q'` of the stabilized operator $`A'` of norm at most {lean}`C`, the gluing
+maps along $`Q` and $`Q'` are isomorphisms $`E_1 \times E_2 \simeq E'`, and the gluing isomorphisms
+$`\det D \otimes \det D_N \simeq \det D'` that they induce differ by a positive factor. -/
 theorem exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul
     {V W S₁ S₂ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]
@@ -150,17 +155,18 @@ theorem exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul
   rw [positiveEndBandChart_chart, positiveEndBandChart_bandCoord, hb] at h
   exact h
 
-/-- **For long necks the glued orientation at an end does not depend on the stabilizers.** In the
-setting of `TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`, let
-`(ι₁, ι₂)` and `(ι₁', ι₂')` be two choices of finite-dimensional stabilizers supported away from
-the glued ends, each making the stabilized pieces onto with bounded right inverses. Fix bounds `B`
-and `C`. Then there are `δ > 0` and `R₀` such that for every `R ≥ R₀`, every operator `D'` glued
-along the neck `R` up to `δ` with coefficient field bounded by `B`, and any right inverses `Q` and
-`Q'` of norm at most `C` of `D'` stabilized by the glued stabilizers of the first and of the
-second choice, the gluing maps along `Q` and `Q'` are isomorphisms, and the gluing isomorphisms
-`det D ⊗ det D_N ≃ det D'` that they induce differ by a positive factor. So the orientation of
-`det D'` glued from orientations of `det D` and `det D_N` depends neither on the stabilizers nor on
-the right inverses. -/
+/-- *For long necks the glued orientation at an end does not depend on the stabilizers.* In the
+setting of {name}`TauCeti.Floer.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`,
+let $`(\iota_1, \iota_2)` and $`(\iota_1', \iota_2')` be two choices of finite-dimensional
+stabilizers supported away from the glued ends, each making the stabilized pieces onto with bounded
+right inverses. Fix bounds {lean}`B` and {lean}`C`. Then there are $`\delta > 0` and $`R_0` such
+that for every $`R \ge R_0`, every operator $`D'` glued along the neck $`R` up to $`\delta` with
+coefficient field bounded by {lean}`B`, and any right inverses $`Q` and $`Q'` of norm at most
+{lean}`C` of $`D'` stabilized by the glued stabilizers of the first and of the second choice, the
+gluing maps along $`Q` and $`Q'` are isomorphisms, and the gluing isomorphisms
+$`\det D \otimes \det D_N \simeq \det D'` that they induce differ by a positive factor. So the
+orientation of $`\det D'` glued from orientations of $`\det D` and $`\det D_N` depends neither on
+the stabilizers nor on the right inverses. -/
 theorem exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers
     {V W S₁ S₂ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]

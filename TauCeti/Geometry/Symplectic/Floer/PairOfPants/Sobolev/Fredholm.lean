@@ -11,69 +11,74 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.SemiFredholm
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Fredholm.CompactPerturbation
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.UnitaryFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator of a pair of pants is Fredholm
 
-Let `F` be a finite-dimensional complex inner product space whose symplectic form `ω` is
-`Im ⟪·, ·⟫`, and let `u` be a map from the pair of pants `S = ℂ ∖ {0, 1}` to `F` whose three ends
-converge to nondegenerate one-periodic orbits of the end Hamiltonians, for Floer data that are the
-pair-of-pants data far out on the ends. The realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the
-linearized Floer operator for the cylindrical metric
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator`) has finite-dimensional kernel
-(`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pairOfPants`) and
-closed range (`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pairOfPants`).
-This file proves that its cokernel is finite too, so that `D_u` is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants`). The finiteness of
-the cokernel comes from a right parametrix spliced from local inverses.
+Let $`F` be a finite-dimensional complex inner product space whose symplectic form $`\omega` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`u` be a map from the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}` to $`F` whose three ends converge to nondegenerate one-periodic
+orbits of the end Hamiltonians, for Floer data that are the pair-of-pants data far out on the ends.
+The realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator for the
+cylindrical metric ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`) has
+finite-dimensional kernel
+({name}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pairOfPants`) and
+closed range
+({name}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pairOfPants`). This file
+proves that its cokernel is finite too, so that $`D_u` is Fredholm
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants`). The
+finiteness of the cokernel comes from a right parametrix spliced from local inverses.
 
-* **Splicing.** Let finitely many cutoffs `β_i` sum to one on `S`, each attached to an end chart
-  `φ'_q` and carrying a bounded operator `Q_i` on the cylinder such that `D` applied to the
-  transfer of `Q_i h` is, read in the chart, `β_i h + K_i h + E_i h` with `K_i` compact. If
-  `∑ ‖E_i‖ < 1`, the sum `P` of the transferred `Q_i` satisfies `D P = 1 + K + E` with `K` compact
-  and `‖E‖ < 1`, so the range of `D` has finite codimension
-  (`TauCeti.Floer.cofg_range_jetOperator_comp_subtypeL_of_sum_eq_one`, through
-  `ContinuousLinearMap.cofg_range_of_comp_eq_one_add_add`).
-* **The ends.** On each end `q` the cutoff is `ψ(a + b |w - c_q|²)`
-  (`TauCeti.Floer.endCutoff`), radial around the center `c_q` of the end, for the smooth
-  transition function `ψ`. Read in the end chart it vanishes
-  below the height `T - 1` and is one beyond the height `T + 1`, and the bounds required by the
-  transfer along the chart hold uniformly in `T`, since the derivative bound of the radial cutoff
-  (`Real.smoothTransition.norm_sub_mul_norm_fderiv_add_mul_norm_sub_sq_le`) does not depend on
-  `b`. Far enough out, an inverse of the end model
-  carries such a cutoff up to a compact operator and an operator of norm at most `1 / 4`
-  (`hasEndParametrixPiece_floerConformalJetCoeff`, in
-  the namespace `TauCeti.SymplecticForm`). The three end cutoffs sum to one outside the compact
-  truncation `S_{T+1}` of `S` (`TauCeti.ThricePuncturedSphere.truncation`).
-* **The core.** The leftover `1 - ∑ β_q` is supported in that compact region. A finite partition
-  of unity (`IsCompact.exists_contDiff_tsupport_subset_finset_sum_eq_one`) splits it into cutoffs
-  supported in small neighbourhoods `U` of points `z₀`, on which `D_u` is close to a frozen model
-  with the same principal part, so each carries an inverse up to a compact operator
-  (`exists_mem_nhds_forall_exists_isCompactOperator_jetOperator_floerConformalJetCoeff_transfer`,
-  in the namespace `TauCeti.SymplecticForm`). Only the principal part of the frozen model
-  matters: it is the stationary cylinder operator over the orbit of the end at `0`, with the
-  constant structure `J(z₀, u z₀)`, which is invertible
-  (`TauCeti.SymplecticForm.isInvertible_stationarySobolevOperator_of_compatible`).
+* *Splicing.* Let finitely many cutoffs $`\beta_i` sum to one on $`S`, each attached to an end chart
+  $`\varphi'_q` and carrying a bounded operator $`Q_i` on the cylinder such that $`D` applied to the
+  transfer of $`Q_i h` is, read in the chart, $`\beta_i h + K_i h + E_i h` with $`K_i` compact. If
+  $`\sum \|E_i\| < 1`, the sum $`P` of the transferred $`Q_i` satisfies $`D P = 1 + K + E` with $`K`
+  compact and $`\|E\| < 1`, so the range of $`D` has finite codimension
+  ({forward}`TauCeti.Floer.cofg_range_jetOperator_comp_subtypeL_of_sum_eq_one`, through
+  {name}`ContinuousLinearMap.cofg_range_of_comp_eq_one_add_add`).
+* *The ends.* On each end $`q` the cutoff is $`\psi(a + b |w - c_q|^2)`
+  ({name}`TauCeti.Floer.endCutoff`), radial around the center $`c_q` of the end, for the smooth
+  transition function $`\psi`. Read in the end chart it vanishes below the height $`T - 1` and is
+  one beyond the height $`T + 1`, and the bounds required by the transfer along the chart hold
+  uniformly in $`T`, since the derivative bound of the radial cutoff
+  ({name (scope := "TauCeti.Analysis.SpecialFunctions.SmoothTransition.Radial")}`Real.smoothTransition.norm_sub_mul_norm_fderiv_add_mul_norm_sub_sq_le`)
+  does not depend on $`b`. Far enough out, an inverse of the end model carries such a cutoff up to a
+  compact operator and an operator of norm at most $`1 / 4`
+  ({name (full := TauCeti.SymplecticForm.hasEndParametrixPiece_floerConformalJetCoeff)}`hasEndParametrixPiece_floerConformalJetCoeff`,
+  in the namespace {name}`TauCeti.SymplecticForm`). The three end cutoffs sum to one outside the
+  compact truncation $`S_{T+1}` of $`S` ({name}`TauCeti.ThricePuncturedSphere.truncation`).
+* *The core.* The leftover $`1 - \sum \beta_q` is supported in that compact region. A finite
+  partition of unity ({name}`IsCompact.exists_contDiff_tsupport_subset_finset_sum_eq_one`) splits it
+  into cutoffs supported in small neighbourhoods $`U` of points $`z_0`, on which $`D_u` is close to
+  a frozen model with the same principal part, so each carries an inverse up to a compact operator
+  ({name (full := TauCeti.SymplecticForm.exists_mem_nhds_forall_exists_isCompactOperator_jetOperator_floerConformalJetCoeff_transfer)}`exists_mem_nhds_forall_exists_isCompactOperator_jetOperator_floerConformalJetCoeff_transfer`,
+  in the namespace {name}`TauCeti.SymplecticForm`). Only the principal part of the frozen model
+  matters: it is the stationary cylinder operator over the orbit of the end at $`0`, with the
+  constant structure $`J(z_0, u z_0)`, which is invertible
+  ({name}`TauCeti.SymplecticForm.isInvertible_stationarySobolevOperator_of_compatible`).
 
-The splicing uses the data only through the end pieces, so it proves more generally that `D_u`
-is Fredholm as soon as its kernel is finite-dimensional and each end carries an end piece
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_endParametrix`); for data
-that are the pair-of-pants data far out on an end with a nondegenerate asymptotic orbit, the end
-piece is the one above
-(`TauCeti.SymplecticForm.hasEndParametrixPiece_floerConformalJetCoeff_of_isNondegenerateFixedPt`).
+The splicing uses the data only through the end pieces, so it proves more generally that $`D_u` is
+Fredholm as soon as its kernel is finite-dimensional and each end carries an end piece
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_endParametrix`); for
+data that are the pair-of-pants data far out on an end with a nondegenerate asymptotic orbit, the
+end piece is the one above
+({forward}`TauCeti.SymplecticForm.hasEndParametrixPiece_floerConformalJetCoeff_of_isNondegenerateFixedPt`).
 
 The invertibility of the stationary operators at the asymptotic orbits is where the unitary
-trivialization, the `C³` end Hamiltonians, the periodicity of the orbits and the `C²` structures
-along them enter. The index of `D_u` is not computed here.
+trivialization, the $`C^3` end Hamiltonians, the periodicity of the orbits and the $`C^2` structures
+along them enter. The index of $`D_u` is not computed here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on real Cauchy–Riemann operators on surfaces with cylindrical ends and their
   parametrices spliced from local inverses.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants operator.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2, on parametrices spliced from inverses of the end models.
 -/
 
@@ -94,10 +99,10 @@ section Splice
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- One piece of a spliced parametrix, read on `S`: if `D` applied to the transfer
-`β · (Q h ∘ ψ)` along the end chart `φ'_q` is, read in the chart, `β(φ'_q) h + K h + E h`, then
-for `g ∈ L²(S)` and `h` its reading in the chart, `D (β · (Q h ∘ ψ))` minus the transfers of
-`K h` and `E h` is `β g`. -/
+/-- One piece of a spliced parametrix, read on $`S`: if $`D` applied to the transfer
+$`\beta \cdot (Q h \circ \psi)` along the end chart $`\varphi'_q` is, read in the chart,
+$`\beta(\varphi'_q) h + K h + E h`, then for $`g \in L^2(S)` and $`h` its reading in the chart,
+$`D (\beta \cdot (Q h \circ \psi))` minus the transfers of $`K h` and $`E h` is $`\beta g`. -/
 private theorem jetOperator_transfer_sub_sub_ae_eq {M : ℝ × ℝ → V × V × V →L[ℝ] W}
     (q : Puncture) {β : ℝ × ℝ → ℝ} {Q : Lp W 2 stripMeasure →L[ℝ] CylinderSobolev.H1 V}
     {K E : Lp W 2 stripMeasure →L[ℝ] Lp W 2 stripMeasure}
@@ -127,18 +132,21 @@ private theorem jetOperator_transfer_sub_sub_ae_eq {M : ℝ × ℝ → V × V ×
 
 variable [CompleteSpace W]
 
-/-- **Splicing a right parametrix on the pair of pants.** Let `D` be a first-order operator on `S`
-with coefficient field `M` on conformal jets, realized on `W^{1,2}_0(S, V)`. Suppose `S` carries
-finitely many cutoffs `β_i`, each attached to an end chart `φ'_(q i)` and admissible for the
-transfer along it (`transfer_positiveEndBandChart_mem_H1`), with `∑ β_i = 1` on `S`, and that each
-comes with a bounded operator `Q_i : L²(ℝ × S¹, W) → W^{1,2}(ℝ × S¹, V)` inverting `D` on the
-transferred sections up to a compact operator `K_i` and an operator `E_i`:
+/-- *Splicing a right parametrix on the pair of pants.* Let $`D` be a first-order operator on $`S`
+with coefficient field {lean}`M` on conformal jets, realized on $`W^{1,2}_0(S, V)`. Suppose $`S`
+carries finitely many cutoffs $`\beta_i`, each attached to an end chart $`\varphi'_{q i}` and
+admissible for the transfer along it ({name}`transfer_positiveEndBandChart_mem_H1`), with
+$`\sum \beta_i = 1` on $`S`, and that each comes with a bounded operator
+$`Q_i : L^2(\mathbb{R} \times S^1, W) \to W^{1,2}(\mathbb{R} \times S^1, V)` inverting $`D` on the
+transferred sections up to a compact operator $`K_i` and an operator $`E_i`:
 
-`D (β_i · (Q_i h ∘ ψ)) = φ'_(q i)-transfer of (β_i(φ'_(q i)) h + K_i h + E_i h)`.
+$`D (\beta_i \cdot (Q_i h \circ \psi))` equals the $`\varphi'_{q i}`-transfer of
+$`\beta_i(\varphi'_{q i}) h + K_i h + E_i h`.
 
-If `∑ ‖E_i‖ < 1`, then the range of `D` has finite codimension. The parametrix is
-`P g = ∑ β_i · (Q_i h_i ∘ ψ_i)` for the readings `h_i` of `g` in the charts: `D P = 1 + K + E`
-with `K` compact and `‖E‖ < 1` (`ContinuousLinearMap.cofg_range_of_comp_eq_one_add_add`). -/
+If $`\sum \|E_i\| < 1`, then the range of $`D` has finite codimension. The parametrix is
+$`P g = \sum \beta_i \cdot (Q_i h_i \circ \psi_i)` for the readings $`h_i` of $`g` in the charts:
+$`D P = 1 + K + E` with {lean}`K` compact and $`\|E\| < 1`
+({name}`ContinuousLinearMap.cofg_range_of_comp_eq_one_add_add`). -/
 theorem cofg_range_jetOperator_comp_subtypeL_of_sum_eq_one
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} {ι : Type*} [Fintype ι] (q : ι → Puncture)
     {β : ι → ℝ × ℝ → ℝ} (hβ : ∀ i, ContDiff ℝ 2 (β i))
@@ -220,16 +228,16 @@ end Splice
 
 section Cutoff
 
-/-- The function `1 - ∑_q β_q` left over by the end cutoffs at the height `T ≥ 1` is supported in
-the truncation `S_{T+1}`. -/
+/-- The function $`1 - \sum_q \beta_q` left over by the end cutoffs at the height $`T \ge 1` is
+supported in the truncation $`S_{T+1}`. -/
 private theorem tsupport_one_sub_sum_endCutoff_subset {T : ℝ} (hT : 1 ≤ T) :
     tsupport (fun z ↦ 1 - ∑ q, endCutoff q T z) ⊆
       Complex.equivRealProdCLM.symm ⁻¹' truncation (T + 1) :=
   closure_minimal (fun z hz ↦ by_contra fun h ↦ hz (by simp [sum_endCutoff_eq_one hT h]))
     (isCompact_preimage_truncation _).isClosed
 
-/-- The truncation `S_{T+1}` has an open neighbourhood inside the truncation `S_{T+2}`: the points
-of `S` below the height `T + 2` on every end. -/
+/-- The truncation $`S_{T+1}` has an open neighbourhood inside the truncation $`S_{T+2}`: the points
+of $`S` below the height $`T + 2` on every end. -/
 private theorem exists_isOpen_preimage_truncation_subset (T : ℝ) :
     ∃ O, IsOpen O ∧ Complex.equivRealProdCLM.symm ⁻¹' truncation (T + 1) ⊆ O ∧
       O ⊆ Complex.equivRealProdCLM.symm ⁻¹' truncation (T + 2) := by
@@ -247,8 +255,8 @@ private theorem exists_isOpen_preimage_truncation_subset (T : ℝ) :
     rw [mem_preimage, mem_Iio, ← fst_positiveEndCoord] at hq
     exact hq.le
 
-/-- Read in the positive end chart of the end at `0`, the truncation `S_{T+2}` lies over the
-heights `-T - 3 < s < T + 3`. -/
+/-- Read in the positive end chart of the end at $`0`, the truncation $`S_{T+2}` lies over the
+heights $`-T - 3 < s < T + 3`. -/
 private theorem positiveEndChart_zero_notMem_preimage_truncation {T : ℝ} {ζ : ℝ × ℝ}
     (h : ζ.1 ≤ -T - 3 ∨ T + 3 ≤ ζ.1) :
     positiveEndChart zero ζ ∉ Complex.equivRealProdCLM.symm ⁻¹' truncation (T + 2) := by
@@ -270,7 +278,7 @@ private theorem positiveEndChart_zero_notMem_preimage_truncation {T : ℝ} {ζ :
   · -- Far above on the end at `0`, the point lies beyond the height `T + 2` of that end.
     exact ⟨zero, not_le.2 (by rw [fst_positiveEndCoord_positiveEndChart]; linarith)⟩
 
-/-- A `C¹` function supported in a compact subset of `S` satisfies the bounds required by the
+/-- A $`C^1` function supported in a compact subset of $`S` satisfies the bounds required by the
 transfer along every end chart. -/
 private theorem exists_bound_of_tsupport_subset {β : ℝ × ℝ → ℝ} (hβ : ContDiff ℝ 1 β)
     {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hKS : K ⊆ thricePuncturedSphereReal)
@@ -310,12 +318,12 @@ section EndPieces
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The end pieces of a right parametrix.** Let `D` be a first-order operator on `S` with an
-essentially bounded coefficient field `M` on conformal jets, and let each end `q` carry an end
-piece (`TauCeti.Floer.HasEndParametrixPiece`): an operator `Q` inverting `D` on cutoffs living far
-enough out on `q`, up to a compact operator and an operator of norm at most `B ε`. Then for every
-large enough height `T` the cutoff of each end `q` at the height `T` carries such an inverse with
-an error of norm at most `1 / 4`. -/
+/-- *The end pieces of a right parametrix.* Let $`D` be a first-order operator on $`S` with an
+essentially bounded coefficient field {lean}`M` on conformal jets, and let each end $`q` carry an
+end piece ({name}`TauCeti.Floer.HasEndParametrixPiece`): an operator $`Q` inverting $`D` on cutoffs
+living far enough out on $`q`, up to a compact operator and an operator of norm at most
+$`B \varepsilon`. Then for every large enough height $`T` the cutoff of each end $`q` at the height
+$`T` carries such an inverse with an error of norm at most $`1 / 4`. -/
 private theorem exists_endCutoff_pieces {M : ℝ × ℝ → V × V × V →L[ℝ] V}
     (hend : ∀ q : Puncture, HasEndParametrixPiece q M) :
     ∃ T₀, ∀ T, T₀ ≤ T → ∀ q, ∃ (Q : Lp V 2 stripMeasure →L[ℝ] CylinderSobolev.H1 V)
@@ -350,11 +358,11 @@ section Fredholm
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **A frozen piece of the core.** At each point `z₀` of `S` there are a neighbourhood `U` and
-an operator `Q` such that every cutoff supported in `U`, admissible for the transfer along the end
-chart of `0`, carries an inverse of `D_u` up to a compact operator. The model is the stationary
-cylinder operator over the nondegenerate orbit `x` with the constant structure `J(z₀, u z₀)`,
-which has the principal part of `D_u` at `z₀`. -/
+/-- *A frozen piece of the core.* At each point {lean}`z₀` of $`S` there are a neighbourhood $`U`
+and an operator $`Q` such that every cutoff supported in $`U`, admissible for the transfer along the
+end chart of $`0`, carries an inverse of $`D_u` up to a compact operator. The model is the
+stationary cylinder operator over the nondegenerate orbit {lean}`x` with the constant structure
+$`J(z_0, u z_0)`, which has the principal part of $`D_u` at {lean}`z₀`. -/
 private theorem exists_frozen_piece (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : ℝ → F → ℝ} {L : ℝ≥0}
     (hX : LipschitzWith L (ω.timeDependentHamiltonianSuspension H))
@@ -398,10 +406,10 @@ private theorem exists_frozen_piece (ω : SymplecticForm F)
         (fun _ ↦ hc z₀ hz₀) contDiff_const fun _ ↦ rfl)
   exact ⟨U, hU, Q, fun _ ↦ hQ⟩
 
-/-- **The core pieces of a right parametrix.** Under the hypotheses of `exists_frozen_piece`, for
-every height `T ≥ 1` the function `1 - ∑_q β_q` left over by the end cutoffs `β_q` at the height
-`T` is a finite sum of cutoffs supported in a compact part of `S`, each carrying a frozen piece
-along the end chart of `0`. -/
+/-- *The core pieces of a right parametrix.* Under the hypotheses of {name}`exists_frozen_piece`,
+for every height $`T \ge 1` the function $`1 - \sum_q \beta_q` left over by the end cutoffs
+$`\beta_q` at the height {lean}`T` is a finite sum of cutoffs supported in a compact part of $`S`,
+each carrying a frozen piece along the end chart of $`0`. -/
 private theorem exists_core_pieces (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : ℝ → F → ℝ} {L : ℝ≥0}
     (hX : LipschitzWith L (ω.timeDependentHamiltonianSuspension H))
@@ -477,24 +485,25 @@ private theorem exists_core_pieces (ω : SymplecticForm F)
   · rw [image_eq_zero_of_notMem_tsupport hz, zero_mul]
     exact (image_eq_zero_of_notMem_tsupport hz).symm
 
-/-- **The linearized Floer operator on the pair of pants is Fredholm once its ends carry
-parametrix pieces.** Let `F` be a finite-dimensional complex inner product space whose symplectic
-form `ω` is `Im ⟪·, ·⟫`, and let `(J, K_s, K_t)` be Floer data on the pair of pants
-`S = ℂ ∖ {0, 1}` with `J(z, u z)` continuous along `u` and `ω`-compatible, whose coefficient field
-on the conformal jets of the cylindrical weight is essentially bounded along `u`. Suppose that the
-realization `D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator has
-finite-dimensional kernel, and that each end `q` carries an end piece of a right parametrix
-(`TauCeti.Floer.HasEndParametrixPiece`): an operator `Q` such that `D_u` applied to the transfer
-`β · (Q h ∘ ψ)` along the end chart, for a cutoff `β` living far enough out on `q`, is the transfer
-of `β(φ'_q) h + K h + E h` with `K` compact and `‖E‖ ≤ B ε`, as given by
-`TauCeti.Floer.hasEndParametrixPiece_of_tendsto_endModelCoeff`. Then `D_u` is
-Fredholm.
+/-- *The linearized Floer operator on the pair of pants is Fredholm once its ends carry parametrix
+pieces.* Let {lean}`F` be a finite-dimensional complex inner product space whose symplectic form
+{lean}`ω` is $`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`(J, K_s, K_t)` be Floer
+data on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with $`J(z, u(z))` continuous along
+{lean}`u` and {lean}`ω`-compatible, whose coefficient field on the conformal jets of the cylindrical
+weight is essentially bounded along {lean}`u`. Suppose that the realization
+$`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator has finite-dimensional
+kernel, and that each end $`q` carries an end piece of a right parametrix
+({name}`TauCeti.Floer.HasEndParametrixPiece`): an operator $`Q` such that $`D_u` applied to the
+transfer $`\beta \cdot (Q h \circ \psi)` along the end chart, for a cutoff $`\beta` living far
+enough out on $`q`, is the transfer of $`\beta(\varphi'_q) h + K h + E h` with $`K` compact and
+$`\|E\| \le B \varepsilon`, as given by
+{name}`TauCeti.Floer.hasEndParametrixPiece_of_tendsto_endModelCoeff`. Then $`D_u` is Fredholm.
 
-The ends are not otherwise constrained, so this applies whether the data are the pair-of-pants
-data far out on each end or, for instance, a translate of them on an end. The core of `S` is
-covered by frozen pieces, whose models are stationary cylinder operators with constant compatible
-structures; their invertibility is what the nondegenerate one-periodic orbit `x₀` of the auxiliary
-`C³` Hamiltonian `H₀` supplies. -/
+The ends are not otherwise constrained, so this applies whether the data are the pair-of-pants data
+far out on each end or, for instance, a translate of them on an end. The core of $`S` is covered by
+frozen pieces, whose models are stationary cylinder operators with constant compatible structures;
+their invertibility is what the nondegenerate one-periodic orbit {lean}`x₀` of the auxiliary $`C^3`
+Hamiltonian {lean}`H₀` supplies. -/
 theorem isFredholm_floerConformalSobolevOperator_of_endParametrix (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H₀ : ℝ → F → ℝ} {L₀ : ℝ≥0}
     (hX₀ : LipschitzWith L₀ (ω.timeDependentHamiltonianSuspension H₀))
@@ -546,18 +555,19 @@ theorem isFredholm_floerConformalSobolevOperator_of_endParametrix (ω : Symplect
   rw [floerConformalSobolevOperator_def] at hker ⊢
   exact .of_finite_ker_coker _ hker hcofg
 
-/-- **The end piece of a pair of pants at a nondegenerate orbit.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, and let
-the Floer data `(J, K_s, K_t)` beyond the height `R₁` of the end `q` of `S` be the structures
-`J_q(t)` of a `C¹` family, read in the positive end chart, and the pair-of-pants perturbation of
-period-one Hamiltonians `H` with `H_q` jointly `C³`. Let `u` be differentiable and solve the Floer
-equation there, with essentially bounded coefficient field on conformal jets, and let the loops of
-`u ∘ φ'_q` converge uniformly to a nondegenerate one-periodic orbit `x` of the end Hamiltonian, with
-slice defect tending uniformly to zero, along which `J_q(t)` is `ω`-compatible and `C²` in `t`.
-Then `D_u` has an end piece of a right parametrix on `q`
-(`TauCeti.Floer.HasEndParametrixPiece`): the stationary operator at `x` is invertible
-(`isInvertible_stationarySobolevOperator_of_compatible`), so
-`hasEndParametrixPiece_floerConformalJetCoeff` applies. -/
+/-- *The end piece of a pair of pants at a nondegenerate orbit.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let the Floer data $`(J, K_s, K_t)` beyond
+the height {lean}`R₁` of the end {lean}`q` of $`S` be the structures $`J_q(t)` of a $`C^1` family,
+read in the positive end chart, and the pair-of-pants perturbation of period-one Hamiltonians
+{lean}`H` with $`H_q` jointly $`C^3`. Let {lean}`u` be differentiable and solve the Floer equation
+there, with essentially bounded coefficient field on conformal jets, and let the loops of
+$`u \circ \varphi'_q` converge uniformly to a nondegenerate one-periodic orbit {lean}`x` of the end
+Hamiltonian, with slice defect tending uniformly to zero, along which $`J_q(t)` is
+{lean}`ω`-compatible and $`C^2` in $`t`. Then $`D_u` has an end piece of a right parametrix on
+{lean}`q` ({name}`TauCeti.Floer.HasEndParametrixPiece`): the stationary operator at {lean}`x` is
+invertible ({name}`isInvertible_stationarySobolevOperator_of_compatible`), so
+{name}`hasEndParametrixPiece_floerConformalJetCoeff` applies. -/
 theorem hasEndParametrixPiece_floerConformalJetCoeff_of_isNondegenerateFixedPt
     (ω : SymplecticForm F) (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) {q : Puncture} (hHs : ContDiff ℝ 3 (uncurry (H q))) {L : ℝ≥0}
@@ -607,17 +617,18 @@ theorem hasEndParametrixPiece_floerConformalJetCoeff_of_isNondegenerateFixedPt
       (periodic_apply_of_forall_positiveEndChart_add_eq q 0
         (fun ζ hζ ↦ by rw [add_zero]; exact hJeq ζ hζ) hxp))
 
-/-- **The linearized operator of a pair of pants is Fredholm.** Let `F` be a finite-dimensional
-complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, and let `H_q` be jointly
-`C³` period-one Hamiltonians on the three ends of the pair of pants `S = ℂ ∖ {0, 1}`, with
-nondegenerate one-periodic orbits `x_q` of the end Hamiltonians read in the positive end charts.
-Let `(J, K_s, K_t)` be Floer data on `S` which far out on each end are the structures `J_q(t)` of
-a `C¹` family and the pair-of-pants perturbation of the `H_q`, with `J_q(t)` compatible with `ω`
-and `C²` in `t` along `x_q`. Let `u` be `C¹` on `S`, solve the Floer equation far out on the ends,
-and converge there to the orbits `x_q`, while on all of `S` the structures `J(z, u z)` are
-`ω`-compatible and the data are regular along `u`. Then the realization
-`D_u : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator for the cylindrical metric is
-Fredholm. -/
+/-- *The linearized operator of a pair of pants is Fredholm.* Let {lean}`F` be a finite-dimensional
+complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`H_q` be jointly $`C^3` period-one
+Hamiltonians on the three ends of the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, with
+nondegenerate one-periodic orbits $`x_q` of the end Hamiltonians read in the positive end charts.
+Let $`(J, K_s, K_t)` be Floer data on $`S` which far out on each end are the structures $`J_q(t)` of
+a $`C^1` family and the pair-of-pants perturbation of the $`H_q`, with $`J_q(t)` compatible with
+{lean}`ω` and $`C^2` in $`t` along $`x_q`. Let {lean}`u` be $`C^1` on $`S`, solve the Floer equation
+far out on the ends, and converge there to the orbits $`x_q`, while on all of $`S` the structures
+$`J(z, u(z))` are {lean}`ω`-compatible and the data are regular along {lean}`u`. Then the
+realization $`D_u : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator for the
+cylindrical metric is Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_pairOfPants (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {L : Puncture → ℝ≥0}

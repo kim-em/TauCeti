@@ -8,45 +8,54 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Linearization.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Localized.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Localized.AlongMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localized coefficient directions for the Floer operator
 
-At a fixed domain point, compactly supported smooth variations of the `ds` component of the
+At a fixed domain point, compactly supported smooth variations of the $`ds` component of the
 Hamiltonian perturbation realize every vector in the target of the Floer operator. The
 perturbation is supported in any specified neighborhood of the domain/target point. In
 particular, it can be confined to a compact core, leaving the cylindrical end data unchanged.
 
 The realization is an exact affine identity for the nonlinear operator, not only a formal
-linearization: adding `r δK_s` changes its value by `r v`. Consequently its parameter derivative
-is `v`. Over a point where `δK` vanishes identically, it does not change the operator at all
-(`SymplecticForm.floerOperator_add_sub_eq_zero`), so a `C¹` variation supported over a set on
-which the Hamiltonian is differentiable along the map changes the operator by `-r X_{δK}(u)`
-everywhere (`SymplecticForm.floerOperator_add_const_mul_left_of_tsupport_subset`; for `r = 1`,
-`SymplecticForm.floerOperator_add_sub_floerOperator` and
-`SymplecticForm.floerOperator_add_sub_floerOperator_of_tsupport_subset`). There is no
-immersion or nonconstancy hypothesis on the map. This distinguishes Hamiltonian variations from
-variations of the almost complex structure, which multiply the perturbed derivative of the map.
+linearization: adding $`r\,\delta K_s` changes its value by $`r v`. Consequently its parameter
+derivative is $`v`. Over a point where $`\delta K` vanishes identically, it does not change the
+operator at all
+({forward (full := TauCeti.SymplecticForm.floerOperator_add_sub_eq_zero)}`SymplecticForm.floerOperator_add_sub_eq_zero`),
+so a $`C^1` variation supported over a set on which the Hamiltonian is differentiable along the map
+changes the operator by $`-r X_{\delta K}(u)` everywhere
+({forward (full := TauCeti.SymplecticForm.floerOperator_add_const_mul_left_of_tsupport_subset)}`SymplecticForm.floerOperator_add_const_mul_left_of_tsupport_subset`;
+for $`r = 1`,
+{forward (full := TauCeti.SymplecticForm.floerOperator_add_sub_floerOperator)}`SymplecticForm.floerOperator_add_sub_floerOperator`
+and
+{forward (full := TauCeti.SymplecticForm.floerOperator_add_sub_floerOperator_of_tsupport_subset)}`SymplecticForm.floerOperator_add_sub_floerOperator_of_tsupport_subset`).
+There is no immersion or nonconstancy hypothesis on the map. This distinguishes Hamiltonian
+variations from variations of the almost complex structure, which multiply the perturbed derivative
+of the map.
 
-The same holds for whole fields along the map: a single localized variation `δK` changes the
-operator by any prescribed smooth compactly supported field `ξ`
-(`SymplecticForm.exists_contDiff_floerOperator_add_const_mul_left_eq_add`). Dually, these
-variations detect cokernel elements. A field `η` of covectors that annihilates the change of the
-Floer operator under every variation `δK` supported in a neighborhood `W` of the graph of `u`
-over an open set `Ω` vanishes on `Ω`: almost everywhere when `η` is locally integrable
-(`SymplecticForm.ae_eq_zero_of_forall_integral_apply_floerOperator_add_sub_eq_zero`), and
-everywhere on `Ω` when `η` is continuous
-(`SymplecticForm.eqOn_zero_of_forall_integral_apply_floerOperator_add_sub_eq_zero`). Taking `Ω`
-inside a compact core of a punctured domain, this is the step of the transversality argument in
-which an element of the cokernel of the universal linearized operator is shown to vanish on the
-core, for constant as well as nonconstant maps.
+The same holds for whole fields along the map: a single localized variation $`\delta K` changes the
+operator by any prescribed smooth compactly supported field $`\xi`
+({forward (full := TauCeti.SymplecticForm.exists_contDiff_floerOperator_add_const_mul_left_eq_add)}`SymplecticForm.exists_contDiff_floerOperator_add_const_mul_left_eq_add`).
+Dually, these variations detect cokernel elements. A field $`\eta` of covectors that annihilates the
+change of the Floer operator under every variation $`\delta K` supported in a neighborhood $`W` of
+the graph of $`u` over an open set $`\Omega` vanishes on $`\Omega`: almost everywhere when $`\eta`
+is locally integrable
+({forward (full := TauCeti.SymplecticForm.ae_eq_zero_of_forall_integral_apply_floerOperator_add_sub_eq_zero)}`SymplecticForm.ae_eq_zero_of_forall_integral_apply_floerOperator_add_sub_eq_zero`),
+and everywhere on $`\Omega` when $`\eta` is continuous
+({forward (full := TauCeti.SymplecticForm.eqOn_zero_of_forall_integral_apply_floerOperator_add_sub_eq_zero)}`SymplecticForm.eqOn_zero_of_forall_integral_apply_floerOperator_add_sub_eq_zero`).
+Taking $`\Omega` inside a compact core of a punctured domain, this is the step of the transversality
+argument in which an element of the cokernel of the universal linearized operator is shown to vanish
+on the core, for constant as well as nonconstant maps.
 
 These are coordinate-level statements. They do not assert surjectivity of a Sobolev
 operator, unique continuation, or regularity of any moduli space.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1,
   on Hamiltonian variations in the universal inhomogeneous Cauchy–Riemann operator.
 -/
 
@@ -58,7 +67,7 @@ namespace TauCeti.SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The Floer operator is affine in a differentiable Hamiltonian variation of its `ds`
+/-- The Floer operator is affine in a differentiable Hamiltonian variation of its $`ds`
 component. Neither the map nor the endomorphism field needs to be differentiable for this
 pointwise identity. -/
 theorem floerOperator_add_const_mul_left (ω : SymplecticForm V)
@@ -73,8 +82,10 @@ theorem floerOperator_add_const_mul_left (ω : SymplecticForm V)
   simp only [floerOperator_def, hX]
   abel
 
-/-- The change of the Floer operator at `u z` when a Hamiltonian variation `δK`, differentiable at
-`u z` like `K_s(z)`, is added to its `ds` component is `-X_{δK(z)}(u z)`. -/
+/-- The change of the Floer operator at {lean}`u z` when a Hamiltonian variation {lean}`δK`,
+differentiable at {lean}`u z` like $`K_s(z)`, is added to its $`ds` component is
+$`-X_{\delta K(z)}(u(z))`.
+-/
 theorem floerOperator_add_sub_floerOperator (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt δK : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) (z : ℝ × ℝ)
     (hKs : DifferentiableAt ℝ (Ks z) (u z)) (hδK : DifferentiableAt ℝ (δK z) (u z)) :
@@ -84,16 +95,16 @@ theorem floerOperator_add_sub_floerOperator (ω : SymplecticForm V)
   simp only [one_mul, one_smul] at h
   rw [h, sub_sub_cancel_left]
 
-/-- Over a point where the Hamiltonian variation `δK` vanishes identically, it does not change the
-Floer operator. -/
+/-- Over a point where the Hamiltonian variation {lean}`δK` vanishes identically, it does not change
+the Floer operator. -/
 theorem floerOperator_add_sub_eq_zero (ω : SymplecticForm V) (J : ℝ × ℝ → V → V →L[ℝ] V)
     (Ks Kt δK : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V) {z : ℝ × ℝ} (hz : ∀ y, δK z y = 0) :
     ω.floerOperator J (fun w y ↦ Ks w y + δK w y) Kt u z - ω.floerOperator J Ks Kt u z = 0 := by
   simp [floerOperator_def, hz]
 
-/-- A smooth Hamiltonian variation supported in any neighborhood of `(z, u z)` realizes any
+/-- A smooth Hamiltonian variation supported in any neighborhood of {lean}`(z, u z)` realizes any
 prescribed direction of the Floer operator. The formula holds for every real parameter, and
-also when `u` is constant. Only the original `ds` Hamiltonian must be differentiable at the
+also when {lean}`u` is constant. Only the original $`ds` Hamiltonian must be differentiable at the
 point in question. -/
 theorem exists_contDiff_floerOperator_add_const_mul_left (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ)
@@ -131,8 +142,9 @@ theorem exists_contDiff_hasDerivAt_floerOperator (ω : SymplecticForm V)
   simp_rw [h]
   simpa using ((hasDerivAt_id r).smul_const v).const_add (ω.floerOperator J Ks Kt u z)
 
-/-- Adding a `C¹` variation `r δK` supported over `Ω`, on which `Ks` is differentiable along `u`,
-changes the Floer operator at every point by `-r X_{δK z}(u z)`. -/
+/-- Adding a $`C^1` variation $`r\,\delta K` supported over {lean}`Ω`, on which {lean}`Ks` is
+differentiable along {lean}`u`, changes the Floer operator at every point by
+$`-r X_{\delta K(z)}(u(z))`. -/
 theorem floerOperator_add_const_mul_left_of_tsupport_subset (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V)
     {Ω : Set (ℝ × ℝ)} (hKs : ∀ z ∈ Ω, DifferentiableAt ℝ (Ks z) (u z))
@@ -151,8 +163,9 @@ theorem floerOperator_add_const_mul_left_of_tsupport_subset (ω : SymplecticForm
       fun y ↦ by simp [h0])]
     simp [h0]
 
-/-- Adding a `C¹` variation `δK` supported over `Ω`, on which `Ks` is differentiable along `u`,
-changes the Floer operator at every point by `-X_{δK z}(u z)`. -/
+/-- Adding a $`C^1` variation {lean}`δK` supported over {lean}`Ω`, on which {lean}`Ks` is
+differentiable along {lean}`u`, changes the Floer operator at every point by
+$`-X_{\delta K(z)}(u(z))`. -/
 theorem floerOperator_add_sub_floerOperator_of_tsupport_subset (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V)
     {Ω : Set (ℝ × ℝ)} (hKs : ∀ z ∈ Ω, DifferentiableAt ℝ (Ks z) (u z))
@@ -164,11 +177,12 @@ theorem floerOperator_add_sub_floerOperator_of_tsupport_subset (ω : SymplecticF
   simp only [one_mul, one_smul] at h
   rw [h, sub_sub_cancel_left]
 
-/-- **Hamiltonian variations realize every field along a map.** Let `u` be continuous on an open
-set `Ω` on which `Ks` is differentiable along `u`, and let `W` be a neighborhood of each point
-`(z, u z)` with `z ∈ Ω`. For every smooth compactly supported field `ξ` with support in `Ω`, a
-smooth Hamiltonian variation `δK` with compact support in `W` changes the Floer operator by
-`r ξ`: `F(Ks + r δK) = F(Ks) + r ξ` at every point and for every real `r`. -/
+/-- *Hamiltonian variations realize every field along a map.* Let {lean}`u` be continuous on an open
+set {lean}`Ω` on which {lean}`Ks` is differentiable along {lean}`u`, and let {lean}`W` be a
+neighborhood of each point $`(z, u(z))` with $`z \in \Omega`. For every smooth compactly supported
+field {lean}`ξ` with support in {lean}`Ω`, a smooth Hamiltonian variation $`\delta K` with compact
+support in {lean}`W` changes the Floer operator by $`r \xi`: $`F(Ks + r\,\delta K) = F(Ks) + r\,\xi`
+at every point and for every real $`r`. -/
 theorem exists_contDiff_floerOperator_add_const_mul_left_eq_add (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V)
     {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) (hu : ContinuousOn u Ω)
@@ -191,13 +205,14 @@ theorem exists_contDiff_floerOperator_add_const_mul_left_eq_add (ω : Symplectic
 
 variable {μ : Measure (ℝ × ℝ)}
 
-/-- **Hamiltonian variations detect cokernel elements of the Floer operator.** Let `u` be
-continuous on an open set `Ω` on which `Ks` is differentiable along `u`, let `W` be a neighborhood
-of each point `(z, u z)` with `z ∈ Ω`, and let `η` be a locally integrable field of covectors on
-`Ω`. If `η` annihilates the change `F(Ks + δK) - F(Ks)` of the Floer operator for every smooth
-compactly supported Hamiltonian variation `δK` supported in `W`, then `η` vanishes almost
-everywhere on `Ω`. No hypothesis is placed on `J`, on `Kt`, or on the derivative of `u`; in
-particular `u` may be constant. -/
+/-- *Hamiltonian variations detect cokernel elements of the Floer operator.* Let {lean}`u` be
+continuous on an open set {lean}`Ω` on which {lean}`Ks` is differentiable along {lean}`u`, let
+{lean}`W` be a neighborhood of each point $`(z, u(z))` with $`z \in \Omega`, and let {lean}`η` be a
+locally integrable field of covectors on {lean}`Ω`. If {lean}`η` annihilates the change
+$`F(Ks + \delta K) - F(Ks)` of the Floer operator for every smooth compactly supported Hamiltonian
+variation $`\delta K` supported in {lean}`W`, then {lean}`η` vanishes almost everywhere on
+{lean}`Ω`. No hypothesis is placed on {lean}`J`, on {lean}`Kt`, or on the derivative of {lean}`u`;
+in particular {lean}`u` may be constant. -/
 theorem ae_eq_zero_of_forall_integral_apply_floerOperator_add_sub_eq_zero (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V)
     {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) (hu : ContinuousOn u Ω)
@@ -219,11 +234,11 @@ theorem ae_eq_zero_of_forall_integral_apply_floerOperator_add_sub_eq_zero (ω : 
   simp_rw [hF, map_neg, integral_neg, neg_eq_zero] at h'
   exact h'
 
-/-- **Hamiltonian variations detect continuous cokernel elements of the Floer operator.** For a
-continuous field `η` of covectors on `Ω` and a locally finite measure that is positive on open
-sets, such as Lebesgue measure, the conclusion of
-`SymplecticForm.ae_eq_zero_of_forall_integral_apply_floerOperator_add_sub_eq_zero` holds at every
-point of `Ω`. -/
+/-- *Hamiltonian variations detect continuous cokernel elements of the Floer operator.* For a
+continuous field {lean}`η` of covectors on {lean}`Ω` and a locally finite measure that is positive
+on open sets, such as Lebesgue measure, the conclusion of
+{name}`SymplecticForm.ae_eq_zero_of_forall_integral_apply_floerOperator_add_sub_eq_zero` holds at
+every point of {lean}`Ω`. -/
 theorem eqOn_zero_of_forall_integral_apply_floerOperator_add_sub_eq_zero
     [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure] (ω : SymplecticForm V)
     (J : ℝ × ℝ → V → V →L[ℝ] V) (Ks Kt : ℝ × ℝ → V → ℝ) (u : ℝ × ℝ → V)

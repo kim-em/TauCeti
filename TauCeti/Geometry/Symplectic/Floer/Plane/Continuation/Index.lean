@@ -14,6 +14,9 @@ import TauCeti.Geometry.Symplectic.Floer.Plane.Continuation.Pregluing
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.Topology.UniformSpace.UniformConvergence.Translate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Index additivity for a continuation cylinder glued into the end of a PSS plane
@@ -23,77 +26,82 @@ and on the asymptotic orbit, and changing the Hamiltonian changes it by the inde
 cylinder. This file proves the analytic step of that statement: gluing the operator of a
 continuation cylinder into the end of the operator of a PSS plane along a long neck adds the
 indices. It is the plane counterpart of the same step for an end of the pair of pants
-(`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation`, in the
-namespace `TauCeti.SymplecticForm`).
+({forward (full := TauCeti.Floer.PSSPlane.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation`,
+in the namespace {name}`TauCeti.SymplecticForm`).
 
-The datum with the continuation neck at the height `L` is
-`TauCeti.Floer.PSSPlane.continuationPerturbation G H L`, from
-`TauCeti.Geometry.Symplectic.Floer.Plane.Continuation`: it is the perturbation of `G` below the
-neck and of `H` beyond it.
+The datum with the continuation neck at the height $`L` is
+{forward_lean}`TauCeti.Floer.PSSPlane.continuationPerturbation G H L`, from
+{module}`TauCeti.Geometry.Symplectic.Floer.Plane.Continuation`: it is the perturbation of $`G` below
+the neck and of $`H` beyond it.
 
-**Index additivity.** Let `u` be a map of the positive plane with `u ∘ φ = x` beyond a height `T₀`
-of the end lift `φ(s, t) = exp (2π (s + i t))`, and `v` a map of the cylinder with `v = x` for
-`s ≤ 0`, for a common loop `x`. The pre-glued plane
-`w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R` is then exactly `u` below the height `2R`
-(`TauCeti.Floer.PSSPlane.preglueEnd_of_le_two_mul`) and exactly the translate
-`v(s - 2R, t)` beyond `T₀` (`TauCeti.Floer.PSSPlane.preglueEnd_realChart_of_le`). If beyond `T₀`
-the structures are a loop `J_e(t)` that does not depend on the target point, the coefficient field
-on conformal jets of the linearized operator `D_{w_R}` of the datum with the continuation neck at
-`2R` along `w_R` is
+*Index additivity.* Let $`u` be a map of the positive plane with $`u \circ \varphi = x` beyond a
+height $`T_0` of the end lift $`\varphi(s, t) = \exp(2\pi (s + i t))`, and $`v` a map of the
+cylinder with $`v = x` for $`s \le 0`, for a common loop $`x`. The pre-glued plane
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` ({name}`TauCeti.Floer.PSSPlane.preglueEnd`) is then
+exactly $`u` below the height $`2R` ({name}`TauCeti.Floer.PSSPlane.preglueEnd_of_le_two_mul`) and
+exactly the translate $`v(s - 2R, t)` beyond $`T_0`
+({name}`TauCeti.Floer.PSSPlane.preglueEnd_realChart_of_le`). If beyond $`T_0` the structures are a
+loop $`J_e(t)` that does not depend on the target point, the coefficient field on conformal jets of
+the linearized operator $`D_{w_R}` of the datum with the continuation neck at $`2R` along $`w_R` is
 
-* below the height `2R`, that of the operator `D_u` of the perturbation of `G` along `u`
-  (`TauCeti.Floer.PSSPlane.floerConformalJetCoeff_continuationPerturbation_preglueEnd_eq`);
-* read in the end lift beyond `T₀`, the coefficient field of the continuation cylinder from `G` to
-  `H` along `v`, at `(s - 2R, t)`, followed by the rotation `cos (2π t) + sin (2π t) J_e(t)` of the
-  end lift (`TauCeti.Floer.PSSPlane.endRotation`) (in the namespace `TauCeti.Floer.PSSPlane`,
-  `floerConformalJetCoeff_continuationPerturbation_preglueEnd_comp_transferCoeff`). At each point
-  this is the reading of the operator of a plane in its end lift (in the namespace
-  `TauCeti.SymplecticForm`, `norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le`) for
-  the frozen Hamiltonian, whose error term vanishes because `J_e` has no target derivative, so no
-  Floer equation is needed.
+* below the height $`2R`, that of the operator $`D_u` of the perturbation of $`G` along $`u`
+  ({forward}`TauCeti.Floer.PSSPlane.floerConformalJetCoeff_continuationPerturbation_preglueEnd_eq`);
+* read in the end lift beyond $`T_0`, the coefficient field of the continuation cylinder from $`G`
+  to $`H` along $`v`, at $`(s - 2R, t)`, followed by the rotation
+  $`\cos(2\pi t) + \sin(2\pi t) J_e(t)` of the end lift ({name}`TauCeti.Floer.PSSPlane.endRotation`)
+  (in the namespace {name}`TauCeti.Floer.PSSPlane`,
+  {forward (full := TauCeti.Floer.PSSPlane.floerConformalJetCoeff_continuationPerturbation_preglueEnd_comp_transferCoeff)}`floerConformalJetCoeff_continuationPerturbation_preglueEnd_comp_transferCoeff`).
+  At each point this is the reading of the operator of a plane in its end lift (in the namespace
+  {name}`TauCeti.SymplecticForm`,
+  {name (full := TauCeti.SymplecticForm.norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le)}`norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le`)
+  for the frozen Hamiltonian, whose error term vanishes because $`J_e` has no target derivative, so
+  no Floer equation is needed.
 
-These are, with no error term, the hypotheses of the additivity of the index under gluing a
-cylinder operator into the end of the operator of a plane,
-`TauCeti.Floer.PSSPlane.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`; both
-fields read in the end lift are eventually the same stationary field, as `s → ∞` and as `s → -∞`
-(`TauCeti.tendstoUniformlyOn_of_eq_translate`). In the form the linear gluing theorems take, within
-every `δ > 0`, this is (in the namespace `TauCeti.Floer.PSSPlane`)
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_continuation_glued`. The rotation
-is invertible, so it changes neither the Fredholm property nor the index of the continuation
-cylinder. Hence if `D_u` and the operator `D_v` of the continuation cylinder are Fredholm, then
-for every large `R` so is `D_{w_R}`, and
-`ind D_{w_R} = ind D_u + ind D_v` (in the namespace `TauCeti.Floer.PSSPlane`,
-`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation`).
+These are, with no error term, the hypotheses of the additivity of the index under gluing a cylinder
+operator into the end of the operator of a plane,
+{name}`TauCeti.Floer.PSSPlane.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`; both
+fields read in the end lift are eventually the same stationary field, as $`s \to \infty` and as
+$`s \to -\infty` ({name}`TauCeti.tendstoUniformlyOn_of_eq_translate`). In the form the linear gluing
+theorems take, within every $`\delta > 0`, this is (in the namespace {name}`TauCeti.Floer.PSSPlane`)
+{forward (full := TauCeti.Floer.PSSPlane.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_continuation_glued)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_continuation_glued`.
+The rotation is invertible, so it changes neither the Fredholm property nor the index of the
+continuation cylinder. Hence if $`D_u` and the operator $`D_v` of the continuation cylinder are
+Fredholm, then for every large $`R` so is $`D_{w_R}`, and
+$`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)` (in the namespace
+{name}`TauCeti.Floer.PSSPlane`,
+{forward (full := TauCeti.Floer.PSSPlane.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation`).
 
-Far out on the end the datum with the continuation neck is the perturbation of `H`, and the index
+Far out on the end the datum with the continuation neck is the perturbation of $`H`, and the index
 of the operator of a plane does not see the perturbation over a disc
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation`, in the namespace
-`TauCeti.SymplecticForm`), while the index of a continuation cylinder is a difference of
-Conley–Zehnder indices (in the namespace `TauCeti.SymplecticForm`,
-`index_floerSobolevOperator_continuationHomotopy_eq_orbitConleyZehnderIndex_sub`). This is the
-step that compares the indices of PSS planes with different end Hamiltonians, from the reference
-value of the quadratic model plane
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`).
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Invariance")}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation`,
+in the namespace {name}`TauCeti.SymplecticForm`), while the index of a continuation cylinder is a
+difference of Conley–Zehnder indices (in the namespace {name}`TauCeti.SymplecticForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Continuation.SobolevRealization")}`TauCeti.SymplecticForm.index_floerSobolevOperator_continuationHomotopy_eq_orbitConleyZehnderIndex_sub`).
+This is the step that compares the indices of PSS planes with different end Hamiltonians, from the
+reference value of the quadratic model plane
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Index")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`).
 
-The end lift is that of the positive plane. For the negative plane given by a Hamiltonian `H`,
-whose datum read in this end lift is the datum of the positive plane for `-H(-t)`
-(`TauCeti.Floer.PSSPlane.perturbation_negative`), the results apply to that reversed Hamiltonian.
+The end lift is that of the positive plane. For the negative plane given by a Hamiltonian $`H`,
+whose datum read in this end lift is the datum of the positive plane for $`-H(-t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_negative`), the results apply to that reversed
+Hamiltonian.
 
 ## Main results
 
-* `eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation`, in the
-  namespace `TauCeti.Floer.PSSPlane`: for every large `R` the operator along the pre-glued plane
-  with the continuation neck at `2R` is Fredholm, of index `ind D_u + ind D_v`.
+* {forward (full := TauCeti.Floer.PSSPlane.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation`,
+  in the namespace {name}`TauCeti.Floer.PSSPlane`: for every large $`R` the operator along the
+  pre-glued plane with the continuation neck at $`2R` is Fredholm, of index
+  $`\operatorname{ind}(D_u) + \operatorname{ind}(D_v)`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS planes, their Fredholm theory and the gluing of cylinders to their ends.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing continuation cylinders to the ends of punctured spheres and the
   additivity of the index.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Chapter 10, on the index of glued Cauchy–Riemann operators.
 -/
 
@@ -116,11 +124,12 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {G H : ℝ → V → ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → AlmostComplexStructure V}
   {x : ℝ → V} {u v : ℝ × ℝ → V} {T₀ R : ℝ}
 
-/-- **Below the neck the glued operator is the operator of the plane of `G`.** Let `u ∘ φ` be the
-loop `x` beyond the height `T₀ ≥ 0` of the end lift `φ` of the positive plane, and let `v` be `x`
-for `s ≤ 0`. For `R ≥ T₀ + 1`, at every point of height less than `2R`, the coefficient field on
-conformal jets of the datum with the continuation neck at `2R` along the pre-glued plane
-`preglueEnd x u v R` is that of the perturbation of `G` along `u`. -/
+/-- *Below the neck the glued operator is the operator of the plane of {lean}`G`.* Let
+$`u \circ \varphi` be the loop {lean}`x` beyond the height $`T_0 \ge 0` of the end lift $`\varphi`
+of the positive plane, and let {lean}`v` be {lean}`x` for $`s \le 0`. For $`R \ge T_0 + 1`, at every
+point of height less than $`2R`, the coefficient field on conformal jets of the datum with the
+continuation neck at $`2R` along the pre-glued plane {lean}`preglueEnd x u v R` is that of the
+perturbation of {lean}`G` along {lean}`u`. -/
 theorem floerConformalJetCoeff_continuationPerturbation_preglueEnd_eq (ω : SymplecticForm V)
     (hT₀ : 0 ≤ T₀)
     (hux : ∀ ζ : ℝ × ℝ, T₀ ≤ ζ.1 → u (realChart positive.cylindricalEndLift ζ) = x ζ.2)
@@ -157,16 +166,17 @@ theorem floerConformalJetCoeff_continuationPerturbation_preglueEnd_eq (ω : Symp
     (funext fun y ↦ by rw [continuationPerturbation_of_le hσ])
     (funext fun y ↦ by rw [continuationPerturbation_of_le hσ])
 
-/-- **Beyond the height `T₀` the glued operator is the translated continuation cylinder.** Let
-`u ∘ φ` be the loop `x` beyond the height `T₀ ≥ 2` of the end lift `φ` of the positive plane, let
-`v` be `x` for `s ≤ 0`, of period one in `t`, and let the structures beyond `T₀` be the
-target-independent loop `J_e(t)`. For `R ≥ T₀ + 1` and `ζ = (s, t)` with `s > T₀`, the
-coefficient field on conformal jets of the datum with the continuation neck at `2R` along the
-pre-glued plane `w_R = preglueEnd x u v R`, at `φ(ζ)` and composed with the jet coefficient of the
-transfer, is the rotation `cos (2π t) + sin (2π t) J_e(t)` of the end lift
-(`TauCeti.Floer.PSSPlane.endRotation`) composed with the coefficient field on jets of the
-continuation cylinder from `G` to `H` along `v`, at `(s - 2R, t)`. No Floer equation is needed:
-`J_e` does not depend on the target point. -/
+/-- *Beyond the height {lean}`T₀` the glued operator is the translated continuation cylinder.* Let
+$`u \circ \varphi` be the loop {lean}`x` beyond the height $`T_0 \ge 2` of the end lift $`\varphi`
+of the positive plane, let {lean}`v` be {lean}`x` for $`s \le 0`, of period one in $`t`, and let the
+structures beyond {lean}`T₀` be the target-independent loop $`J_e(t)`. For $`R \ge T_0 + 1` and
+$`\zeta = (s, t)` with $`s > T_0`, the coefficient field on conformal jets of the datum with the
+continuation neck at $`2R` along the pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)`,
+at $`\varphi(\zeta)` and composed with the jet coefficient of the transfer, is the rotation
+$`\cos(2\pi t) + \sin(2\pi t) J_e(t)` of the end lift ({name}`TauCeti.Floer.PSSPlane.endRotation`)
+composed with the coefficient field on jets of the continuation cylinder from {lean}`G` to {lean}`H`
+along {lean}`v`, at $`(s - 2R, t)`. No Floer equation is needed: $`J_e` does not depend on the
+target point. -/
 theorem floerConformalJetCoeff_continuationPerturbation_preglueEnd_comp_transferCoeff
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)
     (hGs : ContDiff ℝ 2 (uncurry G)) (hHs : ContDiff ℝ 2 (uncurry H)) (hT₀ : 2 ≤ T₀)
@@ -203,14 +213,15 @@ theorem floerConformalJetCoeff_continuationPerturbation_preglueEnd_comp_transfer
   exact ω.floerJetCoeff_translate_comp_sub (fun t _ ↦ (Je t).toLinearMap.toContinuousLinearMap)
     (continuationHomotopy G H) v (2 * R) ζ
 
-/-- **The coefficient field along the pre-glued plane is essentially bounded.** Let `G`, `H` be
-period-one, jointly `C²` Hamiltonians, let the structures `J` be `C¹` and, beyond the height
-`T₀ ≥ 2` of the end lift `φ`, the target-independent loop `J_e(t)`, let `u ∘ φ` be the loop `x`
-beyond `T₀`, and let `v`, of period one in `t`, be `x` for `s ≤ 0`, with the coefficient field of
-the continuation cylinder along `v` bounded by `B_v`. If the coefficient field of `D_u` is
-essentially bounded by `B_M`, then for `R ≥ T₀ + 1`, with `w_R = preglueEnd x u v R` of class `C¹`,
-the coefficient field of the datum with the continuation neck at `2R` along `w_R` is essentially
-bounded by `max B_M (2 (1 + B_v) B_v)`. -/
+/-- *The coefficient field along the pre-glued plane is essentially bounded.* Let {lean}`G`,
+{lean}`H` be period-one, jointly $`C^2` Hamiltonians, let the structures {lean}`J` be $`C^1` and,
+beyond the height $`T_0 \ge 2` of the end lift $`\varphi`, the target-independent loop $`J_e(t)`,
+let $`u \circ \varphi` be the loop {lean}`x` beyond {lean}`T₀`, and let {lean}`v`, of period one in
+$`t`, be {lean}`x` for $`s \le 0`, with the coefficient field of the continuation cylinder along
+{lean}`v` bounded by $`B_v`. If the coefficient field of $`D_u` is essentially bounded by $`B_M`,
+then for $`R \ge T_0 + 1`, with $`w_R = \operatorname{preglueEnd}(x, u, v, R)` of class $`C^1`, the
+coefficient field of the datum with the continuation neck at $`2R` along $`w_R` is essentially
+bounded by $`\max B_M (2 (1 + B_v) B_v)`. -/
 private theorem memLp_and_ae_norm_floerConformalJetCoeff_preglueEnd_continuation_le
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)
     (hGs : ContDiff ℝ 2 (uncurry G)) (hHs : ContDiff ℝ 2 (uncurry H))
@@ -274,18 +285,19 @@ private theorem memLp_and_ae_norm_floerConformalJetCoeff_preglueEnd_continuation
       ((hw.differentiable one_ne_zero) _)]
     exact le_max_of_le_right (by linarith [hNB ((endBandCoord z).1 - 2 * R, (endBandCoord z).2)])
 
-/-- **The linearized operator along the pre-glued plane with a continuation neck is glued.** Under
-the hypotheses of
-`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation`, without its
-Fredholm assumptions, let `N` be the coefficient field of the continuation cylinder from `G` to `H`
-along `v` followed by the rotation `cos (2π t) + sin (2π t) J_e(t)` of the end lift
-(`TauCeti.Floer.PSSPlane.endRotation`). Then `N` is essentially bounded, the coefficient field of
-`D_u` read in the end lift as `s → ∞` and `N` as `s → -∞` both converge uniformly to the field
-`N(-T₀ - 2, ·)`, and there is a bound `B` such that for every large `R` the coefficient field of
-the datum with the continuation neck at `2R` along `w_R = preglueEnd x u v R` is essentially
-bounded by `B`, equals that of `D_u` below the height `R`, and, read in the end lift, equals the
-translate `N(s - 2R, t)` beyond it: the hypotheses of the linear gluing theorems at the end of the
-plane, with no error term. -/
+/-- *The linearized operator along the pre-glued plane with a continuation neck is glued.* Under the
+hypotheses of
+{forward}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation`,
+without its Fredholm assumptions, let $`N` be the coefficient field of the continuation cylinder
+from {lean}`G` to {lean}`H` along {lean}`v` followed by the rotation
+$`\cos(2\pi t) + \sin(2\pi t) J_e(t)` of the end lift ({name}`TauCeti.Floer.PSSPlane.endRotation`).
+Then $`N` is essentially bounded, the coefficient field of $`D_u` read in the end lift as
+$`s \to \infty` and $`N` as $`s \to -\infty` both converge uniformly to the field
+$`N(-T_0 - 2, \cdot)`, and there is a bound $`B` such that for every large $`R` the coefficient
+field of the datum with the continuation neck at $`2R` along
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` is essentially bounded by $`B`, equals that of $`D_u`
+below the height $`R`, and, read in the end lift, equals the translate $`N(s - 2R, t)` beyond it:
+the hypotheses of the linear gluing theorems at the end of the plane, with no error term. -/
 theorem exists_eventually_floerConformalJetCoeff_preglueEnd_continuation_glued
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)
     (hGs : ContDiff ℝ 2 (uncurry G)) (hHs : ContDiff ℝ 2 (uncurry H))
@@ -413,16 +425,18 @@ theorem exists_eventually_floerConformalJetCoeff_preglueEnd_continuation_glued
     floerConformalJetCoeff_continuationPerturbation_preglueEnd_eq ω (by linarith) hux hvx hR
       (by linarith), fun ζ hζ ↦ hchart R hR ζ (by linarith)⟩
 
-/-- **The linearized operator along the pre-glued plane with a continuation neck is glued, within
-every `δ > 0`.** Under the hypotheses of
-`exists_eventually_floerConformalJetCoeff_preglueEnd_continuation_glued`, the coefficient field of
-`D_u` read in the end lift as `s → ∞` and the rotated coefficient field `N` of the continuation
-cylinder as `s → -∞` converge uniformly to the same limit, and there is a bound `B` such that, for
-every `δ > 0` and every large `R`, the coefficient field of the datum with the continuation neck at
-`2R` along `w_R = preglueEnd x u v R` is essentially bounded by `B`, within `δ` of that of `D_u`
-below the height `R`, and, read in the end lift, within `δ` of the translate `N(s - 2R, t)` beyond
-it: the glued hypothesis of the linear gluing theorems at the end of the plane, such as
-`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`. -/
+/-- *The linearized operator along the pre-glued plane with a continuation neck is glued, within
+every $`\delta > 0`.* Under the hypotheses of
+{name}`exists_eventually_floerConformalJetCoeff_preglueEnd_continuation_glued`, the coefficient
+field of $`D_u` read in the end lift as $`s \to \infty` and the rotated coefficient field $`N` of
+the continuation cylinder as $`s \to -\infty` converge uniformly to the same limit, and there is a
+bound $`B` such that, for every $`\delta > 0` and every large $`R`, the coefficient field of the
+datum with the continuation neck at $`2R` along $`w_R = \operatorname{preglueEnd}(x, u, v, R)` is
+essentially bounded by $`B`, within $`\delta` of that of $`D_u` below the height $`R`, and, read in
+the end lift, within $`\delta` of the translate $`N(s - 2R, t)` beyond it: the glued hypothesis of
+the linear gluing theorems at the end of the plane, such as
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Kernel")}`TauCeti.Floer.PSSPlane.eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`.
+-/
 theorem exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_continuation_glued
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)
     (hGs : ContDiff ℝ 2 (uncurry G)) (hHs : ContDiff ℝ 2 (uncurry H))
@@ -505,19 +519,21 @@ theorem exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_continuat
     ⟨hM', hM'B, .of_forall fun z hz ↦ (norm_sub_eq_zero_iff.2 (hcore z hz)).le.trans hδ.le,
       .of_forall fun ζ hζ ↦ (norm_sub_eq_zero_iff.2 (hend ζ hζ)).le.trans hδ.le⟩⟩
 
-/-- **Index additivity for a continuation cylinder glued into the end of a PSS plane.** Let `G`
-and `H` be period-one, jointly `C²` Hamiltonians. Let `J` be a `C¹` family of almost complex
-structures on the positive PSS plane which beyond the height `T₀ ≥ 2` of the end lift
-`φ(s, t) = exp (2π (s + i t))` is a `C¹` loop `J_e(t)` not depending on the target point. Let `u`
-be a `C¹` map of the plane with `u ∘ φ = x` beyond the height `T₀`, for a loop `x`, and `v` a `C¹`
-map of the cylinder, of period one in `t`, with `v = x` for `s ≤ 0`, along which the coefficient
-field of the continuation cylinder from `G` to `H` with the structures `J_e(t)` is bounded. If the
-realization `D_u : W^{1,2}(ℂ) → L²(ℂ)` of the linearized operator of the perturbation of the plane
-given by `G`, whose coefficients are essentially bounded, and the realization
-`D_v : W^{1,2}(ℝ × S¹) → L²` of the linearized operator of the continuation cylinder are Fredholm,
-then for every large `R` the realization of the linearized operator of the datum with the
-continuation neck at `2R` (`TauCeti.Floer.PSSPlane.continuationPerturbation`) along the pre-glued
-plane `preglueEnd x u v R` is Fredholm, of index `ind D_u + ind D_v`. -/
+/-- *Index additivity for a continuation cylinder glued into the end of a PSS plane.* Let {lean}`G`
+and {lean}`H` be period-one, jointly $`C^2` Hamiltonians. Let {lean}`J` be a $`C^1` family of almost
+complex structures on the positive PSS plane which beyond the height $`T_0 \ge 2` of the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))` is a $`C^1` loop $`J_e(t)` not depending on the target
+point. Let {lean}`u` be a $`C^1` map of the plane with $`u \circ \varphi = x` beyond the height
+{lean}`T₀`, for a loop {lean}`x`, and {lean}`v` a $`C^1` map of the cylinder, of period one in $`t`,
+with $`v = x` for $`s \le 0`, along which the coefficient field of the continuation cylinder from
+{lean}`G` to {lean}`H` with the structures $`J_e(t)` is bounded. If the realization
+$`D_u : W^{1,2}(\mathbb{C}) \to L^2(\mathbb{C})` of the linearized operator of the perturbation of
+the plane given by {lean}`G`, whose coefficients are essentially bounded, and the realization
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` of the linearized operator of the continuation
+cylinder are Fredholm, then for every large $`R` the realization of the linearized operator of the
+datum with the continuation neck at $`2R` ({name}`TauCeti.Floer.PSSPlane.continuationPerturbation`)
+along the pre-glued plane $`\operatorname{preglueEnd}(x, u, v, R)` is Fredholm, of index
+$`\operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueEnd_continuation
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)
     (hGs : ContDiff ℝ 2 (uncurry G)) (hHs : ContDiff ℝ 2 (uncurry H))

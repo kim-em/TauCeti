@@ -14,58 +14,65 @@ import TauCeti.Analysis.SpecialFunctions.SmoothTransition.Integral
 import TauCeti.Geometry.Symplectic.Floer.Linearization.Quadratic
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.SmoothTransitionIntegral
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the quadratic model on spheres with moving input ends
 
-Let `F` be a finite-dimensional complex inner product space, with the symplectic form
-`ω = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`) and the complex structure `i`. A sphere with
-moving input ends has input ends with centers `c i` and nonzero scales `a i`, and an output end at
-`∞`; it is the plane minus the centers, `U = ℂ ∖ {c i}`, and it carries the Hamiltonian
-perturbation `TauCeti.Floer.puncturedSpherePerturbation`. Put on the input end `i` the quadratic
-Hamiltonian `(b_i / 2) ‖y‖²` and on the output end `(b_∞ / 2) ‖y‖²`. The constant map `0` solves
-the Floer equation of these data, and for slopes outside `2πℤ` its asymptotic orbits, the origin at
-each end, are nondegenerate. This file proves that if `b_i ≥ -2π` on every input end and
-`b_∞ ≤ 0` on the output end, the realization `D : W^{1,2}_0(U, F) → L²(U, F)`
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the weight
-`TauCeti.Floer.movingEndsWeight`) of the linearized operator along `0` is injective
-(`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_movingEnds_div_two_mul_norm_sq`).
-The input discs `‖w - c i‖ < ‖a i‖ / 2` are taken pairwise disjoint and inside the disc
-`‖w‖ ≤ 2 exp (2π)` on which the output datum vanishes, as for the Fredholm theory of these spheres.
+Let $`F` be a finite-dimensional complex inner product space, with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` ({name}`TauCeti.imInnerSymplecticForm`)
+and the complex structure $`i`. A sphere with moving input ends has input ends with centers $`c(i)`
+and nonzero scales $`a(i)`, and an output end at $`\infty`; it is the plane minus the centers,
+$`U = \mathbb{C} \setminus \{c(i)\}`, and it carries the Hamiltonian perturbation
+{name}`TauCeti.Floer.puncturedSpherePerturbation`. Put on the input end $`i` the quadratic
+Hamiltonian $`(b_i / 2) \|y\|^2` and on the output end $`(b_{\infty} / 2) \|y\|^2`. The constant map
+$`0` solves the Floer equation of these data, and for slopes outside $`2\pi\mathbb{Z}` its
+asymptotic orbits, the origin at each end, are nondegenerate. This file proves that if
+$`b_i \ge -2\pi` on every input end and $`b_{\infty} \le 0` on the output end, the realization
+$`D : W^{1,2}_0(U, F) \to L^2(U, F)` ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`
+for the weight {name}`TauCeti.Floer.movingEndsWeight`) of the linearized operator along $`0` is
+injective
+({forward}`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_movingEnds_div_two_mul_norm_sq`).
+The input discs $`\|w - c i\| < \|a i\| / 2` are taken pairwise disjoint and inside the disc
+$`\|w\| \le 2 \exp (2\pi)` on which the output datum vanishes, as for the Fredholm theory of these
+spheres.
 
-The index of the operator along any member of the associativity family of the pair-of-pants
-product is the index of the operator of any data with the same ends
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_movingEnds_data`), so this model
-is the reference computation for that index, as the quadratic model pair of pants
-(`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`)
-is for the pair of pants, whose perturbation is the case of the two inputs `0` and `1`
-(`TauCeti.Floer.puncturedSpherePerturbation_eq_pairOfPantsPerturbation`).
+The index of the operator along any member of the associativity family of the pair-of-pants product
+is the index of the operator of any data with the same ends
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Invariance")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_movingEnds_data`),
+so this model is the reference computation for that index, as the quadratic model pair of pants
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.ModelKernel")}`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_pairOfPants_div_two_mul_norm_sq`)
+is for the pair of pants, whose perturbation is the case of the two inputs $`0` and $`1`
+({name}`TauCeti.Floer.puncturedSpherePerturbation_eq_pairOfPantsPerturbation`).
 
-**Proof.** The zeroth-order coefficient of `D` is multiplication by the complex scalar
-`-(∂s g + i ∂t g)`
-(`TauCeti.SymplecticForm.floerLinearizationCoeff_mul_norm_sq`) for the
-exponent `g = ∑ i, b_i G(s_i - 1) - b_∞ G(-s_∞ - 1)`, where `s_i` is the longitudinal coordinate
-of the input end `i`, read through `w ↦ (w - c i) / a i` in the end at `0` of the pair of pants,
-`s_∞` that of the end at `∞`, and `G` the primitive of the smooth transition
-(`TauCeti.smoothTransitionIntegral`).
+*Proof.* The zeroth-order coefficient of $`D` is multiplication by the complex scalar
+$`-(\partial s g + i \partial t g)`
+({name}`TauCeti.SymplecticForm.floerLinearizationCoeff_mul_norm_sq`) for the exponent
+$`g = \sum_i b_i G(s_i - 1) - b_{\infty} G(-s_{\infty} - 1)`, where $`s_i` is the longitudinal
+coordinate of the input end $`i`, read through $`w \mapsto (w - c i) / a i` in the end at $`0` of
+the pair of pants, $`s_{\infty}` that of the end at $`\infty`, and $`G` the primitive of the smooth
+transition ({name}`TauCeti.smoothTransitionIntegral`).
 
-* **Kernel elements are classical solutions** of `∂s ξ + i ∂t ξ = (∂s g + i ∂t g) ξ`, with
-  `∫_U ρ ‖ξ‖² < ∞`, so `D` is injective if such solutions vanish
-  (`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_of_eqOn_zero`).
-* **They vanish.** On the output end `-g ≤ 0` since `b_∞ ≤ 0`, and near the center of the input end
-  `i`, where the disjointness of the input discs leaves only its term, `e^{-2g} ≤ ‖a i‖² ρ` since
-  `b_i ≥ -2π`
-  (`TauCeti.Floer.exp_two_mul_neg_mul_smoothTransitionIntegral_le_inv_sq`).
-  Hence `e^{-2g} ≤ (1 + ∑ i, ‖a i‖²) (1 + |w|)² ρ`, and `ξ = 0` by the vanishing theorem for
-  `∂_{\bar z} ξ = (∂_{\bar z} g) ξ` in weighted `L²`
-  (`TauCeti.HolomorphicFunctions.eqOn_zero_preimage_of_integrableOn_mul_sq_norm_of_exp_le`).
+* *Kernel elements are classical solutions* of
+  $`\partial s \xi + i \partial t \xi = (\partial s g + i \partial t g) \xi`, with
+  $`\int_U \rho \|\xi\|^2 < \infty`, so $`D` is injective if such solutions vanish
+  ({name}`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_of_eqOn_zero`).
+* *They vanish.* On the output end $`-g \le 0` since $`b_{\infty} \le 0`, and near the center of the
+  input end $`i`, where the disjointness of the input discs leaves only its term,
+  $`e^{-2g} \le \|a(i)\|^2 \rho` since $`b_i \ge -2\pi`
+  ({name}`TauCeti.Floer.exp_two_mul_neg_mul_smoothTransitionIntegral_le_inv_sq`). Hence
+  $`e^{-2g} \le (1 + \sum_i \|a(i)\|^2) (1 + |w|)^2 \rho`, and $`\xi = 0` by the vanishing theorem
+  for $`\partial_{\bar z} \xi = (\partial_{\bar z} g) \xi` in weighted $`L^2`
+  ({name}`TauCeti.HolomorphicFunctions.eqOn_zero_preimage_of_integrableOn_mul_sq_norm_of_exp_le`).
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   pair-of-pants product and its Fredholm theory.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the product through families of four-punctured
   spheres.
 -/
@@ -86,16 +93,17 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
 
 /-! ### The exponent of the model -/
 
-/-- The rate `b_e β(±s_e - 1)` at which the model perturbation is switched on along the end `e`, for
-the longitudinal coordinate `s_e` of the end and the smooth transition `β`. -/
+/-- The rate $`b_e \beta(\pm s_e - 1)` at which the model perturbation is switched on along the end
+$`e`, for the longitudinal coordinate $`s_e` of the end and the smooth transition $`\beta`. -/
 private def modelRate (c a : ι → ℂ) (b : ι → ℝ) (bout : ℝ) (w : ℂ) : Option ι → ℝ
   | none => bout * smoothTransition (-(inf.endCoord w).re - 1)
   | some i => b i * smoothTransition ((zero.endCoord ((w - c i) / a i)).re - 1)
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The perturbation of the Hamiltonians `(b_e / 2) ‖y‖²`, evaluated on a tangent vector `v`, is
-`A ‖y‖²` for the scalar `A = ∑ e, (b_e β(±s_e - 1) / 2) Im ((-2π (w - p_e))⁻¹ v)`, `p_e` the center
-of the end `e`. -/
+/-- The perturbation of the Hamiltonians $`(b_e / 2) \|y\|^2`, evaluated on a tangent vector
+{lean}`v`, is $`A \|y\|^2` for the scalar
+$`A = \sum_e (b_e \beta(\pm s_e - 1) / 2) \operatorname{Im}((-2\pi (w - p_e))^{-1} v)`, $`p_e` the
+center of the end $`e`. -/
 private theorem puncturedSpherePerturbation_div_two_mul_norm_sq (ha : ∀ i, a i ≠ 0)
     (b : ι → ℝ) (bout : ℝ) (w v : ℂ) :
     (fun y : F ↦ puncturedSpherePerturbation c a (fun i _ y ↦ b i / 2 * ‖y‖ ^ 2)
@@ -131,22 +139,22 @@ private theorem puncturedSpherePerturbation_div_two_mul_norm_sq (ha : ∀ i, a i
   simp only [hin]
   ring
 
-/-- The exponent `g = ∑ i, b_i G(s_i - 1) - b_∞ G(-s_∞ - 1)` of the weight `e^{-g}` that
-conjugates the model operator to the Cauchy–Riemann operator, where `s_i` is the longitudinal
-coordinate of the input end `i`, `s_∞` that of the end at `∞`, and `G` the primitive of the smooth
-transition vanishing on `(-∞, 0]`. -/
+/-- The exponent $`g = \sum_i b_i G(s_i - 1) - b_{\infty} G(-s_{\infty} - 1)` of the weight
+$`e^{-g}` that conjugates the model operator to the Cauchy–Riemann operator, where $`s_i` is the
+longitudinal coordinate of the input end $`i`, $`s_{\infty}` that of the end at $`\infty`, and $`G`
+the primitive of the smooth transition vanishing on $`(-\infty, 0]`. -/
 private def modelWeight (c a : ι → ℂ) (b : ι → ℝ) (bout : ℝ) (w : ℂ) : ℝ :=
   ∑ i, b i * smoothTransitionIntegral ((zero.endCoord ((w - c i) / a i)).re - 1) -
     bout * smoothTransitionIntegral (-(inf.endCoord w).re - 1)
 
-/-- The derivative `∑ e, b_e β(±s_e - 1) ds_e` of the exponent `g`, where `ds_e` is the real part
-of the differential `(-2π (w - p_e))⁻¹ dw` of the end coordinate. -/
+/-- The derivative $`\sum_e b_e \beta(\pm s_e - 1) \, ds_e` of the exponent $`g`, where $`ds_e` is
+the real part of the differential $`(-2\pi (w - p_e))^{-1} dw` of the end coordinate. -/
 private def modelSlope (c a : ι → ℂ) (b : ι → ℝ) (bout : ℝ) (w : ℂ) : ℂ →L[ℝ] ℝ :=
   ∑ e, modelRate c a b bout w e •
     (reCLM ∘L ContinuousLinearMap.mul ℝ ℂ (-(2 * π * (w - movingEndCenter c e)))⁻¹)
 
-/-- The term of an input end in the exponent `g` has derivative `b_i β(s_i - 1) ds_i` away from the
-center of the end. -/
+/-- The term of an input end in the exponent $`g` has derivative $`b_i \beta(s_i - 1) ds_i` away
+from the center of the end. -/
 private theorem hasFDerivAt_input (c a : ℂ) (ha : a ≠ 0) (b : ℝ) {w : ℂ} (hw : w ≠ c) :
     HasFDerivAt (fun w ↦ b * smoothTransitionIntegral ((zero.endCoord ((w - c) / a)).re - 1))
       ((b * smoothTransition ((zero.endCoord ((w - c) / a)).re - 1)) •
@@ -172,8 +180,9 @@ private theorem hasFDerivAt_input (c a : ℂ) (ha : a ≠ 0) (b : ℝ) {w : ℂ}
     ContinuousLinearMap.mul_apply', reCLM_apply, smul_eq_mul, hκ]
   ring
 
-/-- The term of the output end in the exponent `g` has derivative `b_∞ β(-s_∞ - 1) ds_∞`. Near `0`,
-where the end coordinate is singular, the term vanishes identically. -/
+/-- The term of the output end in the exponent $`g` has derivative
+$`b_{\infty} \beta(-s_{\infty} - 1) ds_{\infty}`. Near $`0`, where the end coordinate is singular,
+the term vanishes identically. -/
 private theorem hasFDerivAt_output (b : ℝ) (w : ℂ) :
     HasFDerivAt (fun w ↦ -(b * smoothTransitionIntegral (-(inf.endCoord w).re - 1)))
       ((b * smoothTransition (-(inf.endCoord w).re - 1)) •
@@ -197,7 +206,8 @@ private theorem hasFDerivAt_output (b : ℝ) (w : ℂ) :
     Function.comp_apply, ContinuousLinearMap.mul_apply', reCLM_apply, smul_eq_mul]
   ring
 
-/-- Away from the centers, the exponent `g` has derivative `∑ e, b_e β(±s_e - 1) ds_e`. -/
+/-- Away from the centers, the exponent $`g` has derivative
+$`\sum_e b_e \beta(\pm s_e - 1) \, ds_e`. -/
 private theorem hasFDerivAt_modelWeight (ha : ∀ i, a i ≠ 0) (b : ι → ℝ) (bout : ℝ) {w : ℂ}
     (hw : ∀ i, w ≠ c i) :
     HasFDerivAt (modelWeight c a b bout) (modelSlope c a b bout w) w := by
@@ -210,7 +220,7 @@ private theorem hasFDerivAt_modelWeight (ha : ∀ i, a i ≠ 0) (b : ι → ℝ)
 
 /-! ### The bound on the weight -/
 
-/-- Off the disc `‖w - c‖ < ‖a‖ / 2` of an input end, its term of the exponent vanishes. -/
+/-- Off the disc $`\|w - c\| < \|a\| / 2` of an input end, its term of the exponent vanishes. -/
 private theorem smoothTransitionIntegral_input_eq_zero {c a w : ℂ} (ha : a ≠ 0)
     (hw : ‖a‖ / 2 ≤ ‖w - c‖) :
     smoothTransitionIntegral ((zero.endCoord ((w - c) / a)).re - 1) = 0 := by
@@ -218,9 +228,9 @@ private theorem smoothTransitionIntegral_input_eq_zero {c a w : ℂ} (ha : a ≠
   rw [endCenter_zero, sub_zero, norm_div, le_div_iff₀ (norm_pos_iff.2 ha)]
   linarith
 
-/-- **Only one input end is switched on at a time.** If the input discs `‖w - c i‖ < ‖a i‖ / 2` are
-pairwise disjoint and `w` lies in the disc of the input end `i`, the terms of all the other input
-ends in the exponent vanish at `w`. -/
+/-- *Only one input end is switched on at a time.* If the input discs {lean}`‖w - c i‖ < ‖a i‖ / 2`
+are pairwise disjoint and {lean}`w` lies in the disc of the input end {lean}`i`, the terms of all
+the other input ends in the exponent vanish at {lean}`w`. -/
 private theorem sum_neg_mul_input_eq (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) (b : ι → ℝ) {w : ℂ} {i : ι}
     (hi : ‖w - c i‖ < ‖a i‖ / 2) :
@@ -233,9 +243,10 @@ private theorem sum_neg_mul_input_eq (ha : ∀ i, a i ≠ 0)
   rw [norm_sub_rev (c j) w] at htri
   linarith
 
-/-- **The weight near the center of an input end.** In the disc `‖w - c i‖ < ‖a i‖ / 2` of the input
-end `i`, off its center, the term `-b_i G(s_i - 1)` of `-g`, for a slope `b_i ≥ -2π`, satisfies
-`e^{-2 b_i G(s_i - 1)} ≤ ‖a i‖² ρ` for the cylindrical weight `ρ = movingEndsWeight c`. -/
+/-- *The weight near the center of an input end.* In the disc $`\|w - c i\| < \|a i\| / 2` of the
+input end {lean}`i`, off its center, the term $`-b_i G(s_i - 1)` of $`-g`, for a slope
+$`b_i \ge -2\pi`, satisfies $`e^{-2 b_i G(s_i - 1)} \le \|a(i)\|^2 \rho` for the cylindrical weight
+$`\rho = \operatorname{movingEndsWeight}(c)`. -/
 private theorem exp_two_mul_neg_mul_input_le (ha : ∀ i, a i ≠ 0) {b : ι → ℝ} {i : ι}
     (hb : -(2 * π) ≤ b i) {z : ℝ × ℝ} (hz : equivRealProdCLM.symm z ≠ c i)
     (hi : ‖equivRealProdCLM.symm z - c i‖ < ‖a i‖ / 2) :
@@ -252,10 +263,11 @@ private theorem exp_two_mul_neg_mul_input_le (ha : ∀ i, a i ≠ 0) {b : ι →
   exact he.trans (mul_le_mul_of_nonneg_left (inv_norm_sub_sq_le_movingEndsWeight i z)
     (by positivity))
 
-/-- **The weight is dominated by the cylindrical weight.** If the input discs
-`‖w - c i‖ < ‖a i‖ / 2` are pairwise disjoint, `b_i ≥ -2π` on every input end and `b_∞ ≤ 0` on the
-output end, then `e^{-2g} ≤ (1 + ∑ i, ‖a i‖²) (1 + |w|)² ρ(w)` off the centers, for the cylindrical
-weight `ρ = movingEndsWeight c`. -/
+/-- *The weight is dominated by the cylindrical weight.* If the input discs
+$`\|w - c i\| < \|a i\| / 2` are pairwise disjoint, $`b_i \ge -2\pi` on every input end and
+$`b_{\infty} \le 0` on the output end, then
+$`e^{-2g} \le (1 + \sum_i \|a(i)\|^2) (1 + |w|)^2 \rho(w)` off the centers, for the cylindrical
+weight $`\rho = \operatorname{movingEndsWeight}(c)`. -/
 private theorem exp_neg_two_mul_modelWeight_le (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) {b : ι → ℝ} {bout : ℝ}
     (hb : ∀ i, -(2 * π) ≤ b i) (hbout : bout ≤ 0) {z : ℝ × ℝ}
@@ -312,21 +324,21 @@ attribute [local instance] InnerProductSpace.complexToReal
 
 /-! ### The data of the model operator -/
 
-/-- The constant complex structure `i` of the model operator. -/
+/-- The constant complex structure $`i` of the model operator. -/
 private abbrev modelComplexStructure : ℝ × ℝ → F → F →L[ℝ] F :=
   fun _ _ ↦ (AlmostComplexStructure.ofComplexModule F).toLinearMap.toContinuousLinearMap
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The perturbation of the Hamiltonians `(b_e / 2) ‖y‖²` on the sphere with moving input ends,
-evaluated on the tangent vector `v`, in the real coordinates of `ℂ`. -/
+/-- The perturbation of the Hamiltonians $`(b_e / 2) \|y\|^2` on the sphere with moving input ends,
+evaluated on the tangent vector {lean}`v`, in the real coordinates of $`\mathbb{C}`. -/
 private abbrev modelPerturbation (c a : ι → ℂ) (b : ι → ℝ) (bout : ℝ) (v : ℂ) :
     ℝ × ℝ → F → ℝ :=
   fun z x ↦ puncturedSpherePerturbation c a (fun i _ y ↦ b i / 2 * ‖y‖ ^ 2)
     (fun _ y ↦ bout / 2 * ‖y‖ ^ 2) (equivRealProdCLM.symm z) x v
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The model perturbation at a point of the sphere is `A ‖y‖²` for a scalar `A` depending on the
-point. -/
+/-- The model perturbation at a point of the sphere is $`A \|y\|^2` for a scalar $`A` depending on
+the point. -/
 private theorem modelPerturbation_apply (ha : ∀ i, a i ≠ 0) (b : ι → ℝ) (bout : ℝ) (v : ℂ)
     (z : ℝ × ℝ) :
     modelPerturbation (F := F) c a b bout v z = fun y ↦
@@ -335,9 +347,10 @@ private theorem modelPerturbation_apply (ha : ∀ i, a i ≠ 0) (b : ι → ℝ)
   puncturedSpherePerturbation_div_two_mul_norm_sq ha b bout _ v
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- The model perturbation on the tangent vector `v` is `-(dg(i v) / 2) ‖y‖²`, for the derivative
-`dg = ∑ e, b_e β(±s_e - 1) ds_e` of the exponent: the angular form `dt_e(v) = -ds_e(i v)` of the
-end `e` carries the term `b_e β(±s_e - 1) / 2` of the perturbation. -/
+/-- The model perturbation on the tangent vector {lean}`v` is $`-(dg(i v) / 2) \|y\|^2`, for the
+derivative $`dg = \sum_e b_e \beta(\pm s_e - 1) \, ds_e` of the exponent: the angular form
+$`dt_e(v) = -ds_e(i v)` of the end $`e` carries the term $`b_e \beta(\pm s_e - 1) / 2` of the
+perturbation. -/
 private theorem modelPerturbation_eq_modelSlope (ha : ∀ i, a i ≠ 0) (b : ι → ℝ) (bout : ℝ)
     (v : ℂ) :
     modelPerturbation (F := F) c a b bout v =
@@ -352,8 +365,9 @@ private theorem modelPerturbation_eq_modelSlope (ha : ∀ i, a i ≠ 0) (b : ι 
     Finset.sum_div]
   exact Finset.sum_congr rfl fun e _ ↦ by ring
 
-/-- **The zeroth-order coefficient of the model operator.** Along the constant map `0` it is
-`C v = -(∂s g + i ∂t g) v`, multiplication by the complex scalar `-(dg(1) + i dg(i))`. -/
+/-- *The zeroth-order coefficient of the model operator.* Along the constant map $`0` it is
+$`C v = -(\partial s g + i \partial t g) v`, multiplication by the complex scalar
+$`-(dg(1) + i \, dg(i))`. -/
 private theorem floerLinearizationCoeff_eq_modelSlope (ha : ∀ i, a i ≠ 0) (b : ι → ℝ)
     (bout : ℝ) (z : ℝ × ℝ) (v : F) :
     (imInnerSymplecticForm F).floerLinearizationCoeff modelComplexStructure
@@ -365,7 +379,7 @@ private theorem floerLinearizationCoeff_eq_modelSlope (ha : ∀ i, a i ≠ 0) (b
   simp only [mul_one, I_mul_I, map_neg, neg_neg]
   module
 
-/-- The constant map `0` is a solution for the model data: its perturbed derivative vanishes. -/
+/-- The constant map $`0` is a solution for the model data: its perturbed derivative vanishes. -/
 private theorem perturbedFDeriv_model (ha : ∀ i, a i ≠ 0) (b : ι → ℝ) (bout : ℝ) (z : ℝ × ℝ) :
     (imInnerSymplecticForm F).perturbedFDeriv (modelPerturbation c a b bout 1)
       (modelPerturbation c a b bout I) (fun _ ↦ 0) z = 0 := by
@@ -423,7 +437,7 @@ private theorem memLp_floerConformalJetCoeff_model (ha : ∀ i, a i ≠ 0)
 
 /-! ### Kernel elements -/
 
-/-- The zeroth-order part `C` of the model operator is smooth off the centers. -/
+/-- The zeroth-order part $`C` of the model operator is smooth off the centers. -/
 private theorem contDiffOn_floerLinearizationCoeff_model (ha : ∀ i, a i ≠ 0) (b : ι → ℝ)
     (bout : ℝ) :
     ContDiffOn ℝ 1 ((imInnerSymplecticForm F).floerLinearizationCoeff
@@ -442,11 +456,12 @@ private theorem contDiffOn_floerLinearizationCoeff_model (ha : ∀ i, a i ≠ 0)
       contDiffAt_const).contDiffWithinAt
 
 omit [FiniteDimensional ℂ F] in
-/-- **Square-integrable kernel fields vanish.** A `C¹` field off the centers, square integrable for
-the cylindrical weight and solving `∂s ξ + i ∂t ξ = (∂s g + i ∂t g) ξ` for the quadratic model with
-`b_i ≥ -2π` on the input ends and `b_∞ ≤ 0` on the output end, vanishes off the centers: the
-weighted field `e^{-g} ξ` is holomorphic, and square integrable for the weight `(1 + |w|)⁻²` by
-`exp_neg_two_mul_modelWeight_le`. -/
+/-- *Square-integrable kernel fields vanish.* A $`C^1` field off the centers, square integrable for
+the cylindrical weight and solving
+$`\partial s \xi + i \partial t \xi = (\partial s g + i \partial t g) \xi` for the quadratic model
+with $`b_i \ge -2\pi` on the input ends and $`b_{\infty} \le 0` on the output end, vanishes off the
+centers: the weighted field $`e^{-g} \xi` is holomorphic, and square integrable for the weight
+$`(1 + |w|)^{-2}` by {name}`exp_neg_two_mul_modelWeight_le`. -/
 private theorem eqOn_zero_of_modelSlope (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖) {b : ι → ℝ} {bout : ℝ}
     (hb : ∀ i, -(2 * π) ≤ b i) (hbout : bout ≤ 0) {ξ : ℝ × ℝ → F}
@@ -471,13 +486,15 @@ private theorem eqOn_zero_of_modelSlope (ha : ∀ i, a i ≠ 0)
 
 /-! ### The model operator -/
 
-/-- **The kernel of the quadratic model on a sphere with moving input ends vanishes.** Let `F` be a
-finite-dimensional complex inner product space with the symplectic form `Im ⟪·, ·⟫` and the complex
-structure `i`. Let the input ends have nonzero scales `a i`, with pairwise disjoint discs
-`‖w - c i‖ < ‖a i‖ / 2` inside the disc `‖w‖ ≤ 2 exp (2π)`. If `b_i ≥ -2π` on every input end and
-`b_∞ ≤ 0` on the output end, the realization `D : W^{1,2}_0(U, F) → L²(U, F)`, `U = ℂ ∖ {c i}`, of
-the linearized operator of the perturbation `TauCeti.Floer.puncturedSpherePerturbation` of the
-Hamiltonians `(b_i / 2) ‖y‖²` and `(b_∞ / 2) ‖y‖²`, along the constant map `0`, is injective. -/
+/-- *The kernel of the quadratic model on a sphere with moving input ends vanishes.* Let {lean}`F`
+be a finite-dimensional complex inner product space with the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` and the complex structure $`i`. Let the input ends
+have nonzero scales $`a(i)`, with pairwise disjoint discs $`\|w - c i\| < \|a i\| / 2` inside the
+disc $`\|w\| \le 2 \exp (2\pi)`. If $`b_i \ge -2\pi` on every input end and $`b_{\infty} \le 0` on
+the output end, the realization $`D : W^{1,2}_0(U, F) \to L^2(U, F)`,
+$`U = \mathbb{C} \setminus \{c(i)\}`, of the linearized operator of the perturbation
+{name}`TauCeti.Floer.puncturedSpherePerturbation` of the Hamiltonians $`(b_i / 2) \|y\|^2` and
+$`(b_{\infty} / 2) \|y\|^2`, along the constant map $`0`, is injective. -/
 theorem injective_floerConformalSobolevOperator_movingEnds_div_two_mul_norm_sq
     (ha : ∀ i, a i ≠ 0) (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * π)) {b : ι → ℝ} {bout : ℝ}

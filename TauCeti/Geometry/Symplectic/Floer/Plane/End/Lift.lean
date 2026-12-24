@@ -9,46 +9,53 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Curvature
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import TauCeti.Geometry.Symplectic.Floer.Translation.Basic
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Floer equation and the energy on the end of a PSS plane
 
-Let `𝔎` be a perturbation on a PSS plane that is the cylindrical datum `H(t) dt` on the part
-`ε s ≥ T₀` of the end, for a period-one Hamiltonian `H` on a symplectic vector space, and let `ψ`
-be the end lift `z ↦ exp (2π ε z)` in real coordinates. There the pullback of `𝔎` along `ψ` is
-`H(t) dt` (`TauCeti.Floer.PSSPlane.perturbationPullback_realChart_cylindricalEndLift_of_le`), so
-the perturbed derivative of `u ∘ ψ` for `H(t) dt` is that of `u` for `𝔎`, read through `ψ`
-(`TauCeti.SymplecticForm.perturbedFDeriv_perturbationPullback_realChart_cylindricalEndLift_of_le`).
-This file draws the two consequences on the end: `ψ` carries solutions of the Floer equation of the
-plane to solutions of the Floer equation of a cylinder and back, and it preserves the energy. In
-particular a map whose end is a one-periodic orbit of `H`, read along `ψ`, solves the Floer
+Let $`\mathfrak{K}` be a perturbation on a PSS plane that is the cylindrical datum $`H(t)\,dt` on
+the part $`\varepsilon s \ge T_0` of the end, for a period-one Hamiltonian $`H` on a symplectic
+vector space, and let $`\psi` be the end lift $`z \mapsto \exp(2\pi \varepsilon z)` in real
+coordinates. There the pullback of $`\mathfrak{K}` along $`\psi` is $`H(t)\,dt`
+({name}`TauCeti.Floer.PSSPlane.perturbationPullback_realChart_cylindricalEndLift_of_le`), so the
+perturbed derivative of $`u \circ \psi` for $`H(t)\,dt` is that of $`u` for $`\mathfrak{K}`, read
+through $`\psi`
+({forward}`TauCeti.SymplecticForm.perturbedFDeriv_perturbationPullback_realChart_cylindricalEndLift_of_le`).
+This file draws the two consequences on the end: $`\psi` carries solutions of the Floer equation of
+the plane to solutions of the Floer equation of a cylinder and back, and it preserves the energy. In
+particular a map whose end is a one-periodic orbit of $`H`, read along $`\psi`, solves the Floer
 equation of the plane far out on the end and has zero energy there.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift`:
-  a solution `u` of the Floer equation for `𝔎` read along the end lift `ψ` solves the Floer
-  equation of a cylinder for the datum `H(t) dt` there.
-* `TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift`:
-  conversely, if `u ∘ ψ` solves the Floer equation of a cylinder there, then `u` solves the Floer
-  equation for `𝔎`, since the derivative of `ψ` is complex linear and onto.
-* `TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_comp_realChart_cylindricalEndLift_eq`
-  and `TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_comp_realChart_cylindricalEndLift_le`:
-  the energy of `u ∘ ψ` over a part of `{ε s ≥ T₀}` in a half-open band `t₀ ≤ t < t₀ + 1` is the
-  energy of `u` over its image, and over a band `P × [0, 1]` it is at most the energy of `u` over
-  any set containing the image.
-* `isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift_eq` and
-  `setLIntegral_floerEnergyDensity_eq_zero_of_comp_realChart_cylindricalEndLift_eq`, in the
-  namespace `TauCeti.SymplecticForm`, and
-  `TauCeti.Floer.PSSPlane.mem_of_comp_realChart_cylindricalEndLift_eq`: if `u ∘ ψ` is a
-  one-periodic orbit `y` of `H` beyond a height `T ≥ 1`, then on the part `‖w‖ > exp (2π (T + 1))`
-  of the plane, `u` solves the Floer equation of the PSS plane given by `H` for every almost
-  complex structure, has zero energy, and takes its values on `y`.
+* {forward}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift`:
+  a solution $`u` of the Floer equation for $`\mathfrak{K}` read along the end lift $`\psi` solves
+  the Floer equation of a cylinder for the datum $`H(t)\,dt` there.
+* {forward}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift`:
+  conversely, if $`u \circ \psi` solves the Floer equation of a cylinder there, then $`u` solves the
+  Floer equation for $`\mathfrak{K}`, since the derivative of $`\psi` is complex linear and onto.
+* {forward}`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_comp_realChart_cylindricalEndLift_eq`
+  and
+  {forward}`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_comp_realChart_cylindricalEndLift_le`:
+  the energy of $`u \circ \psi` over a part of $`\{\varepsilon s \ge T_0\}` in a half-open band
+  $`t_0 \le t < t_0 + 1` is the energy of $`u` over its image, and over a band $`P \times [0, 1]` it
+  is at most the energy of $`u` over any set containing the image.
+* {forward (full := TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift_eq)}`isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift_eq`
+  and
+  {forward (full := TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_eq_zero_of_comp_realChart_cylindricalEndLift_eq)}`setLIntegral_floerEnergyDensity_eq_zero_of_comp_realChart_cylindricalEndLift_eq`,
+  in the namespace {name}`TauCeti.SymplecticForm`, and
+  {forward}`TauCeti.Floer.PSSPlane.mem_of_comp_realChart_cylindricalEndLift_eq`: if $`u \circ \psi`
+  is a one-periodic orbit $`y` of $`H` beyond a height $`T \ge 1`, then on the part
+  $`\|w\| > \exp (2\pi (T + 1))` of the plane, $`u` solves the Floer equation of the PSS plane given
+  by $`H` for every almost complex structure, has zero energy, and takes its values on $`y`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   ends of the PSS planes as Floer half-cylinders.
 -/
 
@@ -68,8 +75,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {𝔎 : ℂ → V → ℂ →L[ℝ] ℝ} {T₀ : ℝ}
 
 omit [FiniteDimensional ℝ V] in
-/-- On the part `ε s ≥ T₀` of the end, where `𝔎` is `H(t) dt`, the perturbation at the image of
-`(s, t)` is differentiable in the target point wherever `H(t)` is. -/
+/-- On the part $`\varepsilon s \ge T_0` of the end, where {lean}`𝔎` is $`H(t)\,dt`, the
+perturbation at the image of $`(s, t)` is differentiable in the target point wherever $`H(t)` is. -/
 private theorem differentiableAt_perturbation_realChart
     (hKH : ∀ w x, w ≠ 0 → T₀ ≤ p.endSign * (p.endCoord w).re →
       𝔎 w x = H (p.endCoord w).im x • p.endAngularForm w)
@@ -86,8 +93,9 @@ private theorem differentiableAt_perturbation_realChart
     p.apply_im_endCoord_cylindricalEndLift hH, Complex.equivRealProdCLM_symm_apply_im]
   exact hHd.mul_const _
 
-/-- On the part `ε s ≥ T₀` of the end, the perturbed derivative of a map `v` for the cylindrical
-datum `H(t) dt` is its perturbed derivative for the pullback of `𝔎` along the end lift. -/
+/-- On the part $`\varepsilon s \ge T_0` of the end, the perturbed derivative of a map {lean}`v` for
+the cylindrical datum $`H(t)\,dt` is its perturbed derivative for the pullback of {lean}`𝔎` along
+the end lift. -/
 theorem perturbedFDeriv_perturbationPullback_realChart_cylindricalEndLift_of_le
     (hKH : ∀ w x, w ≠ 0 → T₀ ≤ p.endSign * (p.endCoord w).re →
       𝔎 w x = H (p.endCoord w).im x • p.endAngularForm w)
@@ -110,12 +118,13 @@ theorem perturbedFDeriv_perturbationPullback_realChart_cylindricalEndLift_of_le
       rw [perturbationPullback_realChart_cylindricalEndLift_of_le p hKH hH hζ]
       simp [stdComplexLineImag_eq])
 
-/-- **The end of a PSS plane solves the Floer equation of a cylinder.** Let `𝔎` be a perturbation
-that is `H(t) dt` on the part `ε s ≥ T₀` of the end of a PSS plane, and let `u` solve the Floer
-equation `(du - X_𝔎)^{0,1} = 0` for the almost complex structure `J` at the image `ψ(ζ)` of a point
-`ζ = (s, t)` with `ε s ≥ T₀` under the end lift `ψ` in real coordinates, where `H(t)` is
-differentiable at `u(ψ(ζ))`. Then `u ∘ ψ` solves the Floer equation
-`∂_s v + J (∂_t v - X_{H_t}(v)) = 0` of a cylinder at `ζ`. -/
+/-- *The end of a PSS plane solves the Floer equation of a cylinder.* Let {lean}`𝔎` be a
+perturbation that is $`H(t)\,dt` on the part $`\varepsilon s \ge T_0` of the end of a PSS plane, and
+let {lean}`u` solve the Floer equation $`(du - X_{\mathfrak{K}})^{0,1} = 0` for the almost complex
+structure {lean}`J` at the image $`\psi(\zeta)` of a point $`\zeta = (s, t)` with
+$`\varepsilon s \ge T_0` under the end lift $`\psi` in real coordinates, where $`H(t)` is
+differentiable at $`u(\psi(\zeta))`. Then $`u \circ \psi` solves the Floer equation
+$`\partial_s v + J(\partial_t v - X_{H_t}(v)) = 0` of a cylinder at {lean}`ζ`. -/
 theorem isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift
     (hKH : ∀ w x, w ≠ 0 → T₀ ≤ p.endSign * (p.endCoord w).re →
       𝔎 w x = H (p.endCoord w).im x • p.endAngularForm w)
@@ -138,15 +147,16 @@ theorem isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift
     (differentiableAt_perturbation_realChart hKH hH hζ hHd Complex.I)
     (isComplexLinearMap_fderiv_realChart (p.hasDerivAt_cylindricalEndLift _)) hfloer
 
-/-- **The Floer equation of a cylinder on the end of a PSS plane gives that of the plane.** This is
+/-- *The Floer equation of a cylinder on the end of a PSS plane gives that of the plane.* This is
 the converse of
-`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift`. Let
-`𝔎` be a perturbation that is `H(t) dt` on the part `ε s ≥ T₀` of the end of a PSS plane, and let
-`ψ` be the end lift in real coordinates. At a point `ζ = (s, t)` with `ε s ≥ T₀` where `u` is
-differentiable at `ψ(ζ)` and `𝔎` is differentiable in the target point at `u(ψ(ζ))`, if `u ∘ ψ`
-solves the Floer equation `∂_s v + J (∂_t v - X_{H_t}(v)) = 0` of a cylinder at `ζ`, then `u` solves
-the Floer equation `(du - X_𝔎)^{0,1} = 0` of the plane at `ψ(ζ)`. The derivative of `ψ` is complex
-linear and onto, so it cancels. -/
+{name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift`.
+Let {lean}`𝔎` be a perturbation that is $`H(t)\,dt` on the part $`\varepsilon s \ge T_0` of the end
+of a PSS plane, and let $`\psi` be the end lift in real coordinates. At a point $`\zeta = (s, t)`
+with $`\varepsilon s \ge T_0` where {lean}`u` is differentiable at $`\psi(\zeta)` and {lean}`𝔎` is
+differentiable in the target point at $`u(\psi(\zeta))`, if $`u \circ \psi` solves the Floer
+equation $`\partial_s v + J(\partial_t v - X_{H_t}(v)) = 0` of a cylinder at {lean}`ζ`, then
+{lean}`u` solves the Floer equation $`(du - X_{\mathfrak{K}})^{0,1} = 0` of the plane at
+$`\psi(\zeta)`. The derivative of $`\psi` is complex linear and onto, so it cancels. -/
 theorem isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift
     (hKH : ∀ w x, w ≠ 0 → T₀ ≤ p.endSign * (p.endCoord w).re →
       𝔎 w x = H (p.endCoord w).im x • p.endAngularForm w)
@@ -173,9 +183,9 @@ theorem isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift
       (isUnit_iff_ne_zero.2 (p.det_fderiv_realChart_cylindricalEndLift_pos ζ).ne'))).2
   exact hfloer.of_comp_of_surjective hφ hsurj
 
-/-- On the part `ε s ≥ T₀` of the end, where the perturbation `𝔎` is `H(t) dt`, the energy
-density of `u ∘ ψ` for the cylindrical datum `H(t) dt` is the Jacobian of the end lift `ψ` times the
-energy density of `u` for `𝔎`. -/
+/-- On the part $`\varepsilon s \ge T_0` of the end, where the perturbation {lean}`𝔎` is
+$`H(t)\,dt`, the energy density of $`u \circ \psi` for the cylindrical datum $`H(t)\,dt` is the
+Jacobian of the end lift $`\psi` times the energy density of {lean}`u` for {lean}`𝔎`. -/
 private theorem floerEnergyDensity_comp_realChart_cylindricalEndLift
     (hKH : ∀ w x, w ≠ 0 → T₀ ≤ p.endSign * (p.endCoord w).re →
       𝔎 w x = H (p.endCoord w).im x • p.endAngularForm w)
@@ -197,12 +207,13 @@ private theorem floerEnergyDensity_comp_realChart_cylindricalEndLift
     hu (differentiableAt_perturbation_realChart hKH hH hζ hHd _)
     (differentiableAt_perturbation_realChart hKH hH hζ hHd _)
 
-/-- **The energy of a part of the end of a PSS plane.** Let `𝔎` be a perturbation that is
-`H(t) dt` on the part `ε s ≥ T₀` of the end of a PSS plane, and let `S` be a measurable set whose
-points `ζ = (s, t)` satisfy `ε s ≥ T₀` and `t₀ ≤ t < t₀ + 1`. If `u` is differentiable on the
-image of `S` under the end lift `ψ` in real coordinates, and `H(t)` is differentiable at `u(ψ(ζ))`
-for every `ζ = (s, t)` in `S`, then the energy of `u ∘ ψ` for the cylindrical datum `H(t) dt` over
-`S` is the energy of `u` over `ψ(S)`. -/
+/-- *The energy of a part of the end of a PSS plane.* Let {lean}`𝔎` be a perturbation that is
+$`H(t)\,dt` on the part $`\varepsilon s \ge T_0` of the end of a PSS plane, and let {lean}`S` be a
+measurable set whose points $`\zeta = (s, t)` satisfy $`\varepsilon s \ge T_0` and
+$`t_0 \le t < t_0 + 1`. If {lean}`u` is differentiable on the image of {lean}`S` under the end lift
+$`\psi` in real coordinates, and $`H(t)` is differentiable at $`u(\psi(\zeta))` for every
+$`\zeta = (s, t)` in {lean}`S`, then the energy of $`u \circ \psi` for the cylindrical datum
+$`H(t)\,dt` over {lean}`S` is the energy of {lean}`u` over $`\psi(S)`. -/
 theorem setLIntegral_floerEnergyDensity_comp_realChart_cylindricalEndLift_eq
     (hKH : ∀ w x, w ≠ 0 → T₀ ≤ p.endSign * (p.endCoord w).re →
       𝔎 w x = H (p.endCoord w).im x • p.endAngularForm w)
@@ -218,12 +229,13 @@ theorem setLIntegral_floerEnergyDensity_comp_realChart_cylindricalEndLift_eq
   p.setLIntegral_ofReal_comp_realChart_cylindricalEndLift_eq hS hSt fun ζ hζ ↦
     floerEnergyDensity_comp_realChart_cylindricalEndLift hKH hH (hST ζ hζ) (hu ζ hζ) (hHd ζ hζ)
 
-/-- **The energy of the end of a PSS plane.** Let `𝔎` be a perturbation that is `H(t) dt` on the
-part `ε s ≥ T₀` of the end of a PSS plane, and let `P` be a measurable set of longitudinal
-coordinates with `ε s ≥ T₀` on `P`. If `u` is differentiable on the image of the band
-`P × [0, 1]` under the end lift `ψ` in real coordinates, `H(t)` is differentiable at `u(ψ(ζ))`
-for every `ζ = (s, t)` in the band, and `U` contains its image, then the energy of `u ∘ ψ` for the
-cylindrical datum `H(t) dt` over `P × [0, 1]` is at most the energy of `u` over `U`. -/
+/-- *The energy of the end of a PSS plane.* Let {lean}`𝔎` be a perturbation that is $`H(t)\,dt` on
+the part $`\varepsilon s \ge T_0` of the end of a PSS plane, and let {lean}`P` be a measurable set
+of longitudinal coordinates with $`\varepsilon s \ge T_0` on {lean}`P`. If {lean}`u` is
+differentiable on the image of the band $`P \times [0, 1]` under the end lift $`\psi` in real
+coordinates, $`H(t)` is differentiable at $`u(\psi(\zeta))` for every $`\zeta = (s, t)` in the band,
+and {lean}`U` contains its image, then the energy of $`u \circ \psi` for the cylindrical datum
+$`H(t)\,dt` over $`P \times [0, 1]` is at most the energy of {lean}`u` over {lean}`U`. -/
 theorem setLIntegral_floerEnergyDensity_comp_realChart_cylindricalEndLift_le
     (hKH : ∀ w x, w ≠ 0 → T₀ ≤ p.endSign * (p.endCoord w).re →
       𝔎 w x = H (p.endCoord w).im x • p.endAngularForm w)
@@ -249,8 +261,8 @@ section Orbit
 open scoped Real
 
 omit [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- Beyond the height `T`, near each point, the map `u ∘ ψ` is the stationary cylinder over `y`
-when it is so on the whole part `ε s ≥ T` of the end. -/
+/-- Beyond the height {lean}`T`, near each point, the map $`u \circ \psi` is the stationary cylinder
+over {lean}`y` when it is so on the whole part $`\varepsilon s \ge T` of the end. -/
 private theorem comp_realChart_cylindricalEndLift_eventuallyEq {y : ℝ → V} {T : ℝ}
     (hur : ∀ ζ : ℝ × ℝ, T ≤ p.endSign * ζ.1 → u (realChart p.cylindricalEndLift ζ) = y ζ.2)
     {ζ : ℝ × ℝ} (hζ : T < p.endSign * ζ.1) :
@@ -259,11 +271,12 @@ private theorem comp_realChart_cylindricalEndLift_eventuallyEq {y : ℝ → V} {
     with w hw
   exact hur w hw.le
 
-/-- **The Floer equation on an end that is an orbit.** Let `y` be a one-periodic orbit of a `C¹`
-Hamiltonian `H` of period one, and let `u` be a `C¹` map of the plane with `u ∘ ψ = y` on the part
-`ε s ≥ T` of the end, for the end lift `ψ` of the PSS plane `p` and a height `T ≥ 1`. Then on the
-part `‖w‖ > exp (2π (T + 1))` of the plane, `u` solves the Floer equation of the PSS plane `p`
-given by `H`, for every almost complex structure `J`. -/
+/-- *The Floer equation on an end that is an orbit.* Let {lean}`y` be a one-periodic orbit of a
+$`C^1` Hamiltonian {lean}`H` of period one, and let {lean}`u` be a $`C^1` map of the plane with
+$`u \circ \psi = y` on the part $`\varepsilon s \ge T` of the end, for the end lift $`\psi` of the
+PSS plane {lean}`p` and a height $`T \ge 1`. Then on the part $`\|w\| > \exp (2\pi (T + 1))` of the
+plane, {lean}`u` solves the Floer equation of the PSS plane {lean}`p` given by {lean}`H`, for every
+almost complex structure {lean}`J`. -/
 theorem isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift_eq
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {y : ℝ → V}
     (hy : ∀ t, HasDerivAt y (ω.hamiltonianVectorField (H t) (y t)) t) (hu : ContDiff ℝ 1 u)
@@ -285,11 +298,12 @@ theorem isComplexLinearMap_perturbedFDeriv_of_comp_realChart_cylindricalEndLift_
     (comp_realChart_cylindricalEndLift_eventuallyEq hur (by linarith))]
   exact (isComplexLinearMap_perturbedFDeriv_comp_snd_iff (hy _).differentiableAt).2 (hy _).deriv
 
-/-- **The energy of an end that is an orbit.** Let `y` be a one-periodic orbit of a `C¹`
-Hamiltonian `H` of period one, and let `u` be a `C¹` map of the plane with `u ∘ ψ = y` on the part
-`ε s ≥ T` of the end, for the end lift `ψ` of the PSS plane `p` and a height `T ≥ 1`. Then the
-energy of `u` for the PSS plane `p` given by `H` over the part `‖w‖ > r` of the plane vanishes, for
-every `r ≥ exp (2π (T + 1))`. -/
+/-- *The energy of an end that is an orbit.* Let {lean}`y` be a one-periodic orbit of a $`C^1`
+Hamiltonian {lean}`H` of period one, and let {lean}`u` be a $`C^1` map of the plane with
+$`u \circ \psi = y` on the part $`\varepsilon s \ge T` of the end, for the end lift $`\psi` of the
+PSS plane {lean}`p` and a height $`T \ge 1`. Then the energy of {lean}`u` for the PSS plane
+{lean}`p` given by {lean}`H` over the part $`\|w\| > r` of the plane vanishes, for every
+$`r \ge \exp (2\pi (T + 1))`. -/
 theorem setLIntegral_floerEnergyDensity_eq_zero_of_comp_realChart_cylindricalEndLift_eq
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {y : ℝ → V}
     (hy : ∀ t, HasDerivAt y (ω.hamiltonianVectorField (H t) (y t)) t) (hu : ContDiff ℝ 1 u)
@@ -330,9 +344,10 @@ namespace Floer.PSSPlane
 
 open scoped Real
 
-/-- **The values of a plane whose end is an orbit.** If `u ∘ ψ = y` on the part `ε s ≥ T` of the
-end, for the end lift `ψ` of the PSS plane `p`, and `y` takes its values in `K`, then `u` takes its
-values in `K` on the part `‖w‖ > exp (2π T)` of the plane. -/
+/-- *The values of a plane whose end is an orbit.* If $`u \circ \psi = y` on the part
+$`\varepsilon s \ge T` of the end, for the end lift $`\psi` of the PSS plane {lean}`p`, and
+{lean}`y` takes its values in {lean}`K`, then {lean}`u` takes its values in {lean}`K` on the part
+$`\|w\| > \exp (2\pi T)` of the plane. -/
 theorem mem_of_comp_realChart_cylindricalEndLift_eq (p : PSSPlane) {V : Type*} {u : ℝ × ℝ → V}
     {y : ℝ → V} {K : Set V} (hyK : ∀ t, y t ∈ K) {T : ℝ}
     (hur : ∀ ζ : ℝ × ℝ, T ≤ p.endSign * ζ.1 → u (realChart p.cylindricalEndLift ζ) = y ζ.2)

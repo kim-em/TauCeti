@@ -10,60 +10,66 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Invarian
 import TauCeti.Analysis.Fredholm.ContinuousFamily
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Fredholm
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.MapInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index is constant along the capped exchange family
 
 The left unit of the pair-of-pants product is compared with continuation maps along the
-input-exchange family capped at `0`, `K_c = TauCeti.Floer.cappedExchangePerturbation H L c` for
-`0 ≤ c ≤ 1`, on the capped surface `ℂ ∖ {1}`: the input end at `1` carries `H_1`, the output end,
-recentred at `c`, carries `H_∞`, and the capped puncture `0` is an interior point. At each member
-the realization `D_u : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` of the linearized operator, for the
-cylindrical weight of the capped surface, is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedExchangePerturbation`), and
-its index only depends on the end data of that member
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_cappedExchange_data`,
-`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_cappedExchange_map`). Since the
-output end moves with `c`, this file compares different members: the index along the member `c`
-is the index along the member `0` it is translated from
-(`index_floerConformalSobolevOperator_cappedExchangePerturbation_eq_of_translate`, in the namespace
-`TauCeti.SymplecticForm`).
-So the moduli spaces of the members of the family have the same expected dimension, that of the
-member `0`, the pair of pants with a negative plane plumbed into its input end at `0`.
+input-exchange family capped at $`0`, $`K_c` = {name}`TauCeti.Floer.cappedExchangePerturbation`
+applied to $`H`, $`L` and $`c` for $`0 \le c \le 1`, on the capped surface
+$`\mathbb{C} \setminus \{1\}`: the input end at $`1` carries $`H_1`, the output end, recentred at
+$`c`, carries $`H_{\infty}`, and the capped puncture $`0` is an interior point. At each member the
+realization $`D_u : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)`
+of the linearized operator, for the cylindrical weight of the capped surface, is Fredholm
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_cappedExchangePerturbation`),
+and its index only depends on the end data of that member
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_cappedExchange_data`,
+{name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_cappedExchange_map`). Since
+the output end moves with $`c`, this file compares different members: the index along the member
+$`c` is the index along the member $`0` it is translated from
+({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedExchangePerturbation_eq_of_translate)}`index_floerConformalSobolevOperator_cappedExchangePerturbation_eq_of_translate`,
+in the namespace {name}`TauCeti.SymplecticForm`). So the moduli spaces of the members of the family
+have the same expected dimension, that of the member $`0`, the pair of pants with a negative plane
+plumbed into its input end at $`0`.
 
-The comparison is the deformation in `c` of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Translation`, for the capped surface.
+The comparison is the deformation in $`c` of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Translation`, for the capped
+surface.
 
-* **Cut-off translations.** The map `ψ_c = Φ_{-c}` (`TauCeti.Floer.exchangeMap`) is the identity on
-  the disc `|z| ≤ 3`, which contains the input end at `1` and the capped puncture `0`, and the
-  translation by `-c` off the disc `|z| < 8`, far out on the output end. For `|c| ≤ 1` it maps the
-  capped surface to itself (`TauCeti.Floer.equivRealProdCLM_symm_exchangeMap_ne_one`). Data
-  `(J, K_0)` and a map `u` of the member `0`, read through `ψ_c`, have the end data of the
-  member `c`: on the input end the members agree, and far out on the output end the member `c`
-  is the translate by `c` of the member `0`. So their linearized operator is Fredholm, with the
-  index of the operator of `(J ∘ ψ_c, K_c)` along `u ∘ ψ_c`, from which it differs by a change of
-  the perturbation over a compact part of the core.
-* **Continuity.** These operators depend continuously on `c ∈ [0, 1]` in operator norm, so they all
-  have the index of the member `0`. Over a compact annulus their coefficient fields are jointly
-  continuous in `c` and the point; on the disc `|z| < 3` they do not move; and far out on the
-  output end they are, uniformly in `|c| ≤ 1`, close to the field of the member `0`, where the
+* *Cut-off translations.* The map $`\psi_c = \Phi_{-c}` ({name}`TauCeti.Floer.exchangeMap`) is the
+  identity on the disc $`|z| \le 3`, which contains the input end at $`1` and the capped puncture
+  $`0`, and the translation by $`-c` off the disc $`|z| < 8`, far out on the output end. For
+  $`|c| \le 1` it maps the capped surface to itself
+  ({name}`TauCeti.Floer.equivRealProdCLM_symm_exchangeMap_ne_one`). Data $`(J, K_0)` and a map $`u`
+  of the member $`0`, read through $`\psi_c`, have the end data of the member $`c`: on the input end
+  the members agree, and far out on the output end the member $`c` is the translate by $`c` of the
+  member $`0`. So their linearized operator is Fredholm, with the index of the operator of
+  $`(J \circ \psi_c, K_c)` along $`u \circ \psi_c`, from which it differs by a change of the
+  perturbation over a compact part of the core.
+* *Continuity.* These operators depend continuously on $`c \in [0, 1]` in operator norm, so they all
+  have the index of the member $`0`. Over a compact annulus their coefficient fields are jointly
+  continuous in $`c` and the point; on the disc $`|z| < 3` they do not move; and far out on the
+  output end they are, uniformly in $`|c| \le 1`, close to the field of the member $`0`, where the
   cylindrical weight of the capped surface is that of the pair of pants.
-* **Changing the data and the map over the core.** At the member `c`, any data with the same end
-  data and any map equal far out to the translate of `u` give the same index.
+* *Changing the data and the map over the core.* At the member $`c`, any data with the same end
+  data and any map equal far out to the translate of $`u` give the same index.
 
 ## Main results
 
-* `index_floerConformalSobolevOperator_cappedExchangePerturbation_eq_of_translate`, in the namespace
-  `TauCeti.SymplecticForm`: the linearized operator of a member `c` of the capped exchange family,
-  along a map equal far out to the translate by `c` of a map of the member `0`, has the index of
-  the linearized operator of the member `0`.
+* {forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_cappedExchangePerturbation_eq_of_translate)}`index_floerConformalSobolevOperator_cappedExchangePerturbation_eq_of_translate`,
+  in the namespace {name}`TauCeti.SymplecticForm`: the linearized operator of a member $`c` of the
+  capped exchange family, along a map equal far out to the translate by $`c` of a map of the member
+  $`0`, has the index of the linearized operator of the member $`0`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix A, on the stability of the Fredholm index under continuous deformations.
 -/
 
@@ -77,9 +83,11 @@ open scoped ENNReal NNReal Topology Manifold
 
 namespace TauCeti.Floer
 
-/-- Two functions on the plane that agree beyond the height `R` of the input end at `1`, and at the
-translated points beyond the height `R` of the output end recentred at `c`, agree near every point
-of the capped surface `ℂ ∖ {1}` off one of its compact subsets, a core `Σ_T`. -/
+/-- Two functions on the plane that agree beyond the height {lean}`R` of the input end at $`1`, and
+at the translated points beyond the height {lean}`R` of the output end recentred at {lean}`c`, agree
+near every point of the capped surface $`\mathbb{C} \setminus \{1\}` off one of its compact subsets,
+a core $`\Sigma_T`.
+-/
 private theorem exists_isCompact_forall_eventuallyEq_capped {α : Type*} {f g : ℝ × ℝ → α}
     (c : ℝ) {R : ℝ}
     (h₁ : ∀ z ∈ thricePuncturedSphereReal, R ≤ (positiveEndCoord one z).1 → f z = g z)
@@ -114,15 +122,15 @@ private theorem exists_isCompact_forall_eventuallyEq_capped {α : Type*} {f g : 
 
 variable {M : Type*} {H : Puncture → ℝ → M → ℝ} {L c : ℝ}
 
-/-- For `0 ≤ c ≤ 1`, the cut-off translation `ψ_c = Φ_{-c}` maps the capped surface `ℂ ∖ {1}` to
-itself. -/
+/-- For $`0 \le c \le 1`, the cut-off translation $`\psi_c = \Phi_{-c}` maps the capped surface
+$`\mathbb{C} \setminus \{1\}` to itself. -/
 private theorem equivRealProdCLM_symm_exchangeMap_neg_ne_one (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {z : ℝ × ℝ} (hz : Complex.equivRealProdCLM.symm z ≠ 1) :
     Complex.equivRealProdCLM.symm (exchangeMap (-c) z) ≠ 1 :=
   equivRealProdCLM_symm_exchangeMap_ne_one (abs_le.2 ⟨by linarith, by linarith⟩) hz
 
-/-- On the part `s > 0` of the input end at `1`, every member of the capped exchange family is
-the member `0`. -/
+/-- On the part $`s > 0` of the input end at $`1`, every member of the capped exchange family is
+the member $`0`. -/
 private theorem cappedExchangePerturbation_eq_member_zero (hL : 0 ≤ L) (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {z : ℝ × ℝ} (hz : 0 < (positiveEndCoord one z).1) (x : M) :
     cappedExchangePerturbation H L c (Complex.equivRealProdCLM.symm z) x =
@@ -130,7 +138,7 @@ private theorem cappedExchangePerturbation_eq_member_zero (hL : 0 ≤ L) (hc₀ 
   rw [cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one hL hc₀ hc₁ hz,
     cappedExchangePerturbation_eq_of_pos_fst_positiveEndCoord_one hL le_rfl zero_le_one hz]
 
-/-- Beyond the height `1` of the output end, the member `0` of the capped exchange family is the
+/-- Beyond the height $`1` of the output end, the member $`0` of the capped exchange family is the
 pair-of-pants datum. -/
 private theorem cappedExchangePerturbation_zero_eq_pairOfPantsPerturbation (hL : 2 ≤ L)
     {z : ℝ × ℝ} (hz : 1 < (positiveEndCoord inf z).1) (x : M) :
@@ -140,8 +148,8 @@ private theorem cappedExchangePerturbation_zero_eq_pairOfPantsPerturbation (hL :
     zero_le_one hz x
   rwa [Prod.mk_zero_zero, add_zero] at h
 
-/-- Beyond the height `1` of the output end, the member `c` of the capped exchange family at
-`z + (c, 0)` is the member `0` at `z`. -/
+/-- Beyond the height $`1` of the output end, the member {lean}`c` of the capped exchange family at
+$`z + (c, 0)` is the member $`0` at {lean}`z`. -/
 private theorem cappedExchangePerturbation_add_eq_member_zero (hL : 2 ≤ L) (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {z : ℝ × ℝ} (hz : 1 < (positiveEndCoord inf z).1) (x : M) :
     cappedExchangePerturbation H L c (Complex.equivRealProdCLM.symm (z + (c, 0))) x =
@@ -157,15 +165,17 @@ open Floer ConformalSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The hypotheses of the Fredholm theorem for the cut-off translates.** Let `J` be the end
-structures `J_q(t)` beyond the height `R₁` of the input end at `1` and of the output end, and let
-`u`, regular together with `J` along it on the capped surface `ℂ ∖ {1}`, solve the Floer equation
-of the member `0` of the capped exchange family there, converge uniformly to orbits `x_q` and have
-slice defects tending uniformly to zero. For `0 ≤ c ≤ 1`, beyond the height `max R₁ 2`, the
-structures `J ∘ ψ_c` are the end structures `J_q(t)` on the input end and on the output end
-recentred at `c`; `J ∘ ψ_c` and `u ∘ ψ_c` are as regular and compatible on `ℂ ∖ {1}`; `u ∘ ψ_c`
-solves the Floer equation of the member `c` there, and along those ends converges uniformly to the
-same orbits, with slice defects tending uniformly to zero. -/
+/-- *The hypotheses of the Fredholm theorem for the cut-off translates.* Let {lean}`J` be the end
+structures $`J_q(t)` beyond the height {lean}`R₁` of the input end at $`1` and of the output end,
+and let {lean}`u`, regular together with {lean}`J` along it on the capped surface
+$`\mathbb{C} \setminus \{1\}`, solve the Floer equation of the member $`0` of the capped exchange
+family there, converge uniformly to orbits $`x_q` and have slice defects tending uniformly to zero.
+For $`0 \le c \le 1`, beyond the height {lean}`max R₁ 2`, the structures $`J \circ \psi_c` are the
+end structures $`J_q(t)` on the input end and on the output end recentred at {lean}`c`;
+$`J \circ \psi_c` and $`u \circ \psi_c` are as regular and compatible on
+$`\mathbb{C} \setminus \{1\}`; $`u \circ \psi_c` solves the Floer equation of the member {lean}`c`
+there, and along those ends converges uniformly to the same orbits, with slice defects tending
+uniformly to zero. -/
 private theorem fredholmData_comp_exchangeMap_capped (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} {L c : ℝ} (hL : 2 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1)
     {x : Puncture → ℝ → V} {Je : Puncture → ℝ → V → AlmostComplexStructure V}
@@ -271,11 +281,12 @@ private theorem fredholmData_comp_exchangeMap_capped (ω : SymplecticForm V)
         (cappedExchangePerturbation_add_eq_member_zero (H := H) hL hc₀ hc₁ h1 x) Complex.I)
       (hF_inf z (hR₁.trans hzR))
 
-/-- **The cut-off translates of the member `0` give a Fredholm operator of the member `c`.** Let
-`(J, K_0)` satisfy the hypotheses of the Fredholm theorem for the member `0` of the input-exchange
-family capped at `0`, and let `0 ≤ c ≤ 1`. Then the structures `J` and the map `u` read through the
-cut-off translation `ψ_c` satisfy them for the member `c`, `K_c`, so that the linearized operator
-of `(J ∘ ψ_c, K_c)` along `u ∘ ψ_c` is Fredholm. -/
+/-- *The cut-off translates of the member $`0` give a Fredholm operator of the member {lean}`c`.*
+Let $`(J, K_0)` satisfy the hypotheses of the Fredholm theorem for the member $`0` of the
+input-exchange family capped at $`0`, and let $`0 \le c \le 1`. Then the structures {lean}`J` and
+the map {lean}`u` read through the cut-off translation $`\psi_c` satisfy them for the member
+{lean}`c`, $`K_c`, so that the linearized operator of $`(J \circ \psi_c, K_c)` along
+$`u \circ \psi_c` is Fredholm. -/
 private theorem isFredholm_comp_exchangeMap_cappedExchangePerturbation
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -333,10 +344,10 @@ private theorem isFredholm_comp_exchangeMap_cappedExchangePerturbation
     hx hnd hJe hJex (J := fun z ↦ J (exchangeMap (-c) z)) hJeq' hJeq'_inf hJ' hu' hJc' hF' hF'_inf
     hux' hux'_inf hδ' hδ'_inf
 
-/-- Off a compact subset of the capped surface `ℂ ∖ {1}`, the member `0` of the capped exchange
-family read through the cut-off translation `ψ_c` is the member `c`, for `0 ≤ c ≤ 1`: on the input
-end both are the member `0`, and far out on the output end the member `c` is the translate by `c`
-of the member `0`. -/
+/-- Off a compact subset of the capped surface $`\mathbb{C} \setminus \{1\}`, the member $`0` of the
+capped exchange family read through the cut-off translation $`\psi_c` is the member {lean}`c`, for
+$`0 \le c \le 1`: on the input end both are the member $`0`, and far out on the output end the
+member {lean}`c` is the translate by {lean}`c` of the member $`0`. -/
 private theorem exists_isCompact_eqOn_cappedExchangePerturbation_comp_exchangeMap {M : Type*}
     (H : Puncture → ℝ → M → ℝ) {L c : ℝ} (hL : 2 ≤ L) (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) :
     ∃ K : Set (ℝ × ℝ), IsCompact K ∧ K ⊆ {z | Complex.equivRealProdCLM.symm z ≠ 1} ∧
@@ -361,12 +372,12 @@ private theorem exists_isCompact_eqOn_cappedExchangePerturbation_comp_exchangeMa
   exact ⟨K, hK, hKU, fun v z hz ↦
     funext fun x ↦ DFunLike.congr_fun (congrFun (hKeq z hz.1 hz.2).eq_of_nhds x) v⟩
 
-/-- **The cut-off translates of the member `0` along the capped exchange family.** Under the
-hypotheses of `isFredholm_comp_exchangeMap_cappedExchangePerturbation`, with `J` tame, the
-perturbation `K_0` read through `ψ_c` agrees with `K_c` off a compact part of the capped surface.
-So the structures, the perturbation and the map of the member `0` read through `ψ_c` give a Fredholm
-operator, with the index of the operator of `(J ∘ ψ_c, K_c)` along `u ∘ ψ_c`, whose coefficient
-field on conformal jets is essentially bounded. -/
+/-- *The cut-off translates of the member $`0` along the capped exchange family.* Under the
+hypotheses of {name}`isFredholm_comp_exchangeMap_cappedExchangePerturbation`, with {lean}`J` tame,
+the perturbation $`K_0` read through $`\psi_c` agrees with $`K_c` off a compact part of the capped
+surface. So the structures, the perturbation and the map of the member $`0` read through $`\psi_c`
+give a Fredholm operator, with the index of the operator of $`(J \circ \psi_c, K_c)` along
+$`u \circ \psi_c`, whose coefficient field on conformal jets is essentially bounded. -/
 private theorem isFredholm_and_memLp_comp_exchangeMap_capped
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -476,14 +487,15 @@ private theorem isFredholm_and_memLp_comp_exchangeMap_capped
       (fun _ _ ↦ rfl) (hKeq 1) (hKeq Complex.I) (fun z y ↦ hJt _ y) (fun z y ↦ hJt _ y) hJ' hJc'
       (fun z hz ↦ hKs z hz 1) (fun z hz ↦ hKs z hz Complex.I) hFred⟩
 
-/-- **Far out on the output end the cut-off translates are uniformly close.** Let `J` be the end
-structures `J_∞(t)` beyond the height `R₁` of the output end, where `u` solves the Floer equation of
-the member `0` of the capped exchange family and converges uniformly to the orbit `x_∞` of period
-one, with slice defects tending uniformly to zero. For every `ε > 0` there is a height `T` beyond
-which, for every `|c| ≤ 1`, the coefficient field on conformal jets of the translates by `c` of
-`J`, `K_0` and `u`, for the cylindrical weight of the capped surface, is within `ε` of that of
-`J`, `K_0` and `u`. There the weight is the cylindrical weight of the pair of pants
-(`exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le`). -/
+/-- *Far out on the output end the cut-off translates are uniformly close.* Let {lean}`J` be the end
+structures $`J_{\infty}(t)` beyond the height {lean}`R₁` of the output end, where {lean}`u` solves
+the Floer equation of the member $`0` of the capped exchange family and converges uniformly to the
+orbit $`x_{\infty}` of period one, with slice defects tending uniformly to zero. For every
+$`\varepsilon > 0` there is a height $`T` beyond which, for every $`|c| \le 1`, the coefficient
+field on conformal jets of the translates by $`c` of {lean}`J`, $`K_0` and {lean}`u`, for the
+cylindrical weight of the capped surface, is within {lean}`ε` of that of {lean}`J`, $`K_0` and
+{lean}`u`. There the weight is the cylindrical weight of the pair of pants
+({name}`exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le`). -/
 private theorem exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le_capped
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ContDiff ℝ 2 (uncurry (H inf))) {L : ℝ} (hL : 2 ≤ L)
@@ -545,13 +557,14 @@ private theorem exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le_capped
     ω.floerConformalJetCoeff_congr_weight _ _ _ _ hw]
   exact hT c hc z ((le_max_left T 1).trans_lt hz)
 
-/-- **The cut-off translates of the member `0` form a continuous family.** Under the hypotheses of
-`isFredholm_and_memLp_comp_exchangeMap_capped`, with the end orbit `x_∞` of period one, the
-linearized operators of the structures `J`, the perturbation `K_0` and the map `u` read through the
-cut-off translations `ψ_c` depend continuously on `c ∈ [0, 1]` in operator norm
-(`continuousOn_floerConformalSobolevOperator_comp_exchangeMap_of_memLp`): far out on the output end
-their coefficient fields are, uniformly in `c`, close to the coefficient field of the member `0`
-(`exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le_capped`). -/
+/-- *The cut-off translates of the member $`0` form a continuous family.* Under the hypotheses of
+{name}`isFredholm_and_memLp_comp_exchangeMap_capped`, with the end orbit $`x_{\infty}` of period
+one, the linearized operators of the structures {lean}`J`, the perturbation $`K_0` and the map
+{lean}`u` read through the cut-off translations $`\psi_c` depend continuously on $`c \in [0, 1]` in
+operator norm ({name}`continuousOn_floerConformalSobolevOperator_comp_exchangeMap_of_memLp`): far
+out on the output end their coefficient fields are, uniformly in $`c`, close to the coefficient
+field of the member $`0` ({name}`exists_forall_norm_floerConformalJetCoeff_comp_sub_sub_le_capped`).
+-/
 private theorem continuousOn_floerConformalSobolevOperator_comp_exchangeMap_capped
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -624,11 +637,11 @@ private theorem continuousOn_floerConformalSobolevOperator_comp_exchangeMap_capp
     (continuous_iff_continuousAt.2 fun t ↦ (hx inf (by decide) t).continuousAt) hxp hux_inf hδ_inf
     hε
 
-/-- **The index is constant along the cut-off translates of the member `0`.** Under the hypotheses
-of `continuousOn_floerConformalSobolevOperator_comp_exchangeMap_capped`, for `0 ≤ c ≤ 1` the
-linearized operator of the structures `J`, the perturbation `K_0` and the map `u` read through the
-cut-off translation `ψ_c` has the index of the linearized operator of the member `0` itself: the
-family is continuous and Fredholm over `[0, 1]`, and `ψ_0` is the identity. -/
+/-- *The index is constant along the cut-off translates of the member $`0`.* Under the hypotheses of
+{name}`continuousOn_floerConformalSobolevOperator_comp_exchangeMap_capped`, for $`0 \le c \le 1` the
+linearized operator of the structures {lean}`J`, the perturbation $`K_0` and the map {lean}`u` read
+through the cut-off translation $`\psi_c` has the index of the linearized operator of the member
+$`0` itself: the family is continuous and Fredholm over $`[0, 1]`, and $`\psi_0` is the identity. -/
 private theorem index_floerConformalSobolevOperator_comp_exchangeMap_capped
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -696,9 +709,10 @@ private theorem index_floerConformalSobolevOperator_comp_exchangeMap_capped
     isPreconnected_Icc ⟨hc₀, hc₁⟩ ⟨le_rfl, zero_le_one⟩
   simpa only [neg_zero, exchangeMap_zero, id] using h
 
-/-- Structures `J₀` equal to the end structures `J_q(t)` beyond the height `R₁` of the two ends,
-read through the cut-off translation `ψ_c`, agree beyond the height `max R₁ 2` with structures `J₁`
-equal to `J_q(t)` on the input end and on the output end recentred at `c`, for `0 ≤ c ≤ 1`. -/
+/-- Structures {lean}`J₀` equal to the end structures $`J_q(t)` beyond the height {lean}`R₁` of the
+two ends, read through the cut-off translation $`\psi_c`, agree beyond the height {lean}`max R₁ 2`
+with structures {lean}`J₁` equal to $`J_q(t)` on the input end and on the output end recentred at
+{lean}`c`, for $`0 \le c \le 1`. -/
 private theorem eq_comp_exchangeMap_of_endData_capped {α : Type*} {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) {Je : Puncture → ℝ → α} {J₀ J₁ : ℝ × ℝ → α} {R₁ : ℝ}
     (hJeq₀ : ∀ ζ : ℝ × ℝ, R₁ ≤ ζ.1 → J₀ (positiveEndChart one ζ) = Je one ζ.2)
@@ -721,12 +735,13 @@ private theorem eq_comp_exchangeMap_of_endData_capped {α : Type*} {c : ℝ} (hc
     rw [exchangeMap_neg_add_eq hcabs h1, ← hz', hJeq₁_inf _ (hR₁.trans hzR),
       hJeq₀_inf _ (hR₁.trans hzR)]
 
-/-- **Changing the structures at a member.** Under the hypotheses of
-`isFredholm_comp_exchangeMap_cappedExchangePerturbation`, with `J` tame, let `J₁` be `ω`-tame
-structures, `C¹` and `ω`-compatible on `ℂ ∖ {1}`, equal far out to `J_q(t)` on the input end and on
-the output end recentred at `c`. Then `J₁` agrees with `J ∘ ψ_c` off a compact part of the capped
-surface, so the linearized operator of `(J₁, K_c)` along `u ∘ ψ_c` is Fredholm, with the index of
-that of `(J ∘ ψ_c, K_c)`. -/
+/-- *Changing the structures at a member.* Under the hypotheses of
+{name}`isFredholm_comp_exchangeMap_cappedExchangePerturbation`, with {lean}`J` tame, let {lean}`J₁`
+be {lean}`ω`-tame structures, $`C^1` and {lean}`ω`-compatible on $`\mathbb{C} \setminus \{1\}`,
+equal far out to $`J_q(t)` on the input end and on the output end recentred at {lean}`c`. Then
+{lean}`J₁` agrees with $`J \circ \psi_c` off a compact part of the capped surface, so the linearized
+operator of $`(J_1, K_c)` along $`u \circ \psi_c` is Fredholm, with the index of that of
+$`(J \circ \psi_c, K_c)`. -/
 private theorem isFredholm_and_index_eq_of_cappedExchange_structures
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
@@ -827,33 +842,38 @@ private theorem isFredholm_and_index_eq_of_cappedExchange_structures
       (fun z y ↦ hJt _ y) hJ₁t (fun z hz ↦ hJ₁ z hz _) (fun z hz ↦ hJ₁c z hz _)
       (fun z hz ↦ hKs z hz 1) (fun z hz ↦ hKs z hz Complex.I) hFred⟩
 
-/-- **The index is constant along the input-exchange family capped at `0`.** Let `V` be a
-finite-dimensional real inner product space with a symplectic form `ω`, let `H_q` be jointly `C⁴`
-period-one Hamiltonians, let `L > 4` and `0 ≤ c ≤ 1`. On the input end at `1` and on the output end,
-let the positive end Hamiltonians `H'_q` have globally Lipschitz suspended vector fields, and let
-`x_q` be orbits of `H'_q` starting at nondegenerate fixed points of the time-one maps, the output
-orbit of period one.
+/-- *The index is constant along the input-exchange family capped at $`0`.* Let {lean}`V` be a
+finite-dimensional real inner product space with a symplectic form {lean}`ω`, let $`H_q` be jointly
+$`C^4` period-one Hamiltonians, let $`L > 4` and $`0 \le c \le 1`. On the input end at $`1` and on
+the output end, let the positive end Hamiltonians $`H'_q` have globally Lipschitz suspended vector
+fields, and let $`x_q` be orbits of $`H'_q` starting at nondegenerate fixed points of the time-one
+maps, the output orbit of period one.
 
-* Let `J₀` be `ω`-tame structures on `ℂ ∖ {1}` which, far out on the input end at `1` and on the
-  output end, are `C²` families `J_q(t)` compatible along `x_q`, and let `u₀` be a map, `C³`
-  together with `J₀` along it on `ℂ ∖ {1}`, with `J₀` compatible along `u₀`, which solves the Floer
-  equation of the member `0` of the family far out on the two ends, converges there uniformly to
-  the orbits `x_q`, and whose slice defects tend uniformly to zero.
-* Let `J₁` be `ω`-tame structures, `C¹` and `ω`-compatible on `ℂ ∖ {1}`, equal far out to `J_q(t)`
-  on the input end and on the output end recentred at `c`, and let `u₁` be a `C¹` map on `ℂ ∖ {1}`
-  equal far out to `u₀` on the input end and to its translate `z ↦ u₀(z - c)` on the output end.
+* Let {lean}`J₀` be {lean}`ω`-tame structures on $`\mathbb{C} \setminus \{1\}` which, far out on the
+  input end at $`1` and on the output end, are $`C^2` families $`J_q(t)` compatible along $`x_q`,
+  and let {lean}`u₀` be a map, $`C^3` together with {lean}`J₀` along it on
+  $`\mathbb{C} \setminus \{1\}`, with {lean}`J₀` compatible along {lean}`u₀`, which solves the Floer
+  equation of the member $`0` of the family far out on the two ends, converges there uniformly to
+  the orbits $`x_q`, and whose slice defects tend uniformly to zero.
+* Let {lean}`J₁` be {lean}`ω`-tame structures, $`C^1` and {lean}`ω`-compatible on
+  $`\mathbb{C} \setminus \{1\}`, equal far out to $`J_q(t)` on the input end and on the output end
+  recentred at {lean}`c`, and let {lean}`u₁` be a $`C^1` map on $`\mathbb{C} \setminus \{1\}` equal
+  far out to {lean}`u₀` on the input end and to its translate $`z \mapsto u_0(z - c)` on the output
+  end.
 
-Then the realization `D_{u₁} : W^{1,2}_0(ℂ ∖ {1}, V) → L²(ℂ ∖ {1}, V)` of the linearized Floer
-operator of `(J₁, K_c)`, for the member `K_c = TauCeti.Floer.cappedExchangePerturbation H L c` of
-the input-exchange family capped at `0` and the cylindrical weight of the capped surface, has the
-index of the realization `D_{u₀}` of the linearized Floer operator of `(J₀, K_0)`.
+Then the realization
+$`D_{u_1} : W^{1,2}_0(\mathbb{C} \setminus \{1\}, V) \to L^2(\mathbb{C} \setminus \{1\}, V)` of the
+linearized Floer operator of $`(J_1, K_c)`, for the member $`K_c` =
+{name}`TauCeti.Floer.cappedExchangePerturbation` applied to $`H`, $`L` and $`c` of the
+input-exchange family capped at $`0` and the cylindrical weight of the capped surface, has the index
+of the realization $`D_{u_0}` of the linearized Floer operator of $`(J_0, K_0)`.
 
-Reading `(J₀, K_0, u₀)` through translations `ψ_c` of the domain by `-c`, cut off to the identity on
-the disc `|z| ≤ 3`, gives data and maps with the end data of the members of the family. Their
-linearized operators are Fredholm and depend continuously on `c` in operator norm, so they all have
-the index of the member `0`; at each member the data and the map over the core do not change the
-index (`index_floerConformalSobolevOperator_eq_of_cappedExchange_data`,
-`index_floerConformalSobolevOperator_eq_of_cappedExchange_map`). -/
+Reading $`(J_0, K_0, u_0)` through translations $`\psi_c` of the domain by $`-c`, cut off to the
+identity on the disc $`|z| \le 3`, gives data and maps with the end data of the members of the
+family. Their linearized operators are Fredholm and depend continuously on {lean}`c` in operator
+norm, so they all have the index of the member $`0`; at each member the data and the map over the
+core do not change the index ({name}`index_floerConformalSobolevOperator_eq_of_cappedExchange_data`,
+{name}`index_floerConformalSobolevOperator_eq_of_cappedExchange_map`). -/
 theorem index_floerConformalSobolevOperator_cappedExchangePerturbation_eq_of_translate
     (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)

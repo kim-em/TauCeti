@@ -16,83 +16,92 @@ import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Chart.Cutoff
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Patching the estimate of the formal adjoint along the pre-glued pair of pants
 
-Let `u` be a Floer pair of pants on `S = ℂ ∖ {0, 1}`, in the real coordinates `ℝ × ℝ ≃ ℂ`, and let
-`v` be a Floer cylinder breaking off its end `q` at an orbit `x`. Gluing the broken configuration
-starts from the pre-glued pair of pants `w_R = preglueEnd q x u v R` (`TauCeti.Floer.preglueEnd`),
-which is `u` up to the height `R - 1` of the end `q` and the translate of `v` beyond `R + 1`. The
-Newton iteration that corrects `w_R` to a solution needs a right inverse of the linearized operator
-along `w_R` whose norm does not depend on `R`. For regular `u` and `v` it comes from an injectivity
-estimate for the formal adjoint `D^*_{w_R}` (`TauCeti.SymplecticForm.floerLinearizationAdjoint`)
-with a constant independent of `R`, as for broken Floer cylinders in
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.Adjoint`.
+Let $`u` be a Floer pair of pants on $`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, and let $`v` be a Floer cylinder breaking off its
+end $`q` at an orbit $`x`. Gluing the broken configuration starts from the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`), which is $`u`
+up to the height $`R - 1` of the end $`q` and the translate of $`v` beyond $`R + 1`. The Newton
+iteration that corrects $`w_R` to a solution needs a right inverse of the linearized operator along
+$`w_R` whose norm does not depend on $`R`. For regular $`u` and $`v` it comes from an injectivity
+estimate for the formal adjoint $`D^*_{w_R}`
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant independent of $`R`, as
+for broken Floer cylinders in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Pregluing.Adjoint`.
 
-The energy of a covector field `η` is read in a family `φ` of `C²` end charts: on each end `p` the
-`W^{1,2}` energy beyond a height `T` of the `(0, 1)`-form `η'_p = η (φ p ·) ∘ (a' + b' J)`, `η`
-read in the chart `φ p` (`TauCeti.Floer.covectorPullback`), and on the truncation `S_T` the
-`W^{1,2}` energy of `η`. The chart of the glued end `q` is the positive end chart `φ'_q`, and every
-chart reaches out along its own end. Examples are the positive end charts `φ'_p` themselves, as in
+The energy of a covector field $`\eta` is read in a family $`\varphi` of $`C^2` end charts: on each
+end $`p` the $`W^{1,2}` energy beyond a height $`T` of the $`(0, 1)`-form
+$`\eta'_p = \eta(\varphi(p, \cdot)) \circ (a' + b' J)`, $`\eta` read in the chart $`\varphi p`
+({name}`TauCeti.Floer.covectorPullback`), and on the truncation $`S_T` the $`W^{1,2}` energy of
+$`\eta`. The chart of the glued end $`q` is the positive end chart $`\varphi'_q`, and every chart
+reaches out along its own end. Examples are the positive end charts $`\varphi'_p` themselves, as in
 the semi-Fredholm estimate of the adjoint on the pair of pants
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`), and, for the input-exchange
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`), and, for the input-exchange
 family, the positive end charts of the input ends with the recentred chart of the output end. The
-adjoint is measured by `∫ ρ⁻¹ ‖D^* η‖²` for the cylindrical weight `ρ`
-(`TauCeti.Floer.cylindricalWeight`). This file patches the injectivity
-estimate along `w_R` together from two pieces:
+adjoint is measured by $`\int \rho^{-1} \|D^* \eta\|^2` for the cylindrical weight $`\rho`
+({name}`TauCeti.Floer.cylindricalWeight`). This file patches the injectivity estimate along $`w_R`
+together from two pieces:
 
-* **the near part**, where `w_R = u`, from the injectivity estimate for `D^*_u` on all of `S`,
-  which expresses that `u` is regular;
-* **the far part** of the end `q`, where `w_R` is close to the translate of `v`, from an estimate
-  for covector fields supported in the part `±s > R / 2` of the end, which is a hypothesis here.
+* *the near part*, where $`w_R = u`, from the injectivity estimate for $`D^*_u` on all of $`S`,
+  which expresses that $`u` is regular;
+* *the far part* of the end $`q`, where $`w_R` is close to the translate of $`v`, from an estimate
+  for covector fields supported in the part $`\pm s > R / 2` of the end, which is a hypothesis here.
 
-The covector field is cut as `η = f η + (1 - f) η` by a cutoff `f = ψ((±s - a) / (b - a))` of the
-signed longitudinal coordinate `±s` of the end `q`, for the smooth transition function `ψ`, rising
-from `0` to `1` on a neck `[a, b]` (`TauCeti.Floer.gluingCutoff`). The only error is
-`D^*(f η) - f D^* η`, where the adjoint differentiates the cutoff
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint_fun_smul`). Read at
-`φ'_q(ζ)`, the derivative of `f` is `β' (a', b') / (a'² + b'²)` for the complex derivative
-`a' + i b'` of `φ'_q` and the derivative `β'` of the cutoff in `s`, so the error is
-`-(β' / det dφ'_q) η'_q(ζ)`. In `∫ ρ⁻¹ ‖·‖²` one Jacobian is absorbed by the change of variables
-along `φ'_q`, and the other by `ρ⁻¹ ≤ |z - c_q|² ≤ det dφ'_q` for the center `c_q` of the end
-(`TauCeti.Floer.inv_norm_sub_endCenter_sq_le_cylindricalWeight`). So the error is at most
-`(M / (b - a))²` times the energy of `η`, where `M` is the supremum of `ψ'`, and a long neck
-absorbs it.
+The covector field is cut as $`\eta = f \eta + (1 - f) \eta` by a cutoff
+$`f = \psi((\pm s - a) / (b - a))` of the signed longitudinal coordinate $`\pm s` of the end $`q`,
+for the smooth transition function $`\psi`, rising from $`0` to $`1` on a neck $`[a, b]`
+({name}`TauCeti.Floer.gluingCutoff`). The only error is $`D^*(f \eta) - f D^* \eta`, where the
+adjoint differentiates the cutoff
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_fun_smul`). Read at $`\varphi'_q(\zeta)`,
+the derivative of $`f` is $`\beta' (a', b') / (a'^2 + b'^2)` for the complex derivative $`a' + i b'`
+of $`\varphi'_q` and the derivative $`\beta'` of the cutoff in $`s`, so the error is
+$`-(\beta' / \det d\varphi'_q) \eta'_q(\zeta)`. In $`\int \rho^{-1} \|\cdot\|^2` one Jacobian is
+absorbed by the change of variables along $`\varphi'_q`, and the other by
+$`\rho^{-1} \le |z - c_q|^2 \le \det d\varphi'_q` for the center $`c_q` of the end
+({name}`TauCeti.Floer.inv_norm_sub_endCenter_sq_le_cylindricalWeight`). So the error is at most
+$`(M / (b - a))^2` times the energy of $`\eta`, where $`M` is the supremum of $`\psi'`, and a long
+neck absorbs it.
 
 ## Main results
 
-The energy `TauCeti.SymplecticForm.adjointEnergy` of a covector field, read in a family of end
-charts with the truncation `S_T` as core, its splitting along a cutoff, the absorption of the error
+The energy {name}`TauCeti.SymplecticForm.adjointEnergy` of a covector field, read in a family of end
+charts with the truncation $`S_T` as core, its splitting along a cutoff, the absorption of the error
 of the cutoff at a long neck and the transfer of an estimate to a map that agrees near the support
-are shared with the other domains in `TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching`.
-Here:
+are shared with the other domains in
+{module}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching`. Here:
 
-* `adjointEnergy_eq_setIntegral_of_tsupport_subset`: a covector field supported beyond a height of
-  one end has the energy of its pullback to that end, when the other charts are positive end charts.
+* {forward (full := TauCeti.SymplecticForm.adjointEnergy_eq_setIntegral_of_tsupport_subset)}`adjointEnergy_eq_setIntegral_of_tsupport_subset`:
+  a covector field supported beyond a height of one end has the energy of its pullback to that end,
+  when the other charts are positive end charts.
 
-For the energy read in a family `φ` of end charts which is the positive end chart on the end `q`
-and whose other charts reach out along their own ends, such as the positive end charts themselves
-or, for the input-exchange family, the recentred chart of the output end:
+For the energy read in a family $`\varphi` of end charts which is the positive end chart on the end
+$`q` and whose other charts reach out along their own ends, such as the positive end charts
+themselves or, for the input-exchange family, the recentred chart of the output end:
 
-* `sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`:
-  if `w` agrees with `u` near the part `±s ≤ b` of `S`, `D^*_u` satisfies the injectivity estimate
-  with constant `C₀`, `D^*_w` controls with constant `C₁` the end energy of covector fields
-  supported in `±s > r`, and `8 (C₀ + C₁) M² ≤ (b - a)²` with `T ≤ r < a`, then `D^*_w` satisfies
-  the injectivity estimate with constant `8 (C₀ + C₁)`.
-* `eventually_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_preglueEnd`:
-  for the pre-glued pair of pants, eventually in `R`, the estimate on the far part `±s > R / 2`
-  with constant `C₁` gives the injectivity estimate along `w_R` with the constant `8 (C₀ + C₁)`,
-  which does not depend on `R`.
+* {forward (full := TauCeti.SymplecticForm.sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq)}`sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`:
+  if $`w` agrees with $`u` near the part $`\pm s \le b` of $`S`, $`D^*_u` satisfies the injectivity
+  estimate with constant $`C_0`, $`D^*_w` controls with constant $`C_1` the end energy of covector
+  fields supported in $`\pm s > r`, and $`8 (C_0 + C_1) M^2 \le (b - a)^2` with $`T \le r < a`, then
+  $`D^*_w` satisfies the injectivity estimate with constant $`8 (C_0 + C_1)`.
+* {forward (full := TauCeti.SymplecticForm.eventually_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_preglueEnd)}`eventually_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_preglueEnd`:
+  for the pre-glued pair of pants, eventually in $`R`, the estimate on the far part $`\pm s > R / 2`
+  with constant $`C_1` gives the injectivity estimate along $`w_R` with the constant
+  $`8 (C_0 + C_1)`, which does not depend on $`R`.
 
 The target is a symplectic vector space. The estimate on the far part, the Sobolev completion and
-the right inverse along `w_R` are not treated here.
+the right inverse along $`w_R` are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -109,9 +118,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### The error of the cutoff -/
 
-/-- In the positive end chart of `q`, the inverse of the cylindrical weight is at most the Jacobian
-of the chart: `ρ⁻¹ ≤ |z - c_q|²` for the center `c_q` of the end, and
-`det dφ'_q = 4π² |z - c_q|²`. -/
+/-- In the positive end chart of {lean}`q`, the inverse of the cylindrical weight is at most the
+Jacobian of the chart: $`\rho^{-1} \le |z - c_q|^2` for the center $`c_q` of the end, and
+$`\det d\varphi'_q = 4\pi^2 |z - c_q|^2`. -/
 private theorem inv_cylindricalWeight_le_det_fderiv_positiveEndChart (q : Puncture)
     (ζ : ℝ × ℝ) :
     (cylindricalWeight (positiveEndChart q ζ))⁻¹ ≤ (fderiv ℝ (positiveEndChart q) ζ).det := by
@@ -126,11 +135,11 @@ private theorem inv_cylindricalWeight_le_det_fderiv_positiveEndChart (q : Punctu
 /-! ### The patched estimate -/
 
 omit [FiniteDimensional ℝ V] in
-/-- **A field beyond a height of one end only sees that end.** Let `φ` be a family of end charts
-that is the positive end chart on every end other than `q`. A covector field supported beyond the
-height `T ≥ 0` of the end `q` vanishes on the truncation `S_T` and, read in `φ`, on the other ends
-beyond the height `0`, so its energy is that of its pullback to the chart `φ q` beyond the
-height `T`. -/
+/-- *A field beyond a height of one end only sees that end.* Let {lean}`φ` be a family of end charts
+that is the positive end chart on every end other than {lean}`q`. A covector field supported beyond
+the height $`T \ge 0` of the end {lean}`q` vanishes on the truncation $`S_T` and, read in {lean}`φ`,
+on the other ends beyond the height $`0`, so its energy is that of its pullback to the chart
+{lean}`φ q` beyond the height {lean}`T`. -/
 theorem adjointEnergy_eq_setIntegral_of_tsupport_subset {φ : Puncture → ℝ × ℝ → ℝ × ℝ}
     {q : Puncture} (hφ : ∀ q' ≠ q, φ q' = positiveEndChart q') (J : ℝ × ℝ → V → V →L[ℝ] V)
     (w : ℝ × ℝ → V) {T : ℝ} (hT : 0 ≤ T) {θ : ℝ × ℝ → V →L[ℝ] ℝ}
@@ -146,10 +155,11 @@ theorem adjointEnergy_eq_setIntegral_of_tsupport_subset {φ : Puncture → ℝ �
       linarith [hθS _ h]
 
 omit [FiniteDimensional ℝ V] in
-/-- **The far piece only sees one end.** Let `φ` be a family of end charts which is the positive
-end chart `φ'_q` on the end `q` and whose other charts reach, at `ζ` with `ζ.1 > 0`, at least the
-height `ζ.1` of their own ends. A covector field supported in the part `±s > r` of the end `q`, with
-`0 ≤ T ≤ r`, has at most the energy of its pullback to the end `q` beyond the height `0`. -/
+/-- *The far piece only sees one end.* Let {lean}`φ` be a family of end charts which is the positive
+end chart $`\varphi'_q` on the end {lean}`q` and whose other charts reach, at $`\zeta` with
+$`\zeta_1 > 0`, at least the height $`\zeta_1` of their own ends. A covector field supported in the
+part $`\pm s > r` of the end {lean}`q`, with $`0 \le T \le r`, has at most the energy of its
+pullback to the end {lean}`q` beyond the height $`0`. -/
 private theorem adjointEnergy_le_of_tsupport_subset {φ : Puncture → ℝ × ℝ → ℝ × ℝ}
     {J : ℝ × ℝ → V → V →L[ℝ] V} {w : ℝ × ℝ → V}
     (hJ : ∀ z ∈ thricePuncturedSphereReal, ContDiffAt ℝ 1 (uncurry J) (z, w z))
@@ -175,25 +185,29 @@ private theorem adjointEnergy_le_of_tsupport_subset {φ : Puncture → ℝ × �
     (ae_of_all _ fun _ ↦ sobolevDensity_nonneg _ _)
     (ae_of_all _ fun _ hx ↦ prod_mono (Ioi_subset_Ioi hT) subset_rfl hx)
 
-/-- **Patching the estimate of the formal adjoint at a long neck.** Let `(J, K_s, K_t)` be data on
-`S = ℂ ∖ {0, 1}` with `J` `C¹` and `K_s`, `K_t` `C²` along a map `w` that is `C¹` on `S`, and let
-`u` be a map that agrees with `w` near every point of `S` whose signed longitudinal coordinate
-`±s` on the end `q` is at most `b`. Let `φ` be a family of `C²` end charts in which the energy is
-read: the positive end chart `φ'_q` on the end `q`, and on every end `p` a chart reaching, at `ζ`
-with `ζ.1 > 0`, at least the height `ζ.1` of the end `p`, such as the positive end charts
+/-- *Patching the estimate of the formal adjoint at a long neck.* Let $`(J, K_s, K_t)` be data on
+$`S = \mathbb{C} \setminus \{0, 1\}` with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` along a map
+{lean}`w` that is $`C^1` on $`S`, and let {lean}`u` be a map that agrees with {lean}`w` near every
+point of $`S` whose signed longitudinal coordinate $`\pm s` on the end {lean}`q` is at most
+{lean}`b`. Let {lean}`φ` be a family of $`C^2` end charts in which the energy is read: the positive
+end chart $`\varphi'_q` on the end {lean}`q`, and on every end $`p` a chart reaching, at $`\zeta`
+with $`\zeta_1 > 0`, at least the height $`\zeta_1` of the end $`p`, such as the positive end charts
 themselves or the recentred charts of the output end of the input-exchange family. Suppose that
 
-* **along `u`** the formal adjoint satisfies the injectivity estimate
-  `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` for every `C²` covector field `η` with compact support in `S`,
-  where `E_u(η)` is the energy of `η` read in the charts `φ p` beyond the height `T` as the
-  `(0, 1)`-forms `η' = η (φ p ·) ∘ (a' + b' J)` (`TauCeti.Floer.covectorPullback`), plus the energy
-  of `η` on the truncation `S_T`, and `ρ` is the cylindrical weight;
-* **along `w`, far out on the end `q`**, every such `η` supported in the part `±s > r` of the end
-  satisfies `∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ C₁ ∫ ρ⁻¹ ‖D^*_w η‖²`.
+* *along {lean}`u`* the formal adjoint satisfies the injectivity estimate
+  $`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2` for every $`C^2` covector field {lean}`η`
+  with compact support in $`S`, where $`E_u(\eta)` is the energy of {lean}`η` read in the charts
+  $`\varphi p` beyond the height {lean}`T` as the $`(0, 1)`-forms
+  $`\eta' = \eta(\varphi(p, \cdot)) \circ (a' + b' J)` ({name}`TauCeti.Floer.covectorPullback`),
+  plus the energy of {lean}`η` on the truncation $`S_T`, and $`\rho` is the cylindrical weight;
+* *along {lean}`w`, far out on the end {lean}`q`*, every such {lean}`η` supported in the part
+  $`\pm s > r` of the end satisfies
+  $`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le C_1 \int \rho^{-1} \|D^*_w \eta\|^2`.
 
-If `0 ≤ T ≤ r < a < b` and the neck `[a, b]` is long, `8 (C₀ + C₁) M² ≤ (b - a)²` for the
-supremum `M` of the derivative of the smooth transition function, then `D^*_w` satisfies the
-injectivity estimate `E_w(η) ≤ 8 (C₀ + C₁) ∫ ρ⁻¹ ‖D^*_w η‖²` on all of `S`. -/
+If $`0 \le T \le r < a < b` and the neck $`[a, b]` is long, $`8 (C_0 + C_1) M^2 \le (b - a)^2` for
+the supremum $`M` of the derivative of the smooth transition function, then $`D^*_w` satisfies the
+injectivity estimate $`E_w(\eta) \le 8 (C_0 + C_1) \int \rho^{-1} \|D^*_w \eta\|^2` on all of $`S`.
+-/
 theorem sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u w : ℝ × ℝ → V}
@@ -276,20 +290,23 @@ theorem sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoin
     ((adjointEnergy_le_of_tsupport_subset hJ hw q hφe hφq hT hTr (h₁.of_le one_le_two) (hc f)
       hfarS).trans (hfar h₁ (hc f) hfarS)) hnear
 
-/-- **The estimate of the formal adjoint along the pre-glued pair of pants, from its far part.**
-Let `(J, K_s, K_t)` be data on `S = ℂ ∖ {0, 1}` with `J` `C¹` and `K_s`, `K_t` `C²` on `S × V`.
-Let `u` be `C¹` on `S`, and let `x` and `v` be a `C¹` loop and a `C¹` cylinder of period one in
-`t`, so that the pre-glued pair of pants `w_R = preglueEnd q x u v R` (`TauCeti.Floer.preglueEnd`)
-is `u` up to the height `R - 1` of the end `q` and the translate of `v` beyond `R + 1`. Suppose that
-the formal adjoint `D^*_u` satisfies the injectivity estimate `E_u(η) ≤ C₀ ∫ ρ⁻¹ ‖D^*_u η‖²` of
-`sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`, the
-regularity of `u`, with its energy read in a family `φ` of end charts as there. Then for every
-`C₁ ≥ 0` and every large gluing parameter `R`: if `D^*_{w_R}` controls, with the constant `C₁`, the
-energy in the end chart of covector fields supported in the part `±s > R / 2` of the end `q`, then
-`D^*_{w_R}` satisfies the injectivity estimate on all of `S` with the constant `8 (C₀ + C₁)`, which
-does not depend on `R`.
+/-- *The estimate of the formal adjoint along the pre-glued pair of pants, from its far part.* Let
+$`(J, K_s, K_t)` be data on $`S = \mathbb{C} \setminus \{0, 1\}` with {lean}`J` $`C^1` and $`K_s`,
+$`K_t` $`C^2` on $`S \times V`. Let {lean}`u` be $`C^1` on $`S`, and let {lean}`x` and {lean}`v` be
+a $`C^1` loop and a $`C^1` cylinder of period one in $`t`, so that the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`) is {lean}`u` up
+to the height $`R - 1` of the end {lean}`q` and the translate of {lean}`v` beyond $`R + 1`. Suppose
+that the formal adjoint $`D^*_u` satisfies the injectivity estimate
+$`E_u(\eta) \le C_0 \int \rho^{-1} \|D^*_u \eta\|^2` of
+{name}`sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_of_eventuallyEq`,
+the regularity of {lean}`u`, with its energy read in a family {lean}`φ` of end charts as there. Then
+for every $`C_1 \ge 0` and every large gluing parameter $`R`: if $`D^*_{w_R}` controls, with the
+constant {lean}`C₁`, the energy in the end chart of covector fields supported in the part
+$`\pm s > R / 2` of the end {lean}`q`, then $`D^*_{w_R}` satisfies the injectivity estimate on all
+of $`S` with the constant $`8 (C_0 + C_1)`, which does not depend on $`R`.
 
-The neck of the cutoff is `[R / 2 + 1, R - 2]`, below the height `R - 1` up to which `w_R = u`. -/
+The neck of the cutoff is $`[R / 2 + 1, R - 2]`, below the height $`R - 1` up to which $`w_R = u`.
+-/
 theorem
   eventually_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearizationAdjoint_preglueEnd
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}

@@ -18,69 +18,78 @@ import TauCeti.Geometry.Symplectic.JHolomorphic.Line
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
 import TauCeti.MeasureTheory.Integral.Rectangle
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint along a map pre-glued to a Floer cylinder at a holomorphic end
 
-Let `ψ : ℝ × ℝ → ℝ × ℝ` be the chart of a cylindrical end of a punctured Riemann surface, written in
-real coordinates: a smooth map of period one in `t`, with end coordinates `e`
-(`TauCeti.Floer.IsEndChart`), whose derivative is complex linear with positive Jacobian and which is
-injective on `(R₁, ∞) × (0, 1)`. The ends of a pair of pants and the end of a PSS plane are of this
-kind. Suppose that beyond the height `R₁` the structures are `J_e(t)`, the perturbation pulled back
-along `ψ` is `H_e(t) dt`, and `u` solves the Floer equation, its end converging to an orbit `x`; and
-let `v` be a Floer cylinder of the end data converging to `x` as `s → -∞`. Gluing the broken
-configuration `(u, v)` starts from the pre-glued map `w_R = preglueEndChart ψ e x u v R`
-(`TauCeti.Floer.preglueEndChart`), which is `u` up to the height `R - 1` of the end and the
-translate `v(s - 2R, t)` beyond `R + 1`. The Newton iteration that corrects `w_R` to a solution
-needs a right inverse of the linearized operator along `w_R` whose norm is bounded independently of
-`R`; for regular `u` and `v` it comes from an injectivity estimate for the formal adjoint
-`D^*_{w_R}` (`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant independent of `R`.
+Let $`\psi : \mathbb{R} \times \mathbb{R} \to \mathbb{R} \times \mathbb{R}` be the chart of a
+cylindrical end of a punctured Riemann surface, written in real coordinates: a smooth map of period
+one in $`t`, with end coordinates $`e` ({name}`TauCeti.Floer.IsEndChart`), whose derivative is
+complex linear with positive Jacobian and which is injective on $`(R_1, \infty) \times (0, 1)`. The
+ends of a pair of pants and the end of a PSS plane are of this kind. Suppose that beyond the height
+$`R_1` the structures are $`J_e(t)`, the perturbation pulled back along $`\psi` is $`H_e(t) dt`, and
+$`u` solves the Floer equation, its end converging to an orbit $`x`; and let $`v` be a Floer
+cylinder of the end data converging to $`x` as $`s \to -\infty`. Gluing the broken configuration
+$`(u, v)` starts from the pre-glued map $`w_R = \operatorname{preglueEndChart}(\psi, e, x, u, v, R)`
+({name}`TauCeti.Floer.preglueEndChart`), which is $`u` up to the height $`R - 1` of the end and the
+translate $`v(s - 2R, t)` beyond $`R + 1`. The Newton iteration that corrects $`w_R` to a solution
+needs a right inverse of the linearized operator along $`w_R` whose norm is bounded independently of
+$`R`; for regular $`u` and $`v` it comes from an injectivity estimate for the formal adjoint
+$`D^*_{w_R}` ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with a constant independent
+of $`R`.
 
-This file proves that estimate on the far part of the end, where `w_R` is close to the translate of
-`v`. Let `w ≥ 0` be a continuous weight dominating the Jacobian of the chart, `det dψ ≤ w ∘ ψ`
-beyond `R₁`, and let the formal adjoint `D^*_v` satisfy the injectivity estimate
-`‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on the cylinder. Then for every large `R`, every `C²` covector
-field `η` of compact support with `η ∘ ψ` vanishing outside a band `(R / 2, b) × ℝ`, whose formal
-adjoint `D^*_{w_R} η` along `w_R` is continuous, satisfies
+This file proves that estimate on the far part of the end, where $`w_R` is close to the translate of
+$`v`. Let $`w \ge 0` be a continuous weight dominating the Jacobian of the chart,
+$`\det d\psi \le w \circ \psi` beyond $`R_1`, and let the formal adjoint $`D^*_v` satisfy the
+injectivity estimate $`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}` on the cylinder. Then
+for every large $`R`, every $`C^2` covector field $`\eta` of compact support with $`\eta \circ \psi`
+vanishing outside a band $`(R / 2, b) \times \mathbb{R}`, whose formal adjoint $`D^*_{w_R} \eta`
+along $`w_R` is continuous, satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ 16 Cv ∫ w ‖D^*_{w_R} η‖²`
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le 16 C_v \int w \|D^*_{w_R} \eta\|^2`
 
-(in the namespace `TauCeti.SymplecticForm`,
-`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEndChart`)
-where `η' = η (ψ ·) ∘ (a + b J)` is `η` read in the chart (`TauCeti.Floer.covectorPullback`). The
-constant does not depend on `R`. It is the counterpart along `w_R` of the end estimate
-`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart`
+(in the namespace {name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEndChart)}`eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEndChart`)
+where $`\eta' = \eta (\psi \cdot) \circ (a + b J)` is $`\eta` read in the chart
+({name}`TauCeti.Floer.covectorPullback`). The constant does not depend on $`R`. It is the
+counterpart along $`w_R` of the end estimate
+{name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart)}`exists_forall_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_of_chart`
 along a solution.
 
-* **In the end chart.** Beyond the height `R / 2` the pre-glued map read in `ψ` is the pre-glued
-  map of the two cylinders `u ∘ ψ` and `v` (`TauCeti.Floer.preglue`), translated by `R`
-  (`TauCeti.Floer.preglueEndChart_chart`). After translating back, the covector field lives on the
-  far side `s > -R / 2` of the neck, where the formal adjoint along the pre-glued cylinder is close
-  to that along `v(· - R, ·)`; there the estimate for `D^*_v` gives the injectivity estimate with
-  the constant `4 Cv`
-  (`eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue_far`).
-  That estimate only sees `u ∘ ψ` far out on the end, so it is applied to an extension of `u ∘ ψ`
-  to the whole cylinder through the stationary cylinder over `x`.
-* **Back on the surface.** A holomorphic change of coordinates multiplies the formal adjoint by
-  the Jacobian `det dψ = a² + b²` along a solution of the Floer equation
-  (`floerLinearizationAdjoint_covectorPullback_of_chart`). The pre-glued map is a solution except
-  on the neck `R - 1 ≤ s ≤ R + 1`, and there the defect is the term `b η' ∘ (dJ(·)) F(w_R)`
-  (`floerLinearizationAdjoint_covectorPullback_of_chart_eq_sub`). Since `b F(w_R)` is controlled by
-  the Floer operator of `w_R` read in the chart (`floerOperator_comp_of_chart`), which is
-  `O(e^{-κR})` when `u ∘ ψ` and `v` converge exponentially to `x`
-  (`exists_eventually_norm_floerOperator_preglueEndChart_comp_le`), the defect is absorbed for
-  large `R`. One factor of the Jacobian is absorbed by the change of variables along `ψ`, and the
-  other is bounded by the weight `w`.
+* *In the end chart.* Beyond the height $`R / 2` the pre-glued map read in $`\psi` is the pre-glued
+  map of the two cylinders $`u \circ \psi` and $`v` ({name}`TauCeti.Floer.preglue`), translated by
+  $`R` ({name}`TauCeti.Floer.preglueEndChart_chart`). After translating back, the covector field
+  lives on the far side $`s > -R / 2` of the neck, where the formal adjoint along the pre-glued
+  cylinder is close to that along $`v(\cdot - R, \cdot)`; there the estimate for $`D^*_v` gives the
+  injectivity estimate with the constant $`4 C_v`
+  ({name (full := TauCeti.SymplecticForm.eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue_far)}`eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue_far`).
+  That estimate only sees $`u \circ \psi` far out on the end, so it is applied to an extension of
+  $`u \circ \psi` to the whole cylinder through the stationary cylinder over $`x`.
+* *Back on the surface.* A holomorphic change of coordinates multiplies the formal adjoint by the
+  Jacobian $`\det d\psi = a^2 + b^2` along a solution of the Floer equation
+  ({name (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_covectorPullback_of_chart)}`floerLinearizationAdjoint_covectorPullback_of_chart`).
+  The pre-glued map is a solution except on the neck $`R - 1 \le s \le R + 1`, and there the defect
+  is the term $`b\, \eta' \circ (dJ(\cdot))\, F(w_R)`
+  ({name (full := TauCeti.SymplecticForm.floerLinearizationAdjoint_covectorPullback_of_chart_eq_sub)}`floerLinearizationAdjoint_covectorPullback_of_chart_eq_sub`).
+  Since $`b F(w_R)` is controlled by the Floer operator of $`w_R` read in the chart
+  ({name (full := TauCeti.SymplecticForm.floerOperator_comp_of_chart)}`floerOperator_comp_of_chart`),
+  which is $`O(e^{-\kappa R})` when $`u \circ \psi` and $`v` converge exponentially to $`x`
+  ({name (full := TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEndChart_comp_le)}`exists_eventually_norm_floerOperator_preglueEndChart_comp_le`),
+  the defect is absorbed for large $`R`. One factor of the Jacobian is absorbed by the change of
+  variables along $`\psi`, and the other is bounded by the weight $`w`.
 
-The target is a symplectic vector space. The estimate on the rest of the surface, where `w_R` is
-`u`, and the patching of the two into an injectivity estimate on the whole surface, are not
+The target is a symplectic vector space. The estimate on the rest of the surface, where $`w_R` is
+$`u`, and the patching of the two into an injectivity estimate on the whole surface, are not
 treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -95,10 +104,10 @@ open Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-! ### Extending the end of `u` to a cylinder -/
+/-! ### Extending the end of $`u` to a cylinder -/
 
-/-- The reading `u ∘ ψ` of `u` in the end chart beyond the height `T₀ + 1`, extended to the whole
-cylinder through the stationary cylinder over `x`. -/
+/-- The reading $`u \circ \psi` of {lean}`u` in the end chart beyond the height $`T_0 + 1`, extended
+to the whole cylinder through the stationary cylinder over {lean}`x`. -/
 private noncomputable def endExtension (ψ : ℝ × ℝ → ℝ × ℝ) (T₀ : ℝ) (x : ℝ → V) (u : ℝ × ℝ → V)
     (z : ℝ × ℝ) : V :=
   x z.2 + Real.smoothTransition (z.1 - T₀) • (u (ψ z) - x z.2)
@@ -117,7 +126,8 @@ private theorem endExtension_eventuallyEq {ψ : ℝ × ℝ → ℝ × ℝ} {T₀
     endExtension_of_le h.le
 
 omit [FiniteDimensional ℝ V] in
-/-- The extension is `C²` when `ψ` and `x` are, and `u` is `C²` far out on the end. -/
+/-- The extension is $`C^2` when {lean}`ψ` and {lean}`x` are, and {lean}`u` is $`C^2` far out on the
+end. -/
 private theorem contDiff_endExtension {ψ : ℝ × ℝ → ℝ × ℝ} {T₀ : ℝ} {x : ℝ → V} {u : ℝ × ℝ → V}
     (hψ : ContDiff ℝ 2 ψ) (hx : ContDiff ℝ 2 x)
     (hu : ∀ ζ : ℝ × ℝ, T₀ ≤ ζ.1 → ContDiffAt ℝ 2 u (ψ ζ)) :
@@ -133,8 +143,8 @@ private theorem contDiff_endExtension {ψ : ℝ × ℝ → ℝ × ℝ} {T₀ : �
       (contDiff_fst.sub contDiff_const)).contDiffAt.smul
       (((hu z h).comp z hψ.contDiffAt).sub hx'.contDiffAt))
 
-/-- If `u ∘ ψ` converges to `x` in `C¹` at the exponential rate `κ`, its extension converges to
-`x` together with its `t`-derivative, uniformly in `t ∈ [0, 1]`. -/
+/-- If $`u \circ \psi` converges to {lean}`x` in $`C^1` at the exponential rate {lean}`κ`, its
+extension converges to {lean}`x` together with its $`t`-derivative, uniformly in $`t \in [0, 1]`. -/
 private theorem tendstoUniformlyOn_endExtension (ω : SymplecticForm V) {ψ : ℝ × ℝ → ℝ × ℝ}
     {T₀ : ℝ} {H : ℝ → V → ℝ} {x : ℝ → V} {u : ℝ × ℝ → V} {C κ : ℝ} (hκ : 0 < κ)
     (hux : ∀ᶠ s in atTop, ∀ t ∈ Icc (0 : ℝ) 1,
@@ -156,8 +166,8 @@ private theorem tendstoUniformlyOn_endExtension (ω : SymplecticForm V) {ψ : �
     exact ((fderiv ℝ _ _).norm_apply_stdComplexLineImag_sub_le _).trans (hs t ht)
 
 omit [FiniteDimensional ℝ V] in
-/-- Beyond the height `T₀ + 1`, for `T₀ ≥ 0`, the pre-glued map read in the end chart is the
-pre-glued cylinder of the extension of `u ∘ ψ`, translated by `R`. -/
+/-- Beyond the height $`T_0 + 1`, for $`T_0 \ge 0`, the pre-glued map read in the end chart is the
+pre-glued cylinder of the extension of $`u \circ \psi`, translated by {lean}`R`. -/
 private theorem preglueEndChart_chart_eq {ψ e : ℝ × ℝ → ℝ × ℝ} (hψe : IsEndChart ψ e)
     {T₀ R : ℝ} (hT₀ : 0 ≤ T₀) {x : ℝ → V} {u v : ℝ × ℝ → V} (hxp : Periodic x 1)
     (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1) {ζ : ℝ × ℝ} (hζ : T₀ + 1 ≤ ζ.1) :
@@ -177,10 +187,10 @@ private theorem preglueEndChart_comp_eventuallyEq {ψ e : ℝ × ℝ → ℝ × 
   (continuousAt_const.eventually_lt continuous_fst.continuousAt hζ).mono fun _ h ↦
     preglueEndChart_chart_eq hψe hT₀ hxp hvp h.le
 
-/-- **The adjoint of the end data along the pre-glued map.** Beyond the height `T₀ + 1`, for
-`T₀ ≥ 0`, the formal adjoint of the cylindrical end data along `w_R ∘ ψ` on a covector field `η'`
-at `ζ` is the formal adjoint along the pre-glued cylinder of the extension of `u ∘ ψ` on the
-translate `η'(· + (R, 0))` at `ζ - (R, 0)`. -/
+/-- *The adjoint of the end data along the pre-glued map.* Beyond the height $`T_0 + 1`, for
+$`T_0 \ge 0`, the formal adjoint of the cylindrical end data along $`w_R \circ \psi` on a covector
+field {lean}`η'` at {lean}`ζ` is the formal adjoint along the pre-glued cylinder of the extension of
+$`u \circ \psi` on the translate $`\eta'(\cdot + (R, 0))` at $`\zeta - (R, 0)`. -/
 private theorem floerLinearizationAdjoint_preglueEndChart_comp (ω : SymplecticForm V)
     {ψ e : ℝ × ℝ → ℝ × ℝ} (hψe : IsEndChart ψ e) {H : ℝ → V → ℝ}
     {Je : ℝ → V → AlmostComplexStructure V} {T₀ R : ℝ} (hT₀ : 0 ≤ T₀) {x : ℝ → V}
@@ -205,11 +215,13 @@ private theorem floerLinearizationAdjoint_preglueEndChart_comp (ω : SymplecticF
 
 /-! ### The change of coordinates along the pre-glued map -/
 
-/-- **The defect of the change of coordinates.** Far out on the end, beyond the height `R₁` where
-`J` is the end structure `J_e(t)` and the pulled-back perturbation is `H_e(t) dt`, the formal
-adjoint of the end data along `w ∘ ψ` on `η' = η (ψ ·) ∘ (a + b J)` is at most the Jacobian of `ψ`
-times `‖D_w^* η‖` at `ψ(ζ)`, plus `M (1 + B)` times the Floer operator of `w ∘ ψ` times `‖η'‖`,
-where `M` bounds the target derivative of `J` and `B` the structure `J` at `(ψ(ζ), w(ψ(ζ)))`. -/
+/-- *The defect of the change of coordinates.* Far out on the end, beyond the height {lean}`R₁`
+where {lean}`J` is the end structure $`J_e(t)` and the pulled-back perturbation is $`H_e(t) dt`, the
+formal adjoint of the end data along $`w \circ \psi` on $`\eta' = \eta (\psi \cdot) \circ (a + b J)`
+is at most the Jacobian of {lean}`ψ` times $`\|D_w^* \eta\|` at $`\psi(\zeta)`, plus $`M(1 + B)`
+times the Floer operator of $`w \circ \psi` times $`\|\eta'\|`, where {lean}`M` bounds the target
+derivative of {lean}`J` and {lean}`B` the structure {lean}`J` at $`(\psi(\zeta), w(\psi(\zeta)))`.
+-/
 private theorem norm_floerLinearizationAdjoint_covectorPullback_le (ω : SymplecticForm V)
     {He : ℝ → V → ℝ} (hHe : ContDiff ℝ 2 (uncurry He)) {Je : ℝ → V → AlmostComplexStructure V}
     {ψ : ℝ × ℝ → ℝ × ℝ} {R₁ : ℝ} (hψ : ContDiff ℝ 2 ψ)
@@ -261,12 +273,12 @@ private theorem norm_floerLinearizationAdjoint_covectorPullback_le (ω : Symplec
           b • J (ψ ζ) (w (ψ ζ)) F‖) * ‖η'‖ := by gcongr
       _ = _ := by ring
 
-/-- **The defect along the pre-glued map is small.** Far out on the end, at the height
-`ζ.1 ≥ T₀`, if the Floer operator of the end data along `w_R ∘ ψ` is at most `ε` on the neck
-`R - 1 ≤ ζ.1 ≤ R + 1` and vanishes off it, and on the neck `w_R(ψ ζ)` lies within `1` of `x(ζ.2)`,
-where `M` and `B` bound the target derivative of `J_e(t)` and `J_e(t)` itself, then
-`M' (1 + B') ‖F‖ ≤ M (1 + B) ε` for bounds `M'`, `B'` of the target derivative of `J` and of `J`
-at the point. -/
+/-- *The defect along the pre-glued map is small.* Far out on the end, at the height
+{lean}`ζ.1 ≥ T₀`, if the Floer operator of the end data along $`w_R \circ \psi` is at most {lean}`ε`
+on the neck {lean}`R - 1 ≤ ζ.1 ∧ ζ.1 ≤ R + 1` and vanishes off it, and on the neck
+$`w_R(\psi \zeta)` lies within $`1` of {lean}`x ζ.2`, where {lean}`M` and {lean}`B` bound the target
+derivative of $`J_e(t)` and $`J_e(t)` itself, then $`M' (1 + B') \|F\| \le M (1 + B) \varepsilon`
+for bounds $`M'`, $`B'` of the target derivative of {lean}`J` and of {lean}`J` at the point. -/
 private theorem exists_norm_fderiv_le_and_norm_le_and_mul_norm_floerOperator_le
     {H : ℝ → V → ℝ} {ψ : ℝ × ℝ → ℝ × ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V}
     {Je : ℝ → V → AlmostComplexStructure V} {T₀ : ℝ}
@@ -298,11 +310,11 @@ private theorem exists_norm_fderiv_le_and_norm_le_and_mul_norm_floerOperator_le
     rw [hoff hN, norm_zero, mul_zero]
     positivity
 
-/-- **The pointwise comparison.** Beyond the height `T₀ + 1`, for `T₀ > R₁` with `T₀ ≥ 0`, the
-formal adjoint along the pre-glued cylinder of the extension, on the translate of
-`η' = η (ψ ·) ∘ (a + b J)` by `R`, is at most the Jacobian of `ψ` times `‖D^*_{w_R} η‖` at the
-corresponding point of the surface, plus `δ ‖η'‖`, when `δ` bounds the defect term of the change of
-coordinates. -/
+/-- *The pointwise comparison.* Beyond the height $`T_0 + 1`, for $`T_0 > R_1` with $`T_0 \ge 0`,
+the formal adjoint along the pre-glued cylinder of the extension, on the translate of
+$`\eta' = \eta (\psi \cdot) \circ (a + b J)` by {lean}`R`, is at most the Jacobian of {lean}`ψ`
+times $`\|D^*_{w_R} \eta\|` at the corresponding point of the surface, plus $`\delta \|\eta'\|`,
+when {lean}`δ` bounds the defect term of the change of coordinates. -/
 private theorem norm_floerLinearizationAdjoint_preglue_endExtension_le (ω : SymplecticForm V)
     {He : ℝ → V → ℝ} (hHe : ContDiff ℝ 2 (uncurry He)) {Je : ℝ → V → AlmostComplexStructure V}
     {ψ e : ℝ × ℝ → ℝ × ℝ} (hψe : IsEndChart ψ e) {R₁ T₀ : ℝ} (hR₁T₀ : R₁ < T₀) (hT₀ : 0 ≤ T₀)
@@ -355,12 +367,13 @@ private theorem norm_floerLinearizationAdjoint_preglue_endExtension_le (ω : Sym
 /-! ### The estimate at one gluing parameter -/
 
 omit [FiniteDimensional ℝ V] in
-/-- **Absorbing the defect and a Jacobian factor.** Let `ξ` be `C¹`, with energy `W` over the band
-`[a, b - L] × [0, 1]` at most `4 C ∫ ‖D‖²` there, where pointwise
-`‖D z‖ ≤ det dψ (z + (L, 0)) ‖D' (ψ (z + (L, 0)))‖ + δ ‖ξ z‖` for a continuous `D'`, and
-`32 C δ² ≤ 1`. If `a + L > R₁`, beyond which `ψ` is holomorphic and injective on strips of width
-one and `det dψ ≤ w ∘ ψ`, then `W ≤ 16 C ∫ w ‖D'‖²`: the change of variables along `ψ` absorbs one
-factor of the Jacobian and `w` bounds the other. -/
+/-- *Absorbing the defect and a Jacobian factor.* Let {lean}`ξ` be $`C^1`, with energy $`W` over the
+band $`[a, b - L] \times [0, 1]` at most $`4 C \int \|D\|^2` there, where pointwise
+$`\|D(z)\| \le \det d\psi(z + (L, 0)) \, \|D'(\psi(z + (L, 0)))\| + \delta \|\xi(z)\|` for a
+continuous {lean}`D'`, and $`32 C \delta^2 \le 1`. If $`a + L > R_1`, beyond which {lean}`ψ` is
+holomorphic and injective on strips of width one and $`\det d\psi \le w \circ \psi`, then
+$`W \le 16 C \int w \|D'\|^2`: the change of variables along {lean}`ψ` absorbs one factor of the
+Jacobian and {lean}`w` bounds the other. -/
 private theorem setIntegral_sobolev_le_of_norm_le_det_mul_add {F F' : Type*}
     [NormedAddCommGroup F] [NormedAddCommGroup F'] {ψ : ℝ × ℝ → ℝ × ℝ} (hψ : ContDiff ℝ 1 ψ)
     {R₁ : ℝ}
@@ -414,11 +427,12 @@ private theorem setIntegral_sobolev_le_of_norm_le_det_mul_add {F F' : Type*}
         mul_le_mul_of_nonneg_left hPX (by positivity)
     _ = _ := by ring
 
-/-- **The translated form.** For a `C²` covector field `η` with `η ∘ ψ` vanishing outside the band
-`(R / 2, b) × ℝ`, for `R / 2 > T₀`, the form `η' = η (ψ ·) ∘ (a + b J)` read along the pre-glued
-map, translated by `R`, is `C²`, of period one in `t` and vanishes outside the strip
-`(-R / 2, b - R) × ℝ`, and its energy over `[-R / 2, b - R] × [0, 1]` is the energy of `η'` over
-the half-cylinder. -/
+/-- *The translated form.* For a $`C^2` covector field {lean}`η` with $`\eta \circ \psi` vanishing
+outside the band $`(R / 2, b) \times \mathbb{R}`, for $`R / 2 > T_0`, the form
+$`\eta' = \eta (\psi \cdot) \circ (a + b J)` read along the pre-glued map, translated by {lean}`R`,
+is $`C^2`, of period one in $`t` and vanishes outside the strip
+$`(-R / 2, b - R) \times \mathbb{R}`, and its energy over $`[-R / 2, b - R] \times [0, 1]` is the
+energy of $`\eta'` over the half-cylinder. -/
 private theorem exists_covectorPullback_preglueEndChart_comp_add {ψ e : ℝ × ℝ → ℝ × ℝ}
     (hψe : IsEndChart ψ e) (hψ : ContDiff ℝ 3 ψ) {J : ℝ × ℝ → V → AlmostComplexStructure V}
     {Je : ℝ → V → AlmostComplexStructure V} {T₀ R : ℝ}
@@ -465,14 +479,15 @@ private theorem exists_covectorPullback_preglueEndChart_comp_add {ψ e : ℝ × 
   · rw [← show R / 2 - R = -(R / 2) by ring]
     exact setIntegral_sobolevDensity_eq_setIntegral_comp_add (half_pos hR₀) hvan'
 
-/-- **The estimate at one gluing parameter.** Let `T₀ > R₁` with `T₀ ≥ 0` be a height beyond which
-`u` is `C²`, and let `R` be a gluing parameter with `R / 2 > T₀ + 1`. Suppose that the formal
-adjoint along the pre-glued cylinder of the extension of `u ∘ ψ` satisfies the injectivity estimate
-with the constant `4 C` on the far side `s > -R / 2` of the neck, and that the defect term of the
-change of coordinates is at most `δ ‖η'‖` beyond `R / 2`, with `32 C δ² ≤ 1`. Then every `C²`
-covector field `η` with `η ∘ ψ` vanishing outside a band `(R / 2, b) × ℝ`, whose formal adjoint
-along `w_R` is continuous and `w`-square integrable, satisfies the end estimate along `w_R` with the
-constant `16 C`. -/
+/-- *The estimate at one gluing parameter.* Let $`T_0 > R_1` with $`T_0 \ge 0` be a height beyond
+which {lean}`u` is $`C^2`, and let {lean}`R` be a gluing parameter with $`R / 2 > T_0 + 1`. Suppose
+that the formal adjoint along the pre-glued cylinder of the extension of $`u \circ \psi` satisfies
+the injectivity estimate with the constant $`4 C` on the far side $`s > -R / 2` of the neck, and
+that the defect term of the change of coordinates is at most $`\delta \|\eta'\|` beyond $`R / 2`,
+with $`32 C \delta^2 \le 1`. Then every $`C^2` covector field {lean}`η` with $`\eta \circ \psi`
+vanishing outside a band $`(R / 2, b) \times \mathbb{R}`, whose formal adjoint along $`w_R` is
+continuous and {lean}`w`-square integrable, satisfies the end estimate along $`w_R` with the
+constant $`16 C`. -/
 private theorem setIntegral_covectorPullback_le_of_preglueEndChart (ω : SymplecticForm V)
     {He : ℝ → V → ℝ} (hHe : ContDiff ℝ 2 (uncurry He)) {Je : ℝ → V → AlmostComplexStructure V}
     (hJe : ContDiff ℝ 2 fun p : ℝ × V ↦ (Je p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -565,10 +580,11 @@ private theorem setIntegral_covectorPullback_le_of_preglueEndChart (ω : Symplec
 /-! ### The defect along the pre-glued map -/
 
 omit [FiniteDimensional ℝ V] in
-/-- **The pre-glued map on the neck.** If the extension of `u ∘ ψ` is within `1 / 2` of `x`
-beyond the height `S₁` and `v` within `1 / 2` of `x` below `S₂`, uniformly in `t ∈ [0, 1]`, then
-on the neck `R - 1 ≤ ζ.1 ≤ R + 1` of a gluing parameter `R` with `S₁ ≤ R - 1` and `1 - R ≤ S₂`, the
-pre-glued map lies within `1` of `x` beyond the height `T₀ + 1`, for `T₀ ≥ 0`. -/
+/-- *The pre-glued map on the neck.* If the extension of $`u \circ \psi` is within $`1 / 2` of
+{lean}`x` beyond the height {lean}`S₁` and {lean}`v` within $`1 / 2` of {lean}`x` below {lean}`S₂`,
+uniformly in $`t \in [0, 1]`, then on the neck {lean}`R - 1 ≤ ζ.1 ∧ ζ.1 ≤ R + 1` of a gluing
+parameter {lean}`R` with $`S_1 \le R - 1` and $`1 - R \le S_2`, the pre-glued map lies within $`1`
+of {lean}`x` beyond the height $`T_0 + 1`, for $`T_0 \ge 0`. -/
 private theorem norm_preglueEndChart_chart_sub_le_one {ψ e : ℝ × ℝ → ℝ × ℝ} (hψe : IsEndChart ψ e)
     {T₀ R S₁ S₂ : ℝ} (hT₀ : 0 ≤ T₀) {x : ℝ → V} {u v : ℝ × ℝ → V} (hxp : Periodic x 1)
     (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1)
@@ -585,10 +601,10 @@ private theorem norm_preglueEndChart_chart_sub_le_one {ψ e : ℝ × ℝ → ℝ
   rw [dist_comm, dist_eq_norm] at h₂
   linarith
 
-/-- **The defect along the pre-glued map tends to zero.** Under the hypotheses of the end
-estimate, beyond the height `T₀ ≥ 0`, there is `δ R → 0` such that for all large `R`, at every
-point `ζ` of the end chart with `ζ.1 ≥ R / 2` and `ζ.2 ∈ [0, 1]`, the defect term of the change of
-coordinates along the pre-glued map is controlled by `δ R`. -/
+/-- *The defect along the pre-glued map tends to zero.* Under the hypotheses of the end estimate,
+beyond the height $`T_0 \ge 0`, there is $`\delta R \to 0` such that for all large $`R`, at every
+point $`\zeta` of the end chart with $`\zeta_1 \ge R / 2` and $`\zeta_2 \in [0, 1]`, the defect term
+of the change of coordinates along the pre-glued map is controlled by $`\delta R`. -/
 private theorem exists_tendsto_eventually_forall_exists_mul_norm_floerOperator_le
     (ω : SymplecticForm V) {He : ℝ → V → ℝ} (hHe : ContDiff ℝ 2 (uncurry He))
     {ψ e : ℝ × ℝ → ℝ × ℝ} (hψe : IsEndChart ψ e) (hψ : ContDiff ℝ 1 ψ)
@@ -653,26 +669,29 @@ private theorem exists_tendsto_eventually_forall_exists_mul_norm_floerOperator_l
 
 /-! ### The end estimate along the pre-glued map -/
 
-/-- **The end estimate of the formal adjoint along a map pre-glued at a holomorphic end.** Let `H_e`
-be a jointly `C²` Hamiltonian and `J_e(t)` a `C²` family of almost complex structures, the
-cylindrical data of an end read in its chart `ψ`: a smooth end chart with end coordinates `e`,
-holomorphic with positive Jacobian and injective on `(R₁, ∞) × (0, 1)`. Let `(J, K_s, K_t)` be Floer
-data, with `J` `C¹` beyond `R₁`, whose structures are `J_e(t)` and whose pulled-back perturbation
-`ψ^*K` is `H_e(t) dt` beyond `R₁`. Let `x` be a one-periodic orbit of `H_e`, let `u` be `C²` and
-solve the Floer equation beyond `R₁`, and let `v` be a `C²` Floer cylinder for `J_e(t)` and
-`H_e(t) dt`, of period one in `t`. Suppose that `u ∘ ψ` converges to `x` in `C¹` at the exponential
-rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`, and that the formal adjoint `D^*_v` satisfies the
-injectivity estimate `‖η‖²_{W^{1,2}} ≤ Cv ‖D^*_v η‖²_{L²}` on `C²` covector fields of period one in
-`t` vanishing outside a strip. Let `w ≥ 0` be a continuous weight with `det dψ ≤ w ∘ ψ` beyond `R₁`.
-Then for every large gluing parameter `R`, every `C²` covector field `η` of compact support with
-`η ∘ ψ` vanishing outside a band `(R / 2, b) × ℝ`, whose formal adjoint `D^*_{w_R} η` along the
-pre-glued map `w_R = preglueEndChart ψ e x u v R` is continuous, satisfies
+/-- *The end estimate of the formal adjoint along a map pre-glued at a holomorphic end.* Let $`H_e`
+be a jointly $`C^2` Hamiltonian and $`J_e(t)` a $`C^2` family of almost complex structures, the
+cylindrical data of an end read in its chart {lean}`ψ`: a smooth end chart with end coordinates
+{lean}`e`, holomorphic with positive Jacobian and injective on $`(R_1, \infty) \times (0, 1)`. Let
+$`(J, K_s, K_t)` be Floer data, with {lean}`J` $`C^1` beyond {lean}`R₁`, whose structures are
+$`J_e(t)` and whose pulled-back perturbation $`\psi^*K` is $`H_e(t) dt` beyond {lean}`R₁`. Let
+{lean}`x` be a one-periodic orbit of $`H_e`, let {lean}`u` be $`C^2` and solve the Floer equation
+beyond {lean}`R₁`, and let {lean}`v` be a $`C^2` Floer cylinder for $`J_e(t)` and $`H_e(t) dt`, of
+period one in $`t`. Suppose that $`u \circ \psi` converges to {lean}`x` in $`C^1` at the exponential
+rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as $`s \to -\infty`, and that the formal
+adjoint $`D^*_v` satisfies the injectivity estimate
+$`\|\eta\|^2_{W^{1,2}} \le C_v \|D^*_v \eta\|^2_{L^2}` on $`C^2` covector fields of period one in
+$`t` vanishing outside a strip. Let $`w \ge 0` be a continuous weight with
+$`\det d\psi \le w \circ \psi` beyond {lean}`R₁`. Then for every large gluing parameter $`R`, every
+$`C^2` covector field $`\eta` of compact support with $`\eta \circ \psi` vanishing outside a band
+$`(R / 2, b) \times \mathbb{R}`, whose formal adjoint $`D^*_{w_R} \eta` along the pre-glued map
+$`w_R = \operatorname{preglueEndChart}(\psi, e, x, u, v, R)` is continuous, satisfies
 
-`∫_{(0, ∞) × [0, 1]} (‖∂s η'‖² + ‖∂t η'‖² + ‖η'‖²) ≤ 16 Cv ∫ w ‖D^*_{w_R} η‖²`
+$`\int_{(0, \infty) \times [0, 1]} (\|\partial_s \eta'\|^2 + \|\partial_t \eta'\|^2 + \|\eta'\|^2) \le 16 C_v \int w \|D^*_{w_R} \eta\|^2`
 
-for the formal adjoint of the linearized Floer operator of the data `(J, K_s, K_t)`, where
-`η' = η (ψ ·) ∘ (a + b J)` is `η` read in the end chart as a `(0, 1)`-form
-(`TauCeti.Floer.covectorPullback`). The constant does not depend on `R`. -/
+for the formal adjoint of the linearized Floer operator of the data $`(J, K_s, K_t)`, where
+$`\eta' = \eta (\psi \cdot) \circ (a + b J)` is $`\eta` read in the end chart as a $`(0, 1)`-form
+({name}`TauCeti.Floer.covectorPullback`). The constant does not depend on $`R`. -/
 theorem
 eventually_setIntegral_covectorPullback_le_mul_integral_floerLinearizationAdjoint_preglueEndChart
     (ω : SymplecticForm V) {He : ℝ → V → ℝ} (hHe : ContDiff ℝ 2 (uncurry He))

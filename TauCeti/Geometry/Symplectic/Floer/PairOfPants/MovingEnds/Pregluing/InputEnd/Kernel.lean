@@ -11,73 +11,79 @@ import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Analysis.Fredholm.Criteria
 import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.Geometry.Symplectic.Floer.Translation.Sobolev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index and the kernel along a sphere with moving input ends pre-glued at an input end
 
-A sphere with moving input ends is the plane minus the centers `c j` of its input ends, with
-nonzero scales `a j`, and an output end at `∞`; the associativity family of the pair-of-pants
-product lives on such spheres. The input end `i` is the end `0` of the pair of pants moved by
-`A(w) = c i + a i w`, read in the chart `ψ_i = A ∘ φ'_0`
-(`TauCeti.Floer.movingEndChart c a (some i)`). Let `u` solve the Floer equation far out on the
-input end `i`, where the datum reads as `H(t) dt` with the structures `J_i(t)`, and converge there
-to an orbit `x`, and let `v` be a Floer cylinder breaking off there. Gluing the broken
-configuration starts from the map `w_R = preglueAffineEnd (c i) (a i) 0 x u v R` pre-glued at the
-input end (`TauCeti.Floer.preglueAffineEnd`), and the expected tangent space of the glued
-solutions near `w_R` is the kernel of the realization `D_{w_R} : W^{1,2}_0 → L²` of the linearized
-Floer operator along `w_R`, on the sphere minus the centers for the weight
-`TauCeti.Floer.movingEndsWeight c`. When `D_u` and the linearized operator `D_v` of the end datum
-along `v` have bounded right inverses, so do the operators `D_{w_R}` for long necks, with norms
-bounded independently of `R`, by the theorem
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds`
-in the namespace `TauCeti.SymplecticForm`. This file proves, in the same namespace:
+A sphere with moving input ends is the plane minus the centers $`c(j)` of its input ends, with
+nonzero scales $`a(j)`, and an output end at $`\infty`; the associativity family of the
+pair-of-pants product lives on such spheres. The input end $`i` is the end $`0` of the pair of pants
+moved by $`A(w) = c(i) + a(i) w`, read in the chart $`\psi_i = A \circ \varphi'_0`
+({forward_lean}`TauCeti.Floer.movingEndChart c a (some i)`). Let $`u` solve the Floer equation far
+out on the input end $`i`, where the datum reads as $`H(t)\, dt` with the structures $`J_i(t)`, and
+converge there to an orbit $`x`, and let $`v` be a Floer cylinder breaking off there. Gluing the
+broken configuration starts from the map
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` pre-glued at the input end
+({name}`TauCeti.Floer.preglueAffineEnd`), and the expected tangent space of the glued solutions near
+$`w_R` is the kernel of the realization $`D_{w_R} : W^{1,2}_0 \to L^2` of the linearized Floer
+operator along $`w_R`, on the sphere minus the centers for the weight
+{name}`TauCeti.Floer.movingEndsWeight` of $`c`. When $`D_u` and the linearized operator $`D_v` of
+the end datum along $`v` have bounded right inverses, so do the operators $`D_{w_R}` for long necks,
+with norms bounded independently of $`R`, by the theorem
+{name (full := TauCeti.SymplecticForm.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds`
+in the namespace {name}`TauCeti.SymplecticForm`. This file proves, in the same namespace:
 
-* **The index is additive.** If `D_u` and `D_v` are Fredholm, then for every large `R` so is
-  `D_{w_R}`, and `ind D_{w_R} = ind D_u + ind D_v`
-  (`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds`).
-* **The dimension of the kernel is additive.** If `D_u` and `D_v` have bounded right inverses and
-  finite-dimensional kernels, then for every large `R` the kernel of `D_{w_R}` is
-  finite-dimensional and `dim ker D_{w_R} = dim ker D_u + dim ker D_v`
-  (`eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_movingEnds`), since all three
-  operators are onto and their indices add.
-* **The kernel is glued from the kernels of the pieces.** Pregluing `ξ₁ ∈ ker D_u` and
-  `ξ₂ ∈ ker D_v` gives `ξ₁ + transfer (β_R ξ₂(· - 2R, ·))`
-  (`TauCeti.ConformalBandChart.endPreglue` along the far-end transfer
-  `TauCeti.Floer.movingEndFarTransfer` of the input end `i`, with the zero stabilizers), the
+* *The index is additive.* If $`D_u` and $`D_v` are Fredholm, then for every large $`R` so is
+  $`D_{w_R}`, and $`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`
+  ({forward (full := TauCeti.SymplecticForm.eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds)}`eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds`).
+* *The dimension of the kernel is additive.* If $`D_u` and $`D_v` have bounded right inverses and
+  finite-dimensional kernels, then for every large $`R` the kernel of $`D_{w_R}` is
+  finite-dimensional and $`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`
+  ({forward (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_movingEnds)}`eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_movingEnds`),
+  since all three operators are onto and their indices add.
+* *The kernel is glued from the kernels of the pieces.* Pregluing $`\xi_1 \in \ker D_u` and
+  $`\xi_2 \in \ker D_v` gives $`\xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))`
+  ({name}`TauCeti.ConformalBandChart.endPreglue` along the far-end transfer
+  {name}`TauCeti.Floer.movingEndFarTransfer` of the input end $`i`, with the zero stabilizers), the
   cylinder section translated along the neck, cut off and transferred to the input end. Its
-  projection `p ↦ p - Q (D_{w_R} p)` to the kernel along the range of a right inverse `Q` of
-  `D_{w_R}` is a linear bijection from `ker D_u × ker D_v` onto `ker D_{w_R}`, for every bound
-  `C₁`, every large `R` and every right inverse of norm at most `C₁`
-  (`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueAffineEnd_of_movingEnds`).
-* **A rigid sphere and an index-one cylinder.** If `D_u` is onto with zero kernel and `D_v` is onto
-  with a one-dimensional kernel, that kernel is spanned by the infinitesimal translation `∂s v`
-  (`TauCeti.SymplecticForm.exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one`),
-  and the kernel of `D_{w_R}` is the line spanned by the glued translation of `v`, its pregluing
-  projected to the kernel, for every large `R`
-  (`exists_forall_eventually_ker_preglueAffineEnd_eq_span_singleton_of_movingEnds`).
+  projection $`p \mapsto p - Q (D_{w_R} p)` to the kernel along the range of a right inverse $`Q` of
+  $`D_{w_R}` is a linear bijection from $`\ker D_u \times \ker D_v` onto $`\ker D_{w_R}`, for every
+  bound $`C_1`, every large $`R` and every right inverse of norm at most $`C_1`
+  ({forward (full := TauCeti.SymplecticForm.eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueAffineEnd_of_movingEnds)}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueAffineEnd_of_movingEnds`).
+* *A rigid sphere and an index-one cylinder.* If $`D_u` is onto with zero kernel and $`D_v` is onto
+  with a one-dimensional kernel, that kernel is spanned by the infinitesimal translation
+  $`\partial s v`
+  ({name}`TauCeti.SymplecticForm.exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one`),
+  and the kernel of $`D_{w_R}` is the line spanned by the glued translation of $`v`, its pregluing
+  projected to the kernel, for every large $`R`
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_eventually_ker_preglueAffineEnd_eq_span_singleton_of_movingEnds)}`exists_forall_eventually_ker_preglueAffineEnd_eq_span_singleton_of_movingEnds`).
 
-The index, the gluing of the kernels and the line come from the linear gluing theorems at an end
-of a sphere with moving input ends
-(`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_movingEndGluing_eq` and
-`TauCeti.Floer.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_of_movingEnds`),
-at the input end `i`, applied to the coefficient fields of `D_u`, of `D_v` read in the chart of the
-input end and of `D_{w_R}`, which satisfy their hypotheses by
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`. Read
-in the chart, `D_v` is followed by the rotation of `J_i(t)` along `v` by the unit tangent of the
-input end (`TauCeti.Floer.movingEndsInputUnitTangent`), which is invertible, with inverse the
-rotation of `-J_i(t)` (`TauCeti.AlmostComplexStructure.rotation_comp_rotation_neg`,
-`TauCeti.AlmostComplexStructure.rotation_neg_comp_rotation`). So it changes neither the index nor
-the kernel of `D_v` (`TauCeti.index_jetOperator_comp_comp`, `TauCeti.ker_jetOperator_comp_comp`).
-These are the counterparts at an input end of the results at the output end in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Pregluing.Kernel`.
+The index, the gluing of the kernels and the line come from the linear gluing theorems at an end of
+a sphere with moving input ends
+({name}`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_movingEndGluing_eq` and
+{name}`TauCeti.Floer.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective_of_movingEnds`),
+at the input end $`i`, applied to the coefficient fields of $`D_u`, of $`D_v` read in the chart of
+the input end and of $`D_{w_R}`, which satisfy their hypotheses by
+{name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`.
+Read in the chart, $`D_v` is followed by the rotation of $`J_i(t)` along $`v` by the unit tangent of
+the input end ({name}`TauCeti.Floer.movingEndsInputUnitTangent`), which is invertible, with inverse
+the rotation of $`-J_i(t)` ({name}`TauCeti.AlmostComplexStructure.rotation_comp_rotation_neg`,
+{name}`TauCeti.AlmostComplexStructure.rotation_neg_comp_rotation`). So it changes neither the index
+nor the kernel of $`D_v` ({name}`TauCeti.index_jetOperator_comp_comp`,
+{name}`TauCeti.ker_jetOperator_comp_comp`). These are the counterparts at an input end of the
+results at the output end in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Pregluing.Kernel`.
 
 The target is a symplectic vector space.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the index and the kernel of the linearized operator along a pre-glued curve.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on spheres with moving punctures in the associativity of the pair-of-pants
   product, and on gluing Floer cylinders to their ends.
 -/
@@ -95,18 +101,19 @@ open Floer ContinuousLinearMap
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} [Fintype ι]
 
-/-- **The index along a sphere with moving input ends pre-glued at an input end is additive.**
-Let the scales `a j` be nonzero and the discs `|w - c j| < |a j| / 2` pairwise disjoint and
-contained in the disc `|w| ≤ 2 exp (2π)`. Let `(J, K)`, `u`, `x` and `v` be as in
-`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`: data
-on the sphere minus the centers which beyond the height `T₀ > 0` of the input end `i` read as the
-end datum `H(t) dt` with the structures `J_i(t)`, a map `u` solving the Floer equation there and
-converging exponentially to the orbit `x`, and a Floer cylinder `v` of the end datum breaking off
-there. If the linearized operators `D_u : W^{1,2}_0 → L²` on the sphere minus the centers, for the
-weight `movingEndsWeight c`, and `D_v : W^{1,2}(ℝ × S¹) → L²` are Fredholm, then for every large
-gluing parameter `R` the linearized operator `D_{w_R}` along
-`w_R = preglueAffineEnd (c i) (a i) 0 x u v R` is Fredholm, and
-`ind D_{w_R} = ind D_u + ind D_v`. -/
+/-- *The index along a sphere with moving input ends pre-glued at an input end is additive.* Let the
+scales $`a(j)` be nonzero and the discs $`|w - c(j)| < |a(j)| / 2` pairwise disjoint and contained
+in the disc $`|w| \le 2 \exp (2\pi)`. Let $`(J, K)`, {lean}`u`, {lean}`x` and {lean}`v` be as in
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueAffineEnd_glued_of_movingEnds`:
+data on the sphere minus the centers which beyond the height $`T_0 > 0` of the input end {lean}`i`
+read as the end datum $`H(t)\, dt` with the structures $`J_i(t)`, a map {lean}`u` solving the Floer
+equation there and converging exponentially to the orbit {lean}`x`, and a Floer cylinder {lean}`v`
+of the end datum breaking off there. If the linearized operators $`D_u : W^{1,2}_0 \to L^2` on the
+sphere minus the centers, for the weight {lean}`movingEndsWeight c`, and
+$`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` are Fredholm, then for every large gluing parameter
+$`R` the linearized operator $`D_{w_R}` along
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` is Fredholm, and
+$`\operatorname{ind}(D_{w_R}) = \operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
@@ -208,14 +215,14 @@ theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_preglueAff
   simp only [floerConformalSobolevOperator_def, floerSobolevOperator_def]
   exact ⟨hFw, hind⟩
 
-/-- **The dimension of the kernel along a sphere with moving input ends pre-glued at an input
-end.** Under the hypotheses of the right-inverse theorem
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds`
-suppose moreover that the kernels of `D_u` and `D_v` are finite-dimensional, as they are along
-regular Floer solutions between nondegenerate orbits. Then for every large gluing parameter `R`
-the kernel of the linearized operator `D_{w_R}` along
-`w_R = preglueAffineEnd (c i) (a i) 0 x u v R` is finite-dimensional, and
-`dim ker D_{w_R} = dim ker D_u + dim ker D_v`. -/
+/-- *The dimension of the kernel along a sphere with moving input ends pre-glued at an input end.*
+Under the hypotheses of the right-inverse theorem
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds`
+suppose moreover that the kernels of $`D_u` and $`D_v` are finite-dimensional, as they are along
+regular Floer solutions between nondegenerate orbits. Then for every large gluing parameter $`R` the
+kernel of the linearized operator $`D_{w_R}` along
+$`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` is finite-dimensional, and
+$`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`. -/
 theorem eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_movingEnds
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
@@ -326,16 +333,17 @@ exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffin
     index_of_surjective _ hsv] at hind
   exact_mod_cast hind
 
-/-- **The kernel along a sphere with moving input ends pre-glued at an input end is glued from the
-kernels of the pieces.** Under the hypotheses of
-`eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_movingEnds`, for every bound
-`C₁`, every large gluing parameter `R` and every right inverse `Q` of the linearized operator
-`D_{w_R}` along `w_R = preglueAffineEnd (c i) (a i) 0 x u v R` with `‖Q‖ ≤ C₁`, the map sending
-`(ξ₁, ξ₂) ∈ ker D_u × ker D_v` to `p - Q (D_{w_R} p)`, where `p = ξ₁ + transfer (β_R ξ₂(· - 2R, ·))`
-is their pregluing at the input end `i` (`TauCeti.ConformalBandChart.endPreglue` along
-`TauCeti.Floer.movingEndFarTransfer`), is a bijection onto `ker D_{w_R}`. Right inverses of norm
-bounded independently of `R` exist, by the right-inverse theorem
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds`
+/-- *The kernel along a sphere with moving input ends pre-glued at an input end is glued from the
+kernels of the pieces.* Under the hypotheses of
+{name}`eventually_finiteDimensional_and_finrank_ker_preglueAffineEnd_of_movingEnds`, for every bound
+{lean}`C₁`, every large gluing parameter $`R` and every right inverse $`Q` of the linearized
+operator $`D_{w_R}` along $`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` with
+$`\|Q\| \le C_1`, the map sending $`(\xi_1, \xi_2) \in \ker D_u \times \ker D_v` to
+$`p - Q (D_{w_R} p)`, where $`p = \xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))`
+is their pregluing at the input end {lean}`i` ({name}`TauCeti.ConformalBandChart.endPreglue` along
+{name}`TauCeti.Floer.movingEndFarTransfer`), is a bijection onto $`\ker D_{w_R}`. Right inverses of
+norm bounded independently of $`R` exist, by the right-inverse theorem
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueAffineEnd_of_movingEnds`
 of this namespace. -/
 theorem eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueAffineEnd_of_movingEnds
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0)
@@ -475,17 +483,19 @@ theorem eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueAffi
     floerSobolevOperator_def, ← hker]
   exact hbij R hR _ hM' hM'B hcore hend
 
-/-- **The kernel along a rigid sphere with moving input ends glued to an index-one cylinder at an
-input end.** Under the hypotheses of
-`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueAffineEnd_of_movingEnds`, with
-`v` of class `C³`, suppose that `D_u` has zero kernel, so that `u` is rigid and regular, and that
-`D_v` has a one-dimensional kernel, as for a regular Floer cylinder of index one, that `v` is not
-stationary, `∂s v ≠ 0` somewhere, and that the jet of `∂s v` is square integrable on the cylinder.
-Then the class `ξ` of the jet of `∂s v` is a nonzero element of `W^{1,2}`, and for every bound
-`C₁`, every large gluing parameter `R` and every right inverse `Q` of `D_{w_R}` with `‖Q‖ ≤ C₁`,
-the kernel of `D_{w_R}` along `w_R = preglueAffineEnd (c i) (a i) 0 x u v R` is the line spanned
-by the glued translation `p - Q (D_{w_R} p)`, `p = transfer (β_R ξ(· - 2R, ·))` the pregluing of
-`(0, ξ)` at the input end `i` along `TauCeti.Floer.movingEndFarTransfer`. -/
+/-- *The kernel along a rigid sphere with moving input ends glued to an index-one cylinder at an
+input end.* Under the hypotheses of
+{name}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueAffineEnd_of_movingEnds`,
+with {lean}`v` of class $`C^3`, suppose that $`D_u` has zero kernel, so that {lean}`u` is rigid and
+regular, and that $`D_v` has a one-dimensional kernel, as for a regular Floer cylinder of index one,
+that {lean}`v` is not stationary, $`\partial s v \ne 0` somewhere, and that the jet of
+$`\partial s v` is square integrable on the cylinder. Then the class $`\xi` of the jet of
+$`\partial s v` is a nonzero element of $`W^{1,2}`, and for every bound $`C_1`, every large gluing
+parameter $`R` and every right inverse $`Q` of $`D_{w_R}` with $`\|Q\| \le C_1`, the kernel of
+$`D_{w_R}` along $`w_R = \operatorname{preglueAffineEnd}(c(i), a(i), 0, x, u, v, R)` is the line
+spanned by the glued translation $`p - Q (D_{w_R} p)`,
+$`p = \operatorname{transfer}(\beta_R \xi(\cdot - 2R, \cdot))` the pregluing of $`(0, \xi)` at the
+input end {lean}`i` along {name}`TauCeti.Floer.movingEndFarTransfer`. -/
 theorem exists_forall_eventually_ker_preglueAffineEnd_eq_span_singleton_of_movingEnds
     (ω : SymplecticForm V) {c a : ι → ℂ} (ha : ∀ j, a j ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)

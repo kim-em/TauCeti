@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Analysis.Complex.ThricePuncturedSphere.Plumbing
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plumbing formulas for pair-of-pants Hamiltonian data
 
-The output end of one pair of pants is glued to an input end of another using the affine
-plumbing map. Matching end Hamiltonians make the two perturbations agree on the cylindrical
-neck. The datum `TauCeti.Floer.plumbedPerturbation` uses the pushed-forward inserted datum
-on one half-neck and the receiving datum elsewhere. The formulas here identify it on the
-open overlap, before proving family regularity in `Plumbing.Family` and curvature bounds in
-`Plumbing.Basic`.
+The output end of one pair of pants is glued to an input end of another using the affine plumbing
+map. Matching end Hamiltonians make the two perturbations agree on the cylindrical neck. The datum
+{forward}`TauCeti.Floer.plumbedPerturbation` uses the pushed-forward inserted datum on one half-neck
+and the receiving datum elsewhere. The formulas here identify it on the open overlap, before proving
+family regularity in the companion file Plumbing.Family and curvature bounds in the companion file
+Plumbing.Basic.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing perturbation data for compositions of pair-of-pants products.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Section 9.
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Section 9.
 -/
 
 public noncomputable section
@@ -34,11 +37,12 @@ namespace TauCeti.Floer
 
 variable {M : Type*} {Ha Hb : Puncture → ℝ → M → ℝ} {q : Puncture} {L : ℝ}
 
-/-- **The perturbations match on the neck.** Suppose the Hamiltonian on the output end of the
-inserted pair of pants is the Hamiltonian on the input end `q` of the receiving one. At a point
-`w` of the end at `∞` with end coordinate `z`, where `Re z ≤ -2` and `±Re (z + L) ≥ 2` so that
-both perturbations are cylindrical, the perturbation of the receiving pair of pants at `ψ(w)`
-evaluated on `ψ'(w) v` is the perturbation of the inserted one at `w` evaluated on `v`. -/
+/-- *The perturbations match on the neck.* Suppose the Hamiltonian on the output end of the inserted
+pair of pants is the Hamiltonian on the input end {lean}`q` of the receiving one. At a point
+{lean}`w` of the end at $`\infty` with end coordinate $`z`, where $`\operatorname{Re} z \le -2` and
+$`\pm\operatorname{Re} (z + L) \ge 2` so that both perturbations are cylindrical, the perturbation
+of the receiving pair of pants at $`\psi(w)` evaluated on $`\psi'(w) v` is the perturbation of the
+inserted one at {lean}`w` evaluated on {lean}`v`. -/
 theorem pairOfPantsPerturbation_plumbingMap (hab : Hb q = Ha inf) {w : ℂ}
     (h₁ : (inf.endCoord w).re ≤ -2) (h₂ : 2 ≤ q.endSign * ((inf.endCoord w).re + L))
     (x : M) (v : ℂ) :
@@ -54,12 +58,13 @@ theorem pairOfPantsPerturbation_plumbingMap (hab : Hb q = Ha inf) {w : ℂ}
   simp
 
 open Classical in
-/-- **The plumbed perturbation.** The perturbation datum on the four-punctured sphere
-`ℂ ∖ {0, 1, ψ(1)}` obtained by plumbing the output end of a pair of pants with Hamiltonians `Ha`
-into the input end `q` of a pair of pants with Hamiltonians `Hb`, along a neck of length `L`. On
-the half `Re z > L/2` of the end `q` it is the pushforward `v ↦ K_a(ψ⁻¹ w)(v / ψ')` of the
-perturbation of the inserted pair of pants along the plumbing map `ψ`, and elsewhere it is the
-perturbation of the receiving pair of pants. -/
+/-- *The plumbed perturbation.* The perturbation datum on the four-punctured sphere
+$`\mathbb{C} \setminus \{0, 1, \psi(1)\}` obtained by plumbing the output end of a pair of pants
+with Hamiltonians {lean}`Ha` into the input end {lean}`q` of a pair of pants with Hamiltonians
+{lean}`Hb`, along a neck of length {lean}`L`. On the half $`\operatorname{Re} z > L/2` of the end
+{lean}`q` it is the pushforward $`v \mapsto K_a(\psi^{-1} w)(v / \psi')` of the perturbation of the
+inserted pair of pants along the plumbing map $`\psi`, and elsewhere it is the perturbation of the
+receiving pair of pants. -/
 def plumbedPerturbation (Ha Hb : Puncture → ℝ → M → ℝ) (q : Puncture) (L : ℝ) (w : ℂ) (x : M) :
     ℂ →L[ℝ] ℝ :=
   if L / 2 < (q.endCoord w).re then
@@ -85,8 +90,9 @@ theorem plumbedPerturbation_add (Ha₁ Ha₂ Hb₁ Hb₂ : Puncture → ℝ → 
   simp only [plumbedPerturbation_def, pairOfPantsPerturbation_add, Pi.add_apply]
   split_ifs <;> simp [ContinuousLinearMap.add_comp]
 
-/-- Normalizing the Hamiltonians of the two pairs of pants by functions `ca r`, `cb r` of time adds
-the plumbed perturbation of the target-independent Hamiltonians `ca r`, `cb r`. -/
+/-- Normalizing the Hamiltonians of the two pairs of pants by functions $`\operatorname{ca}(r)`,
+$`\operatorname{cb}(r)` of time adds the plumbed perturbation of the target-independent Hamiltonians
+$`\operatorname{ca}(r)`, $`\operatorname{cb}(r)`. -/
 theorem plumbedPerturbation_add_const (Ha Hb : Puncture → ℝ → M → ℝ) (ca cb : Puncture → ℝ → ℝ)
     (q : Puncture) (L : ℝ) (w : ℂ) (x : M) :
     plumbedPerturbation (fun r t y ↦ Ha r t y + ca r t) (fun r t y ↦ Hb r t y + cb r t) q L w x =
@@ -103,16 +109,16 @@ theorem plumbedPerturbation_smul (c : ℝ) (Ha Hb : Puncture → ℝ → M → �
   split_ifs <;> simp [ContinuousLinearMap.smul_comp]
 
 /-- The plumbed perturbation of target-independent Hamiltonians does not depend on the target:
-its values at points of `M` and of `N` agree. -/
+its values at points of {lean}`M` and of {lean}`N` agree. -/
 theorem plumbedPerturbation_const_target {N : Type*} (a b : Puncture → ℝ → ℝ) (q : Puncture)
     (L : ℝ) (w : ℂ) (x : M) (y : N) :
     plumbedPerturbation (fun r t (_ : M) ↦ a r t) (fun r t (_ : M) ↦ b r t) q L w x =
       plumbedPerturbation (fun r t (_ : N) ↦ a r t) (fun r t (_ : N) ↦ b r t) q L w y := by
   simp only [plumbedPerturbation_def, pairOfPantsPerturbation_def]
 
-/-- **The plumbed perturbation on the receiving pair of pants.** Away from the collar
-`Re z > L - 2` of the end `q`, the plumbed perturbation is the perturbation of the receiving pair
-of pants. -/
+/-- *The plumbed perturbation on the receiving pair of pants.* Away from the collar
+$`\operatorname{Re} z > L - 2` of the end {lean}`q`, the plumbed perturbation is the perturbation of
+the receiving pair of pants. -/
 theorem plumbedPerturbation_of_re_endCoord_le (hq : q ≠ inf) (hab : Hb q = Ha inf) {w : ℂ}
     (hw : (q.endCoord w).re ≤ L - 2) (x : M) :
     plumbedPerturbation Ha Hb q L w x = pairOfPantsPerturbation Hb w x := by
@@ -129,10 +135,10 @@ theorem plumbedPerturbation_of_re_endCoord_le (hq : q ≠ inf) (hab : Hb q = Ha 
       mul_inv_cancel_left₀ (q.plumbingFactor_ne_zero L)]
   · rfl
 
-/-- **The plumbed perturbation vanishes on the core.** For a plumbing into an end `q ≠ ∞` with neck
-length `L ≥ 2`, at a point whose signed longitudinal coordinate is at most `1` on every end of the
-receiving pair of pants, the plumbed perturbation is `0`: there it is the perturbation of the
-receiving pair of pants, which vanishes off its ends. -/
+/-- *The plumbed perturbation vanishes on the core.* For a plumbing into an end $`q \ne \infty` with
+neck length $`L \ge 2`, at a point whose signed longitudinal coordinate is at most $`1` on every end
+of the receiving pair of pants, the plumbed perturbation is $`0`: there it is the perturbation of
+the receiving pair of pants, which vanishes off its ends. -/
 theorem plumbedPerturbation_eq_zero_of_forall_le (hq : q ≠ inf) (hL : 2 ≤ L) {w : ℂ}
     (hw : ∀ r : Puncture, r.endSign * (r.endCoord w).re ≤ 1) (x : M) :
     plumbedPerturbation Ha Hb q L w x = 0 := by
@@ -141,9 +147,9 @@ theorem plumbedPerturbation_eq_zero_of_forall_le (hq : q ≠ inf) (hL : 2 ≤ L)
   rw [plumbedPerturbation_def, ite_eq_right (by linarith),
     pairOfPantsPerturbation_eq_zero_of_forall_le hw]
 
-/-- **The plumbed perturbation on the other ends.** For a plumbing into an end `q ≠ ∞` with neck
-length `L ≥ 0`, beyond the height `2` of an end `r ≠ q` of the receiving pair of pants, the plumbed
-perturbation is the cylindrical datum `H_r(t) dt` of that end. -/
+/-- *The plumbed perturbation on the other ends.* For a plumbing into an end $`q \ne \infty` with
+neck length $`L \ge 0`, beyond the height $`2` of an end $`r \ne q` of the receiving pair of pants,
+the plumbed perturbation is the cylindrical datum $`H_r(t) dt` of that end. -/
 theorem plumbedPerturbation_eq_smul_endAngularForm_of_ne (hq : q ≠ inf) (hL : 0 ≤ L)
     {r : Puncture} (hrq : r ≠ q) {w : ℂ} (hw : 2 ≤ r.endSign * (r.endCoord w).re) (x : M) :
     plumbedPerturbation Ha Hb q L w x = Hb r (r.endCoord w).im x • r.endAngularForm w := by
@@ -152,9 +158,9 @@ theorem plumbedPerturbation_eq_smul_endAngularForm_of_ne (hq : q ≠ inf) (hL : 
   rw [plumbedPerturbation_def, ite_eq_right (by linarith),
     pairOfPantsPerturbation_eq_smul_endAngularForm hw]
 
-/-- **The plumbed perturbation on the inserted pair of pants.** Away from the collar `Re z < 2 - L`
-of the end at `∞`, the pullback of the plumbed perturbation along the plumbing map is the
-perturbation of the inserted pair of pants. -/
+/-- *The plumbed perturbation on the inserted pair of pants.* Away from the collar
+$`\operatorname{Re} z < 2 - L` of the end at $`\infty`, the pullback of the plumbed perturbation
+along the plumbing map is the perturbation of the inserted pair of pants. -/
 theorem plumbedPerturbation_plumbingMap (hq : q ≠ inf) (hab : Hb q = Ha inf) {w : ℂ}
     (hw : w ≠ 0)
     (h : 2 - L ≤ (inf.endCoord w).re) (x : M) (v : ℂ) :
@@ -169,8 +175,8 @@ theorem plumbedPerturbation_plumbingMap (hq : q ≠ inf) (hab : Hb q = Ha inf) {
     exact pairOfPantsPerturbation_plumbingMap hab (by linarith)
       (by rw [endSign_eq_one hq]; linarith) x v
 
-/-- **The plumbed datum on the receiving truncation.** For neck length `L ≥ R + 2`, the plumbed
-perturbation on the truncation `S_R` of the receiving pair of pants is its pair-of-pants
+/-- *The plumbed datum on the receiving truncation.* For neck length $`L \ge R + 2`, the plumbed
+perturbation on the truncation $`S_R` of the receiving pair of pants is its pair-of-pants
 perturbation. -/
 theorem plumbedPerturbation_eq_pairOfPantsPerturbation_of_mem_truncation (hq : q ≠ inf)
     (hab : Hb q = Ha inf) {R : ℝ} (hRL : R + 2 ≤ L) {w : ℂ} (hw : w ∈ truncation R) (x : M) :
@@ -179,7 +185,7 @@ theorem plumbedPerturbation_eq_pairOfPantsPerturbation_of_mem_truncation (hq : q
   rw [endSign_eq_one hq, one_mul] at h
   exact plumbedPerturbation_of_re_endCoord_le hq hab (by linarith) x
 
-/-- On the open region of the end `q` with longitudinal coordinate `> 2`, the plumbed
+/-- On the open region of the end {lean}`q` with longitudinal coordinate $`> 2`, the plumbed
 perturbation is the pushforward of the inserted datum. This region is independent of length. -/
 theorem plumbedPerturbation_eq_comp (hq : q ≠ inf) (hab : Hb q = Ha inf) {w : ℂ}
     (hw : 2 < (q.endCoord w).re) (x : M) :

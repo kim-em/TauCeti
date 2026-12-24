@@ -3908,3 +3908,13 @@
 2026-12-24 20:26:09 pause: avail 27 GB, swap free 32 GB, load 332
 2026-12-24 20:27:14 pause: avail 29 GB, swap free 32 GB, load 341
 2026-12-24 20:27:16 pause: avail 29 GB, swap free 32 GB, load 341
+2026-12-24 21:10:25 chunk 153 done in 3201s: 500 files, chunk cost $45.73, escalated 69, errors 0; total 44051 files, $2817.77
+2026-12-24 21:10:27 chunk 154: 500 files from TauCeti/Geometry/Symplectic/Floer/Plane/Pregluing/Adjoint.lean to TauCeti/Geometry/Symplectic/Hamiltonian/MomentMap/LinearNormalForm.lean
+2026-12-24 21:16:16 pause: avail 58 GB, swap free 34 GB, load 1011
+2026-12-24 21:16:20 pause: avail 60 GB, swap free 34 GB, load 1011
+2026-12-24 21:16:24 pause: avail 58 GB, swap free 34 GB, load 1037
+2026-12-24 21:16:28 pause: avail 57 GB, swap free 34 GB, load 1037
+2026-12-24 21:16:30 pause: avail 57 GB, swap free 34 GB, load 1048
+2026-12-24 21:16:42 pause: avail 56 GB, swap free 34 GB, load 1080
+2026-12-24 21:17:21 pause: avail 62 GB, swap free 34 GB, load 1119
+2026-12-24 21:17:48 pause: avail 62 GB, swap free 34 GB, load 1139

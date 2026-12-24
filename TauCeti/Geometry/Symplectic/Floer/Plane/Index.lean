@@ -10,75 +10,81 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.ModelKernel
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Quadratic
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of PSS planes with the quadratic model end
 
-Let `F` be a finite-dimensional complex inner product space of complex dimension `n`, a symplectic
-vector space for `ω = Im ⟪·, ·⟫` (`TauCeti.imInnerSymplecticForm`) with the compatible complex
-structure `i`, and let `0 < c < 2π`. The constant map `0` is a finite-energy solution of the
-Floer equation of the positive PSS plane for the quadratic Hamiltonian `(c / 2) ‖y‖²`
-(`TauCeti.Floer.PSSPlane.perturbation`), asymptotic to the constant orbit at the origin, which is
-nondegenerate of Conley–Zehnder index `-n`
-(`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo`). This file computes the index of the
-realization `D : W^{1,2}(ℂ, F) → L²(ℂ, F)` of its linearized operator
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
-`TauCeti.Floer.PSSPlane.cylindricalWeight`), and of every operator of a PSS plane that agrees with
-this model far out on the end. These are the reference values of the index of PSS planes: the
+Let $`F` be a finite-dimensional complex inner product space of complex dimension $`n`, a symplectic
+vector space for $`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`
+({name}`TauCeti.imInnerSymplecticForm`) with the compatible complex structure $`i`, and let
+$`0 < c < 2\pi`. The constant map $`0` is a finite-energy solution of the Floer equation of the
+positive PSS plane for the quadratic Hamiltonian $`(c / 2) \|y\|^2`
+({name}`TauCeti.Floer.PSSPlane.perturbation`), asymptotic to the constant orbit at the origin, which
+is nondegenerate of Conley–Zehnder index $`-n`
+({name}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo`). This file computes the index of
+the realization $`D : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of its linearized operator
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
+{name}`TauCeti.Floer.PSSPlane.cylindricalWeight`), and of every operator of a PSS plane that agrees
+with this model far out on the end. These are the reference values of the index of PSS planes: the
 index along a plane asymptotic to another orbit differs from them by the index of a cylinder
 operator glued into the end.
 
-* **The model operator is bijective.** It is injective for `c ≥ 0`
-  (`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`)
-  and onto for `c < 2π` off `2πℤ`
-  (`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`),
-  so for `0 < c < 2π` it is bijective
-  (`TauCeti.SymplecticForm.bijective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`)
-  and has index `0`
-  (`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`).
-  Since the origin has Conley–Zehnder index `-n`, this index is `n + CZ(0)`.
-* **Operators with the model end.** Let `p` be the positive or the negative PSS plane, with end
-  sign `ε = ±1`, and let `0 < ε c < 2π`. Let `(J, K_s, K_t, u)` be data of the plane that agree with
-  the model on the end `‖w‖ > r`: there `J = i`, `u = 0`, and `(K_s, K_t)` is the perturbation of
-  `p` given by `(c / 2) ‖y‖²`. If `J` tames `ω`, is `C³` along `u` and compatible with `ω` along
-  `u` over the disc `‖w‖ ≤ r`, `u` is `C³` and `(K_s, K_t)` is `C²` along `u`, then the
-  realization of the linearized operator of `(J, K_s, K_t)` along `u` is Fredholm of index `0`
-  (`isFredholm_floerConformalSobolevOperator_and_index_eq_zero_of_end_div_two_mul_norm_sq`, in the
-  namespace `TauCeti.SymplecticForm`). Neither `u` nor the structure nor the perturbation need
-  solve or match anything over the disc. For the negative plane the origin has Conley–Zehnder
-  index `n`, since `-2π < c < 0`, and the index `0` is `n - CZ(0)`.
+* *The model operator is bijective.* It is injective for $`c \ge 0`
+  ({name}`TauCeti.SymplecticForm.injective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`)
+  and onto for $`c < 2\pi` off $`2\pi\mathbb{Z}`
+  ({name}`TauCeti.SymplecticForm.surjective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`),
+  so for $`0 < c < 2\pi` it is bijective
+  ({forward}`TauCeti.SymplecticForm.bijective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`)
+  and has index $`0`
+  ({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`).
+  Since the origin has Conley–Zehnder index $`-n`, this index is $`n + \operatorname{CZ}(0)`.
+* *Operators with the model end.* Let $`p` be the positive or the negative PSS plane, with end sign
+  $`\varepsilon = \pm1`, and let $`0 < \varepsilon c < 2\pi`. Let $`(J, K_s, K_t, u)` be data of the
+  plane that agree with the model on the end $`\|w\| > r`: there $`J = i`, $`u = 0`, and
+  $`(K_s, K_t)` is the perturbation of $`p` given by $`(c / 2) \|y\|^2`. If $`J` tames $`\omega`, is
+  $`C^3` along $`u` and compatible with $`\omega` along $`u` over the disc $`\|w\| \le r`, $`u` is
+  $`C^3` and $`(K_s, K_t)` is $`C^2` along $`u`, then the realization of the linearized operator of
+  $`(J, K_s, K_t)` along $`u` is Fredholm of index $`0`
+  ({forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_zero_of_end_div_two_mul_norm_sq)}`isFredholm_floerConformalSobolevOperator_and_index_eq_zero_of_end_div_two_mul_norm_sq`,
+  in the namespace {name}`TauCeti.SymplecticForm`). Neither $`u` nor the structure nor the
+  perturbation need solve or match anything over the disc. For the negative plane the origin has
+  Conley–Zehnder index $`n`, since $`-2\pi < c < 0`, and the index $`0` is
+  $`n - \operatorname{CZ}(0)`.
 
-For the positive plane the second statement transports the first along the invariance of the
-index of a PSS plane under the data over the disc, applied three times: first to the map, from
-`0` to `u` with the standard structure
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_map`), then to the
-almost complex structure along `u`, from `i` to `J`
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_almostComplex`), and
-last to the perturbation
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation`, in the
-namespace `TauCeti.SymplecticForm`). On the end every intermediate operator is that of the model,
-along a map equal to `0` near each point of the end, so it inherits the Floer equation and the
-zero energy of the model there. The negative plane given by `(c / 2) ‖y‖²` is the positive plane
-given by `(-c / 2) ‖y‖²` (`TauCeti.Floer.PSSPlane.perturbation_negative`).
+For the positive plane the second statement transports the first along the invariance of the index
+of a PSS plane under the data over the disc, applied three times: first to the map, from $`0` to
+$`u` with the standard structure
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_map`), then to the
+almost complex structure along $`u`, from $`i` to $`J`
+({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_almostComplex`),
+and last to the perturbation
+({name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation)}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation`,
+in the namespace {name}`TauCeti.SymplecticForm`). On the end every intermediate operator is that of
+the model, along a map equal to $`0` near each point of the end, so it inherits the Floer equation
+and the zero energy of the model there. The negative plane given by $`(c / 2) \|y\|^2` is the
+positive plane given by $`(-c / 2) \|y\|^2` ({name}`TauCeti.Floer.PSSPlane.perturbation_negative`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.bijective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`:
-  for `0 < c < 2π` the model operator is bijective.
-* `TauCeti.SymplecticForm.index_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`: for
-  `0 < c < 2π` the model operator has index `0`.
-* `isFredholm_floerConformalSobolevOperator_and_index_eq_zero_of_end_div_two_mul_norm_sq`, in the
-  namespace `TauCeti.SymplecticForm`: every operator of a PSS plane whose data agree with the
-  model on the end is Fredholm of index `0`.
+* {forward}`TauCeti.SymplecticForm.bijective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`:
+  for $`0 < c < 2\pi` the model operator is bijective.
+* {forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_positive_div_two_mul_norm_sq`:
+  for $`0 < c < 2\pi` the model operator has index $`0`.
+* {forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_zero_of_end_div_two_mul_norm_sq)}`isFredholm_floerConformalSobolevOperator_and_index_eq_zero_of_end_div_two_mul_norm_sq`,
+  in the namespace {name}`TauCeti.SymplecticForm`: every operator of a PSS plane whose data agree
+  with the model on the end is Fredholm of index $`0`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS planes and their Fredholm theory.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), 143–229, Lecture 2, on the index of `∂s + J ∂t + S` and its dependence on
-  the asymptotic operators.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), 143–229, Lecture 2, on the index of $`\partial s + J \partial t + S` and its
+  dependence on the asymptotic operators.
 -/
 
 public section
@@ -96,10 +102,11 @@ attribute [local instance] InnerProductSpace.complexToReal
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The quadratic model plane is bijective.** Let `F` be a finite-dimensional complex inner
-product space with the symplectic form `Im ⟪·, ·⟫` and the complex structure `i`, and let
-`0 < c < 2π`. Along the constant map `0`, the realization `D : W^{1,2}(ℂ, F) → L²(ℂ, F)` of the
-linearized operator of the positive PSS plane of `(c / 2) ‖y‖²` is bijective. -/
+/-- *The quadratic model plane is bijective.* Let {lean}`F` be a finite-dimensional complex inner
+product space with the symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle` and the
+complex structure $`i`, and let $`0 < c < 2\pi`. Along the constant map $`0`, the realization
+$`D : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of the linearized operator of the positive PSS
+plane of $`(c / 2) \|y\|^2` is bijective. -/
 theorem bijective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq {c : ℝ} (hc₀ : 0 < c)
     (hc : c < 2 * π) :
     Bijective ((imInnerSymplecticForm F).floerConformalSobolevOperator univ
@@ -112,11 +119,13 @@ theorem bijective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq {c 
     surjective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq hc
       (ne_mul_intCast_of_mem_Ioo two_pi_pos (m := 0) ⟨by simpa using hc₀, by simpa using hc⟩)⟩
 
-/-- **The quadratic model plane has index zero.** For `0 < c < 2π`, the realization
-`D : W^{1,2}(ℂ, F) → L²(ℂ, F)` of the linearized operator of the positive PSS plane of
-`(c / 2) ‖y‖²` along the constant map `0` has index `0`. Its asymptotic orbit, the origin, has
-Conley–Zehnder index `-n` (`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo`), so this is
-the value `n + CZ(0)`. -/
+/-- *The quadratic model plane has index zero.* For $`0 < c < 2\pi`, the realization
+$`D : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of the linearized operator of the positive PSS
+plane of $`(c / 2) \|y\|^2` along the constant map $`0` has index $`0`. Its asymptotic orbit, the
+origin, has Conley–Zehnder index $`-n`
+({name}`TauCeti.orbitConleyZehnderIndex_mul_norm_sq_of_mem_Ioo`), so this is the value
+$`n + \operatorname{CZ}(0)`.
+-/
 theorem index_floerConformalSobolevOperator_positive_div_two_mul_norm_sq {c : ℝ} (hc₀ : 0 < c)
     (hc : c < 2 * π) :
     ((imInnerSymplecticForm F).floerConformalSobolevOperator univ
@@ -129,7 +138,8 @@ theorem index_floerConformalSobolevOperator_positive_div_two_mul_norm_sq {c : �
     (bijective_floerConformalSobolevOperator_positive_div_two_mul_norm_sq hc₀ hc)
 
 /-- A map of the plane that vanishes near a point solves there the Floer equation of the positive
-PSS plane of `(c / 2) ‖y‖²` for the standard complex structure, as the constant map `0` does. -/
+PSS plane of $`(c / 2) \|y\|^2` for the standard complex structure, as the constant map $`0` does.
+-/
 private theorem isComplexLinearMap_perturbedFDeriv_of_eventuallyEq_zero (c : ℝ) {u : ℝ × ℝ → F}
     {z : ℝ × ℝ} (h : u =ᶠ[𝓝 z] fun _ ↦ 0) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ)
@@ -142,8 +152,8 @@ private theorem isComplexLinearMap_perturbedFDeriv_of_eventuallyEq_zero (c : ℝ
     ContinuousLinearMap.toLinearMap_zero]
   exact isComplexLinearMap_zero _ _
 
-/-- A map of the plane that vanishes on the end `‖w‖ > r` has zero energy there for the positive
-PSS plane of `(c / 2) ‖y‖²`. -/
+/-- A map of the plane that vanishes on the end $`\|w\| > r` has zero energy there for the positive
+PSS plane of $`(c / 2) \|y\|^2`. -/
 private theorem setLIntegral_floerEnergyDensity_eq_zero_of_end (c : ℝ) {u : ℝ × ℝ → F} {r : ℝ}
     (hur : ∀ z, r < ‖equivRealProdCLM.symm z‖ → u z = 0) :
     ∫⁻ z in {z | r < ‖equivRealProdCLM.symm z‖},
@@ -159,8 +169,8 @@ private theorem setLIntegral_floerEnergyDensity_eq_zero_of_end (c : ℝ) {u : �
   simp
 
 /-- The case of the positive plane of
-`isFredholm_floerConformalSobolevOperator_and_index_eq_zero_of_end_div_two_mul_norm_sq`: its
-operator is joined to the model operator by changing, over the disc, first the map, then the
+{forward}`isFredholm_floerConformalSobolevOperator_and_index_eq_zero_of_end_div_two_mul_norm_sq`:
+its operator is joined to the model operator by changing, over the disc, first the map, then the
 almost complex structure, then the perturbation. -/
 private theorem isFredholm_and_index_eq_zero_of_end_positive_div_two_mul_norm_sq
     {c : ℝ} (hc₀ : 0 < c) (hc : c < 2 * π) {J : ℝ × ℝ → F → AlmostComplexStructure F} {r : ℝ}
@@ -218,18 +228,21 @@ private theorem isFredholm_and_index_eq_zero_of_end_positive_div_two_mul_norm_sq
   refine ⟨h.1, h.2.trans ?_⟩
   exact index_floerConformalSobolevOperator_positive_div_two_mul_norm_sq hc₀ hc
 
-/-- **PSS planes with the quadratic model end have index zero.** Let `F` be a finite-dimensional
-complex inner product space with the symplectic form `ω = Im ⟪·, ·⟫`, let `p` be the positive or
-the negative PSS plane, with end sign `ε = ±1`, and let `0 < ε c < 2π`. Let `(J, K_s, K_t, u)` be
-data of the plane that agree on the end `‖w‖ > r` with the quadratic model: there `J` is the
-complex structure `i`, `u = 0`, and `(K_s, K_t)` is the perturbation of the PSS plane `p` given by
-`(c / 2) ‖y‖²`. Let `J` tame `ω`, be `C³` along `u` and compatible with `ω` along `u` over the disc
-`‖w‖ ≤ r`, let `u` be `C³` and `(K_s, K_t)` be `C²` along `u`. Then the realization
-`D_u : W^{1,2}(ℂ, F) → L²(ℂ, F)` of the linearized Floer operator of `(J, K_s, K_t)` along `u` is
-Fredholm of index `0`.
+/-- *PSS planes with the quadratic model end have index zero.* Let {lean}`F` be a finite-dimensional
+complex inner product space with the symplectic form
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, let {lean}`p` be the positive or the
+negative PSS plane, with end sign $`\varepsilon = \pm1`, and let $`0 < \varepsilon c < 2\pi`. Let
+$`(J, K_s, K_t, u)` be data of the plane that agree on the end $`\|w\| > r` with the quadratic
+model: there {lean}`J` is the complex structure $`i`, $`u = 0`, and $`(K_s, K_t)` is the
+perturbation of the PSS plane {lean}`p` given by $`(c / 2) \|y\|^2`. Let {lean}`J` tame $`\omega`,
+be $`C^3` along {lean}`u` and compatible with $`\omega` along {lean}`u` over the disc
+$`\|w\| \le r`, let {lean}`u` be $`C^3` and $`(K_s, K_t)` be $`C^2` along {lean}`u`. Then the
+realization $`D_u : W^{1,2}(\mathbb{C}, F) \to L^2(\mathbb{C}, F)` of the linearized Floer operator
+of $`(J, K_s, K_t)` along {lean}`u` is Fredholm of index $`0`.
 
-The negative plane given by `(c / 2) ‖y‖²` is the positive plane given by `(-c / 2) ‖y‖²`
-(`TauCeti.Floer.PSSPlane.perturbation_negative`), which is why the condition is on `ε c`. -/
+The negative plane given by $`(c / 2) \|y\|^2` is the positive plane given by $`(-c / 2) \|y\|^2`
+({name}`TauCeti.Floer.PSSPlane.perturbation_negative`), which is why the condition is on
+$`\varepsilon c`. -/
 theorem isFredholm_floerConformalSobolevOperator_and_index_eq_zero_of_end_div_two_mul_norm_sq
     (p : PSSPlane) {c : ℝ} (hc₀ : 0 < p.endSign * c) (hc : p.endSign * c < 2 * π)
     {J : ℝ × ℝ → F → AlmostComplexStructure F} {r : ℝ} {u : ℝ × ℝ → F} {Ks Kt : ℝ × ℝ → F → ℝ}

@@ -7,84 +7,92 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Continuation
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Linearization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly bounded right inverses along a PSS plane glued to a continuation cylinder
 
-PSS planes for two Hamiltonians `G` and `H` at the end are compared through the planes with a
-continuation neck (`TauCeti.Floer.PSSPlane.continuationPerturbation`): the perturbation of the
-plane given by `G` below the height `L` of the end lift `φ(s, t) = exp (2π (s + i t))` and by `H`
-beyond it. As the neck moves out to `2R`, `R → ∞`, these planes break into a PSS plane `u` of `G`
-and a continuation cylinder `v` from `G` to `H`, a solution of the Floer equation of the datum
-`C(s, t) dt` of the continuation homotopy `C = TauCeti.Floer.continuationHomotopy G H`, meeting at
-an orbit `x` of `G`. Gluing them back starts from the pre-glued plane
-`w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R`, which is `u` up to the height `R - 1` of the end
-and the translate `v(s - 2R, t)` beyond `R + 1`. The Newton iteration that corrects `w_R` to a
-solution of the Floer equation of the datum with its neck at `2R` needs right inverses of the
-linearized operator along `w_R` whose norms do not depend on `R`. This file supplies them, in the
-namespace `TauCeti.Floer.PSSPlane`, on a symplectic vector space target.
+PSS planes for two Hamiltonians $`G` and $`H` at the end are compared through the planes with a
+continuation neck ({name}`TauCeti.Floer.PSSPlane.continuationPerturbation`): the perturbation of the
+plane given by $`G` below the height $`L` of the end lift $`\varphi(s, t) = \exp(2\pi (s + i t))`
+and by $`H` beyond it. As the neck moves out to $`2R`, $`R \to \infty`, these planes break into a
+PSS plane $`u` of $`G` and a continuation cylinder $`v` from $`G` to $`H`, a solution of the Floer
+equation of the datum $`C(s, t)\, dt` of the continuation homotopy
+{forward_lean}`C = TauCeti.Floer.continuationHomotopy G H`, meeting at an orbit $`x` of $`G`. Gluing
+them back starts from the pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)`
+({name}`TauCeti.Floer.PSSPlane.preglueEnd`), which is $`u` up to the height $`R - 1` of the end and
+the translate $`v(s - 2R, t)` beyond $`R + 1`. The Newton iteration that corrects $`w_R` to a
+solution of the Floer equation of the datum with its neck at $`2R` needs right inverses of the
+linearized operator along $`w_R` whose norms do not depend on $`R`. This file supplies them, in the
+namespace {name}`TauCeti.Floer.PSSPlane`, on a symplectic vector space target.
 
-* **The datum with its neck at `2R` is glued.** Below the height `2R` it is the perturbation of
-  the plane given by `G` (`TauCeti.Floer.PSSPlane.continuationPerturbation_of_le`). At each point it
-  is the perturbation of the plane given by the continuation homotopy frozen at the height of that
-  point (`TauCeti.Floer.PSSPlane.continuationPerturbation_eq_perturbation`), so read in the end
-  lift its coefficient field on conformal jets is the rotation of `J_e(t)` composed with the
-  coefficient field on jets of the translated cylinder datum `C(s - 2R, t) dt`, up to the Floer
-  operator of that datum
-  (`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le`, whose
-  Floer operator and coefficient field at a point only see the datum there). These are the
+* *The datum with its neck at $`2R` is glued.* Below the height $`2R` it is the perturbation of the
+  plane given by $`G` ({name}`TauCeti.Floer.PSSPlane.continuationPerturbation_of_le`). At each point
+  it is the perturbation of the plane given by the continuation homotopy frozen at the height of
+  that point ({name}`TauCeti.Floer.PSSPlane.continuationPerturbation_eq_perturbation`), so read in
+  the end lift its coefficient field on conformal jets is the rotation of $`J_e(t)` composed with
+  the coefficient field on jets of the translated cylinder datum $`C(s - 2R, t)\, dt`, up to the
+  Floer operator of that datum
+  ({name}`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le`,
+  whose Floer operator and coefficient field at a point only see the datum there). These are the
   hypotheses of the gluing estimate for data moving with the neck
-  (`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate` in the
-  namespace `TauCeti.Floer.PSSPlane`), with `C` as the `s`-dependent cylinder Hamiltonian, equal
-  to `G` for `s ≤ 0` (`TauCeti.Floer.continuationHomotopy_of_nonpos`).
-* **Uniformly bounded right inverses.** If `D_u : W^{1,2}(ℂ) → L²(ℂ)`, for the perturbation of
-  the plane given by `G` and the cylindrical weight of the plane, and the linearized operator
-  `D_v : W^{1,2}(ℝ × S¹) → L²` of the continuation datum along `v` have bounded right inverses,
-  then for every large `R` so does the linearized operator `D_{w_R}` of the datum with its neck at
-  `2R` along `w_R`, with a bound independent of `R`
-  (`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_continuation`).
-  The same holds on `W^{1,p}`, `2 ≤ p < ∞`, for the realizations into `Lᵖ(ℂ, ρ ds dt)`
-  (`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_continuation`); for
-  `p > 2` these are the right inverses that the Newton iteration of gluing takes as its
+  ({name (full := TauCeti.Floer.PSSPlane.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate`
+  in the namespace {name}`TauCeti.Floer.PSSPlane`), with $`C` as the $`s`-dependent cylinder
+  Hamiltonian, equal to $`G` for $`s \le 0` ({name}`TauCeti.Floer.continuationHomotopy_of_nonpos`).
+* *Uniformly bounded right inverses.* If $`D_u : W^{1,2}(\mathbb{C}) \to L^2(\mathbb{C})`, for the
+  perturbation of the plane given by $`G` and the cylindrical weight of the plane, and the
+  linearized operator $`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` of the continuation datum
+  along $`v` have bounded right inverses, then for every large $`R` so does the linearized operator
+  $`D_{w_R}` of the datum with its neck at $`2R` along $`w_R`, with a bound independent of $`R`
+  ({forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_continuation)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_continuation`).
+  The same holds on $`W^{1,p}`, $`2 \le p < \infty`, for the realizations into
+  $`L^p(\mathbb{C}, \rho ds dt)`
+  ({forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_continuation)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_continuation`);
+  for $`p > 2` these are the right inverses that the Newton iteration of gluing takes as its
   hypothesis. Both are instances of the right inverses for glued coefficient fields
-  (`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued` and
-  `exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued`, in the namespace
-  `TauCeti.Floer.PSSPlane`).
+  ({name (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`
+  and
+  {name (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_of_glued`,
+  in the namespace {name}`TauCeti.Floer.PSSPlane`).
 
 Unlike the index additivity of
-`TauCeti.Geometry.Symplectic.Floer.Plane.Continuation.Index`, which takes `u ∘ φ` and `v` equal to
-a common loop near the neck and structures `J_e(t)` independent of the target point, here `u` and
-`v` are solutions converging to the orbit `x` exponentially in `C¹`, and `J_e(t)` may depend on the
-target point. This is the plane counterpart of the continuation necks on the ends of a pair of
-pants, `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Continuation.Index`, which takes
+$`u \circ \varphi` and $`v` equal to a common loop near the neck and structures $`J_e(t)`
+independent of the target point, here $`u` and $`v` are solutions converging to the orbit $`x`
+exponentially in $`C^1`, and $`J_e(t)` may depend on the target point. This is the plane counterpart
+of the continuation necks on the ends of a pair of pants,
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing`.
 
-The end lift is that of the positive plane. For the negative plane given by a Hamiltonian `H`,
-whose datum read in this end lift is the datum of the positive plane for `-H(-t)`
-(`TauCeti.Floer.PSSPlane.perturbation_negative`), the results apply to that reversed Hamiltonian.
+The end lift is that of the positive plane. For the negative plane given by a Hamiltonian $`H`,
+whose datum read in this end lift is the datum of the positive plane for $`-H(-t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_negative`), the results apply to that reversed
+Hamiltonian.
 
 ## Main results
 
-* `norm_floerConformalJetCoeff_continuationPerturbation_comp_transferCoeff_sub_le`, in the namespace
-  `TauCeti.Floer.PSSPlane`: read in the end lift, the coefficient field of the datum with the
-  continuation neck at `2R` is the rotated coefficient field of the translated continuation datum,
-  up to its Floer operator.
-* `exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_continuation_glued_of_solution`,
-  in the namespace `TauCeti.Floer.PSSPlane`: along a PSS plane glued to a continuation cylinder,
-  the coefficient field of the datum with the continuation neck at `2R` is glued.
-* `exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_continuation`,
-  in the namespace `TauCeti.Floer.PSSPlane`: uniformly bounded right inverses on `W^{1,2}` along a
-  PSS plane glued to a continuation cylinder.
-* `exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_continuation`, in
-  the namespace `TauCeti.Floer.PSSPlane`: the same on `W^{1,p}`, `2 ≤ p < ∞`.
+* {forward (full := TauCeti.Floer.PSSPlane.norm_floerConformalJetCoeff_continuationPerturbation_comp_transferCoeff_sub_le)}`norm_floerConformalJetCoeff_continuationPerturbation_comp_transferCoeff_sub_le`,
+  in the namespace {name}`TauCeti.Floer.PSSPlane`: read in the end lift, the coefficient field of
+  the datum with the continuation neck at $`2R` is the rotated coefficient field of the translated
+  continuation datum, up to its Floer operator.
+* {forward (full := TauCeti.Floer.PSSPlane.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_continuation_glued_of_solution)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_continuation_glued_of_solution`,
+  in the namespace {name}`TauCeti.Floer.PSSPlane`: along a PSS plane glued to a continuation
+  cylinder, the coefficient field of the datum with the continuation neck at $`2R` is glued.
+* {forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_continuation)}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_continuation`,
+  in the namespace {name}`TauCeti.Floer.PSSPlane`: uniformly bounded right inverses on $`W^{1,2}`
+  along a PSS plane glued to a continuation cylinder.
+* {forward (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_continuation)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_continuation`,
+  in the namespace {name}`TauCeti.Floer.PSSPlane`: the same on $`W^{1,p}`, $`2 \le p < \infty`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS maps and their compatibility with continuation.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing continuation cylinders to the ends of punctured spheres.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
 -/
 
@@ -105,13 +113,14 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {G H : ℝ → V → ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V}
   {Je : ℝ → V → AlmostComplexStructure V}
 
-/-- **The datum with a continuation neck read in the end lift.** Let `G`, `H` be period-one,
-jointly `C²` Hamiltonians, and let the structures at `φ(ζ)`, for the end lift `φ` and `ζ.1 ≥ 2`,
-be `J_e(ζ.2)`. Then at `φ(ζ)` the coefficient field on conformal jets of the datum with the
-continuation neck at `2R` along a map `f` differentiable there, composed with the jet coefficient
-of the transfer, differs from the rotation of `J_e(t, f)` composed with the coefficient field on
-jets of the translated continuation datum `C(s - 2R, t) dt` along `f ∘ φ` by at most
-`(1 + ‖J_e‖)² ‖dJ_e‖` times the Floer operator of that datum. -/
+/-- *The datum with a continuation neck read in the end lift.* Let {lean}`G`, {lean}`H` be
+period-one, jointly $`C^2` Hamiltonians, and let the structures at $`\varphi(\zeta)`, for the end
+lift $`\varphi` and {lean}`ζ.1 ≥ 2`, be $`J_e` evaluated at {lean}`ζ.2`. Then at $`\varphi(\zeta)`
+the coefficient field on conformal jets of the datum with the continuation neck at $`2R` along a map
+{lean}`f` differentiable there, composed with the jet coefficient of the transfer, differs from the
+rotation of $`J_e(t, f)` composed with the coefficient field on jets of the translated continuation
+datum $`C(s - 2R, t)\, dt` along $`f \circ \varphi` by at most $`(1 + \|J_e\|)^2 \|dJ_e\|` times the
+Floer operator of that datum. -/
 theorem norm_floerConformalJetCoeff_continuationPerturbation_comp_transferCoeff_sub_le
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)
     (hGs : ContDiff ℝ 2 (uncurry G)) (hHs : ContDiff ℝ 2 (uncurry H)) (R : ℝ) {f : ℝ × ℝ → V}
@@ -160,17 +169,19 @@ theorem norm_floerConformalJetCoeff_continuationPerturbation_comp_transferCoeff_
     ω.floerOperator_congr_data _ (Kt' := fun p ↦ Hf p.2) rfl rfl rfl]
   exact ω.norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le hHf hHfs hζ hJ hf
 
-/-- **The linearized operator along a PSS plane glued to a continuation cylinder is glued.** Let
-`G`, `H` be period-one, jointly `C²` Hamiltonians, and let `J` be `C¹` structures on the positive
-PSS plane which beyond the height `T₀ ≥ 2` of the end lift `φ` are a `C¹` family `J_e(t)`. Let `u`
-be a `C¹` map of the plane solving beyond `T₀` the Floer equation of the perturbation given by
-`G`, with an essentially bounded coefficient field `M`, let `v` be a `C¹` continuation cylinder
-from `G` to `H` for the structures `J_e(t)`, of period one in `t`, with bounded coefficients, and
-let `u ∘ φ` and `v` converge to an orbit `x` of `G` in `C¹` at an exponential rate as `s → ∞` and
-`s → -∞`. Then the coefficient fields of `D_u` and of the rotated operator `N` of `D_v` are
-essentially bounded and converge to the same field along the end, and the coefficient field of the
-datum with the continuation neck at `2R` along `w_R = preglueEnd x u v R` is glued from them, as
-in `exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate`. -/
+/-- *The linearized operator along a PSS plane glued to a continuation cylinder is glued.* Let
+{lean}`G`, {lean}`H` be period-one, jointly $`C^2` Hamiltonians, and let {lean}`J` be $`C^1`
+structures on the positive PSS plane which beyond the height $`T_0 \ge 2` of the end lift $`\varphi`
+are a $`C^1` family $`J_e(t)`. Let {lean}`u` be a $`C^1` map of the plane solving beyond {lean}`T₀`
+the Floer equation of the perturbation given by {lean}`G`, with an essentially bounded coefficient
+field $`M`, let {lean}`v` be a $`C^1` continuation cylinder from {lean}`G` to {lean}`H` for the
+structures $`J_e(t)`, of period one in $`t`, with bounded coefficients, and let $`u \circ \varphi`
+and {lean}`v` converge to an orbit {lean}`x` of {lean}`G` in $`C^1` at an exponential rate as
+$`s \to \infty` and $`s \to -\infty`. Then the coefficient fields of $`D_u` and of the rotated
+operator $`N` of $`D_v` are essentially bounded and converge to the same field along the end, and
+the coefficient field of the datum with the continuation neck at $`2R` along
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` is glued from them, as in
+{name}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued_of_translate`. -/
 theorem
     exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_continuation_glued_of_solution
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)
@@ -284,21 +295,23 @@ theorem
   exact ⟨funext fun y ↦ by rw [continuationPerturbation_of_le hσ],
     funext fun y ↦ by rw [continuationPerturbation_of_le hσ]⟩
 
-/-- **Uniformly bounded right inverses along a PSS plane glued to a continuation cylinder.** Let
-`G`, `H` be period-one, jointly `C²` Hamiltonians, and let `J` be `C¹` structures on the positive
-PSS plane which beyond the height `T₀ ≥ 2` of the end lift `φ(s, t) = exp (2π (s + i t))` are a
-`C¹` family `J_e(t)`. Let `x` be a one-periodic orbit of `G`, let `u` be a `C¹` map of the plane
-which beyond the height `T₀` solves the Floer equation of the perturbation of the plane given by
-`G`, and let `v` be a `C¹` continuation cylinder from `G` to `H`, a solution of the Floer equation
-of `C(s, t) dt` for the continuation homotopy `C` and the structures `J_e(t)`, of period one in
-`t`, with bounded coefficients. Suppose that `u ∘ φ` converges to `x` in `C¹` at the exponential
-rate `κ > 0` as `s → ∞`, and `v` as `s → -∞`. If the linearized operators
-`D_u : W^{1,2}(ℂ) → L²(ℂ)` of the cylindrical weight of the plane, for the perturbation given by
-`G` and with an essentially bounded coefficient field, and `D_v : W^{1,2}(ℝ × S¹) → L²` of the
-continuation datum have bounded right inverses, then there is a constant `C₁` such that for every
-large gluing parameter `R` the linearized operator of the datum with the continuation neck at `2R`
-(`TauCeti.Floer.PSSPlane.continuationPerturbation`) along the pre-glued plane
-`w_R = preglueEnd x u v R` has a right inverse of norm at most `C₁`. -/
+/-- *Uniformly bounded right inverses along a PSS plane glued to a continuation cylinder.* Let
+{lean}`G`, {lean}`H` be period-one, jointly $`C^2` Hamiltonians, and let {lean}`J` be $`C^1`
+structures on the positive PSS plane which beyond the height $`T_0 \ge 2` of the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))` are a $`C^1` family $`J_e(t)`. Let {lean}`x` be a
+one-periodic orbit of {lean}`G`, let {lean}`u` be a $`C^1` map of the plane which beyond the height
+{lean}`T₀` solves the Floer equation of the perturbation of the plane given by {lean}`G`, and let
+{lean}`v` be a $`C^1` continuation cylinder from {lean}`G` to {lean}`H`, a solution of the Floer
+equation of $`C(s, t)\, dt` for the continuation homotopy {lean}`C` and the structures $`J_e(t)`, of
+period one in $`t`, with bounded coefficients. Suppose that $`u \circ \varphi` converges to
+{lean}`x` in $`C^1` at the exponential rate $`\kappa > 0` as $`s \to \infty`, and {lean}`v` as
+$`s \to -\infty`. If the linearized operators $`D_u : W^{1,2}(\mathbb{C}) \to L^2(\mathbb{C})` of
+the cylindrical weight of the plane, for the perturbation given by {lean}`G` and with an essentially
+bounded coefficient field, and $`D_v : W^{1,2}(\mathbb{R} \times S^1) \to L^2` of the continuation
+datum have bounded right inverses, then there is a constant $`C_1` such that for every large gluing
+parameter $`R` the linearized operator of the datum with the continuation neck at $`2R`
+({name}`TauCeti.Floer.PSSPlane.continuationPerturbation`) along the pre-glued plane
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` has a right inverse of norm at most $`C_1`. -/
 theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_continuation
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)
     (hGs : ContDiff ℝ 2 (uncurry G)) (hHs : ContDiff ℝ 2 (uncurry H))
@@ -360,16 +373,17 @@ theorem exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preg
   exact exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued ω hJe
     (contDiff_uncurry_continuationHomotopy hGs hHs) hv hvB hM hMG hNG hglued hQu hQv
 
-/-- **Uniformly bounded right inverses on `W^{1,p}` along a PSS plane glued to a continuation
-cylinder.** Let `2 ≤ p < ∞`. Under the hypotheses on the data of
-`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_continuation`, if
-the linearized operators `D_u : W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)` of the cylindrical metric of the
-plane, for the perturbation given by `G`, and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` of the continuation
-datum have bounded right inverses, then there is a constant `C₁` such that for every large gluing
-parameter `R` the linearized operator `W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)` of the datum with the
-continuation neck at `2R` along the pre-glued plane `w_R = preglueEnd x u v R` has a right inverse
-of norm at most `C₁`. For `p > 2` these are the right inverses that the Newton iteration of gluing
-takes as its hypothesis. -/
+/-- *Uniformly bounded right inverses on $`W^{1,p}` along a PSS plane glued to a continuation
+cylinder.* Let $`2 \le p < \infty`. Under the hypotheses on the data of
+{name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd_continuation`,
+if the linearized operators $`D_u : W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)` of the
+cylindrical metric of the plane, for the perturbation given by {lean}`G`, and
+$`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` of the continuation datum have bounded right
+inverses, then there is a constant $`C_1` such that for every large gluing parameter $`R` the
+linearized operator $`W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)` of the datum with the
+continuation neck at $`2R` along the pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)`
+has a right inverse of norm at most $`C_1`. For $`p > 2` these are the right inverses that the
+Newton iteration of gluing takes as its hypothesis. -/
 theorem exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_continuation
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)
     (hGs : ContDiff ℝ 2 (uncurry G)) (hHs : ContDiff ℝ 2 (uncurry H))

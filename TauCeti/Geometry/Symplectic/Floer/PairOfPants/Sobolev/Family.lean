@@ -11,68 +11,75 @@ import TauCeti.Analysis.Fredholm.ContinuousFamily
 import TauCeti.Analysis.Fredholm.SemiFredholm
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
 import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pair-of-pants operator along a family of data with moving end Hamiltonians
 
-Let `u` be a `C¹` map on the pair of pants `S = ℂ ∖ {0, 1}` into a finite-dimensional symplectic
-inner product space `(V, ω)`, and let `(J_μ, K_{s,μ}, K_{t,μ})` be a family of Floer data on `S`,
-with a parameter `μ` in a real normed space, which far out on every end `q` are the end data of
-the member: in the positive end chart `φ'_q` the structures are a fixed `C¹` family `J_q(t)`, and
-the perturbation is the pair-of-pants perturbation (`TauCeti.Floer.pairOfPantsPerturbation`) of
-period-one Hamiltonians `H_{μ,q}` that depend on the parameter, jointly `C²` in the parameter, the
-time and the point. Suppose that `u` solves the Floer equation of every member far out on the ends.
-This file proves, in the namespace `TauCeti.SymplecticForm`:
+Let $`u` be a $`C^1` map on the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` into a
+finite-dimensional symplectic inner product space $`(V, \omega)`, and let
+$`(J_{\mu}, K_{s,\mu}, K_{t,\mu})` be a family of Floer data on $`S`, with a parameter $`\mu` in a
+real normed space, which far out on every end $`q` are the end data of the member: in the positive
+end chart $`\varphi'_q` the structures are a fixed $`C^1` family $`J_q(t)`, and the perturbation is
+the pair-of-pants perturbation ({name}`TauCeti.Floer.pairOfPantsPerturbation`) of period-one
+Hamiltonians $`H_{\mu,q}` that depend on the parameter, jointly $`C^2` in the parameter, the time
+and the point. Suppose that $`u` solves the Floer equation of every member far out on the ends. This
+file proves, in the namespace {name}`TauCeti.SymplecticForm`:
 
-* **Continuity.** The realizations `D_u : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer
-  operators of the members (`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the
+* *Continuity.* The realizations $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer
+  operators of the members ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the
   cylindrical weight) depend continuously on the parameter in the operator norm
-  (`continuousOn_floerConformalSobolevOperator_pairOfPants_family`).
-* **The Fredholm property and the index.** For a family over a preconnected set of real parameters
-  along which the loops `x_q` stay nondegenerate one-periodic orbits of the end Hamiltonians, the
+  ({forward (full := TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_pairOfPants_family)}`continuousOn_floerConformalSobolevOperator_pairOfPants_family`).
+* *The Fredholm property and the index.* For a family over a preconnected set of real parameters
+  along which the loops $`x_q` stay nondegenerate one-periodic orbits of the end Hamiltonians, the
   operators of all members are Fredholm as soon as one is, and then they all have the same index
-  (`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_family`).
+  ({forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_family)}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_family`).
 
 The second statement is a homotopy axiom of the index of the pair-of-pants operator: the index is
-unchanged along a `C²` homotopy of the end Hamiltonians that keeps the asymptotic orbits `x_q`
-fixed and nondegenerate, with the end structures `J_q` and the map `u` fixed. Its cylinder
+unchanged along a $`C^2` homotopy of the end Hamiltonians that keeps the asymptotic orbits $`x_q`
+fixed and nondegenerate, with the end structures $`J_q` and the map $`u` fixed. Its cylinder
 counterpart is
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_and_index_eq_of_family`. With fixed end
-Hamiltonians it is the invariance of the index under a change of the data over the core
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`), which is
-proved through it.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Fredholm")}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_and_index_eq_of_family`.
+With fixed end Hamiltonians it is the invariance of the index under a change of the data over the
+core
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Invariance")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`),
+which is proved through it.
 
-**Proof.** The coefficient fields of the operators on conformal jets converge in `L^∞(S)` as the
-parameter converges. On the compact truncation `S_T` of `S` they are jointly continuous in the
+*Proof.* The coefficient fields of the operators on conformal jets converge in $`L^{\infty}(S)` as
+the parameter converges. On the compact truncation $`S_T` of $`S` they are jointly continuous in the
 parameter and the point. Far out on an end only the zeroth-order parts differ, since the structures
-are the same. In the end chart, the zeroth-order part `C_end` of the linearized operator of the end
-datum `H'_{μ,q}(t) dt` along `u ∘ φ'_q` controls the zeroth-order part in the coordinate of `ℂ`
-with the conformal factor of the chart, and so the coefficient fields on conformal jets of two
-members differ there by at most `(1 + ‖J‖) / 2π` times the difference of the end coefficients
-(`mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndChart_le`).
+are the same. In the end chart, the zeroth-order part $`C_{\mathrm{end}}` of the linearized operator
+of the end datum $`H'_{\mu,q}(t) dt` along $`u \circ \varphi'_q` controls the zeroth-order part in
+the coordinate of $`\mathbb{C}` with the conformal factor of the chart, and so the coefficient
+fields on conformal jets of two members differ there by at most $`(1 + \|J\|) / 2\pi` times the
+difference of the end coefficients
+({name (full := TauCeti.SymplecticForm.mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndChart_le)}`mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_positiveEndChart_le`).
 The end coefficients of two Hamiltonians differ by at most
-`‖dJ‖ ‖X_{H'_μ} - X_{H'_ν}‖ + ‖J‖ ‖dX_{H'_μ} - dX_{H'_ν}‖` at the point `u`
-(`TauCeti.SymplecticForm.norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_le`). Over the
-band `t ∈ [0, 1]` the map `u` stays in a bounded set far out on the ends, and on the compact set of
-times and points so obtained the vector fields `X_{H'_μ}` and their derivatives converge uniformly
-as `μ → ν`, and with them the end coefficients
-(`TauCeti.SymplecticForm.eventually_forall_mul_norm_floerLinearizationCoeff_sub_le`). The
-operators then converge in norm (`TauCeti.continuousOn_jetOperator`), and along a
-path of operators with finite-dimensional kernel and closed range the Fredholm property and the
-index are locally constant (`ContinuousOn.isFredholm_of_isPreconnected`,
-`ContinuousOn.index_eq_of_isPreconnected`). Each member has finite-dimensional kernel and closed
-range by the semi-Fredholm estimate
-(`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pairOfPants`,
-`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pairOfPants`). The slice
-defects of `u` tend to zero along the ends for every member once they do for one, because the
+$`\|dJ\| \|X_{H'_{\mu}} - X_{H'_{\nu}}\| + \|J\| \|dX_{H'_{\mu}} - dX_{H'_{\nu}}\|` at the point
+$`u` ({name}`TauCeti.SymplecticForm.norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_le`).
+Over the band $`t \in [0, 1]` the map $`u` stays in a bounded set far out on the ends, and on the
+compact set of times and points so obtained the vector fields $`X_{H'_{\mu}}` and their derivatives
+converge uniformly as $`\mu \to \nu`, and with them the end coefficients
+({name}`TauCeti.SymplecticForm.eventually_forall_mul_norm_floerLinearizationCoeff_sub_le`). The
+operators then converge in norm ({name}`TauCeti.continuousOn_jetOperator`), and along a path of
+operators with finite-dimensional kernel and closed range the Fredholm property and the index are
+locally constant ({name}`ContinuousOn.isFredholm_of_isPreconnected`,
+{name}`ContinuousOn.index_eq_of_isPreconnected`). Each member has finite-dimensional kernel and
+closed range by the semi-Fredholm estimate
+({name}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pairOfPants`,
+{name}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pairOfPants`). The slice
+defects of $`u` tend to zero along the ends for every member once they do for one, because the
 vector fields of the end Hamiltonians all agree along the common orbits
-(`TauCeti.SymplecticForm.tendstoUniformlyOn_sliceDefect_hamiltonianVectorField_of_hasDerivAt`).
+({name}`TauCeti.SymplecticForm.tendstoUniformlyOn_sliceDefect_hamiltonianVectorField_of_hasDerivAt`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the homotopy invariance of the index of `∂s + J ∂t + S`.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the homotopy invariance of the index of
+  $`\partial s + J \partial t + S`.
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants operator.
 -/
 
@@ -90,12 +97,13 @@ open Floer ConformalSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Uniform closeness on an end.** Let `(J_p, K_{s,p}, K_{t,p})`, `p ∈ s`, be a family of Floer
-data on `S` which beyond the height `R ≥ 2` of the end `q` are the structures `J_q(t)` and the
-pair-of-pants perturbation of `H_p`, jointly `C²` in `p`, `t` and the point, along which `u` solves
-the Floer equation of every member there and stays in the ball of radius `B` over the band
-`t ∈ [0, 1]`. Then for `p ∈ s` near `lam ∈ s` the coefficient fields on conformal jets of the
-members `p` and `lam` are uniformly close beyond the height `R` of the end `q`. -/
+/-- *Uniform closeness on an end.* Let $`(J_p, K_{s,p}, K_{t,p})`, $`p \in s`, be a family of Floer
+data on $`S` which beyond the height $`R \ge 2` of the end {lean}`q` are the structures $`J_q(t)`
+and the pair-of-pants perturbation of $`H_p`, jointly $`C^2` in $`p`, $`t` and the point, along
+which {lean}`u` solves the Floer equation of every member there and stays in the ball of radius
+{lean}`B` over the band $`t \in [0, 1]`. Then for $`p \in s` near {lean}`lam ∈ s` the coefficient
+fields on conformal jets of the members $`p` and {lean}`lam` are uniformly close beyond the height
+{lean}`R` of the end {lean}`q`. -/
 private theorem eventually_forall_norm_floerConformalJetCoeff_sub_le_of_positiveEndChart
     (ω : SymplecticForm V) {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {s : Set P}
     {H : P → Puncture → ℝ → V → ℝ} (hH : ∀ p ∈ s, ∀ q, Periodic (H p q) 1) {q : Puncture}
@@ -151,9 +159,9 @@ private theorem eventually_forall_norm_floerConformalJetCoeff_sub_le_of_positive
     (by positivity : 0 < 2 * Real.pi)
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- If the loops of `u` in every positive end chart converge uniformly on `[0, 1]` to loops
-continuous on `[0, 1]`, then beyond some height `T ≥ R` of every end, over the band `t ∈ [0, 1]`,
-the map `u` is bounded. -/
+/-- If the loops of {lean}`u` in every positive end chart converge uniformly on $`[0, 1]` to loops
+continuous on $`[0, 1]`, then beyond some height $`T \ge R` of every end, over the band
+$`t \in [0, 1]`, the map {lean}`u` is bounded. -/
 private theorem exists_forall_norm_le_of_tendstoUniformlyOn_positiveEndChart
     {x : Puncture → ℝ → V} (hx : ∀ q, ContinuousOn (x q) (Icc 0 1)) {u : ℝ × ℝ → V}
     (hux : ∀ q, TendstoUniformlyOn (fun s t ↦ u (positiveEndChart q (s, t))) (x q) atTop
@@ -167,18 +175,19 @@ private theorem exists_forall_norm_le_of_tendstoUniformlyOn_positiveEndChart
     ((le_abs_self _).trans (Finset.single_le_sum (f := fun q' ↦ |Bq q'|)
       (fun _ _ ↦ abs_nonneg _) (Finset.mem_univ q)))⟩
 
-/-- **Continuity of the pair-of-pants operators along a family of data.** Let
-`(J_p, K_{s,p}, K_{t,p})`, for `p` in a subset `s` of a normed space `P`, be a family of Floer data
-on `S` which beyond the height `R` of every end are the end data of the member: in the positive end
-chart `φ'_q` the structures are a fixed `C¹` family `J_q(t)` and the perturbation is the
-pair-of-pants perturbation of period-one Hamiltonians `H_{p,q}`, jointly `C²` in the parameter, the
-time and the point. Suppose that the data are `C¹` (with `C²` Hamiltonians) jointly in the
-parameter, the domain point and the target point along the graph of a map `u` which is `C¹` on `S`,
-at every parameter of `s`, and that beyond the height `R` the map `u` solves the Floer equation of
-every member, its loops in each end chart converging uniformly to a loop `x_q`, continuous on
-`[0, 1]`, with the slice defects of the end Hamiltonians of every member tending uniformly to zero.
-Then the realizations `D_u : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operators of the
-members depend continuously on `p ∈ s` in the operator norm. -/
+/-- *Continuity of the pair-of-pants operators along a family of data.* Let
+$`(J_p, K_{s,p}, K_{t,p})`, for $`p` in a subset {lean}`s` of a normed space {lean}`P`, be a family
+of Floer data on $`S` which beyond the height {lean}`R` of every end are the end data of the member:
+in the positive end chart $`\varphi'_q` the structures are a fixed $`C^1` family $`J_q(t)` and the
+perturbation is the pair-of-pants perturbation of period-one Hamiltonians $`H_{p,q}`, jointly $`C^2`
+in the parameter, the time and the point. Suppose that the data are $`C^1` (with $`C^2`
+Hamiltonians) jointly in the parameter, the domain point and the target point along the graph of a
+map {lean}`u` which is $`C^1` on $`S`, at every parameter of {lean}`s`, and that beyond the height
+{lean}`R` the map {lean}`u` solves the Floer equation of every member, its loops in each end chart
+converging uniformly to a loop $`x_q`, continuous on $`[0, 1]`, with the slice defects of the end
+Hamiltonians of every member tending uniformly to zero. Then the realizations
+$`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operators of the members depend
+continuously on $`p \in s` in the operator norm. -/
 theorem continuousOn_floerConformalSobolevOperator_pairOfPants_family (ω : SymplecticForm V)
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {s : Set P}
     {H : P → Puncture → ℝ → V → ℝ} (hH : ∀ p ∈ s, ∀ q, Periodic (H p q) 1)
@@ -252,18 +261,19 @@ theorem continuousOn_floerConformalSobolevOperator_pairOfPants_family (ω : Symp
   · obtain ⟨q, ζ, ⟨hζ1, hζ2⟩, rfl⟩ := mem_iUnion.1 hzT
     exact hp q ζ hζ1.le (Ico_subset_Icc_self hζ2)
 
-/-- **The Fredholm property and the index of the pair-of-pants operator along a family of data with
-moving end Hamiltonians.** Let `(J_μ, K_{s,μ}, K_{t,μ})`, for `μ` in a preconnected set `P` of real
-parameters, be a family of Floer data on `S` that beyond the height `R` of every end are the end
-data of the member: the fixed structures `J_q(t)` and the pair-of-pants perturbation of period-one
-Hamiltonians `H_{μ,q}`, jointly `C²` in `μ`, the time and the point. Suppose that the data are `C¹`
-(with `C²` Hamiltonians) jointly in the parameter, the domain point and the target point along the
-graph of a `C¹` map `u`, compatible with `ω` along `u`, that the loops `x_q` are nondegenerate
-one-periodic orbits of the end Hamiltonians `H'_{μ,q}` of every member, with `J_q` compatible with
-`ω` along them, and that beyond the height `R` the map `u` solves the Floer equation of every
-member and converges to the orbits `x_q`, with slice defects for the end Hamiltonians of the member
-`μ₀` tending to zero. If the operator of the member `μ₀` is Fredholm, then so is that of every
-member `μ₁ ∈ P`, with the same index. -/
+/-- *The Fredholm property and the index of the pair-of-pants operator along a family of data with
+moving end Hamiltonians.* Let $`(J_{\mu}, K_{s,\mu}, K_{t,\mu})`, for $`\mu` in a preconnected set
+{lean}`P` of real parameters, be a family of Floer data on $`S` that beyond the height {lean}`R` of
+every end are the end data of the member: the fixed structures $`J_q(t)` and the pair-of-pants
+perturbation of period-one Hamiltonians $`H_{\mu,q}`, jointly $`C^2` in $`\mu`, the time and the
+point. Suppose that the data are $`C^1` (with $`C^2` Hamiltonians) jointly in the parameter, the
+domain point and the target point along the graph of a $`C^1` map {lean}`u`, compatible with
+{lean}`ω` along {lean}`u`, that the loops $`x_q` are nondegenerate one-periodic orbits of the end
+Hamiltonians $`H'_{\mu,q}` of every member, with $`J_q` compatible with {lean}`ω` along them, and
+that beyond the height {lean}`R` the map {lean}`u` solves the Floer equation of every member and
+converges to the orbits $`x_q`, with slice defects for the end Hamiltonians of the member {lean}`μ₀`
+tending to zero. If the operator of the member {lean}`μ₀` is Fredholm, then so is that of every
+member $`\mu_1 \in P`, with the same index. -/
 theorem isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_family
     (ω : SymplecticForm V) {P : Set ℝ} (hP : IsPreconnected P) {μ₀ μ₁ : ℝ} (hμ₀ : μ₀ ∈ P)
     (hμ₁ : μ₁ ∈ P) {H : ℝ → Puncture → ℝ → V → ℝ} (hH : ∀ μ ∈ P, ∀ q, Periodic (H μ q) 1)

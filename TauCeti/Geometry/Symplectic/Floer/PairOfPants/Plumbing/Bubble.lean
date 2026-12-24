@@ -8,62 +8,69 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Bubble
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A bubble at every bubbling point of plumbed four-punctured spheres as the neck stretches
 
-Plumb the output end at `∞` of a pair of pants, with Hamiltonians `Ha`, into the input end
-`q ≠ ∞` of a pair of pants with Hamiltonians `Hb`, `Hb q = Ha ∞`, along a neck of length `L`, as
-in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness`. As `L → ∞` these
-four-punctured spheres break into the two pairs of pants: this is the broken-product end of the
-families of four-punctured spheres behind the associativity of the pair-of-pants product. Let `ω`
-be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold, and
-fix a truncation `S_R` of the pair of pants. Smooth solutions `uₖ` of the Floer equation of the
-plumbed perturbation on `Σ_{Lₖ}`, of bounded energy, have a subsequence such that `uₖ` converges
-in `C¹` on an open `Ω ⊆ S_R` of the receiving pair of pants off a finite set `Z`, and
-`uₖ ∘ ψ_{Lₖ}` on an open `Ω' ⊆ S_R` of the inserted one off a finite set `Z'`, to Floer solutions
-`v` and `v'` of the two pairs of pants; every `z ∈ Z` carries a mass `m z ≥ δ`, the energy lost
-there, and likewise every `z ∈ Z'` a mass `m' z`, with
-`∫_{Ω \ Z} ρ(v) + ∑ m z + ∫_{Ω' \ Z'} ρ'(v') + ∑ m' z ≤ E` (in the
-namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_plumbedPerturbation`).
+Plumb the output end at $`\infty` of a pair of pants, with Hamiltonians $`H_a`, into the input end
+$`q \ne \infty` of a pair of pants with Hamiltonians $`H_b`, $`H_b(q) = H_a(\infty)`, along a neck
+of length $`L`, as in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness`.
+As $`L \to \infty` these four-punctured spheres break into the two pairs of pants: this is the
+broken-product end of the families of four-punctured spheres behind the associativity of the
+pair-of-pants product. Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as
+a closed symplectic manifold, and fix a truncation $`S_R` of the pair of pants. Smooth solutions
+$`u_k` of the Floer equation of the plumbed perturbation on $`\Sigma_{L_k}`, of bounded energy, have
+a subsequence such that $`u_k` converges in $`C^1` on an open $`\Omega \subseteq S_R` of the
+receiving pair of pants off a finite set $`Z`, and $`u_k \circ \psi_{L_k}` on an open
+$`\Omega' \subseteq S_R` of the inserted one off a finite set $`Z'`, to Floer solutions $`v` and
+$`v'` of the two pairs of pants; every $`z \in Z` carries a mass $`m z \ge \delta`, the energy lost
+there, and likewise every $`z \in Z'` a mass $`m'(z)`, with
+$`\int_{\Omega \setminus Z} \rho(v) + \sum m(z) + \int_{\Omega' \setminus Z'} \rho'(v') + \sum m'(z) \le E`
+(in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_plumbedPerturbation)}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_plumbedPerturbation`).
 
-This file proves that, when the frozen structures `J(z, ·)` and `J'(z, ·)` of the two pieces are
-smooth almost complex structures over `S_R`, each bubbling point of either piece carries a bubble,
-whose area is at most the energy lost there
-(`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_plumbedPerturbation`, in
-the same namespace): along a further subsequence, the solutions on the receiving piece, rescaled at
-points `cₙ → z` by factors `εₙ → 0`, converge to a smooth plane `w : ℝ × ℝ → M`, holomorphic for
-`J(z, ·)`, whose area `∫ ω(∂ₛw, ∂ₜw)` lies between a quantum `κ z > 0`, fixed with the data before
-the sequence, and the mass `m z`; on the inserted piece the same holds for the maps
-`uₖ ∘ ψ_{Lₖ}`, the structure `J'(z, ·)`, a quantum `κ' z` and the mass `m' z`.
+This file proves that, when the frozen structures $`J(z, \cdot)` and $`J'(z, \cdot)` of the two
+pieces are smooth almost complex structures over $`S_R`, each bubbling point of either piece carries
+a bubble, whose area is at most the energy lost there
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_plumbedPerturbation)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_plumbedPerturbation`,
+in the same namespace): along a further subsequence, the solutions on the receiving piece, rescaled
+at points $`c_n \to z` by factors $`\varepsilon_n \to 0`, converge to a smooth plane
+$`w : \mathbb{R} \times \mathbb{R} \to M`, holomorphic for $`J(z, \cdot)`, whose area
+$`\int \omega(\partial_s w, \partial_t w)` lies between a quantum $`\kappa z > 0`, fixed with the
+data before the sequence, and the mass $`m(z)`; on the inserted piece the same holds for the maps
+$`u_k \circ \psi_{L_k}`, the structure $`J'(z, \cdot)`, a quantum $`\kappa' z` and the mass
+$`m'(z)`.
 
-On each piece the data do not depend on the neck length: on `S_R` the plumbed perturbation is the
-perturbation of the receiving pair of pants, and the plumbing map `ψ_L`, which is holomorphic,
-pulls it back to the perturbation of the inserted one (`TauCeti.SmoothTwoForm`,
-`contMDiffOn_and_isComplexLinearMap_of_plumbedPerturbation` and
-`contMDiffOn_and_isComplexLinearMap_comp_realChart_plumbingMap`). So the bubbles of Floer pairs of
-pants on a truncation
-(`exists_pos_forall_exists_rescale_lintegral_eval₂_le_of_subset_truncation`, in the same
-namespace) apply on each piece, on the compact truncation `S_R`, where the structures are
-uniformly tame and the Hamiltonian vector fields bounded; they come with the upper bound by the
+On each piece the data do not depend on the neck length: on $`S_R` the plumbed perturbation is the
+perturbation of the receiving pair of pants, and the plumbing map $`\psi_L`, which is holomorphic,
+pulls it back to the perturbation of the inserted one ({name}`TauCeti.SmoothTwoForm`,
+{name (full := TauCeti.SmoothTwoForm.contMDiffOn_and_isComplexLinearMap_of_plumbedPerturbation)}`contMDiffOn_and_isComplexLinearMap_of_plumbedPerturbation`
+and
+{name (full := TauCeti.SmoothTwoForm.contMDiffOn_and_isComplexLinearMap_comp_realChart_plumbingMap)}`contMDiffOn_and_isComplexLinearMap_comp_realChart_plumbingMap`).
+So the bubbles of Floer pairs of pants on a truncation
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_of_subset_truncation)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_of_subset_truncation`,
+in the same namespace) apply on each piece, on the compact truncation $`S_R`, where the structures
+are uniformly tame and the Hamiltonian vector fields bounded; they come with the upper bound by the
 mass.
 
-When `ω` is closed and `M` Hausdorff, each bubble extends, by the removal of its singularity at
-infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen structure, whose
-class in `π₂(M)` has symplectic area between the quantum and the mass lost at its bubbling point
-(`exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_plumbedPerturbation`, in the
-same namespace, from
-`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le` in
-`TauCeti.SmoothTwoForm`).
-Iterating the spheres to sphere trees and the Floer cylinders breaking off along the neck are not
-treated here.
+When $`\omega` is closed and $`M` Hausdorff, each bubble extends, by the removal of its singularity
+at infinity, to a smooth map of the Riemann sphere, pseudoholomorphic for the frozen structure,
+whose class in $`\pi_2(M)` has symplectic area between the quantum and the mass lost at its bubbling
+point
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_plumbedPerturbation)}`exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_plumbedPerturbation`,
+in the same namespace, from
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le)}`IsNondegenerate.exists_rescale_sphereIntegral_mem_Icc_of_mul_norm_mvfderiv_sq_le`
+in {name}`TauCeti.SmoothTwoForm`). Iterating the spheres to sphere trees and the Floer cylinders
+breaking off along the neck are not treated here.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates) and Section 8.1 (bubbles of inhomogeneous
   equations for the frozen structure).
 -/
@@ -84,24 +91,29 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {Ha Hb : Puncture → ℝ → M → ℝ} {q : Puncture}
 
-/-- **Gromov–Floer compactness at the long-neck end of plumbed four-punctured spheres in a closed
-manifold, with a bubble at every bubbling point.** Under the hypotheses of the energy theorem for
-the limits (`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_plumbedPerturbation`),
-let moreover every frozen structure `J(z, ·)` and `J'(z, ·)`, `z ∈ S_R`, be a smooth almost complex
-structure. There are a threshold `δ > 0` and quanta `κ z > 0` and `κ' z > 0` with the following
-property. Let `uₖ` be smooth solutions of the Floer equation of the plumbed perturbation on the
-four-punctured spheres `Σ_{Lₖ}`, with neck lengths `Lₖ > 4` and `Lₖ ≥ 2R + 2`, for structures
-`Jₖ(z, u)`, and with Floer energy at most `E`, and let `Ω` and `Ω'` be open subsets of the
-truncation `S_R`, on which `Jₖ = J` and `Jₖ ∘ ψ_{Lₖ} = J'` respectively. Then the subsequence `σ`,
-the bubbling points `Z ⊆ Ω` and `Z' ⊆ Ω'`, the `C¹` limits `v` and `v'` and the masses `m` and `m'`
-of that theorem can be chosen so that, besides its conclusions:
+/-- *Gromov–Floer compactness at the long-neck end of plumbed four-punctured spheres in a closed
+manifold, with a bubble at every bubbling point.* Under the hypotheses of the energy theorem for the
+limits
+({name}`exists_pos_forall_tendsto_setIntegral_and_setIntegral_add_sum_le_plumbedPerturbation`), let
+moreover every frozen structure $`J(z, \cdot)` and $`J'(z, \cdot)`, $`z \in S_R`, be a smooth almost
+complex structure. There are a threshold $`\delta > 0` and quanta $`\kappa z > 0` and
+$`\kappa' z > 0` with the following property. Let $`u_k` be smooth solutions of the Floer equation
+of the plumbed perturbation on the four-punctured spheres $`\Sigma_{L_k}`, with neck lengths
+$`L_k > 4` and $`L_k \ge 2R + 2`, for structures $`J_k(z, u)`, and with Floer energy at most
+{lean}`E`, and let $`\Omega` and $`\Omega'` be open subsets of the truncation $`S_R`, on which
+$`J_k = J` and $`J_k \circ \psi_{L_k} = J'` respectively. Then the subsequence $`\sigma`, the
+bubbling points $`Z \subseteq \Omega` and $`Z' \subseteq \Omega'`, the $`C^1` limits $`v` and $`v'`
+and the masses $`m` and $`m'` of that theorem can be chosen so that, besides its conclusions:
 
-* every `z ∈ Z` carries a bubble: there are a further subsequence `ψ`, centres `cₙ → z`, scales
-  `εₙ > 0` with `εₙ → 0` and a smooth plane `w`, holomorphic for the frozen structure `J(z, ·)`,
-  such that the rescaled maps `y ↦ u_{σ (ψ n)}(cₙ + εₙ y)` converge to `w` locally uniformly
-  through `e`, and the area `∫ ω(∂ₛw, ∂ₜw)` of `w` lies between `κ z` and the mass `m z`;
-* every `z ∈ Z'` carries a bubble in the same way for the maps `uₖ ∘ ψ_{Lₖ}` on the inserted pair
-  of pants, holomorphic for `J'(z, ·)`, with area between `κ' z` and the mass `m' z`. -/
+* every $`z \in Z` carries a bubble: there are a further subsequence $`\psi`, centres $`c_n \to z`,
+  scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0` and a smooth plane $`w`, holomorphic for
+  the frozen structure $`J(z, \cdot)`, such that the rescaled maps
+  $`y \mapsto u_{\sigma(\psi(n))}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly through
+  {lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies between
+  $`\kappa z` and the mass $`m(z)`;
+* every $`z \in Z'` carries a bubble in the same way for the maps $`u_k \circ \psi_{L_k}` on the
+  inserted pair of pants, holomorphic for $`J'(z, \cdot)`, with area between $`\kappa' z` and the
+  mass $`m'(z)`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_plumbedPerturbation
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -284,21 +296,22 @@ theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_
       (fun n ↦ hua (σ n)) (fun n w hw ↦ hJΩ' (σ n) w hw ▸ hfla (σ n) w hw) (hconc' z hz) hint'
       (hm' z hz), hmE⟩
 
-/-- **Gromov–Floer compactness at the long-neck end of plumbed four-punctured spheres in a closed
-manifold, with a pseudoholomorphic sphere at every bubbling point.** Under the hypotheses of
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_plumbedPerturbation`, and if
-moreover `ω` is closed and `M` Hausdorff, the conclusions of that theorem hold with each bubble
-replaced by a sphere:
+/-- *Gromov–Floer compactness at the long-neck end of plumbed four-punctured spheres in a closed
+manifold, with a pseudoholomorphic sphere at every bubbling point.* Under the hypotheses of
+{name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_plumbedPerturbation`,
+and if moreover {lean}`ω` is closed and {lean}`M` Hausdorff, the conclusions of that theorem hold
+with each bubble replaced by a sphere:
 
-* every `z ∈ Z` carries a smooth map `b` of the Riemann sphere, pseudoholomorphic for a smooth
-  almost complex structure `J₀` equal to the frozen structure `J(z, ·)` of the receiving pair of
-  pants, to which the solutions rescaled at points `cₙ → z` by factors `εₙ → 0` converge locally
-  uniformly through `e` on the plane, read in the real coordinates `y = (Re ζ, Im ζ)`; the
-  symplectic area `ω(B)` of its class `B = b_*[S²] ∈ π₂(M, b ∞)` lies between the quantum `κ z`
-  and the mass `m z` lost at `z`;
-* every `z ∈ Z'` carries such a sphere for the maps `uₖ ∘ ψ_{Lₖ}` on the inserted pair of pants,
-  pseudoholomorphic for a smooth structure equal to `J'(z, ·)`, whose class has area between
-  `κ' z` and `m' z`.
+* every $`z \in Z` carries a smooth map $`b` of the Riemann sphere, pseudoholomorphic for a smooth
+  almost complex structure $`J_0` equal to the frozen structure $`J(z, \cdot)` of the receiving pair
+  of pants, to which the solutions rescaled at points $`c_n \to z` by factors $`\varepsilon_n \to 0`
+  converge locally uniformly through {lean}`e` on the plane, read in the real coordinates
+  $`y = (\operatorname{Re} \zeta, \operatorname{Im} \zeta)`; the symplectic area $`\omega(B)` of its
+  class $`B = b_*[S^2] \in \pi_2(M, b(\infty))` lies between the quantum $`\kappa z` and the mass
+  $`m(z)` lost at $`z`;
+* every $`z \in Z'` carries such a sphere for the maps $`u_k \circ \psi_{L_k}` on the inserted pair
+  of pants, pseudoholomorphic for a smooth structure equal to $`J'(z, \cdot)`, whose class has area
+  between $`\kappa' z` and $`m'(z)`.
 
 In particular every sphere bubbling off at this end has a class of positive area. -/
 theorem exists_pos_forall_exists_sphereIntegral_mem_Icc_subseq_off_finset_plumbedPerturbation

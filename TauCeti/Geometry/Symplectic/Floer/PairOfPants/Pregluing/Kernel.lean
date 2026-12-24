@@ -8,59 +8,67 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Linearization
 import TauCeti.Geometry.Symplectic.Floer.Translation.Sobolev
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the linearized operator along the pre-glued pair of pants
 
-Let `u` be a Floer pair of pants on `S = ℂ ∖ {0, 1}`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose
-end `q` converges exponentially to a one-periodic orbit `x`, and let `v` be a Floer cylinder
-breaking off that end at `x`. Gluing the broken configuration `(u, v)` starts from the pre-glued
-pair of pants `w_R = preglueEnd q x u v R` (`TauCeti.Floer.preglueEnd`), and the expected tangent
-space of the glued solutions near `w_R` is the kernel of the realization
-`D_{w_R} : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operator along `w_R`, for the
-cylindrical weight. When `D_u` and `D_v` have bounded right inverses, so do the operators `D_{w_R}`
-for long necks, with norms bounded independently of `R`, and
-`dim ker D_{w_R} = dim ker D_u + dim ker D_v`
-(`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`, in the
-namespace `TauCeti.SymplecticForm`). This file identifies the kernel itself, in the same
-namespace.
+Let $`u` be a Floer pair of pants on $`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose end $`q` converges exponentially to a
+one-periodic orbit $`x`, and let $`v` be a Floer cylinder breaking off that end at $`x`. Gluing the
+broken configuration $`(u, v)` starts from the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`), and the
+expected tangent space of the glued solutions near $`w_R` is the kernel of the realization
+$`D_{w_R} : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operator along $`w_R`, for the
+cylindrical weight. When $`D_u` and $`D_v` have bounded right inverses, so do the operators
+$`D_{w_R}` for long necks, with norms bounded independently of $`R`, and
+$`\dim \ker D_{w_R} = \dim \ker D_u + \dim \ker D_v`
+({name (full := TauCeti.SymplecticForm.eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd)}`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`,
+in the namespace {name}`TauCeti.SymplecticForm`). This file identifies the kernel itself, in the
+same namespace.
 
-* **The kernel is glued from the kernels of the pieces.** Pregluing `ξ₁ ∈ ker D_u` and
-  `ξ₂ ∈ ker D_v` gives `ξ₁ + transfer (β_R ξ₂(· - 2R, ·))`
-  (`TauCeti.ConformalBandChart.endPreglue` along `TauCeti.Floer.farEndTransfer`, with the zero
-  stabilizers), the cylinder section translated along the neck, cut off and transferred to the
-  end `q`. Its projection `p ↦ p - Q (D_{w_R} p)` to the kernel along the range of a right inverse
-  `Q` of `D_{w_R}` is a linear bijection from `ker D_u × ker D_v` onto `ker D_{w_R}`, for every
-  bound `C₁`, every large `R` and every right inverse of norm at most `C₁`
-  (`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`).
+* *The kernel is glued from the kernels of the pieces.* Pregluing $`\xi_1 \in \ker D_u` and
+  $`\xi_2 \in \ker D_v` gives $`\xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))`
+  ({name}`TauCeti.ConformalBandChart.endPreglue` along {name}`TauCeti.Floer.farEndTransfer`, with
+  the zero stabilizers), the cylinder section translated along the neck, cut off and transferred to
+  the end $`q`. Its projection $`p \mapsto p - Q (D_{w_R} p)` to the kernel along the range of a
+  right inverse $`Q` of $`D_{w_R}` is a linear bijection from $`\ker D_u \times \ker D_v` onto
+  $`\ker D_{w_R}`, for every bound $`C_1`, every large $`R` and every right inverse of norm at most
+  $`C_1`
+  ({forward (full := TauCeti.SymplecticForm.eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd)}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`).
   This is the gluing isomorphism of the kernels at an end
-  (`TauCeti.Floer.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective`) applied to
-  the coefficient fields of `D_u`, of `D_v` read in the end chart and of `D_{w_R}`, which satisfy
-  its hypotheses by `exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`. Read
-  in the end chart, `D_v` is followed by the invertible multiplication by a rotation, which does
-  not change its kernel (`ker_jetOperator_endModelRotation_comp_floerJetCoeff_of_contDiff`).
+  ({name}`TauCeti.Floer.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective`) applied
+  to the coefficient fields of $`D_u`, of $`D_v` read in the end chart and of $`D_{w_R}`, which
+  satisfy its hypotheses by
+  {name (full := TauCeti.SymplecticForm.exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued)}`exists_forall_pos_eventually_floerConformalJetCoeff_preglueEnd_glued`.
+  Read in the end chart, $`D_v` is followed by the invertible multiplication by a rotation, which
+  does not change its kernel
+  ({forward (full := TauCeti.SymplecticForm.ker_jetOperator_endModelRotation_comp_floerJetCoeff_of_contDiff)}`ker_jetOperator_endModelRotation_comp_floerJetCoeff_of_contDiff`).
   The bijection is proved once, for any family of data and maps whose coefficient fields are glued
-  from those of `D_u` and of the rotated operator along a cylinder of an `s`-dependent Hamiltonian
-  (`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`). The pre-glued pair of
-  pants with fixed data is one instance; a pair of pants glued to a continuation cylinder is
-  another (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Kernel`).
-* **A rigid pair of pants and an index-one cylinder.** The boundary of a one-dimensional moduli
-  space of pairs of pants consists of the rigid pairs of pants with an index-one Floer cylinder
-  broken off at an end. If `D_u` is onto with zero kernel and `D_v` is onto with a one-dimensional
-  kernel, that kernel is spanned by the infinitesimal translation `∂s v`
-  (`exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one`),
-  and the kernel of `D_{w_R}` is the line spanned by the glued translation of `v`, its pregluing
-  projected to the kernel, for every large `R`
-  (`exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton`).
-  Unlike a broken Floer trajectory, whose glued kernel is spanned by the translations of both
-  levels (`exists_eventually_ker_floerSobolevOperator_preglue_eq_span_pair`), a pair of pants has
-  no translations, so here the kernel is a single line.
+  from those of $`D_u` and of the rotated operator along a cylinder of an $`s`-dependent Hamiltonian
+  ({forward (full := TauCeti.SymplecticForm.eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued)}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued`).
+  The pre-glued pair of pants with fixed data is one instance; a pair of pants glued to a
+  continuation cylinder is another
+  ({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Kernel`).
+* *A rigid pair of pants and an index-one cylinder.* The boundary of a one-dimensional moduli space
+  of pairs of pants consists of the rigid pairs of pants with an index-one Floer cylinder broken off
+  at an end. If $`D_u` is onto with zero kernel and $`D_v` is onto with a one-dimensional kernel,
+  that kernel is spanned by the infinitesimal translation $`\partial s v`
+  ({name (full := TauCeti.SymplecticForm.exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one)}`exists_ker_floerSobolevOperator_eq_span_singleton_of_finrank_eq_one`),
+  and the kernel of $`D_{w_R}` is the line spanned by the glued translation of $`v`, its pregluing
+  projected to the kernel, for every large $`R`
+  ({forward (full := TauCeti.SymplecticForm.exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton)}`exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton`).
+  Unlike a broken Floer trajectory, whose glued kernel is spanned by the translations of both levels
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing.Translation")}`TauCeti.SymplecticForm.exists_eventually_ker_floerSobolevOperator_preglue_eq_span_pair`),
+  a pair of pants has no translations, so here the kernel is a single line.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the kernel of the linearized operator along a pre-glued curve.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of the pair of pants.
 -/
 
@@ -75,10 +83,10 @@ open Floer ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Read in the end chart, the operator of the cylinder piece is `D_v` followed by the invertible
-multiplication by the rotation `a' + b' J_t(v)` of the end chart, so it has the kernel of `D_v`.
-Here `D_v` is the linearized operator of the Floer data `(J_t, 0, H_{(s, t)})` for a jointly `C²`
-Hamiltonian `H_{(s, t)}`, such as a continuation homotopy. -/
+/-- Read in the end chart, the operator of the cylinder piece is $`D_v` followed by the invertible
+multiplication by the rotation $`a' + b' J_t(v)` of the end chart, so it has the kernel of $`D_v`.
+Here $`D_v` is the linearized operator of the Floer data $`(J_t, 0, H_{(s, t)})` for a jointly
+$`C^2` Hamiltonian $`H_{(s, t)}`, such as a continuation homotopy. -/
 theorem ker_jetOperator_endModelRotation_comp_floerJetCoeff_of_contDiff (ω : SymplecticForm V)
     (q : Puncture) {Hv : ℝ × ℝ → V → ℝ} (hHv : ContDiff ℝ 2 (uncurry Hv))
     {Jq : ℝ → V → AlmostComplexStructure V}
@@ -98,8 +106,9 @@ theorem ker_jetOperator_endModelRotation_comp_floerJetCoeff_of_contDiff (ω : Sy
     (.of_forall fun ζ ↦ Function.LeftInverse.injective
       (DFunLike.congr_fun (endModelRotation_neg_comp_endModelRotation q _ ζ))) _
 
-/-- Read in the end chart, the operator of the cylinder piece is `D_v` followed by the invertible
-multiplication by the rotation `a' + b' J_t(v)` of the end chart, so it has the kernel of `D_v`. -/
+/-- Read in the end chart, the operator of the cylinder piece is $`D_v` followed by the invertible
+multiplication by the rotation $`a' + b' J_t(v)` of the end chart, so it has the kernel of $`D_v`.
+-/
 theorem ker_jetOperator_endModelRotation_comp_floerJetCoeff (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (q : Puncture) (hHs : ContDiff ℝ 2 (uncurry (H q)))
     {Jq : ℝ → V → AlmostComplexStructure V}
@@ -119,8 +128,9 @@ theorem ker_jetOperator_endModelRotation_comp_floerJetCoeff (ω : SymplecticForm
     (contDiff_uncurry_positiveEndHamiltonian_snd hHs)
     hJq hv hvB
 
-/-- If `D_v` has a finite-dimensional kernel, so has the operator of the cylinder piece read in the
-end chart, for the Floer data `(J_t, 0, H_{(s, t)})` of a jointly `C²` Hamiltonian `H_{(s, t)}`. -/
+/-- If $`D_v` has a finite-dimensional kernel, so has the operator of the cylinder piece read in the
+end chart, for the Floer data $`(J_t, 0, H_{(s, t)})` of a jointly $`C^2` Hamiltonian $`H_{(s, t)}`.
+-/
 theorem finiteDimensional_ker_jetOperator_endModelRotation_comp_floerJetCoeff_of_contDiff
     (ω : SymplecticForm V) (q : Puncture) {Hv : ℝ × ℝ → V → ℝ} (hHv : ContDiff ℝ 2 (uncurry Hv))
     {Jq : ℝ → V → AlmostComplexStructure V}
@@ -137,7 +147,7 @@ theorem finiteDimensional_ker_jetOperator_endModelRotation_comp_floerJetCoeff_of
   rw [ker_jetOperator_endModelRotation_comp_floerJetCoeff_of_contDiff ω q hHv hJq hv hvB]
   infer_instance
 
-/-- If `D_v` has a finite-dimensional kernel, so has the operator of the cylinder piece read in the
+/-- If $`D_v` has a finite-dimensional kernel, so has the operator of the cylinder piece read in the
 end chart. -/
 theorem finiteDimensional_ker_jetOperator_endModelRotation_comp_floerJetCoeff
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (q : Puncture)
@@ -159,13 +169,14 @@ theorem finiteDimensional_ker_jetOperator_endModelRotation_comp_floerJetCoeff
     (contDiff_uncurry_positiveEndHamiltonian_snd hHs)
     hJq hv hvB
 
-/-- **The kernel is glued from the kernels of the pieces, for a glued coefficient field.** Under
-the hypotheses of `exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`,
-suppose moreover that the kernels of `D_u` and `D_v` are finite-dimensional. Then for every bound
-`C₁`, every large `R` and every right inverse `Q` of `D_{w_R}` with `‖Q‖ ≤ C₁`, the map sending
-`(ξ₁, ξ₂) ∈ ker D_u × ker D_v` to `p - Q (D_{w_R} p)`, where
-`p = ξ₁ + transfer (β_R ξ₂(· - 2R, ·))` is their pregluing at the end `q`
-(`TauCeti.ConformalBandChart.endPreglue`), is a bijection onto `ker D_{w_R}`. -/
+/-- *The kernel is glued from the kernels of the pieces, for a glued coefficient field.* Under the
+hypotheses of {name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_of_glued`,
+suppose moreover that the kernels of $`D_u` and $`D_v` are finite-dimensional. Then for every bound
+{lean}`C₁`, every large $`R` and every right inverse $`Q` of $`D_{w_R}` with $`\|Q\| \le C_1`, the
+map sending $`(\xi_1, \xi_2) \in \ker D_u \times \ker D_v` to $`p - Q (D_{w_R} p)`, where
+$`p = \xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))` is their pregluing at the
+end {lean}`q` ({name}`TauCeti.ConformalBandChart.endPreglue`), is a bijection onto $`\ker D_{w_R}`.
+-/
 theorem eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued
     (ω : SymplecticForm V) (q : Puncture) {Jq : ℝ → V → AlmostComplexStructure V}
     (hJq : ContDiff ℝ 1 fun p : ℝ × V ↦ (Jq p.1 p.2).toLinearMap.toContinuousLinearMap)
@@ -260,16 +271,17 @@ theorem eventually_forall_projKerOfRightInverse_endPreglue_bijective_of_glued
   rw [floerConformalSobolevOperator_def, floerConformalSobolevOperator_def, ← hker]
   exact hbij R hR _ hM' hM'B hcore hend
 
-/-- **The kernel along the pre-glued pair of pants is glued from the kernels of the pieces.**
-Under the hypotheses of
-`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`, for every
-bound `C₁`, every large gluing parameter `R` and every right inverse `Q` of the linearized
-operator `D_{w_R}` along the pre-glued pair of pants `w_R = preglueEnd q x u v R` with `‖Q‖ ≤ C₁`,
-the map sending `(ξ₁, ξ₂) ∈ ker D_u × ker D_v` to `p - Q (D_{w_R} p)`, where
-`p = ξ₁ + transfer (β_R ξ₂(· - 2R, ·))` is their pregluing at the end `q`
-(`TauCeti.ConformalBandChart.endPreglue`), is a bijection onto `ker D_{w_R}`. Right inverses of
-norm bounded independently of `R` exist
-(`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`). -/
+/-- *The kernel along the pre-glued pair of pants is glued from the kernels of the pieces.* Under
+the hypotheses of
+{name}`eventually_finiteDimensional_and_finrank_ker_floerConformalSobolevOperator_preglueEnd`, for
+every bound {lean}`C₁`, every large gluing parameter $`R` and every right inverse $`Q` of the
+linearized operator $`D_{w_R}` along the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` with $`\|Q\| \le C_1`, the map sending
+$`(\xi_1, \xi_2) \in \ker D_u \times \ker D_v` to $`p - Q (D_{w_R} p)`, where
+$`p = \xi_1 + \operatorname{transfer}(\beta_R \xi_2(\cdot - 2R, \cdot))` is their pregluing at the
+end {lean}`q` ({name}`TauCeti.ConformalBandChart.endPreglue`), is a bijection onto $`\ker D_{w_R}`.
+Right inverses of norm bounded independently of $`R` exist
+({name}`exists_eventually_exists_rightInverse_floerConformalSobolevOperator_preglueEnd`). -/
 theorem eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (q : Puncture) (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}
@@ -352,15 +364,16 @@ theorem eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd
     hv hvB hM hMG hNG (Ks' := fun _ ↦ Ks) (Kt' := fun _ ↦ Kt) (w := preglueEnd q x u v) hglued
     hQu hQv C₁
 
-/-- **The kernel along a rigid pair of pants glued to an index-one cylinder.** Under the
-hypotheses of `eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`, with `v`
-of class `C³`, suppose that `D_u` has zero kernel, so that `u` is a rigid regular pair of pants,
-and that `D_v` has a one-dimensional kernel, as for a regular Floer cylinder of index one, that
-`v` is not stationary, `∂s v ≠ 0` somewhere, and that the jet of `∂s v` is square integrable on
-the cylinder. Then the class `ξ` of the jet of `∂s v` is a nonzero element of `W^{1,2}`, and for
-every bound `C₁`, every large gluing parameter `R` and every right inverse `Q` of `D_{w_R}` with
-`‖Q‖ ≤ C₁`, the kernel of `D_{w_R}` is the line spanned by the glued translation
-`p - Q (D_{w_R} p)`, `p = transfer (β_R ξ(· - 2R, ·))` the pregluing of `(0, ξ)`. -/
+/-- *The kernel along a rigid pair of pants glued to an index-one cylinder.* Under the hypotheses of
+{name}`eventually_forall_projKerOfRightInverse_endPreglue_bijective_preglueEnd`, with {lean}`v` of
+class $`C^3`, suppose that $`D_u` has zero kernel, so that {lean}`u` is a rigid regular pair of
+pants, and that $`D_v` has a one-dimensional kernel, as for a regular Floer cylinder of index one,
+that {lean}`v` is not stationary, $`\partial s v \ne 0` somewhere, and that the jet of
+$`\partial s v` is square integrable on the cylinder. Then the class $`\xi` of the jet of
+$`\partial s v` is a nonzero element of $`W^{1,2}`, and for every bound $`C_1`, every large gluing
+parameter $`R` and every right inverse $`Q` of $`D_{w_R}` with $`\|Q\| \le C_1`, the kernel of
+$`D_{w_R}` is the line spanned by the glued translation $`p - Q (D_{w_R} p)`,
+$`p = \operatorname{transfer}(\beta_R \xi(\cdot - 2R, \cdot))` the pregluing of $`(0, \xi)`. -/
 theorem exists_forall_eventually_ker_floerConformalSobolevOperator_preglueEnd_eq_span_singleton
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (q : Puncture) (hHs : ContDiff ℝ 2 (uncurry (H q))) {Jq : ℝ → V → AlmostComplexStructure V}

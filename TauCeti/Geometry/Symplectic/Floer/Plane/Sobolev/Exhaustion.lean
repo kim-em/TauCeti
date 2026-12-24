@@ -7,49 +7,57 @@ module
 
 public import TauCeti.Analysis.Sobolev.Conformal.Exhaustion
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Sobolev.Transfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maps with `Lᵖ` orthonormal jets lie in `W^{1,p}` of a PSS plane
+# Maps with $`L^p` orthonormal jets lie in $`W^{1,p}` of a PSS plane
 
-The Floer operator of a PSS plane is realized on the Sobolev space `W^{1,p}(ℂ, V)` of the metric
-`ρ |dw|²` for the cylindrical weight `ρ(w) = (1 + |w|²)⁻¹`
-(`TauCeti.Floer.PSSPlane.cylindricalWeight`), the closure of the orthonormal jets of the compactly
-supported test sections (`TauCeti.ConformalSobolev.W1p V univ ρ p`). The gluing theorem for a Floer
-cylinder glued to the end of a Floer plane describes the solutions `w_R + ξ` near the pre-glued
-plane `w_R` through elements `ξ` of this space (`TauCeti.Floer.PSSPlane.`
-`exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq`). To apply
-it to an actual solution `w`, the difference `w - w_R`, which is not compactly supported, must be
-shown to be such an element. This file proves that every `C²` map with an `Lᵖ` orthonormal jet is
-one, as `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Exhaustion` does for the pair of
-pants.
+The Floer operator of a PSS plane is realized on the Sobolev space $`W^{1,p}(\mathbb{C}, V)` of the
+metric $`\rho |dw|^2` for the cylindrical weight $`\rho(w) = (1 + |w|^2)^{-1}`
+({name}`TauCeti.Floer.PSSPlane.cylindricalWeight`), the closure of the orthonormal jets of the
+compactly supported test sections ({name}`TauCeti.ConformalSobolev.W1p` with values in $`V` on
+$`U = \mathbb{C}`, weight $`\rho` and exponent $`p`). The gluing theorem for a Floer
+cylinder glued to the end of a Floer plane describes the solutions $`w_R + \xi` near the pre-glued
+plane $`w_R` through elements $`\xi` of this space
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.GluedSolution")}`TauCeti.Floer.PSSPlane.exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq`
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.GluedSolution`). To apply it
+to an actual solution $`w`, the difference $`w - w_R`, which is not compactly supported, must be
+shown to be such an element. This file proves that every $`C^2` map with an $`L^p` orthonormal jet
+is one, as {module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Exhaustion` does
+for the pair of pants.
 
-* **The end cutoffs have bounded gradient in the metric.** The end cutoff
-  `β_T = TauCeti.Floer.PSSPlane.endCutoff T` is the radial cutoff `ψ(e^{-4πT} |w|² - 1)`. Its
-  derivative vanishes where `|w|² ≤ e^{4πT}`, and `|w| ‖dβ_T‖` is bounded uniformly in `T`
-  (`TauCeti.Floer.PSSPlane.exists_endCutoff_bound`). For `T ≥ 0` the derivative is therefore
-  supported where `|w| ≥ 1`, on which `ρ^(-1/2) = √(1 + |w|²) ≤ √2 |w|`. So `ρ^(-1/2) ‖dβ_T‖` is
-  bounded on the plane uniformly in `T ≥ 0`
-  (`TauCeti.Floer.PSSPlane.exists_forall_inv_sqrt_cylindricalWeight_mul_norm_fderiv_endCutoff_le`).
-* **Membership.** The cutoffs `1 - β_{n+1}` are compactly supported, equal to `1` on the discs
-  `|w|² < e^{4π(n+1)}`, which exhaust the plane, and have gradients bounded in the metric. So for
-  `1 ≤ p < ∞` every `C²` map `ξ` with orthonormal jet in `Lᵖ(ℂ, ρ ds dt)` has the class of that jet
-  in `W^{1,p}(ℂ, V)` (`TauCeti.Floer.PSSPlane.toLp_orthonormalJet_mem_W1p`, from
-  `TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_exhaustion`).
-* **Small elements.** Consequently, if `C²` maps `f k` have orthonormal jets whose `Lᵖ` norms tend
-  to zero, then for every `r > 0` their jets are eventually elements of `W^{1,p}(ℂ, V)` of norm at
-  most `r` (`TauCeti.ConformalSobolev.eventually_exists_ae_eq_orthonormalJet_and_norm_le`, given
-  this membership), the form of the hypothesis `‖ξ‖ ≤ r` of the gluing theorem.
+* *The end cutoffs have bounded gradient in the metric.* The end cutoff $`\beta_T` =
+  {name}`TauCeti.Floer.PSSPlane.endCutoff` $`T` is the radial cutoff $`\psi(e^{-4\pi T} |w|^2 - 1)`.
+  Its derivative vanishes where $`|w|^2 \le e^{4\pi T}`, and $`|w| \|d\beta_T\|` is bounded
+  uniformly in $`T` ({name}`TauCeti.Floer.PSSPlane.exists_endCutoff_bound`). For $`T \ge 0` the
+  derivative is therefore supported where $`|w| \ge 1`, on which
+  $`\rho^{-1/2} = \sqrt{1 + |w|^2} \le \sqrt{2} |w|`. So $`\rho^{-1/2} \|d\beta_T\|` is bounded on
+  the plane uniformly in $`T \ge 0`
+  ({forward}`TauCeti.Floer.PSSPlane.exists_forall_inv_sqrt_cylindricalWeight_mul_norm_fderiv_endCutoff_le`).
+* *Membership.* The cutoffs $`1 - \beta_{n+1}` are compactly supported, equal to $`1` on the discs
+  $`|w|^2 < e^{4\pi(n+1)}`, which exhaust the plane, and have gradients bounded in the metric. So
+  for $`1 \le p < \infty` every $`C^2` map $`\xi` with orthonormal jet in
+  $`L^p(\mathbb{C}, \rho ds dt)` has the class of that jet in $`W^{1,p}(\mathbb{C}, V)`
+  ({forward}`TauCeti.Floer.PSSPlane.toLp_orthonormalJet_mem_W1p`, from
+  {name}`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_exhaustion`).
+* *Small elements.* Consequently, if $`C^2` maps $`f(k)` have orthonormal jets whose $`L^p` norms
+  tend to zero, then for every $`r > 0` their jets are eventually elements of
+  $`W^{1,p}(\mathbb{C}, V)` of norm at most $`r`
+  ({name}`TauCeti.ConformalSobolev.eventually_exists_ae_eq_orthonormalJet_and_norm_le`, given this
+  membership), the form of the hypothesis $`\|\xi\| \le r` of the gluing theorem.
 
 ## Main results
 
-* `TauCeti.Floer.PSSPlane.exists_forall_inv_sqrt_cylindricalWeight_mul_norm_fderiv_endCutoff_le`:
+* {forward}`TauCeti.Floer.PSSPlane.exists_forall_inv_sqrt_cylindricalWeight_mul_norm_fderiv_endCutoff_le`:
   the end cutoffs have gradients bounded uniformly in the cylindrical metric.
-* `TauCeti.Floer.PSSPlane.toLp_orthonormalJet_mem_W1p`: a `C²` map with an `Lᵖ` orthonormal jet
-  lies in `W^{1,p}` of the plane.
+* {forward}`TauCeti.Floer.PSSPlane.toLp_orthonormalJet_mem_W1p`: a $`C^2` map with an $`L^p`
+  orthonormal jet lies in $`W^{1,p}` of the plane.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Section 3.1, on Sobolev spaces on punctured Riemann surfaces
   with cylindrical ends, and Chapter 10, on the surjectivity of gluing.
 -/
@@ -61,11 +69,11 @@ open scoped ENNReal NNReal Real
 
 namespace TauCeti.Floer.PSSPlane
 
-/-- **The end cutoffs have bounded gradient in the cylindrical metric.** There is a constant `B`
-such that for every height `T ≥ 0` the derivative of the end cutoff `β_T`, measured in the
-cylindrical metric `ρ |dw|²` of the plane, is at most `B` at every point: `ρ^(-1/2) ‖dβ_T‖ ≤ B`.
-The derivative vanishes where `|w|² < e^{4πT}`, and beyond it `ρ^(-1/2) ≤ √2 |w|` while
-`|w| ‖dβ_T‖` is bounded uniformly in `T`. -/
+/-- *The end cutoffs have bounded gradient in the cylindrical metric.* There is a constant $`B` such
+that for every height $`T \ge 0` the derivative of the end cutoff $`\beta_T`, measured in the
+cylindrical metric $`\rho |dw|^2` of the plane, is at most $`B` at every point:
+$`\rho^{-1/2} \|d\beta_T\| \le B`. The derivative vanishes where $`|w|^2 < e^{4\pi T}`, and beyond
+it $`\rho^{-1/2} \le \sqrt{2} |w|` while $`|w| \|d\beta_T\|` is bounded uniformly in $`T`. -/
 theorem exists_forall_inv_sqrt_cylindricalWeight_mul_norm_fderiv_endCutoff_le :
     ∃ B : ℝ, ∀ T : ℝ, 0 ≤ T → ∀ z : ℝ × ℝ,
       (√(cylindricalWeight z))⁻¹ * ‖fderiv ℝ (endCutoff T) z‖ ≤ B := by
@@ -92,10 +100,11 @@ theorem exists_forall_inv_sqrt_cylindricalWeight_mul_norm_fderiv_endCutoff_le :
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Maps with `Lᵖ` orthonormal jets lie in `W^{1,p}` of the plane.** For `1 ≤ p < ∞`, if a map
-`ξ` is `C²` on the plane and its orthonormal jet `(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` for the
-cylindrical weight `ρ` of the plane lies in `Lᵖ(ℂ, ρ ds dt)`, then the class of that jet lies in
-`W^{1,p}(ℂ, V)`, although `ξ` need not be compactly supported. -/
+/-- *Maps with $`L^p` orthonormal jets lie in $`W^{1,p}` of the plane.* For $`1 \le p < \infty`, if
+a map {lean}`ξ` is $`C^2` on the plane and its orthonormal jet
+$`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)` for the cylindrical weight $`\rho`
+of the plane lies in $`L^p(\mathbb{C}, \rho ds dt)`, then the class of that jet lies in
+$`W^{1,p}(\mathbb{C}, V)`, although {lean}`ξ` need not be compactly supported. -/
 theorem toLp_orthonormalJet_mem_W1p (hpt : p ≠ ∞) {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 2 ξ)
     (hj : MemLp (orthonormalJet cylindricalWeight ξ) p (areaMeasure univ cylindricalWeight)) :
     hj.toLp (orthonormalJet cylindricalWeight ξ) ∈ W1p V univ cylindricalWeight p := by

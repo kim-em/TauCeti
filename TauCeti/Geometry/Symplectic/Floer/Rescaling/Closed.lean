@@ -7,46 +7,53 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration
 import TauCeti.Geometry.Symplectic.Floer.Tameness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bubbles of Floer solutions on the plane in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold,
-let `K = K_s ds + K_t dt` be a perturbation datum on the whole plane `ℝ × ℝ` with `C²` components,
-and let `J(z, x)` be almost complex structures on the tangent spaces of `M`, tamed by `ω`, `C¹` in
-the charts of `M`, with every frozen structure `J(z, ·)` a smooth almost complex structure. Such
-data are, for instance, the cylindrical data `H_t dt` and `J_t` of Floer cylinders, the
-continuation homotopy between two Hamiltonians with structures interpolating between two families,
-and the perturbation of a PSS plane read in real coordinates.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, let $`K = K_s ds + K_t dt` be a perturbation datum on the whole plane
+$`\mathbb{R} \times \mathbb{R}` with $`C^2` components, and let $`J(z, x)` be almost complex
+structures on the tangent spaces of $`M`, tamed by $`\omega`, $`C^1` in the charts of $`M`, with
+every frozen structure $`J(z, \cdot)` a smooth almost complex structure. Such data are, for
+instance, the cylindrical data $`H_t dt` and $`J_t` of Floer cylinders, the continuation homotopy
+between two Hamiltonians with structures interpolating between two families, and the perturbation of
+a PSS plane read in real coordinates.
 
-* **A bubble at every energy concentration point** (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂`).
-  Where energy at least `δ > 0` concentrates at a point `z₀` along smooth solutions of the Floer
-  equation for `K` and `J`, a subsequence rescaled at points `cₙ → z₀` by factors `εₙ → 0`
-  converges, after applying an injective `C¹` map `e : M → F` such as the Whitney embedding,
-  locally uniformly to a smooth plane `w`, holomorphic for the frozen structure `J(z₀, ·)`, of area
-  at least `κ z₀ > 0` and, for every `r > 0`, at most the lower limit of the energies of the
-  solutions over the disc of radius `r` about `z₀`. The quanta `κ` are chosen before the point and
-  the sequence. Neither periodicity in `t` nor a bound on the energy is used.
+* *A bubble at every energy concentration point* (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂)}`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂`).
+  Where energy at least $`\delta > 0` concentrates at a point $`z_0` along smooth solutions of the
+  Floer equation for $`K` and $`J`, a subsequence rescaled at points $`c_n \to z_0` by factors
+  $`\varepsilon_n \to 0` converges, after applying an injective $`C^1` map $`e : M \to F` such as
+  the Whitney embedding, locally uniformly to a smooth plane $`w`, holomorphic for the frozen
+  structure $`J(z_0, \cdot)`, of area at least $`\kappa z_0 > 0` and, for every $`r > 0`, at most
+  the lower limit of the energies of the solutions over the disc of radius $`r` about $`z_0`. The
+  quanta $`\kappa` are chosen before the point and the sequence. Neither periodicity in $`t` nor a
+  bound on the energy is used.
 
-The plane `ℝ × ℝ` is not compact, so the bubble at `z₀` comes from the quanta and bubbles on
-closed discs of an open domain
-(`exists_forall_closedBall_subset_forall_exists_rescale_of_concentration`, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`), applied to the whole domain `ℝ × ℝ`: on every compact
-set of the domain the structures `J(z, ·)` are uniformly tame with respect to `e` (in the same
-namespace, `exists_pos_forall_mul_norm_mvfderiv_sq_le_and_norm_le`) and the pushforwards through
-`e` of the Hamiltonian vector fields `X_{K_s}` and `X_{K_t}` are bounded. The quantum `κ z₀` comes
-from energy quantization for the frozen structure `J(z₀, ·)` on the compact manifold `M`. The
-Hausdorff property of `M`, which the rescaling theorem uses, follows from the injectivity of `e`.
+The plane $`\mathbb{R} \times \mathbb{R}` is not compact, so the bubble at $`z_0` comes from the
+quanta and bubbles on closed discs of an open domain
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_closedBall_subset_forall_exists_rescale_of_concentration)}`exists_forall_closedBall_subset_forall_exists_rescale_of_concentration`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), applied to the whole domain
+$`\mathbb{R} \times \mathbb{R}`: on every compact set of the domain the structures $`J(z, \cdot)`
+are uniformly tame with respect to $`e` (in the same namespace,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le_and_norm_le)}`exists_pos_forall_mul_norm_mvfderiv_sq_le_and_norm_le`)
+and the pushforwards through $`e` of the Hamiltonian vector fields $`X_{K_s}` and $`X_{K_t}` are
+bounded. The quantum $`\kappa z_0` comes from energy quantization for the frozen structure
+$`J(z_0, \cdot)` on the compact manifold $`M`. The Hausdorff property of $`M`, which the rescaling
+theorem uses, follows from the injectivity of $`e`.
 
-The bubbles are planes; extending them to spheres of `M` is not treated here.
+The bubbles are planes; extending them to spheres of $`M` is not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611, on the compactness of spaces of connecting trajectories.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates) and Section 8.1 (bubbles of
   inhomogeneous equations for the frozen structure).
 -/
@@ -63,20 +70,23 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {e : M → F}
 
-/-- **A bubble at every energy concentration point of Floer solutions on the plane in a closed
-manifold.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `K = K_s ds + K_t dt`
-be a perturbation datum on the plane `ℝ × ℝ` with `C²` components, and let `J(z, x)` be structures
-on the tangent spaces of `M`, tamed by `ω` and `C¹` read in the chart at every point of `M`, with
-every frozen structure `J(z, ·)` a smooth almost complex structure. Let `e : M → F` be an injective
-`C¹` map into a normed space, such as the Whitney embedding. There are quanta `κ z > 0` with the
-following property. Let `uₙ : ℝ × ℝ → M` be smooth solutions of the Floer equation
-`(du - X_K)^{0,1} = 0` for `J(z, u)`, and suppose that energy at least `δ > 0` concentrates at a
-point `z₀`: every disc about `z₀` eventually carries energy at least `δ`. Then there are a
-subsequence `φ`, centres `cₙ → z₀`, scales `εₙ > 0` with `εₙ → 0`, and a smooth plane
-`w : ℝ × ℝ → M`, holomorphic for the frozen structure `J(z₀, ·)`, such that the rescaled maps
-`y ↦ u_{φ n}(cₙ + εₙ y)` converge to `w` locally uniformly through `e`, and the area
-`∫ ω(∂ₛw, ∂ₜw)` of `w` is at least `κ z₀` and, for every `r > 0`, at most the lower limit of the
-energies of the `u_{φ n}` over the disc of radius `r` about `z₀`. -/
+/-- *A bubble at every energy concentration point of Floer solutions on the plane in a closed
+manifold.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let
+$`K = K_s ds + K_t dt` be a perturbation datum on the plane $`\mathbb{R} \times \mathbb{R}` with
+$`C^2` components, and let $`J(z, x)` be structures on the tangent spaces of {lean}`M`, tamed by
+{lean}`ω` and $`C^1` read in the chart at every point of {lean}`M`, with every frozen structure
+$`J(z, \cdot)` a smooth almost complex structure. Let $`e : M \to F` be an injective $`C^1` map into
+a normed space, such as the Whitney embedding. There are quanta $`\kappa z > 0` with the following
+property. Let $`u_n : \mathbb{R} \times \mathbb{R} \to M` be smooth solutions of the Floer equation
+$`(du - X_K)^{0,1} = 0` for $`J(z, u)`, and suppose that energy at least $`\delta > 0` concentrates
+at a point $`z_0`: every disc about $`z_0` eventually carries energy at least $`\delta`. Then there
+are a subsequence $`\varphi`, centres $`c_n \to z_0`, scales $`\varepsilon_n > 0` with
+$`\varepsilon_n \to 0`, and a smooth plane $`w : \mathbb{R} \times \mathbb{R} \to M`, holomorphic
+for the frozen structure $`J(z_0, \cdot)`, such that the rescaled maps
+$`y \mapsto u_{\varphi n}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly through
+{lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` is at least $`\kappa z_0`
+and, for every $`r > 0`, at most the lower limit of the energies of the $`u_{\varphi n}` over the
+disc of radius $`r` about $`z_0`. -/
 theorem exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂
     (hω : ω.IsNondegenerate) {Ks Kt : ℝ × ℝ → M → ℝ}
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}

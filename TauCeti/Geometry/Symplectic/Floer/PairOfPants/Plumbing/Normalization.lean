@@ -9,62 +9,70 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Asymptotic
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Symplectic.Complex.Line
 import TauCeti.Topology.Instances.Real.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing the Hamiltonians of the plumbed four-punctured sphere
 
-Plumbing the output end of a pair of pants with Hamiltonians `Ha` into the input end `q ≠ ∞` of a
-pair of pants with Hamiltonians `Hb`, `Hb q = Ha ∞`, along a neck of length `L > 4`, gives the
-four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}` with the plumbed perturbation `K`
-(`TauCeti.Floer.plumbedPerturbation`), the domains of the family relating the two compositions
-`(a ⋆ b) ⋆ c` and `a ⋆ (b ⋆ c)` of the pair-of-pants product. Its energy identity
-(`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`) is
+Plumbing the output end of a pair of pants with Hamiltonians $`\operatorname{Ha}` into the input end
+$`q \ne \infty` of a pair of pants with Hamiltonians $`\operatorname{Hb}`,
+$`\operatorname{Hb}(q) = \operatorname{Ha}(\infty)`, along a neck of length $`L > 4`, gives the
+four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}` with the plumbed
+perturbation $`K` ({name}`TauCeti.Floer.plumbedPerturbation`), the domains of the family relating
+the two compositions $`(a \star b) \star c` and $`a \star (b \star c)` of the pair-of-pants product.
+Its energy identity
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation`) is
 
-`∫ E(u) = ∫ u^*ω + ∑_{r ≠ ∞} ∫₀¹ Ha_r(t, x'_r(t)) dt + ∑_{r ≠ q} ±∫₀¹ Hb_r(t, x_r(t)) dt
-  - ∫ R_K(u)`.
+$`\int E(u) = \int u^*\omega + \sum_{r \ne \infty} \int_0^1 \operatorname{Ha}_r(t, x'_r(t))\,dt + \sum_{r \ne q} \pm\int_0^1 \operatorname{Hb}_r(t, x_r(t))\,dt - \int R_K(u)`.
 
-A Hamiltonian is determined by its Hamiltonian vector field only up to a function of time. This
-file shows how the identity absorbs a change of normalization `Ha r + ca r`, `Hb r + cb r` of the
-Hamiltonians of both pairs of pants by functions `ca r`, `cb r` of time, with `cb q = ca ∞` so
-that the normalized Hamiltonians still match on the neck, for a manifold target `M` with a
-two-form `ω`, such as a closed symplectic manifold, and for a symplectic vector space target.
+A Hamiltonian is determined by its Hamiltonian vector field only up to a function of time. This file
+shows how the identity absorbs a change of normalization
+$`\operatorname{Ha}(r) + \operatorname{ca}(r)`, $`\operatorname{Hb}(r) + \operatorname{cb}(r)` of
+the Hamiltonians of both pairs of pants by functions $`\operatorname{ca}(r)`,
+$`\operatorname{cb}(r)` of time, with $`cb q = ca \infty` so that the normalized Hamiltonians still
+match on the neck, for a manifold target $`M` with a two-form $`\omega`, such as a closed symplectic
+manifold, and for a symplectic vector space target.
 
 The plumbed perturbation is additive in the Hamiltonians, so normalizing adds the plumbed
-perturbation `k` of the target-independent Hamiltonians `ca r`, `cb r`
-(`TauCeti.Floer.plumbedPerturbation_add_const`), which has no Hamiltonian vector field.
-Consequently:
+perturbation $`k` of the target-independent Hamiltonians $`\operatorname{ca}(r)`,
+$`\operatorname{cb}(r)` ({name}`TauCeti.Floer.plumbedPerturbation_add_const`), which has no
+Hamiltonian vector field. Consequently:
 
-* the perturbed derivative `du - X_K`, hence the Floer equation, and the Floer energy density
+* the perturbed derivative $`du - X_K`, hence the Floer equation, and the Floer energy density
   are unchanged
-  (`TauCeti.SmoothTwoForm.perturbedMFDeriv_plumbedPerturbation_add_const`,
-  `TauCeti.SmoothTwoForm.floerEnergyDensity_plumbedPerturbation_add_const`);
-* on `Σ_L` the curvature changes by the curvature of `k`, which does not depend on the target
-  point (`TauCeti.SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_add_const`);
-* the integral of the curvature of `k` over `Σ_L` is exactly
-  `∑_{r ≠ ∞} ∫₀¹ ca_r + ∑_{r ≠ q} ±∫₀¹ cb_r`, the sum over the four outer ends with the sign `+`
-  on the three inputs and `-` on the output, whatever the neck length
-  (`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_plumbedPerturbation_const`). The
-  normalization `cb q = ca ∞` of the neck does not enter.
+  ({forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_plumbedPerturbation_add_const`,
+  {forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_plumbedPerturbation_add_const`);
+* on $`\Sigma_L` the curvature changes by the curvature of $`k`, which does not depend on the target
+  point ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_add_const`);
+* the integral of the curvature of $`k` over $`\Sigma_L` is exactly
+  $`\sum_{r \ne \infty} \int_0^1 \operatorname{ca}_r + \sum_{r \ne q} \pm\int_0^1 \operatorname{cb}_r`,
+  the sum over the four outer ends with the sign $`+` on the three inputs and $`-` on the output,
+  whatever the neck length
+  ({forward}`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_plumbedPerturbation_const`). The
+  normalization $`cb q = ca \infty` of the neck does not enter.
 
-So along every map whose curvature for `Ha`, `Hb` is integrable on `Σ_L`, the integrated curvature
-changes by `∑_{r ≠ ∞} ∫₀¹ ca_r + ∑_{r ≠ q} ±∫₀¹ cb_r`
-(`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_plumbedPerturbation_add_const`). This is
-exactly the change of the Hamiltonian terms at the asymptotic orbits of the four outer ends, so
-the two changes cancel in the energy identity, as they must, since the energy itself is
+So along every map whose curvature for $`\operatorname{Ha}`, $`\operatorname{Hb}` is integrable on
+$`\Sigma_L`, the integrated curvature changes by
+$`\sum_{r \ne \infty} \int_0^1 \operatorname{ca}_r + \sum_{r \ne q} \pm\int_0^1 \operatorname{cb}_r`
+({forward}`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_plumbedPerturbation_add_const`).
+This is exactly the change of the Hamiltonian terms at the asymptotic orbits of the four outer ends,
+so the two changes cancel in the energy identity, as they must, since the energy itself is
 unchanged.
 
-The curvature of `k` is the exterior derivative `∂_s k_t - ∂_t k_s` of a one-form on the domain,
-the same for every target. Its integral is computed once, for a symplectic vector space, by the
-energy identity on the whole plumbed four-punctured sphere along a constant map
-(`TauCeti.SymplecticForm.setIntegral_hamiltonianCurvature_plumbedPerturbation_const`). The
-vector-space curvature statements are the specializations of the manifold ones to the constant
-form `TauCeti.SymplecticForm.constSmooth`.
+The curvature of $`k` is the exterior derivative $`\partial_s k_t - \partial_t k_s` of a one-form on
+the domain, the same for every target. Its integral is computed once, for a symplectic vector space,
+by the energy identity on the whole plumbed four-punctured sphere along a constant map
+({forward}`TauCeti.SymplecticForm.setIntegral_hamiltonianCurvature_plumbedPerturbation_const`). The
+vector-space curvature statements are the specializations of the manifold ones to the constant form
+{name}`TauCeti.SymplecticForm.constSmooth`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the energy identity.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the energy estimates for compositions of pair-of-pants products.
 -/
 
@@ -81,7 +89,7 @@ namespace Floer
 variable {M : Type*}
 
 /-- The components of the plumbed perturbation of target-independent Hamiltonians, as functions
-of the domain point alone: their values at any target point `y`. -/
+of the domain point alone: their values at any target point {lean}`y`. -/
 private theorem plumbedPerturbation_const_target_fun (ca cb : Puncture → ℝ → ℝ) (q : Puncture)
     (L : ℝ) (y : M) (v : ℂ) :
     (fun z (x : M) ↦ plumbedPerturbation (fun r t (_ : M) ↦ ca r t) (fun r t (_ : M) ↦ cb r t) q L
@@ -93,7 +101,7 @@ private theorem plumbedPerturbation_const_target_fun (ca cb : Puncture → ℝ �
 
 /-- The components of the normalized plumbed perturbation are the components of the original one
 plus those of the plumbed perturbation of the normalizing functions, evaluated at any target
-point `y`. -/
+point {lean}`y`. -/
 private theorem plumbedPerturbation_add_const_fun (Ha Hb : Puncture → ℝ → M → ℝ)
     (ca cb : Puncture → ℝ → ℝ) (q : Puncture) (L : ℝ) (y : M) (v : ℂ) :
     (fun z x ↦ plumbedPerturbation (fun r t y ↦ Ha r t y + ca r t) (fun r t y ↦ Hb r t y + cb r t)
@@ -116,9 +124,10 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {q : Puncture} {L : ℝ} {ca cb : Puncture → ℝ → ℝ}
 
-/-- **Normalizing the Hamiltonians does not change the Floer equation on the plumbed
-four-punctured sphere.** The perturbed derivative `du - X_K` of any map is the same for the
-Hamiltonians `Ha r`, `Hb r` and `Ha r + ca r`, `Hb r + cb r`. -/
+/-- *Normalizing the Hamiltonians does not change the Floer equation on the plumbed four-punctured
+sphere.* The perturbed derivative $`du - X_K` of any map is the same for the Hamiltonians
+$`\operatorname{Ha}(r)`, $`\operatorname{Hb}(r)` and $`\operatorname{Ha}(r) + \operatorname{ca}(r)`,
+$`\operatorname{Hb}(r) + \operatorname{cb}(r)`. -/
 @[simp]
 theorem perturbedFDeriv_plumbedPerturbation_add_const (ω : SymplecticForm V)
     (Ha Hb : Puncture → ℝ → V → ℝ) (ca cb : Puncture → ℝ → ℝ) (q : Puncture) (L : ℝ)
@@ -135,8 +144,8 @@ theorem perturbedFDeriv_plumbedPerturbation_add_const (ω : SymplecticForm V)
   rw [plumbedPerturbation_add_const_fun Ha Hb ca cb q L 0,
     plumbedPerturbation_add_const_fun Ha Hb ca cb q L 0, perturbedFDeriv_add_const]
 
-/-- **Normalizing the Hamiltonians does not change the energy density on the plumbed
-four-punctured sphere.** -/
+/-- *Normalizing the Hamiltonians does not change the energy density on the plumbed
+four-punctured sphere.* -/
 @[simp]
 theorem floerEnergyDensity_plumbedPerturbation_add_const (ω : SymplecticForm V)
     (Ha Hb : Puncture → ℝ → V → ℝ) (ca cb : Puncture → ℝ → ℝ) (q : Puncture) (L : ℝ)
@@ -171,11 +180,13 @@ theorem hamiltonianCurvature_plumbedPerturbation_const_target (ω : SymplecticFo
     plumbedPerturbation_const_target_fun ca cb q L 0, hamiltonianCurvature_const,
     hamiltonianCurvature_const]
 
-/-- **The integrated curvature of a normalization of the plumbed four-punctured sphere.** For
-period-one `C¹` functions `ca r`, `cb r` of time with `cb q = ca ∞`, the curvature of the plumbed
-perturbation of the target-independent Hamiltonians `ca r`, `cb r` integrates over the
-four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}` to `∑_{r ≠ ∞} ∫₀¹ ca_r + ∑_{r ≠ q} ±∫₀¹ cb_r`, with
-the sign `+` on the input ends and `-` on the output end, along any map `u`. -/
+/-- *The integrated curvature of a normalization of the plumbed four-punctured sphere.* For
+period-one $`C^1` functions $`\operatorname{ca}(r)`, $`\operatorname{cb}(r)` of time with
+$`cb q = ca \infty`, the curvature of the plumbed perturbation of the target-independent
+Hamiltonians $`\operatorname{ca}(r)`, $`\operatorname{cb}(r)` integrates over the four-punctured
+sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}` to
+$`\sum_{r \ne \infty} \int_0^1 \operatorname{ca}_r + \sum_{r \ne q} \pm\int_0^1 \operatorname{cb}_r`,
+with the sign $`+` on the input ends and $`-` on the output end, along any map {lean}`u`. -/
 theorem setIntegral_hamiltonianCurvature_plumbedPerturbation_const (ω : SymplecticForm V)
     (hq : q ≠ inf) (hca : ∀ r, Periodic (ca r) 1) (hcb : ∀ r, Periodic (cb r) 1)
     (hcas : ∀ r, ContDiff ℝ 1 (ca r)) (hcbs : ∀ r, ContDiff ℝ 1 (cb r)) (hc : cb q = ca inf)
@@ -245,9 +256,10 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {Ha Hb : Puncture → ℝ → M → ℝ} {ca cb : Puncture → ℝ → ℝ} {q : Puncture} {L : ℝ}
 
-/-- **Normalizing the Hamiltonians does not change the Floer equation on the plumbed
-four-punctured sphere, for a manifold target.** The perturbed derivative `du - X_K` of any map
-into `M` is the same for the Hamiltonians `Ha r`, `Hb r` and `Ha r + ca r`, `Hb r + cb r`. -/
+/-- *Normalizing the Hamiltonians does not change the Floer equation on the plumbed four-punctured
+sphere, for a manifold target.* The perturbed derivative $`du - X_K` of any map into {lean}`M` is
+the same for the Hamiltonians $`\operatorname{Ha}(r)`, $`\operatorname{Hb}(r)` and
+$`\operatorname{Ha}(r) + \operatorname{ca}(r)`, $`\operatorname{Hb}(r) + \operatorname{cb}(r)`. -/
 @[simp]
 theorem perturbedMFDeriv_plumbedPerturbation_add_const (ω : SmoothTwoForm I M)
     (Ha Hb : Puncture → ℝ → M → ℝ) (ca cb : Puncture → ℝ → ℝ) (q : Puncture) (L : ℝ)
@@ -264,8 +276,8 @@ theorem perturbedMFDeriv_plumbedPerturbation_add_const (ω : SmoothTwoForm I M)
   rw [plumbedPerturbation_add_const_fun Ha Hb ca cb q L (u 0),
     plumbedPerturbation_add_const_fun Ha Hb ca cb q L (u 0), perturbedMFDeriv_add_const]
 
-/-- **Normalizing the Hamiltonians does not change the energy density on the plumbed
-four-punctured sphere, for a manifold target.** -/
+/-- *Normalizing the Hamiltonians does not change the energy density on the plumbed
+four-punctured sphere, for a manifold target.* -/
 @[simp]
 theorem floerEnergyDensity_plumbedPerturbation_add_const (ω : SmoothTwoForm I M)
     (Ha Hb : Puncture → ℝ → M → ℝ) (ca cb : Puncture → ℝ → ℝ) (q : Puncture) (L : ℝ)
@@ -300,11 +312,12 @@ theorem hamiltonianCurvature_plumbedPerturbation_const_target (ω : SmoothTwoFor
     plumbedPerturbation_const_target_fun ca cb q L x, hamiltonianCurvature_const,
     hamiltonianCurvature_const]
 
-/-- **The curvature of the normalized plumbed perturbation, for a manifold target.** At every
-point of the four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}`, the curvature of the plumbed
-perturbation of the Hamiltonians `Ha r + ca r`, `Hb r + cb r` is the curvature for `Ha r`, `Hb r`
-plus the curvature of the plumbed perturbation of the target-independent Hamiltonians `ca r`,
-`cb r`. -/
+/-- *The curvature of the normalized plumbed perturbation, for a manifold target.* At every point of
+the four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}`, the curvature of the
+plumbed perturbation of the Hamiltonians $`\operatorname{Ha}(r) + \operatorname{ca}(r)`,
+$`\operatorname{Hb}(r) + \operatorname{cb}(r)` is the curvature for $`\operatorname{Ha}(r)`,
+$`\operatorname{Hb}(r)` plus the curvature of the plumbed perturbation of the target-independent
+Hamiltonians $`\operatorname{ca}(r)`, $`\operatorname{cb}(r)`. -/
 theorem hamiltonianCurvature_plumbedPerturbation_add_const (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Ha r)))
@@ -347,12 +360,13 @@ theorem hamiltonianCurvature_plumbedPerturbation_add_const (ω : SmoothTwoForm I
     plumbedPerturbation_const_target_fun ca cb q L x,
     plumbedPerturbation_const_target_fun ca cb q L x]
 
-/-- **The integrated curvature of a normalization of the plumbed four-punctured sphere, for a
-manifold target.** For period-one `C¹` functions `ca r`, `cb r` of time with `cb q = ca ∞`, the
-curvature of the plumbed perturbation of the target-independent Hamiltonians `ca r`, `cb r` on `M`
-integrates over the four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}` to
-`∑_{r ≠ ∞} ∫₀¹ ca_r + ∑_{r ≠ q} ±∫₀¹ cb_r`, with the sign `+` on the input ends and `-` on the
-output end, along any map `u`. -/
+/-- *The integrated curvature of a normalization of the plumbed four-punctured sphere, for a
+manifold target.* For period-one $`C^1` functions $`\operatorname{ca}(r)`, $`\operatorname{cb}(r)`
+of time with $`cb q = ca \infty`, the curvature of the plumbed perturbation of the
+target-independent Hamiltonians $`\operatorname{ca}(r)`, $`\operatorname{cb}(r)` on {lean}`M`
+integrates over the four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}` to
+$`\sum_{r \ne \infty} \int_0^1 \operatorname{ca}_r + \sum_{r \ne q} \pm\int_0^1 \operatorname{cb}_r`,
+with the sign $`+` on the input ends and $`-` on the output end, along any map {lean}`u`. -/
 theorem setIntegral_hamiltonianCurvature_plumbedPerturbation_const (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hca : ∀ r, Periodic (ca r) 1) (hcb : ∀ r, Periodic (cb r) 1)
     (hcas : ∀ r, ContDiff ℝ 1 (ca r)) (hcbs : ∀ r, ContDiff ℝ 1 (cb r)) (hc : cb q = ca inf)
@@ -389,16 +403,19 @@ theorem setIntegral_hamiltonianCurvature_plumbedPerturbation_const (ω : SmoothT
   exact stdComplexSymplecticForm.setIntegral_hamiltonianCurvature_plumbedPerturbation_const hq hca
     hcb hcas hcbs hc hL fun _ ↦ 0
 
-/-- **Normalizing the Hamiltonians shifts the integrated curvature of the plumbed four-punctured
-sphere, for a manifold target.** Along a map whose curvature for `Ha r`, `Hb r` is integrable on
-the four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}`, the integrated curvature of the plumbed
-perturbation of the Hamiltonians `Ha r + ca r`, `Hb r + cb r`, with `cb q = ca ∞`, is the
-integrated curvature for `Ha r`, `Hb r` plus `∑_{r ≠ ∞} ∫₀¹ ca_r + ∑_{r ≠ q} ±∫₀¹ cb_r`, with the
-sign `+` on the input ends and `-` on the output end. This is also the change of the Hamiltonian
-terms of the energy identity
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation` at the asymptotic
-loops of the four outer ends, so the two changes cancel and the energy identity for the normalized
-Hamiltonians is the one for `Ha r`, `Hb r`. -/
+/-- *Normalizing the Hamiltonians shifts the integrated curvature of the plumbed four-punctured
+sphere, for a manifold target.* Along a map whose curvature for $`\operatorname{Ha}(r)`,
+$`\operatorname{Hb}(r)` is integrable on the four-punctured sphere
+$`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}`, the integrated curvature of the plumbed
+perturbation of the Hamiltonians $`\operatorname{Ha}(r) + \operatorname{ca}(r)`,
+$`\operatorname{Hb}(r) + \operatorname{cb}(r)`, with $`cb q = ca \infty`, is the integrated
+curvature for $`\operatorname{Ha}(r)`, $`\operatorname{Hb}(r)` plus
+$`\sum_{r \ne \infty} \int_0^1 \operatorname{ca}_r + \sum_{r \ne q} \pm\int_0^1 \operatorname{cb}_r`,
+with the sign $`+` on the input ends and $`-` on the output end. This is also the change of the
+Hamiltonian terms of the energy identity
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_plumbedPerturbation` at the
+asymptotic loops of the four outer ends, so the two changes cancel and the energy identity for the
+normalized Hamiltonians is the one for $`\operatorname{Ha}(r)`, $`\operatorname{Hb}(r)`. -/
 theorem setIntegral_hamiltonianCurvature_plumbedPerturbation_add_const (ω : SmoothTwoForm I M)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Ha r)))
@@ -464,11 +481,13 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {Ha Hb : Puncture → ℝ → V → ℝ} {ca cb : Puncture → ℝ → ℝ} {q : Puncture} {L : ℝ}
 
-/-- **The curvature of the normalized plumbed perturbation.** At every point of the four-punctured
-sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}`, the curvature of the plumbed perturbation of the Hamiltonians
-`Ha r + ca r`, `Hb r + cb r` is the curvature for `Ha r`, `Hb r` plus the curvature of the plumbed
-perturbation of the target-independent Hamiltonians `ca r`, `cb r`. This is the vector-space case
-of `SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_add_const`. -/
+/-- *The curvature of the normalized plumbed perturbation.* At every point of the four-punctured
+sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}`, the curvature of the plumbed
+perturbation of the Hamiltonians $`\operatorname{Ha}(r) + \operatorname{ca}(r)`,
+$`\operatorname{Hb}(r) + \operatorname{cb}(r)` is the curvature for $`\operatorname{Ha}(r)`,
+$`\operatorname{Hb}(r)` plus the curvature of the plumbed perturbation of the target-independent
+Hamiltonians $`\operatorname{ca}(r)`, $`\operatorname{cb}(r)`. This is the vector-space case of
+{name}`SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_add_const`. -/
 theorem hamiltonianCurvature_plumbedPerturbation_add_const (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -497,13 +516,16 @@ theorem hamiltonianCurvature_plumbedPerturbation_add_const (ω : SymplecticForm 
       (fun r ↦ contMDiff_prod_modelWithCornersSelf_iff.2 (hHbs r).contMDiff) hab hca hcb hcas hcbs
       hc hL hz x
 
-/-- **Normalizing the Hamiltonians shifts the integrated curvature of the plumbed four-punctured
-sphere.** Along a map whose curvature for `Ha r`, `Hb r` is integrable on the four-punctured
-sphere `Σ_L = ℂ ∖ {0, 1, ψ(1)}`, the integrated curvature of the plumbed perturbation of the
-Hamiltonians `Ha r + ca r`, `Hb r + cb r`, with `cb q = ca ∞`, is the integrated curvature for
-`Ha r`, `Hb r` plus `∑_{r ≠ ∞} ∫₀¹ ca_r + ∑_{r ≠ q} ±∫₀¹ cb_r`, with the sign `+` on the input ends
-and `-` on the output end. This is the vector-space case of
-`SmoothTwoForm.setIntegral_hamiltonianCurvature_plumbedPerturbation_add_const`. -/
+/-- *Normalizing the Hamiltonians shifts the integrated curvature of the plumbed four-punctured
+sphere.* Along a map whose curvature for $`\operatorname{Ha}(r)`, $`\operatorname{Hb}(r)` is
+integrable on the four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi(1)\}`, the
+integrated curvature of the plumbed perturbation of the Hamiltonians
+$`\operatorname{Ha}(r) + \operatorname{ca}(r)`, $`\operatorname{Hb}(r) + \operatorname{cb}(r)`, with
+$`cb q = ca \infty`, is the integrated curvature for $`\operatorname{Ha}(r)`,
+$`\operatorname{Hb}(r)` plus
+$`\sum_{r \ne \infty} \int_0^1 \operatorname{ca}_r + \sum_{r \ne q} \pm\int_0^1 \operatorname{cb}_r`,
+with the sign $`+` on the input ends and $`-` on the output end. This is the vector-space case of
+{name}`SmoothTwoForm.setIntegral_hamiltonianCurvature_plumbedPerturbation_add_const`. -/
 theorem setIntegral_hamiltonianCurvature_plumbedPerturbation_add_const (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))

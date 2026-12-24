@@ -10,68 +10,77 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Sobolev.Transfer
 import TauCeti.Geometry.Symplectic.Floer.Plane.Linearization
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.BandChart
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator of a PSS plane read in the end lift
 
-The linearized Floer operator `D_u` of a PSS plane acts on `W^{1,2}(ℂ, V)` through its coefficient
-field `M` on the conformal jets `(√ρ ξ, ∂s ξ, ∂t ξ)` of the cylindrical weight `ρ` of the plane
-(`TauCeti.SymplecticForm.floerConformalJetCoeff`). Transferring sections of the cylinder to the
-plane along the end lift `φ(s, t) = exp (2π (s + i t))` of the positive plane
-(`TauCeti.Floer.PSSPlane.endLiftBandChart`) turns `D_u` into the first-order operator on the strip
-whose coefficient field at `ζ` is `M(φ(ζ))` composed with the jet coefficient of the transfer
-(`TauCeti.ConformalBandChart.transferCoeff`). This file identifies that coefficient field on the
-end with the linearized operator of the end datum `H(t) dt` along `u ∘ φ`, followed by a pointwise
-rotation. This is how the operator of a plane is compared with the operators of the cylinders glued
-into its end.
+The linearized Floer operator $`D_u` of a PSS plane acts on $`W^{1,2}(\mathbb{C}, V)` through its
+coefficient field $`M` on the conformal jets $`(\sqrt{\rho} \xi, \partial s \xi, \partial t \xi)` of
+the cylindrical weight $`\rho` of the plane ({name}`TauCeti.SymplecticForm.floerConformalJetCoeff`).
+Transferring sections of the cylinder to the plane along the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))` of the positive plane
+({name}`TauCeti.Floer.PSSPlane.endLiftBandChart`) turns $`D_u` into the first-order operator on the
+strip whose coefficient field at $`\zeta` is $`M(\varphi(\zeta))` composed with the jet coefficient
+of the transfer ({name}`TauCeti.ConformalBandChart.transferCoeff`). This file identifies that
+coefficient field on the end with the linearized operator of the end datum $`H(t)\, dt` along
+$`u \circ \varphi`, followed by a pointwise rotation. This is how the operator of a plane is
+compared with the operators of the cylinders glued into its end.
 
-* **The rotation of the end lift.** The derivative of `φ` at `(s, t)` maps the unit longitudinal
-  vector to `r (cos (2π t), sin (2π t))`, for the conformal scale `r` of `φ`
-  (`TauCeti.Floer.PSSPlane.fderiv_realChart_positive_one_zero`). For an almost complex structure
-  `J`, the rotation `cos (2π t) + sin (2π t) J` (`TauCeti.Floer.PSSPlane.endRotation`) is
-  `r⁻¹ (a + b J)` for `(a, b) = dφ (1, 0)`
-  (`TauCeti.Floer.PSSPlane.endLiftScale_inv_smul_fderiv_realChart_positive`). It is the rotation
-  of `J` by a unit vector (`TauCeti.AlmostComplexStructure.rotation`), so it is invertible, with
-  inverse the rotation of `-J` (`TauCeti.AlmostComplexStructure.rotation_comp_rotation_neg`), has
-  norm at most `1 + ‖J‖` and depends `1`-Lipschitz on `J`
-  (`TauCeti.AlmostComplexStructure.norm_rotation_sub_rotation_le`). So composing an essentially
-  bounded coefficient field with the rotation of a field of structures changes neither the
-  Fredholm property nor the index of its jet operator
-  (`TauCeti.Floer.PSSPlane.isFredholm_and_index_jetOperator_endRotation_comp`).
-* **The operator in the end lift.** Where the structures are `J_e(t)` and the perturbation is that
-  of the plane, beyond the height `2` of the end, the coefficient field of `D_u` read through the
-  transfer differs from the rotation of `J_e(t, u)` composed with the coefficient field of the
-  linearized operator of the end datum along `u ∘ φ` by at most `(1 + ‖J_e‖)² ‖dJ_e‖` times the
-  Floer operator of the end datum
-  (`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le`);
-  where `u` solves the Floer equation the two agree. Since `φ` is holomorphic, the zeroth-order
-  parts satisfy `C_end = a C - b J C - b (dJ(·)) F` off solutions (in the namespace
-  `TauCeti.SymplecticForm`, `floerLinearizationCoeff_comp_realChart_cylindricalEndLift_eq_sub`), and
-  `(a - b J)⁻¹` is `(a + b J) / r²`; the factor `r` of the transfer leaves `(a + b J) / r`, the
-  rotation. This is the comparison along any conformal band chart
-  (`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_chart_comp_transferCoeff_sub_le`), for the
-  end lift as a band chart (`TauCeti.Floer.PSSPlane.endLiftBandChart`).
+* *The rotation of the end lift.* The derivative of $`\varphi` at $`(s, t)` maps the unit
+  longitudinal vector to $`r (\cos(2\pi t), \sin(2\pi t))`, for the conformal scale $`r` of
+  $`\varphi` ({name}`TauCeti.Floer.PSSPlane.fderiv_realChart_positive_one_zero`). For an almost
+  complex structure $`J`, the rotation $`\cos(2\pi t) + \sin(2\pi t) J`
+  ({forward}`TauCeti.Floer.PSSPlane.endRotation`) is $`r^{-1} (a + b J)` for
+  $`(a, b) = d\varphi(1, 0)`
+  ({forward}`TauCeti.Floer.PSSPlane.endLiftScale_inv_smul_fderiv_realChart_positive`). It is the
+  rotation of $`J` by a unit vector ({name}`TauCeti.AlmostComplexStructure.rotation`), so it is
+  invertible, with inverse the rotation of $`-J`
+  ({name}`TauCeti.AlmostComplexStructure.rotation_comp_rotation_neg`), has norm at most $`1 + \|J\|`
+  and depends $`1`-Lipschitz on $`J`
+  ({name}`TauCeti.AlmostComplexStructure.norm_rotation_sub_rotation_le`). So composing an
+  essentially bounded coefficient field with the rotation of a field of structures changes neither
+  the Fredholm property nor the index of its jet operator
+  ({forward}`TauCeti.Floer.PSSPlane.isFredholm_and_index_jetOperator_endRotation_comp`).
+* *The operator in the end lift.* Where the structures are $`J_e(t)` and the perturbation is that of
+  the plane, beyond the height $`2` of the end, the coefficient field of $`D_u` read through the
+  transfer differs from the rotation of $`J_e(t, u)` composed with the coefficient field of the
+  linearized operator of the end datum along $`u \circ \varphi` by at most
+  $`(1 + \|J_e\|)^2 \|dJ_e\|` times the Floer operator of the end datum
+  ({forward}`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le`);
+  where $`u` solves the Floer equation the two agree. Since $`\varphi` is holomorphic, the
+  zeroth-order parts satisfy $`C_{\mathrm{end}} = a C - b J C - b (dJ(\cdot)) F` off solutions (in
+  the namespace {name}`TauCeti.SymplecticForm`,
+  {name (full := TauCeti.SymplecticForm.floerLinearizationCoeff_comp_realChart_cylindricalEndLift_eq_sub)}`floerLinearizationCoeff_comp_realChart_cylindricalEndLift_eq_sub`),
+  and $`(a - b J)^{-1}` is $`(a + b J) / r^2`; the factor $`r` of the transfer leaves
+  $`(a + b J) / r`, the rotation. This is the comparison along any conformal band chart
+  ({name}`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_chart_comp_transferCoeff_sub_le`), for
+  the end lift as a band chart ({name}`TauCeti.Floer.PSSPlane.endLiftBandChart`).
 
-The end lift is that of the positive plane. For the negative plane given by a Hamiltonian `H`,
-whose datum read in this end lift is the datum of the positive plane for `-H(-t)`
-(`TauCeti.Floer.PSSPlane.perturbation_negative`), the results apply to that reversed Hamiltonian.
+The end lift is that of the positive plane. For the negative plane given by a Hamiltonian $`H`,
+whose datum read in this end lift is the datum of the positive plane for $`-H(-t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_negative`), the results apply to that reversed
+Hamiltonian.
 
 ## Main definitions
 
-* `TauCeti.Floer.PSSPlane.endRotation J t`: the rotation `cos (2π t) + sin (2π t) J`.
+* {forward}`TauCeti.Floer.PSSPlane.endRotation` applied to $`J` and $`t`: the rotation
+  $`\cos(2\pi t) + \sin(2\pi t) J`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le`: the
-  linearized operator of the plane read in the end lift is the rotated operator of the end datum,
-  up to the Floer operator.
+* {forward}`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le`:
+  the linearized operator of the plane read in the end lift is the rotated operator of the end
+  datum, up to the Floer operator.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on real Cauchy–Riemann operators on surfaces with cylindrical ends.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   perturbed planes of the PSS maps.
 -/
 
@@ -91,16 +100,17 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### The rotation of the end lift -/
 
-/-- The **rotation of the end lift** at the angle `t`, for an almost complex structure `J`:
-`cos (2π t) + sin (2π t) J`, the rotation of `J` by the unit vector `(cos (2π t), sin (2π t))`
-(`TauCeti.AlmostComplexStructure.rotation`). The derivative of the end lift
-`φ(s, t) = exp (2π (s + i t))` of the positive plane maps the unit longitudinal vector to
-`r (cos (2π t), sin (2π t))`, for the conformal scale `r` of `φ`
-(`TauCeti.Floer.PSSPlane.endLiftScale_inv_smul_fderiv_realChart_positive`), so this is
-`r⁻¹ (a + b J)` for `(a, b) = dφ (1, 0)`: the rotation by which the linearized operator of the
-plane, read along `φ`, differs from the linearized operator of the end datum. It is invertible,
-with inverse the rotation of `-J` (`TauCeti.Floer.PSSPlane.endRotation_comp_endRotation_neg`,
-`TauCeti.Floer.PSSPlane.endRotation_neg_comp_endRotation`). -/
+/-- The *rotation of the end lift* at the angle {lean}`t`, for an almost complex structure
+{lean}`J`: $`\cos(2\pi t) + \sin(2\pi t) J`, the rotation of {lean}`J` by the unit vector
+$`(\cos(2\pi t), \sin(2\pi t))` ({name}`TauCeti.AlmostComplexStructure.rotation`). The derivative of
+the end lift $`\varphi(s, t) = \exp(2\pi (s + i t))` of the positive plane maps the unit
+longitudinal vector to $`r (\cos(2\pi t), \sin(2\pi t))`, for the conformal scale $`r` of $`\varphi`
+({forward}`TauCeti.Floer.PSSPlane.endLiftScale_inv_smul_fderiv_realChart_positive`), so this is
+$`r^{-1} (a + b J)` for $`(a, b) = d\varphi(1, 0)`: the rotation by which the linearized operator of
+the plane, read along $`\varphi`, differs from the linearized operator of the end datum. It is
+invertible, with inverse the rotation of $`-J`
+({forward}`TauCeti.Floer.PSSPlane.endRotation_comp_endRotation_neg`,
+{forward}`TauCeti.Floer.PSSPlane.endRotation_neg_comp_endRotation`). -/
 def endRotation (J : AlmostComplexStructure V) (t : ℝ) : V →L[ℝ] V :=
   J.rotation (Real.cos (2 * π * t), Real.sin (2 * π * t))
 
@@ -113,25 +123,25 @@ theorem endRotation_apply (J : AlmostComplexStructure V) (t : ℝ) (v : V) :
     endRotation J t v = Real.cos (2 * π * t) • v + Real.sin (2 * π * t) • J v := by
   simp [endRotation_def]
 
-/-- The rotation of the end lift for `J` has the right inverse the rotation for `-J`. -/
+/-- The rotation of the end lift for {lean}`J` has the right inverse the rotation for $`-J`. -/
 @[simp]
 theorem endRotation_comp_endRotation_neg (J : AlmostComplexStructure V) (t : ℝ) :
     (endRotation J t).comp (endRotation (-J) t) = ContinuousLinearMap.id ℝ V := by
   rw [endRotation_def, endRotation_def]
   exact J.rotation_comp_rotation_neg (Real.cos_sq_add_sin_sq _)
 
-/-- The rotation of the end lift for `J` has the left inverse the rotation for `-J`. -/
+/-- The rotation of the end lift for {lean}`J` has the left inverse the rotation for $`-J`. -/
 @[simp]
 theorem endRotation_neg_comp_endRotation (J : AlmostComplexStructure V) (t : ℝ) :
     (endRotation (-J) t).comp (endRotation J t) = ContinuousLinearMap.id ℝ V := by
   rw [endRotation_def, endRotation_def]
   exact J.rotation_neg_comp_rotation (Real.cos_sq_add_sin_sq _)
 
-/-- **Rotating by the end lift keeps a jet operator Fredholm of the same index.** For a field `L`
-of almost complex structures on the cylinder, the rotation `cos (2π t) + sin (2π t) L(s, t)` of
-the end lift is invertible, with inverse the rotation of `-L(s, t)`, so composing an essentially
-bounded coefficient field with it changes neither the Fredholm property nor the index of its
-operator on a space of jets mapped in by `ι`. -/
+/-- *Rotating by the end lift keeps a jet operator Fredholm of the same index.* For a field
+{lean}`L` of almost complex structures on the cylinder, the rotation
+$`\cos(2\pi t) + \sin(2\pi t) L(s, t)` of the end lift is invertible, with inverse the rotation of
+$`-L(s, t)`, so composing an essentially bounded coefficient field with it changes neither the
+Fredholm property nor the index of its operator on a space of jets mapped in by {lean}`ι`. -/
 theorem isFredholm_and_index_jetOperator_endRotation_comp {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {μ : Measure (ℝ × ℝ)} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {L : ℝ × ℝ → AlmostComplexStructure V} {N : ℝ × ℝ → V × V × V →L[ℝ] V}
@@ -148,8 +158,9 @@ theorem isFredholm_and_index_jetOperator_endRotation_comp {p : ℝ≥0∞} [Fact
   exact ⟨isFredholm_jetOperator_comp_comp hR hR' hN h₁ h₂ h,
     index_jetOperator_comp_comp hR hR' hN h₁ h₂ ι⟩
 
-/-- **The rotation part of the end lift.** For `(a, b) = dφ (1, 0)` and the conformal scale `r` of
-the end lift `φ` at `ζ = (s, t)`, the map `r⁻¹ (a + b J)` is the rotation of `J` at `t`. -/
+/-- *The rotation part of the end lift.* For $`(a, b) = d\varphi(1, 0)` and the conformal scale $`r`
+of the end lift $`\varphi` at $`\zeta = (s, t)`, the map $`r^{-1} (a + b J)` is the rotation of
+{lean}`J` at $`t`. -/
 theorem endLiftScale_inv_smul_fderiv_realChart_positive (J : AlmostComplexStructure V)
     (ζ : ℝ × ℝ) :
     (endLiftScale ζ)⁻¹ •
@@ -172,10 +183,10 @@ open Floer Floer.PSSPlane ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The Floer operator of the plane in the end lift.** Under the hypotheses of
-`norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le`, the conformal scale `r` of the end
-lift at `ζ` times the Floer operator of the plane at `φ(ζ)` is at most `1 + ‖J_e‖` times the Floer
-operator of the end datum along `f ∘ φ` at `ζ`. -/
+/-- *The Floer operator of the plane in the end lift.* Under the hypotheses of
+{forward}`norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le`, the conformal scale $`r`
+of the end lift at {lean}`ζ` times the Floer operator of the plane at $`\varphi(\zeta)` is at most
+$`1 + \|J_e\|` times the Floer operator of the end datum along $`f \circ \varphi` at {lean}`ζ`. -/
 private theorem endLiftScale_mul_norm_floerOperator_le (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V}
@@ -198,15 +209,17 @@ private theorem endLiftScale_mul_norm_floerOperator_le (ω : SymplecticForm V) {
   exact (pow_le_pow_iff_left₀ (mul_nonneg (endLiftScale_pos ζ).le (norm_nonneg _))
     (by positivity) two_ne_zero).1 h
 
-/-- **The coefficient field of the plane in the end lift.** Let `ζ = (s, t)` with `s ≥ 2`, let the
-structures at `φ(ζ)` be `J(φ(ζ), ·) = J_e(t)`, where `φ` is the end lift of the positive plane,
-let `H` be a jointly `C²` Hamiltonian of period one, and let `f` be differentiable at `φ(ζ)`. Then
-the coefficient field on conformal jets of the linearized operator of the plane along `f` at
-`φ(ζ)`, composed with the jet coefficient of the transfer along `φ`, differs from the rotation of
-`J_e(t, f(φ(ζ)))` (`TauCeti.Floer.PSSPlane.endRotation`) composed with the coefficient field on
-jets of the linearized operator of the end datum `H(t) dt` along `f ∘ φ` at `ζ` by at most
-`(1 + ‖J_e‖)² ‖dJ_e‖` times the Floer operator of the end datum along `f ∘ φ` at `ζ`. Where `f`
-solves the Floer equation the two agree. -/
+/-- *The coefficient field of the plane in the end lift.* Let $`\zeta = (s, t)` with $`s \ge 2`, let
+the structures at $`\varphi(\zeta)` be $`J(\varphi(\zeta), \cdot) = J_e(t)`, where $`\varphi` is the
+end lift of the positive plane, let {lean}`H` be a jointly $`C^2` Hamiltonian of period one, and let
+{lean}`f` be differentiable at $`\varphi(\zeta)`. Then the coefficient field on conformal jets of
+the linearized operator of the plane along {lean}`f` at $`\varphi(\zeta)`, composed with the jet
+coefficient of the transfer along $`\varphi`, differs from the rotation of
+$`J_e(t, f(\varphi(\zeta)))` ({name}`TauCeti.Floer.PSSPlane.endRotation`) composed with the
+coefficient field on jets of the linearized operator of the end datum $`H(t)\, dt` along
+$`f \circ \varphi` at {lean}`ζ` by at most $`(1 + \|J_e\|)^2 \|dJ_e\|` times the Floer operator of
+the end datum along $`f \circ \varphi` at {lean}`ζ`. Where {lean}`f` solves the Floer equation the
+two agree. -/
 theorem norm_floerConformalJetCoeff_endLift_comp_transferCoeff_sub_le (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Je : ℝ → V → AlmostComplexStructure V}

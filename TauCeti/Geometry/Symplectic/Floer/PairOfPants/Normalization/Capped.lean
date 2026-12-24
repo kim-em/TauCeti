@@ -8,66 +8,70 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Capped
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Symplectic.Complex.Line
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing the end Hamiltonians of the capped comparison family
 
-The comparison between the pair-of-pants product and the quantum product caps the three ends of
-the pair of pants `S = ℂ ∖ {0, 1}` with Piunikhin–Salamon–Schwarz planes, and carries the
-perturbation `K = TauCeti.Floer.cappedPerturbation a L H` built from end Hamiltonians `H_q`, and
-the comparison family `K_R = TauCeti.Floer.cappedComparisonPerturbation H R`. A Hamiltonian is
-determined by its Hamiltonian vector field only up to a function of time: `H_q(t, x)` and
-`H_q(t, x) + c_q(t)` generate the same flow. This file shows how the energy identity of the capped
+The comparison between the pair-of-pants product and the quantum product caps the three ends of the
+pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` with Piunikhin–Salamon–Schwarz planes, and
+carries the perturbation {forward_lean}`K = TauCeti.Floer.cappedPerturbation a L H` built from end
+Hamiltonians $`H_q`, and the comparison family $`K_R` =
+{forward}`TauCeti.Floer.cappedComparisonPerturbation` applied to $`H` and $`R`. A Hamiltonian is
+determined by its Hamiltonian vector field only up to a function of time: $`H_q(t, x)` and
+$`H_q(t, x) + c_q(t)` generate the same flow. This file shows how the energy identity of the capped
 three-pole sphere,
 
-`E(u) = ∫ u^* ω - ∫ R_K(u)`
+$`E(u) = \int u^* \omega - \int R_K(u)`
 
-(`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedPerturbation`), behaves
-under such a change of normalization, for a manifold target with a two-form and for a symplectic
-vector space target.
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedPerturbation`),
+behaves under such a change of normalization, for a manifold target with a two-form and for a
+symplectic vector space target.
 
-The capped perturbation is additive in the end Hamiltonians, so normalizing by `c` adds to it the
-capped perturbation `k` of the target-independent Hamiltonians `c_q`
-(`TauCeti.Floer.cappedPerturbation_add_const`), which has no Hamiltonian vector field.
+The capped perturbation is additive in the end Hamiltonians, so normalizing by $`c` adds to it the
+capped perturbation $`k` of the target-independent Hamiltonians $`c_q`
+({name}`TauCeti.Floer.cappedPerturbation_add_const`), which has no Hamiltonian vector field.
 Consequently:
 
-* the perturbed derivative `du - X_K`, hence the Floer equation, and the Floer energy density are
-  unchanged (`TauCeti.SmoothTwoForm.perturbedMFDeriv_cappedPerturbation_add_const`,
-  `TauCeti.SmoothTwoForm.floerEnergyDensity_cappedPerturbation_add_const`);
-* the curvature changes pointwise by the curvature of `k`, which does not depend on the target
-  point (`TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedPerturbation_add_const`);
-* the curvature of `k` integrates to zero over the plane
-  (`TauCeti.SmoothTwoForm.integral_hamiltonianCurvature_cappedPerturbation_const`).
+* the perturbed derivative $`du - X_K`, hence the Floer equation, and the Floer energy density are
+  unchanged ({forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_cappedPerturbation_add_const`,
+  {forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_cappedPerturbation_add_const`);
+* the curvature changes pointwise by the curvature of $`k`, which does not depend on the target
+  point ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedPerturbation_add_const`);
+* the curvature of $`k` integrates to zero over the plane
+  ({forward}`TauCeti.SmoothTwoForm.integral_hamiltonianCurvature_cappedPerturbation_const`).
 
 So, unlike on the pair of pants, the integrated curvature itself does not change
-(`TauCeti.SmoothTwoForm.integral_hamiltonianCurvature_cappedPerturbation_add_const`, and
-`TauCeti.SmoothTwoForm.integral_hamiltonianCurvature_cappedComparisonPerturbation_add_const` along
-the comparison family). On the pair of pants a normalization shifts the integrated curvature by
-`∑ q, ±∫₀¹ c_q`, which the end actions absorb
-(`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_add_const`). Here
-the three ends are capped, the domain is a closed sphere and there are no end actions: the
-curvature of `k` is the exterior derivative `∂_s k_t - ∂_t k_s` of a one-form on the plane with
-compact support, and its integral vanishes. It is computed once, for a symplectic vector space,
-by the energy identity along a constant map.
+({forward}`TauCeti.SmoothTwoForm.integral_hamiltonianCurvature_cappedPerturbation_add_const`, and
+{forward}`TauCeti.SmoothTwoForm.integral_hamiltonianCurvature_cappedComparisonPerturbation_add_const`
+along the comparison family). On the pair of pants a normalization shifts the integrated curvature
+by $`\sum_q \pm\int_0^1 c_q`, which the end actions absorb
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Normalization.Basic")}`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_pairOfPantsPerturbation_add_const`).
+Here the three ends are capped, the domain is a closed sphere and there are no end actions: the
+curvature of $`k` is the exterior derivative $`\partial_s k_t - \partial_t k_s` of a one-form on the
+plane with compact support, and its integral vanishes. It is computed once, for a symplectic vector
+space, by the energy identity along a constant map.
 
 Since both sides of the energy identity are unchanged, the uniform energy bound of the comparison
-family holds with any normalization of the end Hamiltonians: if `|H_q(t, x) - c_q(t)| ≤ B_q` for
-period-one `C¹` functions `c_q`, the energy of a `C¹` map for every member `K_R`, `R ≥ 0`, of the
-family differs from its symplectic area by at most `2 (B₀ + B₁ + B_∞)`
-(in the namespace `TauCeti.SmoothTwoForm`,
-`IsNondegenerate.abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le_of_abs_sub_le`,
-and for a vector space target, in the namespace `TauCeti.SymplecticForm`,
-`abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le_of_abs_sub_le`).
-For instance `c_q(t) = H_q(t, x₀)` for a point `x₀` bounds the energy defect by the oscillations
-`sup_x H_q(t, x) - inf_x H_q(t, x)` of the end Hamiltonians, which do not depend on their
-normalization, rather than by their sizes `sup |H_q|`, which do.
+family holds with any normalization of the end Hamiltonians: if $`|H_q(t, x) - c_q(t)| \le B_q` for
+period-one $`C^1` functions $`c_q`, the energy of a $`C^1` map for every member $`K_R`, $`R \ge 0`,
+of the family differs from its symplectic area by at most $`2 (B_0 + B_1 + B_{\infty})` (in the
+namespace {name}`TauCeti.SmoothTwoForm`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le_of_abs_sub_le)}`IsNondegenerate.abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le_of_abs_sub_le`,
+and for a vector space target, in the namespace {name}`TauCeti.SymplecticForm`,
+{forward (full := TauCeti.SymplecticForm.abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le_of_abs_sub_le)}`abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le_of_abs_sub_le`).
+For instance $`c_q(t) = H_q(t, x_0)` for a point $`x_0` bounds the energy defect by the oscillations
+$`\sup_x H_q(t, x) - \inf_x H_q(t, x)` of the end Hamiltonians, which do not depend on their
+normalization, rather than by their sizes $`\sup |H_q|`, which do.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   the comparison of the pair-of-pants product with the quantum product.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the energy identity.
 -/
 
@@ -83,7 +87,7 @@ namespace Floer
 variable {M : Type*} {a L : ℝ}
 
 /-- The components of the capped perturbation of target-independent Hamiltonians, as functions of
-the domain point alone: their values at any target point `y`, of any target type. -/
+the domain point alone: their values at any target point {lean}`y`, of any target type. -/
 private theorem cappedPerturbation_const_target_fun {N : Type*} (c : Puncture → ℝ → ℝ) (y : N)
     (v : ℂ) :
     (fun z (x : M) ↦ cappedPerturbation a L (fun q t (_ : M) ↦ c q t)
@@ -95,7 +99,7 @@ private theorem cappedPerturbation_const_target_fun {N : Type*} (c : Puncture �
 
 /-- The components of the normalized capped perturbation are the components of the original one
 plus those of the capped perturbation of the normalizing functions, evaluated at any target
-point `y`. -/
+point {lean}`y`. -/
 private theorem cappedPerturbation_add_const_fun (H : Puncture → ℝ → M → ℝ)
     (c : Puncture → ℝ → ℝ) (y : M) (v : ℂ) :
     (fun z x ↦ cappedPerturbation a L (fun q t y ↦ H q t y + c q t)
@@ -114,7 +118,7 @@ private theorem periodic_sub_const {H : Puncture → ℝ → M → ℝ} {c : Pun
     Periodic (fun t x ↦ H q t x - c q t) 1 := fun t ↦ funext fun x ↦
   congrArg₂ (· - ·) (congrFun (hH q t) x) (hc q t)
 
-/-- End Hamiltonians are their normalization by `c` plus `c`. -/
+/-- End Hamiltonians are their normalization by {lean}`c` plus {lean}`c`. -/
 private theorem sub_const_add_const (H : Puncture → ℝ → M → ℝ) (c : Puncture → ℝ → ℝ) :
     (fun q t x ↦ H q t x - c q t + c q t) = H :=
   funext fun _ ↦ funext fun _ ↦ funext fun _ ↦ sub_add_cancel _ _
@@ -132,9 +136,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {H : Puncture �
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Normalizing the end Hamiltonians does not change the Floer equation.** The perturbed
-derivative `du - X_K` of any map is the same for the capped perturbations of the end Hamiltonians
-`H_q` and `H_q + c_q`. -/
+/-- *Normalizing the end Hamiltonians does not change the Floer equation.* The perturbed
+derivative $`du - X_K` of any map is the same for the capped perturbations of the end Hamiltonians
+$`H_q` and $`H_q + c_q`. -/
 @[simp]
 theorem perturbedFDeriv_cappedPerturbation_add_const (ω : SymplecticForm V) (a L : ℝ)
     (H : Puncture → ℝ → V → ℝ) (c : Puncture → ℝ → ℝ) (u : ℝ × ℝ → V) :
@@ -149,7 +153,7 @@ theorem perturbedFDeriv_cappedPerturbation_add_const (ω : SymplecticForm V) (a 
   rw [cappedPerturbation_add_const_fun H c 0, cappedPerturbation_add_const_fun H c 0,
     perturbedFDeriv_add_const]
 
-/-- **Normalizing the end Hamiltonians does not change the energy density** of the capped
+/-- *Normalizing the end Hamiltonians does not change the energy density* of the capped
 perturbation. -/
 @[simp]
 theorem floerEnergyDensity_cappedPerturbation_add_const (ω : SymplecticForm V) (a L : ℝ)
@@ -197,8 +201,8 @@ theorem hamiltonianCurvature_cappedPerturbation_const_target (ω : SymplecticFor
   rw [cappedPerturbation_const_target_fun c (0 : V), cappedPerturbation_const_target_fun c (0 : V),
     hamiltonianCurvature_const, hamiltonianCurvature_const]
 
-/-- For `C¹` functions `c_q` of time, the curvature of the capped perturbation of the
-target-independent Hamiltonians `c_q` is integrable along any map `u`: it is continuous, with
+/-- For $`C^1` functions $`c_q` of time, the curvature of the capped perturbation of the
+target-independent Hamiltonians $`c_q` is integrable along any map {lean}`u`: it is continuous, with
 compact support. -/
 theorem integrable_hamiltonianCurvature_cappedPerturbation_const (ω : SymplecticForm V)
     (hc : ∀ q, Periodic (c q) 1) (hcs : ∀ q, ContDiff ℝ 1 (c q)) (a L : ℝ) (u : ℝ × ℝ → V) :
@@ -222,10 +226,10 @@ theorem integrable_hamiltonianCurvature_cappedPerturbation_const (ω : Symplecti
   simp only [hamiltonianCurvature_const]
   exact ((hkc _ _).sub (hkc _ _)).integrable_of_hasCompactSupport ((hks _ _).sub (hks _ _))
 
-/-- **The curvature of a normalization integrates to zero.** For period-one `C¹` functions `c_q`
-of time, the curvature of the capped perturbation of the target-independent Hamiltonians `c_q`
-integrates to zero over the plane, along any map `u`: it is the exterior derivative of a one-form
-with compact support. -/
+/-- *The curvature of a normalization integrates to zero.* For period-one $`C^1` functions $`c_q` of
+time, the curvature of the capped perturbation of the target-independent Hamiltonians $`c_q`
+integrates to zero over the plane, along any map {lean}`u`: it is the exterior derivative of a
+one-form with compact support. -/
 theorem integral_hamiltonianCurvature_cappedPerturbation_const (ω : SymplecticForm V)
     (hc : ∀ q, Periodic (c q) 1) (hcs : ∀ q, ContDiff ℝ 1 (c q))
     (a L : ℝ) (u : ℝ × ℝ → V) :
@@ -289,9 +293,9 @@ private theorem differentiableAt_cappedPerturbation_domain (hH : ∀ q, Periodic
   (differentiable_cappedPerturbation_domain hH hHs a L x v).differentiableAt.comp z
     Complex.equivRealProdCLM.symm.differentiableAt
 
-/-- **Normalizing the end Hamiltonians does not change the Floer equation, for a manifold
-target.** The perturbed derivative `du - X_K` of any map into `M` is the same for the capped
-perturbations of the end Hamiltonians `H_q` and `H_q + c_q`. -/
+/-- *Normalizing the end Hamiltonians does not change the Floer equation, for a manifold
+target.* The perturbed derivative $`du - X_K` of any map into {lean}`M` is the same for the capped
+perturbations of the end Hamiltonians $`H_q` and $`H_q + c_q`. -/
 @[simp]
 theorem perturbedMFDeriv_cappedPerturbation_add_const (ω : SmoothTwoForm I M) (a L : ℝ)
     (H : Puncture → ℝ → M → ℝ) (c : Puncture → ℝ → ℝ) (u : ℝ × ℝ → M) :
@@ -306,7 +310,7 @@ theorem perturbedMFDeriv_cappedPerturbation_add_const (ω : SmoothTwoForm I M) (
   rw [cappedPerturbation_add_const_fun H c (u 0), cappedPerturbation_add_const_fun H c (u 0),
     perturbedMFDeriv_add_const]
 
-/-- **Normalizing the end Hamiltonians does not change the energy density** of the capped
+/-- *Normalizing the end Hamiltonians does not change the energy density* of the capped
 perturbation, for a manifold target. -/
 @[simp]
 theorem floerEnergyDensity_cappedPerturbation_add_const (ω : SmoothTwoForm I M) (a L : ℝ)
@@ -354,10 +358,10 @@ theorem hamiltonianCurvature_cappedPerturbation_const_target (ω : SmoothTwoForm
   rw [cappedPerturbation_const_target_fun c x, cappedPerturbation_const_target_fun c x,
     hamiltonianCurvature_const, hamiltonianCurvature_const]
 
-/-- **The curvature of the normalized capped perturbation, for a manifold target.** At every point
-of the plane, the curvature of the capped perturbation of the end Hamiltonians `H_q + c_q` is the
-curvature for `H_q` plus the curvature of the capped perturbation of the target-independent
-Hamiltonians `c_q`. -/
+/-- *The curvature of the normalized capped perturbation, for a manifold target.* At every point
+of the plane, the curvature of the capped perturbation of the end Hamiltonians $`H_q + c_q` is the
+curvature for $`H_q` plus the curvature of the capped perturbation of the target-independent
+Hamiltonians $`c_q`. -/
 theorem hamiltonianCurvature_cappedPerturbation_add_const (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -387,9 +391,9 @@ theorem hamiltonianCurvature_cappedPerturbation_add_const (ω : SmoothTwoForm I 
       (differentiableAt_cappedPerturbation_domain hc' hcs' a L z x Complex.I),
     cappedPerturbation_const_target_fun c x, cappedPerturbation_const_target_fun c x]
 
-/-- The curvature of the capped perturbation of target-independent Hamiltonians on `M` is the one on
-`ℂ` with its standard symplectic form: whatever the target, it is the exterior derivative of the
-same one-form on the domain. -/
+/-- The curvature of the capped perturbation of target-independent Hamiltonians on {lean}`M` is the
+one on $`\mathbb{C}` with its standard symplectic form: whatever the target, it is the exterior
+derivative of the same one-form on the domain. -/
 private theorem hamiltonianCurvature_cappedPerturbation_const_eq_stdComplexSymplecticForm
     (ω : SmoothTwoForm I M) (a L : ℝ) (c : Puncture → ℝ → ℝ) (z : ℝ × ℝ) (x : M) :
     ω.hamiltonianCurvature
@@ -408,10 +412,10 @@ private theorem hamiltonianCurvature_cappedPerturbation_const_eq_stdComplexSympl
     cappedPerturbation_const_target_fun (M := ℂ) c (0 : ℂ),
     SymplecticForm.hamiltonianCurvature_const]
 
-/-- **The curvature of a normalization integrates to zero, for a manifold target.** For
-period-one `C¹` functions `c_q` of time, the curvature of the capped perturbation of the
-target-independent Hamiltonians `c_q` on `M` integrates to zero over the plane, along any map
-`u`. -/
+/-- *The curvature of a normalization integrates to zero, for a manifold target.* For
+period-one $`C^1` functions $`c_q` of time, the curvature of the capped perturbation of the
+target-independent Hamiltonians $`c_q` on {lean}`M` integrates to zero over the plane, along any map
+{lean}`u`. -/
 theorem integral_hamiltonianCurvature_cappedPerturbation_const (ω : SmoothTwoForm I M)
     (hc : ∀ q, Periodic (c q) 1) (hcs : ∀ q, ContDiff ℝ 1 (c q)) (a L : ℝ) (u : ℝ × ℝ → M) :
     ∫ z, ω.hamiltonianCurvature
@@ -424,8 +428,8 @@ theorem integral_hamiltonianCurvature_cappedPerturbation_const (ω : SmoothTwoFo
   exact stdComplexSymplecticForm.integral_hamiltonianCurvature_cappedPerturbation_const hc hcs a L
     fun _ ↦ 0
 
-/-- For `C¹` functions `c_q` of time, the curvature of the capped perturbation of the
-target-independent Hamiltonians `c_q` on `M` is integrable along any map `u`. -/
+/-- For $`C^1` functions $`c_q` of time, the curvature of the capped perturbation of the
+target-independent Hamiltonians $`c_q` on {lean}`M` is integrable along any map {lean}`u`. -/
 theorem integrable_hamiltonianCurvature_cappedPerturbation_const (ω : SmoothTwoForm I M)
     (hc : ∀ q, Periodic (c q) 1) (hcs : ∀ q, ContDiff ℝ 1 (c q)) (a L : ℝ) (u : ℝ × ℝ → M) :
     Integrable fun z ↦ ω.hamiltonianCurvature
@@ -457,11 +461,11 @@ theorem integrable_hamiltonianCurvature_cappedPerturbation_add_const_iff (ω : S
   exact integrable_add_iff_integrable_left'
     (ω.integrable_hamiltonianCurvature_cappedPerturbation_const hc hcs a L u)
 
-/-- **Normalizing the end Hamiltonians does not change the integrated curvature, for a manifold
-target.** Along a map whose curvature for `H_q` is integrable over the plane, the integrated
-curvature of the capped perturbation of the end Hamiltonians `H_q + c_q` is the integrated
-curvature for `H_q`. Both sides of the energy identity
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedPerturbation` are therefore
+/-- *Normalizing the end Hamiltonians does not change the integrated curvature, for a manifold
+target.* Along a map whose curvature for $`H_q` is integrable over the plane, the integrated
+curvature of the capped perturbation of the end Hamiltonians $`H_q + c_q` is the integrated
+curvature for $`H_q`. Both sides of the energy identity
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedPerturbation` are therefore
 unchanged by the normalization. -/
 theorem integral_hamiltonianCurvature_cappedPerturbation_add_const (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
@@ -484,9 +488,10 @@ theorem integral_hamiltonianCurvature_cappedPerturbation_add_const (ω : SmoothT
   rw [integral_add hu (ω.integrable_hamiltonianCurvature_cappedPerturbation_const hc hcs a L u),
     ω.integral_hamiltonianCurvature_cappedPerturbation_const hc hcs a L u, add_zero]
 
-/-- **Normalizing the end Hamiltonians does not change the integrated curvature of the comparison
-family, for a manifold target.** For every `R`, along a map whose curvature for `K_R` built from
-`H_q` is integrable, the integrated curvature of `K_R` built from `H_q + c_q` is the same. -/
+/-- *Normalizing the end Hamiltonians does not change the integrated curvature of the comparison
+family, for a manifold target.* For every {lean}`R`, along a map whose curvature for $`K_R` built
+from $`H_q` is integrable, the integrated curvature of $`K_R` built from $`H_q + c_q` is the same.
+-/
 theorem integral_hamiltonianCurvature_cappedComparisonPerturbation_add_const
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -527,12 +532,13 @@ private theorem integrable_hamiltonianCurvature_cappedComparisonPerturbation_add
 
 namespace IsNondegenerate
 
-/-- **The energy bound of the comparison family for any normalization, for a manifold target.**
-If the end Hamiltonians differ from period-one `C¹` functions `c_q` of time by at most `B_q`,
-`|H_q(t, x) - c_q(t)| ≤ B_q`, then for every `R ≥ 0` the energy of a `C¹` map for `K_R`, with
-integrable energy and curvature, differs from its symplectic area by at most `2 (B₀ + B₁ + B_∞)`.
-With `c_q(t) = H_q(t, x₀)` for a point `x₀`, the bound `B_q` can be taken to be the largest
-oscillation `sup_x H_q(t, x) - inf_x H_q(t, x)` of the end Hamiltonian over a time `t`. -/
+/-- *The energy bound of the comparison family for any normalization, for a manifold target.* If the
+end Hamiltonians differ from period-one $`C^1` functions $`c_q` of time by at most $`B_q`,
+$`|H_q(t, x) - c_q(t)| \le B_q`, then for every $`R \ge 0` the energy of a $`C^1` map for $`K_R`,
+with integrable energy and curvature, differs from its symplectic area by at most
+$`2 (B_0 + B_1 + B_{\infty})`. With $`c_q(t) = H_q(t, x_0)` for a point $`x_0`, the bound $`B_q` can
+be taken to be the largest oscillation $`\sup_x H_q(t, x) - \inf_x H_q(t, x)` of the end Hamiltonian
+over a time $`t`. -/
 theorem abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le_of_abs_sub_le
     [FiniteDimensional ℝ E] (hω : ω.IsNondegenerate) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -579,10 +585,11 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {H : Puncture → ℝ → V → ℝ} {c : Puncture → ℝ → ℝ}
 
-/-- **The curvature of the normalized capped perturbation.** At every point of the plane, the
-curvature of the capped perturbation of the end Hamiltonians `H_q + c_q` is the curvature for `H_q`
-plus the curvature of the capped perturbation of the target-independent Hamiltonians `c_q`. This
-is the vector-space case of `SmoothTwoForm.hamiltonianCurvature_cappedPerturbation_add_const`. -/
+/-- *The curvature of the normalized capped perturbation.* At every point of the plane, the
+curvature of the capped perturbation of the end Hamiltonians $`H_q + c_q` is the curvature for
+$`H_q` plus the curvature of the capped perturbation of the target-independent Hamiltonians $`c_q`.
+This is the vector-space case of
+{name}`SmoothTwoForm.hamiltonianCurvature_cappedPerturbation_add_const`. -/
 theorem hamiltonianCurvature_cappedPerturbation_add_const (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     (hc : ∀ q, Periodic (c q) 1) (hcs : ∀ q, ContDiff ℝ 1 (c q)) (a L : ℝ) (z : ℝ × ℝ) (x : V) :
@@ -605,10 +612,11 @@ theorem hamiltonianCurvature_cappedPerturbation_add_const (ω : SymplecticForm V
   simp only [hamiltonianCurvature_constSmooth] at h
   exact h
 
-/-- **Normalizing the end Hamiltonians does not change the integrated curvature.** Along a map
-whose curvature for `H_q` is integrable over the plane, the integrated curvature of the capped
-perturbation of the end Hamiltonians `H_q + c_q` is the integrated curvature for `H_q`. This is the
-vector-space case of `SmoothTwoForm.integral_hamiltonianCurvature_cappedPerturbation_add_const`. -/
+/-- *Normalizing the end Hamiltonians does not change the integrated curvature.* Along a map whose
+curvature for $`H_q` is integrable over the plane, the integrated curvature of the capped
+perturbation of the end Hamiltonians $`H_q + c_q` is the integrated curvature for $`H_q`. This is
+the vector-space case of
+{name}`SmoothTwoForm.integral_hamiltonianCurvature_cappedPerturbation_add_const`. -/
 theorem integral_hamiltonianCurvature_cappedPerturbation_add_const (ω : SymplecticForm V)
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
     (hc : ∀ q, Periodic (c q) 1) (hcs : ∀ q, ContDiff ℝ 1 (c q)) (a L : ℝ) {u : ℝ × ℝ → V}
@@ -631,11 +639,11 @@ theorem integral_hamiltonianCurvature_cappedPerturbation_add_const (ω : Symplec
   simp only [hamiltonianCurvature_constSmooth] at h
   exact h
 
-/-- **The energy bound of the comparison family for any normalization.** For a symplectic vector
-space target, if the end Hamiltonians differ from period-one `C¹` functions `c_q` of time by at
-most `B_q`, `|H_q(t, x) - c_q(t)| ≤ B_q`, then for every `R ≥ 0` the energy of a `C¹` map `u` for
-`K_R`, if it is integrable, differs from the symplectic area of `u` by at most
-`2 (B₀ + B₁ + B_∞)`. -/
+/-- *The energy bound of the comparison family for any normalization.* For a symplectic vector space
+target, if the end Hamiltonians differ from period-one $`C^1` functions $`c_q` of time by at most
+$`B_q`, $`|H_q(t, x) - c_q(t)| \le B_q`, then for every $`R \ge 0` the energy of a $`C^1` map
+{lean}`u` for $`K_R`, if it is integrable, differs from the symplectic area of {lean}`u` by at most
+$`2 (B_0 + B_1 + B_{\infty})`. -/
 theorem abs_integral_floerEnergyDensity_cappedComparisonPerturbation_sub_le_of_abs_sub_le
     (ω : SymplecticForm V) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q))) (hc : ∀ q, Periodic (c q) 1)

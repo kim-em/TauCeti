@@ -8,58 +8,63 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Cokernel
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Fredholm
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator along the pre-glued pair of pants is onto
 
-Let `u` be a Floer pair of pants on `S = ℂ ∖ {0, 1}`, in the real coordinates `ℝ × ℝ ≃ ℂ`, and let
-`v` be a Floer cylinder breaking off its end `q` at a one-periodic orbit `x_q`, running from `x_q`
-at `s = -∞` to an orbit `y` at `s = +∞`. Gluing the broken configuration `(u, v)` starts from the
-pre-glued pair of pants `w_R = preglueEnd q x_q u v R` (`TauCeti.Floer.preglueEnd`): it is `u` away
-from the end `q` and up to the height `R - 1` on it, and the translate `v(s - 2R, t)` beyond the
-height `R + 1`. Its end `q` is therefore the far end of `v`. This file proves that the realization
-`D_{w_R} : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator along `w_R`, for the
-cylindrical weight, is onto for every large gluing parameter `R`, when `u` and `v` are regular in
-the sense of injectivity estimates for their formal adjoints and the orbits at the ends of `w_R`
-are nondegenerate
-(`TauCeti.SymplecticForm.eventually_surjective_floerConformalSobolevOperator_preglueEnd`).
+Let $`u` be a Floer pair of pants on $`S = \mathbb{C} \setminus \{0, 1\}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, and let $`v` be a Floer cylinder breaking off its
+end $`q` at a one-periodic orbit $`x_q`, running from $`x_q` at $`s = -\infty` to an orbit $`y` at
+$`s = +\infty`. Gluing the broken configuration $`(u, v)` starts from the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x_q, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`): it is $`u`
+away from the end $`q` and up to the height $`R - 1` on it, and the translate $`v(s - 2R, t)` beyond
+the height $`R + 1`. Its end $`q` is therefore the far end of $`v`. This file proves that the
+realization $`D_{w_R} : W^{1,2}_0(S, F) \to L^2(S, F)` of the linearized Floer operator along
+$`w_R`, for the cylindrical weight, is onto for every large gluing parameter $`R`, when $`u` and
+$`v` are regular in the sense of injectivity estimates for their formal adjoints and the orbits at
+the ends of $`w_R` are nondegenerate
+({forward}`TauCeti.SymplecticForm.eventually_surjective_floerConformalSobolevOperator_preglueEnd`).
 
 The vanishing of the cokernel for long necks is known: the orthogonal complement of the range of
-`D_{w_R}` is zero
-(in the namespace `TauCeti.SymplecticForm`,
-`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot`).
-What remains is that the range is closed, which holds because `D_{w_R}` is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_preglueEnd`). This is the
+$`D_{w_R}` is zero (in the namespace {name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot)}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot`).
+What remains is that the range is closed, which holds because $`D_{w_R}` is Fredholm
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_preglueEnd`). This is the
 Fredholm theorem of the pair of pants
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants`) applied to `w_R`,
-whose hypotheses on the three ends come from
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing`:
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants`) applied to
+$`w_R`, whose hypotheses on the three ends come from
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Pregluing`:
 
-* **The equation far out on the ends.** On an end `p ≠ q`, near points of positive longitudinal
-  coordinate, `w_R` is `u` (`TauCeti.Floer.preglueEnd_eventuallyEq_of_ne`), so it solves the Floer
-  equation where `u` does. On the end `q`, beyond the height `R + 1`, `w_R` read in the positive end
-  chart is the translated cylinder (`TauCeti.Floer.preglueEnd_comp_positiveEndChart_eventuallyEq`),
-  which solves the translation-invariant equation of the end, and a map whose end solves this
-  equation solves the Floer equation of the pair of pants
-  (`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_iff`). Together:
-  `TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_preglueEnd`.
-* **The asymptotic orbits.** The end loops of `w_R` converge to those of `u` on the ends `p ≠ q`
-  and to the orbit `y` at the far end of `v` on the end `q`
-  (`TauCeti.Floer.tendstoUniformlyOn_preglueEnd_positiveEndChart`), and the slice defects tend to
-  zero likewise (`TauCeti.Floer.tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart`).
+* *The equation far out on the ends.* On an end $`p \ne q`, near points of positive longitudinal
+  coordinate, $`w_R` is $`u` ({name}`TauCeti.Floer.preglueEnd_eventuallyEq_of_ne`), so it solves the
+  Floer equation where $`u` does. On the end $`q`, beyond the height $`R + 1`, $`w_R` read in the
+  positive end chart is the translated cylinder
+  ({name}`TauCeti.Floer.preglueEnd_comp_positiveEndChart_eventuallyEq`), which solves the
+  translation-invariant equation of the end, and a map whose end solves this equation solves the
+  Floer equation of the pair of pants
+  ({name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_positiveEndChart_iff`).
+  Together: {name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_preglueEnd`.
+* *The asymptotic orbits.* The end loops of $`w_R` converge to those of $`u` on the ends $`p \ne q`
+  and to the orbit $`y` at the far end of $`v` on the end $`q`
+  ({name}`TauCeti.Floer.tendstoUniformlyOn_preglueEnd_positiveEndChart`), and the slice defects tend
+  to zero likewise
+  ({name}`TauCeti.Floer.tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart`).
 
-Along the way, the coefficient field of `D_{w_R}` on conformal jets is essentially bounded
-(`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_preglueEnd`), which the vanishing of the
-cokernel takes as a hypothesis.
+Along the way, the coefficient field of $`D_{w_R}` on conformal jets is essentially bounded
+({forward}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_preglueEnd`), which the vanishing of
+the cokernel takes as a hypothesis.
 
-The bound on a right inverse of `D_{w_R}` uniform in `R`, which the Newton iteration of the gluing
+The bound on a right inverse of $`D_{w_R}` uniform in $`R`, which the Newton iteration of the gluing
 theorem needs, is not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the linearized operator along a pre-glued curve.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of the pair of pants.
 -/
 
@@ -76,13 +81,14 @@ section CoefficientBound
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The coefficient field along the pre-glued pair of pants is essentially bounded.** Under the
-hypotheses of `isComplexLinearMap_perturbedFDeriv_preglueEnd` on every end, for `C²` end
-Hamiltonians, a `C¹` loop `x_q` and data `J` `C¹` and `K_s`, `K_t` `C²` on `S × V`, if the loops of
-`u` converge uniformly on the ends `p ≠ q` to loops `x_p` and those of `v` to a loop `y` as
-`s → ∞`, all continuous on `[0, 1]`, with slice defects tending uniformly to zero, then for
-`R > 1` the coefficient field of the linearized Floer operator on conformal jets along the
-pre-glued pair of pants `w_R = preglueEnd q x_q u v R` is essentially bounded on `S`. -/
+/-- *The coefficient field along the pre-glued pair of pants is essentially bounded.* Under the
+hypotheses of {name}`isComplexLinearMap_perturbedFDeriv_preglueEnd` on every end, for $`C^2` end
+Hamiltonians, a $`C^1` loop $`x_q` and data {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` on
+$`S \times V`, if the loops of {lean}`u` converge uniformly on the ends $`p \ne q` to loops $`x_p`
+and those of {lean}`v` to a loop {lean}`y` as $`s \to \infty`, all continuous on $`[0, 1]`, with
+slice defects tending uniformly to zero, then for $`R > 1` the coefficient field of the linearized
+Floer operator on conformal jets along the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x_q, u, v, R)` is essentially bounded on $`S`. -/
 theorem memLp_floerConformalJetCoeff_preglueEnd (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) (q : Puncture) {x : Puncture → ℝ → V}
@@ -143,18 +149,20 @@ section Fredholm
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The linearized operator along the pre-glued pair of pants is Fredholm.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, and let
-`H_q` be jointly `C³` period-one Hamiltonians on the ends of `S = ℂ ∖ {0, 1}`. Let `(J, K_s, K_t)`
-be Floer data on `S`, `J` `C¹` and compatible with `ω` and `K_s`, `K_t` `C²` on `S × F`, which
-beyond a height `R₁` on each end `p` are the structures `J_p(t)` of a `C²` family and the
-pair-of-pants perturbation of `H`. Let `u` be `C¹` on `S` and solve the Floer equation beyond `R₁`
-on the ends `p ≠ q`, with loops converging there to nondegenerate orbits `x_p` and slice defects
-tending to zero. Let `v` be a `C¹` Floer cylinder for `J_q(t)` and `H'_q(t) dt`, of period one in
-`t`, whose loops converge to a nondegenerate orbit `y` as `s → ∞` with slice defects tending to
-zero, and let `x_q` be a `C¹` loop of period one. Then for every `R > 1` the realization
-`D_{w_R} : W^{1,2}_0(S, F) → L²(S, F)` of the linearized Floer operator along the pre-glued pair of
-pants `w_R = preglueEnd q x_q u v R` is Fredholm. -/
+/-- *The linearized operator along the pre-glued pair of pants is Fredholm.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`H_q` be jointly $`C^3` period-one
+Hamiltonians on the ends of $`S = \mathbb{C} \setminus \{0, 1\}`. Let $`(J, K_s, K_t)` be Floer data
+on $`S`, {lean}`J` $`C^1` and compatible with {lean}`ω` and $`K_s`, $`K_t` $`C^2` on $`S \times F`,
+which beyond a height {lean}`R₁` on each end $`p` are the structures $`J_p(t)` of a $`C^2` family
+and the pair-of-pants perturbation of {lean}`H`. Let {lean}`u` be $`C^1` on $`S` and solve the Floer
+equation beyond {lean}`R₁` on the ends $`p \ne q`, with loops converging there to nondegenerate
+orbits $`x_p` and slice defects tending to zero. Let {lean}`v` be a $`C^1` Floer cylinder for
+$`J_q(t)` and $`H'_q(t) dt`, of period one in $`t`, whose loops converge to a nondegenerate orbit
+{lean}`y` as $`s \to \infty` with slice defects tending to zero, and let $`x_q` be a $`C^1` loop of
+period one. Then for every $`R > 1` the realization $`D_{w_R} : W^{1,2}_0(S, F) \to L^2(S, F)` of
+the linearized Floer operator along the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x_q, u, v, R)` is Fredholm. -/
 theorem isFredholm_floerConformalSobolevOperator_preglueEnd (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q)))
@@ -242,21 +250,24 @@ theorem isFredholm_floerConformalSobolevOperator_preglueEnd (ω : SymplecticForm
     (fun p ↦ tendstoUniformlyOn_sliceDefect_preglueEnd_positiveEndChart (hxp q) hvp
       (fun p t ↦ ω.hamiltonianVectorField (positiveEndHamiltonian H p t)) (hδ p) hδv hR)
 
-/-- **The linearized operator along the pre-glued pair of pants is onto for long necks.** Let `F`
-be a finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, and
-let `H_q` be jointly `C³` period-one Hamiltonians on the ends of `S = ℂ ∖ {0, 1}`. Let
-`(J, K_s, K_t)` be Floer data on `S`, `J` `C³` and compatible with `ω` and `K_s`, `K_t` `C⁴` on
-`S × F`, which beyond a height `R₁` on each end `p` are the structures `J_p(t)` of a `C²` family
-and the pair-of-pants perturbation of `H`. Let `u` be `C³` on `S` and solve the Floer equation
-beyond `R₁` on every end, with loops converging on the ends `p ≠ q` to nondegenerate orbits `x_p`
-and slice defects tending to zero, and converging in `C¹` at the exponential rate `κ` to an orbit
-`x_q` on the end `q`. Let `v` be a `C³` Floer cylinder for `J_q(t)` and `H'_q(t) dt`, of period one
-in `t`, converging in `C¹` at the rate `κ` to `x_q` as `s → -∞` and with loops converging to a
-nondegenerate orbit `y` as `s → ∞`, with slice defects tending to zero. Suppose that the formal
-adjoints `D^*_u` and `D^*_v` satisfy the injectivity estimates of
-`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot`. Then for every large
-gluing parameter `R` the realization `D_{w_R} : W^{1,2}_0(S, F) → L²(S, F)` of the linearized
-Floer operator along the pre-glued pair of pants `w_R = preglueEnd q x_q u v R` is onto. -/
+/-- *The linearized operator along the pre-glued pair of pants is onto for long necks.* Let
+{lean}`F` be a finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`H_q` be jointly $`C^3` period-one
+Hamiltonians on the ends of $`S = \mathbb{C} \setminus \{0, 1\}`. Let $`(J, K_s, K_t)` be Floer data
+on $`S`, {lean}`J` $`C^3` and compatible with {lean}`ω` and $`K_s`, $`K_t` $`C^4` on $`S \times F`,
+which beyond a height {lean}`R₁` on each end $`p` are the structures $`J_p(t)` of a $`C^2` family
+and the pair-of-pants perturbation of {lean}`H`. Let {lean}`u` be $`C^3` on $`S` and solve the Floer
+equation beyond {lean}`R₁` on every end, with loops converging on the ends $`p \ne q` to
+nondegenerate orbits $`x_p` and slice defects tending to zero, and converging in $`C^1` at the
+exponential rate {lean}`κ` to an orbit $`x_q` on the end {lean}`q`. Let {lean}`v` be a $`C^3` Floer
+cylinder for $`J_q(t)` and $`H'_q(t) dt`, of period one in $`t`, converging in $`C^1` at the rate
+{lean}`κ` to $`x_q` as $`s \to -\infty` and with loops converging to a nondegenerate orbit {lean}`y`
+as $`s \to \infty`, with slice defects tending to zero. Suppose that the formal adjoints $`D^*_u`
+and $`D^*_v` satisfy the injectivity estimates of
+{name}`eventually_orthogonal_range_floerConformalSobolevOperator_preglueEnd_eq_bot`. Then for every
+large gluing parameter $`R` the realization $`D_{w_R} : W^{1,2}_0(S, F) \to L^2(S, F)` of the
+linearized Floer operator along the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x_q, u, v, R)` is onto. -/
 theorem eventually_surjective_floerConformalSobolevOperator_preglueEnd (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ}
     (hH : ∀ q, Periodic (H q) 1) (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q)))

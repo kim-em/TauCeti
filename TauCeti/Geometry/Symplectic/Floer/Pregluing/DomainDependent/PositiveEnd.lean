@@ -7,54 +7,58 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.DomainDependent.Gluing
 import TauCeti.Analysis.Calculus.ContDiff.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transversality and local uniqueness at the positive end of domain-dependent data
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space, `J_t` a family of endomorphisms and
-`H_t` a Hamiltonian, both of period one in `t`, and `x` a one-periodic orbit of `X_{H_t}`. Let `u`
-solve the Floer equation of data `D = (J_u, K_s^u, K_t^u)` that are the cylindrical data
-`(J_t, 0, H_t)` for large `s`, such as a continuation cylinder or the pair of pants capped at one
-input by a PSS plane and read on the cylinder (`TauCeti.Floer.cappedCylinderComponent`), and let
-`v` be a Floer cylinder of the datum `K = H_t dt`, breaking off `u` at its positive end. Along the
-pre-glued map `w_R` (`TauCeti.Floer.preglue`) take the translated data `D(s + R, t)`, which are the
-cylindrical data on `s ≥ 0` for large `R`. The existence of glued solutions for these data is
-`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglue_comp_add`; this file
-proves that they are transversal and locally unique, under hypotheses on `u`, `v` and `D` alone:
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space, $`J_t` a family of endomorphisms
+and $`H_t` a Hamiltonian, both of period one in $`t`, and $`x` a one-periodic orbit of $`X_{H_t}`.
+Let $`u` solve the Floer equation of data $`D = (J_u, K_s^u, K_t^u)` that are the cylindrical data
+$`(J_t, 0, H_t)` for large $`s`, such as a continuation cylinder or the pair of pants capped at one
+input by a PSS plane and read on the cylinder
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder")}`TauCeti.Floer.cappedCylinderComponent`),
+and let $`v` be a Floer cylinder of the datum $`K = H_t dt`, breaking off $`u` at its positive end.
+Along the pre-glued map $`w_R` ({name}`TauCeti.Floer.preglue`) take the translated data
+$`D(s + R, t)`, which are the cylindrical data on $`s \ge 0` for large $`R`. The existence of glued
+solutions for these data is
+{name}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglue_comp_add`; this
+file proves that they are transversal and locally unique, under hypotheses on $`u`, $`v` and $`D`
+alone:
 
-* `TauCeti.SymplecticForm.`
-  `exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_preglue_comp_add`:
-  there is `r > 0`, independent of `R`, such that for every large `R` the derivative of the Floer
-  section of the translated data around `w_R` (`TauCeti.SymplecticForm.floerSection`) has a right
-  inverse of norm at most `16 (‖Q_u‖ + ‖Q_v‖)` at every point of the ball of radius `r` of
-  `W^{1,p}`, and some correction `ξ` of norm `O(e^{-κ R})` making `w_R + ξ` a weak solution lies in
-  that ball.
-* `TauCeti.SymplecticForm.`
-  `exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_comp_add`:
-  two cylinders of period one in `t` solving the Floer equation of the translated data, within `r`
-  of `w_R` in `W^{1,p}` and with equal components in the kernel of `D_{w_R}`, are equal.
+* {name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_preglue_comp_add)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_preglue_comp_add`:
+  there is $`r > 0`, independent of $`R`, such that for every large $`R` the derivative of the Floer
+  section of the translated data around $`w_R` ({name}`TauCeti.SymplecticForm.floerSection`) has a
+  right inverse of norm at most $`16 (\|Q_u\| + \|Q_v\|)` at every point of the ball of radius $`r`
+  of $`W^{1,p}`, and some correction $`\xi` of norm $`O(e^{-\kappa R})` making $`w_R + \xi` a weak
+  solution lies in that ball.
+* {name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_comp_add)}`exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_comp_add`:
+  two cylinders of period one in $`t` solving the Floer equation of the translated data, within $`r`
+  of $`w_R` in $`W^{1,p}` and with equal components in the kernel of $`D_{w_R}`, are equal.
 
-These are the positive-end counterparts of
-`TauCeti.SymplecticForm.`
-`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_preglue_comp_sub` and
-`TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_comp_sub`, and like
-them are instances of the theorems for data agreeing with those of `u` and `v` on the two halves
-of the strip,
-`TauCeti.SymplecticForm.`
-`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_of_eventually_eq` and
-`TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_of_eventually_eq`.
-The smoothness and the bounds asked of the cylindrical data of `v` are those of `D` at a large `s`
-(`TauCeti.SymplecticForm.cylindrical_data_of_eventually_eq`,
-`TauCeti.SymplecticForm.cylindrical_bounds_of_eventually_eq`). The target is a symplectic vector
-space.
+These are the positive-end counterparts of {name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_preglue_comp_sub)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_preglue_comp_sub`
+and {name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_comp_sub)}`exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_comp_sub`,
+and like them are instances of the theorems for data agreeing with those of $`u` and $`v` on the two
+halves of the strip, {name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_of_eventually_eq)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_of_eventually_eq`
+and {name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_of_eventually_eq)}`exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_of_eventually_eq`.
+The smoothness and the bounds asked of the cylindrical data of $`v` are those of $`D` at a large
+$`s` ({name}`TauCeti.SymplecticForm.cylindrical_data_of_eventually_eq`,
+{name}`TauCeti.SymplecticForm.cylindrical_bounds_of_eventually_eq`). The target is a symplectic
+vector space.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), on gluing Floer trajectories and continuation cylinders.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.5
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.5
   and Chapter 10, on the Newton iteration near an approximate solution and on gluing.
 -/
 
@@ -73,24 +77,26 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {u v : ℝ × ℝ → V} {Ju : ℝ × ℝ → V → V →L[ℝ] V} {Ksu Ktu : ℝ × ℝ → V → ℝ} {C κ : ℝ}
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The cylinders glued to the positive end of domain-dependent data are transversal.** Let
-`2 < p < ∞`. Let `J` be a family of endomorphisms and `H` a Hamiltonian, both of period one in `t`,
-and `x` an orbit of `X_{H_t}` of period one. Let `u` be a solution of the Floer equation of data
-`D = (J_u, K_s^u, K_t^u)` that are the cylindrical data `(J_t, 0, H_t)` for large `s`, with `J_u`
-jointly `C¹` and `K_s^u`, `K_t^u` jointly `C²`, and `v` a Floer cylinder of the datum
-`K = H_t dt`. Suppose that `u` and `v` are `C¹`, converge to `x` in `C¹` at the rate
-`e^{-κ |s|}`, `u` as `s → +∞` and `v` as `s → -∞`, have bounded `t`-derivatives, and that their
-linearized operators `D_u, D_v : W^{1,p}(ℝ × S¹, V) → Lᵖ(ℝ × S¹, V)` have bounded right inverses
-`Q_u`, `Q_v`. Suppose that `J_u` is bounded, with derivatives `J'_u` of `J_u` and `G'_u` of the
-zeroth-order term `G_u = -X_{K_s^u} - J_u X_{K_t^u}` in the target point that are bounded and
-Lipschitz. Then there are `C'` and `r > 0` such that for every large `R`, for the Floer section
-`S_R` of the translated data `D(s + R, t)` around the pre-glued map `w_R`
-(`TauCeti.SymplecticForm.floerSection`):
+/-- *The cylinders glued to the positive end of domain-dependent data are transversal.* Let
+$`2 < p < \infty`. Let {lean}`J` be a family of endomorphisms and {lean}`H` a Hamiltonian, both of
+period one in $`t`, and {lean}`x` an orbit of $`X_{H_t}` of period one. Let {lean}`u` be a solution
+of the Floer equation of data $`D = (J_u, K_s^u, K_t^u)` that are the cylindrical data
+$`(J_t, 0, H_t)` for large $`s`, with $`J_u` jointly $`C^1` and $`K_s^u`, $`K_t^u` jointly $`C^2`,
+and {lean}`v` a Floer cylinder of the datum $`K = H_t dt`. Suppose that {lean}`u` and {lean}`v` are
+$`C^1`, converge to {lean}`x` in $`C^1` at the rate $`e^{-\kappa |s|}`, {lean}`u` as
+$`s \to +\infty` and {lean}`v` as $`s \to -\infty`, have bounded $`t`-derivatives, and that their
+linearized operators
+$`D_u, D_v : W^{1,p}(\mathbb{R} \times S^1, V) \to L^p(\mathbb{R} \times S^1, V)` have bounded right
+inverses $`Q_u`, $`Q_v`. Suppose that $`J_u` is bounded, with derivatives $`J'_u` of $`J_u` and
+$`G'_u` of the zeroth-order term $`G_u = -X_{K_s^u} - J_u X_{K_t^u}` in the target point that are
+bounded and Lipschitz. Then there are $`C'` and $`r > 0` such that for every large $`R`, for the
+Floer section $`S_R` of the translated data $`D(s + R, t)` around the pre-glued map $`w_R`
+({name}`TauCeti.SymplecticForm.floerSection`):
 
-* at every `y ∈ W^{1,p}` with `‖y‖ ≤ r`, the derivative of `S_R` has a bounded linear right inverse
-  of norm at most `16 (‖Q_u‖ + ‖Q_v‖)`;
-* some `ξ ∈ W^{1,p}` with `‖ξ‖ ≤ C' e^{-κ R}` and `‖ξ‖ ≤ r` makes `w_R + ξ` a weak solution of the
-  Floer equation of the translated data. -/
+* at every $`y \in W^{1,p}` with $`\|y\| \le r`, the derivative of $`S_R` has a bounded linear right
+  inverse of norm at most $`16 (\|Q_u\| + \|Q_v\|)`;
+* some $`\xi \in W^{1,p}` with $`\|\xi\| \le C' e^{-\kappa R}` and $`\|\xi\| \le r` makes
+  $`w_R + \xi` a weak solution of the Floer equation of the translated data. -/
 theorem exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_preglue_comp_add
     (ω : SymplecticForm V) (hp : 2 < p) (hpt : p ≠ ∞) (hJp : Periodic J 1) (hHp : Periodic H 1)
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hxp : Periodic x 1)
@@ -150,16 +156,17 @@ theorem exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection
     (eventually_forall_nonneg_comp_add_eq hdu) huF hvF hQu hQv huB hvB hJuC hJC hJuK hJK
     hJuL hJL hGuK hGK hGuL hGL
 
-/-- **Classical cylinders glued to the positive end of domain-dependent data are determined by
-their kernel components.** Under the hypotheses of `TauCeti.SymplecticForm.`
-`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_preglue_comp_add`, with
-`u` and `v` of period one in `t`, there is `r > 0` such that for every large gluing parameter `R`
-the linearized operator `D_{w_R}` of the translated data `D(s + R, t)` along the pre-glued map
-`w_R` has a right inverse `Q` of norm at most `8 (‖Q_u‖ + ‖Q_v‖)` with the following property. Let
-`u₁` and `u₂` be differentiable cylinders of period one in `t` solving the Floer equation of the
-translated data on the strip, and let `ξ₁, ξ₂ ∈ W^{1,p}(ℝ × S¹, V)` have the jets of `u₁ - w_R`
-and `u₂ - w_R` almost everywhere, with `‖ξ₁‖, ‖ξ₂‖ ≤ r`. If the kernel components
-`ξ_i - Q (D_{w_R} ξ_i) ∈ ker D_{w_R}` agree, then `u₁ = u₂`. -/
+/-- *Classical cylinders glued to the positive end of domain-dependent data are determined by their
+kernel components.* Under the hypotheses of {name}`TauCeti.SymplecticForm`.
+{name}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerSection_preglue_comp_add`,
+with {lean}`u` and {lean}`v` of period one in $`t`, there is $`r > 0` such that for every large
+gluing parameter $`R` the linearized operator $`D_{w_R}` of the translated data $`D(s + R, t)` along
+the pre-glued map $`w_R` has a right inverse $`Q` of norm at most $`8 (\|Q_u\| + \|Q_v\|)` with the
+following property. Let $`u_1` and $`u_2` be differentiable cylinders of period one in $`t` solving
+the Floer equation of the translated data on the strip, and let
+$`\xi_1, \xi_2 \in W^{1,p}(\mathbb{R} \times S^1, V)` have the jets of $`u_1 - w_R` and $`u_2 - w_R`
+almost everywhere, with $`\|\xi_1\|, \|\xi_2\| \le r`. If the kernel components
+$`\xi_i - Q (D_{w_R} \xi_i) \in \ker D_{w_R}` agree, then $`u_1 = u_2`. -/
 theorem exists_pos_eventually_exists_rightInverse_eq_of_floerOperator_eq_zero_preglue_comp_add
     (ω : SymplecticForm V) (hp : 2 < p) (hpt : p ≠ ∞) (hJp : Periodic J 1) (hHp : Periodic H 1)
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t) (hxp : Periodic x 1)

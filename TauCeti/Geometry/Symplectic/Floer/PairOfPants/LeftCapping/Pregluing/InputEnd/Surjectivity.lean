@@ -27,22 +27,23 @@ the pair-of-pants datum, let $`u` solve the Floer equation of these data on the 
 converging along the input end to an orbit $`x` of $`H_1`, and let $`v` be a Floer cylinder breaking
 off there, as in
 {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.Gluing`. Given
-right inverses of the linearized operators $`D_{w_R} : W^{1,p}_0(\mathbb{C} \setminus \{1\}) \to L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`,
+right inverses of the linearized operators
+$`D_{w_R} : W^{1,p}_0(\mathbb{C} \setminus \{1\}) \to L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`,
 $`2 < p < \infty`, along the pre-glued maps $`w_R = \operatorname{preglueEnd}(1, x, u, v, R)`, of
 norm bounded independently of $`R`, the solutions near $`w_R` form a graph over the kernel of
 $`D_{w_R}`, uniformly in $`R` (in the namespace {name}`TauCeti.SymplecticForm`,
-{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.GluedSolution")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_cappedDomain`). This
-file proves that a sequence of solutions converging to the broken configuration in $`W^{1,p}` enters
-that graph: it is eventually in the image of the gluing construction.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.GluedSolution")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_cappedDomain`).
+This file proves that a sequence of solutions converging to the broken configuration in $`W^{1,p}`
+enters that graph: it is eventually in the image of the gluing construction.
 
 Let $`w_k` be maps of class $`C^2` on the capped surface solving the Floer equation there, and
 $`R_k \to \infty` gluing parameters such that the orthonormal jets of the differences
-$`w_k - w_{R_k}` eventually lie in $`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`, with $`L^p` norms tending to zero. Then
-for every $`\varepsilon > 0` and every large $`k`, the class $`\xi_k \in W^{1,p}_0(\mathbb{C} \setminus \{1\})` of the jet
-of $`w_k - w_{R_k}` has norm at most $`\varepsilon`, its kernel component has norm at most
-$`\varepsilon`, and $`\xi_k` is the only solution of the Floer equation around $`w_{R_k}` in the
-ball of the local surjectivity theorem with that kernel component (in the namespace
-{name}`TauCeti.SymplecticForm`,
+$`w_k - w_{R_k}` eventually lie in $`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`, with
+$`L^p` norms tending to zero. Then for every $`\varepsilon > 0` and every large $`k`, the class
+$`\xi_k \in W^{1,p}_0(\mathbb{C} \setminus \{1\})` of the jet of $`w_k - w_{R_k}` has norm at most
+$`\varepsilon`, its kernel component has norm at most $`\varepsilon`, and $`\xi_k` is the only
+solution of the Floer equation around $`w_{R_k}` in the ball of the local surjectivity theorem with
+that kernel component (in the namespace {name}`TauCeti.SymplecticForm`,
 {forward (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_cappedDomain)}`exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_cappedDomain`).
 So, for $`\varepsilon` at most half that radius, $`w_k` is the solution which the gluing
 construction attaches to a small kernel element.
@@ -56,19 +57,20 @@ with an $`L^p` orthonormal jet has the class of that jet in $`W^{1,p}_0(\mathbb{
 ({name}`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_cappedDomain`), to the maps $`w_R`. These are of
 class $`C^2` on the capped surface for $`R \ge 1`
 ({name}`TauCeti.Floer.contDiffOn_preglueEnd_one_cappedDomain`), their $`t`-derivatives in the metric
-$`\rho_c (ds^2 + dt^2)` are bounded uniformly in $`R` (in the namespace {name}`TauCeti.Floer`,
+$`\rho_c (ds^2 + dt^2)` are bounded uniformly in $`R` (in the namespace TauCeti.Floer,
 {name (full := TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le_of_cappedDomain)}`exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le_of_cappedDomain`),
-and their defects are $`O(e^{-\kappa R})` in $`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)` (in the namespace
-{name}`TauCeti.SymplecticForm`,
+and their defects are $`O(e^{-\kappa R})` in $`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)`
+(in the namespace {name}`TauCeti.SymplecticForm`,
 {name (full := TauCeti.SymplecticForm.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le_of_cappedDomain)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le_of_cappedDomain`).
 It is the counterpart at the input end of the capped surface of the statements at a fixed end of the
 pair of pants (in the namespace {name}`TauCeti.SymplecticForm`,
-{name (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`) and at the
-recentred output end of the input-exchange family
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Surjectivity")}`TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`)
+and at the recentred output end of the input-exchange family
 ({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Surjectivity`).
 
-The convergence of the jets of $`w_k - w_{R_k}` in $`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)` is a hypothesis; it does
-not involve the Floer data. The uniformly bounded right inverses on $`W^{1,p}_0(\mathbb{C} \setminus \{1\})` are a
+The convergence of the jets of $`w_k - w_{R_k}` in
+$`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)` is a hypothesis; it does not involve the
+Floer data. The uniformly bounded right inverses on $`W^{1,p}_0(\mathbb{C} \setminus \{1\})` are a
 hypothesis as well, as in the Newton step. The target is a symplectic vector space.
 
 ## Main results
@@ -103,22 +105,24 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-- *Capped surfaces converging to a configuration broken at the input end are glued solutions.* Let
 $`2 < p < \infty`. Under the hypotheses of
-{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.GluedSolution")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_cappedDomain`, in the
-namespace {name}`TauCeti.SymplecticForm`, with {lean}`u` and {lean}`v` of class $`C^2`, let $`w_k`
-be maps of class $`C^2` on the capped surface $`\mathbb{C} \setminus \{1\}` solving the Floer equation of
-$`(J, K_s, K_t)` there, and $`R_k \to \infty` gluing parameters such that the orthonormal jets of
-$`w_k - w_{R_k}`, for the maps $`w_{R_k} = \operatorname{preglueEnd}(1, x, u, v, R_k)` pre-glued at
-the input end, eventually lie in $`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)` for the cylindrical weight $`\rho_c` of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.GluedSolution")}`TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_of_cappedDomain`,
+in the namespace {name}`TauCeti.SymplecticForm`, with {lean}`u` and {lean}`v` of class $`C^2`, let
+$`w_k` be maps of class $`C^2` on the capped surface $`\mathbb{C} \setminus \{1\}` solving the Floer
+equation of $`(J, K_s, K_t)` there, and $`R_k \to \infty` gluing parameters such that the
+orthonormal jets of $`w_k - w_{R_k}`, for the maps
+$`w_{R_k} = \operatorname{preglueEnd}(1, x, u, v, R_k)` pre-glued at the input end, eventually lie
+in $`L^p(\mathbb{C} \setminus \{1\}, \rho_c \, ds \, dt)` for the cylindrical weight $`\rho_c` of
 the capped surface, with $`L^p` norms tending to zero.
 
 Then there is $`r > 0`, the radius of the local surjectivity of gluing, such that for every
 $`\varepsilon > 0` and every large $`k` the following holds for some right inverse $`Q` of the
-linearized operator $`D_{w_{R_k}}`, of norm at most {lean}`C₁`. The class $`\xi \in W^{1,p}_0(\mathbb{C} \setminus \{1\})` of
-the orthonormal jet of $`w_k - w_{R_k}` has norm at most $`\varepsilon`, its kernel component
-$`\xi - Q(D_{w_{R_k}}(\xi))` has norm at most $`\varepsilon`, $`w_{R_k} + \xi` solves the Floer equation
-in the orthonormal frame, and $`\xi` is the only such solution of norm at most $`r` with that kernel
-component. For $`\varepsilon \le r / 2`, $`w_k` is thus the solution that the gluing construction
-attaches to a kernel element of norm at most $`r / 2`. -/
+linearized operator $`D_{w_{R_k}}`, of norm at most {lean}`C₁`. The class
+$`\xi \in W^{1,p}_0(\mathbb{C} \setminus \{1\})` of the orthonormal jet of $`w_k - w_{R_k}` has norm
+at most $`\varepsilon`, its kernel component $`\xi - Q(D_{w_{R_k}}(\xi))` has norm at most
+$`\varepsilon`, $`w_{R_k} + \xi` solves the Floer equation in the orthonormal frame, and $`\xi` is
+the only such solution of norm at most $`r` with that kernel component. For
+$`\varepsilon \le r / 2`, $`w_k` is thus the solution that the gluing construction attaches to a
+kernel element of norm at most $`r / 2`. -/
 theorem
 exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_cappedDomain
     (ω : SymplecticForm V) (hH : Periodic (H one) 1) (hHs : ContDiff ℝ 2 (uncurry (H one)))

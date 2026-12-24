@@ -8,64 +8,77 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Basic
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic orbits at the ends of a finite-energy Floer four-punctured sphere in a manifold
 
-Plumbing the output end at `∞` of a pair of pants `S'`, with Hamiltonians `Ha`, into the input end
-`q ∈ {0, 1}` of a pair of pants `S`, with Hamiltonians `Hb`, along a neck of length `L` gives the
-four-punctured sphere `P = ℂ ∖ {0, 1, ψ(1)}`, where `ψ` is the plumbing map
-`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, with the plumbed perturbation `K`
-(`TauCeti.Floer.plumbedPerturbation`). These are the domains of the family that compares the two
-ways of composing two pair-of-pants products.
+Plumbing the output end at $`\infty` of a pair of pants $`S'`, with Hamiltonians $`Ha`, into the
+input end $`q \in \{0, 1\}` of a pair of pants $`S`, with Hamiltonians $`Hb`, along a neck of length
+$`L` gives the four-punctured sphere $`P = \mathbb{C} \setminus \{0, 1, \psi(1)\}`, where $`\psi` is
+the plumbing map {forward_lean}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, with the
+plumbed perturbation $`K` ({name}`TauCeti.Floer.plumbedPerturbation`). These are the domains of the
+family that compares the two ways of composing two pair-of-pants products.
 
-Let `ω` be a nondegenerate two-form on a manifold `M`, such as a closed symplectic manifold, and
-let `u : P → M` be a `C¹` solution of the Floer equation `(du - X_K)^{0,1} = 0` for almost complex
-structures `J(z)` on the tangent spaces `T_{u z} M`, with image in a compact set `B` and finite
-energy over `P`. This file shows that `u` breaks off a one-periodic orbit at each of the four ends
-of `P`:
+Let $`\omega` be a nondegenerate two-form on a manifold $`M`, such as a closed symplectic manifold,
+and let $`u : P \to M` be a $`C^1` solution of the Floer equation $`(du - X_K)^{0,1} = 0` for almost
+complex structures $`J(z)` on the tangent spaces $`T_{u z} M`, with image in a compact set $`B` and
+finite energy over $`P`. This file shows that $`u` breaks off a one-periodic orbit at each of the
+four ends of $`P`:
 
-* at each end `r ≠ q` of the receiving pair of pants `S`, an orbit `y` of `Hb r` and `s_n → ∞`
-  such that the loops `t ↦ u(φ_r(±s_n, t))`, with the sign of the end, converge to `y`, by
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_plumbedPerturbation_of_isCompact`
-  in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`;
-* at each input end `r ≠ ∞` of the inserted pair of pants `S'`, whose image under `ψ` is an end of
-  `P`, an orbit `y` of `Ha r` and `s_n → ∞` such that the loops `t ↦ u(ψ(φ_r(s_n, t)))` converge
-  to `y`, by
-  `exists_mem_periodicSolutions_tendstoUniformly_plumbingMap_endChart_of_floer_of_isCompact` in the
-  same namespace.
+* at each end $`r \ne q` of the receiving pair of pants $`S`, an orbit $`y` of $`Hb(r)` and
+  $`s_n \to \infty` such that the loops $`t \mapsto u(\varphi_r(\pm s_n, t))`, with the sign of the
+  end, converge to $`y`, by
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_plumbedPerturbation_of_isCompact)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_plumbedPerturbation_of_isCompact`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`;
+* at each input end $`r \ne \infty` of the inserted pair of pants $`S'`, whose image under $`\psi`
+  is an end of $`P`, an orbit $`y` of $`Ha(r)` and $`s_n \to \infty` such that the loops
+  $`t \mapsto u(\psi(\varphi_r(s_n, t)))` converge to $`y`, by
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_plumbingMap_endChart_of_floer_of_isCompact)}`exists_mem_periodicSolutions_tendstoUniformly_plumbingMap_endChart_of_floer_of_isCompact`
+  in the same namespace.
 
-On a compact manifold `B` can be the whole manifold (the same names without `_of_isCompact`). As in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold`, convergence and uniform tameness are
-measured through a `C¹` map `e : M → F` into a finite-dimensional normed space, injective on `B`
-and with injective differential at the points of `B`: the loops converge pointwise in `M` and
-uniformly after applying `e`.
+On a compact manifold $`B` can be the whole manifold, by the same theorems without the
+compactness hypothesis,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_plumbedPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_plumbedPerturbation`
+and
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_plumbingMap_endChart_of_floer)}`exists_mem_periodicSolutions_tendstoUniformly_plumbingMap_endChart_of_floer`.
+As in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Manifold`, convergence and uniform
+tameness are measured through a $`C^1` map $`e : M \to F` into a finite-dimensional normed space,
+injective on $`B` and with injective differential at the points of $`B`: the loops converge
+pointwise in $`M` and uniformly after applying $`e`.
 
 Both statements reduce to the ends of a pair of pants, through the theorem
-`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_isOpen` in the
-namespace `TauCeti.SmoothTwoForm`, which only needs the solution on an open set containing the end.
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_isOpen)}`IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_of_isOpen`
+in the namespace {name}`TauCeti.SmoothTwoForm`, which only needs the solution on an open set
+containing the end.
 
-* **Receiving ends.** Inside the circle `s_q = L/2` of the end `q`, the plumbed perturbation is the
-  perturbation of `S` (`TauCeti.Floer.plumbedPerturbation_of_re_endCoord_le`), and that part of
-  `S` lies in `P` (`mem_plumbedSphere_of_endSign_mul_re_endCoord_le`). It contains the ends
-  `r ≠ q` of `S`, on which the longitudinal coordinate of `q` is nonpositive
-  (`endSign_mul_re_endCoord_nonpos`).
-* **Inserted ends.** Outside the circle `s_∞ = -L/2` of the end `∞` of `S'`, the pullback of the
-  plumbed perturbation along the holomorphic plumbing map `ψ` is the perturbation of `S'`
-  (`TauCeti.Floer.plumbedPerturbation_plumbingMap`), and `ψ` maps that part of `S'` into `P`
-  (`TauCeti.ThricePuncturedSphere.Puncture.realChart_plumbingMap_mem_plumbedSphere`). Since the
-  perturbed derivative and the energy density are natural under holomorphic changes of
-  coordinates, `u ∘ ψ` solves the Floer equation for the perturbation of `S'` there
-  (`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap`), and
-  its energy density is the Jacobian of `ψ` times that of `u`
-  (`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_realChart_plumbingMap`), so by the change of
-  variables formula its energy there is the energy of `u` over the image.
+* *Receiving ends.* Inside the circle $`s_q = L/2` of the end $`q`, the plumbed perturbation is the
+  perturbation of $`S` ({name}`TauCeti.Floer.plumbedPerturbation_of_re_endCoord_le`), and that part
+  of $`S` lies in $`P`
+  ({name (full := TauCeti.ThricePuncturedSphere.Puncture.mem_plumbedSphere_of_endSign_mul_re_endCoord_le)}`mem_plumbedSphere_of_endSign_mul_re_endCoord_le`).
+  It contains the ends $`r \ne q` of $`S`, on which the longitudinal coordinate of $`q` is
+  nonpositive
+  ({name (full := TauCeti.ThricePuncturedSphere.Puncture.endSign_mul_re_endCoord_nonpos)}`endSign_mul_re_endCoord_nonpos`).
+* *Inserted ends.* Outside the circle $`s_{\infty} = -L/2` of the end $`\infty` of $`S'`, the
+  pullback of the plumbed perturbation along the holomorphic plumbing map $`\psi` is the
+  perturbation of $`S'` ({name}`TauCeti.Floer.plumbedPerturbation_plumbingMap`), and $`\psi` maps
+  that part of $`S'` into $`P`
+  ({name}`TauCeti.ThricePuncturedSphere.Puncture.realChart_plumbingMap_mem_plumbedSphere`). Since
+  the perturbed derivative and the energy density are natural under holomorphic changes of
+  coordinates, $`u \circ \psi` solves the Floer equation for the perturbation of $`S'` there
+  ({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_comp_realChart_plumbingMap`),
+  and its energy density is the Jacobian of $`\psi` times that of $`u`
+  ({name}`TauCeti.SmoothTwoForm.floerEnergyDensity_comp_realChart_plumbingMap`), so by the change of
+  variables formula its energy there is the energy of $`u` over the image.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing pairs of pants and the associativity of the pair-of-pants product.
 -/
 
@@ -89,7 +102,8 @@ variable {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
 
 /-! ### The regions of the two pairs of pants inside the plumbed sphere -/
 
-/-- Far out on an end `r ≠ r'`, the signed longitudinal coordinate of `r'` is less than `L/2`. -/
+/-- Far out on an end $`r \ne r'`, the signed longitudinal coordinate of {lean}`r'` is less than
+$`L/2`. -/
 private theorem positiveEndChart_mem_endSign_mul_re_endCoord_lt {r r' : Puncture} (hr : r ≠ r')
     (hL : 0 < L) {ζ : ℝ × ℝ} (hζ : 0 < ζ.1) :
     positiveEndChart r ζ ∈ thricePuncturedSphereReal ∩
@@ -109,18 +123,20 @@ variable [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [NormedSpa
 
 namespace IsNondegenerate
 
-/-- **A finite-energy Floer four-punctured sphere in a manifold breaks off an orbit at each end of
-the receiving pair of pants.** Plumb the output of a pair of pants with Hamiltonians `Ha` into the
-input `q ≠ ∞` of one with `1`-periodic `C¹` Hamiltonians `Hb`, `Hb q = Ha ∞`, along a neck of
-length `L > 4`. Let `ω` be a nondegenerate two-form on a manifold `M`, and let `u` be `C¹` on the
-plumbed four-punctured sphere `P`, with image in a compact set `B`, solving the Floer equation
-`(du - X_K)^{0,1} = 0` for the plumbed perturbation `K` on `P`. Let `e : M → F` be a `C¹` map into
-a finite-dimensional normed space, injective on `B` and with injective differential at the points
-of `B`, and suppose that the almost complex structures are uniformly tame with respect to `e`:
-`c ‖d e v‖² ≤ ω(v, J z v)` with `c > 0`. If the energy of `u` over `P` is finite, then at each end
-`r ≠ q` of the receiving pair of pants there are a `1`-periodic orbit `y` of the Hamiltonian vector
-field of `Hb r` in `B` and `s_n → ∞` such that the loops `t ↦ u(φ_r(±s_n, t))`, with the sign of
-the end, converge to `y`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *A finite-energy Floer four-punctured sphere in a manifold breaks off an orbit at each end of
+the receiving pair of pants.* Plumb the output of a pair of pants with Hamiltonians {lean}`Ha` into
+the input $`q \ne \infty` of one with $`1`-periodic $`C^1` Hamiltonians {lean}`Hb`,
+{lean}`Hb q = Ha inf`, along a neck of length $`L > 4`. Let {lean}`ω` be a nondegenerate two-form on
+a manifold {lean}`M`, and let {lean}`u` be $`C^1` on the plumbed four-punctured sphere $`P`, with
+image in a compact set {lean}`B`, solving the Floer equation $`(du - X_K)^{0,1} = 0` for the plumbed
+perturbation $`K` on $`P`. Let $`e : M \to F` be a $`C^1` map into a finite-dimensional normed
+space, injective on {lean}`B` and with injective differential at the points of {lean}`B`, and
+suppose that the almost complex structures are uniformly tame with respect to {lean}`e`:
+$`c \|de(v)\|^2 \le \omega(v, J(z)(v))` with $`c > 0`. If the energy of {lean}`u` over $`P` is
+finite, then at each end $`r \ne q` of the receiving pair of pants there are a $`1`-periodic orbit
+$`y` of the Hamiltonian vector field of {lean}`Hb r` in {lean}`B` and $`s_n \to \infty` such that
+the loops $`t \mapsto u(\varphi_r(\pm s_n, t))`, with the sign of the end, converge to $`y`,
+pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem
     exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_plumbedPerturbation_of_isCompact
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
@@ -196,19 +212,20 @@ theorem
       (Kt' := fun z x ↦ pairOfPantsPerturbation Hb (Complex.equivRealProdCLM.symm z) x Complex.I)
       (hK z hz 1) (hK z hz Complex.I)]
 
-/-- **A finite-energy Floer four-punctured sphere in a manifold breaks off an orbit at each input
-end of the inserted pair of pants.** Plumb the output of a pair of pants with `1`-periodic `C¹`
-Hamiltonians `Ha` into the input `q ≠ ∞` of one with `1`-periodic `C¹` Hamiltonians `Hb`,
-`Hb q = Ha ∞`, along a neck of length `L > 4`, with plumbing map `ψ`. Let `ω` be a nondegenerate
-two-form on a manifold `M`, and let `u` be `C¹` on the plumbed four-punctured sphere `P`, with image
-in a compact set `B`, solving the Floer equation `(du - X_K)^{0,1} = 0` for the plumbed
-perturbation `K` on `P`. Let `e : M → F` be a `C¹` map into a finite-dimensional normed space,
-injective on `B` and with injective differential at the points of `B`, and suppose that the almost
-complex structures are uniformly tame with respect to `e`: `c ‖d e v‖² ≤ ω(v, J z v)` with
-`c > 0`. If the energy of `u` over `P` is finite, then at each input end `r ≠ ∞` of the inserted
-pair of pants there are a `1`-periodic orbit `y` of the Hamiltonian vector field of `Ha r` in `B`
-and `s_n → ∞` such that the loops `t ↦ u(ψ(φ_r(s_n, t)))` converge to `y`, pointwise in `M` and
-uniformly after applying `e`. -/
+/-- *A finite-energy Floer four-punctured sphere in a manifold breaks off an orbit at each input end
+of the inserted pair of pants.* Plumb the output of a pair of pants with $`1`-periodic $`C^1`
+Hamiltonians {lean}`Ha` into the input $`q \ne \infty` of one with $`1`-periodic $`C^1` Hamiltonians
+{lean}`Hb`, {lean}`Hb q = Ha inf`, along a neck of length $`L > 4`, with plumbing map $`\psi`. Let
+{lean}`ω` be a nondegenerate two-form on a manifold {lean}`M`, and let {lean}`u` be $`C^1` on the
+plumbed four-punctured sphere $`P`, with image in a compact set {lean}`B`, solving the Floer
+equation $`(du - X_K)^{0,1} = 0` for the plumbed perturbation $`K` on $`P`. Let $`e : M \to F` be a
+$`C^1` map into a finite-dimensional normed space, injective on {lean}`B` and with injective
+differential at the points of {lean}`B`, and suppose that the almost complex structures are
+uniformly tame with respect to {lean}`e`: $`c \|de(v)\|^2 \le \omega(v, J(z)(v))` with $`c > 0`. If
+the energy of {lean}`u` over $`P` is finite, then at each input end $`r \ne \infty` of the inserted
+pair of pants there are a $`1`-periodic orbit $`y` of the Hamiltonian vector field of {lean}`Ha r`
+in {lean}`B` and $`s_n \to \infty` such that the loops $`t \mapsto u(\psi(\varphi_r(s_n, t)))`
+converge to $`y`, pointwise in {lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_plumbingMap_endChart_of_floer_of_isCompact
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHas : ∀ r, ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry (Ha r)))
@@ -285,18 +302,19 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_plumbingMap_endChart_of_fl
   · simpa only [endSign_eq_one hr, one_mul, comp_apply] using hconv
   · simpa only [endSign_eq_one hr, one_mul, comp_apply] using hpt
 
-/-- **A finite-energy Floer four-punctured sphere in a closed manifold breaks off an orbit at each
-end of the receiving pair of pants.** Plumb the output of a pair of pants with Hamiltonians `Ha`
-into the input `q ≠ ∞` of one with `1`-periodic `C¹` Hamiltonians `Hb`, `Hb q = Ha ∞`, along a neck
-of length `L > 4`. Let `ω` be a nondegenerate two-form on a compact manifold `M`, and let `u` be
-`C¹` on the plumbed four-punctured sphere `P`, solving the Floer equation `(du - X_K)^{0,1} = 0`
-for the plumbed perturbation `K` on `P`. Let `e : M → F` be a `C¹` injective map with injective
-differential into a finite-dimensional normed space, and suppose that the almost complex structures
-are uniformly tame with respect to `e`: `c ‖d e v‖² ≤ ω(v, J z v)` with `c > 0`. If the energy of
-`u` over `P` is finite, then at each end `r ≠ q` of the receiving pair of pants there are a
-`1`-periodic orbit `y` of the Hamiltonian vector field of `Hb r` and `s_n → ∞` such that the loops
-`t ↦ u(φ_r(±s_n, t))`, with the sign of the end, converge to `y`, pointwise in `M` and uniformly
-after applying `e`. -/
+/-- *A finite-energy Floer four-punctured sphere in a closed manifold breaks off an orbit at each
+end of the receiving pair of pants.* Plumb the output of a pair of pants with Hamiltonians
+{lean}`Ha` into the input $`q \ne \infty` of one with $`1`-periodic $`C^1` Hamiltonians {lean}`Hb`,
+{lean}`Hb q = Ha inf`, along a neck of length $`L > 4`. Let {lean}`ω` be a nondegenerate two-form on
+a compact manifold {lean}`M`, and let {lean}`u` be $`C^1` on the plumbed four-punctured sphere $`P`,
+solving the Floer equation $`(du - X_K)^{0,1} = 0` for the plumbed perturbation $`K` on $`P`. Let
+$`e : M \to F` be a $`C^1` injective map with injective differential into a finite-dimensional
+normed space, and suppose that the almost complex structures are uniformly tame with respect to
+{lean}`e`: $`c \|de(v)\|^2 \le \omega(v, J(z)(v))` with $`c > 0`. If the energy of {lean}`u` over
+$`P` is finite, then at each end $`r \ne q` of the receiving pair of pants there are a $`1`-periodic
+orbit $`y` of the Hamiltonian vector field of {lean}`Hb r` and $`s_n \to \infty` such that the loops
+$`t \mapsto u(\varphi_r(\pm s_n, t))`, with the sign of the end, converge to $`y`, pointwise in
+{lean}`M` and uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_plumbedPerturbation
     [CompactSpace M] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry (Hb r))) (hab : Hb q = Ha inf)
@@ -332,18 +350,20 @@ theorem exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_plumbedP
       (fun _ _ ↦ mem_univ _) J hc hJc hfloer hE hr
   exact ⟨y, hy, h⟩
 
-/-- **A finite-energy Floer four-punctured sphere in a closed manifold breaks off an orbit at each
-input end of the inserted pair of pants.** Plumb the output of a pair of pants with `1`-periodic
-`C¹` Hamiltonians `Ha` into the input `q ≠ ∞` of one with `1`-periodic `C¹` Hamiltonians `Hb`,
-`Hb q = Ha ∞`, along a neck of length `L > 4`, with plumbing map `ψ`. Let `ω` be a nondegenerate
-two-form on a compact manifold `M`, and let `u` be `C¹` on the plumbed four-punctured sphere `P`,
-solving the Floer equation `(du - X_K)^{0,1} = 0` for the plumbed perturbation `K` on `P`. Let
-`e : M → F` be a `C¹` injective map with injective differential into a finite-dimensional normed
-space, and suppose that the almost complex structures are uniformly tame with respect to `e`:
-`c ‖d e v‖² ≤ ω(v, J z v)` with `c > 0`. If the energy of `u` over `P` is finite, then at each
-input end `r ≠ ∞` of the inserted pair of pants there are a `1`-periodic orbit `y` of the
-Hamiltonian vector field of `Ha r` and `s_n → ∞` such that the loops `t ↦ u(ψ(φ_r(s_n, t)))`
-converge to `y`, pointwise in `M` and uniformly after applying `e`. -/
+/-- *A finite-energy Floer four-punctured sphere in a closed manifold breaks off an orbit at each
+input end of the inserted pair of pants.* Plumb the output of a pair of pants with $`1`-periodic
+$`C^1` Hamiltonians {lean}`Ha` into the input $`q \ne \infty` of one with $`1`-periodic $`C^1`
+Hamiltonians {lean}`Hb`, {lean}`Hb q = Ha inf`, along a neck of length $`L > 4`, with plumbing map
+$`\psi`. Let {lean}`ω` be a nondegenerate two-form on a compact manifold {lean}`M`, and let
+{lean}`u` be $`C^1` on the plumbed four-punctured sphere $`P`, solving the Floer equation
+$`(du - X_K)^{0,1} = 0` for the plumbed perturbation $`K` on $`P`. Let $`e : M \to F` be a $`C^1`
+injective map with injective differential into a finite-dimensional normed space, and suppose that
+the almost complex structures are uniformly tame with respect to {lean}`e`:
+$`c \|de(v)\|^2 \le \omega(v, J(z)(v))` with $`c > 0`. If the energy of {lean}`u` over $`P` is
+finite, then at each input end $`r \ne \infty` of the inserted pair of pants there are a
+$`1`-periodic orbit $`y` of the Hamiltonian vector field of {lean}`Ha r` and $`s_n \to \infty` such
+that the loops $`t \mapsto u(\psi(\varphi_r(s_n, t)))` converge to $`y`, pointwise in {lean}`M` and
+uniformly after applying {lean}`e`. -/
 theorem exists_mem_periodicSolutions_tendstoUniformly_plumbingMap_endChart_of_floer
     [CompactSpace M] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1) (hHas : ∀ r, ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) 1 (uncurry (Ha r)))

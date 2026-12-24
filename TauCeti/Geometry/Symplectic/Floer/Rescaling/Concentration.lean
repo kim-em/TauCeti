@@ -8,97 +8,106 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling
 public import TauCeti.Geometry.Symplectic.Floer.Rescaling.Limit
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bubbles at the points where the energy of Floer solutions concentrates
 
-Gromov–Floer compactness for Floer solutions `uₙ` in a manifold `M`, with bounded energy, gives a
-subsequence converging off a finite set `Z` of bubbling points, at each of which energy at least a
-fixed `δ > 0` concentrates; along a further subsequence each `z ∈ Z` carries a mass `m z ≥ δ`, the
-energy lost there in the limit
-(in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_mapsTo`).
-Separately, where the energy densities of a sequence of solutions blow up along points converging
-to `z₀`, rescaling produces a bubble at `z₀`: a smooth, nonconstant plane, holomorphic for the
-structure `J(z₀, ·)` frozen at `z₀`, whose area is at least a quantum `κ > 0` and at most the energy
-concentrating at `z₀`
-(`IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂`). This file joins
-the two: every bubbling point carries a bubble, whose area is at most the mass lost there.
+Gromov–Floer compactness for Floer solutions $`u_n` in a manifold $`M`, with bounded energy, gives a
+subsequence converging off a finite set $`Z` of bubbling points, at each of which energy at least a
+fixed $`\delta > 0` concentrates; along a further subsequence each $`z \in Z` carries a mass
+$`m z \ge \delta`, the energy lost there in the limit (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_mapsTo)}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_mapsTo`).
+Separately, where the energy densities of a sequence of solutions blow up along points converging to
+$`z_0`, rescaling produces a bubble at $`z_0`: a smooth, nonconstant plane, holomorphic for the
+structure $`J(z_0, \cdot)` frozen at $`z_0`, whose area is at least a quantum $`\kappa > 0` and at
+most the energy concentrating at $`z_0`
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂)}`IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂`).
+This file joins the two: every bubbling point carries a bubble, whose area is at most the mass lost
+there.
 
-* **A bubble at every energy concentration point** (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration`).
-  Energy concentration at `z₀` forces the energy densities to blow up along a subsequence at points
-  converging to `z₀`, with no equation involved
-  (`TauCeti.exists_strictMono_tendsto_atTop_of_forall_eventually_le_setIntegral_ball`), and the
-  rescaling theorem applies there. The quantum `κ z₀` is chosen before the sequence and the open
-  set on which it is defined, from energy quantization for the frozen structure `J(z₀, ·)` on the
-  compact set `K` containing the solutions
-  (`TauCeti.SmoothTwoForm.Tames.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne`).
-* **Families of data** (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration_parametric`).
-  The same holds for data `K_p`, `J_p` depending on a parameter `p`, along solutions for
-  parameters `pₙ → p₀`: the bubble is holomorphic for the structure `J_{p₀}(z₀, ·)` frozen at the
-  limit parameter and the bubbling point, through the rescaling theorem over converging parameters
-  (`IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_parametric`).
-  When every frozen structure `J_p(z, ·)` with `(p, z) ∈ W` is a smooth almost complex structure,
-  the quanta `κ (p₀, z₀)` can be chosen before the point, the open set and the sequence
-  (`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration_parametric`);
+* *A bubble at every energy concentration point* (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration)}`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration`).
+  Energy concentration at $`z_0` forces the energy densities to blow up along a subsequence at
+  points converging to $`z_0`, with no equation involved
+  ({name}`TauCeti.exists_strictMono_tendsto_atTop_of_forall_eventually_le_setIntegral_ball`), and
+  the rescaling theorem applies there. The quantum $`\kappa z_0` is chosen before the sequence and
+  the open set on which it is defined, from energy quantization for the frozen structure
+  $`J(z_0, \cdot)` on the compact set $`K` containing the solutions
+  ({name}`TauCeti.SmoothTwoForm.Tames.exists_pos_forall_ofReal_le_lintegral_eval₂_of_ne`).
+* *Families of data* (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration_parametric)}`exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration_parametric`).
+  The same holds for data $`K_p`, $`J_p` depending on a parameter $`p`, along solutions for
+  parameters $`p_n \to p_0`: the bubble is holomorphic for the structure $`J_{p_0}(z_0, \cdot)`
+  frozen at the limit parameter and the bubbling point, through the rescaling theorem over
+  converging parameters
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_parametric)}`IsNondegenerate.exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_parametric`).
+  When every frozen structure $`J_p(z, \cdot)` with $`(p, z) \in W` is a smooth almost complex
+  structure, the quanta $`\kappa (p_0, z_0)` can be chosen before the point, the open set and the
+  sequence
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration_parametric)}`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration_parametric`);
   the statement for fixed data is its case of a one-point parameter space.
-* **A bubble at a mass point, of area at most the mass** (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto`). If moreover
-  the energies of the discs `B_r(z₀)` converge to a mass `m` plus the energy of a map `v` on the
-  punctured disc, the area of the bubble is at most `m`: the energy of `v` on the punctured discs
-  tends to zero with `r` (`TauCeti.tendsto_setIntegral_ball_sdiff_singleton_nhdsGT_zero`). This
-  bounds the bubble by the mass whatever subsequence produced the mass, so that several pieces of a
-  degenerating domain can carry bubbles along one common subsequence.
-* **Quanta and bubbles on closed discs of an open domain** (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_forall_closedBall_subset_forall_exists_rescale_of_concentration`).
-  In a closed manifold, with the structures uniformly tame and the Hamiltonian vector fields
-  bounded only over compact subsets of an open domain `U`, every `z ∈ U` is the centre of a
-  closed disc in `U` on which the bubble at an energy concentration point applies, giving a
-  quantum `κ z` and bubbles for energy concentrating at `z`.
-* **Quanta and bubbles near a point of an open set of data** (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_pos_closedBall_prod_subset_forall_exists_rescale_of_concentration_parametric`).
-  In a closed manifold, with the structures uniformly tame and the Hamiltonian vector fields
-  bounded only over compact subsets of an open set `W` of pairs `(p, z)`, every `(p₀, z₀) ∈ W` has
-  a compact neighbourhood `closedBall p₀ r ×ˢ closedBall z₀ r` in `W` on which the result for
-  families applies, giving a quantum `κ` and bubbles for energy concentrating at `z₀` along
-  solutions on `B_r(z₀)` with parameters converging to `p₀`. This serves domains, such as the pair
-  of pants, that are open but not compact; data that do not depend on a parameter are the constant
-  family.
-  When the energies of small discs about `z₀` converge to a mass `m` plus the energy of a limit on
-  the punctured disc, as in the compactness theorems with masses for families, the area of the
-  bubble is at most `m`
-  (`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_tendsto_parametric`).
-* **Bubbles at the bubbling points of a family on an open domain** (in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric`).
-  For data on an open set `W ⊇ C × Ω`, with `Ω` an open domain, there are quanta `κ(p, z) > 0` on
-  `C × Ω` such that the conclusions of an energy theorem at a bubbling point `z ∈ Ω` (energy at
-  least `δ` concentrating at `z` along solutions on `Ω` with parameters `pₙ → p₀ ∈ C`, and a mass
-  `m` lost at `z`) give a bubble at `z`, holomorphic for `J_{p₀}(z, ·)`, of area at least
-  `κ(p₀, z)` and at most `m`. Unlike the previous result, the frozen structures need to be smooth
-  only over `C × Ω` and `W` need not lie over `Ω`. The families of Floer pairs of pants and their
-  capped versions reduce their bubbles to this.
-* **Compactness with bubbles** (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_mapsTo`).
-  In the compactness theorem with masses, every bubbling point `z ∈ Z` carries a bubble, along a
-  further subsequence, of area at least `κ z` and at most `m z`, by the bubble at a mass point.
+* *A bubble at a mass point, of area at most the mass* (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto)}`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto`).
+  If moreover the energies of the discs $`B_r(z_0)` converge to a mass $`m` plus the energy of a map
+  $`v` on the punctured disc, the area of the bubble is at most $`m`: the energy of $`v` on the
+  punctured discs tends to zero with $`r`
+  ({name}`TauCeti.tendsto_setIntegral_ball_sdiff_singleton_nhdsGT_zero`). This bounds the bubble by
+  the mass whatever subsequence produced the mass, so that several pieces of a degenerating domain
+  can carry bubbles along one common subsequence.
+* *Quanta and bubbles on closed discs of an open domain* (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_closedBall_subset_forall_exists_rescale_of_concentration)}`exists_forall_closedBall_subset_forall_exists_rescale_of_concentration`).
+  In a closed manifold, with the structures uniformly tame and the Hamiltonian vector fields bounded
+  only over compact subsets of an open domain $`U`, every $`z \in U` is the centre of a closed disc
+  in $`U` on which the bubble at an energy concentration point applies, giving a quantum $`\kappa z`
+  and bubbles for energy concentrating at $`z`.
+* *Quanta and bubbles near a point of an open set of data* (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_closedBall_prod_subset_forall_exists_rescale_of_concentration_parametric)}`exists_pos_closedBall_prod_subset_forall_exists_rescale_of_concentration_parametric`).
+  In a closed manifold, with the structures uniformly tame and the Hamiltonian vector fields bounded
+  only over compact subsets of an open set $`W` of pairs $`(p, z)`, every $`(p_0, z_0) \in W` has a
+  compact neighbourhood
+  $`\operatorname{closedBall}(p_0, r) \times \operatorname{closedBall}(z_0, r)` in $`W` on which the
+  result for families applies, giving a quantum $`\kappa` and bubbles for energy concentrating at
+  $`z_0` along solutions on $`B_r(z_0)` with parameters converging to $`p_0`. This serves domains,
+  such as the pair of pants, that are open but not compact; data that do not depend on a parameter
+  are the constant family. When the energies of small discs about $`z_0` converge to a mass $`m`
+  plus the energy of a limit on the punctured disc, as in the compactness theorems with masses for
+  families, the area of the bubble is at most $`m`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_tendsto_parametric)}`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_tendsto_parametric`).
+* *Bubbles at the bubbling points of a family on an open domain* (in the namespace
+  {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric)}`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric`).
+  For data on an open set $`W \supseteq C \times \Omega`, with $`\Omega` an open domain, there are
+  quanta $`\kappa(p, z) > 0` on $`C \times \Omega` such that the conclusions of an energy theorem at
+  a bubbling point $`z \in \Omega` (energy at least $`\delta` concentrating at $`z` along solutions
+  on $`\Omega` with parameters $`p_n \to p_0 \in C`, and a mass $`m` lost at $`z`) give a bubble at
+  $`z`, holomorphic for $`J_{p_0}(z, \cdot)`, of area at least $`\kappa(p_0, z)` and at most $`m`.
+  Unlike the previous result, the frozen structures need to be smooth only over $`C \times \Omega`
+  and $`W` need not lie over $`\Omega`. The families of Floer pairs of pants and their capped
+  versions reduce their bubbles to this.
+* *Compactness with bubbles* (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_mapsTo)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_mapsTo`).
+  In the compactness theorem with masses, every bubbling point $`z \in Z` carries a bubble, along a
+  further subsequence, of area at least $`\kappa z` and at most $`m(z)`, by the bubble at a mass
+  point.
 
-The bubbles are planes. When `M` is closed and the frozen structure is tamed by `ω` at every
-point of `M` and uniformly tame with respect to an injective differentiable `e : M → F`, the
-bubbles extend to spheres of `M` by the removal of their singularity at infinity (in the
-namespace `TauCeti.SmoothTwoForm`,
-`IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`, in
-`TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity`).
+The bubbles are planes. When $`M` is closed and the frozen structure is tamed by $`\omega` at every
+point of $`M` and uniformly tame with respect to an injective differentiable $`e : M \to F`, the
+bubbles extend to spheres of $`M` by the removal of their singularity at infinity (in the namespace
+{name}`TauCeti.SmoothTwoForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendsto_cocompact_and_contMDiffOn_update_comp_inv`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Compactness.Infinity`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates) and Section 8.1 (bubbles of inhomogeneous
   equations for the frozen structure).
 -/
@@ -119,9 +128,10 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 namespace IsNondegenerate
 
-/-- The quanta of the frozen structures: for every index `i ∈ S` at which `Jf i` is a smooth almost
-complex structure tamed by `ω`, energy quantization bounds the area of nonconstant
-`Jf i`-holomorphic planes with values in the compact set `K` below by `κ i > 0`. -/
+/-- The quanta of the frozen structures: for every index $`i \in S` at which {lean}`Jf` $`i` is a
+smooth almost complex structure tamed by {lean}`ω`, energy quantization bounds the area of
+nonconstant {lean}`Jf` $`i`-holomorphic planes with values in the compact set {lean}`K` below by
+$`\kappa i > 0`. -/
 private theorem exists_forall_pos_forall_ofReal_le_lintegral_eval₂_of_ne {ι : Type*}
     (hω : ω.IsNondegenerate) (hK : IsCompact K) {S : Set ι}
     {Jf : ι → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -150,26 +160,30 @@ private theorem exists_forall_pos_forall_ofReal_le_lintegral_eval₂_of_ne {ι :
   choose κ hκ hκq using hquant
   exact ⟨κ, hκ, fun i hi ↦ hκq i hi⟩
 
-/-- **A bubble at every energy concentration point of a family of Floer solutions.** Let the
-perturbations `K_p` and the structures `J_p(z, x)` depend on a parameter `p` of a
-finite-dimensional space `P`. Read in the charts at the points of a compact set `K ⊆ M`, let the
-structures and the Hamiltonian vector fields of `K_{s,p}` and `K_{t,p}` be `C¹` in `((p, z), x)` on
-`W × (extChartAt I x).target` for a set `W` of parameters and domain points, with each frozen
-structure `J_p(z, ·)`, `(p, z) ∈ W`, a smooth almost complex structure tamed by `ω`. Let
-`e : M → F` be differentiable at the points of `K` and injective on `K`, with the structures
-uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J_p(z, x) v)` with `c > 0`, and the
-pushforwards `d e (X_{K_{s,p}})`, `d e (X_{K_{t,p}})` at most `B`, for `(p, z) ∈ W` and `x ∈ K`.
-There are quanta `κ (p, z) > 0` with the following property. Let `uₙ` be smooth solutions of the
-Floer equation for the data `K_{pₙ}`, `J_{pₙ}` on an open set `Ω` of the domain, with values in
-`K` and continuous energy densities, for parameters `pₙ → p₀` with `(pₙ, z)` in the interior of `W`
-for `z ∈ Ω`, and suppose that energy at least `δ > 0` concentrates at a point `z₀ ∈ Ω` with
-`(p₀, z₀)` in the interior of `W`: every disc about `z₀` eventually carries energy at least `δ`.
-Then there are a subsequence `φ`, centres `cₙ → z₀`, scales `εₙ > 0` with `εₙ → 0`, and a smooth
-plane `v : ℝ × ℝ → K`, holomorphic for the structure `J_{p₀}(z₀, ·)` frozen at the limit parameter
-and the concentration point, such that the rescaled maps `w ↦ u_{φ n}(cₙ + εₙ w)` converge to `v`
-locally uniformly through `e`, and the area `∫ ω(∂ₛv, ∂ₜv)` of `v` is at least `κ (p₀, z₀)` and,
-for every `r > 0`, at most the lower limit of the Floer energies of the `u_{φ n}` for the data
-`K_{p_{φ n}}` over the disc of radius `r` about `z₀`. -/
+/-- *A bubble at every energy concentration point of a family of Floer solutions.* Let the
+perturbations $`K_p` and the structures $`J_p(z, x)` depend on a parameter $`p` of a
+finite-dimensional space {lean}`P`. Read in the charts at the points of a compact set
+$`K \subseteq M`, let the structures and the Hamiltonian vector fields of $`K_{s,p}` and $`K_{t,p}`
+be $`C^1` in $`((p, z), x)` on the product of $`W` with the target of the extended chart of $`I` at
+$`x` for a set {lean}`W` of parameters and domain points, with each frozen structure
+$`J_p(z, \cdot)`, $`(p, z) \in W`, a smooth almost complex structure tamed by {lean}`ω`. Let
+$`e : M \to F` be differentiable at the points of {lean}`K` and injective on {lean}`K`, with the
+structures uniformly tame with respect to {lean}`e`,
+$`c \, \| d e \, v \|^2 \le \omega(v, J_p(z, x) v)` with $`c > 0`, and the pushforwards
+$`d e (X_{K_{s,p}})`, $`d e (X_{K_{t,p}})` at most {lean}`B`, for $`(p, z) \in W` and $`x \in K`.
+There are quanta $`\kappa (p, z) > 0` with the following property. Let $`u_n` be smooth solutions of
+the Floer equation for the data $`K_{p_n}`, $`J_{p_n}` on an open set $`\Omega` of the domain, with
+values in {lean}`K` and continuous energy densities, for parameters $`p_n \to p_0` with $`(p_n, z)`
+in the interior of {lean}`W` for $`z \in \Omega`, and suppose that energy at least $`\delta > 0`
+concentrates at a point $`z_0 \in \Omega` with $`(p_0, z_0)` in the interior of {lean}`W`: every
+disc about $`z_0` eventually carries energy at least $`\delta`. Then there are a subsequence
+$`\varphi`, centres $`c_n \to z_0`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0`, and a
+smooth plane $`v : \mathbb{R} \times \mathbb{R} \to K`, holomorphic for the structure
+$`J_{p_0}(z_0, \cdot)` frozen at the limit parameter and the concentration point, such that the
+rescaled maps $`w \mapsto u_{\varphi n}(c_n + \varepsilon_n w)` converge to $`v` locally uniformly
+through {lean}`e`, and the area $`\int \omega(\partial_s v, \partial_t v)` of $`v` is at least
+$`\kappa (p_0, z_0)` and, for every $`r > 0`, at most the lower limit of the Floer energies of the
+$`u_{\varphi n}` for the data $`K_{p_{\varphi n}}` over the disc of radius $`r` about $`z_0`. -/
 theorem
     exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration_parametric
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -243,23 +257,26 @@ theorem
   exact ⟨φ₁ ∘ φ₂, c', ε, v, hφ₁.comp hφ₂, hε, hc', hε0, hconv, hv, hvK, hhol',
     hκq (p₀, z₀) (interior_subset hpz₀) (hv.of_le (by simp)) hvK hhol' hne, harea⟩
 
-/-- **A bubble at every energy concentration point.** Let the structures `J(z, x)` and the
-Hamiltonian vector fields of `K_s` and `K_t`, read in the charts at the points of a compact set
-`K ⊆ M`, be `C¹` on `U × (extChartAt I x).target` for a set `U` of the domain, with each
-frozen structure `J(z, ·)`, `z ∈ U`, a smooth almost complex structure tamed by `ω`. Let
-`e : M → F` be differentiable at the points of `K` and injective on `K`, with the structures
-uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J(z, x) v)` with `c > 0`, and the
-pushforwards `d e (X_{K_s})`, `d e (X_{K_t})` at most `B`, on `U × K`. There are quanta
-`κ z > 0` with the following property. Let `uₙ` be smooth solutions of the Floer equation on an
-open set `Ω ⊆ U`, with values in `K` and continuous energy densities, and suppose that energy at
-least `δ > 0` concentrates at `z₀ ∈ Ω`: every disc about `z₀` eventually carries energy at least
-`δ`. Then there are a subsequence `φ`, centres `cₙ → z₀`, scales `εₙ > 0` with `εₙ → 0`, and a
-smooth plane `v : ℝ × ℝ → K`, holomorphic for `J(z₀, ·)`, such that the rescaled maps
-`w ↦ u_{φ n}(cₙ + εₙ w)` converge to `v` locally uniformly through `e`, and the area
-`∫ ω(∂ₛv, ∂ₜv)` of `v` is at least `κ z₀` and, for every `r > 0`, at most the lower limit of the
-Floer energies of the `u_{φ n}` over the disc of radius `r` about `z₀`. This is the case of a
-one-point parameter space of
-`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration_parametric`. -/
+/-- *A bubble at every energy concentration point.* Let the structures $`J(z, x)` and the
+Hamiltonian vector fields of $`K_s` and $`K_t`, read in the charts at the points of a compact set
+$`K \subseteq M`, be $`C^1` on the product of $`U` with the target of the extended chart of $`I` at
+$`x` for a set {lean}`U` of the domain, with each frozen structure $`J(z, \cdot)`, $`z \in U`, a
+smooth almost complex structure tamed by {lean}`ω`. Let $`e : M \to F` be differentiable at the
+points of {lean}`K` and injective on {lean}`K`, with the structures uniformly tame with respect to
+{lean}`e`, $`c \, \| d e \, v \|^2 \le \omega(v, J(z, x) v)` with $`c > 0`, and the pushforwards
+$`d e (X_{K_s})`, $`d e (X_{K_t})` at most {lean}`B`, on $`U \times K`. There are quanta
+$`\kappa z > 0` with the following property. Let $`u_n` be smooth solutions of the Floer equation on
+an open set $`\Omega \subseteq U`, with values in {lean}`K` and continuous energy densities, and
+suppose that energy at least $`\delta > 0` concentrates at $`z_0 \in \Omega`: every disc about
+$`z_0` eventually carries energy at least $`\delta`. Then there are a subsequence $`\varphi`,
+centres $`c_n \to z_0`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0`, and a smooth plane
+$`v : \mathbb{R} \times \mathbb{R} \to K`, holomorphic for $`J(z_0, \cdot)`, such that the rescaled
+maps $`w \mapsto u_{\varphi n}(c_n + \varepsilon_n w)` converge to $`v` locally uniformly through
+{lean}`e`, and the area $`\int \omega(\partial_s v, \partial_t v)` of $`v` is at least $`\kappa z_0`
+and, for every $`r > 0`, at most the lower limit of the Floer energies of the $`u_{\varphi n}` over
+the disc of radius $`r` about $`z_0`. This is the case of a one-point parameter space of
+{name}`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration_parametric`.
+-/
 theorem exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration
     (hω : ω.IsNondegenerate) (hK : IsCompact K)
     (he : ∀ x ∈ K, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : InjOn e K)
@@ -314,17 +331,19 @@ theorem exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_c
   exact h (p := fun _ ↦ ()) (hint ⟨mem_univ _, hz₀⟩) hΩ hz₀ tendsto_const_nhds
     (fun _ y hy ↦ hint ⟨mem_univ _, hy⟩) hδ hu huK hρ hsol hconc
 
-/-- **A bubble at a mass point, of area at most the mass.** In the setting of
-`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration`, there are
-quanta `κ z > 0` with the following property. Let `uₙ` be smooth solutions of the Floer equation on
-an open set `Ω ⊆ U`, with values in `K` and continuous energy densities, and suppose that energy
-at least `δ > 0` concentrates at `z₀ ∈ Ω`. Suppose moreover that `z₀` carries a mass `m`: for
-small `ε > 0` the energies of the `uₙ` over `B_ε(z₀)` converge to `m` plus the energy over the
-punctured disc of a map `v` whose energy density is integrable on some punctured
-disc about `z₀`. Then `z₀` carries a bubble, along a subsequence: a smooth plane `w : ℝ × ℝ → K`,
-holomorphic for `J(z₀, ·)`, which is the limit of the rescaled maps `y ↦ u_{φ n}(cₙ + εₙ y)` with
-`cₙ → z₀` and `εₙ → 0`, and whose area `∫ ω(∂ₛw, ∂ₜw)` lies between `κ z₀` and the mass `m`. The
-upper bound is `TauCeti.le_ofReal_of_tendsto_setIntegral_ball`. -/
+/-- *A bubble at a mass point, of area at most the mass.* In the setting of
+{name}`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration`, there
+are quanta $`\kappa z > 0` with the following property. Let $`u_n` be smooth solutions of the Floer
+equation on an open set $`\Omega \subseteq U`, with values in {lean}`K` and continuous energy
+densities, and suppose that energy at least $`\delta > 0` concentrates at $`z_0 \in \Omega`. Suppose
+moreover that $`z_0` carries a mass $`m`: for small $`\varepsilon > 0` the energies of the $`u_n`
+over $`B_{\varepsilon}(z_0)` converge to $`m` plus the energy over the punctured disc of a map $`v`
+whose energy density is integrable on some punctured disc about $`z_0`. Then $`z_0` carries a
+bubble, along a subsequence: a smooth plane $`w : \mathbb{R} \times \mathbb{R} \to K`, holomorphic
+for $`J(z_0, \cdot)`, which is the limit of the rescaled maps
+$`y \mapsto u_{\varphi n}(c_n + \varepsilon_n y)` with $`c_n \to z_0` and $`\varepsilon_n \to 0`,
+and whose area $`\int \omega(\partial_s w, \partial_t w)` lies between $`\kappa z_0` and the mass
+$`m`. The upper bound is {name}`TauCeti.le_ofReal_of_tendsto_setIntegral_ball`. -/
 theorem exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_tendsto
     (hω : ω.IsNondegenerate) (hK : IsCompact K)
     (he : ∀ x ∈ K, MDifferentiableAt I 𝓘(ℝ, F) e x) (he_inj : InjOn e K)
@@ -382,20 +401,22 @@ theorem exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_ofReal_of_t
       (hfl (φ n) y (hcl (ball_subset_closedBall hy))))
     (hm.mono fun ε hε ↦ hε.comp hφ.tendsto_atTop) hwle
 
-/-- **Quanta and bubbles on closed discs of an open domain, in a closed manifold.** Let `U` be an
-open subset of the domain, and let the structures `J(z, x)` and the Hamiltonian vector fields of
-`K_s` and `K_t`, read in the chart at every point of the compact manifold `M`, be `C¹` on
-`U × (extChartAt I x).target`, with each frozen structure `J(z, ·)`, `z ∈ U`, a smooth almost
-complex structure tamed by `ω`. Let `e : M → F` be an injective `C¹` map for which the structures
-are uniformly tame and the pushforwards of the Hamiltonian vector fields bounded over every compact
-subset of `U`. Then every point `z ∈ U` is the centre of a closed disc of radius `r z > 0` in `U`,
-and there is a quantum `κ z > 0` such that energy at least `δ > 0` concentrating at `z` along
-smooth Floer solutions on the open disc of radius `r z` produces a bubble at `z`: a smooth plane,
-holomorphic for the frozen structure `J(z, ·)`, whose area is at least `κ z` and at most the lower
-limit of the energies of the discs about `z`. This is the bubble at an energy concentration point
-(`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration`), applied on
-the compact disc about `z`, where the structures are uniformly tame and the vector fields bounded;
-it serves domains, such as the pair of pants, that are open but not compact. -/
+/-- *Quanta and bubbles on closed discs of an open domain, in a closed manifold.* Let {lean}`U` be
+an open subset of the domain, and let the structures $`J(z, x)` and the Hamiltonian vector fields of
+$`K_s` and $`K_t`, read in the chart at every point of the compact manifold {lean}`M`, be $`C^1` on
+the sets {lean}`fun x : M ↦ U ×ˢ (extChartAt I x).target`, with each frozen structure
+$`J(z, \cdot)`, $`z \in U`, a smooth almost complex structure tamed by {lean}`ω`. Let $`e : M \to F`
+be an injective $`C^1` map for which the structures are uniformly tame and the pushforwards of the
+Hamiltonian vector fields bounded over every compact subset of {lean}`U`. Then every point
+$`z \in U` is the centre of a closed disc of
+radius $`r(z) > 0` in {lean}`U`, and there is a quantum $`\kappa z > 0` such that energy at least
+$`\delta > 0` concentrating at $`z` along smooth Floer solutions on the open disc of radius $`r(z)`
+produces a bubble at $`z`: a smooth plane, holomorphic for the frozen structure $`J(z, \cdot)`,
+whose area is at least $`\kappa z` and at most the lower limit of the energies of the discs about
+$`z`. This is the bubble at an energy concentration point
+({name}`exists_forall_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration`),
+applied on the compact disc about $`z`, where the structures are uniformly tame and the vector
+fields bounded; it serves domains, such as the pair of pants, that are open but not compact. -/
 theorem exists_forall_closedBall_subset_forall_exists_rescale_of_concentration [CompactSpace M]
     (hω : ω.IsNondegenerate) (hU : IsOpen U)
     (hJ : ∀ x, ContDiffOn ℝ 1 (Floer.almostComplexInChartAt I x J) (U ×ˢ (extChartAt I x).target))
@@ -463,22 +484,25 @@ theorem exists_forall_closedBall_subset_forall_exists_rescale_of_concentration [
         (fun α ↦ (hXt α).continuousOn.mono (prod_mono hballU subset_rfl))) hfl hconc
   exact ⟨φ, c', ε, w, hφ, hε, hc', hε0, hconv, hw, hhol, hκw, hle⟩
 
-/-- **A bubble at an energy concentration point of a family of Floer solutions.** Let the data
-`K_p`, `J_p` depend on a parameter `p` in a finite-dimensional space `P`, with the structures and
-the Hamiltonian vector fields of `K_{p,s}` and `K_{p,t}`, read in the charts at the points of a
-compact set `K ⊆ M`, `C¹` on `W × (extChartAt I x).target` for an open set `W` of pairs
-`(p, z)`, the structures tamed by `ω` on `W`, uniformly tame with respect to `e` with constant
-`c > 0` and the pushforwards `d e (X_{K_{p,s}})`, `d e (X_{K_{p,t}})` at most `B` there. Let
-`(p₀, z₀) ∈ W`, with `z₀` in an open set `U` of the domain, and let the structure `J_{p₀}(z₀, ·)`
-frozen at `(p₀, z₀)` be a smooth almost complex structure. There is a quantum `κ > 0` with the
-following property. Let `uₙ` be smooth solutions on `U` of the Floer equation for the data at
-parameters `pₙ → p₀` with `{pₙ} × U ⊆ W`, with values in `K` and continuous energy densities, and
-suppose that energy at least `δ > 0` concentrates at `z₀`. Then there are a subsequence `φ`,
-centres `cₙ → z₀`, scales `εₙ > 0` with `εₙ → 0`, and a smooth plane `v : ℝ × ℝ → K`, holomorphic
-for `J_{p₀}(z₀, ·)`, such that the rescaled maps `w ↦ u_{φ n}(cₙ + εₙ w)` converge to `v` locally
-uniformly through `e`, and the area `∫ ω(∂ₛv, ∂ₜv)` of `v` is at least `κ` and, for every `r > 0`,
-at most the lower limit of the Floer energies of the `u_{φ n}` over the disc of radius `r` about
-`z₀`. -/
+/-- *A bubble at an energy concentration point of a family of Floer solutions.* Let the data $`K_p`,
+$`J_p` depend on a parameter $`p` in a finite-dimensional space {lean}`P`, with the structures and
+the Hamiltonian vector fields of $`K_{p,s}` and $`K_{p,t}`, read in the charts at the points of a
+compact set $`K \subseteq M`, $`C^1` on the product of $`W` with the target of the extended chart of
+$`I` at $`x` for an open set {lean}`W` of pairs $`(p, z)`, the structures tamed by {lean}`ω` on
+{lean}`W`, uniformly tame with respect to {lean}`e` with constant $`c > 0` and the pushforwards
+$`d e (X_{K_{p,s}})`, $`d e (X_{K_{p,t}})` at most {lean}`B` there. Let $`(p_0, z_0) \in W`, with
+{lean}`z₀` in an open set {lean}`U` of the domain, and let the structure $`J_{p_0}(z_0, \cdot)`
+frozen at $`(p_0, z_0)` be a smooth almost complex structure. There is a quantum $`\kappa > 0` with
+the following property. Let $`u_n` be smooth solutions on {lean}`U` of the Floer equation for the
+data at parameters $`p_n \to p_0` with $`\{p_n\} \times U \subseteq W`, with values in {lean}`K` and
+continuous energy densities, and suppose that energy at least $`\delta > 0` concentrates at
+{lean}`z₀`. Then there are a subsequence $`\varphi`, centres $`c_n \to z_0`, scales
+$`\varepsilon_n > 0` with $`\varepsilon_n \to 0`, and a smooth plane
+$`v : \mathbb{R} \times \mathbb{R} \to K`, holomorphic for $`J_{p_0}(z_0, \cdot)`, such that the
+rescaled maps $`w \mapsto u_{\varphi n}(c_n + \varepsilon_n w)` converge to $`v` locally uniformly
+through {lean}`e`, and the area $`\int \omega(\partial_s v, \partial_t v)` of $`v` is at least
+$`\kappa` and, for every $`r > 0`, at most the lower limit of the Floer energies of the
+$`u_{\varphi n}` over the disc of radius $`r` about {lean}`z₀`. -/
 theorem exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration_parametric
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (hω : ω.IsNondegenerate) (hK : IsCompact K)
@@ -540,23 +564,26 @@ theorem exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentr
   exact ⟨φ₁ ∘ φ₂, c', ε, v, hφ₁.comp hφ₂, hε, hc', hε0, hconv, hv, hvK,
     fun w ↦ (hhol w).trans (hJ₀ _ _).symm, hκv, harea⟩
 
-/-- **Quanta and bubbles near a point of a family of Floer solutions in a closed manifold.** Let
-the data `K_p`, `J_p` depend on a parameter `p` in a finite-dimensional space `P`, with the
+/-- *Quanta and bubbles near a point of a family of Floer solutions in a closed manifold.* Let the
+data $`K_p`, $`J_p` depend on a parameter $`p` in a finite-dimensional space {lean}`P`, with the
 structures and the Hamiltonian vector fields, read in the chart at every point of the compact
-manifold `M`, `C¹` on `W × (extChartAt I x).target` for an open set `W` of pairs `(p, z)`, the
-structures tamed by `ω` on `W`, and let `e : M → F` be an injective `C¹` map for which the
-structures are uniformly tame and the pushforwards of the Hamiltonian vector fields bounded over
-every compact subset of `W`. Let `(p₀, z₀) ∈ W` be a point at which the frozen structure
-`J_{p₀}(z₀, ·)` is a smooth almost complex structure. Then there are a radius `r > 0` with
-`closedBall p₀ r ×ˢ closedBall z₀ r ⊆ W` and a quantum `κ > 0` such that energy at least
-`δ > 0` concentrating at `z₀` along smooth Floer solutions `uₙ` on the disc `B_r(z₀)`, for the
-data at parameters `pₙ → p₀`, produces a bubble at `z₀`: a smooth plane, holomorphic for
-`J_{p₀}(z₀, ·)`, whose area is at least `κ` and at most the lower limit of the energies of the
-discs about `z₀`. This is the bubble at an energy concentration point
-(`exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration_parametric`),
-applied on the compact neighbourhood `closedBall p₀ r ×ˢ closedBall z₀ r`, where the structures
-are uniformly tame and the vector fields bounded, to the tail of the sequence whose parameters
-lie in `B_r(p₀)`; it serves domains, such as the pair of pants, that are open but not compact. -/
+manifold {lean}`M`, $`C^1` on the product of $`W` with the target of the extended chart of $`I` at
+$`x` for an open set {lean}`W` of pairs $`(p, z)`, the structures tamed by {lean}`ω` on {lean}`W`,
+and let $`e : M \to F` be an injective $`C^1` map for which the structures are uniformly tame and
+the pushforwards of the Hamiltonian vector fields bounded over every compact subset of {lean}`W`.
+Let $`(p_0, z_0) \in W` be a point at which the frozen structure $`J_{p_0}(z_0, \cdot)` is a smooth
+almost complex structure. Then there are a radius $`r > 0` with
+$`\operatorname{closedBall}(p_0, r) \times \operatorname{closedBall}(z_0, r) \subseteq W` and a
+quantum $`\kappa > 0` such that energy at least $`\delta > 0` concentrating at {lean}`z₀` along
+smooth Floer solutions $`u_n` on the disc $`B_r(z_0)`, for the data at parameters $`p_n \to p_0`,
+produces a bubble at {lean}`z₀`: a smooth plane, holomorphic for $`J_{p_0}(z_0, \cdot)`, whose area
+is at least $`\kappa` and at most the lower limit of the energies of the discs about {lean}`z₀`.
+This is the bubble at an energy concentration point
+({name}`exists_pos_forall_exists_rescale_ofReal_le_lintegral_eval₂_of_concentration_parametric`),
+applied on the compact neighbourhood
+$`\operatorname{closedBall}(p_0, r) \times \operatorname{closedBall}(z_0, r)`, where the structures
+are uniformly tame and the vector fields bounded, to the tail of the sequence whose parameters lie
+in $`B_r(p_0)`; it serves domains, such as the pair of pants, that are open but not compact. -/
 theorem exists_pos_closedBall_prod_subset_forall_exists_rescale_of_concentration_parametric
     [CompactSpace M] {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (hω : ω.IsNondegenerate) {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -642,22 +669,25 @@ theorem exists_pos_closedBall_prod_subset_forall_exists_rescale_of_concentration
   exact ⟨fun n ↦ φ n + N, c', ε, w, fun a b hab ↦ Nat.add_lt_add_right (hφ hab) N, hε, hc', hε0,
     hconv, hw, hhol, hκw, harea⟩
 
-/-- **A bubble below the mass lost at a bubbling point of a family, in a closed manifold.** In the
-setting of `exists_pos_closedBall_prod_subset_forall_exists_rescale_of_concentration_parametric`,
-let the open set `W` of parameters and domain points lie over an open set `Ω` of the domain, and let
-every frozen structure `J_p(z, ·)`, `(p, z) ∈ T`, be a smooth almost complex structure, for a subset
-`T` of `W`. There are quanta `κ q > 0` for `q ∈ T` with the following property. Let `uₙ` be smooth
-solutions of the Floer equation for the data `K_{pₙ}`, `J_{pₙ}` on `Ω`, for parameters `pₙ → p₀`,
-with integrable and nonnegative energy densities `ρₙ` on `Ω`. Let energy at least `δ > 0`
-concentrate at a point `z` with `(p₀, z) ∈ T`, and let it be lost there with mass `m`: for every
-small `ε > 0`, the energies of the `uₙ` over the disc `B_ε(z)` converge to `m` plus the integral
-over the punctured disc of a function `f`, integrable on `Ω` off a finite set, such as the energy
-density of a limit of the `uₙ` off the bubbling points. Then there are a subsequence `ψ`, centres
-`cₙ → z`, scales `εₙ > 0` with `εₙ → 0` and a smooth plane `w`, holomorphic for the structure
-`J_{p₀}(z, ·)` frozen at the limit parameter and at `z`, such that the rescaled maps
-`y ↦ u_{ψ n}(cₙ + εₙ y)` converge to `w` locally uniformly through `e`, and the area `∫ ω(∂ₛw, ∂ₜw)`
-of `w` lies between `κ (p₀, z)` and `m`. This is the bubble at each bubbling point of the
-compactness theorems with masses for families of Floer data. -/
+/-- *A bubble below the mass lost at a bubbling point of a family, in a closed manifold.* In the
+setting of
+{name}`exists_pos_closedBall_prod_subset_forall_exists_rescale_of_concentration_parametric`, let the
+open set {lean}`W` of parameters and domain points lie over an open set {lean}`Ω` of the domain, and
+let every frozen structure $`J_p(z, \cdot)`, $`(p, z) \in T`, be a smooth almost complex structure,
+for a subset {lean}`T` of {lean}`W`. There are quanta $`\kappa q > 0` for $`q \in T` with the
+following property. Let $`u_n` be smooth solutions of the Floer equation for the data $`K_{p_n}`,
+$`J_{p_n}` on {lean}`Ω`, for parameters $`p_n \to p_0`, with integrable and nonnegative energy
+densities $`\rho_n` on {lean}`Ω`. Let energy at least $`\delta > 0` concentrate at a point $`z` with
+$`(p_0, z) \in T`, and let it be lost there with mass $`m`: for every small $`\varepsilon > 0`, the
+energies of the $`u_n` over the disc $`B_{\varepsilon}(z)` converge to $`m` plus the integral over
+the punctured disc of a function $`f`, integrable on {lean}`Ω` off a finite set, such as the energy
+density of a limit of the $`u_n` off the bubbling points. Then there are a subsequence $`\psi`,
+centres $`c_n \to z`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0` and a smooth plane
+$`w`, holomorphic for the structure $`J_{p_0}(z, \cdot)` frozen at the limit parameter and at $`z`,
+such that the rescaled maps $`y \mapsto u_{\psi n}(c_n + \varepsilon_n y)` converge to $`w` locally
+uniformly through {lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies
+between $`\kappa (p_0, z)` and $`m`. This is the bubble at each bubbling point of the compactness
+theorems with masses for families of Floer data. -/
 theorem exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_tendsto_parametric
     [CompactSpace M] {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (hω : ω.IsNondegenerate)
@@ -724,26 +754,30 @@ theorem exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_tendsto_
   exact le_ofReal_of_tendsto_setIntegral_ball_of_integrableOn_sdiff hΩ Z.finite_toSet hz hf
     (fun n ↦ hint _) (fun n ↦ hρ0 _) (hm.mono fun ρ h ↦ h.comp hψ.tendsto_atTop) hwle
 
-/-- **Quanta and a bubble at every bubbling point of a family of Floer solutions on an open
-domain.** Let the data `K_p`, `J_p` depend on a parameter `p` in a finite-dimensional space `P`,
+/-- *Quanta and a bubble at every bubbling point of a family of Floer solutions on an open domain.*
+Let the data $`K_p`, $`J_p` depend on a parameter $`p` in a finite-dimensional space {lean}`P`,
 under the hypotheses of
-`exists_pos_closedBall_prod_subset_forall_exists_rescale_of_concentration_parametric` on an open set
-`W` of pairs `(p, z)`, and let `Ω` be an open domain and `C` a set of parameters with `C × Ω ⊆ W`,
-such that every frozen structure `J_p(z, ·)`, `p ∈ C`, `z ∈ Ω`, is a smooth almost complex
-structure. There are quanta `κ(p, z) > 0` for `p ∈ C`, `z ∈ Ω` with the following property. Let `uₙ`
-be smooth Floer solutions on `Ω` for parameters `pₙ ∈ C` converging to `p₀ ∈ C`, with integrable
-energy densities on `Ω`, along which energy at least `δ > 0` concentrates at a point `z ∈ Ω`, and
-let `z` carry a mass `m`: the energies of small discs about `z` converge to `m` plus the energy of a
-map `v` on the punctured disc, where the energy density of `v` for the limit datum is integrable on
-`Ω` off a finite set `Z`. These are the conclusions of the energy theorems for families on open
-domains at a bubbling point. Then there are a subsequence `ψ`, centres `cₙ → z`, scales `εₙ > 0`
-with `εₙ → 0` and a smooth plane `w`, holomorphic for the frozen structure `J_{p₀}(z, ·)`, such that
-the rescaled maps `y ↦ u_{ψ n}(cₙ + εₙ y)` converge to `w` locally uniformly through `e`, and the
-area `∫ ω(∂ₛw, ∂ₜw)` of `w` lies between `κ(p₀, z)` and `m`. The quanta and the bubbles come from
-`exists_pos_closedBall_prod_subset_forall_exists_rescale_of_concentration_parametric` on
-`W ∩ (P × Ω)`, and the upper bound by the mass is `TauCeti.le_ofReal_of_tendsto_setIntegral_ball`.
-Unlike `exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_tendsto_parametric`, the
-set `W` need not lie over `Ω`. -/
+{name}`exists_pos_closedBall_prod_subset_forall_exists_rescale_of_concentration_parametric` on an
+open set {lean}`W` of pairs $`(p, z)`, and let {lean}`Ω` be an open domain and {lean}`C` a set of
+parameters with $`C \times \Omega \subseteq W`, such that every frozen structure $`J_p(z, \cdot)`,
+$`p \in C`, $`z \in \Omega`, is a smooth almost complex structure. There are quanta
+$`\kappa(p, z) > 0` for $`p \in C`, $`z \in \Omega` with the following property. Let $`u_n` be
+smooth Floer solutions on {lean}`Ω` for parameters $`p_n \in C` converging to $`p_0 \in C`, with
+integrable energy densities on {lean}`Ω`, along which energy at least $`\delta > 0` concentrates at
+a point $`z \in \Omega`, and let $`z` carry a mass $`m`: the energies of small discs about $`z`
+converge to $`m` plus the energy of a map $`v` on the punctured disc, where the energy density of
+$`v` for the limit datum is integrable on {lean}`Ω` off a finite set $`Z`. These are the conclusions
+of the energy theorems for families on open domains at a bubbling point. Then there are a
+subsequence $`\psi`, centres $`c_n \to z`, scales $`\varepsilon_n > 0` with $`\varepsilon_n \to 0`
+and a smooth plane $`w`, holomorphic for the frozen structure $`J_{p_0}(z, \cdot)`, such that the
+rescaled maps $`y \mapsto u_{\psi n}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly
+through {lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies between
+$`\kappa(p_0, z)` and $`m`. The quanta and the bubbles come from
+{name}`exists_pos_closedBall_prod_subset_forall_exists_rescale_of_concentration_parametric` on
+$`W \cap (P \times \Omega)`, and the upper bound by the mass is
+{name}`TauCeti.le_ofReal_of_tendsto_setIntegral_ball`. Unlike
+{name}`exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_tendsto_parametric`, the set
+{lean}`W` need not lie over {lean}`Ω`. -/
 theorem exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentration_parametric
     [CompactSpace M] {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (hω : ω.IsNondegenerate) {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
@@ -822,19 +856,21 @@ theorem exists_forall_pos_forall_exists_rescale_lintegral_eval₂_le_of_concentr
   exact le_ofReal_of_tendsto_setIntegral_ball_of_integrableOn_sdiff hΩ hZ hz hv (fun n ↦ hint _)
     (fun n ↦ hρ0 _) (hm.mono fun ρ h ↦ h.comp hψ.tendsto_atTop) hwle
 
-/-- **Gromov–Floer compactness in a manifold with a bubble at every bubbling point.** In the
-setting of the compactness theorem with masses (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_mapsTo`),
-let moreover every frozen structure `J(z, ·)`, `z ∈ D`, be a smooth almost complex structure. There
-are `δ > 0` and quanta `κ z > 0` such that, for smooth Floer solutions `uₙ` on an open set
-`Ω ⊆ D` with values in `K` and energy at most `A`, the subsequence `φ`, the bubbling points `Z`,
-the limit `v` and the masses `m` of that theorem can be chosen so that, besides its conclusions,
-every bubbling point `z ∈ Z` carries a bubble: there are a further subsequence `ψ`, centres
-`cₙ → z`, scales `εₙ > 0` with `εₙ → 0` and a smooth plane `w : ℝ × ℝ → K`, holomorphic for the
-frozen structure `J(z, ·)`, such that the rescaled maps `y ↦ u_{φ (ψ n)}(cₙ + εₙ y)` converge to
-`w` locally uniformly through `e`, and the area `∫ ω(∂ₛw, ∂ₜw)` of `w` lies between `κ z` and the
-mass `m z` lost at `z`. -/
+/-- *Gromov–Floer compactness in a manifold with a bubble at every bubbling point.* In the setting
+of the compactness theorem with masses (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name}`exists_pos_forall_tendsto_setIntegral_floerEnergyDensity_ball_subseq_off_finset_of_mapsTo`),
+let moreover every frozen structure $`J(z, \cdot)`, $`z \in D`, be a smooth almost complex
+structure. There are $`\delta > 0` and quanta $`\kappa z > 0` such that, for smooth Floer solutions
+$`u_n` on an open set $`\Omega \subseteq D` with values in {lean}`K` and energy at most $`A`, the
+subsequence $`\varphi`, the bubbling points $`Z`, the limit $`v` and the masses $`m` of that theorem
+can be chosen so that, besides its conclusions, every bubbling point $`z \in Z` carries a bubble:
+there are a further subsequence $`\psi`, centres $`c_n \to z`, scales $`\varepsilon_n > 0` with
+$`\varepsilon_n \to 0` and a smooth plane $`w : \mathbb{R} \times \mathbb{R} \to K`, holomorphic for
+the frozen structure $`J(z, \cdot)`, such that the rescaled maps
+$`y \mapsto u_{\varphi(\psi n)}(c_n + \varepsilon_n y)` converge to $`w` locally uniformly through
+{lean}`e`, and the area $`\int \omega(\partial_s w, \partial_t w)` of $`w` lies between $`\kappa z`
+and the mass $`m(z)` lost at $`z`. -/
 theorem exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_of_mapsTo
     (hω : ω.IsNondegenerate) (hU : IsOpen U) (hDU : D ⊆ U) (hD : IsCompact D) (hK : IsCompact K)
     (hJ : ∀ x ∈ K,

@@ -8,26 +8,31 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Gluing
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.End.Model
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit tangent of an input end of a sphere with moving input ends
 
-A sphere with moving input ends is the plane minus the centers `c j` of its input ends, of nonzero
-scales `a j`, with an output end at `∞`. The input end `i` is the end `0` of the pair of pants
-moved by `A(w) = c i + a i w`, read in the band chart `ψ_i = A ∘ φ'_0`
-(`TauCeti.Floer.movingEndBandChart c a (some i)`). This file computes the rotation part of that
-chart: the derivative of `ψ_i` along `∂s`, divided by the conformal scale, is the unit tangent
-`|a i|⁻¹ a i τ₀` of the end, read as a complex number (`TauCeti.Floer.movingEndsInputUnitTangent`,
-`TauCeti.Floer.inv_scale_smul_fderiv_movingEndBandChart_chart`), for the unit tangent `τ₀` of
-`φ'_0` (`TauCeti.Floer.endUnitTangent`). It depends only on the angular coordinate, is continuous,
-and is a unit vector.
+A sphere with moving input ends is the plane minus the centers $`c(j)` of its input ends, of nonzero
+scales $`a(j)`, with an output end at $`\infty`. The input end $`i` is the end $`0` of the pair of
+pants moved by $`A(w) = c(i) + a(i) w`, read in the band chart $`\psi_i = A \circ \varphi'_0`
+({name}`TauCeti.Floer.movingEndBandChart` applied to $`c`, $`a` and $`\operatorname{some}(i)`). This
+file computes the rotation part of that chart: the derivative of $`\psi_i` along $`\partial s`,
+divided by the conformal scale, is the unit tangent $`|a(i)|^{-1} a(i) \tau_0` of the end, read as a
+complex number ({forward}`TauCeti.Floer.movingEndsInputUnitTangent`,
+{forward}`TauCeti.Floer.inv_scale_smul_fderiv_movingEndBandChart_chart`), for the unit tangent
+$`\tau_0` of $`\varphi'_0` ({name}`TauCeti.Floer.endUnitTangent`). It depends only on the angular
+coordinate, is continuous, and is a unit vector.
 
-These are the counterparts at an input end of the statements about `TauCeti.Floer.endUnitTangent`
-in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.End.Model`.
+These are the counterparts at an input end of the statements about
+{name}`TauCeti.Floer.endUnitTangent` in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.End.Model`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on spheres with moving punctures in the associativity of the pair-of-pants
   product.
 -/
@@ -41,11 +46,12 @@ namespace TauCeti
 
 namespace Floer
 
-/-- **The unit tangent of an input end of a sphere with moving input ends.** The input end of
-scale `a` is the end `0` of the pair of pants moved by `w ↦ c + a w`, so the derivative of its
-chart along `∂s` is `a` times that of the positive end chart `φ'_0`, read as complex numbers. Its
-unit tangent at `ζ` is the unit tangent of `φ'_0` (`TauCeti.Floer.endUnitTangent`) rotated by the
-argument of `a`: `|a|⁻¹ a τ₀(ζ)`. -/
+/-- *The unit tangent of an input end of a sphere with moving input ends.* The input end of scale
+{lean}`a` is the end $`0` of the pair of pants moved by $`w \mapsto c + a w`, so the derivative of
+its chart along $`\partial s` is {lean}`a` times that of the positive end chart $`\varphi'_0`, read
+as complex numbers. Its unit tangent at {lean}`ζ` is the unit tangent of $`\varphi'_0`
+({name}`TauCeti.Floer.endUnitTangent`) rotated by the argument of {lean}`a`:
+$`|a|^{-1} a \tau_0(\zeta)`. -/
 noncomputable def movingEndsInputUnitTangent (a : ℂ) (ζ : ℝ × ℝ) : ℝ × ℝ :=
   ‖a‖⁻¹ • Complex.equivRealProdCLM (a * Complex.equivRealProdCLM.symm (endUnitTangent zero ζ))
 
@@ -68,7 +74,7 @@ theorem continuous_movingEndsInputUnitTangent (a : ℂ) :
   unfold movingEndsInputUnitTangent
   fun_prop
 
-/-- **The unit tangent of an input end is a unit vector**, for a nonzero scale. -/
+/-- *The unit tangent of an input end is a unit vector*, for a nonzero scale. -/
 theorem fst_movingEndsInputUnitTangent_sq_add_snd_sq {a : ℂ} (ha : a ≠ 0) (ζ : ℝ × ℝ) :
     (movingEndsInputUnitTangent a ζ).1 ^ 2 + (movingEndsInputUnitTangent a ζ).2 ^ 2 = 1 := by
   have hna : ‖a‖ ≠ 0 := norm_ne_zero_iff.2 ha
@@ -83,9 +89,9 @@ theorem fst_movingEndsInputUnitTangent_sq_add_snd_sq {a : ℂ} (ha : a ≠ 0) (�
     ← mul_add, hsq, norm_mul, he, inv_pow]
   field_simp
 
-/-- **The rotation part of the chart of an input end.** For a nonzero scale `a i`, the derivative
-of the chart `ψ_i` of the input end `i` along `∂s`, divided by the conformal scale of its band
-chart, is the unit tangent of the input end. -/
+/-- *The rotation part of the chart of an input end.* For a nonzero scale {lean}`a i`, the
+derivative of the chart $`\psi_i` of the input end {lean}`i` along $`\partial s`, divided by the
+conformal scale of its band chart, is the unit tangent of the input end. -/
 theorem inv_scale_smul_fderiv_movingEndBandChart_chart {ι : Type*} [Finite ι] {c a : ι → ℂ}
     {i : ι} (ha : ∀ j, some i = some j → a j ≠ 0) (ζ : ℝ × ℝ) :
     ((movingEndBandChart c a (some i) ha).scale ζ)⁻¹ •

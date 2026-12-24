@@ -11,72 +11,83 @@ import TauCeti.Geometry.Symplectic.Complex.Line
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Action
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Normalization.Continuation
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing the Hamiltonians of the capping families
 
 A Hamiltonian is determined by its Hamiltonian vector field only up to a function of time:
-`H(t, x)` and `H(t, x) + d(t)` generate the same flow and give the same Floer equation. This file
-shows how the energy identities of the two capping families, along which the pair-of-pants
-product is shown to be unital, absorb such a change of normalization of their three Hamiltonians.
-It is the counterpart for these families of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Normalization.Basic`, which treats the pair of pants.
+$`H(t, x)` and $`H(t, x) + d(t)` generate the same flow and give the same Floer equation. This file
+shows how the energy identities of the two capping families, along which the pair-of-pants product
+is shown to be unital, absorb such a change of normalization of their three Hamiltonians. It is the
+counterpart for these families of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Normalization.Basic`, which treats
+the pair of pants.
 
-* **The capped cylinder** `TauCeti.Floer.cappedCylinderComponent Hb L`: the negative PSS plane of
-  `Hb 1` plumbed into the input end at `1` of the pair of pants, read on the standard cylinder,
-  with the input `Hb 0` at `s = +∞` and the output `Hb ∞` at `s = -∞`.
-* **The input-exchange family capped at `0`**
-  `TauCeti.Floer.cappedExchangePerturbation H L c`, `0 ≤ c ≤ 1`: the negative PSS plane of `H 0`
-  plumbed into the input end at `0`, with the input `H 1` and the output `H ∞` recentred at `c`.
+* *The capped cylinder* {name}`TauCeti.Floer.cappedCylinderComponent` applied to $`Hb` and $`L`: the
+  negative PSS plane of $`Hb(1)` plumbed into the input end at $`1` of the pair of pants, read on
+  the standard cylinder, with the input $`Hb(0)` at $`s = +\infty` and the output $`Hb(\infty)` at
+  $`s = -\infty`.
+* *The input-exchange family capped at $`0`*
+  {forward_lean}`TauCeti.Floer.cappedExchangePerturbation H L c`, $`0 \le c \le 1`: the negative PSS
+  plane of $`H(0)` plumbed into the input end at $`0`, with the input $`H(1)` and the output
+  $`H \infty` recentred at $`c`.
 
-Both data are additive in the Hamiltonians, so normalizing by `d` adds the datum of the
-target-independent Hamiltonians `d_q`, which has no Hamiltonian vector field
-(`TauCeti.Floer.cappedCylinderComponent_add_const`,
-`TauCeti.Floer.cappedExchangePerturbation_add_const`). Consequently, for a manifold target:
+Both data are additive in the Hamiltonians, so normalizing by $`d` adds the datum of the
+target-independent Hamiltonians $`d_q`, which has no Hamiltonian vector field
+({forward}`TauCeti.Floer.cappedCylinderComponent_add_const`,
+{forward}`TauCeti.Floer.cappedExchangePerturbation_add_const`). Consequently, for a manifold target:
 
-* the perturbed derivative `du - X_K`, hence the Floer equation, and the Floer energy density are
-  unchanged (`TauCeti.SmoothTwoForm.perturbedMFDeriv_cappedCylinderComponent_add_const`,
-  `TauCeti.SmoothTwoForm.floerEnergyDensity_cappedExchangePerturbation_add_const` and their
+* the perturbed derivative $`du - X_K`, hence the Floer equation, and the Floer energy density are
+  unchanged ({forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_cappedCylinderComponent_add_const`,
+  {forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_cappedExchangePerturbation_add_const` and their
   companions);
-* the curvature changes pointwise by the curvature of the datum of the `d_q`
-  (`TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedCylinderComponent_add_const`,
-  `TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedExchangePerturbation_add_const`), which does
-  not depend on the target point
-  (`TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedCylinderComponent_const_target`,
-  `TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedExchangePerturbation_const_target`);
-* the curvature of the datum of the `d_q` integrates to `∫₀¹ d_in - ∫₀¹ d_∞` over the domain,
-  for the remaining input `in` (`0` on the capped cylinder, `1` on the family capped at `0`): over
-  every rectangle `[a, b] × [0, 1]` with `a ≤ -3` and `2 ≤ b` and over the whole strip of the
+* the curvature changes pointwise by the curvature of the datum of the $`d_q`
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedCylinderComponent_add_const`,
+  {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedExchangePerturbation_add_const`), which
+  does not depend on the target point
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedCylinderComponent_const_target`,
+  {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_cappedExchangePerturbation_const_target`);
+* the curvature of the datum of the $`d_q` integrates to
+  $`\int_0^1 d_{\mathrm{in}} - \int_0^1 d_\infty` over the domain, for the remaining input
+  $`\mathrm{in}` ($`0` on the capped cylinder, $`1` on the family capped at $`0`): over every
+  rectangle $`[a, b] \times [0, 1]` with $`a \le -3` and $`2 \le b` and over the whole strip of the
   capped cylinder
-  (`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_cappedCylinderComponent_const`,
-  `TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_cappedCylinderComponent_const_univ_prod`),
-  and over `S = ℂ ∖ {0, 1}` for the family capped at `0`
-  (`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_cappedExchangePerturbation_const`).
+  ({forward}`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_cappedCylinderComponent_const`,
+  {forward}`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_cappedCylinderComponent_const_univ_prod`),
+  and over $`S = \mathbb{C} \setminus \{0, 1\}` for the family capped at $`0`
+  ({forward}`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_cappedExchangePerturbation_const`).
 
 So along every map whose curvature is integrable, the integrated curvature changes by
-`∫₀¹ d_in - ∫₀¹ d_∞`
-(`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_cappedCylinderComponent_add_const`,
-`setIntegral_hamiltonianCurvature_cappedCylinderComponent_add_const_univ_prod` and
-`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_cappedExchangePerturbation_add_const`).
+$`\int_0^1 d_{\mathrm{in}} - \int_0^1 d_\infty`
+({forward}`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_cappedCylinderComponent_add_const`,
+{forward (full := TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_cappedCylinderComponent_add_const_univ_prod)}`setIntegral_hamiltonianCurvature_cappedCylinderComponent_add_const_univ_prod`
+and
+{forward}`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_cappedExchangePerturbation_add_const`).
 This is exactly the change of the Hamiltonian terms at the two remaining ends in the energy
-identities `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent`
-and `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation`, so the
-two changes cancel. The normalization of the capping Hamiltonian changes neither side: the capped
-puncture is not an end of the domain and carries no Hamiltonian term, and the datum of the plane
-vanishes on its pole disc.
+identities
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Energy")}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent`
+and
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation`,
+so the two changes cancel. The normalization of the capping Hamiltonian changes neither side: the
+capped puncture is not an end of the domain and carries no Hamiltonian term, and the datum of the
+plane vanishes on its pole disc.
 
-The integral of the curvature of a target-independent datum does not depend on the target, so it
-is computed once, by the energy identity along a constant map into `ℂ`, in whose energy identity
-only the curvature and the end terms survive. For the capped cylinder the symplectic vector space
-statements (`TauCeti.SymplecticForm.setIntegral_hamiltonianCurvature_cappedCylinderComponent_const`
+The integral of the curvature of a target-independent datum does not depend on the target, so it is
+computed once, by the energy identity along a constant map into $`\mathbb{C}`, in whose energy
+identity only the curvature and the end terms survive. For the capped cylinder the symplectic vector
+space statements
+({forward}`TauCeti.SymplecticForm.setIntegral_hamiltonianCurvature_cappedCylinderComponent_const`
 and its strip version) are proved first.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the energy identity.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   unit of the pair-of-pants product.
 -/
 
@@ -92,8 +103,8 @@ namespace Floer
 
 variable {M N : Type*}
 
-/-- **Normalizing the Hamiltonians of the capped cylinder.** Adding functions `d_r` of time to the
-Hamiltonians `Hb r` adds the capped datum of the target-independent Hamiltonians `d_r`. -/
+/-- *Normalizing the Hamiltonians of the capped cylinder.* Adding functions $`d_r` of time to the
+Hamiltonians $`Hb(r)` adds the capped datum of the target-independent Hamiltonians $`d_r`. -/
 theorem cappedCylinderComponent_add_const (Hb : Puncture → ℝ → M → ℝ) (d : Puncture → ℝ → ℝ)
     (L : ℝ) (v : ℂ) (z : ℝ × ℝ) (x : M) :
     cappedCylinderComponent (fun r t y ↦ Hb r t y + d r t) L v z x =
@@ -107,7 +118,7 @@ theorem cappedCylinderComponent_add_const (Hb : Puncture → ℝ → M → ℝ) 
     add_apply]
 
 /-- The capped datum on the cylinder of target-independent Hamiltonians does not depend on the
-target: its values at points of `M` and of `N` agree. -/
+target: its values at points of {lean}`M` and of {lean}`N` agree. -/
 theorem cappedCylinderComponent_const_target (d : Puncture → ℝ → ℝ) (L : ℝ) (v : ℂ)
     (z : ℝ × ℝ) (x : M) (y : N) :
     cappedCylinderComponent (fun r t (_ : M) ↦ d r t) L v z x =
@@ -116,7 +127,7 @@ theorem cappedCylinderComponent_const_target (d : Puncture → ℝ → ℝ) (L :
     plumbedPerturbation_const_target _ _ _ _ _ x y]
 
 /-- The components of the normalized capped datum are those of the original one plus those of the
-capped datum of the normalizing functions, evaluated at any target point `y`. -/
+capped datum of the normalizing functions, evaluated at any target point {lean}`y`. -/
 private theorem cappedCylinderComponent_add_const_fun (Hb : Puncture → ℝ → M → ℝ)
     (d : Puncture → ℝ → ℝ) (L : ℝ) (v : ℂ) (y : M) :
     cappedCylinderComponent (fun r t y ↦ Hb r t y + d r t) L v =
@@ -134,17 +145,17 @@ private theorem cappedCylinderComponent_const_target_fun (d : Puncture → ℝ �
   funext z x
   exact cappedCylinderComponent_const_target d L v z x y
 
-/-- Replacing the Hamiltonian at `∞` of target-independent Hamiltonians by `0` gives the
-target-independent Hamiltonians `update d ∞ 0`. -/
+/-- Replacing the Hamiltonian at $`\infty` of target-independent Hamiltonians by $`0` gives the
+target-independent Hamiltonians {lean}`update d inf 0`. -/
 private theorem update_inf_zero_const_target (d : Puncture → ℝ → ℝ) :
     (update (fun q t (_ : M) ↦ d q t) inf 0 : Puncture → ℝ → M → ℝ) =
       fun q t _ ↦ (update d inf 0 : Puncture → ℝ → ℝ) q t := by
   funext q
   exact (apply_update (fun _ (e : ℝ → ℝ) t (_ : M) ↦ e t) d inf 0 q).symm
 
-/-- **Normalizing the Hamiltonians of the input-exchange family capped at `0`.** Adding functions
-`d_q` of time to the Hamiltonians `H_q` adds the member of the family of the target-independent
-Hamiltonians `d_q`. -/
+/-- *Normalizing the Hamiltonians of the input-exchange family capped at $`0`.* Adding functions
+$`d_q` of time to the Hamiltonians $`H_q` adds the member of the family of the target-independent
+Hamiltonians $`d_q`. -/
 theorem cappedExchangePerturbation_add_const (H : Puncture → ℝ → M → ℝ) (d : Puncture → ℝ → ℝ)
     (L c : ℝ) (w : ℂ) (x : M) :
     cappedExchangePerturbation (fun q t y ↦ H q t y + d q t) L c w x =
@@ -162,8 +173,8 @@ theorem cappedExchangePerturbation_add_const (H : Puncture → ℝ → M → ℝ
     plumbedPerturbation_add, negativePlanePerturbation_def, mul_add, add_smul]
   abel
 
-/-- The input-exchange family capped at `0` of target-independent Hamiltonians does not depend on
-the target: its values at points of `M` and of `N` agree. -/
+/-- The input-exchange family capped at $`0` of target-independent Hamiltonians does not depend on
+the target: its values at points of {lean}`M` and of {lean}`N` agree. -/
 theorem cappedExchangePerturbation_const_target (d : Puncture → ℝ → ℝ) (L c : ℝ) (w : ℂ) (x : M)
     (y : N) :
     cappedExchangePerturbation (fun q t (_ : M) ↦ d q t) L c w x =
@@ -172,7 +183,7 @@ theorem cappedExchangePerturbation_const_target (d : Puncture → ℝ → ℝ) (
     plumbedPerturbation_const_target _ _ _ _ _ x y, negativePlanePerturbation_def]
 
 /-- The components of the normalized capped family are those of the original one plus those of
-the capped family of the normalizing functions, evaluated at any target point `y`. -/
+the capped family of the normalizing functions, evaluated at any target point {lean}`y`. -/
 private theorem cappedExchangePerturbation_add_const_fun (H : Puncture → ℝ → M → ℝ)
     (d : Puncture → ℝ → ℝ) (L c : ℝ) (v : ℂ) (y : M) :
     (fun z x ↦ cappedExchangePerturbation (fun q t y ↦ H q t y + d q t) L c
@@ -218,11 +229,11 @@ theorem hamiltonianCurvature_cappedCylinderComponent_const_target (ω : Symplect
     cappedCylinderComponent_const_target_fun d L Complex.I y, hamiltonianCurvature_const,
     hamiltonianCurvature_const]
 
-/-- **The integrated curvature of a normalization of the capped cylinder.** For period-one `C¹`
-functions `d_r` of time and `L > 4`, the curvature of the capped datum of the target-independent
-Hamiltonians `d_r` integrates over the rectangle `[a, b] × [0, 1]`, for `a ≤ -3` and `2 ≤ b`, to
-`∫₀¹ d_0 - ∫₀¹ d_∞`, along any map `u`. The normalization `d_1` of the capping Hamiltonian does
-not contribute. -/
+/-- *The integrated curvature of a normalization of the capped cylinder.* For period-one $`C^1`
+functions $`d_r` of time and $`L > 4`, the curvature of the capped datum of the target-independent
+Hamiltonians $`d_r` integrates over the rectangle $`[a, b] \times [0, 1]`, for $`a \le -3` and
+$`2 \le b`, to $`\int_0^1 d_0 - \int_0^1 d_\infty`, along any map {lean}`u`. The normalization
+$`d_1` of the capping Hamiltonian does not contribute. -/
 theorem setIntegral_hamiltonianCurvature_cappedCylinderComponent_const (ω : SymplecticForm V)
     (hd : ∀ r, Periodic (d r) 1) (hds : ∀ r, ContDiff ℝ 1 (d r)) (hL : 4 < L) (ha : a ≤ -3)
     (hb : 2 ≤ b) (u : ℝ × ℝ → V) :
@@ -256,7 +267,7 @@ theorem setIntegral_hamiltonianCurvature_cappedCylinderComponent_const (ω : Sym
   linarith
 
 /-- The curvature of the capped datum of target-independent Hamiltonians is integrable over the
-strip `ℝ × [0, 1]`, along any map. -/
+strip $`\mathbb{R} \times [0, 1]`, along any map. -/
 private theorem integrableOn_hamiltonianCurvature_cappedCylinderComponent_const
     (ω : SymplecticForm V) (hd : ∀ r, Periodic (d r) 1) (hds : ∀ r, ContDiff ℝ 1 (d r))
     (hL : 4 < L) (u : ℝ × ℝ → V) :
@@ -310,10 +321,10 @@ private theorem integrableOn_hamiltonianCurvature_cappedCylinderComponent_const
     (fun z _ ↦ ω.hamiltonianCurvature_cappedCylinderComponent_const_target d L z 0 (u z))
     (MeasurableSet.univ.prod measurableSet_Icc)
 
-/-- **The integrated curvature of a normalization over the whole capped cylinder.** For period-one
-`C¹` functions `d_r` of time and `L > 4`, the curvature of the capped datum of the
-target-independent Hamiltonians `d_r` integrates over the strip `ℝ × [0, 1]` to
-`∫₀¹ d_0 - ∫₀¹ d_∞`, along any map `u`. -/
+/-- *The integrated curvature of a normalization over the whole capped cylinder.* For period-one
+$`C^1` functions $`d_r` of time and $`L > 4`, the curvature of the capped datum of the
+target-independent Hamiltonians $`d_r` integrates over the strip $`\mathbb{R} \times [0, 1]` to
+$`\int_0^1 d_0 - \int_0^1 d_\infty`, along any map {lean}`u`. -/
 theorem setIntegral_hamiltonianCurvature_cappedCylinderComponent_const_univ_prod
     (ω : SymplecticForm V) (hd : ∀ r, Periodic (d r) 1) (hds : ∀ r, ContDiff ℝ 1 (d r))
     (hL : 4 < L) (u : ℝ × ℝ → V) :
@@ -342,9 +353,9 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {Hb : Puncture → ℝ → M → ℝ} {d : Puncture → ℝ → ℝ} {L a b : ℝ}
 
-/-- **Normalizing the Hamiltonians of the capped cylinder does not change the Floer equation.**
-The perturbed derivative `du - X_K` of any map into `M` is the same for the Hamiltonians `Hb r`
-and `Hb r + d r`. -/
+/-- *Normalizing the Hamiltonians of the capped cylinder does not change the Floer equation.* The
+perturbed derivative $`du - X_K` of any map into {lean}`M` is the same for the Hamiltonians $`Hb(r)`
+and $`Hb(r) + d(r)`. -/
 @[simp]
 theorem perturbedMFDeriv_cappedCylinderComponent_add_const (ω : SmoothTwoForm I M)
     (Hb : Puncture → ℝ → M → ℝ) (d : Puncture → ℝ → ℝ) (L : ℝ) (u : ℝ × ℝ → M) :
@@ -355,7 +366,7 @@ theorem perturbedMFDeriv_cappedCylinderComponent_add_const (ω : SmoothTwoForm I
   rw [cappedCylinderComponent_add_const_fun Hb d L 1 (u 0),
     cappedCylinderComponent_add_const_fun Hb d L Complex.I (u 0), perturbedMFDeriv_add_const]
 
-/-- **Normalizing the Hamiltonians of the capped cylinder does not change the energy density.** -/
+/-- *Normalizing the Hamiltonians of the capped cylinder does not change the energy density.* -/
 @[simp]
 theorem floerEnergyDensity_cappedCylinderComponent_add_const (ω : SmoothTwoForm I M)
     (Hb : Puncture → ℝ → M → ℝ) (d : Puncture → ℝ → ℝ) (L : ℝ) (u : ℝ × ℝ → M) :
@@ -390,9 +401,9 @@ private theorem differentiableAt_cappedCylinderComponent (hHb : ∀ r, Periodic 
     ((contMDiff_cappedCylinderComponent hHb hHbs hL v (z, x)).comp z hg)).differentiableAt
     one_ne_zero
 
-/-- **The curvature of the normalized capped datum.** At every point of the cylinder, the
-curvature of the capped datum of the Hamiltonians `Hb r + d r` is the curvature for `Hb r` plus
-the curvature of the capped datum of the target-independent Hamiltonians `d r`. -/
+/-- *The curvature of the normalized capped datum.* At every point of the cylinder, the
+curvature of the capped datum of the Hamiltonians $`Hb(r) + d(r)` is the curvature for $`Hb(r)` plus
+the curvature of the capped datum of the target-independent Hamiltonians $`d(r)`. -/
 theorem hamiltonianCurvature_cappedCylinderComponent_add_const (ω : SmoothTwoForm I M)
     (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r)))
@@ -417,9 +428,9 @@ theorem hamiltonianCurvature_cappedCylinderComponent_add_const (ω : SmoothTwoFo
     ← cappedCylinderComponent_const_target_fun d L 1 x,
     ← cappedCylinderComponent_const_target_fun d L Complex.I x]
 
-/-- The curvature of the capped datum of target-independent Hamiltonians on `M` is that on `ℂ`
-along the constant map `0`: both are the exterior derivative of the same one-form on the
-cylinder. -/
+/-- The curvature of the capped datum of target-independent Hamiltonians on {lean}`M` is that on
+$`\mathbb{C}` along the constant map $`0`: both are the exterior derivative of the same one-form on
+the cylinder. -/
 private theorem hamiltonianCurvature_cappedCylinderComponent_const_eq (ω : SmoothTwoForm I M)
     (d : Puncture → ℝ → ℝ) (L : ℝ) (z : ℝ × ℝ) (x : M) :
     ω.hamiltonianCurvature (cappedCylinderComponent (fun r t (_ : M) ↦ d r t) L 1)
@@ -434,10 +445,11 @@ private theorem hamiltonianCurvature_cappedCylinderComponent_const_eq (ω : Smoo
     SymplecticForm.hamiltonianCurvature_const]
   simp only [cappedCylinderComponent_const_target d L _ _ x (0 : ℂ)]
 
-/-- **The integrated curvature of a normalization of the capped cylinder, for a manifold
-target.** For period-one `C¹` functions `d_r` of time and `L > 4`, the curvature of the capped
-datum of the target-independent Hamiltonians `d_r` on `M` integrates over the rectangle
-`[a, b] × [0, 1]`, for `a ≤ -3` and `2 ≤ b`, to `∫₀¹ d_0 - ∫₀¹ d_∞`, along any map `u`. -/
+/-- *The integrated curvature of a normalization of the capped cylinder, for a manifold target.* For
+period-one $`C^1` functions $`d_r` of time and $`L > 4`, the curvature of the capped datum of the
+target-independent Hamiltonians $`d_r` on {lean}`M` integrates over the rectangle
+$`[a, b] \times [0, 1]`, for $`a \le -3` and $`2 \le b`, to $`\int_0^1 d_0 - \int_0^1 d_\infty`,
+along any map {lean}`u`. -/
 theorem setIntegral_hamiltonianCurvature_cappedCylinderComponent_const (ω : SmoothTwoForm I M)
     (hd : ∀ r, Periodic (d r) 1) (hds : ∀ r, ContDiff ℝ 1 (d r)) (hL : 4 < L) (ha : a ≤ -3)
     (hb : 2 ≤ b) (u : ℝ × ℝ → M) :
@@ -449,10 +461,10 @@ theorem setIntegral_hamiltonianCurvature_cappedCylinderComponent_const (ω : Smo
   exact stdComplexSymplecticForm.setIntegral_hamiltonianCurvature_cappedCylinderComponent_const hd
     hds hL ha hb fun _ ↦ 0
 
-/-- **The integrated curvature of a normalization over the whole capped cylinder, for a manifold
-target.** For period-one `C¹` functions `d_r` of time and `L > 4`, the curvature of the capped
-datum of the target-independent Hamiltonians `d_r` on `M` integrates over the strip `ℝ × [0, 1]`
-to `∫₀¹ d_0 - ∫₀¹ d_∞`, along any map `u`. -/
+/-- *The integrated curvature of a normalization over the whole capped cylinder, for a manifold
+target.* For period-one $`C^1` functions $`d_r` of time and $`L > 4`, the curvature of the capped
+datum of the target-independent Hamiltonians $`d_r` on {lean}`M` integrates over the strip
+$`\mathbb{R} \times [0, 1]` to $`\int_0^1 d_0 - \int_0^1 d_\infty`, along any map {lean}`u`. -/
 theorem setIntegral_hamiltonianCurvature_cappedCylinderComponent_const_univ_prod
     (ω : SmoothTwoForm I M) (hd : ∀ r, Periodic (d r) 1) (hds : ∀ r, ContDiff ℝ 1 (d r))
     (hL : 4 < L) (u : ℝ × ℝ → M) :
@@ -464,13 +476,14 @@ theorem setIntegral_hamiltonianCurvature_cappedCylinderComponent_const_univ_prod
   exact SymplecticForm.setIntegral_hamiltonianCurvature_cappedCylinderComponent_const_univ_prod
     stdComplexSymplecticForm hd hds hL fun _ ↦ 0
 
-/-- **Normalizing the Hamiltonians shifts the integrated curvature of the capped cylinder.** For
-`a ≤ -3` and `2 ≤ b`, along a map whose curvature for `Hb r` is integrable over the rectangle
-`[a, b] × [0, 1]`, the integrated curvature for `Hb r + d r` is the integrated curvature for `Hb r`
-plus `∫₀¹ d_0 - ∫₀¹ d_∞`. This is also the change of the Hamiltonian terms
-`∫₀¹ Hb 0 (t, u(b, t)) dt - ∫₀¹ Hb ∞ (t, u(a, t)) dt` of the energy identity
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent`, so the
-two changes cancel. The normalization `d_1` of the capping Hamiltonian changes neither. -/
+/-- *Normalizing the Hamiltonians shifts the integrated curvature of the capped cylinder.* For
+$`a \le -3` and $`2 \le b`, along a map whose curvature for $`Hb(r)` is integrable over the
+rectangle $`[a, b] \times [0, 1]`, the integrated curvature for $`Hb(r) + d(r)` is the integrated
+curvature for $`Hb(r)` plus $`\int_0^1 d_0 - \int_0^1 d_\infty`. This is also the change of the
+Hamiltonian terms $`\int_0^1 Hb(0)(t, u(b, t))\,dt - \int_0^1 Hb(\infty)(t, u(a, t))\,dt` of the
+energy identity
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Energy")}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent`,
+so the two changes cancel. The normalization $`d_1` of the capping Hamiltonian changes neither. -/
 theorem setIntegral_hamiltonianCurvature_cappedCylinderComponent_add_const (ω : SmoothTwoForm I M)
     (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r)))
@@ -496,11 +509,13 @@ theorem setIntegral_hamiltonianCurvature_cappedCylinderComponent_add_const (ω :
   exact setIntegral_congr_fun (measurableSet_Icc.prod measurableSet_Icc) fun z _ ↦
     ω.hamiltonianCurvature_cappedCylinderComponent_add_const hHb hHbs hd hds hL z (u z)
 
-/-- **Normalizing the Hamiltonians shifts the integrated curvature over the whole capped
-cylinder.** Along a map whose curvature for `Hb r` is integrable over the strip `ℝ × [0, 1]`, the
-integrated curvature for `Hb r + d r` is the integrated curvature for `Hb r` plus
-`∫₀¹ d_0 - ∫₀¹ d_∞`, which is also the change of the Hamiltonian terms at the asymptotic loops in
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod`. -/
+/-- *Normalizing the Hamiltonians shifts the integrated curvature over the whole capped cylinder.*
+Along a map whose curvature for $`Hb(r)` is integrable over the strip $`\mathbb{R} \times [0, 1]`,
+the integrated curvature for $`Hb(r) + d(r)` is the integrated curvature for $`Hb(r)` plus
+$`\int_0^1 d_0 - \int_0^1 d_\infty`, which is also the change of the Hamiltonian terms at the
+asymptotic loops in
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.CappedCylinder.Energy")}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedCylinderComponent_univ_prod`.
+-/
 theorem setIntegral_hamiltonianCurvature_cappedCylinderComponent_add_const_univ_prod
     (ω : SmoothTwoForm I M) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHbs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (Hb r)))
@@ -525,15 +540,15 @@ theorem setIntegral_hamiltonianCurvature_cappedCylinderComponent_add_const_univ_
   exact setIntegral_congr_fun (MeasurableSet.univ.prod measurableSet_Icc) fun z _ ↦
     ω.hamiltonianCurvature_cappedCylinderComponent_add_const hHb hHbs hd hds hL z (u z)
 
-/-! ### The input-exchange family capped at `0`: manifold targets -/
+/-! ### The input-exchange family capped at $`0`: manifold targets -/
 
 section LeftCapping
 
 variable {H : Puncture → ℝ → M → ℝ} {c : ℝ}
 
-/-- **Normalizing the Hamiltonians of the input-exchange family capped at `0` does not change the
-Floer equation.** The perturbed derivative `du - X_K` of any map into `M` is the same for the
-Hamiltonians `H_q` and `H_q + d_q`. -/
+/-- *Normalizing the Hamiltonians of the input-exchange family capped at $`0` does not change the
+Floer equation.* The perturbed derivative $`du - X_K` of any map into {lean}`M` is the same for the
+Hamiltonians $`H_q` and $`H_q + d_q`. -/
 @[simp]
 theorem perturbedMFDeriv_cappedExchangePerturbation_add_const (ω : SmoothTwoForm I M)
     (H : Puncture → ℝ → M → ℝ) (d : Puncture → ℝ → ℝ) (L c : ℝ) (u : ℝ × ℝ → M) :
@@ -549,8 +564,8 @@ theorem perturbedMFDeriv_cappedExchangePerturbation_add_const (ω : SmoothTwoFor
   rw [cappedExchangePerturbation_add_const_fun H d L c 1 (u 0),
     cappedExchangePerturbation_add_const_fun H d L c Complex.I (u 0), perturbedMFDeriv_add_const]
 
-/-- **Normalizing the Hamiltonians of the input-exchange family capped at `0` does not change the
-energy density.** -/
+/-- *Normalizing the Hamiltonians of the input-exchange family capped at $`0` does not change the
+energy density.* -/
 @[simp]
 theorem floerEnergyDensity_cappedExchangePerturbation_add_const (ω : SmoothTwoForm I M)
     (H : Puncture → ℝ → M → ℝ) (d : Puncture → ℝ → ℝ) (L c : ℝ) (u : ℝ × ℝ → M) :
@@ -566,7 +581,7 @@ theorem floerEnergyDensity_cappedExchangePerturbation_add_const (ω : SmoothTwoF
   rw [cappedExchangePerturbation_add_const_fun H d L c 1 (u 0),
     cappedExchangePerturbation_add_const_fun H d L c Complex.I (u 0), floerEnergyDensity_add_const]
 
-/-- The curvature of the input-exchange family capped at `0` of target-independent Hamiltonians
+/-- The curvature of the input-exchange family capped at $`0` of target-independent Hamiltonians
 does not depend on the target point, for a manifold target. -/
 theorem hamiltonianCurvature_cappedExchangePerturbation_const_target (ω : SmoothTwoForm I M)
     (d : Puncture → ℝ → ℝ) (L c : ℝ) (z : ℝ × ℝ) (x y : M) :
@@ -585,7 +600,7 @@ theorem hamiltonianCurvature_cappedExchangePerturbation_const_target (ω : Smoot
     hamiltonianCurvature_const]
 
 omit [IsManifold I (⊤ : ℕ∞) M] in
-/-- The components of the capped family are differentiable at the points of `S`. -/
+/-- The components of the capped family are differentiable at the points of $`S`. -/
 private theorem differentiableAt_cappedExchangePerturbation (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q))) (hL : 4 < L) (c : ℝ)
     (v : ℂ) {z : ℝ × ℝ} (hz : z ∈ thricePuncturedSphereReal) (x : M) :
@@ -600,10 +615,10 @@ private theorem differentiableAt_cappedExchangePerturbation (hH : ∀ q, Periodi
       (contMDiffAt_const (c := v))
   exact (contMDiffAt_iff_contDiffAt.1 h).differentiableAt one_ne_zero
 
-/-- **The curvature of the normalized capped family.** At every point of `S`, the curvature of the
-member `c` of the input-exchange family capped at `0` for the Hamiltonians `H_q + d_q` is the
-curvature for `H_q` plus the curvature of the member for the target-independent Hamiltonians
-`d_q`. -/
+/-- *The curvature of the normalized capped family.* At every point of $`S`, the curvature of the
+member {lean}`c` of the input-exchange family capped at $`0` for the Hamiltonians $`H_q + d_q` is
+the curvature for $`H_q` plus the curvature of the member for the target-independent Hamiltonians
+$`d_q`. -/
 theorem hamiltonianCurvature_cappedExchangePerturbation_add_const (ω : SmoothTwoForm I M)
     (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))
@@ -637,9 +652,9 @@ theorem hamiltonianCurvature_cappedExchangePerturbation_add_const (ω : SmoothTw
     ← cappedExchangePerturbation_const_target_fun d L c 1 x,
     ← cappedExchangePerturbation_const_target_fun d L c Complex.I x]
 
-/-- The curvature of the capped family of target-independent Hamiltonians on `M` is that on `ℂ`
-along the constant map `0`: both are the exterior derivative of the same one-form on the
-domain. -/
+/-- The curvature of the capped family of target-independent Hamiltonians on {lean}`M` is that on
+$`\mathbb{C}` along the constant map $`0`: both are the exterior derivative of the same one-form on
+the domain. -/
 private theorem hamiltonianCurvature_cappedExchangePerturbation_const_eq (ω : SmoothTwoForm I M)
     (d : Puncture → ℝ → ℝ) (L c : ℝ) (z : ℝ × ℝ) (x : M) :
     ω.hamiltonianCurvature
@@ -659,11 +674,11 @@ private theorem hamiltonianCurvature_cappedExchangePerturbation_const_eq (ω : S
     hamiltonianCurvature_const]
   simp only [cappedExchangePerturbation_const_target d L c _ x (0 : ℂ)]
 
-/-- **The integrated curvature of a normalization of the input-exchange family capped at `0`.**
-For period-one `C¹` functions `d_q` of time, `L > 4` and `0 ≤ c ≤ 1`, the curvature of the member
-`c` of the family for the target-independent Hamiltonians `d_q` on `M` integrates over `S` to
-`∫₀¹ d_1 - ∫₀¹ d_∞`, along any map `u`. The normalization `d_0` of the capping Hamiltonian does
-not contribute. -/
+/-- *The integrated curvature of a normalization of the input-exchange family capped at $`0`.* For
+period-one $`C^1` functions $`d_q` of time, $`L > 4` and $`0 \le c \le 1`, the curvature of the
+member {lean}`c` of the family for the target-independent Hamiltonians $`d_q` on {lean}`M`
+integrates over $`S` to $`\int_0^1 d_1 - \int_0^1 d_\infty`, along any map {lean}`u`. The
+normalization $`d_0` of the capping Hamiltonian does not contribute. -/
 theorem setIntegral_hamiltonianCurvature_cappedExchangePerturbation_const (ω : SmoothTwoForm I M)
     (hd : ∀ q, Periodic (d q) 1) (hds : ∀ q, ContDiff ℝ 1 (d q)) (hL : 4 < L) (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) (u : ℝ × ℝ → M) :
@@ -708,13 +723,13 @@ theorem setIntegral_hamiltonianCurvature_cappedExchangePerturbation_const (ω : 
   simp only [integral_zero', zero_add] at h
   linarith
 
-/-- **Normalizing the Hamiltonians shifts the integrated curvature of the input-exchange family
-capped at `0`.** For `L > 4` and `0 ≤ c ≤ 1`, along a map whose curvature for `H_q` is integrable
-over `S`, the integrated curvature for `H_q + d_q` is the integrated curvature for `H_q` plus
-`∫₀¹ d_1 - ∫₀¹ d_∞`. This is also the change of the Hamiltonian terms
-`∫₀¹ H_1(t, x_1(t)) dt - ∫₀¹ H_∞(t, x_∞(t)) dt` of the energy identity
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation`, so the two
-changes cancel. The normalization `d_0` of the capping Hamiltonian changes neither. -/
+/-- *Normalizing the Hamiltonians shifts the integrated curvature of the input-exchange family
+capped at $`0`.* For $`L > 4` and $`0 \le c \le 1`, along a map whose curvature for $`H_q` is
+integrable over $`S`, the integrated curvature for $`H_q + d_q` is the integrated curvature for
+$`H_q` plus $`\int_0^1 d_1 - \int_0^1 d_\infty`. This is also the change of the Hamiltonian terms
+$`\int_0^1 H_1(t, x_1(t))\,dt - \int_0^1 H_\infty(t, x_\infty(t))\,dt` of the energy identity
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_cappedExchangePerturbation`, so the
+two changes cancel. The normalization $`d_0` of the capping Hamiltonian changes neither. -/
 theorem setIntegral_hamiltonianCurvature_cappedExchangePerturbation_add_const
     (ω : SmoothTwoForm I M) (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (H q)))

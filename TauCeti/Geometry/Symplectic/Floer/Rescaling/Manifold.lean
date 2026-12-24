@@ -17,121 +17,133 @@ import TauCeti.MeasureTheory.Integral.Bochner.Affine
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling Floer solutions in a manifold at a bubbling point
 
-Bubbling analysis for the inhomogeneous Floer equation `(du - X_K)^{0,1} = 0` blows a sequence of
-solutions up at points where their derivatives concentrate. This file carries out the rescaling
-step of `TauCeti/Geometry/Symplectic/Floer/Rescaling/Basic.lean` for a map `u : ℝ × ℝ → M` into a
-manifold `M` with a two-form `ω`, such as a closed symplectic manifold, where the perturbed
-derivative `du - X_K` takes values in the actual tangent spaces of `M`.
+Bubbling analysis for the inhomogeneous Floer equation $`(du - X_K)^{0,1} = 0` blows a sequence of
+solutions up at points where their derivatives concentrate. This file carries out the rescaling step
+of {module -checked}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Basic` for a map
+$`u : \mathbb{R} \times \mathbb{R} \to M` into a manifold $`M` with a two-form $`\omega`, such as a
+closed symplectic manifold, where the perturbed derivative $`du - X_K` takes values in the actual
+tangent spaces of $`M`.
 
-For a centre `c` and a scale `ε`, the rescaled map is `v(w) = u(c + ε w)`. It solves the Floer
-equation for the rescaled perturbation `ε K(c + ε w)` and the structure `J(c + ε w, ·)`:
+For a centre $`c` and a scale $`\varepsilon`, the rescaled map is $`v(w) = u(c + \varepsilon w)`. It
+solves the Floer equation for the rescaled perturbation $`\varepsilon K(c + \varepsilon w)` and the
+structure $`J(c + \varepsilon w, \cdot)`:
 
-* the perturbed derivative of `v` is `ε` times that of `u` at `c + ε w`
-  (`TauCeti.SmoothTwoForm.perturbedMFDeriv_rescale`), so for `ε ≠ 0` the map `v` solves the
-  rescaled equation exactly when `u` solves the original one
-  (`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_rescale_iff`);
-* the energy density and the curvature of the rescaled data are `ε²` times those of the original
-  data (`TauCeti.SmoothTwoForm.floerEnergyDensity_rescale`,
-  `TauCeti.SmoothTwoForm.hamiltonianCurvature_rescale`), hence the energy of `v` over a region `s`
-  and the integral of `|R|` along `v` over `s` are those of `u` over the image `c + ε • s`
-  (`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_rescale`,
-  `TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_rescale`), and the integral of the
-  energy density of `v` over `s` is that of `u` over `c + ε • s`
-  (`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_rescale`), over discs for `ε > 0`
-  (`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_rescale_ball`).
+* the perturbed derivative of $`v` is $`\varepsilon` times that of $`u` at $`c + \varepsilon w`
+  ({forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_rescale`), so for $`\varepsilon \ne 0` the map
+  $`v` solves the rescaled equation exactly when $`u` solves the original one
+  ({forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_rescale_iff`);
+* the energy density and the curvature of the rescaled data are $`\varepsilon^2` times those of the
+  original data ({forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_rescale`,
+  {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_rescale`), hence the energy of $`v` over a
+  region $`s` and the integral of $`|R|` along $`v` over $`s` are those of $`u` over the image
+  $`c + \varepsilon \cdot s` ({forward}`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_rescale`,
+  {forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_rescale`), and the integral
+  of the energy density of $`v` over $`s` is that of $`u` over $`c + \varepsilon \cdot s`
+  ({forward}`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_rescale`), over discs for
+  $`\varepsilon > 0` ({forward}`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_rescale_ball`).
 
 None of these needs differentiability: the chain rule for the affine reparametrization
-`w ↦ c + ε w` holds for arbitrary maps (`TauCeti.mfderiv_comp_const_add_smul_apply`).
+$`w \mapsto c + \varepsilon w` holds for arbitrary maps
+({name}`TauCeti.mfderiv_comp_const_add_smul_apply`).
 
 For the zero perturbation the rescaled perturbation is again zero, so rescaling preserves
 pseudoholomorphic maps
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_rescale_iff`) and multiplies
-their energy density by `ε²` (`TauCeti.SmoothTwoForm.floerEnergyDensity_zero_rescale`). In general,
-integrability of any perturbed energy density on the image of a set implies integrability of
-the rescaled density on that set (`TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_rescale`).
+({forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_zero_rescale_iff`) and
+multiplies their energy density by $`\varepsilon^2`
+({forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_zero_rescale`). In general, integrability of any
+perturbed energy density on the image of a set implies integrability of the rescaled density on that
+set ({forward}`TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_rescale`).
 
 As the scale tends to zero the rescaled perturbation tends to zero and the rescaled structure
-freezes at the limit `z₀` of the centres. So a limit of rescaled solutions is pseudoholomorphic for
-the structure `J(z₀, ·)` frozen at the bubbling point
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_of_tendsto_rescale`). The tangent spaces of `M` vary
-with the base point, so convergence of the derivatives of the rescaled maps is convergence in the
-tangent bundle, and continuity of the domain-dependent structure `J` is continuity of its
-expression in the tangent coordinates at the limit point (`ContinuousLinearMap.inCoordinates`),
-the form in which continuity of a bundle endomorphism is read off in Mathlib.
+freezes at the limit $`z_0` of the centres. So a limit of rescaled solutions is pseudoholomorphic
+for the structure $`J(z_0, \cdot)` frozen at the bubbling point
+({forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_of_tendsto_rescale`). The tangent spaces of $`M`
+vary with the base point, so convergence of the derivatives of the rescaled maps is convergence in
+the tangent bundle, and continuity of the domain-dependent structure $`J` is continuity of its
+expression in the tangent coordinates at the limit point
+({name}`ContinuousLinearMap.inCoordinates`), the form in which continuity of a bundle endomorphism
+is read off in Mathlib.
 
-The symplectic area of such a limit is bounded by the energy concentrating at `z₀`. The energy
-densities `ε² e(u)(c + ε w)` of the rescaled maps converge to the area density `ω(∂_s v, ∂_t v)` of
-the limit `v` (`TauCeti.SmoothTwoForm.tendsto_floerEnergyDensity_rescale`), so by Fatou's lemma
-after the change of variables `z = c + ε w`, for every `δ > 0` the area of `v` over the whole plane
-is at most the lower limit of the Floer energies of the original maps over the disc of radius `δ`
-about `z₀` (`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale`). This is the
-energy accounting that bounds the energy of a bubble by the energy lost at its bubbling point. The
-values `ω(a, b)` along converging tangent vectors are read off in the trivialization at the limit
-point (`TauCeti.IsSmoothForm.tendsto_apply`).
+The symplectic area of such a limit is bounded by the energy concentrating at $`z_0`. The energy
+densities $`\varepsilon^2 e(u)(c + \varepsilon w)` of the rescaled maps converge to the area density
+$`\omega(\partial_s v, \partial_t v)` of the limit $`v`
+({forward}`TauCeti.SmoothTwoForm.tendsto_floerEnergyDensity_rescale`), so by Fatou's lemma after the
+change of variables $`z = c + \varepsilon w`, for every $`\delta > 0` the area of $`v` over the
+whole plane is at most the lower limit of the Floer energies of the original maps over the disc of
+radius $`\delta` about $`z_0`
+({forward}`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale`). This is the energy
+accounting that bounds the energy of a bubble by the energy lost at its bubbling point. The values
+$`\omega(a, b)` along converging tangent vectors are read off in the trivialization at the limit
+point ({name}`TauCeti.IsSmoothForm.tendsto_apply`).
 
 The centres and scales are chosen by Hofer's lemma applied to the square root of the Floer energy
-density (`TauCeti.exists_tendsto_sq_mul_rescale_le`). On a manifold there is no norm of the
+density ({name}`TauCeti.exists_tendsto_sq_mul_rescale_le`). On a manifold there is no norm of the
 derivative without a choice of metric, but the energy density
-`ω(∂_s u - X_{K_s}, ∂_t u - X_{K_t})` is intrinsic and scales by `ε²`, so it plays the role of the
-squared norm of the derivative in the vector-space normalization. If the energy densities of
-solutions blow up along points `z i → z₀`, there are centres `c i → z₀` and scales `ε i → 0` such
-that the rescaled maps solve the rescaled Floer equation on closed discs of radii `R i → ∞`, have
-energy density one at the origin and at most four on those discs, while the rescaled discs
-`c i + ε i • closedBall 0 (R i)` shrink to `z₀`
-(`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv`).
+$`\omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})` is intrinsic and scales by
+$`\varepsilon^2`, so it plays the role of the squared norm of the derivative in the vector-space
+normalization. If the energy densities of solutions blow up along points $`z i \to z_0`, there are
+centres $`c i \to z_0` and scales $`\varepsilon i \to 0` such that the rescaled maps solve the
+rescaled Floer equation on closed discs of radii $`R i \to \infty`, have energy density one at the
+origin and at most four on those discs, while the rescaled discs
+$`c(i) + \varepsilon(i) \cdot \operatorname{closedBall}(0, R(i))` shrink to $`z_0`
+({forward}`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv`).
 
 The convergence of the energy densities, the area bound and the choice of centres and scales also
-hold for data `K_p`, `J_p` depending on a parameter `p`, along parameters `p i → p₀`, with the
-limits read at `p₀`
-(`TauCeti.SmoothTwoForm.tendsto_floerEnergyDensity_rescale_parametric`,
-`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale_parametric`,
-`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv_parametric`): this is
-the form needed for bubbling in the families of Floer data behind continuation maps and the
-identities of the pair-of-pants product. The statements for fixed data are their case of a
-one-point parameter space.
+hold for data $`K_p`, $`J_p` depending on a parameter $`p`, along parameters $`p i \to p_0`, with
+the limits read at $`p_0`
+({forward}`TauCeti.SmoothTwoForm.tendsto_floerEnergyDensity_rescale_parametric`,
+{forward}`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale_parametric`,
+{forward}`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv_parametric`):
+this is the form needed for bubbling in the families of Floer data behind continuation maps and the
+identities of the pair-of-pants product. The statements for fixed data are their case of a one-point
+parameter space.
 
 The convergence of the rescaled maps and the removal of the singularity at infinity of the limit
 plane are not carried out here.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.perturbedMFDeriv_rescale`: the perturbed derivative of a rescaled map.
-* `TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_rescale_iff`: rescaled solutions
-  solve the rescaled Floer equation.
-* `TauCeti.SmoothTwoForm.floerEnergyDensity_rescale`,
-  `TauCeti.SmoothTwoForm.hamiltonianCurvature_rescale`: the energy density and the curvature
-  scale by `ε²`.
-* `TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_rescale`,
-  `TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_rescale`: the energy and the
+* {forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_rescale`: the perturbed derivative of a rescaled
+  map.
+* {forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_rescale_iff`: rescaled
+  solutions solve the rescaled Floer equation.
+* {forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_rescale`,
+  {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_rescale`: the energy density and the
+  curvature scale by $`\varepsilon^2`.
+* {forward}`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_rescale`,
+  {forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_rescale`: the energy and the
   curvature allowance are invariant under rescaling.
-* `TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_rescale`,
-  `TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_rescale_ball`: the integral of the energy
-  density is invariant under rescaling.
-* `TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_rescale`: integrability of the energy
-  density transfers under rescaling, including on arbitrary sets and at scale zero.
-* `TauCeti.SmoothTwoForm.isComplexLinearMap_of_tendsto_rescale`: limits of rescaled solutions
-  solve the Cauchy–Riemann equation for the frozen structure.
-* `TauCeti.SmoothTwoForm.tendsto_floerEnergyDensity_rescale`: the energy densities of the rescaled
-  maps converge to the area density of the limit.
-* `TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale`: the area of a limit of
-  rescaled maps is at most the energy concentrating at the bubbling point.
-* `TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale_of_contMDiffOn`: the same
-  bound for maps that are `C¹` near the bubbling point, with no measurability hypothesis.
-* `TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv`: where the energy
-  densities of Floer solutions blow up, rescaling gives solutions of the rescaled equation on
+* {forward}`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_rescale`,
+  {forward}`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_rescale_ball`: the integral of the
+  energy density is invariant under rescaling.
+* {forward}`TauCeti.SmoothTwoForm.integrableOn_floerEnergyDensity_rescale`: integrability of the
+  energy density transfers under rescaling, including on arbitrary sets and at scale zero.
+* {forward}`TauCeti.SmoothTwoForm.isComplexLinearMap_of_tendsto_rescale`: limits of rescaled
+  solutions solve the Cauchy–Riemann equation for the frozen structure.
+* {forward}`TauCeti.SmoothTwoForm.tendsto_floerEnergyDensity_rescale`: the energy densities of the
+  rescaled maps converge to the area density of the limit.
+* {forward}`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale`: the area of a limit
+  of rescaled maps is at most the energy concentrating at the bubbling point.
+* {forward}`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale_of_contMDiffOn`: the
+  same bound for maps that are $`C^1` near the bubbling point, with no measurability hypothesis.
+* {forward}`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv`: where the
+  energy densities of Floer solutions blow up, rescaling gives solutions of the rescaled equation on
   growing discs with energy density one at the origin and at most four on the discs.
-* `TauCeti.SmoothTwoForm.tendsto_floerEnergyDensity_rescale_parametric`,
-  `TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale_parametric`,
-  `TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv_parametric`: the same
-  for data depending on a parameter, along converging parameters.
+* {forward}`TauCeti.SmoothTwoForm.tendsto_floerEnergyDensity_rescale_parametric`,
+  {forward}`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale_parametric`,
+  {forward}`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv_parametric`:
+  the same for data depending on a parameter, along converging parameters.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 4.2
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 4.2
   (rescaling at a point where the derivatives blow up), Section 4.6 (bubbling) and Section 8.1
   (inhomogeneous equations and bubbles for the frozen structure).
 -/
@@ -151,9 +163,10 @@ section Pointwise
 
 variable {u : ℝ × ℝ → M} {c w : ℝ × ℝ} {ε : ℝ}
 
-/-- **The perturbed derivative of a rescaled map.** The perturbed derivative of
-`v(w) = u(c + ε w)` for the rescaled perturbation `ε K(c + ε w)` is `ε` times the perturbed
-derivative of `u` for `K` at `c + ε w`, in the tangent space `T_(u (c + ε w)) M`. -/
+/-- *The perturbed derivative of a rescaled map.* The perturbed derivative of
+$`v(w) = u(c + \varepsilon w)` for the rescaled perturbation $`\varepsilon K(c + \varepsilon w)` is
+{lean}`ε` times the perturbed derivative of {lean}`u` for $`K` at $`c + \varepsilon w`, in the
+tangent space $`T_{u(c + \varepsilon w)} M`. -/
 theorem perturbedMFDeriv_rescale (ω : SmoothTwoForm I M) :
     ω.perturbedMFDeriv (fun w x ↦ ε * Ks (c + ε • w) x) (fun w x ↦ ε * Kt (c + ε • w) x)
         (fun w ↦ u (c + ε • w)) w =
@@ -169,10 +182,11 @@ theorem perturbedMFDeriv_rescale (ω : SmoothTwoForm I M) :
   refine (congrArg (fun a ↦ a - _ - _) (mfderiv_comp_const_add_smul_apply u c w ε v)).trans ?_
   simp only [FunLike.coe_smul, Pi.smul_apply, perturbedMFDeriv_apply, smul_sub, smul_comm ε]
 
-/-- **Rescaled solutions.** For a nonzero scale `ε`, the rescaled map `w ↦ u(c + ε w)` solves the
-Floer equation for the rescaled perturbation `ε K(c + ε w)` at `w`, with respect to a structure
-`J` on `T_(u (c + ε w)) M`, exactly when `u` solves the Floer equation for `K` at `c + ε w` with
-respect to `J`. -/
+/-- *Rescaled solutions.* For a nonzero scale {lean}`ε`, the rescaled map
+$`w \mapsto u(c + \varepsilon w)` solves the Floer equation for the rescaled perturbation
+$`\varepsilon K(c + \varepsilon w)` at {lean}`w`, with respect to a structure {lean}`J` on
+$`T_{u(c + \varepsilon w)} M`, exactly when {lean}`u` solves the Floer equation for $`K` at
+$`c + \varepsilon w` with respect to {lean}`J`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_rescale_iff (ω : SmoothTwoForm I M)
     {J : AlmostComplexStructure (TangentSpace I (u (c + ε • w)))} (hε : ε ≠ 0) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -186,8 +200,9 @@ theorem isComplexLinearMap_perturbedMFDeriv_rescale_iff (ω : SmoothTwoForm I M)
     ContinuousLinearMap.coe_coe, map_smul]
   exact smul_right_injective _ hε |>.eq_iff
 
-/-- **The energy density of a rescaled map.** The Floer energy density of `w ↦ u(c + ε w)` for the
-rescaled perturbation `ε K(c + ε w)` is `ε²` times the energy density of `u` at `c + ε w`. -/
+/-- *The energy density of a rescaled map.* The Floer energy density of
+$`w \mapsto u(c + \varepsilon w)` for the rescaled perturbation $`\varepsilon K(c + \varepsilon w)`
+is $`\varepsilon^2` times the energy density of {lean}`u` at $`c + \varepsilon w`. -/
 theorem floerEnergyDensity_rescale (ω : SmoothTwoForm I M) :
     ω.floerEnergyDensity (fun w x ↦ ε * Ks (c + ε • w) x) (fun w x ↦ ε * Kt (c + ε • w) x)
         (fun w ↦ u (c + ε • w)) w =
@@ -197,8 +212,9 @@ theorem floerEnergyDensity_rescale (ω : SmoothTwoForm I M) :
     SmoothBundleForm.eval₂_smul_right, smul_eq_mul]
   ring
 
-/-- **Rescaled pseudoholomorphic maps.** For a nonzero scale `ε` and the zero perturbation, the
-rescaled map `w ↦ u(c + ε w)` is `J`-holomorphic at `w` exactly when `u` is at `c + ε w`. -/
+/-- *Rescaled pseudoholomorphic maps.* For a nonzero scale {lean}`ε` and the zero perturbation, the
+rescaled map $`w \mapsto u(c + \varepsilon w)` is {lean}`J`-holomorphic at {lean}`w` exactly when
+{lean}`u` is at $`c + \varepsilon w`. -/
 theorem isComplexLinearMap_perturbedMFDeriv_zero_rescale_iff (ω : SmoothTwoForm I M)
     {J : AlmostComplexStructure (TangentSpace I (u (c + ε • w)))} (hε : ε ≠ 0) :
     IsComplexLinearMap (AlmostComplexStructure.product ℝ) J
@@ -210,8 +226,9 @@ theorem isComplexLinearMap_perturbedMFDeriv_zero_rescale_iff (ω : SmoothTwoForm
   simp only [mul_zero] at h
   exact h
 
-/-- **The energy density of a rescaled pseudoholomorphic map.** For the zero perturbation, the
-energy density of `w ↦ u(c + ε w)` is `ε²` times that of `u` at `c + ε w`. -/
+/-- *The energy density of a rescaled pseudoholomorphic map.* For the zero perturbation, the energy
+density of $`w \mapsto u(c + \varepsilon w)` is $`\varepsilon^2` times that of {lean}`u` at
+$`c + \varepsilon w`. -/
 theorem floerEnergyDensity_zero_rescale (ω : SmoothTwoForm I M) :
     ω.floerEnergyDensity (fun _ _ ↦ 0) (fun _ _ ↦ 0) (fun w ↦ u (c + ε • w)) w =
       ε ^ 2 * ω.floerEnergyDensity (fun _ _ ↦ 0) (fun _ _ ↦ 0) u (c + ε • w) := by
@@ -220,8 +237,9 @@ theorem floerEnergyDensity_zero_rescale (ω : SmoothTwoForm I M) :
   simp only [mul_zero] at h
   exact h
 
-/-- **The curvature of rescaled data.** The curvature of the rescaled perturbation
-`ε K(c + ε w)` is `ε²` times the curvature of `K` at `c + ε w`. -/
+/-- *The curvature of rescaled data.* The curvature of the rescaled perturbation
+$`\varepsilon K(c + \varepsilon w)` is $`\varepsilon^2` times the curvature of $`K` at
+$`c + \varepsilon w`. -/
 theorem hamiltonianCurvature_rescale (ω : SmoothTwoForm I M) {x : M} :
     ω.hamiltonianCurvature (fun w x ↦ ε * Ks (c + ε • w) x) (fun w x ↦ ε * Kt (c + ε • w) x) w x =
       ε ^ 2 * ω.hamiltonianCurvature Ks Kt (c + ε • w) x := by
@@ -245,10 +263,11 @@ section Integral
 
 variable {u : ℝ × ℝ → M} {c : ℝ × ℝ} {ε : ℝ}
 
-/-- **The energy of a rescaled map.** For a nonzero scale `ε`, the Floer energy of the rescaled map
-`w ↦ u(c + ε w)` for the rescaled perturbation `ε K(c + ε w)` over a measurable set `s` is the
-energy of `u` for `K` over the image `c + ε • s`: the Floer energy is invariant under rescaling.
-No differentiability or integrability is needed. -/
+/-- *The energy of a rescaled map.* For a nonzero scale {lean}`ε`, the Floer energy of the rescaled
+map $`w \mapsto u(c + \varepsilon w)` for the rescaled perturbation
+$`\varepsilon K(c + \varepsilon w)` over a measurable set {lean}`s` is the energy of {lean}`u` for
+$`K` over the image $`c + \varepsilon \cdot s`: the Floer energy is invariant under rescaling. No
+differentiability or integrability is needed. -/
 theorem lintegral_floerEnergyDensity_rescale (ω : SmoothTwoForm I M) (hε : ε ≠ 0)
     {s : Set (ℝ × ℝ)} (hs : MeasurableSet s) :
     ∫⁻ w in s, ENNReal.ofReal (ω.floerEnergyDensity (fun w x ↦ ε * Ks (c + ε • w) x)
@@ -263,8 +282,9 @@ theorem lintegral_floerEnergyDensity_rescale (ω : SmoothTwoForm I M) (hε : ε 
   rw [h.fderiv, ω.floerEnergyDensity_rescale]
   simp [ContinuousLinearMap.det, sq]
 
-/-- Integrability of the Floer energy density on the image of `s` under `w ↦ c + ε w` implies
-integrability of the rescaled energy density on `s`. At scale zero the latter vanishes. -/
+/-- Integrability of the Floer energy density on the image of {lean}`s` under
+$`w \mapsto c + \varepsilon w` implies integrability of the rescaled energy density on {lean}`s`. At
+scale zero the latter vanishes. -/
 theorem integrableOn_floerEnergyDensity_rescale (ω : SmoothTwoForm I M) {s : Set (ℝ × ℝ)}
     (hint : IntegrableOn (ω.floerEnergyDensity Ks Kt u) ((fun w ↦ c + ε • w) '' s)) :
     IntegrableOn (ω.floerEnergyDensity (fun w x ↦ ε * Ks (c + ε • w) x)
@@ -279,11 +299,13 @@ theorem integrableOn_floerEnergyDensity_rescale (ω : SmoothTwoForm I M) {s : Se
   exact (((ContinuousLinearEquiv.smulLeft (Units.mk0 ε hε)).integrableOn_image_affine_iff c
     (ω.floerEnergyDensity Ks Kt u) s volume).1 hint).const_mul _
 
-/-- **The energy of a rescaled map, as a Bochner integral.** The integral over a set `s` of the
-energy density `ε² ρ(c + ε w)` of the rescaled map `w ↦ u(c + ε w)` for the rescaled perturbation
-`ε K(c + ε w)` is the integral of the energy density `ρ` of `u` for `K` over the image
-`c + ε • s`. This is the affine change of variables `LinearMap.integral_image_affine` with Jacobian
-`ε²`, so neither measurability of `s` nor `ε ≠ 0` is needed: for `ε = 0` both sides vanish. -/
+/-- *The energy of a rescaled map, as a Bochner integral.* The integral over a set {lean}`s` of the
+energy density $`\varepsilon^2 \rho(c + \varepsilon w)` of the rescaled map
+$`w \mapsto u(c + \varepsilon w)` for the rescaled perturbation $`\varepsilon K(c + \varepsilon w)`
+is the integral of the energy density $`\rho` of {lean}`u` for $`K` over the image
+$`c + \varepsilon \cdot s`. This is the affine change of variables
+{name}`LinearMap.integral_image_affine` with Jacobian $`\varepsilon^2`, so neither measurability of
+{lean}`s` nor $`\varepsilon \ne 0` is needed: for $`\varepsilon = 0` both sides vanish. -/
 theorem setIntegral_floerEnergyDensity_rescale (ω : SmoothTwoForm I M) (s : Set (ℝ × ℝ)) :
     ∫ w in s, ω.floerEnergyDensity (fun w x ↦ ε * Ks (c + ε • w) x)
         (fun w x ↦ ε * Kt (c + ε • w) x) (fun w ↦ u (c + ε • w)) w =
@@ -295,9 +317,10 @@ theorem setIntegral_floerEnergyDensity_rescale (ω : SmoothTwoForm I M) (s : Set
   simp [h, ω.floerEnergyDensity_rescale, LinearMap.det_smul]
 
 open Metric in
-/-- **The energy of a rescaled map over a disc.** For `ε > 0`, the integral of the Floer energy
-density of the rescaled map `w ↦ u(c + ε w)` for the rescaled perturbation `ε K(c + ε w)` over the
-disc `B_r(z)` is the integral of the energy density of `u` over the disc `B_{ε r}(c + ε z)`. -/
+/-- *The energy of a rescaled map over a disc.* For $`\varepsilon > 0`, the integral of the Floer
+energy density of the rescaled map $`w \mapsto u(c + \varepsilon w)` for the rescaled perturbation
+$`\varepsilon K(c + \varepsilon w)` over the disc $`B_r(z)` is the integral of the energy density of
+{lean}`u` over the disc $`B_{\varepsilon r}(c + \varepsilon z)`. -/
 theorem setIntegral_floerEnergyDensity_rescale_ball (ω : SmoothTwoForm I M) (hε : 0 < ε)
     (z : ℝ × ℝ) (r : ℝ) :
     ∫ w in ball z r, ω.floerEnergyDensity (fun w x ↦ ε * Ks (c + ε • w) x)
@@ -305,9 +328,10 @@ theorem setIntegral_floerEnergyDensity_rescale_ball (ω : SmoothTwoForm I M) (h�
       ∫ y in ball (c + ε • z) (ε * r), ω.floerEnergyDensity Ks Kt u y := by
   rw [ω.setIntegral_floerEnergyDensity_rescale, image_add_smul_ball hε]
 
-/-- **The curvature allowance of rescaled data.** For a nonzero scale `ε`, the integral of `|R|`
-for the rescaled perturbation `ε K(c + ε w)` along the rescaled map over a measurable set `s` is the
-integral of `|R_K(u)|` over the image `c + ε • s`. -/
+/-- *The curvature allowance of rescaled data.* For a nonzero scale {lean}`ε`, the integral of
+$`|R|` for the rescaled perturbation $`\varepsilon K(c + \varepsilon w)` along the rescaled map over
+a measurable set {lean}`s` is the integral of $`|R_K(u)|` over the image $`c + \varepsilon \cdot s`.
+-/
 theorem lintegral_enorm_hamiltonianCurvature_rescale (ω : SmoothTwoForm I M) (hε : ε ≠ 0)
     {s : Set (ℝ × ℝ)} (hs : MeasurableSet s) :
     ∫⁻ w in s, ‖ω.hamiltonianCurvature (fun w x ↦ ε * Ks (c + ε • w) x)
@@ -329,11 +353,11 @@ section Limit
 variable {ι : Type*} {l : Filter ι} {u : ι → ℝ × ℝ → M} {c : ι → ℝ × ℝ} {ε : ι → ℝ}
   {z₀ : ℝ × ℝ} {x₀ : M}
 
-/-- The rescaled perturbed derivatives `ε i • (du - X_K)` at the points `c i + ε i • w`, in the
-fibre coordinates at `x₀`, converge to the coordinates of the limit `L v` of the derivatives of
-the rescaled maps: the Hamiltonian terms carry a factor `ε i → 0`. The perturbations `K i` may
-depend on the index, provided their Hamiltonian vector fields at the points of the sequence
-converge in the tangent bundle. -/
+/-- The rescaled perturbed derivatives $`\varepsilon i \cdot (du - X_K)` at the points
+$`c i + \varepsilon i \cdot w`, in the fibre coordinates at {lean}`x₀`, converge to the coordinates
+of the limit {lean}`L v` of the derivatives of the rescaled maps: the Hamiltonian terms carry a
+factor $`\varepsilon i \to 0`. The perturbations $`K(i)` may depend on the index, provided their
+Hamiltonian vector fields at the points of the sequence converge in the tangent bundle. -/
 private theorem tendsto_coord_smul_perturbedMFDeriv_rescale (ω : SmoothTwoForm I M)
     {Ks Kt : ι → ℝ × ℝ → M → ℝ} {w : ℝ × ℝ} {L : ℝ × ℝ →L[ℝ] TangentSpace I x₀}
     {Ys Yt : TangentSpace I x₀} (hε : Tendsto ε l (𝓝 0))
@@ -362,14 +386,15 @@ private theorem tendsto_coord_smul_perturbedMFDeriv_rescale (ω : SmoothTwoForm 
   rw [mfderiv_comp_const_add_smul_apply, perturbedMFDeriv_apply]
   simp only [map_sub, map_smul, smul_sub, smul_comm (ε i)]
 
-/-- **Bubbles in a manifold are holomorphic for the frozen structure.** Let `u i` solve the Floer
-equation `(du - X_K)^{0,1} = 0` in a manifold `M`, for a domain-dependent structure `J(z, x)` on
-`T_x M`, at the points `c i + ε i • w`, where the centres `c i` tend to `z₀` and the scales `ε i`
-tend to `0`. Suppose that the derivatives of the rescaled maps `w' ↦ u i (c i + ε i • w')` at `w`
-converge in the tangent bundle to `L : ℝ × ℝ → T_(x₀) M`, that the Hamiltonian vector fields of
-`K` are continuous at `(z₀, x₀)` as maps into the tangent bundle, and that `J` is continuous at
-`(z₀, x₀)` in the tangent coordinates at `x₀`. Then `L` is complex linear for the structure
-`J(z₀, x₀)` frozen at the bubbling point `z₀`. -/
+/-- *Bubbles in a manifold are holomorphic for the frozen structure.* Let $`u(i)` solve the Floer
+equation $`(du - X_K)^{0,1} = 0` in a manifold {lean}`M`, for a domain-dependent structure
+$`J(z, x)` on $`T_x M`, at the points $`c i + \varepsilon i \cdot w`, where the centres $`c(i)` tend
+to {lean}`z₀` and the scales $`\varepsilon i` tend to $`0`. Suppose that the derivatives of the
+rescaled maps $`w' \mapsto u(i)(c(i) + \varepsilon(i) \cdot w')` at {lean}`w` converge in the
+tangent bundle to $`L : \mathbb{R} \times \mathbb{R} \to T_{x_0} M`, that the Hamiltonian vector
+fields of $`K` are continuous at $`(z_0, x_0)` as maps into the tangent bundle, and that {lean}`J`
+is continuous at $`(z_0, x_0)` in the tangent coordinates at {lean}`x₀`. Then {lean}`L` is complex
+linear for the structure $`J(z_0, x_0)` frozen at the bubbling point {lean}`z₀`. -/
 theorem isComplexLinearMap_of_tendsto_rescale (ω : SmoothTwoForm I M) [FiniteDimensional ℝ E]
     [l.NeBot] {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {w : ℝ × ℝ}
     {L : ℝ × ℝ →L[ℝ] TangentSpace I x₀} (hc : Tendsto c l (𝓝 z₀)) (hε : Tendsto ε l (𝓝 0))
@@ -402,9 +427,9 @@ theorem isComplexLinearMap_of_tendsto_rescale (ω : SmoothTwoForm I M) [FiniteDi
     hJ
     (hsol.mono fun i hi ↦ hi.smul (ε i))
 
-/-- The Hamiltonian vector fields of the constant family `(_, z) ↦ K z` over a one-point parameter
-space are continuous in `((_, z), x)` where those of `K` are continuous in `(z, x)`, as maps into
-the tangent bundle. -/
+/-- The Hamiltonian vector fields of the constant family $`(\_, z) \mapsto K(z)` over a one-point
+parameter space are continuous in {forward_lean}`((_, z), x)` where those of {lean}`K` are
+continuous in $`(z, x)`, as maps into the tangent bundle. -/
 private theorem continuousAt_hamiltonianVectorField_uncurry_const (ω : SmoothTwoForm I M)
     {K : ℝ × ℝ → M → ℝ}
     (hK : ContinuousAt (fun p : (ℝ × ℝ) × M ↦
@@ -417,15 +442,16 @@ private theorem continuousAt_hamiltonianVectorField_uncurry_const (ω : SmoothTw
     hK.comp (x := (((), z₀), x₀)) (f := fun q : (Unit × (ℝ × ℝ)) × M ↦ (q.1.2, q.2))
       (continuous_fst.snd.prodMk continuous_snd).continuousAt
 
-/-- **The energy densities of rescaled maps converge to the area density of the limit, for
-converging data.** Let the perturbations `K_p` depend on a parameter `p` of a topological space
-`P`, and rescale maps `u i` into `M` at centres `c i → z₀` by scales `ε i → 0`, with parameters
-`p i → p₀`. Suppose that the derivatives of the rescaled maps `w' ↦ u i (c i + ε i • w')` at `w`
-converge in the tangent bundle to those of a map `v`, and that the Hamiltonian vector fields of
-`K_p(z)` are continuous in `((p, z), x)` at `((p₀, z₀), v w)` as maps into the tangent bundle.
-Then the Floer energy densities `ε i ^ 2 * e(u i)(c i + ε i • w)` of the rescaled maps, for the
-data `K_{p i}`, converge to the area density `ω(∂_s v, ∂_t v)` of `v` at `w`: the rescaled
-perturbation disappears in the limit. -/
+/-- *The energy densities of rescaled maps converge to the area density of the limit, for converging
+data.* Let the perturbations $`K_p` depend on a parameter {lean}`p` of a topological space
+{lean}`P`, and rescale maps $`u(i)` into {lean}`M` at centres $`c i \to z_0` by scales
+$`\varepsilon i \to 0`, with parameters $`p i \to p_0`. Suppose that the derivatives of the rescaled
+maps $`w' \mapsto u(i)(c(i) + \varepsilon(i) \cdot w')` at {lean}`w` converge in the tangent bundle
+to those of a map {lean}`v`, and that the Hamiltonian vector fields of $`K_p(z)` are continuous in
+$`((p, z), x)` at {lean}`((p₀, z₀), v w)` as maps into the tangent bundle. Then the Floer energy
+densities $`\varepsilon(i)^2 \cdot e(u(i))(c(i) + \varepsilon(i) \cdot w)` of the rescaled maps, for
+the data $`K_{p i}`, converge to the area density $`\omega(\partial_s v, \partial_t v)` of {lean}`v`
+at {lean}`w`: the rescaled perturbation disappears in the limit. -/
 theorem tendsto_floerEnergyDensity_rescale_parametric (ω : SmoothTwoForm I M) {P : Type*}
     [TopologicalSpace P] {Ks Kt : P → ℝ × ℝ → M → ℝ} {p : ι → P} {p₀ : P} {v : ℝ × ℝ → M}
     {w : ℝ × ℝ} (hp : Tendsto p l (𝓝 p₀)) (hc : Tendsto c l (𝓝 z₀)) (hε : Tendsto ε l (𝓝 0))
@@ -467,14 +493,15 @@ theorem tendsto_floerEnergyDensity_rescale_parametric (ω : SmoothTwoForm I M) {
     SmoothBundleForm.eval₂_apply]
   simp only [FunLike.coe_smul, Pi.smul_apply]
 
-/-- **The energy densities of rescaled maps converge to the area density of the limit.** Rescale
-maps `u i` into `M` at centres `c i → z₀` by scales `ε i → 0`. Suppose that the derivatives of the
-rescaled maps `w' ↦ u i (c i + ε i • w')` at `w` converge in the tangent bundle to those of a map
-`v`, and that the Hamiltonian vector fields of `K` are continuous at `(z₀, v w)` as maps into the
-tangent bundle. Then the Floer energy densities `ε i ^ 2 * e(u i)(c i + ε i • w)` of the rescaled
-maps converge to the area density `ω(∂_s v, ∂_t v)` of `v` at `w`: the rescaled perturbation
-disappears in the limit. This is the case of a one-point parameter space of
-`TauCeti.SmoothTwoForm.tendsto_floerEnergyDensity_rescale_parametric`. -/
+/-- *The energy densities of rescaled maps converge to the area density of the limit.* Rescale maps
+$`u(i)` into {lean}`M` at centres $`c i \to z_0` by scales $`\varepsilon i \to 0`. Suppose that the
+derivatives of the rescaled maps $`w' \mapsto u(i)(c(i) + \varepsilon(i) \cdot w')` at {lean}`w`
+converge in the tangent bundle to those of a map {lean}`v`, and that the Hamiltonian vector fields
+of $`K` are continuous at {lean}`(z₀, v w)` as maps into the tangent bundle. Then the Floer energy
+densities $`\varepsilon(i)^2 \cdot e(u(i))(c(i) + \varepsilon(i) \cdot w)` of the rescaled maps
+converge to the area density $`\omega(\partial_s v, \partial_t v)` of {lean}`v` at {lean}`w`: the
+rescaled perturbation disappears in the limit. This is the case of a one-point parameter space of
+{name}`TauCeti.SmoothTwoForm.tendsto_floerEnergyDensity_rescale_parametric`. -/
 theorem tendsto_floerEnergyDensity_rescale (ω : SmoothTwoForm I M) {v : ℝ × ℝ → M} {w : ℝ × ℝ}
     (hc : Tendsto c l (𝓝 z₀)) (hε : Tendsto ε l (𝓝 0))
     (hdv : ∀ a, Tendsto (fun i ↦ (⟨u i (c i + ε i • w),
@@ -492,16 +519,18 @@ theorem tendsto_floerEnergyDensity_rescale (ω : SmoothTwoForm I M) {v : ℝ × 
     (ω.continuousAt_hamiltonianVectorField_uncurry_const hXs)
     (ω.continuousAt_hamiltonianVectorField_uncurry_const hXt)
 
-/-- **The area of a bubble in a manifold is at most the energy concentrating at its bubbling
-point, for converging data.** Let the perturbations `K_p` depend on a parameter `p` of a
-topological space `P`. Rescale maps `u i` into `M` at centres `c i → z₀` by scales `ε i → 0`, with
-parameters `p i → p₀`, and suppose that at every point `w` of the plane the derivatives of the
-rescaled maps `w' ↦ u i (c i + ε i • w')` converge in the tangent bundle to those of a map `v`, and
-that the Hamiltonian vector fields of `K_p(z)` are continuous in `((p, z), x)` at the points
-`((p₀, z₀), v w)` as maps into the tangent bundle. Then for every `δ > 0` the symplectic area
-`∫ ω(∂_s v, ∂_t v)` of `v` over the whole plane, with the area density truncated at zero, is at most
-the lower limit of the Floer energies of `u i` for the data `K_{p i}` over the disc of radius `δ`
-about `z₀`, provided these energy densities are measurable on that disc. -/
+/-- *The area of a bubble in a manifold is at most the energy concentrating at its bubbling point,
+for converging data.* Let the perturbations $`K_p` depend on a parameter {lean}`p` of a topological
+space {lean}`P`. Rescale maps $`u(i)` into {lean}`M` at centres $`c i \to z_0` by scales
+$`\varepsilon i \to 0`, with parameters $`p i \to p_0`, and suppose that at every point $`w` of the
+plane the derivatives of the rescaled maps $`w' \mapsto u(i)(c(i) + \varepsilon(i) \cdot w')`
+converge in the tangent bundle to those of a map {lean}`v`, and that the Hamiltonian vector fields
+of $`K_p(z)` are continuous in $`((p, z), x)` at the points $`((p_0, z_0), v w)` as maps into the
+tangent bundle. Then for every $`\delta > 0` the symplectic area
+$`\int \omega(\partial_s v, \partial_t v)` of {lean}`v` over the whole plane, with the area density
+truncated at zero, is at most the lower limit of the Floer energies of $`u(i)` for the data
+$`K_{p i}` over the disc of radius {lean}`δ` about {lean}`z₀`, provided these energy densities are
+measurable on that disc. -/
 theorem lintegral_eval₂_le_liminf_of_tendsto_rescale_parametric (ω : SmoothTwoForm I M) [l.NeBot]
     [l.IsCountablyGenerated] {P : Type*} [TopologicalSpace P] {Ks Kt : P → ℝ × ℝ → M → ℝ}
     {p : ι → P} {p₀ : P} {v : ℝ × ℝ → M} {δ : ℝ} (hδ : 0 < δ)
@@ -574,16 +603,17 @@ theorem lintegral_eval₂_le_liminf_of_tendsto_rescale_parametric (ω : SmoothTw
     _ ≤ _ := liminf_le_liminf (Eventually.of_forall hint)
 
 
-/-- **The area of a bubble in a manifold is at most the energy concentrating at its bubbling
-point.** Rescale maps `u i` into `M` at centres `c i → z₀` by scales `ε i → 0`, and suppose that at
-every point `w` of the plane the derivatives of the rescaled maps `w' ↦ u i (c i + ε i • w')`
-converge in the tangent bundle to those of a map `v`, and that the Hamiltonian vector fields of `K`
-are continuous at the points `(z₀, v w)` as maps into the tangent bundle. Then for every `δ > 0`
-the symplectic area `∫ ω(∂_s v, ∂_t v)` of `v` over the whole plane, with the area density
-truncated at zero, is at most the lower limit of the Floer energies of `u i` over the disc of
-radius `δ` about `z₀`, provided these energy densities are measurable on that disc. This is the
-case of a one-point parameter space of
-`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale_parametric`. -/
+/-- *The area of a bubble in a manifold is at most the energy concentrating at its bubbling point.*
+Rescale maps $`u(i)` into {lean}`M` at centres $`c i \to z_0` by scales $`\varepsilon i \to 0`, and
+suppose that at every point $`w` of the plane the derivatives of the rescaled maps
+$`w' \mapsto u(i)(c(i) + \varepsilon(i) \cdot w')` converge in the tangent bundle to those of a map
+{lean}`v`, and that the Hamiltonian vector fields of $`K` are continuous at the points $`(z_0, v w)`
+as maps into the tangent bundle. Then for every $`\delta > 0` the symplectic area
+$`\int \omega(\partial_s v, \partial_t v)` of {lean}`v` over the whole plane, with the area density
+truncated at zero, is at most the lower limit of the Floer energies of $`u(i)` over the disc of
+radius {lean}`δ` about {lean}`z₀`, provided these energy densities are measurable on that disc. This
+is the case of a one-point parameter space of
+{name}`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale_parametric`. -/
 theorem lintegral_eval₂_le_liminf_of_tendsto_rescale (ω : SmoothTwoForm I M) [l.NeBot]
     [l.IsCountablyGenerated] {v : ℝ × ℝ → M} {δ : ℝ} (hδ : 0 < δ)
     (hmeas : ∀ i, AEMeasurable (ω.floerEnergyDensity Ks Kt (u i))
@@ -606,17 +636,19 @@ theorem lintegral_eval₂_le_liminf_of_tendsto_rescale (ω : SmoothTwoForm I M) 
     (fun w ↦ ω.continuousAt_hamiltonianVectorField_uncurry_const (hXs w))
     (fun w ↦ ω.continuousAt_hamiltonianVectorField_uncurry_const (hXt w))
 
-/-- **The area of a bubble of `C¹` maps in a manifold is at most the energy concentrating at its
-bubbling point.** Let `u i` be `C¹` on an open set `U` containing `z₀`, and let the Hamiltonian
-vector fields of the perturbation `K` be continuous on `U × M` as maps into the tangent bundle.
-Rescale `u i` at centres `c i → z₀` by scales `ε i → 0`, and suppose that the derivatives of the
-rescaled maps `w ↦ u i (c i + ε i • w)` converge in the tangent bundle at every point of the plane
-to those of a map `v`. Then for every `δ > 0` the symplectic area `∫ ω(∂_s v, ∂_t v)` of `v` over
+/-- *The area of a bubble of $`C^1` maps in a manifold is at most the energy concentrating at its
+bubbling point.* Let $`u(i)` be $`C^1` on an open set {lean}`U` containing {lean}`z₀`, and let the
+Hamiltonian vector fields of the perturbation $`K` be continuous on $`U \times M` as maps into the
+tangent bundle. Rescale $`u(i)` at centres $`c i \to z_0` by scales $`\varepsilon i \to 0`, and
+suppose that the derivatives of the rescaled maps $`w \mapsto u(i)(c(i) + \varepsilon(i) \cdot w)`
+converge in the tangent bundle at every point of the plane to those of a map {lean}`v`. Then for
+every $`\delta > 0` the symplectic area $`\int \omega(\partial_s v, \partial_t v)` of {lean}`v` over
 the whole plane, with the area density truncated at zero, is at most the lower limit of the Floer
-energies of `u i` over the disc of radius `δ` about `z₀`. Unlike
-`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale`, no measurability hypothesis
-is needed: the energy densities are continuous on `U`. The vector-space case is
-`SymplecticForm.lintegral_symplecticForm_le_liminf_of_tendsto_rescale`. -/
+energies of $`u(i)` over the disc of radius {lean}`δ` about {lean}`z₀`. Unlike
+{name}`TauCeti.SmoothTwoForm.lintegral_eval₂_le_liminf_of_tendsto_rescale`, no measurability
+hypothesis is needed: the energy densities are continuous on {lean}`U`. The vector-space case is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Basic")}`TauCeti.SymplecticForm.lintegral_symplecticForm_le_liminf_of_tendsto_rescale`.
+-/
 theorem lintegral_eval₂_le_liminf_of_tendsto_rescale_of_contMDiffOn (ω : SmoothTwoForm I M)
     [l.NeBot] [l.IsCountablyGenerated] {U : Set (ℝ × ℝ)} {v : ℝ × ℝ → M} (hU : IsOpen U)
     (hz₀ : z₀ ∈ U) (hu : ∀ i, ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 (u i) U)
@@ -653,26 +685,28 @@ section Bubbling
 
 variable {ι : Type*} {l : Filter ι} {u : ι → ℝ × ℝ → M} {z : ι → ℝ × ℝ} {z₀ : ℝ × ℝ}
 
-/-- **Rescaling Floer solutions in a manifold where their energy density blows up, for data
-depending on the index.** Let `K_p` and `J_p(z, x)` be perturbations and domain-dependent
-structures on `T_x M` depending on a parameter `p` of a type `P`, and let `u i` solve the Floer
-equation `(du - X_{K_{p i}})^{0,1} = 0` for `J_{p i}` in a manifold `M` on an open set `U` of the
-domain, with Floer energy densities `e i = ω(∂_s u - X_{K_s}, ∂_t u - X_{K_t})` for the data
-`K_{p i}` continuous on `U`. If `e i (z i) → ∞` along points `z i → z₀ ∈ U`, there are centres
-`c i → z₀`, scales `ε i > 0` with `ε i → 0` and radii `R i → ∞` with `ε i * R i → 0` such that
-eventually the rescaled maps `w ↦ u i (c i + ε i • w)`
+/-- *Rescaling Floer solutions in a manifold where their energy density blows up, for data depending
+on the index.* Let $`K_p` and $`J_p(z, x)` be perturbations and domain-dependent structures on
+$`T_x M` depending on a parameter {lean}`p` of a type {lean}`P`, and let $`u(i)` solve the Floer
+equation $`(du - X_{K_{p(i)}})^{0,1} = 0` for $`J_{p i}` in a manifold {lean}`M` on an open set
+{lean}`U` of the domain, with Floer energy densities
+$`e(i) = \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})` for the data $`K_{p i}` continuous
+on {lean}`U`. If $`e(i)(z(i)) \to \infty` along points $`z i \to z_0 \in U`, there are centres
+$`c i \to z_0`, scales $`\varepsilon i > 0` with $`\varepsilon i \to 0` and radii $`R i \to \infty`
+with $`\varepsilon(i) \cdot R(i) \to 0` such that eventually the rescaled maps
+$`w \mapsto u(i)(c(i) + \varepsilon(i) \cdot w)`
 
 * have energy density one at the origin for the rescaled perturbation
-  `ε i K_{p i}(c i + ε i • w)`;
-* for `‖w‖ ≤ R i`, are defined at `w`, in the sense that `c i + ε i • w ∈ U`, have energy density
-  at most four there, and solve the rescaled Floer equation there for the structure
-  `J_{p i}(c i + ε i • w, ·)`.
+  $`\varepsilon i K_{p i}(c i + \varepsilon i \cdot w)`;
+* for $`\|w\| \le R i`, are defined at $`w`, in the sense that $`c i + \varepsilon i \cdot w \in U`,
+  have energy density at most four there, and solve the rescaled Floer equation there for the
+  structure $`J_{p i}(c i + \varepsilon i \cdot w, \cdot)`.
 
 This is the choice of centres and scales of bubbling analysis. The energy density replaces the norm
 of the derivative of the vector-space statement
-`TauCeti.SymplecticForm.exists_rescale_isComplexLinearMap_perturbedFDeriv`: it is defined without a
-metric on `M` and scales by `ε²` under rescaling
-(`TauCeti.SmoothTwoForm.floerEnergyDensity_rescale`). -/
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.Basic")}`TauCeti.SymplecticForm.exists_rescale_isComplexLinearMap_perturbedFDeriv`:
+it is defined without a metric on {lean}`M` and scales by $`\varepsilon^2` under rescaling
+({name}`TauCeti.SmoothTwoForm.floerEnergyDensity_rescale`). -/
 theorem exists_rescale_isComplexLinearMap_perturbedMFDeriv_parametric (ω : SmoothTwoForm I M)
     {P : Type*} {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
     {Ks Kt : P → ℝ × ℝ → M → ℝ} {p : ι → P} {U : Set (ℝ × ℝ)}
@@ -716,20 +750,23 @@ theorem exists_rescale_isComplexLinearMap_perturbedMFDeriv_parametric (ω : Smoo
     (ω.isComplexLinearMap_perturbedMFDeriv_rescale_iff (hε i).ne').2 (hsol _ hmem)⟩
 
 
-/-- **Rescaling Floer solutions in a manifold where their energy density blows up.** Let `u i`
-solve the Floer equation `(du - X_K)^{0,1} = 0` in a manifold `M` on an open set `U` of the
-domain, for a domain-dependent structure `J(z, x)` on `T_x M`, with Floer energy densities
-`e i = ω(∂_s u - X_{K_s}, ∂_t u - X_{K_t})` continuous on `U`. If `e i (z i) → ∞` along points
-`z i → z₀ ∈ U`, there are centres `c i → z₀`, scales `ε i > 0` with `ε i → 0` and radii
-`R i → ∞` with `ε i * R i → 0` such that eventually the rescaled maps `w ↦ u i (c i + ε i • w)`
+/-- *Rescaling Floer solutions in a manifold where their energy density blows up.* Let $`u(i)` solve
+the Floer equation $`(du - X_K)^{0,1} = 0` in a manifold {lean}`M` on an open set {lean}`U` of the
+domain, for a domain-dependent structure $`J(z, x)` on $`T_x M`, with Floer energy densities
+$`e(i) = \omega(\partial_s u - X_{K_s}, \partial_t u - X_{K_t})` continuous on {lean}`U`. If
+$`e(i)(z(i)) \to \infty` along points $`z i \to z_0 \in U`, there are centres $`c i \to z_0`, scales
+$`\varepsilon i > 0` with $`\varepsilon i \to 0` and radii $`R i \to \infty` with
+$`\varepsilon(i) \cdot R(i) \to 0` such that eventually the rescaled maps
+$`w \mapsto u(i)(c(i) + \varepsilon(i) \cdot w)`
 
-* have energy density one at the origin for the rescaled perturbation `ε i K(c i + ε i • w)`;
-* for `‖w‖ ≤ R i`, are defined at `w`, in the sense that `c i + ε i • w ∈ U`, have energy density
-  at most four there, and solve the rescaled Floer equation there for the structure
-  `J(c i + ε i • w, ·)`.
+* have energy density one at the origin for the rescaled perturbation
+  $`\varepsilon i K(c i + \varepsilon i \cdot w)`;
+* for $`\|w\| \le R i`, are defined at $`w`, in the sense that $`c i + \varepsilon i \cdot w \in U`,
+  have energy density at most four there, and solve the rescaled Floer equation there for the
+  structure $`J(c i + \varepsilon i \cdot w, \cdot)`.
 
 This is the case of a one-point parameter space of
-`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv_parametric`. -/
+{name}`TauCeti.SmoothTwoForm.exists_rescale_isComplexLinearMap_perturbedMFDeriv_parametric`. -/
 theorem exists_rescale_isComplexLinearMap_perturbedMFDeriv (ω : SmoothTwoForm I M)
     {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {U : Set (ℝ × ℝ)}
     (hU : IsOpen U) (hz₀ : z₀ ∈ U) (he : ∀ i, ContinuousOn (ω.floerEnergyDensity Ks Kt (u i)) U)

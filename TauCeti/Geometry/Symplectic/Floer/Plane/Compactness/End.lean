@@ -10,84 +10,92 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Basic
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Manifold
 import TauCeti.Geometry.Symplectic.Floer.Plane.End.Lift
 import TauCeti.Order.Interval.Set.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness along the end of PSS planes
 
-The Piunikhin–Salamon–Schwarz maps count solutions `u : ℂ → X` of the perturbed Cauchy–Riemann
-equation `(du - X_K)^{0,1} = 0` for the perturbation `K` of a PSS plane `p`
-(`TauCeti.Floer.PSSPlane.perturbation`), built from a period-one Hamiltonian `H`. The compactness
-theorems of `TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Basic` apply on a fixed compact
-window of the plane. Breaking along the end concerns windows that move off to `∞` instead: a
-sequence of solutions `uₖ` is read along the end at heights `Rₖ`, through the translated ends
+The Piunikhin–Salamon–Schwarz maps count solutions $`u : \mathbb{C} \to X` of the perturbed
+Cauchy–Riemann equation $`(du - X_K)^{0,1} = 0` for the perturbation $`K` of a PSS plane $`p`
+({name}`TauCeti.Floer.PSSPlane.perturbation`), built from a period-one Hamiltonian $`H`. The
+compactness theorems of {module}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Basic` apply on
+a fixed compact window of the plane. Breaking along the end concerns windows that move off to
+$`\infty` instead: a sequence of solutions $`u_k` is read along the end at heights $`R_k`, through
+the translated ends
 
-`vₖ(s, t) = uₖ(φ(s + Rₖ, t))`,
+$`v_k(s, t) = u_k(\varphi(s + R_k, t))`,
 
-where `φ(s, t) = exp (2π (s + i t))` is the end lift of the positive plane in real coordinates.
-These windows are where Floer cylinders break off when `Rₖ → ∞`.
+where $`\varphi(s, t) = \exp(2\pi (s + i t))` is the end lift of the positive plane in real
+coordinates. These windows are where Floer cylinders break off when $`R_k \to \infty`.
 
-Both planes are read in the coordinates of the positive plane: the perturbation of a plane `p`
-with end sign `ε` given by `H` is the perturbation of the positive plane given by the Hamiltonian
-`H'(t) = ε H(ε t)` (`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), which is `H` for the
-positive plane and `-H(-t)` for the negative plane. This file proves that the `vₖ` converge off
-finitely many bubbling points, uniformly in the heights, from two facts.
+Both planes are read in the coordinates of the positive plane: the perturbation of a plane $`p` with
+end sign $`\varepsilon` given by $`H` is the perturbation of the positive plane given by the
+Hamiltonian $`H'(t) = \varepsilon H(\varepsilon t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), which is $`H` for the positive plane and
+$`-H(-t)` for the negative plane. This file proves that the $`v_k` converge off finitely many
+bubbling points, uniformly in the heights, from two facts.
 
-* **One equation for all heights.** Beyond `s = 2` the perturbation of the positive plane pulls
-  back to the cylindrical datum `H'(t) dt` along `φ`
-  (`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift`).
-  It does not depend on `s`, so if the almost complex structures `J` are cylindrical far out on
-  the end, `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, every translated end `vₖ` solves the same
-  Floer equation for `H'(t) dt` and `J_∞`, whatever the height.
-* **Energy.** The energy of a translated end over a window of angular width one is the energy of
-  `uₖ ∘ φ` over the translated window, so it is at most the energy of `uₖ` over the plane
-  (`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_comp_realChart_positive_add_le`).
+* *One equation for all heights.* Beyond $`s = 2` the perturbation of the positive plane pulls back
+  to the cylindrical datum $`H'(t)\, dt` along $`\varphi`
+  ({name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift`).
+  It does not depend on $`s`, so if the almost complex structures $`J` are cylindrical far out on
+  the end, $`J(\varphi(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`, every translated end $`v_k`
+  solves the same Floer equation for $`H'(t)\, dt` and $`J_{\infty}`, whatever the height.
+* *Energy.* The energy of a translated end over a window of angular width one is the energy of
+  $`u_k \circ \varphi` over the translated window, so it is at most the energy of $`u_k` over the
+  plane
+  ({name}`TauCeti.SymplecticForm.setLIntegral_floerEnergyDensity_comp_realChart_positive_add_le`).
 
-The compactness theorem for Floer solutions of bounded energy therefore applies to the `vₖ` on a
-fixed window, with a threshold `δ` that does not depend on the heights.
+The compactness theorem for Floer solutions of bounded energy therefore applies to the $`v_k` on a
+fixed window, with a threshold $`\delta` that does not depend on the heights.
 
-The results are stated for a fixed compact window `D ⊆ (max T₀ 2, ∞) × (t₀, t₀ + 1)`, of angular
-width less than one so that `φ` is injective on it; two such windows cover any compact part of the
-half-cylinder.
+The results are stated for a fixed compact window
+$`D \subseteq (\max T_0 2, \infty) \times (t_0, t_0 + 1)`, of angular width less than one so that
+$`\varphi` is injective on it; two such windows cover any compact part of the half-cylinder.
 
-* **Vector-space targets.** For a symplectic vector space `(V, ω)` and a compact set `B ⊆ V` there
-  is `δ > 0` such that for all heights `Rₖ ≥ 0` and every sequence of solutions with energy at
-  most `E` and `vₖ(Ω) ⊆ B`, a subsequence of the `vₖ` converges locally uniformly on `Ω` off a
-  finite set `Z` with `#Z * δ ≤ E`
-  (`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realChart_positive_add` in
-  the namespace `TauCeti.SymplecticForm`).
-* **Symplectic charts of a manifold.** The same holds for solutions in a manifold `M` whose
-  translated ends map `Ω` into a compact subset `C` of the source of a symplectic chart; the
-  coordinate maps converge locally uniformly off `Z`, and the maps converge pointwise in `M`
-  (`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realChart_positive_add` in
-  the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`). In a manifold, the two facts above are
-  `contMDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_positive_add` in the same
-  namespace, which also gives the version in a closed manifold with no condition on the images
-  (`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Closed`).
+* *Vector-space targets.* For a symplectic vector space $`(V, \omega)` and a compact set
+  $`B \subseteq V` there is $`\delta > 0` such that for all heights $`R_k \ge 0` and every sequence
+  of solutions with energy at most $`E` and $`v_k(\Omega) \subseteq B`, a subsequence of the $`v_k`
+  converges locally uniformly on $`\Omega` off a finite set $`Z` with $`\#Z \cdot \delta \le E`
+  ({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realChart_positive_add)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realChart_positive_add`
+  in the namespace {name}`TauCeti.SymplecticForm`).
+* *Symplectic charts of a manifold.* The same holds for solutions in a manifold $`M` whose
+  translated ends map $`\Omega` into a compact subset $`C` of the source of a symplectic chart; the
+  coordinate maps converge locally uniformly off $`Z`, and the maps converge pointwise in $`M`
+  ({forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realChart_positive_add)}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realChart_positive_add`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`). In a manifold, the two facts
+  above are
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_positive_add)}`contMDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_positive_add`
+  in the same namespace, which also gives the version in a closed manifold with no condition on the
+  images ({module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Closed`).
 
-For smooth solutions the convergence holds in `C¹` off `Z`, and the limit `v` is a `C¹` solution
-on `Ω \ Z` of the Floer equation for the cylindrical datum
-`ε H(ε t) dt` and the structures `J_∞(t)`, with energy over `Ω \ Z` at most `E`. In a symplectic
-chart the coordinate maps and their derivatives converge. These are
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_comp_realChart_positive_add`
-in the namespaces `TauCeti.SymplecticForm` and `TauCeti.SmoothTwoForm.IsNondegenerate`. They follow
-from the `C¹` compactness theorems for fixed data,
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset` in the same two namespaces,
-applied to the translated ends.
+For smooth solutions the convergence holds in $`C^1` off $`Z`, and the limit $`v` is a $`C^1`
+solution on $`\Omega \setminus Z` of the Floer equation for the cylindrical datum
+$`\varepsilon H(\varepsilon t) dt` and the structures $`J_{\infty}(t)`, with energy over
+$`\Omega \setminus Z` at most $`E`. In a symplectic chart the coordinate maps and their derivatives
+converge. These are
+{forward (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_comp_realChart_positive_add)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_comp_realChart_positive_add`
+in the namespaces {name}`TauCeti.SymplecticForm` and {name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
+They follow from the $`C^1` compactness theorems for fixed data,
+{name (full := TauCeti.SymplecticForm.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset`
+in the same two namespaces, applied to the translated ends.
 
-For solutions whose end loops have actions converging to `aₖ` with `ε aₖ ≤ A`, and `|H| ≤ b`, the
-energy is at most `A + b`
-(`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_le` and
-`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_le`).
-The bubbles at the points of `Z`, and the assembly of the levels into a broken configuration, are
+For solutions whose end loops have actions converging to $`a_k` with $`\varepsilon a_k \le A`, and
+$`|H| \le b`, the energy is at most $`A + b`
+({name}`TauCeti.SymplecticForm.lintegral_floerEnergyDensity_pssPlanePerturbation_le` and
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_le`).
+The bubbles at the points of $`Z`, and the assembly of the levels into a broken configuration, are
 not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Chapter 12 (the PSS isomorphism).
 -/
 
@@ -107,8 +115,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {H : ℝ → V → ℝ}
 
 omit [FiniteDimensional ℝ V] in
-/-- **The end datum of a PSS plane.** The Hamiltonian `ε H(ε t)` of the end of `p`, for which `p`
-is the positive plane, is `C³`, and so is its cylindrical datum `ε H(ε t) dt`. -/
+/-- *The end datum of a PSS plane.* The Hamiltonian $`\varepsilon H(\varepsilon t)` of the end of
+{lean}`p`, for which {lean}`p` is the positive plane, is $`C^3`, and so is its cylindrical datum
+$`\varepsilon H(\varepsilon t) dt`. -/
 private theorem contDiff_uncurry_endSign_mul_and_contDiff_uncurry_snd (p : PSSPlane)
     (hHs : ContDiff ℝ 3 (uncurry H)) :
     ContDiff ℝ 3 (uncurry fun t x ↦ p.endSign * H (p.endSign * t) x) ∧
@@ -118,20 +127,22 @@ private theorem contDiff_uncurry_endSign_mul_and_contDiff_uncurry_snd (p : PSSPl
   exact ⟨hHs', hHs'.comp ((contDiff_snd.comp contDiff_fst).prodMk contDiff_snd)⟩
 
 omit [FiniteDimensional ℝ V] in
-/-- A translated end `v(z) = u(φ(z + (R, 0)))` of the positive plane is `Cⁿ` when `u` is. -/
+/-- A translated end $`v(z) = u(\varphi(z + (R, 0)))` of the positive plane is $`C^n` when {lean}`u`
+is. -/
 private theorem contDiff_comp_realChart_positive_add {n : WithTop ℕ∞} {u : ℝ × ℝ → V} (R : ℝ)
     (hu : ContDiff ℝ n u) :
     ContDiff ℝ n (fun z ↦ u (realChart positive.cylindricalEndLift (z + (R, 0)))) :=
   hu.comp ((contDiff_realChart positive.contDiff_cylindricalEndLift).comp
     (contDiff_id.add contDiff_const))
 
-/-- **A translated end of the positive plane.** Let `u` be a `C³` solution on the plane of the
-Floer equation for the perturbation of the positive plane given by `H`, with energy at most `E`,
-for structures `J` with `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`. If the translate by `(R, 0)` of
-an open set `Ω` lies in the band `(max T₀ 2, ∞) × (t₀, t₀ + 1)` and `v(z) = u(φ(z + (R, 0)))` maps
-`Ω` into a set on which `J_∞(t)` is tamed by `ω` for `(s, t) ∈ Ω`, then `v` is `C³`, solves the
-Floer equation for `H(t) dt` and `J_∞` on `Ω`, and its energy density is integrable on `Ω` with
-integral at most `E`. -/
+/-- *A translated end of the positive plane.* Let {lean}`u` be a $`C^3` solution on the plane of the
+Floer equation for the perturbation of the positive plane given by {lean}`H`, with energy at most
+{lean}`E`, for structures {lean}`J` with $`J(\varphi(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`.
+If the translate by $`(R, 0)` of an open set {lean}`Ω` lies in the band
+$`(\max T_0 2, \infty) \times (t_0, t_0 + 1)` and $`v(z) = u(\varphi(z + (R, 0)))` maps {lean}`Ω`
+into a set on which $`J_{\infty}(t)` is tamed by {lean}`ω` for $`(s, t) \in \Omega`, then $`v` is
+$`C^3`, solves the Floer equation for $`H(t)\, dt` and $`J_{\infty}` on {lean}`Ω`, and its energy
+density is integrable on {lean}`Ω` with integral at most {lean}`E`. -/
 private theorem contDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_positive_add
     (ω : SymplecticForm V) (hH : Periodic H 1) (hHs : ContDiff ℝ 3 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {T₀ : ℝ} {Jend : ℝ → V → AlmostComplexStructure V}
@@ -188,20 +199,24 @@ private theorem contDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_p
     subset_rfl (hvC.of_le (by norm_num)).contDiffOn contDiffOn_const hKt.contDiffOn
     (fun z hz ↦ ω.floerEnergyDensity_nonneg (hJt z hz _ (huB hz)) (hvfl z hz)) hE0 hlin⟩
 
-/-- **The translated ends of PSS planes converge off finitely many bubbling points.** Let `p` be a
-PSS plane with end sign `ε`, `H` a period-one `C³` Hamiltonian on `V`, and `J(z, x)` structures on
-`V` which are cylindrical far out on the end, `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `φ`
-is the end lift of the positive plane in real coordinates. Fix compact sets
-`D ⊆ (max T₀ 2, ∞) × (t₀, t₀ + 1)` and `B ⊆ V`, and let `J_∞(t, x)` be tamed by `ω` for
-`(s, t) ∈ D` and `x ∈ B`, with `((s, t), x) ↦ J_∞(t, x)` `C²` on an open set containing `D × B`.
-There is a threshold `δ > 0` with the following property. Let `uₖ` be `C³` solutions on the plane
-of the Floer equation for `J(z, u)` and the perturbation of `p` given by `H`, with energy at most
-`E ≥ 0`, let `Rₖ ≥ 0` be heights, and let the translated ends `vₖ(z) = uₖ(φ(z + (Rₖ, 0)))` map an
-open `Ω ⊆ D` into `B`. Then there are a subsequence `ψ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`,
-and a continuous `v : Ω \ Z → B` such that along `ψ` every disc about a point of `Z` eventually
-carries energy at least `δ` for the cylindrical datum `ε H(ε t) dt`, the differentials of the `vₖ`
-are uniformly bounded on every compact subset of `Ω \ Z`, and `v_{ψ n} → v` locally uniformly on
-`Ω \ Z`. -/
+/-- *The translated ends of PSS planes converge off finitely many bubbling points.* Let {lean}`p` be
+a PSS plane with end sign $`\varepsilon`, {lean}`H` a period-one $`C^3` Hamiltonian on {lean}`V`,
+and $`J(z, x)` structures on {lean}`V` which are cylindrical far out on the end,
+$`J(\varphi(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`, where $`\varphi` is the end lift of the
+positive plane in real coordinates. Fix compact sets
+$`D \subseteq (\max T_0 2, \infty) \times (t_0, t_0 + 1)` and $`B \subseteq V`, and let
+$`J_{\infty}(t, x)` be tamed by {lean}`ω` for $`(s, t) \in D` and $`x \in B`, with
+$`((s, t), x) \mapsto J_{\infty}(t, x)` $`C^2` on an open set containing $`D \times B`. There is a
+threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions on the plane of
+the Floer equation for $`J(z, u)` and the perturbation of {lean}`p` given by {lean}`H`, with energy
+at most $`E \ge 0`, let $`R_k \ge 0` be heights, and let the translated ends
+$`v_k(z) = u_k(\varphi(z + (R_k, 0)))` map an open $`\Omega \subseteq D` into {lean}`B`. Then there
+are a subsequence $`\psi`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`, and a
+continuous $`v : \Omega \setminus Z \to B` such that along $`\psi` every disc about a point of $`Z`
+eventually carries energy at least $`\delta` for the cylindrical datum
+$`\varepsilon H(\varepsilon t) dt`, the differentials of the $`v_k` are uniformly bounded on every
+compact subset of $`\Omega \setminus Z`, and $`v_{\psi n} \to v` locally uniformly on
+$`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realChart_positive_add
     (ω : SymplecticForm V) (p : PSSPlane) (hH : Periodic H 1) (hHs : ContDiff ℝ 3 (uncurry H))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {T₀ : ℝ} {Jend : ℝ → V → AlmostComplexStructure V}
@@ -254,18 +269,20 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realC
   exact hconv hΩ hΩD (fun k ↦ (h k).1.contDiffOn) (fun k ↦ (h k).2.1) huB (fun k ↦ (h k).2.2.1)
     fun k ↦ (h k).2.2.2
 
-/-- **The translated ends of smooth PSS planes converge in `C¹` off finitely many bubbling points to
-a solution of the cylindrical Floer equation on `Ω \ Z`.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realChart_positive_add`, there
-is a threshold `δ > 0` with the following property. Let `uₖ` be smooth solutions on the plane of
-the Floer equation for `J(z, u)` and the perturbation of `p` given by `H`, with energy at most
-`E ≥ 0`, let `Rₖ ≥ 0` be heights, and let the translated ends `vₖ(z) = uₖ(φ(z + (Rₖ, 0)))` map an
-open `Ω ⊆ D` into `B`. Then there are a subsequence `ψ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`,
-and a map `v : Ω \ Z → B` such that along `ψ` every disc about a point of `Z` eventually carries
-energy at least `δ` for the cylindrical datum `ε H(ε t) dt`, `v_{ψ n} → v` and `dv_{ψ n} → dv`
-locally uniformly on `Ω \ Z`, `v` is a `C¹` solution on `Ω \ Z` of the Floer equation for the datum
-`ε H(ε t) dt` and the structures `J_∞(t)`, and the energy of `v` over `Ω \ Z` is finite and at most
-`E`. -/
+/-- *The translated ends of smooth PSS planes converge in $`C^1` off finitely many bubbling points
+to a solution of the cylindrical Floer equation on $`\Omega \setminus Z`.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realChart_positive_add`,
+there is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth solutions on
+the plane of the Floer equation for $`J(z, u)` and the perturbation of {lean}`p` given by {lean}`H`,
+with energy at most $`E \ge 0`, let $`R_k \ge 0` be heights, and let the translated ends
+$`v_k(z) = u_k(\varphi(z + (R_k, 0)))` map an open $`\Omega \subseteq D` into {lean}`B`. Then there
+are a subsequence $`\psi`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`, and a
+map $`v : \Omega \setminus Z \to B` such that along $`\psi` every disc about a point of $`Z`
+eventually carries energy at least $`\delta` for the cylindrical datum
+$`\varepsilon H(\varepsilon t) dt`, $`v_{\psi n} \to v` and $`dv_{\psi n} \to dv` locally uniformly
+on $`\Omega \setminus Z`, $`v` is a $`C^1` solution on $`\Omega \setminus Z` of the Floer equation
+for the datum $`\varepsilon H(\varepsilon t) dt` and the structures $`J_{\infty}(t)`, and the energy
+of $`v` over $`\Omega \setminus Z` is finite and at most $`E`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_comp_realChart_positive_add
     (ω : SymplecticForm V) (p : PSSPlane) (hH : Periodic H 1) (hHs : ContDiff ℝ 3 (uncurry H))
@@ -344,21 +361,22 @@ variable [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [FiniteDimensional 
   {J' : ℝ × ℝ → V → AlmostComplexStructure V}
 
 omit [FiniteDimensional ℝ E] [IsManifold I (⊤ : ℕ∞) M] in
-/-- A translated end `v(z) = u(φ(z + (R, 0)))` of the positive plane in a manifold is `Cⁿ` when `u`
-is. -/
+/-- A translated end $`v(z) = u(\varphi(z + (R, 0)))` of the positive plane in a manifold is $`C^n`
+when {lean}`u` is. -/
 private theorem contMDiff_comp_realChart_positive_add {n : WithTop ℕ∞} {u : ℝ × ℝ → M} (R : ℝ)
     (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I n u) :
     ContMDiff 𝓘(ℝ, ℝ × ℝ) I n (fun z ↦ u (realChart positive.cylindricalEndLift (z + (R, 0)))) :=
   hu.comp ((contDiff_realChart positive.contDiff_cylindricalEndLift).comp
     (contDiff_id.add contDiff_const)).contMDiff
 
-/-- **A translated end of the positive plane in a manifold.** Let `u` be a `C³` solution on the
-plane of the Floer equation for the perturbation of the positive plane given by `H`, with energy at
-most `E`, for structures `J` with `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`. If the translate by
-`(R, 0)` of an open set `Ω` lies in the band `(max T₀ 2, ∞) × (t₀, t₀ + 1)` and
-`v(z) = u(φ(z + (R, 0)))` maps `Ω` into a set on which `J_∞(t)` is tamed by `ω` for `(s, t) ∈ Ω`,
-then `v` is `C³`, solves the Floer equation for `H(t) dt` and `J_∞` on `Ω`, and its energy density
-is integrable on `Ω` with integral at most `E`. -/
+/-- *A translated end of the positive plane in a manifold.* Let {lean}`u` be a $`C^3` solution on
+the plane of the Floer equation for the perturbation of the positive plane given by {lean}`H`, with
+energy at most {lean}`E`, for structures {lean}`J` with $`J(\varphi(s, t), x) = J_{\infty}(t, x)`
+for $`s \ge T_0`. If the translate by $`(R, 0)` of an open set {lean}`Ω` lies in the band
+$`(\max T_0 2, \infty) \times (t_0, t_0 + 1)` and $`v(z) = u(\varphi(z + (R, 0)))` maps {lean}`Ω`
+into a set on which $`J_{\infty}(t)` is tamed by {lean}`ω` for $`(s, t) \in \Omega`, then $`v` is
+$`C^3`, solves the Floer equation for $`H(t)\, dt` and $`J_{\infty}` on {lean}`Ω`, and its energy
+density is integrable on {lean}`Ω` with integral at most {lean}`E`. -/
 theorem contMDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_positive_add
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) {T₀ : ℝ}
@@ -427,9 +445,10 @@ theorem contMDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_positive
     (fun z hz ↦ floerEnergyDensity_nonneg (u := v) hω (hJt z hz _ (huC hz)) (hvfl z hz)) hE0 hlin⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold I (⊤ : ℕ∞) M] in
-/-- **The end datum of a PSS plane read in a chart.** The Hamiltonian `ε H(ε t)` of the end of
-`p`, for which `p` is the positive plane, is `C³`; read in a chart `φ`, its cylindrical datum
-`ε H(ε t) dt` is `C³` on an open set containing `D × φ(C)` on which the structures `J'` are `C²`. -/
+/-- *The end datum of a PSS plane read in a chart.* The Hamiltonian $`\varepsilon H(\varepsilon t)`
+of the end of {lean}`p`, for which {lean}`p` is the positive plane, is $`C^3`; read in a chart
+{lean}`φ`, its cylindrical datum $`\varepsilon H(\varepsilon t) dt` is $`C^3` on an open set
+containing $`D \times \varphi(C)` on which the structures {lean}`J'` are $`C^2`. -/
 private theorem contMDiff_and_exists_isOpen_and_contDiffOn_comp_symm (p : PSSPlane)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞)) {W : Set ((ℝ × ℝ) × V)}
@@ -454,24 +473,29 @@ private theorem contMDiff_and_exists_isOpen_and_contDiffOn_comp_symm (p : PSSPla
   rintro _ ⟨x, hx, rfl⟩
   exact φ.toPartialEquiv.map_source (hCφ hx)
 
-/-- **The translated ends of PSS planes in a symplectic chart of a manifold converge off finitely
-many bubbling points.** Let `p` be a PSS plane with end sign `ε`, `H` a period-one `C³`
-Hamiltonian on `M`, and `J(z, x)` structures on the tangent spaces of `M` which are cylindrical far
-out on the end, `J(e(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `e` is the end lift of the positive
-plane in real coordinates. Let `φ` be a smooth partial diffeomorphism from `M` onto an open subset
-of `V`, and `D ⊆ (max T₀ 2, ∞) × (t₀, t₀ + 1)` and `C ⊆ φ.source` compact, with `J_∞(t, x)` tamed
-by `ω` for `(s, t) ∈ D` and `x ∈ C`. Let `φ` pull the symplectic form `ω₀` back to `ω` at the
-points of `C`, and let `J'` be the family `J_∞` read in the chart,
-`dφ_x ∘ J_∞(t, x) = J'((s, t), φ x) ∘ dφ_x` for `(s, t) ∈ D` and `x ∈ C`, and `C²` on an open set
-containing `D × φ(C)`. There is a threshold `δ > 0` with the following property. Let `uₖ` be `C³`
-solutions on the plane of the Floer equation for `J(z, u)` and the perturbation of `p` given by
-`H`, with energy at most `E ≥ 0`, let `Rₖ ≥ 0` be heights, and let the translated ends
-`vₖ(z) = uₖ(e(z + (Rₖ, 0)))` map an open `Ω ⊆ D` into `C`. Then there are a subsequence `ψ`, a
-finite set `Z ⊆ Ω` with `#Z * δ ≤ E`, and a map `v`, continuous on `Ω \ Z` with values in `C`, such
-that along `ψ` every disc about a point of `Z` eventually carries energy at least `δ` for the
-cylindrical datum `ε H(ε t) dt`, the differentials of the coordinate maps `φ ∘ v_{ψ n}` are
-uniformly bounded on every compact subset of `Ω \ Z`, the coordinate maps converge to `φ ∘ v`
-locally uniformly on `Ω \ Z`, and `v_{ψ n} → v` pointwise on `Ω \ Z`. -/
+/-- *The translated ends of PSS planes in a symplectic chart of a manifold converge off finitely
+many bubbling points.* Let {lean}`p` be a PSS plane with end sign $`\varepsilon`, {lean}`H` a
+period-one $`C^3` Hamiltonian on {lean}`M`, and $`J(z, x)` structures on the tangent spaces of
+{lean}`M` which are cylindrical far out on the end, $`J(e(s, t), x) = J_{\infty}(t, x)` for
+$`s \ge T_0`, where $`e` is the end lift of the positive plane in real coordinates. Let {lean}`φ` be
+a smooth partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V`, and
+$`D \subseteq (\max T_0 2, \infty) \times (t_0, t_0 + 1)` and {lean}`C ⊆ φ.source` compact, with
+$`J_{\infty}(t, x)` tamed by {lean}`ω` for $`(s, t) \in D` and $`x \in C`. Let {lean}`φ` pull the
+symplectic form {lean}`ω₀` back to {lean}`ω` at the points of {lean}`C`, and let {lean}`J'` be the
+family $`J_{\infty}` read in the chart,
+$`d\varphi_x \circ J_{\infty}(t, x) = J'((s, t), \varphi(x)) \circ d\varphi_x` for $`(s, t) \in D`
+and $`x \in C`, and $`C^2` on an open set containing $`D \times \varphi(C)`. There is a threshold
+$`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions on the plane of the Floer
+equation for $`J(z, u)` and the perturbation of {lean}`p` given by {lean}`H`, with energy at most
+$`E \ge 0`, let $`R_k \ge 0` be heights, and let the translated ends
+$`v_k(z) = u_k(e(z + (R_k, 0)))` map an open $`\Omega \subseteq D` into {lean}`C`. Then there are a
+subsequence $`\psi`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`, and a map
+$`v`, continuous on $`\Omega \setminus Z` with values in {lean}`C`, such that along $`\psi` every
+disc about a point of $`Z` eventually carries energy at least $`\delta` for the cylindrical datum
+$`\varepsilon H(\varepsilon t) dt`, the differentials of the coordinate maps
+$`\varphi \circ v_{\psi n}` are uniformly bounded on every compact subset of $`\Omega \setminus Z`,
+the coordinate maps converge to $`\varphi \circ v` locally uniformly on $`\Omega \setminus Z`, and
+$`v_{\psi n} \to v` pointwise on $`\Omega \setminus Z`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realChart_positive_add
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) {T₀ : ℝ}
@@ -531,19 +555,22 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realC
   exact hconv hΩ hΩD (fun k ↦ (h k).1.contMDiffOn) (fun k ↦ (h k).2.1) huC
     (fun k ↦ (h k).2.2.1) fun k ↦ (h k).2.2.2
 
-/-- **The translated ends of smooth PSS planes in a symplectic chart of a manifold converge in `C¹`
-off finitely many bubbling points to a solution of the cylindrical Floer equation on `Ω \ Z`.**
-Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realChart_positive_add`, there
-is a threshold `δ > 0` with the following property. Let `uₖ` be smooth solutions on the plane of
-the Floer equation for `J(z, u)` and the perturbation of `p` given by `H`, with energy at most
-`E ≥ 0`, let `Rₖ ≥ 0` be heights, and let the translated ends `vₖ(z) = uₖ(e(z + (Rₖ, 0)))` map an
-open `Ω ⊆ D` into `C`. Then there are a subsequence `ψ`, a finite set `Z ⊆ Ω` with `#Z * δ ≤ E`,
-and a map `v` with values in `C` on `Ω \ Z` such that along `ψ` every disc about a point of `Z`
-eventually carries energy at least `δ` for the cylindrical datum `ε H(ε t) dt`, the coordinate maps
-`φ ∘ v_{ψ n}` and their derivatives converge to `φ ∘ v` and its derivative locally uniformly on
-`Ω \ Z`, `v` is a `C¹` solution on `Ω \ Z` of the Floer equation for the datum `ε H(ε t) dt` and the
-structures `J_∞(t)`, and the energy of `v` over `Ω \ Z` is finite and at most `E`. -/
+/-- *The translated ends of smooth PSS planes in a symplectic chart of a manifold converge in $`C^1`
+off finitely many bubbling points to a solution of the cylindrical Floer equation on
+$`\Omega \setminus Z`.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_subseq_off_finset_comp_realChart_positive_add`,
+there is a threshold $`\delta > 0` with the following property. Let $`u_k` be smooth solutions on
+the plane of the Floer equation for $`J(z, u)` and the perturbation of {lean}`p` given by {lean}`H`,
+with energy at most $`E \ge 0`, let $`R_k \ge 0` be heights, and let the translated ends
+$`v_k(z) = u_k(e(z + (R_k, 0)))` map an open $`\Omega \subseteq D` into {lean}`C`. Then there are a
+subsequence $`\psi`, a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`, and a map
+$`v` with values in {lean}`C` on $`\Omega \setminus Z` such that along $`\psi` every disc about a
+point of $`Z` eventually carries energy at least $`\delta` for the cylindrical datum
+$`\varepsilon H(\varepsilon t) dt`, the coordinate maps $`\varphi \circ v_{\psi n}` and their
+derivatives converge to $`\varphi \circ v` and its derivative locally uniformly on
+$`\Omega \setminus Z`, $`v` is a $`C^1` solution on $`\Omega \setminus Z` of the Floer equation for
+the datum $`\varepsilon H(\varepsilon t) dt` and the structures $`J_{\infty}(t)`, and the energy of
+$`v` over $`\Omega \setminus Z` is finite and at most {lean}`E`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_subseq_off_finset_comp_realChart_positive_add
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)

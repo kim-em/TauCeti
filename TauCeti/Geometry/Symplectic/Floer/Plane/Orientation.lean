@@ -11,82 +11,92 @@ import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Geometry.Symplectic.ExistsCompatible
 import TauCeti.Geometry.Symplectic.Floer.Continuation.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation transport for a PSS plane along paths of data and maps
 
-Let `u` be a finite-energy solution of the Floer equation of the positive PSS plane for a
-period-one Hamiltonian `H` on a finite-dimensional symplectic inner product space `(V, ω)`, on the
-end `‖w‖ > r` of the plane, asymptotic to nondegenerate one-periodic orbits of `H`. For Floer data
-`(J, K_s, K_t)` on the plane that are the data of the PSS plane on the end (the structures a fixed
-family `J_q(t)`, the Hamiltonians the perturbation of the positive PSS plane) and whose structures
-are compatible with `ω` along `u` on the disc `‖w‖ ≤ r`, the realization
-`D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized Floer operator is Fredholm
-(`isFredholm_floerConformalSobolevOperator_of_finite_energy_positive` and
-`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation`, in the namespace
-`TauCeti.SymplecticForm`), so it has a determinant line `det (ker D_u) ⊗ (det (coker D_u))^*`.
-Orienting the moduli spaces of PSS planes starts from orientations of these lines, and they must be
-compared for different choices of the data over the disc.
+Let $`u` be a finite-energy solution of the Floer equation of the positive PSS plane for a
+period-one Hamiltonian $`H` on a finite-dimensional symplectic inner product space $`(V, \omega)`,
+on the end $`\|w\| > r` of the plane, asymptotic to nondegenerate one-periodic orbits of $`H`. For
+Floer data $`(J, K_s, K_t)` on the plane that are the data of the PSS plane on the end (the
+structures a fixed family $`J_q(t)`, the Hamiltonians the perturbation of the positive PSS plane)
+and whose structures are compatible with $`\omega` along $`u` on the disc $`\|w\| \le r`, the
+realization $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of the linearized Floer operator
+is Fredholm
+({name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_finite_energy_positive)}`isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`
+and
+{name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation)}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation`,
+in the namespace {name}`TauCeti.SymplecticForm`), so it has a determinant line
+$`\det(\ker D_u) \otimes (\det(\operatorname{coker} D_u))^*`. Orienting the moduli spaces of PSS
+planes starts from orientations of these lines, and they must be compared for different choices of
+the data over the disc.
 
-Along a path `μ ↦ (J_μ, K_{s,μ}, K_{t,μ})` of such data, jointly `C³` in the parameter along `u`
-(with `C²` Hamiltonians), the operators `D_u` depend continuously on `μ` in operator norm
-(`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_family`), so orientations of
-their determinant lines are transported along the path (`TauCeti.detLineOrientationTransport`).
-This file proves that the transport depends only on the endpoints of the path
-(`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr`):
-for two paths of data defined on `[[a, b]]` and agreeing at `a` and at `b`, the transports from `a`
-to `b` along the two paths agree, once the determinant lines of the equal operators at `a` and at
-`b` are identified. In particular, transport around a loop of data is trivial
-(`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_eq_map`, in the namespace
-`TauCeti.SymplecticForm`), so the determinant lines of a PSS plane are orientable over every loop
-of data with fixed end values.
+Along a path $`\mu \mapsto (J_{\mu}, K_{s,\mu}, K_{t,\mu})` of such data, jointly $`C^3` in the
+parameter along $`u` (with $`C^2` Hamiltonians), the operators $`D_u` depend continuously on $`\mu`
+in operator norm ({name}`TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_family`),
+so orientations of their determinant lines are transported along the path
+({name}`TauCeti.detLineOrientationTransport`). This file proves that the transport depends only on
+the endpoints of the path
+({forward}`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr`):
+for two paths of data defined on $`[[a, b]]` and agreeing at $`a` and at $`b`, the transports from
+$`a` to $`b` along the two paths agree, once the determinant lines of the equal operators at $`a`
+and at $`b` are identified. In particular, transport around a loop of data is trivial
+({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_eq_map`,
+in the namespace {name}`TauCeti.SymplecticForm`), so the determinant lines of a PSS plane are
+orientable over every loop of data with fixed end values.
 
-The proof joins the two paths by a homotopy relative to the endpoints: at `(σ, μ)` it takes the
-structure whose Cayley coordinates, relative to a fixed compatible structure, lie at `σ` on the
-segment between those of the two paths at `μ` (`TauCeti.Floer.pathAlmostComplex`), and the
-Hamiltonians at `σ` on the segment between them (`TauCeti.Floer.pathHamiltonian`). This homotopy is
-compatible along `u` on the disc, is the data of the PSS plane on the end, and is `C³` along `u` in
-both parameters (with `C²` Hamiltonians), so its operators are Fredholm and depend continuously on
-`(σ, μ)`, and orientation transport is invariant under it
-(`TauCeti.detLineOrientationTransport_eq_of_homotopy_of_eq`).
+The proof joins the two paths by a homotopy relative to the endpoints: at $`(\sigma, \mu)` it takes
+the structure whose Cayley coordinates, relative to a fixed compatible structure, lie at $`\sigma`
+on the segment between those of the two paths at $`\mu` ({name}`TauCeti.Floer.pathAlmostComplex`),
+and the Hamiltonians at $`\sigma` on the segment between them
+({name}`TauCeti.Floer.pathHamiltonian`). This homotopy is compatible along $`u` on the disc, is the
+data of the PSS plane on the end, and is $`C^3` along $`u` in both parameters (with $`C^2`
+Hamiltonians), so its operators are Fredholm and depend continuously on $`(\sigma, \mu)`, and
+orientation transport is invariant under it
+({name}`TauCeti.detLineOrientationTransport_eq_of_homotopy_of_eq`).
 
 The moduli spaces of PSS planes vary the map as well as the data, so orientations must also be
-transported along paths of maps. Let `d_i` be families of maps, `C³` over the parameter interval
-and vanishing on the end there, and consider the paths of maps `μ ↦ u + d_i(μ, ·)`, which need not
-solve the Floer equation over the disc. Transport along paths of data and maps with the same data
-and the same maps at the endpoints again depends only on the endpoints
-(`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_congr`), and transport
-around a loop of data and maps is trivial
-(`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_eq_map`). Moving the
-map is moving the data
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_comp_add_right`): the operator
-along `u + d(μ, ·)` is that along `u` of the data read at the target point moved by `d(μ, z)`, with
-`K_t` corrected by `-ω(∂t d(μ, z), ·)`. These moved data are as regular along `u` as the original
-data along `u + d(μ, ·)`, because `d` is `C³`, and they are the data of the PSS plane on the end,
-where `d` vanishes. The moved Hamiltonians are in general not those of a PSS
-plane over the disc, which is why the statement for paths of data allows any Hamiltonians there.
+transported along paths of maps. Let $`d_i` be families of maps, $`C^3` over the parameter interval
+and vanishing on the end there, and consider the paths of maps $`\mu \mapsto u + d_i(\mu, \cdot)`,
+which need not solve the Floer equation over the disc. Transport along paths of data and maps with
+the same data and the same maps at the endpoints again depends only on the endpoints
+({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_congr`),
+and transport around a loop of data and maps is trivial
+({forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_eq_map`).
+Moving the map is moving the data
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_comp_add_right`): the
+operator along $`u + d(\mu, \cdot)` is that along $`u` of the data read at the target point moved by
+$`d(\mu, z)`, with $`K_t` corrected by $`-\omega(\partial t d(\mu, z), \cdot)`. These moved data are
+as regular along $`u` as the original data along $`u + d(\mu, \cdot)`, because $`d` is $`C^3`, and
+they are the data of the PSS plane on the end, where $`d` vanishes. The moved Hamiltonians are in
+general not those of a PSS plane over the disc, which is why the statement for paths of data allows
+any Hamiltonians there.
 
 Every PSS plane is the positive plane for a rescaled Hamiltonian
-(`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the statements cover the negative plane as
-well. These are the PSS-plane counterparts of the statements for the pair of pants
-(`detLineOrientationTransport_floerConformalSobolevOperator_pairOfPants_congr` and
-`detLineOrientationTransport_floerConformalSobolevOperator_pairOfPants_fun_add_congr`, in the
-namespace `TauCeti.SymplecticForm`).
+({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the statements cover the negative
+plane as well. These are the PSS-plane counterparts of the statements for the pair of pants
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Orientation")}`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pairOfPants_congr`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Orientation")}`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pairOfPants_fun_add_congr`,
+in the namespace {name}`TauCeti.SymplecticForm`).
 
 ## Main results
 
-In the namespace `TauCeti.SymplecticForm`:
+In the namespace {name}`TauCeti.SymplecticForm`:
 
-* `detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr`: orientation transport
-  of the determinant lines of `D_u` along a path of data with fixed end values depends only on the
-  data at the endpoints.
-* `detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_eq_map`: orientation transport
-  around a loop of such data is trivial.
-* `detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_congr`: orientation
-  transport along a path of data and maps with fixed end values depends only on the data and the
-  maps at the endpoints.
-* `detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_eq_map`: orientation
-  transport around a loop of data and maps is trivial.
+* {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr`:
+  orientation transport of the determinant lines of $`D_u` along a path of data with fixed end
+  values depends only on the data at the endpoints.
+* {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_eq_map`:
+  orientation transport around a loop of such data is trivial.
+* {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_congr)}`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_congr`:
+  orientation transport along a path of data and maps with fixed end values depends only on the data
+  and the maps at the endpoints.
+* {forward (full := TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_eq_map)}`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_eq_map`:
+  orientation transport around a loop of data and maps is trivial.
 
 ## References
 
@@ -94,9 +104,9 @@ In the namespace `TauCeti.SymplecticForm`:
   geometry*, Math. Z. 212 (1993), 13–38, on orienting the determinant lines of the linearized
   Floer operators through the contractibility of the spaces of data with fixed asymptotics.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS planes and their Fredholm theory.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 -/
 
@@ -113,9 +123,10 @@ open Floer Floer.PSSPlane ConformalSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The operator of a PSS plane for Floer data `(J, K_s, K_t)` that are the data of the plane on
-the end `‖w‖ > r`, `C³` along `u` (with `C²` Hamiltonians) and compatible with `ω` along `u` on the
-disc, is Fredholm, with an essentially bounded coefficient field on conformal jets. -/
+/-- The operator of a PSS plane for Floer data $`(J, K_s, K_t)` that are the data of the plane on
+the end $`\|w\| > r`, $`C^3` along {lean}`u` (with $`C^2` Hamiltonians) and compatible with
+{lean}`ω` along {lean}`u` on the disc, is Fredholm, with an essentially bounded coefficient field on
+conformal jets. -/
 private theorem isFredholm_and_memLp_of_pssPlane_data (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -169,9 +180,9 @@ private theorem isFredholm_and_memLp_of_pssPlane_data (ω : SymplecticForm V) {H
       (hu.of_le (by norm_num)) hu.contDiffOn huK hFJ hE hnd hKs hKt (fun z hz ↦ (hKr z hz).1)
       (fun z hz ↦ (hKr z hz).2)⟩
 
-/-- The operators of a PSS plane along the homotopy of data between two paths of data with the
-end values of the plane are continuous in `(σ, μ)`, and Fredholm where both paths are compatible
-with `ω` along `u` on the disc. -/
+/-- The operators of a PSS plane along the homotopy of data between two paths of data with the end
+values of the plane are continuous in $`(\sigma, \mu)`, and Fredholm where both paths are compatible
+with {lean}`ω` along {lean}`u` on the disc. -/
 private theorem continuousOn_and_isFredholm_pssPlane_homotopy
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H))
     {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -287,25 +298,26 @@ private theorem continuousOn_and_isFredholm_pssPlane_homotopy
     (hKend p.1 hp.2 z hz').1.trans (hKend p'.1 hp'.2 z hz').1.symm,
     (hKend p.1 hp.2 z hz').2.trans (hKend p'.1 hp'.2 z hz').2.symm⟩
 
-/-- **Orientation transport for a PSS plane depends only on the endpoints of the path of data.**
-Let `H` be a `C⁴` Hamiltonian of period one in time, with globally Lipschitz suspended vector field,
-whose one-periodic orbits in a compact set `K` are nondegenerate. Let `u` be a `C³` map of the plane
-that solves the Floer equation of the positive PSS plane for `H` on the end `‖w‖ > r`, with finite
-energy there and values in `K`, for a `C²` family `J_q(t)` of period one compatible with `ω` on `K`.
-Let `μ ↦ (J_{i,μ}, K_{s,i,μ}, K_{t,i,μ})`, `i = 1, 2`, be two paths of Floer data on the plane
-with structures taming `ω` which, for `μ ∈ [[a, b]]`, are jointly `C³` along `u` in the parameter
-(with `C²` Hamiltonians), equal on the end to `J_q(t)` and to the perturbation of the positive PSS
-plane, and with structures compatible with `ω` along `u` on the disc `‖w‖ ≤ r`, with the same data
-at `μ = a` and at `μ = b`. Then transporting an orientation of the determinant line of `D_u` for the
-data at `a` to `b` along the first path, and along the second path, gives the same orientation of
-the determinant line of `D_u` for the data at `b`, once the determinant lines of the equal
-operators of the two paths at `a` and at `b` are identified by `LinearMap.detLineCongrOfEq`.
+/-- *Orientation transport for a PSS plane depends only on the endpoints of the path of data.* Let
+{lean}`H` be a $`C^4` Hamiltonian of period one in time, with globally Lipschitz suspended vector
+field, whose one-periodic orbits in a compact set {lean}`K` are nondegenerate. Let {lean}`u` be a
+$`C^3` map of the plane that solves the Floer equation of the positive PSS plane for {lean}`H` on
+the end $`\|w\| > r`, with finite energy there and values in {lean}`K`, for a $`C^2` family
+$`J_q(t)` of period one compatible with {lean}`ω` on {lean}`K`. Let
+$`\mu \mapsto (J_{i,\mu}, K_{s,i,\mu}, K_{t,i,\mu})`, $`i = 1, 2`, be two paths of Floer data on the
+plane with structures taming {lean}`ω` which, for $`\mu \in [[a, b]]`, are jointly $`C^3` along
+{lean}`u` in the parameter (with $`C^2` Hamiltonians), equal on the end to $`J_q(t)` and to the
+perturbation of the positive PSS plane, and with structures compatible with {lean}`ω` along
+{lean}`u` on the disc $`\|w\| \le r`, with the same data at $`\mu = a` and at $`\mu = b`. Then
+transporting an orientation of the determinant line of $`D_u` for the data at {lean}`a` to {lean}`b`
+along the first path, and along the second path, gives the same orientation of the determinant line
+of $`D_u` for the data at {lean}`b`, once the determinant lines of the equal operators of the two
+paths at {lean}`a` and at {lean}`b` are identified by {name}`LinearMap.detLineCongrOfEq`.
 
-The continuity and the Fredholm property of the two paths of operators, which orientation
-transport needs, hold by
-`continuousOn_floerConformalSobolevOperator_family` and
-`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation`, in the namespace
-`TauCeti.SymplecticForm`. -/
+The continuity and the Fredholm property of the two paths of operators, which orientation transport
+needs, hold by {name}`continuousOn_floerConformalSobolevOperator_family` and
+{name}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation`, in the
+namespace {name}`TauCeti.SymplecticForm`. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H))
     {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -390,13 +402,14 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr
   · exact fun σ _ ↦ by simp only [pathAlmostComplex_of_eq h₀ _ (congrFun (hJb _) _),
       pathHamiltonian_of_eq _ (hKsb _), pathHamiltonian_of_eq _ (hKtb _)]
 
-/-- **Orientation transport for a PSS plane around a loop of data is trivial.** Under the
-hypotheses of
-`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr` on
-a single path `μ ↦ (J_μ, K_{s,μ}, K_{t,μ})` of data with the same data at `μ = a` and at `μ = b`,
-transporting an orientation of the determinant line of `D_u` from `a` to `b` along the path is the
-identification of the determinant lines of the equal operators at `a` and at `b`. So the
-determinant lines of a PSS plane are orientable over every loop of data with fixed end values. -/
+/-- *Orientation transport for a PSS plane around a loop of data is trivial.* Under the hypotheses
+of
+{name}`TauCeti.SymplecticForm.detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr`
+on a single path $`\mu \mapsto (J_{\mu}, K_{s,\mu}, K_{t,\mu})` of data with the same data at
+$`\mu = a` and at $`\mu = b`, transporting an orientation of the determinant line of $`D_u` from
+{lean}`a` to {lean}`b` along the path is the identification of the determinant lines of the equal
+operators at {lean}`a` and at {lean}`b`. So the determinant lines of a PSS plane are orientable over
+every loop of data with fixed end values. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_eq_map
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H))
     {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -477,17 +490,18 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_eq_ma
 
 /-! ### Paths of data and maps -/
 
-/-- **Moving the maps of a path is moving its data, for a PSS plane.** Let
-`μ ↦ (J_μ, K_{s,μ}, K_{t,μ})` be a path of Floer data on the plane and `d` a family of maps, `C³`
-at every `(μ, z)` with `μ ∈ I`, with every such `d(μ, ·)` vanishing on the end `‖w‖ > r`. Along
-`u`, for `μ ∈ I`, the data read at the target point moved by `d(μ, z)`, with `K_t` corrected by
-`-ω(∂t d(μ, z), ·)`, have the operators of the original data along `u + d(μ, ·)`
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_comp_add_right`). They are the
-original data on the end, and they are as regular along `u` as the original data along
-`u + d(μ, ·)`: these are the hypotheses of
-`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr` on the moved path, except
-taming and compatibility, which for the moved structures along `u` are, by definition, those of the
-original structures along `u + d(μ, ·)`. -/
+/-- *Moving the maps of a path is moving its data, for a PSS plane.* Let
+$`\mu \mapsto (J_{\mu}, K_{s,\mu}, K_{t,\mu})` be a path of Floer data on the plane and {lean}`d` a
+family of maps, $`C^3` at every $`(\mu, z)` with $`\mu \in I`, with every such $`d(\mu, \cdot)`
+vanishing on the end $`\|w\| > r`. Along {lean}`u`, for $`\mu \in I`, the data read at the target
+point moved by $`d(\mu, z)`, with $`K_t` corrected by $`-\omega(\partial t d(\mu, z), \cdot)`, have
+the operators of the original data along $`u + d(\mu, \cdot)`
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_comp_add_right`). They are
+the original data on the end, and they are as regular along {lean}`u` as the original data along
+$`u + d(\mu, \cdot)`: these are the hypotheses of
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr` on the moved path,
+except taming and compatibility, which for the moved structures along {lean}`u` are, by definition,
+those of the original structures along $`u + d(\mu, \cdot)`. -/
 private theorem pssPlane_moved (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     {Jq : ℝ → V → AlmostComplexStructure V} {J : ℝ × (ℝ × ℝ) → V → AlmostComplexStructure V}
     {Ks Kt : ℝ × (ℝ × ℝ) → V → ℝ} {r : ℝ} {u : ℝ × ℝ → V} {d : ℝ × (ℝ × ℝ) → V} {I : Set ℝ}
@@ -555,28 +569,29 @@ private theorem pssPlane_moved (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     exact (((hKt μ hμ z).comp (u z + d (μ, z)) (contDiffAt_const.prodMk contDiffAt_id)).eventually
       (by simp)).mono fun y hy ↦ hy.differentiableAt (by norm_num)
 
-/-- **Orientation transport for a PSS plane depends only on the endpoints of the path of data and
-maps.** Let `H`, `J_q(t)` and `u` be as in
-`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr`, and let
-`μ ↦ (J_{i,μ}, K_{s,i,μ}, K_{t,i,μ})`, `i = 1, 2`, be two paths of Floer data on the plane with
-structures taming `ω`, equal for `μ ∈ [[a, b]]` on the end `‖w‖ > r` to `J_q(t)` and to the
-perturbation of the positive PSS plane. Let `d_i` be two families of maps, jointly `C³` in `(μ, z)`
-on `[[a, b]] × ℝ²`, with every `d_i(μ, ·)` for `μ ∈ [[a, b]]` vanishing on the end, and consider
-the paths of maps `u + d_i(μ, ·)`, which need not solve the Floer equation over the disc. Suppose
-that for `μ ∈ [[a, b]]` the data are `C³` (with `C²` Hamiltonians) along them jointly in the
-parameter, the domain point and the target point, and that the structures are compatible with `ω`
-along them on the disc, that the two paths have the same data and the same maps
-at `μ = a` and at `μ = b`, and that the operators `D_{u + d_i(μ, ·)}` of the paths are continuous
-in `μ` and Fredholm on `[[a, b]]`. Then transporting an orientation of the determinant line of the
-operator at `a` to `b` along the first path, and along the second path, gives the same orientation
-of the determinant line of the operator at `b`, once the determinant lines of the equal operators
-of the two paths at `a` and at `b` are identified by `LinearMap.detLineCongrOfEq`.
+/-- *Orientation transport for a PSS plane depends only on the endpoints of the path of data and
+maps.* Let {lean}`H`, $`J_q(t)` and {lean}`u` be as in
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_congr`, and let
+$`\mu \mapsto (J_{i,\mu}, K_{s,i,\mu}, K_{t,i,\mu})`, $`i = 1, 2`, be two paths of Floer data on the
+plane with structures taming {lean}`ω`, equal for $`\mu \in [[a, b]]` on the end $`\|w\| > r` to
+$`J_q(t)` and to the perturbation of the positive PSS plane. Let $`d_i` be two families of maps,
+jointly $`C^3` in $`(\mu, z)` on $`[[a, b]] \times \mathbb{R}^2`, with every $`d_i(\mu, \cdot)` for
+$`\mu \in [[a, b]]` vanishing on the end, and consider the paths of maps $`u + d_i(\mu, \cdot)`,
+which need not solve the Floer equation over the disc. Suppose that for $`\mu \in [[a, b]]` the data
+are $`C^3` (with $`C^2` Hamiltonians) along them jointly in the parameter, the domain point and the
+target point, and that the structures are compatible with {lean}`ω` along them on the disc, that the
+two paths have the same data and the same maps at $`\mu = a` and at $`\mu = b`, and that the
+operators $`D_{u + d_i(\mu, \cdot)}` of the paths are continuous in $`\mu` and Fredholm on
+$`[[a, b]]`. Then transporting an orientation of the determinant line of the operator at {lean}`a`
+to {lean}`b` along the first path, and along the second path, gives the same orientation of the
+determinant line of the operator at {lean}`b`, once the determinant lines of the equal operators of
+the two paths at {lean}`a` and at {lean}`b` are identified by {name}`LinearMap.detLineCongrOfEq`.
 
 Moving the map is moving the data
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_comp_add_right`): along
-`u + d(μ, ·)` the operator is that along `u` of the data read at the target point moved by
-`d(μ, z)`, with `K_t` corrected by `-ω(∂t d(μ, z), ·)`. So this is the statement along `u` for
-the two moved paths of data. -/
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator_fun_add_eq_comp_add_right`): along
+$`u + d(\mu, \cdot)` the operator is that along {lean}`u` of the data read at the target point moved
+by $`d(\mu, z)`, with $`K_t` corrected by $`-\omega(\partial t d(\mu, z), \cdot)`. So this is the
+statement along {lean}`u` for the two moved paths of data. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_congr
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H))
     {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -667,13 +682,15 @@ theorem detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_a
   -- Transport along each path of maps is transport along its moved path of data.
   exact detLineOrientationTransport_comp_map_eq_of_eqOn heq₁ heq₂ hT₁ hF₁ hT₂ hF₂ _ _ key
 
-/-- **Orientation transport for a PSS plane around a loop of data and maps is trivial.** Under the
-hypotheses of `detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_congr` on
-a single path of data `μ ↦ (J_μ, K_{s,μ}, K_{t,μ})` and maps `μ ↦ u + d(μ, ·)`, with the same data
-and the same map at `μ = a` and at `μ = b`, transporting an orientation of the determinant line of
-the operator at `a` to `b` along the path is the identification of the determinant lines of the
-equal operators at `a` and at `b`. So the determinant lines of a PSS plane are orientable over
-every loop of data and maps with fixed end values. -/
+/-- *Orientation transport for a PSS plane around a loop of data and maps is trivial.* Under the
+hypotheses of
+{name}`detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_congr` on a single
+path of data $`\mu \mapsto (J_{\mu}, K_{s,\mu}, K_{t,\mu})` and maps
+$`\mu \mapsto u + d(\mu, \cdot)`, with the same data and the same map at $`\mu = a` and at
+$`\mu = b`, transporting an orientation of the determinant line of the operator at {lean}`a` to
+{lean}`b` along the path is the identification of the determinant lines of the equal operators at
+{lean}`a` and at {lean}`b`. So the determinant lines of a PSS plane are orientable over every loop
+of data and maps with fixed end values. -/
 theorem detLineOrientationTransport_floerConformalSobolevOperator_pssPlane_fun_add_eq_map
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H))
     {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}

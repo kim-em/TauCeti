@@ -14,83 +14,93 @@ import TauCeti.Analysis.Complex.RealChart
 import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 import TauCeti.Geometry.Symplectic.Floer.Plane.Curvature
 import TauCeti.Geometry.Symplectic.JHolomorphic.RealChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The linearized Floer operator of a PSS plane on `W^{1,2}`
+# The linearized Floer operator of a PSS plane on $`W^{1,2}`
 
-The Fredholm theory of the linearized Floer operator on a PSS plane `ℂ` uses Sobolev norms of a
-metric that is Euclidean near the pole `0` and cylindrical on the end at `∞`, where it is
-`ds² + dt²` in the coordinates `(s, t)` of the end lift `φ(s, t) = exp (2π ε (s + i t))`
-(`TauCeti.Floer.PSSPlane.cylindricalEndLift`). In the coordinate `w` of `ℂ` the cylindrical
-metric is `|dw|² / (4π² |w|²)`, so this file fixes the conformal weight
+The Fredholm theory of the linearized Floer operator on a PSS plane $`\mathbb{C}` uses Sobolev norms
+of a metric that is Euclidean near the pole $`0` and cylindrical on the end at $`\infty`, where it
+is $`ds^2 + dt^2` in the coordinates $`(s, t)` of the end lift
+$`\varphi(s, t) = \exp(2\pi \varepsilon (s + i t))`
+({name}`TauCeti.Floer.PSSPlane.cylindricalEndLift`). In the coordinate $`w` of $`\mathbb{C}` the
+cylindrical metric is $`|dw|^2 / (4\pi^2 |w|^2)`, so this file fixes the conformal weight
 
-`ρ(w) = (1 + |w|²)⁻¹` (`TauCeti.Floer.PSSPlane.cylindricalWeight`),
+$`\rho(w) = (1 + |w|^2)^{-1}` ({forward}`TauCeti.Floer.PSSPlane.cylindricalWeight`),
 
-a conformal weight on the whole plane (`TauCeti.Floer.PSSPlane.isWeight_cylindricalWeight`), whose
-inverse `ρ⁻¹ = 1 + |w|²` (`TauCeti.Floer.PSSPlane.inv_cylindricalWeight`) is continuous
-(`TauCeti.Floer.PSSPlane.continuous_inv_cylindricalWeight`). The
-Sobolev space `TauCeti.ConformalSobolev.H1 V univ ρ` of `TauCeti.Analysis.Sobolev.Conformal` is
-then the completion of the compactly supported sections in the norm
-`∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)`, which is the `W^{1,2}` norm of the plane on every disc and agrees
-on the end, up to constants, with the `W^{1,2}` norm of the cylinder.
+a conformal weight on the whole plane
+({forward}`TauCeti.Floer.PSSPlane.isWeight_cylindricalWeight`), whose inverse
+$`\rho^{-1} = 1 + |w|^2` ({forward}`TauCeti.Floer.PSSPlane.inv_cylindricalWeight`) is continuous
+({forward}`TauCeti.Floer.PSSPlane.continuous_inv_cylindricalWeight`). The Sobolev space
+{name}`TauCeti.ConformalSobolev.H1` V univ ρ of {module}`TauCeti.Analysis.Sobolev.Conformal` is then
+the completion of the compactly supported sections in the norm
+$`\int (\rho \|\xi\|^2 + \|\partial s \xi\|^2 + \|\partial t \xi\|^2)`, which is the $`W^{1,2}` norm
+of the plane on every disc and agrees on the end, up to constants, with the $`W^{1,2}` norm of the
+cylinder.
 
-* **The weight on the end.** The Jacobian of the end lift is `4π² |φ|²`
-  (`TauCeti.Floer.PSSPlane.det_fderiv_realChart_cylindricalEndLift`), and the weight times the
-  Jacobian is at most `4π²`
-  (`TauCeti.Floer.PSSPlane.cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift_le`),
-  and at least `2π²` on the part `ε s ≥ 0` of the end
-  (`two_mul_pi_sq_le_cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift`, in the
-  namespace `TauCeti.Floer.PSSPlane`).
-  Pointwise, `ρ(w)^(-1/2) ≤ 1 + |w|`
-  (`TauCeti.Floer.PSSPlane.inv_sqrt_cylindricalWeight_le`), hence `ρ(w)^(-1/2) ≤ 2 |w|` on the part
-  `ε s ≥ 2` of the end
-  (`TauCeti.Floer.PSSPlane.inv_sqrt_cylindricalWeight_cylindricalEndLift_le_two_mul_norm`).
-* **The realization of `D_u`.** Let `u` solve the Floer equation on the end for the perturbation
-  `TauCeti.Floer.PSSPlane.perturbation` of a period-one Hamiltonian `H`, with values in a symplectic
-  vector space. Its linearized operator `D_u ξ = ∂s ξ + J(z, u z) ∂t ξ + C(z) ξ`
-  (`TauCeti.SymplecticForm.floerLinearization`) has a zeroth-order part `C(w)` that decays only like
-  `|w|⁻¹` on the end: there the perturbation is `H(t) dt`, and `dt` has size `|w|⁻¹ / 2π`, while
-  the conformal jets carry the factor `ρ^(-1/2) ~ |w|`. Read in end coordinates, the operator
-  at `φ(ζ)` is `a D_u - b J D_u` for `(a, b) = dφ (1, 0)`
-  (`TauCeti.SymplecticForm.floerLinearization_comp_realChart_cylindricalEndLift`), so on constant
-  sections `C_end(ζ) = (a - b J) C(φ ζ)`
-  (`TauCeti.SymplecticForm.floerLinearizationCoeff_comp_realChart_cylindricalEndLift_apply`), and
-  since `a² + b² = 4π² |φ(ζ)|²`, `2π |φ(ζ)| ‖C(φ ζ)‖ ≤ (1 + ‖J‖) ‖C_end(ζ)‖`
-  (`TauCeti.SymplecticForm.mul_norm_floerLinearizationCoeff_cylindricalEndLift_le`). With
-  `ρ^(-1/2) ≤ 2 |w|` on the end, the coefficient field of `D_u` on the conformal jets
-  `(√ρ ξ, ∂s ξ, ∂t ξ)` is bounded where the end datum is
-  (`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_cylindricalEndLift_le`). The same bounds
-  hold for the differences of the operators of two Hamiltonians with the same structures on the
-  end
-  (`mul_norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_cylindricalEndLift_le`,
-  `mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_cylindricalEndLift_le`, in the
-  namespace `TauCeti.SymplecticForm`). Hence, when far out
-  on the end `J` is a `C¹` family `J_q(t)` and `u` and its slice defect are bounded, the coefficient
-  field is essentially bounded on the plane
-  (`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_pssPlane`), and
-  `TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes `D_u` from `W^{1,2}` to `L²`.
-* **Finite-dimensional kernel and closed range.** The semi-Fredholm estimate of a PSS plane
-  (`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`)
-  bounds the `W^{1,2}` norm of the cylinder on the end `ε s > R` and of the plane on the disc
-  `|w| ≤ exp (2π R)` by `‖D_u ξ‖_{L²}` and an `L²` norm on a larger disc `K`. Changing variables
-  along the end lift, which is injective on a strip of angular width one and maps the half-strip
-  `ε s > R`, `0 ≤ t < 1` onto `|w| > exp (2π R)`, the weighted energy of `ξ` on the end is at most
-  `4π²` times its energy in end coordinates, and on the disc `ρ ≤ 1`
-  (`TauCeti.Floer.PSSPlane.integral_cylindricalWeight_mul_add_le`); on `K` the weight is bounded
-  below. So the estimate becomes `‖x‖ ≤ A (‖D_u x‖ + ‖√ρ ξ‖_{L²(K)})` on the jets `x` of test
-  sections, and Peetre's argument gives finite-dimensional kernel
-  (`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pssPlane`) and
-  closed range (`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pssPlane`).
+* *The weight on the end.* The Jacobian of the end lift is $`4\pi^2 |\varphi|^2`
+  ({name}`TauCeti.Floer.PSSPlane.det_fderiv_realChart_cylindricalEndLift`), and the weight times the
+  Jacobian is at most $`4\pi^2`
+  ({forward}`TauCeti.Floer.PSSPlane.cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift_le`),
+  and at least $`2\pi^2` on the part $`\varepsilon s \ge 0` of the end
+  ({forward (full := TauCeti.Floer.PSSPlane.two_mul_pi_sq_le_cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift)}`two_mul_pi_sq_le_cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift`,
+  in the namespace {name}`TauCeti.Floer.PSSPlane`). Pointwise, $`\rho(w)^{-1/2} \le 1 + |w|`
+  ({forward}`TauCeti.Floer.PSSPlane.inv_sqrt_cylindricalWeight_le`), hence
+  $`\rho(w)^{-1/2} \le 2 |w|` on the part $`\varepsilon s \ge 2` of the end
+  ({forward}`TauCeti.Floer.PSSPlane.inv_sqrt_cylindricalWeight_cylindricalEndLift_le_two_mul_norm`).
+* *The realization of $`D_u`.* Let $`u` solve the Floer equation on the end for the perturbation
+  {name}`TauCeti.Floer.PSSPlane.perturbation` of a period-one Hamiltonian $`H`, with values in a
+  symplectic vector space. Its linearized operator
+  $`D_u \xi = \partial s \xi + J(z, u z) \partial t \xi + C(z) \xi`
+  ({name}`TauCeti.SymplecticForm.floerLinearization`) has a zeroth-order part $`C(w)` that decays
+  only like $`|w|^{-1}` on the end: there the perturbation is $`H(t)\,dt`, and $`dt` has size
+  $`|w|^{-1} / 2\pi`, while the conformal jets carry the factor $`\rho^{-1/2} \sim |w|`. Read in end
+  coordinates, the operator at $`\varphi(\zeta)` is $`a D_u - b J D_u` for
+  $`(a, b) = d\varphi(1, 0)`
+  ({name}`TauCeti.SymplecticForm.floerLinearization_comp_realChart_cylindricalEndLift`), so on
+  constant sections $`C_{\mathrm{end}}(\zeta) = (a - b J) C(\varphi(\zeta))`
+  ({forward}`TauCeti.SymplecticForm.floerLinearizationCoeff_comp_realChart_cylindricalEndLift_apply`),
+  and since $`a^2 + b^2 = 4\pi^2 |\varphi(\zeta)|^2`,
+  $`2\pi |\varphi(\zeta)| \|C(\varphi(\zeta))\| \le (1 + \|J\|) \|C_{\mathrm{end}}(\zeta)\|`
+  ({forward}`TauCeti.SymplecticForm.mul_norm_floerLinearizationCoeff_cylindricalEndLift_le`). With
+  $`\rho^{-1/2} \le 2 |w|` on the end, the coefficient field of $`D_u` on the conformal jets
+  $`(\sqrt{\rho} \xi, \partial s \xi, \partial t \xi)` is bounded where the end datum is
+  ({forward}`TauCeti.SymplecticForm.norm_floerConformalJetCoeff_cylindricalEndLift_le`). The same
+  bounds hold for the differences of the operators of two Hamiltonians with the same structures on
+  the end
+  ({forward (full := TauCeti.SymplecticForm.mul_norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_cylindricalEndLift_le)}`mul_norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_cylindricalEndLift_le`,
+  {forward (full := TauCeti.SymplecticForm.mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_cylindricalEndLift_le)}`mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_cylindricalEndLift_le`,
+  in the namespace {name}`TauCeti.SymplecticForm`). Hence, when far out on the end $`J` is a $`C^1`
+  family $`J_q(t)` and $`u` and its slice defect are bounded, the coefficient field is essentially
+  bounded on the plane ({forward}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_pssPlane`),
+  and {name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes $`D_u` from $`W^{1,2}`
+  to $`L^2`.
+* *Finite-dimensional kernel and closed range.* The semi-Fredholm estimate of a PSS plane
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.SemiFredholm")}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`)
+  bounds the $`W^{1,2}` norm of the cylinder on the end $`\varepsilon s > R` and of the plane on the
+  disc $`|w| \le \exp (2\pi R)` by $`\|D_u \xi\|_{L^2}` and an $`L^2` norm on a larger disc $`K`.
+  Changing variables along the end lift, which is injective on a strip of angular width one and maps
+  the half-strip $`\varepsilon s > R`, $`0 \le t < 1` onto $`|w| > \exp (2\pi R)`, the weighted
+  energy of $`\xi` on the end is at most $`4\pi^2` times its energy in end coordinates, and on the
+  disc $`\rho \le 1` ({forward}`TauCeti.Floer.PSSPlane.integral_cylindricalWeight_mul_add_le`); on
+  $`K` the weight is bounded below. So the estimate becomes
+  $`\|x\| \le A (\|D_u x\| + \|\sqrt{\rho} \xi\|_{L^2(K)})` on the jets $`x` of test sections, and
+  Peetre's argument gives finite-dimensional kernel
+  ({forward}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pssPlane`)
+  and closed range
+  ({forward}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pssPlane`).
 
-The target is a symplectic vector space throughout. The finite cokernel and the index of `D_u` on
+The target is a symplectic vector space throughout. The finite cokernel and the index of $`D_u` on
 the plane are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   Fredholm theory of the perturbed planes of the PSS maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on Sobolev spaces on Riemann surfaces with cylindrical ends.
 -/
 
@@ -106,10 +116,12 @@ namespace TauCeti
 
 namespace Floer.PSSPlane
 
-/-- The **cylindrical weight** of a PSS plane, in the real coordinates `ℝ × ℝ ≃ ℂ`:
-`ρ(w) = (1 + |w|²)⁻¹`. The conformal metric `ρ |dw|²` is Euclidean up to constants on every disc,
-and its area is at most `4π²` times that of the cylindrical metric `ds² + dt²` of the end
-(`TauCeti.Floer.PSSPlane.cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift_le`). -/
+/-- The *cylindrical weight* of a PSS plane, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`: $`\rho(w) = (1 + |w|^2)^{-1}`. The conformal
+metric $`\rho |dw|^2` is Euclidean up to constants on every disc, and its area is at most $`4\pi^2`
+times that of the cylindrical metric $`ds^2 + dt^2` of the end
+({forward}`TauCeti.Floer.PSSPlane.cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift_le`).
+-/
 def cylindricalWeight (z : ℝ × ℝ) : ℝ :=
   (1 + ‖Complex.equivRealProdCLM.symm z‖ ^ 2)⁻¹
 
@@ -133,18 +145,18 @@ theorem isWeight_cylindricalWeight : ConformalSobolev.IsWeight univ cylindricalW
 theorem continuous_cylindricalWeight : Continuous cylindricalWeight :=
   continuousOn_univ.1 isWeight_cylindricalWeight.continuousOn
 
-/-- The inverse of the cylindrical weight at `w` is `1 + |w|²`. -/
+/-- The inverse of the cylindrical weight at $`w` is $`1 + |w|^2`. -/
 @[simp]
 theorem inv_cylindricalWeight (z : ℝ × ℝ) :
     (cylindricalWeight z)⁻¹ = 1 + ‖Complex.equivRealProdCLM.symm z‖ ^ 2 := by
   rw [cylindricalWeight_apply, inv_inv]
 
-/-- The inverse `ρ⁻¹ = 1 + |w|²` of the cylindrical weight is continuous. -/
+/-- The inverse $`\rho^{-1} = 1 + |w|^2` of the cylindrical weight is continuous. -/
 theorem continuous_inv_cylindricalWeight : Continuous fun z ↦ (cylindricalWeight z)⁻¹ := by
   simp only [inv_cylindricalWeight]
   fun_prop
 
-/-- The inverse square root of the cylindrical weight at `w` is at most `1 + |w|`. -/
+/-- The inverse square root of the cylindrical weight at $`w` is at most $`1 + |w|`. -/
 theorem inv_sqrt_cylindricalWeight_le (z : ℝ × ℝ) :
     (√(cylindricalWeight z))⁻¹ ≤ 1 + ‖Complex.equivRealProdCLM.symm z‖ := by
   rw [cylindricalWeight_apply, Real.sqrt_inv, inv_inv]
@@ -153,9 +165,9 @@ theorem inv_sqrt_cylindricalWeight_le (z : ℝ × ℝ) :
       ≤ √((1 + ‖Complex.equivRealProdCLM.symm z‖) ^ 2) := Real.sqrt_le_sqrt (by nlinarith)
     _ = 1 + ‖Complex.equivRealProdCLM.symm z‖ := Real.sqrt_sq (by positivity)
 
-/-- **The cylindrical weight on the end.** The cylindrical weight times the Jacobian of the end
-lift is at most `4π²`: the area of the conformal metric `ρ |dw|²` is at most `4π²` times the area
-`ds dt` of the cylinder. -/
+/-- *The cylindrical weight on the end.* The cylindrical weight times the Jacobian of the end lift
+is at most $`4\pi^2`: the area of the conformal metric $`\rho |dw|^2` is at most $`4\pi^2` times the
+area $`ds\,dt` of the cylinder. -/
 theorem cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift_le (p : PSSPlane)
     (ζ : ℝ × ℝ) :
     cylindricalWeight (realChart p.cylindricalEndLift ζ) *
@@ -165,8 +177,8 @@ theorem cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift_le (p : PS
   nlinarith [sq_nonneg π, sq_nonneg ‖Complex.equivRealProdCLM.symm
     (realChart p.cylindricalEndLift ζ)‖]
 
-/-- On the part `ε s ≥ 2` of the end, the inverse square root of the cylindrical weight at the
-point `w = φ(ζ)` is at most `2 |w|`, since `|w| ≥ 1` there. -/
+/-- On the part $`\varepsilon s \ge 2` of the end, the inverse square root of the cylindrical weight
+at the point $`w = \varphi(\zeta)` is at most $`2 |w|`, since $`|w| \ge 1` there. -/
 theorem inv_sqrt_cylindricalWeight_cylindricalEndLift_le_two_mul_norm (p : PSSPlane)
     {ζ : ℝ × ℝ} (hζ : 2 ≤ p.endSign * ζ.1) :
     (√(cylindricalWeight (realChart p.cylindricalEndLift ζ)))⁻¹ ≤
@@ -176,10 +188,10 @@ theorem inv_sqrt_cylindricalWeight_cylindricalEndLift_le_two_mul_norm (p : PSSPl
     exact Real.one_le_exp (by nlinarith [Real.two_pi_pos])
   linarith [inv_sqrt_cylindricalWeight_le (realChart p.cylindricalEndLift ζ)]
 
-/-- **The cylindrical weight on the end, from below.** On the part `ε s ≥ 0` of the end, the
-cylindrical weight times the Jacobian of the end lift is at least `2π²`: there `|w| ≥ 1`, and the
-area factor `4π² |w|² / (1 + |w|²)` of the conformal metric `ρ |dw|²` in the coordinates of the end
-increases to `4π²`. -/
+/-- *The cylindrical weight on the end, from below.* On the part $`\varepsilon s \ge 0` of the end,
+the cylindrical weight times the Jacobian of the end lift is at least $`2\pi^2`: there $`|w| \ge 1`,
+and the area factor $`4\pi^2 |w|^2 / (1 + |w|^2)` of the conformal metric $`\rho |dw|^2` in the
+coordinates of the end increases to $`4\pi^2`. -/
 theorem two_mul_pi_sq_le_cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift
     (p : PSSPlane) {ζ : ℝ × ℝ} (hζ : 0 ≤ p.endSign * ζ.1) :
     2 * π ^ 2 ≤ cylindricalWeight (realChart p.cylindricalEndLift ζ) *
@@ -199,10 +211,10 @@ section Energy
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- On the part `|w| > exp (2π R)` of the plane, the weighted energy of a `C¹` section `ξ` of
-compact support is at most `4π²` times the `W^{1,2}` energy of `ξ ∘ φ` on the half-cylinder
-`ε s > R`, `0 ≤ t ≤ 1`: the end lift maps the half-strip `ε s > R`, `0 ≤ t < 1` bijectively onto
-that part of the plane. -/
+/-- On the part $`|w| > \exp (2\pi R)` of the plane, the weighted energy of a $`C^1` section
+{lean}`ξ` of compact support is at most $`4\pi^2` times the $`W^{1,2}` energy of
+$`\xi \circ \varphi` on the half-cylinder $`\varepsilon s > R`, $`0 \le t \le 1`: the end lift maps
+the half-strip $`\varepsilon s > R`, $`0 \le t < 1` bijectively onto that part of the plane. -/
 private theorem setIntegral_cylindricalWeight_mul_add_le (p : PSSPlane) {ξ : ℝ × ℝ → V}
     (hξ : ContDiff ℝ 1 ξ) (hξc : HasCompactSupport ξ) (R : ℝ) :
     ∫ z in {z : ℝ × ℝ | Real.exp (2 * π * R) < ‖Complex.equivRealProdCLM.symm z‖},
@@ -244,10 +256,12 @@ private theorem setIntegral_cylindricalWeight_mul_add_le (p : PSSPlane) {ξ : �
       (cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift_le p ζ)
       (by nlinarith [Real.two_le_pi])
 
-/-- **The weighted energy, from the energies on a disc and on the end.** For a `C¹` section `ξ` of
-compact support and every `R`, the weighted energy `∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)` of `ξ` over the
-plane is at most its `W^{1,2}` energy on the disc `|w| ≤ exp (2π R)` plus `4π²` times the
-`W^{1,2}` energy of `ξ ∘ φ` on the half-cylinder `ε s > R`, `0 ≤ t ≤ 1` of the end. -/
+/-- *The weighted energy, from the energies on a disc and on the end.* For a $`C^1` section
+{lean}`ξ` of compact support and every {lean}`R`, the weighted energy
+$`\int (\rho \|\xi\|^2 + \|\partial s \xi\|^2 + \|\partial t \xi\|^2)` of {lean}`ξ` over the plane
+is at most its $`W^{1,2}` energy on the disc $`|w| \le \exp (2\pi R)` plus $`4\pi^2` times the
+$`W^{1,2}` energy of $`\xi \circ \varphi` on the half-cylinder $`\varepsilon s > R`,
+$`0 \le t \le 1` of the end. -/
 theorem integral_cylindricalWeight_mul_add_le (p : PSSPlane) {ξ : ℝ × ℝ → V}
     (hξ : ContDiff ℝ 1 ξ) (hξc : HasCompactSupport ξ) (R : ℝ) :
     ∫ z, (cylindricalWeight z * ‖ξ z‖ ^ 2 + ‖fderiv ℝ ξ z (1, 0)‖ ^ 2 +
@@ -299,8 +313,9 @@ open Floer Floer.PSSPlane ConformalSobolev ContinuousLinearMap
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {p : PSSPlane} {H : ℝ → V → ℝ}
 
-/-- The real derivative `(a, b) = dφ (1, 0)` of the end lift `φ` of a PSS plane at `ζ` satisfies
-`a² + b² = (2π |φ ζ|)²`, and `2π |φ ζ|` is positive. -/
+/-- The real derivative $`(a, b) = d\varphi(1, 0)` of the end lift $`\varphi` of a PSS plane at
+{lean}`ζ` satisfies $`a^2 + b^2 = (2\pi |\varphi \zeta|)^2`, and $`2\pi |\varphi \zeta|` is
+positive. -/
 private theorem sq_add_sq_fderiv_realChart_cylindricalEndLift (p : PSSPlane) (ζ : ℝ × ℝ) :
     (fderiv ℝ (realChart p.cylindricalEndLift) ζ stdComplexLineReal).1 ^ 2 +
         (fderiv ℝ (realChart p.cylindricalEndLift) ζ stdComplexLineReal).2 ^ 2 =
@@ -317,12 +332,13 @@ private theorem sq_add_sq_fderiv_realChart_cylindricalEndLift (p : PSSPlane) (ζ
       exact p.cylindricalEndLift_ne_zero _
     exact mul_pos Real.two_pi_pos (norm_pos_iff.2 hne)
 
-/-- **The zeroth-order part of the linearized operator in end coordinates.** Let `u` solve the
-Floer equation for the perturbation of the PSS plane `p` at the point `w = φ(ζ)` of the end, with
-`ε s ≥ 2`, where `φ` is the end lift, and let each `H(t)` be `C²`. Then the zeroth-order part
-`C_end(ζ)` of the linearized operator of the end datum `H(t) dt` along `u ∘ φ`, with the
-structures `J ∘ φ`, is `a C(w) - b J C(w)`, where `C(w)` is the zeroth-order part in the coordinate
-of `ℂ`, `J = J(w, u w)` and `(a, b) = dφ (1, 0)`. -/
+/-- *The zeroth-order part of the linearized operator in end coordinates.* Let {lean}`u` solve the
+Floer equation for the perturbation of the PSS plane {lean}`p` at the point $`w = \varphi(\zeta)` of
+the end, with $`\varepsilon s \ge 2`, where $`\varphi` is the end lift, and let each $`H(t)` be
+$`C^2`. Then the zeroth-order part $`C_{\mathrm{end}}(\zeta)` of the linearized operator of the end
+datum $`H(t)\,dt` along $`u \circ \varphi`, with the structures $`J \circ \varphi`, is
+$`a C(w) - b J C(w)`, where $`C(w)` is the zeroth-order part in the coordinate of $`\mathbb{C}`,
+$`J = J(w, u(w))` and $`(a, b) = d\varphi(1, 0)`. -/
 theorem floerLinearizationCoeff_comp_realChart_cylindricalEndLift_apply (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ∀ t, ContDiff ℝ 2 (H t))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {u : ℝ × ℝ → V} {ζ : ℝ × ℝ}
@@ -354,12 +370,13 @@ theorem floerLinearizationCoeff_comp_realChart_cylindricalEndLift_apply (ω : Sy
   simpa only [sub_apply, smul_apply,
     ContinuousLinearMap.comp_apply, LinearMap.coe_toContinuousLinearMap'] using h
 
-/-- **The zeroth-order part of the linearized operator on the end.** Let `u` solve the Floer
-equation for the perturbation of the PSS plane `p` at the point `w = φ(ζ)` of the end, with
-`ε s ≥ 2`, where `φ` is the end lift, and let each `H(t)` be `C²`. Then the zeroth-order part
-`C(w)` of the linearized operator in the coordinate of `ℂ` is controlled by the zeroth-order part
-`C_end(ζ)` of the linearized operator of the end datum `H(t) dt` along `u ∘ φ`, with the factor
-`2π |w|` of the end lift: `2π |w| ‖C(w)‖ ≤ (1 + ‖J(w, u w)‖) ‖C_end(ζ)‖`. -/
+/-- *The zeroth-order part of the linearized operator on the end.* Let {lean}`u` solve the Floer
+equation for the perturbation of the PSS plane {lean}`p` at the point $`w = \varphi(\zeta)` of the
+end, with $`\varepsilon s \ge 2`, where $`\varphi` is the end lift, and let each $`H(t)` be $`C^2`.
+Then the zeroth-order part $`C(w)` of the linearized operator in the coordinate of $`\mathbb{C}` is
+controlled by the zeroth-order part $`C_{\mathrm{end}}(\zeta)` of the linearized operator of the end
+datum $`H(t)\,dt` along $`u \circ \varphi`, with the factor $`2\pi |w|` of the end lift:
+$`2\pi |w| \|C(w)\| \le (1 + \|J(w, u(w))\|) \|C_{\mathrm{end}}(\zeta)\|`. -/
 theorem mul_norm_floerLinearizationCoeff_cylindricalEndLift_le (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ∀ t, ContDiff ℝ 2 (H t))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {u : ℝ × ℝ → V} {ζ : ℝ × ℝ}
@@ -385,14 +402,17 @@ theorem mul_norm_floerLinearizationCoeff_cylindricalEndLift_le (ω : SymplecticF
   exact (J _ _).mul_opNorm_le_of_eq_smul_sub_smul
     (ω.floerLinearizationCoeff_comp_realChart_cylindricalEndLift_apply hH hHs hζ hu hfl) hdet hr
 
-/-- **The zeroth-order parts of two PSS-plane perturbations on the end.** Let `u` solve the Floer
-equations for the perturbations of the PSS plane `p` given by two period-one Hamiltonians `H` and
-`H'`, with each `H(t)` and `H'(t)` of class `C²`, for the same structures `J` at the point
-`w = φ(ζ)` of the end, with `ε s ≥ 2`. Then the difference of the zeroth-order parts `C(w)` and
-`C'(w)` of the linearized operators in the coordinate of `ℂ` is controlled by the difference of the
-zeroth-order parts `C_end(ζ)` and `C'_end(ζ)` of the linearized operators of the end data
-`H(t) dt` and `H'(t) dt` along `u ∘ φ`, with the factor `2π |w|` of the end lift:
-`2π |w| ‖C(w) - C'(w)‖ ≤ (1 + ‖J(w, u w)‖) ‖C_end(ζ) - C'_end(ζ)‖`. -/
+/-- *The zeroth-order parts of two PSS-plane perturbations on the end.* Let {lean}`u` solve the
+Floer equations for the perturbations of the PSS plane {lean}`p` given by two period-one
+Hamiltonians {lean}`H` and {lean}`H'`, with each $`H(t)` and $`H'(t)` of class $`C^2`, for the same
+structures {lean}`J` at the point $`w = \varphi(\zeta)` of the end, with $`\varepsilon s \ge 2`.
+Then the difference of the zeroth-order parts $`C(w)` and $`C'(w)` of the linearized operators in
+the coordinate of $`\mathbb{C}` is controlled by the difference of the zeroth-order parts
+$`C_{\mathrm{end}}(\zeta)` and $`C'_{\mathrm{end}}(\zeta)` of the linearized operators of the end
+data $`H(t)\,dt` and $`H'(t)\,dt` along $`u \circ \varphi`, with the factor $`2\pi |w|` of the end
+lift:
+$`2\pi |w| \|C(w) - C'(w)\| \le (1 + \|J(w, u(w))\|) \|C_{\mathrm{end}}(\zeta) - C'_{\mathrm{end}}(\zeta)\|`.
+-/
 theorem mul_norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_cylindricalEndLift_le
     (ω : SymplecticForm V) {H' : ℝ → V → ℝ} (hH : Periodic H 1) (hH' : Periodic H' 1)
     (hHs : ∀ t, ContDiff ℝ 2 (H t)) (hHs' : ∀ t, ContDiff ℝ 2 (H' t))
@@ -437,12 +457,13 @@ theorem mul_norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_cylindrical
     sub_apply, map_sub, smul_sub, smul_sub]
   abel
 
-/-- **The coefficient field on conformal jets on the end.** Let `u` solve the Floer equation for
-the perturbation of the PSS plane `p` at the point `w = φ(ζ)` of the end, with `ε s ≥ 2`, for a
-period-one Hamiltonian `H` with each `H(t)` of class `C²`, and let the structures at `w` be
-`J(w, ·) = J_q(t)`. If `B` bounds the coefficient field on jets of the end datum `H(t) dt`, with the
-structures `J_q(t)`, along `u ∘ φ` at `ζ`, then the coefficient field on the conformal jets of the
-cylindrical weight is at most `1 + B + (1 + B) B / π` at `w`. -/
+/-- *The coefficient field on conformal jets on the end.* Let {lean}`u` solve the Floer equation for
+the perturbation of the PSS plane {lean}`p` at the point $`w = \varphi(\zeta)` of the end, with
+$`\varepsilon s \ge 2`, for a period-one Hamiltonian {lean}`H` with each $`H(t)` of class $`C^2`,
+and let the structures at $`w` be $`J(w, \cdot) = J_q(t)`. If {lean}`B` bounds the coefficient field
+on jets of the end datum $`H(t)\,dt`, with the structures $`J_q(t)`, along $`u \circ \varphi` at
+{lean}`ζ`, then the coefficient field on the conformal jets of the cylindrical weight is at most
+$`1 + B + (1 + B) B / \pi` at $`w`. -/
 theorem norm_floerConformalJetCoeff_cylindricalEndLift_le (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ∀ t, ContDiff ℝ 2 (H t))
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Jq : ℝ → V → AlmostComplexStructure V}
@@ -471,14 +492,15 @@ theorem norm_floerConformalJetCoeff_cylindricalEndLift_le (ω : SymplecticForm V
   exact (p.inv_sqrt_cylindricalWeight_cylindricalEndLift_le_two_mul_norm hζ).trans_eq
     (by field_simp)
 
-/-- **Two PSS-plane perturbations on the end.** Let `(J, H)` and `(J', H')` be the data of the PSS
-plane `p` for two period-one Hamiltonians `H` and `H'`, with each `H(t)` and `H'(t)` of class `C²`,
-at the point `w = φ(ζ)` of the end, with `ε s ≥ 2`, and with the same structures
-`J(w, ·) = J'(w, ·) = J_q(t)` there. If `u` solves both Floer equations at `w`, the coefficient
-fields on the conformal jets of the cylindrical weight of the two linearized operators differ at
-`w` by at most `(1 + ‖J_q(t)(u w)‖) / π` times the difference of the zeroth-order parts `C_end`
-of the linearized operators of the end data `H(t) dt` and `H'(t) dt` along `u ∘ φ`, with the
-structures `J_q(t)`. -/
+/-- *Two PSS-plane perturbations on the end.* Let $`(J, H)` and $`(J', H')` be the data of the PSS
+plane {lean}`p` for two period-one Hamiltonians {lean}`H` and {lean}`H'`, with each $`H(t)` and
+$`H'(t)` of class $`C^2`, at the point $`w = \varphi(\zeta)` of the end, with
+$`\varepsilon s \ge 2`, and with the same structures $`J(w, \cdot) = J'(w, \cdot) = J_q(t)` there.
+If {lean}`u` solves both Floer equations at $`w`, the coefficient fields on the conformal jets of
+the cylindrical weight of the two linearized operators differ at $`w` by at most
+$`(1 + \|J_q(t)(u w)\|) / \pi` times the difference of the zeroth-order parts $`C_{\mathrm{end}}` of
+the linearized operators of the end data $`H(t)\,dt` and $`H'(t)\,dt` along $`u \circ \varphi`, with
+the structures $`J_q(t)`. -/
 theorem mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_cylindricalEndLift_le
     (ω : SymplecticForm V) {H' : ℝ → V → ℝ} (hH : Periodic H 1) (hH' : Periodic H' 1)
     (hHs : ∀ t, ContDiff ℝ 2 (H t)) (hHs' : ∀ t, ContDiff ℝ 2 (H' t))
@@ -543,15 +565,17 @@ theorem mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_cylindricalEn
     _ ≤ π * (2 * ‖Complex.equivRealProdCLM.symm w‖ * _) := by gcongr
     _ = _ := by ring
 
-/-- **The linearized operator of a PSS plane is bounded on `W^{1,2}`.** Let `H` be a jointly `C²`
-period-one Hamiltonian, let `u` be `C¹` on the plane, and let the almost complex structures
-`J(z, ·)` be `C¹` along the graph of `u`. Suppose that on the part `ε s ≥ T` of the end, read
-through the end lift `φ`, the structures are a `C¹` family `J_q(t)` of the angular
-coordinate `t`, `u` is bounded and solves the Floer equation for the perturbation of the plane, and
-the slice defect `∂t (u ∘ φ) - X_{H(t)}(u ∘ φ)` of the end datum is bounded. Then the coefficient
-field of the linearized Floer operator on the conformal jets of the cylindrical weight is
-essentially bounded on the plane, so that `TauCeti.SymplecticForm.floerConformalSobolevOperator`
-realizes `D_u` from `W^{1,2}(ℂ, V)` to `L²(ℂ, V)`. -/
+/-- *The linearized operator of a PSS plane is bounded on $`W^{1,2}`.* Let {lean}`H` be a jointly
+$`C^2` period-one Hamiltonian, let {lean}`u` be $`C^1` on the plane, and let the almost complex
+structures $`J(z, \cdot)` be $`C^1` along the graph of {lean}`u`. Suppose that on the part
+$`\varepsilon s \ge T` of the end, read through the end lift $`\varphi`, the structures are a $`C^1`
+family $`J_q(t)` of the angular coordinate $`t`, {lean}`u` is bounded and solves the Floer equation
+for the perturbation of the plane, and the slice defect
+$`\partial t (u \circ \varphi) - X_{H(t)}(u \circ \varphi)` of the end datum is bounded. Then the
+coefficient field of the linearized Floer operator on the conformal jets of the cylindrical weight
+is essentially bounded on the plane, so that
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` realizes $`D_u` from
+$`W^{1,2}(\mathbb{C}, V)` to $`L^2(\mathbb{C}, V)`. -/
 theorem memLp_floerConformalJetCoeff_pssPlane (ω : SymplecticForm V) (hH : Periodic H 1)
     (hHs : ContDiff ℝ 2 (uncurry H)) {J : ℝ × ℝ → V → AlmostComplexStructure V}
     {u : ℝ × ℝ → V}
@@ -609,13 +633,13 @@ theorem memLp_floerConformalJetCoeff_pssPlane (ω : SymplecticForm V) (hH : Peri
 
 variable {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
 
-/-- **The semi-Fredholm estimate in the norm of `W^{1,2}`.** Let the coefficient field of the
-linearized Floer operator `D_u` on conformal jets be essentially bounded on the plane, and let `D_u`
-satisfy the semi-Fredholm estimate of a PSS plane, with the `W^{1,2}` norm of the cylinder on the
-end `ε s > R` and of the plane on the disc `|w| ≤ exp (2π R)`, up to an `L²` norm on the disc
-`K = {|w| ≤ exp (2π (R + 1))}`. Then the realization of `D_u` on `W^{1,2}` satisfies the estimate
-`‖x‖ ≤ A (‖D_u x‖ + ‖√ρ ξ‖_{L²(K)})` on the jets `x` of test sections that Peetre's argument
-needs. -/
+/-- *The semi-Fredholm estimate in the norm of $`W^{1,2}`.* Let the coefficient field of the
+linearized Floer operator $`D_u` on conformal jets be essentially bounded on the plane, and let
+$`D_u` satisfy the semi-Fredholm estimate of a PSS plane, with the $`W^{1,2}` norm of the cylinder
+on the end $`\varepsilon s > R` and of the plane on the disc $`|w| \le \exp (2\pi R)`, up to an
+$`L^2` norm on the disc $`K = \{|w| \le \exp(2\pi (R + 1))\}`. Then the realization of $`D_u` on
+$`W^{1,2}` satisfies the estimate $`\|x\| \le A (\|D_u x\| + \|\sqrt{\rho} \xi\|_{L^2(K)})` on the
+jets $`x` of test sections that Peetre's argument needs. -/
 private theorem exists_norm_le_floerConformalSobolevOperator_pssPlane (ω : SymplecticForm V)
     (p : PSSPlane)
     (hM : MemLp (ω.floerConformalJetCoeff PSSPlane.cylindricalWeight J Ks Kt u) ∞
@@ -651,19 +675,20 @@ private theorem exists_norm_le_floerConformalSobolevOperator_pssPlane (ω : Symp
   nlinarith [mul_le_mul_of_nonneg_left (hest hξs hξc) (show (0 : ℝ) ≤ 4 * π ^ 2 by positivity),
     mul_le_mul_of_nonneg_left hEp0 (show (0 : ℝ) ≤ 4 * π ^ 2 - 1 by linarith)]
 
-/-- **The linearized operator of a PSS plane has finite-dimensional kernel on `W^{1,2}`.** Let the
-coefficient field of `D_u` on the conformal jets of the cylindrical weight be essentially bounded
-on the plane (`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_pssPlane`), and let `D_u`
-satisfy the semi-Fredholm estimate of the PSS plane `p`: for some `C` and `R`, every `C²` section
-`ξ` of compact support satisfies
+/-- *The linearized operator of a PSS plane has finite-dimensional kernel on $`W^{1,2}`.* Let the
+coefficient field of $`D_u` on the conformal jets of the cylindrical weight be essentially bounded
+on the plane ({name}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_pssPlane`), and let $`D_u`
+satisfy the semi-Fredholm estimate of the PSS plane {lean}`p`: for some {lean}`C` and {lean}`R`,
+every $`C^2` section $`\xi` of compact support satisfies
 
-`∫_{ε s > R} (‖∂s (ξ ∘ φ)‖² + ‖∂t (ξ ∘ φ)‖² + ‖ξ ∘ φ‖²) +`
-`  ∫_{‖w‖ ≤ e^{2πR}} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{‖w‖ ≤ e^{2π (R + 1)}} ‖ξ‖²)`,
+$`\int_{\varepsilon s > R} (\|\partial s (\xi \circ \varphi)\|^2 + \|\partial t (\xi \circ \varphi)\|^2 + \|\xi \circ \varphi\|^2) +`
+$`\int_{\|w\| \le e^{2\pi R}} (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{\|w\| \le e^{2\pi (R + 1)}} \|\xi\|^2\right)`,
 
-the first integral over `{s | ε s > R} × [0, 1]` in the cylinder coordinates of the end lift `φ`,
-as for a finite-energy plane
-(`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`).
-Then the realization of `D_u` from `W^{1,2}(ℂ, V)` to `L²(ℂ, V)` has finite-dimensional kernel. -/
+the first integral over $`\{s \mid \varepsilon s > R\} \times [0, 1]` in the cylinder coordinates of
+the end lift $`\varphi`, as for a finite-energy plane
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.SemiFredholm")}`TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`).
+Then the realization of $`D_u` from $`W^{1,2}(\mathbb{C}, V)` to $`L^2(\mathbb{C}, V)` has
+finite-dimensional kernel. -/
 theorem finiteDimensional_ker_floerConformalSobolevOperator_pssPlane
     (ω : SymplecticForm V) (p : PSSPlane)
     (hM : MemLp (ω.floerConformalJetCoeff PSSPlane.cylindricalWeight J Ks Kt u) ∞
@@ -685,10 +710,10 @@ theorem finiteDimensional_ker_floerConformalSobolevOperator_pssPlane
   exact finiteDimensional_ker_of_estimate isWeight_cylindricalWeight
     (isCompact_setOf_norm_equivRealProdCLM_symm_le _) (subset_univ _) _ hA
 
-/-- **The linearized operator of a PSS plane has closed range on `W^{1,2}`.** Under the
+/-- *The linearized operator of a PSS plane has closed range on $`W^{1,2}`.* Under the
 hypotheses of
-`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pssPlane`, the
-realization of `D_u` from `W^{1,2}(ℂ, V)` to `L²(ℂ, V)` has closed range. -/
+{name}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pssPlane`, the
+realization of $`D_u` from $`W^{1,2}(\mathbb{C}, V)` to $`L^2(\mathbb{C}, V)` has closed range. -/
 theorem isClosed_range_floerConformalSobolevOperator_pssPlane
     (ω : SymplecticForm V) (p : PSSPlane)
     (hM : MemLp (ω.floerConformalJetCoeff PSSPlane.cylindricalWeight J Ks Kt u) ∞

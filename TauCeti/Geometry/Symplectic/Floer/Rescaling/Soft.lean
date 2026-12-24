@@ -12,81 +12,89 @@ import TauCeti.Analysis.Normed.Module.Ball.Rescale
 import TauCeti.Geometry.Manifold.ContMDiff.AddSmul
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of Floer solutions rescaled at a bubbling point
 
-At a point `z₀` where the energy of Floer solutions `uₙ` concentrates, Gromov–Floer compactness
-builds the bubble tree by rescaling: for centres `cₙ → z₀` and scales `εₙ → 0⁺` the rescaled maps
-`u'ₙ(w) = uₙ(cₙ + εₙ w)` solve the Floer equation for the rescaled perturbation `εₙ K(cₙ + εₙ w)`
-and the structures `J(cₙ + εₙ w, ·)`
-(`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_rescale_iff`),
-and they have the same energy as `uₙ` over corresponding sets
-(`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_rescale`). The centres and scales of the bubble
-tree are those of a *soft* rescaling
-(`TauCeti.exists_setIntegral_ball_inter_eq_and_le_of_tendsto_setIntegral_ball`), at which a fixed
-part `a` of the concentrating mass is first captured by a ball; unlike the Hofer rescaling of
-`TauCeti.Geometry.Symplectic.Floer.Rescaling.Limit`, their energy densities are not bounded, and
-the rescaled maps may bubble again. This file proves that they converge off finitely many points,
-also when the solutions belong to a family: `uₙ` solves the Floer equation for data `K_p`, `J_p`
-depending on a parameter `p`, at parameters `pₙ → p₀`, as along the one-parameter families of Floer
-data (continuation, exchange, associativity, capping) whose moduli spaces compactness treats over a
-parameter window.
+At a point $`z_0` where the energy of Floer solutions $`u_n` concentrates, Gromov–Floer compactness
+builds the bubble tree by rescaling: for centres $`c_n \to z_0` and scales $`\varepsilon_n \to 0^+`
+the rescaled maps $`u'_n(w) = u_n(c_n + \varepsilon_n w)` solve the Floer equation for the rescaled
+perturbation $`\varepsilon_n K(c_n + \varepsilon_n w)` and the structures
+$`J(c_n + \varepsilon_n w, \cdot)`
+({name}`TauCeti.SmoothTwoForm.isComplexLinearMap_perturbedMFDeriv_rescale_iff`), and they have the
+same energy as $`u_n` over corresponding sets
+({name}`TauCeti.SmoothTwoForm.lintegral_floerEnergyDensity_rescale`). The centres and scales of the
+bubble tree are those of a _soft_ rescaling
+({name (scope := "TauCeti.MeasureTheory.Integral.SoftRescaling")}`TauCeti.exists_setIntegral_ball_inter_eq_and_le_of_tendsto_setIntegral_ball`),
+at which a fixed part $`a` of the concentrating mass is first captured by a ball; unlike the Hofer
+rescaling of {module -checked}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Limit`, their energy
+densities are not bounded, and the rescaled maps may bubble again. This file proves that they
+converge off finitely many points, also when the solutions belong to a family: $`u_n` solves the
+Floer equation for data $`K_p`, $`J_p` depending on a parameter $`p`, at parameters $`p_n \to p_0`,
+as along the one-parameter families of Floer data (continuation, exchange, associativity, capping)
+whose moduli spaces compactness treats over a parameter window.
 
-**Compactness of the rescaled maps** (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset_parametric`).
-Let `M` be a closed manifold with a nondegenerate two-form `ω`, and let the Floer data `J_p`,
-`K_{s,p}`, `K_{t,p}` be jointly `C²` in the parameter and in the charts of `M` near
-`C × closedBall z₀ ρ`, for a neighbourhood `C` of `p₀`, with the structures tamed by `ω`. For each
-radius `R > 0` there is a threshold `δ > 0` with the following property. Let `uₙ` be smooth Floer
-solutions on `B_ρ(z₀)` for the data at parameters `pₙ → p₀`, of energy at most `A`, and let
-`εₙ → 0⁺` and `cₙ → z₀`. Then along a subsequence there are a finite set `Z ⊆ B_R(0)` and a map
-`v`, such that on `B_R(0) \ Z`
+*Compactness of the rescaled maps* (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset_parametric)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset_parametric`).
+Let $`M` be a closed manifold with a nondegenerate two-form $`\omega`, and let the Floer data
+$`J_p`, $`K_{s,p}`, $`K_{t,p}` be jointly $`C^2` in the parameter and in the charts of $`M` near
+$`C \times \operatorname{closedBall}(z_0, \rho)`, for a neighbourhood $`C` of $`p_0`, with the
+structures tamed by $`\omega`. For each radius $`R > 0` there is a threshold $`\delta > 0` with the
+following property. Let $`u_n` be smooth Floer solutions on $`B_{\rho}(z_0)` for the data at
+parameters $`p_n \to p_0`, of energy at most $`A`, and let $`\varepsilon_n \to 0^+` and
+$`c_n \to z_0`. Then along a subsequence there are a finite set $`Z \subseteq B_R(0)` and a map
+$`v`, such that on $`B_R(0) \setminus Z`
 
-* the rescaled maps `u'ₙ` converge to `v` in `C¹`: through an injective map `e : M → F` such as the
-  Whitney embedding, and in every chart;
-* `v` is holomorphic for the structure `J_{p₀}(z₀, ·)` frozen at the limit parameter and the
+* the rescaled maps $`u'_n` converge to $`v` in $`C^1`: through an injective map $`e : M \to F` such
+  as the Whitney embedding, and in every chart;
+* $`v` is holomorphic for the structure $`J_{p_0}(z_0, \cdot)` frozen at the limit parameter and the
   bubbling point, with no perturbation, and has finite area;
-* every point `z ∈ Z` carries a mass `m z ≥ δ`: for small `r > 0` the energies of `uₙ` over the
-  discs `B_{εₙ r}(cₙ + εₙ z)` converge to `m z` plus the area of `v` over the punctured disc
-  `B_r(z) \ {z}`;
-* the area of `v` and the masses together are at most `A`.
+* every point $`z \in Z` carries a mass $`m z \ge \delta`: for small $`r > 0` the energies of $`u_n`
+  over the discs $`B_{\varepsilon_n r}(c_n + \varepsilon_n z)` converge to $`m(z)` plus the area of
+  $`v` over the punctured disc $`B_r(z) \setminus \{z\}`;
+* the area of $`v` and the masses together are at most $`A`.
 
-The rescaled data `((p, c), ε) ↦ (ε K_p(c + ε w), J_p(c + ε w, ·))` form a family over the
-parameter `((p, c), ε)`, `C²` in the charts of `M` wherever `(p, c + ε w)` lies near
-`C × closedBall z₀ ρ` (`TauCeti.Floer.contDiffOn_almostComplexInChartAt_rescale`,
-`TauCeti.SmoothTwoForm.contDiffOn_hamiltonianVectorFieldInChartAt_rescale`), which at
-`((p₀, z₀), 0)` is the unperturbed equation of `J_{p₀}(z₀, ·)`. The statement is therefore
+The rescaled data
+$`((p, c), \varepsilon) \mapsto (\varepsilon K_p(c + \varepsilon w), J_p(c + \varepsilon w, \cdot))`
+form a family over the parameter $`((p, c), \varepsilon)`, $`C^2` in the charts of $`M` wherever
+$`(p, c + \varepsilon w)` lies near $`C \times \operatorname{closedBall}(z_0, \rho)`
+({name}`TauCeti.Floer.contDiffOn_almostComplexInChartAt_rescale`,
+{name}`TauCeti.SmoothTwoForm.contDiffOn_hamiltonianVectorFieldInChartAt_rescale`), which at
+$`((p_0, z_0), 0)` is the unperturbed equation of $`J_{p_0}(z_0, \cdot)`. The statement is therefore
 Gromov–Floer compactness over a compact window of parameters
-(`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`),
-upgraded to `C¹` convergence
-(`contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric`) and to the
-accounting of the energy at the bubbling points
-(`exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le` in
-`TauCeti.SmoothTwoForm.IsNondegenerate`),
-with the energies of the rescaled maps read back as energies of `uₙ`
-(`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_rescale_ball`). For data that do not depend
-on a parameter the statement is
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset`, the
-case of the one-point parameter space `Unit`.
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendsto_tendstoLocallyUniformlyOn_comp_subseq_off_finset`),
+upgraded to $`C^1` convergence
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric)}`contMDiffOn_and_isComplexLinearMap_of_eventually_floerEnergyDensity_le_parametric`)
+and to the accounting of the energy at the bubbling points
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le)}`exists_strictMono_tendsto_setIntegral_floerEnergyDensity_ball_and_setIntegral_add_sum_le`
+in {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), with the energies of the rescaled maps read back
+as energies of $`u_n` ({name}`TauCeti.SmoothTwoForm.setIntegral_floerEnergyDensity_rescale_ball`).
+For data that do not depend on a parameter the statement is
+{forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset`,
+the case of the one-point parameter space {name}`Unit`.
 
-The masses are stated through the energies of `uₙ` over the discs `B_{εₙ r}(cₙ + εₙ z)` so that
-they can be compared with the energies a soft rescaling controls. When the centres and scales come
-from a soft rescaling with captured energy `a` and asymptotic energy `b` outside `B_{εₙ}(cₙ)`, the
-masses are at most `a` at every point of `Z`
-(`TauCeti.le_of_tendsto_setIntegral_ball_add_smul_of_setIntegral_ball_inter_le`) and at most `b` at
-the points of `Z` outside the closed unit ball `closedBall 0 1`
-(`TauCeti.le_of_tendsto_setIntegral_ball_add_smul_of_one_lt_norm`). Since every bubbling point
-carries a bubble of area at most its mass
-(`TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration`), a `b` below the least area of a
-bubble leaves no bubbling point outside `closedBall 0 1`: there the next level of the bubble tree
-forms. As elsewhere for maps of `ℝ × ℝ`, balls are taken for its sup norm, so `B_R(0)` and
-`closedBall 0 1` are squares.
+The masses are stated through the energies of $`u_n` over the discs
+$`B_{\varepsilon_n r}(c_n + \varepsilon_n z)` so that they can be compared with the energies a soft
+rescaling controls. When the centres and scales come from a soft rescaling with captured energy $`a`
+and asymptotic energy $`b` outside $`B_{\varepsilon_n}(c_n)`, the masses are at most $`a` at every
+point of $`Z`
+({name (scope := "TauCeti.MeasureTheory.Integral.SoftRescaling")}`TauCeti.le_of_tendsto_setIntegral_ball_add_smul_of_setIntegral_ball_inter_le`)
+and at most $`b` at the points of $`Z` outside the closed unit ball
+$`\operatorname{closedBall}(0, 1)`
+({name (scope := "TauCeti.MeasureTheory.Integral.SoftRescaling")}`TauCeti.le_of_tendsto_setIntegral_ball_add_smul_of_one_lt_norm`).
+Since every bubbling point carries a bubble of area at most its mass
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Rescaling.Concentration`), a $`b` below the
+least area of a bubble leaves no bubbling point outside $`\operatorname{closedBall}(0, 1)`: there
+the next level of the bubble tree forms. As elsewhere for maps of $`\mathbb{R} \times \mathbb{R}`,
+balls are taken for its sup norm, so $`B_R(0)` and $`\operatorname{closedBall}(0, 1)` are squares.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.7 (the soft rescaling at a bubbling point) and
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.7 (the soft rescaling at a bubbling point) and
   the proof of Theorem 5.3.1 (the convergence of the softly rescaled curves off finitely many
   points of the closed unit disc).
 -/
@@ -107,7 +115,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 /-! ### The window of rescaled parameters -/
 
-/-- A scale `ε ≤ min 1 (ρ / (4R))` of the window shrinks the radius `R > 0` to at most `ρ / 4`. -/
+/-- A scale $`\varepsilon \le \min 1 (\rho / (4R))` of the window shrinks the radius $`R > 0` to at
+most $`\rho / 4`. -/
 private theorem mul_le_div_four_of_le_min {ε ρ R : ℝ} (hR : 0 < R)
     (hε : ε ≤ min 1 (ρ / (4 * R))) : ε * R ≤ ρ / 4 := by
   have h := (le_div_iff₀ (by positivity : (0 : ℝ) < 4 * R)).1 (hε.trans (min_le_right _ _))
@@ -119,13 +128,13 @@ variable {Ks Kt : ℝ × ℝ → M → ℝ} {J : ℝ × ℝ → (x : M) → Almo
   {U : Set (ℝ × ℝ)}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **One rescaled Floer solution.** Let `u` be a smooth Floer solution on `B_ρ(z₀)` with
-integrable energy density of integral at most `A`, for data whose Hamiltonian vector fields read in
-the charts are continuous on `U ⊇ closedBall z₀ ρ` and whose structures are tamed by `ω` there. For
-a centre `s` within `ρ / 4` of `z₀` and a scale `0 < ε ≤ min 1 (ρ / (4R))`, the rescaled map
-`w ↦ u(s + ε w)` is smooth on `B_R(0)` and solves the rescaled equation there, and its energy
-density for the rescaled perturbation is continuous and integrable on `B_R(0)`, of integral at
-most `A`. -/
+/-- *One rescaled Floer solution.* Let {lean}`u` be a smooth Floer solution on $`B_{\rho}(z_0)` with
+integrable energy density of integral at most {lean}`A`, for data whose Hamiltonian vector fields
+read in the charts are continuous on {lean}`U ⊇ closedBall z₀ ρ` and whose structures are tamed by
+{lean}`ω` there. For a centre {lean}`s` within $`\rho / 4` of {lean}`z₀` and a scale
+$`0 < \varepsilon \le \min 1 (\rho / (4R))`, the rescaled map $`w \mapsto u(s + \varepsilon w)` is
+smooth on $`B_R(0)` and solves the rescaled equation there, and its energy density for the rescaled
+perturbation is continuous and integrable on $`B_R(0)`, of integral at most {lean}`A`. -/
 private theorem rescale_floer_solution (hω : ω.IsNondegenerate) {z₀ : ℝ × ℝ} {ρ R : ℝ}
     (hρ : 0 < ρ) (hR : 0 < R) (hρU : closedBall z₀ ρ ⊆ U)
     (hXs : ∀ α, ContinuousOn (ω.hamiltonianVectorFieldInChartAt α Ks)
@@ -189,35 +198,39 @@ section Parametric
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   {Ks Kt : P → ℝ × ℝ → M → ℝ} {J : P → ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
 
-/-- **Floer solutions of a family, rescaled at a point, converge off finitely many points.** Let
-`ω` be a nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed symplectic
-manifold. Let the structures `J_p(z, x)` and the Hamiltonian vector fields of `K_{s,p}` and
-`K_{t,p}` depend on a parameter `p` of a finite-dimensional normed space `P`, and, read in the
-chart at every point, be jointly `C²` on `W × (extChartAt I α).target` for an open set
-`W ⊆ P × (ℝ × ℝ)` containing `C × closedBall z₀ ρ`, `ρ > 0`, where `C` is a neighbourhood of `p₀`,
-with `J_p(z, x)` tamed by `ω` for `p ∈ C` and `z ∈ closedBall z₀ ρ`. Let `e : M → F` be an injective
+/-- *Floer solutions of a family, rescaled at a point, converge off finitely many points.* Let
+{lean}`ω` be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, such as a closed
+symplectic manifold. Let the structures $`J_p(z, x)` and the Hamiltonian vector fields of $`K_{s,p}`
+and $`K_{t,p}` depend on a parameter $`p` of a finite-dimensional normed space {lean}`P`, and, read
+in the chart at every point, be jointly $`C^2` on
+{lean}`∀ α : M, W ×ˢ (extChartAt I α).target ⊆ Set.univ` for an open set
+$`W \subseteq P \times (\mathbb{R} \times \mathbb{R})` containing {lean}`C × closedBall z₀ ρ`,
+$`\rho > 0`, where {lean}`C` is a neighbourhood of {lean}`p₀`, with $`J_p(z, x)` tamed by {lean}`ω`
+for $`p \in C` and $`z \in \operatorname{closedBall}(z_0, \rho)`. Let $`e : M \to F` be an injective
 differentiable map, such as the Whitney embedding, with the structures uniformly tame with respect
-to `e`, `c ‖d e v‖² ≤ ω(v, J_p v)` with `c > 0`, and the pushforwards `d e (X_{K_{s,p}})`,
-`d e (X_{K_{t,p}})` at most `B` there. For every `R > 0` there is a threshold `δ > 0` with the
-following property.
+to {lean}`e`, $`c \|d e\, v\|^2 \le \omega(v, J_p v)` with $`c > 0`, and the pushforwards
+$`d e(X_{K_{s,p}})`, $`d e(X_{K_{t,p}})` at most {lean}`B` there. For every $`R > 0` there is a
+threshold $`\delta > 0` with the following property.
 
-Let `uₙ` be smooth solutions on `B_ρ(z₀)` of the Floer equation `(du - X_{K_{pₙ}})^{0,1} = 0` for
-`J_{pₙ}`, with parameters `pₙ → p₀`, integrable energy densities of integral at most `A`, and let
-`εₙ → 0⁺` and `sₙ → z₀`. Then there are a subsequence `φ`, a finite set `Z ⊆ B_R(0)`, a map `v` and
-masses `m` such that, for the rescaled maps `u'ₙ(w) = u_{φ n}(s_{φ n} + ε_{φ n} w)`,
+Let $`u_n` be smooth solutions on $`B_{\rho}(z_0)` of the Floer equation
+$`(du - X_{K_{p_n}})^{0,1} = 0` for $`J_{p_n}`, with parameters $`p_n \to p_0`, integrable energy
+densities of integral at most $`A`, and let $`\varepsilon_n \to 0^+` and $`s_n \to z_0`. Then there
+are a subsequence $`\varphi`, a finite set $`Z \subseteq B_R(0)`, a map $`v` and masses $`m` such
+that, for the rescaled maps $`u'_n(w) = u_{\varphi n}(s_{\varphi n} + \varepsilon_{\varphi n} w)`,
 
-* every point of `Z` carries a mass `m z ≥ δ`;
-* on `B_R(0) \ Z` the maps `u'ₙ` converge to `v` in `C¹`: locally uniformly through `e`, pointwise
-  in `M`, and with their derivatives in every chart;
-* `v` is `C¹` and holomorphic for the structure `J_{p₀}(z₀, ·)` frozen at the limit parameter and
-  at `z₀`, with no perturbation, and its area density is integrable over `B_R(0) \ Z`;
-* for `z ∈ Z` and small `r > 0`, the energies of `u_{φ n}` over the discs
-  `B_{ε_{φ n} r}(s_{φ n} + ε_{φ n} z)` converge to `m z` plus the area of `v` over
-  `B_r(z) \ {z}`;
-* the area of `v` over `B_R(0) \ Z` and the masses together are at most `A`.
+* every point of $`Z` carries a mass $`m z \ge \delta`;
+* on $`B_R(0) \setminus Z` the maps $`u'_n` converge to $`v` in $`C^1`: locally uniformly through
+  {lean}`e`, pointwise in {lean}`M`, and with their derivatives in every chart;
+* $`v` is $`C^1` and holomorphic for the structure $`J_{p_0}(z_0, \cdot)` frozen at the limit
+  parameter and at {lean}`z₀`, with no perturbation, and its area density is integrable over
+  $`B_R(0) \setminus Z`;
+* for $`z \in Z` and small $`r > 0`, the energies of $`u_{\varphi n}` over the discs
+  $`B_{\varepsilon_{\varphi n} r}(s_{\varphi n} + \varepsilon_{\varphi n} z)` converge to $`m(z)`
+  plus the area of $`v` over $`B_r(z) \setminus \{z\}`;
+* the area of $`v` over $`B_R(0) \setminus Z` and the masses together are at most $`A`.
 
-The threshold depends on the data and on `R`, not on the solutions, their parameters, the centres
-or the scales. -/
+The threshold depends on the data and on {lean}`R`, not on the solutions, their parameters, the
+centres or the scales. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset_parametric
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) {W : Set (P × (ℝ × ℝ))} {C : Set P} {p₀ : P} {z₀ : ℝ × ℝ} {ρ R : ℝ}
@@ -384,34 +397,37 @@ end Parametric
 variable {Ks Kt : ℝ × ℝ → M → ℝ} {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
   {U : Set (ℝ × ℝ)}
 
-/-- **Floer solutions rescaled at a point converge off finitely many points.** Let `ω` be a
-nondegenerate two-form on a compact boundaryless manifold `M`, such as a closed symplectic
-manifold, and let the structures `J(z, x)` and the Hamiltonian vector fields of `K_s` and `K_t`,
-read in the chart at every point, be `C²` on `U × (extChartAt I α).target` for an open set `U`
-containing `closedBall z₀ ρ`, `ρ > 0`, with `J(z, x)` tamed by `ω` for `z ∈ closedBall z₀ ρ`. Let
-`e : M → F` be an injective differentiable map, such as the Whitney embedding, with the structures
-uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and the pushforwards
-`d e (X_{K_s})`, `d e (X_{K_t})` at most `B` there. For every `R > 0` there is a threshold `δ > 0`
-with the following property.
+/-- *Floer solutions rescaled at a point converge off finitely many points.* Let {lean}`ω` be a
+nondegenerate two-form on a compact boundaryless manifold {lean}`M`, such as a closed symplectic
+manifold, and let the structures $`J(z, x)` and the Hamiltonian vector fields of $`K_s` and $`K_t`,
+read in the chart at every point, be $`C^2` on
+$`U \times \operatorname{target}(\operatorname{extChartAt}(I, \alpha))` for an open set {lean}`U`
+containing {lean}`closedBall z₀ ρ`, $`\rho > 0`, with $`J(z, x)` tamed by {lean}`ω` for
+$`z \in \operatorname{closedBall}(z_0, \rho)`. Let $`e : M \to F` be an injective differentiable
+map, such as the Whitney embedding, with the structures uniformly tame with respect to {lean}`e`,
+$`c \|d e\, v\|^2 \le \omega(v, J v)` with $`c > 0`, and the pushforwards $`d e (X_{K_s})`,
+$`d e (X_{K_t})` at most {lean}`B` there. For every $`R > 0` there is a threshold $`\delta > 0` with
+the following property.
 
-Let `uₙ` be smooth solutions of the Floer equation `(du - X_K)^{0,1} = 0` on `B_ρ(z₀)` with
-integrable energy densities of integral at most `A`, and let `εₙ → 0⁺` and `sₙ → z₀`. Then there
-are a subsequence `φ`, a finite set `Z ⊆ B_R(0)`, a map `v` and masses `m` such that, for the
-rescaled maps `u'ₙ(w) = u_{φ n}(s_{φ n} + ε_{φ n} w)`,
+Let $`u_n` be smooth solutions of the Floer equation $`(du - X_K)^{0,1} = 0` on $`B_{\rho}(z_0)`
+with integrable energy densities of integral at most $`A`, and let $`\varepsilon_n \to 0^+` and
+$`s_n \to z_0`. Then there are a subsequence $`\varphi`, a finite set $`Z \subseteq B_R(0)`, a map
+$`v` and masses $`m` such that, for the rescaled maps
+$`u'_n(w) = u_{\varphi n}(s_{\varphi n} + \varepsilon_{\varphi n} w)`,
 
-* every point of `Z` carries a mass `m z ≥ δ`;
-* on `B_R(0) \ Z` the maps `u'ₙ` converge to `v` in `C¹`: locally uniformly through `e`, pointwise
-  in `M`, and with their derivatives in every chart;
-* `v` is `C¹` and holomorphic for the structure `J(z₀, ·)` frozen at `z₀`, with no perturbation,
-  and its area density is integrable over `B_R(0) \ Z`;
-* for `z ∈ Z` and small `r > 0`, the energies of `u_{φ n}` over the discs
-  `B_{ε_{φ n} r}(s_{φ n} + ε_{φ n} z)` converge to `m z` plus the area of `v` over
-  `B_r(z) \ {z}`;
-* the area of `v` over `B_R(0) \ Z` and the masses together are at most `A`.
+* every point of $`Z` carries a mass $`m z \ge \delta`;
+* on $`B_R(0) \setminus Z` the maps $`u'_n` converge to $`v` in $`C^1`: locally uniformly through
+  {lean}`e`, pointwise in {lean}`M`, and with their derivatives in every chart;
+* $`v` is $`C^1` and holomorphic for the structure $`J(z_0, \cdot)` frozen at {lean}`z₀`, with no
+  perturbation, and its area density is integrable over $`B_R(0) \setminus Z`;
+* for $`z \in Z` and small $`r > 0`, the energies of $`u_{\varphi n}` over the discs
+  $`B_{\varepsilon_{\varphi n} r}(s_{\varphi n} + \varepsilon_{\varphi n} z)` converge to $`m(z)`
+  plus the area of $`v` over $`B_r(z) \setminus \{z\}`;
+* the area of $`v` over $`B_R(0) \setminus Z` and the masses together are at most $`A`.
 
-The threshold depends on the data and on `R`, not on the solutions, the centres or the scales.
+The threshold depends on the data and on {lean}`R`, not on the solutions, the centres or the scales.
 This is the case of a one-point parameter space of
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset_parametric`. -/
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset_parametric`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_rescale_subseq_off_finset
     (hω : ω.IsNondegenerate) {e : M → F} (he : ∀ x, MDifferentiableAt I 𝓘(ℝ, F) e x)
     (he_inj : Injective e) (hU : IsOpen U) {z₀ : ℝ × ℝ} {ρ R : ℝ} (hρ : 0 < ρ) (hR : 0 < R)

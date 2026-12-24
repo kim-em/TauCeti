@@ -10,51 +10,56 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Geometry.Symplectic.Floer.InteriorEstimate
 import TauCeti.Geometry.Symplectic.Floer.Plane.Curvature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm estimate of the linearized Floer operator on a PSS plane
 
-Let `p` be a PSS plane, with domain the plane `ℂ ≅ ℝ × ℝ` and its end at `∞` read in the cylinder
-coordinates of the end lift `φ(s, t) = exp (2π ε (s + i t))`
-(`TauCeti.Floer.PSSPlane.cylindricalEndLift`), and let `D_u` be the linearized Floer operator
-(`TauCeti.SymplecticForm.floerLinearization`) along a map `u` into a symplectic vector space
-`(V, ω)`. The Fredholm theory of `D_u`, on which the counts of PSS planes rest, starts from the
-semi-Fredholm estimate
+Let $`p` be a PSS plane, with domain the plane $`\mathbb{C} \cong \mathbb{R} \times \mathbb{R}` and
+its end at $`\infty` read in the cylinder coordinates of the end lift
+$`\varphi(s, t) = \exp(2\pi \varepsilon (s + i t))`
+({name}`TauCeti.Floer.PSSPlane.cylindricalEndLift`), and let $`D_u` be the linearized Floer operator
+({name}`TauCeti.SymplecticForm.floerLinearization`) along a map $`u` into a symplectic vector space
+$`(V, \omega)`. The Fredholm theory of $`D_u`, on which the counts of PSS planes rest, starts from
+the semi-Fredholm estimate
 
-`‖ξ ∘ φ‖²_{W^{1,2}(ε s > R)} + ‖ξ‖²_{W^{1,2}(‖w‖ ≤ e^{2πR})}`
-`  ≤ C (‖D_u ξ‖²_{L²} + ‖ξ‖²_{L²(‖w‖ ≤ e^{2π(R+1)})})`
+$`\|\xi \circ \varphi\|^2_{W^{1,2}(\varepsilon s > R)} + \|\xi\|^2_{W^{1,2}(\|w\| \le e^{2\pi R})}`
+$`\le C (\|D_u \xi\|^2_{L^2} + \|\xi\|^2_{L^2(\|w\| \le e^{2\pi(R+1)})})`
 
-for sections `ξ` of compact support, with `C` and `R` independent of `ξ`. The left side is the
-square of a `W^{1,2}` norm for a metric on the plane which is Euclidean on the disc
-`‖w‖ ≤ e^{2πR}` and cylindrical on the end beyond it. The error term on the right lives on a
+for sections $`\xi` of compact support, with $`C` and $`R` independent of $`\xi`. The left side is
+the square of a $`W^{1,2}` norm for a metric on the plane which is Euclidean on the disc
+$`\|w\| \le e^{2\pi R}` and cylindrical on the end beyond it. The error term on the right lives on a
 compact disc, which is the form Peetre's compact-error argument
-(`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`) turns into finite-dimensional
-kernel and closed range once `D_u` is realized on Sobolev spaces.
+({name}`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`) turns into
+finite-dimensional kernel and closed range once $`D_u` is realized on Sobolev spaces.
 
-* `exists_forall_le_mul_integral_floerLinearization_add_of_end` is the patching argument: for
-  Floer data that are regular along `u`, with `J` compatible along `u` on a large disc, an
-  estimate of `D_u` on sections supported far out on the end implies the semi-Fredholm estimate.
-  The section is cut into an end piece and a core piece by smooth cutoffs of the plane. On the end
-  piece the end estimate applies, on the core piece the estimate of `D_u` on a disc
-  (`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt`),
-  and the cutoffs cost a factor `2` on `∫ ‖D_u ξ‖²` and `L²` norms of `ξ` on a compact disc, by
-  the Leibniz rule
-  `D_u (β ξ) = β D_u ξ + (∂s β) ξ + J ((∂t β) ξ)`
-  (`TauCeti.SymplecticForm.exists_integral_norm_floerLinearization_smul_sq_le`).
-* `exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy` is the semi-Fredholm
-  estimate along a finite-energy PSS plane whose ends converge to nondegenerate orbits, with
-  structures cylindrical on the end, for which the end estimate is
-  `exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization_of_finite_energy`.
+* {forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_end)}`exists_forall_le_mul_integral_floerLinearization_add_of_end`
+  is the patching argument: for Floer data that are regular along $`u`, with $`J` compatible along
+  $`u` on a large disc, an estimate of $`D_u` on sections supported far out on the end implies the
+  semi-Fredholm estimate. The section is cut into an end piece and a core piece by smooth cutoffs of
+  the plane. On the end piece the end estimate applies, on the core piece the estimate of $`D_u` on
+  a disc
+  ({name}`TauCeti.SymplecticForm.exists_forall_setIntegral_le_mul_integral_floerLinearization_add_of_lt`),
+  and the cutoffs cost a factor $`2` on $`\int \|D_u \xi\|^2` and $`L^2` norms of $`\xi` on a
+  compact disc, by the Leibniz rule
+  $`D_u(\beta \xi) = \beta D_u \xi + (\partial_s \beta) \xi + J((\partial_t \beta) \xi)`
+  ({name}`TauCeti.SymplecticForm.exists_integral_norm_floerLinearization_smul_sq_le`).
+* {forward (full := TauCeti.SymplecticForm.exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy)}`exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy`
+  is the semi-Fredholm estimate along a finite-energy PSS plane whose ends converge to nondegenerate
+  orbits, with structures cylindrical on the end, for which the end estimate is
+  {name (full := TauCeti.SymplecticForm.exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization_of_finite_energy)}`exists_forall_setIntegral_comp_realChart_le_mul_integral_floerLinearization_of_finite_energy`.
 
-The target is a symplectic vector space. The Sobolev realization of `D_u` on the plane and its
+The target is a symplectic vector space. The Sobolev realization of $`D_u` on the plane and its
 Fredholm property are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   Fredholm theory of the perturbed planes of the PSS maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.1 and Appendix B, on the semi-Fredholm estimate on
   punctured Riemann surfaces with cylindrical ends.
 -/
@@ -72,10 +77,10 @@ open Floer Floer.PSSPlane
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
 omit [FiniteDimensional ℝ V] in
-/-- **Comparing with a cut-off section on the end.** If `β = 1` near every point with
-`‖w‖ ≥ exp (2π R)`, then on the part `ε s > R` of the end the lift of `ξ` has the energy density
-of the lift of `β ξ`, so its `W^{1,2}` energy there is at most that of the lift of `β ξ` over
-`ℝ × [0, 1]`, provided the latter is integrable. -/
+/-- *Comparing with a cut-off section on the end.* If $`\beta = 1` near every point with
+$`\|w\| \ge \exp (2\pi R)`, then on the part $`\varepsilon s > R` of the end the lift of {lean}`ξ`
+has the energy density of the lift of $`\beta \xi`, so its $`W^{1,2}` energy there is at most that
+of the lift of $`\beta \xi` over $`\mathbb{R} \times [0, 1]`, provided the latter is integrable. -/
 private theorem setIntegral_comp_realChart_le_of_eventuallyEq_one (p : PSSPlane)
     {ξ : ℝ × ℝ → V} {β : ℝ × ℝ → ℝ} {R : ℝ}
     (hβ1 : ∀ z, Real.exp (2 * π * R) ≤ ‖Complex.equivRealProdCLM.symm z‖ → β =ᶠ[𝓝 z] 1)
@@ -109,10 +114,10 @@ private theorem setIntegral_comp_realChart_le_of_eventuallyEq_one (p : PSSPlane)
       simp [show β (φ ζ') = 1 from h]
   simp only [← hev.fderiv_eq, ← hev.eq_of_nhds]
 
-/-- **The estimate on the end.** Under an estimate of `D_u` on sections supported in the part
-`‖w‖ > exp (2π Re)` of the end, `D_u` controls the `W^{1,2}` norm of every section of compact
-support on the part `ε s > Re + 1` of the end, up to an `L²` norm on the disc
-`‖w‖ ≤ exp (2π (Re + 1))`. -/
+/-- *The estimate on the end.* Under an estimate of $`D_u` on sections supported in the part
+$`\|w\| > \exp (2\pi \operatorname{Re})` of the end, $`D_u` controls the $`W^{1,2}` norm of every
+section of compact support on the part $`\varepsilon s > \operatorname{Re} + 1` of the end, up to an
+$`L^2` norm on the disc $`\|w\| \le \exp (2\pi (\operatorname{Re} + 1))`. -/
 private theorem exists_setIntegral_comp_realChart_le_of_end (ω : SymplecticForm V) (p : PSSPlane)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     (hJ : ∀ z, ContDiffAt ℝ 1
@@ -174,20 +179,22 @@ private theorem exists_setIntegral_comp_realChart_le_of_end (ω : SymplecticForm
         refine (herr (hξ.of_le one_le_two) hξc).trans ?_
         nlinarith [le_max_left 2 C₁, le_max_right 2 C₁]
 
-/-- **Patching an end estimate into the semi-Fredholm estimate on a PSS plane.** Let `J` be `C¹`
-and `K_s`, `K_t` `C²` at the points `(z, u z)`, and `u` `C¹`. Suppose that the linearized Floer
-operator `D_u` controls the `W^{1,2}` norm on the end: there are `Ce` and `Re` such that every `C²`
-section `ξ` of compact support in the part `‖w‖ > exp (2π Re)` of the plane satisfies
-`∫ (‖∂s (ξ ∘ φ)‖² + ‖∂t (ξ ∘ φ)‖² + ‖ξ ∘ φ‖²) ≤ Ce ∫ ‖D_u ξ‖²`, the left integral over
-`ℝ × [0, 1]` in the cylinder coordinates of the end lift `φ`. If moreover `J(z)` is compatible along
-`u` on the disc `‖w‖ ≤ exp (2π (Re + 2))`, then there are `C ≥ 0` and `R` such that every `C²`
-section `ξ` of compact support satisfies
+/-- *Patching an end estimate into the semi-Fredholm estimate on a PSS plane.* Let {lean}`J` be
+$`C^1` and $`K_s`, $`K_t` $`C^2` at the points $`(z, u(z))`, and {lean}`u` $`C^1`. Suppose that the
+linearized Floer operator $`D_u` controls the $`W^{1,2}` norm on the end: there are {lean}`Ce` and
+{lean}`Re` such that every $`C^2` section $`\xi` of compact support in the part
+$`\|w\| > \exp (2\pi \operatorname{Re})` of the plane satisfies
+$`\int (\|\partial_s(\xi \circ \varphi)\|^2 + \|\partial_t(\xi \circ \varphi)\|^2 + \|\xi \circ \varphi\|^2) \le \mathit{Ce} \int \|D_u \xi\|^2`,
+the left integral over $`\mathbb{R} \times [0, 1]` in the cylinder coordinates of the end lift
+$`\varphi`. If moreover $`J(z)` is compatible along {lean}`u` on the disc
+$`\|w\| \le \exp (2\pi (\operatorname{Re} + 2))`, then there are $`C \ge 0` and $`R` such that every
+$`C^2` section $`\xi` of compact support satisfies
 
-`∫_{ε s > R} (‖∂s (ξ ∘ φ)‖² + ‖∂t (ξ ∘ φ)‖² + ‖ξ ∘ φ‖²) +`
-`  ∫_{‖w‖ ≤ e^{2πR}} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{‖w‖ ≤ e^{2π (R + 1)}} ‖ξ‖²)`,
+$`\int_{\varepsilon s > R} (\|\partial_s(\xi \circ \varphi)\|^2 + \|\partial_t(\xi \circ \varphi)\|^2 + \|\xi \circ \varphi\|^2) +`
+$`\int_{\|w\| \le e^{2\pi R}} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C (\int \|D_u \xi\|^2 + \int_{\|w\| \le e^{2\pi (R + 1)}} \|\xi\|^2)`,
 
-the first integral over `{s | ε s > R} × [0, 1]` in end coordinates and the other integrals over
-the plane. -/
+the first integral over $`\{s \mid \varepsilon s > R\} \times [0, 1]` in end coordinates and the
+other integrals over the plane. -/
 theorem exists_forall_le_mul_integral_floerLinearization_add_of_end (ω : SymplecticForm V)
     (p : PSSPlane) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V}
@@ -245,21 +252,22 @@ section FiniteEnergy
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The semi-Fredholm estimate on a finite-energy PSS plane.** Let `u` be a `C¹` map, `C³` on a
-part `‖w‖ > r` of the end of the PSS plane `p`, solving there the Floer equation for the
-perturbation of a jointly `C³` period-one Hamiltonian `H` with globally Lipschitz suspended vector
-field, with finite energy and values in a compact set `K` on which every one-periodic orbit of `H`
-is nondegenerate. Let the structures `J` be `C¹` along `u` and compatible along `u` on the disc
-`‖w‖ ≤ r`, and on the part `‖w‖ > r` of the end equal to a `C²` period-one family `J_q(t)` read in
-the angular coordinate, with `J_q` compatible on `K`. Then there are `C ≥ 0` and `R` such that
-every `C²` section `ξ` of compact support satisfies
+/-- *The semi-Fredholm estimate on a finite-energy PSS plane.* Let {lean}`u` be a $`C^1` map, $`C^3`
+on a part $`\|w\| > r` of the end of the PSS plane {lean}`p`, solving there the Floer equation for
+the perturbation of a jointly $`C^3` period-one Hamiltonian {lean}`H` with globally Lipschitz
+suspended vector field, with finite energy and values in a compact set {lean}`K` on which every
+one-periodic orbit of {lean}`H` is nondegenerate. Let the structures {lean}`J` be $`C^1` along
+{lean}`u` and compatible along {lean}`u` on the disc $`\|w\| \le r`, and on the part $`\|w\| > r` of
+the end equal to a $`C^2` period-one family $`J_q(t)` read in the angular coordinate, with $`J_q`
+compatible on {lean}`K`. Then there are $`C \ge 0` and $`R` such that every $`C^2` section $`\xi` of
+compact support satisfies
 
-`∫_{ε s > R} (‖∂s (ξ ∘ φ)‖² + ‖∂t (ξ ∘ φ)‖² + ‖ξ ∘ φ‖²) +`
-`  ∫_{‖w‖ ≤ e^{2πR}} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{‖w‖ ≤ e^{2π (R + 1)}} ‖ξ‖²)`
+$`\int_{\varepsilon s > R} (\|\partial_s(\xi \circ \varphi)\|^2 + \|\partial_t(\xi \circ \varphi)\|^2 + \|\xi \circ \varphi\|^2) +`
+$`\int_{\|w\| \le e^{2\pi R}} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C (\int \|D_u \xi\|^2 + \int_{\|w\| \le e^{2\pi (R + 1)}} \|\xi\|^2)`
 
-for the linearized Floer operator `D_u` of the datum `(J, p.perturbation H)`, the first integral
-over `{s | ε s > R} × [0, 1]` in the cylinder coordinates of the end lift `φ` and the other
-integrals over the plane. -/
+for the linearized Floer operator $`D_u` of the datum {lean}`(J, p.perturbation H)`, the first
+integral over $`\{s \mid \varepsilon s > R\} \times [0, 1]` in the cylinder coordinates of the end
+lift $`\varphi` and the other integrals over the plane. -/
 theorem exists_forall_le_mul_integral_floerLinearization_add_of_finite_energy
     (ω : SymplecticForm V) (p : PSSPlane) {H : ℝ → V → ℝ} (hH : Periodic H 1)
     (hHs : ContDiff ℝ 3 (uncurry H)) {L : ℝ≥0}

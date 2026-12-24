@@ -7,46 +7,49 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.Compactness.WeaklyExact
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Bubble
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of PSS planes in a closed weakly exact manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its integral over
-every sphere vanishing (`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed
-symplectically aspherical manifold. Let `K` be the perturbation
-`TauCeti.Floer.PSSPlane.perturbation` of a PSS plane `p` with end sign `ε`, given by a period-one
-Hamiltonian `H` with `|H| ≤ B`, and let `J(z, x)` be structures tamed by `ω`, equal far out on the
-end to structures `J_∞(t, x)` in the end coordinates. PSS planes, the solutions of
-`(du - X_K)^{0,1} = 0` on the plane `ℂ`, are counted by the Piunikhin–Salamon–Schwarz maps and by
-the unit of the pair-of-pants product.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M` that is weakly exact, its
+integral over every sphere vanishing ({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of
+a closed symplectically aspherical manifold. Let $`K` be the perturbation
+{name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS plane $`p` with end sign $`\varepsilon`, given
+by a period-one Hamiltonian $`H` with $`|H| \le B`, and let $`J(z, x)` be structures tamed by
+$`\omega`, equal far out on the end to structures $`J_{\infty}(t, x)` in the end coordinates. PSS
+planes, the solutions of $`(du - X_K)^{0,1} = 0` on the plane $`\mathbb{C}`, are counted by the
+Piunikhin–Salamon–Schwarz maps and by the unit of the pair-of-pants product.
 
-In general, smooth solutions `uₖ` whose capped end actions `aₖ` satisfy `ε aₖ ≤ A` have a
-subsequence converging in `C¹` off a finite set `Z` of bubbling points, and every point of `Z`
-carries a bubble: a plane holomorphic for the structure frozen at the bubbling point, whose area
-lies between a positive quantum and the mass lost there (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_pssPlanePerturbation`). In
-a weakly exact manifold such a plane of finite area has area zero
-(`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so `Z` is
+In general, smooth solutions $`u_k` whose capped end actions $`a_k` satisfy $`\varepsilon a_k \le A`
+have a subsequence converging in $`C^1` off a finite set $`Z` of bubbling points, and every point of
+$`Z` carries a bubble: a plane holomorphic for the structure frozen at the bubbling point, whose
+area lies between a positive quantum and the mass lost there (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_pssPlanePerturbation)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_pssPlanePerturbation`).
+In a weakly exact manifold such a plane of finite area has area zero
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so $`Z` is
 empty and no sphere bubbles off. This file draws the consequence, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`.
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* **Compactness without bubbling**
-  (`exists_tendstoLocallyUniformly_comp_subseq_pssPlanePerturbation_of_isWeaklyExact`). Along a
-  subsequence the solutions converge in `C¹` on compact subsets of the whole plane to a `C¹` PSS
-  plane `v` with energy at most `A + B`.
+* *Compactness without bubbling*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_comp_subseq_pssPlanePerturbation_of_isWeaklyExact)}`exists_tendstoLocallyUniformly_comp_subseq_pssPlanePerturbation_of_isWeaklyExact`).
+  Along a subsequence the solutions converge in $`C^1` on compact subsets of the whole plane to a
+  $`C^1` PSS plane $`v` with energy at most $`A + B`.
 
 The energy may still escape along the end, where Floer cylinders break off; that breaking is not
 treated here. The same statement for Floer cylinders is, in the same namespace,
-`exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact`.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Trajectory.Compactness.WeaklyExact")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformly_comp_subseq_cylindrical_of_isWeaklyExact`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles occur).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates) and Chapter 12 (the PSS isomorphism).
 -/
 
@@ -66,24 +69,27 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {H : ℝ → M → ℝ}
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
 
-/-- **Compactness of PSS planes in a closed weakly exact manifold.** Let `ω` be a nondegenerate
-two-form on a closed manifold `M` that is weakly exact, let `K` be the perturbation of a PSS plane
-`p` with end sign `ε` given by a period-one `C³` Hamiltonian `H` with `|H| ≤ B`, and let `J(z, x)`
-be structures on the tangent spaces of `M`, tamed by `ω` and `C²` read in the chart at every point
-of `M`, which far out on the end are structures `J_∞(t, x)` in the end coordinates, and with every
-frozen structure `J(z, ·)` a smooth almost complex structure. Let `e : M → F` be an injective `C¹`
-map into a normed space, such as the Whitney embedding. Let `uₖ` be smooth solutions of
-`(du - X_K)^{0,1} = 0` on the plane for `J(z, u)`, whose end loops along the circles
-`‖w‖ = exp (2πR)`, each capped by the disc `uₖ ∘ endDisc R` of the plane that it bounds, have capped
-actions converging to `aₖ` as `R → ∞`, with `ε aₖ ≤ A`. Then no bubbling occurs: there are a
-subsequence `φ` and a map `v` such that, along `φ`,
+/-- *Compactness of PSS planes in a closed weakly exact manifold.* Let {lean}`ω` be a nondegenerate
+two-form on a closed manifold {lean}`M` that is weakly exact, let $`K` be the perturbation of a PSS
+plane {lean}`p` with end sign $`\varepsilon` given by a period-one $`C^3` Hamiltonian {lean}`H` with
+$`|H| \le B`, and let $`J(z, x)` be structures on the tangent spaces of {lean}`M`, tamed by
+{lean}`ω` and $`C^2` read in the chart at every point of {lean}`M`, which far out on the end are
+structures $`J_{\infty}(t, x)` in the end coordinates, and with every frozen structure
+$`J(z, \cdot)` a smooth almost complex structure. Let $`e : M \to F` be an injective $`C^1` map into
+a normed space, such as the Whitney embedding. Let $`u_k` be smooth solutions of
+$`(du - X_K)^{0,1} = 0` on the plane for $`J(z, u)`, whose end loops along the circles
+$`\|w\| = \exp(2\pi R)`, each capped by the disc {forward_lean}`uₖ ∘ endDisc R` of the plane that it
+bounds, have capped actions converging to $`a_k` as $`R \to \infty`, with $`\varepsilon a_k \le A`.
+Then no bubbling occurs: there are a subsequence $`\varphi` and a map $`v` such that, along
+$`\varphi`,
 
-* `v` is `C¹`, and the solutions converge to `v` locally uniformly after applying `e`, and
-  pointwise in `M`;
-* the convergence holds in `C¹`: for every `α ∈ M`, the derivatives of the coordinate expressions
-  `extChartAt I α ∘ u_{φ n}` converge to the derivative of `extChartAt I α ∘ v` locally uniformly
-  on the open set of points at which `v` lies in the source of the chart at `α`;
-* `v` solves the Floer equation, with integrable energy density and energy at most `A + B`. -/
+* $`v` is $`C^1`, and the solutions converge to $`v` locally uniformly after applying {lean}`e`, and
+  pointwise in {lean}`M`;
+* the convergence holds in $`C^1`: for every $`\alpha \in M`, the derivatives of the coordinate
+  expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_{\varphi(n)}` converge to the
+  derivative of $`\operatorname{extChartAt}(I, \alpha) \circ v` locally uniformly on the open set of
+  points at which $`v` lies in the source of the chart at $`\alpha`;
+* $`v` solves the Floer equation, with integrable energy density and energy at most $`A + B`. -/
 theorem exists_tendstoLocallyUniformly_comp_subseq_pssPlanePerturbation_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hW : IsWeaklyExact ω.val) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) {B : ℝ}

@@ -13,70 +13,80 @@ import TauCeti.Geometry.Symplectic.Floer.Plane.Linearization
 import TauCeti.Geometry.Symplectic.Floer.Plane.Sobolev.Transfer
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The pre-gluing error of the pre-glued PSS plane in `L²` and in `Lᵖ`
+# The pre-gluing error of the pre-glued PSS plane in $`L^2` and in $`L^p`
 
-Let `u` be a map on the positive PSS plane `ℂ`, in the real coordinates `ℝ × ℝ ≃ ℂ`, solving the
-Floer equation of data `(J, K_s, K_t)` that are, beyond the height `r` of the end lift
-`φ(s, t) = exp (2π (s + i t))` of the positive plane, a continuous family `J_e(t)` of almost
-complex structures and the perturbation of the plane for a period-one Hamiltonian `H`. Suppose
-that `u ∘ φ` converges exponentially to a one-periodic orbit `x` of `H`, and let `v` be a Floer
-cylinder for `(J_e, H)` breaking off the end at `x`. Gluing the broken plane `(u, v)` starts from
-the pre-glued plane `w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R`, which is `u` up to the
-height `R - 1` of the end and the translate `v(s - 2R, t)` beyond `R + 1`. The Newton iteration
-that corrects `w_R` to a solution starts from its Floer operator `F(w_R)`, which must be small in
-the norm of the target of the linearized operator `D_{w_R} : W^{1,2}(ℂ) → L²(ℂ)`
-(`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
-`TauCeti.Floer.PSSPlane.cylindricalWeight`), that is `L²` for the Lebesgue measure of the plane.
+Let $`u` be a map on the positive PSS plane $`\mathbb{C}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, solving the Floer equation of data
+$`(J, K_s, K_t)` that are, beyond the height $`r` of the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))` of the positive plane, a continuous family $`J_e(t)` of
+almost complex structures and the perturbation of the plane for a period-one Hamiltonian $`H`.
+Suppose that $`u \circ \varphi` converges exponentially to a one-periodic orbit $`x` of $`H`, and
+let $`v` be a Floer cylinder for $`(J_e, H)` breaking off the end at $`x`. Gluing the broken plane
+$`(u, v)` starts from the pre-glued plane $`w_R` = {name}`TauCeti.Floer.PSSPlane.preglueEnd` applied
+to $`x`, $`u`, $`v` and $`R`, which is $`u` up to the height $`R - 1` of the end and the translate
+$`v(s - 2R, t)` beyond $`R + 1`. The Newton iteration that corrects $`w_R` to a solution starts from
+its Floer operator $`F(w_R)`, which must be small in the norm of the target of the linearized
+operator $`D_{w_R} : W^{1,2}(\mathbb{C}) \to L^2(\mathbb{C})`
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight
+{name}`TauCeti.Floer.PSSPlane.cylindricalWeight`), that is $`L^2` for the Lebesgue measure of the
+plane.
 
-This file proves that it is exponentially small there: for every large `R`, `F(w_R)` lies in
-`L²(ℂ)` with `‖F(w_R)‖_{L²} ≤ C' e^{-κ R}`
-(`TauCeti.Floer.PSSPlane.exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le`). The
-pointwise bound in the end lift is
-`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_realChart_le`.
+This file proves that it is exponentially small there: for every large $`R`, $`F(w_R)` lies in
+$`L^2(\mathbb{C})` with $`\|F(w_R)\|_{L^2} \le C' e^{-\kappa R}`
+({forward}`TauCeti.Floer.PSSPlane.exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le`).
+The pointwise bound in the end lift is
+{name}`TauCeti.SymplecticForm.exists_eventually_norm_floerOperator_preglueEnd_comp_realChart_le`.
 
-* **Off the neck `F(w_R)` vanishes.** Below the height `R - 1`, the pole included, `w_R` agrees
-  with `u` near the point, so `F(w_R) = F(u) = 0`. Beyond the height `R + 1` the Floer operator
-  `F'` of the end data along `w_R ∘ φ` is that of the translate of `v`, which vanishes
-  (`TauCeti.SymplecticForm.floerOperator_preglueEndChart_comp_eq_zero`).
-* **On the end, the two Floer operators determine each other.** Since `φ` is holomorphic with
-  `dφ = a + i b`, the Floer operator of the end data along `w ∘ φ` at `ζ` is `F' = a F - b J F`
-  for the Floer operator `F` of `w` at `φ ζ`
-  (`TauCeti.SymplecticForm.floerOperator_comp_realChart_cylindricalEndLift`). Applying `a + b J`
-  gives `(a² + b²) F`, and `a² + b²` is the Jacobian of `φ`, so the Jacobian times `‖F‖²` is at
-  most `((1 + M) ‖F'‖)²` where `‖J‖ ≤ M`
-  (`TauCeti.SymplecticForm.det_mul_norm_floerOperator_sq_le_comp_realChart_cylindricalEndLift`).
-* **On the neck it is small.** On `[R - 1, R + 1] × [0, 1]` the pre-glued plane stays near the
-  orbit, where the structures are bounded, and `F'` is at most a constant times `e^{-κ R}`.
-* **Changing variables.** The end lift maps the neck `[R - 1, R + 1] × [0, 1)` injectively onto
-  the annulus on which `F(w_R)` is supported, so `∫ ‖F(w_R)‖²` is the integral over the neck of
-  the Jacobian times `‖F(w_R) ∘ φ‖²`
-  (`TauCeti.Floer.PSSPlane.setLIntegral_ofReal_comp_realChart_cylindricalEndLift_eq`), which is at
-  most `2 ((1 + M) c)²` for the bound `c` of `F'`.
+* *Off the neck $`F(w_R)` vanishes.* Below the height $`R - 1`, the pole included, $`w_R` agrees
+  with $`u` near the point, so $`F(w_R) = F(u) = 0`. Beyond the height $`R + 1` the Floer operator
+  $`F'` of the end data along $`w_R \circ \varphi` is that of the translate of $`v`, which vanishes
+  ({name}`TauCeti.SymplecticForm.floerOperator_preglueEndChart_comp_eq_zero`).
+* *On the end, the two Floer operators determine each other.* Since $`\varphi` is holomorphic with
+  $`d\varphi = a + i b`, the Floer operator of the end data along $`w \circ \varphi` at $`\zeta` is
+  $`F' = a F - b J F` for the Floer operator $`F` of $`w` at $`\varphi \zeta`
+  ({name}`TauCeti.SymplecticForm.floerOperator_comp_realChart_cylindricalEndLift`). Applying
+  $`a + b J` gives $`(a^2 + b^2) F`, and $`a^2 + b^2` is the Jacobian of $`\varphi`, so the Jacobian
+  times $`\|F\|^2` is at most $`((1 + M) \|F'\|)^2` where $`\|J\| \le M`
+  ({name}`TauCeti.SymplecticForm.det_mul_norm_floerOperator_sq_le_comp_realChart_cylindricalEndLift`).
+* *On the neck it is small.* On $`[R - 1, R + 1] \times [0, 1]` the pre-glued plane stays near the
+  orbit, where the structures are bounded, and $`F'` is at most a constant times $`e^{-\kappa R}`.
+* *Changing variables.* The end lift maps the neck $`[R - 1, R + 1] \times [0, 1)` injectively onto
+  the annulus on which $`F(w_R)` is supported, so $`\int \|F(w_R)\|^2` is the integral over the neck
+  of the Jacobian times $`\|F(w_R) \circ \varphi\|^2`
+  ({name}`TauCeti.Floer.PSSPlane.setLIntegral_ofReal_comp_realChart_cylindricalEndLift_eq`), which
+  is at most $`2 ((1 + M) c)^2` for the bound $`c` of $`F'`.
 
-The Newton iteration on `W^{1,p}`, `p > 2`, of the Floer section of the cylindrical metric
-`ρ (ds² + dt²)` measures the defect instead by `ρ^(-1/2) F(w_R)` in `Lᵖ(ℂ, ρ ds dt)`, the norm of
-the target of the `W^{1,p}` realization of the linearized operator
-(`TauCeti.SymplecticForm.floerConformalW1pOperator`). It is exponentially small there too, for every
-`2 ≤ p < ∞` (`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le`, in
-the namespace `TauCeti.Floer.PSSPlane`): on the neck the conformal scale `λ` of `φ` times
-`‖F(w_R) ∘ φ‖` is at most `(1 + M) c`, and the area factor `λ² ρ ∘ φ` of the cylindrical metric in
-the end lift is at least `2π²` where `s ≥ 0`
-(`two_mul_pi_sq_le_cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift`, in the
-namespace `TauCeti.Floer.PSSPlane`), which bounds the `Lᵖ` norm of a function supported on the
-image of the neck (`TauCeti.ConformalBandChart.memLp_inv_sqrt_smul_areaMeasure_and_eLpNorm_le`).
+The Newton iteration on $`W^{1,p}`, $`p > 2`, of the Floer section of the cylindrical metric
+$`\rho (ds^2 + dt^2)` measures the defect instead by $`\rho^{-1/2} F(w_R)` in
+$`L^p(\mathbb{C}, \rho ds dt)`, the norm of the target of the $`W^{1,p}` realization of the
+linearized operator
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section")}`TauCeti.SymplecticForm.floerConformalW1pOperator`).
+It is exponentially small there too, for every $`2 \le p < \infty`
+({forward (full := TauCeti.Floer.PSSPlane.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le`,
+in the namespace {name}`TauCeti.Floer.PSSPlane`): on the neck the conformal scale $`\lambda` of
+$`\varphi` times $`\|F(w_R) \circ \varphi\|` is at most $`(1 + M) c`, and the area factor
+$`\lambda^2 \rho \circ \varphi` of the cylindrical metric in the end lift is at least $`2\pi^2`
+where $`s \ge 0`
+({name (full := TauCeti.Floer.PSSPlane.two_mul_pi_sq_le_cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift)}`two_mul_pi_sq_le_cylindricalWeight_mul_det_fderiv_realChart_cylindricalEndLift`,
+in the namespace {name}`TauCeti.Floer.PSSPlane`), which bounds the $`L^p` norm of a function
+supported on the image of the neck
+({name}`TauCeti.ConformalBandChart.memLp_inv_sqrt_smul_areaMeasure_and_eLpNorm_le`).
 
 The target is a symplectic vector space. Every PSS plane is the positive plane for the Hamiltonian
-`ε H(ε t)` (`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the estimates cover the
-negative plane as well.
+$`\varepsilon H(\varepsilon t)` ({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the
+estimates cover the negative plane as well.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   gluing of Floer cylinders to the ends of the PSS planes.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the pre-gluing construction and its error estimate.
 -/
 
@@ -95,10 +105,11 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {Je : ℝ → V → AlmostComplexStructure V} {r : ℝ} {Ks Kt : ℝ × ℝ → V → ℝ}
 
 
-/-- **The structures along the neck are bounded.** If `u ∘ φ` converges to the orbit `x`
-exponentially as `s → ∞` and `v` as `s → -∞`, uniformly in `t ∈ [0, 1]`, then for every large `R`
-the pre-glued plane read in the end lift stays within `1` of `x` on the neck
-`[R - 1, R + 1] × [0, 1]`, where a continuous family `J_e` is bounded. -/
+/-- *The structures along the neck are bounded.* If $`u \circ \varphi` converges to the orbit
+{lean}`x` exponentially as $`s \to \infty` and {lean}`v` as $`s \to -\infty`, uniformly in
+$`t \in [0, 1]`, then for every large $`R` the pre-glued plane read in the end lift stays within
+$`1` of {lean}`x` on the neck $`[R - 1, R + 1] \times [0, 1]`, where a continuous family $`J_e` is
+bounded. -/
 private theorem exists_eventually_norm_le_preglueEnd_comp {Je : ℝ → V → V →L[ℝ] V}
     (hJe : Continuous (uncurry Je)) {x : ℝ → V} (hxc : Continuous x) (hxp : Periodic x 1)
     {u v : ℝ × ℝ → V} (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1) {C κ : ℝ} (hκ : 0 < κ)
@@ -135,11 +146,12 @@ private theorem exists_eventually_norm_le_preglueEnd_comp {Je : ℝ → V → V 
   simpa using hM (ζ.2, _ - x ζ.2) ⟨hζ.2, by simpa using hξ⟩
 
 omit [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- **A function supported on the image of the neck.** Let `F` be continuous on the part
-`‖w‖ > exp (2π r)` of the plane and vanish off the image under the end lift `φ` of the neck
-`N = [R - 1, R + 1] × [0, 1)`, with `r < R - 1`, and let the Jacobian of `φ` times `‖F ∘ φ‖²` be at
-most `c²` on `N`. Then `F` lies in `L²` with `‖F‖_{L²} ≤ 2 c`: changing variables along `φ`, which
-is injective on `N`, `∫ ‖F‖²` is at most `c²` times the area `2` of `N`. -/
+/-- *A function supported on the image of the neck.* Let {lean}`F` be continuous on the part
+$`\|w\| > \exp (2\pi r)` of the plane and vanish off the image under the end lift $`\varphi` of the
+neck $`N = [R - 1, R + 1] \times [0, 1)`, with $`r < R - 1`, and let the Jacobian of $`\varphi`
+times $`\|F \circ \varphi\|^2` be at most $`c^2` on $`N`. Then {lean}`F` lies in $`L^2` with
+$`\|F\|_{L^2} \le 2 c`: changing variables along $`\varphi`, which is injective on $`N`,
+$`\int \|F\|^2` is at most $`c^2` times the area $`2` of $`N`. -/
 private theorem memLp_and_eLpNorm_le_of_eq_zero_of_notMem_image {F : ℝ × ℝ → V} {r R c : ℝ}
     (hc : 0 ≤ c) (hrR : r < R - 1)
     (hF : ContinuousOn F {z | Real.exp (2 * π * r) < ‖Complex.equivRealProdCLM.symm z‖})
@@ -189,14 +201,16 @@ private theorem memLp_and_eLpNorm_le_of_eq_zero_of_notMem_image {F : ℝ × ℝ 
     ENNReal.toReal_le_of_le_ofReal (by linarith) hle⟩
 
 omit [FiniteDimensional ℝ V] in
-/-- **A function supported on the image of the neck, in `Lᵖ` of the cylindrical metric.** Let
-`R ≥ 1`, `r < R - 1` and `c ≥ 0`, and let `F` be continuous on the part `‖w‖ > exp (2π r)` of the
-plane, vanish off the image under the end lift `φ` of the neck `[R - 1, R + 1] × [0, 1)`, and let
-the Jacobian of `φ` times `‖F ∘ φ‖²` be at most `c²` on the neck. Then for `2 ≤ p < ∞` the function
-`ρ^(-1/2) F` lies in `Lᵖ(ℂ, ρ ds dt)` for the cylindrical weight `ρ` of the plane, with norm at
-most `(2 (2π²)^(1 - p/2))^(1/p) c`: on the neck the conformal scale `λ` of `φ` times `‖F ∘ φ‖` is
-at most `c`, and the area factor `λ² ρ ∘ φ` of the cylindrical metric in the end lift is at least
-`2π²` where `s ≥ 0`. -/
+/-- *A function supported on the image of the neck, in $`L^p` of the cylindrical metric.* Let
+$`R \ge 1`, $`r < R - 1` and $`c \ge 0`, and let {lean}`F` be continuous on the part
+$`\|w\| > \exp (2\pi r)` of the plane, vanish off the image under the end lift $`\varphi` of the
+neck $`[R - 1, R + 1] \times [0, 1)`, and let the Jacobian of $`\varphi` times
+$`\|F \circ \varphi\|^2` be at most $`c^2` on the neck. Then for $`2 \le p < \infty` the function
+$`\rho^{-1/2} F` lies in $`L^p(\mathbb{C}, \rho ds dt)` for the cylindrical weight $`\rho` of the
+plane, with norm at most $`(2 (2\pi^2)^{1 - p/2})^{1/p} c`: on the neck the conformal scale
+$`\lambda` of $`\varphi` times $`\|F \circ \varphi\|` is at most {lean}`c`, and the area factor
+$`\lambda^2 \rho \circ \varphi` of the cylindrical metric in the end lift is at least $`2\pi^2`
+where $`s \ge 0`. -/
 theorem memLp_and_eLpNorm_inv_sqrt_smul_le_of_eq_zero_of_notMem_image {F : ℝ × ℝ → V}
     {r R c : ℝ} (hc : 0 ≤ c) (hrR : r < R - 1) (hR1 : 1 ≤ R)
     (hF : ContinuousOn F {z | Real.exp (2 * π * r) < ‖Complex.equivRealProdCLM.symm z‖})
@@ -238,10 +252,11 @@ theorem memLp_and_eLpNorm_inv_sqrt_smul_le_of_eq_zero_of_notMem_image {F : ℝ �
       (by rw [endSign_positive, one_mul]; linarith [hζ.1.1])).trans_eq (mul_comm _ _)
 
 omit [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- **A function vanishing below and beyond the neck vanishes off its image.** Let `R > 1`, let `F`
-vanish at the points of the plane of longitudinal coordinate less than `R - 1`, and let the
-Jacobian of the end lift `φ` at `ζ` times `‖F(φ ζ)‖²` be at most `0` whenever `ζ.1 > R + 1` and
-`ζ.2 ∈ [0, 1)`. Then `F` vanishes off the image under `φ` of the neck `[R - 1, R + 1] × [0, 1)`. -/
+/-- *A function vanishing below and beyond the neck vanishes off its image.* Let $`R > 1`, let
+{lean}`F` vanish at the points of the plane of longitudinal coordinate less than $`R - 1`, and let
+the Jacobian of the end lift $`\varphi` at $`\zeta` times $`\|F(\varphi \zeta)\|^2` be at most $`0`
+whenever $`\zeta_1 > R + 1` and $`\zeta_2 \in [0, 1)`. Then {lean}`F` vanishes off the image under
+$`\varphi` of the neck $`[R - 1, R + 1] \times [0, 1)`. -/
 theorem eq_zero_of_notMem_image_of_det_mul_norm_sq_le_zero {F : ℝ × ℝ → V} {R : ℝ} (hR : 1 < R)
     (hlt : ∀ z, (positive.endCoord (Complex.equivRealProdCLM.symm z)).re < R - 1 → F z = 0)
     (hgt : ∀ ζ : ℝ × ℝ, R + 1 < ζ.1 → ζ.2 ∈ Ico (0 : ℝ) 1 →
@@ -265,14 +280,15 @@ theorem eq_zero_of_notMem_image_of_det_mul_norm_sq_le_zero {F : ℝ × ℝ → V
     (det_fderiv_realChart_cylindricalEndLift_pos positive ζ)
   exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm h₀ (sq_nonneg _)))
 
-/-- **A bound on the neck from a bound by an operator of the end.** Let `u ∘ φ` converge to the
-orbit `x` exponentially as `s → ∞` and `v` as `s → -∞`, uniformly in `t ∈ [0, 1]`, and let `J_e`
-be a continuous family. Suppose that for every large `R`, at every point `ζ` of the neck
-`[R - 1, R + 1] × [0, 1]`, `‖E_R(ζ)‖ ≤ C' e^{-κ R}`, and the Jacobian of the end lift `φ` at `ζ`
-times `‖F_R(φ ζ)‖²` is at most `((1 + ‖J_e(ζ.2, w_R(φ ζ))‖) ‖E_R(ζ)‖)²` for the pre-glued plane
-`w_R = preglueEnd x u v R`. Then there is `c₀` such that for every large `R`, `c₀ e^{-κ R} ≥ 0`
-and the Jacobian of `φ` times `‖F_R ∘ φ‖²` is at most `(c₀ e^{-κ R})²` on
-`[R - 1, R + 1] × [0, 1)`. -/
+/-- *A bound on the neck from a bound by an operator of the end.* Let $`u \circ \varphi` converge to
+the orbit {lean}`x` exponentially as $`s \to \infty` and {lean}`v` as $`s \to -\infty`, uniformly in
+$`t \in [0, 1]`, and let $`J_e` be a continuous family. Suppose that for every large $`R`, at every
+point $`\zeta` of the neck $`[R - 1, R + 1] \times [0, 1]`, $`\|E_R(\zeta)\| \le C' e^{-\kappa R}`,
+and the Jacobian of the end lift $`\varphi` at $`\zeta` times $`\|F_R(\varphi \zeta)\|^2` is at most
+$`((1 + \|J_e(\zeta_2, w_R(\varphi \zeta))\|) \|E_R(\zeta)\|)^2` for the pre-glued plane
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)`. Then there is $`c_0` such that for every large $`R`,
+$`c_0 e^{-\kappa R} \ge 0` and the Jacobian of $`\varphi` times $`\|F_R \circ \varphi\|^2` is at
+most $`(c_0 e^{-\kappa R})^2` on $`[R - 1, R + 1] \times [0, 1)`. -/
 theorem exists_eventually_det_mul_norm_sq_le_of_norm_le {Je : ℝ → V → V →L[ℝ] V}
     (hJe : Continuous (uncurry Je)) {x : ℝ → V} (hxc : Continuous x) (hxp : Periodic x 1)
     {u v : ℝ × ℝ → V} (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1) {C κ : ℝ} (hκ : 0 < κ)
@@ -308,9 +324,9 @@ theorem exists_eventually_det_mul_norm_sq_le_of_norm_le {Je : ℝ → V → V �
 
 /-! ### Floer data agreeing with the end data on the end
 
-Throughout, `ω` is a symplectic form on `V`, `H` a jointly `C²` Hamiltonian of period one, and the
-Floer data `(J, K_s, K_t)` of the plane are, beyond the height `r` of the end lift `φ`, the
-structures `J_e(t)` and the perturbation of the positive plane for `H`. -/
+Throughout, $`\omega` is a symplectic form on $`V`, $`H` a jointly $`C^2` Hamiltonian of period one,
+and the Floer data $`(J, K_s, K_t)` of the plane are, beyond the height $`r` of the end lift
+$`\varphi`, the structures $`J_e(t)` and the perturbation of the positive plane for $`H`. -/
 
 section EndData
 
@@ -324,8 +340,9 @@ variable (ω : SymplecticForm V) (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncu
 
 include hH hHs hJeq hK
 
-/-- **The end law beyond the height `max (r + 1) 2`.** There the Floer data are the end data, so
-if `F(w) = 0` at `φ ζ` then the Floer operator of the end data along `w ∘ φ` vanishes at `ζ`. -/
+/-- *The end law beyond the height {lean}`max (r + 1) 2`.* There the Floer data are the end data, so
+if $`F(w) = 0` at $`\varphi \zeta` then the Floer operator of the end data along $`w \circ \varphi`
+vanishes at {lean}`ζ`. -/
 private theorem floerOperator_comp_realChart_eq_zero_of_max_le {w : ℝ × ℝ → V} {ζ : ℝ × ℝ}
     (hζ : max (r + 1) 2 ≤ ζ.1) (hw : DifferentiableAt ℝ w (realChart positive.cylindricalEndLift ζ))
     (hF : ω.floerOperator (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks Kt w
@@ -337,9 +354,10 @@ private theorem floerOperator_comp_realChart_eq_zero_of_max_le {w : ℝ × ℝ �
     (by rw [endSign_positive, one_mul]; linarith [le_max_right (r + 1) 2])
     (hJeq ζ hr) (hK ζ hr).1 (hK ζ hr).2 hw hF
 
-/-- **The inverted end law beyond the height `max (r + 1) 2`.** There the Floer data are the end
-data, so the Jacobian of `φ` at `ζ` times `‖F(w)‖²` at `φ ζ` is at most `((1 + ‖J_e‖) ‖F'‖)²` for
-the Floer operator `F'` of the end data along `w ∘ φ` at `ζ`. -/
+/-- *The inverted end law beyond the height {lean}`max (r + 1) 2`.* There the Floer data are the end
+data, so the Jacobian of $`\varphi` at {lean}`ζ` times $`\|F(w)\|^2` at $`\varphi \zeta` is at most
+$`((1 + \|J_e\|) \|F'\|)^2` for the Floer operator $`F'` of the end data along $`w \circ \varphi` at
+{lean}`ζ`. -/
 private theorem det_mul_norm_floerOperator_sq_le_of_max_le {w : ℝ × ℝ → V} {ζ : ℝ × ℝ}
     (hζ : max (r + 1) 2 ≤ ζ.1)
     (hw : DifferentiableAt ℝ w (realChart positive.cylindricalEndLift ζ)) :
@@ -355,11 +373,11 @@ private theorem det_mul_norm_floerOperator_sq_le_of_max_le {w : ℝ × ℝ → V
     (by rw [endSign_positive, one_mul]; linarith [le_max_right (r + 1) 2])
     (hJeq ζ hr) (hK ζ hr).1 (hK ζ hr).2 hw
 
-/-- **The pre-gluing error vanishes off the neck.** For `R ≥ max (r + 1) 2 + 2`, the Floer
+/-- *The pre-gluing error vanishes off the neck.* For {lean}`R ≥ max (r + 1) 2 + 2`, the Floer
 operator of the pre-glued plane vanishes at every point of the plane which is not the image under
-the end lift `φ` of a point of the neck `[R - 1, R + 1] × [0, 1)`: below the neck `w_R` agrees with
-the Floer plane `u` near the point, and beyond it the Floer operator of the end data along
-`w_R ∘ φ` vanishes. -/
+the end lift $`\varphi` of a point of the neck $`[R - 1, R + 1] \times [0, 1)`: below the neck
+$`w_R` agrees with the Floer plane {lean}`u` near the point, and beyond it the Floer operator of the
+end data along $`w_R \circ \varphi` vanishes. -/
 private theorem floerOperator_preglueEnd_eq_zero_of_notMem {x : ℝ → V} (hx : ContDiff ℝ 1 x)
     (hxp : Periodic x 1) {u v : ℝ × ℝ → V} (hu : ContDiff ℝ 1 u)
     (huF : ∀ z, ω.floerOperator (fun z y ↦ (J z y).toLinearMap.toContinuousLinearMap) Ks Kt u z = 0)
@@ -392,9 +410,9 @@ private theorem floerOperator_preglueEnd_eq_zero_of_notMem {x : ℝ → V} (hx :
     ((contDiff_preglueEnd hx hxp hu hv hvp hR1).differentiable one_ne_zero _)).trans_eq ?_
   rw [hF', norm_zero, mul_zero, zero_pow two_ne_zero]
 
-/-- **The Floer operator is continuous on the end.** On the part `‖w‖ > exp (2π r)` of the plane,
-where the structures are the continuous family `J_e(t)` read in the end lift and the data are the
-perturbation of the plane, the Floer operator of a `C¹` map is continuous. -/
+/-- *The Floer operator is continuous on the end.* On the part $`\|w\| > \exp (2\pi r)` of the
+plane, where the structures are the continuous family $`J_e(t)` read in the end lift and the data
+are the perturbation of the plane, the Floer operator of a $`C^1` map is continuous. -/
 private theorem continuousOn_floerOperator
     (hJe : Continuous (uncurry fun t y ↦ (Je t y).toLinearMap.toContinuousLinearMap))
     {w : ℝ × ℝ → V} (hw : ContDiff ℝ 1 w) :
@@ -416,12 +434,12 @@ private theorem continuousOn_floerOperator
     (contDiff_uncurry_perturbation (p := positive) hH (hHs.of_le (by norm_num)) Complex.I)
     hw).congr hFG.symm
 
-/-- **The pre-gluing error on the neck, uniformly in `R`.** Under the hypotheses of
-`exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le`, there is `c₀` such that for every
-large `R` the Floer operator of the pre-glued plane `w_R` is continuous on the part
-`‖w‖ > exp (2π r)` of the plane, vanishes off the image under the end lift `φ` of the neck
-`N = [R - 1, R + 1] × [0, 1)`, which lies in that part, and the Jacobian of `φ` times
-`‖F(w_R) ∘ φ‖²` is at most `(c₀ e^{-κ R})²` on `N`. -/
+/-- *The pre-gluing error on the neck, uniformly in $`R`.* Under the hypotheses of
+{forward}`exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le`, there is $`c_0` such
+that for every large $`R` the Floer operator of the pre-glued plane $`w_R` is continuous on the part
+$`\|w\| > \exp (2\pi r)` of the plane, vanishes off the image under the end lift $`\varphi` of the
+neck $`N = [R - 1, R + 1] \times [0, 1)`, which lies in that part, and the Jacobian of $`\varphi`
+times $`\|F(w_R) \circ \varphi\|^2` is at most $`(c_0 e^{-\kappa R})^2` on $`N`. -/
 private theorem exists_eventually_floerOperator_preglueEnd_bound
     (hJe : Continuous (uncurry fun t y ↦ (Je t y).toLinearMap.toContinuousLinearMap))
     {x : ℝ → V} (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -489,15 +507,16 @@ private theorem exists_eventually_floerOperator_preglueEnd_bound
     fun z hz ↦ floerOperator_preglueEnd_eq_zero_of_notMem ω hH hHs hJeq hK hx₁ hxp hu huF hv hvp
       hvF hRT hz, hbd⟩
 
-/-- **The pre-gluing error of a PSS plane in `L²`.** Let `H` be a jointly `C²` Hamiltonian of
-period one, and let `(J, K_s, K_t)` be Floer data on the positive PSS plane which, beyond the height
-`r` of the end lift `φ(s, t) = exp (2π (s + i t))`, are a continuous family `J_e(t)` of almost
-complex structures and the perturbation of the plane for `H`. Let `u` be `C¹` on the plane and
-solve the Floer equation `F(u) = 0`, with `u ∘ φ` converging to a one-periodic orbit `x` of `H` in
-`C¹` at the exponential rate `κ > 0`, and let `v` be a `C¹` Floer cylinder of period one in `t` for
-`(J_e, H)` converging to `x` at the same rate as `s → -∞`. Then for every large `R` the Floer
-operator of the pre-glued plane `w_R = preglueEnd x u v R` lies in `L²` of the plane and has `L²`
-norm at most `C' e^{-κ R}`. -/
+/-- *The pre-gluing error of a PSS plane in $`L^2`.* Let {lean}`H` be a jointly $`C^2` Hamiltonian
+of period one, and let $`(J, K_s, K_t)` be Floer data on the positive PSS plane which, beyond the
+height {lean}`r` of the end lift $`\varphi(s, t) = \exp(2\pi (s + i t))`, are a continuous family
+$`J_e(t)` of almost complex structures and the perturbation of the plane for {lean}`H`. Let
+{lean}`u` be $`C^1` on the plane and solve the Floer equation $`F(u) = 0`, with $`u \circ \varphi`
+converging to a one-periodic orbit {lean}`x` of {lean}`H` in $`C^1` at the exponential rate
+$`\kappa > 0`, and let {lean}`v` be a $`C^1` Floer cylinder of period one in $`t` for $`(J_e, H)`
+converging to {lean}`x` at the same rate as $`s \to -\infty`. Then for every large $`R` the Floer
+operator of the pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)` lies in $`L^2` of the
+plane and has $`L^2` norm at most $`C' e^{-\kappa R}`. -/
 theorem exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le
     (hJe : Continuous (uncurry fun t y ↦ (Je t y).toLinearMap.toContinuousLinearMap))
     {x : ℝ → V} (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -528,13 +547,15 @@ theorem exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le
   exact (memLp_and_eLpNorm_le_of_eq_zero_of_notMem_image hc hrR hF hvan hbd).imp_right
     fun h ↦ h.trans_eq (by ring)
 
-/-- **The pre-gluing error of a PSS plane in `Lᵖ`, `2 ≤ p < ∞`.** Under the hypotheses of
-`exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le`, for every large `R` the defect
-`ρ^(-1/2) F(w_R)` of the pre-glued plane `w_R = preglueEnd x u v R`, for the cylindrical weight `ρ`
-of the plane, lies in `Lᵖ(ℂ, ρ ds dt)` and has norm at most `C' e^{-κ R}`. This is the norm of the
-target of the `W^{1,p}` realization of the linearized operator of the cylindrical metric
-(`TauCeti.SymplecticForm.floerConformalW1pOperator`), in which the Newton iteration of the Floer
-section of a conformal metric measures the defect of an approximate solution. -/
+/-- *The pre-gluing error of a PSS plane in $`L^p`, $`2 \le p < \infty`.* Under the hypotheses of
+{name}`exists_eventually_memLp_and_eLpNorm_floerOperator_preglueEnd_le`, for every large $`R` the
+defect $`\rho^{-1/2} F(w_R)` of the pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)`,
+for the cylindrical weight $`\rho` of the plane, lies in $`L^p(\mathbb{C}, \rho ds dt)` and has norm
+at most $`C' e^{-\kappa R}`. This is the norm of the target of the $`W^{1,p}` realization of the
+linearized operator of the cylindrical metric
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section")}`TauCeti.SymplecticForm.floerConformalW1pOperator`),
+in which the Newton iteration of the Floer section of a conformal metric measures the defect of an
+approximate solution. -/
 theorem exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le
     (hJe : Continuous (uncurry fun t y ↦ (Je t y).toLinearMap.toContinuousLinearMap))
     {x : ℝ → V} (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)

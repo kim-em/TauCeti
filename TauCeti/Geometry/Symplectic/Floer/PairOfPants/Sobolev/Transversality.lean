@@ -9,49 +9,57 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.SemiFredholm
 public import TauCeti.Geometry.Symplectic.Floer.Transversality.Conformal
 import TauCeti.Analysis.Fredholm.Stabilization
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Fredholm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian variations on the core of the pair of pants and the universal operator
 
-Let `u` be a map from the pair of pants `S = ℂ ∖ {0, 1}` to a symplectic vector space `(V, ω)`,
-with Floer data `(J, K_s, K_t)` that equal the pair-of-pants data far out on the ends, and let
-`D_u : W^{1,2}_0(S, V) → L²(S, V)` be the realization of its linearized Floer operator for the
-cylindrical metric (`TauCeti.SymplecticForm.floerConformalSobolevOperator` with the weight
-`TauCeti.Floer.cylindricalWeight`). The core of the pair of pants is an inhomogeneous region: the
-Hamiltonian perturbation there is free, and the transversality of the moduli spaces of pairs of
-pants is achieved by varying it. This file proves that these variations detect the whole cokernel
-of `D_u`: for any nonempty open set `O ⊆ S` and any neighbourhood `W` of the graph of `u` over `O`,
-the range of `D_u` and the Hamiltonian variations supported in `W`
-(`TauCeti.SymplecticForm.hamiltonianVariationsOn`) span a dense subspace of `L²(S, V)`
-(`topologicalClosure_range_sup_span_hamiltonianVariationsOn_pairOfPants_eq_top`, in the
-namespace `TauCeti.SymplecticForm`). No hypothesis is placed on `u` over `O`, which may be constant
-there.
+Let $`u` be a map from the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` to a symplectic vector
+space $`(V, \omega)`, with Floer data $`(J, K_s, K_t)` that equal the pair-of-pants data far out on
+the ends, and let $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` be the realization of its linearized Floer
+operator for the cylindrical metric ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`
+with the weight {name}`TauCeti.Floer.cylindricalWeight`). The core of the pair of pants is an
+inhomogeneous region: the Hamiltonian perturbation there is free, and the transversality of the
+moduli spaces of pairs of pants is achieved by varying it. This file proves that these variations
+detect the whole cokernel of $`D_u`: for any nonempty open set $`O \subseteq S` and any
+neighbourhood $`W` of the graph of $`u` over $`O`, the range of $`D_u` and the Hamiltonian
+variations supported in $`W` ({name}`TauCeti.SymplecticForm.hamiltonianVariationsOn`) span a dense
+subspace of $`L^2(S, V)`
+({forward (full := TauCeti.SymplecticForm.topologicalClosure_range_sup_span_hamiltonianVariationsOn_pairOfPants_eq_top)}`topologicalClosure_range_sup_span_hamiltonianVariationsOn_pairOfPants_eq_top`,
+in the namespace {name}`TauCeti.SymplecticForm`). No hypothesis is placed on $`u` over $`O`, which
+may be constant there.
 
 This is the case of the pair of pants of the cokernel detection of
-`TauCeti.Geometry.Symplectic.Floer.Transversality.Conformal` on a connected open set with a
-conformal weight. Its two inputs are that `S` is connected
-(`TauCeti.Floer.isConnected_thricePuncturedSphereReal`), as the complement of two points in the
-plane, and that the coefficient field of `D_u` on conformal jets is essentially bounded, which holds
-once the ends of `u` converge to their asymptotic loops
-(`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_pairOfPants_of_tendstoUniformlyOn`).
+{module}`TauCeti.Geometry.Symplectic.Floer.Transversality.Conformal` on a connected open set with a
+conformal weight. Its two inputs are that $`S` is connected
+({name}`TauCeti.Floer.isConnected_thricePuncturedSphereReal`), as the complement of two points in
+the plane, and that the coefficient field of $`D_u` on conformal jets is essentially bounded, which
+holds once the ends of $`u` converge to their asymptotic loops
+({name}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_pairOfPants_of_tendstoUniformlyOn`).
 
-When `V` is a finite-dimensional complex inner product space `F` with `ω = Im ⟪·, ·⟫`, the ends
-of `u` converge to nondegenerate orbits and the structures are compatible, `D_u` is Fredholm
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants`), and its closed
-range of finite codimension turns density into surjectivity with finitely many variations:
-there are Hamiltonian variations `y₁, …, y_N` supported in `W` such that the universal operator
-`(ξ, c) ↦ D_u ξ + ∑ cᵢ yᵢ` from `W^{1,2}_0(S, F) × ℝᴺ` to `L²(S, F)` is onto
-(`exists_surjective_floerConformalSobolevOperator_coprod_pairOfPants`, in the namespace
-`TauCeti.SymplecticForm`). It is the linearization at `(u, 0)` of the Floer operator of the
-family of perturbations `K_s + ∑ cᵢ δKᵢ`, the form taken by the parametric transversality theorem
-of `TauCeti.Analysis.Fredholm.Parametric`; this is the pair-of-pants counterpart of
-`TauCeti.SymplecticForm.exists_surjective_floerSobolevOperator_coprod` on the cylinder.
+When $`V` is a finite-dimensional complex inner product space $`F` with
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, the ends of $`u` converge to
+nondegenerate orbits and the structures are compatible, $`D_u` is Fredholm
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_pairOfPants`), and its
+closed range of finite codimension turns density into surjectivity with finitely many variations:
+there are Hamiltonian variations $`y_1, \ldots, y_N` supported in $`W` such that the universal
+operator $`(\xi, c) \mapsto D_u \xi + \sum_i c_i y_i` from $`W^{1,2}_0(S, F) \times \mathbb{R}^N` to
+$`L^2(S, F)` is onto
+({forward (full := TauCeti.SymplecticForm.exists_surjective_floerConformalSobolevOperator_coprod_pairOfPants)}`exists_surjective_floerConformalSobolevOperator_coprod_pairOfPants`,
+in the namespace {name}`TauCeti.SymplecticForm`). It is the linearization at $`(u, 0)` of the Floer
+operator of the family of perturbations $`K_s + \sum_i c_i \delta K_i`, the form taken by the
+parametric transversality theorem of {module}`TauCeti.Analysis.Fredholm.Parametric`; this is the
+pair-of-pants counterpart of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Transversality.Universal")}`TauCeti.SymplecticForm.exists_surjective_floerSobolevOperator_coprod`
+on the cylinder.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Proposition 3.2.1 and Section 8.1.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the transversality of the moduli spaces of pairs of pants.
 -/
 
@@ -68,16 +76,17 @@ open Floer ConformalSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Hamiltonian variations make the linearized operator along a pair of pants dense.** Let `H_q`
-be jointly `C²` period-one Hamiltonians on the three ends of `S = ℂ ∖ {0, 1}`, and let
-`(J, K_s, K_t)` be Floer data on `S`, with `J` `C²` and `K_s`, `K_t` `C³` along `u`, which far out
-on each end, beyond a height `R₁`, are cylindrical, `J(φ'_q(s, t)) = J_q(t)` for `C¹` families
-`J_q`, with perturbation the pair-of-pants perturbation of `H`. Let `u` be `C²` on `S`, solve the
-Floer equation for these data beyond `R₁` on each end, and have loops in each positive end chart
-converging uniformly on `[0, 1]` to loops `x_q` continuous on `[0, 1]`, while the slice defects
-tend uniformly to zero. Then for every nonempty open set `O ⊆ S` and every neighbourhood `W` of the
-graph of `u` over `O`, the range of `D_u : W^{1,2}_0(S, V) → L²(S, V)` and the Hamiltonian
-variations supported in `W` span a dense subspace of `L²(S, V)`. -/
+/-- *Hamiltonian variations make the linearized operator along a pair of pants dense.* Let $`H_q` be
+jointly $`C^2` period-one Hamiltonians on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}`,
+and let $`(J, K_s, K_t)` be Floer data on $`S`, with {lean}`J` $`C^2` and $`K_s`, $`K_t` $`C^3`
+along {lean}`u`, which far out on each end, beyond a height {lean}`R₁`, are cylindrical,
+$`J(\varphi'_q(s, t)) = J_q(t)` for $`C^1` families $`J_q`, with perturbation the pair-of-pants
+perturbation of {lean}`H`. Let {lean}`u` be $`C^2` on $`S`, solve the Floer equation for these data
+beyond {lean}`R₁` on each end, and have loops in each positive end chart converging uniformly on
+$`[0, 1]` to loops $`x_q` continuous on $`[0, 1]`, while the slice defects tend uniformly to zero.
+Then for every nonempty open set $`O \subseteq S` and every neighbourhood {lean}`W` of the graph of
+{lean}`u` over {lean}`O`, the range of $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` and the Hamiltonian
+variations supported in {lean}`W` span a dense subspace of $`L^2(S, V)`. -/
 theorem topologicalClosure_range_sup_span_hamiltonianVariationsOn_pairOfPants_eq_top
     (ω : SymplecticForm V) {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {x : Puncture → ℝ → V}
@@ -122,24 +131,26 @@ section Surjective
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The universal linearized operator along a pair of pants is onto.** Let `F` be a
-finite-dimensional complex inner product space whose symplectic form `ω` is `Im ⟪·, ·⟫`, and let
-`H_q` be jointly `C³` period-one Hamiltonians on the three ends of `S = ℂ ∖ {0, 1}` whose positive
-end Hamiltonians have globally Lipschitz suspended vector fields and periodic orbits `x_q` starting
-at nondegenerate fixed points of the time-one maps. Let `(J, K_s, K_t)` be Floer data on `S`, with
-`J` `C²` and `K_s`, `K_t` `C³` along `u`, which far out on each end, beyond a height `R₁`, are
-cylindrical, `J(φ'_q(s, t)) = J_q(t)` for `C¹` families `J_q` compatible along `x_q` and `C²` along
-them, with perturbation the pair-of-pants perturbation of `H`. Let `u` be `C²` on `S`, with
-`J(z, u z)` compatible with `ω`, solve the Floer equation for these data beyond `R₁` on each end,
-and have loops in each positive end chart converging uniformly to `x_q` while the slice defects
-tend uniformly to zero.
+/-- *The universal linearized operator along a pair of pants is onto.* Let {lean}`F` be a
+finite-dimensional complex inner product space whose symplectic form {lean}`ω` is
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let $`H_q` be jointly $`C^3` period-one
+Hamiltonians on the three ends of $`S = \mathbb{C} \setminus \{0, 1\}` whose positive end
+Hamiltonians have globally Lipschitz suspended vector fields and periodic orbits $`x_q` starting at
+nondegenerate fixed points of the time-one maps. Let $`(J, K_s, K_t)` be Floer data on $`S`, with
+{lean}`J` $`C^2` and $`K_s`, $`K_t` $`C^3` along {lean}`u`, which far out on each end, beyond a
+height {lean}`R₁`, are cylindrical, $`J(\varphi'_q(s, t)) = J_q(t)` for $`C^1` families $`J_q`
+compatible along $`x_q` and $`C^2` along them, with perturbation the pair-of-pants perturbation of
+{lean}`H`. Let {lean}`u` be $`C^2` on $`S`, with $`J(z, u(z))` compatible with {lean}`ω`, solve the
+Floer equation for these data beyond {lean}`R₁` on each end, and have loops in each positive end
+chart converging uniformly to $`x_q` while the slice defects tend uniformly to zero.
 
-Then for every nonempty open set `O ⊆ S` and every neighbourhood `W` of the graph of `u` over `O`,
-there are finitely many Hamiltonian variations `y₁, …, y_N` supported in `W`, the `L²` classes of
-fields `-X_{δKᵢ}(u)` for smooth `δKᵢ` with compact support in `W`, such that the operator
-`(ξ, c) ↦ D_u ξ + ∑ cᵢ yᵢ` from `W^{1,2}_0(S, F) × ℝᴺ` to `L²(S, F)` is onto. This is the
-linearization at `(u, 0)` of the Floer operator of the family of perturbations
-`K_s + ∑ cᵢ δKᵢ`. -/
+Then for every nonempty open set $`O \subseteq S` and every neighbourhood {lean}`W` of the graph of
+{lean}`u` over {lean}`O`, there are finitely many Hamiltonian variations $`y_1, \ldots, y_N`
+supported in {lean}`W`, the $`L^2` classes of fields $`-X_{\delta K_i}(u)` for smooth $`\delta K_i`
+with compact support in {lean}`W`, such that the operator
+$`(\xi, c) \mapsto D_u \xi + \sum_i c_i y_i` from $`W^{1,2}_0(S, F) \times \mathbb{R}^N` to
+$`L^2(S, F)` is onto. This is the linearization at $`(u, 0)` of the Floer operator of the family of
+perturbations $`K_s + \sum_i c_i \delta K_i`. -/
 theorem exists_surjective_floerConformalSobolevOperator_coprod_pairOfPants (ω : SymplecticForm F)
     (hω : ∀ v w, ω v w = (inner ℂ v w).im) {H : Puncture → ℝ → F → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 3 (uncurry (H q))) {L : Puncture → ℝ≥0}

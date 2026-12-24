@@ -17,116 +17,128 @@ import TauCeti.Geometry.Symplectic.Floer.Manifold.Pullback
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature and the energy identity of the perturbation on a PSS plane
 
-The energy identity `TauCeti.SymplecticForm.integral_floerEnergyDensity` on a rectangle expresses
-the integrated Floer energy density of a map `u` as its symplectic area, plus a boundary term in
-`K(u)`, minus the integrated curvature `∫ R_K(z, u(z))` of the perturbation `K`, where
-`R_K = ∂_s K_t - ∂_t K_s - {K_s, K_t}`. This file bounds the curvature term: it computes the
-curvature of the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a PSS plane, built from a
-period-one Hamiltonian `H` on a manifold `M` with a smooth two-form `ω`, such as a closed
-symplectic manifold, and bounds its integral over the whole plane. It then proves the energy
-identity on the discs of the plane, for a nondegenerate two-form.
+The energy identity {name}`TauCeti.SymplecticForm.integral_floerEnergyDensity` on a rectangle
+expresses the integrated Floer energy density of a map $`u` as its symplectic area, plus a boundary
+term in $`K(u)`, minus the integrated curvature $`\int R_K(z, u(z))` of the perturbation $`K`, where
+$`R_K = \partial_s K_t - \partial_t K_s - \{K_s, K_t\}`. This file bounds the curvature term: it
+computes the curvature of the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS
+plane, built from a period-one Hamiltonian $`H` on a manifold $`M` with a smooth two-form $`\omega`,
+such as a closed symplectic manifold, and bounds its integral over the whole plane. It then proves
+the energy identity on the discs of the plane, for a nondegenerate two-form.
 
-In the end coordinates `(s, t)` of the plane the perturbation is the continuation datum
-`β(ε s - 1) H(t) dt` (`TauCeti.Floer.PSSPlane.endComponent_I`), so its curvature there is
-`ε β'(ε s - 1) H(t)` (`SmoothTwoForm.hamiltonianCurvature_pssPlaneEndComponent`). It vanishes
-outside the collar `1 ≤ ε s ≤ 2`
-(`SmoothTwoForm.hamiltonianCurvature_pssPlaneEndComponent_eq_zero`). The integrated curvature
-may be computed in any chart (`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_image`), and the
-end lift `z ↦ exp (2π ε z)` maps a band of height one bijectively onto `ℂ ∖ {0}`; so a continuous
-function vanishing along the end lift vanishes
-(`TauCeti.Floer.PSSPlane.eq_zero_of_forall_apply_realChart_cylindricalEndLift_eq_zero`), and an
-integrable function on the plane, read along the end lift and multiplied by its Jacobian, is
-integrable on every band `S × [0, 1]`
-(`TauCeti.Floer.PSSPlane.integrableOn_det_mul_comp_realChart_cylindricalEndLift`). Since `β' ≥ 0`
-has total integral `1`, if `|H| ≤ B` then
+In the end coordinates $`(s, t)` of the plane the perturbation is the continuation datum
+$`\beta(\varepsilon s - 1) H(t) dt` ({name}`TauCeti.Floer.PSSPlane.endComponent_I`), so its
+curvature there is $`\varepsilon \beta'(\varepsilon s - 1) H(t)`
+({forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlaneEndComponent)}`SmoothTwoForm.hamiltonianCurvature_pssPlaneEndComponent`).
+It vanishes outside the collar $`1 \le \varepsilon s \le 2`
+({forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlaneEndComponent_eq_zero)}`SmoothTwoForm.hamiltonianCurvature_pssPlaneEndComponent_eq_zero`).
+The integrated curvature may be computed in any chart
+({name (full := TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_image)}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_image`),
+and the end lift $`z \mapsto \exp(2\pi \varepsilon z)` maps a band of height one bijectively onto
+$`\mathbb{C} \setminus \{0\}`; so a continuous function vanishing along the end lift vanishes
+({forward}`TauCeti.Floer.PSSPlane.eq_zero_of_forall_apply_realChart_cylindricalEndLift_eq_zero`),
+and an integrable function on the plane, read along the end lift and multiplied by its Jacobian, is
+integrable on every band $`S \times [0, 1]`
+({forward}`TauCeti.Floer.PSSPlane.integrableOn_det_mul_comp_realChart_cylindricalEndLift`). Since
+$`\beta' \ge 0` has total integral $`1`, if $`|H| \le B` then
 
-`∫_ℂ |R_K(z, u(z))| dz ≤ B`
+$`\int_{\mathbb{C}} |R_K(z, u(z))| dz \le B`
 
-for every map `u : ℝ × ℝ → M`, measurable or not
-(`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le`). Here the plane is
-identified with `ℝ × ℝ` by `Complex.equivRealProdCLM`, and the curvature is computed in the global
-coordinate `z = s + i t`, in which the `ds` and `dt` components of `K` are its values on the
-tangent vectors `1` and `i`; in these coordinates the components of `K` are `C¹`
-(`TauCeti.Floer.PSSPlane.contMDiff_uncurry_perturbation`). A symplectic vector space is the case
-of the constant form `TauCeti.SymplecticForm.constSmooth`, through which the vector-space bound
-`TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le` is derived.
+for every map $`u : \mathbb{R} \times \mathbb{R} \to M`, measurable or not
+({forward (full := TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le)}`SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le`).
+Here the plane is identified with $`\mathbb{R} \times \mathbb{R}` by
+{name}`Complex.equivRealProdCLM`, and the curvature is computed in the global coordinate
+$`z = s + i t`, in which the $`ds` and $`dt` components of $`K` are its values on the tangent
+vectors $`1` and $`i`; in these coordinates the components of $`K` are $`C^1`
+({name}`TauCeti.Floer.PSSPlane.contMDiff_uncurry_perturbation`). A symplectic vector space is the
+case of the constant form {name}`TauCeti.SymplecticForm.constSmooth`, through which the vector-space
+bound {forward}`TauCeti.SymplecticForm.lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le`
+is derived.
 
-The same decomposition of the plane into the pole disc `‖w‖ < exp (2π)`, where `K` vanishes, and
-the end integrates the energy identity over the disc `D_R = {‖w‖ ≤ exp (2πR)}`, bounded by the
-circle `ε s = R`. On the end the rectangle identity applies in end coordinates; the boundary terms
-along the angular sides cancel by periodicity, and the one on the circle `ε s = 1` vanishes with
-the cutoff. For a `C¹` map `u` into `M` and `R ≥ 1` this gives
+The same decomposition of the plane into the pole disc $`\|w\| < \exp (2\pi)`, where $`K` vanishes,
+and the end integrates the energy identity over the disc $`D_R = \{\|w\| \le \exp(2\pi R)\}`,
+bounded by the circle $`\varepsilon s = R`. On the end the rectangle identity applies in end
+coordinates; the boundary terms along the angular sides cancel by periodicity, and the one on the
+circle $`\varepsilon s = 1` vanishes with the cutoff. For a $`C^1` map $`u` into $`M` and $`R \ge 1`
+this gives
 
-`∫_{D_R} E = ∫_{D_R} u^*ω + ε β(R - 1) ∫₀¹ H(t, u(φ(ε R + i t))) dt - ∫_{D_R} R_K(u)`
+$`\int_{D_R} E = \int_{D_R} u^*\omega + \varepsilon \beta(R - 1) \int_0^1 H(t, u(\varphi(\varepsilon R + i t)))\, dt - \int_{D_R} R_K(u)`
 
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`),
-where `φ` is the end lift and `u^*ω` is the intrinsic area density `ω(∂_s u, ∂_t u)` on
-`T_{u(z)} M`. No integrability is assumed: the area density and `d(K(u))` are continuous, and in
-end coordinates, times the Jacobian of the end lift, the curvature is the continuous function
-`ε β'(ε s - 1) H(t, u)`. Closedness of `ω` is not used. For a solution of the Floer equation
-`(du - X_K)^{0,1} = 0` on `D_R` with almost complex structures tamed by `ω` the energy density is
-nonnegative, so the area plus the Hamiltonian boundary term bounds the integrated curvature
-(`SmoothTwoForm.IsNondegenerate.integral_hamiltonianCurvature_pssPlanePerturbation_closedBall_le`).
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`),
+where $`\varphi` is the end lift and $`u^*\omega` is the intrinsic area density
+$`\omega(\partial_s u, \partial_t u)` on $`T_{u(z)} M`. No integrability is assumed: the area
+density and $`d(K(u))` are continuous, and in end coordinates, times the Jacobian of the end lift,
+the curvature is the continuous function $`\varepsilon \beta'(\varepsilon s - 1) H(t, u)`.
+Closedness of $`\omega` is not used. For a solution of the Floer equation $`(du - X_K)^{0,1} = 0` on
+$`D_R` with almost complex structures tamed by $`\omega` the energy density is nonnegative, so the
+area plus the Hamiltonian boundary term bounds the integrated curvature
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_hamiltonianCurvature_pssPlanePerturbation_closedBall_le)}`SmoothTwoForm.IsNondegenerate.integral_hamiltonianCurvature_pssPlanePerturbation_closedBall_le`).
 For a symplectic vector space the identity is
-`SymplecticForm.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`, through the constant
-form `SymplecticForm.constSmooth`. The curvature vanishes on the part `ε s > 2` of the end, where
-`K` is `H(t) dt` (`SmoothTwoForm.hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt`), so
-for `R ≥ 2` its integral over `D_R` is its integral over the plane
-(`SmoothTwoForm.setIntegral_hamiltonianCurvature_pssPlanePerturbation_closedBall`), and it is
-integrable over every disc
-(`SmoothTwoForm.integrableOn_hamiltonianCurvature_pssPlanePerturbation_closedBall`). For a vector
-space target the area term is expressed through the action of the boundary loop in
-`TauCeti.Geometry.Symplectic.Floer.Plane.Action`, and for a manifold target through the capped
-action of the boundary loop, capped by the plane, in
-`TauCeti.Geometry.Symplectic.Floer.Plane.CappedAction`.
+{forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_pssPlanePerturbation_closedBall)}`SymplecticForm.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`,
+through the constant form
+{name (full := TauCeti.SymplecticForm.constSmooth)}`SymplecticForm.constSmooth`. The curvature
+vanishes on the part $`\varepsilon s > 2` of the end, where $`K` is $`H(t)\, dt`
+({forward (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt)}`SmoothTwoForm.hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt`),
+so for $`R \ge 2` its integral over $`D_R` is its integral over the plane
+({forward (full := TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_pssPlanePerturbation_closedBall)}`SmoothTwoForm.setIntegral_hamiltonianCurvature_pssPlanePerturbation_closedBall`),
+and it is integrable over every disc
+({forward (full := TauCeti.SmoothTwoForm.integrableOn_hamiltonianCurvature_pssPlanePerturbation_closedBall)}`SmoothTwoForm.integrableOn_hamiltonianCurvature_pssPlanePerturbation_closedBall`).
+For a vector space target the area term is expressed through the action of the boundary loop in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Action`, and for a manifold target through
+the capped action of the boundary loop, capped by the plane, in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.CappedAction`.
 
-Both files then exhaust the plane by the discs `{‖w‖ ≤ r}`: a nonnegative function whose
-integrals over these discs converge as `r → ∞` has the limit as its integral over the plane
-(`TauCeti.lintegral_ofReal_eq_of_tendsto_setIntegral_closedBall`). This turns the identity on
-discs into the energy of a whole PSS plane.
+Both files then exhaust the plane by the discs $`\{\|w\| \le r\}`: a nonnegative function whose
+integrals over these discs converge as $`r \to \infty` has the limit as its integral over the plane
+({name (scope := "TauCeti.MeasureTheory.Integral.IntegralEqImproper")}`TauCeti.lintegral_ofReal_eq_of_tendsto_setIntegral_closedBall`).
+This turns the identity on discs into the energy of a whole PSS plane.
 
 ## Main results
 
-* `TauCeti.Floer.PSSPlane.perturbationPullback_realChart_cylindricalEndLift_of_le`: a
-  perturbation that is `H(t) dt` on the part `ε s ≥ T₀` of the end pulls back there along the end
-  lift in real coordinates to `H(t) dt`. Its consequences for the Floer equation and the energy on
-  the end are in `TauCeti.Geometry.Symplectic.Floer.Plane.End.Lift`.
-* `TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlaneEndComponent`: the curvature in end
-  coordinates is `ε β'(ε s - 1) H(t)`.
-* `TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlaneEndComponent_eq_zero`: it vanishes outside
-  the collar `1 ≤ ε s ≤ 2`.
-* `TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le`: the
+* {forward}`TauCeti.Floer.PSSPlane.perturbationPullback_realChart_cylindricalEndLift_of_le`: a
+  perturbation that is $`H(t)\, dt` on the part $`\varepsilon s \ge T_0` of the end pulls back there
+  along the end lift in real coordinates to $`H(t)\, dt`. Its consequences for the Floer equation
+  and the energy on the end are in
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.End.Lift`.
+* {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlaneEndComponent`: the curvature in end
+  coordinates is $`\varepsilon \beta'(\varepsilon s - 1) H(t)`.
+* {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlaneEndComponent_eq_zero`: it vanishes
+  outside the collar $`1 \le \varepsilon s \le 2`.
+* {forward}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le`: the
   integrated curvature of the perturbation along any map is at most a bound for the
   Hamiltonian.
-* `TauCeti.SmoothTwoForm.abs_integral_hamiltonianCurvature_pssPlanePerturbation_le`: hence so is
-  the absolute value of the integral of the curvature.
-* `TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt`: the
+* {forward}`TauCeti.SmoothTwoForm.abs_integral_hamiltonianCurvature_pssPlanePerturbation_le`: hence
+  so is the absolute value of the integral of the curvature.
+* {forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt`: the
   curvature vanishes beyond the collar.
-* `TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_pssPlanePerturbation_closedBall`: for
-  `R ≥ 2` the integral of the curvature over the disc `D_R` is its integral over the plane.
-* `TauCeti.SmoothTwoForm.integrable_hamiltonianCurvature_pssPlanePerturbation`: along a continuous
-  map the curvature is integrable over the plane.
-* `SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`: the
-  energy identity on the discs of the plane, for a manifold target.
-* `SmoothTwoForm.IsNondegenerate.integral_hamiltonianCurvature_pssPlanePerturbation_closedBall_le`:
+* {forward}`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_pssPlanePerturbation_closedBall`:
+  for $`R \ge 2` the integral of the curvature over the disc $`D_R` is its integral over the plane.
+* {forward}`TauCeti.SmoothTwoForm.integrable_hamiltonianCurvature_pssPlanePerturbation`: along a
+  continuous map the curvature is integrable over the plane.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`:
+  the energy identity on the discs of the plane, for a manifold target.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_hamiltonianCurvature_pssPlanePerturbation_closedBall_le)}`SmoothTwoForm.IsNondegenerate.integral_hamiltonianCurvature_pssPlanePerturbation_closedBall_le`:
   for a solution of the Floer equation on the disc, the area plus the Hamiltonian boundary term
   bounds the integrated curvature.
-* `TauCeti.SymplecticForm.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`: the energy
-  identity for a symplectic vector space target.
-* `TauCeti.SymplecticForm.hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt`,
-  `TauCeti.SymplecticForm.setIntegral_hamiltonianCurvature_pssPlanePerturbation_closedBall` and
-  `TauCeti.SymplecticForm.abs_integral_hamiltonianCurvature_pssPlanePerturbation_le`: the
-  vector-space cases of the curvature results.
+* {forward}`TauCeti.SymplecticForm.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`: the
+  energy identity for a symplectic vector space target.
+* {forward}`TauCeti.SymplecticForm.hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt`,
+  {forward}`TauCeti.SymplecticForm.setIntegral_hamiltonianCurvature_pssPlanePerturbation_closedBall`
+  and {forward}`TauCeti.SymplecticForm.abs_integral_hamiltonianCurvature_pssPlanePerturbation_le`:
+  the vector-space cases of the curvature results.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the resulting energy bounds.
 -/
 
@@ -142,9 +154,9 @@ namespace Floer.PSSPlane
 
 /-! ### The end lift in real coordinates -/
 
-/-- The pullback of the perturbation along the end lift in real coordinates, evaluated on a
-tangent vector `v`, is its component `TauCeti.Floer.PSSPlane.endComponent` along `v` in the end
-coordinates. -/
+/-- The pullback of the perturbation along the end lift in real coordinates, evaluated on a tangent
+vector {lean}`v`, is its component {name}`TauCeti.Floer.PSSPlane.endComponent` along {lean}`v` in
+the end coordinates. -/
 theorem perturbationPullback_realChart_cylindricalEndLift {X : Type*} (p : PSSPlane)
     (H : ℝ → X → ℝ) (v : ℝ × ℝ) :
     perturbationPullback (realChart p.cylindricalEndLift)
@@ -156,7 +168,7 @@ theorem perturbationPullback_realChart_cylindricalEndLift {X : Type*} (p : PSSPl
   rw [perturbationPullback_realChart _
     (p.hasDerivAt_cylindricalEndLift _).differentiableAt.hasDerivAt, endComponent_def, hz]
 
-/-- The pullback of the perturbation along the end lift in real coordinates has vanishing `ds`
+/-- The pullback of the perturbation along the end lift in real coordinates has vanishing $`ds`
 component. -/
 theorem perturbationPullback_realChart_cylindricalEndLift_stdComplexLineReal {X : Type*}
     (p : PSSPlane) (H : ℝ → X → ℝ) :
@@ -168,8 +180,8 @@ theorem perturbationPullback_realChart_cylindricalEndLift_stdComplexLineReal {X 
   rw [perturbationPullback_realChart_cylindricalEndLift, equivRealProdCLM_symm_stdComplexLineReal,
     endComponent_one]
 
-/-- The pullback of the perturbation along the end lift in real coordinates has `dt` component
-`β(ε s - 1) H(t)`. -/
+/-- The pullback of the perturbation along the end lift in real coordinates has $`dt` component
+$`\beta(\varepsilon s - 1) H(t)`. -/
 theorem perturbationPullback_realChart_cylindricalEndLift_stdComplexLineImag {X : Type*}
     (p : PSSPlane) {H : ℝ → X → ℝ} (hH : Periodic H 1) :
     perturbationPullback (realChart p.cylindricalEndLift)
@@ -180,10 +192,10 @@ theorem perturbationPullback_realChart_cylindricalEndLift_stdComplexLineImag {X 
   rw [perturbationPullback_realChart_cylindricalEndLift, equivRealProdCLM_symm_stdComplexLineImag,
     endComponent_I hH]
 
-/-- **A perturbation that is `H(t) dt` far out on the end, in real coordinates.** Let `K` be
-`H(t) dt` on the part `ε s ≥ T₀` of the end, for a period-one `H`. At a point `ζ = (s, t)` with
-`ε s ≥ T₀`, the pullback of `K` along the end lift in real coordinates sends a tangent vector
-`v = (σ, τ)` of the cylinder to `τ H(t)`. -/
+/-- *A perturbation that is $`H(t)\, dt` far out on the end, in real coordinates.* Let {lean}`K` be
+$`H(t)\, dt` on the part $`\varepsilon s \ge T_0` of the end, for a period-one {lean}`H`. At a point
+$`\zeta = (s, t)` with $`\varepsilon s \ge T_0`, the pullback of {lean}`K` along the end lift in
+real coordinates sends a tangent vector $`v = (\sigma, \tau)` of the cylinder to $`\tau H(t)`. -/
 theorem perturbationPullback_realChart_cylindricalEndLift_of_le {X : Type*} (p : PSSPlane)
     {K : ℂ → X → ℂ →L[ℝ] ℝ} {H : ℝ → X → ℝ} {T₀ : ℝ}
     (hKH : ∀ w x, w ≠ 0 → T₀ ≤ p.endSign * (p.endCoord w).re →
@@ -206,8 +218,8 @@ theorem det_fderiv_realChart_cylindricalEndLift_pos (p : PSSPlane) (z : ℝ × �
   rw [TauCeti.Complex.det_fderiv_realChart (p.hasDerivAt_cylindricalEndLift _)]
   simp [Complex.normSq_pos, Real.pi_ne_zero, p.cylindricalEndLift_ne_zero]
 
-/-- **The Jacobian of the end lift.** In real coordinates, the Jacobian determinant of the end lift
-`φ` at `ζ` is `4π² |φ(ζ)|²`. -/
+/-- *The Jacobian of the end lift.* In real coordinates, the Jacobian determinant of the end lift
+$`\varphi` at {lean}`ζ` is $`4\pi^2 |\varphi(\zeta)|^2`. -/
 theorem det_fderiv_realChart_cylindricalEndLift (p : PSSPlane) (ζ : ℝ × ℝ) :
     (fderiv ℝ (realChart p.cylindricalEndLift) ζ).det =
       (2 * π * ‖Complex.equivRealProdCLM.symm (realChart p.cylindricalEndLift ζ)‖) ^ 2 := by
@@ -215,25 +227,25 @@ theorem det_fderiv_realChart_cylindricalEndLift (p : PSSPlane) (ζ : ℝ × ℝ)
     TauCeti.Complex.equivRealProdCLM_symm_realChart]
   simp [Complex.normSq_eq_norm_sq, abs_endSign, mul_pow]
 
-/-- The end lift sends a point with longitudinal coordinate `s` to a point of norm
-`exp (2π ε s)`. -/
+/-- The end lift sends a point with longitudinal coordinate $`s` to a point of norm
+$`\exp(2\pi \varepsilon s)`. -/
 theorem norm_symm_realChart_cylindricalEndLift (p : PSSPlane) (w : ℝ × ℝ) :
     ‖Complex.equivRealProdCLM.symm (realChart p.cylindricalEndLift w)‖ =
       Real.exp (2 * π * (p.endSign * w.1)) := by
   rw [realChart_apply, ContinuousLinearEquiv.symm_apply_apply, norm_cylindricalEndLift,
     Complex.equivRealProdCLM_symm_apply_re]
 
-/-- The end lift sends a point to the part `‖w‖ > exp (2πR)` of the plane exactly when its
-longitudinal coordinate satisfies `ε s > R`. -/
+/-- The end lift sends a point to the part $`\|w\| > \exp(2\pi R)` of the plane exactly when its
+longitudinal coordinate satisfies $`\varepsilon s > R`. -/
 theorem exp_lt_norm_symm_realChart_cylindricalEndLift_iff (p : PSSPlane) {R : ℝ} {w : ℝ × ℝ} :
     Real.exp (2 * π * R) < ‖Complex.equivRealProdCLM.symm (realChart p.cylindricalEndLift w)‖ ↔
       R < p.endSign * w.1 := by
   rw [norm_symm_realChart_cylindricalEndLift, Real.exp_lt_exp]
   exact mul_lt_mul_iff_right₀ Real.two_pi_pos
 
-/-- **The end lift leaves every compact set.** Since `|ℓ(s, t)| = exp (2π s)` for the end lift `ℓ`
-of the positive plane in real coordinates, for every compact subset `K` of the plane there is a
-height beyond which `ℓ` misses `K`. -/
+/-- *The end lift leaves every compact set.* Since $`|\mathcal{l}(s, t)| = \exp (2\pi s)` for the
+end lift $`\mathcal{l}` of the positive plane in real coordinates, for every compact subset
+{lean}`K` of the plane there is a height beyond which $`\mathcal{l}` misses {lean}`K`. -/
 theorem exists_forall_le_fst_realChart_positive_cylindricalEndLift_notMem (K : Set (ℝ × ℝ))
     (hK : IsCompact K) :
     ∃ N, ∀ ζ : ℝ × ℝ, N ≤ ζ.1 → realChart positive.cylindricalEndLift ζ ∉ K := by
@@ -248,8 +260,8 @@ theorem exists_forall_le_fst_realChart_positive_cylindricalEndLift_notMem (K : S
     nlinarith [Real.add_one_le_exp (2 * π * |M|), abs_nonneg M, Real.two_le_pi]
   linarith [le_abs_self M]
 
-/-- The point at angle `t` on the circle `s` of the end of the positive plane is the point at angle
-`ε t` on the circle `ε s` of the end of `p`. -/
+/-- The point at angle {lean}`t` on the circle {lean}`s` of the end of the positive plane is the
+point at angle $`\varepsilon t` on the circle $`\varepsilon s` of the end of {lean}`p`. -/
 theorem realChart_positive_cylindricalEndLift_eq (p : PSSPlane) (s t : ℝ) :
     realChart positive.cylindricalEndLift (s, t) = Complex.equivRealProdCLM
       (p.cylindricalEndLift (↑(p.endSign * s) + ↑(p.endSign * t) * Complex.I)) := by
@@ -258,10 +270,11 @@ theorem realChart_positive_cylindricalEndLift_eq (p : PSSPlane) (s t : ℝ) :
   · rw [cylindricalEndLift_negative_endSign_mul]
     simp [realChart_apply, Complex.equivRealProdCLM_symm_apply]
 
-/-- **The end loops of `p`, read on the positive plane.** If the loops
-`t ↦ f(φ_p(ε R + i t))` along the end of `p` converge uniformly to `g` as `R → ∞`, then the loops
-`t ↦ f(ℓ(s, t))` in the coordinates `ℓ` of the end of the positive plane converge uniformly to
-`t ↦ g(ε t)` as `s → ∞`. -/
+/-- *The end loops of {lean}`p`, read on the positive plane.* If the loops
+$`t \mapsto f(\varphi_p(\varepsilon R + i t))` along the end of {lean}`p` converge uniformly to
+{lean}`g` as $`R \to \infty`, then the loops $`t \mapsto f(\mathcal{l}(s, t))` in the coordinates
+$`\mathcal{l}` of the end of the positive plane converge uniformly to $`t \mapsto g(\varepsilon t)`
+as $`s \to \infty`. -/
 theorem tendstoUniformly_comp_realChart_positive (p : PSSPlane) {X : Type*} [UniformSpace X]
     {f : ℝ × ℝ → X} {g : ℝ → X}
     (h : TendstoUniformly (fun R (t : ℝ) ↦ f (Complex.equivRealProdCLM
@@ -284,9 +297,9 @@ theorem periodic_comp_realChart_cylindricalEndLift {X : Type*} (p : PSSPlane) (u
     (s : ℝ) : Periodic (fun t ↦ (u ∘ realChart p.cylindricalEndLift) (s, t)) 1 := fun t ↦ by
   simp only [comp_apply, realChart_cylindricalEndLift_add_one]
 
-/-- **The end coordinates of a point of the end.** A point `w` of the plane with
-`|w| > exp (2π T)` is the image under the end lift of a point `ζ` with `ε s > T` and angular
-coordinate `t ∈ [0, 1)`. -/
+/-- *The end coordinates of a point of the end.* A point $`w` of the plane with
+$`|w| > \exp (2\pi T)` is the image under the end lift of a point $`\zeta` with $`\varepsilon s > T`
+and angular coordinate $`t \in [0, 1)`. -/
 theorem exists_realChart_cylindricalEndLift_eq (p : PSSPlane) {T : ℝ} {z : ℝ × ℝ}
     (hz : Real.exp (2 * π * T) < ‖Complex.equivRealProdCLM.symm z‖) :
     ∃ ζ : ℝ × ℝ, T < p.endSign * ζ.1 ∧ ζ.2 ∈ Ico (0 : ℝ) 1 ∧
@@ -306,8 +319,8 @@ theorem exists_realChart_cylindricalEndLift_eq (p : PSSPlane) {T : ℝ} {z : ℝ
   rw [← hζ] at hz
   exact p.exp_lt_norm_symm_realChart_cylindricalEndLift_iff.1 hz
 
-/-- The end lift maps the half-strip `ε s > R`, `0 ≤ t < 1` onto the part `‖w‖ > exp (2π R)` of
-the plane. -/
+/-- The end lift maps the half-strip $`\varepsilon s > R`, $`0 \le t < 1` onto the part
+$`\|w\| > \exp (2\pi R)` of the plane. -/
 theorem image_realChart_cylindricalEndLift_prod_Ico (p : PSSPlane) (R : ℝ) :
     realChart p.cylindricalEndLift '' ({s : ℝ | R < p.endSign * s} ×ˢ Ico 0 1) =
       {z | Real.exp (2 * π * R) < ‖Complex.equivRealProdCLM.symm z‖} := by
@@ -319,14 +332,14 @@ theorem image_realChart_cylindricalEndLift_prod_Ico (p : PSSPlane) (R : ℝ) :
     obtain ⟨ζ, hζ1, hζ2, hζz⟩ := p.exists_realChart_cylindricalEndLift_eq hz
     exact ⟨ζ, ⟨hζ1, hζ2⟩, hζz⟩
 
-/-- The half-cylinder `s > a` of the positive plane lies in the part `‖w‖ > exp (2πa)` of the
+/-- The half-cylinder $`s > a` of the positive plane lies in the part $`\|w\| > \exp(2\pi a)` of the
 plane. -/
 theorem exp_lt_norm_realChart_positive {a : ℝ} {z : ℝ × ℝ} (hz : a < z.1) :
     Real.exp (2 * π * a) <
       ‖Complex.equivRealProdCLM.symm (realChart positive.cylindricalEndLift z)‖ :=
   positive.exp_lt_norm_symm_realChart_cylindricalEndLift_iff.2 (by simpa using hz)
 
-/-- The end lift in real coordinates is injective on every strip `t₀ ≤ t < t₀ + 1` of angular
+/-- The end lift in real coordinates is injective on every strip $`t_0 \le t < t_0 + 1` of angular
 width one. -/
 theorem injOn_realChart_cylindricalEndLift (p : PSSPlane) (t₀ : ℝ) :
     InjOn (realChart p.cylindricalEndLift) (univ ×ˢ Ico t₀ (t₀ + 1)) :=
@@ -345,9 +358,9 @@ theorem isOpenMap_realChart_cylindricalEndLift (p : PSSPlane) :
   funext z
   simp [TauCeti.Complex.realChart_apply, cylindricalEndLift_def]
 
-/-- **The end lift recovers a point from its end coordinates.** At a point `w ≠ 0` of the plane,
-the end lift of the positive plane sends the end coordinates `(log ‖w‖ / 2π, arg w / 2π)` of `w`
-back to `w`. -/
+/-- *The end lift recovers a point from its end coordinates.* At a point $`w \ne 0` of the plane,
+the end lift of the positive plane sends the end coordinates $`(\log \|w\| / 2\pi, \arg w / 2\pi)`
+of $`w` back to $`w`. -/
 theorem realChart_positive_endCoord {z : ℝ × ℝ} (hz : Complex.equivRealProdCLM.symm z ≠ 0) :
     realChart positive.cylindricalEndLift
         ((positive.endCoord (Complex.equivRealProdCLM.symm z)).re,
@@ -355,8 +368,8 @@ theorem realChart_positive_endCoord {z : ℝ × ℝ} (hz : Complex.equivRealProd
   rw [← Complex.equivRealProdCLM_apply, TauCeti.Complex.realChart_equivRealProdCLM,
     positive.cylindricalEndLift_endCoord hz, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **The end coordinates of a point of the end.** The image of `(s, t)` under the end lift of the
-positive plane has height `s` and angular coordinate `t` up to an integer. -/
+/-- *The end coordinates of a point of the end.* The image of $`(s, t)` under the end lift of the
+positive plane has height {lean}`s` and angular coordinate {lean}`t` up to an integer. -/
 theorem exists_endCoord_realChart_positive (s t : ℝ) :
     ∃ k : ℤ,
       (positive.endCoord (Complex.equivRealProdCLM.symm
@@ -368,7 +381,7 @@ theorem exists_endCoord_realChart_positive (s t : ℝ) :
   refine ⟨k, ?_, ?_⟩ <;> rw [TauCeti.Complex.equivRealProdCLM_symm_realChart, hk] <;>
     simp [Complex.equivRealProdCLM_symm_apply]
 
-/-- The image of `ζ` under the end lift of a PSS plane has height `ζ.1`. -/
+/-- The image of {lean}`ζ` under the end lift of a PSS plane has height {lean}`ζ.1`. -/
 theorem re_endCoord_realChart_cylindricalEndLift (p : PSSPlane) (ζ : ℝ × ℝ) :
     (p.endCoord (Complex.equivRealProdCLM.symm (realChart p.cylindricalEndLift ζ))).re = ζ.1 := by
   rw [TauCeti.Complex.equivRealProdCLM_symm_realChart, re_endCoord_cylindricalEndLift]
@@ -381,10 +394,11 @@ theorem realChart_positive_add_one (s t : ℝ) :
   simp only [realChart_apply, Complex.equivRealProdCLM_symm_apply]
   exact congrArg _ (positive.periodic_cylindricalEndLift s t)
 
-/-- **Change of variables on part of the end of a PSS plane.** If `g` is the pullback of a density
-`f` under the end lift `ψ` of a PSS plane, `g = det (dψ) · f ∘ ψ` on a measurable set `S` of points
-with angular coordinate in `[t₀, t₀ + 1)`, then the integral of `g` over `S` is the integral of `f`
-over `ψ(S)`: `ψ` is injective on the strip `t₀ ≤ t < t₀ + 1` and preserves orientation. -/
+/-- *Change of variables on part of the end of a PSS plane.* If {lean}`g` is the pullback of a
+density {lean}`f` under the end lift $`\psi` of a PSS plane, $`g = \det(d\psi) \cdot f \circ \psi`
+on a measurable set {lean}`S` of points with angular coordinate in $`[t_0, t_0 + 1)`, then the
+integral of {lean}`g` over {lean}`S` is the integral of {lean}`f` over $`\psi(S)`: $`\psi` is
+injective on the strip $`t_0 \le t < t_0 + 1` and preserves orientation. -/
 theorem setLIntegral_ofReal_comp_realChart_cylindricalEndLift_eq (p : PSSPlane) {t₀ : ℝ}
     {S : Set (ℝ × ℝ)} (hS : MeasurableSet S) (hSt : ∀ ζ ∈ S, ζ.2 ∈ Ico t₀ (t₀ + 1))
     {f g : ℝ × ℝ → ℝ}
@@ -399,10 +413,11 @@ theorem setLIntegral_ofReal_comp_realChart_cylindricalEndLift_eq (p : PSSPlane) 
     fun ζ hζ ↦ by
       rw [hfg ζ hζ, abs_of_pos (p.det_fderiv_realChart_cylindricalEndLift_pos ζ)]).symm
 
-/-- **Change of variables on the end of a PSS plane.** If `g` is the pullback of a density `f`
-under the end lift `ψ` of a PSS plane, `g = det (dψ) · f ∘ ψ` on a band `P × [0, 1)` over a
-measurable set `P` of longitudinal coordinates, then the integral of `g` over `P × [0, 1]` is at
-most the integral of `f` over any set `U` containing the image of `P × [0, 1]`. -/
+/-- *Change of variables on the end of a PSS plane.* If {lean}`g` is the pullback of a density
+{lean}`f` under the end lift $`\psi` of a PSS plane, $`g = \det(d\psi) \cdot f \circ \psi` on a band
+$`P \times [0, 1)` over a measurable set {lean}`P` of longitudinal coordinates, then the integral of
+{lean}`g` over $`P \times [0, 1]` is at most the integral of {lean}`f` over any set {lean}`U`
+containing the image of $`P \times [0, 1]`. -/
 theorem setLIntegral_ofReal_comp_realChart_cylindricalEndLift_le (p : PSSPlane) {P : Set ℝ}
     (hP : MeasurableSet P) {U : Set (ℝ × ℝ)}
     (hU : ∀ ζ ∈ P ×ˢ Icc 0 1, realChart p.cylindricalEndLift ζ ∈ U) {f g : ℝ × ℝ → ℝ}
@@ -419,8 +434,8 @@ theorem setLIntegral_ofReal_comp_realChart_cylindricalEndLift_le (p : PSSPlane) 
   rintro _ ⟨ζ, hζ, rfl⟩
   exact hU ζ ⟨hζ.1, Ico_subset_Icc_self hζ.2⟩
 
-/-- The band `R ≤ ε s ≤ N` of the end, in the longitudinal coordinate `s`, is a closed interval
-`[a, b]` whose endpoints lie on the two boundary slices. -/
+/-- The band $`R \le \varepsilon s \le N` of the end, in the longitudinal coordinate $`s`, is a
+closed interval $`[a, b]` whose endpoints lie on the two boundary slices. -/
 theorem exists_Icc_eq_preimage_endSign_mul (p : PSSPlane) {R N : ℝ} (h : R ≤ N) :
     ∃ a b : ℝ, a ≤ b ∧ (∀ s, s ∈ Icc a b ↔ p.endSign * s ∈ Icc R N) ∧
       (p.endSign * a = R ∨ p.endSign * a = N) ∧ (p.endSign * b = R ∨ p.endSign * b = N) := by
@@ -430,9 +445,9 @@ theorem exists_Icc_eq_preimage_endSign_mul (p : PSSPlane) {R N : ℝ} (h : R ≤
     simp only [endSign_negative, neg_mul, one_mul, mem_Icc]
     constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
 
-/-- **Sections of compact support vanish far out on the end.** For a section `ξ` of compact
-support on a PSS plane there is `N` such that, in end coordinates, `ξ` vanishes near every point
-with `ε s > N`. -/
+/-- *Sections of compact support vanish far out on the end.* For a section {lean}`ξ` of compact
+support on a PSS plane there is $`N` such that, in end coordinates, {lean}`ξ` vanishes near every
+point with $`\varepsilon s > N`. -/
 theorem exists_eventuallyEq_zero_comp_realChart_cylindricalEndLift {X : Type*} [Zero X]
     (p : PSSPlane) {ξ : ℝ × ℝ → X} (hξc : HasCompactSupport ξ) :
     ∃ N : ℝ, ∀ ζ : ℝ × ℝ, N < p.endSign * ζ.1 →
@@ -451,9 +466,10 @@ theorem exists_eventuallyEq_zero_comp_realChart_cylindricalEndLift {X : Type*} [
   linarith [Real.add_one_le_exp (2 * π * (p.endSign * ζ'.1)), le_max_left M 0,
     mul_le_mul_of_nonneg_right Real.two_le_pi hpos.le]
 
-/-- **Sections far out on the end, in end coordinates.** A section `ξ` with compact support in the
-part `‖w‖ > exp (2π R)` of a PSS plane is, in end coordinates, supported in a band `[a, b] × ℝ` on
-which `ε s ≥ R`: it vanishes on the two boundary slices and near every point off the band. -/
+/-- *Sections far out on the end, in end coordinates.* A section {lean}`ξ` with compact support in
+the part $`\|w\| > \exp (2\pi R)` of a PSS plane is, in end coordinates, supported in a band
+$`[a, b] \times \mathbb{R}` on which $`\varepsilon s \ge R`: it vanishes on the two boundary slices
+and near every point off the band. -/
 theorem exists_band_of_tsupport_subset {X : Type*} [Zero X] (p : PSSPlane) {R : ℝ}
     {ξ : ℝ × ℝ → X} (hξc : HasCompactSupport ξ)
     (hξR : tsupport ξ ⊆ {z | Real.exp (2 * π * R) < ‖Complex.equivRealProdCLM.symm z‖}) :
@@ -480,8 +496,8 @@ theorem exists_band_of_tsupport_subset {X : Type*} [Zero X] (p : PSSPlane) {R : 
   filter_upwards [(isClosed_Icc.preimage continuous_fst).isOpen_compl.mem_nhds hζ] with ζ' hζ'
   exact hvan ζ' fun h ↦ hζ' ((hband _).2 ⟨h.1.le, h.2.le⟩)
 
-/-- A function with compact support in the part `‖w‖ > exp (2π R)` of the positive PSS plane
-vanishes in end coordinates outside a band `(R, b) × ℝ`. -/
+/-- A function with compact support in the part $`\|w\| > \exp (2\pi R)` of the positive PSS plane
+vanishes in end coordinates outside a band $`(R, b) \times \mathbb{R}`. -/
 theorem exists_forall_notMem_Ioo_realChart_cylindricalEndLift_eq_zero
     {F : Type*} [Zero F] {f : ℝ × ℝ → F} (hf : HasCompactSupport f) {R : ℝ}
     (hfR : tsupport f ⊆ {z | Real.exp (2 * π * R) < ‖Complex.equivRealProdCLM.symm z‖}) :
@@ -497,10 +513,10 @@ theorem exists_forall_notMem_Ioo_realChart_cylindricalEndLift_eq_zero
     · exact hb t
     · exact (hout (s, t) fun h' ↦ hbs.not_ge h'.2).eq_of_nhds
 
-/-- **Data cylindrical on the end, read at a point of the plane.** If from `ε s > r` on a family `f`
-on a PSS plane, read in end coordinates, is a family `g(t)` of the angular coordinate, then at every
-point `w` of the part `‖w‖ > exp (2π r)` of the plane, `f w` is `g` at the angular coordinate of
-`w`. -/
+/-- *Data cylindrical on the end, read at a point of the plane.* If from $`\varepsilon s > r` on a
+family {lean}`f` on a PSS plane, read in end coordinates, is a family $`g(t)` of the angular
+coordinate, then at every point $`w` of the part $`\|w\| > \exp (2\pi r)` of the plane, $`f(w)` is
+{lean}`g` at the angular coordinate of $`w`. -/
 theorem apply_eq_of_forall_realChart_cylindricalEndLift_eq {α : Type*} (p : PSSPlane)
     {f : ℝ × ℝ → α} {g : ℝ → α} {r : ℝ}
     (h : ∀ ζ : ℝ × ℝ, r < p.endSign * ζ.1 → f (realChart p.cylindricalEndLift ζ) = g ζ.2)
@@ -515,9 +531,10 @@ theorem apply_eq_of_forall_realChart_cylindricalEndLift_eq {α : Type*} (p : PSS
   have hf := h _ (p.exp_lt_norm_symm_realChart_cylindricalEndLift_iff.1 (by rwa [hφ]))
   rwa [hφ, Complex.equivRealProdCLM_apply] at hf
 
-/-- **Structures cylindrical on the end are smooth there.** If from `ε s > r` on the structures
-of a PSS plane read in end coordinates are a `Cⁿ` family `J_e(t)`, then `J` is `Cⁿ` jointly in the
-domain point and the target point on the part `‖w‖ > exp (2π r)` of the plane. -/
+/-- *Structures cylindrical on the end are smooth there.* If from $`\varepsilon s > r` on the
+structures of a PSS plane read in end coordinates are a $`C^n` family $`J_e(t)`, then {lean}`J` is
+$`C^n` jointly in the domain point and the target point on the part $`\|w\| > \exp (2\pi r)` of the
+plane. -/
 theorem contDiffAt_of_comp_realChart_cylindricalEndLift_eq {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] (p : PSSPlane) {n : WithTop ℕ∞}
     {J : ℝ × ℝ → V → AlmostComplexStructure V}
@@ -546,8 +563,8 @@ theorem contDiffAt_of_comp_realChart_cylindricalEndLift_eq {V : Type*} [NormedAd
   rw [mem_preimage, mem_ofPred_eq] at hq
   simp [p.apply_eq_of_forall_realChart_cylindricalEndLift_eq hJeq hq]
 
-/-- Where the structures `J` on the plane are, beyond the height `r` of the end lift, the family
-`J_e(t)` of the end, `J_e` is as regular as `J`. -/
+/-- Where the structures {lean}`J` on the plane are, beyond the height {lean}`r` of the end lift,
+the family $`J_e(t)` of the end, $`J_e` is as regular as {lean}`J`. -/
 theorem contDiff_uncurry_endStructure_of_eq {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] {J : ℝ × ℝ → V → AlmostComplexStructure V}
     {Je : ℝ → V → AlmostComplexStructure V} {r : ℝ} {n : WithTop ℕ∞}
@@ -563,9 +580,10 @@ theorem contDiff_uncurry_endStructure_of_eq {V : Type*} [NormedAddCommGroup V]
   exact hJ.comp (((contDiff_realChart positive.contDiff_cylindricalEndLift).comp
     (contDiff_const.prodMk contDiff_fst)).prodMk contDiff_snd)
 
-/-- **The energy density of a lift on a band of the end is integrable.** If, in end coordinates,
-the lift of a `C¹` section `ξ` vanishes near every point `(s, t)` with `s ∈ P` and `s ∉ [a, b]`,
-then the `W^{1,2}` energy density of the lift is integrable over `P × [0, 1]`. -/
+/-- *The energy density of a lift on a band of the end is integrable.* If, in end coordinates, the
+lift of a $`C^1` section {lean}`ξ` vanishes near every point $`(s, t)` with $`s \in P` and
+$`s \notin [a, b]`, then the $`W^{1,2}` energy density of the lift is integrable over
+$`P \times [0, 1]`. -/
 theorem integrableOn_comp_realChart_cylindricalEndLift {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] (p : PSSPlane) {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ) {P : Set ℝ}
     (hP : MeasurableSet P) {a b : ℝ}
@@ -587,9 +605,10 @@ theorem integrableOn_comp_realChart_cylindricalEndLift {V : Type*} [NormedAddCom
   have hev : ξ ∘ φ =ᶠ[𝓝 ζ] 0 := hout ζ hζ.1.1 fun h ↦ hζ.2 ⟨h, hζ.1.2⟩
   simp [hev.fderiv_eq, show ξ (φ ζ) = 0 from hev.eq_of_nhds]
 
-/-- **Changing variables along the end lift.** For a nonnegative integrable function `g` on the
-plane, the integral of `det (dφ) · g ∘ φ` over a band `[a, b] × [0, 1]` of the cylinder is at most
-the integral of `g`: the end lift `φ` is injective on a strip of angular width one. -/
+/-- *Changing variables along the end lift.* For a nonnegative integrable function {lean}`g` on the
+plane, the integral of $`\det(d\varphi) \cdot g \circ \varphi` over a band $`[a, b] \times [0, 1]`
+of the cylinder is at most the integral of {lean}`g`: the end lift $`\varphi` is injective on a
+strip of angular width one. -/
 theorem setIntegral_det_mul_comp_realChart_cylindricalEndLift_le_integral (p : PSSPlane)
     {g : ℝ × ℝ → ℝ} (hg : ∀ z, 0 ≤ g z) (hgi : Integrable g) (a b : ℝ) :
     ∫ ζ in Icc a b ×ˢ Icc (0 : ℝ) 1, (fderiv ℝ (realChart p.cylindricalEndLift) ζ).det *
@@ -607,9 +626,11 @@ theorem setIntegral_det_mul_comp_realChart_cylindricalEndLift_le_integral (p : P
         (fun ζ _ ↦ (contDiff_realChart (n := 1) p.contDiff_cylindricalEndLift).differentiable
           one_ne_zero ζ) (fun ζ _ ↦ (p.det_fderiv_realChart_cylindricalEndLift_pos ζ).le) hg hgi
 
-/-- **Integrability along the end lift.** For an integrable function `g` on the plane,
-`det (dφ) · g ∘ φ` is integrable on every band `S × [0, 1]` of the cylinder: the end lift `φ` maps
-`S × [0, 1)` injectively into the plane, and the line `t = 1` is a null set. -/
+/-- *Integrability along the end lift.* For an integrable function {lean}`g` on the plane,
+$`\det(d\varphi) \cdot g \circ \varphi` is integrable on every band $`S \times [0, 1]` of the
+cylinder: the end lift $`\varphi` maps $`S \times [0, 1)` injectively into the plane, and the line
+$`t = 1` is a null set.
+-/
 theorem integrableOn_det_mul_comp_realChart_cylindricalEndLift (p : PSSPlane) {g : ℝ × ℝ → ℝ}
     (hg : Integrable g) {S : Set ℝ} (hS : MeasurableSet S) :
     IntegrableOn (fun ζ ↦ (fderiv ℝ (realChart p.cylindricalEndLift) ζ).det *
@@ -630,7 +651,7 @@ theorem integrableOn_det_mul_comp_realChart_cylindricalEndLift (p : PSSPlane) {g
   rw [Measure.volume_eq_prod]
   exact Measure.set_prod_ae_eq (Eventually.of_forall fun _ ↦ Iff.rfl) Ico_ae_eq_Icc.symm
 
-/-- **The end lift covers the punctured plane.** A continuous function on the plane that vanishes
+/-- *The end lift covers the punctured plane.* A continuous function on the plane that vanishes
 along the end lift of a PSS plane vanishes: the end lift covers every point but the pole, and the
 pole is in the closure of its complement. -/
 theorem eq_zero_of_forall_apply_realChart_cylindricalEndLift_eq_zero (p : PSSPlane) {E : Type*}
@@ -656,8 +677,9 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {p : PSSPlane} {H : ℝ → M → ℝ}
 
-/-- **The curvature in end coordinates.** In the end coordinates `(s, t)` of a PSS plane, the
-curvature of the perturbation `β(ε s - 1) H(t) dt` is `ε β'(ε s - 1) H(t)`. -/
+/-- *The curvature in end coordinates.* In the end coordinates $`(s, t)` of a PSS plane, the
+curvature of the perturbation $`\beta(\varepsilon s - 1) H(t) dt` is
+$`\varepsilon \beta'(\varepsilon s - 1) H(t)`. -/
 theorem hamiltonianCurvature_pssPlaneEndComponent (ω : SmoothTwoForm I M) (hH : Periodic H 1)
     (z : ℝ × ℝ) {x : M} (hHx : DifferentiableAt ℝ (fun t ↦ H t x) z.2) :
     ω.hamiltonianCurvature (p.endComponent H 1) (p.endComponent H Complex.I) z x =
@@ -671,8 +693,9 @@ theorem hamiltonianCurvature_pssPlaneEndComponent (ω : SmoothTwoForm I M) (hH :
   rw [endComponent_one, endComponent_I hH, h, hβ.deriv]
   ring
 
-/-- **The curvature is supported in the collar.** On the parts `ε s < 1` and `ε s > 2` of the end
-of a PSS plane, the curvature of the perturbation in end coordinates vanishes. -/
+/-- *The curvature is supported in the collar.* On the parts $`\varepsilon s < 1` and
+$`\varepsilon s > 2` of the end of a PSS plane, the curvature of the perturbation in end coordinates
+vanishes. -/
 theorem hamiltonianCurvature_pssPlaneEndComponent_eq_zero (ω : SmoothTwoForm I M)
     (hH : Periodic H 1) {z : ℝ × ℝ} (hz : p.endSign * z.1 < 1 ∨ 2 < p.endSign * z.1) (x : M) :
     ω.hamiltonianCurvature (p.endComponent H 1) (p.endComponent H Complex.I) z x = 0 := by
@@ -695,13 +718,13 @@ theorem hamiltonianCurvature_pssPlaneEndComponent_eq_zero (ω : SmoothTwoForm I 
 
 /-! ### The integrated curvature over the plane -/
 
-/-- The band `ε t ∈ (-1/2, 1/2]` of the cylinder, over one period of the angular coordinate. The
-end lift maps it bijectively onto `ℂ ∖ {0}`. -/
+/-- The band $`\varepsilon t \in (-1/2, 1/2]` of the cylinder, over one period of the angular
+coordinate. The end lift maps it bijectively onto $`\mathbb{C} \setminus \{0\}`. -/
 private noncomputable def endStrip (p : PSSPlane) : Set (ℝ × ℝ) :=
   univ ×ˢ ((p.endSign * ·) ⁻¹' Ioc (-1 / 2) (1 / 2))
 
-/-- The end lift is injective on the band `endStrip p`, whose angular coordinate ranges over one
-period. -/
+/-- The end lift is injective on the band {lean}`endStrip p`, whose angular coordinate ranges over
+one period. -/
 private theorem injOn_realChart (p : PSSPlane) :
     InjOn (realChart p.cylindricalEndLift) (endStrip p) := by
   intro a ha b hb hab
@@ -732,11 +755,11 @@ private theorem mem_image_realChart {z : ℝ × ℝ} (hz : Complex.equivRealProd
   · rw [realChart_apply, ContinuousLinearEquiv.symm_apply_apply, p.cylindricalEndLift_endCoord hz,
       ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **The integrated curvature of the perturbation of a PSS plane.** Let `K` be the perturbation
-of a PSS plane given by a period-one `C¹` Hamiltonian `H` on a manifold `M` with a two-form `ω`,
-with `|H| ≤ B`, and write its components in the global coordinate `z = s + i t` of `ℂ` as
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)`. Then for every map `u` into `M`, the integral of
-`|R_K(z, u(z))|` over the plane is at most `B`. -/
+/-- *The integrated curvature of the perturbation of a PSS plane.* Let $`K` be the perturbation of a
+PSS plane given by a period-one $`C^1` Hamiltonian {lean}`H` on a manifold {lean}`M` with a two-form
+{lean}`ω`, with $`|H| \le B`, and write its components in the global coordinate $`z = s + i t` of
+$`\mathbb{C}` as $`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)`. Then for every map {lean}`u` into
+{lean}`M`, the integral of $`|R_K(z, u(z))|` over the plane is at most {lean}`B`. -/
 theorem lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le (ω : SmoothTwoForm I M)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {B : ℝ}
     (hB : ∀ t x, |H t x| ≤ B) (u : ℝ × ℝ → M) :
@@ -808,9 +831,9 @@ theorem lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le (ω : Smoot
           smoothTransition.lintegral_ofReal_deriv_mul_sub 1 p.endSign_ne_zero, abs_endSign,
           inv_one, ENNReal.ofReal_one, one_mul]
 
-/-- **The integrated curvature of the perturbation of a PSS plane is bounded.** For a period-one
-`C¹` Hamiltonian `H` on a manifold with `|H| ≤ B` and every map `u` into it, the integral of
-`R_K(z, u(z))` over the plane is at most `B` in absolute value. -/
+/-- *The integrated curvature of the perturbation of a PSS plane is bounded.* For a period-one
+$`C^1` Hamiltonian {lean}`H` on a manifold with $`|H| \le B` and every map {lean}`u` into it, the
+integral of $`R_K(z, u(z))` over the plane is at most {lean}`B` in absolute value. -/
 theorem abs_integral_hamiltonianCurvature_pssPlanePerturbation_le (ω : SmoothTwoForm I M)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {B : ℝ}
     (hB : ∀ t x, |H t x| ≤ B) (u : ℝ × ℝ → M) :
@@ -824,7 +847,8 @@ theorem abs_integral_hamiltonianCurvature_pssPlanePerturbation_le (ω : SmoothTw
 
 /-! ### The energy identity on the discs of the plane -/
 
-/-- The band `ε t ∈ (-1/2, 1/2]` and the closed interval `[-1/2, 1/2]` differ by a null set. -/
+/-- The band $`\varepsilon t \in (-1/2, 1/2]` and the closed interval $`[-1/2, 1/2]` differ by a
+null set. -/
 private theorem preimage_endSign_mul_ae_eq (p : PSSPlane) :
     ((p.endSign * ·) ⁻¹' Ioc (-1 / 2 : ℝ) (1 / 2) : Set ℝ) =ᵐ[volume] Icc (-1 / 2 : ℝ) (1 / 2) := by
   cases p
@@ -837,18 +861,18 @@ private theorem preimage_endSign_mul_ae_eq (p : PSSPlane) :
     rw [h]
     exact Ico_ae_eq_Icc
 
-/-- The part `1 ≤ ε s ≤ R` of the end, over one period `ε t ∈ (-1/2, 1/2]` of the angular
-coordinate. -/
+/-- The part $`1 \le \varepsilon s \le R` of the end, over one period
+$`\varepsilon t \in (-1/2, 1/2]` of the angular coordinate. -/
 private noncomputable def endPiece (p : PSSPlane) (R : ℝ) : Set (ℝ × ℝ) :=
   ((p.endSign * ·) ⁻¹' Icc 1 R) ×ˢ ((p.endSign * ·) ⁻¹' Ioc (-1 / 2) (1 / 2))
 
-/-- The part `1 ≤ ε s ≤ R` of the end is measurable. -/
+/-- The part $`1 \le \varepsilon s \le R` of the end is measurable. -/
 private theorem measurableSet_endPiece (p : PSSPlane) (R : ℝ) : MeasurableSet (endPiece p R) :=
   (measurableSet_Icc.preimage (measurable_const.mul measurable_id)).prod
     (measurableSet_Ioc.preimage (measurable_const.mul measurable_id))
 
-/-- The part `1 ≤ ε s ≤ R` of the end lies in the compact rectangle where `ε s ∈ [1, R]` and
-`ε t ∈ [-1/2, 1/2]`. -/
+/-- The part $`1 \le \varepsilon s \le R` of the end lies in the compact rectangle where
+$`\varepsilon s \in [1, R]` and $`\varepsilon t \in [-1/2, 1/2]`. -/
 private theorem endPiece_subset_isCompact (p : PSSPlane) (R : ℝ) :
     ∃ K : Set (ℝ × ℝ), IsCompact K ∧ endPiece p R ⊆ K := by
   have hK (S : Set ℝ) (hS : IsCompact S) : IsCompact ((p.endSign * ·) ⁻¹' S) :=
@@ -856,7 +880,8 @@ private theorem endPiece_subset_isCompact (p : PSSPlane) (R : ℝ) :
   exact ⟨_, (hK _ isCompact_Icc).prod (hK _ isCompact_Icc),
     prod_mono subset_rfl (preimage_mono Ioc_subset_Icc_self)⟩
 
-/-- The image of the part `1 ≤ ε s ≤ R` of the end lies in the disc `‖w‖ ≤ exp (2πR)`. -/
+/-- The image of the part $`1 \le \varepsilon s \le R` of the end lies in the disc
+$`\|w\| \le \exp(2\pi R)`. -/
 private theorem image_endPiece_subset_closedBall (p : PSSPlane) (R : ℝ) :
     realChart p.cylindricalEndLift '' endPiece p R ⊆
       Complex.equivRealProdCLM.symm ⁻¹' Metric.closedBall 0 (Real.exp (2 * π * R)) := by
@@ -866,8 +891,8 @@ private theorem image_endPiece_subset_closedBall (p : PSSPlane) (R : ℝ) :
     norm_symm_realChart_cylindricalEndLift]
   exact Real.exp_le_exp.2 (by nlinarith [Real.pi_pos])
 
-/-- The points of the disc `‖w‖ ≤ exp (2πR)` off the image of the part `1 ≤ ε s ≤ R` of the end
-lie in the open pole disc `‖w‖ < exp (2π)`. -/
+/-- The points of the disc $`\|w\| \le \exp(2\pi R)` off the image of the part
+$`1 \le \varepsilon s \le R` of the end lie in the open pole disc $`\|w\| < \exp (2\pi)`. -/
 private theorem norm_lt_of_mem_sdiff_image_endPiece {R : ℝ} {z : ℝ × ℝ}
     (hz : z ∈ Complex.equivRealProdCLM.symm ⁻¹' Metric.closedBall 0 (Real.exp (2 * π * R)) \
       realChart p.cylindricalEndLift '' endPiece p R) :
@@ -883,7 +908,7 @@ private theorem norm_lt_of_mem_sdiff_image_endPiece {R : ℝ} {z : ℝ × ℝ}
   rw [Real.exp_le_exp] at hD h
   exact hz.2 ⟨w, ⟨⟨by nlinarith [Real.pi_pos], by nlinarith [Real.pi_pos]⟩, hw.2⟩, rfl⟩
 
-/-- The image of the part `1 ≤ ε s ≤ R` of the end is measurable. -/
+/-- The image of the part $`1 \le \varepsilon s \le R` of the end is measurable. -/
 private theorem measurableSet_image_endPiece (p : PSSPlane) (R : ℝ) :
     MeasurableSet (realChart p.cylindricalEndLift '' endPiece p R) :=
   measurable_image_of_fderivWithin (measurableSet_endPiece p R)
@@ -891,8 +916,8 @@ private theorem measurableSet_image_endPiece (p : PSSPlane) (R : ℝ) :
       one_ne_zero w).hasFDerivAt.hasFDerivWithinAt)
     ((injOn_realChart p).mono (prod_mono (subset_univ _) subset_rfl))
 
-/-- By periodicity, the integral of `H(t)` along the circle `s = c` of the end may be taken over
-`t ∈ [0, 1]` instead of `[-1/2, 1/2]`. -/
+/-- By periodicity, the integral of $`H(t)` along the circle $`s = c` of the end may be taken over
+$`t \in [0, 1]` instead of $`[-1/2, 1/2]`. -/
 private theorem intervalIntegral_realChart {X : Type*} {H : ℝ → X → ℝ} (hH : Periodic H 1)
     (u : ℝ × ℝ → X) (c : ℝ) :
     ∫ t in (-1 / 2 : ℝ)..1 / 2, H t (u (realChart p.cylindricalEndLift (c, t))) =
@@ -904,8 +929,8 @@ private theorem intervalIntegral_realChart {X : Type*} {H : ℝ → X → ℝ} (
   simp only [realChart_apply, Complex.equivRealProdCLM_symm_apply]
   exact hper.intervalIntegral_neg_div_two_eq
 
-/-- In end coordinates, the curvature of the perturbation along `u`, times the Jacobian of the end
-lift, is `ε β'(ε s - 1) H(t)`. -/
+/-- In end coordinates, the curvature of the perturbation along $`u`, times the Jacobian of the end
+lift, is $`\varepsilon \beta'(\varepsilon s - 1) H(t)`. -/
 private theorem det_mul_hamiltonianCurvature_realChart (ω : SmoothTwoForm I M) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) (w : ℝ × ℝ) (x : M) :
     (fderiv ℝ (realChart p.cylindricalEndLift) w).det * ω.hamiltonianCurvature
@@ -926,9 +951,9 @@ private theorem det_mul_hamiltonianCurvature_realChart (ω : SmoothTwoForm I M) 
     equivRealProdCLM_symm_stdComplexLineReal, equivRealProdCLM_symm_stdComplexLineImag,
     ω.hamiltonianCurvature_pssPlaneEndComponent hH w hHt]
 
-/-- Over the image of the part `1 ≤ ε s ≤ R` of the end, the curvature along a continuous map is
-integrable: in end coordinates, times the Jacobian, it is the continuous function
-`ε β'(ε s - 1) H(t, u)`. -/
+/-- Over the image of the part $`1 \le \varepsilon s \le R` of the end, the curvature along a
+continuous map is integrable: in end coordinates, times the Jacobian, it is the continuous function
+$`\varepsilon \beta'(\varepsilon s - 1) H(t, u)`. -/
 private theorem integrableOn_image_endPiece_hamiltonianCurvature (ω : SmoothTwoForm I M)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
     {u : ℝ × ℝ → M} (hu : Continuous u) (R : ℝ) :
@@ -953,8 +978,8 @@ private theorem integrableOn_image_endPiece_hamiltonianCurvature (ω : SmoothTwo
   simp only [smul_eq_mul, abs_of_pos (det_fderiv_realChart_cylindricalEndLift_pos p w),
     det_mul_hamiltonianCurvature_realChart ω hH hHs]
 
-/-- **The curvature vanishes far out on the end.** On the part `ε s > 2` of the end of a PSS
-plane, where its perturbation is `H(t) dt`, the curvature of the perturbation vanishes, for a
+/-- *The curvature vanishes far out on the end.* On the part $`\varepsilon s > 2` of the end of a
+PSS plane, where its perturbation is $`H(t)\, dt`, the curvature of the perturbation vanishes, for a
 manifold target. -/
 theorem hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt (ω : SmoothTwoForm I M)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {z : ℝ × ℝ}
@@ -983,8 +1008,8 @@ theorem hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt (ω : Smooth
     ω.hamiltonianCurvature_pssPlaneEndComponent_eq_zero hH (Or.inr hw)] at key
   exact (mul_eq_zero.1 key.symm).resolve_left (det_fderiv_realChart_cylindricalEndLift_pos p w).ne'
 
-/-- Outside the disc `‖w‖ ≤ exp (2πR)` with `R ≥ 2`, a point lies on the part `ε s > 2` of the
-end. -/
+/-- Outside the disc $`\|w\| \le \exp(2\pi R)` with $`R \ge 2`, a point lies on the part
+$`\varepsilon s > 2` of the end. -/
 private theorem two_lt_endSign_mul_re_endCoord_of_notMem {R : ℝ} (hR : 2 ≤ R) {z : ℝ × ℝ}
     (hz : z ∉ Complex.equivRealProdCLM.symm ⁻¹' Metric.closedBall 0 (Real.exp (2 * π * R))) :
     2 < p.endSign * (p.endCoord (Complex.equivRealProdCLM.symm z)).re := by
@@ -994,9 +1019,10 @@ private theorem two_lt_endSign_mul_re_endCoord_of_notMem {R : ℝ} (hR : 2 ≤ R
   rw [endSign_mul_re_endCoord, lt_div_iff₀ (by positivity)]
   nlinarith [Real.pi_pos]
 
-/-- **The curvature is supported in the disc `‖w‖ ≤ exp (4π)`.** For `R ≥ 2`, the integral of the
-curvature `R_K(u)` of the perturbation of a PSS plane over the disc `‖w‖ ≤ exp (2πR)` is its
-integral over the whole plane, for any map `u` into a manifold. -/
+/-- *The curvature is supported in the disc $`\|w\| \le \exp (4\pi)`.* For $`R \ge 2`, the integral
+of the curvature $`R_K(u)` of the perturbation of a PSS plane over the disc
+$`\|w\| \le \exp(2\pi R)` is its integral over the whole plane, for any map {lean}`u` into a
+manifold. -/
 theorem setIntegral_hamiltonianCurvature_pssPlanePerturbation_closedBall (ω : SmoothTwoForm I M)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
     (u : ℝ × ℝ → M) {R : ℝ} (hR : 2 ≤ R) :
@@ -1013,10 +1039,11 @@ theorem setIntegral_hamiltonianCurvature_pssPlanePerturbation_closedBall (ω : S
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The energy identity on a rectangle in end coordinates, for a manifold target.** For the
-datum `β(ε s - 1) H(t) dt` of a PSS plane in its end coordinates and a `C¹` map `f`, the energy
-over `[a, b] × [-1/2, 1/2]` is the symplectic area, plus the integrals of `β(ε s - 1) H(t)` over
-the side `s = b` minus the side `s = a`, minus the integrated curvature. -/
+/-- *The energy identity on a rectangle in end coordinates, for a manifold target.* For the datum
+$`\beta(\varepsilon s - 1) H(t) dt` of a PSS plane in its end coordinates and a $`C^1` map
+{lean}`f`, the energy over $`[a, b] \times [-1/2, 1/2]` is the symplectic area, plus the integrals
+of $`\beta(\varepsilon s - 1) H(t)` over the side $`s = b` minus the side $`s = a`, minus the
+integrated curvature. -/
 private theorem IsNondegenerate.integral_floerEnergyDensity_endComponent {ω : SmoothTwoForm I M}
     (hω : ω.IsNondegenerate) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
     {f : ℝ × ℝ → M} (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 f) {a b : ℝ} (hab : a ≤ b)
@@ -1051,11 +1078,11 @@ private theorem IsNondegenerate.integral_floerEnergyDensity_endComponent {ω : S
   simp only [intervalIntegral.integral_zero]
   ring
 
-/-- **The energy identity over a rectangle of the end, for a manifold target.** Over the image in
-the plane of a rectangle `[a, b] × {t | ε t ∈ (-1/2, 1/2]}` of the cylinder, over which the energy
-density and the curvature are integrable, the Floer energy is the symplectic area, plus the
-integrals of the Hamiltonian term `β(ε s - 1) H(t)` over the circle `s = b` minus the circle
-`s = a`, minus the integrated curvature. -/
+/-- *The energy identity over a rectangle of the end, for a manifold target.* Over the image in the
+plane of a rectangle $`[a, b] \times \{t \mid \varepsilon t \in (-1/2, 1/2]\}` of the cylinder, over
+which the energy density and the curvature are integrable, the Floer energy is the symplectic area,
+plus the integrals of the Hamiltonian term $`\beta(\varepsilon s - 1) H(t)` over the circle $`s = b`
+minus the circle $`s = a`, minus the integrated curvature. -/
 private theorem IsNondegenerate.integral_floerEnergyDensity_image_realChart
     {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -1137,10 +1164,10 @@ private theorem IsNondegenerate.integral_floerEnergyDensity_image_realChart
   exact hω.integral_floerEnergyDensity_endComponent hHs (hu.comp (hφ.of_le one_le_two).contMDiff)
     hab hE' hR'
 
-/-- **The energy identity on the annulus of the end, for a manifold target.** Over the image of
-the part `1 ≤ ε s ≤ R` of the end, over which the energy density and the curvature are integrable,
-the Floer energy is the symplectic area, plus `ε β(R - 1)` times the integral of `H(t)` along the
-circle `s = ε R`, minus the integrated curvature. -/
+/-- *The energy identity on the annulus of the end, for a manifold target.* Over the image of the
+part $`1 \le \varepsilon s \le R` of the end, over which the energy density and the curvature are
+integrable, the Floer energy is the symplectic area, plus $`\varepsilon \beta(R - 1)` times the
+integral of $`H(t)` along the circle $`s = \varepsilon R`, minus the integrated curvature. -/
 private theorem IsNondegenerate.integral_floerEnergyDensity_image_endPiece
     {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -1185,8 +1212,8 @@ private theorem IsNondegenerate.integral_floerEnergyDensity_image_endPiece
       zero_mul, intervalIntegral.integral_zero, zero_sub, intervalIntegral.integral_const_mul]
 
 omit [FiniteDimensional ℝ E] in
-/-- At points of the open pole disc `‖w‖ < exp (2π)`, where the perturbation vanishes nearby, the
-Floer energy density is the symplectic area density and the curvature vanishes. -/
+/-- At points of the open pole disc $`\|w\| < \exp (2\pi)`, where the perturbation vanishes nearby,
+the Floer energy density is the symplectic area density and the curvature vanishes. -/
 private theorem floerEnergyDensity_eq_and_hamiltonianCurvature_eq_zero_of_norm_lt
     (ω : SmoothTwoForm I M) (u : ℝ × ℝ → M) {z : ℝ × ℝ}
     (hz : ‖Complex.equivRealProdCLM.symm z‖ < Real.exp (2 * π)) :
@@ -1208,9 +1235,9 @@ private theorem floerEnergyDensity_eq_and_hamiltonianCurvature_eq_zero_of_norm_l
       (hK0.mono fun z' hz' ↦ funext fun y ↦ by simp [hz']), hamiltonianCurvature_zero]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The curvature is integrable over the discs of a PSS plane.** For a continuous map `u` into
-`M`, the curvature `R_K(u)` of the perturbation of a PSS plane is integrable over each disc
-`D_R = {‖w‖ ≤ exp (2πR)}`. -/
+/-- *The curvature is integrable over the discs of a PSS plane.* For a continuous map {lean}`u` into
+{lean}`M`, the curvature $`R_K(u)` of the perturbation of a PSS plane is integrable over each disc
+$`D_R = \{\|w\| \le \exp(2\pi R)\}`. -/
 theorem integrableOn_hamiltonianCurvature_pssPlanePerturbation_closedBall
     (ω : SmoothTwoForm I M) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -1226,9 +1253,9 @@ theorem integrableOn_hamiltonianCurvature_pssPlanePerturbation_closedBall
       (norm_lt_of_mem_sdiff_image_endPiece hz)).2
 
 omit [FiniteDimensional ℝ E] in
-/-- **The curvature is integrable over a PSS plane.** For a continuous map `u` into `M`, the
-curvature `R_K(u)` of the perturbation of a PSS plane is integrable over the whole plane: it is
-integrable over the disc `‖w‖ ≤ exp (4π)` and vanishes outside it. -/
+/-- *The curvature is integrable over a PSS plane.* For a continuous map {lean}`u` into {lean}`M`,
+the curvature $`R_K(u)` of the perturbation of a PSS plane is integrable over the whole plane: it is
+integrable over the disc $`\|w\| \le \exp (4\pi)` and vanishes outside it. -/
 theorem integrable_hamiltonianCurvature_pssPlanePerturbation (ω : SmoothTwoForm I M)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
     {u : ℝ × ℝ → M} (hu : Continuous u) :
@@ -1240,19 +1267,20 @@ theorem integrable_hamiltonianCurvature_pssPlanePerturbation (ω : SmoothTwoForm
       ω.hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt hH hHs
         (two_lt_endSign_mul_re_endCoord_of_notMem le_rfl hz) _
 
-/-- **The energy identity on discs of a PSS plane, for a manifold target.** Let `K` be the
-perturbation of a PSS plane given by a period-one `C¹` Hamiltonian `H` on a finite-dimensional
-manifold with a nondegenerate two-form `ω`, with components `K_s(z) = K(z)(1)` and
-`K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`, and let `u` be a `C¹` map. For
-`R ≥ 1`, over the disc `D_R = {‖w‖ ≤ exp (2πR)}`, bounded by the circle `ε s = R` of the end, the
-Floer energy of `u` is its symplectic area, plus `ε β(R - 1)` times the integral of `H(t)` along the
-boundary circle, minus the integrated curvature:
+/-- *The energy identity on discs of a PSS plane, for a manifold target.* Let $`K` be the
+perturbation of a PSS plane given by a period-one $`C^1` Hamiltonian {lean}`H` on a
+finite-dimensional manifold with a nondegenerate two-form {lean}`ω`, with components
+$`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of
+$`\mathbb{C}`, and let {lean}`u` be a $`C^1` map. For $`R \ge 1`, over the disc
+$`D_R = \{\|w\| \le \exp(2\pi R)\}`, bounded by the circle $`\varepsilon s = R` of the end, the
+Floer energy of {lean}`u` is its symplectic area, plus $`\varepsilon \beta(R - 1)` times the
+integral of $`H(t)` along the boundary circle, minus the integrated curvature:
 
-`∫_{D_R} E = ∫_{D_R} u^*ω + ε β(R - 1) ∫₀¹ H(t, u(φ(ε R + i t))) dt - ∫_{D_R} R_K(u)`.
+$`\int_{D_R} E = \int_{D_R} u^*\omega + \varepsilon \beta(R - 1) \int_0^1 H(t, u(\varphi(\varepsilon R + i t)))\, dt - \int_{D_R} R_K(u)`.
 
-Here `φ` is the end lift `z ↦ exp (2π ε z)`, `ε` is the sign of the end and
-`β = smoothTransition`, so `β(R - 1) = 1` for `R ≥ 2`. No integrability hypotheses are needed, and
-closedness of `ω` is not used. -/
+Here $`\varphi` is the end lift $`z \mapsto \exp(2\pi \varepsilon z)`, $`\varepsilon` is the sign of
+the end and {forward_lean}`β = smoothTransition`, so $`\beta(R - 1) = 1` for $`R \ge 2`. No
+integrability hypotheses are needed, and closedness of {lean}`ω` is not used. -/
 theorem IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall
     {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -1304,11 +1332,12 @@ theorem IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedB
       (hRD.mono_set hAD), intervalIntegral_realChart hH]
   ring
 
-/-- **The topological energy of a solution bounds its integrated curvature.** If `u` solves the
-Floer equation `(du - X_K)^{0,1} = 0` for the perturbation of a PSS plane on the disc
-`D_R = {‖w‖ ≤ exp (2πR)}`, `R ≥ 1`, with almost complex structures `J z` tamed by the two-form,
-then the integral of `R_K(u)` over `D_R` is at most the symplectic area of `u` over `D_R` plus
-`ε β(R - 1)` times the integral of `H(t)` along the boundary circle. -/
+/-- *The topological energy of a solution bounds its integrated curvature.* If {lean}`u` solves the
+Floer equation $`(du - X_K)^{0,1} = 0` for the perturbation of a PSS plane on the disc
+$`D_R = \{\|w\| \le \exp(2\pi R)\}`, $`R \ge 1`, with almost complex structures $`J(z)` tamed by the
+two-form, then the integral of $`R_K(u)` over $`D_R` is at most the symplectic area of {lean}`u`
+over $`D_R` plus $`\varepsilon \beta(R - 1)` times the integral of $`H(t)` along the boundary
+circle. -/
 theorem IsNondegenerate.integral_hamiltonianCurvature_pssPlanePerturbation_closedBall_le
     {ω : SmoothTwoForm I M} (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {u : ℝ × ℝ → M}
@@ -1346,10 +1375,11 @@ open Floer Floer.PSSPlane
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {p : PSSPlane} {H : ℝ → V → ℝ}
 
-/-- **The integrated curvature of the perturbation of a PSS plane.** For a period-one `C¹`
-Hamiltonian `H` on a symplectic vector space with `|H| ≤ B`, and every map `u` into it, the
-integral of `|R_K(z, u(z))|` over the plane is at most `B`. This is the vector-space case of
-`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le`. -/
+/-- *The integrated curvature of the perturbation of a PSS plane.* For a period-one $`C^1`
+Hamiltonian {lean}`H` on a symplectic vector space with $`|H| \le B`, and every map {lean}`u` into
+it, the integral of $`|R_K(z, u(z))|` over the plane is at most {lean}`B`. This is the vector-space
+case of {name}`TauCeti.SmoothTwoForm.lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le`.
+-/
 theorem lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
     (u : ℝ × ℝ → V) :
@@ -1360,11 +1390,11 @@ theorem lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le (ω : Sympl
   simpa using ω.constSmooth.lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_le hH
     (contMDiff_prod_modelWithCornersSelf_iff.2 hHs.contMDiff) hB u
 
-/-- **The integrated curvature of the perturbation of a PSS plane is bounded.** For a period-one
-`C¹` Hamiltonian `H` on a symplectic vector space with `|H| ≤ B` and every map `u` into it, the
-integral of `R_K(z, u(z))` over the plane is at most `B` in absolute value. This is the
-vector-space case of
-`TauCeti.SmoothTwoForm.abs_integral_hamiltonianCurvature_pssPlanePerturbation_le`. -/
+/-- *The integrated curvature of the perturbation of a PSS plane is bounded.* For a period-one
+$`C^1` Hamiltonian {lean}`H` on a symplectic vector space with $`|H| \le B` and every map {lean}`u`
+into it, the integral of $`R_K(z, u(z))` over the plane is at most {lean}`B` in absolute value. This
+is the vector-space case of
+{name}`TauCeti.SmoothTwoForm.abs_integral_hamiltonianCurvature_pssPlanePerturbation_le`. -/
 theorem abs_integral_hamiltonianCurvature_pssPlanePerturbation_le (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
     (u : ℝ × ℝ → V) :
@@ -1374,18 +1404,20 @@ theorem abs_integral_hamiltonianCurvature_pssPlanePerturbation_le (ω : Symplect
   simpa using ω.constSmooth.abs_integral_hamiltonianCurvature_pssPlanePerturbation_le hH
     (contMDiff_prod_modelWithCornersSelf_iff.2 hHs.contMDiff) hB u
 
-/-- **The energy identity on discs of a PSS plane.** Let `K` be the perturbation of a PSS plane
-given by a period-one `C¹` Hamiltonian `H`, with components `K_s(z) = K(z)(1)` and
-`K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`, and let `u` be a `C¹` map. For
-`R ≥ 1`, over the disc `D_R = {‖w‖ ≤ exp (2πR)}`, bounded by the circle `ε s = R` of the end, the
-Floer energy of `u` is its symplectic area, plus `ε β(R - 1)` times the integral of `H(t)` along the
-boundary circle, minus the integrated curvature:
+/-- *The energy identity on discs of a PSS plane.* Let $`K` be the perturbation of a PSS plane given
+by a period-one $`C^1` Hamiltonian {lean}`H`, with components $`K_s(z) = K(z)(1)` and
+$`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of $`\mathbb{C}`, and let {lean}`u` be a
+$`C^1` map. For $`R \ge 1`, over the disc $`D_R = \{\|w\| \le \exp(2\pi R)\}`, bounded by the circle
+$`\varepsilon s = R` of the end, the Floer energy of {lean}`u` is its symplectic area, plus
+$`\varepsilon \beta(R - 1)` times the integral of $`H(t)` along the boundary circle, minus the
+integrated curvature:
 
-`∫_{D_R} E = ∫_{D_R} u^*ω + ε β(R - 1) ∫₀¹ H(t, u(φ(ε R + i t))) dt - ∫_{D_R} R_K(u)`.
+$`\int_{D_R} E = \int_{D_R} u^*\omega + \varepsilon \beta(R - 1) \int_0^1 H(t, u(\varphi(\varepsilon R + i t)))\, dt - \int_{D_R} R_K(u)`.
 
-Here `φ` is the end lift `z ↦ exp (2π ε z)`, `ε` is the sign of the end and
-`β = smoothTransition`, so `β(R - 1) = 1` for `R ≥ 2`. This is the vector-space case of
-`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`.
+Here $`\varphi` is the end lift $`z \mapsto \exp(2\pi \varepsilon z)`, $`\varepsilon` is the sign of
+the end and {forward_lean}`β = smoothTransition`, so $`\beta(R - 1) = 1` for $`R \ge 2`. This is the
+vector-space case of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_closedBall`.
 -/
 theorem integral_floerEnergyDensity_pssPlanePerturbation_closedBall (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {u : ℝ × ℝ → V} (hu : ContDiff ℝ 1 u)
@@ -1408,10 +1440,10 @@ theorem integral_floerEnergyDensity_pssPlanePerturbation_closedBall (ω : Symple
     (isNondegenerate_constSmooth ω).integral_floerEnergyDensity_pssPlanePerturbation_closedBall
       (p := p) hH (contMDiff_prod_modelWithCornersSelf_iff.2 hHs.contMDiff) hu.contMDiff hR
 
-/-- **The curvature vanishes far out on the end.** On the part `ε s > 2` of the end of a PSS
-plane, where its perturbation is `H(t) dt`, the curvature of the perturbation vanishes. This is the
-vector-space case of
-`TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt`. -/
+/-- *The curvature vanishes far out on the end.* On the part $`\varepsilon s > 2` of the end of a
+PSS plane, where its perturbation is $`H(t)\, dt`, the curvature of the perturbation vanishes. This
+is the vector-space case of
+{name}`TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt`. -/
 theorem hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {z : ℝ × ℝ}
     (hz : 2 < p.endSign * (p.endCoord (Complex.equivRealProdCLM.symm z)).re) (x : V) :
@@ -1421,10 +1453,10 @@ theorem hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt (ω : Symple
   exact ω.constSmooth.hamiltonianCurvature_pssPlanePerturbation_eq_zero_of_two_lt hH
     (contMDiff_prod_modelWithCornersSelf_iff.2 hHs.contMDiff) hz x
 
-/-- **The curvature is supported in the disc `‖w‖ ≤ exp (4π)`.** For `R ≥ 2`, the integral of the
-curvature `R_K(u)` of the perturbation of a PSS plane over the disc `‖w‖ ≤ exp (2πR)` is its
-integral over the whole plane. This is the vector-space case of
-`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_pssPlanePerturbation_closedBall`. -/
+/-- *The curvature is supported in the disc $`\|w\| \le \exp (4\pi)`.* For $`R \ge 2`, the integral
+of the curvature $`R_K(u)` of the perturbation of a PSS plane over the disc
+$`\|w\| \le \exp(2\pi R)` is its integral over the whole plane. This is the vector-space case of
+{name}`TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_pssPlanePerturbation_closedBall`. -/
 theorem setIntegral_hamiltonianCurvature_pssPlanePerturbation_closedBall (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) (u : ℝ × ℝ → V) {R : ℝ} (hR : 2 ≤ R) :
     ∫ z in Complex.equivRealProdCLM.symm ⁻¹' Metric.closedBall 0 (Real.exp (2 * π * R)),

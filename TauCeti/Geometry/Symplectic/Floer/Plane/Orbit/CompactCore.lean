@@ -9,60 +9,66 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.CompactCore
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.CapClass
 import TauCeti.Geometry.Symplectic.Floer.Curvature.CompactSupport
 import TauCeti.Geometry.Symplectic.Floer.Manifold.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of PSS planes with core perturbations at cap classes, uniformly over families
 
-The moduli spaces of the planes of the Piunikhin–Salamon–Schwarz maps are made regular by adding
-to the perturbation `K = TauCeti.Floer.PSSPlane.perturbation H` of a plane Hamiltonian one-forms
-`δ = δ_s ds + δ_t dt` supported in the pole disc `‖w‖ ≤ exp (2π)`, where `K` vanishes: finitely
-many such variations, supported over any open set of the plane, span the target of the linearized
-operator of a plane together with its range
-(`TauCeti.Geometry.Symplectic.Floer.Plane.Transversality`). The PSS maps and the unit of the
-pair-of-pants product count the solutions `v` of `(dv - X_{K + δ})^{0,1} = 0` class by class, with
-the class `κ -ᵥ u` of `v` relative to a cap class `κ` of its asymptotic loop `γ`, where `u` is the
-cap class of the plane (`TauCeti.Floer.PSSPlane.capClass`). Their coefficients are supported by a
-bound on the areas of these classes, and the compactness of their moduli spaces below an area
-level rests on an energy cutoff. Both have to hold uniformly over the finite-dimensional family of
-perturbations used for transversality.
+The moduli spaces of the planes of the Piunikhin–Salamon–Schwarz maps are made regular by adding to
+the perturbation {forward_lean}`K = TauCeti.Floer.PSSPlane.perturbation H` of a plane Hamiltonian
+one-forms $`\delta = \delta_s ds + \delta_t dt` supported in the pole disc $`\|w\| \le \exp (2\pi)`,
+where $`K` vanishes: finitely many such variations, supported over any open set of the plane, span
+the target of the linearized operator of a plane together with its range
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Transversality`). The PSS maps and the
+unit of the pair-of-pants product count the solutions $`v` of $`(dv - X_{K + \delta})^{0,1} = 0`
+class by class, with the class $`\kappa -_v u` of $`v` relative to a cap class $`\kappa` of its
+asymptotic loop $`\gamma`, where $`u` is the cap class of the plane
+({name}`TauCeti.Floer.PSSPlane.capClass`). Their coefficients are supported by a bound on the areas
+of these classes, and the compactness of their moduli spaces below an area level rests on an energy
+cutoff. Both have to hold uniformly over the finite-dimensional family of perturbations used for
+transversality.
 
-This file proves both, for smooth maps into a compact manifold whose end loops converge in `C¹`
-through a chart, as in `TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.CapClass`.
+This file proves both, for smooth maps into a compact manifold whose end loops converge in $`C^1`
+through a chart, as in {module}`TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.CapClass`.
 
-* **The energy identity at cap classes.** For a single `C¹` perturbation `δ` supported in a
-  compact set `D` of the pole disc, and every cap class `κ` of `γ`,
+* *The energy identity at cap classes.* For a single $`C^1` perturbation $`\delta` supported in a
+  compact set $`D` of the pole disc, and every cap class $`\kappa` of $`\gamma`,
 
-  `∫ E_{K + δ}(v) = ε (A_H(γ, κ) + ω(κ -ᵥ u)) - ∫ R_{K + δ}(v)`
+  $`\int E_{K + \delta}(v) = \varepsilon (A_H(\gamma, \kappa) + \omega(\kappa -_v u)) - \int R_{K + \delta}(v)`
 
-  (`integral_floerEnergyDensity_pssPlanePerturbation_add_eq_endSign_mul_action_add_area`, in the
-  namespace `TauCeti.SmoothTwoForm.IsNondegenerate`), where `ε` is the sign of the end of the plane
-  and `A_H` the capped action `TauCeti.Floer.SphericalCapClass.action`: the topological energy
-  does not see `δ`. Indeed `K + δ` and `K` agree off `D`, so by Stokes' theorem the energy plus the
-  integrated curvature over the plane is the same for both
-  (`IsNondegenerate.integral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn`), and the
-  identity for `K` is
-  `integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area`.
-* **The energy cutoff and the action bound, uniformly over a family.** For a jointly `C¹` family
-  `δ_q`, `q` in a compact parameter set, supported in a common compact set of the pole disc, and
-  `|H| ≤ B`, there is a constant `C ≥ 0` such that for every member, every such map `v` and every
-  cap class `κ`, the energy of `v` is at most `ε (A_H(γ, κ) + ω(κ -ᵥ u)) + B + C`
-  (`exists_integral_le_endSign_mul_action_add_area_add_of_pssPlanePerturbation_add`),
-  and, if `v` solves the Floer equation for tamed almost complex structures,
-  `-(B + C) ≤ ε (A_H(γ, κ) + ω(κ -ᵥ u))`
-  (`exists_neg_add_le_endSign_mul_action_add_area_of_pssPlanePerturbation_add`). The constant comes
-  from the curvature allowance of the family
-  (`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_add_le`, in
-  the namespace `TauCeti.SmoothTwoForm`), which on a compact target holds along every map.
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_add_eq_endSign_mul_action_add_area)}`integral_floerEnergyDensity_pssPlanePerturbation_add_eq_endSign_mul_action_add_area`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`), where $`\varepsilon` is the sign
+  of the end of the plane and $`A_H` the capped action
+  {name}`TauCeti.Floer.SphericalCapClass.action`: the topological energy does not see $`\delta`.
+  Indeed $`K + \delta` and $`K` agree off $`D`, so by Stokes' theorem the energy plus the integrated
+  curvature over the plane is the same for both
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn)}`IsNondegenerate.integral_floerEnergyDensity_add_hamiltonianCurvature_eq_of_eqOn`),
+  and the identity for $`K` is
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area)}`integral_floerEnergyDensity_pssPlanePerturbation_eq_endSign_mul_action_add_area`.
+* *The energy cutoff and the action bound, uniformly over a family.* For a jointly $`C^1` family
+  $`\delta_q`, $`q` in a compact parameter set, supported in a common compact set of the pole disc,
+  and $`|H| \le B`, there is a constant $`C \ge 0` such that for every member, every such map $`v`
+  and every cap class $`\kappa`, the energy of $`v` is at most
+  $`\varepsilon (A_H(\gamma, \kappa) + \omega(\kappa -_v u)) + B + C`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_integral_le_endSign_mul_action_add_area_add_of_pssPlanePerturbation_add)}`exists_integral_le_endSign_mul_action_add_area_add_of_pssPlanePerturbation_add`),
+  and, if $`v` solves the Floer equation for tamed almost complex structures,
+  $`-(B + C) \le \varepsilon (A_H(\gamma, \kappa) + \omega(\kappa -_v u))`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_neg_add_le_endSign_mul_action_add_area_of_pssPlanePerturbation_add)}`exists_neg_add_le_endSign_mul_action_add_area_of_pssPlanePerturbation_add`).
+  The constant comes from the curvature allowance of the family
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_add_le)}`IsNondegenerate.exists_lintegral_enorm_hamiltonianCurvature_pssPlanePerturbation_add_le`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`), which on a compact target holds along every map.
 
 These are the plane counterparts of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CompactCore.CapClass`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.CompactCore.CapClass`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   perturbed planes of the PSS maps, their classes and their energy.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on
   Hamiltonian perturbations, their curvature and the energy identity.
 -/
 
@@ -88,20 +94,22 @@ variable {E G V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
     (TopCat.of M) →+ ℤ}
   {p : PSSPlane} {H : ℝ → M → ℝ} {B : ℝ} {D U : Set (ℝ × ℝ)}
 
-/-- **The energy identity of a PSS plane with a core perturbation at cap classes.** Let `ω` be a
-closed nondegenerate two-form on a compact manifold `M`, `a` a homomorphism on `H₂(M; ℤ)` that
-agrees with the integral of `ω` on the Hurewicz classes of spheres, `H` a period-one `C¹`
-Hamiltonian, `K` the perturbation of the PSS plane `p` given by `H`, and `δ = δ_s ds + δ_t dt` a
-`C¹` perturbation vanishing off a compact set `D` contained in an open set `U` of the pole disc
-`‖w‖ ≤ exp (2π)`. Let `v` be a smooth map of the plane whose end loops converge to the loop `γ`, as
-in `TauCeti.Floer.PSSPlane.area_capClass_eq_neg_endSign_mul_integral`, and whose Floer energy
-density for `K + δ` and symplectic area density are integrable. Then for every cap class `κ` of `γ`
+/-- *The energy identity of a PSS plane with a core perturbation at cap classes.* Let {lean}`ω` be a
+closed nondegenerate two-form on a compact manifold {lean}`M`, {lean}`a` a homomorphism on
+$`H_2(M; \mathbb{Z})` that agrees with the integral of {lean}`ω` on the Hurewicz classes of spheres,
+{lean}`H` a period-one $`C^1` Hamiltonian, $`K` the perturbation of the PSS plane {lean}`p` given by
+{lean}`H`, and $`\delta = \delta_s ds + \delta_t dt` a $`C^1` perturbation vanishing off a compact
+set {lean}`D` contained in an open set {lean}`U` of the pole disc $`\|w\| \le \exp (2\pi)`. Let
+{lean}`v` be a smooth map of the plane whose end loops converge to the loop {lean}`γ`, as in
+{name}`TauCeti.Floer.PSSPlane.area_capClass_eq_neg_endSign_mul_integral`, and whose Floer energy
+density for $`K + \delta` and symplectic area density are integrable. Then for every cap class
+{lean}`κ` of {lean}`γ`
 
-`∫ E_{K + δ}(v) = ε (A_H(γ, κ) + a(κ -ᵥ u)) - ∫ R_{K + δ}(v)`,
+$`\int E_{K + \delta}(v) = \varepsilon (A_H(\gamma, \kappa) + a(\kappa -_v u)) - \int R_{K + \delta}(v)`,
 
-where `ε` is the sign of the end of `p`, `A_H(γ, κ)` is the capped action
-`TauCeti.Floer.SphericalCapClass.action` and `u` is the cap class of the plane
-(`TauCeti.Floer.PSSPlane.capClass`). -/
+where $`\varepsilon` is the sign of the end of {lean}`p`, $`A_H(\gamma, \kappa)` is the capped
+action {name}`TauCeti.Floer.SphericalCapClass.action` and $`u` is the cap class of the plane
+({name}`TauCeti.Floer.PSSPlane.capClass`). -/
 theorem integral_floerEnergyDensity_pssPlanePerturbation_add_eq_endSign_mul_action_add_area
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {δs δt : ℝ × ℝ → M → ℝ}
@@ -217,17 +225,18 @@ private theorem exists_abs_integral_hamiltonianCurvature_pssPlanePerturbation_ad
     ← Real.eNorm_eq_ofReal_abs]
   exact (eNorm_integral_le_lintegral_eNorm _).trans (hbound q hq v fun _ _ ↦ mem_univ _)
 
-/-- **The energy cutoff of PSS planes with core perturbations at cap classes, uniform over a
-compact family.** Let `ω` be a closed nondegenerate two-form on a compact manifold `M`, `K` the
-perturbation of the PSS plane `p` given by a period-one `C¹` Hamiltonian `H` with `|H| ≤ B`, and
-`δ_q`, `q ∈ A`, a jointly `C¹` family of perturbations over a compact parameter set `A`, vanishing
-off a common compact set `D` contained in an open set `U` of the pole disc `‖w‖ ≤ exp (2π)`. Then
-there is a constant `C ≥ 0` with the following property. For every `q ∈ A`, every smooth map `v`
-of the plane whose end loops converge to a loop `γ` and whose energy and area densities for
-`K + δ_q` are integrable, as in
-`integral_floerEnergyDensity_pssPlanePerturbation_add_eq_endSign_mul_action_add_area`, and every
-cap class `κ` of `γ`, the energy of `v` is at most `ε (A_H(γ, κ) + a(κ -ᵥ u)) + B + C`, where `u`
-is the cap class of the plane. -/
+/-- *The energy cutoff of PSS planes with core perturbations at cap classes, uniform over a compact
+family.* Let {lean}`ω` be a closed nondegenerate two-form on a compact manifold {lean}`M`, $`K` the
+perturbation of the PSS plane {lean}`p` given by a period-one $`C^1` Hamiltonian {lean}`H` with
+$`|H| \le B`, and $`\delta_q`, $`q \in A`, a jointly $`C^1` family of perturbations over a compact
+parameter set {lean}`A`, vanishing off a common compact set {lean}`D` contained in an open set
+{lean}`U` of the pole disc $`\|w\| \le \exp (2\pi)`. Then there is a constant $`C \ge 0` with the
+following property. For every $`q \in A`, every smooth map $`v` of the plane whose end loops
+converge to a loop $`\gamma` and whose energy and area densities for $`K + \delta_q` are integrable,
+as in {name}`integral_floerEnergyDensity_pssPlanePerturbation_add_eq_endSign_mul_action_add_area`,
+and every cap class $`\kappa` of $`\gamma`, the energy of $`v` is at most
+$`\varepsilon (A_H(\gamma, \kappa) + a(\kappa -_v u)) + B + C`, where $`u` is the cap class of the
+plane. -/
 theorem exists_integral_le_endSign_mul_action_add_area_add_of_pssPlanePerturbation_add
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) (hB : ∀ t x, |H t x| ≤ B)
@@ -271,18 +280,18 @@ theorem exists_integral_le_endSign_mul_action_add_area_add_of_pssPlanePerturbati
     hγ hξ hξp hξΦ hsrc hconv ha h hE hArea κ]
   linarith [(abs_le.1 (hbound q hq v)).1]
 
-/-- **The capped action bound of Floer PSS planes with core perturbations at cap classes, uniform
-over a compact family.** Under the hypotheses of
-`exists_integral_le_endSign_mul_action_add_area_add_of_pssPlanePerturbation_add`
-there is a constant `C ≥ 0` such that, for every `q ∈ A`, every map `v` as there which solves the
-Floer equation `(dv - X_{K + δ_q})^{0,1} = 0` for almost complex structures `J(z)` tamed by `ω`, and
-every cap class `κ` of its asymptotic loop,
+/-- *The capped action bound of Floer PSS planes with core perturbations at cap classes, uniform
+over a compact family.* Under the hypotheses of
+{name}`exists_integral_le_endSign_mul_action_add_area_add_of_pssPlanePerturbation_add` there is a
+constant $`C \ge 0` such that, for every $`q \in A`, every map $`v` as there which solves the Floer
+equation $`(dv - X_{K + \delta_q})^{0,1} = 0` for almost complex structures $`J(z)` tamed by
+{lean}`ω`, and every cap class $`\kappa` of its asymptotic loop,
 
-`-(B + C) ≤ ε (A_H(γ, κ) + a(κ -ᵥ u))`,
+$`-(B + C) \le \varepsilon (A_H(\gamma, \kappa) + a(\kappa -_v u))`,
 
-where `u` is the cap class of the plane. Fixing a reference cap class `κ`, this bounds the area
-`a(κ -ᵥ u)` of the class in which a plane is counted above on the negative plane and below on the
-positive plane, by a constant that serves every perturbation of the family. -/
+where $`u` is the cap class of the plane. Fixing a reference cap class $`\kappa`, this bounds the
+area $`a(\kappa -_v u)` of the class in which a plane is counted above on the negative plane and
+below on the positive plane, by a constant that serves every perturbation of the family. -/
 theorem exists_neg_add_le_endSign_mul_action_add_area_of_pssPlanePerturbation_add
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) (hB : ∀ t x, |H t x| ≤ B)

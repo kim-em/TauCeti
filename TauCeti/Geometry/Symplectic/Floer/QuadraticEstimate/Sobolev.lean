@@ -8,56 +8,64 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.QuadraticEstimate
 import TauCeti.Analysis.Sobolev.Morrey.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.FDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quadratic estimate for the Floer operator in `W^{1,p}` on convex domains
+# The quadratic estimate for the Floer operator in $`W^{1,p}` on convex domains
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space and let
-`F(u) = ∂s u - X_Ks(u) + J(u)(∂t u - X_Kt(u))` be the Floer operator
-(`TauCeti.SymplecticForm.floerOperator`) with linearization `D_w` at a map `w`
-(`TauCeti.SymplecticForm.floerLinearization`). Gluing and transversality solve `F(w + ξ) = 0`
-near an approximate solution `w` by the Newton iteration of
-`TauCeti.exists_mem_range_norm_le_add_add_eq_zero`, in a Banach space of increments `ξ` with a
-bounded right inverse of `D_w`. That theorem asks for the nonlinear part
-`N_w(ξ) = F(w + ξ) - F(w) - D_w ξ` to be quadratically small in its norms,
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space and let
+$`F(u) = \partial_s u - X_{Ks}(u) + J(u)(\partial_t u - X_{Kt}(u))` be the Floer operator
+({name}`TauCeti.SymplecticForm.floerOperator`) with linearization $`D_w` at a map $`w`
+({name}`TauCeti.SymplecticForm.floerLinearization`). Gluing and transversality solve
+$`F(w + \xi) = 0` near an approximate solution $`w` by the Newton iteration of
+{name (scope := "TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic")}`TauCeti.exists_mem_range_norm_le_add_add_eq_zero`,
+in a Banach space of increments $`\xi` with a bounded right inverse of $`D_w`. That theorem asks for
+the nonlinear part $`N_w(\xi) = F(w + \xi) - F(w) - D_w \xi` to be quadratically small in its norms,
 
-`‖N_w(ξ₁) - N_w(ξ₂)‖ ≤ (L / 2) (‖ξ₁‖ + ‖ξ₂‖) ‖ξ₁ - ξ₂‖`.
+$`\|N_w(\xi_1) - N_w(\xi_2)\| \le (L / 2) (\|\xi_1\| + \|\xi_2\|) \|\xi_1 - \xi_2\|`.
 
-The usual choice is `ξ ∈ W^{1,p}` and `N_w(ξ) ∈ Lᵖ` for `p > 2`, the dimension of the domain.
-`TauCeti.Geometry.Symplectic.Floer.QuadraticEstimate` proves this on the cylinder, for increments
-of period one in `t`
-(`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_jet`).
-This file proves it for increments without periodicity, over a convex open set `Ω` of the domain
-`ℝ × ℝ`. As there, the coefficients `J`, `Ks`, `Kt` are pulled back along a parameter map
-`φ : ℝ × ℝ → P`, they are jointly `C²`, `C³` and `C³`, and the image of `(φ, w)` over `Ω` lies in a
-compact set `K`.
+The usual choice is $`\xi \in W^{1,p}` and $`N_w(\xi) \in L^p` for $`p > 2`, the dimension of the
+domain. {module}`TauCeti.Geometry.Symplectic.Floer.QuadraticEstimate` proves this on the cylinder,
+for increments of period one in $`t`
+({name (full := TauCeti.SymplecticForm.exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_jet)}`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_jet`).
+This file proves it for increments without periodicity, over a convex open set $`\Omega` of the
+domain $`\mathbb{R} \times \mathbb{R}`. As there, the coefficients $`J`, $`\mathit{Ks}`,
+$`\mathit{Kt}` are pulled back along a parameter map
+$`\varphi : \mathbb{R} \times \mathbb{R} \to P`, they are jointly $`C^2`, $`C^3` and $`C^3`, and the
+image of $`(\varphi, w)` over $`\Omega` lies in a compact set $`K`.
 
-For `p > 2`, Morrey's supremum bound (`TauCeti.exists_enorm_le_mul_eLpNorm_add_eLpNorm_fderiv`)
-controls the supremum norms on `Ω` by the `W^{1,p}` norm
-`‖ξ‖_{1,p} = ‖ξ‖_{Lᵖ(Ω)} + ‖Dξ‖_{Lᵖ(Ω)}`. Inserting it into the `Lᵖ` estimate with supremum norms
-(`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le`)
-gives, for `‖ξ₁‖_{1,p}, ‖ξ₂‖_{1,p} ≤ δ` and slice defect `‖∂t w - X_Kt(w)‖ ≤ B` on `Ω`,
-`‖N_w(ξ₁) - N_w(ξ₂)‖_{Lᵖ(Ω)} ≤ C (1 + B) (‖ξ₁‖_{1,p} + ‖ξ₂‖_{1,p}) ‖ξ₁ - ξ₂‖_{1,p}`
-(`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_of_convex`).
-Its case `ξ₂ = 0` is `‖F(w + ξ) - F(w) - D_w ξ‖_{Lᵖ(Ω)} ≤ C (1 + B) ‖ξ‖_{1,p}²`.
+For $`p > 2`, Morrey's supremum bound
+({name}`TauCeti.exists_enorm_le_mul_eLpNorm_add_eLpNorm_fderiv`) controls the supremum norms on
+$`\Omega` by the $`W^{1,p}` norm $`\|\xi\|_{1,p} = \|\xi\|_{L^p(\Omega)} + \|D\xi\|_{L^p(\Omega)}`.
+Inserting it into the $`L^p` estimate with supremum norms
+({name (full := TauCeti.SymplecticForm.exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le)}`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le`)
+gives, for $`\|\xi_1\|_{1,p}, \|\xi_2\|_{1,p} \le \delta` and slice defect
+$`\|\partial_t w - X_{Kt}(w)\| \le B` on $`\Omega`,
+$`\|N_w(\xi_1) - N_w(\xi_2)\|_{L^p(\Omega)} \le C (1 + B) (\|\xi_1\|_{1,p} + \|\xi_2\|_{1,p}) \|\xi_1 - \xi_2\|_{1,p}`
+({forward (full := TauCeti.SymplecticForm.exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_of_convex)}`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_of_convex`).
+Its case $`\xi_2 = 0` is
+$`\|F(w + \xi) - F(w) - D_w \xi\|_{L^p(\Omega)} \le C (1 + B) \|\xi\|_{1,p}^2`.
 
-For fixed `ω`, coefficients `J`, `Ks`, `Kt` and compact set `K`, the constants `δ` and `C` do not
-depend on the size of `Ω`: besides those data they only depend on `p` and on a radius `r` and a
-measure `m > 0` with `m ≤ |Ω ∩ B(z, r)|` for every `z ∈ Ω`. The whole factor `C (1 + B)` is
-uniform once the slice defect bound `B` is. The rectangles `(a, b) × (c, d)` with sides of length
-at least one satisfy this with `r = m = 1`
-(`TauCeti.ofReal_mul_ofReal_le_volume_Ioo_prod_Ioo_inter_ball`), so the estimate is uniform over
-the long necks `(-R, R) × (0, 1)` of glued Floer solutions, with the coefficients `t`-dependent
-through `φ z = z.2` as on cylindrical ends.
+For fixed $`\omega`, coefficients $`J`, $`\mathit{Ks}`, $`\mathit{Kt}` and compact set $`K`, the
+constants $`\delta` and $`C` do not depend on the size of $`\Omega`: besides those data they only
+depend on $`p` and on a radius $`r` and a measure $`m > 0` with $`m \le |\Omega \cap B(z, r)|` for
+every $`z \in \Omega`. The whole factor $`C(1 + B)` is uniform once the slice defect bound $`B` is.
+The rectangles $`(a, b) \times (c, d)` with sides of length at least one satisfy this with
+$`r = m = 1`
+({name (scope := "TauCeti.MeasureTheory.Measure.Lebesgue.Basic")}`TauCeti.ofReal_mul_ofReal_le_volume_Ioo_prod_Ioo_inter_ball`),
+so the estimate is uniform over the long necks $`(-R, R) \times (0, 1)` of glued Floer solutions,
+with the coefficients $`t`-dependent through $`\varphi(z) = z_2` as on cylindrical ends.
 
-The increments are `C¹` on `Ω`. No Sobolev completion is constructed here.
+The increments are $`C^1` on $`\Omega`. No Sobolev completion is constructed here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  Section 3.5, on the quadratic estimate in `W^{1,p}` and the implicit function theorem, and
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
+  Section 3.5, on the quadratic estimate in $`W^{1,p}` and the implicit function theorem, and
   Chapter 10, on gluing.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), on gluing Floer trajectories.
 -/
 
@@ -75,8 +83,8 @@ variable (ω : SymplecticForm V)
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 variable {J : P → V → V →L[ℝ] V} {Ks Kt : P → V → ℝ} {K : Set (P × V)}
 
-/-- The arithmetic combining the three terms of the `Lᵖ` estimate with supremum norms into the
-quadratic `W^{1,p}` bound, with `a` the constant of Morrey's supremum bound. -/
+/-- The arithmetic combining the three terms of the $`L^p` estimate with supremum norms into the
+quadratic $`W^{1,p}` bound, with {lean}`a` the constant of Morrey's supremum bound. -/
 private theorem quadratic_terms_le {a e d d' S S₁ S₂ B : ℝ≥0∞} (he : e ≤ S) (hd : d ≤ S₁ + S₂)
     (hd' : d' ≤ S) :
     a * (S₁ + S₂) * (1 + B) * e + a * S * d + a * (S₁ + S₂) * d' ≤
@@ -92,8 +100,8 @@ private theorem quadratic_terms_le {a e d d' S S₁ S₂ B : ℝ≥0∞} (he : e
         a * (S₁ + S₂) * (1 + B) * S := add_le_add (add_le_add le_rfl h₁) h₁
     _ = 3 * a * (1 + B) * (S₁ + S₂) * S := by ring
 
-/-- The choice of the radius `δ₁ / (2 (a + 1))` in the `W^{1,p}` estimate makes `a` times the sum of
-two such radii at most `δ₁`. -/
+/-- The choice of the radius $`\delta_1 / (2 (a + 1))` in the $`W^{1,p}` estimate makes {lean}`a`
+times the sum of two such radii at most {lean}`δ₁`. -/
 private theorem mul_add_div_two_mul_add_one_le (a δ₁ : ℝ≥0) :
     a * (δ₁ / (2 * (a + 1)) + δ₁ / (2 * (a + 1))) ≤ δ₁ := by
   rw [← NNReal.coe_le_coe]
@@ -101,8 +109,8 @@ private theorem mul_add_div_two_mul_add_one_le (a δ₁ : ℝ≥0) :
   rw [← add_div, mul_div_assoc', div_le_iff₀ (by positivity)]
   nlinarith [a.coe_nonneg, δ₁.coe_nonneg]
 
-/-- In real form: if two `W^{1,p}` norms are at most the radius `δ / (2 (a + 1))`, then `a` times
-their sum is at most `δ`. -/
+/-- In real form: if two $`W^{1,p}` norms are at most the radius $`\delta / (2 (a + 1))`, then
+{lean}`a` times their sum is at most {lean}`δ`. -/
 private theorem toReal_mul_add_le_of_le_div {a : ℝ≥0} {δ : ℝ} (hδ : 0 < δ) {S₁ S₂ : ℝ≥0∞}
     (hS₁ : S₁ ≤ (δ.toNNReal / (2 * (a + 1)) : ℝ≥0))
     (hS₂ : S₂ ≤ (δ.toNNReal / (2 * (a + 1)) : ℝ≥0)) :
@@ -114,9 +122,9 @@ private theorem toReal_mul_add_le_of_le_div {a : ℝ≥0} {δ : ℝ} (hδ : 0 < 
       norm_cast
     _ ≤ δ.toNNReal := ENNReal.coe_le_coe.2 (mul_add_div_two_mul_add_one_le a δ.toNNReal)
 
-/-- Morrey's supremum bound in real form on convex open sets `Ω` of `ℝ × ℝ`, for `p > 2`: there is
-`a` such that `‖ξ z‖ ≤ T` for all `z ∈ Ω` whenever `ξ` is `C¹` on `Ω` and
-`a ‖ξ‖_{1,p} ≤ T < ∞`. -/
+/-- Morrey's supremum bound in real form on convex open sets $`\Omega` of
+$`\mathbb{R} \times \mathbb{R}`, for $`p > 2`: there is $`a` such that $`\|\xi z\| \le T` for all
+$`z \in \Omega` whenever $`\xi` is $`C^1` on $`\Omega` and $`a \|\xi\|_{1,p} \le T < \infty`. -/
 private theorem exists_norm_le_toReal_of_convex {p : ℝ≥0} (hp : 2 < p) (r : ℝ) {m : ℝ≥0∞}
     (hm : m ≠ 0) :
     ∃ a : ℝ≥0, ∀ (Ω : Set (ℝ × ℝ)) (ξ : ℝ × ℝ → V) (T : ℝ≥0∞), IsOpen Ω → Convex ℝ Ω →
@@ -131,20 +139,22 @@ private theorem exists_norm_le_toReal_of_convex {p : ℝ≥0} (hp : 2 < p) (r : 
   rw [← toReal_eNorm]
   exact ENNReal.toReal_mono hT ((ha Ω ξ z hΩ (hΩc.starConvex hz) hξ (hfat z hz)).trans h)
 
-/-- **The quadratic estimate for the Floer operator in `W^{1,p}`.** Let `J` be jointly `C²` and
-the Hamiltonians `Ks`, `Kt` jointly `C³` in the parameter and the target point, let `K` be a
-compact set of pairs `(a, y)` of a parameter and a target point, let `p > 2`, and let `r : ℝ` and
-`m ≠ 0`. There are `δ > 0` and `C` such that the following holds for every convex open set `Ω` of
-the domain with `m ≤ |Ω ∩ B(z, r)|` for all `z ∈ Ω`, and every parameter map `φ` that is almost
-everywhere strongly measurable for the Lebesgue measure restricted to `Ω`. Write
-`‖ξ‖_{1,p} = ‖ξ‖_{Lᵖ(Ω)} + ‖Dξ‖_{Lᵖ(Ω)}`. Let `w` be differentiable on `Ω`, with
-`(φ z, w z) ∈ K` and slice defect `‖∂t w - X_Kt(w)‖ ≤ B` over `Ω`, and let `ξ₁`, `ξ₂` be `C¹` on
-`Ω` with `‖ξ₁‖_{1,p}, ‖ξ₂‖_{1,p} ≤ δ`. Then the Floer operator with coefficients `J (φ z)`,
-`Ks (φ z)`, `Kt (φ z)` satisfies
-`‖F(w + ξ₁) - F(w + ξ₂) - D_w(ξ₁ - ξ₂)‖_{Lᵖ(Ω)}
-  ≤ C (1 + B) (‖ξ₁‖_{1,p} + ‖ξ₂‖_{1,p}) ‖ξ₁ - ξ₂‖_{1,p}`.
-The constants do not depend on the size of `Ω`. For the remainder `ξ ↦ F(w + ξ) - F(w) - D_w ξ`
-this has the form of the quadratic hypothesis of `TauCeti.exists_mem_range_norm_le_add_add_eq_zero`;
+/-- *The quadratic estimate for the Floer operator in $`W^{1,p}`.* Let {lean}`J` be jointly $`C^2`
+and the Hamiltonians {lean}`Ks`, {lean}`Kt` jointly $`C^3` in the parameter and the target point,
+let {lean}`K` be a compact set of pairs $`(a, y)` of a parameter and a target point, let $`p > 2`,
+and let $`r : \mathbb{R}` and $`m \ne 0`. There are $`\delta > 0` and $`C` such that the following
+holds for every convex open set $`\Omega` of the domain with $`m \le |\Omega \cap B(z, r)|` for all
+$`z \in \Omega`, and every parameter map $`\varphi` that is almost everywhere strongly measurable
+for the Lebesgue measure restricted to $`\Omega`. Write
+$`\|\xi\|_{1,p} = \|\xi\|_{L^p(\Omega)} + \|D\xi\|_{L^p(\Omega)}`. Let $`w` be differentiable on
+$`\Omega`, with $`(\varphi z, w z) \in K` and slice defect $`\|\partial_t w - X_{Kt}(w)\| \le B`
+over $`\Omega`, and let $`\xi_1`, $`\xi_2` be $`C^1` on $`\Omega` with
+$`\|\xi_1\|_{1,p}, \|\xi_2\|_{1,p} \le \delta`. Then the Floer operator with coefficients
+$`J(\varphi(z))`, $`\mathit{Ks}(\varphi(z))`, $`\mathit{Kt}(\varphi(z))` satisfies
+$`\|F(w + \xi_1) - F(w + \xi_2) - D_w(\xi_1 - \xi_2)\|_{L^p(\Omega)} \le C (1 + B) (\|\xi_1\|_{1,p} + \|\xi_2\|_{1,p}) \|\xi_1 - \xi_2\|_{1,p}`.
+The constants do not depend on the size of $`\Omega`. For the remainder
+$`\xi \mapsto F(w + \xi) - F(w) - D_w \xi` this has the form of the quadratic hypothesis of
+{name (scope := "TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic")}`TauCeti.exists_mem_range_norm_le_add_add_eq_zero`;
 applying that theorem still needs a Banach space of increments (a Sobolev completion). -/
 theorem
     exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_of_convex
@@ -220,12 +230,11 @@ theorem
       exact quadratic_terms_le le_self_add ((hD hξ₁).trans (le_add_self.trans le_self_add)) hd'
     _ = _ := by push_cast; ring
 
-/-- **The quadratic estimate for the Floer operator at a map, in `W^{1,p}`.** Under the
-hypotheses of
-`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_of_convex`,
-there are `δ > 0` and `C` such that every increment `ξ` which is `C¹` on `Ω` with
-`‖ξ‖_{1,p} = ‖ξ‖_{Lᵖ(Ω)} + ‖Dξ‖_{Lᵖ(Ω)} ≤ δ` satisfies
-`‖F(w + ξ) - F(w) - D_w ξ‖_{Lᵖ(Ω)} ≤ C (1 + B) ‖ξ‖_{1,p}²`. -/
+/-- *The quadratic estimate for the Floer operator at a map, in $`W^{1,p}`.* Under the hypotheses of
+{name}`exists_pos_forall_eLpNorm_floerOperator_sub_floerOperator_sub_floerLinearization_le_of_convex`,
+there are $`\delta > 0` and $`C` such that every increment $`\xi` which is $`C^1` on $`\Omega` with
+$`\|\xi\|_{1,p} = \|\xi\|_{L^p(\Omega)} + \|D\xi\|_{L^p(\Omega)} \le \delta` satisfies
+$`\|F(w + \xi) - F(w) - D_w \xi\|_{L^p(\Omega)} \le C (1 + B) \|\xi\|_{1,p}^2`. -/
 theorem
 exists_pos_forall_eLpNorm_floerOperator_add_sub_floerOperator_sub_floerLinearization_le_of_convex
     (hK : IsCompact K) (hJ : ContDiff ℝ 2 (Function.uncurry J))

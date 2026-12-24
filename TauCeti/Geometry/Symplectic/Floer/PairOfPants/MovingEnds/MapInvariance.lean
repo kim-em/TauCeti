@@ -9,59 +9,66 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Sobolev
 import TauCeti.Analysis.Complex.RealChart
 import TauCeti.Analysis.Convex.Segment
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index on spheres with moving input ends does not depend on the map over the core
 
 The associativity of the pair-of-pants product is proved through a family of spheres with finitely
-many moving input ends, with centers `c i` and nonzero scales `a i`, and an output end at `∞`,
-carrying Floer data `(J, K_s, K_t)` that beyond `s = 2` in the chart
-`ψ_i = realChart (z ↦ c i + a i φ₀(z))` of every input end and in the positive end chart `φ'_∞` of
-the output end are cylindrical structures and the datum
-`TauCeti.Floer.puncturedSpherePerturbation c a H Hout`. Along a map `u` that solves their Floer
-equation there and converges to nondegenerate orbits, the realization
-`D_u : W^{1,2}_0 → L²` of the linearized Floer operator on the sphere minus the centers, for the
-weight `TauCeti.Floer.movingEndsWeight c`, has finite-dimensional kernel and closed range
-(`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_of_movingEnds`,
-`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_of_movingEnds`).
+many moving input ends, with centers $`c(i)` and nonzero scales $`a(i)`, and an output end at
+$`\infty`, carrying Floer data $`(J, K_s, K_t)` that beyond $`s = 2` in the chart $`\psi_i` given by
+{name}`TauCeti.Complex.realChart` applied to $`z \mapsto c(i) + a(i) \varphi_0(z)` of every input
+end and in the positive end chart $`\varphi'_{\infty}` of the output end are cylindrical structures
+and the datum {name}`TauCeti.Floer.puncturedSpherePerturbation` of $`c`, $`a`, $`H` and
+$`\mathit{Hout}`. Along a map $`u` that solves their Floer equation there and converges to
+nondegenerate orbits, the realization $`D_u : W^{1,2}_0 \to L^2` of the linearized Floer operator on
+the sphere minus the centers, for the weight {name}`TauCeti.Floer.movingEndsWeight` of the centers
+$`c`, has finite-dimensional kernel and closed range
+({name}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_of_movingEnds`,
+{name}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_of_movingEnds`).
 
-This file proves that the Fredholm property and the index of `D_u` only depend on `u` near the
-ends. Let `u'` be a second map, `C¹` off the centers, which agrees with `u` near every point beyond
-`s = 2` of every end; over the core it is arbitrary, and it need not solve the Floer equation there.
-If the data are `C¹` (with `C²` Hamiltonians), and `J` is compatible with `ω`, at the points of the
-segments between `u` and `u'`, then `D_{u'}` is Fredholm exactly when `D_u` is
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_movingEnds_map`), and then
-with the same index
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_movingEnds_map`). The data stay
-fixed; together with the invariance under the data over the core, this lets the index of the
-associativity family be computed for any convenient map over the core.
+This file proves that the Fredholm property and the index of $`D_u` only depend on $`u` near the
+ends. Let $`u'` be a second map, $`C^1` off the centers, which agrees with $`u` near every point
+beyond $`s = 2` of every end; over the core it is arbitrary, and it need not solve the Floer
+equation there. If the data are $`C^1` (with $`C^2` Hamiltonians), and $`J` is compatible with
+$`\omega`, at the points of the segments between $`u` and $`u'`, then $`D_{u'}` is Fredholm exactly
+when $`D_u` is
+({forward}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_movingEnds_map`),
+and then with the same index
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_movingEnds_map`). The
+data stay fixed; together with the invariance under the data over the core, this lets the index of
+the associativity family be computed for any convenient map over the core.
 
 The proof follows the route of the invariance under the map of a PSS plane
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_map`). The maps
-`u_ν = u + c(ν) (u' - u)` of the segment from `u` to `u'`, reparametrized by `c = projIcc 0 1` so
-that every member takes its values on the segments, agree with `u` near the ends, where they
-inherit the Floer equation, the convergence of the loops and the decay of the slice defects of `u`.
-So each `D_{u_ν}` has finite-dimensional kernel and closed range, with an essentially bounded
-coefficient field. The coefficient fields do not depend on `ν` off the compact truncation `Σ_2`
-(`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`), whose complement is covered by the
-bands beyond `s = 2` of the ends (`TauCeti.Floer.subset_preimage_puncturedSphereTruncation_union`),
-and on `Σ_2` they are jointly continuous in `(ν, z)`
-(`TauCeti.SymplecticForm.continuousAt_floerConformalJetCoeff_add_smul_sub`). Hence the operators
-`D_{u_ν}` depend continuously on `ν` in the operator norm
-(`TauCeti.SymplecticForm.continuous_floerConformalSobolevOperator_add_projIcc_smul_sub`), and along
-a continuous family of operators with finite-dimensional kernel and closed range the Fredholm
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Invariance")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_map`).
+The maps $`u_{\nu} = u + c(\nu) (u' - u)` of the segment from $`u` to $`u'`, reparametrized by
+$`c = \operatorname{projIcc}(0, 1)` so that every member takes its values on the segments, agree
+with $`u` near the ends, where they inherit the Floer equation, the convergence of the loops and the
+decay of the slice defects of $`u`. So each $`D_{u_{\nu}}` has finite-dimensional kernel and closed
+range, with an essentially bounded coefficient field. The coefficient fields do not depend on $`\nu`
+off the compact truncation $`\Sigma_2`
+({name}`TauCeti.ThricePuncturedSphere.puncturedSphereTruncation`), whose complement is covered by
+the bands beyond $`s = 2` of the ends
+({name}`TauCeti.Floer.subset_preimage_puncturedSphereTruncation_union`), and on $`\Sigma_2` they are
+jointly continuous in $`(\nu, z)`
+({name}`TauCeti.SymplecticForm.continuousAt_floerConformalJetCoeff_add_smul_sub`). Hence the
+operators $`D_{u_{\nu}}` depend continuously on $`\nu` in the operator norm
+({name}`TauCeti.SymplecticForm.continuous_floerConformalSobolevOperator_add_projIcc_smul_sub`), and
+along a continuous family of operators with finite-dimensional kernel and closed range the Fredholm
 property and the index are constant
-(`isFredholm_floerConformalSobolevOperator_iff_and_index_eq_of_add_projIcc_smul_sub`, in the same
-namespace).
+({name (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_and_index_eq_of_add_projIcc_smul_sub)}`isFredholm_floerConformalSobolevOperator_iff_and_index_eq_of_add_projIcc_smul_sub`,
+in the same namespace).
 
 The target is a symplectic vector space.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of `∂s + J ∂t + S(s, t)`, which depends
-  only on the asymptotic operators.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of $`\partial s + J \partial t + S(s, t)`,
+  which depends only on the asymptotic operators.
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants product and the associativity of
   the product through families of four-punctured spheres.
 -/
@@ -80,11 +87,12 @@ open Floer ConformalSobolev
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {ι : Type*} [Fintype ι] {c a : ι → ℂ} {H : ι → ℝ → V → ℝ} {Hout : ℝ → V → ℝ}
 
-/-- A map `v` that agrees with `u` near every point beyond `s = 2` of the ends of a sphere with
-moving input ends inherits there the Floer equation, the convergence of the loops and the decay of
-the slice defects of `u`. So for data that are regular along `v` and compatible with `ω` along `v`,
-the realization of the linearized Floer operator along `v` has finite-dimensional kernel and closed
-range, and its coefficient field on conformal jets is essentially bounded. -/
+/-- A map {lean}`v` that agrees with {lean}`u` near every point beyond $`s = 2` of the ends of a
+sphere with moving input ends inherits there the Floer equation, the convergence of the loops and
+the decay of the slice defects of {lean}`u`. So for data that are regular along {lean}`v` and
+compatible with {lean}`ω` along {lean}`v`, the realization of the linearized Floer operator along
+{lean}`v` has finite-dimensional kernel and closed range, and its coefficient field on conformal
+jets is essentially bounded. -/
 private theorem finiteDimensional_ker_and_isClosed_range_and_memLp_of_eventuallyEq
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -203,9 +211,9 @@ private theorem finiteDimensional_ker_and_isClosed_range_and_memLp_of_eventually
       (continuous_iff_continuousAt.2 fun t ↦ (hxout t).continuousAt).continuousOn hJout hJeq
       hJoutq hK hKout hJ hKs hKt hv hvF hvFout hvx hvδ hvxout hvδout⟩
 
-/-- The Fredholm property passes between the operators along `u` and along `u'`, and when it holds
-they have the same index: along the segment of maps from `u` to `u'` the operators form a continuous
-family with finite-dimensional kernels and closed ranges. -/
+/-- The Fredholm property passes between the operators along {lean}`u` and along {lean}`u'`, and
+when it holds they have the same index: along the segment of maps from {lean}`u` to {lean}`u'` the
+operators form a continuous family with finite-dimensional kernels and closed ranges. -/
 private theorem isFredholm_iff_and_index_eq_of_movingEnds_map
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -327,21 +335,23 @@ private theorem isFredholm_iff_and_index_eq_of_movingEnds_map
     (fun z hz ↦ hρ.pos z (hKU hz)) hu'E (fun ν ↦ (hfam ν).2.2) (fun ν ↦ (hfam ν).1)
     fun ν ↦ (hfam ν).2.1
 
-/-- **The Fredholm property on a sphere with moving input ends does not depend on the map over the
-core.** Let the discs `‖w - c i‖ < ‖a i‖ / 2` of the input ends be pairwise disjoint and lie in the
-disc `‖w‖ ≤ 2 exp (2π)`, with nonzero scales, and let `(J, K_s, K_t)` be Floer data on the sphere
-minus the centers that beyond `s = 2` in the chart `ψ_i = realChart (z ↦ c i + a i φ₀(z))` of
-every input end and in the positive end chart `φ'_∞` of the output end are `C¹` families of almost
-complex structures, compatible along nondegenerate orbits of the end Hamiltonians, and the datum
-`TauCeti.Floer.puncturedSpherePerturbation c a H Hout` of jointly `C²` period-one Hamiltonians.
-Let `u` be a map, `C¹` off the centers, that solves the Floer equation of these data beyond `s = 2`
-on each end, with loops converging uniformly to the orbits and slice defects tending uniformly to
-zero. Let `u'` be another map, `C¹` off the centers, that agrees with `u` near every point beyond
-`s = 2` of every end, and let the data be `C¹` (with `C²` Hamiltonians), and `J` compatible with
-`ω`, at the points of the segments between `u` and `u'` off the centers. Then the realization
-`D_{u'} : W^{1,2}_0 → L²` of the linearized Floer operator along `u'`, for the weight
-`movingEndsWeight c`, is Fredholm if and only if that along `u` is. The map `u'` need not solve the
-Floer equation over the core. -/
+/-- *The Fredholm property on a sphere with moving input ends does not depend on the map over the
+core.* Let the discs $`\|w - c i\| < \|a i\| / 2` of the input ends be pairwise disjoint and lie in
+the disc $`\|w\| \le 2 \exp (2\pi)`, with nonzero scales, and let $`(J, K_s, K_t)` be Floer data on
+the sphere minus the centers that beyond $`s = 2` in the chart $`\psi_i` given by
+{name}`TauCeti.Complex.realChart` applied to $`z \mapsto c(i) + a(i) \varphi_0(z)` of every input
+end and in the positive end chart $`\varphi'_{\infty}` of the output end are $`C^1` families of
+almost complex structures, compatible along nondegenerate orbits of the end Hamiltonians, and the
+datum {lean}`TauCeti.Floer.puncturedSpherePerturbation c a H Hout` of jointly $`C^2` period-one
+Hamiltonians. Let {lean}`u` be a map, $`C^1` off the centers, that solves the Floer equation of
+these data beyond $`s = 2` on each end, with loops converging uniformly to the orbits and slice
+defects tending uniformly to zero. Let {lean}`u'` be another map, $`C^1` off the centers, that
+agrees with {lean}`u` near every point beyond $`s = 2` of every end, and let the data be $`C^1`
+(with $`C^2` Hamiltonians), and {lean}`J` compatible with {lean}`ω`, at the points of the segments
+between {lean}`u` and {lean}`u'` off the centers. Then the realization $`D_{u'} : W^{1,2}_0 \to L^2`
+of the linearized Floer operator along {lean}`u'`, for the weight {lean}`movingEndsWeight c`, is
+Fredholm if and only if that along {lean}`u` is. The map {lean}`u'` need not solve the Floer
+equation over the core. -/
 theorem isFredholm_floerConformalSobolevOperator_iff_of_movingEnds_map
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)
@@ -423,11 +433,11 @@ theorem isFredholm_floerConformalSobolevOperator_iff_of_movingEnds_map
     hJex hXout hxout hndout hJout hJoutx hJeq hJoutq hK hKout hJ hKs hKt hu hu' hc hu'u hu'uout hF
     hFout hux hδ huxout hδout).1
 
-/-- **The index on a sphere with moving input ends does not depend on the map over the core.**
-Under the hypotheses of
-`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_movingEnds_map`, if the
-realization `D_u : W^{1,2}_0 → L²` of the linearized Floer operator along `u` is Fredholm, then the
-realization along `u'`, which is then Fredholm too, has the same index. -/
+/-- *The index on a sphere with moving input ends does not depend on the map over the core.* Under
+the hypotheses of
+{name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_movingEnds_map`, if
+the realization $`D_u : W^{1,2}_0 \to L^2` of the linearized Floer operator along {lean}`u` is
+Fredholm, then the realization along {lean}`u'`, which is then Fredholm too, has the same index. -/
 theorem index_floerConformalSobolevOperator_eq_of_movingEnds_map
     (ω : SymplecticForm V) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hHout : Periodic Hout 1)

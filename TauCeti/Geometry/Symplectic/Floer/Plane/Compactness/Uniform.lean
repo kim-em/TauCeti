@@ -10,58 +10,66 @@ import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Uniform
 import TauCeti.Geometry.Symplectic.Hamiltonian.PeriodicOrbit
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # PSS planes converge uniformly along their end when no energy escapes
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic manifold,
-and let `𝔎` be the perturbation of a PSS plane `p` given by a period-one Hamiltonian `H` whose
-one-periodic orbits are isolated, as nondegenerate orbits are
-(`IsNondegenerate.forall_mem_periodicSolutions_hamiltonianVectorField_eventually_eq`). Let the
-almost complex structures be cylindrical on the end: `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`,
-where `φ` is the end lift of the positive plane in real coordinates.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`\mathfrak{K}` be the perturbation of a PSS plane $`p` given by a period-one
+Hamiltonian $`H` whose one-periodic orbits are isolated, as nondegenerate orbits are
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.forall_mem_periodicSolutions_hamiltonianVectorField_eventually_eq)}`IsNondegenerate.forall_mem_periodicSolutions_hamiltonianVectorField_eventually_eq`).
+Let the almost complex structures be cylindrical on the end:
+$`J(\varphi(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`, where $`\varphi` is the end lift of the
+positive plane in real coordinates.
 
 Gromov–Floer compactness for PSS planes in a closed manifold
-(`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Closed`) gives a subsequence of the
-solutions `u_k` converging to a limit `v` locally uniformly off a finite set of bubbling points.
-Along the end of the plane this is only local: energy may escape to the end, and Floer cylinders
-then break off between the `u_k` and `v`. This file treats the other side of that dichotomy.
-Suppose that no energy escapes along the end: for every `δ > 0` the energy of `u_k` on the part
-`‖w‖ > exp (2πR)` of the plane is less than `δ` for some `R` and all large `k`. Read through the
-end lift, the ends of the `u_k` are then Floer half-cylinders without escaping energy
-(`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Uniform`), so:
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Closed`) gives a subsequence
+of the solutions $`u_k` converging to a limit $`v` locally uniformly off a finite set of bubbling
+points. Along the end of the plane this is only local: energy may escape to the end, and Floer
+cylinders then break off between the $`u_k` and $`v`. This file treats the other side of that
+dichotomy. Suppose that no energy escapes along the end: for every $`\delta > 0` the energy of
+$`u_k` on the part $`\|w\| > \exp(2\pi R)` of the plane is less than $`\delta` for some $`R` and all
+large $`k`. Read through the end lift, the ends of the $`u_k` are then Floer half-cylinders without
+escaping energy ({module}`TauCeti.Geometry.Symplectic.Floer.HalfCylinder.Uniform`), so:
 
-* if the `u_k` converge to `v` locally uniformly on the part `‖w‖ > exp (2πR₀)` of the plane, and
-  the loops of `v` along the end converge to a one-periodic orbit, as they do for every limit of
-  PSS planes (`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_finset`
-  in `TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Closed`), then the `u_k` converge to `v`
-  uniformly on the whole part `‖w‖ ≥ exp (2πR)` of the plane for every `R > R₀`
-  (`tendstoUniformlyOn_setOf_exp_le_norm_of_floer_pssPlanePerturbation`);
-* if moreover the loops of each `u_k` along the end converge to an orbit `y_k`, and those of `v`
-  to an orbit `y`, then `y_k = y` for all large `k`
-  (`eventually_eq_of_floer_pssPlanePerturbation`): no Floer cylinder breaks off at the end, and the
-  solutions have the asymptotic orbit of their limit.
+* if the $`u_k` converge to $`v` locally uniformly on the part $`\|w\| > \exp(2\pi R_0)` of the
+  plane, and the loops of $`v` along the end converge to a one-periodic orbit, as they do for every
+  limit of PSS planes
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Closed")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_finset`
+  in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Closed`), then the $`u_k`
+  converge to $`v` uniformly on the whole part $`\|w\| \ge \exp(2\pi R)` of the plane for every
+  $`R > R_0`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_setOf_exp_le_norm_of_floer_pssPlanePerturbation)}`tendstoUniformlyOn_setOf_exp_le_norm_of_floer_pssPlanePerturbation`);
+* if moreover the loops of each $`u_k` along the end converge to an orbit $`y_k`, and those of $`v`
+  to an orbit $`y`, then $`y_k = y` for all large $`k`
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.eventually_eq_of_floer_pssPlanePerturbation)}`eventually_eq_of_floer_pssPlanePerturbation`):
+  no Floer cylinder breaks off at the end, and the solutions have the asymptotic orbit of their
+  limit.
 
-Both theorems are in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate` and hold for planes of
-either sign: the negative plane is the positive plane for the reversed Hamiltonian `-H(-t)`
-(`TauCeti.Floer.PSSPlane.perturbation_negative`), whose orbits are those of `H` run backwards.
-Sizes in `M` are measured through a `C¹` map `e : M → F` into a finite-dimensional normed space,
-injective and with injective differential, such as a Whitney embedding of `M`, with respect to
-which the end structures are uniformly tame: `c ‖d e v‖² ≤ ω(v, J_∞(t, x) v)` with `c > 0`.
+Both theorems are in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate` and hold for planes
+of either sign: the negative plane is the positive plane for the reversed Hamiltonian $`-H(-t)`
+({name}`TauCeti.Floer.PSSPlane.perturbation_negative`), whose orbits are those of $`H` run
+backwards. Sizes in $`M` are measured through a $`C^1` map $`e : M \to F` into a finite-dimensional
+normed space, injective and with injective differential, such as a Whitney embedding of $`M`, with
+respect to which the end structures are uniformly tame:
+$`c \|d e(v)\|^2 \le \omega(v, J_{\infty}(t, x) v)` with $`c > 0`.
 
 ## Main results
 
-* `tendstoUniformlyOn_setOf_exp_le_norm_of_floer_pssPlanePerturbation`: without escaping energy,
-  PSS planes converge uniformly on the whole end.
-* `eventually_eq_of_floer_pssPlanePerturbation`: without escaping energy, PSS planes eventually
-  have the asymptotic orbit of their limit.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.tendstoUniformlyOn_setOf_exp_le_norm_of_floer_pssPlanePerturbation)}`tendstoUniformlyOn_setOf_exp_le_norm_of_floer_pssPlanePerturbation`:
+  without escaping energy, PSS planes converge uniformly on the whole end.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.eventually_eq_of_floer_pssPlanePerturbation)}`eventually_eq_of_floer_pssPlanePerturbation`:
+  without escaping energy, PSS planes eventually have the asymptotic orbit of their limit.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   perturbed planes of the PSS maps and their asymptotics.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on the compactness of the moduli spaces of Floer trajectories up
   to breaking.
 -/
@@ -83,8 +91,8 @@ variable {E HM M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDi
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)}
   {Jend : ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {T₀ : ℝ}
 
-/-- Loops along the end of the positive plane, read in the coordinates `(s, t)` of its end lift
-(`TauCeti.Floer.PSSPlane.tendstoUniformly_comp_realChart_positive` for the positive plane). -/
+/-- Loops along the end of the positive plane, read in the coordinates $`(s, t)` of its end lift
+({name}`TauCeti.Floer.PSSPlane.tendstoUniformly_comp_realChart_positive` for the positive plane). -/
 private theorem tendstoUniformlyOn_comp_realChart_positive {X : Type*} [UniformSpace X]
     {f : ℝ × ℝ → X} {g : ℝ → X}
     (h : TendstoUniformly (fun R (t : ℝ) ↦ f (Complex.equivRealProdCLM
@@ -97,7 +105,7 @@ private theorem tendstoUniformlyOn_comp_realChart_positive {X : Type*} [UniformS
 
 /-- The loops along the end of the negative plane are those along the end of the positive plane,
 run backwards, so their limits are the limits for the positive plane, run backwards
-(`TauCeti.Floer.PSSPlane.tendstoUniformly_comp_realChart_positive` for the negative plane). -/
+({name}`TauCeti.Floer.PSSPlane.tendstoUniformly_comp_realChart_positive` for the negative plane). -/
 private theorem tendstoUniformly_positive_of_negative {X : Type*} [UniformSpace X]
     {f : ℝ × ℝ → X} {g : ℝ → X}
     (h : TendstoUniformly (fun R (t : ℝ) ↦ f (Complex.equivRealProdCLM
@@ -110,9 +118,9 @@ private theorem tendstoUniformly_positive_of_negative {X : Type*} [UniformSpace 
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
 /-- The data of a sequence of solutions on the end of the positive plane, read through its end lift
-`φ`: beyond some height `a`, the ends `u_k ∘ φ` are `C³` Floer half-cylinders for the cylindrical
-datum `H(t) dt` and the end structures `J_∞`, and if no energy escapes along the end of the plane,
-none escapes along these half-cylinders. -/
+$`\varphi`: beyond some height $`a`, the ends $`u_k \circ \varphi` are $`C^3` Floer half-cylinders
+for the cylindrical datum $`H(t)\,dt` and the end structures $`J_{\infty}`, and if no energy escapes
+along the end of the plane, none escapes along these half-cylinders. -/
 private theorem exists_halfCylinder_comp_realChart_positive_of_floer (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
     (hJe : ∀ s t x, T₀ ≤ s → J (realChart positive.cylindricalEndLift (s, t)) x = Jend t x)
@@ -171,9 +179,10 @@ private theorem exists_halfCylinder_comp_realChart_positive_of_floer (hH : Perio
       (lintegral_mono_set fun z hz ↦ (hsub' hz).1)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] in
-/-- The reversed Hamiltonian `-H(-t)`, whose perturbation of the positive plane is that of `H` for
-the negative plane (`TauCeti.Floer.PSSPlane.perturbation_negative`), is period-one and `C³` with
-isolated one-periodic orbits when `H` is: its orbits are those of `H` run backwards. -/
+/-- The reversed Hamiltonian $`-H(-t)`, whose perturbation of the positive plane is that of
+{lean}`H` for the negative plane ({name}`TauCeti.Floer.PSSPlane.perturbation_negative`), is
+period-one and $`C^3` with isolated one-periodic orbits when {lean}`H` is: its orbits are those of
+{lean}`H` run backwards. -/
 private theorem periodic_contMDiff_isolated_reverse (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
     (hiso : ∀ x ∈ periodicSolutions (fun t ↦ ω.hamiltonianVectorField (H t)) 1,
@@ -191,8 +200,8 @@ private theorem periodic_contMDiff_isolated_reverse (hH : Periodic H 1)
     fun x hx ↦ (hiso' x hx fun _ ↦ mem_univ _).mono fun _ hp x' hx' ↦
       hp x' hx' fun _ ↦ mem_univ _⟩
 
-/-- `IsNondegenerate.tendstoUniformlyOn_setOf_exp_le_norm_of_floer_pssPlanePerturbation` for the
-positive plane and an arbitrary Hamiltonian; the negative plane is reduced to it. -/
+/-- {forward}`IsNondegenerate.tendstoUniformlyOn_setOf_exp_le_norm_of_floer_pssPlanePerturbation`
+for the positive plane and an arbitrary Hamiltonian; the negative plane is reduced to it. -/
 private theorem tendstoUniformlyOn_setOf_exp_le_norm_of_floer_positive [FiniteDimensional ℝ F]
     (hω : ω.IsNondegenerate) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
@@ -249,26 +258,29 @@ private theorem tendstoUniformlyOn_setOf_exp_le_norm_of_floer_positive [FiniteDi
   rw [endSign_positive, one_mul] at hζ
   exact hk ζ ⟨hζ.le, Ico_subset_Icc_self hζt⟩
 
-/-- **Without energy escaping along the end, PSS planes converge uniformly along it.** Let `ω` be
-a nondegenerate two-form on a compact boundaryless manifold `M`, and let `𝔎` be the perturbation of
-a PSS plane `p` given by a period-one `C³` Hamiltonian `H` all of whose one-periodic orbits `x` are
-isolated at `t = 0`, as nondegenerate orbits are
-(`IsNondegenerate.forall_mem_periodicSolutions_hamiltonianVectorField_eventually_eq`). Let the
-structures `J(z, x)` be cylindrical on the end, `J(φ(s, t), x) = J_∞(t, x)` for `s ≥ T₀`, where `φ`
-is the end lift of the positive plane in real coordinates, with `J_∞` of class `C²` in the charts of
-`M` and uniformly tame with respect to a `C¹` injective map `e : M → F` with injective differential
-into a finite-dimensional normed space, `c ‖d e v‖² ≤ ω(v, J_∞(t, x) v)` with `c > 0`.
+/-- *Without energy escaping along the end, PSS planes converge uniformly along it.* Let {lean}`ω`
+be a nondegenerate two-form on a compact boundaryless manifold {lean}`M`, and let $`\mathfrak{K}` be
+the perturbation of a PSS plane {lean}`p` given by a period-one $`C^3` Hamiltonian {lean}`H` all of
+whose one-periodic orbits $`x` are isolated at $`t = 0`, as nondegenerate orbits are
+({name}`IsNondegenerate.forall_mem_periodicSolutions_hamiltonianVectorField_eventually_eq`). Let the
+structures $`J(z, x)` be cylindrical on the end, $`J(\varphi(s, t), x) = J_{\infty}(t, x)` for
+$`s \ge T_0`, where $`\varphi` is the end lift of the positive plane in real coordinates, with
+$`J_{\infty}` of class $`C^2` in the charts of {lean}`M` and uniformly tame with respect to a $`C^1`
+injective map $`e : M \to F` with injective differential into a finite-dimensional normed space,
+$`c \|d e(v)\|^2 \le \omega(v, J_{\infty}(t, x) v)` with $`c > 0`.
 
-Let `u_k` be `C³` solutions of `(du - X_𝔎)^{0,1} = 0` for `J(z, u)` on a part `‖w‖ > r` of the
-plane, such that no energy escapes along the end: for every `δ > 0` there is `R` such that the
-energy of `u_k` over the part `‖w‖ > exp (2πR)` is less than `δ` for all large `k`. Suppose that
-the maps `e ∘ u_k` converge locally uniformly to `e ∘ v` on a set `V` containing the part
-`‖w‖ > exp (2πR₀)` of the plane, as the solutions of Gromov–Floer compactness do off their bubbling
-points, and that the loops `t ↦ e(v(φ_p(ε s + i t)))` of `v` along the end converge uniformly as
-`s → ∞`, as they do for every limit of PSS planes
-(`exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_finset`), where
-`φ_p` is the end lift `p.cylindricalEndLift` and `ε = p.endSign`. Then for every `R > R₀` the maps
-`e ∘ u_k` converge to `e ∘ v` uniformly on the whole part `‖w‖ ≥ exp (2πR)` of the plane. -/
+Let $`u_k` be $`C^3` solutions of $`(du - X_{\mathfrak{K}})^{0,1} = 0` for $`J(z, u)` on a part
+$`\|w\| > r` of the plane, such that no energy escapes along the end: for every $`\delta > 0` there
+is {lean}`R` such that the energy of $`u_k` over the part $`\|w\| > \exp(2\pi R)` is less than
+$`\delta` for all large $`k`. Suppose that the maps $`e \circ u_k` converge locally uniformly to
+$`e \circ v` on a set {lean}`V` containing the part $`\|w\| > \exp(2\pi R_0)` of the plane, as the
+solutions of Gromov–Floer compactness do off their bubbling points, and that the loops
+$`t \mapsto e(v(\varphi_p(\varepsilon s + i t)))` of {lean}`v` along the end converge uniformly as
+$`s \to \infty`, as they do for every limit of PSS planes
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Orbit.Closed")}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_atTop_pssPlanePerturbation_of_finset`),
+where $`\varphi_p` is the end lift {lean}`p.cylindricalEndLift` and $`\varepsilon` =
+{lean}`p.endSign`. Then for every $`R > R_0` the maps $`e \circ u_k` converge to $`e \circ v`
+uniformly on the whole part $`\|w\| \ge \exp(2\pi R)` of the plane. -/
 theorem tendstoUniformlyOn_setOf_exp_le_norm_of_floer_pssPlanePerturbation [FiniteDimensional ℝ F]
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
@@ -315,8 +327,8 @@ theorem tendstoUniformlyOn_setOf_exp_le_norm_of_floer_pssPlanePerturbation [Fini
     hc hJc hiso' hu hfloer hE hloc hV
     (tendstoUniformly_positive_of_negative (f := fun z ↦ e (v z)) hv) hR
 
-/-- `IsNondegenerate.eventually_eq_of_floer_pssPlanePerturbation` for the positive plane and an
-arbitrary Hamiltonian; the negative plane is reduced to it. -/
+/-- {forward}`IsNondegenerate.eventually_eq_of_floer_pssPlanePerturbation` for the positive plane
+and an arbitrary Hamiltonian; the negative plane is reduced to it. -/
 private theorem eventually_eq_of_floer_positive [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))
     (hJe : ∀ s t x, T₀ ≤ s → J (realChart positive.cylindricalEndLift (s, t)) x = Jend t x)
@@ -374,14 +386,15 @@ private theorem eventually_eq_of_floer_positive [FiniteDimensional ℝ F] (hω :
     (tendstoUniformlyOn_comp_realChart_positive (f := fun z ↦ e (v z)) hv) hy'
     fun k ↦ tendstoUniformlyOn_comp_realChart_positive (f := fun z ↦ e (u k z)) (huy k)
 
-/-- **Without energy escaping along the end, PSS planes eventually have the asymptotic orbit of
-their limit.** Under the hypotheses of
-`IsNondegenerate.tendstoUniformlyOn_setOf_exp_le_norm_of_floer_pssPlanePerturbation`, let the loops
-of the limit `v` along the end converge to a one-periodic orbit `y` of `H`, and let the loops
-`t ↦ u_k(φ_p(ε s + i t))` of each solution converge, as `s → ∞`, to a one-periodic orbit `y_k`
-of `H`, uniformly after applying `e`, where `φ_p` is the end lift `p.cylindricalEndLift` and
-`ε = p.endSign`. Then `y_k = y` for all large `k`: when no energy escapes along the end, no Floer
-cylinder breaks off there, and the solutions have the same asymptotic orbit as their limit. -/
+/-- *Without energy escaping along the end, PSS planes eventually have the asymptotic orbit of their
+limit.* Under the hypotheses of
+{name}`IsNondegenerate.tendstoUniformlyOn_setOf_exp_le_norm_of_floer_pssPlanePerturbation`, let the
+loops of the limit {lean}`v` along the end converge to a one-periodic orbit {lean}`y` of {lean}`H`,
+and let the loops $`t \mapsto u_k(\varphi_p(\varepsilon s + i t))` of each solution converge, as
+$`s \to \infty`, to a one-periodic orbit $`y_k` of {lean}`H`, uniformly after applying {lean}`e`,
+where $`\varphi_p` is the end lift {lean}`p.cylindricalEndLift` and $`\varepsilon` =
+{lean}`p.endSign`. Then $`y_k = y` for all large $`k`: when no energy escapes along the end, no
+Floer cylinder breaks off there, and the solutions have the same asymptotic orbit as their limit. -/
 theorem eventually_eq_of_floer_pssPlanePerturbation [FiniteDimensional ℝ F]
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H))

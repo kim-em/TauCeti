@@ -16,84 +16,90 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Coefficient
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.LocalPerturbation
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.Topology.UniformSpace.UniformConvergence.Translate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the output Hamiltonian of a sphere with moving input ends
 
-A sphere with moving input ends has input ends with centers `c i` and nonzero scales `a i`, and an
-output end at `∞`; it is the plane minus the centers, `U = ℂ ∖ {c i}`, with the Hamiltonian
-perturbation `TauCeti.Floer.puncturedSpherePerturbation c a H Hout`. The members of the
-associativity family of the pair-of-pants product are Floer data on such spheres, and the index of
-their linearized operator depends only on the end data
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_movingEnds_data`). For the
-quadratic model ends it is `0`
-(`index_floerConformalSobolevOperator_eq_zero_of_movingEnds_div_two_mul_norm_sq`, in the namespace
-`TauCeti.SymplecticForm`).
-The index in terms of the Conley–Zehnder indices of the end orbits comes from changing the end
-Hamiltonians one end at a time, as for the pair of pants
-(`TauCeti.SymplecticForm.exists_isFredholm_and_index_floerConformalSobolevOperator_update_eq`).
+A sphere with moving input ends has input ends with centers $`c(i)` and nonzero scales $`a(i)`, and
+an output end at $`\infty`; it is the plane minus the centers, $`U = \mathbb{C} \setminus \{c(i)\}`,
+with the Hamiltonian perturbation {name}`TauCeti.Floer.puncturedSpherePerturbation` applied to $`c`,
+$`a`, $`H` and $`\mathit{Hout}`. The members of the associativity family of the pair-of-pants
+product are Floer data on such spheres, and the index of their linearized operator depends only on
+the end data
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Invariance")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_movingEnds_data`).
+For the quadratic model ends it is $`0`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.MovingEnds.Index")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_zero_of_movingEnds_div_two_mul_norm_sq`,
+in the namespace {name}`TauCeti.SymplecticForm`). The index in terms of the Conley–Zehnder indices
+of the end orbits comes from changing the end Hamiltonians one end at a time, as for the pair of
+pants
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.ConleyZehnder")}`TauCeti.SymplecticForm.exists_isFredholm_and_index_floerConformalSobolevOperator_update_eq`).
 This file proves that step at the output end.
 
-Let `F` be a finite-dimensional complex inner product space with `ω = Im ⟪·, ·⟫`
-(`TauCeti.imInnerSymplecticForm`). Read in the positive end chart `φ'_∞` of the output end, the
-output Hamiltonians `G` and `H'` have the end Hamiltonians `t ↦ -G(-t)` and `t ↦ -H'(-t)`; let `x`
-and `y` be nondegenerate one-periodic orbits of these. Let `u` be a map of `U` with `u ∘ φ'_∞ = x`
-beyond a height `T`, along which the realization `D_u : W^{1,2}_0 → L²` of the linearized Floer
-operator of the datum with output Hamiltonian `G` and the structure `i`, for the weight
-`TauCeti.Floer.movingEndsWeight c`, is Fredholm. Then there is a map `w`, equal to `u` below the
-height `T` of the output end and to `y` far out on it, along which the operator of the datum with
-output Hamiltonian `H'` is Fredholm of index
+Let $`F` be a finite-dimensional complex inner product space with
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` ({name}`TauCeti.imInnerSymplecticForm`).
+Read in the positive end chart $`\varphi'_{\infty}` of the output end, the output Hamiltonians $`G`
+and $`H'` have the end Hamiltonians $`t \mapsto -G(-t)` and $`t \mapsto -H'(-t)`; let $`x` and $`y`
+be nondegenerate one-periodic orbits of these. Let $`u` be a map of $`U` with
+$`u \circ \varphi'_{\infty} = x` beyond a height $`T`, along which the realization
+$`D_u : W^{1,2}_0 \to L^2` of the linearized Floer operator of the datum with output Hamiltonian
+$`G` and the structure $`i`, for the weight {name}`TauCeti.Floer.movingEndsWeight` of $`c`, is
+Fredholm. Then there is a map $`w`, equal to $`u` below the height $`T` of the output end and to
+$`y` far out on it, along which the operator of the datum with output Hamiltonian $`H'` is Fredholm
+of index
 
-`ind D_w(H') = ind D_u(G) + CZ(-H'(-·), y) - CZ(-G(-·), x)`
+$`\operatorname{ind} D_w(H') = \operatorname{ind} D_u(G) + \operatorname{CZ}(-H'(-\cdot), y) - \operatorname{CZ}(-G(-\cdot), x)`
 
-(`exists_isFredholm_and_index_floerConformalSobolevOperator_movingEnds_update_inf_eq`, in the
-namespace `TauCeti.SymplecticForm`).
+({forward (full := TauCeti.SymplecticForm.exists_isFredholm_and_index_floerConformalSobolevOperator_movingEnds_update_inf_eq)}`exists_isFredholm_and_index_floerConformalSobolevOperator_movingEnds_update_inf_eq`,
+in the namespace {name}`TauCeti.SymplecticForm`).
 
-**The glued datum.** The map `w` is the pre-glued map `w_R = preglueEnd ∞ x u v R`
-(`TauCeti.Floer.preglueEnd`) for the interpolating cylinder `v` from `x` to `y`
-(`TauCeti.loopInterpolation`), along whose continuation datum the operator `D_v` is Fredholm of
-index `CZ(y) - CZ(x)`
-(`exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation`, in the namespace
-`TauCeti.SymplecticForm`).
-The datum along `w_R` keeps the input end data of `H` and puts on the output end the pair-of-pants
-datum with a continuation neck at the height `2R` from `G` to `H'`
-(`TauCeti.Floer.pairOfPantsContinuationPerturbation`, with vanishing input Hamiltonians). Below the
-neck it is the datum with output Hamiltonian `G`, and beyond the neck that with `H'`. Off the input
-ends it is the pair-of-pants datum with a continuation neck, so read in the chart of the output end
-its coefficient field along `w_R` is, exactly, the rotated coefficient field of `D_v` at
-`(s - 2R, t)`, as on the pair of pants
-(`floerConformalJetCoeff_pairOfPantsContinuationPerturbation_preglueEnd_comp_transferCoeff`, in the
-namespace `TauCeti.SymplecticForm`).
-Read in the chart, the coefficient fields do not depend on the weight
-(`TauCeti.SymplecticForm.floerConformalJetCoeff_movingEndsWeight_comp_transferCoeff`).
+*The glued datum.* The map $`w` is the pre-glued map
+$`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`) for the
+interpolating cylinder $`v` from $`x` to $`y` ({name}`TauCeti.loopInterpolation`), along whose
+continuation datum the operator $`D_v` is Fredholm of index
+$`\operatorname{CZ}(y) - \operatorname{CZ}(x)`
+({name (full := TauCeti.SymplecticForm.exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation)}`exists_bound_and_isFredholm_and_index_floerSobolevOperator_loopInterpolation`,
+in the namespace {name}`TauCeti.SymplecticForm`). The datum along $`w_R` keeps the input end data of
+$`H` and puts on the output end the pair-of-pants datum with a continuation neck at the height $`2R`
+from $`G` to $`H'` ({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation`, with vanishing input
+Hamiltonians). Below the neck it is the datum with output Hamiltonian $`G`, and beyond the neck that
+with $`H'`. Off the input ends it is the pair-of-pants datum with a continuation neck, so read in
+the chart of the output end its coefficient field along $`w_R` is, exactly, the rotated coefficient
+field of $`D_v` at $`(s - 2R, t)`, as on the pair of pants
+({name (full := TauCeti.SymplecticForm.floerConformalJetCoeff_pairOfPantsContinuationPerturbation_preglueEnd_comp_transferCoeff)}`floerConformalJetCoeff_pairOfPantsContinuationPerturbation_preglueEnd_comp_transferCoeff`,
+in the namespace {name}`TauCeti.SymplecticForm`). Read in the chart, the coefficient fields do not
+depend on the weight
+({name}`TauCeti.SymplecticForm.floerConformalJetCoeff_movingEndsWeight_comp_transferCoeff`).
 
-**The index.** These are the hypotheses of the additivity of the index under gluing a cylinder
+*The index.* These are the hypotheses of the additivity of the index under gluing a cylinder
 operator into an end of a sphere with moving input ends
-(`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_movingEndGluing_eq`), packaged
-on the domain from the chart by
-`TauCeti.SymplecticForm.memLp_and_ae_floerConformalJetCoeff_preglueEnd_of_chart`. So for a long
-neck the operator of the glued datum along `w_R` is Fredholm of index `ind D_u + ind D_v`. The glued
-datum agrees with the datum with output Hamiltonian `H'` off the annulus between the heights `1` and
-`2R + 1` of the output end, which is compact and misses the centers, so the two operators along
-`w_R` differ by a compact operator
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_eqOn`).
+({name}`TauCeti.Floer.exists_forall_ge_isFredholm_and_index_jetOperator_movingEndGluing_eq`),
+packaged on the domain from the chart by
+{name}`TauCeti.SymplecticForm.memLp_and_ae_floerConformalJetCoeff_preglueEnd_of_chart`. So for a
+long neck the operator of the glued datum along $`w_R` is Fredholm of index
+$`\operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. The glued datum agrees with the datum with
+output Hamiltonian $`H'` off the annulus between the heights $`1` and $`2R + 1` of the output end,
+which is compact and misses the centers, so the two operators along $`w_R` differ by a compact
+operator ({name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_eqOn`).
 
 The target is a symplectic vector space. The same step at the moving input ends, whose charts
-`z ↦ c i + a i φ₀(z)` have nonunit scales, and the assembly of the index formula along the
-associativity family are not treated here.
+$`z \mapsto c i + a i \varphi_0(z)` have nonunit scales, and the assembly of the index formula along
+the associativity family are not treated here.
 
 ## Main results
 
-* `exists_isFredholm_and_index_floerConformalSobolevOperator_movingEnds_update_inf_eq`, in the
-  namespace `TauCeti.SymplecticForm`: changing the output Hamiltonian of a sphere with moving input
-  ends changes the index by a difference of Conley–Zehnder indices.
+* {forward (full := TauCeti.SymplecticForm.exists_isFredholm_and_index_floerConformalSobolevOperator_movingEnds_update_inf_eq)}`exists_isFredholm_and_index_floerConformalSobolevOperator_movingEnds_update_inf_eq`,
+  in the namespace {name}`TauCeti.SymplecticForm`: changing the output Hamiltonian of a sphere with
+  moving input ends changes the index by a difference of Conley–Zehnder indices.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on spheres with moving punctures in the associativity of the pair-of-pants
   product, and on gluing continuation cylinders to the ends of punctured spheres.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Chapter 10, on the index of glued Cauchy–Riemann operators.
 -/
 
@@ -114,9 +120,10 @@ variable {V : Type*} {ι : Type*} [Fintype ι] {c a : ι → ℂ} {H : ι → �
 
 /-! ### The datum with a continuation neck on the output end -/
 
-/-- The datum of a sphere with moving input ends with a continuation neck at the height `L` of its
-output end: the data of the input ends of `H`, and on the output end the pair-of-pants datum with a
-continuation neck at `L` from `G` to `H'`, whose input Hamiltonians vanish. -/
+/-- The datum of a sphere with moving input ends with a continuation neck at the height {lean}`L` of
+its output end: the data of the input ends of {lean}`H`, and on the output end the pair-of-pants
+datum with a continuation neck at {lean}`L` from {lean}`G` to {lean}`H'`, whose input Hamiltonians
+vanish. -/
 private def outputNeckPerturbation (c a : ι → ℂ) (H : ι → ℝ → V → ℝ) (G H' : ℝ → V → ℝ) (L : ℝ)
     (w : ℂ) (x : V) : ℂ →L[ℝ] ℝ :=
   puncturedSpherePerturbation c a H 0 w x +
@@ -129,9 +136,9 @@ private theorem single_inf_eq_single_inf {p : Puncture} (hp : p ≠ inf) :
       Pi.single (M := fun _ : Puncture ↦ ℝ → V → ℝ) inf H' p := by
   simp [hp]
 
-/-- **Below the neck the datum is that of `G`.** At a point whose height on the output end is at
-most `L`, the datum with a continuation neck is the datum of the sphere with output Hamiltonian
-`G`. -/
+/-- *Below the neck the datum is that of {lean}`G`.* At a point whose height on the output end is at
+most {lean}`L`, the datum with a continuation neck is the datum of the sphere with output
+Hamiltonian {lean}`G`. -/
 private theorem outputNeckPerturbation_of_le {L : ℝ} {w : ℂ}
     (hw : inf.endSign * (inf.endCoord w).re ≤ L) (x : V) :
     outputNeckPerturbation c a H G H' L w x = puncturedSpherePerturbation c a H G w x := by
@@ -141,9 +148,9 @@ private theorem outputNeckPerturbation_of_le {L : ℝ} {w : ℂ}
     pairOfPantsPerturbation_single_inf, puncturedSpherePerturbation_def,
     puncturedSpherePerturbation_def, negativePlanePerturbation_zero, add_zero]
 
-/-- **Beyond the neck the datum is that of `H'`.** At a point whose height on the output end is at
-least `2` and at least `L + 1`, the datum with a continuation neck is the datum of the sphere with
-output Hamiltonian `H'`. -/
+/-- *Beyond the neck the datum is that of {lean}`H'`.* At a point whose height on the output end is
+at least $`2` and at least $`L + 1`, the datum with a continuation neck is the datum of the sphere
+with output Hamiltonian {lean}`H'`. -/
 private theorem outputNeckPerturbation_of_add_one_le {L : ℝ} {w : ℂ}
     (h2 : 2 ≤ inf.endSign * (inf.endCoord w).re) (hw : L + 1 ≤ inf.endSign * (inf.endCoord w).re)
     (x : V) :
@@ -153,7 +160,7 @@ private theorem outputNeckPerturbation_of_add_one_le {L : ℝ} {w : ℂ}
     pairOfPantsPerturbation_single_inf, puncturedSpherePerturbation_def,
     puncturedSpherePerturbation_def, negativePlanePerturbation_zero, add_zero]
 
-/-- **Away from the input ends the datum is that of the pair of pants.** Off the supports of the
+/-- *Away from the input ends the datum is that of the pair of pants.* Off the supports of the
 input end data, the datum with a continuation neck is the pair-of-pants datum with a continuation
 neck on its output end. -/
 private theorem outputNeckPerturbation_of_le_norm_sub {L : ℝ} {w : ℂ}
@@ -164,8 +171,8 @@ private theorem outputNeckPerturbation_of_le_norm_sub {L : ℝ} {w : ℂ}
     negativePlanePerturbation_zero, zero_add]
 
 omit [Fintype ι] in
-/-- Beyond the height `1` of the output end, a point lies off the supports of the input end data
-when the input discs lie in the disc `‖w‖ ≤ 2 exp (2π)`. -/
+/-- Beyond the height $`1` of the output end, a point lies off the supports of the input end data
+when the input discs lie in the disc $`\|w\| \le 2 \exp (2\pi)`. -/
 private theorem le_norm_sub_of_one_lt (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * Real.pi))
     {z : ℝ × ℝ} (hz : 1 < (positiveEndCoord inf z).1) (i : ι) :
     ‖a i‖ * Real.exp (-(2 * Real.pi)) / 2 ≤ ‖Complex.equivRealProdCLM.symm z - c i‖ := by
@@ -179,11 +186,11 @@ private theorem le_norm_sub_of_one_lt (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 �
 
 variable [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The datum with a continuation neck is smooth off the centers.** For period-one `Cⁿ`
-Hamiltonians and a neck at a height `L ≥ 1`, the components of the datum are `Cⁿ` jointly in the
-domain point, in real coordinates, and the target point, at every domain point other than the
-centers. Near the points `0` and `1`, where the pair-of-pants datum is not defined, the datum is
-that of the sphere with output Hamiltonian `G`. -/
+/-- *The datum with a continuation neck is smooth off the centers.* For period-one $`C^n`
+Hamiltonians and a neck at a height $`L \ge 1`, the components of the datum are $`C^n` jointly in
+the domain point, in real coordinates, and the target point, at every domain point other than the
+centers. Near the points $`0` and $`1`, where the pair-of-pants datum is not defined, the datum is
+that of the sphere with output Hamiltonian {lean}`G`. -/
 private theorem contDiffAt_uncurry_outputNeckPerturbation {n : ℕ∞} (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ n (uncurry (H i))) (hG : Periodic G 1)
     (hGs : ContDiff ℝ n (uncurry G)) (hH' : Periodic H' 1) (hH's : ContDiff ℝ n (uncurry H'))
@@ -230,8 +237,8 @@ private theorem contDiffAt_uncurry_outputNeckPerturbation {n : ℕ∞} (hH : ∀
       exact (neg_re_endCoord_inf_le zero_le_one (by rw [mul_one]; exact hp.le)).trans hL)]
 
 omit [NormedAddCommGroup V] [NormedSpace ℝ V] in
-/-- On the disc `‖w‖ ≤ 2 exp (2π)` the datum of a sphere with moving input ends does not depend on
-its output Hamiltonian. -/
+/-- On the disc $`\|w\| \le 2 \exp (2\pi)` the datum of a sphere with moving input ends does not
+depend on its output Hamiltonian. -/
 private theorem puncturedSpherePerturbation_eq_of_norm_le {w : ℂ}
     (hw : ‖w‖ ≤ 2 * Real.exp (2 * Real.pi)) (x : V) :
     puncturedSpherePerturbation c a H G w x = puncturedSpherePerturbation c a H H' w x := by
@@ -240,10 +247,10 @@ private theorem puncturedSpherePerturbation_eq_of_norm_le {w : ℂ}
     negativePlanePerturbation_eq_zero_of_norm_le hw]
 
 omit [NormedAddCommGroup V] [NormedSpace ℝ V] in
-/-- **The datum with a continuation neck differs from that of `H'` on a compact set.** For `R ≥ 1`,
-off the annulus between the heights `1` and `2R + 1` of the output end, which is a compact subset
-of the sphere minus the centers, the datum with a continuation neck at `2R` is the datum of the
-sphere with output Hamiltonian `H'`. -/
+/-- *The datum with a continuation neck differs from that of {lean}`H'` on a compact set.* For
+$`R \ge 1`, off the annulus between the heights $`1` and $`2R + 1` of the output end, which is a
+compact subset of the sphere minus the centers, the datum with a continuation neck at $`2R` is the
+datum of the sphere with output Hamiltonian {lean}`H'`. -/
 private theorem exists_isCompact_forall_outputNeckPerturbation_eq (ha : ∀ i, a i ≠ 0)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * Real.pi)) {R : ℝ} (hR : 1 ≤ R) :
     ∃ K : Set (ℝ × ℝ), IsCompact K ∧ K ⊆ {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i} ∧
@@ -285,9 +292,10 @@ variable [FiniteDimensional ℝ V] {J : ℝ × ℝ → V → AlmostComplexStruct
   {Jq : ℝ → AlmostComplexStructure V} {x : ℝ → V} {u v : ℝ × ℝ → V} {T₀ R : ℝ}
 
 omit [FiniteDimensional ℝ V] [Fintype ι] in
-/-- **The pre-glued map is smooth.** If `u` is `Cⁿ` on the sphere minus the centers, and `v` is
-`Cⁿ`, of period one in `t` and equal to the loop `x` for `s ≤ 0`, then for `R ≥ 1` the map
-`preglueEnd ∞ x u v R` pre-glued at the output end is `Cⁿ` on the sphere minus the centers. -/
+/-- *The pre-glued map is smooth.* If {lean}`u` is $`C^n` on the sphere minus the centers, and
+{lean}`v` is $`C^n`, of period one in $`t` and equal to the loop {lean}`x` for $`s \le 0`, then for
+$`R \ge 1` the map $`\operatorname{preglueEnd}(\infty, x, u, v, R)` pre-glued at the output end is
+$`C^n` on the sphere minus the centers. -/
 private theorem contDiffOn_preglueEnd_inf_of_eq [Finite ι] {n : ℕ∞}
     (hu : ContDiffOn ℝ n u {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i})
     (hv : ContDiff ℝ n v) (hvp : ∀ s, Periodic (fun t ↦ v (s, t)) 1)
@@ -300,7 +308,8 @@ private theorem contDiffOn_preglueEnd_inf_of_eq [Finite ι] {n : ℕ∞}
     (isWeight_movingEndsWeight c).isOpen hu
 
 omit [FiniteDimensional ℝ V] [Fintype ι] in
-/-- Beyond the height `1` of the output end, the pre-glued map of `C¹` pieces is differentiable. -/
+/-- Beyond the height $`1` of the output end, the pre-glued map of $`C^1` pieces is differentiable.
+-/
 private theorem differentiableAt_preglueEnd_inf_positiveEndChart [Finite ι]
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * Real.pi))
     (hu : ContDiffOn ℝ 1 u {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i})
@@ -313,10 +322,11 @@ private theorem differentiableAt_preglueEnd_inf_positiveEndChart [Finite ι]
       equivRealProdCLM_symm_positiveEndChart_inf_ne
         (fun i ↦ by linarith [hout i, norm_nonneg (a i)]) hζ i)).differentiableAt one_ne_zero
 
-/-- **Beyond the height `T₀` the glued operator is the translated continuation cylinder.** Read in
-the chart of the output end beyond `T₀`, the coefficient field of the datum with a continuation
-neck at `2R` along `w_R = preglueEnd ∞ x u v R`, for the weight of the sphere with moving input
-ends, is the rotated coefficient field of the continuation cylinder along `v` at `(s - 2R, t)`. -/
+/-- *Beyond the height {lean}`T₀` the glued operator is the translated continuation cylinder.* Read
+in the chart of the output end beyond {lean}`T₀`, the coefficient field of the datum with a
+continuation neck at $`2R` along $`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)`, for the
+weight of the sphere with moving input ends, is the rotated coefficient field of the continuation
+cylinder along {lean}`v` at $`(s - 2R, t)`. -/
 private theorem floerConformalJetCoeff_outputNeckPerturbation_preglueEnd_comp_transferCoeff
     (ω : SymplecticForm V) (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * Real.pi))
     (hG : Periodic G 1) (hH' : Periodic H' 1) (hGs : ∀ t, ContDiff ℝ 2 (G t))
@@ -355,11 +365,11 @@ private theorem floerConformalJetCoeff_outputNeckPerturbation_preglueEnd_comp_tr
     (differentiableAt_preglueEnd_inf_positiveEndChart hout hu hv hvp hvx (by linarith)
       (by linarith))
 
-/-- **On the neck the operator of `u` is the translated continuation cylinder.** Read in the chart
-of the output end at heights between `T₀` and `2R`, the coefficient field of the datum with output
-Hamiltonian `G` along `u`, for the weight of the sphere with moving input ends, is the rotated
-coefficient field of the continuation cylinder along `v` at `(s - 2R, t)`: there `u` and `v` are
-both the loop `x`. -/
+/-- *On the neck the operator of {lean}`u` is the translated continuation cylinder.* Read in the
+chart of the output end at heights between {lean}`T₀` and $`2R`, the coefficient field of the datum
+with output Hamiltonian {lean}`G` along {lean}`u`, for the weight of the sphere with moving input
+ends, is the rotated coefficient field of the continuation cylinder along {lean}`v` at
+$`(s - 2R, t)`: there {lean}`u` and {lean}`v` are both the loop {lean}`x`. -/
 private theorem floerConformalJetCoeff_puncturedSpherePerturbation_comp_transferCoeff_eq
     (ω : SymplecticForm V) (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * Real.pi))
     (hG : Periodic G 1) (hH' : Periodic H' 1) (hGs : ∀ t, ContDiff ℝ 2 (G t))
@@ -401,11 +411,12 @@ private theorem floerConformalJetCoeff_puncturedSpherePerturbation_comp_transfer
   exact floerConformalJetCoeff_outputNeckPerturbation_preglueEnd_comp_transferCoeff ω hout hG hH'
     hGs hH's hT₀ hJeq hu hux hv hvp hvx hR hζ
 
-/-- **The ends of the two pieces match.** Let `N` be the coefficient field of the continuation
-cylinder from `t ↦ -G(-t)` to `t ↦ -H'(-t)` along `v`, followed by the rotation of the chart of the
-output end (`TauCeti.Floer.endModelRotation`). Then `N` is essentially bounded, and the coefficient
-field of the datum with output Hamiltonian `G` along `u`, read in the chart as `s → ∞`, and `N` as
-`s → -∞` both converge uniformly to the field `N(-T₀ - 2, ·)`. -/
+/-- *The ends of the two pieces match.* Let $`N` be the coefficient field of the continuation
+cylinder from $`t \mapsto -G(-t)` to $`t \mapsto -H'(-t)` along {lean}`v`, followed by the rotation
+of the chart of the output end ({name}`TauCeti.Floer.endModelRotation`). Then $`N` is essentially
+bounded, and the coefficient field of the datum with output Hamiltonian {lean}`G` along {lean}`u`,
+read in the chart as $`s \to \infty`, and $`N` as $`s \to -\infty` both converge uniformly to the
+field $`N(-T_0 - 2, \cdot)`. -/
 private theorem memLp_and_tendstoUniformlyOn_outputNeck
     (ω : SymplecticForm V) (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * Real.pi))
     (hG : Periodic G 1) (hGs : ContDiff ℝ 2 (uncurry G)) (hH' : Periodic H' 1)
@@ -459,13 +470,14 @@ private theorem memLp_and_tendstoUniformlyOn_outputNeck
     fun R hR ζ hζ hζR ↦ floerConformalJetCoeff_puncturedSpherePerturbation_comp_transferCoeff_eq ω
       hout hG hH' hGt hH't hT₀ hJeq hu hux hv hvp hvx hR hζ hζR⟩
 
-/-- **The linearized operator along the sphere with moving input ends pre-glued at its output end
-with a continuation neck is glued.** With `N` as in `memLp_and_tendstoUniformlyOn_outputNeck`, there
-is a bound `B` such that for every `δ > 0` and every large `R` the coefficient field of the datum
-with a continuation neck at `2R` along `w_R = preglueEnd ∞ x u v R` is essentially bounded by `B`,
-within `δ` of that of the datum with output Hamiltonian `G` along `u` below the height `R` of the
-output end, and, read in the chart, within `δ` of `N(s - 2R, t)` beyond it. In fact both
-differences vanish. -/
+/-- *The linearized operator along the sphere with moving input ends pre-glued at its output end
+with a continuation neck is glued.* With $`N` as in {name}`memLp_and_tendstoUniformlyOn_outputNeck`,
+there is a bound $`B` such that for every $`\delta > 0` and every large $`R` the coefficient field
+of the datum with a continuation neck at $`2R` along
+$`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` is essentially bounded by $`B`, within
+$`\delta` of that of the datum with output Hamiltonian {lean}`G` along {lean}`u` below the height
+$`R` of the output end, and, read in the chart, within $`\delta` of $`N(s - 2R, t)` beyond it. In
+fact both differences vanish. -/
 private theorem exists_floerConformalJetCoeff_outputNeckPerturbation_preglueEnd_glued
     (ω : SymplecticForm V) (ha : ∀ i, a i ≠ 0)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * Real.pi)) (hH : ∀ i, Periodic (H i) 1)
@@ -572,13 +584,13 @@ private theorem exists_floerConformalJetCoeff_outputNeckPerturbation_preglueEnd_
       hGt hH't hT₀ hJeq hu hux hv hvp hvx (by linarith) (by linarith), sub_self, norm_zero]
     positivity
 
-/-- **Index additivity for a continuation cylinder glued into the output end of a sphere with
-moving input ends.** Under the hypotheses of
-`memLp_and_tendstoUniformlyOn_outputNeck`, if the operator `D_u` of
-the datum with output Hamiltonian `G` along `u` and the operator `D_v` of the continuation cylinder
-along `v` are Fredholm, then for every large `R` the operator of the datum with a continuation neck
-at `2R` along `w_R = preglueEnd ∞ x u v R` has an essentially bounded coefficient field, is
-Fredholm, and has index `ind D_u + ind D_v`. -/
+/-- *Index additivity for a continuation cylinder glued into the output end of a sphere with moving
+input ends.* Under the hypotheses of {name}`memLp_and_tendstoUniformlyOn_outputNeck`, if the
+operator $`D_u` of the datum with output Hamiltonian {lean}`G` along {lean}`u` and the operator
+$`D_v` of the continuation cylinder along {lean}`v` are Fredholm, then for every large $`R` the
+operator of the datum with a continuation neck at $`2R` along
+$`w_R = \operatorname{preglueEnd}(\infty, x, u, v, R)` has an essentially bounded coefficient field,
+is Fredholm, and has index $`\operatorname{ind}(D_u) + \operatorname{ind}(D_v)`. -/
 private theorem eventually_isFredholm_and_index_floerConformalSobolevOperator_outputNeck
     (ω : SymplecticForm V) (ha : ∀ i, a i ≠ 0)
     (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
@@ -680,11 +692,11 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDim
 
 attribute [local instance] InnerProductSpace.complexToReal
 
-/-- **From the datum with a continuation neck to the datum of `H'`.** Let `w` be `C¹` on the sphere
-minus the centers. If the operator of the datum with a continuation neck at `2R`, `R ≥ 1`, along
-`w` has an essentially bounded coefficient field and is Fredholm, then so is the operator of the
-datum with output Hamiltonian `H'` along `w`, and the two have the same index: the two data agree
-off a compact subset of the sphere minus the centers. -/
+/-- *From the datum with a continuation neck to the datum of {lean}`H'`.* Let {lean}`w` be $`C^1` on
+the sphere minus the centers. If the operator of the datum with a continuation neck at $`2R`,
+$`R \ge 1`, along {lean}`w` has an essentially bounded coefficient field and is Fredholm, then so is
+the operator of the datum with output Hamiltonian {lean}`H'` along {lean}`w`, and the two have the
+same index: the two data agree off a compact subset of the sphere minus the centers. -/
 private theorem memLp_and_isFredholm_and_index_eq_of_outputNeck (ha : ∀ i, a i ≠ 0)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * Real.pi)) (hH : ∀ i, Periodic (H i) 1)
     (hHs : ∀ i, ContDiff ℝ 2 (uncurry (H i))) (hH' : Periodic H' 1)
@@ -740,28 +752,30 @@ private theorem memLp_and_isFredholm_and_index_eq_of_outputNeck (ha : ∀ i, a i
     (imInnerSymplecticForm F).index_floerConformalSobolevOperator_eq_of_eqOn hΩ hM hMH hK hKU
       (fun z hz ↦ hEq z hz 1) (fun z hz ↦ hEq z hz Complex.I) hF⟩
 
-/-- **Changing the output Hamiltonian of a sphere with moving input ends.** Let `F` be a
-finite-dimensional complex inner product space with `ω = Im ⟪·, ·⟫`, and let a sphere with moving
-input ends have centers `c i` and nonzero scales `a i` whose discs `‖w - c i‖ < ‖a i‖ / 2` are
-pairwise disjoint and lie in the disc `‖w‖ ≤ 2 exp (2π)`, period-one `C²` input Hamiltonians `H i`,
-and period-one `C³` output Hamiltonians `G` and `H'`. Read in the chart of the output end, their
-end Hamiltonians are `t ↦ -G(-t)` and `t ↦ -H'(-t)`; let these have globally Lipschitz vector
-fields and nondegenerate one-periodic orbits `x` and `y`. Let `u` be `C³` on the sphere minus the
-centers, with `u ∘ φ'_∞ = x` beyond a height `T ≥ 2` of the output end, along which the realization
-`D_u : W^{1,2}_0 → L²` of the linearized Floer operator of the datum with output Hamiltonian `G`
-and the structure `i`, for the weight `TauCeti.Floer.movingEndsWeight c`, is Fredholm with an
-essentially bounded coefficient field.
+/-- *Changing the output Hamiltonian of a sphere with moving input ends.* Let {lean}`F` be a
+finite-dimensional complex inner product space with
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle`, and let a sphere with moving input ends
+have centers $`c(i)` and nonzero scales $`a(i)` whose discs $`\|w - c i\| < \|a i\| / 2` are
+pairwise disjoint and lie in the disc $`\|w\| \le 2 \exp (2\pi)`, period-one $`C^2` input
+Hamiltonians $`H(i)`, and period-one $`C^3` output Hamiltonians {lean}`G` and {lean}`H'`. Read in
+the chart of the output end, their end Hamiltonians are $`t \mapsto -G(-t)` and
+$`t \mapsto -H'(-t)`; let these have globally Lipschitz vector fields and nondegenerate one-periodic
+orbits {lean}`x` and {lean}`y`. Let {lean}`u` be $`C^3` on the sphere minus the centers, with
+$`u \circ \varphi'_{\infty} = x` beyond a height $`T \ge 2` of the output end, along which the
+realization $`D_u : W^{1,2}_0 \to L^2` of the linearized Floer operator of the datum with output
+Hamiltonian {lean}`G` and the structure $`i`, for the weight
+{lean}`TauCeti.Floer.movingEndsWeight c`, is Fredholm with an essentially bounded coefficient field.
 
-Then there is a map `w`, `C³` on the sphere minus the centers, equal to `u` wherever the height on
-the output end is at most `T`, in particular on all the input ends, and equal to `y` beyond some
-height of the output end, along which the realization of the linearized Floer operator of the datum
-with output Hamiltonian `H'` and the structure `i` has an essentially bounded coefficient field and
-is Fredholm, of index
+Then there is a map $`w`, $`C^3` on the sphere minus the centers, equal to {lean}`u` wherever the
+height on the output end is at most {lean}`T`, in particular on all the input ends, and equal to
+{lean}`y` beyond some height of the output end, along which the realization of the linearized Floer
+operator of the datum with output Hamiltonian {lean}`H'` and the structure $`i` has an essentially
+bounded coefficient field and is Fredholm, of index
 
-`ind D_w(H') = ind D_u(G) + CZ(-H'(-·), y) - CZ(-G(-·), x)`.
+$`\operatorname{ind} D_w(H') = \operatorname{ind} D_u(G) + \operatorname{CZ}(-H'(-\cdot), y) - \operatorname{CZ}(-G(-\cdot), x)`.
 
-The map `w` glues the interpolating cylinder from `x` to `y` into the output end of `u`, along a
-long neck. -/
+The map $`w` glues the interpolating cylinder from {lean}`x` to {lean}`y` into the output end of
+{lean}`u`, along a long neck. -/
 theorem exists_isFredholm_and_index_floerConformalSobolevOperator_movingEnds_update_inf_eq
     (ha : ∀ i, a i ≠ 0) (hsep : Pairwise fun i j ↦ ‖a i‖ / 2 + ‖a j‖ / 2 ≤ ‖c i - c j‖)
     (hout : ∀ i, ‖c i‖ + ‖a i‖ / 2 ≤ 2 * Real.exp (2 * Real.pi)) (hH : ∀ i, Periodic (H i) 1)

@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Symplectic.Complex.Line
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Continuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing the Hamiltonians of the pair of pants with continuation necks
@@ -16,51 +19,53 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Continuation
 A Hamiltonian is determined by its Hamiltonian vector field only up to a function of time, and
 changing it by such a function changes its action by the time average. This file shows how the
 energy identity of the pair of pants with continuation necks
-(`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`)
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation)}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`)
 
-`E(u) = ∫_S u^*ω + ∑ q, ±∫₀¹ H_q(t, x_q(t)) dt - ∫_S R_K(u)`
+$`E(u) = \int_S u^*\omega + \sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt - \int_S R_K(u)`
 
-absorbs a change of normalization of its inner Hamiltonians `G_q` and of its outer Hamiltonians
-`H_q`, for a manifold target `M` with a two-form `ω`, such as a closed symplectic manifold, and
-for a symplectic vector space target. Only the outer Hamiltonians appear in the boundary term of
+absorbs a change of normalization of its inner Hamiltonians $`G_q` and of its outer Hamiltonians
+$`H_q`, for a manifold target $`M` with a two-form $`\omega`, such as a closed symplectic manifold,
+and for a symplectic vector space target. Only the outer Hamiltonians appear in the boundary term of
 the identity, and correspondingly only the outer normalization survives in the curvature.
 
-The perturbation `K = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L` is additive in the
-pair of inner and outer Hamiltonians, so replacing `G_q`, `H_q` by `G_q + c_q`, `H_q + d_q` adds
-the perturbation `k` with continuation necks from the target-independent Hamiltonians `c_q` to
-`d_q` (`TauCeti.Floer.pairOfPantsContinuationPerturbation_add_const`). This datum has no
-Hamiltonian vector field. Consequently:
+The perturbation {forward_lean}`K = TauCeti.Floer.pairOfPantsContinuationPerturbation G H L` is
+additive in the pair of inner and outer Hamiltonians, so replacing $`G_q`, $`H_q` by $`G_q + c_q`,
+$`H_q + d_q` adds the perturbation $`k` with continuation necks from the target-independent
+Hamiltonians $`c_q` to $`d_q` ({name}`TauCeti.Floer.pairOfPantsContinuationPerturbation_add_const`).
+This datum has no Hamiltonian vector field. Consequently:
 
-* the perturbed derivative `du - X_K`, hence the Floer equation, and the Floer energy density are
+* the perturbed derivative $`du - X_K`, hence the Floer equation, and the Floer energy density are
   unchanged
-  (`TauCeti.SmoothTwoForm.perturbedMFDeriv_pairOfPantsContinuationPerturbation_add_const`,
-  `TauCeti.SmoothTwoForm.floerEnergyDensity_pairOfPantsContinuationPerturbation_add_const`);
-* the curvature changes by the curvature of `k`, which does not depend on the target point
-  (`TauCeti.SmoothTwoForm.hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const`);
-* the integral of the curvature of `k` over the pair of pants is `∑ q, ±∫₀¹ d_q`, with the sign
-  `+` on the input ends `0`, `1` and `-` on the output end `∞`, whatever the inner normalizations
-  `c_q` and the neck positions `L_q`
-  (`SmoothTwoForm.setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_const`).
+  ({forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_pairOfPantsContinuationPerturbation_add_const`,
+  {forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_pairOfPantsContinuationPerturbation_add_const`);
+* the curvature changes by the curvature of $`k`, which does not depend on the target point
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const`);
+* the integral of the curvature of $`k` over the pair of pants is $`\sum_q \pm\int_0^1 d_q`, with
+  the sign $`+` on the input ends $`0`, $`1` and $`-` on the output end $`\infty`, whatever the
+  inner normalizations $`c_q` and the neck positions $`L_q`
+  ({forward (full := TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_const)}`SmoothTwoForm.setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_const`).
 
-So along every map whose curvature for `G`, `H` is integrable on `S`, the integrated curvature
-changes by `∑ q, ±∫₀¹ d_q`
-(`SmoothTwoForm.setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const`),
-which is exactly the change of the Hamiltonian terms `∑ q, ±∫₀¹ H_q(t, x_q(t)) dt` at the
+So along every map whose curvature for $`G`, $`H` is integrable on $`S`, the integrated curvature
+changes by $`\sum_q \pm\int_0^1 d_q`
+({forward (full := TauCeti.SmoothTwoForm.setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const)}`SmoothTwoForm.setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const`),
+which is exactly the change of the Hamiltonian terms $`\sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt` at the
 asymptotic orbits. The two changes cancel in the energy identity, as they must, since the energy
-itself is unchanged. On each end the curvature of `k` is the derivative in the longitudinal
-coordinate of `β(σ - 1) (c_q + β(σ - L_q) (d_q - c_q))(t)`, which is `0` near the core of the pair
-of pants and `d_q(t)` far out on the end, so the inner normalization `c_q` integrates to zero.
+itself is unchanged. On each end the curvature of $`k` is the derivative in the longitudinal
+coordinate of $`\beta(\sigma - 1) (c_q + \beta(\sigma - L_q) (d_q - c_q))(t)`, which is $`0` near
+the core of the pair of pants and $`d_q(t)` far out on the end, so the inner normalization $`c_q`
+integrates to zero.
 
-The curvature of `k` is the exterior derivative `∂_s k_t - ∂_t k_s` of a one-form on the domain,
-the same for every target. Its integral is computed once, on `ℂ` with its standard symplectic form,
-by the energy identity along a constant map. The vector-space statements are the specializations
-of the manifold ones to the constant form `TauCeti.SymplecticForm.constSmooth`.
+The curvature of $`k` is the exterior derivative $`\partial_s k_t - \partial_t k_s` of a one-form on
+the domain, the same for every target. Its integral is computed once, on $`\mathbb{C}` with its
+standard symplectic form, by the energy identity along a constant map. The vector-space statements
+are the specializations of the manifold ones to the constant form
+{name}`TauCeti.SymplecticForm.constSmooth`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the energy identity.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on continuation maps and their energy identity.
 -/
 
@@ -75,15 +80,15 @@ namespace Floer
 
 variable {M : Type*} {c : Puncture → ℝ → ℝ} {L : Puncture → ℝ}
 
-/-- A target-independent Hamiltonian placed at a puncture `q` is the target-independent family of
-its time function placed there. -/
+/-- A target-independent Hamiltonian placed at a puncture {lean}`q` is the target-independent family
+of its time function placed there. -/
 theorem pi_single_const_target (q : Puncture) (e : ℝ → ℝ) :
     (Pi.single q (fun t (_ : M) ↦ e t) : Puncture → ℝ → M → ℝ) =
       fun r t _ ↦ (Pi.single q e : Puncture → ℝ → ℝ) r t :=
   funext fun r ↦ (Pi.apply_single (fun _ (e : ℝ → ℝ) t (_ : M) ↦ e t) (fun _ ↦ rfl) q e r).symm
 
-/-- Continuous periodic normalizations `c_q` give target-independent Hamiltonians with uniform
-bounds `B q`, as the energy identities take them. -/
+/-- Continuous periodic normalizations $`c_q` give target-independent Hamiltonians with uniform
+bounds $`B(q)`, as the energy identities take them. -/
 theorem exists_forall_abs_le_const_target {T : ℝ} (hc : ∀ q, Periodic (c q) T) (hT : T ≠ 0)
     (hcs : ∀ q, Continuous (c q)) : ∃ B : Puncture → ℝ, ∀ q t (_ : M), |c q t| ≤ B q := by
   choose B hB using fun q ↦ isBounded_iff_forall_norm_le.1
@@ -91,7 +96,7 @@ theorem exists_forall_abs_le_const_target {T : ℝ} (hc : ∀ q, Periodic (c q) 
   exact ⟨B, fun q t _ ↦ hB q _ (mem_range_self t)⟩
 
 /-- The components of the perturbation between target-independent Hamiltonians, as functions of
-the domain point alone: their values at any target point `y`. -/
+the domain point alone: their values at any target point {lean}`y`. -/
 private theorem pairOfPantsContinuationPerturbation_const_target_fun (c d : Puncture → ℝ → ℝ)
     (L : Puncture → ℝ) (y : M) (v : ℂ) :
     (fun z (x : M) ↦ pairOfPantsContinuationPerturbation (fun q t (_ : M) ↦ c q t)
@@ -103,7 +108,7 @@ private theorem pairOfPantsContinuationPerturbation_const_target_fun (c d : Punc
 
 /-- The components of the normalized perturbation are the components of the original one plus
 those of the perturbation between the normalizing functions, evaluated at any target point
-`y`. -/
+{lean}`y`. -/
 private theorem pairOfPantsContinuationPerturbation_add_const_fun (G H : Puncture → ℝ → M → ℝ)
     (c d : Puncture → ℝ → ℝ) (L : Puncture → ℝ) (y : M) (v : ℂ) :
     (fun z x ↦ pairOfPantsContinuationPerturbation (fun q t y ↦ G q t y + c q t)
@@ -127,9 +132,9 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E F} [TopologicalSpace M] [ChartedSpace F M] [IsManifold I (⊤ : ℕ∞) M]
   {G H : Puncture → ℝ → M → ℝ} {c d : Puncture → ℝ → ℝ} {L : Puncture → ℝ}
 
-/-- **Normalizing the Hamiltonians does not change the Floer equation.** The perturbed derivative
-`du - X_K` of any map into `M` is the same for the inner and outer Hamiltonians `G_q`, `H_q` and
-`G_q + c_q`, `H_q + d_q`. -/
+/-- *Normalizing the Hamiltonians does not change the Floer equation.* The perturbed derivative
+$`du - X_K` of any map into {lean}`M` is the same for the inner and outer Hamiltonians $`G_q`,
+$`H_q` and $`G_q + c_q`, $`H_q + d_q`. -/
 @[simp]
 theorem perturbedMFDeriv_pairOfPantsContinuationPerturbation_add_const (ω : SmoothTwoForm I M)
     (G H : Puncture → ℝ → M → ℝ) (c d : Puncture → ℝ → ℝ) (L : Puncture → ℝ) (u : ℝ × ℝ → M) :
@@ -146,7 +151,7 @@ theorem perturbedMFDeriv_pairOfPantsContinuationPerturbation_add_const (ω : Smo
   rw [pairOfPantsContinuationPerturbation_add_const_fun G H c d L (u 0),
     pairOfPantsContinuationPerturbation_add_const_fun G H c d L (u 0), perturbedMFDeriv_add_const]
 
-/-- **Normalizing the Hamiltonians does not change the energy density.** -/
+/-- *Normalizing the Hamiltonians does not change the energy density.* -/
 @[simp]
 theorem floerEnergyDensity_pairOfPantsContinuationPerturbation_add_const (ω : SmoothTwoForm I M)
     (G H : Puncture → ℝ → M → ℝ) (c d : Puncture → ℝ → ℝ) (L : Puncture → ℝ) (u : ℝ × ℝ → M) :
@@ -181,10 +186,10 @@ theorem hamiltonianCurvature_pairOfPantsContinuationPerturbation_const_target
     pairOfPantsContinuationPerturbation_const_target_fun c d L x, hamiltonianCurvature_const,
     hamiltonianCurvature_const]
 
-/-- **The curvature of the normalized perturbation.** At every point of the pair of pants, the
-curvature of the perturbation with continuation necks from `G_q + c_q` to `H_q + d_q` is the
-curvature for `G_q`, `H_q` plus the curvature of the perturbation between the target-independent
-Hamiltonians `c_q` and `d_q`. -/
+/-- *The curvature of the normalized perturbation.* At every point of the pair of pants, the
+curvature of the perturbation with continuation necks from $`G_q + c_q` to $`H_q + d_q` is the
+curvature for $`G_q`, $`H_q` plus the curvature of the perturbation between the target-independent
+Hamiltonians $`c_q` and $`d_q`. -/
 theorem hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const (ω : SmoothTwoForm I M)
     (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -228,8 +233,9 @@ theorem hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const (ω :
     pairOfPantsContinuationPerturbation_const_target_fun c d L x,
     pairOfPantsContinuationPerturbation_const_target_fun c d L x]
 
-/-- The integrated curvature of the perturbation between target-independent Hamiltonians, on `ℂ`
-with its standard symplectic form along the constant map `0`, is `∑ q, ±∫₀¹ d_q`. -/
+/-- The integrated curvature of the perturbation between target-independent Hamiltonians, on
+$`\mathbb{C}` with its standard symplectic form along the constant map $`0`, is
+$`\sum_q \pm\int_0^1 d_q`. -/
 private theorem setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_const_complex
     (hc : ∀ q, Periodic (c q) 1) (hd : ∀ q, Periodic (d q) 1)
     (hcs : ∀ q, ContDiff ℝ 1 (c q)) (hds : ∀ q, ContDiff ℝ 1 (d q)) (L : Puncture → ℝ) :
@@ -274,11 +280,11 @@ private theorem setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturba
   simp only [integral_zero', zero_add] at hid
   linarith
 
-/-- **The integrated curvature of a normalization.** For period-one `C¹` functions `c_q`, `d_q` of
+/-- *The integrated curvature of a normalization.* For period-one $`C^1` functions $`c_q`, $`d_q` of
 time, the curvature of the perturbation with continuation necks from the target-independent
-Hamiltonians `c_q` to `d_q` on `M` integrates over the pair of pants to `∑ q, ±∫₀¹ d_q`, with the
-sign `+` on the input ends and `-` on the output end, along any map `u`. It does not depend on the
-inner functions `c_q` or on the neck positions. -/
+Hamiltonians $`c_q` to $`d_q` on {lean}`M` integrates over the pair of pants to
+$`\sum_q \pm\int_0^1 d_q`, with the sign $`+` on the input ends and $`-` on the output end, along
+any map {lean}`u`. It does not depend on the inner functions $`c_q` or on the neck positions. -/
 theorem setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_const
     (ω : SmoothTwoForm I M) (hc : ∀ q, Periodic (c q) 1) (hd : ∀ q, Periodic (d q) 1)
     (hcs : ∀ q, ContDiff ℝ 1 (c q)) (hds : ∀ q, ContDiff ℝ 1 (d q)) (L : Puncture → ℝ)
@@ -312,15 +318,15 @@ theorem setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_con
   exact setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_const_complex hc hd
     hcs hds L
 
-/-- **Normalizing the Hamiltonians shifts the integrated curvature by the outer normalization.**
-Along a map whose curvature for the inner and outer Hamiltonians `G_q`, `H_q` is integrable on the
-pair of pants, the integrated curvature of the perturbation with continuation necks from
-`G_q + c_q` to `H_q + d_q` is the integrated curvature for `G_q`, `H_q` plus `∑ q, ±∫₀¹ d_q`, with
-the sign `+` on the input ends and `-` on the output end. This is also the change of the
-Hamiltonian terms `∑ q, ±∫₀¹ H_q(t, x_q(t)) dt` of the energy identity
-`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`,
-so the two changes cancel and the energy identity for `G_q + c_q`, `H_q + d_q` is the one for
-`G_q`, `H_q`. -/
+/-- *Normalizing the Hamiltonians shifts the integrated curvature by the outer normalization.* Along
+a map whose curvature for the inner and outer Hamiltonians $`G_q`, $`H_q` is integrable on the pair
+of pants, the integrated curvature of the perturbation with continuation necks from $`G_q + c_q` to
+$`H_q + d_q` is the integrated curvature for $`G_q`, $`H_q` plus $`\sum_q \pm\int_0^1 d_q`, with the
+sign $`+` on the input ends and $`-` on the output end. This is also the change of the Hamiltonian
+terms $`\sum_q \pm\int_0^1 H_q(t, x_q(t))\,dt` of the energy identity
+{name}`SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_pairOfPantsContinuationPerturbation`,
+so the two changes cancel and the energy identity for $`G_q + c_q`, $`H_q + d_q` is the one for
+$`G_q`, $`H_q`. -/
 theorem setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const
     (ω : SmoothTwoForm I M) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry (G q)))
@@ -374,9 +380,9 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {G H : Puncture → ℝ → V → ℝ} {c d : Puncture → ℝ → ℝ} {L : Puncture → ℝ}
 
-/-- **Normalizing the Hamiltonians does not change the Floer equation.** The perturbed derivative
-`du - X_K` of any map into a symplectic vector space is the same for the inner and outer
-Hamiltonians `G_q`, `H_q` and `G_q + c_q`, `H_q + d_q`. -/
+/-- *Normalizing the Hamiltonians does not change the Floer equation.* The perturbed derivative
+$`du - X_K` of any map into a symplectic vector space is the same for the inner and outer
+Hamiltonians $`G_q`, $`H_q` and $`G_q + c_q`, $`H_q + d_q`. -/
 @[simp]
 theorem perturbedFDeriv_pairOfPantsContinuationPerturbation_add_const (ω : SymplecticForm V)
     (G H : Puncture → ℝ → V → ℝ) (c d : Puncture → ℝ → ℝ) (L : Puncture → ℝ) (u : ℝ × ℝ → V) :
@@ -393,7 +399,7 @@ theorem perturbedFDeriv_pairOfPantsContinuationPerturbation_add_const (ω : Symp
   rw [pairOfPantsContinuationPerturbation_add_const_fun G H c d L 0,
     pairOfPantsContinuationPerturbation_add_const_fun G H c d L 0, perturbedFDeriv_add_const]
 
-/-- **Normalizing the Hamiltonians does not change the energy density**, for a symplectic vector
+/-- *Normalizing the Hamiltonians does not change the energy density*, for a symplectic vector
 space target. -/
 @[simp]
 theorem floerEnergyDensity_pairOfPantsContinuationPerturbation_add_const (ω : SymplecticForm V)
@@ -411,9 +417,9 @@ theorem floerEnergyDensity_pairOfPantsContinuationPerturbation_add_const (ω : S
   rw [pairOfPantsContinuationPerturbation_add_const_fun G H c d L 0,
     pairOfPantsContinuationPerturbation_add_const_fun G H c d L 0, floerEnergyDensity_add_const]
 
-/-- **The curvature of the normalized perturbation**, for a symplectic vector space target. This is
+/-- *The curvature of the normalized perturbation*, for a symplectic vector space target. This is
 the vector-space case of
-`SmoothTwoForm.hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const`. -/
+{name}`SmoothTwoForm.hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const`. -/
 theorem hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const (ω : SymplecticForm V)
     (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContDiff ℝ 1 (uncurry (G q))) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))
@@ -443,11 +449,12 @@ theorem hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const (ω :
   simp only [hamiltonianCurvature_constSmooth] at h
   exact h
 
-/-- **Normalizing the Hamiltonians shifts the integrated curvature by the outer normalization**,
-for a symplectic vector space target: along a map whose curvature for `G_q`, `H_q` is integrable
-on the pair of pants, the integrated curvature for `G_q + c_q`, `H_q + d_q` is the one for `G_q`,
-`H_q` plus `∑ q, ±∫₀¹ d_q`. This is the vector-space case of
-`SmoothTwoForm.setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const`. -/
+/-- *Normalizing the Hamiltonians shifts the integrated curvature by the outer normalization*, for a
+symplectic vector space target: along a map whose curvature for $`G_q`, $`H_q` is integrable on the
+pair of pants, the integrated curvature for $`G_q + c_q`, $`H_q + d_q` is the one for $`G_q`, $`H_q`
+plus $`\sum_q \pm\int_0^1 d_q`. This is the vector-space case of
+{name}`SmoothTwoForm.setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const`.
+-/
 theorem setIntegral_hamiltonianCurvature_pairOfPantsContinuationPerturbation_add_const
     (ω : SymplecticForm V) (hG : ∀ q, Periodic (G q) 1) (hH : ∀ q, Periodic (H q) 1)
     (hGs : ∀ q, ContDiff ℝ 1 (uncurry (G q))) (hHs : ∀ q, ContDiff ℝ 1 (uncurry (H q)))

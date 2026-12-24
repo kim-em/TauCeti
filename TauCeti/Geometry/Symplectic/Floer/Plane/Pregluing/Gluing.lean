@@ -13,99 +13,109 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Regularity
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a Floer cylinder to the end of a PSS plane
 
-Let `u` be a solution of the Floer equation on the positive PSS plane `ℂ`, in the real coordinates
-`ℝ × ℝ ≃ ℂ`, whose end, read in the end lift `φ(s, t) = exp (2π (s + i t))`, converges
-exponentially to a one-periodic orbit `x`, and let `v` be a Floer cylinder breaking off that end at
-`x`. Gluing the broken plane `(u, v)` corrects the pre-glued plane
-`w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R`, which is `u` up to the height `R - 1` of the end
-and the translate `v(s - 2R, t)` beyond `R + 1`, to an actual solution, by the Newton iteration
-for the cylindrical metric `ρ |dw|²` of the plane
-(`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`, for the weight
-`ρ = TauCeti.Floer.PSSPlane.cylindricalWeight`, which has bounded geometry, and `2 < p < ∞`). Its
-inputs must be uniform in `R`:
+Let $`u` be a solution of the Floer equation on the positive PSS plane $`\mathbb{C}`, in the real
+coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose end, read in the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))`, converges exponentially to a one-periodic orbit $`x`, and
+let $`v` be a Floer cylinder breaking off that end at $`x`. Gluing the broken plane $`(u, v)`
+corrects the pre-glued plane $`w_R =` {forward_lean}`TauCeti.Floer.PSSPlane.preglueEnd x u v R`,
+which is $`u` up to the height $`R - 1` of the end and the translate $`v(s - 2R, t)` beyond
+$`R + 1`, to an actual solution, by the Newton iteration for the cylindrical metric $`\rho |dw|^2`
+of the plane ({name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`, for the
+weight {forward_lean}`ρ = TauCeti.Floer.PSSPlane.cylindricalWeight`, which has bounded geometry, and
+$`2 < p < \infty`). Its inputs must be uniform in $`R`:
 
-* **a small defect**: `ρ^(-1/2) F(w_R)` is `O(e^{-κ R})` in `Lᵖ(ℂ, ρ ds dt)` (in the namespace
-  `TauCeti.Floer.PSSPlane`,
-  `exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le`);
-* **a bounded `t`-derivative in the metric**: `ρ^(-1/2) ∂t w_R` is bounded independently of `R`
-  (`TauCeti.Floer.PSSPlane.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`),
+* *a small defect*: $`\rho^{-1/2} F(w_R)` is $`O(e^{-\kappa R})` in $`L^p(\mathbb{C}, \rho ds dt)`
+  (in the namespace {name}`TauCeti.Floer.PSSPlane`,
+  {name (full := TauCeti.Floer.PSSPlane.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le`);
+* *a bounded $`t`-derivative in the metric*: $`\rho^{-1/2} \partial t w_R` is bounded independently
+  of $`R`
+  ({forward}`TauCeti.Floer.PSSPlane.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`),
   which this file proves;
-* **uniformly bounded right inverses** of the linearized operator
-  `D_{w_R} : W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)` (`TauCeti.SymplecticForm.floerConformalW1pOperator`),
-  which is a hypothesis of the conditional theorems below. They exist when the linearized
-  operators along `u` and `v` have bounded right inverses on `W^{1,p}`
-  (`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`, in the namespace
-  `TauCeti.Floer.PSSPlane`, in `TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Linearization`).
+* *uniformly bounded right inverses* of the linearized operator
+  $`D_{w_R} : W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)`
+  ({name}`TauCeti.SymplecticForm.floerConformalW1pOperator`), which is a hypothesis of the
+  conditional theorems below. They exist when the linearized operators along $`u` and $`v` have
+  bounded right inverses on $`W^{1,p}`
+  ({name (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`,
+  in the namespace {name}`TauCeti.Floer.PSSPlane`, in
+  {module}`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Linearization`).
 
 The main result,
-`TauCeti.Floer.PSSPlane.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`, is the
-resulting conditional gluing theorem: if `D_{w_R}` has right inverses of norm at most `C₁` for every
-large `R`, then for every large `R` some `ξ ∈ W^{1,p}(ℂ)` of norm at most `C' e^{-κ R}` makes
-`w_R + ξ` a solution of the Floer equation in jet form, read in the orthonormal frame of the
-cylindrical metric, almost everywhere on the plane. Unlike the pair of pants, the plane has no
-puncture in the real coordinates, so the iteration applies on the whole plane as it stands. Every
-PSS plane is the positive plane for the Hamiltonian `ε H(ε t)`
-(`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the theorem covers the negative plane as
-well.
+{forward}`TauCeti.Floer.PSSPlane.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`,
+is the resulting conditional gluing theorem: if $`D_{w_R}` has right inverses of norm at most $`C_1`
+for every large $`R`, then for every large $`R` some $`\xi \in W^{1,p}(\mathbb{C})` of norm at most
+$`C' e^{-\kappa R}` makes $`w_R + \xi` a solution of the Floer equation in jet form, read in the
+orthonormal frame of the cylindrical metric, almost everywhere on the plane. Unlike the pair of
+pants, the plane has no puncture in the real coordinates, so the iteration applies on the whole
+plane as it stands. Every PSS plane is the positive plane for the Hamiltonian
+$`\varepsilon H(\varepsilon t)` ({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the
+theorem covers the negative plane as well.
 
-**Classical glued planes.** By elliptic regularity for the Floer equation in the orthonormal frame
-(`TauCeti.SymplecticForm.contDiffOn_add_continuousValue_of_ae_floerConformal`), which needs no
-equation for the reference map `w_R`, these weak solutions are classical: for data of class `C^ℓ`,
-`1 ≤ ℓ ≤ ∞`, with Hamiltonians of class `C^(ℓ+1)`, the map `w_R + ξ` is of class `C^ℓ` on the
-plane, solves the Floer equation at every point, and is within `C'' e^{-κ R}` of `w_R` at every
-point, by the bound of the continuous representative of `ξ` by its `W^{1,p}` norm
-(`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd`). This is the
-plane counterpart of the pair-of-pants theorem
-`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd`.
+*Classical glued planes.* By elliptic regularity for the Floer equation in the orthonormal frame
+({name}`TauCeti.SymplecticForm.contDiffOn_add_continuousValue_of_ae_floerConformal`), which needs no
+equation for the reference map $`w_R`, these weak solutions are classical: for data of class
+$`C^{\mathcal{l}}`, $`1 \le \mathcal{l} \le \infty`, with Hamiltonians of class
+$`C^{\mathcal{l}+1}`, the map $`w_R + \xi` is of class $`C^{\mathcal{l}}` on the plane, solves the
+Floer equation at every point, and is within $`C'' e^{-\kappa R}` of $`w_R` at every point, by the
+bound of the continuous representative of $`\xi` by its $`W^{1,p}` norm
+({forward}`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd`). This
+is the plane counterpart of the pair-of-pants theorem
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd`.
 
-**Regular pieces.** When the plane `u` and the cylinder `v` are regular, that is, their linearized
-operators on `W^{1,p}` have bounded right inverses, the uniformly bounded right inverses along `w_R`
-follow, and with them the classical glued planes, with no hypothesis on the pre-glued planes
-(`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_regular`).
-Here the data on the plane are the perturbation of the plane for `H` everywhere, and the family
-`J_e` of the end is as regular as `J`, since it is `J` far out on the end.
+*Regular pieces.* When the plane $`u` and the cylinder $`v` are regular, that is, their linearized
+operators on $`W^{1,p}` have bounded right inverses, the uniformly bounded right inverses along
+$`w_R` follow, and with them the classical glued planes, with no hypothesis on the pre-glued planes
+({forward}`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_regular`).
+Here the data on the plane are the perturbation of the plane for $`H` everywhere, and the family
+$`J_e` of the end is as regular as $`J`, since it is $`J` far out on the end.
 
-**The derivative in the end lift.** The derivative in the cylindrical metric and the derivative in
-the end lift control each other on the end `s ≥ 0`: the end lift is conformal of scale `λ` with
-`1 ≤ λ √ρ ≤ 2π` there (`TauCeti.Floer.PSSPlane.one_le_endLiftScale_mul_sqrt_cylindricalWeight`,
-`TauCeti.Floer.PSSPlane.endLiftBandChart_scale_mul_sqrt_cylindricalWeight_le_two_mul_pi`), so
-`ρ^(-1/2) ‖∂t w‖ ≤ ‖d(w ∘ φ)‖`
-(`norm_inv_sqrt_smul_fderiv_apply_le_norm_fderiv_comp_realChart_cylindricalEndLift`, in the
-namespace `TauCeti.Floer.PSSPlane`), and a derivative bounded by `B` in the metric gives
-`‖d(w ∘ φ)‖ ≤ 4π B` (`TauCeti.Floer.PSSPlane.norm_fderiv_comp_realChart_cylindricalEndLift_le`).
+*The derivative in the end lift.* The derivative in the cylindrical metric and the derivative in the
+end lift control each other on the end $`s \ge 0`: the end lift is conformal of scale $`\lambda`
+with $`1 \le \lambda \sqrt{\rho} \le 2\pi` there
+({name}`TauCeti.Floer.PSSPlane.one_le_endLiftScale_mul_sqrt_cylindricalWeight`,
+{name}`TauCeti.Floer.PSSPlane.endLiftBandChart_scale_mul_sqrt_cylindricalWeight_le_two_mul_pi`), so
+$`\rho^{-1/2} \|\partial t w\| \le \|d(w \circ \varphi)\|`
+({name (full := TauCeti.Floer.PSSPlane.norm_inv_sqrt_smul_fderiv_apply_le_norm_fderiv_comp_realChart_cylindricalEndLift)}`norm_inv_sqrt_smul_fderiv_apply_le_norm_fderiv_comp_realChart_cylindricalEndLift`,
+in the namespace {name}`TauCeti.Floer.PSSPlane`), and a derivative bounded by $`B` in the metric
+gives $`\|d(w \circ \varphi)\| \le 4\pi B`
+({name}`TauCeti.Floer.PSSPlane.norm_fderiv_comp_realChart_cylindricalEndLift_le`).
 
-**The bound on the derivative.** Below the height `R - 1` the pre-glued plane is `u`, near the pole
-included, whose derivative is bounded in the metric by hypothesis. Beyond it, read `w_R` in the end
-lift at a point with angular coordinate in `[0, 1)`: there it is the pre-glued map
-`TauCeti.Floer.preglue x (u ∘ φ) v R` translated by `R`, whose derivative is bounded independently
-of `R` by the convergence of `u ∘ φ` and `v` to `x`
-(`TauCeti.Floer.exists_eventually_forall_norm_fderiv_preglue_le`).
+*The bound on the derivative.* Below the height $`R - 1` the pre-glued plane is $`u`, near the pole
+included, whose derivative is bounded in the metric by hypothesis. Beyond it, read $`w_R` in the end
+lift at a point with angular coordinate in $`[0, 1)`: there it is the pre-glued map
+$`\operatorname{preglue}(x, u \circ \varphi, v, R)` (by {name}`TauCeti.Floer.preglue`) translated by
+$`R`, whose derivative is bounded independently of $`R` by the convergence of $`u \circ \varphi` and
+$`v` to $`x` ({name}`TauCeti.Floer.exists_eventually_forall_norm_fderiv_preglue_le`).
 
 ## Main results
 
-* `TauCeti.Floer.PSSPlane.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`:
-  the `t`-derivative of the pre-glued plane in the cylindrical metric is bounded uniformly in the
+* {forward}`TauCeti.Floer.PSSPlane.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`:
+  the $`t`-derivative of the pre-glued plane in the cylindrical metric is bounded uniformly in the
   gluing parameter.
-* `TauCeti.Floer.PSSPlane.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`:
-  given uniformly bounded right inverses of `D_{w_R}` on `W^{1,p}(ℂ)`, the pre-glued plane is
-  within `C' e^{-κ R}` of a solution of the Floer equation, for every large `R`.
-* `TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd`: under the
-  same hypotheses and for `C^ℓ` data, for every large `R` a classical `C^ℓ` Floer plane lies within
-  `C' e^{-κ R}` of the pre-glued plane at every point.
-* `TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_regular`:
+* {forward}`TauCeti.Floer.PSSPlane.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`:
+  given uniformly bounded right inverses of $`D_{w_R}` on $`W^{1,p}(\mathbb{C})`, the pre-glued
+  plane is within $`C' e^{-\kappa R}` of a solution of the Floer equation, for every large $`R`.
+* {forward}`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd`: under
+  the same hypotheses and for $`C^{\mathcal{l}}` data, for every large $`R` a classical
+  $`C^{\mathcal{l}}` Floer plane lies within $`C' e^{-\kappa R}` of the pre-glued plane at every
+  point.
+* {forward}`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_regular`:
   the same conclusion when the plane and the cylinder are regular, without the hypothesis on the
   right inverses along the pre-glued planes.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   gluing of Floer cylinders to the ends of the PSS planes.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on gluing by the Newton iteration near a pre-glued curve.
 -/
 
@@ -121,15 +131,16 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-! ### The derivative of the pre-glued plane -/
 
-/-- **The `t`-derivative of the pre-glued plane is bounded uniformly in the gluing parameter.** Let
-`u` be differentiable on the plane with derivative at most `B` in the cylindrical metric
-`ρ |dw|²`, let `v` be differentiable with derivative at most `B`, of period one in `t`, and let `x`
-be a loop of period one with derivative `X`. Suppose that `u ∘ φ` converges to `x` in `C¹` as
-`s → ∞`, and `v` to `x` in `C⁰` as `s → -∞`, at an exponential rate, uniformly for `t ∈ [0, 1]`.
-Then the `t`-derivative of the pre-glued plane `w_R = preglueEnd x u v R`, measured in the
-cylindrical metric, is bounded on the plane by a constant independent of every large gluing
-parameter `R`. This is the bound on `ρ^(-1/2) ∂t w` that the Newton iteration
-(`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`) takes. -/
+/-- *The $`t`-derivative of the pre-glued plane is bounded uniformly in the gluing parameter.* Let
+{lean}`u` be differentiable on the plane with derivative at most {lean}`B` in the cylindrical metric
+$`\rho |dw|^2`, let {lean}`v` be differentiable with derivative at most {lean}`B`, of period one in
+$`t`, and let {lean}`x` be a loop of period one with derivative {lean}`X`. Suppose that
+$`u \circ \varphi` converges to {lean}`x` in $`C^1` as $`s \to \infty`, and {lean}`v` to {lean}`x`
+in $`C^0` as $`s \to -\infty`, at an exponential rate, uniformly for $`t \in [0, 1]`. Then the
+$`t`-derivative of the pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)`, measured in
+the cylindrical metric, is bounded on the plane by a constant independent of every large gluing
+parameter $`R`. This is the bound on $`\rho^{-1/2} \partial t w` that the Newton iteration
+({name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`) takes. -/
 theorem exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le {x X : ℝ → V}
     (hx : ∀ t, HasDerivAt x (X t) t) (hxp : Periodic x 1) {u v : ℝ × ℝ → V}
     (hu : Differentiable ℝ u) (hv : Differentiable ℝ v)
@@ -181,23 +192,25 @@ theorem exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le {
 variable [FiniteDimensional ℝ V] {H : ℝ → V → ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V}
   {Je : ℝ → V → AlmostComplexStructure V} {r : ℝ} {Ks Kt : ℝ × ℝ → V → ℝ}
 
-/-- **Gluing a Floer cylinder to the end of a PSS plane, given uniformly bounded right inverses.**
-Let `H` be a jointly `C²` Hamiltonian of period one, and let `(J, K_s, K_t)` be Floer data on the
-positive PSS plane which, beyond the height `r` of the end lift `φ(s, t) = exp (2π (s + i t))`, are
-a continuous family `J_e(t)` of almost complex structures and the perturbation of the plane for
-`H`. Let `u` be a `C¹` solution of the Floer equation on the plane, with `u ∘ φ` converging in `C¹`
-at the exponential rate `κ > 0` to a one-periodic orbit `x` of `H`, and let `v` be a `C¹` Floer
-cylinder for `(J_e, H)`, of period one in `t`, converging to `x` at the same rate as `s → -∞`; let
-the derivatives of `u` in the cylindrical metric `ρ |dw|²` and of `v` be bounded. Let `2 < p < ∞`,
-and let the data satisfy the bounds of the Newton iteration
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`: `J` is bounded, and the
-derivatives `J'` of `J` and `G'` of the zeroth-order term `ρ^(-1/2) G` in the target point are
-bounded and Lipschitz in the target point, uniformly on the plane. Suppose that for every large `R`
-the linearized operator `D_{w_R} : W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)` along the pre-glued plane
-`w_R = preglueEnd x u v R` has a right inverse of norm at most `C₁`. Then for every large `R` there
-is `ξ ∈ W^{1,p}(ℂ)` of norm at most `C' e^{-κ R}` such that `w_R + ξ` solves the Floer equation in
-jet form, read in the orthonormal frame of the cylindrical metric, almost everywhere on the
-plane. -/
+/-- *Gluing a Floer cylinder to the end of a PSS plane, given uniformly bounded right inverses.* Let
+{lean}`H` be a jointly $`C^2` Hamiltonian of period one, and let $`(J, K_s, K_t)` be Floer data on
+the positive PSS plane which, beyond the height {lean}`r` of the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))`, are a continuous family $`J_e(t)` of almost complex
+structures and the perturbation of the plane for {lean}`H`. Let {lean}`u` be a $`C^1` solution of
+the Floer equation on the plane, with $`u \circ \varphi` converging in $`C^1` at the exponential
+rate $`\kappa > 0` to a one-periodic orbit {lean}`x` of {lean}`H`, and let {lean}`v` be a $`C^1`
+Floer cylinder for $`(J_e, H)`, of period one in $`t`, converging to {lean}`x` at the same rate as
+$`s \to -\infty`; let the derivatives of {lean}`u` in the cylindrical metric $`\rho |dw|^2` and of
+{lean}`v` be bounded. Let $`2 < p < \infty`, and let the data satisfy the bounds of the Newton
+iteration {name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`: {lean}`J`
+is bounded, and the derivatives {lean}`J'` of {lean}`J` and {lean}`G'` of the zeroth-order term
+$`\rho^{-1/2} G` in the target point are bounded and Lipschitz in the target point, uniformly on the
+plane. Suppose that for every large $`R` the linearized operator
+$`D_{w_R} : W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)` along the pre-glued plane
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` has a right inverse of norm at most {lean}`C₁`. Then
+for every large $`R` there is $`\xi \in W^{1,p}(\mathbb{C})` of norm at most $`C' e^{-\kappa R}`
+such that $`w_R + \xi` solves the Floer equation in jet form, read in the orthonormal frame of the
+cylindrical metric, almost everywhere on the plane. -/
 theorem exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
     (hJeq : ∀ ζ : ℝ × ℝ, r < ζ.1 → J (realChart positive.cylindricalEndLift ζ) = Je ζ.2)
@@ -294,19 +307,21 @@ theorem exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add (ω : 
   calc 2 * ‖Q‖ * _ ≤ 2 * C₁ * (CF * exp (-(κ * R))) := by gcongr
     _ = 2 * C₁ * CF * exp (-(κ * R)) := by ring
 
-/-- **Gluing a Floer cylinder to the end of a PSS plane gives classical Floer planes.** Under the
+/-- *Gluing a Floer cylinder to the end of a PSS plane gives classical Floer planes.* Under the
 hypotheses of
-`TauCeti.Floer.PSSPlane.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`, with
-`1 ≤ ℓ ≤ ∞`, let moreover `u` and `v` be of class `C^ℓ`, the Hamiltonian `H` of class
-`C^(ℓ+1)`, and on `ℂ × V` the structures `J` of class `C^ℓ` and the Hamiltonians `K_s`, `K_t` of
-class `C^(ℓ+1)`; the continuity of `J`, `J_e`, the zeroth-order term and the derivatives `J'`
-and `G'`, and the differentiability of `X_{K_s}` and `X_{K_t}`, which that theorem assumes, then
-follow. Suppose
-that for every large `R` the linearized operator `D_{w_R} : W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)` along
-the pre-glued plane `w_R = preglueEnd x u v R` has a right inverse of norm at most `C₁`. Then for
-every large `R` there is a map `w` of class `C^ℓ` on the plane which solves the Floer equation
-`∂s w - X_{K_s}(w) + J(w) (∂t w - X_{K_t}(w)) = 0` at every point and lies within `C' e^{-κ R}`
-of `w_R` at every point. For smooth data the glued planes are smooth. -/
+{name}`TauCeti.Floer.PSSPlane.exists_eventually_exists_norm_le_ae_floerConformal_preglueEnd_add`,
+with $`1 \le \mathcal{l} \le \infty`, let moreover {lean}`u` and {lean}`v` be of class
+$`C^{\mathcal{l}}`, the Hamiltonian {lean}`H` of class $`C^{\mathcal{l}+1}`, and on
+$`\mathbb{C} \times V` the structures {lean}`J` of class $`C^{\mathcal{l}}` and the Hamiltonians
+$`K_s`, $`K_t` of class $`C^{\mathcal{l}+1}`; the continuity of {lean}`J`, $`J_e`, the zeroth-order
+term and the derivatives {lean}`J'` and {lean}`G'`, and the differentiability of $`X_{K_s}` and
+$`X_{K_t}`, which that theorem assumes, then follow. Suppose that for every large $`R` the
+linearized operator $`D_{w_R} : W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)` along the
+pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)` has a right inverse of norm at most
+{lean}`C₁`. Then for every large $`R` there is a map $`w` of class $`C^{\mathcal{l}}` on the plane
+which solves the Floer equation $`\partial s w - X_{K_s}(w) + J(w) (\partial t w - X_{K_t}(w)) = 0`
+at every point and lies within $`C' e^{-\kappa R}` of $`w_R` at every point. For smooth data the
+glued planes are smooth. -/
 theorem exists_eventually_exists_floerOperator_eq_zero_preglueEnd (ω : SymplecticForm V)
     {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) (hH : Periodic H 1) (hHs : ContDiff ℝ (ℓ + 1) (uncurry H))
     (hJeq : ∀ ζ : ℝ × ℝ, r < ζ.1 → J (realChart positive.cylindricalEndLift ζ) = Je ζ.2)
@@ -392,27 +407,33 @@ theorem exists_eventually_exists_floerOperator_eq_zero_preglueEnd (ω : Symplect
     fun z ↦ (hwn z).trans_eq (mul_assoc _ _ _).symm⟩
 
 
-/-- **Gluing a Floer cylinder to the end of a regular PSS plane.** Let `H` be a period-one
-Hamiltonian of class `C^(ℓ+1)`, `1 ≤ ℓ ≤ ∞`, and let `J` be a family of almost complex structures
-on the positive PSS plane, of class `C^ℓ` jointly in the domain point and the target point, equal
-beyond a height `R₁ ≥ 2` of the end lift `φ(s, t) = exp (2π (s + i t))` to a family `J_e(t)` of the
-end. Let `u` be a `C^ℓ` solution of the Floer equation on the plane for `J` and the perturbation of
-the plane for `H`, with `u ∘ φ` converging in `C¹` at the exponential rate `κ > 0` to a one-periodic
-orbit `x` of `H`, and let `v` be a `C^ℓ` Floer cylinder for `(J_e, H)`, of period one in `t`,
-converging to `x` at the same rate as `s → -∞`. Let the derivatives of `u` in the cylindrical metric
-`ρ |dw|²` and of `v` be bounded, the coefficients of the linearized operators along `u` and `v`
-essentially bounded, `2 < p < ∞`, and let the data satisfy the bounds of the Newton iteration
-`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`.
+/-- *Gluing a Floer cylinder to the end of a regular PSS plane.* Let {lean}`H` be a period-one
+Hamiltonian of class $`C^{\mathcal{l}+1}`, $`1 \le \mathcal{l} \le \infty`, and let {lean}`J` be a
+family of almost complex structures on the positive PSS plane, of class $`C^{\mathcal{l}}` jointly
+in the domain point and the target point, equal beyond a height $`R_1 \ge 2` of the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))` to a family $`J_e(t)` of the end. Let {lean}`u` be a
+$`C^{\mathcal{l}}` solution of the Floer equation on the plane for {lean}`J` and the perturbation of
+the plane for {lean}`H`, with $`u \circ \varphi` converging in $`C^1` at the exponential rate
+$`\kappa > 0` to a one-periodic orbit {lean}`x` of {lean}`H`, and let {lean}`v` be a
+$`C^{\mathcal{l}}` Floer cylinder for $`(J_e, H)`, of period one in $`t`, converging to {lean}`x` at
+the same rate as $`s \to -\infty`. Let the derivatives of {lean}`u` in the cylindrical metric
+$`\rho |dw|^2` and of {lean}`v` be bounded, the coefficients of the linearized operators along
+{lean}`u` and {lean}`v` essentially bounded, $`2 < p < \infty`, and let the data satisfy the bounds
+of the Newton iteration
+{name}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`.
 
-Suppose, instead of uniformly bounded right inverses along the pre-glued planes, that `u` and `v`
-are regular: the linearized operators `D_u : W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)` of the cylindrical metric
-and `D_v : W^{1,p}(ℝ × S¹) → Lᵖ` have bounded right inverses. Then for every large `R` there is a
-map `w` of class `C^ℓ` on the plane which solves the Floer equation at every point and lies within
-`C' e^{-κ R}` of the pre-glued plane `w_R = preglueEnd x u v R` at every point. The right inverses
-along `w_R` are those of
-`TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`.
+Suppose, instead of uniformly bounded right inverses along the pre-glued planes, that {lean}`u` and
+{lean}`v` are regular: the linearized operators
+$`D_u : W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)` of the cylindrical metric and
+$`D_v : W^{1,p}(\mathbb{R} \times S^1) \to L^p` have bounded right inverses. Then for every large
+$`R` there is a map $`w` of class $`C^{\mathcal{l}}` on the plane which solves the Floer equation at
+every point and lies within $`C' e^{-\kappa R}` of the pre-glued plane
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` at every point. The right inverses along $`w_R` are
+those of
+{name}`TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd`.
 This is the plane counterpart of the pair-of-pants theorem
-`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_regular`. -/
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Gluing")}`TauCeti.SymplecticForm.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_regular`.
+-/
 theorem exists_eventually_exists_floerOperator_eq_zero_preglueEnd_of_regular
     (ω : SymplecticForm V) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) (hH : Periodic H 1)
     (hHs : ContDiff ℝ (ℓ + 1) (uncurry H)) {R₁ : ℝ} (hR₁ : 2 ≤ R₁)

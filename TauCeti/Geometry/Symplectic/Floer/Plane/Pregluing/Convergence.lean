@@ -10,68 +10,74 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Sobolev.W1p
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.Convergence
 import TauCeti.Analysis.Calculus.ContDiff.TendstoAt
 import TauCeti.Analysis.Complex.EquivRealProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Near a broken PSS plane, the orthonormal jets of `w_k - w_{R_k}` tend to zero
+# Near a broken PSS plane, the orthonormal jets of $`w_k - w_{R_k}` tend to zero
 
-Let `u` be a map of the PSS plane `ℂ`, in the real coordinates `ℝ × ℝ ≃ ℂ`, whose end, read in the
-end lift `φ(s, t) = exp (2π (s + i t))` of the positive plane, converges to a loop `x`, and let `v`
-be a map of the cylinder converging to `x` as `s → -∞` and to a loop `x₊` as `s → ∞`, all
-exponentially in `C¹`. Their pre-glued plane with gluing parameter `R` is
-`w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R`: it is `u` up to the height `R - 1` of the end
-and `v(s - 2R, t)` beyond the height `R + 1`, read in `φ`. The gluing theorem for PSS planes
-describes the solutions of the Floer equation within an `R`-independent distance of `w_R` in
-`W^{1,p}(ℂ)`, the Sobolev space of the metric `ρ |dw|²` for the cylindrical weight
-`ρ(w) = (1 + |w|²)⁻¹`, normed by the `Lᵖ(ℂ, ρ ds dt)` norm of the orthonormal jet
-`(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)`, as glued solutions. So Floer planes `w_k` for which the
-orthonormal jets of `w_k - w_{R_k}` tend to zero in `Lᵖ(ℂ, ρ ds dt)` are eventually glued solutions
-(`TauCeti.Floer.PSSPlane.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`).
-To apply this to a sequence of planes converging to the broken configuration, one needs an a
-priori estimate placing them within that distance of `w_R` for suitable `R`. This file proves the
+Let $`u` be a map of the PSS plane $`\mathbb{C}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, whose end, read in the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))` of the positive plane, converges to a loop $`x`, and let
+$`v` be a map of the cylinder converging to $`x` as $`s \to -\infty` and to a loop $`x_+` as
+$`s \to \infty`, all exponentially in $`C^1`. Their pre-glued plane with gluing parameter $`R` is
+$`w_R` = {name}`TauCeti.Floer.PSSPlane.preglueEnd` applied to $`x`, $`u`, $`v`, $`R`: it is $`u` up
+to the height $`R - 1` of the end and $`v(s - 2R, t)` beyond the height $`R + 1`, read in
+$`\varphi`. The gluing theorem for PSS planes describes the solutions of the Floer equation within
+an $`R`-independent distance of $`w_R` in $`W^{1,p}(\mathbb{C})`, the Sobolev space of the metric
+$`\rho |dw|^2` for the cylindrical weight $`\rho(w) = (1 + |w|^2)^{-1}`, normed by the
+$`L^p(\mathbb{C}, \rho ds dt)` norm of the orthonormal jet
+$`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)`, as glued solutions. So Floer
+planes $`w_k` for which the orthonormal jets of $`w_k - w_{R_k}` tend to zero in
+$`L^p(\mathbb{C}, \rho ds dt)` are eventually glued solutions (theorem
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Surjectivity")}`TauCeti.Floer.PSSPlane.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`).
+To apply this to a sequence of planes converging to the broken configuration, one needs an a priori
+estimate placing them within that distance of $`w_R` for suitable $`R`. This file proves the
 analytic core of that estimate, the counterpart for PSS planes of
-`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd` for pairs of
-pants.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Convergence")}`TauCeti.Floer.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`
+for pairs of pants.
 
-Let `w_k` be `C¹` maps of the plane and `R_k → ∞` gluing parameters such that `w_k → u` in `C¹`
-locally uniformly, the translates `w_k(φ(s + 2R_k, t))` converge to `v` in `C¹` locally uniformly,
-and, with constants independent of `k`, `w_k` read in `φ` is exponentially close to the stationary
-cylinders over `x` on the neck and over `x₊` beyond it. Then for `1 ≤ p < ∞` the orthonormal jets
-of `w_k - w_{R_k}` eventually lie in `Lᵖ(ℂ, ρ ds dt)`, and their `Lᵖ` norms tend to zero
-(`TauCeti.Floer.PSSPlane.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`).
+Let $`w_k` be $`C^1` maps of the plane and $`R_k \to \infty` gluing parameters such that
+$`w_k \to u` in $`C^1` locally uniformly, the translates $`w_k(\varphi(s + 2R_k, t))` converge to
+$`v` in $`C^1` locally uniformly, and, with constants independent of $`k`, $`w_k` read in $`\varphi`
+is exponentially close to the stationary cylinders over $`x` on the neck and over $`x_+` beyond it.
+Then for $`1 \le p < \infty` the orthonormal jets of $`w_k - w_{R_k}` eventually lie in
+$`L^p(\mathbb{C}, \rho ds dt)`, and their $`L^p` norms tend to zero
+({forward}`TauCeti.Floer.PSSPlane.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`).
 
-The proof splits the plane into the disc `|w| ≤ e^{2π}` and the part of the end beyond the
-height `1`, which together cover it
-(`TauCeti.Floer.PSSPlane.eLpNorm_le_indicator_disc_add_indicator_end`).
+The proof splits the plane into the disc $`|w| \le e^{2\pi}` and the part of the end beyond the
+height $`1`, which together cover it
+({name}`TauCeti.Floer.PSSPlane.eLpNorm_le_indicator_disc_add_indicator_end`).
 
-* **The disc.** On the disc the pre-glued plane is `u` once `R_k > 2`, the convergence `w_k → u`
-  is uniform in `C¹`, the weight `ρ` is bounded below and the area is finite, so the `Lᵖ` norms over
-  the disc tend to zero.
-* **The end.** Beyond the height `1`, the `Lᵖ(ℂ)` norm of an orthonormal jet is bounded by the
-  `Lᵖ` norm on the strip of the jet read in `φ`
-  (`TauCeti.Floer.PSSPlane.eLpNorm_indicator_orthonormalJet_le`). Read in `φ`, the pre-glued plane
-  is the pre-glued cylinder `TauCeti.Floer.preglue x (u ∘ φ) v R_k` translated by `R_k`
-  (`TauCeti.Floer.PSSPlane.preglueEnd_comp_realChart`), and the jets of the differences beyond the
-  height `1` tend to zero in `Lᵖ` of the strip by the estimate along a broken end
-  (`TauCeti.Floer.tendsto_eLpNorm_indicator_jet_sub_preglue`), with `C¹` convergence on the
-  windows of the end from the convergence on the plane
-  (`TauCeti.eventually_forall_norm_comp_sub_add_norm_fderiv_comp_sub_le`).
+* *The disc.* On the disc the pre-glued plane is $`u` once $`R_k > 2`, the convergence $`w_k \to u`
+  is uniform in $`C^1`, the weight $`\rho` is bounded below and the area is finite, so the $`L^p`
+  norms over the disc tend to zero.
+* *The end.* Beyond the height $`1`, the $`L^p(\mathbb{C})` norm of an orthonormal jet is bounded by
+  the $`L^p` norm on the strip of the jet read in $`\varphi`
+  ({name}`TauCeti.Floer.PSSPlane.eLpNorm_indicator_orthonormalJet_le`). Read in $`\varphi`, the
+  pre-glued plane is the pre-glued cylinder $`\operatorname{preglue}(x, u \circ \varphi, v, R_k)`
+  translated by $`R_k` ({name}`TauCeti.Floer.PSSPlane.preglueEnd_comp_realChart`), and the jets of
+  the differences beyond the height $`1` tend to zero in $`L^p` of the strip by the estimate along a
+  broken end ({name}`TauCeti.Floer.tendsto_eLpNorm_indicator_jet_sub_preglue`), with $`C^1`
+  convergence on the windows of the end from the convergence on the plane
+  ({name}`TauCeti.eventually_forall_norm_comp_sub_add_norm_fderiv_comp_sub_le`).
 
 The exponential bounds are assumed here; for Floer planes they are the decay estimates of
-half-cylinders of small energy near a nondegenerate orbit. The target is a normed space `V`.
+half-cylinders of small energy near a nondegenerate orbit. The target is a normed space $`V`.
 
 ## Main results
 
-* `TauCeti.Floer.PSSPlane.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`:
-  the orthonormal jets of `w_k - w_{R_k}` eventually lie in `Lᵖ(ℂ, ρ ds dt)`, and their norms tend
-  to zero.
+* {forward}`TauCeti.Floer.PSSPlane.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`:
+  the orthonormal jets of $`w_k - w_{R_k}` eventually lie in $`L^p(\mathbb{C}, \rho ds dt)`, and
+  their norms tend to zero.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   gluing of Floer cylinders to the ends of the PSS planes.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the a priori estimates behind the gluing
   theorem.
 -/
@@ -90,10 +96,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-! ### The disc and the end -/
 
-/-- **On the disc, the orthonormal jets of `w_k - w_{R_k}` tend to zero.** If `w_k → u` in `C¹`
-locally uniformly on the plane and `R_k → ∞`, then on the disc `|w| ≤ e^{2π T₀}`, `T₀ ≥ 0`, the
-pre-glued plane is eventually `u`, and the `Lᵖ(ℂ, ρ ds dt)` norms of the orthonormal jets of
-`w_k - w_{R_k}` over that disc tend to zero. -/
+/-- *On the disc, the orthonormal jets of $`w_k - w_{R_k}` tend to zero.* If $`w_k \to u` in $`C^1`
+locally uniformly on the plane and $`R_k \to \infty`, then on the disc $`|w| \le e^{2\pi T_0}`,
+$`T_0 \ge 0`, the pre-glued plane is eventually {lean}`u`, and the $`L^p(\mathbb{C}, \rho ds dt)`
+norms of the orthonormal jets of $`w_k - w_{R_k}` over that disc tend to zero. -/
 private theorem tendsto_eLpNorm_indicator_disc_orthonormalJet {ι : Type*} {l : Filter ι}
     {x : ℝ → V} {u v : ℝ × ℝ → V} {w : ι → ℝ × ℝ → V} {R : ι → ℝ} {T₀ : ℝ} (hT₀ : 0 ≤ T₀)
     (p : ℝ≥0∞) (hR : Tendsto R l atTop) (hu : ContDiff ℝ 1 u) (hw : ∀ k, ContDiff ℝ 1 (w k))
@@ -115,10 +121,11 @@ private theorem tendsto_eLpNorm_indicator_disc_orthonormalJet {ι : Type*} {l : 
   exact preglueEnd_eventuallyEq_of_lt
     ((re_endCoord_positive_le_of_norm_le hT₀ hz).trans_lt (by linarith))
 
-/-- **On the end, the jets of `w_k - w_{R_k}` beyond the height `1` tend to zero in `Lᵖ` of the
-strip**, read in the end lift `φ`, under the hypotheses of
-`TauCeti.Floer.PSSPlane.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`: read
-in `φ`, the pre-glued plane is the pre-glued cylinder of `u ∘ φ` and `v` translated by `R_k`. -/
+/-- *On the end, the jets of $`w_k - w_{R_k}` beyond the height $`1` tend to zero in $`L^p` of the
+strip*, read in the end lift $`\varphi`, under the hypotheses of
+{forward}`TauCeti.Floer.PSSPlane.eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd`:
+read in $`\varphi`, the pre-glued plane is the pre-glued cylinder of $`u \circ \varphi` and
+{lean}`v` translated by $`R_k`. -/
 private theorem tendsto_eLpNorm_indicator_jet_comp_realChart {ι : Type*} {l : Filter ι}
     {x xp : ℝ → V} {u v : ℝ × ℝ → V} {w : ι → ℝ × ℝ → V} {R : ι → ℝ} {C κ T₁ : ℝ}
     (p : ℝ≥0∞) (hp : p ≠ 0) (hκ : 0 < κ) (hR : Tendsto R l atTop) (hx : ContDiff ℝ 1 x)
@@ -181,23 +188,27 @@ private theorem tendsto_eLpNorm_indicator_jet_comp_realChart {ι : Type*} {l : F
 
 /-! ### The orthonormal jets near a broken plane -/
 
-/-- **Near a broken PSS plane, the orthonormal jets of `w_k - w_{R_k}` tend to zero in
-`Lᵖ(ℂ, ρ ds dt)`.** Let `u` be a `C¹` map of the plane converging exponentially in `C¹` along its
-end, read in the end lift `φ` of the positive plane, to a loop `x` of period one. Let `v` be a
-`C¹` cylinder of period one in `t`, converging exponentially to `x` as `s → -∞` and to a loop `x₊`
-as `s → ∞`. Let `w_k` be `C¹` maps of the plane and `R_k → ∞` gluing parameters such that
+/-- *Near a broken PSS plane, the orthonormal jets of $`w_k - w_{R_k}` tend to zero in
+$`L^p(\mathbb{C}, \rho ds dt)`.* Let {lean}`u` be a $`C^1` map of the plane converging exponentially
+in $`C^1` along its end, read in the end lift $`\varphi` of the positive plane, to a loop {lean}`x`
+of period one. Let {lean}`v` be a $`C^1` cylinder of period one in $`t`, converging exponentially to
+{lean}`x` as $`s \to -\infty` and to a loop $`x_+` as $`s \to \infty`. Let $`w_k` be $`C^1` maps of
+the plane and $`R_k \to \infty` gluing parameters such that
 
-* **the levels converge**: `w_k → u` in `C¹` locally uniformly on the plane, and read in `φ`, the
-  translates `w_k(φ(s + 2R_k, t))` converge to `v` in `C¹` locally uniformly;
-* **the neck is exponentially thin**: read in `φ`, `w_k` is within `C e^{-κ (R_k - |s - R_k|)}` of
-  the stationary cylinder over `x` for `|s - R_k| ≤ R_k - T₁`;
-* **the end is exponentially thin**: read in `φ`, `w_k` is within `C e^{-κ (s - 2R_k)}` of the
-  stationary cylinder over `x₊` for `s ≥ 2R_k + T₁`,
+* *the levels converge*: $`w_k \to u` in $`C^1` locally uniformly on the plane, and read in
+  $`\varphi`, the translates $`w_k(\varphi(s + 2R_k, t))` converge to {lean}`v` in $`C^1` locally
+  uniformly;
+* *the neck is exponentially thin*: read in $`\varphi`, $`w_k` is within
+  $`C e^{-\kappa (R_k - |s - R_k|)}` of the stationary cylinder over {lean}`x` for
+  $`|s - R_k| \le R_k - T_1`;
+* *the end is exponentially thin*: read in $`\varphi`, $`w_k` is within $`C e^{-\kappa (s - 2R_k)}`
+  of the stationary cylinder over $`x_+` for $`s \ge 2R_k + T_1`,
 
-all in `C¹` and with constants independent of `k`. Then for `1 ≤ p < ∞` the orthonormal jets of
-`w_k - w_{R_k}`, for the pre-glued planes `w_{R_k} = preglueEnd x u v R_k`, eventually lie in
-`Lᵖ(ℂ, ρ ds dt)` for the cylindrical weight `ρ` of the plane, and their `Lᵖ` norms tend to zero.
-All bounds are only required for `t ∈ [0, 1]`. -/
+all in $`C^1` and with constants independent of $`k`. Then for $`1 \le p < \infty` the orthonormal
+jets of $`w_k - w_{R_k}`, for the pre-glued planes
+$`w_{R_k} = \operatorname{preglueEnd}(x, u, v, R_k)`, eventually lie in
+$`L^p(\mathbb{C}, \rho ds dt)` for the cylindrical weight $`\rho` of the plane, and their $`L^p`
+norms tend to zero. All bounds are only required for $`t \in [0, 1]`. -/
 theorem eventually_memLp_and_tendsto_eLpNorm_orthonormalJet_sub_preglueEnd {ι : Type*}
     {l : Filter ι} {x xp : ℝ → V} {u v : ℝ × ℝ → V} {w : ι → ℝ × ℝ → V} {R : ι → ℝ}
     {C κ T₁ : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (hκ : 0 < κ) (hR : Tendsto R l atTop)

@@ -10,85 +10,95 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Sobolev.Exhaustion
 import TauCeti.Geometry.Symplectic.Floer.Plane.Curvature
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation
 import TauCeti.Geometry.Symplectic.Hamiltonian.Variation.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The glued PSS planes with a continuation neck are transversal, locally unique and exhaustive
 
-PSS planes for two end Hamiltonians `G` and `H` are compared through the one-dimensional moduli
+PSS planes for two end Hamiltonians $`G` and $`H` are compared through the one-dimensional moduli
 spaces of planes with a continuation neck, at whose end a continuation cylinder breaks off a PSS
-plane. Let `u` solve, on the positive PSS plane `ℂ` in the real coordinates `ℝ × ℝ ≃ ℂ`, the Floer
-equation of the perturbation of the plane given by `G`, with its end converging exponentially to an
-orbit `x` of `G`, and let `v` be a continuation cylinder from `G` to `H` converging to `x` as
-`s → -∞`, as in `TauCeti.Geometry.Symplectic.Floer.Plane.Continuation.Gluing`. For a gluing
-parameter `R` the pre-glued plane `w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R` is an
-approximate solution of the datum `K_R = TauCeti.Floer.PSSPlane.continuationPerturbation G H (2R)`
-with its continuation neck at `2R`, a datum that depends on `R`. Suppose that for every large `R`
-the linearized operator `D_{w_R} : W^{1,p}(ℂ) → Lᵖ(ℂ, ρ ds dt)` of `K_R` along `w_R`, `2 < p < ∞`,
-has a right inverse of norm at most `C₁`, as it does when `u` and `v` are regular (in the namespace
-`TauCeti.Floer.PSSPlane`,
-`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_continuation`). Then
-the Newton iteration corrects `w_R` to a solution of the Floer equation of `K_R`
-(`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_continuation`).
-This file proves the three other properties of these glued solutions that the gluing theorem
-needs, each uniformly in `R`, in the namespace `TauCeti.Floer.PSSPlane`:
+plane. Let $`u` solve, on the positive PSS plane $`\mathbb{C}` in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, the Floer equation of the perturbation of the
+plane given by $`G`, with its end converging exponentially to an orbit $`x` of $`G`, and let $`v` be
+a continuation cylinder from $`G` to $`H` converging to $`x` as $`s \to -\infty`, as in
+{module}`TauCeti.Geometry.Symplectic.Floer.Plane.Continuation.Gluing`. For a gluing parameter $`R`
+the pre-glued plane $`w_R` $`=` {name}`TauCeti.Floer.PSSPlane.preglueEnd` applied to $`x`, $`u`,
+$`v` and $`R` is an approximate solution of the datum $`K_R` $`=`
+{name}`TauCeti.Floer.PSSPlane.continuationPerturbation` applied to $`G`, $`H` and $`2R` with its
+continuation neck at $`2R`, a datum that depends on $`R`. Suppose that for every large $`R` the
+linearized operator $`D_{w_R} : W^{1,p}(\mathbb{C}) \to L^p(\mathbb{C}, \rho ds dt)` of $`K_R` along
+$`w_R`, $`2 < p < \infty`, has a right inverse of norm at most $`C_1`, as it does when $`u` and $`v`
+are regular (in the namespace {name}`TauCeti.Floer.PSSPlane`,
+{name (full := TauCeti.Floer.PSSPlane.exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_continuation)}`exists_eventually_exists_rightInverse_floerConformalW1pOperator_preglueEnd_continuation`).
+Then the Newton iteration corrects $`w_R` to a solution of the Floer equation of $`K_R`
+({name}`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_continuation`).
+This file proves the three other properties of these glued solutions that the gluing theorem needs,
+each uniformly in $`R`, in the namespace {name}`TauCeti.Floer.PSSPlane`:
 
-* **Transversality.** There is `r > 0`, independent of `R`, such that the derivative of the
-  conformal Floer section of `K_R` around `w_R` (`TauCeti.SymplecticForm.floerConformalSection`)
-  has a right inverse of norm at most `2 C₁` at every `y` with `‖y‖ ≤ r`, and the glued correction
-  lies in that ball
-  (`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_continuation`).
-* **Local surjectivity.** There is `r > 0`, independent of `R`, such that for every large `R` some
-  right inverse `Q` of `D_{w_R}` of norm at most `C₁` parametrizes the solutions `w_R + ξ` with
-  `‖ξ‖ ≤ r` by their kernel components `ξ - Q (D_{w_R} ξ) ∈ ker D_{w_R}`: a solution is determined
-  by its kernel component, and every `k ∈ ker D_{w_R}` with `‖k‖ ≤ r / 2` is the kernel component
-  of one
-  (`exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_continuation`).
-* **Surjectivity of gluing.** Floer planes `w_k` for the data `K_(R_k)`, `R_k → ∞`, whose
-  differences `w_k - w_(R_k)` have orthonormal jets tending to zero in `Lᵖ(ℂ, ρ ds dt)`, are
-  eventually the solutions that the gluing construction attaches to small kernel elements
-  (`exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_continuation`).
-  The jets of the differences lie in `W^{1,p}(ℂ)` although they need not be compactly supported
-  (`TauCeti.Floer.PSSPlane.toLp_orthonormalJet_mem_W1p`).
+* *Transversality.* There is $`r > 0`, independent of $`R`, such that the derivative of the
+  conformal Floer section of $`K_R` around $`w_R`
+  ({name}`TauCeti.SymplecticForm.floerConformalSection`) has a right inverse of norm at most
+  $`2 C_1` at every $`y` with $`\|y\| \le r`, and the glued correction lies in that ball
+  ({forward (full := TauCeti.Floer.PSSPlane.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_continuation)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_continuation`).
+* *Local surjectivity.* There is $`r > 0`, independent of $`R`, such that for every large $`R` some
+  right inverse $`Q` of $`D_{w_R}` of norm at most $`C_1` parametrizes the solutions $`w_R + \xi`
+  with $`\|\xi\| \le r` by their kernel components $`\xi - Q (D_{w_R} \xi) \in \ker D_{w_R}`: a
+  solution is determined by its kernel component, and every $`k \in \ker D_{w_R}` with
+  $`\|k\| \le r / 2` is the kernel component of one
+  ({forward (full := TauCeti.Floer.PSSPlane.exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_continuation)}`exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_continuation`).
+* *Surjectivity of gluing.* Floer planes $`w_k` for the data $`K_{R_k}`, $`R_k \to \infty`, whose
+  differences $`w_k - w_{R_k}` have orthonormal jets tending to zero in
+  $`L^p(\mathbb{C}, \rho ds dt)`, are eventually the solutions that the gluing construction attaches
+  to small kernel elements
+  ({forward (full := TauCeti.Floer.PSSPlane.exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_continuation)}`exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_continuation`).
+  The jets of the differences lie in $`W^{1,p}(\mathbb{C})` although they need not be compactly
+  supported ({name}`TauCeti.Floer.PSSPlane.toLp_orthonormalJet_mem_W1p`).
 
-These are the statements of `TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.GluedSolution` and
-`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Surjectivity` for the moving neck, and the
-plane counterparts of the statements of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.GluedSolution` and
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Surjectivity`. All three are
-instances, on the whole plane with its cylindrical weight, of the Newton iteration along a family
-of approximate solutions for data depending on the gluing parameter (in the namespace
-`TauCeti.SymplecticForm`,
-`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection`,
-`exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq` and
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub`), whose inputs are the
-pre-gluing error estimate of the datum with a continuation neck (in the namespace
-`TauCeti.Floer.PSSPlane`,
-`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le_continuation`) and
-the bound on `ρ^(-1/2) ∂t w_R` uniform in `R`
-(`TauCeti.Floer.PSSPlane.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`).
-The uniform right inverses on `W^{1,p}(ℂ)` and the `Lᵖ` convergence of the jets are hypotheses
-here. The target is a symplectic vector space, and the end lift is that of the positive plane.
+These are the statements of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.GluedSolution` and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.Surjectivity` for the moving
+neck, and the plane counterparts of the statements of
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.GluedSolution`
+and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Surjectivity`.
+All three are instances, on the whole plane with its cylindrical weight, of the Newton iteration
+along a family of approximate solutions for data depending on the gluing parameter (in the namespace
+{name}`TauCeti.SymplecticForm`,
+{name (full := TauCeti.SymplecticForm.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_floerConformalSection`,
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq)}`exists_pos_eventually_exists_rightInverse_ae_floerConformal_add_sub_apply_eq`
+and
+{name (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub`),
+whose inputs are the pre-gluing error estimate of the datum with a continuation neck (in the
+namespace {name}`TauCeti.Floer.PSSPlane`,
+{name (full := TauCeti.Floer.PSSPlane.exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le_continuation)}`exists_eventually_memLp_and_eLpNorm_inv_sqrt_smul_floerOperator_preglueEnd_le_continuation`)
+and the bound on $`\rho^{-1/2} \partial t w_R` uniform in $`R`
+({name}`TauCeti.Floer.PSSPlane.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`).
+The uniform right inverses on $`W^{1,p}(\mathbb{C})` and the $`L^p` convergence of the jets are
+hypotheses here. The target is a symplectic vector space, and the end lift is that of the positive
+plane.
 
 ## Main results
 
-In the namespace `TauCeti.Floer.PSSPlane`:
+In the namespace {name}`TauCeti.Floer.PSSPlane`:
 
-* `exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_continuation`: the glued
-  planes with a continuation neck are transversal, uniformly in `R`.
-* `exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_continuation`: near
-  `w_R` the solutions form a graph over a ball in `ker D_{w_R}`, uniformly in `R`.
-* `exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_continuation`:
-  planes with a continuation neck whose differences from `w_(R_k)` have orthonormal jets tending to
-  zero in `Lᵖ` are eventually glued solutions.
+* {forward (full := TauCeti.Floer.PSSPlane.exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_continuation)}`exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_continuation`:
+  the glued planes with a continuation neck are transversal, uniformly in $`R`.
+* {forward (full := TauCeti.Floer.PSSPlane.exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_continuation)}`exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_continuation`:
+  near $`w_R` the solutions form a graph over a ball in $`\ker D_{w_R}`, uniformly in $`R`.
+* {forward (full := TauCeti.Floer.PSSPlane.exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_continuation)}`exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_continuation`:
+  planes with a continuation neck whose differences from $`w_{R_k}` have orthonormal jets tending to
+  zero in $`L^p` are eventually glued solutions.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS maps and their compatibility with continuation.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing continuation cylinders to the ends of punctured spheres.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on gluing by the Newton iteration near a pre-glued curve and on the surjectivity of the gluing
   map.
 -/
@@ -107,13 +117,15 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {G H : ℝ → V → ℝ} {J : ℝ × ℝ → V → AlmostComplexStructure V}
   {Je : ℝ → V → AlmostComplexStructure V} {r : ℝ}
 
-/-- The inputs of the Newton iteration along the pre-glued planes `w_R = preglueEnd x u v R` for the
-data `K_R` with the continuation neck at `2R`, uniformly in `R`. There are constants `B'` and `CF`
-such that for every large `R` the map `w_R` is continuous, `ρ^(-1/2) ∂t w_R` is bounded by `B'` and
-the defect of `w_R` lies in `Lᵖ` with norm at most `CF e^{-κ R}`. For jointly `C²` Hamiltonians `G`
-and `H` and `C¹` structures `J`, moreover the derivatives `J'` and `G'_R` of `J` and of the
-zeroth-order term `ρ^(-1/2) G_R` in the target point are continuous, the zeroth-order term itself is
-continuous, and the Hamiltonian vector fields of `K_R` are differentiable in the target point. -/
+/-- The inputs of the Newton iteration along the pre-glued planes
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` for the data $`K_R` with the continuation neck at
+$`2R`, uniformly in $`R`. There are constants $`B'` and $`CF` such that for every large $`R` the map
+$`w_R` is continuous, $`\rho^{-1/2} \partial t w_R` is bounded by $`B'` and the defect of $`w_R`
+lies in $`L^p` with norm at most $`CF e^{-\kappa R}`. For jointly $`C^2` Hamiltonians {lean}`G` and
+{lean}`H` and $`C^1` structures {lean}`J`, moreover the derivatives {lean}`J'` and $`G'_R` of
+{lean}`J` and of the zeroth-order term $`\rho^{-1/2} G_R` in the target point are continuous, the
+zeroth-order term itself is continuous, and the Hamiltonian vector fields of $`K_R` are
+differentiable in the target point. -/
 private theorem exists_eventually_norm_le_and_continuousOn_preglueEnd_continuation
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)
     (hGs : ContDiff ℝ 2 (uncurry G)) (hHs : ContDiff ℝ 2 (uncurry H))
@@ -202,20 +214,20 @@ private theorem exists_eventually_norm_le_and_continuousOn_preglueEnd_continuati
     isWeight_cylindricalWeight.pos
     (ω.contDiff_uncurry_floerZerothOrder hJ1 (hK R 1) (hK R Complex.I)).continuous.continuousOn
 
-/-- **The glued PSS planes with a continuation neck are transversal.** Under the hypotheses of
-`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_continuation`
-with `ℓ = 1`, there are `C'` and `r > 0` such that for every large gluing parameter `R` the
-following hold, for the conformal Floer section `S_R` of the datum `K_R` with the continuation neck
-at `2R` around the pre-glued plane `w_R = preglueEnd x u v R`
-(`TauCeti.SymplecticForm.floerConformalSection`):
+/-- *The glued PSS planes with a continuation neck are transversal.* Under the hypotheses of
+{name}`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_continuation`
+with $`\mathcal{l} = 1`, there are $`C'` and $`r > 0` such that for every large gluing parameter
+$`R` the following hold, for the conformal Floer section $`S_R` of the datum $`K_R` with the
+continuation neck at $`2R` around the pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)`
+({name}`TauCeti.SymplecticForm.floerConformalSection`):
 
-* at every `y ∈ W^{1,p}(ℂ)` with `‖y‖ ≤ r`, the derivative of `S_R` has a bounded linear right
-  inverse of norm at most `2 C₁`, so it is onto;
-* some `ξ ∈ W^{1,p}(ℂ)` with `‖ξ‖ ≤ C' e^{-κ R}` and `‖ξ‖ ≤ r` makes `w_R + ξ` a solution of the
-  Floer equation of `K_R` in jet form.
+* at every $`y \in W^{1,p}(\mathbb{C})` with $`\|y\| \le r`, the derivative of $`S_R` has a bounded
+  linear right inverse of norm at most $`2 C_1`, so it is onto;
+* some $`\xi \in W^{1,p}(\mathbb{C})` with $`\|\xi\| \le C' e^{-\kappa R}` and $`\|\xi\| \le r`
+  makes $`w_R + \xi` a solution of the Floer equation of $`K_R` in jet form.
 
-So the glued plane is a transversal zero, and so is every zero within `r` of `w_R`; the radius `r`
-and the bound on the right inverses do not depend on `R`. -/
+So the glued plane is a transversal zero, and so is every zero within {lean}`r` of $`w_R`; the
+radius {lean}`r` and the bound on the right inverses do not depend on $`R`. -/
 theorem exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_continuation
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)
     (hGs : ContDiff ℝ 2 (uncurry G)) (hHs : ContDiff ℝ 2 (uncurry H))
@@ -298,21 +310,22 @@ theorem exists_eventually_forall_norm_le_exists_rightInverse_fderiv_preglueEnd_c
     hasBoundedGeometry_cylindricalWeight (by simp) hκ hwc hB' hp hpt hCF
     hJ1.continuous.continuousOn hGc hJ'c hG'c hJC hJ hJ'K hJ'L hG' hG'K hG'L hKs hKt hQ
 
-/-- **Near the PSS plane pre-glued to a continuation cylinder, the solutions form a graph over the
-kernel.** Under the hypotheses of
-`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_continuation`
-with `ℓ = 1`, there is `r > 0` such that for every large gluing parameter `R` the linearized
-operator `D_{w_R}` of the datum `K_R` with the continuation neck at `2R` along the pre-glued plane
-`w_R = preglueEnd x u v R` has a right inverse `Q` of norm at most `C₁` for which the solutions
-`w_R + ξ` of the Floer equation of `K_R` in jet form with `‖ξ‖ ≤ r` are parametrized by their kernel
-components `ξ - Q (D_{w_R} ξ) ∈ ker D_{w_R}`:
+/-- *Near the PSS plane pre-glued to a continuation cylinder, the solutions form a graph over the
+kernel.* Under the hypotheses of
+{name}`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_continuation`
+with $`\mathcal{l} = 1`, there is $`r > 0` such that for every large gluing parameter $`R` the
+linearized operator $`D_{w_R}` of the datum $`K_R` with the continuation neck at $`2R` along the
+pre-glued plane $`w_R = \operatorname{preglueEnd}(x, u, v, R)` has a right inverse $`Q` of norm at
+most {lean}`C₁` for which the solutions $`w_R + \xi` of the Floer equation of $`K_R` in jet form
+with $`\|\xi\| \le r` are parametrized by their kernel components
+$`\xi - Q (D_{w_R} \xi) \in \ker D_{w_R}`:
 
-* two such solutions `w_R + ξ` and `w_R + η` satisfy
-  `‖ξ - η‖ ≤ 2 ‖(ξ - Q (D_{w_R} ξ)) - (η - Q (D_{w_R} η))‖`, so a solution is determined by its
-  kernel component;
-* every `k ∈ ker D_{w_R}` with `‖k‖ ≤ r / 2` is the kernel component of such a solution.
+* two such solutions $`w_R + \xi` and $`w_R + \eta` satisfy
+  $`\|\xi - \eta\| \le 2 \|(\xi - Q (D_{w_R} \xi)) - (\eta - Q (D_{w_R} \eta))\|`, so a solution is
+  determined by its kernel component;
+* every $`k \in \ker D_{w_R}` with $`\|k\| \le r / 2` is the kernel component of such a solution.
 
-The radius `r` does not depend on `R`. -/
+The radius {lean}`r` does not depend on $`R`. -/
 theorem exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq_continuation
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)
     (hGs : ContDiff ℝ 2 (uncurry G)) (hHs : ContDiff ℝ 2 (uncurry H))
@@ -454,23 +467,25 @@ theorem exists_pos_eventually_exists_rightInverse_ae_preglueEnd_add_sub_apply_eq
     hasBoundedGeometry_cylindricalWeight (by simp) hκ hwc hB' hp hpt hCF
     hJ1.continuous.continuousOn hGc hJ'c hG'c hJC hJ hJ'K hJ'L hG' hG'K hG'L hKs hKt hQ
 
-/-- **PSS planes with a continuation neck whose jets converge in `Lᵖ` to the pre-glued planes are
-glued solutions.** Let `2 < p < ∞`. Under the hypotheses of
-`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_continuation`
-with `ℓ = 1`, and with `u` and `v` of class `C²`, let `w_k` be maps of class `C²` on the plane and
-`R_k → ∞` gluing parameters such that `w_k` solves the Floer equation of the datum `K_(R_k)` with
-the continuation neck at `2 R_k`, and the orthonormal jets of `w_k - w_(R_k)`, for the pre-glued
-planes `w_(R_k) = preglueEnd x u v R_k`, eventually lie in `Lᵖ(ℂ, ρ ds dt)` for the cylindrical
-weight `ρ` of the plane, with `Lᵖ` norms tending to zero.
+/-- *PSS planes with a continuation neck whose jets converge in $`L^p` to the pre-glued planes are
+glued solutions.* Let $`2 < p < \infty`. Under the hypotheses of
+{name}`TauCeti.Floer.PSSPlane.exists_eventually_exists_floerOperator_eq_zero_preglueEnd_continuation`
+with $`\mathcal{l} = 1`, and with {lean}`u` and {lean}`v` of class $`C^2`, let $`w_k` be maps of
+class $`C^2` on the plane and $`R_k \to \infty` gluing parameters such that $`w_k` solves the Floer
+equation of the datum $`K_{R_k}` with the continuation neck at $`2 R_k`, and the orthonormal jets of
+$`w_k - w_{R_k}`, for the pre-glued planes $`w_{R_k} = \operatorname{preglueEnd}(x, u, v, R_k)`,
+eventually lie in $`L^p(\mathbb{C}, \rho ds dt)` for the cylindrical weight $`\rho` of the plane,
+with $`L^p` norms tending to zero.
 
-Then there is `δ > 0`, the radius of the gluing theorem, such that for every `ε > 0` and every large
-`k` the following holds for some right inverse `Q` of the linearized operator `D_(w_(R_k))` of
-`K_(R_k)` along the pre-glued plane, of norm at most `C₁`. The class `ξ ∈ W^{1,p}(ℂ)` of the
-orthonormal jet of `w_k - w_(R_k)` has norm at most `ε`, its kernel component
-`ξ - Q (D_(w_(R_k)) ξ)` has norm at most `ε`, `w_(R_k) + ξ` solves the Floer equation of `K_(R_k)`
-in the orthonormal frame, and `ξ` is the only such solution of norm at most `δ` with that kernel
-component. For `ε ≤ δ / 2`, `w_k` is thus the solution that the gluing construction attaches to a
-kernel element of norm at most `δ / 2`. -/
+Then there is $`\delta > 0`, the radius of the gluing theorem, such that for every
+$`\varepsilon > 0` and every large $`k` the following holds for some right inverse $`Q` of the
+linearized operator $`D_{w_{R_k}}` of $`K_{R_k}` along the pre-glued plane, of norm at most
+{lean}`C₁`. The class $`\xi \in W^{1,p}(\mathbb{C})` of the orthonormal jet of $`w_k - w_{R_k}` has
+norm at most $`\varepsilon`, its kernel component $`\xi - Q (D_{w_{R_k}} \xi)` has norm at most
+$`\varepsilon`, $`w_{R_k} + \xi` solves the Floer equation of $`K_{R_k}` in the orthonormal frame,
+and $`\xi` is the only such solution of norm at most $`\delta` with that kernel component. For
+$`\varepsilon \le \delta / 2`, $`w_k` is thus the solution that the gluing construction attaches to
+a kernel element of norm at most $`\delta / 2`. -/
 theorem
     exists_pos_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_continuation
     (ω : SymplecticForm V) (hG : Periodic G 1) (hH : Periodic H 1)

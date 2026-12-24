@@ -10,63 +10,71 @@ import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Analysis.Fredholm.ContinuousFamily
 import TauCeti.Geometry.Symplectic.Floer.Plane.Curvature
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The PSS plane operator along a family of Hamiltonians
 
-Let `u` be a map of the plane into a finite-dimensional symplectic inner product space `(V, ω)`,
-and let `(J_μ, H_μ)` be a family of data of the positive PSS plane: almost complex structures
-`J_μ` on the plane, equal far out on the end to a fixed family `J_q(t)` of the angular coordinate,
-and period-one Hamiltonians `H_μ`, jointly `C²` in the parameter `μ`, the time and the point, whose
-perturbations `β(s - 1) H_μ(t) dt` (`TauCeti.Floer.PSSPlane.perturbation`) define the Floer
-equations. Suppose that `u` solves the Floer equation of every member far out on the end. This
-file proves, in the namespace `TauCeti.SymplecticForm`:
+Let $`u` be a map of the plane into a finite-dimensional symplectic inner product space
+$`(V, \omega)`, and let $`(J_{\mu}, H_{\mu})` be a family of data of the positive PSS plane: almost
+complex structures $`J_{\mu}` on the plane, equal far out on the end to a fixed family $`J_q(t)` of
+the angular coordinate, and period-one Hamiltonians $`H_{\mu}`, jointly $`C^2` in the parameter
+$`\mu`, the time and the point, whose perturbations $`\beta(s - 1) H_{\mu}(t) dt`
+({name}`TauCeti.Floer.PSSPlane.perturbation`) define the Floer equations. Suppose that $`u` solves
+the Floer equation of every member far out on the end. This file proves, in the namespace
+{name}`TauCeti.SymplecticForm`:
 
-* **Continuity.** The realizations `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized Floer
-  operators of the members (`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the
-  cylindrical weight of the plane) depend continuously on the parameter in the operator norm
-  (`continuousOn_floerConformalSobolevOperator_positive_hamiltonian_family`).
-* **The index.** For a family over a preconnected set of real parameters whose members are
-  finite-energy PSS planes along `u` with nondegenerate orbits, the operators of all members have
-  the same index (`index_floerConformalSobolevOperator_eq_of_pssPlane_hamiltonian_family`); each
-  of them is Fredholm by
-  `TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`.
+* *Continuity.* The realizations $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of the
+  linearized Floer operators of the members
+  ({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` for the cylindrical weight of the
+  plane) depend continuously on the parameter in the operator norm
+  ({forward (full := TauCeti.SymplecticForm.continuousOn_floerConformalSobolevOperator_positive_hamiltonian_family)}`continuousOn_floerConformalSobolevOperator_positive_hamiltonian_family`).
+* *The index.* For a family over a preconnected set of real parameters whose members are
+  finite-energy PSS planes along $`u` with nondegenerate orbits, the operators of all members have
+  the same index
+  ({forward (full := TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_hamiltonian_family)}`index_floerConformalSobolevOperator_eq_of_pssPlane_hamiltonian_family`);
+  each of them is Fredholm by
+  {name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`.
 
 The second statement is a homotopy axiom of the index of the PSS plane operator: the index is
-unchanged along a homotopy of the Hamiltonian, and with it of the end Hamiltonian, for which `u`
-stays a finite-energy solution on the end, with the end structures and the map fixed. The
-structures over the disc may move along the family as well; two structures over the disc that are
-not given as members of such a family have the same index by
-`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_almostComplex`. Its
-pair-of-pants counterpart is
-`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_family`
+unchanged along a homotopy of the Hamiltonian, and with it of the end Hamiltonian, for which $`u`
+stays a finite-energy solution on the end, with the end structures and the map fixed. The structures
+over the disc may move along the family as well; two structures over the disc that are not given as
+members of such a family have the same index by
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.Invariance")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_almostComplex`.
+Its pair-of-pants counterpart is
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Family")}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_pairOfPants_family`
 and its cylinder counterpart
-`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_and_index_eq_of_family`.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Fredholm")}`TauCeti.SymplecticForm.isFredholm_floerSobolevOperator_and_index_eq_of_family`.
 
-**Proof.** The coefficient fields of the operators on conformal jets converge in `L^∞` as the
-parameter converges. On the compact disc `‖w‖ ≤ exp (2π T)` they are jointly continuous in the
-parameter and the point, since the perturbations of the members are jointly smooth in the
+*Proof.* The coefficient fields of the operators on conformal jets converge in $`L^{\infty}` as the
+parameter converges. On the compact disc $`\|w\| \le \exp (2\pi T)` they are jointly continuous in
+the parameter and the point, since the perturbations of the members are jointly smooth in the
 parameter, the domain point and the target point. Far out on the end only the zeroth-order parts
-differ, since the structures are the same: read in the end lift `φ`, the coefficient fields on
-conformal jets of two members differ by at most `(1 + ‖J‖) / π` times the difference of the
-zeroth-order parts of the linearized operators of the end data `H_μ(t) dt`
-(`mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_cylindricalEndLift_le`).
-Those differ by at most `‖dJ‖ ‖X_{H_μ} - X_{H_ν}‖ + ‖J‖ ‖dX_{H_μ} - dX_{H_ν}‖` at the point `u`
-(`TauCeti.SymplecticForm.norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_le`), and on the
-compact set of times `t ∈ [0, 1]` and points of a ball containing `u` on the end, the vector fields
-and their derivatives converge uniformly as `μ → ν`
-(`TauCeti.SymplecticForm.eventually_forall_norm_hamiltonianVectorField_sub_le`), and with them
+differ, since the structures are the same: read in the end lift $`\varphi`, the coefficient fields
+on conformal jets of two members differ by at most $`(1 + \|J\|) / \pi` times the difference of the
+zeroth-order parts of the linearized operators of the end data $`H_{\mu}(t) dt`
+({name (full := TauCeti.SymplecticForm.mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_cylindricalEndLift_le)}`mul_norm_floerConformalJetCoeff_sub_floerConformalJetCoeff_cylindricalEndLift_le`).
+Those differ by at most
+$`\|dJ\| \, \|X_{H_{\mu}} - X_{H_{\nu}}\| + \|J\| \, \|dX_{H_{\mu}} - dX_{H_{\nu}}\|` at the point
+$`u` ({name}`TauCeti.SymplecticForm.norm_floerLinearizationCoeff_sub_floerLinearizationCoeff_le`),
+and on the compact set of times $`t \in [0, 1]` and points of a ball containing $`u` on the end, the
+vector fields and their derivatives converge uniformly as $`\mu \to \nu`
+({name}`TauCeti.SymplecticForm.eventually_forall_norm_hamiltonianVectorField_sub_le`), and with them
 the zeroth-order parts of the end data
-(`TauCeti.SymplecticForm.eventually_forall_mul_norm_floerLinearizationCoeff_sub_le`). The
-operators then converge in norm (`TauCeti.continuousOn_jetOperator`), and along a path of Fredholm
-operators the index is locally constant (`ContinuousOn.index_eq_of_isPreconnected`).
+({name}`TauCeti.SymplecticForm.eventually_forall_mul_norm_floerLinearizationCoeff_sub_le`). The
+operators then converge in norm ({name}`TauCeti.continuousOn_jetOperator`), and along a path of
+Fredholm operators the index is locally constant ({name}`ContinuousOn.index_eq_of_isPreconnected`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the homotopy invariance of the index of `∂s + J ∂t + S`.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the homotopy invariance of the index of
+  $`\partial s + J \partial t + S`.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS planes and their Fredholm theory.
 -/
 
@@ -84,12 +92,13 @@ open Floer Floer.PSSPlane ConformalSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Uniform closeness on the end.** Let `(J_a, H_a)`, `a ∈ s`, be a family of data of the
-positive PSS plane whose structures beyond the height `T ≥ 2` of the end, read through the end
-lift `φ`, are a fixed `C¹` family `J_q(t)`, with period-one Hamiltonians `H_a` jointly `C²` in `a`,
-the time and the point. Suppose that `u` solves the Floer equation of every member there and stays
-in the ball of radius `B`. Then for `a ∈ s` near `lam ∈ s` the coefficient fields on conformal jets
-of the members `a` and `lam` are uniformly close beyond the height `T` of the end. -/
+/-- *Uniform closeness on the end.* Let $`(J_a, H_a)`, $`a \in s`, be a family of data of the
+positive PSS plane whose structures beyond the height $`T \ge 2` of the end, read through the end
+lift $`\varphi`, are a fixed $`C^1` family $`J_q(t)`, with period-one Hamiltonians $`H_a` jointly
+$`C^2` in $`a`, the time and the point. Suppose that {lean}`u` solves the Floer equation of every
+member there and stays in the ball of radius {lean}`B`. Then for $`a \in s` near {lean}`lam ∈ s` the
+coefficient fields on conformal jets of the members $`a` and {lean}`lam` are uniformly close beyond
+the height {lean}`T` of the end. -/
 private theorem eventually_forall_norm_floerConformalJetCoeff_sub_le_of_end
     (ω : SymplecticForm V) {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {s : Set P}
     {H : P → ℝ → V → ℝ} (hH : ∀ a, Periodic (H a) 1)
@@ -139,16 +148,16 @@ private theorem eventually_forall_norm_floerConformalJetCoeff_sub_le_of_end
     (hend.trans (haε (fun _ _ ↦ 0) (u ∘ realChart positive.cylindricalEndLift) ζ hζt (hB ζ hζ)))
     pi_pos
 
-/-- **Continuity of the PSS plane operators along a family of Hamiltonians.** Let `(J_a, H_a)`, for
-`a` in a subset `s` of a normed space `P`, be a family of data of the positive PSS plane, with
-period-one Hamiltonians `H_a` jointly `C²` in the parameter, the time and the point, and almost
-complex structures `J_a` that are `C¹` jointly in the parameter, the domain point and the target
-point along the graph of a `C¹` map `u`, at every parameter of `s`. Suppose that beyond the height
-`T` of the end, read through the end lift `φ`, the structures are a fixed `C¹` family `J_q(t)`, the
-map `u` solves the Floer equation of every member and is bounded, and that the coefficient fields
-on conformal jets of the members are essentially bounded. Then the realizations
-`D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized Floer operators of the members depend
-continuously on `a ∈ s` in the operator norm. -/
+/-- *Continuity of the PSS plane operators along a family of Hamiltonians.* Let $`(J_a, H_a)`, for
+$`a` in a subset {lean}`s` of a normed space {lean}`P`, be a family of data of the positive PSS
+plane, with period-one Hamiltonians $`H_a` jointly $`C^2` in the parameter, the time and the point,
+and almost complex structures $`J_a` that are $`C^1` jointly in the parameter, the domain point and
+the target point along the graph of a $`C^1` map {lean}`u`, at every parameter of {lean}`s`. Suppose
+that beyond the height {lean}`T` of the end, read through the end lift $`\varphi`, the structures
+are a fixed $`C^1` family $`J_q(t)`, the map {lean}`u` solves the Floer equation of every member and
+is bounded, and that the coefficient fields on conformal jets of the members are essentially
+bounded. Then the realizations $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of the
+linearized Floer operators of the members depend continuously on $`a \in s` in the operator norm. -/
 theorem continuousOn_floerConformalSobolevOperator_positive_hamiltonian_family
     (ω : SymplecticForm V) {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {s : Set P}
     {H : P → ℝ → V → ℝ} (hH : ∀ a, Periodic (H a) 1)
@@ -213,19 +222,21 @@ theorem continuousOn_floerConformalSobolevOperator_positive_hamiltonian_family
   rw [endSign_positive, one_mul] at hζ1
   exact ha ζ hζ1.le (Ico_subset_Icc_self hζ2)
 
-/-- **The index of a PSS plane along a family of Hamiltonians.** Let `(J_μ, H_μ)`, for `μ` in a
-preconnected set `P` of real parameters, be a family of data of the positive PSS plane with
-period-one Hamiltonians `H_μ`, jointly `C²` in `μ`, the time and the point, each `C⁴` in the time
-and the point with globally Lipschitz suspended vector field, and almost complex structures `J_μ`
-that are `C¹` jointly in the parameter, the domain point and the target point, and `C³` in the
-domain point and the target point, along the graph of a `C³` map `u`. Suppose that on the end
-`‖w‖ > r` the structures of every member are a fixed `C²` family `J_q(t)` of period one,
-compatible with `ω` on a compact set `K`, while they are compatible along `u` on the disc, and that
-on the end the map `u` takes values in `K` and is a finite-energy solution of the Floer equation of
-every member, whose one-periodic orbits in `K` are nondegenerate. Then the realizations
-`D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized Floer operators of all members, which are
-Fredholm (`isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`), have the same
-index. -/
+/-- *The index of a PSS plane along a family of Hamiltonians.* Let $`(J_{\mu}, H_{\mu})`, for $`\mu`
+in a preconnected set {lean}`P` of real parameters, be a family of data of the positive PSS plane
+with period-one Hamiltonians $`H_{\mu}`, jointly $`C^2` in $`\mu`, the time and the point, each
+$`C^4` in the time and the point with globally Lipschitz suspended vector field, and almost complex
+structures $`J_{\mu}` that are $`C^1` jointly in the parameter, the domain point and the target
+point, and $`C^3` in the domain point and the target point, along the graph of a $`C^3` map
+{lean}`u`. Suppose that on the end $`\|w\| > r` the structures of every member are a fixed $`C^2`
+family $`J_q(t)` of period one, compatible with {lean}`ω` on a compact set {lean}`K`, while they are
+compatible along {lean}`u` on the disc, and that on the end the map {lean}`u` takes values in
+{lean}`K` and is a finite-energy solution of the Floer equation of every member, whose one-periodic
+orbits in {lean}`K` are nondegenerate. Then the realizations
+$`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of the linearized Floer operators of all
+members, which are Fredholm
+({name}`isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`), have the same index.
+-/
 theorem index_floerConformalSobolevOperator_eq_of_pssPlane_hamiltonian_family
     (ω : SymplecticForm V) {P : Set ℝ} (hP : IsPreconnected P) {μ₀ μ₁ : ℝ} (hμ₀ : μ₀ ∈ P)
     (hμ₁ : μ₁ ∈ P) {H : ℝ → ℝ → V → ℝ} (hH : ∀ μ, Periodic (H μ) 1)

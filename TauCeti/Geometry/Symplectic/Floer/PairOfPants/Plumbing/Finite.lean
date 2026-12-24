@@ -10,51 +10,58 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Finite
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Energy
 import TauCeti.Topology.Order.Monotone.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-energy Floer solutions on the plumbed four-punctured sphere
 
-Plumb the output end of a pair of pants `S'` with Hamiltonians `Ha` into the input end `q` of a
-pair of pants `S` with Hamiltonians `Hb`, along a neck of length `L > 4`, with `Hb q = Ha ∞`. The
-result is the four-punctured sphere `Σ = ℂ ∖ {0, 1, ψ(1)}`, where `ψ` is the plumbing map
-`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, with the plumbed perturbation
-`K = TauCeti.Floer.plumbedPerturbation Ha Hb q L`. Its four outer ends are the two remaining ends
-`r ≠ q` of `S`, with end loops `ℓ_r(R)(t) = u(φ_r(±R + i t))`, and the images under `ψ` of the two
-input ends `r ≠ ∞` of `S'`, with end loops `ℓ'_r(R)(t) = u(ψ(φ_r(R + i t)))`.
+Plumb the output end of a pair of pants $`S'` with Hamiltonians $`Ha` into the input end $`q` of a
+pair of pants $`S` with Hamiltonians $`Hb`, along a neck of length $`L > 4`, with
+$`Hb(q) = Ha(\infty)`. The result is the four-punctured sphere
+$`\Sigma = \mathbb{C} \setminus \{0, 1, \psi(1)\}`, where $`\psi` is the plumbing map
+{forward_lean}`TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, with the plumbed
+perturbation $`K` = {name}`TauCeti.Floer.plumbedPerturbation` applied to $`Ha`, $`Hb`, $`q` and
+$`L`. Its four outer ends are the two remaining ends $`r \ne q` of $`S`, with end loops
+$`\mathcal{l}_r(R)(t) = u(\varphi_r(\pm R + i t))`, and the images under $`\psi` of the two input
+ends $`r \ne \infty` of $`S'`, with end loops $`\mathcal{l}'_r(R)(t) = u(\psi(\varphi_r(R + i t)))`.
 
-For a map `u` into a symplectic vector space `(V, ω)`, the energy identity of
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Action` holds on every truncation `Σ_R`,
-`R ≥ L/2`, of the plumbed sphere. This file passes to the whole plumbed sphere, as
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Finite` does for the pair of pants.
+For a map $`u` into a symplectic vector space $`(V, \omega)`, the energy identity of
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Action` holds on every truncation
+$`\Sigma_R`, $`R \ge L/2`, of the plumbed sphere. This file passes to the whole plumbed sphere, as
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Energy.Finite` does for the pair of pants.
 
-* **The curvature is supported in `Σ_2`.** Off `Σ_R`, `R ≥ 2`, every point of `Σ` lies on the
-  part `±s > R` of one of the four outer ends, where `K` is the cylindrical datum `H(t) dt`
-  (`SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation`,
-  read at the constant two-form `ω`).
-  So the integral of the curvature `R_K(u)` over `Σ_R` is its integral over `Σ` for every `R ≥ 2`
-  (`SymplecticForm.setIntegral_hamiltonianCurvature_plumbedTruncation_eq`).
-* **The end actions are monotone.** For a solution of the Floer equation `(du - X_K)^{0,1} = 0`
-  with tame almost complex structures, the signed actions `±A_{Hb r}(ℓ_r(R))` and the actions
-  `A_{Ha r}(ℓ'_r(R))` increase with `R ≥ 2`
-  (`SymplecticForm.monotoneOn_endSign_mul_hamiltonianAction_of_plumbedPerturbation`,
-  `SymplecticForm.monotoneOn_hamiltonianAction_plumbingMap_of_plumbedPerturbation`): on each outer
-  end the solution is a Floer half-cylinder for the end Hamiltonian, read through the plumbing
-  chart on the inserted ends.
-* **The energy identity.** If the four end actions converge, to `b r` on the receiving ends and to
-  `a r` on the inserted ends, then the energy of `u` over `Σ` is
+* *The curvature is supported in $`\Sigma_2`.* Off $`\Sigma_R`, $`R \ge 2`, every point of $`\Sigma`
+  lies on the part $`\pm s > R` of one of the four outer ends, where $`K` is the cylindrical datum
+  $`H(t)\, dt`
+  ({name (full := TauCeti.SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation)}`SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation`,
+  read at the constant two-form $`\omega`). So the integral of the curvature $`R_K(u)` over
+  $`\Sigma_R` is its integral over $`\Sigma` for every $`R \ge 2`
+  ({forward (full := TauCeti.SymplecticForm.setIntegral_hamiltonianCurvature_plumbedTruncation_eq)}`SymplecticForm.setIntegral_hamiltonianCurvature_plumbedTruncation_eq`).
+* *The end actions are monotone.* For a solution of the Floer equation $`(du - X_K)^{0,1} = 0` with
+  tame almost complex structures, the signed actions $`\pm A_{Hb\, r}(\ell_r(R))` and the actions
+  $`A_{Ha\, r}(\ell'_r(R))` increase with $`R \ge 2`
+  ({forward (full := TauCeti.SymplecticForm.monotoneOn_endSign_mul_hamiltonianAction_of_plumbedPerturbation)}`SymplecticForm.monotoneOn_endSign_mul_hamiltonianAction_of_plumbedPerturbation`,
+  {forward (full := TauCeti.SymplecticForm.monotoneOn_hamiltonianAction_plumbingMap_of_plumbedPerturbation)}`SymplecticForm.monotoneOn_hamiltonianAction_plumbingMap_of_plumbedPerturbation`):
+  on each outer end the solution is a Floer half-cylinder for the end Hamiltonian, read through the
+  plumbing chart on the inserted ends.
+* *The energy identity.* If the four end actions converge, to $`b(r)` on the receiving ends and to
+  $`a(r)` on the inserted ends, then the energy of $`u` over $`\Sigma` is
 
-  `E(u) = ∑_{r ≠ q} ±b_r + ∑_{r ≠ ∞} a_r - ∫_Σ R_K(u)`
+  $`E(u) = \sum_{r \ne q} \pm b_r + \sum_{r \ne \infty} a_r - \int_{\Sigma} R_K(u)`
 
-  (`SymplecticForm.lintegral_floerEnergyDensity_plumbedPerturbation_eq`), since the truncations
-  `Σ_R` exhaust `Σ` (`TauCeti.ThricePuncturedSphere.Puncture.iUnion_plumbedTruncation`). The
-  right-hand side is nonnegative, as a limit of energies over the truncations
-  (`SymplecticForm.sum_add_sum_sub_integral_hamiltonianCurvature_nonneg_of_plumbedPerturbation`),
-  so the identity holds in `ℝ` and not only after clipping by `ENNReal.ofReal`.
+  ({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_plumbedPerturbation_eq)}`SymplecticForm.lintegral_floerEnergyDensity_plumbedPerturbation_eq`),
+  since the truncations $`\Sigma_R` exhaust $`\Sigma`
+  ({name}`TauCeti.ThricePuncturedSphere.Puncture.iUnion_plumbedTruncation`). The right-hand side is
+  nonnegative, as a limit of energies over the truncations
+  ({forward (full := TauCeti.SymplecticForm.sum_add_sum_sub_integral_hamiltonianCurvature_nonneg_of_plumbedPerturbation)}`SymplecticForm.sum_add_sum_sub_integral_hamiltonianCurvature_nonneg_of_plumbedPerturbation`),
+  so the identity holds in $`\mathbb{R}` and not only after clipping by {name}`ENNReal.ofReal`.
   Conversely, finite energy bounds the signed sum of the end actions
-  (`SymplecticForm.sum_add_sum_hamiltonianAction_le_of_plumbedPerturbation`), so by monotonicity
-  every end action converges: a Floer solution on the plumbed sphere has finite energy exactly
-  when its four end actions converge
-  (`SymplecticForm.lintegral_floerEnergyDensity_plumbedPerturbation_ne_top_iff`).
+  ({forward (full := TauCeti.SymplecticForm.sum_add_sum_hamiltonianAction_le_of_plumbedPerturbation)}`SymplecticForm.sum_add_sum_hamiltonianAction_le_of_plumbedPerturbation`),
+  so by monotonicity every end action converges: a Floer solution on the plumbed sphere has finite
+  energy exactly when its four end actions converge
+  ({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_plumbedPerturbation_ne_top_iff)}`SymplecticForm.lintegral_floerEnergyDensity_plumbedPerturbation_ne_top_iff`).
 
 The plumbed spheres are the long-neck ends of the families joining the two compositions of the
 pair-of-pants product, and this identity expresses the energy of their Floer solutions through the
@@ -64,9 +71,9 @@ finiteness of the counts of such solutions, requires a separate asymptotic conve
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on energy estimates for compositions of pair-of-pants products.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   action functional and the energy identity.
 -/
 
@@ -86,13 +93,13 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### The support of the curvature -/
 
-/-- **The curvature of the plumbed perturbation is supported in `Σ_2`.** At a point of the
-plumbed four-punctured sphere `ℂ ∖ {0, 1, ψ(1)}` outside the truncation `Σ_R = S_R ∪ ψ(S_R)` at
-an outer height `R ≥ 2`, the curvature of the plumbed perturbation vanishes: such a point lies on
-the part `±s > R` of one of the four outer ends, where the plumbed datum is the cylindrical datum
-`H(t) dt` of that end. This is
-`SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation` for
-the constant two-form `ω`. -/
+/-- *The curvature of the plumbed perturbation is supported in $`\Sigma_2`.* At a point of the
+plumbed four-punctured sphere $`\mathbb{C} \setminus \{0, 1, \psi(1)\}` outside the truncation
+$`\Sigma_R = S_R \cup \psi(S_R)` at an outer height $`R \ge 2`, the curvature of the plumbed
+perturbation vanishes: such a point lies on the part $`\pm s > R` of one of the four outer ends,
+where the plumbed datum is the cylindrical datum $`H(t)\, dt` of that end. This is
+{name}`SmoothTwoForm.hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation`
+for the constant two-form {lean}`ω`. -/
 private theorem hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumbedTruncation
     (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
@@ -110,9 +117,9 @@ private theorem hamiltonianCurvature_plumbedPerturbation_eq_zero_of_notMem_plumb
     hq hHa hHb (fun r ↦ contMDiff_prod_modelWithCornersSelf_iff.2 (hHas r).contMDiff)
     (fun r ↦ contMDiff_prod_modelWithCornersSelf_iff.2 (hHbs r).contMDiff) hab hL hR hz hzT x
 
-/-- **The integrated curvature over a truncation of the plumbed sphere.** For `R ≥ 2` and every
-map `u`, the integral of the curvature `R_K(z, u(z))` of the plumbed perturbation over the
-truncation `Σ_R` is its integral over the whole plumbed four-punctured sphere. -/
+/-- *The integrated curvature over a truncation of the plumbed sphere.* For $`R \ge 2` and every
+map {lean}`u`, the integral of the curvature $`R_K(z, u(z))` of the plumbed perturbation over the
+truncation $`\Sigma_R` is its integral over the whole plumbed four-punctured sphere. -/
 theorem setIntegral_hamiltonianCurvature_plumbedTruncation_eq (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -151,11 +158,11 @@ theorem setIntegral_hamiltonianCurvature_plumbedTruncation_eq (ω : SymplecticFo
 
 /-! ### Monotonicity of the end actions -/
 
-/-- **The actions on the receiving ends increase.** Let `u` be `C²` on the plumbed four-punctured
-sphere and solve the Floer equation `(du - X_K)^{0,1} = 0` there for the plumbed perturbation `K`
-and almost complex structures `J(z)` tamed by `ω`. Then on each end `r ≠ q` of the receiving pair
-of pants the signed action `±A_{Hb r}(ℓ_r(R))` of the end loop `ℓ_r(R)(t) = u(φ_r(±R + i t))`
-increases with `R ≥ 2`. -/
+/-- *The actions on the receiving ends increase.* Let {lean}`u` be $`C^2` on the plumbed
+four-punctured sphere and solve the Floer equation $`(du - X_K)^{0,1} = 0` there for the plumbed
+perturbation $`K` and almost complex structures $`J(z)` tamed by {lean}`ω`. Then on each end
+$`r \ne q` of the receiving pair of pants the signed action $`\pm A_{Hb\, r}(\ell_r(R))` of the end
+loop $`\mathcal{l}_r(R)(t) = u(\varphi_r(\pm R + i t))` increases with $`R \ge 2`. -/
 theorem monotoneOn_endSign_mul_hamiltonianAction_of_plumbedPerturbation (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHb : ∀ r, Periodic (Hb r) 1) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
     (hab : Hb q = Ha inf) (hL : 4 < L)
@@ -209,11 +216,12 @@ theorem monotoneOn_endSign_mul_hamiltonianAction_of_plumbedPerturbation (ω : Sy
   rw [heq]
   exact hfloer _ (hend hζ).1
 
-/-- **The actions on the inserted ends increase.** Let `u` be `C²` on the plumbed four-punctured
-sphere and solve the Floer equation `(du - X_K)^{0,1} = 0` there for the plumbed perturbation `K`
-and almost complex structures `J(z)` tamed by `ω`. Then on each input end `r ≠ ∞` of the inserted
-pair of pants the action `A_{Ha r}(ℓ'_r(R))` of the end loop `ℓ'_r(R)(t) = u(ψ(φ_r(R + i t)))`
-increases with `R ≥ 2`, where `ψ` is the plumbing map. -/
+/-- *The actions on the inserted ends increase.* Let {lean}`u` be $`C^2` on the plumbed
+four-punctured sphere and solve the Floer equation $`(du - X_K)^{0,1} = 0` there for the plumbed
+perturbation $`K` and almost complex structures $`J(z)` tamed by {lean}`ω`. Then on each input end
+$`r \ne \infty` of the inserted pair of pants the action $`A_{Ha\, r}(\ell'_r(R))` of the end loop
+$`\mathcal{l}'_r(R)(t) = u(\psi(\varphi_r(R + i t)))` increases with $`R \ge 2`, where $`\psi` is
+the plumbing map. -/
 theorem monotoneOn_hamiltonianAction_plumbingMap_of_plumbedPerturbation (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -275,8 +283,8 @@ theorem monotoneOn_hamiltonianAction_plumbingMap_of_plumbedPerturbation (ω : Sy
 
 /-! ### The energy identity on the whole plumbed sphere -/
 
-/-- On a truncation `Σ_R`, `R ≥ L/2`, the energy of a Floer solution is the signed sum of the
-actions of its four boundary loops minus the integrated curvature over the plumbed sphere. -/
+/-- On a truncation $`\Sigma_R`, $`R \ge L/2`, the energy of a Floer solution is the signed sum of
+the actions of its four boundary loops minus the integrated curvature over the plumbed sphere. -/
 private theorem lintegral_floerEnergyDensity_plumbedTruncation_eq (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -331,9 +339,9 @@ private theorem lintegral_floerEnergyDensity_plumbedTruncation_eq (ω : Symplect
       (by linarith) u]
 
 omit [FiniteDimensional ℝ V] in
-/-- If the end actions converge, to `b r` on the receiving ends and to `a r` on the inserted ends,
-then the signed sum of the actions of the four boundary loops of `Σ_R`, minus a constant `c`, tends
-to `∑_{r ≠ q} ±b_r + ∑_{r ≠ ∞} a_r - c` as `R → ∞`. -/
+/-- If the end actions converge, to $`b(r)` on the receiving ends and to $`a(r)` on the inserted
+ends, then the signed sum of the actions of the four boundary loops of $`\Sigma_R`, minus a constant
+{lean}`c`, tends to $`\sum_{r \ne q} \pm b_r + \sum_{r \ne \infty} a_r - c` as $`R \to \infty`. -/
 private theorem tendsto_sum_add_sum_hamiltonianAction_sub (ω : SymplecticForm V) {c : ℝ}
     {a b : Puncture → ℝ}
     (hb : ∀ r ≠ q, Tendsto (fun R ↦ ω.hamiltonianAction (Hb r) (fun t ↦ u
@@ -353,18 +361,19 @@ private theorem tendsto_sum_add_sum_hamiltonianAction_sub (ω : SymplecticForm V
   ((tendsto_finsetSum _ fun r hr ↦ (hb r (Finset.ne_of_mem_erase hr)).const_mul r.endSign).add
     (tendsto_finsetSum _ fun r hr ↦ ha r (Finset.ne_of_mem_erase hr))).sub_const c
 
-/-- **The energy identity on the plumbed four-punctured sphere.** Let `u` be `C²` on the plumbed
-four-punctured sphere `Σ = ℂ ∖ {0, 1, ψ(1)}` and solve the Floer equation `(du - X_K)^{0,1} = 0`
-there for the plumbed perturbation `K` and almost complex structures `J(z)` tamed by `ω`. If the
-actions of the end loops `ℓ_r(R)(t) = u(φ_r(±R + i t))` of the receiving ends `r ≠ q` tend to
-`b r`, and those of the end loops `ℓ'_r(R)(t) = u(ψ(φ_r(R + i t)))` of the inserted ends `r ≠ ∞`
-tend to `a r`, as `R → ∞`, then the energy of `u` is
+/-- *The energy identity on the plumbed four-punctured sphere.* Let {lean}`u` be $`C^2` on the
+plumbed four-punctured sphere $`\Sigma = \mathbb{C} \setminus \{0, 1, \psi(1)\}` and solve the Floer
+equation $`(du - X_K)^{0,1} = 0` there for the plumbed perturbation $`K` and almost complex
+structures $`J(z)` tamed by {lean}`ω`. If the actions of the end loops
+$`\mathcal{l}_r(R)(t) = u(\varphi_r(\pm R + i t))` of the receiving ends $`r \ne q` tend to $`b(r)`,
+and those of the end loops $`\mathcal{l}'_r(R)(t) = u(\psi(\varphi_r(R + i t)))` of the inserted
+ends $`r \ne \infty` tend to $`a(r)`, as $`R \to \infty`, then the energy of {lean}`u` is
 
-`E(u) = ∑_{r ≠ q} ±b_r + ∑_{r ≠ ∞} a_r - ∫_Σ R_K(u)`.
+$`E(u) = \sum_{r \ne q} \pm b_r + \sum_{r \ne \infty} a_r - \int_{\Sigma} R_K(u)`.
 
 The right-hand side is nonnegative by
-`SymplecticForm.sum_add_sum_sub_integral_hamiltonianCurvature_nonneg_of_plumbedPerturbation`, so
-the `ENNReal.ofReal` on it loses no information. -/
+{forward}`SymplecticForm.sum_add_sum_sub_integral_hamiltonianCurvature_nonneg_of_plumbedPerturbation`,
+so the {name}`ENNReal.ofReal` on it loses no information. -/
 theorem lintegral_floerEnergyDensity_plumbedPerturbation_eq (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -413,11 +422,12 @@ theorem lintegral_floerEnergyDensity_plumbedPerturbation_eq (ω : SymplecticForm
   exact (lintegral_floerEnergyDensity_plumbedTruncation_eq ω hq hHa hHb hHas hHbs hab hL hu hJ
     hfloer hR).symm
 
-/-- **The right-hand side of the energy identity is nonnegative.** Under the hypotheses of
-`SymplecticForm.lintegral_floerEnergyDensity_plumbedPerturbation_eq`, the limiting signed sum of the
-end actions minus the integrated curvature, `∑_{r ≠ q} ±b_r + ∑_{r ≠ ∞} a_r - ∫_Σ R_K(u)`, is
-nonnegative: it is the limit of the energies of `u` over the truncations `Σ_R`. So the energy
-identity holds without clipping by `ENNReal.ofReal`, also when the energy vanishes. -/
+/-- *The right-hand side of the energy identity is nonnegative.* Under the hypotheses of
+{name}`SymplecticForm.lintegral_floerEnergyDensity_plumbedPerturbation_eq`, the limiting signed sum
+of the end actions minus the integrated curvature,
+$`\sum_{r \ne q} \pm b_r + \sum_{r \ne \infty} a_r - \int_{\Sigma} R_K(u)`, is nonnegative: it is
+the limit of the energies of {lean}`u` over the truncations $`\Sigma_R`. So the energy identity
+holds without clipping by {name}`ENNReal.ofReal`, also when the energy vanishes. -/
 theorem sum_add_sum_sub_integral_hamiltonianCurvature_nonneg_of_plumbedPerturbation
     (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
@@ -462,12 +472,13 @@ theorem sum_add_sum_sub_integral_hamiltonianCurvature_nonneg_of_plumbedPerturbat
     ω.floerEnergyDensity_nonneg (hJ z (plumbedTruncation_subset hq (by linarith) R hz))
       (hfloer z (plumbedTruncation_subset hq (by linarith) R hz))
 
-/-- **The end actions are bounded by the energy.** Let `u` be `C²` on the plumbed four-punctured
-sphere `Σ = ℂ ∖ {0, 1, ψ(1)}` and solve the Floer equation `(du - X_K)^{0,1} = 0` there for the
-plumbed perturbation `K` and almost complex structures `J(z)` tamed by `ω`; no convergence of the
-end actions is assumed. If the energy of `u` is finite, then for every `R ≥ L/2` the signed sum of
-the actions of the four boundary loops of the truncation `Σ_R` is at most the energy of `u` plus
-the integrated curvature `∫_Σ R_K(u)`. -/
+/-- *The end actions are bounded by the energy.* Let {lean}`u` be $`C^2` on the plumbed
+four-punctured sphere $`\Sigma = \mathbb{C} \setminus \{0, 1, \psi(1)\}` and solve the Floer
+equation $`(du - X_K)^{0,1} = 0` there for the plumbed perturbation $`K` and almost complex
+structures $`J(z)` tamed by {lean}`ω`; no convergence of the end actions is assumed. If the energy
+of {lean}`u` is finite, then for every $`R \ge L/2` the signed sum of the actions of the four
+boundary loops of the truncation $`\Sigma_R` is at most the energy of {lean}`u` plus the integrated
+curvature $`\int_{\Sigma} R_K(u)`. -/
 theorem sum_add_sum_hamiltonianAction_le_of_plumbedPerturbation (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))
@@ -525,13 +536,14 @@ theorem sum_add_sum_hamiltonianAction_le_of_plumbedPerturbation (ω : Symplectic
     hfloer hR, ENNReal.toReal_ofReal'] at hle
   linarith [(le_max_left _ 0).trans hle]
 
-/-- **Finite energy is equivalent to convergence of the end actions.** Let `u` be `C²` on the
-plumbed four-punctured sphere `Σ = ℂ ∖ {0, 1, ψ(1)}` and solve the Floer equation
-`(du - X_K)^{0,1} = 0` there for the plumbed perturbation `K` and almost complex structures `J(z)`
-tamed by `ω`. Then the energy of `u` is finite if and only if the actions of the end loops
-`ℓ_r(R)(t) = u(φ_r(±R + i t))` of the receiving ends `r ≠ q` and those of the end loops
-`ℓ'_r(R)(t) = u(ψ(φ_r(R + i t)))` of the inserted ends `r ≠ ∞` converge as `R → ∞`. In that case
-the energy is given by `SymplecticForm.lintegral_floerEnergyDensity_plumbedPerturbation_eq`. -/
+/-- *Finite energy is equivalent to convergence of the end actions.* Let {lean}`u` be $`C^2` on the
+plumbed four-punctured sphere $`\Sigma = \mathbb{C} \setminus \{0, 1, \psi(1)\}` and solve the Floer
+equation $`(du - X_K)^{0,1} = 0` there for the plumbed perturbation $`K` and almost complex
+structures $`J(z)` tamed by {lean}`ω`. Then the energy of {lean}`u` is finite if and only if the
+actions of the end loops $`\mathcal{l}_r(R)(t) = u(\varphi_r(\pm R + i t))` of the receiving ends
+$`r \ne q` and those of the end loops $`\mathcal{l}'_r(R)(t) = u(\psi(\varphi_r(R + i t)))` of the
+inserted ends $`r \ne \infty` converge as $`R \to \infty`. In that case the energy is given by
+{name}`SymplecticForm.lintegral_floerEnergyDensity_plumbedPerturbation_eq`. -/
 theorem lintegral_floerEnergyDensity_plumbedPerturbation_ne_top_iff (ω : SymplecticForm V)
     (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
     (hHas : ∀ r, ContDiff ℝ 1 (uncurry (Ha r))) (hHbs : ∀ r, ContDiff ℝ 1 (uncurry (Hb r)))

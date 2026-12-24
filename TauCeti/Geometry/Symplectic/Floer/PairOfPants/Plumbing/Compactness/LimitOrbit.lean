@@ -11,82 +11,89 @@ import TauCeti.Geometry.Symplectic.Floer.Compactness.Bubbling
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.Manifold
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.PairOfPantsDatum
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Global
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pieces of plumbed four-punctured spheres in a closed manifold: limits and end orbits
 
-Plumb the output end at `∞` of a pair of pants `S'`, with Hamiltonians `Ha`, into the input end
-`q ≠ ∞` of a pair of pants `S`, with Hamiltonians `Hb q = Ha ∞`, along a neck of length `L`. The
-result is the four-punctured sphere `Σ_L = ℂ ∖ {0, 1, ψ_L(1)}`, for the plumbing map
-`ψ_L = TauCeti.ThricePuncturedSphere.Puncture.plumbingMap q L`, with the plumbed perturbation
-`TauCeti.Floer.plumbedPerturbation`. As `L → ∞` these domains break into the two pairs of pants:
-this is the broken-product end of the one-parameter family of four-punctured spheres behind the
-associativity of the pair-of-pants product. In a closed manifold `M`, for structures cylindrical on
-the three ends of both pieces, solutions `uₖ` of Floer energy at most `E₀` have a subsequence
-converging in `C⁰` on the whole receiving pair of pants off a finite set `Z` of bubbling points,
-and read through the plumbing maps on the whole inserted pair of pants off a finite set `Z'`, with
-the energy densities eventually bounded near every other point (in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_plumbedPerturbation_pieces`).
-This file shows that the two limits `v` and `v'` are Floer pairs of pants of finite energy off these
-finite sets, and that each breaks off a periodic orbit at each of its three ends.
+Plumb the output end at $`\infty` of a pair of pants $`S'`, with Hamiltonians $`\mathit{Ha}`, into
+the input end $`q \ne \infty` of a pair of pants $`S`, with Hamiltonians
+$`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, along a neck of length $`L`. The result is the
+four-punctured sphere $`\Sigma_L = \mathbb{C} \setminus \{0, 1, \psi_L(1)\}`, for the plumbing map
+$`\psi_L = \operatorname{plumbingMap}(q, L)`, with the plumbed perturbation
+{name}`TauCeti.Floer.plumbedPerturbation`. As $`L \to \infty` these domains break into the two pairs
+of pants: this is the broken-product end of the one-parameter family of four-punctured spheres
+behind the associativity of the pair-of-pants product. In a closed manifold $`M`, for structures
+cylindrical on the three ends of both pieces, solutions $`u_k` of Floer energy at most $`E_0` have a
+subsequence converging in $`C^0` on the whole receiving pair of pants off a finite set $`Z` of
+bubbling points, and read through the plumbing maps on the whole inserted pair of pants off a finite
+set $`Z'`, with the energy densities eventually bounded near every other point (in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_plumbedPerturbation_pieces)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_plumbedPerturbation_pieces`).
+This file shows that the two limits $`v` and $`v'` are Floer pairs of pants of finite energy off
+these finite sets, and that each breaks off a periodic orbit at each of its three ends.
 
-* **`C¹` limits.** On the interiors `Uₖ` of the truncations `S_{(Lₖ - 2)/2}`, which exhaust `S`,
-  the solutions solve the Floer equation of the receiving pair of pants, and the solutions read
-  through `ψ_{Lₖ}` that of the inserted one
-  (`contMDiffOn_and_isComplexLinearMap_and_integral_le_of_plumbedPerturbation`,
-  `contMDiffOn_and_isComplexLinearMap_and_integral_le_comp_realChart_plumbingMap`). Every point
-  of `S \ Z` has a closed disc about it, eventually inside the `Uₖ`, on which the energy densities
-  are eventually bounded, so the elliptic `C¹` convergence theorem for solutions on varying domains
-  (`contMDiffOn_and_isComplexLinearMap_of_eventually_subset`) applies along the same subsequence:
-  `v` is `C¹` on `S \ Z` and solves there the Floer equation of the pair-of-pants perturbation of
-  `Hb`, and likewise for `v'`, `Z'` and `Ha`, with convergence in `C¹`. No energy is created: the
-  energies of `v` on `S \ Z` and of `v'` on `S \ Z'` are together at most `E₀`
-  (`integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_plumbedPerturbation`).
+* *$`C^1` limits.* On the interiors $`U_k` of the truncations $`S_{(L_k - 2)/2}`, which exhaust
+  $`S`, the solutions solve the Floer equation of the receiving pair of pants, and the solutions
+  read through $`\psi_{L_k}` that of the inserted one
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_and_integral_le_of_plumbedPerturbation)}`contMDiffOn_and_isComplexLinearMap_and_integral_le_of_plumbedPerturbation`,
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_and_integral_le_comp_realChart_plumbingMap)}`contMDiffOn_and_isComplexLinearMap_and_integral_le_comp_realChart_plumbingMap`).
+  Every point of $`S \setminus Z` has a closed disc about it, eventually inside the $`U_k`, on which
+  the energy densities are eventually bounded, so the elliptic $`C^1` convergence theorem for
+  solutions on varying domains
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffOn_and_isComplexLinearMap_of_eventually_subset)}`contMDiffOn_and_isComplexLinearMap_of_eventually_subset`)
+  applies along the same subsequence: $`v` is $`C^1` on $`S \setminus Z` and solves there the Floer
+  equation of the pair-of-pants perturbation of $`\mathit{Hb}`, and likewise for $`v'`, $`Z'` and
+  $`\mathit{Ha}`, with convergence in $`C^1`. No energy is created: the energies of $`v` on
+  $`S \setminus Z` and of $`v'` on $`S \setminus Z'` are together at most $`E_0`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_plumbedPerturbation)}`integrableOn_floerEnergyDensity_and_setIntegral_add_setIntegral_le_plumbedPerturbation`).
   This is
-  `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_plumbedPerturbation_pieces`.
-* **The orbits at the ends.** The pair-of-pants datum is `H_r(t) dt` beyond the height `2` on each
-  end `r` (`TauCeti.Floer.pairOfPantsPerturbation_eq_smul_endAngularForm`), where the structures
-  are the end structures. A `C¹` finite-energy Floer solution of such data off finitely many points
-  breaks off a periodic orbit at each end
-  (`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation`):
-  `v` breaks off an orbit of `Hb r` and `v'` an orbit of `Ha r` at each end `r`, along a sequence
-  of heights. This is
-  `exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_plumbedPerturbation_pieces`.
-* **Convergence along the whole ends.** For `C⁴` Hamiltonians, structures `C³` in the charts of `M`
-  and nondegenerate orbits, the end loops of `v` and `v'` converge, as `s → ∞`, to a single orbit
-  along each whole end
-  (`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPantsPerturbation`).
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_plumbedPerturbation_pieces)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_plumbedPerturbation_pieces`.
+* *The orbits at the ends.* The pair-of-pants datum is $`H_r(t) dt` beyond the height $`2` on each
+  end $`r` ({name}`TauCeti.Floer.pairOfPantsPerturbation_eq_smul_endAngularForm`), where the
+  structures are the end structures. A $`C^1` finite-energy Floer solution of such data off finitely
+  many points breaks off a periodic orbit at each end
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation`):
+  $`v` breaks off an orbit of $`\mathit{Hb}(r)` and $`v'` an orbit of $`\mathit{Ha}(r)` at each end
+  $`r`, along a sequence of heights. This is
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_plumbedPerturbation_pieces)}`exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_plumbedPerturbation_pieces`.
+* *Convergence along the whole ends.* For $`C^4` Hamiltonians, structures $`C^3` in the charts of
+  $`M` and nondegenerate orbits, the end loops of $`v` and $`v'` converge, as $`s \to \infty`, to a
+  single orbit along each whole end
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPantsPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_atTop_of_floer_pairOfPantsPerturbation`).
   This is
-  `exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`.
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces)}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`.
 
 These are the asymptotic orbits of the two pair-of-pants levels of the limit configuration. At the
-end `q` of the receiving pair of pants `v` breaks off an orbit of `Hb q`, and at the end `∞` of the
-inserted one `v'` breaks off an orbit of `Ha ∞ = Hb q`, the Hamiltonian of the neck. The Floer
-cylinders that break off along the neck, and the matching of their orbits with these two, are in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Neck`; the bubbles at the
-points of `Z` and `Z'` are not treated here.
+end $`q` of the receiving pair of pants $`v` breaks off an orbit of $`\mathit{Hb}(q)`, and at the
+end $`\infty` of the inserted one $`v'` breaks off an orbit of
+$`\mathit{Ha}(\infty) = \mathit{Hb}(q)`, the Hamiltonian of the neck. The Floer cylinders that break
+off along the neck, and the matching of their orbits with these two, are in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Neck`; the
+bubbles at the points of $`Z` and $`Z'` are not treated here.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, for the limits on the two pieces at the
-broken-product end of the associativity family:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, for the limits on the two pieces at
+the broken-product end of the associativity family:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_plumbedPerturbation_pieces`:
-  `C¹` convergence off finitely many bubbling points to Floer pairs of pants of finite energy.
-* `exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_plumbedPerturbation_pieces`:
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_plumbedPerturbation_pieces)}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_plumbedPerturbation_pieces`:
+  $`C^1` convergence off finitely many bubbling points to Floer pairs of pants of finite energy.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_plumbedPerturbation_pieces)}`exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_plumbedPerturbation_pieces`:
   both limits break off an orbit at each end.
-* `exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`: for
-  nondegenerate orbits, both limits converge to a single orbit along each whole end.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces)}`exists_pos_forall_tendstoUniformly_endChart_atTop_off_finset_plumbedPerturbation_pieces`:
+  for nondegenerate orbits, both limits converge to a single orbit along each whole end.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, on finite-energy Floer trajectories and their limits at
   periodic orbits.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points) and Appendix B (elliptic regularity).
 -/
 
@@ -107,13 +114,14 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {q : Puncture} {Ha Hb : Puncture → ℝ → M → ℝ}
   {e : M → F}
 
-/-- **A limit on one piece is a `C¹` Floer pair of pants.** Let `wₙ` be smooth solutions of the
-Floer equation of the pair-of-pants perturbation of period-one `C³` Hamiltonians `H` for structures
-`J`, `C²` in the charts of `M` and tamed by `ω` over `S`, on open sets `Uₙ ⊆ S` which eventually
-contain every compact subset of `S`. If off a finite set `Z` the energy densities are eventually
-bounded near every point, and the `wₙ` converge on `S \ Z` to a map `v`, locally uniformly through
-an injective `C¹` map `e : M → F` and pointwise, then `v` is `C¹` on `S \ Z` and solves there the
-same Floer equation, and the convergence holds in `C¹` in the chart at every point of `M`. -/
+/-- *A limit on one piece is a $`C^1` Floer pair of pants.* Let $`w_n` be smooth solutions of the
+Floer equation of the pair-of-pants perturbation of period-one $`C^3` Hamiltonians {lean}`H` for
+structures {lean}`J`, $`C^2` in the charts of {lean}`M` and tamed by {lean}`ω` over $`S`, on open
+sets $`U_n \subseteq S` which eventually contain every compact subset of $`S`. If off a finite set
+{lean}`Z` the energy densities are eventually bounded near every point, and the $`w_n` converge on
+$`S \setminus Z` to a map {lean}`v`, locally uniformly through an injective $`C^1` map
+$`e : M \to F` and pointwise, then {lean}`v` is $`C^1` on $`S \setminus Z` and solves there the same
+Floer equation, and the convergence holds in $`C^1` in the chart at every point of {lean}`M`. -/
 private theorem contMDiffOn_and_isComplexLinearMap_off_finset_pairOfPants
     (hω : ω.IsNondegenerate) {H : Puncture → ℝ → M → ℝ} (hH : ∀ r, Periodic (H r) 1)
     (hHs : ∀ r, ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry (H r)))
@@ -176,34 +184,39 @@ private theorem contMDiffOn_and_isComplexLinearMap_off_finset_pairOfPants
       hbd hv (mapsTo_univ _ _) hconv hpt
   exact ⟨hvC1, fun α ↦ hdconv α (mem_univ α), hvfl⟩
 
-/-- **On the pieces of plumbed four-punctured spheres, the limits are `C¹` Floer pairs of pants of
-finite energy off finitely many bubbling points.** Let `ω` be a nondegenerate two-form on a closed
-manifold `M`, let `Ha`, `Hb` be period-one `C³` Hamiltonians on `M` with `Hb q = Ha ∞`, `q ≠ ∞`,
-and let `J`, `J'` be structures on the tangent spaces of `M` over the receiving and the inserted
-pair of pants `S`, `C²` read in the chart at every point of `M` and tamed by `ω`, which beyond the
-height `2` of each end `r`, read in its positive end chart `φ'_r`, are end structures `J_r(±t)` and
-`J'_r(±t)`: smooth almost complex structures on `M` tamed by `ω`, of period one in `t` and jointly
-`C²` on `ℝ × M`. Let `e : M → F` be an injective `C¹` map into a normed space, such as the Whitney
-embedding. There is a threshold `δ > 0` with the following property. Let `uₖ` be smooth solutions
-of the Floer equation of the plumbed perturbation on the four-punctured spheres
-`Σ_{Lₖ} = ℂ ∖ {0, 1, ψ_{Lₖ}(1)}`, with `Lₖ > 4` and `Lₖ → ∞`, for structures `Jₖ` which agree with
-`J` on the truncation `S_{(Lₖ - 2)/2}` and with `J' ∘ ψ_{Lₖ}⁻¹` on its image under the plumbing
-map `ψ_{Lₖ}`, and with Floer energy at most `E₀`. Then there are a subsequence `σ`, finite sets
-`Z, Z' ⊆ S` with `#Z * δ ≤ E₀` and `#Z' * δ ≤ E₀`, and maps `v`, `v'` such that along `σ`
+/-- *On the pieces of plumbed four-punctured spheres, the limits are $`C^1` Floer pairs of pants of
+finite energy off finitely many bubbling points.* Let {lean}`ω` be a nondegenerate two-form on a
+closed manifold {lean}`M`, let {lean}`Ha`, {lean}`Hb` be period-one $`C^3` Hamiltonians on {lean}`M`
+with {lean}`Hb q = Ha inf`, $`q \ne \infty`, and let {lean}`J`, {lean}`J'` be structures on the
+tangent spaces of {lean}`M` over the receiving and the inserted pair of pants $`S`, $`C^2` read in
+the chart at every point of {lean}`M` and tamed by {lean}`ω`, which beyond the height $`2` of each
+end $`r`, read in its positive end chart $`\varphi'_r`, are end structures $`J_r(\pm t)` and
+$`J'_r(\pm t)`: smooth almost complex structures on {lean}`M` tamed by {lean}`ω`, of period one in
+$`t` and jointly $`C^2` on $`\mathbb{R} \times M`. Let $`e : M \to F` be an injective $`C^1` map
+into a normed space, such as the Whitney embedding. There is a threshold $`\delta > 0` with the
+following property. Let $`u_k` be smooth solutions of the Floer equation of the plumbed perturbation
+on the four-punctured spheres $`\Sigma_{L_k} = \mathbb{C} \setminus \{0, 1, \psi_{L_k}(1)\}`, with
+$`L_k > 4` and $`L_k \to \infty`, for structures $`J_k` which agree with {lean}`J` on the truncation
+$`S_{(L_k - 2)/2}` and with $`J' \circ \psi_{L_k}^{-1}` on its image under the plumbing map
+$`\psi_{L_k}`, and with Floer energy at most $`E_0`. Then there are a subsequence $`\sigma`, finite
+sets $`Z, Z' \subseteq S` with $`\#Z \cdot \delta \le E_0` and $`\#Z' \cdot \delta \le E_0`, and
+maps $`v`, $`v'` such that along $`\sigma`
 
-* the solutions concentrate energy at least `δ` at every point of `Z`, and the solutions read
-  through the plumbing maps at every point of `Z'`, as in
-  `exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_plumbedPerturbation_pieces`,
+* the solutions concentrate energy at least $`\delta` at every point of $`Z`, and the solutions read
+  through the plumbing maps at every point of $`Z'`, as in
+  {name}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_plumbedPerturbation_pieces`,
   and the energy densities of the two pairs of pants are eventually bounded near every point of
-  `S \ Z` and of `S \ Z'` respectively;
-* `v` is `C¹` on `S \ Z`, the solutions converge to `v` there, locally uniformly after applying
-  `e`, pointwise in `M`, and in `C¹` in the chart at every `α ∈ M`, and `v` solves on `S \ Z` the
-  Floer equation of the pair-of-pants perturbation of `Hb` for `J`;
-* `v'` is `C¹` on `S \ Z'`, the solutions read through the plumbing maps converge to `v'` there in
-  the same senses, and `v'` solves on `S \ Z'` the Floer equation of the pair-of-pants perturbation
-  of `Ha` for `J'`;
-* the energy densities of `v` for the receiving pair of pants and of `v'` for the inserted one are
-  integrable over `S \ Z` and `S \ Z'`, and the two energies there are together at most `E₀`. -/
+  $`S \setminus Z` and of $`S \setminus Z'` respectively;
+* $`v` is $`C^1` on $`S \setminus Z`, the solutions converge to $`v` there, locally uniformly after
+  applying {lean}`e`, pointwise in {lean}`M`, and in $`C^1` in the chart at every $`\alpha \in M`,
+  and $`v` solves on $`S \setminus Z` the Floer equation of the pair-of-pants perturbation of
+  {lean}`Hb` for {lean}`J`;
+* $`v'` is $`C^1` on $`S \setminus Z'`, the solutions read through the plumbing maps converge to
+  $`v'` there in the same senses, and $`v'` solves on $`S \setminus Z'` the Floer equation of the
+  pair-of-pants perturbation of {lean}`Ha` for {lean}`J'`;
+* the energy densities of $`v` for the receiving pair of pants and of $`v'` for the inserted one are
+  integrable over $`S \setminus Z` and $`S \setminus Z'`, and the two energies there are together at
+  most $`E_0`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_plumbedPerturbation_pieces
     (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
     (hHb : ∀ r, Periodic (Hb r) 1)
@@ -355,18 +368,19 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_plumbedPer
   exact ⟨σ, Z, Z', v, v', hσ, hZS, hcard, hZ'S, hcard', hconc, hconc', hbd, hbd', hvC1, hlim, hpt,
     hdconv, hvfl, hv'C1, hlim', hpt', hdconv', hv'fl, hvint, hv'int, hvE⟩
 
-/-- **On the pieces of plumbed four-punctured spheres, the limits break off a periodic orbit at
-each end.** Under the hypotheses of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_plumbedPerturbation_pieces`, let
-`e` moreover have injective differential and take values in a finite-dimensional normed space, and
-let `J` and `J'` be uniformly tame with respect to `e` over each compact subset of `S`. There is a
-threshold `δ > 0` such that every sequence of solutions as there has a subsequence with all the
-conclusions of that theorem, whose limits also break off `1`-periodic orbits at their ends: at each
-end `r` there are an orbit of `Hb r` and heights `s_n → ∞` such that the loops `t ↦ v(φ_r(±s_n, t))`
-of the limit `v` on the receiving pair of pants converge to it, and likewise an orbit of `Ha r` for
-the limit `v'` on the inserted one, pointwise in `M` and uniformly after applying `e`. At the end
-`q` of the receiving piece and at the end `∞` of the inserted one these are orbits of the
-Hamiltonian `Hb q = Ha ∞` of the neck. -/
+/-- *On the pieces of plumbed four-punctured spheres, the limits break off a periodic orbit at each
+end.* Under the hypotheses of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_plumbedPerturbation_pieces`,
+let {lean}`e` moreover have injective differential and take values in a finite-dimensional normed
+space, and let {lean}`J` and {lean}`J'` be uniformly tame with respect to {lean}`e` over each
+compact subset of $`S`. There is a threshold $`\delta > 0` such that every sequence of solutions as
+there has a subsequence with all the conclusions of that theorem, whose limits also break off
+$`1`-periodic orbits at their ends: at each end $`r` there are an orbit of $`\mathit{Hb}(r)` and
+heights $`s_n \to \infty` such that the loops $`t \mapsto v(\varphi_r(\pm s_n, t))` of the limit
+$`v` on the receiving pair of pants converge to it, and likewise an orbit of $`\mathit{Ha}(r)` for
+the limit $`v'` on the inserted one, pointwise in {lean}`M` and uniformly after applying {lean}`e`.
+At the end {lean}`q` of the receiving piece and at the end $`\infty` of the inserted one these are
+orbits of the Hamiltonian {lean}`Hb q = Ha inf` of the neck. -/
 theorem
     exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_plumbedPerturbation_pieces
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hq : q ≠ inf) (hHa : ∀ r, Periodic (Ha r) 1)
@@ -514,18 +528,20 @@ theorem
           (Jq := fun t ↦ (Jq' r t).almostComplexStructureAt) (hJend' r) hs t) x) he
         he_inj hde hJ'c hv'C1 hv'fl hv'int⟩
 
-/-- **On the pieces of plumbed four-punctured spheres, the limits converge to an orbit along each
-whole end.** Under the hypotheses of
-`exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_plumbedPerturbation_pieces`,
-with Hamiltonians `Ha r` and `Hb r` of class `C⁴`, structures `J` and `J'` that are `C³` read in
-the chart at every point of `M` over `S`, and every `1`-periodic orbit of every `Ha r` and `Hb r`
-nondegenerate, there is a threshold `δ > 0` such that every sequence of solutions as there has a
-subsequence with all the conclusions of
-`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_plumbedPerturbation_pieces`, whose
-limits also converge along each whole end to a single orbit: at each end `r` the loops
-`t ↦ v(φ_r(±s, t))` of the limit `v` on the receiving pair of pants converge, as `s → ∞`, to a
-`1`-periodic orbit of `Hb r`, and the loops of the limit `v'` on the inserted one to a `1`-periodic
-orbit of `Ha r`, pointwise in `M` and uniformly after applying `e`.
+/-- *On the pieces of plumbed four-punctured spheres, the limits converge to an orbit along each
+whole end.* Under the hypotheses of
+{name}`exists_pos_forall_exists_mem_periodicSolutions_endChart_off_finset_plumbedPerturbation_pieces`,
+with Hamiltonians $`\mathit{Ha}(r)` and $`\mathit{Hb}(r)` of class $`C^4`, structures {lean}`J` and
+{lean}`J'` that are $`C^3` read in the chart at every point of {lean}`M` over $`S`, and every
+$`1`-periodic orbit of every $`\mathit{Ha}(r)` and $`\mathit{Hb}(r)` nondegenerate, there is a
+threshold $`\delta > 0` such that every sequence of solutions as there has a subsequence with all
+the conclusions of
+{name}`exists_pos_forall_tendstoLocallyUniformlyOn_fderiv_off_finset_plumbedPerturbation_pieces`,
+whose limits also converge along each whole end to a single orbit: at each end $`r` the loops
+$`t \mapsto v(\varphi_r(\pm s, t))` of the limit $`v` on the receiving pair of pants converge, as
+$`s \to \infty`, to a $`1`-periodic orbit of $`\mathit{Hb}(r)`, and the loops of the limit $`v'`
+on the inserted one to a $`1`-periodic orbit of $`\mathit{Ha}(r)`, pointwise in {lean}`M` and
+uniformly after applying {lean}`e`.
 
 So both pair-of-pants levels of the limit configuration at the broken-product end have
 well-defined asymptotic orbits at their three ends, independent of any sequence of heights. -/

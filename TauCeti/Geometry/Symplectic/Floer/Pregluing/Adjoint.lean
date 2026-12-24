@@ -8,62 +8,68 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing
 public import TauCeti.Geometry.Symplectic.Floer.Splicing
 import TauCeti.Analysis.Calculus.ContDiff.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint along the pre-glued map
 
-Let `u` and `v` be Floer cylinders for the cylindrical datum `K = H_t dt` and a structure `J_t`
-independent of `s`, with `u` converging to an orbit `x` as `s → +∞` and `v` converging to `x` as
-`s → -∞`, and let `w_R` be their pre-glued map (`TauCeti.Floer.preglue`). The gluing theorem
-corrects `w_R` to a solution by a Newton iteration, which needs a right inverse of the linearized
-operator `D_{w_R}` bounded uniformly in `R`. When `D_u` and `D_v` are onto, the uniform bound comes
-from an injectivity estimate `‖η‖²_{W^{1,2}} ≤ C' ‖D^*_{w_R} η‖²_{L²}` for the formal adjoint
-(`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with `C'` independent of `R`. This file proves
-that estimate from the corresponding estimates for `D^*_u` and `D^*_v`.
+Let $`u` and $`v` be Floer cylinders for the cylindrical datum $`K = H_t dt` and a structure $`J_t`
+independent of $`s`, with $`u` converging to an orbit $`x` as $`s \to +\infty` and $`v` converging
+to $`x` as $`s \to -\infty`, and let $`w_R` be their pre-glued map ({name}`TauCeti.Floer.preglue`).
+The gluing theorem corrects $`w_R` to a solution by a Newton iteration, which needs a right inverse
+of the linearized operator $`D_{w_R}` bounded uniformly in $`R`. When $`D_u` and $`D_v` are onto,
+the uniform bound comes from an injectivity estimate
+$`\|\eta\|^2_{W^{1,2}} \le C' \|D^*_{w_R} \eta\|^2_{L^2}` for the formal adjoint
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) with $`C'` independent of $`R`. This file
+proves that estimate from the corresponding estimates for $`D^*_u` and $`D^*_v`.
 
-The estimate is stated for the adjoint rather than for `D` itself: for `s`-independent data the
-translates of a nonstationary trajectory `u` are solutions, so `∂s u` lies in the kernel of `D_u`
-and `D_u` satisfies no injectivity estimate. On the Sobolev completion, the estimate for `D^*_u`
-instead expresses that `D_u` is onto, which is the regularity of `u`.
+The estimate is stated for the adjoint rather than for $`D` itself: for $`s`-independent data the
+translates of a nonstationary trajectory $`u` are solutions, so $`\partial s u` lies in the kernel
+of $`D_u` and $`D_u` satisfies no injectivity estimate. On the Sobolev completion, the estimate for
+$`D^*_u` instead expresses that $`D_u` is onto, which is the regularity of $`u`.
 
-* **Closeness of the coefficients.** The formal adjoint is
-  `D^* η = -(∂s η + (∂t η) ∘ J(z, w z) + η ∘ A(z))` with `A = ∂t J - C`
-  (`TauCeti.SymplecticForm.floerLinearizationAdjoint_eq_neg`). For cylindrical data its
-  coefficients at `z = (s, t)` are continuous functions of `t`, `w(z)` and `∂t w(z)`. On the part
-  `s ≤ R / 2` of the fundamental domain, `w_R` either agrees with the translate `u(· + R, ·)`
-  near `z`, for `s < -1`, or both are close to the stationary cylinder over `x` together with their
-  `t`-derivatives, since there `u` is evaluated at `s + R ≥ R - 1` and `v` at `s - R ≤ -R / 2`,
-  and no derivative of the cutoff enters the `t`-derivative of `w_R`
-  (`TauCeti.Floer.norm_fderiv_preglue_apply_sub_le`). Uniform continuity at the
-  compact curve `t ↦ (t, x(t), x'(t))` then makes the coefficients of `D^*_{w_R}` and of the adjoint
-  along `u(· + R, ·)` uniformly close for large `R`, and symmetrically for `s ≥ -R / 2` and
-  `v(· - R, ·)` (`TauCeti.SymplecticForm.eventually_forall_norm_sub_le_preglue`). Only uniform
-  convergence of `u` and `v` and of their `t`-derivatives to `x` and `x'` on `t ∈ [0, 1]` is used,
-  not its exponential rate, nor any convergence of the `s`-derivatives.
-* **The uniform estimate.** If `D^*_u` and `D^*_v` satisfy the injectivity estimate with constant
-  `C`, then for all large `R` so does `D^*_{w_R}`, with the constant `64 C`
-  (`eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue`).
+* *Closeness of the coefficients.* The formal adjoint is
+  $`D^* \eta = -(\partial s \eta + (\partial t \eta) \circ J(z, w(z)) + \eta \circ A(z))` with
+  $`A = \partial t J - C` ({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint_eq_neg`). For
+  cylindrical data its coefficients at $`z = (s, t)` are continuous functions of $`t`, $`w(z)` and
+  $`\partial t w(z)`. On the part $`s \le R / 2` of the fundamental domain, $`w_R` either agrees
+  with the translate $`u(\cdot + R, \cdot)` near $`z`, for $`s < -1`, or both are close to the
+  stationary cylinder over $`x` together with their $`t`-derivatives, since there $`u` is evaluated
+  at $`s + R \ge R - 1` and $`v` at $`s - R \le -R / 2`, and no derivative of the cutoff enters the
+  $`t`-derivative of $`w_R` ({name}`TauCeti.Floer.norm_fderiv_preglue_apply_sub_le`). Uniform
+  continuity at the compact curve $`t \mapsto (t, x(t), x'(t))` then makes the coefficients of
+  $`D^*_{w_R}` and of the adjoint along $`u(\cdot + R, \cdot)` uniformly close for large $`R`, and
+  symmetrically for $`s \ge -R / 2` and $`v(\cdot - R, \cdot)`
+  ({forward}`TauCeti.SymplecticForm.eventually_forall_norm_sub_le_preglue`). Only uniform
+  convergence of $`u` and $`v` and of their $`t`-derivatives to $`x` and $`x'` on $`t \in [0, 1]` is
+  used, not its exponential rate, nor any convergence of the $`s`-derivatives.
+* *The uniform estimate.* If $`D^*_u` and $`D^*_v` satisfy the injectivity estimate with constant
+  $`C`, then for all large $`R` so does $`D^*_{w_R}`, with the constant $`64 C`
+  ({forward (full := TauCeti.SymplecticForm.eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue)}`eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue`).
   This is the spliced estimate
-  `setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_of_splice` with the neck
-  `[-R / 2, R / 2]` (in the namespace `TauCeti.SymplecticForm`), the estimates for the translates
-  coming from translation invariance
-  (`TauCeti.Floer.setIntegral_sobolev_le_mul_setIntegral_of_comp_add_right`).
-* **The far side of the neck.** On covector fields vanishing outside a strip `(a, b) × ℝ` with
-  `-R / 2 ≤ a`, the estimate for `D^*_v` alone gives the injectivity estimate along `w_R` with
-  the constant `4 C`, since there `D^*_{w_R}` is close to the adjoint along `v(· - R, ·)`
-  (`eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue_far`).
-  Only the convergence of `u` is used. This is the form in which the estimate applies to a
-  cylinder glued to an end of a surface on which `u` is not a cylinder.
+  {name (full := TauCeti.SymplecticForm.setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_of_splice)}`setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_of_splice`
+  with the neck $`[-R / 2, R / 2]` (in the namespace {name}`TauCeti.SymplecticForm`), the estimates
+  for the translates coming from translation invariance
+  ({name}`TauCeti.Floer.setIntegral_sobolev_le_mul_setIntegral_of_comp_add_right`).
+* *The far side of the neck.* On covector fields vanishing outside a strip
+  $`(a, b) \times \mathbb{R}` with $`-R / 2 \le a`, the estimate for $`D^*_v` alone gives the
+  injectivity estimate along $`w_R` with the constant $`4 C`, since there $`D^*_{w_R}` is close to
+  the adjoint along $`v(\cdot - R, \cdot)`
+  ({forward (full := TauCeti.SymplecticForm.eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue_far)}`eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue_far`).
+  Only the convergence of $`u` is used. This is the form in which the estimate applies to a cylinder
+  glued to an end of a surface on which $`u` is not a cylinder.
 
-The target is a symplectic vector space and sections are `C²` covector fields of period one in `t`
-vanishing outside a strip, as in `TauCeti.Geometry.Symplectic.Floer.Splicing`. The Sobolev
-completion and the construction of the right inverse from the estimate are not treated here.
+The target is a symplectic vector space and sections are $`C^2` covector fields of period one in
+$`t` vanishing outside a strip, as in {module}`TauCeti.Geometry.Symplectic.Floer.Splicing`. The
+Sobolev completion and the construction of the right inverse from the estimate are not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on the uniformly bounded right inverses of glued Cauchy–Riemann operators.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), on gluing Floer trajectories.
 -/
 
@@ -78,10 +84,11 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
 omit [FiniteDimensional ℝ V] in
-/-- **The pre-glued map in the middle of the neck.** If `u` is within `θ` of the orbit `x` at
-`(s + R, t)`, and `v` at `(s - R, t)`, with `t`-derivatives within `θ` of `X = x'(t)`, then the
-value and slice velocity of the pre-glued map at `(s, t)` are within `2 θ` of those of the
-stationary cylinder over `x`. No derivative of the cutoff enters. -/
+/-- *The pre-glued map in the middle of the neck.* If {lean}`u` is within {lean}`θ` of the orbit
+{lean}`x` at $`(s + R, t)`, and {lean}`v` at $`(s - R, t)`, with {lean}`t`-derivatives within
+{lean}`θ` of $`X = x'(t)`, then the value and slice velocity of the pre-glued map at $`(s, t)` are
+within $`2 \theta` of those of the stationary cylinder over {lean}`x`. No derivative of the cutoff
+enters. -/
 private theorem norm_preglue_prod_sub_le {x : ℝ → V} {u v : ℝ × ℝ → V} {R θ s t : ℝ} {X : V}
     (hx : HasDerivAt x X t) (hu : DifferentiableAt ℝ u (s + R, t))
     (hv : DifferentiableAt ℝ v (s - R, t)) (hu₀ : ‖u (s + R, t) - x t‖ ≤ θ)
@@ -98,11 +105,12 @@ private theorem norm_preglue_prod_sub_le {x : ℝ → V} {u v : ℝ × ℝ → V
   rw [hzR, hzR'] at h₀ h₁
   exact norm_prod_le_iff.2 ⟨h₀.trans (by linarith), h₁.trans (by linarith)⟩
 
-/-- **The middle of the neck.** If `u` and `v` converge to the orbit `x` together with their
-`t`-derivatives, uniformly in `t ∈ [0, 1]`, as `s → +∞` and `s → -∞`, then for every `δ > 0`
-there is `S` such that, at the points `z = (s, t)` with `t ∈ [0, 1]`, `S ≤ s + R` and
-`s - R ≤ -S`, the value and slice velocity of the pre-glued map at `z`, of `u` at `z + (R, 0)` and
-of `v` at `z - (R, 0)` are all within `δ` of those of the stationary cylinder over `x`. -/
+/-- *The middle of the neck.* If {lean}`u` and {lean}`v` converge to the orbit {lean}`x` together
+with their $`t`-derivatives, uniformly in $`t \in [0, 1]`, as $`s \to +\infty` and $`s \to -\infty`,
+then for every $`\delta > 0` there is $`S` such that, at the points $`z = (s, t)` with
+$`t \in [0, 1]`, $`S \le s + R` and $`s - R \le -S`, the value and slice velocity of the pre-glued
+map at $`z`, of {lean}`u` at $`z + (R, 0)` and of {lean}`v` at $`z - (R, 0)` are all within
+{lean}`δ` of those of the stationary cylinder over {lean}`x`. -/
 private theorem exists_forall_norm_prod_sub_le_preglue (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     {x : ℝ → V} {u v : ℝ × ℝ → V}
     (hx : ∀ t, HasDerivAt x (ω.hamiltonianVectorField (H t) (x t)) t)
@@ -144,19 +152,20 @@ private theorem exists_forall_norm_prod_sub_le_preglue (ω : SymplecticForm V) {
     hv₁.le).trans_eq hθδ, (norm_prod_le_iff.2 ⟨hu₀.le, hu₁.le⟩).trans hθδ',
     (norm_prod_le_iff.2 ⟨hv₀.le, hv₁.le⟩).trans hθδ'⟩
 
-/-- **The coefficients of the formal adjoint along the pre-glued map.** Let `J_t` be `C¹` and
-`H_t` be `C²`, jointly in `t`, let `x` be an orbit of `X_{H_t}`, and let `u` and `v` be
-differentiable maps converging to `x` together with their `t`-derivatives, uniformly in
-`t ∈ [0, 1]`, as `s → +∞` and as `s → -∞` respectively. Then for every `ε > 0` and all large
-`R`, at the points `z = (s, t)` with `t ∈ [0, 1]`:
+/-- *The coefficients of the formal adjoint along the pre-glued map.* Let $`J_t` be $`C^1` and
+$`H_t` be $`C^2`, jointly in $`t`, let {lean}`x` be an orbit of $`X_{H_t}`, and let {lean}`u` and
+{lean}`v` be differentiable maps converging to {lean}`x` together with their $`t`-derivatives,
+uniformly in $`t \in [0, 1]`, as $`s \to +\infty` and as $`s \to -\infty` respectively. Then for
+every $`\varepsilon > 0` and all large $`R`, at the points $`z = (s, t)` with $`t \in [0, 1]`:
 
-* for `s ≤ R / 2`, the coefficients `J_t(w_R z)` and `A(z) = ∂t J - C` of the formal adjoint along
-  the pre-glued map `w_R` are `ε`-close to those along the translate `u(· + R, ·)`;
-* for `s ≥ -R / 2`, they are `ε`-close to those along the translate `v(· - R, ·)`.
+* for $`s \le R / 2`, the coefficients $`J_t(w_R z)` and $`A(z) = \partial t J - C` of the formal
+  adjoint along the pre-glued map $`w_R` are {lean}`ε`-close to those along the translate
+  $`u(\cdot + R, \cdot)`;
+* for $`s \ge -R / 2`, they are {lean}`ε`-close to those along the translate $`v(\cdot - R, \cdot)`.
 
 These are the closeness hypotheses of
-`setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_of_splice` for the neck
-`[-R / 2, R / 2]`. -/
+{name}`setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_of_splice` for the neck
+$`[-R / 2, R / 2]`. -/
 theorem eventually_forall_norm_sub_le_preglue (ω : SymplecticForm V) {J : ℝ → V → V →L[ℝ] V}
     {H : ℝ → V → ℝ} {x : ℝ → V} {u v : ℝ × ℝ → V} (hJ : ContDiff ℝ 1 (uncurry J))
     (hH : ContDiff ℝ 2 (uncurry H))
@@ -218,27 +227,30 @@ theorem eventually_forall_norm_sub_le_preglue (ω : SymplecticForm V) {J : ℝ �
       exact hnear z.2 ht (preglue x u v R z, fderiv ℝ (preglue x u v R) z stdComplexLineImag)
         (v (z - (R, 0)), fderiv ℝ v (z - (R, 0)) stdComplexLineImag) hw hv₀
 
-/-- The spliced estimates are good enough once the coefficients are `ε`-close, `8 C ε² ≤ 1`. -/
+/-- The spliced estimates are good enough once the coefficients are $`\varepsilon`-close,
+$`8 C \varepsilon^2 \le 1`. -/
 private theorem exists_pos_eight_mul_mul_sq_le_one {C : ℝ} (hC : 0 ≤ C) :
     ∃ ε > 0, 8 * C * ε ^ 2 ≤ 1 := by
   refine ⟨1 / (8 * C + 1), by positivity, ?_⟩
   rw [div_pow, one_pow, mul_one_div, div_le_one (by positivity)]
   nlinarith
 
-/-- The translate of `v` by `(-R, 0)` is `v(· - R, ·)`. -/
+/-- The translate of {lean}`v` by $`(-R, 0)` is $`v(\cdot - R, \cdot)`. -/
 private theorem comp_add_neg_eq_comp_sub {M : Type*} (v : ℝ × ℝ → M) (R : ℝ) :
     (fun w : ℝ × ℝ ↦ v (w + (-R, 0))) = fun w ↦ v (w - (R, 0)) :=
   funext fun w ↦ by rw [sub_eq_add_neg, Prod.neg_mk, neg_zero]
 
-/-- **The uniform estimate for the formal adjoint along the pre-glued map.** Let `J_t` be `C¹` and
-`H_t` be `C²`, jointly in `t`, let `x` be an orbit of `X_{H_t}`, and let `u` and `v` be `C¹` maps
-converging to `x` together with their `t`-derivatives, uniformly in `t ∈ [0, 1]`, as `s → +∞` and
-as `s → -∞` respectively; no convergence of the `s`-derivatives is needed.
-Suppose that the formal adjoints `D^*_u` and `D^*_v` of the linearized Floer operators along `u`
-and `v`, for the cylindrical datum `K = H_t dt` and the structure `J_t`, satisfy the injectivity
-estimate `‖η‖²_{W^{1,2}} ≤ C ‖D^* η‖²_{L²}` on `C²` covector fields of period one in `t` vanishing
-outside a strip. Then for all large gluing parameters `R` the formal adjoint along the pre-glued
-map `w_R` satisfies the injectivity estimate with the constant `64 C`, independent of `R`. -/
+/-- *The uniform estimate for the formal adjoint along the pre-glued map.* Let $`J_t` be $`C^1` and
+$`H_t` be $`C^2`, jointly in $`t`, let {lean}`x` be an orbit of $`X_{H_t}`, and let {lean}`u` and
+{lean}`v` be $`C^1` maps converging to {lean}`x` together with their $`t`-derivatives, uniformly in
+$`t \in [0, 1]`, as $`s \to +\infty` and as $`s \to -\infty` respectively; no convergence of the
+$`s`-derivatives is needed. Suppose that the formal adjoints $`D^*_u` and $`D^*_v` of the linearized
+Floer operators along {lean}`u` and {lean}`v`, for the cylindrical datum $`K = H_t dt` and the
+structure $`J_t`, satisfy the injectivity estimate
+$`\|\eta\|^2_{W^{1,2}} \le C \|D^* \eta\|^2_{L^2}` on $`C^2` covector fields of period one in $`t`
+vanishing outside a strip. Then for all large gluing parameters $`R` the formal adjoint along the
+pre-glued map $`w_R` satisfies the injectivity estimate with the constant $`64 C`, independent of
+$`R`. -/
 theorem eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue
     (ω : SymplecticForm V) {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V}
     {u v : ℝ × ℝ → V} (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H))
@@ -307,16 +319,17 @@ theorem eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjo
           hper hab hη₀)
     hη hper hab hη₀
 
-/-- **The estimate on the far side of the neck.** Let `J_t` be `C¹` and `H_t` be `C²`, jointly in
-`t`, let `x` be an orbit of `X_{H_t}`, and let `u` and `v` be `C¹` maps converging
-to `x` together with their `t`-derivatives, uniformly in `t ∈ [0, 1]`, as `s → +∞` and as
-`s → -∞` respectively. Suppose that the formal adjoint `D^*_v` of the linearized Floer operator
-along `v`, for the cylindrical datum `K = H_t dt` and the structure `J_t`, satisfies the
-injectivity estimate `‖η‖²_{W^{1,2}} ≤ C ‖D^* η‖²_{L²}` on `C²` covector fields of period one in
-`t` vanishing outside a strip. Then for all large gluing parameters `R` the formal adjoint along
-the pre-glued map `w_R` satisfies the injectivity estimate with the constant `4 C` on covector
-fields vanishing outside a strip `(a, b) × ℝ` with `-R / 2 ≤ a`. No estimate for `D^*_u` is
-needed: there `w_R` is close to the translate `v(· - R, ·)`. -/
+/-- *The estimate on the far side of the neck.* Let $`J_t` be $`C^1` and $`H_t` be $`C^2`, jointly
+in $`t`, let {lean}`x` be an orbit of $`X_{H_t}`, and let {lean}`u` and {lean}`v` be $`C^1` maps
+converging to {lean}`x` together with their $`t`-derivatives, uniformly in $`t \in [0, 1]`, as
+$`s \to +\infty` and as $`s \to -\infty` respectively. Suppose that the formal adjoint $`D^*_v` of
+the linearized Floer operator along {lean}`v`, for the cylindrical datum $`K = H_t dt` and the
+structure $`J_t`, satisfies the injectivity estimate
+$`\|\eta\|^2_{W^{1,2}} \le C \|D^* \eta\|^2_{L^2}` on $`C^2` covector fields of period one in $`t`
+vanishing outside a strip. Then for all large gluing parameters $`R` the formal adjoint along the
+pre-glued map $`w_R` satisfies the injectivity estimate with the constant $`4 C` on covector fields
+vanishing outside a strip $`(a, b) \times \mathbb{R}` with $`-R / 2 \le a`. No estimate for $`D^*_u`
+is needed: there $`w_R` is close to the translate $`v(\cdot - R, \cdot)`. -/
 theorem eventually_setIntegral_sobolev_le_mul_setIntegral_floerLinearizationAdjoint_preglue_far
     (ω : SymplecticForm V) {J : ℝ → V → V →L[ℝ] V} {H : ℝ → V → ℝ} {x : ℝ → V}
     {u v : ℝ × ℝ → V} (hJ : ContDiff ℝ 1 (uncurry J)) (hH : ContDiff ℝ 2 (uncurry H))

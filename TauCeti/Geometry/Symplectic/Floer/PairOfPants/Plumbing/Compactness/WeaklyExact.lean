@@ -10,63 +10,71 @@ public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Bubble
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Global
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.WeaklyExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plumbed four-punctured spheres as the neck stretches, in a closed weakly exact manifold
 
-Plumb the output end at `∞` of a pair of pants, with Hamiltonians `Ha`, into the input end
-`q ≠ ∞` of a pair of pants with Hamiltonians `Hb`, `Hb q = Ha ∞`, along a neck of length `L`, as
-in `TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness`. As `L → ∞` these
-four-punctured spheres break into the two pairs of pants: this is the broken-product end of the
-families of four-punctured spheres behind the associativity of the pair-of-pants product. Let `ω`
-be a nondegenerate two-form on a closed manifold `M` that is weakly exact, its integral over every
-sphere vanishing (`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed symplectically
-aspherical manifold.
+Plumb the output end at $`\infty` of a pair of pants, with Hamiltonians $`\mathit{Ha}`, into the
+input end $`q \ne \infty` of a pair of pants with Hamiltonians $`\mathit{Hb}`,
+$`\mathit{Hb}(q) = \mathit{Ha}(\infty)`, along a neck of length $`L`, as in
+{module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness`. As $`L \to \infty`
+these four-punctured spheres break into the two pairs of pants: this is the broken-product end of
+the families of four-punctured spheres behind the associativity of the pair-of-pants product. Let
+$`\omega` be a nondegenerate two-form on a closed manifold $`M` that is weakly exact, its integral
+over every sphere vanishing ({name}`TauCeti.IsWeaklyExact`), as for the symplectic form of a closed
+symplectically aspherical manifold.
 
-In general, smooth solutions `uₖ` of the Floer equation of the plumbed perturbation on `Σ_{Lₖ}`, of
-bounded energy, have a subsequence such that `uₖ` converges in `C¹` on an open `Ω` of a truncation
-`S_R` of the receiving pair of pants off a finite set `Z`, and `uₖ ∘ ψ_{Lₖ}` on an open `Ω' ⊆ S_R`
-of the inserted one off a finite set `Z'`, and every point of `Z` or `Z'` carries a bubble: a plane
-holomorphic for the frozen structure of that piece at the bubbling point, whose area lies between a
-positive quantum and the mass lost there (in the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`,
-`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_plumbedPerturbation`). In a
-weakly exact manifold such a plane of finite area has area zero
-(`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so `Z` and `Z'`
-are empty and no sphere bubbles off. This file draws the consequence, in the namespace
-`TauCeti.SmoothTwoForm.IsNondegenerate`.
+In general, smooth solutions $`u_k` of the Floer equation of the plumbed perturbation on
+$`\Sigma_{L_k}`, of bounded energy, have a subsequence such that $`u_k` converges in $`C^1` on an
+open $`\Omega` of a truncation $`S_R` of the receiving pair of pants off a finite set $`Z`, and
+$`u_k \circ \psi_{L_k}` on an open $`\Omega' \subseteq S_R` of the inserted one off a finite set
+$`Z'`, and every point of $`Z` or $`Z'` carries a bubble: a plane holomorphic for the frozen
+structure of that piece at the bubbling point, whose area lies between a positive quantum and the
+mass lost there (in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_plumbedPerturbation)}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_plumbedPerturbation`).
+In a weakly exact manifold such a plane of finite area has area zero
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_eval₂_eq_zero_of_isWeaklyExact`), so $`Z`
+and $`Z'` are empty and no sphere bubbles off. This file draws the consequence, in the namespace
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate`.
 
-* **Compactness without bubbling**
-  (`exists_tendstoLocallyUniformlyOn_comp_subseq_plumbedPerturbation_of_isWeaklyExact`). Along a
-  subsequence the solutions converge in `C¹` on compact subsets of `Ω` to a `C¹` Floer pair of pants
-  `v` of the receiving piece, and their pullbacks by the plumbing maps converge in `C¹` on compact
-  subsets of `Ω'` to a `C¹` Floer pair of pants `v'` of the inserted piece, and the energies of `v`
-  over `Ω` and of `v'` over `Ω'` add up to at most the energy bound.
+* *Compactness without bubbling*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_comp_subseq_plumbedPerturbation_of_isWeaklyExact)}`exists_tendstoLocallyUniformlyOn_comp_subseq_plumbedPerturbation_of_isWeaklyExact`).
+  Along a subsequence the solutions converge in $`C^1` on compact subsets of $`\Omega` to a $`C^1`
+  Floer pair of pants $`v` of the receiving piece, and their pullbacks by the plumbing maps converge
+  in $`C^1` on compact subsets of $`\Omega'` to a $`C^1` Floer pair of pants $`v'` of the inserted
+  piece, and the energies of $`v` over $`\Omega` and of $`v'` over $`\Omega'` add up to at most the
+  energy bound.
 
-On the whole pieces, the `C¹` compactness theorem for solutions on the truncations exhausting them
-gives limits off sets of bubbling points that are only known to meet each compact subset of `S`
-in finitely many points, at each of which energy concentrates
-(`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_plumbedPerturbation`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Global`). In a weakly exact
-manifold energy concentrates nowhere: on a small disc about the point, eventually inside the
+On the whole pieces, the $`C^1` compactness theorem for solutions on the truncations exhausting them
+gives limits off sets of bubbling points that are only known to meet each compact subset of $`S` in
+finitely many points, at each of which energy concentrates
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_plumbedPerturbation)}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_plumbedPerturbation`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Plumbing.Compactness.Global`). In a weakly
+exact manifold energy concentrates nowhere: on a small disc about the point, eventually inside the
 truncations, it would produce a bubble of positive area
-(`not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact`, in
-`TauCeti.Geometry.Symplectic.Floer.Rescaling.WeaklyExact`). So these bubbling sets are empty too,
-without any bound on their size (`eq_empty_of_concentration_of_isWeaklyExact`, in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.WeaklyExact`).
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Rescaling.WeaklyExact")}`TauCeti.SmoothTwoForm.IsNondegenerate.not_forall_eventually_le_setIntegral_ball_inter_of_isWeaklyExact`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Rescaling.WeaklyExact`). So these bubbling sets are
+empty too, without any bound on their size
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.eq_empty_of_concentration_of_isWeaklyExact)}`eq_empty_of_concentration_of_isWeaklyExact`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Compactness.WeaklyExact`).
 
-* **Compactness without bubbling on the whole pieces**
-  (`exists_tendstoLocallyUniformlyOn_fderiv_subseq_plumbedPerturbation_of_isWeaklyExact`). Along a
-  subsequence the solutions converge in `C¹` on compact subsets of the whole receiving pair of pants
-  `S` to a `C¹` Floer pair of pants `v`, and their pullbacks by the plumbing maps on compact subsets
-  of the whole inserted pair of pants to a `C¹` Floer pair of pants `v'`, with integrable energy
-  densities, and the energies of `v` and `v'` over `S` add up to at most the energy bound.
-* **The orbits at the ends**, the theorem
-`exists_mem_periodicSolutions_tendstoUniformly_endChart_subseq_plumbedPerturbation_of_isWeaklyExact`
-  below. For structures cylindrical on the ends of both pieces, these limits are finite-energy
-  Floer pairs of pants on the whole of `S`, so each breaks off a `1`-periodic orbit at each of its
-  three ends, the theorem
-  `exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation` in
-  `TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset`.
+* *Compactness without bubbling on the whole pieces*
+  ({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_tendstoLocallyUniformlyOn_fderiv_subseq_plumbedPerturbation_of_isWeaklyExact)}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_plumbedPerturbation_of_isWeaklyExact`).
+  Along a subsequence the solutions converge in $`C^1` on compact subsets of the whole receiving
+  pair of pants $`S` to a $`C^1` Floer pair of pants $`v`, and their pullbacks by the plumbing maps
+  on compact subsets of the whole inserted pair of pants to a $`C^1` Floer pair of pants $`v'`, with
+  integrable energy densities, and the energies of $`v` and $`v'` over $`S` add up to at most the
+  energy bound.
+* *The orbits at the ends*, the theorem
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_subseq_plumbedPerturbation_of_isWeaklyExact)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_subseq_plumbedPerturbation_of_isWeaklyExact`
+  below. For structures cylindrical on the ends of both pieces, these limits are finite-energy Floer
+  pairs of pants on the whole of $`S`, so each breaks off a $`1`-periodic orbit at each of its three
+  ends, the theorem
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation)}`exists_mem_periodicSolutions_tendstoUniformly_endChart_of_floer_pairOfPantsPerturbation`
+  in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.OffFinset`.
 
 So in a weakly exact manifold the limits on the two pieces are Floer pairs of pants with orbits at
 their ends. How the neck breaks between them, and the Floer cylinders breaking off along the neck
@@ -74,11 +82,11 @@ and along the free ends, are not treated here.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. **120** (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. *120* (1989),
   575–611 (Floer homology of symplectically aspherical manifolds, where no sphere bubbles occur).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the associativity of the pair-of-pants product.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off at the points where energy concentrates).
 -/
 
@@ -98,25 +106,28 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M] [CompactSpace M] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {ω : SmoothTwoForm I M} {Ha Hb : Puncture → ℝ → M → ℝ} {q : Puncture}
 
-/-- **Compactness at the long-neck end of plumbed four-punctured spheres in a closed weakly exact
-manifold.** Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact. Under
-the hypotheses of the compactness theorem with bubbles
-(`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_plumbedPerturbation`), let
-`uₖ` be smooth solutions of the Floer equation of the plumbed perturbation on the four-punctured
-spheres `Σ_{Lₖ}`, with neck lengths `Lₖ > 4` and `Lₖ ≥ 2R + 2`, for structures `Jₖ(z, u)`, and with
-Floer energy at most `E`, and let `Ω` and `Ω'` be open subsets of the truncation `S_R`, on which
-`Jₖ = J` and `Jₖ ∘ ψ_{Lₖ} = J'` respectively. Then no bubbling occurs: there are a subsequence `σ`
-and maps `v` and `v'` such that, along `σ`,
+/-- *Compactness at the long-neck end of plumbed four-punctured spheres in a closed weakly exact
+manifold.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M` that is weakly
+exact. Under the hypotheses of the compactness theorem with bubbles
+({name}`exists_pos_forall_exists_rescale_lintegral_eval₂_le_subseq_off_finset_plumbedPerturbation`),
+let $`u_k` be smooth solutions of the Floer equation of the plumbed perturbation on the
+four-punctured spheres $`\Sigma_{L_k}`, with neck lengths $`L_k > 4` and $`L_k \ge 2R + 2`, for
+structures $`J_k(z, u)`, and with Floer energy at most {lean}`E`, and let {lean}`Ω` and {lean}`Ω'`
+be open subsets of the truncation $`S_R`, on which $`J_k = J` and $`J_k \circ \psi_{L_k} = J'`
+respectively. Then no bubbling occurs: there are a subsequence $`\sigma` and maps $`v` and $`v'`
+such that, along $`\sigma`,
 
-* `v` is `C¹` on `Ω`, and the solutions `u_{σ n}` converge to `v` on `Ω`, locally uniformly after
-  applying `e`, pointwise in `M`, and in `C¹` in every chart of `M`;
-* `v` solves the Floer equation of the receiving pair of pants for `J` on `Ω`, with integrable
-  energy density there;
-* `v'` is `C¹` on `Ω'`, and the maps `u_{σ n} ∘ ψ_{L_{σ n}}` converge to `v'` on `Ω'` in the same
-  ways;
-* `v'` solves the Floer equation of the inserted pair of pants for `J'` on `Ω'`, with integrable
-  energy density there;
-* the energy of `v` over `Ω` and the energy of `v'` over `Ω'` add up to at most `E`. -/
+* $`v` is $`C^1` on {lean}`Ω`, and the solutions $`u_{\sigma n}` converge to $`v` on {lean}`Ω`,
+  locally uniformly after applying {lean}`e`, pointwise in {lean}`M`, and in $`C^1` in every chart
+  of {lean}`M`;
+* $`v` solves the Floer equation of the receiving pair of pants for {lean}`J` on {lean}`Ω`, with
+  integrable energy density there;
+* $`v'` is $`C^1` on {lean}`Ω'`, and the maps $`u_{\sigma n} \circ \psi_{L_{\sigma n}}` converge to
+  $`v'` on {lean}`Ω'` in the same ways;
+* $`v'` solves the Floer equation of the inserted pair of pants for {lean}`J'` on {lean}`Ω'`, with
+  integrable energy density there;
+* the energy of $`v` over {lean}`Ω` and the energy of $`v'` over {lean}`Ω'` add up to at most
+  {lean}`E`. -/
 theorem exists_tendstoLocallyUniformlyOn_comp_subseq_plumbedPerturbation_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hωW : IsWeaklyExact ω.val) (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
@@ -240,30 +251,31 @@ theorem exists_tendstoLocallyUniformlyOn_comp_subseq_plumbedPerturbation_of_isWe
 
 /-! ### The whole pieces -/
 
-/-- **Compactness on the whole pieces of plumbed four-punctured spheres in a closed weakly exact
-manifold.** Let `ω` be a nondegenerate two-form on a closed manifold `M` that is weakly exact.
-Under the hypotheses of the `C¹` compactness theorem on the whole pieces
-(`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_plumbedPerturbation`), let moreover
-every frozen structure `J(z, ·)` and `J'(z, ·)`, `z ∈ S`, be a smooth almost complex structure and
-`e : M → F` be an injective `C¹` map. Let `uₖ` be smooth solutions of the Floer equation of the
-plumbed perturbation on the four-punctured spheres `Σ_{Lₖ}`, with `Lₖ > 4` and `Lₖ → ∞`, for
-structures `Jₖ` which agree with `J` on the truncation `S_{(Lₖ - 2)/2}` and with `J' ∘ ψ_{Lₖ}⁻¹`
-on its image under the plumbing map `ψ_{Lₖ}`, and with Floer energy at most `E`. Then no bubbling
-occurs on either piece: there are a subsequence `σ` and maps `v` and `v'` such that, along `σ`,
+/-- *Compactness on the whole pieces of plumbed four-punctured spheres in a closed weakly exact
+manifold.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M` that is weakly
+exact. Under the hypotheses of the $`C^1` compactness theorem on the whole pieces
+({name}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_off_discrete_plumbedPerturbation`), let
+moreover every frozen structure $`J(z, \cdot)` and $`J'(z, \cdot)`, $`z \in S`, be a smooth almost
+complex structure and $`e : M \to F` be an injective $`C^1` map. Let $`u_k` be smooth solutions of
+the Floer equation of the plumbed perturbation on the four-punctured spheres $`\Sigma_{L_k}`, with
+$`L_k > 4` and $`L_k \to \infty`, for structures $`J_k` which agree with {lean}`J` on the truncation
+$`S_{(L_k - 2)/2}` and with $`J' \circ \psi_{L_k}^{-1}` on its image under the plumbing map
+$`\psi_{L_k}`, and with Floer energy at most {lean}`E`. Then no bubbling occurs on either piece:
+there are a subsequence $`\sigma` and maps $`v` and $`v'` such that, along $`\sigma`,
 
-* `v` is `C¹` on the whole receiving pair of pants `S`, and the solutions `u_{σ n}` converge to
-  `v` on `S`, locally uniformly after applying `e`, pointwise in `M`, and in `C¹` in every chart of
-  `M`;
-* `v` solves the Floer equation of the receiving pair of pants for `J` on `S`, with integrable
-  energy density there;
-* `v'` is `C¹` on the whole inserted pair of pants `S`, and the maps `u_{σ n} ∘ ψ_{L_{σ n}}`
-  converge to `v'` on `S` in the same ways;
-* `v'` solves the Floer equation of the inserted pair of pants for `J'` on `S`, with integrable
-  energy density there;
-* the energies of `v` and of `v'` over `S` add up to at most `E`.
+* $`v` is $`C^1` on the whole receiving pair of pants $`S`, and the solutions $`u_{\sigma n}`
+  converge to $`v` on $`S`, locally uniformly after applying {lean}`e`, pointwise in {lean}`M`, and
+  in $`C^1` in every chart of {lean}`M`;
+* $`v` solves the Floer equation of the receiving pair of pants for {lean}`J` on $`S`, with
+  integrable energy density there;
+* $`v'` is $`C^1` on the whole inserted pair of pants $`S`, and the maps
+  $`u_{\sigma n} \circ \psi_{L_{\sigma n}}` converge to $`v'` on $`S` in the same ways;
+* $`v'` solves the Floer equation of the inserted pair of pants for {lean}`J'` on $`S`, with
+  integrable energy density there;
+* the energies of $`v` and of $`v'` over $`S` add up to at most {lean}`E`.
 
-The bubbling sets of the `C¹` theorem are characterized by energy concentration, which a weakly
-exact manifold rules out (`eq_empty_of_concentration_of_isWeaklyExact`). -/
+The bubbling sets of the $`C^1` theorem are characterized by energy concentration, which a weakly
+exact manifold rules out ({name}`eq_empty_of_concentration_of_isWeaklyExact`). -/
 theorem exists_tendstoLocallyUniformlyOn_fderiv_subseq_plumbedPerturbation_of_isWeaklyExact
     (hω : ω.IsNondegenerate) (hωW : IsWeaklyExact ω.val) (hq : q ≠ inf)
     (hHa : ∀ r, Periodic (Ha r) 1) (hHb : ∀ r, Periodic (Hb r) 1)
@@ -389,19 +401,20 @@ theorem exists_tendstoLocallyUniformlyOn_fderiv_subseq_plumbedPerturbation_of_is
   exact ⟨σ, v, v', hσ, hv, hlim, hpt, hdconv, hvfl, hint, hv', hlim', hpt', hdconv', hvfl', hint',
     hsum⟩
 
-/-- **The limits on the whole pieces of plumbed four-punctured spheres in a closed weakly exact
-manifold break off an orbit at each end.** Under the hypotheses of
-`exists_tendstoLocallyUniformlyOn_fderiv_subseq_plumbedPerturbation_of_isWeaklyExact`, let moreover
-`F` be finite-dimensional and `e` have injective differential, and let the structures be
-cylindrical on every end of both pieces: beyond a height `T₀` on the end `r`,
-`J(φ_r(±s, t), x) = J_r(t, x)` on the receiving pair of pants and `J'(φ_r(±s, t), x) = J'_r(t, x)`
-on the inserted one. Then the subsequence `σ` and the limits `v` and `v'` can be chosen with all the
-conclusions of that theorem and moreover, at every end `r`, there are a `1`-periodic orbit `y` of
-the Hamiltonian vector field of `Hb r` and heights `Rₙ → ∞` such that the loops
-`t ↦ v(φ_r(±Rₙ, t))` converge to `y`, pointwise in `M` and uniformly after applying `e`, and
-likewise for `v'` and an orbit of `Ha r`. The orbits of `v` at the end `q` and of `v'` at the end
-`∞` are obtained independently and need not agree; how the neck breaks between them is not treated
-here. -/
+/-- *The limits on the whole pieces of plumbed four-punctured spheres in a closed weakly exact
+manifold break off an orbit at each end.* Under the hypotheses of
+{name}`exists_tendstoLocallyUniformlyOn_fderiv_subseq_plumbedPerturbation_of_isWeaklyExact`, let
+moreover {lean}`F` be finite-dimensional and {lean}`e` have injective differential, and let the
+structures be cylindrical on every end of both pieces: beyond a height {lean}`T₀` on the end $`r`,
+$`J(\varphi_r(\pm s, t), x) = J_r(t, x)` on the receiving pair of pants and
+$`J'(\varphi_r(\pm s, t), x) = J'_r(t, x)` on the inserted one. Then the subsequence $`\sigma` and
+the limits $`v` and $`v'` can be chosen with all the conclusions of that theorem and moreover, at
+every end $`r`, there are a $`1`-periodic orbit $`y` of the Hamiltonian vector field of {lean}`Hb`
+at the end $`r` and heights $`R_n \to \infty` such that the loops
+$`t \mapsto v(\varphi_r(\pm R_n, t))` converge to $`y`, pointwise in {lean}`M` and uniformly after
+applying {lean}`e`, and likewise for $`v'` and an orbit of $`\mathit{Ha}(r)`. The orbits of $`v` at
+the end {lean}`q` and of $`v'` at the end $`\infty` are obtained independently and need not agree;
+how the neck breaks between them is not treated here. -/
 theorem
   exists_mem_periodicSolutions_tendstoUniformly_endChart_subseq_plumbedPerturbation_of_isWeaklyExact
     [FiniteDimensional ℝ F] (hω : ω.IsNondegenerate) (hωW : IsWeaklyExact ω.val) (hq : q ≠ inf)

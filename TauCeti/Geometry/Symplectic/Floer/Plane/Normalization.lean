@@ -8,54 +8,57 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Curvature
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Symplectic.Complex.Line
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing the Hamiltonian of a PSS plane
 
 A Hamiltonian is determined by its Hamiltonian vector field only up to a function of time:
-`H(t, x)` and `H(t, x) + c(t)` generate the same flow, have the same one-periodic orbits and give
-the same Floer equation, while the action of a capped loop changes by the time average `∫₀¹ c`
-(`TauCeti.cappedLoopAction_add_const`). This file shows how the energy identity of a PSS plane
-with end sign `ε = ±1`,
+$`H(t, x)` and $`H(t, x) + c(t)` generate the same flow, have the same one-periodic orbits and give
+the same Floer equation, while the action of a capped loop changes by the time average $`\int_0^1 c`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Capped")}`TauCeti.cappedLoopAction_add_const`).
+This file shows how the energy identity of a PSS plane with end sign $`\varepsilon = \pm1`,
 
-`E(u) = ε A_H(x, u) - ∫_ℂ R_K(u)`
+$`E(u) = \varepsilon A_H(x, u) - \int_{\mathbb{C}} R_K(u)`
 
-(`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`), absorbs
-such a change of normalization, for a manifold target `M` with a two-form `ω`, such as a closed
-symplectic manifold, and for a symplectic vector space target.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.CappedAction")}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`),
+absorbs such a change of normalization, for a manifold target $`M` with a two-form $`\omega`, such
+as a closed symplectic manifold, and for a symplectic vector space target.
 
-The perturbation of a PSS plane (`TauCeti.Floer.PSSPlane.perturbation`) is additive in the
-Hamiltonian, so normalizing by `c` adds to it the perturbation `k` of the target-independent
-Hamiltonian `c`, which has no Hamiltonian vector field
-(`TauCeti.Floer.PSSPlane.perturbation_add_const`). Consequently:
+The perturbation of a PSS plane ({name}`TauCeti.Floer.PSSPlane.perturbation`) is additive in the
+Hamiltonian, so normalizing by $`c` adds to it the perturbation $`k` of the target-independent
+Hamiltonian $`c`, which has no Hamiltonian vector field
+({name}`TauCeti.Floer.PSSPlane.perturbation_add_const`). Consequently:
 
-* the perturbed derivative `du - X_K`, hence the Floer equation, and the Floer energy density
+* the perturbed derivative $`du - X_K`, hence the Floer equation, and the Floer energy density
   are unchanged
-  (`TauCeti.SmoothTwoForm.perturbedMFDeriv_pssPlanePerturbation_add_const`,
-  `TauCeti.SmoothTwoForm.floerEnergyDensity_pssPlanePerturbation_add_const`);
-* the curvature changes by the curvature of `k`, which does not depend on the target point
-  (`TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlanePerturbation_add_const`);
-* the integral of the curvature of `k` over the plane is exactly `ε ∫₀¹ c`
-  (`TauCeti.SmoothTwoForm.integral_hamiltonianCurvature_pssPlanePerturbation_const`).
+  ({forward}`TauCeti.SmoothTwoForm.perturbedMFDeriv_pssPlanePerturbation_add_const`,
+  {forward}`TauCeti.SmoothTwoForm.floerEnergyDensity_pssPlanePerturbation_add_const`);
+* the curvature changes by the curvature of $`k`, which does not depend on the target point
+  ({forward}`TauCeti.SmoothTwoForm.hamiltonianCurvature_pssPlanePerturbation_add_const`);
+* the integral of the curvature of $`k` over the plane is exactly $`\varepsilon \int_0^1 c`
+  ({forward}`TauCeti.SmoothTwoForm.integral_hamiltonianCurvature_pssPlanePerturbation_const`).
 
-So along every map whose curvature for `H` is integrable over the plane, the integrated curvature
-changes by `ε ∫₀¹ c`
-(`TauCeti.SmoothTwoForm.integral_hamiltonianCurvature_pssPlanePerturbation_add_const`), which is
-exactly the change `ε ∫₀¹ c` of the term `ε A_H(x, u)`. The two changes cancel in the energy
-identity, as they must, since the energy itself is unchanged.
+So along every map whose curvature for $`H` is integrable over the plane, the integrated curvature
+changes by $`\varepsilon \int_0^1 c`
+({forward}`TauCeti.SmoothTwoForm.integral_hamiltonianCurvature_pssPlanePerturbation_add_const`),
+which is exactly the change $`\varepsilon \int_0^1 c` of the term $`\varepsilon A_H(x, u)`. The two
+changes cancel in the energy identity, as they must, since the energy itself is unchanged.
 
-The curvature of `k` is the exterior derivative `∂_s k_t - ∂_t k_s` of a one-form on the domain,
-the same for every target. Its integral is computed once, for a symplectic vector space, from the
-energy identity on the disc `‖w‖ ≤ exp (4π)` along a constant map
-(`TauCeti.SymplecticForm.integral_hamiltonianCurvature_pssPlanePerturbation_const`). The
-vector-space curvature statements are the specializations of the manifold ones to the constant
-form `TauCeti.SymplecticForm.constSmooth`.
+The curvature of $`k` is the exterior derivative $`\partial_s k_t - \partial_t k_s` of a one-form on
+the domain, the same for every target. Its integral is computed once, for a symplectic vector space,
+from the energy identity on the disc $`\|w\| \le \exp (4\pi)` along a constant map
+({forward}`TauCeti.SymplecticForm.integral_hamiltonianCurvature_pssPlanePerturbation_const`). The
+vector-space curvature statements are the specializations of the manifold ones to the constant form
+{name}`TauCeti.SymplecticForm.constSmooth`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   curvature of Hamiltonian perturbations and the energy identity.
 -/
 
@@ -71,7 +74,7 @@ namespace Floer.PSSPlane
 variable {M : Type*}
 
 /-- The components of the perturbation of a target-independent Hamiltonian, as functions of the
-domain point alone: their values at any target point `y`. -/
+domain point alone: their values at any target point {lean}`y`. -/
 private theorem perturbation_const_target_fun (p : PSSPlane) (c : ℝ → ℝ) (y : M) (v : ℂ) :
     (fun z (x : M) ↦ p.perturbation (fun t (_ : M) ↦ c t) (Complex.equivRealProdCLM.symm z) x v) =
       fun z _ ↦ p.perturbation (fun t (_ : M) ↦ c t) (Complex.equivRealProdCLM.symm z) y v := by
@@ -79,7 +82,7 @@ private theorem perturbation_const_target_fun (p : PSSPlane) (c : ℝ → ℝ) (
   rw [perturbation_const_target p c _ x y]
 
 /-- The components of the normalized perturbation are the components of the original one plus
-those of the perturbation of the normalizing function, evaluated at any target point `y`. -/
+those of the perturbation of the normalizing function, evaluated at any target point {lean}`y`. -/
 private theorem perturbation_add_const_fun (p : PSSPlane) (H : ℝ → M → ℝ) (c : ℝ → ℝ) (y : M)
     (v : ℂ) :
     (fun z x ↦ p.perturbation (fun t y ↦ H t y + c t) (Complex.equivRealProdCLM.symm z) x v) =
@@ -101,8 +104,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {p : PSSPlane}
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Normalizing the Hamiltonian does not change the Floer equation on a PSS plane.** The
-perturbed derivative `du - X_K` of any map is the same for the Hamiltonians `H` and `H + c`. -/
+/-- *Normalizing the Hamiltonian does not change the Floer equation on a PSS plane.* The perturbed
+derivative $`du - X_K` of any map is the same for the Hamiltonians {lean}`H` and $`H + c`. -/
 @[simp]
 theorem perturbedFDeriv_pssPlanePerturbation_add_const (ω : SymplecticForm V) (H : ℝ → V → ℝ)
     (c : ℝ → ℝ) (u : ℝ × ℝ → V) :
@@ -115,7 +118,7 @@ theorem perturbedFDeriv_pssPlanePerturbation_add_const (ω : SymplecticForm V) (
   rw [perturbation_add_const_fun p H c 0, perturbation_add_const_fun p H c 0,
     perturbedFDeriv_add_const]
 
-/-- **Normalizing the Hamiltonian does not change the energy density on a PSS plane.** -/
+/-- *Normalizing the Hamiltonian does not change the energy density on a PSS plane.* -/
 @[simp]
 theorem floerEnergyDensity_pssPlanePerturbation_add_const (ω : SymplecticForm V) (H : ℝ → V → ℝ)
     (c : ℝ → ℝ) (u : ℝ × ℝ → V) :
@@ -143,9 +146,10 @@ theorem hamiltonianCurvature_pssPlanePerturbation_const_target (ω : SymplecticF
   rw [perturbation_const_target_fun p c x, perturbation_const_target_fun p c x,
     hamiltonianCurvature_const, hamiltonianCurvature_const]
 
-/-- **The integrated curvature of a normalization on a PSS plane.** For a period-one `C¹` function
-`c` of time, the curvature of the perturbation of the target-independent Hamiltonian `c` on a PSS
-plane with end sign `ε` integrates over the plane to `ε ∫₀¹ c`, along any map `u`. -/
+/-- *The integrated curvature of a normalization on a PSS plane.* For a period-one $`C^1` function
+{lean}`c` of time, the curvature of the perturbation of the target-independent Hamiltonian {lean}`c`
+on a PSS plane with end sign $`\varepsilon` integrates over the plane to $`\varepsilon \int_0^1 c`,
+along any map {lean}`u`. -/
 theorem integral_hamiltonianCurvature_pssPlanePerturbation_const (ω : SymplecticForm V)
     (hc : Periodic c 1) (hcs : ContDiff ℝ 1 c) (u : ℝ × ℝ → V) :
     ∫ z, ω.hamiltonianCurvature
@@ -192,9 +196,9 @@ variable {E G M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I (⊤ : ℕ∞) M]
   {p : PSSPlane} {H : ℝ → M → ℝ} {c : ℝ → ℝ}
 
-/-- **Normalizing the Hamiltonian does not change the Floer equation on a PSS plane, for a
-manifold target.** The perturbed derivative `du - X_K` of any map into `M` is the same for the
-Hamiltonians `H` and `H + c`. -/
+/-- *Normalizing the Hamiltonian does not change the Floer equation on a PSS plane, for a
+manifold target.* The perturbed derivative $`du - X_K` of any map into {lean}`M` is the same for the
+Hamiltonians {lean}`H` and $`H + c`. -/
 @[simp]
 theorem perturbedMFDeriv_pssPlanePerturbation_add_const (ω : SmoothTwoForm I M) (H : ℝ → M → ℝ)
     (c : ℝ → ℝ) (u : ℝ × ℝ → M) :
@@ -207,8 +211,8 @@ theorem perturbedMFDeriv_pssPlanePerturbation_add_const (ω : SmoothTwoForm I M)
   rw [perturbation_add_const_fun p H c (u 0), perturbation_add_const_fun p H c (u 0),
     perturbedMFDeriv_add_const]
 
-/-- **Normalizing the Hamiltonian does not change the energy density on a PSS plane, for a
-manifold target.** -/
+/-- *Normalizing the Hamiltonian does not change the energy density on a PSS plane, for a
+manifold target.* -/
 @[simp]
 theorem floerEnergyDensity_pssPlanePerturbation_add_const (ω : SmoothTwoForm I M)
     (H : ℝ → M → ℝ) (c : ℝ → ℝ) (u : ℝ × ℝ → M) :
@@ -236,10 +240,10 @@ theorem hamiltonianCurvature_pssPlanePerturbation_const_target (ω : SmoothTwoFo
   rw [perturbation_const_target_fun p c x, perturbation_const_target_fun p c x,
     hamiltonianCurvature_const, hamiltonianCurvature_const]
 
-/-- **The curvature of the normalized perturbation of a PSS plane, for a manifold target.** At
-every point of the plane, the curvature of the perturbation of the Hamiltonian `H + c` is the
-curvature for `H` plus the curvature of the perturbation of the target-independent Hamiltonian
-`c`. -/
+/-- *The curvature of the normalized perturbation of a PSS plane, for a manifold target.* At
+every point of the plane, the curvature of the perturbation of the Hamiltonian $`H + c` is the
+curvature for {lean}`H` plus the curvature of the perturbation of the target-independent Hamiltonian
+{lean}`c`. -/
 theorem hamiltonianCurvature_pssPlanePerturbation_add_const (ω : SmoothTwoForm I M)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
     (hc : Periodic c 1) (hcs : ContDiff ℝ 1 c) (z : ℝ × ℝ) (x : M) :
@@ -263,10 +267,10 @@ theorem hamiltonianCurvature_pssPlanePerturbation_add_const (ω : SmoothTwoForm 
       (differentiableAt_perturbation_domain hc' hcs' z x Complex.I),
     perturbation_const_target_fun p c x, perturbation_const_target_fun p c x]
 
-/-- **The integrated curvature of a normalization on a PSS plane, for a manifold target.** For a
-period-one `C¹` function `c` of time, the curvature of the perturbation of the target-independent
-Hamiltonian `c` on `M` on a PSS plane with end sign `ε` integrates over the plane to `ε ∫₀¹ c`,
-along any map `u`. -/
+/-- *The integrated curvature of a normalization on a PSS plane, for a manifold target.* For a
+period-one $`C^1` function {lean}`c` of time, the curvature of the perturbation of the
+target-independent Hamiltonian {lean}`c` on {lean}`M` on a PSS plane with end sign $`\varepsilon`
+integrates over the plane to $`\varepsilon \int_0^1 c`, along any map {lean}`u`. -/
 theorem integral_hamiltonianCurvature_pssPlanePerturbation_const (ω : SmoothTwoForm I M)
     (hc : Periodic c 1) (hcs : ContDiff ℝ 1 c) (u : ℝ × ℝ → M) :
     ∫ z, ω.hamiltonianCurvature
@@ -293,14 +297,15 @@ theorem integral_hamiltonianCurvature_pssPlanePerturbation_const (ω : SmoothTwo
   exact stdComplexSymplecticForm.integral_hamiltonianCurvature_pssPlanePerturbation_const hc hcs
     fun _ ↦ 0
 
-/-- **Normalizing the Hamiltonian shifts the integrated curvature of a PSS plane, for a manifold
-target.** Along a map whose curvature for `H` is integrable over the plane, the integrated
-curvature of the perturbation of the Hamiltonian `H + c` on a PSS plane with end sign `ε` is the
-integrated curvature for `H` plus `ε ∫₀¹ c`. Since the capped action of every loop changes by
-`∫₀¹ c` (`TauCeti.cappedLoopAction_add_const`), this is also the change of the term `ε A_H(x, u)`
-of the energy identity
-`SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`, so the two
-changes cancel and the energy identity for `H + c` is the one for `H`. -/
+/-- *Normalizing the Hamiltonian shifts the integrated curvature of a PSS plane, for a manifold
+target.* Along a map whose curvature for {lean}`H` is integrable over the plane, the integrated
+curvature of the perturbation of the Hamiltonian $`H + c` on a PSS plane with end sign
+$`\varepsilon` is the integrated curvature for {lean}`H` plus $`\varepsilon \int_0^1 c`. Since the
+capped action of every loop changes by $`\int_0^1 c`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Capped")}`TauCeti.cappedLoopAction_add_const`),
+this is also the change of the term $`\varepsilon A_H(x, u)` of the energy identity
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Plane.CappedAction")}`TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_eq`,
+so the two changes cancel and the energy identity for $`H + c` is the one for {lean}`H`. -/
 theorem integral_hamiltonianCurvature_pssPlanePerturbation_add_const (ω : SmoothTwoForm I M)
     (hH : Periodic H 1) (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H))
     (hc : Periodic c 1) (hcs : ContDiff ℝ 1 c) {u : ℝ × ℝ → M}
@@ -336,10 +341,10 @@ open Floer
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {p : PSSPlane} {H : ℝ → V → ℝ} {c : ℝ → ℝ}
 
-/-- **The curvature of the normalized perturbation of a PSS plane.** At every point of the plane,
-the curvature of the perturbation of the Hamiltonian `H + c` is the curvature for `H` plus the
-curvature of the perturbation of the target-independent Hamiltonian `c`. This is the vector-space
-case of `SmoothTwoForm.hamiltonianCurvature_pssPlanePerturbation_add_const`. -/
+/-- *The curvature of the normalized perturbation of a PSS plane.* At every point of the plane, the
+curvature of the perturbation of the Hamiltonian $`H + c` is the curvature for {lean}`H` plus the
+curvature of the perturbation of the target-independent Hamiltonian {lean}`c`. This is the
+vector-space case of {name}`SmoothTwoForm.hamiltonianCurvature_pssPlanePerturbation_add_const`. -/
 theorem hamiltonianCurvature_pssPlanePerturbation_add_const (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) (hc : Periodic c 1)
     (hcs : ContDiff ℝ 1 c) (z : ℝ × ℝ) (x : V) :
@@ -358,11 +363,11 @@ theorem hamiltonianCurvature_pssPlanePerturbation_add_const (ω : SymplecticForm
   simp only [hamiltonianCurvature_constSmooth] at h
   exact h
 
-/-- **Normalizing the Hamiltonian shifts the integrated curvature of a PSS plane.** Along a map
-whose curvature for `H` is integrable over the plane, the integrated curvature of the perturbation
-of the Hamiltonian `H + c` on a PSS plane with end sign `ε` is the integrated curvature for `H`
-plus `ε ∫₀¹ c`. This is the vector-space case of
-`SmoothTwoForm.integral_hamiltonianCurvature_pssPlanePerturbation_add_const`. -/
+/-- *Normalizing the Hamiltonian shifts the integrated curvature of a PSS plane.* Along a map whose
+curvature for {lean}`H` is integrable over the plane, the integrated curvature of the perturbation
+of the Hamiltonian $`H + c` on a PSS plane with end sign $`\varepsilon` is the integrated curvature
+for {lean}`H` plus $`\varepsilon \int_0^1 c`. This is the vector-space case of
+{name}`SmoothTwoForm.integral_hamiltonianCurvature_pssPlanePerturbation_add_const`. -/
 theorem integral_hamiltonianCurvature_pssPlanePerturbation_add_const (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) (hc : Periodic c 1)
     (hcs : ContDiff ℝ 1 c) {u : ℝ × ℝ → V}

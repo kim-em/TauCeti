@@ -9,63 +9,68 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.End.Lift
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing
 public import TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart.APriori
 
+set_option doc.verso true
+
 /-!
 # Uniform neck and end bounds near a broken PSS plane
 
-Let `u` be a PSS plane on `ℂ`, in the real coordinates `ℝ × ℝ ≃ ℂ`, and let `v` be a Floer
-cylinder breaking off its end at a nondegenerate orbit `x`, with far orbit `x₊`. The end is read in
-the end lift `φ(s, t) = exp (2π (s + i t))` of the positive plane
-(`TauCeti.Floer.PSSPlane.cylindricalEndLift`), which serves both planes. The pre-glued planes
-`w_R = TauCeti.Floer.PSSPlane.preglueEnd x u v R` are `u` up to the height `R - 1` of the end and
-the translate `v(s - 2R, t)` beyond `R + 1`. To apply the gluing theorem to a sequence of maps `w_k`
-on the plane converging to the broken plane `(u, v)`, one needs gluing parameters `R_k` for which
-the differences `w_k - w_{R_k}` are small, and for that, uniform exponential bounds on the neck and
-on the end of `w_k`. This file proves these bounds, for `C³` maps on the plane whose readings
-`w_k ∘ φ` solve the Floer equation `∂_s w + J_t(w) (∂_t w - X_{H_t}(w)) = 0` beyond a height `R₁`,
-with values there in a compact set `K` on which the structures are tame, in a symplectic inner
-product space `(V, ω)`. For the positive plane of a Hamiltonian `H` the datum of the end is
-`H(t) dt`; for the negative plane it is `-H(-t) dt`
-(`TauCeti.Floer.PSSPlane.perturbation_negative`). A PSS plane whose perturbation is `H(t) dt` on
-its end solves it there by
-`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift`.
+Let $`u` be a PSS plane on $`\mathbb{C}`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, and let $`v` be a Floer cylinder breaking off its
+end at a nondegenerate orbit $`x`, with far orbit $`x_+`. The end is read in the end lift
+$`\varphi(s, t) = \exp(2\pi (s + i t))` of the positive plane
+({name}`TauCeti.Floer.PSSPlane.cylindricalEndLift`), which serves both planes. The pre-glued planes
+$`w_R = \operatorname{preglueEnd}(x, u, v, R)` ({name}`TauCeti.Floer.PSSPlane.preglueEnd`) are $`u`
+up to the height $`R - 1` of the end and the translate $`v(s - 2R, t)` beyond $`R + 1`. To apply the
+gluing theorem to a sequence of maps $`w_k` on the plane converging to the broken plane $`(u, v)`,
+one needs gluing parameters $`R_k` for which the differences $`w_k - w_{R_k}` are small, and for
+that, uniform exponential bounds on the neck and on the end of $`w_k`. This file proves these
+bounds, for $`C^3` maps on the plane whose readings $`w_k \circ \varphi` solve the Floer equation
+$`\partial_s w + J_t(w) (\partial_t w - X_{H_t}(w)) = 0` beyond a height $`R_1`, with values there
+in a compact set $`K` on which the structures are tame, in a symplectic inner product space
+$`(V, \omega)`. For the positive plane of a Hamiltonian $`H` the datum of the end is $`H(t)\, dt`;
+for the negative plane it is $`-H(-t)\, dt` ({name}`TauCeti.Floer.PSSPlane.perturbation_negative`).
+A PSS plane whose perturbation is $`H(t)\, dt` on its end solves it there by
+{name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift`.
 
-The hypotheses say that the neck and the end are thin: for every `δ > 0` and every large `T`, for
-all large `k`, the reading `w_k ∘ φ` is `δ`-close to an orbit and has energy at most `δ` on the
-neck `[T, 2 R_k - T] × [0, 1]`, near `x`, and on every window `[2 R_k + T, b] × [0, 1]` beyond the
-neck, near `x₊`. Then, with constants `C`, `κ > 0` and `ρ ≥ 0` independent of `k`, for all large
-`k` the distance `‖w_k(φ(s, t)) - y(t)‖ + ‖d(w_k ∘ φ)(s, t) - dt ⊗ X_{H_t}(y(t))‖` to the
-stationary cylinder over the orbit `y` is at most `C e^{-κ (R_k - |s - R_k|)}` for `y = x` on the
-neck `|s - R_k| ≤ R_k - ρ`, and at most `C e^{-κ (s - 2 R_k)}` for `y = x₊` and `s ≥ 2 R_k + ρ`
-(in the namespace `TauCeti.Floer.PSSPlane`,
-`exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck`).
+The hypotheses say that the neck and the end are thin: for every $`\delta > 0` and every large $`T`,
+for all large $`k`, the reading $`w_k \circ \varphi` is $`\delta`-close to an orbit and has energy
+at most $`\delta` on the neck $`[T, 2 R_k - T] \times [0, 1]`, near $`x`, and on every window
+$`[2 R_k + T, b] \times [0, 1]` beyond the neck, near $`x_+`. Then, with constants $`C`,
+$`\kappa > 0` and $`\rho \ge 0` independent of $`k`, for all large $`k` the distance
+$`\|w_k(\varphi(s, t)) - y(t)\| + \|d(w_k \circ \varphi)(s, t) - dt \otimes X_{H_t}(y(t))\|` to the
+stationary cylinder over the orbit $`y` is at most $`C e^{-\kappa (R_k - |s - R_k|)}` for $`y = x`
+on the neck $`|s - R_k| \le R_k - \rho`, and at most $`C e^{-\kappa (s - 2 R_k)}` for $`y = x_+` and
+$`s \ge 2 R_k + \rho` (in the namespace {name}`TauCeti.Floer.PSSPlane`,
+{forward}`TauCeti.Floer.PSSPlane.exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck`).
 These are the bounds along a cylindrical end of
-`TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart.APriori`, for the readings in `φ`, which are
-`C³` and of period one in `t`. They are the PSS-plane counterparts of the neck bounds of a broken
-pair of pants, in the namespace `TauCeti.SymplecticForm`,
-`exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck`.
+{module}`TauCeti.Geometry.Symplectic.Floer.Pregluing.EndChart.APriori`, for the readings in
+$`\varphi`, which are $`C^3` and of period one in $`t`. They are the PSS-plane counterparts of the
+neck bounds of a broken pair of pants, in the namespace {name}`TauCeti.SymplecticForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.APriori")}`TauCeti.SymplecticForm.exists_pos_eventually_norm_comp_positiveEndChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck`.
 
 The same bounds hold for planes given by the equation on the plane itself (in the namespace
-`TauCeti.SymplecticForm`,
-`exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck`). Let `𝔎`
-be a perturbation of the positive plane that is the cylindrical datum `H(t) dt` on the part
-`s ≥ T₀` of the end, such as the PSS perturbation `TauCeti.Floer.PSSPlane.perturbation`, and let
-the planes `w_k` be `C³` and solve the Floer equation `(dw - X_𝔎)^{0,1} = 0` only on a part
-`‖z‖ > r` of the end, with values in `K` there, for the cylindrical structures `J_t(w)` with `t`
-the angular coordinate of `z`. Beyond a height `a ≥ T₀`, the readings `w_k ∘ φ` then solve the
-Floer equation of `(J, H)`
-(`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift`),
+{name}`TauCeti.SymplecticForm`,
+{forward}`TauCeti.Floer.PSSPlane.exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck`).
+Let $`\mathfrak{K}` be a perturbation of the positive plane that is the cylindrical datum
+$`H(t)\, dt` on the part $`s \ge T_0` of the end, such as the PSS perturbation
+{name}`TauCeti.Floer.PSSPlane.perturbation`, and let the planes $`w_k` be $`C^3` and solve the Floer
+equation $`(dw - X_{\mathfrak{K}})^{0,1} = 0` only on a part $`\|z\| > r` of the end, with values in
+$`K` there, for the cylindrical structures $`J_t(w)` with $`t` the angular coordinate of $`z`.
+Beyond a height $`a \ge T_0`, the readings $`w_k \circ \varphi` then solve the Floer equation of
+$`(J, H)`
+({name}`TauCeti.SymplecticForm.isComplexLinearMap_perturbedFDeriv_comp_realChart_cylindricalEndLift`),
 so the bounds are again those along a cylindrical end.
 
 That the neck and the end of a sequence of planes converging to a broken PSS plane are thin is
-proved in `TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.ThinNeck`, by the energy accounting
-and the isolation of the orbits along the sequence.
+proved in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Plane.Pregluing.ThinNeck`, by the
+energy accounting and the isolation of the orbits along the sequence.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   gluing of Floer cylinders to the ends of the PSS planes.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the a priori estimates behind the gluing
   theorem.
 -/
@@ -82,25 +87,28 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {W : Set (ℝ × V)} {K : Set V}
 
 open SymplecticForm in
-/-- **Uniform bounds on the neck and beyond it near a broken PSS plane.** Let `H` be a `C³`
-Hamiltonian of period one in time and `J_t(y)` a family of almost complex structures of period
-one, `C²` on an open set `W ⊇ ℝ × K` and tamed by `ω` on a compact set `K`, and let `x` and `x₊` be
-orbits of `H` with `x(1) = x(0)` and `x₊(1) = x₊(0)` whose linearized return maps have no fixed
-vector, as in
-`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`.
-Let `w_k` be `C³` maps on the plane whose readings `w_k ∘ φ` in the end lift `φ` of the positive
-plane take values in `K` and solve the Floer equation of `(J, H)` beyond the height `R₁`, and let
-`R_k ≥ 0` be gluing parameters, such that for every `δ > 0` and every large `T`, for all large `k`:
+/-- *Uniform bounds on the neck and beyond it near a broken PSS plane.* Let {lean}`H` be a $`C^3`
+Hamiltonian of period one in time and $`J_t(y)` a family of almost complex structures of period one,
+$`C^2` on an open set $`W \supseteq \mathbb{R} \times K` and tamed by {lean}`ω` on a compact set
+{lean}`K`, and let {lean}`x` and $`x_+` be orbits of {lean}`H` with $`x(1) = x(0)` and
+$`x_+(1) = x_+(0)` whose linearized return maps have no fixed vector, as in
+{name}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`.
+Let $`w_k` be $`C^3` maps on the plane whose readings $`w_k \circ \varphi` in the end lift
+$`\varphi` of the positive plane take values in {lean}`K` and solve the Floer equation of $`(J, H)`
+beyond the height {lean}`R₁`, and let $`R_k \ge 0` be gluing parameters, such that for every
+$`\delta > 0` and every large $`T`, for all large $`k`:
 
-* on the neck `[T, 2 R_k - T] × [0, 1]`, the reading is `δ`-close to `x` and has energy at most
-  `δ`;
-* on every window `[2 R_k + T, b] × [0, 1]` beyond the neck, the reading is `δ`-close to `x₊` and
-  has energy at most `δ`.
+* on the neck $`[T, 2 R_k - T] \times [0, 1]`, the reading is $`\delta`-close to {lean}`x` and has
+  energy at most $`\delta`;
+* on every window $`[2 R_k + T, b] \times [0, 1]` beyond the neck, the reading is $`\delta`-close to
+  $`x_+` and has energy at most $`\delta`.
 
-Then there are `C`, `κ > 0` and `ρ ≥ 0` such that, for all large `k` and `t ∈ [0, 1]`, the
-distance `‖w_k(φ(s, t)) - y(t)‖ + ‖d(w_k ∘ φ)(s, t) - dt ⊗ X_{H_t}(y(t))‖` to the stationary
-cylinder over the orbit `y` is at most `C e^{-κ (R_k - |s - R_k|)}` for `y = x` and
-`|s - R_k| ≤ R_k - ρ`, and at most `C e^{-κ (s - 2 R_k)}` for `y = x₊` and `s ≥ 2 R_k + ρ`. -/
+Then there are $`C`, $`\kappa > 0` and $`\rho \ge 0` such that, for all large $`k` and
+$`t \in [0, 1]`, the distance
+$`\|w_k(\varphi(s, t)) - y(t)\| + \|d(w_k \circ \varphi)(s, t) - dt \otimes X_{H_t}(y(t))\|` to the
+stationary cylinder over the orbit $`y` is at most $`C e^{-\kappa (R_k - |s - R_k|)}` for $`y = x`
+and $`|s - R_k| \le R_k - \rho`, and at most $`C e^{-\kappa (s - 2 R_k)}` for $`y = x_+` and
+$`s \ge 2 R_k + \rho`. -/
 theorem exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck
     {ι : Type*} {l : Filter ι}
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)
@@ -158,24 +166,28 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {ω : SymplecticForm V} {H : ℝ → V → ℝ} {J : ℝ → V → AlmostComplexStructure V}
   {W : Set (ℝ × V)} {K : Set V} {𝔎 : ℂ → V → ℂ →L[ℝ] ℝ} {T₀ r : ℝ}
 
-/-- **Uniform bounds on the neck and the end near a broken PSS plane.** Let `H` be a `C³`
-Hamiltonian of period one in time and `J_t(y)` a family of almost complex structures of period one,
-`C²` on an open set `W ⊇ ℝ × K` and tamed by `ω` on a compact set `K`, and let `x` and `x₊` be
-orbits of `H` with `x(1) = x(0)` and `x₊(1) = x₊(0)` whose linearized return maps have no fixed
-vector, as in
-`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`.
-Let `𝔎` be a perturbation of the positive plane that is `H(t) dt` on the part `s ≥ T₀` of the end,
-and let `w_k` be `C³` maps on a part `‖z‖ > r` of the end of the plane, with values in `K`, solving
-the Floer equation `(dw - X_𝔎)^{0,1} = 0` there for the structures `J_t(w)`, where `t` is the
-angular coordinate of `z`. Let `R_k ≥ 0` be gluing parameters such that for every `δ > 0` and every
-large `T`, for all large `k`, the reading `w_k ∘ φ` in the end lift `φ` of the positive plane is
-`δ`-close to `x` and has energy at most `δ` on the neck `[T, 2 R_k - T] × [0, 1]`, and is `δ`-close
-to `x₊` and has energy at most `δ` on every window `[2 R_k + T, b] × [0, 1]` beyond it.
+/-- *Uniform bounds on the neck and the end near a broken PSS plane.* Let {lean}`H` be a $`C^3`
+Hamiltonian of period one in time and $`J_t(y)` a family of almost complex structures of period one,
+$`C^2` on an open set $`W \supseteq \mathbb{R} \times K` and tamed by {lean}`ω` on a compact set
+{lean}`K`, and let {lean}`x` and $`x_+` be orbits of {lean}`H` with $`x(1) = x(0)` and
+$`x_+(1) = x_+(0)` whose linearized return maps have no fixed vector, as in
+{name}`TauCeti.SymplecticForm.exists_pos_forall_norm_sub_add_norm_fderiv_sub_smulRight_le_mul_exp_min`.
+Let {lean}`𝔎` be a perturbation of the positive plane that is $`H(t)\, dt` on the part $`s \ge T_0`
+of the end, and let $`w_k` be $`C^3` maps on a part $`\|z\| > r` of the end of the plane, with
+values in {lean}`K`, solving the Floer equation $`(dw - X_{\mathfrak{K}})^{0,1} = 0` there for the
+structures $`J_t(w)`, where $`t` is the angular coordinate of $`z`. Let $`R_k \ge 0` be gluing
+parameters such that for every $`\delta > 0` and every large $`T`, for all large $`k`, the reading
+$`w_k \circ \varphi` in the end lift $`\varphi` of the positive plane is $`\delta`-close to
+{lean}`x` and has energy at most $`\delta` on the neck $`[T, 2 R_k - T] \times [0, 1]`, and is
+$`\delta`-close to $`x_+` and has energy at most $`\delta` on every window
+$`[2 R_k + T, b] \times [0, 1]` beyond it.
 
-Then there are `C`, `κ > 0` and `ρ ≥ 0` such that, for all large `k` and `t ∈ [0, 1]`, the distance
-`‖w_k(φ(s, t)) - y(t)‖ + ‖d(w_k ∘ φ)(s, t) - dt ⊗ X_{H_t}(y(t))‖` to the stationary cylinder over
-the orbit `y` is at most `C e^{-κ (R_k - |s - R_k|)}` for `y = x` and `|s - R_k| ≤ R_k - ρ`, and at
-most `C e^{-κ (s - 2 R_k)}` for `y = x₊` and `s ≥ 2 R_k + ρ`. -/
+Then there are $`C`, $`\kappa > 0` and $`\rho \ge 0` such that, for all large $`k` and
+$`t \in [0, 1]`, the distance
+$`\|w_k(\varphi(s, t)) - y(t)\| + \|d(w_k \circ \varphi)(s, t) - dt \otimes X_{H_t}(y(t))\|` to the
+stationary cylinder over the orbit $`y` is at most $`C e^{-\kappa (R_k - |s - R_k|)}` for $`y = x`
+and $`|s - R_k| \le R_k - \rho`, and at most $`C e^{-\kappa (s - 2 R_k)}` for $`y = x_+` and
+$`s \ge 2 R_k + \rho`. -/
 theorem exists_pos_eventually_norm_comp_realChart_sub_add_norm_fderiv_sub_smulRight_le_of_neck
     {ι : Type*} {l : Filter ι}
     (hH : ContDiff ℝ 3 (uncurry H)) (hHper : Periodic H 1) (hW : IsOpen W)

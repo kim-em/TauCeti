@@ -12,49 +12,57 @@ import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Curvature
 import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Analysis.Calculus.ContDiff.Pi
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a negative PSS plane in terms of the action of its end
 
-Let `K` be the perturbation `TauCeti.Floer.negativePlanePerturbation H` of the negative PSS plane
-with period-one output Hamiltonian `H`, on a symplectic vector space `(V, ω)`. It vanishes on the
-pole disc and is `H(t) dt` on the part `-s ≥ 2` of the end at `∞`, whose end lift is
-`φ(z) = 2 exp (-2πz)`. For a map `u` which is `C²` on the plane, write `ℓ_R(t) = u(φ(-R + i t))`
-for its loop along the circle `-s = R` of the end; this circle bounds the disc
-`D_R = {‖w‖ ≤ 2 exp (2πR)}`. This file rewrites the energy identity of the negative plane on
-discs (`SymplecticForm.integral_floerEnergyDensity_negativePlanePerturbation_closedBall`) with the
-Hamiltonian action `A_H(x) = a(x) + ∫₀¹ H(t, x(t)) dt`
-(`TauCeti.SymplecticForm.hamiltonianAction`): for `R ≥ 2`,
+Let $`K` be the perturbation {forward_lean}`TauCeti.Floer.negativePlanePerturbation H` of the
+negative PSS plane with period-one output Hamiltonian $`H`, on a symplectic vector space
+$`(V, \omega)`. It vanishes on the pole disc and is $`H(t)\,dt` on the part $`-s \ge 2` of the end
+at $`\infty`, whose end lift is $`\varphi(z) = 2 \exp(-2\pi z)`. For a map $`u` which is $`C^2` on
+the plane, write $`\mathcal{l}_R(t) = u(\varphi(-R + i t))` for its loop along the circle $`-s = R`
+of the end; this circle bounds the disc $`D_R = \{\|w\| \le 2 \exp(2\pi R)\}`. This file rewrites
+the energy identity of the negative plane on discs
+({name (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_negativePlanePerturbation_closedBall)}`SymplecticForm.integral_floerEnergyDensity_negativePlanePerturbation_closedBall`)
+with the Hamiltonian action $`A_H(x) = a(x) + \int_0^1 H(t, x(t))\,dt`
+({name}`TauCeti.SymplecticForm.hamiltonianAction`): for $`R \ge 2`,
 
-`∫_{D_R} E = -A_H(ℓ_R) - ∫_ℂ R_K(u)`
+$`\int_{D_R} E = -A_H(\mathcal{l}_R) - \int_{\mathbb{C}} R_K(u)`
 
-(`integral_floerEnergyDensity_negativePlanePerturbation_closedBall_eq_neg_hamiltonianAction`). The
-symplectic area of `u` over `D_R` is minus the loop area of `ℓ_R`, by Stokes' formula on a disc
-(`SymplecticForm.integral_symplecticForm_fderiv_closedBall_eq_neg_loopArea`): the end coordinate
-`t` runs clockwise around the circle. The curvature integral over `D_R` is the curvature integral
-over the whole plane, because the curvature vanishes on the part `-s > 2` of the end.
+({forward (full := TauCeti.SymplecticForm.integral_floerEnergyDensity_negativePlanePerturbation_closedBall_eq_neg_hamiltonianAction)}`integral_floerEnergyDensity_negativePlanePerturbation_closedBall_eq_neg_hamiltonianAction`).
+The symplectic area of $`u` over $`D_R` is minus the loop area of $`\mathcal{l}_R`, by Stokes'
+formula on a disc
+({forward (full := TauCeti.SymplecticForm.integral_symplecticForm_fderiv_closedBall_eq_neg_loopArea)}`SymplecticForm.integral_symplecticForm_fderiv_closedBall_eq_neg_loopArea`):
+the end coordinate $`t` runs clockwise around the circle. The curvature integral over $`D_R` is the
+curvature integral over the whole plane, because the curvature vanishes on the part $`-s > 2` of the
+end.
 
-For a solution of the Floer equation `(du - X_K)^{0,1} = 0` with almost complex structures tamed
-by `ω` the energy density is nonnegative, so if `|H| ≤ B` the action of every end loop satisfies
-`A_H(ℓ_R) ≤ B` for `R ≥ 2` (`SymplecticForm.hamiltonianAction_le_of_negativePlanePerturbation`).
-If the actions `A_H(ℓ_R)` converge to `a` as `R → ∞`, the energy of the solution over the whole
-plane is
+For a solution of the Floer equation $`(du - X_K)^{0,1} = 0` with almost complex structures tamed by
+$`\omega` the energy density is nonnegative, so if $`|H| \le B` the action of every end loop
+satisfies $`A_H(\mathcal{l}_R) \le B` for $`R \ge 2`
+({forward (full := TauCeti.SymplecticForm.hamiltonianAction_le_of_negativePlanePerturbation)}`SymplecticForm.hamiltonianAction_le_of_negativePlanePerturbation`).
+If the actions $`A_H(\mathcal{l}_R)` converge to $`a` as $`R \to \infty`, the energy of the solution
+over the whole plane is
 
-`E(u) = -a - ∫_ℂ R_K(u)`
+$`E(u) = -a - \int_{\mathbb{C}} R_K(u)`
 
-(`SymplecticForm.lintegral_floerEnergyDensity_negativePlanePerturbation_eq`), hence at most
-`B - a`, and `a ≤ B` (`SymplecticForm.le_of_tendsto_hamiltonianAction_negativePlanePerturbation`).
+({forward (full := TauCeti.SymplecticForm.lintegral_floerEnergyDensity_negativePlanePerturbation_eq)}`SymplecticForm.lintegral_floerEnergyDensity_negativePlanePerturbation_eq`),
+hence at most $`B - a`, and $`a \le B`
+({forward (full := TauCeti.SymplecticForm.le_of_tendsto_hamiltonianAction_negativePlanePerturbation)}`SymplecticForm.le_of_tendsto_hamiltonianAction_negativePlanePerturbation`).
 On a vector space target the plane itself is the cap of its output orbit, so these are the action
 and energy bounds of the negative planes counted by the Piunikhin–Salamon–Schwarz map: the outputs
-of such planes have action at most `B`, and the energy of a plane with output action `a` is at
-most `B - a`.
+of such planes have action at most $`B`, and the energy of a plane with output action $`a` is at
+most $`B - a`.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   energy of the perturbed planes of the PSS maps.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, on the
   energy identity for Hamiltonian perturbations.
 -/
 
@@ -77,10 +85,11 @@ private theorem measurableSet_preimage_closedBall (R : ℝ) :
       Metric.closedBall 0 (2 * Real.exp (2 * π * R))) :=
   (Metric.isClosed_closedBall.preimage Complex.equivRealProdCLM.symm.continuous).measurableSet
 
-/-- **Stokes' formula on the discs of the negative plane.** For a `C²` map `u`, the symplectic
-area of `u` over the disc `‖w‖ ≤ 2 exp (2πR)` bounded by the circle `-s = R` of the end at `∞` is
-minus the loop area of the loop `t ↦ u(φ(-R + i t))`, where `φ(z) = 2 exp (-2πz)` is the end
-lift: the end coordinate `t` runs clockwise around the circle. -/
+/-- *Stokes' formula on the discs of the negative plane.* For a $`C^2` map {lean}`u`, the symplectic
+area of {lean}`u` over the disc $`\|w\| \le 2 \exp(2\pi R)` bounded by the circle $`-s = R` of the
+end at $`\infty` is minus the loop area of the loop $`t \mapsto u(\varphi(-R + i t))`, where
+$`\varphi(z) = 2 \exp(-2\pi z)` is the end lift: the end coordinate $`t` runs clockwise around the
+circle. -/
 theorem integral_symplecticForm_fderiv_closedBall_eq_neg_loopArea (ω : SymplecticForm V)
     {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u) (R : ℝ) :
     ∫ z in Complex.equivRealProdCLM.symm ⁻¹' Metric.closedBall 0 (2 * Real.exp (2 * π * R)),
@@ -115,8 +124,8 @@ theorem integral_symplecticForm_fderiv_closedBall_eq_neg_loopArea (ω : Symplect
   simpa only [Complex.measurableEquivRealProd_apply, Complex.equivRealProdCLM_apply,
     Function.comp_apply] using h
 
-/-- Far out on the end at `∞`, off the disc `‖w‖ ≤ 2 exp (2πR)` for some `R ≥ 2`, the negative
-plane perturbation is cylindrical and its curvature vanishes. -/
+/-- Far out on the end at $`\infty`, off the disc $`\|w\| \le 2 \exp(2\pi R)` for some $`R \ge 2`,
+the negative plane perturbation is cylindrical and its curvature vanishes. -/
 private theorem hamiltonianCurvature_negativePlanePerturbation_eq_zero (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {R : ℝ} (hR : 2 ≤ R) {z : ℝ × ℝ}
     (hz : z ∉ Complex.equivRealProdCLM.symm ⁻¹' Metric.closedBall 0 (2 * Real.exp (2 * π * R)))
@@ -146,8 +155,8 @@ private theorem hamiltonianCurvature_negativePlanePerturbation_eq_zero (ω : Sym
     ⟨hw₀, hw₁⟩ hs x
   rwa [pairOfPantsPerturbation_single_inf] at h
 
-/-- For `R ≥ 2`, the curvature integral over the disc `‖w‖ ≤ 2 exp (2πR)` is the curvature
-integral over the whole plane. -/
+/-- For $`R \ge 2`, the curvature integral over the disc $`\|w\| \le 2 \exp(2\pi R)` is the
+curvature integral over the whole plane. -/
 private theorem setIntegral_closedBall_hamiltonianCurvature (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) (u : ℝ × ℝ → V) {R : ℝ} (hR : 2 ≤ R) :
     ∫ z in Complex.equivRealProdCLM.symm ⁻¹' Metric.closedBall 0 (2 * Real.exp (2 * π * R)),
@@ -162,8 +171,8 @@ private theorem setIntegral_closedBall_hamiltonianCurvature (ω : SymplecticForm
   setIntegral_eq_integral_of_forall_compl_eq_zero fun z hz ↦
     hamiltonianCurvature_negativePlanePerturbation_eq_zero ω hH hHs hR hz (u z)
 
-/-- The integrated curvature of the negative plane perturbation is at most `B` in absolute value,
-if `|H| ≤ B`. -/
+/-- The integrated curvature of the negative plane perturbation is at most {lean}`B` in absolute
+value, if $`|H| \le B`. -/
 private theorem abs_integral_hamiltonianCurvature_le (ω : SymplecticForm V) (hH : Periodic H 1)
     (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B) (u : ℝ × ℝ → V) :
     |∫ z, ω.hamiltonianCurvature
@@ -175,14 +184,15 @@ private theorem abs_integral_hamiltonianCurvature_le (ω : SymplecticForm V) (hH
   exact (eNorm_integral_le_lintegral_eNorm _).trans
     (lintegral_enorm_hamiltonianCurvature_negativePlanePerturbation_le ω hH hHs hB u)
 
-/-- **The energy identity on discs of the negative plane, in terms of the action.** Let `K` be
-the negative plane perturbation of a period-one `C¹` Hamiltonian `H`, with components
-`K_s(z) = K(z)(1)` and `K_t(z) = K(z)(i)` in the global coordinate `z = s + i t` of `ℂ`, and let
-`u` be a `C²` map. For `R ≥ 2`, the Floer energy of `u` over the disc `‖w‖ ≤ 2 exp (2πR)` bounded
-by the circle `-s = R` of the end is minus the Hamiltonian action of the loop
-`ℓ_R(t) = u(φ(-R + i t))` along that circle, minus the integrated curvature over the plane:
+/-- *The energy identity on discs of the negative plane, in terms of the action.* Let $`K` be the
+negative plane perturbation of a period-one $`C^1` Hamiltonian {lean}`H`, with components
+$`K_s(z) = K(z)(1)` and $`K_t(z) = K(z)(i)` in the global coordinate $`z = s + i t` of
+$`\mathbb{C}`, and let {lean}`u` be a $`C^2` map. For $`R \ge 2`, the Floer energy of {lean}`u` over
+the disc $`\|w\| \le 2 \exp(2\pi R)` bounded by the circle $`-s = R` of the end is minus the
+Hamiltonian action of the loop $`\mathcal{l}_R(t) = u(\varphi(-R + i t))` along that circle, minus
+the integrated curvature over the plane:
 
-`∫_{D_R} E = -A_H(ℓ_R) - ∫_ℂ R_K(u)`. -/
+$`\int_{D_R} E = -A_H(\mathcal{l}_R) - \int_{\mathbb{C}} R_K(u)`. -/
 theorem integral_floerEnergyDensity_negativePlanePerturbation_closedBall_eq_neg_hamiltonianAction
     (ω : SymplecticForm V) (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {u : ℝ × ℝ → V}
     (hu : ContDiff ℝ 2 u) {R : ℝ} (hR : 2 ≤ R) :
@@ -204,9 +214,11 @@ theorem integral_floerEnergyDensity_negativePlanePerturbation_closedBall_eq_neg_
     setIntegral_closedBall_hamiltonianCurvature ω hH hHs u hR, hamiltonianAction_def]
   ring
 
-/-- **The energy and the action on discs of the negative plane.** If `|H| ≤ B`, then for every
-`R ≥ 2` the Floer energy of a `C²` map `u` over the disc `‖w‖ ≤ 2 exp (2πR)` differs from minus
-the action of its boundary loop `ℓ_R` by at most `B`, uniformly in `R`. -/
+/-- *The energy and the action on discs of the negative plane.* If $`|H| \le B`, then for every
+$`R \ge 2` the Floer energy of a $`C^2` map {lean}`u` over the disc $`\|w\| \le 2 \exp(2\pi R)`
+differs from minus the action of its boundary loop $`\mathcal{l}_R` by at most {lean}`B`, uniformly
+in {lean}`R`.
+-/
 theorem abs_integral_floerEnergyDensity_negativePlanePerturbation_closedBall_add_le
     (ω : SymplecticForm V) (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ}
     (hB : ∀ t x, |H t x| ≤ B) {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u) {R : ℝ} (hR : 2 ≤ R) :
@@ -223,11 +235,12 @@ theorem abs_integral_floerEnergyDensity_negativePlanePerturbation_closedBall_add
     show ∀ x y : ℝ, -x - y + x = -y from fun _ _ ↦ by ring, abs_neg]
   exact abs_integral_hamiltonianCurvature_le ω hH hHs hB u
 
-/-- **The action bound for negative planes.** Let `K` be the negative plane perturbation of a
-period-one `C¹` Hamiltonian `H` with `|H| ≤ B`, and let `u` be a `C²` map which solves the Floer
-equation `(du - X_K)^{0,1} = 0` on the disc `‖w‖ ≤ 2 exp (2πR)`, `R ≥ 2`, for almost complex
-structures `J(z)` tamed by `ω`. Then the action of its loop `ℓ_R(t) = u(φ(-R + i t))` along the
-boundary circle is at most `B`. No convergence of the actions as `R → ∞` is assumed. -/
+/-- *The action bound for negative planes.* Let $`K` be the negative plane perturbation of a
+period-one $`C^1` Hamiltonian {lean}`H` with $`|H| \le B`, and let {lean}`u` be a $`C^2` map which
+solves the Floer equation $`(du - X_K)^{0,1} = 0` on the disc $`\|w\| \le 2 \exp(2\pi R)`,
+$`R \ge 2`, for almost complex structures $`J(z)` tamed by {lean}`ω`. Then the action of its loop
+$`\mathcal{l}_R(t) = u(\varphi(-R + i t))` along the boundary circle is at most {lean}`B`. No
+convergence of the actions as $`R \to \infty` is assumed. -/
 theorem hamiltonianAction_le_of_negativePlanePerturbation (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
     {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u) {R : ℝ} (hR : 2 ≤ R)
@@ -252,13 +265,13 @@ theorem hamiltonianAction_le_of_negativePlanePerturbation (ω : SymplecticForm V
       hR)).2
   linarith
 
-/-- **The energy of a negative plane.** Let `K` be the negative plane perturbation of a
-period-one `C¹` Hamiltonian `H`, and let `u` be a `C²` map which solves the Floer equation
-`(du - X_K)^{0,1} = 0` on the plane for almost complex structures `J(z)` tamed by `ω`. If the
-actions of the loops `ℓ_R(t) = u(φ(-R + i t))` along the circles `-s = R` of the end converge to
-`a` as `R → ∞`, then the energy of `u` is
+/-- *The energy of a negative plane.* Let $`K` be the negative plane perturbation of a period-one
+$`C^1` Hamiltonian {lean}`H`, and let {lean}`u` be a $`C^2` map which solves the Floer equation
+$`(du - X_K)^{0,1} = 0` on the plane for almost complex structures $`J(z)` tamed by {lean}`ω`. If
+the actions of the loops $`\mathcal{l}_R(t) = u(\varphi(-R + i t))` along the circles $`-s = R` of
+the end converge to {lean}`a` as $`R \to \infty`, then the energy of {lean}`u` is
 
-`E(u) = -a - ∫_ℂ R_K(u)`. -/
+$`E(u) = -a - \int_{\mathbb{C}} R_K(u)`. -/
 theorem lintegral_floerEnergyDensity_negativePlanePerturbation_eq (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u)
     {J : ℝ × ℝ → AlmostComplexStructure V} (hJ : ∀ z, ω.Tames (J z))
@@ -330,9 +343,9 @@ theorem lintegral_floerEnergyDensity_negativePlanePerturbation_eq (ω : Symplect
   exact (integral_floerEnergyDensity_negativePlanePerturbation_closedBall_eq_neg_hamiltonianAction ω
     hH hHs hu (R := n + 2) (by linarith [n.cast_nonneg (α := ℝ)])).symm
 
-/-- **The energy bound for a negative plane.** Under the hypotheses of
-`SymplecticForm.lintegral_floerEnergyDensity_negativePlanePerturbation_eq`, if moreover
-`|H| ≤ B`, then the energy of `u` is at most `B - a`. -/
+/-- *The energy bound for a negative plane.* Under the hypotheses of
+{name}`SymplecticForm.lintegral_floerEnergyDensity_negativePlanePerturbation_eq`, if moreover
+$`|H| \le B`, then the energy of {lean}`u` is at most $`B - a`. -/
 theorem lintegral_floerEnergyDensity_negativePlanePerturbation_le (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
     {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u)
@@ -356,11 +369,12 @@ theorem lintegral_floerEnergyDensity_negativePlanePerturbation_le (ω : Symplect
       (fun z x ↦ negativePlanePerturbation H (Complex.equivRealProdCLM.symm z) x Complex.I)
       z (u z)), abs_integral_hamiltonianCurvature_le ω hH hHs hB u]
 
-/-- **The output action bound for a negative plane.** Let `K` be the negative plane perturbation
-of a period-one `C¹` Hamiltonian `H` with `|H| ≤ B`, and let `u` be a `C²` solution of the Floer
-equation `(du - X_K)^{0,1} = 0` on the plane for almost complex structures tamed by `ω`. If the
-actions of its end loops `ℓ_R` converge to `a` as `R → ∞`, then `a ≤ B`. This is the limit of
-`SymplecticForm.hamiltonianAction_le_of_negativePlanePerturbation`. -/
+/-- *The output action bound for a negative plane.* Let $`K` be the negative plane perturbation of a
+period-one $`C^1` Hamiltonian {lean}`H` with $`|H| \le B`, and let {lean}`u` be a $`C^2` solution of
+the Floer equation $`(du - X_K)^{0,1} = 0` on the plane for almost complex structures tamed by
+{lean}`ω`. If the actions of its end loops $`\mathcal{l}_R` converge to {lean}`a` as
+$`R \to \infty`, then $`a \le B`. This is the limit of
+{name}`SymplecticForm.hamiltonianAction_le_of_negativePlanePerturbation`. -/
 theorem le_of_tendsto_hamiltonianAction_negativePlanePerturbation (ω : SymplecticForm V)
     (hH : Periodic H 1) (hHs : ContDiff ℝ 1 (uncurry H)) {B : ℝ} (hB : ∀ t x, |H t x| ≤ B)
     {u : ℝ × ℝ → V} (hu : ContDiff ℝ 2 u)

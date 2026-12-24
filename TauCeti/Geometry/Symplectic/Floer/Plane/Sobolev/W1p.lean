@@ -10,57 +10,68 @@ public import TauCeti.Geometry.Symplectic.Floer.Plane.Sobolev.Transfer
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Geometry.Symplectic.Floer.Plane.Curvature
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev spaces `W^{1,p}` of a PSS plane and their Sobolev embedding
+# The Sobolev spaces $`W^{1,p}` of a PSS plane and their Sobolev embedding
 
 The nonlinear Floer operator of a PSS plane is defined on increments of a map that are continuous,
-so that they can be inserted into the nonlinear coefficients `J(u)` and `X_K(u)`; its Sobolev
-setting is therefore `W^{1,p}` with `p > 2`, in the metric that is Euclidean near the pole and
-cylindrical on the end. In the coordinate `w` of `ℂ` this metric is `ρ |dw|²` for the cylindrical
-weight `ρ(w) = (1 + |w|²)⁻¹` (`TauCeti.Floer.PSSPlane.cylindricalWeight`).
+so that they can be inserted into the nonlinear coefficients $`J(u)` and $`X_K(u)`; its Sobolev
+setting is therefore $`W^{1,p}` with $`p > 2`, in the metric that is Euclidean near the pole and
+cylindrical on the end. In the coordinate $`w` of $`\mathbb{C}` this metric is $`\rho\,|dw|^2` for
+the cylindrical weight $`\rho(w) = (1 + |w|^2)^{-1}`
+({name}`TauCeti.Floer.PSSPlane.cylindricalWeight`).
 
 This file proves that this weight has bounded geometry
-(`TauCeti.Floer.PSSPlane.hasBoundedGeometry_cylindricalWeight`): on the ball of radius
-`1 / (4 √(ρ z))` about any point `z`, the weight stays within the factor `4` of `ρ z`. Indeed
-`1 / √(ρ z) = √(1 + |w|²)`, and moving `w` by at most half of `√(1 + |w|²)` changes `1 + |w|²` by
-at most the factor `4` in either direction. Consequently the Sobolev space
-`TauCeti.ConformalSobolev.W1p V univ cylindricalWeight p` of
-`TauCeti.Analysis.Sobolev.Conformal.W1p` embeds continuously into the bounded continuous functions
-for `2 < p < ∞`, and the value of each of its elements has the continuous representative
-`TauCeti.ConformalSobolev.continuousValue p hasBoundedGeometry_cylindricalWeight`
-(`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`). This is the hypothesis under which the
-Floer section of a conformal metric, `TauCeti.SymplecticForm.floerConformalSection`, describes the
-Floer operator near a map of the plane, with the `W^{1,p}` realization of the linearized operator
-(`TauCeti.SymplecticForm.floerConformalW1pOperator`) as its derivative.
+({forward}`TauCeti.Floer.PSSPlane.hasBoundedGeometry_cylindricalWeight`): on the ball of radius
+$`1 / (4 \sqrt{\rho z})` about any point $`z`, the weight stays within the factor $`4` of $`\rho z`.
+Indeed $`1 / \sqrt{\rho z} = \sqrt{1 + |w|^2}`, and moving $`w` by at most half of
+$`\sqrt{1 + |w|^2}` changes $`1 + |w|^2` by at most the factor $`4` in either direction.
+Consequently the Sobolev space {name}`TauCeti.ConformalSobolev.W1p` of
+{module}`TauCeti.Analysis.Sobolev.Conformal.W1p`, with values in $`V`, over {name}`Set.univ`, with
+the weight {name}`TauCeti.Floer.PSSPlane.cylindricalWeight` and the exponent $`p`, embeds
+continuously into the bounded continuous functions for $`2 < p < \infty`, and the value
+of each of its elements has the continuous
+representative {name}`TauCeti.ConformalSobolev.continuousValue` applied to $`p` and
+{forward}`TauCeti.Floer.PSSPlane.hasBoundedGeometry_cylindricalWeight`
+({name}`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`). This is the hypothesis under which the
+Floer section of a conformal metric,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section")}`TauCeti.SymplecticForm.floerConformalSection`,
+describes the Floer operator near a map of the plane, with the $`W^{1,p}` realization of the
+linearized operator
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section")}`TauCeti.SymplecticForm.floerConformalW1pOperator`)
+as its derivative.
 
-Sections of the cylinder are moved into `W^{1,p}` of the plane along the end lift
-(`TauCeti.Floer.PSSPlane.endLiftBandChart`) by the `W^{1,p}` transfer
-(`TauCeti.ConformalBandChart.transferW1p`). Its jet coefficient is `(r √ρ)^(2/p - 1)` times that of
-the `W^{1,2}` transfer, for the weighted conformal scale `r √ρ` of the end lift. Beyond the height
-`0` that scale is at least `1`, and below the height `T - 1` the end cutoff at the height `T`
-vanishes to first order, so for `p ≥ 2` and `T ≥ 1` the `W^{1,p}` jet coefficient of the transfer
-with that cutoff is at most the `W^{1,2}` one
-(`TauCeti.Floer.PSSPlane.norm_areaTransferCoeff_endCutoff_le`). With the end cutoff at the height
-`1` this gives the **far-end transfer on `W^{1,p}`**
-(`TauCeti.Floer.PSSPlane.farEndTransferW1p`), for `2 ≤ p < ∞`.
+Sections of the cylinder are moved into $`W^{1,p}` of the plane along the end lift
+({name}`TauCeti.Floer.PSSPlane.endLiftBandChart`) by the $`W^{1,p}` transfer
+({name}`TauCeti.ConformalBandChart.transferW1p`). Its jet coefficient is
+$`(r \sqrt{\rho})^{2/p - 1}` times that of the $`W^{1,2}` transfer, for the weighted conformal scale
+$`r \sqrt{\rho}` of the end lift. Beyond the height $`0` that scale is at least $`1`, and below the
+height $`T - 1` the end cutoff at the height $`T` vanishes to first order, so for $`p \ge 2` and
+$`T \ge 1` the $`W^{1,p}` jet coefficient of the transfer with that cutoff is at most the $`W^{1,2}`
+one ({forward}`TauCeti.Floer.PSSPlane.norm_areaTransferCoeff_endCutoff_le`). With the end cutoff at
+the height $`1` this gives the *far-end transfer on $`W^{1,p}`*
+({forward}`TauCeti.Floer.PSSPlane.farEndTransferW1p`), for $`2 \le p < \infty`.
 
-Conversely, `Lᵖ` norms of orthonormal jets on the end are read in the end lift
-(`TauCeti.ConformalBandChart.eLpNorm_indicator_orthonormalJet_le`). Beyond the height `0` the
-weighted conformal scale lies between `1` and `2π`, so beyond a height `T ≥ 0` the
-`Lᵖ(ℂ, ρ ds dt)` norm of the orthonormal jet of a map `f` is at most `2π (2π + 2)` times the `Lᵖ`
-norm on the strip of the jet of `f ∘ φ` beyond `T`, for `1 ≤ p < ∞`
-(`TauCeti.Floer.PSSPlane.eLpNorm_indicator_orthonormalJet_le`).
-Off the disc `|w| ≤ e^{2π T}` a point lies beyond the height `T` of the end
-(`TauCeti.Floer.PSSPlane.lt_fst_endLiftCoord_of_exp_lt_norm`), so for `1 ≤ p` the
-`Lᵖ(ℂ, ρ ds dt)` norm of a function is at most the sum of its norms on that disc and beyond the
-height `T` (`TauCeti.Floer.PSSPlane.eLpNorm_le_indicator_disc_add_indicator_end`).
+Conversely, $`L^p` norms of orthonormal jets on the end are read in the end lift
+({name}`TauCeti.ConformalBandChart.eLpNorm_indicator_orthonormalJet_le`). Beyond the height $`0` the
+weighted conformal scale lies between $`1` and $`2\pi`, so beyond a height $`T \ge 0` the
+$`L^p(\mathbb{C}, \rho ds dt)` norm of the orthonormal jet of a map $`f` is at most
+$`2\pi (2\pi + 2)` times the $`L^p` norm on the strip of the jet of $`f \circ \varphi` beyond $`T`,
+for $`1 \le p < \infty` ({forward}`TauCeti.Floer.PSSPlane.eLpNorm_indicator_orthonormalJet_le`). Off
+the disc $`|w| \le e^{2\pi T}` a point lies beyond the height $`T` of the end
+({name}`TauCeti.Floer.PSSPlane.lt_fst_endLiftCoord_of_exp_lt_norm`), so for $`1 \le p` the
+$`L^p(\mathbb{C}, \rho ds dt)` norm of a function is at most the sum of its norms on that disc and
+beyond the height $`T`
+({forward}`TauCeti.Floer.PSSPlane.eLpNorm_le_indicator_disc_add_indicator_end`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.1,
-  on the Sobolev embedding `W^{1,p} ⊂ C⁰` for `p > 2` on surfaces, and Section 3.1, on Sobolev
-  spaces on Riemann surfaces with cylindrical ends.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.1,
+  on the Sobolev embedding $`W^{1,p} \subset C^0` for $`p > 2` on surfaces, and Section 3.1, on
+  Sobolev spaces on Riemann surfaces with cylindrical ends.
 -/
 
 public section
@@ -70,9 +81,9 @@ open scoped ENNReal
 
 namespace TauCeti.Floer.PSSPlane
 
-/-- **The cylindrical weight of a PSS plane has bounded geometry**: on the ball of radius
-`1 / (4 √(ρ z))` about any point `z` of the plane, the weight `ρ(w) = (1 + |w|²)⁻¹` stays within the
-factor `4` of `ρ z`. -/
+/-- *The cylindrical weight of a PSS plane has bounded geometry*: on the ball of radius
+$`1 / (4 \sqrt{\rho z})` about any point $`z` of the plane, the weight $`\rho(w) = (1 + |w|^2)^{-1}`
+stays within the factor $`4` of $`\rho z`. -/
 theorem hasBoundedGeometry_cylindricalWeight :
     ConformalSobolev.HasBoundedGeometry univ cylindricalWeight where
   isWeight := isWeight_cylindricalWeight
@@ -105,16 +116,16 @@ theorem hasBoundedGeometry_cylindricalWeight :
     · -- `b² ≤ (a + r / 2)² ≤ 2 a² + r² / 2 = 2 a² + (1 + a²) / 2`
       nlinarith [mul_self_nonneg (a - r / 2), mul_le_mul hba hba hb (by positivity)]
 
-/-! ### The far-end transfer on `W^{1,p}` -/
+/-! ### The far-end transfer on $`W^{1,p}` -/
 
 section FarEndTransferW1p
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {p : ℝ≥0∞}
 
-/-- For `p ≥ 2` and `T ≥ 1`, the `W^{1,p}` jet coefficient of the transfer along the end lift with
-the end cutoff at the height `T` is at most the jet coefficient of the transfer: beyond the height
-`0` the weighted conformal scale `r √ρ` is at least `1`, and below the height `0` the cutoff
-vanishes to first order. -/
+/-- For $`p \ge 2` and $`T \ge 1`, the $`W^{1,p}` jet coefficient of the transfer along the end lift
+with the end cutoff at the height {lean}`T` is at most the jet coefficient of the transfer: beyond
+the height $`0` the weighted conformal scale $`r \sqrt{\rho}` is at least $`1`, and below the height
+$`0` the cutoff vanishes to first order. -/
 theorem norm_areaTransferCoeff_endCutoff_le (hp : 2 ≤ p) {T : ℝ} (hT : 1 ≤ T) (ζ : ℝ × ℝ) :
     ‖endLiftBandChart.areaTransferCoeff (V := V) p cylindricalWeight (endCutoff T) ζ‖ ≤
       ‖endLiftBandChart.transferCoeff (V := V) cylindricalWeight (endCutoff T) ζ‖ := by
@@ -124,8 +135,8 @@ theorem norm_areaTransferCoeff_endCutoff_le (hp : 2 ≤ p) {T : ℝ} (hT : 1 ≤
   · rw [ConformalBandChart.areaTransferCoeff_def,
       transferCoeff_endCutoff_of_le_sub_one (by linarith), smul_zero]
 
-/-- For `p ≥ 2`, the `W^{1,p}` jet coefficient of the transfer along the end lift with the end
-cutoff at a height `T ≥ 1` is essentially bounded. -/
+/-- For $`p \ge 2`, the $`W^{1,p}` jet coefficient of the transfer along the end lift with the end
+cutoff at a height $`T \ge 1` is essentially bounded. -/
 theorem memLp_areaTransferCoeff_endCutoff (hp : 2 ≤ p) {T : ℝ} (hT : 1 ≤ T) :
     MemLp (endLiftBandChart.areaTransferCoeff (V := V) p cylindricalWeight (endCutoff T)) ∞
       StripSobolev.stripMeasure :=
@@ -134,8 +145,8 @@ theorem memLp_areaTransferCoeff_endCutoff (hp : 2 ≤ p) {T : ℝ} (hT : 1 ≤ T
       (memLp_transferCoeff_endCutoff T).aestronglyMeasurable)
     (ae_of_all _ (norm_areaTransferCoeff_endCutoff_le hp hT))
 
-/-- Beyond the height `T + 1` of the end lift, the `W^{1,p}` jet coefficient of the transfer with
-the end cutoff at the height `T` is that of the cutoff `1`. -/
+/-- Beyond the height $`T + 1` of the end lift, the $`W^{1,p}` jet coefficient of the transfer with
+the end cutoff at the height {lean}`T` is that of the cutoff $`1`. -/
 theorem areaTransferCoeff_endCutoff_of_add_one_le {T : ℝ} {ζ : ℝ × ℝ} (hζ : T + 1 ≤ ζ.1) :
     endLiftBandChart.areaTransferCoeff (V := V) p cylindricalWeight (endCutoff T) ζ =
       endLiftBandChart.areaTransferCoeff p cylindricalWeight (fun _ ↦ 1) ζ := by
@@ -144,10 +155,10 @@ theorem areaTransferCoeff_endCutoff_of_add_one_le {T : ℝ} {ζ : ℝ × ℝ} (h
 
 variable [Fact (1 ≤ p)]
 
-/-- **The far-end transfer on `W^{1,p}`.** For `2 ≤ p < ∞`, the `W^{1,p}` transfer along the end
-lift with the end cutoff at the height `1`, which vanishes below the height `0` of the end lift and
-is `1` beyond the height `2`, as a bounded operator from `W^{1,p}` of the cylinder to `W^{1,p}` of
-the plane for the cylindrical metric. -/
+/-- *The far-end transfer on $`W^{1,p}`.* For $`2 \le p < \infty`, the $`W^{1,p}` transfer along the
+end lift with the end cutoff at the height $`1`, which vanishes below the height $`0` of the end
+lift and is $`1` beyond the height $`2`, as a bounded operator from $`W^{1,p}` of the cylinder to
+$`W^{1,p}` of the plane for the cylindrical metric. -/
 noncomputable def farEndTransferW1p (hp : 2 ≤ p) (hpt : p ≠ ∞) :
     CylinderSobolev.W1p V p →L[ℝ] ConformalSobolev.W1p V univ cylindricalWeight p :=
   endLiftBandChart.transferW1p isWeight_cylindricalWeight hpt
@@ -156,8 +167,8 @@ noncomputable def farEndTransferW1p (hp : 2 ≤ p) (hpt : p ≠ ∞) :
     (contDiff_endCutoff 1)
     (fun z _ _ ↦ mem_univ z) (memLp_areaTransferCoeff_endCutoff hp le_rfl)
 
-/-- As an `Lᵖ` jet, the far-end transfer on `W^{1,p}` is the `W^{1,p}` transfer along the end lift
-with the end cutoff at the height `1`. -/
+/-- As an $`L^p` jet, the far-end transfer on $`W^{1,p}` is the $`W^{1,p}` transfer along the end
+lift with the end cutoff at the height $`1`. -/
 @[simp]
 theorem coe_farEndTransferW1p (hp : 2 ≤ p) (hpt : p ≠ ∞) (x : CylinderSobolev.W1p V p) :
     (farEndTransferW1p hp hpt x : Lp (V × V × V) p
@@ -179,11 +190,11 @@ open scoped Real
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **`Lᵖ` norms on the end, from the strip.** Beyond the height `T ≥ 0` of the end lift `φ` of
-the positive plane, the `Lᵖ(ℂ, ρ ds dt)` norm of the orthonormal jet of `f` is at most
-`2π (2π + 2)` times the `Lᵖ` norm on the strip of the jet of `f ∘ φ` beyond the same height, for
-`1 ≤ p < ∞`: there the weighted conformal scale `r √ρ` of the end lift lies between `1` and
-`2π`. -/
+/-- *$`L^p` norms on the end, from the strip.* Beyond the height $`T \ge 0` of the end lift
+$`\varphi` of the positive plane, the $`L^p(\mathbb{C}, \rho ds dt)` norm of the orthonormal jet of
+{lean}`f` is at most $`2\pi (2\pi + 2)` times the $`L^p` norm on the strip of the jet of
+$`f \circ \varphi` beyond the same height, for $`1 \le p < \infty`: there the weighted conformal
+scale $`r \sqrt{\rho}` of the end lift lies between $`1` and $`2\pi`. -/
 theorem eLpNorm_indicator_orthonormalJet_le {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) {T : ℝ}
     (hT : 0 ≤ T) {f : ℝ × ℝ → V}
     (hfm : AEStronglyMeasurable (orthonormalJet cylindricalWeight f)
@@ -204,9 +215,9 @@ theorem eLpNorm_indicator_orthonormalJet_le {p : ℝ≥0∞} [Fact (1 ≤ p)] (h
     (fun ζ hζ ↦ ⟨one_le_endLiftBandChart_scale_mul_sqrt_cylindricalWeight (hT.trans hζ.le),
       endLiftBandChart_scale_mul_sqrt_cylindricalWeight_le_two_mul_pi ζ⟩) hfm hf
 
-/-- **The disc and the end cover the plane**: for `1 ≤ p`, the `Lᵖ(ℂ, ρ ds dt)` norm of a function
-`F` is at most the sum of its norms on the disc `|w| ≤ e^{2π T}` and beyond the height `T` of the
-end. -/
+/-- *The disc and the end cover the plane*: for $`1 \le p`, the $`L^p(\mathbb{C}, \rho ds dt)` norm
+of a function {lean}`F` is at most the sum of its norms on the disc $`|w| \le e^{2\pi T}` and beyond
+the height {lean}`T` of the end. -/
 theorem eLpNorm_le_indicator_disc_add_indicator_end {E : Type*} [NormedAddCommGroup E]
     (F : ℝ × ℝ → E) {p : ℝ≥0∞} [Fact (1 ≤ p)] (T : ℝ) :
     eLpNorm F p (areaMeasure univ cylindricalWeight) ≤

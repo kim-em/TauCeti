@@ -20,62 +20,71 @@ import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The truncated pair of pants through charts ending at its end loops
 
-For `R ≥ 0` the truncation `S_R = TauCeti.ThricePuncturedSphere.truncation R` of the pair of pants
-`S = ℂ ∖ {0, 1}` is the truncation `S₀` at the height `0` together with the annuli of its three
-cylindrical ends between the heights `0` and `R`. The energy identity of a Floer pair of pants is
-read off on `S_R` through the loops of a map `u` along the circles of the ends at the height `R`,
-parametrized by the end charts `TauCeti.Floer.endChart`: the action terms of the inputs at
-`t ↦ u (endChart q (R, t))` and of the output at `t ↦ u (endChart ∞ (-R, t))`. This file presents
-`S_R` by charts whose boundary circles run through exactly these end loops, and computes the
-integral of a two-form over `u` along each of them, so that the topological term `∫_{S_R} u^* φ`
-becomes a sum of integrals over `u` composed with these charts, to whose boundary loops caps of the
-end loops can be glued.
+For $`R \ge 0` the truncation $`S_R` = {forward_lean}`TauCeti.ThricePuncturedSphere.truncation R` of
+the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}` is the truncation $`S_0` at the height $`0`
+together with the annuli of its three cylindrical ends between the heights $`0` and $`R`. The energy
+identity of a Floer pair of pants is read off on $`S_R` through the loops of a map $`u` along the
+circles of the ends at the height $`R`, parametrized by the end charts
+{name}`TauCeti.Floer.endChart`: the action terms of the inputs at
+$`t \mapsto u(\operatorname{endChart}(q, (R, t)))` and of the output at
+$`t \mapsto u(\operatorname{endChart}(\infty, (-R, t)))`. This file presents $`S_R` by charts whose
+boundary circles run through exactly these end loops, and computes the integral of a two-form over
+$`u` along each of them, so that the topological term $`\int_{S_R} u^* \varphi` becomes a sum of
+integrals over $`u` composed with these charts, to whose boundary loops caps of the end loops can be
+glued.
 
-* **The end annuli.** The end chart of the end `q` on `[a, b] × [0, 1]`, for heights `a ≤ b` in
-  the end, sweeps the closed annulus about the center `c_q` of the end between the radii
-  `‖b_q‖ exp (-2π b)` and `‖b_q‖ exp (-2π a)`. The end lift is holomorphic, so the end chart
-  preserves orientation, and the integral of `φ` over `u ∘ endChart q` is the integral of `u^* φ`
-  over that annulus (`TauCeti.Floer.rectangleIntegral_comp_endChart_eq_setIntegral_annulus`). The
-  proof computes the Jacobian `4π² ρ²` of the end chart and passes to polar coordinates about
-  `c_q`. For heights `0 ≤ a ≤ b` in the form of the truncation this is also
-  `TauCeti.Floer.rectangleIntegral_comp_endChart`.
-* **The output chart.** The core chart `TauCeti.Floer.pairOfPantsCoreChart` ends at the output
-  circle `‖w‖ = 2`, run through at the speed of the angle about `1/2`, while the end loop of the
-  output at the height `0` runs through the same circle at constant speed from the point `2`. A
-  *turn* within the output circle joins the two parametrizations: the point of the output circle
-  on the ray from `1/2` at the angle `θ` has the angle `θ + arg (ρ_out θ + exp (-iθ) / 2)` about
-  `0`, for the outer radius `ρ_out = TauCeti.Floer.pairOfPantsOuterRadius`, and the turn
-  interpolates this angle linearly to the angle `-2π t` of the end loop. It factors through the
-  output circle, a curve, so it has no area (`TauCeti.rectangleIntegral_comp_real`). The
-  **output chart** `TauCeti.Floer.pairOfPantsOutputChart R` is the core chart followed by the turn
-  and by the annulus of the output end out to the height `R`. It is a smooth cylinder chart from
-  the collared concatenation of the end loops of the inputs at the height `0`
-  (`TauCeti.Floer.pairOfPantsOutputChart_mk_zero`) to the end loop of the output at the height `R`
-  (`TauCeti.Floer.pairOfPantsOutputChart_mk_one`), so that `u` composed with it is a cylinder for
-  every `C²` map `u` (`TauCeti.Floer.isLoopCylinder_comp_pairOfPantsOutputChart`). The integral of
-  `φ` over it is minus the integral of `u^* φ` over `S₀` and the annulus `2 ≤ ‖w‖ ≤ 2 exp (2πR)`
-  (`TauCeti.Floer.rectangleIntegral_comp_pairOfPantsOutputChart`).
-* **The area of `S_R`.** Consequently the integral of `u^* φ` over `S_R` is the sum of the
-  integrals over `u ∘ endChart 0` and `u ∘ endChart 1` on `[0, R] × [0, 1]` minus the integral over
-  `u` composed with the output chart
-  (`TauCeti.Floer.setIntegral_truncation_eq_rectangleIntegral`): the pieces meet only along circles,
-  which are null sets.
-* **Inside a circle of one end.** For an end `p` and a height `c ≥ 0`, the points of `S` at height
-  at most `c` on `p` are the core `S₀`, the annulus of `p` between the heights `0` and `c`, and the
-  parts of the two other ends beyond the height `0`
-  (`TauCeti.Floer.inter_fst_positiveEndCoord_le_eq`), and integrals over them split accordingly
-  (`TauCeti.Floer.setIntegral_inter_fst_positiveEndCoord_le`).
+* *The end annuli.* The end chart of the end $`q` on $`[a, b] \times [0, 1]`, for heights $`a \le b`
+  in the end, sweeps the closed annulus about the center $`c_q` of the end between the radii
+  $`\|b_q\| \exp (-2\pi b)` and $`\|b_q\| \exp (-2\pi a)`. The end lift is holomorphic, so the end
+  chart preserves orientation, and the integral of $`\varphi` over
+  {forward_lean (ns := TauCeti.Floer)}`u ∘ endChart q` is the integral of $`u^* \varphi` over that
+  annulus ({forward}`TauCeti.Floer.rectangleIntegral_comp_endChart_eq_setIntegral_annulus`). The
+  proof computes the Jacobian $`4\pi^2 \rho^2` of the end chart and passes to polar coordinates
+  about $`c_q`. For heights $`0 \le a \le b` in the form of the truncation this is also
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.End.Annulus")}`TauCeti.Floer.rectangleIntegral_comp_endChart`.
+* *The output chart.* The core chart {name}`TauCeti.Floer.pairOfPantsCoreChart` ends at the output
+  circle $`\|w\| = 2`, run through at the speed of the angle about $`1/2`, while the end loop of the
+  output at the height $`0` runs through the same circle at constant speed from the point $`2`. A
+  _turn_ within the output circle joins the two parametrizations: the point of the output circle on
+  the ray from $`1/2` at the angle $`\theta` has the angle
+  $`\theta + \arg(\rho_{\mathrm{out}}(\theta) + \exp(-i\theta) / 2)` about $`0`, for the outer
+  radius $`\rho_{\mathrm{out}}` = {name}`TauCeti.Floer.pairOfPantsOuterRadius`, and the turn
+  interpolates this angle linearly to the angle $`-2\pi t` of the end loop. It factors through the
+  output circle, a curve, so it has no area ({name}`TauCeti.rectangleIntegral_comp_real`). The
+  *output chart* {forward_lean}`TauCeti.Floer.pairOfPantsOutputChart R` is the core chart followed
+  by the turn and by the annulus of the output end out to the height $`R`. It is a smooth cylinder
+  chart from the collared concatenation of the end loops of the inputs at the height $`0`
+  ({forward}`TauCeti.Floer.pairOfPantsOutputChart_mk_zero`) to the end loop of the output at the
+  height $`R` ({forward}`TauCeti.Floer.pairOfPantsOutputChart_mk_one`), so that $`u` composed with
+  it is a cylinder for every $`C^2` map $`u`
+  ({forward}`TauCeti.Floer.isLoopCylinder_comp_pairOfPantsOutputChart`). The integral of $`\varphi`
+  over it is minus the integral of $`u^* \varphi` over $`S_0` and the annulus
+  $`2 \le \|w\| \le 2 \exp(2\pi R)`
+  ({forward}`TauCeti.Floer.rectangleIntegral_comp_pairOfPantsOutputChart`).
+* *The area of $`S_R`.* Consequently the integral of $`u^* \varphi` over $`S_R` is the sum of the
+  integrals over $`u \circ \operatorname{endChart}(0)` and $`u \circ \operatorname{endChart}(1)` on
+  $`[0, R] \times [0, 1]` minus the integral over $`u` composed with the output chart
+  ({forward}`TauCeti.Floer.setIntegral_truncation_eq_rectangleIntegral`): the pieces meet only along
+  circles, which are null sets.
+* *Inside a circle of one end.* For an end $`p` and a height $`c \ge 0`, the points of $`S` at
+  height at most $`c` on $`p` are the core $`S_0`, the annulus of $`p` between the heights $`0` and
+  $`c`, and the parts of the two other ends beyond the height $`0`
+  ({forward}`TauCeti.Floer.inter_fst_positiveEndCoord_le_eq`), and integrals over them split
+  accordingly ({forward}`TauCeti.Floer.setIntegral_inter_fst_positiveEndCoord_le`).
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the pair-of-pants product and the energy of its solutions.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on
   capped orbits and the action of glued caps.
 -/
 
@@ -94,7 +103,7 @@ variable {E HM M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologi
 
 /-! ### The annuli of the ends -/
 
-/-- The circle of the output end at the height `0` is the output circle `‖w‖ = 2`. -/
+/-- The circle of the output end at the height $`0` is the output circle $`\|w\| = 2`. -/
 private theorem endRadius_inf_zero : endRadius .inf 0 = 2 := by simp
 
 private theorem hasDerivAt_endRadius (q : Puncture) (x : ℝ) :
@@ -107,20 +116,21 @@ private theorem hasDerivAt_endRadius (q : Puncture) (x : ℝ) :
     ring
 
 /-- In complex coordinates the end chart runs clockwise around the circle of radius
-`endRadius q x` about the center of the end. -/
+{lean}`endRadius q x` about the center of the end. -/
 private theorem equivRealProdCLM_symm_endChart_mk (q : Puncture) (x t : ℝ) :
     Complex.equivRealProdCLM.symm (endChart q (x, t)) =
       circleMap q.endCenter (endRadius q x) (Complex.arg q.endScale - 2 * π * t) := by
   rw [equivRealProdCLM_symm_endChart, Complex.equivRealProdCLM_symm_apply,
     Puncture.cylindricalEndLift_ofReal_add_ofReal_mul_I, endRadius_def]
 
-/-- The Jacobian determinant of the end chart at the height `x` is `4π² endRadius q x ²`. -/
+/-- The Jacobian determinant of the end chart at the height $`x` is
+$`4\pi^2 \operatorname{endRadius}(q, x)^2`. -/
 private theorem det_fderiv_endChart_eq_endRadius (q : Puncture) (z : ℝ × ℝ) :
     (fderiv ℝ (endChart q) z).det = 4 * π ^ 2 * endRadius q z.1 ^ 2 := by
   rw [det_fderiv_endChart, equivRealProdCLM_symm_endChart_mk,
     norm_circleMap_sub_center _ (endRadius_pos q _).le]
 
-/-- A height between two heights of the end `q` with `±x ≥ 0` has `±x ≥ 0`. -/
+/-- A height between two heights of the end {lean}`q` with $`\pm x \ge 0` has $`\pm x \ge 0`. -/
 private theorem endSign_mul_nonneg_of_mem_uIcc {q : Puncture} {a b x : ℝ}
     (ha : 0 ≤ q.endSign * a) (hb : 0 ≤ q.endSign * b) (hx : x ∈ [[a, b]]) :
     0 ≤ q.endSign * x := by
@@ -128,8 +138,8 @@ private theorem endSign_mul_nonneg_of_mem_uIcc {q : Puncture} {a b x : ℝ}
     cases q <;> simp only [Puncture.endSign_zero, Puncture.endSign_one, Puncture.endSign_inf,
       one_mul, neg_one_mul, neg_nonneg] at ha hb ⊢ <;> linarith
 
-/-- The point of the circle of the end `q` at the height `x` at the angle `θ` about the center of
-the end is a point of the end chart. -/
+/-- The point of the circle of the end {lean}`q` at the height {lean}`x` at the angle {lean}`θ`
+about the center of the end is a point of the end chart. -/
 private theorem equivRealProdCLM_circleMap_endRadius (q : Puncture) (x θ : ℝ) :
     Complex.equivRealProdCLM (circleMap q.endCenter (endRadius q x) θ) =
       endChart q (x, (Complex.arg q.endScale - θ) / (2 * π)) := by
@@ -139,9 +149,10 @@ private theorem equivRealProdCLM_circleMap_endRadius (q : Puncture) (x θ : ℝ)
   field_simp
   ring
 
-/-- **The pullback along a reparametrized end chart.** Along `(x, t) ↦ u (φ_q (σ x + i t))`, the
-pullback of a two-form on the coordinate vectors is `σ' (x)` times the Jacobian
-`4π² endRadius q (σ x)²` of the end chart times the pullback along `u` at the image point. -/
+/-- *The pullback along a reparametrized end chart.* Along
+$`(x, t) \mapsto u(\varphi_q(\sigma(x) + i t))`, the pullback of a two-form on the coordinate
+vectors is $`\sigma' (x)` times the Jacobian $`4\pi^2 \operatorname{endRadius}(q, \sigma(x))^2` of
+the end chart times the pullback along {lean}`u` at the image point. -/
 private theorem mpullback_comp_endChart_prodMap_apply (φ : RoughForm I M F 2) {u : ℝ × ℝ → M}
     (q : Puncture) {σ : ℝ → ℝ} {σ' x : ℝ} (hσ : HasDerivAt σ σ' x) (t : ℝ)
     (hu : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I u (endChart q (σ x, t))) :
@@ -157,9 +168,10 @@ private theorem mpullback_comp_endChart_prodMap_apply (φ : RoughForm I M F 2) {
 
 variable [IsManifold I 1 M]
 
-/-- **Polar coordinates on an annulus of the pair of pants.** For a map `u` which is `C¹` on `S` and
-an annulus `r₁ ≤ ‖w - c‖ ≤ r₂` in `S`, the integral of `u^* φ` over the annulus is the integral
-in the radius of `r` times the integral of `u^* φ` around the circle of radius `r`. -/
+/-- *Polar coordinates on an annulus of the pair of pants.* For a map {lean}`u` which is $`C^1` on
+$`S` and an annulus $`r_1 \le \|w - c\| \le r_2` in $`S`, the integral of $`u^* \varphi` over the
+annulus is the integral in the radius of $`r` times the integral of $`u^* \varphi` around the circle
+of radius $`r`. -/
 private theorem integral_annulus_eq_intervalIntegral {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) {c : ℂ} {r₁ r₂ : ℝ}
@@ -186,8 +198,8 @@ private theorem integral_annulus_eq_intervalIntegral {φ : RoughForm I M F 2}
     ((hf.comp Complex.equivRealProdCLM.continuous.continuousOn hA).integrableOn_compact
       (isCompact_setOf_le_norm_sub_le c r₁ r₂))
 
-/-- The integral of a function continuous on `S` around the circles of radius `r` about `c` is
-continuous in `r` on a set of radii whose circles lie in `S`. -/
+/-- The integral of a function continuous on $`S` around the circles of radius $`r` about {lean}`c`
+is continuous in $`r` on a set of radii whose circles lie in $`S`. -/
 private theorem continuousOn_intervalIntegral_circleMap {f : ℝ × ℝ → F}
     (hf : ContinuousOn f thricePuncturedSphereReal) {c : ℂ} {K : Set ℝ}
     (hK : ∀ r ∈ K, ∀ θ, Complex.equivRealProdCLM (circleMap c r θ) ∈ thricePuncturedSphereReal) :
@@ -199,8 +211,8 @@ private theorem continuousOn_intervalIntegral_circleMap {f : ℝ × ℝ → F}
     ((Real.circleMap.continuous (c := c)).comp (continuous_subtypeVal.prodMap continuous_id)))
     fun p ↦ hK p.1 p.1.property p.2
 
-/-- The derivative `-2π endRadius q (σ x) σ' (x)` of the radius along a `C¹` reparametrization
-`σ` of the heights is continuous. -/
+/-- The derivative $`-2\pi \operatorname{endRadius}(q, \sigma(x)) \sigma'(x)` of the radius along a
+$`C^1` reparametrization {lean}`σ` of the heights is continuous. -/
 private theorem continuous_mul_endRadius_mul_deriv (q : Puncture) {σ : ℝ → ℝ}
     (hσ : ContDiff ℝ 1 σ) : Continuous fun x ↦ -(2 * π) * endRadius q (σ x) * deriv σ x := by
   have := hσ.continuous_deriv le_rfl
@@ -208,12 +220,12 @@ private theorem continuous_mul_endRadius_mul_deriv (q : Puncture) {σ : ℝ → 
   simp only [endRadius_def]
   fun_prop
 
-/-- **The integral along a reparametrized end chart, in the radius.** Let `u` be `C¹` on `S` and
-`σ` a `C¹` reparametrization of the heights with `±σ ≥ 0` on `[a, b]`, so that the circles of the
-end `q` at the heights `σ x` lie in the end. The integral of `φ` over
-`(x, t) ↦ u (φ_q (σ x + i t))` on `[a, b] × [0, 1]` is the integral, between the radii of the
-circles at the heights `σ b` and `σ a`, of `r` times the integral of `u^* φ` around the circle of
-radius `r`. -/
+/-- *The integral along a reparametrized end chart, in the radius.* Let {lean}`u` be $`C^1` on $`S`
+and {lean}`σ` a $`C^1` reparametrization of the heights with $`\pm\sigma \ge 0` on $`[a, b]`, so
+that the circles of the end {lean}`q` at the heights $`\sigma x` lie in the end. The integral of
+{lean}`φ` over $`(x, t) \mapsto u(\varphi_q(\sigma(x) + i t))` on $`[a, b] \times [0, 1]` is the
+integral, between the radii of the circles at the heights {lean}`σ b` and {lean}`σ a`, of $`r` times
+the integral of $`u^* \varphi` around the circle of radius $`r`. -/
 private theorem rectangleIntegral_comp_endChart_prodMap {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) (q : Puncture) {σ : ℝ → ℝ}
@@ -272,7 +284,8 @@ private theorem rectangleIntegral_comp_endChart_prodMap {φ : RoughForm I M F 2}
   rw [rectangleIntegral_def, intervalIntegral.integral_congr fun x hx ↦ hinner hx, hsub,
     intervalIntegral.integral_neg, ← intervalIntegral.integral_symm]
 
-/-- The circles of the end `q` between the heights `a` and `b` with `±a, ±b ≥ 0` lie in `S`. -/
+/-- The circles of the end {lean}`q` between the heights {lean}`a` and {lean}`b` with
+$`\pm a, \pm b \ge 0` lie in $`S`. -/
 private theorem equivRealProdCLM_circleMap_mem_of_mem_Icc {q : Puncture} {a b : ℝ}
     (ha : 0 ≤ q.endSign * a) (hb : 0 ≤ q.endSign * b) {r : ℝ}
     (hr : r ∈ Icc (endRadius q (max a b)) (endRadius q (min a b))) (θ : ℝ) :
@@ -286,12 +299,12 @@ private theorem equivRealProdCLM_circleMap_mem_of_mem_Icc {q : Puncture} {a b : 
     (z := (x, (Complex.arg q.endScale - θ) / (2 * π))) (endSign_mul_nonneg_of_mem_uIcc ha hb hmem)
   rwa [← equivRealProdCLM_circleMap_endRadius, hx] at h
 
-/-- **The integral over an end annulus.** Let `u` be a map of the pair of pants which is `C¹` on
-`S` and `a ≤ b` two heights of the end `q` with `±a, ±b ≥ 0`. The integral of `φ` over `u`
-composed with the end chart on `[a, b] × [0, 1]` is the integral of `u^* φ` over the closed annulus
-of the end between the heights `a` and `b`, of radii `‖b_q‖ exp (-2π b) ≤ ‖w - c_q‖ ≤
-‖b_q‖ exp (-2π a)` about the center `c_q` of the end. The end lift is holomorphic, so the end
-chart preserves orientation. -/
+/-- *The integral over an end annulus.* Let {lean}`u` be a map of the pair of pants which is $`C^1`
+on $`S` and $`a \le b` two heights of the end {lean}`q` with $`\pm a, \pm b \ge 0`. The integral of
+{lean}`φ` over {lean}`u` composed with the end chart on $`[a, b] \times [0, 1]` is the integral of
+$`u^* \varphi` over the closed annulus of the end between the heights {lean}`a` and {lean}`b`, of
+radii $`\|b_q\| \exp(-2\pi b) \le \|w - c_q\| \le \|b_q\| \exp(-2\pi a)` about the center $`c_q` of
+the end. The end lift is holomorphic, so the end chart preserves orientation. -/
 theorem rectangleIntegral_comp_endChart_eq_setIntegral_annulus {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal)
@@ -311,7 +324,7 @@ theorem rectangleIntegral_comp_endChart_eq_setIntegral_annulus {φ : RoughForm I
 
 /-! ### Turning the output circle of the core into the end loop of the output -/
 
-/-- The point at the angle `θ` of the output circle `‖w‖ = 2`, in real coordinates. -/
+/-- The point at the angle {lean}`θ` of the output circle $`\|w\| = 2`, in real coordinates. -/
 private noncomputable def outputCirclePoint (θ : ℝ) : ℝ × ℝ :=
   Complex.equivRealProdCLM (circleMap 0 2 θ)
 
@@ -327,7 +340,7 @@ private theorem outputCirclePoint_mem (θ : ℝ) :
     (z := (0, (Complex.arg Puncture.inf.endScale - θ) / (2 * π))) (by simp)
   rwa [← equivRealProdCLM_circleMap_endRadius, endRadius_inf_zero, Puncture.endCenter_inf] at h
 
-/-- The end loop of the output at the height `0` runs clockwise around the output circle. -/
+/-- The end loop of the output at the height $`0` runs clockwise around the output circle. -/
 private theorem endChart_inf_mk_zero (t : ℝ) :
     endChart .inf (0, t) = outputCirclePoint (-(2 * π * t)) := by
   rw [← Complex.equivRealProdCLM.apply_symm_apply (endChart _ _),
@@ -335,9 +348,10 @@ private theorem endChart_inf_mk_zero (t : ℝ) :
     endRadius_inf_zero]
   simp
 
-/-- The angle by which the point of the output circle on the ray from `1/2` at the angle `θ` is
-ahead of `θ`, seen from `0`: the argument of `ρ_out θ + exp (-iθ) / 2` for the outer radius
-`ρ_out = pairOfPantsOuterRadius`, which lies in the right half-plane. -/
+/-- The angle by which the point of the output circle on the ray from $`1/2` at the angle {lean}`θ`
+is ahead of {lean}`θ`, seen from $`0`: the argument of
+$`\rho_{\mathrm{out}}(\theta) + \exp(-i\theta) / 2` for the outer radius $`\rho_{\mathrm{out}}` =
+{name}`pairOfPantsOuterRadius`, which lies in the right half-plane. -/
 private noncomputable def turnOffset (θ : ℝ) : ℝ :=
   Complex.arg (pairOfPantsOuterRadius θ + Complex.exp (-(θ * Complex.I)) / 2)
 
@@ -366,9 +380,9 @@ private theorem turnOffset_sub_two_pi (θ : ℝ) : turnOffset (θ - 2 * π) = tu
     ring
   rw [h, Complex.exp_periodic]
 
-/-- **The output circle seen from `0` and from `1/2`.** The point of the output circle at the angle
-`θ + turnOffset θ` about `0` is the point at the outer radius on the ray from `1/2` at the angle
-`θ`. -/
+/-- *The output circle seen from $`0` and from $`1/2`.* The point of the output circle at the angle
+{lean}`θ + turnOffset θ` about $`0` is the point at the outer radius on the ray from $`1/2` at the
+angle {lean}`θ`. -/
 private theorem outputCirclePoint_add_turnOffset (θ : ℝ) :
     outputCirclePoint (θ + turnOffset θ) =
       Complex.equivRealProdCLM (circleMap (1 / 2) (pairOfPantsOuterRadius θ) θ) := by
@@ -393,14 +407,14 @@ private theorem outputCirclePoint_add_turnOffset (θ : ℝ) :
     _ = circleMap (1 / 2) (pairOfPantsOuterRadius θ) θ := by
         rw [hw, ← mul_assoc, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, one_mul]
 
-/-- The angle about `1/2` along the output loop of the core chart, for parameters `t ∈ [0, 1]`:
-`-π/2 - π r` on the first lobe and `-3π/2 - π r` on the second, at the lobe parameters `r` of the
-loopwise concatenation. -/
+/-- The angle about $`1/2` along the output loop of the core chart, for parameters $`t \in [0, 1]`:
+$`-\pi/2 - \pi r` on the first lobe and $`-3\pi/2 - \pi r` on the second, at the lobe parameters
+$`r` of the loopwise concatenation. -/
 private noncomputable def turnAngle (x : ℝ) : ℝ :=
   -(π / 2) - π * (Real.smoothTransition (6 * x - 1) + Real.smoothTransition (6 * x - 4))
 
-/-- The phase of the turn: from the angle about `0` of the output loop of the core chart at
-`s = 0` to the angle `-2π t` of the end loop of the output at `s = 1`. -/
+/-- The phase of the turn: from the angle about $`0` of the output loop of the core chart at
+$`s = 0` to the angle $`-2\pi t` of the end loop of the output at $`s = 1`. -/
 private noncomputable def turnPhase (z : ℝ × ℝ) : ℝ :=
   (1 - Real.smoothTransition z.1) * (turnAngle z.2 + turnOffset (turnAngle z.2)) +
     Real.smoothTransition z.1 * -(2 * π * z.2)
@@ -420,14 +434,14 @@ private theorem turnAngle_add_one {x : ℝ} (h₁ : -(1 / 6) ≤ x) (h₂ : x �
     Real.smoothTransition.zero_of_nonpos (by linarith)]
   ring
 
-/-- Just below `t = 0` the phase drops by `2π` over a period, so the turn is periodic. -/
+/-- Just below $`t = 0` the phase drops by $`2\pi` over a period, so the turn is periodic. -/
 private theorem turnPhase_add_one (s : ℝ) {x : ℝ} (h₁ : -(1 / 6) ≤ x) (h₂ : x ≤ 0) :
     turnPhase (s, x + 1) = turnPhase (s, x) - 2 * π := by
   simp only [turnPhase, turnAngle_add_one h₁ h₂, turnOffset_sub_two_pi]
   ring
 
-/-- **The turn**: a cylinder in the output circle from the output loop of the core chart to the
-end loop of the output at the height `0`, through the phases `turnPhase`. -/
+/-- *The turn*: a cylinder in the output circle from the output loop of the core chart to the
+end loop of the output at the height $`0`, through the phases {name}`turnPhase`. -/
 private noncomputable def turnChart (z : ℝ × ℝ) : ℝ × ℝ :=
   outputCirclePoint (turnPhase (z.1, Int.fract z.2))
 
@@ -446,7 +460,7 @@ private theorem turnChart_apply_add_one (s t : ℝ) : turnChart (s, t + 1) = tur
 private theorem turnChart_mem (z : ℝ × ℝ) : turnChart z ∈ thricePuncturedSphereReal :=
   outputCirclePoint_mem _
 
-/-- At `s = 1` the turn runs through the end loop of the output at the height `0`. -/
+/-- At $`s = 1` the turn runs through the end loop of the output at the height $`0`. -/
 private theorem turnChart_mk_one (t : ℝ) : turnChart (1, t) = endChart .inf (0, t) := by
   rw [turnChart, endChart_inf_mk_zero]
   simp only [turnPhase, Real.smoothTransition.one, sub_self, zero_mul, zero_add, one_mul]
@@ -458,7 +472,7 @@ private theorem cos_neg_pi_div_two_sub (y : ℝ) : Real.cos (-(π / 2) - y) = -R
   rw [Real.cos_sub, Real.cos_neg, Real.sin_neg, Real.cos_pi_div_two, Real.sin_pi_div_two]
   ring
 
-/-- **The start of the turn.** At `s = 0` the turn runs through the output loop of the core
+/-- *The start of the turn.* At $`s = 0` the turn runs through the output loop of the core
 chart. -/
 private theorem turnChart_mk_zero (t : ℝ) : turnChart (0, t) = pairOfPantsCoreChart (1, t) := by
   -- Both loops have period one, so it suffices to compare them on `[0, 1)`.
@@ -494,7 +508,7 @@ private theorem turnChart_mk_zero (t : ℝ) : turnChart (0, t) = pairOfPantsCore
     rw [hA, pairOfPantsOuterRadius_def, hcos]
 
 omit [IsManifold I 1 M] in
-/-- **The turn has no area.** It factors through the output circle, a curve. -/
+/-- *The turn has no area.* It factors through the output circle, a curve. -/
 private theorem rectangleIntegral_comp_turnChart (φ : RoughForm I M F 2) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) :
     rectangleIntegral φ (u ∘ turnChart) (0, 0) (1, 1) = 0 := by
@@ -518,9 +532,9 @@ private theorem rectangleIntegral_comp_turnChart (φ : RoughForm I M F 2) {u : �
 
 /-! ### The output chart -/
 
-/-- The annulus of the output end from the height `0` out to the height `R` (the first coordinate
-`-R` of the end chart), swept by the circles of the end at the first coordinates `-R β(s)` of the
-end chart, for the smooth transition `β`. -/
+/-- The annulus of the output end from the height $`0` out to the height {lean}`R` (the first
+coordinate $`-R` of the end chart), swept by the circles of the end at the first coordinates
+$`-R \beta(s)` of the end chart, for the smooth transition $`\beta`. -/
 private noncomputable def outputAnnulus (R : ℝ) (z : ℝ × ℝ) : ℝ × ℝ :=
   endChart .inf (-(R * Real.smoothTransition z.1), z.2)
 
@@ -546,9 +560,9 @@ private theorem outputAnnulus_mem {R : ℝ} (hR : 0 ≤ R) (z : ℝ × ℝ) :
     outputAnnulus R z ∈ thricePuncturedSphereReal :=
   endChart_mem_thricePuncturedSphereReal (endSign_inf_mul_neg_mul_smoothTransition_nonneg hR z.1)
 
-/-- **The integral over the output annulus.** It is minus the integral of `u^* φ` over the
-annulus `2 ≤ ‖w‖ ≤ 2 exp (2πR)`: the annulus is swept outwards, against the orientation of the
-end chart. -/
+/-- *The integral over the output annulus.* It is minus the integral of $`u^* \varphi` over the
+annulus $`2 \le \|w\| \le 2 \exp(2\pi R)`: the annulus is swept outwards, against the orientation of
+the end chart. -/
 private theorem rectangleIntegral_comp_outputAnnulus {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) {R : ℝ} (hR : 0 ≤ R) :
@@ -576,15 +590,17 @@ private theorem rectangleIntegral_comp_outputAnnulus {φ : RoughForm I M F 2}
     intervalIntegral.integral_symm]
   simp [Real.smoothTransition.zero, Real.smoothTransition.one]
 
-/-- **The output chart** of the truncation `S_R` of the pair of pants, for `R ≥ 0`: the core chart
-`TauCeti.Floer.pairOfPantsCoreChart`, from the input circles at the height `0` to the output circle
-`‖w‖ = 2`, followed by a turn within that circle onto the end loop of the output at the height `0`,
-and by the annulus of the output end out to the circle `‖w‖ = 2 exp (2πR)` at the height `R`. It
-is a smooth cylinder chart (`TauCeti.Floer.contDiff_pairOfPantsOutputChart`,
-`TauCeti.Floer.pairOfPantsOutputChart_apply_add_one`) from the collared concatenation of the end
-loops of the inputs at the height `0` (`TauCeti.Floer.pairOfPantsOutputChart_mk_zero`) to the end
-loop of the output at the height `R`, in the parametrization of the end chart
-(`TauCeti.Floer.pairOfPantsOutputChart_mk_one`). -/
+/-- *The output chart* of the truncation $`S_R` of the pair of pants, for $`R \ge 0`: the core chart
+{name}`TauCeti.Floer.pairOfPantsCoreChart`, from the input circles at the height $`0` to the output
+circle $`\|w\| = 2`, followed by a turn within that circle onto the end loop of the output at the
+height $`0`, and by the annulus of the output end out to the circle $`\|w\| = 2 \exp(2\pi R)` at the
+height {lean}`R`. It is a smooth cylinder chart
+({forward}`TauCeti.Floer.contDiff_pairOfPantsOutputChart`,
+{forward}`TauCeti.Floer.pairOfPantsOutputChart_apply_add_one`) from the collared concatenation of
+the end loops of the inputs at the height $`0`
+({forward}`TauCeti.Floer.pairOfPantsOutputChart_mk_zero`) to the end loop of the output at the
+height {lean}`R`, in the parametrization of the end chart
+({forward}`TauCeti.Floer.pairOfPantsOutputChart_mk_one`). -/
 noncomputable def pairOfPantsOutputChart (R : ℝ) : ℝ × ℝ → ℝ × ℝ :=
   rectangleTrans pairOfPantsCoreChart (rectangleTrans turnChart (outputAnnulus R))
 
@@ -603,7 +619,7 @@ theorem contDiff_pairOfPantsOutputChart (R : ℝ) {n : ℕ∞} :
     (contMDiff_rectangleTrans contDiff_turnChart.contMDiff (contDiff_outputAnnulus R).contMDiff
       (turnChart_mk_one_eq_outputAnnulus R)) (pairOfPantsCoreChart_mk_one_eq_turnChart R)
 
-/-- The output chart is `1`-periodic in its second coordinate. -/
+/-- The output chart is $`1`-periodic in its second coordinate. -/
 @[simp]
 theorem pairOfPantsOutputChart_apply_add_one (R s t : ℝ) :
     pairOfPantsOutputChart R (s, t + 1) = pairOfPantsOutputChart R (s, t) :=
@@ -611,30 +627,31 @@ theorem pairOfPantsOutputChart_apply_add_one (R s t : ℝ) :
     (rectangleTrans_apply_add_snd (fun z ↦ turnChart_apply_add_one z.1 z.2)
       fun z ↦ outputAnnulus_apply_add_one R z.1 z.2) (s, t)
 
-/-- **The input loop of the output chart.** For `s = 0` the output chart runs through the
-collared concatenation of the end charts of the input ends `0` and `1` at the height `0`. -/
+/-- *The input loop of the output chart.* For $`s = 0` the output chart runs through the
+collared concatenation of the end charts of the input ends $`0` and $`1` at the height $`0`. -/
 theorem pairOfPantsOutputChart_mk_zero (R t : ℝ) :
     pairOfPantsOutputChart R (0, t) = loopwiseTrans (fun z ↦ endChart Puncture.zero (0, z.2))
       (fun z ↦ endChart Puncture.one (0, z.2)) (0, t) := by
   rw [pairOfPantsOutputChart, rectangleTrans_apply_zero, pairOfPantsCoreChart_mk_zero]
 
-/-- **The output loop of the output chart.** For `s = 1` the output chart runs through the end
-loop of the output at the height `R`, the circle `‖w‖ = 2 exp (2πR)`. -/
+/-- *The output loop of the output chart.* For $`s = 1` the output chart runs through the end
+loop of the output at the height {lean}`R`, the circle $`\|w\| = 2 \exp(2\pi R)`. -/
 theorem pairOfPantsOutputChart_mk_one (R t : ℝ) :
     pairOfPantsOutputChart R (1, t) = endChart Puncture.inf (-R, t) := by
   rw [pairOfPantsOutputChart, rectangleTrans_apply_one, rectangleTrans_apply_one, outputAnnulus,
     Real.smoothTransition.one, mul_one]
 
-/-- For `R ≥ 0` the output chart lies in the pair of pants `S`. -/
+/-- For $`R \ge 0` the output chart lies in the pair of pants $`S`. -/
 theorem pairOfPantsOutputChart_mem_thricePuncturedSphereReal {R : ℝ} (hR : 0 ≤ R)
     (z : ℝ × ℝ) : pairOfPantsOutputChart R z ∈ thricePuncturedSphereReal :=
   rectangleTrans_mem pairOfPantsCoreChart_mem_thricePuncturedSphereReal
     (rectangleTrans_mem turnChart_mem (outputAnnulus_mem hR)) z
 
-/-- **The area of the output chart.** For `R ≥ 0`, a continuous two-form `φ` and a map `u` of the
-pair of pants which is `C¹` on `S`, the integral of `φ` over `u` composed with the output chart is
-minus the integral of `u^* φ` over the truncation `S₀` at the height `0` and the annulus
-`2 ≤ ‖w‖ ≤ 2 exp (2πR)` of the output end. The turn within the output circle has no area. -/
+/-- *The area of the output chart.* For $`R \ge 0`, a continuous two-form {lean}`φ` and a map
+{lean}`u` of the pair of pants which is $`C^1` on $`S`, the integral of {lean}`φ` over {lean}`u`
+composed with the output chart is minus the integral of $`u^* \varphi` over the truncation $`S_0` at
+the height $`0` and the annulus $`2 \le \|w\| \le 2 \exp(2\pi R)` of the output end. The turn within
+the output circle has no area. -/
 theorem rectangleIntegral_comp_pairOfPantsOutputChart {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) {R : ℝ} (hR : 0 ≤ R) :
@@ -665,11 +682,11 @@ theorem rectangleIntegral_comp_pairOfPantsOutputChart {φ : RoughForm I M F 2}
     zero_add, neg_add]
 
 omit [IsManifold I 1 M] in
-/-- **The output chart as a cylinder.** For `R ≥ 0` and a map `u` of the pair of pants which is
-`C²` on `S`, the composite of `u` with the output chart is a cylinder from the collared
-concatenation of the loops of `u` along the circles of the input ends `0` and `1` at the
-height `0` to the loop of `u` along the circle of the output end at the height `R`, in the
-parametrization of the end chart. -/
+/-- *The output chart as a cylinder.* For $`R \ge 0` and a map {lean}`u` of the pair of pants which
+is $`C^2` on $`S`, the composite of {lean}`u` with the output chart is a cylinder from the collared
+concatenation of the loops of {lean}`u` along the circles of the input ends $`0` and $`1` at the
+height $`0` to the loop of {lean}`u` along the circle of the output end at the height {lean}`R`, in
+the parametrization of the end chart. -/
 theorem isLoopCylinder_comp_pairOfPantsOutputChart {R : ℝ} (hR : 0 ≤ R) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 2 u thricePuncturedSphereReal) :
     IsLoopCylinder I (u ∘ pairOfPantsOutputChart R)
@@ -688,15 +705,15 @@ theorem isLoopCylinder_comp_pairOfPantsOutputChart {R : ℝ} (hR : 0 ≤ R) {u :
 
 /-! ### The truncation as the core and three annuli -/
 
-/-- The norms of `w` and `1` differ by at most `‖w - 1‖`. -/
+/-- The norms of {lean}`w` and $`1` differ by at most $`\|w - 1\|`. -/
 private theorem le_norm_sub_one (w : ℂ) :
     ‖w‖ - 1 ≤ ‖w - 1‖ ∧ 1 - ‖w‖ ≤ ‖w - 1‖ :=
   ⟨by simpa using norm_sub_norm_le w 1, by simpa [norm_sub_rev] using norm_sub_norm_le (1 : ℂ) w⟩
 
-/-- **The integral over the truncation, piece by piece.** For `R ≥ 0` and a function integrable
-on `S_R`, its integral over `S_R` is the sum of its integrals over the annuli of the inputs, over
-`S₀` and over the annulus of the output; the pieces meet only along the circles `‖w‖ = 2`,
-`‖w‖ = 1/2` and `‖w - 1‖ = 1/2`. -/
+/-- *The integral over the truncation, piece by piece.* For $`R \ge 0` and a function integrable
+on $`S_R`, its integral over $`S_R` is the sum of its integrals over the annuli of the inputs, over
+$`S_0` and over the annulus of the output; the pieces meet only along the circles $`\|w\| = 2`,
+$`\|w\| = 1/2` and $`\|w - 1\| = 1/2`. -/
 private theorem setIntegral_truncation_eq_add {g : ℂ → F} {R : ℝ} (hR : 0 ≤ R)
     (hint : IntegrableOn g (truncation R)) :
     ∫ w in truncation R, g w =
@@ -735,13 +752,14 @@ private theorem setIntegral_truncation_eq_add {g : ℂ → F} {R : ℝ} (hR : 0 
     · linarith [hw₁.1]
     · linarith [hw₁.2]
 
-/-- **The area of the truncated pair of pants through its charts.** For `R ≥ 0`, a continuous
-two-form `φ` and a map `u` of the pair of pants which is `C¹` on `S`, the integral of `u^* φ` over
-the truncation `S_R` is the sum of the integrals of `φ` over `u` along the end charts of the two
-inputs between the heights `0` and `R`, minus the integral over `u` composed with the output chart
-`TauCeti.Floer.pairOfPantsOutputChart R`. The boundary circles of each chart run through the end
-loops at the heights `0` and `R`, and for `u` of class `C²` the composite of `u` with the output
-chart is a cylinder (`TauCeti.Floer.isLoopCylinder_comp_pairOfPantsOutputChart`). -/
+/-- *The area of the truncated pair of pants through its charts.* For $`R \ge 0`, a continuous
+two-form {lean}`φ` and a map {lean}`u` of the pair of pants which is $`C^1` on $`S`, the integral of
+$`u^* \varphi` over the truncation $`S_R` is the sum of the integrals of {lean}`φ` over {lean}`u`
+along the end charts of the two inputs between the heights $`0` and {lean}`R`, minus the integral
+over {lean}`u` composed with the output chart {lean}`TauCeti.Floer.pairOfPantsOutputChart R`. The
+boundary circles of each chart run through the end loops at the heights $`0` and {lean}`R`, and for
+{lean}`u` of class $`C^2` the composite of {lean}`u` with the output chart is a cylinder
+({name}`TauCeti.Floer.isLoopCylinder_comp_pairOfPantsOutputChart`). -/
 theorem setIntegral_truncation_eq_rectangleIntegral {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 0 φ) {u : ℝ × ℝ → M}
     (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u thricePuncturedSphereReal) {R : ℝ} (hR : 0 ≤ R) :
@@ -781,8 +799,9 @@ theorem setIntegral_truncation_eq_rectangleIntegral {φ : RoughForm I M F 2}
 
 /-! ### The pair of pants inside a circle of one end -/
 
-/-- The points of `S` at height at most `c ≥ 0` on the end `p` are the core `S₀`, the annulus of
-`p` between the heights `0` and `c`, and the parts of the two other ends beyond the height `0`. -/
+/-- The points of $`S` at height at most $`c \ge 0` on the end {lean}`p` are the core $`S_0`, the
+annulus of {lean}`p` between the heights $`0` and {lean}`c`, and the parts of the two other ends
+beyond the height $`0`. -/
 theorem inter_fst_positiveEndCoord_le_eq {p p₁ p₂ : Puncture} (h₁ : p₁ ≠ p) (h₂ : p₂ ≠ p)
     (h₁₂ : p₁ ≠ p₂) {c : ℝ} (hc : 0 ≤ c) :
     thricePuncturedSphereReal ∩ {z | (positiveEndCoord p z).1 ≤ c} =
@@ -813,11 +832,11 @@ theorem inter_fst_positiveEndCoord_le_eq {p p₁ p₂ : Puncture} (h₁ : p₁ �
     · exact ⟨hz, (fst_positiveEndCoord_nonpos_of_ne h₁ h).trans hc⟩
     · exact ⟨hz, (fst_positiveEndCoord_nonpos_of_ne h₂ h).trans hc⟩
 
-/-- **The part of a pair of pants inside a circle of one end, as core, annulus and two ends.** For
-an end `p` and a height `c ≥ 0`, the integral over the points of `S` at height at most `c` on the
-end `p` is the sum of the integrals over the core `S₀`, over the annulus of `p` between the heights
-`0` and `c`, and over the parts of the two other ends beyond the height `0`, which are pairwise
-disjoint. -/
+/-- *The part of a pair of pants inside a circle of one end, as core, annulus and two ends.* For an
+end {lean}`p` and a height $`c \ge 0`, the integral over the points of $`S` at height at most
+{lean}`c` on the end {lean}`p` is the sum of the integrals over the core $`S_0`, over the annulus of
+{lean}`p` between the heights $`0` and {lean}`c`, and over the parts of the two other ends beyond
+the height $`0`, which are pairwise disjoint. -/
 theorem setIntegral_inter_fst_positiveEndCoord_le {f : ℝ × ℝ → F}
     {p p₁ p₂ : Puncture} (h₁ : p₁ ≠ p) (h₂ : p₂ ≠ p) (h₁₂ : p₁ ≠ p₂) {c : ℝ} (hc : 0 ≤ c)
     (hf : IntegrableOn f (thricePuncturedSphereReal ∩ {z | (positiveEndCoord p z).1 ≤ c})) :

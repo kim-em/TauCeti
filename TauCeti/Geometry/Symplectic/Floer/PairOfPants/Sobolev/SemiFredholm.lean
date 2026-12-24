@@ -7,73 +7,84 @@ module
 
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Operator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Linearized Floer operators on the pair of pants are semi-Fredholm on `W^{1,2}`
+# Linearized Floer operators on the pair of pants are semi-Fredholm on $`W^{1,2}`
 
-Let `H_q` be jointly `C²` period-one Hamiltonians on the three ends of the pair of pants
-`S = ℂ ∖ {0, 1}`, on a finite-dimensional symplectic vector space `(V, ω)`. Let `(J, K_s, K_t)` be
-Floer data on `S` which far out on each end, beyond a height `R₁`, are cylindrical,
-`J(φ'_q(s, t)) = J_q(t)` for `C¹` families `J_q`, with `(K_s, K_t)` the components of the
-pair-of-pants perturbation of `H` (`TauCeti.Floer.pairOfPantsPerturbation`). Let `u` be `C¹` on
-`S`, solve the Floer equation for these data beyond `R₁` on each end, and have ends converging to
-nondegenerate one-periodic orbits `x_q` of `H_q`, with `J_q` compatible with `ω` along `x_q`. On
-all of `S` the data need only be regular along `u`: `J` is `C¹` and compatible with `ω` along `u`,
-and `K_s`, `K_t` are `C²` along `u`. The linearized operator of `u` is realized on the Sobolev
-space `W^{1,2}_0(S, V)` of the cylindrical metric, `TauCeti.ConformalSobolev.H1 V S ρ` for the
-cylindrical weight `ρ = TauCeti.Floer.cylindricalWeight`, by
-`TauCeti.SymplecticForm.floerConformalSobolevOperator`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Operator`). This file proves that this
-realization `D_u : W^{1,2}_0(S, V) → L²(S, V)` has finite-dimensional kernel and closed range, the
-first half of the Fredholm property behind the pair-of-pants product.
+Let $`H_q` be jointly $`C^2` period-one Hamiltonians on the three ends of the pair of pants
+$`S = \mathbb{C} \setminus \{0, 1\}`, on a finite-dimensional symplectic vector space
+$`(V, \omega)`. Let $`(J, K_s, K_t)` be Floer data on $`S` which far out on each end, beyond a
+height $`R_1`, are cylindrical, $`J(\varphi'_q(s, t)) = J_q(t)` for $`C^1` families $`J_q`, with
+$`(K_s, K_t)` the components of the pair-of-pants perturbation of $`H`
+({name}`TauCeti.Floer.pairOfPantsPerturbation`). Let $`u` be $`C^1` on $`S`, solve the Floer
+equation for these data beyond $`R_1` on each end, and have ends converging to nondegenerate
+one-periodic orbits $`x_q` of $`H_q`, with $`J_q` compatible with $`\omega` along $`x_q`. On all of
+$`S` the data need only be regular along $`u`: $`J` is $`C^1` and compatible with $`\omega` along
+$`u`, and $`K_s`, $`K_t` are $`C^2` along $`u`. The linearized operator of $`u` is realized on the
+Sobolev space $`W^{1,2}_0(S, V)` of the cylindrical metric, {name}`TauCeti.ConformalSobolev.H1`
+applied to $`V`, $`S` and ρ for the cylindrical weight
+{forward_lean}`ρ = TauCeti.Floer.cylindricalWeight`, by
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`
+({module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Operator`). This file proves that
+this realization $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` has finite-dimensional kernel and closed
+range, the first half of the Fredholm property behind the pair-of-pants product.
 
-A Floer pair of pants, a solution of the Floer equation for the pair-of-pants data on all of `S`,
-is the special case where `(K_s, K_t)` are these components everywhere. The pair of pants with
-continuation necks (`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.SemiFredholm`)
-is another case: it modifies the pair-of-pants datum away from the ends.
+A Floer pair of pants, a solution of the Floer equation for the pair-of-pants data on all of $`S`,
+is the special case where $`(K_s, K_t)` are these components everywhere. The pair of pants with
+continuation necks
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.SemiFredholm`) is
+another case: it modifies the pair-of-pants datum away from the ends.
 
-The semi-Fredholm estimate for `C²` sections with compact support in `S`
-(`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add` in
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`) controls the `W^{1,2}` energy of a
-section in the coordinates `(s, t)` of the positive end charts `φ'_q` beyond a height `T` and in
-the coordinates of `ℂ` on the truncation `S_T`. The norm of `H1` is instead the weighted energy
-`∫_S (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)` in the coordinates of `ℂ`.
+The semi-Fredholm estimate for $`C^2` sections with compact support in $`S`
+({name (full := TauCeti.SymplecticForm.exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add)}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add`
+in {module}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.SemiFredholm`) controls the $`W^{1,2}`
+energy of a section in the coordinates $`(s, t)` of the positive end charts $`\varphi'_q` beyond a
+height $`T` and in the coordinates of $`\mathbb{C}` on the truncation $`S_T`. The norm of $`H_1` is
+instead the weighted energy $`\int_S (\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2)`
+in the coordinates of $`\mathbb{C}`.
 
-* **Comparing the energies.**
-  `TauCeti.Floer.exists_forall_setIntegral_le_mul_sum_setIntegral_sobolevDensity_add` bounds the
-  weighted energy by the energy of the semi-Fredholm estimate. The pair of pants is
-  covered by `S_T` and the images of the bands `(T, ∞) × [0, 1)` under the three positive end
-  charts (`TauCeti.Floer.subset_preimage_truncation_union_iUnion_image_positiveEndChart`). On the
-  bands, for `T ≥ 0`, the change of variables along `φ'_q` costs a factor `20π²`
-  (`TauCeti.Floer.lintegral_image_positiveEndChart_le`), and on the compact set `S_T` the weight is
-  bounded.
-* **The estimate on `H1`.**
-  `SymplecticForm.exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_estimate`
+* *Comparing the energies.*
+  {forward}`TauCeti.Floer.exists_forall_setIntegral_le_mul_sum_setIntegral_sobolevDensity_add`
+  bounds the weighted energy by the energy of the semi-Fredholm estimate. The pair of pants is
+  covered by $`S_T` and the images of the bands $`(T, \infty) \times [0, 1)` under the three
+  positive end charts
+  ({name}`TauCeti.Floer.subset_preimage_truncation_union_iUnion_image_positiveEndChart`). On the
+  bands, for $`T \ge 0`, the change of variables along $`\varphi'_q` costs a factor $`20\pi^2`
+  ({name}`TauCeti.Floer.lintegral_image_positiveEndChart_le`), and on the compact set $`S_T` the
+  weight is bounded.
+* *The estimate on $`H_1`.*
+  {forward (full := TauCeti.SymplecticForm.exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_estimate)}`SymplecticForm.exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_estimate`
   turns such an estimate, for any Floer data whose coefficient field on conformal jets is
-  essentially bounded, into Peetre's estimate `‖x‖ ≤ C (‖D_u x‖ + ‖√ρ ξ‖_{L²(K)})` on the jets `x`
-  of test sections `ξ`, with `K = S_{T + 1}`. The norm of `D_u x` is the `L²` norm of `D_u ξ`
-  (`TauCeti.SymplecticForm.norm_floerConformalSobolevOperator_sq`), and on the compact set `K` the
-  `L²` norm of `ξ` is controlled by that of `√ρ ξ`, since `ρ` is bounded below there
-  (`TauCeti.ConformalSobolev.exists_setIntegral_norm_sq_le_mul_norm_restrictWeightedValue_sq`).
-* **Along `u`.** The uniform convergence of the loops of `u` in the end charts
-  to the asymptotic orbits, and of the slice defects to zero, bounds `u` and the slice defects far
-  out on the ends over a band of angular width one, so the coefficient field is essentially bounded
-  (`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_pairOfPants_of_tendstoUniformlyOn`). With
-  the semi-Fredholm estimate this gives Peetre's estimate
-  (`TauCeti.SymplecticForm.exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add`), and
-  Peetre's argument (`TauCeti.ConformalSobolev.finiteDimensional_ker_of_estimate`,
-  `TauCeti.ConformalSobolev.isClosed_range_of_estimate`) gives finite-dimensional kernel
-  (`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pairOfPants`) and
-  closed range (`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pairOfPants`).
+  essentially bounded, into Peetre's estimate
+  $`\|x\| \le C (\|D_u x\| + \|\sqrt{\rho} \xi\|_{L^2(K)})` on the jets $`x` of test sections
+  $`\xi`, with $`K = S_{T + 1}`. The norm of $`D_u x` is the $`L^2` norm of $`D_u \xi`
+  ({name}`TauCeti.SymplecticForm.norm_floerConformalSobolevOperator_sq`), and on the compact set
+  $`K` the $`L^2` norm of $`\xi` is controlled by that of $`\sqrt{\rho} \xi`, since $`\rho` is
+  bounded below there
+  ({name}`TauCeti.ConformalSobolev.exists_setIntegral_norm_sq_le_mul_norm_restrictWeightedValue_sq`).
+* *Along $`u`.* The uniform convergence of the loops of $`u` in the end charts to the asymptotic
+  orbits, and of the slice defects to zero, bounds $`u` and the slice defects far out on the ends
+  over a band of angular width one, so the coefficient field is essentially bounded
+  ({forward}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_pairOfPants_of_tendstoUniformlyOn`).
+  With the semi-Fredholm estimate this gives Peetre's estimate
+  ({forward}`TauCeti.SymplecticForm.exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add`),
+  and Peetre's argument ({name}`TauCeti.ConformalSobolev.finiteDimensional_ker_of_estimate`,
+  {name}`TauCeti.ConformalSobolev.isClosed_range_of_estimate`) gives finite-dimensional kernel
+  ({forward}`TauCeti.SymplecticForm.finiteDimensional_ker_floerConformalSobolevOperator_pairOfPants`)
+  and closed range
+  ({forward}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pairOfPants`).
 
 The finiteness of the cokernel and the Fredholm index are not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on the semi-Fredholm estimate and Sobolev spaces on punctured Riemann surfaces
   with cylindrical ends.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants operator.
 -/
 
@@ -88,12 +99,13 @@ namespace Floer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The weighted energy on the band of an end.** For `T ≥ 0` and a `C¹` section `ξ` whose
-`W^{1,2}` energy in the positive end chart `φ'_q` is integrable over `(T, ∞) × [0, 1]`, as it is
-for a section with compact support in `S` (`integrableOn_sobolevDensity_comp_positiveEndChart`),
-the weighted energy `∫ (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)` of `ξ` over the image of the band
-`(T, ∞) × [0, 1)` under `φ'_q` is at most `20π²` times the `W^{1,2}` energy of `ξ ∘ φ'_q` over
-`(T, ∞) × [0, 1]`. -/
+/-- *The weighted energy on the band of an end.* For $`T \ge 0` and a $`C^1` section {lean}`ξ` whose
+$`W^{1,2}` energy in the positive end chart $`\varphi'_q` is integrable over
+$`(T, \infty) \times [0, 1]`, as it is for a section with compact support in $`S`
+({name}`integrableOn_sobolevDensity_comp_positiveEndChart`), the weighted energy
+$`\int (\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2)` of {lean}`ξ` over the image
+of the band $`(T, \infty) \times [0, 1)` under $`\varphi'_q` is at most $`20\pi^2` times the
+$`W^{1,2}` energy of $`\xi \circ \varphi'_q` over $`(T, \infty) \times [0, 1]`. -/
 theorem setLIntegral_image_positiveEndChart_le {T : ℝ} (hT : 0 ≤ T) {ξ : ℝ × ℝ → V}
     (hξ : ContDiff ℝ 1 ξ) (q : Puncture)
     (hint : IntegrableOn (sobolevDensity (ξ ∘ positiveEndChart q)) (Ioi T ×ˢ Icc 0 1)) :
@@ -112,16 +124,17 @@ theorem setLIntegral_image_positiveEndChart_le {T : ℝ} (hT : 0 ≤ T) {ξ : �
       hint (ae_of_all _ fun ζ ↦ sobolevDensity_nonneg _ ζ)).symm)
   simp_rw [sobolevDensity_apply, stdComplexLineReal_eq, stdComplexLineImag_eq, comp_apply]
 
-/-- **The weighted energy, from the energy of the semi-Fredholm estimate.** For `T ≥ 0` there is
-`A ≥ 0` such that every `C¹` section `ξ` with compact support in the pair of pants `S` satisfies
+/-- *The weighted energy, from the energy of the semi-Fredholm estimate.* For $`T \ge 0` there is
+$`A \ge 0` such that every $`C^1` section $`\xi` with compact support in the pair of pants $`S`
+satisfies
 
-`∫_S (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)`
-`  ≤ A (∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²)`
-`    + ∫_{S_T} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²))`
+$`\int_S (\rho \|\xi\|^2 + \|\partial_s \xi\|^2 + \|\partial_t \xi\|^2)`
+$`\le A \Big(\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \varphi'_q)\|^2 + \|\partial_t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2)`
+$`+ \int_{S_T} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2)\Big)`
 
-for the cylindrical weight `ρ`, the positive end charts `φ'_q` and the truncation `S_T`: the
-square of the norm of the jet of `ξ` in `W^{1,2}_0(S, V)` is controlled by the energy that the
-semi-Fredholm estimate of the linearized Floer operator bounds. -/
+for the cylindrical weight $`\rho`, the positive end charts $`\varphi'_q` and the truncation $`S_T`:
+the square of the norm of the jet of $`\xi` in $`W^{1,2}_0(S, V)` is controlled by the energy that
+the semi-Fredholm estimate of the linearized Floer operator bounds. -/
 theorem exists_forall_setIntegral_le_mul_sum_setIntegral_sobolevDensity_add {T : ℝ}
     (hT : 0 ≤ T) :
     ∃ A, 0 ≤ A ∧ ∀ ⦃ξ : ℝ × ℝ → V⦄, ContDiff ℝ 1 ξ → HasCompactSupport ξ →
@@ -187,17 +200,17 @@ open Floer ConformalSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Peetre's estimate for the linearized Floer operator on the pair of pants, from the
-semi-Fredholm estimate.** Let the coefficient field of the linearized Floer operator `D_u` on the
-conformal jets of the cylindrical weight `ρ` be essentially bounded on `S`, and suppose that for
-some `T ≥ 0` every `C²` section `ξ` with compact support in `S` satisfies
+/-- *Peetre's estimate for the linearized Floer operator on the pair of pants, from the
+semi-Fredholm estimate.* Let the coefficient field of the linearized Floer operator $`D_u` on the
+conformal jets of the cylindrical weight $`\rho` be essentially bounded on $`S`, and suppose that
+for some $`T \ge 0` every $`C^2` section $`\xi` with compact support in $`S` satisfies
 
-`∑_q ∫_{(T, ∞) × [0, 1]} (‖∂s (ξ ∘ φ'_q)‖² + ‖∂t (ξ ∘ φ'_q)‖² + ‖ξ ∘ φ'_q‖²)`
-`  + ∫_{S_T} (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D_u ξ‖² + ∫_{S_{T + 1}} ‖ξ‖²)`.
+$`\sum_q \int_{(T, \infty) \times [0, 1]} (\|\partial_s (\xi \circ \varphi'_q)\|^2 + \|\partial_t (\xi \circ \varphi'_q)\|^2 + \|\xi \circ \varphi'_q\|^2)`
+$`+ \int_{S_T} (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D_u \xi\|^2 + \int_{S_{T + 1}} \|\xi\|^2\right)`.
 
-Then there is `C'` such that the jet `x ∈ W^{1,2}_0(S, V)` of every test section `ξ` satisfies
-`‖x‖ ≤ C' (‖D_u x‖ + ‖√ρ ξ‖_{L²(S_{T + 1})})`, the estimate consumed by Peetre's argument
-`TauCeti.ConformalSobolev.finiteDimensional_ker_of_estimate`. -/
+Then there is $`C'` such that the jet $`x \in W^{1,2}_0(S, V)` of every test section $`\xi`
+satisfies $`\|x\| \le C' (\|D_u x\| + \|\sqrt{\rho} \xi\|_{L^2(S_{T + 1})})`, the estimate consumed
+by Peetre's argument {name}`TauCeti.ConformalSobolev.finiteDimensional_ker_of_estimate`. -/
 theorem exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_estimate
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → V →L[ℝ] V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V}
@@ -228,15 +241,16 @@ theorem exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add_of_esti
       exact (hW (hξ2.of_le one_le_two) hξc hξS).trans
         (mul_le_mul_of_nonneg_left (hest hξ2 hξc hξS) hA)
 
-/-- **The coefficients of the linearized operator along a pair of pants are bounded on the jets of
-`W^{1,2}`.** Let `H_q` be jointly `C²` period-one Hamiltonians on the three ends of `S`, and let
-`(J, K_s, K_t)` be Floer data on `S`, with `J` `C¹` and `K_s`, `K_t` `C²` along `u`, which far out
-on each end, beyond a height `R₁`, are cylindrical, `J(φ'_q(s, t)) = J_q(t)` for `C¹` families
-`J_q`, with perturbation the pair-of-pants perturbation of `H`. Let `u` be `C¹` on `S`, solve the
-Floer equation for these data beyond `R₁` on each end, and have loops in each positive end chart
-converging uniformly on `[0, 1]` to loops `x_q` continuous on `[0, 1]`, while the slice defects tend
-uniformly to zero. Then the coefficient field of the linearized Floer operator on the conformal
-jets of the cylindrical weight is essentially bounded on `S`. -/
+/-- *The coefficients of the linearized operator along a pair of pants are bounded on the jets of
+$`W^{1,2}`.* Let $`H_q` be jointly $`C^2` period-one Hamiltonians on the three ends of $`S`, and let
+$`(J, K_s, K_t)` be Floer data on $`S`, with {lean}`J` $`C^1` and $`K_s`, $`K_t` $`C^2` along
+{lean}`u`, which far out on each end, beyond a height {lean}`R₁`, are cylindrical,
+$`J(\varphi'_q(s, t)) = J_q(t)` for $`C^1` families $`J_q`, with perturbation the pair-of-pants
+perturbation of {lean}`H`. Let {lean}`u` be $`C^1` on $`S`, solve the Floer equation for these data
+beyond {lean}`R₁` on each end, and have loops in each positive end chart converging uniformly on
+$`[0, 1]` to loops $`x_q` continuous on $`[0, 1]`, while the slice defects tend uniformly to zero.
+Then the coefficient field of the linearized Floer operator on the conformal jets of the cylindrical
+weight is essentially bounded on $`S`. -/
 theorem memLp_floerConformalJetCoeff_pairOfPants_of_tendstoUniformlyOn (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {x : Puncture → ℝ → V}
@@ -294,14 +308,14 @@ theorem memLp_floerConformalJetCoeff_pairOfPants_of_tendstoUniformlyOn (ω : Sym
     ((hu _ hz).differentiableAt one_ne_zero) (hF q _ hz hR)
     (((hT ζ.1 hζ1.le).1 q ζ.2 (Ico_subset_Icc_self hζ2)).trans (hBqB q))
 
-/-- **Peetre's estimate along a pair of pants.** Under the hypotheses of the semi-Fredholm
-estimate `exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add`
-(Floer data `(J, K_s, K_t)` that are cylindrical and equal to the pair-of-pants data far out on the
-ends, and a map `u` that solves the Floer equation there and whose ends converge to nondegenerate
-one-periodic orbits of the end Hamiltonians), there are a compact set `K ⊆ S` and `C` such that the
-jet `x ∈ W^{1,2}_0(S, V)` of every test section `ξ` satisfies
-`‖x‖ ≤ C (‖D_u x‖ + ‖√ρ ξ‖_{L²(K)})` for the realization
-`D_u = TauCeti.SymplecticForm.floerConformalSobolevOperator` of the linearized Floer operator. -/
+/-- *Peetre's estimate along a pair of pants.* Under the hypotheses of the semi-Fredholm estimate
+{name}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add` (Floer
+data $`(J, K_s, K_t)` that are cylindrical and equal to the pair-of-pants data far out on the ends,
+and a map {lean}`u` that solves the Floer equation there and whose ends converge to nondegenerate
+one-periodic orbits of the end Hamiltonians), there are a compact set $`K \subseteq S` and $`C` such
+that the jet $`x \in W^{1,2}_0(S, V)` of every test section $`\xi` satisfies
+$`\|x\| \le C (\|D_u x\| + \|\sqrt{\rho} \xi\|_{L^2(K)})` for the realization $`D_u` =
+{name}`TauCeti.SymplecticForm.floerConformalSobolevOperator` of the linearized Floer operator. -/
 theorem exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : Puncture → ℝ≥0}
@@ -354,14 +368,14 @@ theorem exists_forall_norm_le_mul_norm_floerConformalSobolevOperator_add (ω : S
   exact ⟨_, isCompact_preimage_truncation _, preimage_truncation_subset_thricePuncturedSphereReal _,
     C', hC'⟩
 
-/-- **The linearized operator along a pair of pants has finite-dimensional kernel on `W^{1,2}`.**
+/-- *The linearized operator along a pair of pants has finite-dimensional kernel on $`W^{1,2}`.*
 Under the hypotheses of the semi-Fredholm estimate
-`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add` (Floer data
-`(J, K_s, K_t)` that are cylindrical and equal to the pair-of-pants data far out on the ends, and a
-map `u` that solves the Floer equation there and whose ends converge to nondegenerate one-periodic
-orbits of the end Hamiltonians), the realization `D_u : W^{1,2}_0(S, V) → L²(S, V)` of the
-linearized Floer operator for the cylindrical metric has finite-dimensional kernel. A Floer pair of
-pants is the case of the pair-of-pants data on all of `S`. -/
+{name}`exists_forall_sum_setIntegral_add_setIntegral_le_mul_integral_floerLinearization_add` (Floer
+data $`(J, K_s, K_t)` that are cylindrical and equal to the pair-of-pants data far out on the ends,
+and a map {lean}`u` that solves the Floer equation there and whose ends converge to nondegenerate
+one-periodic orbits of the end Hamiltonians), the realization $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)`
+of the linearized Floer operator for the cylindrical metric has finite-dimensional kernel. A Floer
+pair of pants is the case of the pair-of-pants data on all of $`S`. -/
 theorem finiteDimensional_ker_floerConformalSobolevOperator_pairOfPants (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : Puncture → ℝ≥0}
@@ -403,10 +417,10 @@ theorem finiteDimensional_ker_floerConformalSobolevOperator_pairOfPants (ω : Sy
       hJeq hK hJ hKs hKt hu hc hF hux hδ
   exact finiteDimensional_ker_of_estimate isWeight_cylindricalWeight hK hKS _ hest
 
-/-- **The linearized operator along a pair of pants has closed range on `W^{1,2}`.** Under the
-hypotheses of `finiteDimensional_ker_floerConformalSobolevOperator_pairOfPants`, the realization
-`D_u : W^{1,2}_0(S, V) → L²(S, V)` of the linearized Floer operator for the cylindrical metric has
-closed range. -/
+/-- *The linearized operator along a pair of pants has closed range on $`W^{1,2}`.* Under the
+hypotheses of {name}`finiteDimensional_ker_floerConformalSobolevOperator_pairOfPants`, the
+realization $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` of the linearized Floer operator for the
+cylindrical metric has closed range. -/
 theorem isClosed_range_floerConformalSobolevOperator_pairOfPants (ω : SymplecticForm V)
     {H : Puncture → ℝ → V → ℝ} (hH : ∀ q, Periodic (H q) 1)
     (hHs : ∀ q, ContDiff ℝ 2 (uncurry (H q))) {L : Puncture → ℝ≥0}

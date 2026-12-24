@@ -14,55 +14,64 @@ public import TauCeti.Geometry.Symplectic.Floer.Sobolev.Density
 import TauCeti.Analysis.Calculus.BumpFunction.Punctured.Plane
 import TauCeti.Geometry.Symplectic.Floer.SemiFredholm.Patching
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Cokernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint injectivity estimate kills the cokernel on the pair of pants
 
-Let `u` be a map from the pair of pants `S = ℂ ∖ {0, 1}`, in the real coordinates `ℝ × ℝ ≃ ℂ`, to
-a finite-dimensional real inner product space `V` with a symplectic form `ω`, and let
-`D_u : W^{1,2}_0(S, V) → L²(S, V)` be the realization of the linearized Floer operator for the
-cylindrical weight `ρ` (`TauCeti.SymplecticForm.floerConformalSobolevOperator`). The formal adjoint
-`D_u^*` (`TauCeti.SymplecticForm.floerLinearizationAdjoint`) satisfies the *injectivity estimate*
-with constant `C` if
+Let $`u` be a map from the pair of pants $`S = \mathbb{C} \setminus \{0, 1\}`, in the real
+coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, to a finite-dimensional real inner
+product space $`V` with a symplectic form $`\omega`, and let $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)`
+be the realization of the linearized Floer operator for the cylindrical weight $`\rho`
+({name}`TauCeti.SymplecticForm.floerConformalSobolevOperator`). The formal adjoint $`D_u^*`
+({name}`TauCeti.SymplecticForm.floerLinearizationAdjoint`) satisfies the _injectivity estimate_ with
+constant $`C` if
 
-`E_u(η) ≤ C ∫ ρ⁻¹ ‖D_u^* η‖²`
+$`E_u(\eta) \le C \int \rho^{-1} \|D_u^* \eta\|^2`
 
-for every `C²` covector field `η` with compact support in `S`, where `E_u(η)` is the `W^{1,2}`
-energy of `η` read in a family `φ` of end charts, such as the positive end charts `φ'_q` or the
-recentred output-end chart of the input-exchange family, beyond a height `T ≥ 0` as the
-`(0, 1)`-forms `η'_q = η (φ q ·) ∘ (a' + b' J)` (`TauCeti.Floer.covectorPullback`), plus the
-`W^{1,2}` energy of `η` on the truncation `S_T`. This file proves that the estimate forces the
-cokernel of `D_u` to vanish: the orthogonal complement of the range of `D_u` is zero
-(`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot`).
-This is the sense in which the injectivity estimate of the formal adjoint expresses that `D_u` is
-onto. When the range of `D_u` is closed, as it is when the ends of `u` converge to nondegenerate
-orbits (`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pairOfPants`), the
-operator is then onto.
+for every $`C^2` covector field $`\eta` with compact support in $`S`, where $`E_u(\eta)` is the
+$`W^{1,2}` energy of $`\eta` read in a family $`\varphi` of end charts, such as the positive end
+charts $`\varphi'_q` or the recentred output-end chart of the input-exchange family, beyond a height
+$`T \ge 0` as the $`(0, 1)`-forms $`\eta'_q = \eta(\varphi(q, \cdot)) \circ (a' + b' J)`
+({name}`TauCeti.Floer.covectorPullback`), plus the $`W^{1,2}` energy of $`\eta` on the truncation
+$`S_T`. This file proves that the estimate forces the cokernel of $`D_u` to vanish: the orthogonal
+complement of the range of $`D_u` is zero
+({forward}`TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot`).
+This is the sense in which the injectivity estimate of the formal adjoint expresses that $`D_u` is
+onto. When the range of $`D_u` is closed, as it is when the ends of $`u` converge to nondegenerate
+orbits
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.SemiFredholm")}`TauCeti.SymplecticForm.isClosed_range_floerConformalSobolevOperator_pairOfPants`),
+the operator is then onto.
 
 Only the part of the estimate on the truncation is needed: if
-`∫_{S_T} ‖η‖² ≤ C ∫ ρ⁻¹ ‖D_u^* η‖²` for every such `η`, the cokernel vanishes
-(`orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot_of_setIntegral_norm_sq_le`,
-in the namespace `TauCeti.SymplecticForm`). This is why the end charts `φ` are arbitrary.
+$`\int_{S_T} \|\eta\|^2 \le C \int \rho^{-1} \|D_u^* \eta\|^2` for every such $`\eta`, the cokernel
+vanishes
+({forward (full := TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot_of_setIntegral_norm_sq_le)}`orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot_of_setIntegral_norm_sq_le`,
+in the namespace {name}`TauCeti.SymplecticForm`). This is why the end charts $`\varphi` are
+arbitrary.
 
-* **Cokernel elements are regular.** An element `h ∈ L²(S, V)` orthogonal to the range is
-  represented by a covector field `η`, `C²` on `S`, with `D_u^* η = 0` there
-  (`TauCeti.SymplecticForm.exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero`).
-* **Cutoffs.** The weight satisfies `ρ^{-1/2} ≤ |w|` and `ρ^{-1/2} ≤ |w - 1|`, so the cutoffs of
-  the plane minus the centers `0` and `1` (`TauCeti.exists_cutoff_puncturedPlaneHeight`) have
-  `ρ^{-1/2} |dχ_n|` bounded uniformly in `n`. Applying the estimate to the cut-off fields `χ_n η`
-  shows that `η` vanishes on the disc of radius `1/2` about `-1`, which lies in `S_T`.
-* **Unique continuation.** Since `S` is connected, `η` then vanishes on `S`
-  (`orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_le`, in the
-  namespace `TauCeti.SymplecticForm`).
+* *Cokernel elements are regular.* An element $`h \in L^2(S, V)` orthogonal to the range is
+  represented by a covector field $`\eta`, $`C^2` on $`S`, with $`D_u^* \eta = 0` there
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.Transversality.Conformal")}`TauCeti.SymplecticForm.exists_contDiffOn_ae_eq_forall_floerLinearizationAdjoint_eq_zero`).
+* *Cutoffs.* The weight satisfies $`\rho^{-1/2} \le |w|` and $`\rho^{-1/2} \le |w - 1|`, so the
+  cutoffs of the plane minus the centers $`0` and $`1`
+  ({name}`TauCeti.exists_cutoff_puncturedPlaneHeight`) have $`\rho^{-1/2} |d\chi_n|` bounded
+  uniformly in $`n`. Applying the estimate to the cut-off fields $`\chi_n \eta` shows that $`\eta`
+  vanishes on the disc of radius $`1/2` about $`-1`, which lies in $`S_T`.
+* *Unique continuation.* Since $`S` is connected, $`\eta` then vanishes on $`S`
+  ({name (full := TauCeti.SymplecticForm.orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_le)}`orthogonal_range_floerConformalSobolevOperator_eq_bot_of_setIntegral_norm_sq_le`,
+  in the namespace {name}`TauCeti.SymplecticForm`).
 
 The target is a symplectic vector space.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.1 and Appendices B and C, on the formal adjoint, the
   regularity of its weak solutions and the surjectivity of real Cauchy–Riemann operators.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the linearized operator of the pair of pants.
 -/
 
@@ -80,21 +89,22 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 /-! ### Cutoffs on the pair of pants -/
 
-/-- The finite punctures `0` and `1` of the pair of pants, as the centers of the plane minus
+/-- The finite punctures $`0` and $`1` of the pair of pants, as the centers of the plane minus
 finitely many points. -/
 private noncomputable def finiteCenters : Fin 2 → ℂ := ![0, 1]
 
-/-- The pair of pants is the plane minus the centers `0` and `1`. -/
+/-- The pair of pants is the plane minus the centers $`0` and $`1`. -/
 private theorem setOf_forall_ne_finiteCenters :
     {z : ℝ × ℝ | ∀ i, Complex.equivRealProdCLM.symm z ≠ finiteCenters i} =
       thricePuncturedSphereReal := by
   ext z
   simp [finiteCenters, Fin.forall_fin_two, mem_thricePuncturedSphereReal_iff]
 
-/-- **Cutoffs on the pair of pants.** There is `M` such that for every large `n` there is a smooth
-cutoff `χ` with compact support in `S`, equal to `1` where the height `|w| + 2 / |w| + 2 / |w - 1|`
-is less than `n`, with `ρ^{-1/2} |dχ| ≤ M` where the height is at least `n` and `dχ = 0` at the
-other points of `S`, for the cylindrical weight `ρ`. -/
+/-- *Cutoffs on the pair of pants.* There is $`M` such that for every large $`n` there is a smooth
+cutoff $`\chi` with compact support in $`S`, equal to $`1` where the height
+$`|w| + 2 / |w| + 2 / |w - 1|` is less than $`n`, with $`\rho^{-1/2} |d\chi| \le M` where the height
+is at least $`n` and $`d\chi = 0` at the other points of $`S`, for the cylindrical weight $`\rho`.
+-/
 private theorem exists_cutoff_pairOfPants :
     ∃ M, ∀ᶠ n : ℕ in atTop, ∃ χ : ℝ × ℝ → ℝ, ContDiff ℝ 2 χ ∧ HasCompactSupport χ ∧
       tsupport χ ⊆ thricePuncturedSphereReal ∧
@@ -133,14 +143,14 @@ private theorem exists_cutoff_pairOfPants :
 
 /-! ### The cokernel vanishes -/
 
-/-- **An injectivity estimate on a truncation kills the cokernel on the pair of pants.** Let `J`
-be `C³` and `K_s`, `K_t` be `C⁴` at the points `(z, u z)` along a map `u` that is `C³` on the
-pair of pants `S`, and let the coefficient field of the linearized Floer operator `D_u` on the
-conformal jets of the cylindrical weight `ρ` be essentially bounded on `S`. Suppose that for some
-`T ≥ 0` the formal adjoint bounds the `L²` norm on the truncation `S_T`,
-`∫_{S_T} ‖η‖² ≤ C ∫ ρ⁻¹ ‖D_u^* η‖²`, for every `C²` covector field `η` with compact support in
-`S`. Then the orthogonal complement of the range of the realization
-`D_u : W^{1,2}_0(S, V) → L²(S, V)` is zero. -/
+/-- *An injectivity estimate on a truncation kills the cokernel on the pair of pants.* Let {lean}`J`
+be $`C^3` and $`K_s`, $`K_t` be $`C^4` at the points $`(z, u(z))` along a map {lean}`u` that is
+$`C^3` on the pair of pants $`S`, and let the coefficient field of the linearized Floer operator
+$`D_u` on the conformal jets of the cylindrical weight $`\rho` be essentially bounded on $`S`.
+Suppose that for some $`T \ge 0` the formal adjoint bounds the $`L^2` norm on the truncation $`S_T`,
+$`\int_{S_T} \|\eta\|^2 \le C \int \rho^{-1} \|D_u^* \eta\|^2`, for every $`C^2` covector field
+$`\eta` with compact support in $`S`. Then the orthogonal complement of the range of the realization
+$`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` is zero. -/
 theorem orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot_of_setIntegral_norm_sq_le
     (ω : SymplecticForm V) {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ}
     {u : ℝ × ℝ → V}
@@ -183,16 +193,17 @@ theorem orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot_of_set
   exact integral_nonneg fun z ↦ mul_nonneg (inv_nonneg.2 (cylindricalWeight_nonneg z))
     (sq_nonneg _)
 
-/-- **The injectivity estimate of the formal adjoint kills the cokernel on the pair of pants.** Let
-`J` be `C³` and `K_s`, `K_t` be `C⁴` at the points `(z, u z)` along a map `u` that is `C³` on the
-pair of pants `S`, and let the coefficient field of the linearized Floer operator `D_u` on the
-conformal jets of the cylindrical weight `ρ` be essentially bounded on `S`. Suppose that for some
-`T ≥ 0` the formal adjoint satisfies the injectivity estimate
-`E_u(η) ≤ C ∫ ρ⁻¹ ‖D_u^* η‖²` for every `C²` covector field `η` with compact support in `S`, where
-`E_u(η)` is the energy of the `(0, 1)`-forms `η'_q = η (φ q ·) ∘ (a' + b' J)` on the half-cylinders
-`s > T` of the three ends, read in any family `φ` of end charts such as the positive end charts
-`φ'_q`, plus the `W^{1,2}` energy of `η` on the truncation `S_T`. Then the orthogonal complement of
-the range of the realization `D_u : W^{1,2}_0(S, V) → L²(S, V)` is zero. -/
+/-- *The injectivity estimate of the formal adjoint kills the cokernel on the pair of pants.* Let
+{lean}`J` be $`C^3` and $`K_s`, $`K_t` be $`C^4` at the points $`(z, u(z))` along a map {lean}`u`
+that is $`C^3` on the pair of pants $`S`, and let the coefficient field of the linearized Floer
+operator $`D_u` on the conformal jets of the cylindrical weight $`\rho` be essentially bounded on
+$`S`. Suppose that for some $`T \ge 0` the formal adjoint satisfies the injectivity estimate
+$`E_u(\eta) \le C \int \rho^{-1} \|D_u^* \eta\|^2` for every $`C^2` covector field $`\eta` with
+compact support in $`S`, where $`E_u(\eta)` is the energy of the $`(0, 1)`-forms
+$`\eta'_q = \eta(\varphi(q, \cdot)) \circ (a' + b' J)` on the half-cylinders $`s > T` of the three
+ends, read in any family {lean}`φ` of end charts such as the positive end charts $`\varphi'_q`, plus
+the $`W^{1,2}` energy of $`\eta` on the truncation $`S_T`. Then the orthogonal complement of the
+range of the realization $`D_u : W^{1,2}_0(S, V) \to L^2(S, V)` is zero. -/
 theorem orthogonal_range_floerConformalSobolevOperator_pairOfPants_eq_bot (ω : SymplecticForm V)
     {J : ℝ × ℝ → V → AlmostComplexStructure V} {Ks Kt : ℝ × ℝ → V → ℝ} {u : ℝ × ℝ → V}
     {φ : Puncture → ℝ × ℝ → ℝ × ℝ}

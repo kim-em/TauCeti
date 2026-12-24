@@ -8,101 +8,105 @@ module
 public import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.GluedSolution
 import TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Exhaustion
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairs of pants converging to a broken pair of pants are glued solutions
 
-Let `u` be a Floer pair of pants on `S = ℂ ∖ {0, 1}` whose end `q` converges exponentially to a
-one-periodic orbit `x`, and `v` a Floer cylinder breaking off that end at `x`. Gluing the broken
-configuration `(u, v)` starts from the pre-glued pair of pants `w_R = preglueEnd q x u v R`
-(`TauCeti.Floer.preglueEnd`). Given right inverses of the linearized operators
-`D_{w_R} : W^{1,p}_0(S) → Lᵖ(S, ρ ds dt)`, `2 < p < ∞`, of norm bounded independently of `R`, the
-solutions near `w_R` form a graph over the kernel of `D_{w_R}`, uniformly in `R`: there is `r > 0`
-such that the solutions `w_R + ξ` of the Floer equation in the orthonormal frame with `‖ξ‖ ≤ r`
-are determined by their kernel components `ξ - Q (D_{w_R} ξ)`, and every kernel element of norm at
-most `r / 2` is the kernel component of one of them
-(`TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq`).
+Let $`u` be a Floer pair of pants on $`S = \mathbb{C} \setminus \{0, 1\}` whose end $`q` converges
+exponentially to a one-periodic orbit $`x`, and $`v` a Floer cylinder breaking off that end at $`x`.
+Gluing the broken configuration $`(u, v)` starts from the pre-glued pair of pants
+$`w_R = \operatorname{preglueEnd}(q, x, u, v, R)` ({name}`TauCeti.Floer.preglueEnd`). Given right
+inverses of the linearized operators $`D_{w_R} : W^{1,p}_0(S) \to L^p(S, \rho ds dt)`,
+$`2 < p < \infty`, of norm bounded independently of $`R`, the solutions near $`w_R` form a graph
+over the kernel of $`D_{w_R}`, uniformly in $`R`: there is $`r > 0` such that the solutions
+$`w_R + \xi` of the Floer equation in the orthonormal frame with $`\|\xi\| \le r` are determined by
+their kernel components $`\xi - Q (D_{w_R} \xi)`, and every kernel element of norm at most $`r / 2`
+is the kernel component of one of them ({name}`TauCeti.SymplecticForm`.
+{name (full := TauCeti.SymplecticForm.exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq)}`exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq`).
 This file proves that a sequence of Floer pairs of pants converging to the broken configuration in
-`W^{1,p}` enters that graph: it is eventually in the image of the gluing construction.
+$`W^{1,p}` enters that graph: it is eventually in the image of the gluing construction.
 
-Let `w_k` be pairs of pants, `C²` on `S`, solving the Floer equation there, and `R_k → ∞` gluing
-parameters such that the orthonormal jets `(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` of the differences
-`ξ_k = w_k - w_{R_k}` eventually lie in `Lᵖ(S, ρ ds dt)` for the cylindrical weight `ρ`, with `Lᵖ`
-norms tending to zero.
+Let $`w_k` be pairs of pants, $`C^2` on $`S`, solving the Floer equation there, and
+$`R_k \to \infty` gluing parameters such that the orthonormal jets
+$`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)` of the differences
+$`\xi_k = w_k - w_{R_k}` eventually lie in $`L^p(S, \rho ds dt)` for the cylindrical weight $`\rho`,
+with $`L^p` norms tending to zero.
 
-* **The differences lie in `W^{1,p}_0(S)`.** Although `ξ_k` need not vanish near the punctures,
-  the class of its jet is an element of `W^{1,p}_0(S)`
-  (`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_thricePuncturedSphereReal`), whose norm, the `Lᵖ`
-  norm of the jet, tends to zero, so it is eventually at most any given `δ > 0`
-  (`TauCeti.ConformalSobolev.eventually_exists_ae_eq_orthonormalJet_and_norm_le`).
-* **The pairs of pants are weak solutions near `w_{R_k}`.** Each `w_k` is a classical solution, so
-  `w_{R_k} + ξ_k` solves the Floer equation in the orthonormal frame
-  (`TauCeti.SymplecticForm.ae_floerConformal_add_of_floerOperator_eq_zero`).
-* **The kernel components tend to zero.** The linearized operators `D_{w_R}` are bounded uniformly
-  in `R`, since their coefficient fields are, by the uniform bound on `ρ^(-1/2) ∂t w_R`
-  (`TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`), and
-  the right inverses `Q` have norm at most `C₁`, so the kernel components
-  `ξ_k - Q (D_{w_{R_k}} ξ_k)` tend to zero as well.
-* **Surjectivity of the gluing construction.** So for every `ε > 0` and every large `k`, `ξ_k` has
-  norm at most `ε`, its kernel component has norm at most `ε`, and `ξ_k` is the only solution in
-  the ball of radius `r` with that kernel component
-  (`TauCeti.SymplecticForm.`
-  `exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`).
-  For `ε ≤ r / 2` this says that `w_k` is the solution which the gluing construction attaches to a
-  kernel element of norm at most `r / 2`.
+* *The differences lie in $`W^{1,p}_0(S)`.* Although $`\xi_k` need not vanish near the punctures,
+  the class of its jet is an element of $`W^{1,p}_0(S)`
+  ({name}`TauCeti.Floer.toLp_orthonormalJet_mem_W1p_thricePuncturedSphereReal`), whose norm, the
+  $`L^p` norm of the jet, tends to zero, so it is eventually at most any given $`\delta > 0`
+  ({name}`TauCeti.ConformalSobolev.eventually_exists_ae_eq_orthonormalJet_and_norm_le`).
+* *The pairs of pants are weak solutions near $`w_{R_k}`.* Each $`w_k` is a classical solution, so
+  $`w_{R_k} + \xi_k` solves the Floer equation in the orthonormal frame
+  ({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Regularity")}`TauCeti.SymplecticForm.ae_floerConformal_add_of_floerOperator_eq_zero`).
+* *The kernel components tend to zero.* The linearized operators $`D_{w_R}` are bounded uniformly in
+  $`R`, since their coefficient fields are, by the uniform bound on $`\rho^{-1/2} \partial t w_R`
+  ({name}`TauCeti.Floer.exists_eventually_forall_norm_inv_sqrt_smul_fderiv_preglueEnd_apply_le`),
+  and the right inverses $`Q` have norm at most $`C_1`, so the kernel components
+  $`\xi_k - Q(D_{w_{R_k}} \xi_k)` tend to zero as well.
+* *Surjectivity of the gluing construction.* So for every $`\varepsilon > 0` and every large $`k`,
+  $`\xi_k` has norm at most $`\varepsilon`, its kernel component has norm at most $`\varepsilon`,
+  and $`\xi_k` is the only solution in the ball of radius $`r` with that kernel component
+  ({name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`).
+  For $`\varepsilon \le r / 2` this says that $`w_k` is the solution which the gluing construction
+  attaches to a kernel element of norm at most $`r / 2`.
 
-The argument sees the Floer data only through the local surjectivity of gluing, which holds for
-data `(J, K_s^R, K_t^R)` whose Hamiltonians depend on the gluing parameter `R` as soon as the
+The argument sees the Floer data only through the local surjectivity of gluing, which holds for data
+$`(J, K_s^R, K_t^R)` whose Hamiltonians depend on the gluing parameter $`R` as soon as the
 pre-gluing error is exponentially small, and through the bound on the linearized operators, which
-only needs bounds on the data uniform in `R`. So the theorem is proved for such data, with the
-error estimate as a hypothesis
-(`TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_error`),
+only needs bounds on the data uniform in $`R`. So the theorem is proved for such data, with the
+error estimate as a hypothesis ({name}`TauCeti.SymplecticForm`.
+{forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_error)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_error`),
 as for the local surjectivity it rests on. The pair of pants is the case of data independent of
-`R`; data with a continuation neck at the height `2R` of the end are another
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Surjectivity`).
+$`R`; data with a continuation neck at the height $`2R` of the end are another
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Continuation.Pregluing.Surjectivity`).
 
-Of the pre-glued pairs of pants `w_R` the argument uses only that they are of class `C²` on `S`
+Of the pre-glued pairs of pants $`w_R` the argument uses only that they are of class $`C^2` on $`S`
 and satisfy the uniform inputs of the Newton iteration. It is therefore the statement for any such
-family of approximate solutions on an open set with finite complement on which `C²` maps with `Lᵖ`
-orthonormal jets lie in `W^{1,p}_0`
-(`TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub`,
-in `TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Family`), applied on `S` to `w_R`.
-The maps pre-glued at the recentred output end of the input-exchange family are another such family
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Surjectivity`), and so are the
-capped surfaces pre-glued at their input end, on `ℂ ∖ {1}`
-(`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.Surjectivity`).
+family of approximate solutions on an open set with finite complement on which $`C^2` maps with
+$`L^p` orthonormal jets lie in $`W^{1,p}_0`
+({name}`TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub`,
+in {module}`TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton.Family`), applied on $`S` to
+$`w_R`. The maps pre-glued at the recentred output end of the input-exchange family are another such
+family
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Exchange.Pregluing.Surjectivity`),
+and so are the capped surfaces pre-glued at their input end, on $`\mathbb{C} \setminus \{1\}`
+({module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.LeftCapping.Pregluing.InputEnd.Surjectivity`).
 
 This argument adapts the surjectivity of the gluing construction for Floer cylinders
-(`TauCeti.SymplecticForm.`
-`exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue`) to the end of a pair of
-pants.
+({name}`TauCeti.SymplecticForm`.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing.Surjectivity")}`TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_jet_sub_preglue`)
+to the end of a pair of pants.
 
-The convergence of the jets of `w_k - w_{R_k}` in `Lᵖ(S, ρ ds dt)` is assumed here. Deriving it
-from the convergence of the `w_k` to the broken configuration in `C¹` and of their actions at the
-ends, the a priori estimate behind the gluing theorem, is
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Limit`, which combines it with this file;
-for Floer cylinders it is `TauCeti.SymplecticForm.`
-`eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction`. The
-identification of the kernel of `D_{w_R}` with the gluing parameter is not treated here. The target
-is a symplectic vector space.
+The convergence of the jets of $`w_k - w_{R_k}` in $`L^p(S, \rho ds dt)` is assumed here. Deriving
+it from the convergence of the $`w_k` to the broken configuration in $`C^1` and of their actions at
+the ends, the a priori estimate behind the gluing theorem, is
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Pregluing.Limit`, which combines it
+with this file; for Floer cylinders it is {name}`TauCeti.SymplecticForm`.
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.Pregluing.ThinNeck")}`TauCeti.SymplecticForm.eventually_exists_ae_eq_jet_sub_preglue_and_norm_le_of_tendsto_hamiltonianAction`.
+The identification of the kernel of $`D_{w_R}` with the gluing parameter is not treated here. The
+target is a symplectic vector space.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.`
-  `exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`:
-  Floer pairs of pants converging to a broken pair of pants in `W^{1,p}` are eventually glued
+* {name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd`:
+  Floer pairs of pants converging to a broken pair of pants in $`W^{1,p}` are eventually glued
   solutions.
-* `TauCeti.SymplecticForm.`
-  `exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_error`:
+* {name}`TauCeti.SymplecticForm`.
+  {forward (full := TauCeti.SymplecticForm.exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_error)}`exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_error`:
   the same for data depending on the gluing parameter, from the pre-gluing error estimate.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Chapter 10, on the surjectivity of the gluing map.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the gluing of Floer cylinders to the ends of a pair of pants.
 -/
 
@@ -120,23 +124,24 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {H : Puncture → ℝ → V → ℝ} {q : Puncture} {J : ℝ × ℝ → V → AlmostComplexStructure V}
   {Je : ℝ → V → AlmostComplexStructure V} {R₁ : ℝ} {Ks Kt : ℝ × ℝ → V → ℝ}
 
-/-- **Floer pairs of pants converging to a broken pair of pants are glued solutions, from the
-pre-gluing error.** Let `2 < p < ∞`, and let `(J, K_s^R, K_t^R)` be Floer data on `S` whose
-Hamiltonians may depend on the gluing parameter `R`, under the hypotheses of
-`exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq_of_error`,
-in the namespace `TauCeti.SymplecticForm`, with `x`, `u` and `v` of class `C²`. Let `w_k` be maps
-of class `C²` on `S` and `R_k → ∞` gluing parameters such that each `w_k` solves the Floer equation
-of the data at `R_k` on `S`, and the orthonormal jets of `w_k - w_{R_k}`, for the pre-glued pairs of
-pants `w_{R_k} = preglueEnd q x u v R_k`, eventually lie in `Lᵖ(S, ρ ds dt)` for the cylindrical
-weight `ρ`, with `Lᵖ` norms tending to zero.
+/-- *Floer pairs of pants converging to a broken pair of pants are glued solutions, from the
+pre-gluing error.* Let $`2 < p < \infty`, and let $`(J, K_s^R, K_t^R)` be Floer data on $`S` whose
+Hamiltonians may depend on the gluing parameter {lean}`R`, under the hypotheses of
+{name}`exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq_of_error`,
+in the namespace {name}`TauCeti.SymplecticForm`, with {lean}`x`, {lean}`u` and {lean}`v` of class
+$`C^2`. Let $`w_k` be maps of class $`C^2` on $`S` and $`R_k \to \infty` gluing parameters such that
+each $`w_k` solves the Floer equation of the data at $`R_k` on $`S`, and the orthonormal jets of
+$`w_k - w_{R_k}`, for the pre-glued pairs of pants
+$`w_{R_k} = \operatorname{preglueEnd}(q, x, u, v, R_k)`, eventually lie in $`L^p(S, \rho ds dt)` for
+the cylindrical weight $`\rho`, with $`L^p` norms tending to zero.
 
-Then there is `r > 0`, the radius of the gluing theorem, such that for every `ε > 0` and every
-large `k` the following holds for some right inverse `Q` of the linearized operator
-`D_{w_{R_k}}` of the data at `R_k` along the pre-glued pair of pants, of norm at most `C₁`. The
-class `ξ ∈ W^{1,p}_0(S)` of the orthonormal jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel
-component `ξ - Q (D_{w_{R_k}} ξ)` has norm at most `ε`, `w_{R_k} + ξ` solves the Floer equation of
-the data at `R_k` in the orthonormal frame, and `ξ` is the only such solution of norm at most `r`
-with that kernel component. -/
+Then there is $`r > 0`, the radius of the gluing theorem, such that for every $`\varepsilon > 0` and
+every large $`k` the following holds for some right inverse $`Q` of the linearized operator
+$`D_{w_{R_k}}` of the data at $`R_k` along the pre-glued pair of pants, of norm at most {lean}`C₁`.
+The class $`\xi \in W^{1,p}_0(S)` of the orthonormal jet of $`w_k - w_{R_k}` has norm at most
+$`\varepsilon`, its kernel component $`\xi - Q(D_{w_{R_k}} \xi)` has norm at most $`\varepsilon`,
+$`w_{R_k} + \xi` solves the Floer equation of the data at $`R_k` in the orthonormal frame, and
+$`\xi` is the only such solution of norm at most $`r` with that kernel component. -/
 theorem
 exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd_of_error
     (ω : SymplecticForm V) {He : ℝ → V → ℝ} {Ks Kt : ℝ → ℝ × ℝ → V → ℝ} {x : ℝ → V}
@@ -254,22 +259,23 @@ exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglu
     ((eventually_ge_atTop 1).mono fun _ hR1 ↦ contDiffOn_preglueEnd hx₂ hxp hu hv hvp hR1) hB' hCF
     hJc hGc hJ'c hG'c hJC hJ hJ'K hJ'L hG hG'K hG'L hKs hKt hQ hR hw hwF hwj hwlim
 
-/-- **Floer pairs of pants converging to a broken pair of pants are glued solutions.** Let
-`2 < p < ∞`. Under the hypotheses of `TauCeti.SymplecticForm.`
-`exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq`, with `u`
-and `v` of class `C²`, let `w_k` be maps of class `C²` on `S` solving the Floer equation there, and
-`R_k → ∞` gluing parameters such that the orthonormal jets of `w_k - w_{R_k}`, for the pre-glued
-pairs of pants `w_{R_k} = preglueEnd q x u v R_k`, eventually lie in `Lᵖ(S, ρ ds dt)` for the
-cylindrical weight `ρ`, with `Lᵖ` norms tending to zero.
+/-- *Floer pairs of pants converging to a broken pair of pants are glued solutions.* Let
+$`2 < p < \infty`. Under the hypotheses of {name}`TauCeti.SymplecticForm`.
+{name}`exists_pos_eventually_exists_rightInverse_ae_floerConformal_preglueEnd_add_sub_apply_eq`,
+with {lean}`u` and {lean}`v` of class $`C^2`, let $`w_k` be maps of class $`C^2` on $`S` solving the
+Floer equation there, and $`R_k \to \infty` gluing parameters such that the orthonormal jets of
+$`w_k - w_{R_k}`, for the pre-glued pairs of pants
+$`w_{R_k} = \operatorname{preglueEnd}(q, x, u, v, R_k)`, eventually lie in $`L^p(S, \rho ds dt)` for
+the cylindrical weight $`\rho`, with $`L^p` norms tending to zero.
 
-Then there is `r > 0`, the radius of the gluing theorem, such that for every `ε > 0` and every
-large `k` the following holds for some right inverse `Q` of the linearized operator
-`D_{w_{R_k}}` along the pre-glued pair of pants, of norm at most `C₁`. The class
-`ξ ∈ W^{1,p}_0(S)` of the orthonormal jet of `w_k - w_{R_k}` has norm at most `ε`, its kernel
-component `ξ - Q (D_{w_{R_k}} ξ)` has norm at most `ε`, `w_{R_k} + ξ` solves the Floer equation in
-the orthonormal frame, and `ξ` is the only such solution of norm at most `r` with that kernel
-component. For `ε ≤ r / 2`, `w_k` is thus the solution that the gluing construction attaches to a
-kernel element of norm at most `r / 2`. -/
+Then there is $`r > 0`, the radius of the gluing theorem, such that for every $`\varepsilon > 0` and
+every large $`k` the following holds for some right inverse $`Q` of the linearized operator
+$`D_{w_{R_k}}` along the pre-glued pair of pants, of norm at most {lean}`C₁`. The class
+$`\xi \in W^{1,p}_0(S)` of the orthonormal jet of $`w_k - w_{R_k}` has norm at most $`\varepsilon`,
+its kernel component $`\xi - Q(D_{w_{R_k}} \xi)` has norm at most $`\varepsilon`, $`w_{R_k} + \xi`
+solves the Floer equation in the orthonormal frame, and $`\xi` is the only such solution of norm at
+most $`r` with that kernel component. For $`\varepsilon \le r / 2`, $`w_k` is thus the solution that
+the gluing construction attaches to a kernel element of norm at most $`r / 2`. -/
 theorem exists_pos_forall_eventually_exists_rightInverse_ae_eq_orthonormalJet_sub_preglueEnd
     (ω : SymplecticForm V)
     (hH : Periodic (H q) 1) (hHs : ContDiff ℝ 2 (uncurry (H q)))

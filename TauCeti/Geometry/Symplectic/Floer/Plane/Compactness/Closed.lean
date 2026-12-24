@@ -9,76 +9,82 @@ public import TauCeti.Geometry.Symplectic.Floer.Compactness.Closed
 public import TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.End
 import TauCeti.Geometry.Symplectic.Floer.Tameness
 import TauCeti.Order.Interval.Set.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of PSS planes in a closed manifold
 
-Let `ω` be a nondegenerate two-form on a closed manifold `M`, such as a closed symplectic
-manifold, and let `K` be the perturbation `TauCeti.Floer.PSSPlane.perturbation` of a PSS plane `p`
-with end sign `ε`, given by a period-one `C³` Hamiltonian `H` with `|H| ≤ B`. The
-Piunikhin–Salamon–Schwarz maps, and the unit cycle of the pair-of-pants product, count solutions
-`u : ℂ → M` of `(du - X_K)^{0,1} = 0`. This file proves the interior part of Gromov–Floer
-compactness for these solutions, on every compact window of the plane and along the end, with no
-condition on where the solutions take their values. The theorems of
-`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Basic` and
-`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.End` assume instead that the images stay in a
-compact subset of one symplectic chart.
+Let $`\omega` be a nondegenerate two-form on a closed manifold $`M`, such as a closed symplectic
+manifold, and let $`K` be the perturbation {name}`TauCeti.Floer.PSSPlane.perturbation` of a PSS
+plane $`p` with end sign $`\varepsilon`, given by a period-one $`C^3` Hamiltonian $`H` with
+$`|H| \le B`. The Piunikhin–Salamon–Schwarz maps, and the unit cycle of the pair-of-pants product,
+count solutions $`u : \mathbb{C} \to M` of $`(du - X_K)^{0,1} = 0`. This file proves the interior
+part of Gromov–Floer compactness for these solutions, on every compact window of the plane and along
+the end, with no condition on where the solutions take their values. The theorems of
+{module}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.Basic` and
+{module}`TauCeti.Geometry.Symplectic.Floer.Plane.Compactness.End` assume instead that the images
+stay in a compact subset of one symplectic chart.
 
 The general compactness theorem in a closed manifold,
-`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset` in the
-namespace `TauCeti.SmoothTwoForm` (`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`), applies
-once its hypotheses are checked for the plane.
+{name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset)}`IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset`
+in the namespace {name}`TauCeti.SmoothTwoForm`
+({module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`), applies once its hypotheses are
+checked for the plane.
 
-* **The data in the charts of `M`.** The components `z ↦ K_z(v)` of the perturbation are `C³`
-  jointly in the point `z` of the plane and the target point
-  (`TauCeti.Floer.PSSPlane.contMDiff_uncurry_perturbation`), so their Hamiltonian vector fields
-  read in the chart at any point of `M` are `C²`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt`). The almost
-  complex structures read in the charts are assumed `C²`.
-* **The energy bound.** If the capped actions of the end loops of `u`, each capped by the disc of
-  the plane that it bounds, converge to `a` with `ε a ≤ A`, then the energy of `u` is at most
-  `A + B` (`IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_le` in the
-  namespace `TauCeti.SmoothTwoForm`), and `A + B ≥ 0`
-  (`IsNondegenerate.neg_le_endSign_mul_of_tendsto_cappedLoopAction_pssPlanePerturbation`).
-* **Along the end.** Read in the end coordinates `ℓ(s, t) = exp (2π (s + i t))` of the positive
-  plane, a translated end `vₖ(z) = uₖ(ℓ(z + (Rₖ, 0)))` solves the cylindrical Floer equation for
-  the datum `ε H(ε t) dt`, with energy at most that of `uₖ`
-  (`IsNondegenerate.contMDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_positive_add`
-  in the namespace `TauCeti.SmoothTwoForm`), so the same theorem applies to the translated ends on
-  a fixed window, with a threshold that does not depend on the heights `Rₖ`. When `Rₖ → ∞`, the
-  limits are where the Floer cylinders breaking off at the end are found.
+* *The data in the charts of $`M`.* The components $`z \mapsto K_z(v)` of the perturbation are
+  $`C^3` jointly in the point $`z` of the plane and the target point
+  ({name}`TauCeti.Floer.PSSPlane.contMDiff_uncurry_perturbation`), so their Hamiltonian vector
+  fields read in the chart at any point of $`M` are $`C^2`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.contDiffOn_hamiltonianVectorFieldInChartAt`). The
+  almost complex structures read in the charts are assumed $`C^2`.
+* *The energy bound.* If the capped actions of the end loops of $`u`, each capped by the disc of the
+  plane that it bounds, converge to $`a` with $`\varepsilon a \le A`, then the energy of $`u` is at
+  most $`A + B`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_le)}`IsNondegenerate.lintegral_floerEnergyDensity_pssPlanePerturbation_le`
+  in the namespace {name}`TauCeti.SmoothTwoForm`), and $`A + B \ge 0`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_le_endSign_mul_of_tendsto_cappedLoopAction_pssPlanePerturbation)}`IsNondegenerate.neg_le_endSign_mul_of_tendsto_cappedLoopAction_pssPlanePerturbation`).
+* *Along the end.* Read in the end coordinates $`\ell(s, t) = \exp(2\pi (s + i t))` of the positive
+  plane, a translated end $`v_k(z) = u_k(\mathcal{l}(z + (R_k, 0)))` solves the cylindrical Floer
+  equation for the datum $`\varepsilon H(\varepsilon t) dt`, with energy at most that of $`u_k`
+  ({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_positive_add)}`IsNondegenerate.contMDiff_and_isComplexLinearMap_and_integral_le_comp_realChart_positive_add`
+  in the namespace {name}`TauCeti.SmoothTwoForm`), so the same theorem applies to the translated
+  ends on a fixed window, with a threshold that does not depend on the heights $`R_k`. When
+  $`R_k \to \infty`, the limits are where the Floer cylinders breaking off at the end are found.
 
-As in `TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, sizes in `M` are measured through an
-injective differentiable map `e : M → F` into a normed space, such as the Whitney embedding of a
-closed manifold, with the structures uniformly tame with respect to `e` and the pushforwards
-through `e` of the Hamiltonian vector fields bounded.
+As in {module}`TauCeti.Geometry.Symplectic.Floer.Compactness.Closed`, sizes in $`M` are measured
+through an injective differentiable map $`e : M \to F` into a normed space, such as the Whitney
+embedding of a closed manifold, with the structures uniformly tame with respect to $`e` and the
+pushforwards through $`e` of the Hamiltonian vector fields bounded.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`:
 
-* `exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pssPlanePerturbation`: on a
-  compact window `D` of the plane, a sequence of solutions whose limiting capped end actions `aₖ`
-  satisfy `ε aₖ ≤ A` has a subsequence converging off a finite set `Z` of bubbling points, with
-  `#Z * δ ≤ A + B` for a threshold `δ > 0` depending only on the data and `D`.
-* `exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_comp_realChart_positive_add`:
-  the same for the translated ends of solutions of energy at most `E`, on a compact window of the
-  end coordinates, with `#Z * δ ≤ E`.
-* `exists_pos_forall_mul_norm_mvfderiv_sq_le_and_norm_le_pssPlanePerturbation`: over a compact
-  window of the plane, the constants of uniform tameness and of the bounds on the Hamiltonian
-  vector fields that the first theorem takes exist.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pssPlanePerturbation)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pssPlanePerturbation`:
+  on a compact window $`D` of the plane, a sequence of solutions whose limiting capped end actions
+  $`a_k` satisfy $`\varepsilon a_k \le A` has a subsequence converging off a finite set $`Z` of
+  bubbling points, with $`\#Z \cdot \delta \le A + B` for a threshold $`\delta > 0` depending only
+  on the data and $`D`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_comp_realChart_positive_add)}`exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_comp_realChart_positive_add`:
+  the same for the translated ends of solutions of energy at most $`E`, on a compact window of the
+  end coordinates, with $`\#Z \cdot \delta \le E`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_forall_mul_norm_mvfderiv_sq_le_and_norm_le_pssPlanePerturbation)}`exists_pos_forall_mul_norm_mvfderiv_sq_le_and_norm_le_pssPlanePerturbation`:
+  over a compact window of the plane, the constants of uniform tameness and of the bounds on the
+  Hamiltonian vector fields that the first theorem takes exist.
 
-The regularity of the limits, the bubbles at the points of `Z` and the assembly of the limits at the
-end into a broken configuration are not treated here.
+The regularity of the limits, the bubbles at the points of $`Z` and the assembly of the limits at
+the end into a broken configuration are not treated here.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 4.6
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 4.6
   (bubbling off finitely many points), Section 8.1 (the energy of solutions of the inhomogeneous
   equation) and Chapter 12 (the PSS isomorphism).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on Floer breaking at the ends.
 -/
 
@@ -99,14 +105,15 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {J : ℝ × ℝ → (x : M) → AlmostComplexStructure (TangentSpace I x)} {e : M → F}
 
 omit [I.Boundaryless] in
-/-- **The constants of a compact window of the plane.** Let `ω` be a nondegenerate two-form on a
-closed manifold `M`, let `K` be the perturbation of a PSS plane `p` given by a period-one `C¹`
-Hamiltonian `H`, and let `e : M → F` be `C¹`. Over a compact window `D` of the plane, in real
-coordinates, on which the structures `J(z, x)` are tamed by `ω` and continuous read in the chart at
-every point of `M`, there are constants `c > 0` and `L` such that the structures are uniformly tame
-with respect to `e`, `c ‖d e v‖² ≤ ω(v, J v)`, and the pushforwards through `e` of the Hamiltonian
-vector fields of the two components of `K` are at most `L`. These are the constants that the
-compactness theorem below takes over `D`. -/
+/-- *The constants of a compact window of the plane.* Let {lean}`ω` be a nondegenerate two-form on a
+closed manifold {lean}`M`, let $`K` be the perturbation of a PSS plane {lean}`p` given by a
+period-one $`C^1` Hamiltonian {lean}`H`, and let $`e : M \to F` be $`C^1`. Over a compact window
+{lean}`D` of the plane, in real coordinates, on which the structures $`J(z, x)` are tamed by
+{lean}`ω` and continuous read in the chart at every point of {lean}`M`, there are constants $`c > 0`
+and $`L` such that the structures are uniformly tame with respect to {lean}`e`,
+$`c \|de(v)\|^2 \le \omega(v, J v)`, and the pushforwards through {lean}`e` of the Hamiltonian
+vector fields of the two components of $`K` are at most $`L`. These are the constants that the
+compactness theorem below takes over {lean}`D`. -/
 theorem exists_pos_forall_mul_norm_mvfderiv_sq_le_and_norm_le_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1 (uncurry H)) {D : Set (ℝ × ℝ)} (hD : IsCompact D)
@@ -134,23 +141,25 @@ theorem exists_pos_forall_mul_norm_mvfderiv_sq_le_and_norm_le_pssPlanePerturbati
     ⟨(hLs (z, x) ⟨hz, mem_univ x⟩).trans (le_max_left _ _),
       (hLt (z, x) ⟨hz, mem_univ x⟩).trans (le_max_right _ _)⟩⟩
 
-/-- **PSS planes in a closed manifold converge off finitely many bubbling points.** Let `ω` be a
-nondegenerate two-form on a closed manifold `M`, let `K` be the perturbation of a PSS plane `p`
-with end sign `ε` given by a period-one `C³` Hamiltonian `H` with `|H| ≤ B`, and let `J(z, x)` be
-structures on the tangent spaces of `M`, tamed by `ω`. Let `D` be a compact window of the plane,
-in real coordinates, contained in an open set `U` on which the structures are `C²` read in the chart
-at every point of `M`. Let `e : M → F` be injective and differentiable, and over `D` let the
-structures be uniformly tame with respect to `e`, `c ‖d e v‖² ≤ ω(v, J v)` with `c > 0`, and let the
-pushforwards through `e` of the Hamiltonian vector fields of the two components of `K` be at most
-`L`. There is a threshold `δ > 0` with the
-following property. Let `uₖ` be `C³` solutions of `(du - X_K)^{0,1} = 0` on the plane for
-`J(z, u)`, whose end loops along the circles `‖w‖ = exp (2πR)`, each capped by the disc
-`uₖ ∘ endDisc R` of the plane that it bounds, have capped actions converging to `aₖ` as `R → ∞`,
-with `ε aₖ ≤ A`, and let `Ω ⊆ D` be open. Then there are a subsequence `φ` and a finite set
-`Z ⊆ Ω` with `#Z * δ ≤ A + B` such that, along `φ`, every disc about a point of `Z` eventually
-carries energy at least `δ`, the energy densities are uniformly bounded on every compact subset of
-`Ω \ Z`, and the solutions converge on `Ω \ Z` to a continuous map `v`, locally uniformly after
-applying `e` and pointwise in `M`. -/
+/-- *PSS planes in a closed manifold converge off finitely many bubbling points.* Let {lean}`ω` be a
+nondegenerate two-form on a closed manifold {lean}`M`, let $`K` be the perturbation of a PSS plane
+{lean}`p` with end sign $`\varepsilon` given by a period-one $`C^3` Hamiltonian {lean}`H` with
+$`|H| \le B`, and let $`J(z, x)` be structures on the tangent spaces of {lean}`M`, tamed by
+{lean}`ω`. Let {lean}`D` be a compact window of the plane, in real coordinates, contained in an open
+set {lean}`U` on which the structures are $`C^2` read in the chart at every point of {lean}`M`. Let
+$`e : M \to F` be injective and differentiable, and over {lean}`D` let the structures be uniformly
+tame with respect to {lean}`e`, $`c \|de(v)\|^2 \le \omega(v, J v)` with $`c > 0`, and let the
+pushforwards through {lean}`e` of the Hamiltonian vector fields of the two components of $`K` be at
+most {lean}`L`. There is a threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3`
+solutions of $`(du - X_K)^{0,1} = 0` on the plane for $`J(z, u)`, whose end loops along the circles
+$`\|w\| = \exp(2\pi R)`, each capped by the disc {forward_lean}`uₖ ∘ endDisc R` of the plane that it
+bounds, have capped actions converging to $`a_k` as $`R \to \infty`, with $`\varepsilon a_k \le A`,
+and let $`\Omega \subseteq D` be open. Then there are a subsequence $`\varphi` and a finite set
+$`Z \subseteq \Omega` with $`\#Z \cdot \delta \le A + B` such that, along $`\varphi`, every disc
+about a point of $`Z` eventually carries energy at least $`\delta`, the energy densities are
+uniformly bounded on every compact subset of $`\Omega \setminus Z`, and the solutions converge on
+$`\Omega \setminus Z` to a continuous map $`v`, locally uniformly after applying {lean}`e` and
+pointwise in {lean}`M`. -/
 theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pssPlanePerturbation
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)
     (hHs : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 3 (uncurry H)) {B : ℝ}
@@ -202,24 +211,27 @@ theorem exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_pssPl
     (fun k ↦ (h k).1.integrableOn) fun k ↦ (setIntegral_le_integral (h k).1
       (ae_of_all _ fun z ↦ floerEnergyDensity_nonneg hω (hJt z _) (hfl k z))).trans (h k).2
 
-/-- **The translated ends of PSS planes in a closed manifold converge off finitely many bubbling
-points.** Let `ω` be a nondegenerate two-form on a closed manifold `M`, let `p` be a PSS plane with
-end sign `ε`, `H` a period-one Hamiltonian which is `C³` on `ℝ × M`, and `J(z, x)` structures on
-the tangent spaces of `M` which are cylindrical far out on the end, `J(ℓ(s, t), x) = J_∞(t, x)` for
-`s ≥ T₀`, where `ℓ` is the end lift of the positive plane in real coordinates, for structures
-`J_∞(t, x)` tamed by `ω` which are `C²` read in the chart at every point of `M`. Let `e : M → F` be
-injective and differentiable, with the structures `J_∞` uniformly tame with respect to `e`,
-`c ‖d e v‖² ≤ ω(v, J_∞ v)` with `c > 0`, and the pushforwards through `e` of the Hamiltonian vector
-fields of the end Hamiltonians `ε H(ε t)` at most `L`. Fix a compact window
-`D ⊆ (max T₀ 2, ∞) × (t₀, t₀ + 1)` of the end coordinates. There is a threshold `δ > 0` with the
-following property. Let `uₖ` be `C³` solutions on the plane of the Floer equation for `J(z, u)` and
-the perturbation of `p` given by `H`, with energy at most `E ≥ 0`, let `Rₖ ≥ 0` be heights, and let
-`Ω ⊆ D` be open. Then there are a subsequence `φ` and a finite set `Z ⊆ Ω` with `#Z * δ ≤ E` such
-that, along `φ`, for the translated ends `vₖ(z) = uₖ(ℓ(z + (Rₖ, 0)))`, every disc about a point of
-`Z` eventually carries energy at least `δ` for the cylindrical datum `ε H(ε t) dt`, the energy
-densities are uniformly bounded on every compact subset of `Ω \ Z`, and the translated ends
-converge on `Ω \ Z` to a continuous map `v`, locally uniformly after applying `e` and pointwise in
-`M`. -/
+/-- *The translated ends of PSS planes in a closed manifold converge off finitely many bubbling
+points.* Let {lean}`ω` be a nondegenerate two-form on a closed manifold {lean}`M`, let {lean}`p` be
+a PSS plane with end sign $`\varepsilon`, {lean}`H` a period-one Hamiltonian which is $`C^3` on
+$`\mathbb{R} \times M`, and $`J(z, x)` structures on the tangent spaces of {lean}`M` which are
+cylindrical far out on the end, $`J(\mathcal{l}(s, t), x) = J_{\infty}(t, x)` for $`s \ge T_0`,
+where $`\mathcal{l}` is the end lift of the positive plane in real coordinates, for structures
+$`J_{\infty}(t, x)` tamed by {lean}`ω` which are $`C^2` read in the chart at every point of
+{lean}`M`. Let $`e : M \to F` be injective and differentiable, with the structures $`J_{\infty}`
+uniformly tame with respect to {lean}`e`, $`c \|de(v)\|^2 \le \omega(v, J_{\infty} v)` with
+$`c > 0`, and the pushforwards through {lean}`e` of the Hamiltonian vector fields of the end
+Hamiltonians $`\varepsilon H(\varepsilon t)` at most {lean}`L`. Fix a compact window
+$`D \subseteq (\max T_0 2, \infty) \times (t_0, t_0 + 1)` of the end coordinates. There is a
+threshold $`\delta > 0` with the following property. Let $`u_k` be $`C^3` solutions on the plane of
+the Floer equation for $`J(z, u)` and the perturbation of {lean}`p` given by {lean}`H`, with energy
+at most $`E \ge 0`, let $`R_k \ge 0` be heights, and let $`\Omega \subseteq D` be open. Then there
+are a subsequence $`\varphi` and a finite set $`Z \subseteq \Omega` with $`\#Z \cdot \delta \le E`
+such that, along $`\varphi`, for the translated ends $`v_k(z) = u_k(\mathcal{l}(z + (R_k, 0)))`,
+every disc about a point of $`Z` eventually carries energy at least $`\delta` for the cylindrical
+datum $`\varepsilon H(\varepsilon t) dt`, the energy densities are uniformly bounded on every
+compact subset of $`\Omega \setminus Z`, and the translated ends converge on $`\Omega \setminus Z`
+to a continuous map $`v`, locally uniformly after applying {lean}`e` and pointwise in {lean}`M`. -/
 theorem
     exists_pos_forall_tendstoLocallyUniformlyOn_comp_subseq_off_finset_comp_realChart_positive_add
     (hω : ω.IsNondegenerate) (p : PSSPlane) (hH : Periodic H 1)

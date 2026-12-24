@@ -12,71 +12,75 @@ import TauCeti.Analysis.Fredholm.ContinuousFamily
 import TauCeti.Geometry.Symplectic.ExistsCompatible
 import TauCeti.Geometry.Symplectic.Floer.Continuation.Path
 import TauCeti.Geometry.Symplectic.Floer.Sobolev.LocalPerturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a PSS plane does not depend on the data over the disc
 
-Let `u` be a finite-energy solution of the Floer equation of the positive PSS plane for a
-period-one Hamiltonian `H` on a finite-dimensional symplectic inner product space `(V, ω)`, on the
-end `‖w‖ > r` of the plane, asymptotic to nondegenerate one-periodic orbits of `H`. The realization
-`D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` of its linearized Floer operator is Fredholm for every choice of
-almost complex structures `J` that are compatible with `ω` along `u` on the disc `‖w‖ ≤ r` and equal
-on the end to a fixed family `J_q(t)`
-(`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`). This
-file proves that its index is the same for any two such choices that moreover tame `ω` everywhere
-and are `C³` along `u`
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_almostComplex`). It
-also does not depend on the map over the disc: along any `C³` map `u'` equal to `u` on the end, for
-structures that are `C³`, and compatible over the disc, at the points of the segments between `u`
-and `u'`, the operator has the same index
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_map`); `u'` need not
-solve the Floer equation over the disc. Nor does it depend on the Hamiltonian perturbation over
-the disc: for any perturbation `(K_s, K_t)` equal to that of the PSS plane on the end and `C²` along
-`u`, the operator of `(J, K_s, K_t)` is Fredholm with the same index
-(`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation`, in the namespace
-`TauCeti.SymplecticForm`). So the index of a PSS plane may be computed for any convenient
-structure, map and perturbation over the disc, one step toward expressing it through the
-asymptotic data of the plane; the three steps together are
-`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_data`, in the namespace
-`TauCeti.SymplecticForm`.
+Let $`u` be a finite-energy solution of the Floer equation of the positive PSS plane for a
+period-one Hamiltonian $`H` on a finite-dimensional symplectic inner product space $`(V, \omega)`,
+on the end $`\|w\| > r` of the plane, asymptotic to nondegenerate one-periodic orbits of $`H`. The
+realization $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of its linearized Floer operator
+is Fredholm for every choice of almost complex structures $`J` that are compatible with $`\omega`
+along $`u` on the disc $`\|w\| \le r` and equal on the end to a fixed family $`J_q(t)`
+({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`).
+This file proves that its index is the same for any two such choices that moreover tame $`\omega`
+everywhere and are $`C^3` along $`u`
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_almostComplex`).
+It also does not depend on the map over the disc: along any $`C^3` map $`u'` equal to $`u` on the
+end, for structures that are $`C^3`, and compatible over the disc, at the points of the segments
+between $`u` and $`u'`, the operator has the same index
+({forward}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pssPlane_map`); $`u'`
+need not solve the Floer equation over the disc. Nor does it depend on the Hamiltonian perturbation
+over the disc: for any perturbation $`(K_s, K_t)` equal to that of the PSS plane on the end and
+$`C^2` along $`u`, the operator of $`(J, K_s, K_t)` is Fredholm with the same index
+({forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation)}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation`,
+in the namespace {name}`TauCeti.SymplecticForm`). So the index of a PSS plane may be computed for
+any convenient structure, map and perturbation over the disc, one step toward expressing it through
+the asymptotic data of the plane; the three steps together are
+{forward (full := TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_data)}`isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_data`,
+in the namespace {name}`TauCeti.SymplecticForm`.
 
 This is the PSS-plane counterpart of the invariance under the data for the pair of pants
-(`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`), and the proof
-follows the same route. Two such choices `J` and `J'` are joined by the path of almost complex
-structures `J_μ` whose Cayley coordinates relative to a fixed compatible structure run along the
-segment between those of `J` and `J'` (`TauCeti.Floer.pathAlmostComplex`). Every `J_μ` is
-compatible along `u` on the disc and equal to `J_q(t)` on the end, so the operator of every `J_μ`
-is Fredholm. The coefficient fields of the members agree on the end, and on the compact disc they
-are jointly continuous in `(μ, z)`, so they depend continuously on `μ` in `L^∞`; the operators then
-form a continuous path of Fredholm operators, along which the index is constant
-(`Continuous.index_eq_of_preconnectedSpace`). The continuity holds for every family of almost
-complex structures indexed by a normed space, jointly `C¹` along `u` and constant on the end,
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.Invariance")}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_pairOfPants_data`),
+and the proof follows the same route. Two such choices $`J` and $`J'` are joined by the path of
+almost complex structures $`J_{\mu}` whose Cayley coordinates relative to a fixed compatible
+structure run along the segment between those of $`J` and $`J'`
+({name}`TauCeti.Floer.pathAlmostComplex`). Every $`J_{\mu}` is compatible along $`u` on the disc and
+equal to $`J_q(t)` on the end, so the operator of every $`J_{\mu}` is Fredholm. The coefficient
+fields of the members agree on the end, and on the compact disc they are jointly continuous in
+$`(\mu, z)`, so they depend continuously on $`\mu` in $`L^{\infty}`; the operators then form a
+continuous path of Fredholm operators, along which the index is constant
+({name}`Continuous.index_eq_of_preconnectedSpace`). The continuity holds for every family of almost
+complex structures indexed by a normed space, jointly $`C^1` along $`u` and constant on the end,
 whose coefficient fields on conformal jets are essentially bounded
-(`TauCeti.SymplecticForm.continuous_floerConformalSobolevOperator_positive_family`). For the map,
-the path is the segment of maps `u + μ (u' - u)`, `0 ≤ μ ≤ 1`: every member agrees with `u` on the
-end, where it inherits the Floer equation and the finite energy of `u`, so its operator is
-Fredholm, and the coefficient fields are jointly continuous in `(μ, z)`
-(`TauCeti.SymplecticForm.continuousAt_floerConformalJetCoeff_add_smul_sub`).
+({forward}`TauCeti.SymplecticForm.continuous_floerConformalSobolevOperator_positive_family`). For
+the map, the path is the segment of maps $`u + \mu (u' - u)`, $`0 \le \mu \le 1`: every member
+agrees with $`u` on the end, where it inherits the Floer equation and the finite energy of $`u`, so
+its operator is Fredholm, and the coefficient fields are jointly continuous in $`(\mu, z)`
+({name}`TauCeti.SymplecticForm.continuousAt_floerConformalJetCoeff_add_smul_sub`).
 
 The perturbation enters the operator only through its zeroth-order part, so changing it over the
 compact disc is a compact perturbation of the operator, which changes neither the Fredholm property
-nor the index (`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_eqOn`,
-`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_eqOn`). No path of perturbations
-is needed, and the new perturbation need not be of the form of a PSS plane over the disc. Its
-coefficient field on conformal jets is essentially bounded as well
-(`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_pssPlane_perturbation`).
+nor the index ({name}`TauCeti.SymplecticForm.isFredholm_floerConformalSobolevOperator_iff_of_eqOn`,
+{name}`TauCeti.SymplecticForm.index_floerConformalSobolevOperator_eq_of_eqOn`). No path of
+perturbations is needed, and the new perturbation need not be of the form of a PSS plane over the
+disc. Its coefficient field on conformal jets is essentially bounded as well
+({forward}`TauCeti.SymplecticForm.memLp_floerConformalJetCoeff_of_pssPlane_perturbation`).
 
 Every PSS plane is the positive plane for a rescaled Hamiltonian
-(`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the statement covers the negative plane as
-well.
+({name}`TauCeti.Floer.PSSPlane.perturbation_eq_positive`), so the statement covers the negative
+plane as well.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of `∂s + J ∂t + S(s, t)`, which depends
-  only on the asymptotic operators.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm index of $`\partial s + J \partial t + S(s, t)`,
+  which depends only on the asymptotic operators.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   PSS planes and their Fredholm theory.
 -/
 
@@ -93,12 +97,13 @@ open Floer Floer.PSSPlane ConformalSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The realizations of the linearized Floer operator of a PSS plane depend continuously on the
-almost complex structures.** Let `p ↦ J_p` be a family of almost complex structures on the plane,
-indexed by a normed space `P`, jointly `C¹` in the parameter and the target point along `u`, whose
-members all agree on the end `‖w‖ > r`. If the coefficient fields on conformal jets of the members
-are essentially bounded, then the realizations `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized
-Floer operators of the positive PSS plane for `J_p` depend continuously on `p` in operator norm. -/
+/-- *The realizations of the linearized Floer operator of a PSS plane depend continuously on the
+almost complex structures.* Let $`p \mapsto J_p` be a family of almost complex structures on the
+plane, indexed by a normed space {lean}`P`, jointly $`C^1` in the parameter and the target point
+along {lean}`u`, whose members all agree on the end $`\|w\| > r`. If the coefficient fields on
+conformal jets of the members are essentially bounded, then the realizations
+$`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of the linearized Floer operators of the
+positive PSS plane for $`J_p` depend continuously on $`p` in operator norm. -/
 theorem continuous_floerConformalSobolevOperator_positive_family {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] (ω : SymplecticForm V) {H : ℝ → V → ℝ}
     (hH : Periodic H 1) (hHs : ContDiff ℝ 2 (uncurry H))
@@ -138,17 +143,19 @@ theorem continuous_floerConformalSobolevOperator_positive_family {P : Type*}
       (.of_forall fun p z _ hzK ↦ ⟨by rw [hJr p lam z (not_le.1 hzK)], rfl, rfl⟩)
       (.of_forall fun p ↦ (hM p).aestronglyMeasurable))).clm_comp continuousOn_const
 
-/-- **The index of a PSS plane does not depend on the almost complex structure over the disc.**
-Let `H` be a `C⁴` Hamiltonian of period one in time, with globally Lipschitz suspended vector field,
-whose one-periodic orbits in a compact set `K` are nondegenerate. Let `u` be a `C³` map of the plane
-that solves the Floer equation of the positive PSS plane for `H` on the end `‖w‖ > r`, with finite
-energy there and values in `K`, for almost complex structures `J` that are `C³` along `u` and equal
-on the end to a `C²` family `J_q(t)` of period one compatible with `ω` on `K`. Let `J'` be another
-family of almost complex structures, `C³` along `u` and equal to `J_q(t)` on the end, and let `J`
-and `J'` both tame `ω` and be compatible with `ω` along `u` on the disc `‖w‖ ≤ r`. Then the
-realizations `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized Floer operators of `J` and of `J'`,
-which are Fredholm (`isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`), have the
-same index. -/
+/-- *The index of a PSS plane does not depend on the almost complex structure over the disc.* Let
+{lean}`H` be a $`C^4` Hamiltonian of period one in time, with globally Lipschitz suspended vector
+field, whose one-periodic orbits in a compact set {lean}`K` are nondegenerate. Let {lean}`u` be a
+$`C^3` map of the plane that solves the Floer equation of the positive PSS plane for {lean}`H` on
+the end $`\|w\| > r`, with finite energy there and values in {lean}`K`, for almost complex
+structures {lean}`J` that are $`C^3` along {lean}`u` and equal on the end to a $`C^2` family
+$`J_q(t)` of period one compatible with {lean}`ω` on {lean}`K`. Let {lean}`J'` be another family of
+almost complex structures, $`C^3` along {lean}`u` and equal to $`J_q(t)` on the end, and let
+{lean}`J` and {lean}`J'` both tame {lean}`ω` and be compatible with {lean}`ω` along {lean}`u` on the
+disc $`\|w\| \le r`. Then the realizations $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of
+the linearized Floer operators of {lean}`J` and of {lean}`J'`, which are Fredholm
+({name}`isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`), have the same index.
+-/
 theorem index_floerConformalSobolevOperator_eq_of_pssPlane_almostComplex (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -233,10 +240,10 @@ theorem index_floerConformalSobolevOperator_eq_of_pssPlane_almostComplex (ω : S
   simpa only [hT, pathAlmostComplex_zero, pathAlmostComplex_one] using
     hTc.index_eq_of_preconnectedSpace hFred 1 0
 
-/-- A `C³` map `v` of the plane that agrees with `u` near every point of the end `‖w‖ > r`
-inherits there the Floer equation, the bound and the finite energy of `u`. So for structures that
-are `C³` along `v` and compatible along `v` over the disc, its linearized operator is Fredholm, with
-an essentially bounded coefficient field on conformal jets. -/
+/-- A $`C^3` map {lean}`v` of the plane that agrees with {lean}`u` near every point of the end
+$`\|w\| > r` inherits there the Floer equation, the bound and the finite energy of {lean}`u`. So for
+structures that are $`C^3` along {lean}`v` and compatible along {lean}`v` over the disc, its
+linearized operator is Fredholm, with an essentially bounded coefficient field on conformal jets. -/
 private theorem isFredholm_and_memLp_of_eventuallyEq_end (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -301,17 +308,19 @@ private theorem isFredholm_and_memLp_of_eventuallyEq_end (ω : SymplecticForm V)
       hJq hJqper (fun t y hy ↦ (hJqK t y hy).tames) (fun z ↦ (hJ z).of_le (by norm_num)) hJr
       (hv.of_le (by norm_num)) hv.contDiffOn hvK hvF hvE hnd⟩
 
-/-- **The index of a PSS plane does not depend on the map over the disc.** Let `H` be a `C⁴`
+/-- *The index of a PSS plane does not depend on the map over the disc.* Let {lean}`H` be a $`C^4`
 Hamiltonian of period one in time, with globally Lipschitz suspended vector field, whose
-one-periodic orbits in a compact set `K` are nondegenerate. Let `u` be a `C³` map of the plane
-that solves the Floer equation of the positive PSS plane for `H` on the end `‖w‖ > r`, with finite
-energy there and values in `K`, for almost complex structures `J` equal on the end to a `C²` family
-`J_q(t)` of period one compatible with `ω` on `K`. Let `u'` be another `C³` map of the plane, equal
-to `u` on the end, and let `J` be `C³` at the points of the segments between `u` and `u'`, and
-compatible with `ω` at these points over the disc `‖w‖ ≤ r`. Then the realizations
-`D_u, D_{u'} : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized Floer operators along `u` and along
-`u'`, which are Fredholm (`isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`),
-have the same index. The map `u'` need not solve the Floer equation over the disc. -/
+one-periodic orbits in a compact set {lean}`K` are nondegenerate. Let {lean}`u` be a $`C^3` map of
+the plane that solves the Floer equation of the positive PSS plane for {lean}`H` on the end
+$`\|w\| > r`, with finite energy there and values in {lean}`K`, for almost complex structures
+{lean}`J` equal on the end to a $`C^2` family $`J_q(t)` of period one compatible with {lean}`ω` on
+{lean}`K`. Let {lean}`u'` be another $`C^3` map of the plane, equal to {lean}`u` on the end, and let
+{lean}`J` be $`C^3` at the points of the segments between {lean}`u` and {lean}`u'`, and compatible
+with {lean}`ω` at these points over the disc $`\|w\| \le r`. Then the realizations
+$`D_u, D_{u'} : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of the linearized Floer operators
+along {lean}`u` and along {lean}`u'`, which are Fredholm
+({name}`isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`), have the same index.
+The map {lean}`u'` need not solve the Floer equation over the disc. -/
 theorem index_floerConformalSobolevOperator_eq_of_pssPlane_map (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -380,12 +389,14 @@ theorem index_floerConformalSobolevOperator_eq_of_pssPlane_map (ω : SymplecticF
   simpa only [projIcc_left, projIcc_right, zero_smul, add_zero, one_smul, add_sub_cancel] using
     hT.index_eq_of_preconnectedSpace (fun ν ↦ (hfam ν).1) 1 0
 
-/-- **The coefficient field of a PSS plane is bounded for any Hamiltonian perturbation over the
-disc.** Let `u` and `J` be as in `memLp_floerConformalJetCoeff_of_finite_energy_positive`, and let
-`(K_s, K_t)` be any Hamiltonian perturbation of the plane equal to that of the positive PSS plane on
-the end `‖w‖ > r` and `C²` along `u`. Then the coefficient field of the linearized operator `D_u` of
-`(J, K_s, K_t)` on conformal jets, for the cylindrical weight of the plane, is essentially bounded.
-The map `u` need not solve the Floer equation of `(K_s, K_t)` over the disc. -/
+/-- *The coefficient field of a PSS plane is bounded for any Hamiltonian perturbation over the
+disc.* Let {lean}`u` and {lean}`J` be as in
+{name}`memLp_floerConformalJetCoeff_of_finite_energy_positive`, and let $`(K_s, K_t)` be any
+Hamiltonian perturbation of the plane equal to that of the positive PSS plane on the end
+$`\|w\| > r` and $`C^2` along {lean}`u`. Then the coefficient field of the linearized operator
+$`D_u` of $`(J, K_s, K_t)` on conformal jets, for the cylindrical weight of the plane, is
+essentially bounded. The map {lean}`u` need not solve the Floer equation of $`(K_s, K_t)` over the
+disc. -/
 theorem memLp_floerConformalJetCoeff_of_pssPlane_perturbation (ω : SymplecticForm V)
     {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 3 (uncurry H)) {L : ℝ≥0}
     (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -430,14 +441,14 @@ theorem memLp_floerConformalJetCoeff_of_pssPlane_perturbation (ω : SymplecticFo
     (isCompact_setOf_norm_equivRealProdCLM_symm_le r) (subset_univ _)
     (fun z hz ↦ (hKsr z (not_le.1 hz.2)).symm) (fun z hz ↦ (hKtr z (not_le.1 hz.2)).symm)
 
-/-- **The index of a PSS plane does not depend on the Hamiltonian perturbation over the disc.**
-Let `u` be a `C³` solution of the Floer equation of the positive PSS plane for `H` on the end
-`‖w‖ > r`, with finite energy there and nondegenerate asymptotics, for structures `J` as in
-`isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`. Let `(K_s, K_t)` be any
-Hamiltonian perturbation of the plane equal to that of the positive PSS plane on the end and `C²`
-along `u`. Then the realization `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized Floer operator
-of `(J, K_s, K_t)` is Fredholm, with the same index as that of the PSS plane. The map `u` need not
-solve the Floer equation of `(K_s, K_t)` over the disc. -/
+/-- *The index of a PSS plane does not depend on the Hamiltonian perturbation over the disc.* Let
+{lean}`u` be a $`C^3` solution of the Floer equation of the positive PSS plane for {lean}`H` on the
+end $`\|w\| > r`, with finite energy there and nondegenerate asymptotics, for structures {lean}`J`
+as in {name}`isFredholm_floerConformalSobolevOperator_of_finite_energy_positive`. Let $`(K_s, K_t)`
+be any Hamiltonian perturbation of the plane equal to that of the positive PSS plane on the end and
+$`C^2` along {lean}`u`. Then the realization $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)`
+of the linearized Floer operator of $`(J, K_s, K_t)` is Fredholm, with the same index as that of the
+PSS plane. The map {lean}`u` need not solve the Floer equation of $`(K_s, K_t)` over the disc. -/
 theorem isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_perturbation
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H))
     {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
@@ -504,19 +515,20 @@ theorem isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_pertur
     ω.index_floerConformalSobolevOperator_eq_of_eqOn isWeight_cylindricalWeight hM hM' hdisc
       (subset_univ _) hKs' hKt' hD⟩
 
-/-- **The index of a PSS plane depends only on its data on the end.** Let `H`, `K` and `J_q(t)`
-be as in `index_floerConformalSobolevOperator_eq_of_pssPlane_almostComplex`. Let `u` be a `C³` map
-of the plane that solves the Floer equation of the positive PSS plane for `H` on the end
-`‖z‖ > r`, with finite energy there and values in `K`, for a reference family of structures `J₀`
-equal on the end to `J_q(t)`. Let `w` be a `C³` map equal to `u` on the end, let `J₀` tame `ω` and
-be `C³` at the points of the segments between `u` and `w`, and compatible with `ω` at these
-points over the disc `‖z‖ ≤ r`. Let `(J, K_s, K_t)` be data of the plane equal on the end to
-`J_q(t)` and the perturbation of the positive PSS plane for `H`, with `J` taming `ω`, `C³` along
-`u` and compatible with `ω` along `u` over the disc, and `(K_s, K_t)` `C²` along `u`. Then the
-realization `D_u : W^{1,2}(ℂ, V) → L²(ℂ, V)` of the linearized Floer operator of `(J, K_s, K_t)`
-along `u` is Fredholm, with the same index as the operator of the PSS plane for `J₀` along `w`.
-This combines the invariance under the map, the almost complex structure and the perturbation
-over the disc. -/
+/-- *The index of a PSS plane depends only on its data on the end.* Let {lean}`H`, {lean}`K` and
+$`J_q(t)` be as in {name}`index_floerConformalSobolevOperator_eq_of_pssPlane_almostComplex`. Let
+{lean}`u` be a $`C^3` map of the plane that solves the Floer equation of the positive PSS plane for
+{lean}`H` on the end $`\|z\| > r`, with finite energy there and values in {lean}`K`, for a reference
+family of structures {lean}`J₀` equal on the end to $`J_q(t)`. Let {lean}`w` be a $`C^3` map equal
+to {lean}`u` on the end, let {lean}`J₀` tame {lean}`ω` and be $`C^3` at the points of the segments
+between {lean}`u` and {lean}`w`, and compatible with {lean}`ω` at these points over the disc
+$`\|z\| \le r`. Let $`(J, K_s, K_t)` be data of the plane equal on the end to $`J_q(t)` and the
+perturbation of the positive PSS plane for {lean}`H`, with {lean}`J` taming {lean}`ω`, $`C^3` along
+{lean}`u` and compatible with {lean}`ω` along {lean}`u` over the disc, and $`(K_s, K_t)` $`C^2`
+along {lean}`u`. Then the realization $`D_u : W^{1,2}(\mathbb{C}, V) \to L^2(\mathbb{C}, V)` of the
+linearized Floer operator of $`(J, K_s, K_t)` along {lean}`u` is Fredholm, with the same index as
+the operator of the PSS plane for {lean}`J₀` along {lean}`w`. This combines the invariance under the
+map, the almost complex structure and the perturbation over the disc. -/
 theorem isFredholm_floerConformalSobolevOperator_and_index_eq_of_pssPlane_data
     (ω : SymplecticForm V) {H : ℝ → V → ℝ} (hH : Periodic H 1) (hHs : ContDiff ℝ 4 (uncurry H))
     {L : ℝ≥0} (hL : LipschitzWith L (ω.timeDependentHamiltonianSuspension H)) {K : Set V}
